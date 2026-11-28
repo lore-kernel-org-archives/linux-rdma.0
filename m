@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910230;
-	b=Tl+ogoDNm27KijPpaqA2k0BH2l68MSWLf7mWLg7336Hxq2fSuJmBHC9OvXsx86Yt/RJN
-	 YRf11ksAte3ij9SCN6Es9jXUsw3Y30mF1A58hycD22eOXlBoHW+5sQD8Y12nS1OtYpsAx
-	 mTYVRWbCHyY3SepVIE11dW7q/cvrtUkZyyzcwfCgPdqtBLm25UjrkZ/Z3wfi3GkoZfzJo
-	 SJNQMV3+ql0TWhFlpGaUoTZw4qWk/QxA2UzzBsKQVK0la1LYk3EgY7H1T5nM1lOozZcM1
-	 oI0np6pPaNvnySg12Nd6PeSiQoyycTlqFu8xVs0Zj8/TejOHy2wsCn8pprA86RMOV8Q==
+	t=1795910236;
+	b=d0d3OJB5X/C/vF7+cJ3lPKiA8wHn/+jT41hkLwBaP4uwoE/Y3V/Va1PHX17Tawj0YKFJ
+	 wOhWBO/l0EWK7JT4jNmeheVEjdroBJ9wKJHFjGIpO/KgmeSOxlizqiSKuYqKyLkAtSoca
+	 A0MVqvK26ThiPKXuNwBen33Qp7BCBmAc+O/+6e/NbTANCYPZy39JSA7ckjU5trULueCsC
+	 PU+4uwDe/zVkXiSpU7T4JzuL9TnnK5XmGXr2DkRpX8CUJJaBXCyOvuUMH9D/XLhhKjh/6
+	 TaF6sF9w2cbZejHDFuYI5NOQ5iJ3YHqT2JCdcn6o2s6V4nmPiBMDe08zT8HCl4a+VeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910236;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=zufKj8NVDpUdwzunr6IEJDPv3zzqMx98x76OlGu6Me0=;
-	b=Ww27rze8GTfcwy4iFP42pGApIGDHx2D0jWfBuIj6Jx1RVSR5WNrMj4q3vUICqDoRoKCT
-	 sbuiyXejyiUmPFkh0HvQXO92pbRIxbdgZ7pOLhWNMI8VTMmLfr3ulqzfK5WH2lRF/ii++
-	 CL9bUTNLDIBUqVOPJMnO3fAUaqRjhYyzb5RFZMe/aeM53gnJYpvxy+BB0UAwLD6bWAszT
-	 Yauj4bv7U3QbCr5wtYy6IyCdxZIMwtk8LcOaXccsx4ELojSmjhX3bgvVgcjGe0qSg/Fpv
-	 12HBvceqPhJag8JLbxAk64neJkDVB42l+WZdBRHj+Q2v0fvaqS6p2SenU8cjWsFQfbQ==
+	bh=WEOQTlLG/DDI/s+fmAGKuNIEC38D7wrakeSUOboY+bo=;
+	b=HfQq5fG1iw6/7ycQGuy4AzZA9a5a1tmxIb8da0SJYfwOsG/sKlW+8mwPuhTgf4N+eQuP
+	 e6Pl+aSRYEqxS7G6Lc5cn3knslhgbyoWof7hss/xTTQjh2G8Ltjca7pWhgM+bis19JFLS
+	 CayD2wbPwSWW9pRb8X5eF4t31OGtUjRsEPDf3OLzuczDfxQ4rfyKL1VbPmkVHeoQw0daM
+	 yXqWI8nKQK4rmBGj79HLFJNJJsjO9F1P3GcpSSB462HdOx6VbFezLsVYps/GhwPdCOiym
+	 MgOK5qmf+9VQEDN/o/n1Aa5aBcTNTOLDfBCSC3MJyv0HJpBqOhKdaCEyJsvPwrrDsCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBw7prVJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCLUloaM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605A1606A326;
-	Sat, 28 Nov 2026 23:57:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E036D606A69A;
+	Sat, 28 Nov 2026 23:57:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBw7prVJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEBE1F00897;
-	Sat, 28 Nov 2026 23:57:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCLUloaM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B691F00924;
+	Sat, 28 Nov 2026 23:57:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910230;
-	bh=zufKj8NVDpUdwzunr6IEJDPv3zzqMx98x76OlGu6Me0=;
+	s=k20260515; t=1795910235;
+	bh=WEOQTlLG/DDI/s+fmAGKuNIEC38D7wrakeSUOboY+bo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GBw7prVJLSmYcyH8cuw1xN5qTbaWFwO9IWhaBKDyp5j/jhjYtzKPjcF4ReF0j45mF
-	 6WxSFJUbuUJMqcIqvSHenEqQpnJkddGiDQZavjDdDzv69s1+M7HuxG6blq0CzBulk+
-	 tcCuMVfuMp1pN0jVjL5EpeVffij15PnoXvvw0xJmWl7SOIB5SlSkYpMCNlNo5O4OqH
-	 uPX7+4hhZcRp1xt+mZlpC3zwF0mu28UHkQjnvq1I6ZrM0mKagp0wfvkMQ/BPW6aMn8
-	 I56BJF9DN0R7lwts2RcUGt8OPo1vERzJYOxFcPdz5P7jc6uY6jZrq7BQkr9Ehd2jwr
-	 L1bS5gSYirFBQ==
-Subject: Re: [PATCH net-next v3 08/12] selftests: drv-net: psp: test
- socket-less associations and the tc psp action
+	b=cCLUloaMeJ2xGNeqhLkyuZT0033JiyjzkbrMWb6NkNh9FH4a+u5ORlnlBidTgznq8
+	 4obwhMT0d+aYPY2tg8brr4dVMHDVwHb6RaHr/Dun3dZtRSDaZzzGAoL9aFa2OBfcew
+	 CLzzpb27nQ1ogeHFvod7JXutahqrmufwjSkhyfsC9+HxU8N2sk/pj3I2jUR0H1ZF2H
+	 58pc18oCy7Wx74p8dHWGpkOPL06cFS+O21vWyYaBzpJ31xo9z5DCI7xB7qQePS73tW
+	 FyFViTsk7SyweOMaYzeYy7+m/mrFfGBEwIseiRTI4yhbUOyJ/8uOV6NJ/Oqu4x2wqc
+	 BZp5z1sNprscg==
+Subject: Re: [PATCH net-next v3 12/12] Documentation: networking: psp:
+ document socket-less associations
 From: netdev-bot+sashiko@kernel.org
 To: toddfreed@meta.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
@@ -57,11 +57,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
  corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
  matttbe@kernel.org, dsahern@kernel.org, j.koeppeler@tu-berlin.de,
  hangbin.liu@linux.dev
-Date: Sat, 28 Nov 2026 23:57:07 +0000
-Message-ID: <179591022761.3135.9512861612776078903@kernel.org>
-In-Reply-To: <20261124221758.3230929-9-toddfreed@meta.com>
-References: <20261124221758.3230929-9-toddfreed@meta.com>
-X-sashiko-severity: Low
+Date: Sat, 28 Nov 2026 23:57:12 +0000
+Message-ID: <179591023298.3135.1979599296882627953@kernel.org>
+In-Reply-To: <20261124221758.3230929-13-toddfreed@meta.com>
+References: <20261124221758.3230929-13-toddfreed@meta.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -74,80 +74,131 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] In tools/testing/selftests/drivers/net/psp.py, the docstring of
-  assoc_sockless_rotations() says it checks that socket-less Tx…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] Socket-less Rx SPIs are not tied to an owner or a key
+  generation, and the new 'Socket-less associations' documentation…
 
 --
 
-selftests: drv-net: psp: test socket-less associations and the tc psp action
+Documentation: networking: psp: document socket-less associations
 
-This adds selftests for the socket-less PSP netlink commands
-(rx-spi-alloc, assoc-add/get/dump/del) and for the tc psp action and the
-flower psp matches. The data path tests connect a plain TCP socket to a
-PSP socket of the responder and use tc for encap and decap. The config
-also gains DUMMY, NET_ACT_MIRRED and NET_ACT_PSP.
+This patch documents PSP associations and how the socket and tc use cases
+differ. It covers the new socket-less netlink commands (rx-spi-alloc,
+assoc-add, assoc-del, assoc-get), the psp tc action and the flower
+psp_spi/psp_ver/psp_dev matches. It also adds sections on fragments and
+statistics.
 
-> diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
-> index 67577f722b3b8..936ac37dd9133 100755
-> --- a/tools/testing/selftests/drivers/net/psp.py
-> +++ b/tools/testing/selftests/drivers/net/psp.py
-
-[ ... ]
-
-> @@ -938,6 +940,504 @@ def data_mss_adjust(cfg, ipver):
+> diff --git a/Documentation/networking/psp.rst b/Documentation/networking/psp.rst
+> index ceb1e232317fc..fc565d48c6947 100644
+> --- a/Documentation/networking/psp.rst
+> +++ b/Documentation/networking/psp.rst
 
 [ ... ]
 
-> +def assoc_sockless_rotations(cfg):
-> +    """ Test rx-spi-alloc reports the key rotations, Tx assocs survive them """
-> +    _init_psp_dev(cfg)
+> @@ -162,6 +185,92 @@ or the PSP version of the association. It is rejected with ``-EBUSY``
+
+[ ... ]
+
+> +- ``psp decap`` removes the PSP Rx state (the ``SKB_EXT_PSP`` extension and
+> +  ``skb->decrypted``) of a decrypted packet, so that it can be forwarded. It
+> +  takes no association. Its filter should match ``psp_spi``, ``psp_ver``
+> +  and ``psp_dev``.
+
+[ ... ]
+
+> +Unlike for sockets, the kernel does not enforce key rotation for
+> +socket-less Rx: a decap rule for an SPI also takes the packets of a later
+> +allocation of the same SPI. Userspace which installs decap rules is
+> +responsible for removing them in time:
 > +
-> +    rx, tx = _sockless_assocs(cfg)
-> +    rotations = _get_stat(cfg, 'key-rotations')
-> +    ksft_eq(rx['key-rotations'], rotations)
-> +    for i in range(2):
-> +        cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
-> +        new = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
-> +                                      "version": 0})
-> +        ksft_eq(new['key-rotations'], rotations + i + 1)
-> +    # A Tx assoc holds the peer's key, which the device key rotation
-> +    # doesn't affect
-> +    assoc = cfg.pspnl.assoc_get({"id": tx['id']})
-> +    ksft_eq(assoc['tx-key'], {'spi': rx['rx-key']['spi']})
+> +- Any process with ``CAP_NET_ADMIN`` over the PSP device can rotate its
+> +  key, or allocate SPIs with ``rx-spi-alloc``. Any process with a TCP
+> +  socket in a network namespace where the device is visible can allocate
+> +  SPIs from the same space with ``rx-assoc``. Once the device has rotated
+> +  twice, either can return an SPI which a stale decap rule still
+> +  matches, and the rule would strip the PSP state of its new owner's
+> +  packets. Remove the decap rules of the SPIs allocated before the
+> +  previous rotation before rotating the key again: right after that
+> +  rotation, the device may allocate their SPIs again. When another
+> +  process rotates the key, remove them as soon as the rotation happens
+> +  (``key-rotate-ntf``); until then, an SPI allocated again can be matched
+> +  by a stale rule. This is simplest when one process allocates the
+> +  socket-less SPIs, owns the decap rules and rotates the key. Move peers
+> +  to new SPIs before the next rotation.
 
-[Severity: Low]
-The docstring says the test checks that Tx assocs survive the rotations.
-Is this final check strong enough to catch a regression there?
+[Severity: Medium]
 
-assoc_get() finds the association by id in the psp_assocs xarray and
-reports pas->tx.spi. psp_assocs_key_rotated() changes neither of these.
+This text says a stale decap rule can match another owner's traffic, and it
+leaves the cleanup to userspace. Is that isolation model safe when the SPI
+space is shared with rx-assoc, which does not need privilege?
 
-Suppose psp_nl_assoc_add_doit() stopped doing this:
+The code behind this was added earlier in this series, in "psp: add support
+for socket-less psp associations", "net/sched: add act_psp for psp
+transport mode" and "net/sched: flower: add psp_spi, psp_ver, and psp_dev
+matches".
 
-	list_move_tail(&pas->assocs_list, &psd->sockless_assocs);
+PSP_CMD_RX_ASSOC in net/psp/psp-nl-gen.c has no GENL_ADMIN_PERM:
 
-Then the socket-less association would stay on psd->active_assocs. The
-first rotation would splice it to prev_assocs, and the second would run
-this in psp_assocs_key_rotated():
+	.cmd		= PSP_CMD_RX_ASSOC,
+	.pre_doit	= psp_assoc_device_get_locked,
+	...
+	.flags		= GENL_CMD_CAP_DO,
 
-	list_for_each_entry_safe(pas, next, &psd->prev_assocs, assocs_list) {
-		pas->generation |= ~PSP_GEN_VALID_MASK;
-		pas->prev_generation |= ~PSP_GEN_VALID_MASK;
-		psd->stats.stales++;
-	}
+psp_nl_rx_spi_alloc_doit() keeps no record of who owns an SPI or which key
+generation it came from:
 
-That would move the association to stale_assocs. stale-events would then
-count the socket-less Tx association, but this test would still pass.
+	/* Nothing to keep: the SPI is only matched by value (flower) */
 
-Could the test also compare stale-events before and after the rotations?
-Another option is to send data through a tc encap rule that uses the Tx
-association after the rotations.
+For TCA_PSP_ACT_DECAP, tcf_psp_act() then strips the Rx state whenever the
+flower psp_spi/psp_ver/psp_dev match hits:
+
+		skb_ext_del(skb, SKB_EXT_PSP);
+		skb->decrypted = 0;
+
+Socket associations are checked per packet through psp_pse_matches_pas().
+Nothing like that happens on this path.
+
+SPIs really are reused after two rotations. nsim_key_rotate() resets the
+counter for each phase:
+
+	if (ns->psp.spi & PSP_SPI_KEY_PHASE)
+		ns->psp.spi = 0;
+	else
+		ns->psp.spi = PSP_SPI_KEY_PHASE;
+
+So the following can happen before the rule owner has handled
+key-rotate-ntf:
+
+  admin:            rx-spi-alloc -> SPI X, installs psp decap rule for X
+  any CAP_NET_ADMIN holder over the device:
+                    key-rotate, key-rotate
+  other process (possibly other netns, no privilege):
+                    rx-assoc -> SPI X
+  its peer:         sends PSP traffic to SPI X
+  stale rule:       strips SKB_EXT_PSP and skb->decrypted
+
+Once the victim socket has a Tx key, would __psp_sk_rx_policy_check() drop
+those stripped packets with SKB_DROP_REASON_PSP_INPUT and blackhole the
+connection?
+
+If the stale rule also redirects or forwards, could the victim's decrypted
+plaintext end up somewhere else?
+
+The flower commit message says the device key generation is not checked
+and that userspace must handle it, so this looks like a deliberate
+trade-off. Could the kernel tie a decap match to a key generation, or keep
+socket-less SPIs from colliding with rx-assoc SPIs? Either would avoid
+depending on userspace reacting to key-rotate-ntf in time.
 
 [ ... ]
 
