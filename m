@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910233;
-	b=E35LeVsUqX2WKta5m+bMLl1tzkb3HxqjI/1um/MblE6bhNHH7X/QwDqCV4gHH+hAnj7l
-	 QXk1/F/mIK2CTdRB+WSb4OusmZzfo7a8rYbpXb6LYDjmhr+pLlPFeuDjTCc9AI7f0Dmn5
-	 KUhbAVkn6610KWJxhVSgQw3Np19a4VcV1uSY7nnF8Bxsih7v5EXSxC/+i2hWhM/biGH8k
-	 1AVNIiysq71JovoLBtcLb2c4pIa8ZVsotwF4hElLI6uxPXuVoYyVvcImNqspVIKYw6jzQ
-	 gFY8vsLh/Ge1EIeoCD9WaZLCvvhmAbI/6z5+hE4T3gPonPX/sgRtqRZh+5abAO41v2A==
+	t=1795910230;
+	b=Tl+ogoDNm27KijPpaqA2k0BH2l68MSWLf7mWLg7336Hxq2fSuJmBHC9OvXsx86Yt/RJN
+	 YRf11ksAte3ij9SCN6Es9jXUsw3Y30mF1A58hycD22eOXlBoHW+5sQD8Y12nS1OtYpsAx
+	 mTYVRWbCHyY3SepVIE11dW7q/cvrtUkZyyzcwfCgPdqtBLm25UjrkZ/Z3wfi3GkoZfzJo
+	 SJNQMV3+ql0TWhFlpGaUoTZw4qWk/QxA2UzzBsKQVK0la1LYk3EgY7H1T5nM1lOozZcM1
+	 oI0np6pPaNvnySg12Nd6PeSiQoyycTlqFu8xVs0Zj8/TejOHy2wsCn8pprA86RMOV8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910230;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UjKVzm3j3oXlGFYx0Sm7epGv/NoLD/6JuZTATBb0mh4=;
-	b=W4bnXeWuJyoh5K1GR776C0ZWws35fJAqrdlBoLfgSLgVQLWWCvvpZn1ZZLw2Fs/RMw0/
-	 MRxAhiuPmDgHgWH2FSNnWz/G8epBkMViP0HHhQ64TS94rBPajtSI/M8VU1JA+jMpdDKr7
-	 RNd1ieDyLgalZPm5auxCoBQSrdGFM0jCt1/y7XlVgDn6XSrpw5k2HKgchpH2QR2PnkOUr
-	 +zAtjD21RNGlXPJknDrDlZbdFuNYvlgw8Wudl/NneV1kcYgSu9PLvbaU3KRBWw7QDXe5s
-	 qpQHIKHOcZASGwM8ELRG2RQXnmcGj5SYq+Z9WVQvJi6KRwuK9L+UX8XmumGNz1KRlyg==
+	bh=zufKj8NVDpUdwzunr6IEJDPv3zzqMx98x76OlGu6Me0=;
+	b=Ww27rze8GTfcwy4iFP42pGApIGDHx2D0jWfBuIj6Jx1RVSR5WNrMj4q3vUICqDoRoKCT
+	 sbuiyXejyiUmPFkh0HvQXO92pbRIxbdgZ7pOLhWNMI8VTMmLfr3ulqzfK5WH2lRF/ii++
+	 CL9bUTNLDIBUqVOPJMnO3fAUaqRjhYyzb5RFZMe/aeM53gnJYpvxy+BB0UAwLD6bWAszT
+	 Yauj4bv7U3QbCr5wtYy6IyCdxZIMwtk8LcOaXccsx4ELojSmjhX3bgvVgcjGe0qSg/Fpv
+	 12HBvceqPhJag8JLbxAk64neJkDVB42l+WZdBRHj+Q2v0fvaqS6p2SenU8cjWsFQfbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDc8JjDH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBw7prVJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD1D606A323;
-	Sat, 28 Nov 2026 23:57:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDc8JjDH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DA101F00898;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605A1606A326;
 	Sat, 28 Nov 2026 23:57:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBw7prVJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEBE1F00897;
+	Sat, 28 Nov 2026 23:57:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910232;
-	bh=UjKVzm3j3oXlGFYx0Sm7epGv/NoLD/6JuZTATBb0mh4=;
+	s=k20260515; t=1795910230;
+	bh=zufKj8NVDpUdwzunr6IEJDPv3zzqMx98x76OlGu6Me0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KDc8JjDHSVikOZmKsiKZpIB3dN7Y5nvkyhApgDKmO/n8VoE1gPKpy+ef/e4vlGJ0M
-	 2xnF/Vbh9hZCOSj4WfpVzvXUQxPFq/VQVM6FuzipEGtnvMIT/khYszazif/fEZIDcg
-	 JoZoHUf/sNt8QWKhT4G6QanVPJzOh4zHDLj2TbwwP8W33pXvdIOgx5OaGMisAJCU8V
-	 zX89qmzdqnHAelgb8U2g6/kIkaD9q4zt95yiCOdsj4slcP8TklQoJVqi9YRkvT4CGX
-	 Ms36JCewGXnaU0nzRaW/IO4tTFYWg3m+7y5sQU4FHyrrflFs6vL2cIXg2xH+K6vAl/
-	 NC0ypp6GG+BBw==
-Subject: Re: [PATCH net-next v3 10/12] selftests: tc-testing: run dependsOn
- probes outside the test namespace
+	b=GBw7prVJLSmYcyH8cuw1xN5qTbaWFwO9IWhaBKDyp5j/jhjYtzKPjcF4ReF0j45mF
+	 6WxSFJUbuUJMqcIqvSHenEqQpnJkddGiDQZavjDdDzv69s1+M7HuxG6blq0CzBulk+
+	 tcCuMVfuMp1pN0jVjL5EpeVffij15PnoXvvw0xJmWl7SOIB5SlSkYpMCNlNo5O4OqH
+	 uPX7+4hhZcRp1xt+mZlpC3zwF0mu28UHkQjnvq1I6ZrM0mKagp0wfvkMQ/BPW6aMn8
+	 I56BJF9DN0R7lwts2RcUGt8OPo1vERzJYOxFcPdz5P7jc6uY6jZrq7BQkr9Ehd2jwr
+	 L1bS5gSYirFBQ==
+Subject: Re: [PATCH net-next v3 08/12] selftests: drv-net: psp: test
+ socket-less associations and the tc psp action
 From: netdev-bot+sashiko@kernel.org
 To: toddfreed@meta.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
@@ -57,10 +57,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
  corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
  matttbe@kernel.org, dsahern@kernel.org, j.koeppeler@tu-berlin.de,
  hangbin.liu@linux.dev
-Date: Sat, 28 Nov 2026 23:57:10 +0000
-Message-ID: <179591023017.3135.10028676935497499761@kernel.org>
-In-Reply-To: <20261124221758.3230929-11-toddfreed@meta.com>
-References: <20261124221758.3230929-11-toddfreed@meta.com>
+Date: Sat, 28 Nov 2026 23:57:07 +0000
+Message-ID: <179591022761.3135.9512861612776078903@kernel.org>
+In-Reply-To: <20261124221758.3230929-9-toddfreed@meta.com>
+References: <20261124221758.3230929-9-toddfreed@meta.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -80,70 +80,76 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch adds a new stage string, 'probe'.
+- [Low] In tools/testing/selftests/drivers/net/psp.py, the docstring of
+  assoc_sockless_rotations() says it checks that socket-less Tx…
 
 --
 
-selftests: tc-testing: run dependsOn probes outside the test namespace
+selftests: drv-net: psp: test socket-less associations and the tc psp action
 
-This patch runs a test's dependsOn probe under a new "probe" stage instead
-of the "execute" stage. nsPlugin no longer prefixes the probe with
-"ip netns exec tcut", so the probe runs in the base namespace. The README
-stage list and AddingTestCases.txt are updated to match.
+This adds selftests for the socket-less PSP netlink commands
+(rx-spi-alloc, assoc-add/get/dump/del) and for the tc psp action and the
+flower psp matches. The data path tests connect a plain TCP socket to a
+PSP socket of the responder and use tc for encap and decap. The config
+also gains DUMMY, NET_ACT_MIRRED and NET_ACT_PSP.
+
+> diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
+> index 67577f722b3b8..936ac37dd9133 100755
+> --- a/tools/testing/selftests/drivers/net/psp.py
+> +++ b/tools/testing/selftests/drivers/net/psp.py
 
 [ ... ]
 
-> diff --git a/tools/testing/selftests/tc-testing/tdc.py b/tools/testing/selftests/tc-testing/tdc.py
-> index 511d66c36a2a0..541caf984519f 100755
-> --- a/tools/testing/selftests/tc-testing/tdc.py
-> +++ b/tools/testing/selftests/tc-testing/tdc.py
-> @@ -399,7 +399,7 @@ def run_one_test(pm, args, index, tidx):
->      if 'dependsOn' in tidx:
->          if (args.verbose > 0):
->              print('probe command for test skip')
-> -        (p, procout) = exec_cmd(tidx, args, pm, 'execute', tidx['dependsOn'])
-> +        (p, procout) = exec_cmd(tidx, args, pm, 'probe', tidx['dependsOn'])
+> @@ -938,6 +940,504 @@ def data_mss_adjust(cfg, ipver):
+
+[ ... ]
+
+> +def assoc_sockless_rotations(cfg):
+> +    """ Test rx-spi-alloc reports the key rotations, Tx assocs survive them """
+> +    _init_psp_dev(cfg)
+> +
+> +    rx, tx = _sockless_assocs(cfg)
+> +    rotations = _get_stat(cfg, 'key-rotations')
+> +    ksft_eq(rx['key-rotations'], rotations)
+> +    for i in range(2):
+> +        cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
+> +        new = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
+> +                                      "version": 0})
+> +        ksft_eq(new['key-rotations'], rotations + i + 1)
+> +    # A Tx assoc holds the peer's key, which the device key rotation
+> +    # doesn't affect
+> +    assoc = cfg.pspnl.assoc_get({"id": tx['id']})
+> +    ksft_eq(assoc['tx-key'], {'spi': rx['rx-key']['spi']})
 
 [Severity: Low]
-This isn't a bug, but should the plugin documentation also list the new
-'probe' stage? With this change, every plugin's adjust_command() can now
-receive 'probe' through exec_cmd()->pm.call_adjust_command(). The patch
-adds it to the README stage list only.
+The docstring says the test checks that Tx assocs survive the rotations.
+Is this final check strong enough to catch a regression there?
 
-The stage list in the ADJUST section of
-creating-plugins/AddingPlugins.txt still reads:
+assoc_get() finds the association by id in the psp_assocs xarray and
+reports pas->tx.spi. psp_assocs_key_rotated() changes neither of these.
 
-    The stages are represented by the following strings:
+Suppose psp_nl_assoc_add_doit() stopped doing this:
 
-        'pre'
-        'setup'
-        'command'
-        'verify'
-        'teardown'
-        'post'
+	list_move_tail(&pas->assocs_list, &psd->sockless_assocs);
 
-The commented template in TdcPlugin.adjust_command() also has no 'probe'
-case:
+Then the socket-less association would stay on psd->active_assocs. The
+first rotation would splice it to prev_assocs, and the second would run
+this in psp_assocs_key_rotated():
 
-        # if stage == 'pre':
-        #     pass
-        # elif stage == 'setup':
-        #     pass
-        # elif stage == 'execute':
-        #     pass
-        ...
+	list_for_each_entry_safe(pas, next, &psd->prev_assocs, assocs_list) {
+		pas->generation |= ~PSP_GEN_VALID_MASK;
+		pas->prev_generation |= ~PSP_GEN_VALID_MASK;
+		psd->stats.stales++;
+	}
 
-The in-tree nsPlugin and valgrindPlugin both pass 'probe' through
-unchanged, which is what this patch wants. A new plugin written from
-either of these references would not know it can get 'probe' for
-dependsOn commands, though.
+That would move the association to stale_assocs. stale-events would then
+count the socket-less Tx association, but this test would still pass.
 
-Could AddingPlugins.txt and the TdcPlugin.py template be updated in the
-same way as the README?
+Could the test also compare stale-events before and after the rotations?
+Another option is to send data through a tc encap rule that uses the Tx
+association after the rotations.
 
->          if p:
->              if (p.returncode != 0):
->                  res = TestResult(tidx['id'], tidx['name'])
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124221758.3230929-1-toddfreed%40meta.com
