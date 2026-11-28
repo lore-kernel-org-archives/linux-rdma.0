@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795893721;
-	b=BtzBQcHbIDo88xJaFQN5ImGQis6DRLFs+tiLuZolmmErL+F22WQB6Y5oofM8llnvHe1O
-	 G9etgDSqSRR2Hx4pVsbg33AunGSCbD8nHgEUjej3kbjQoMvdL6LiuVUVXoH3Te5pzbLRl
-	 BHgq/4PMjJ0Fj5DECRl93ZYUjL27/QkYCEhblccC8z9M/oPx90HiN3N9oCDaF0T1MPsfx
-	 5EIxUwfpnLZMaS2sQmCdk3eVPPw1gLqdvmxVv009yo2xElAu8QLJ/RzgQGwtxH1QRnXHd
-	 tiey+wk8Ti9M2Uau7AB/sH7qwHPszxmwL5nxcp1S9IOEh8EONchXKqzTNQovHhmrWmA==
+	t=1795894068;
+	b=L/RQHRFJ3lSyIviJeHGZM6LJRbWRVKceggV8Uci7QR64AbaE/wMyLOZtV3BVGcT88mqR
+	 XWR0kTmnBTftNV+EqcuXFVFh/iSgROv69kxKvsJo35UKz5UopdWeNFIzoMhrEESSxEDHT
+	 fxN4GsT1ts2aalVzflHAnLiEnU9sRD3cvy1t5f2sbehbFOR23No5SVE/l+LegXqKn2WUH
+	 3coWPvmITbNvYCtErCBv3cGd0V47lXTQJdnRgF7+/5l3EmPWejrjhe2MvftczsHOv1JwN
+	 AmPVlV9BuHR77WQZMvh8LiMiHCgrkcWG2ZjK/n8OfgHeSNWLw2qAlovtgiu+YSifIcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795893721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795894068;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=41VCngSCZ6MKzUG56koe+WlanbvcYH+dOfBb0Dxsh4w=;
-	b=R41jDx7X2Q42NxhZ8O6Nu2tI8F5nS8F+0Vp9H9RfpHaJWiXXUkbUhob9+fSbQWXM09Jx
-	 yy3G9rTfO6C4b5Oi9B+gK2LTwOMZWroUQ5zh6o6tsIHCIuqCIwaMCSvYMThvlBWTKpkdB
-	 DQqnZCZWuRIILJs1cmU4gn0Jr/GkEUOnkKjD9LFmj1grlmGsqrBvlyclAszwf3d79fA4o
-	 C0lX8+VGm85MBYJc7OGjifxDWw1++5EGV7TzKerSopxm2vaxcFaEg6mmQQvTH+i2/cQi+
-	 /BnbyIOy8Fl5TVhAztJpdsH+khgroS1WMT9wFOBwv6zjr1BLHChoetKfHqZxT2hgS7g==
+	bh=nOVvk6BUQR2QMTf8OGGpAawg0OGPo9f9WG5PAQA186k=;
+	b=ocaY2Z0jpzzTQI8J/97WFM0M3dV2fTLiT2dMlC68cvWyAJ08d7j/pYgzUGV2wNkzJse3
+	 uOAtkPVXdFJekeBDoKCi8J6GW9HpSCSyuC4jLJMR2mlbL9XB2bXeiWr9+D4JQPEYiaYOg
+	 oHg78BEuJS+XJWP6KHoZyBQXJMRG/8y/SzocDE7MqFbzMSHImS922XaBBUM+SyoF3NemJ
+	 AnO6qzNTyOUuhxzySoYldV0d4OhtHNa/oO8M1+u/MGJQ30880tqXlYjcEqdwIMwfbMnqX
+	 O3TqD6Bq0rsWVtQjwYLF3RX/rOW6QF41+xP6s2iO9MLohoVjR5Ni+51o3uChe7qhm3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdKEkAt0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXerTB9J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18C5606A31C
-	for <linux-rdma@vger.kernel.org>; Sat, 28 Nov 2026 19:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041FF606A31C;
+	Sat, 28 Nov 2026 19:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdKEkAt0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883801F000C1;
-	Sat, 28 Nov 2026 19:22:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXerTB9J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870EF1F00893;
+	Sat, 28 Nov 2026 19:27:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795893721;
-	bh=41VCngSCZ6MKzUG56koe+WlanbvcYH+dOfBb0Dxsh4w=;
+	s=k20260515; t=1795894067;
+	bh=nOVvk6BUQR2QMTf8OGGpAawg0OGPo9f9WG5PAQA186k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MdKEkAt0o6h4l6pruwUzdUT9Nj+LCIxcEHDpsMWUcB28JWVJGzzgPJSITD20q7x8k
-	 Zxe1vMfaNvPhubBGJ47WlFLxW+IRX/5dyNFUA0kvr0Tcb8W2Rrmn2djstzvsHjSyZY
-	 6uao53PJxWeSHtQssEXcxswqhJARDJP4UqLfFG+jFXz9JVSbe3gQuwBje/lls9ZLRA
-	 b8raR3EAZic2/1ExIh1rUwkJjtjyRmnO7JuY2ge/s3OaCJWFPhszI/Vh7tlE0JodSx
-	 lE41fTAgobFoNBokv/t9BQ7BZiMhyqcdW9/TWR5SUBiTMjqBxDEOxcuQYiq7+c+JvZ
-	 +4aiZbVy93raw==
-Message-ID: <sashiko-outbox-238993@kernel.org>
+	b=fXerTB9JB+ZDr7MXeyKlQbCoEiRQ88/Uu861L8PUcjrnPmtSzWjtAPTG/DGjbExoA
+	 3oGwdferlx6NuD9mT2upggXf+wailZLVj3TSBrnSB+AetjJvUee7VpIvoeUoAxHq4f
+	 m1cZhNnX4i0kWUFZ2zcUinXJzrTFAXLyDAH11bGLbOceCFND26fyQ1XrzH+nWrfhVL
+	 RkZxLT2pa7MEExfXv8KFlRSHwWWKA9OGn/PdCrJVBjHtotfeIv1a6SqEotFB/Gosor
+	 JyYLohrBG1DfmqPEKhau3Pc42hG2rLFSKmnxsz3tSBc/pf5KH2e3YOoj6p1TuPu7DP
+	 +vRMC6qN7NalA==
+Message-ID: <sashiko-outbox-238995@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next] RDMA/rxe: Release responder MR on receive CQ
- overflow
+Subject: Re: [PATCH net] net/smc: cap ADD LINK v2 rkeys to the receive limit
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261128191732.30232-1-bugs@stellman-greene.com>
-References: <20261128191732.30232-1-bugs@stellman-greene.com>
+Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261128191730.30196-1-bugs@stellman-greene.com>
+References: <20261128191730.30196-1-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 19:22:01 +0000
+Date: Sat, 28 Nov 2026 19:27:47 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -62,30 +63,28 @@ Precedence: list
 
 > From: Andrew Stellman <astellman@stellman-greene.com>
 >=20
-> When rxe_cq_post() fails in do_complete() because the receive CQ is
-> full, rxe_receiver() goes from RESPST_ERR_CQ_OVERFLOW straight to
-> RESPST_ERROR and skips cleanup(). For an RDMA WRITE with immediate
-> data, qp->resp.mr keeps its reference, so deregistering the MR while
-> the QP still exists waits for the pool timeout and then warns:
+> smc_llc_fill_ext_v2() writes one 16-byte rkey entry per connection in
+> the link group into the 8192-byte SMC-Rv2 work-request buffer. The
+> count is lgr->conns_num and has no upper bound. After the headers there
+> is room for 507 entries, so a count of 508 writes eight bytes past the
+> buffer.
 >=20
->   rxe0: cq#4 rxe_cq_post: queue full
->   ------------[ cut here ]------------
->   WARNING: drivers/infiniband/sw/rxe/rxe_pool.c:212 at __rxe_cleanup+0x23=
-0/0x2bc, CPU#4: cq_overflow_rep/371
->   Modules linked in:
->   CPU: 4 UID: 1000 PID: 371 Comm: cq_overflow_rep Not tainted 7.4.0-rc4-g=
-7cd8495c0f16 #18 PREEMPT(full)=20
->   Hardware name: linux,dummy-virt (DT)
->   pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=3D--)
+> smc_conn_create() checks max_conns and the rtoken bitmap only for the
+> server role, and smc_rtoken_add() reuses an rtoken slot when the peer
+> repeats an RMB rkey and address, so a client link group isn't limited
+> to 255 connections. I didn't run a case where a peer brought a link
+> group to 508 connections.
+>=20
+> Cap the count at SMC_LLC_RKEYS_PER_MSG_V2 (255), the limit that
 > [ ... ]
 > The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
 > Claude Opus 5.5, and both were reviewed by me.
 >=20
-> Fixes: 8700e3e7c485 ("Soft RoCE driver")
+> Fixes: b4ba4652b3f8 ("net/smc: extend LLC layer for SMC-Rv2")
 > Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128191732.3023=
-2-1-bugs@stellman-greene.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128191730.3019=
+6-1-bugs@stellman-greene.com?part=3D1
