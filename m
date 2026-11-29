@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795960381;
-	b=M8yTZRC1CZ22Ix4RKNnm4RdjxuJ/m+DFbz2P3mMkdtTtVF2Mw3ydHDfZsh/V9l7HC+kv
-	 UkU7cEqMp9Ps9usFCLV8wqDJqwxhgwPJ6BWxt+BDfpBhGeD/NlrT8mHGPeXjvIy392svc
-	 0U6e5d+mVdUch6TsyMV1vQ0eWIHGx5D5sigfv93F8fOUjJbxnhIEPRNg5oimltGcRDaf/
-	 KaM7ee7YUmaLnFplpWy83EqXIbgJl8Qyb0yn+yHCjEhqT7541wjIVqqtmpPsxCaLNtdhb
-	 PJgfumXTEtFyWjdUWJEyUi1OyQN6vJEyD6RJqVG19WSRB/u1Jdc6rZvj7ngDomX9gWw==
+	t=1795960384;
+	b=NRIkZEXnKRHvV3K/tYOsARylg9jhbCFZzVH5VA/U7S1Cgnyi2SIIWCW0vNcQ3GCN2BWM
+	 KRAbeJOe+tA4k6gUAqRSbLIHRkpSeNX4wgQFYWlvUmlsFD7lWDV6/R9tvVmwIkvCKjMdt
+	 ExYg7MHKDwZ19vO/R+3T+P/xTtBxkOBjE4saD50FjzkPj9O0rJ3fP2QG1YNHjN61AlisS
+	 IohglZsY98WNbvbity7P9x4/QHruEATTx74mBZw6TtVoVjHUUkiOGPsdYFMHhFn1GKGtf
+	 UNt8nMaWRdNlXp2KXi6gK4gBHM5hrluwypCUpOFckkrBLyn4cs4VHCdskDNrfqpDpjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960384;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=L06l8WqArR/hJ2b7MA0BjgHz+xDgnReUS+VQ4/GGnow=;
-	b=eFw7wtKFuSCeCM7x5czVl7Ww0ixXCeLKjedp6ltK+N8BhgtPCRuDPlUYJB3sc3R22eVR
-	 mA79ABXpmlE9gE4E+h3zHwd8uRe17qAc3Ho6mxpJ+t7r0ZaqDyFEyy5NfyjvJPKUnmgvw
-	 rDtHG74lyDNCnjnsp+7y+SS/91/SK6so8zKmvIafE9DVL/w/7/BrDlDy8cOj6qsIHT1S0
-	 QjuDxWxBH7HvY9/ezH3+4xdxlwESbOQj+pTGgZ6m/L+O3fMp5cEe+QrF5pNgOlrhKUj8K
-	 JzsdzoygJitPeGkBa1ELE4hV38vBW9asKiVhhSh/LORwVeF0uXytHoIBJOGfKj41JEQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3CvyVVdbDdEsnPILUCl/hUEPkUhbilg0nsWMGfr4owU=;
+	b=gekAqpXeq/EPGRpwvL0GtZKfVdFw4DuoIlfDDNMnVVoaCKULedTAu9UqysDwEfQilqmY
+	 gxefpS9QYc0GcSrvRoZdv02b+SaKJkJ1TOLs/e6nGIycYR4pSu4Qe0TG6sDy1VoWtg9Si
+	 46FSn3tzez0f6z3xCjcAmx55rbG3iXSQLFf8c9pUj1VcKOrbhpooC63BwSaoiORoKmesC
+	 Npe+N+spWhJF1P4bDu0fV6afwDMyPkD27eKFnlRx3RofESoFZAUChbPsik6KSpdazj0HU
+	 UuzQd7JavG6JmDmGvYUy2aZBl6ebIgtVGsm1Cu0hZ6A40PRnmftw3bzFppDIFHfkbUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ENxJVbbf;
-	arc=none smtp.remote-ip=74.125.230.203
-Received: from mail-qk2-f11.google.com (mail-qk2-f11.google.com [74.125.230.203])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HjxjYMHr;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82737606A323
-	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 13:53:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82737606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A20F2606A32D
+	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 13:53:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A20F2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ENxJVbbf
-Received: by mail-qk2-f11.google.com with SMTP id d75a77b69052e-5364605e711so26530131cf.0
-        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 05:53:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HjxjYMHr
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55ade1de0b4so110127171cf.3
+        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 05:53:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795960379; x=1796565179; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L06l8WqArR/hJ2b7MA0BjgHz+xDgnReUS+VQ4/GGnow=;
-        b=ENxJVbbfUL8AUsFlF8ECIEtCHz5rHPtqWznzNLGCYiagyLinL8blCXG84WdDjxjIcN
-         E6TIS0SDlDIbRUzCQ7BYDSiBAKdQYcjqC9eqCGzINXSV6d+rRuQRtbMN1p8VRw9o+ee3
-         bmOKtAakkrlheEf/WU9Q43m9/28B3W4IKsz3iDR0NDcIIOnJaVdgmXW94zjGueS3Gi5X
-         HhHyYnw1yTq/G38hmlmdIP/OuG8XYinyHXtE6aBSZcQn85mjg2mQ7I4mvsV5bI1m7pWs
-         RI163SGfNwZ8+JRuyTv+/7LltsvVSsa4/DJoP/SldeKOnUul3sY5eBB35ZXZJ2jvm18Y
-         msuA==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795960382; x=1796565182; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3CvyVVdbDdEsnPILUCl/hUEPkUhbilg0nsWMGfr4owU=;
+        b=HjxjYMHrGOOo1Xppyb1BsCgtPVm7ufBweMHo52gJ12ZN07EkqxwplGZ16Vd1IgrHTL
+         XF3SiyvbEMjD8nIhsw/iepkg/BbLeH0u2g090hijIOsJNxokxiy/Vs76DvSaK5zCm28K
+         CDePHYpRCJ72EUgyo/FZT5dXUscfcvMRESwPuMkjqZ7f97iMN0niTlG3yGQ0LgA89GKD
+         h+mOR3DT8RA3SR8w4XkJa3GW9k61ApU5MbIvsLfPVUnF//m8ecmA3qn0XiQmk99YjYWW
+         VEu76D6ObIfuDMxxx4dLmo6H0dgo2U1UZyV1QKtVaEN6JEuWDxD83642zyk9IPy5iUqR
+         ZwSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795960379; x=1796565179;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L06l8WqArR/hJ2b7MA0BjgHz+xDgnReUS+VQ4/GGnow=;
-        b=n2uLxozXKjC3rNQIUO/PiQGAg2DI03uJWljE09GHZlhhsRhp06aerI4owb2T7dcfcC
-         ga7gOckfzyxsKvWkRTCJF6He8d3U4QQR8LrgyHyNQkUCX3q2CfAyxvRAV4pi81RZS+u3
-         lvseURKuluOCOsqNKwHKJv08EQ1rmlDd459RQ7yL7yd1XlS/VdYnCoHpA4DuOKOX9Y0q
-         rGrwW0LIPr4wydpMtKHolCwWncfVwn/W5lqTvi/BseD83iYC2OPmVww2t/PpW6492MtJ
-         atBCxhu/rXOAdDvOvqGfnV5n66DPzOLJf7g5gXgXUXcwmE0FGpKlBiJjFfcKl7oJqjG5
-         clmw==
-X-Forwarded-Encrypted: i=1; AL+hErEgegbVVcmFNHqo0r6vARw7tvkxKHRhfntcTyfsLpiVnFfTNQQLcO13tSdfBNC1vBnWhSbg4ywbsflk@vger.kernel.org
-X-Gm-Message-State: APuU4Z/vhYEjkXjPjXddFZq5kTLUsylT/D7NWvYhiZx3k0mi0ddA1Mwm
-	AzzcGHa0ck2v1m7d7KfgT+DiWUs1U7HutbFuxWqm74f6nZr8seECbqmsmvmxoHK52wI=
-X-Gm-Gg: AZFdTZeYY5esiMBP8zPR2m89s/i0R2utFGBNHiQwUiDihYZTQDLbPlEGOuixmZ8PyF/
-	Jzv8mDn3rJyJ2317oG98r5FnLfmMf3jahudytwRw+8hFDRwrf2AtKCD8lHn1oHnarC1QsqY1bfq
-	03wyWdFvmKQRwmn6qxvhpQB6D4+1LxeN0fcEhiZNsZfyQDN1pVx0iJuGUTmh10Ie6WaF2sYeBEX
-	CQZDSL+65GBnwKDdXq+cEgkxoOFeSSypXy5LDAW+b7C8LOCm3DCK85g9jD5DtsAGitjy6sljeRj
-	IyBxDAW8+ct1MgwECJBb8KfIvXAAi9RX8N4p8LrX+XSkhsloG0GSlqiGqgcvZHPEIL6Zzd07t15
-	Dx+6820JQFQ8TNACN/xLjJhYAr7bY0rojaIFTuxXbFAwn9cDyq8gIPK0s2tEw+C61Bk9qxU84I5
-	LtYtj4+A9SdzS5+pLGBiMNQi9Qv538bQs5zPqGNQysITQNGT4XtzvBLqWBAJvotui+VX3ge0MPY
-	rChGK03UWuDNx5nrtMX55LZPWEXGtVm4fdlLR6hkNsV7UYVaWuuVdQNMJdC67t3WraoYXJXeZTq
-	YAAvI7RfrseG/AnBatjVE87M/CZdVJP3JKPi+gOYZQQ25lEO0wDVxhK5ZZqD/2mbb1gwQTxwsEK
-	8MA==
-X-Received: by 2002:a05:622a:1ba2:b0:55c:d707:598c with SMTP id d75a77b69052e-55d76a5402amr598197761cf.60.1795960379332;
-        Sun, 29 Nov 2026 05:52:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795960382; x=1796565182;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3CvyVVdbDdEsnPILUCl/hUEPkUhbilg0nsWMGfr4owU=;
+        b=RZftdzrzwre0+A4os49jNFVSDkSGGhSpwbf62ZFUrxbEHaTLDkGIThUeqP1l/q6k9T
+         Lz584sARNmqq6X7rhlPiBmssd540oJs/Zw0C/lJtJDkFxdNaOUP3PUQdIbnnyzWGLCWn
+         hQ2L5x6Lkhx6559NlgzHWTP1d9PXwSMwXcUMdtvb2yw5Y6uj4jxN3DSo9g53hBNe+XXd
+         yOyoTI+Dfqew5rXRF3SYdJqsfj2gyw3c22lMOMeGYnAfxgHLriMRhZ2ophFEFI4HWP0r
+         9ZbO9i0qhmVNVbb5xjM2uRZXGEyX9QibWIdvyWyVuZonzldgtyvrrtqo9KvoiUXDrOfr
+         NDxg==
+X-Forwarded-Encrypted: i=1; AL+hErEtL1V/VkTlp+EI1BQegQEaweIoafK8M5UlqNwS64L2gGQ2KiX7PlzunY12xc9aiXTQohnVgvtmm0dX@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eodNuLknq3D2mcBlTBln3f1q1WsKlxZtGLUEUsZO4MX1pYO9f
+	dKGJk0Fj6ESfLf0q7OMkJ33d2iOF2h7Yi5KkN2EKJkU02OgJ2KtDAtouVOjX7QTNJBk=
+X-Gm-Gg: AZFdTZc2JUQfHCJlQme67J+IF/YyRw2C+kNrPTTS/TRXPuQR45oeVBAi7CFj472v+Pk
+	wV/n1TLL/C/MtRRO6eKt9c4D3NGsMsMcM1vr5S0E+KKVgHDSqRYz3AlO0A6pUphvEhBN6k6QMSB
+	d/SMn3wReVw8EvGRzp+Pl4pnZ3VBO1TuqDzs9z6S2OB3ekGIlj0zyBunZIVseynSzfPCiV+dfKv
+	nWvakKXAQHsKhdkteInyTpqFGZPDhxE+o+rufBpbkgZhDbsJHG3fCN8l6YqACepvoiCOq+l+BZZ
+	buUhtNsLqp62GuLQznfZMhdCAuC/vkbUTbeeEt4izSEL/JI9EpBcE++UHhDG3VWFTr46sQdhuEG
+	EebR2zLeeBtDiDBs78+UoMYSHDvUdbKlUSNCTC3lYmRH3crmF3lQSvM4PlwQaRG9CZbPmY6MVqo
+	ZZ5LpZdB//hZLSzHdQ4QDcyCyMgurvzE0u25YYtfmMaSELVk1RIBzN2T9RjdOueOE+GXNpY+R9p
+	tBXfOGSStfCunauCdSApJBWZEbX/IsNAeTPZeIlFk9yl8ZbIxwYpJWlWXQGx37jeLvMiR7EBU/D
+	CjZtMbxIGX+pRVxrb/S0czF2k5w5vUFirxMh69f4U7+rQCgyyhqKIR2tGZI1hOTtNngwFXn8C1r
+	ozw==
+X-Received: by 2002:a05:622a:2592:b0:536:3fa7:2c39 with SMTP id d75a77b69052e-55d76a6e9cdmr545963341cf.20.1795960382559;
+        Sun, 29 Nov 2026 05:53:02 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3c29:a645:a023:b4a7])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55dc8895beesm79214981cf.11.2026.11.29.05.52.58
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9217c38f19csm120833956d6.26.2026.11.29.05.53.02
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 05:52:59 -0800 (PST)
+        Sun, 29 Nov 2026 05:53:02 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Bernard Metzler <bernard.metzler@linux.dev>,
+To: Bernard Metzler <bernard.metzler@linux.dev>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
 	linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 rdma-rc] RDMA/iwcm: Handle CLOSE before passive establishment
-Date: Sun, 29 Nov 2026 08:52:57 -0500
-Message-ID: <20261129135257.80754-1-bugs@stellman-greene.com>
+Subject: [PATCH rdma-rc] RDMA/siw: Flush the ORQ when CLOSING or TERMINATE moves to ERROR
+Date: Sun, 29 Nov 2026 08:53:01 -0500
+Message-ID: <20261129135301.80788-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129001745.78689-1-bugs@stellman-greene.com>
-References: <20261129001745.78689-1-bugs@stellman-greene.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -104,137 +101,74 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-An accepted siw MPA v2 connection enters RDMA mode before receiving the
-peer's RTR frame. If the peer sends a malformed RTR frame, siw reports
-CLOSE while the passive IWCM ID is still in CONN_RECV.
-cm_close_handler() treats that state as impossible and hits BUG():
+A sent RDMA READ stays in the ORQ until its Read Response arrives,
+while its TX WQE goes back to SIW_WR_IDLE. On the move to ERROR,
+siw_qp_nextstate_from_close() and siw_qp_nextstate_from_term() call
+siw_sq_flush() only if the TX WQE is not idle. That guard treats an
+idle TX WQE as nothing to flush and ignores the ORQ, so the READ gets
+no flush completion from that transition.
 
-  kernel BUG at drivers/infiniband/core/iwcm.c:966!
-  Internal error: Oops - BUG: 00000000f2000800 [#1]  SMP
-  Workqueue: iw_cm_wq cm_work_handler
-  pc : cm_work_handler+0xf40/0x1098
-  Call trace:
-   cm_work_handler+0xf40/0x1098 (P)
-   process_one_work+0x5f0/0xcb8
-   worker_thread+0x3ac/0xaa0
-   kthread+0x36c/0x420
-   ret_from_fork+0x10/0x20
+Call siw_sq_flush() unconditionally in both paths, as the RTS to ERROR
+path already does. siw_sq_flush() flushes the ORQ first and skips an
+idle TX WQE. From reading the source (not tested), it then also
+flushes any SQ entries not yet sent and raises IB_EVENT_SQ_DRAINED if
+there were any, which these two paths skipped when the TX WQE was
+idle.
 
-The fix belongs in the IWCM core rather than siw, because siw can't
-report this as ESTABLISHED with an error status: cm_conn_est_handler()
-moves CONN_RECV to ESTABLISHED regardless of status, and the CMA turns
-it into RDMA_CM_EVENT_ESTABLISHED.
+On v7.4-rc4 with KASAN in arm64 QEMU, with a test-only two-second
+delay before the responder sends the Read Response, an unprivileged
+client posted one READ and moved its QP to SQD or SQE (CLOSING or
+TERMINATE in siw), then to ERR. Without this change, no CQE arrived
+in a one-second poll after the move to ERR. With it, one WR_FLUSH_ERR
+CQE arrived. A READ without a state change completed normally on both
+kernels.
 
-Handle CLOSE in CONN_RECV as a failed passive connection. Move the ID to
-IDLE, clear the connect wait flag, notify the consumer with
--ECONNRESET if the provider gave status zero, and wake waiters. The
-existing exit path drops the QP reference. The consumer now gets a
-disconnect event for this case instead of the BUG().
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
+Claude Opus 5.5, and both were reviewed by me.
 
-If the peer sends its RTR frame and then FIN, siw can queue CLOSE before
-ESTABLISHED. After CLOSE has moved the ID to IDLE, ESTABLISHED would hit
-the BUG_ON() in cm_conn_est_handler(), so ignore ESTABLISHED in IDLE.
-ESTABLISHED in CONN_RECV is handled as before.
-
-Tested in QEMU (arm64) on mainline 7.4.0-rc4 with KASAN. A peer
-running as uid 1000 with no capabilities that sent a malformed RTR
-frame hit the BUG() without the patch. With the patch, the server got
-RDMA_CM_EVENT_DISCONNECTED with status -104 and no BUG(). rping and a
-valid RTR connection behaved the same with and without the patch.
-
-The RTR-then-FIN ordering only occurred with test-only delays added to
-siw (50 ms after it queues PEER_CLOSE, 100 ms after its CLOSE upcall).
-With those delays, a peer that sent a zero-length RTR frame and then
-shut down its socket hit the BUG_ON() in cm_conn_est_handler() with v1
-of this patch. With this version, the server got
-RDMA_CM_EVENT_DISCONNECTED with status -104 and no BUG. Without the
-delays, one run with v1 and one with this version got ESTABLISHED
-before CLOSE.
-
-The issue was found by OpenAI GPT-6 (Codex) while reproducing another
-siw bug. The fix was drafted with OpenAI GPT-6 (Codex) and this
-changelog with Claude Opus 5.5, and both were reviewed by me.
-
-Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
+Fixes: f29dd55b0236 ("rdma/siw: queue pair methods")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-v2: Ignore ESTABLISHED after CLOSE has moved the ID to IDLE. Sashiko
-    reported this ordering in its review of v1:
-    https://lore.kernel.org/linux-rdma/20261129001745.78689-1-bugs@stellman-greene.com/
-    Dropped the TCP reset case from the testing note, since it wasn't
-    retested on v2.
+The test-only delay was an msleep(2000) in siw_qp_sq_proc_tx() before
+a queued Read Response is sent. It is not part of this patch.
 
-Tested at mainline f93eb7cfc4bf (7.4.0-rc4).
+This applies with or without Cygnus Qiu's pending "RDMA/siw: don't
+complete a fenced READ twice on flush" (v2), which changes the TX WQE
+branch of siw_sq_flush(). From reading the source, that branch isn't
+reached in these two paths when the TX WQE is idle.
 
 A reproducer is available on request.
 
- drivers/infiniband/core/iwcm.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ drivers/infiniband/sw/siw/siw_qp.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/infiniband/core/iwcm.c b/drivers/infiniband/core/iwcm.c
-index 4b05867dad895..71929fb71f301 100644
---- a/drivers/infiniband/core/iwcm.c
-+++ b/drivers/infiniband/core/iwcm.c
-@@ -843,9 +843,10 @@ static void cm_conn_req_handler(struct iwcm_id_private *listen_id_priv,
-  * FPDU mode.
-  *
-  * This event can only be received in the CONN_RECV state. If the
-- * remote peer closed, the ESTABLISHED event would be received followed
-- * by the CLOSE event. If the app closes, it will block until we wake
-- * it up after processing this event.
-+ * remote peer closes after establishment, ESTABLISHED is followed by
-+ * CLOSE. If it closes before establishment, CLOSE can arrive first.
-+ * If the app closes, it will block until we wake it up after processing
-+ * this event.
-  */
- static int cm_conn_est_handler(struct iwcm_id_private *cm_id_priv,
- 			       struct iw_cm_event *iw_event)
-@@ -861,6 +862,11 @@ static int cm_conn_est_handler(struct iwcm_id_private *cm_id_priv,
- 	 * from a callback handler is not allowed.
- 	 */
- 	clear_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
-+	if (cm_id_priv->state == IW_CM_STATE_IDLE) {
-+		/* CLOSE won the race with passive establishment. */
-+		spin_unlock_irqrestore(&cm_id_priv->lock, flags);
-+		return 0;
-+	}
- 	BUG_ON(cm_id_priv->state != IW_CM_STATE_CONN_RECV);
- 	cm_id_priv->state = IW_CM_STATE_ESTABLISHED;
- 	spin_unlock_irqrestore(&cm_id_priv->lock, flags);
-@@ -950,6 +956,8 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
- 	struct ib_qp *qp;
- 	unsigned long flags;
- 	int ret = 0, notify_event = 0;
-+	bool wake_connect = false;
-+
- 	spin_lock_irqsave(&cm_id_priv->lock, flags);
- 	qp = cm_id_priv->qp;
- 	cm_id_priv->qp = NULL;
-@@ -960,6 +968,15 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
- 		cm_id_priv->state = IW_CM_STATE_IDLE;
- 		notify_event = 1;
- 		break;
-+	case IW_CM_STATE_CONN_RECV:
-+		/* The accepted connection closed before establishment. */
-+		cm_id_priv->state = IW_CM_STATE_IDLE;
-+		clear_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
-+		if (!iw_event->status)
-+			iw_event->status = -ECONNRESET;
-+		notify_event = 1;
-+		wake_connect = true;
-+		break;
- 	case IW_CM_STATE_DESTROYING:
- 		break;
- 	default:
-@@ -971,6 +988,8 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
- 		cm_id_priv->id.device->ops.iw_rem_ref(qp);
- 	if (notify_event)
- 		ret = cm_id_priv->id.cm_handler(&cm_id_priv->id, iw_event);
-+	if (wake_connect)
-+		wake_up_all(&cm_id_priv->connect_wait);
- 	return ret;
- }
+diff --git a/drivers/infiniband/sw/siw/siw_qp.c b/drivers/infiniband/sw/siw/siw_qp.c
+index bb780e3904a21..9bf4e81d86636 100644
+--- a/drivers/infiniband/sw/siw/siw_qp.c
++++ b/drivers/infiniband/sw/siw/siw_qp.c
+@@ -740,8 +740,7 @@ static void siw_qp_nextstate_from_term(struct siw_qp *qp,
+ 		siw_rq_flush(qp);
+ 		qp->attrs.state = SIW_QP_STATE_ERROR;
  
+-		if (tx_wqe(qp)->wr_status != SIW_WR_IDLE)
+-			siw_sq_flush(qp);
++		siw_sq_flush(qp);
+ 		break;
+ 
+ 	default:
+@@ -774,8 +773,7 @@ static int siw_qp_nextstate_from_close(struct siw_qp *qp,
+ 		 */
+ 		qp->attrs.state = SIW_QP_STATE_ERROR;
+ 
+-		if (tx_wqe(qp)->wr_status != SIW_WR_IDLE)
+-			siw_sq_flush(qp);
++		siw_sq_flush(qp);
+ 
+ 		siw_rq_flush(qp);
+ 		break;
 -- 
 2.53.0
 
