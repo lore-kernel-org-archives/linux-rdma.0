@@ -1,104 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975246;
-	b=Oe/mmlX+QEpFSjp2nl/706aILZbk72uJqfRrLpwM/GGswpC0kQRM9RuNSAa+MMNZOEia
-	 9id1j1SWgVlxVzNeVHHjwuFzVPz8ehr0QZyp2LvjXyV00VUdAqCmW18kBUFPXu1fjRTXe
-	 BkEDD/0PE/YvVGzN+ykgHYGAyV+Mm9guXBNA4J+6R8fUkAc7Wd4FQMTG/tgmZVXUacE/r
-	 9r/8epMgVxnYP805vOn8h7YjvzwJj53rNX5ghEv/cLukwhoLmb6GBlJ1wI4qG01o9ZgD6
-	 /CddaSwmUO/L8LKi5+r3JLFExZ7XPgmem9DGl/Zi6BIzI0VcT87jyQBcBn3sm6jJixA==
+	t=1795975253;
+	b=4ssaqZ024zYJ9meX70gWpRVq8J+N3OrYsljR8xVEddfpzBiY1itqgN2f8hYyncgmvMUS
+	 bl17S88xKiDtsrBgSpGuWNepEmo/ffZY5LoDA5lrhV048d0Cb+s6zHDlgEM1o8gLEQ7wl
+	 KALXyKvqcU+1vV9FbBPQfFLZ+dX5OvrrmfMPd4bxg8ca8meHgYN09+APybUIDaDWzniTT
+	 8rfnXjrO/UGkaBOc/9lXDwpNKTXdFHbxg+O+8TBUp1KXHzJYL0oJAq8Es2cuYk+4nHxyw
+	 +chkqZrLl4LDGxcL3WMb6dzvWkonjObxPrG8kPSdcj7i87C1MLl125JClGMkk6IeAJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975253;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=9pXtrPBqCdxDpWVoQPr9XOejOPxwuxphNwCyRyvidpc=;
-	b=AZYsjmtQa0USvvKc57GfHeJDAQMdRKARuDGnrxb4r8kLRwmI7gixqomjxEi5OYWtWfpT
-	 x1+p3pDV86x4tv/KqUt80UZkKZS7vq6ALcBZwCQXj8nbl3tRvwHUVpESMZkq2C8TLIec3
-	 +FjYA/HN82Miw+HiLArBr4jsOt+6gB5L8VS7kFe/W/94sPaR16IG2EAOzjyzZccdtkqIZ
-	 CXoh5Fch0/ZOY+gwL9NlTB7SLxBOhNt+pXYckZlgH32BNV+51jwIuH0IetHOYjHUCTFRm
-	 C8hFsWZQgt1b0ggt/CCkqpUYON1r/AgsxrAwVbdyVRyuAq3U7cW8kO0Yu3nT6oK0NRw==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=k4d99Dw8fvvOQWFRGhQm3xr1FfA4YZXaSr1jX9wcmqE=;
+	b=0S3cTE+dRzq8zb4z8BZpumsTdFsTkkeuuHswEbrp+7iJnIpyVK1Tjig+VeQDfXWP+v3B
+	 wCwscU9bXsUH/KS0coUhlKgoeOhWNOIwYgsM9yGy+lBdTxDcijGlaWmDc4jRIjM1UBxtx
+	 Ki6B1+nw6phAO8J/nmjsgRvXEqhUXElcBu3wWzbLN/an80w9CX3q8dDyH7LlFSOxgq1VH
+	 iZlUMzvONmGxogHkNFSiocCPBCSkbvmoQe/rRL+uHi7yV8qTNtHo7o//4SjrLOQfrqanZ
+	 Ln3eQD+7HXqdfb7FxdHIp0O4dg7+DLIdOmwLhYS8mzJHCWn/YHhIsP+YAZGrJuHThlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=UgjzJMgA;
-	arc=none smtp.remote-ip=74.125.224.99
-Received: from mail-yx1-f99.google.com (mail-yx1-f99.google.com [74.125.224.99])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bmTFhRYk;
+	arc=none smtp.remote-ip=209.85.210.100
+Received: from mail-ot1-f100.google.com (mail-ot1-f100.google.com [209.85.210.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3007606A686
-	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 18:00:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3007606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB943606A32E
+	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 18:00:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB943606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=UgjzJMgA
-Received: by mail-yx1-f99.google.com with SMTP id 956f58d0204a3-67c6a0abc2eso10023377d50.0
-        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 10:00:44 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bmTFhRYk
+Received: by mail-ot1-f100.google.com with SMTP id 46e09a7af769-862b98b2e47so3788092a34.2
+        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 10:00:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795975244; x=1796580044;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9pXtrPBqCdxDpWVoQPr9XOejOPxwuxphNwCyRyvidpc=;
-        b=e26WUQCAP6nvSfbSbNebgSn/fw3wJ9ZRbjbfQnYkZ7QwHAmwWn/T42Pj+0burfeYBp
-         s/uxaq0/WKlXkLq0Xar8QL47q+X6I9eOJs8NQ+XYn2hdqZuav/Z/DS7urH66MjUFfyW6
-         Z9zml8OL2DkKDuQS8Hfh86B/p1X4vjPSDfjkL3V2ChOh2qU4p91Mcbgm7Lm7ePDHKV3F
-         VgBUZnF/692ewEYoFklulGk3lE4TgdTl8o2DMg9uxDEJB9LajkAUKHjmc41K9pJoKTy4
-         1lXauhGNrb49gkQW0L5lshTmzvdz5dgX8GiCPGqYKLoqxNlwyFvkt8CJ85B+IFtQkmnT
-         rYGw==
-X-Gm-Message-State: APuU4Z+jWFz1urIYQUnlWJxE2P6G7GXws+tx2bhd544NIpFxxkgEql5a
-	CR4zysFGMPkaEOpALdnKD9ncwbddmi8nlMe1CyLSvImLAlCQEEqVGa3p3uMziFwO2QPt+Vj+u08
-	qbvkrjO+7f1F+0N72NYcTFEkmu+Il0xOcLi7t8VT7CEr6kQ56mNYLRUQxjjkVwttH/6fpfhER6c
-	VQQ/gK5O4/orO191JtuMeXHjzlkeF494M+EdNQKDkCdqdOs5uY+Yp3Fo9fm8TWAPtbGqYz9mx3C
-	N1umgvb5dN/UoWyPxjC
-X-Gm-Gg: AZFdTZe+wMe3dumbfhzZcCiLPkwkSM83QP8ZeTcUG8oJx8L/n94VMThFG56tixzVUFH
-	BpV+YBSG40GGzcbjdzmWZ3qUabG4cAZMmoq9s586iJE+6NhnDvGUQc9me5OfOS2dO55zvZeaSWL
-	v7ZEvbCktwjjsNMOfmfDOMMQMAUCKuldhraC3yeVMdM4/JtIPONVfN4ifn03lqWYG576IWBOawy
-	37OLg3x8xpg3px4TM2PW+Cjc8NoIhtDQwTAP3GzjctWF3Li542srIDN+AEy1JxJiIGE7jo57otd
-	p9K23j78YJmLmqVM4q+Ej9Q/oDrtKzXs63qalAx6gSmOys/4cJ+ni2ST7XnCk0Hpv7l+kWO5EcV
-	iORPHsQsYiLtMbenI5OhOhCfO6HXjvcI42lRCywl7jsPXbPZFtmK5WLSpNJlhMEQ3QBAapFnl6G
-	9UgHwijafUKg6/u7+bmj75JA8WlXr+TcvqySaY
-X-Received: by 2002:a05:690e:4396:b0:67d:bdcc:4242 with SMTP id 956f58d0204a3-67df448bc28mr7209152d50.68.1795975243543;
-        Sun, 29 Nov 2026 10:00:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795975247; x=1796580047;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k4d99Dw8fvvOQWFRGhQm3xr1FfA4YZXaSr1jX9wcmqE=;
+        b=UjNYXVIXBN/iiKKrLXS9vaKyJjqloTvEpkbwMr+PQgJFYsNjNbn/ZPv/YUWHS8TlcP
+         C2mHzXIBQOuQj2+EwZ4i4jQ2m2o5141xBe17/n2EteilXmqYAk4QomD+9m3/tDUCGFFr
+         vSEzMBDbCVwahpl6IIgi/HfnFbu9iim/C/Ahr15p1cD/aRP1B7BzEyevoeP/AFGNpSBT
+         nDriD47rDZmAJWD3jMcVuVrppggqnNUCHl/KAfAZROvIker7cPFeAj69SJ6RyOPhSd2s
+         sMu6YRypH+Ch6+kUuUzOdqRM8hqxX1Zuhwi1OZ5lljvGFm8Nz2chl/9z8rfJsbKfcaEr
+         rnAA==
+X-Gm-Message-State: APuU4Z8eStyhoUKyH3opa3jHi1IHfUCFZPm302/yhwokFW7GrTejyB3j
+	KOnwLPbSlEZ4pzBzmDVO7zLVGnjvL6LXGJRe3uz/4FBZXGQBDtkseOUu+jaiNubMSD0zoxIb1rT
+	/VU8vkeWpIr2yPPBCutPH4LhepOT/mhb88mX2N6UpHjOWxYQSxc7OkGrEXzpPbQ1OSgn6MItaVi
+	qcOOiH99v88Y9QpbRG3il6OTuYaMSSYKgsxk5AJYdXXiNF3gPGoe/gPIljpqDKPVFwY05FxRRpz
+	4wbsCuHXIbPsq7QhpUc
+X-Gm-Gg: AZFdTZdFOMmUm8TCd7qSOmSnGVA4cb3gJK1iNTeT8nyD+vJVOrDkzPSH9CStaoCPVkz
+	3LESq7dwpDb2FEJ0FKkfP9kOLHx5KAw0xTjs4KtwPX7L6cTGAhM0qOZ6pPVCay9/tpOpXJrIO4i
+	AL02dY082Uf8isq3T/jVZKW0ok4c84zuvQCSoKP2T38WkUDcveCHzmaA9h6/DY6QcT/FFrvGQdP
+	bkXDLbq6Fk/HQIFGbhXXr9FxHoH/6ZfBV3f/f6N0jZJQtHjhH4xFz7GhKebQVkD62CUv6/YX/5H
+	jUmJ9Sv95gqNHdHgoCVHwUJOQi/m9Qv5ULNN9bA8c7EDVBSyEoygjAmQN3BNtxr7STSG+D91DeO
+	jA6knKnJYCuevLTp+qZKW9xz7UvFaYCHAtbS+ZOorscGfHu2TfgpmW/Ui1ayc+Y5pL6FGDvPhq2
+	D+3cJxAm0zsFR06EW9iY1N2qZRCQpi3zIdWpI4
+X-Received: by 2002:a05:6830:4412:b0:862:b15e:243a with SMTP id 46e09a7af769-8631565d3e4mr30486295a34.17.1795975246746;
+        Sun, 29 Nov 2026 10:00:46 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 956f58d0204a3-67df3376822sm214585d50.30.2026.11.29.10.00.43
+        by smtp-relay.gmail.com with ESMTPS id 46e09a7af769-86316816366sm216402a34.1.2026.11.29.10.00.46
         for <linux-rdma@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 29 Nov 2026 10:00:43 -0800 (PST)
+        Sun, 29 Nov 2026 10:00:46 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3854627c1c8so12611786eec.1
-        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 10:00:42 -0800 (PST)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so6522048eec.0
+        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 10:00:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1795975242; x=1796580042; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9pXtrPBqCdxDpWVoQPr9XOejOPxwuxphNwCyRyvidpc=;
-        b=UgjzJMgAda1MmUOl1+J6JdwcAc+QYkHAjnV9uL7je+x1lcAn0rTXEA+HS+oAaGS40+
-         xJ7VioIA6AekWcfNSrBT4Daj3/V+jy1kIgy4Qm0Jh3m579v5FwFDSdbHHnEO/I6lWi7a
-         dchg+mFO3mVOzjWzNuce78xxla9cDy4sujM+M=
-X-Received: by 2002:a05:7301:259a:b0:36e:800a:71fe with SMTP id 5a478bee46e88-3856c4b844cmr30435270eec.1.1795975242021;
-        Sun, 29 Nov 2026 10:00:42 -0800 (PST)
-X-Received: by 2002:a05:7301:259a:b0:36e:800a:71fe with SMTP id 5a478bee46e88-3856c4b844cmr30435236eec.1.1795975241369;
-        Sun, 29 Nov 2026 10:00:41 -0800 (PST)
+        d=broadcom.com; s=google; t=1795975245; x=1796580045; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k4d99Dw8fvvOQWFRGhQm3xr1FfA4YZXaSr1jX9wcmqE=;
+        b=bmTFhRYknlwpX5P4Jxwilv4u0eEGs0xAOJq0FEv/cI8AdhJkZ1hPK0RVVfK/3AUJW0
+         SQmFYTwK+TxXRRuHCpns/fpR8LjvGn+fYB4dl8Ywdnu5etmIEDgDbawIn2tDP/ysYT/d
+         f5cW98/IfDaASib9Myqd+tOA0M1JVkfkRF9J4=
+X-Received: by 2002:a05:7300:dd02:b0:386:9957:750e with SMTP id 5a478bee46e88-386995777d2mr26165876eec.27.1795975245140;
+        Sun, 29 Nov 2026 10:00:45 -0800 (PST)
+X-Received: by 2002:a05:7300:dd02:b0:386:9957:750e with SMTP id 5a478bee46e88-386995777d2mr26165847eec.27.1795975244450;
+        Sun, 29 Nov 2026 10:00:44 -0800 (PST)
 Received: from dhcp-10-123-156-114.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3866f299d0bsm80559650eec.19.2026.11.29.10.00.38
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3866f299d0bsm80559650eec.19.2026.11.29.10.00.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 10:00:40 -0800 (PST)
+        Sun, 29 Nov 2026 10:00:44 -0800 (PST)
 From: Selvin Xavier <selvin.xavier@broadcom.com>
 To: leon@kernel.org,
 	jgg@ziepe.ca
 Cc: linux-rdma@vger.kernel.org,
 	andrew.gospodarek@broadcom.com,
 	kalesh-anakkur.purayil@broadcom.com,
+	Abhishek Mohapatra <abhishek.mohapatra@broadcom.com>,
 	Selvin Xavier <selvin.xavier@broadcom.com>
-Subject: [PATCH for-next 0/4] RDMA/bnxt_re: CQ and QP updates for app allocated queues
-Date: Sun, 29 Nov 2026 15:21:01 -0800
-Message-Id: <20261129232105.358484-1-selvin.xavier@broadcom.com>
+Subject: [PATCH for-next 1/4] RDMA/bnxt_re: Disable CQ overflow detection on P7 adapters based on FW support
+Date: Sun, 29 Nov 2026 15:21:02 -0800
+Message-Id: <20261129232105.358484-2-selvin.xavier@broadcom.com>
 X-Mailer: git-send-email 2.39.3
+In-Reply-To: <20261129232105.358484-1-selvin.xavier@broadcom.com>
+References: <20261129232105.358484-1-selvin.xavier@broadcom.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -111,29 +116,72 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-This series has two CQ updates (CQ overflow detection on P7, CQ
-coalescing for depth-1 CQs), a cleanup of the PSN size and QP HWQ setup
-paths, and support for requesting STATIC WQE mode per QP from user space.
+From: Abhishek Mohapatra <abhishek.mohapatra@broadcom.com>
 
-Please review and apply
+Firmware reports that CQ overflow detection is enabled through a new
+capability bit in QUERY_FUNC's second extended capability word
+(CREQ_QUERY_FUNC_RESP_SB_CQ_OVERFLOW_DETECTION_ENABLED).
 
-Thanks,
-Selvin Xavier
+Older firmware does not set this bit and has CQ overflow detection
+disabled by default, so requesting DISABLE_CQ_OVERFLOW_DETECTION in
+CREATE_CQ does not change its behavior. When the bit is set, the driver
+does not request the disable.
 
-Abhishek Mohapatra (4):
-  RDMA/bnxt_re: Disable CQ overflow detection on P7 adapters based on FW
-    support
-  RDMA/bnxt_re: Set CQ coalescing max buffers to 1 for CQs with depth 1
-  RDMA/bnxt_re: Simplify PSN size and QP HWQ setup paths
-  RDMA/bnxt_re: Allow user library to request STATIC WQE mode per-QP
+Add the bit and a _is_cq_overflow_detection_enabled() helper, and have
+CREATE_CQ set the DISABLE_CQ_OVERFLOW_DETECTION flag on P7 chips only
+when the bit is clear.
 
- drivers/infiniband/hw/bnxt_re/ib_verbs.c  | 176 ++++++++++++++--------
- drivers/infiniband/hw/bnxt_re/qplib_fp.c  |  14 +-
- drivers/infiniband/hw/bnxt_re/qplib_res.h |   5 +
- drivers/infiniband/hw/bnxt_re/roce_hsi.h  |   1 +
- include/uapi/rdma/bnxt_re-abi.h           |   9 ++
- 5 files changed, 140 insertions(+), 65 deletions(-)
+Signed-off-by: Abhishek Mohapatra <abhishek.mohapatra@broadcom.com>
+Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
+---
+ drivers/infiniband/hw/bnxt_re/qplib_fp.c  | 4 ++++
+ drivers/infiniband/hw/bnxt_re/qplib_res.h | 5 +++++
+ drivers/infiniband/hw/bnxt_re/roce_hsi.h  | 1 +
+ 3 files changed, 10 insertions(+)
 
+diff --git a/drivers/infiniband/hw/bnxt_re/qplib_fp.c b/drivers/infiniband/hw/bnxt_re/qplib_fp.c
+index 5301e4f21ade..57c773521feb 100644
+--- a/drivers/infiniband/hw/bnxt_re/qplib_fp.c
++++ b/drivers/infiniband/hw/bnxt_re/qplib_fp.c
+@@ -2122,6 +2122,10 @@ int bnxt_qplib_create_cq(struct bnxt_qplib_res *res, struct bnxt_qplib_cq *cq)
+ 	req.cq_handle = cpu_to_le64(cq->cq_handle);
+ 	req.cq_size = cpu_to_le32(cq->max_wqe);
+ 
++	if (bnxt_qplib_is_chip_gen_p7(res->cctx) &&
++	    !_is_cq_overflow_detection_enabled(res->dattr->dev_cap_flags2))
++		req.flags |= cpu_to_le16(CMDQ_CREATE_CQ_FLAGS_DISABLE_CQ_OVERFLOW_DETECTION);
++
+ 	if (_is_cq_coalescing_supported(res->dattr->dev_cap_flags2) &&
+ 	    cq->coalescing->enable) {
+ 		req.flags |= cpu_to_le16(CMDQ_CREATE_CQ_FLAGS_COALESCING_VALID);
+diff --git a/drivers/infiniband/hw/bnxt_re/qplib_res.h b/drivers/infiniband/hw/bnxt_re/qplib_res.h
+index b925db796729..9b9c870dd341 100644
+--- a/drivers/infiniband/hw/bnxt_re/qplib_res.h
++++ b/drivers/infiniband/hw/bnxt_re/qplib_res.h
+@@ -628,6 +628,11 @@ static inline bool _is_cq_coalescing_supported(u16 dev_cap_ext_flags2)
+ 	return dev_cap_ext_flags2 & CREQ_QUERY_FUNC_RESP_SB_CQ_COALESCING_SUPPORTED;
+ }
+ 
++static inline bool _is_cq_overflow_detection_enabled(u16 dev_cap_ext_flags2)
++{
++	return !!(dev_cap_ext_flags2 & CREQ_QUERY_FUNC_RESP_SB_CQ_OVERFLOW_DETECTION_ENABLED);
++}
++
+ static inline bool _is_max_srq_ext_supported(u16 dev_cap_ext_flags_2)
+ {
+ 	return !!(dev_cap_ext_flags_2 & CREQ_QUERY_FUNC_RESP_SB_MAX_SRQ_EXTENDED);
+diff --git a/drivers/infiniband/hw/bnxt_re/roce_hsi.h b/drivers/infiniband/hw/bnxt_re/roce_hsi.h
+index aac338f2afd8..3185e1028385 100644
+--- a/drivers/infiniband/hw/bnxt_re/roce_hsi.h
++++ b/drivers/infiniband/hw/bnxt_re/roce_hsi.h
+@@ -2260,6 +2260,7 @@ struct creq_query_func_resp_sb {
+ 	#define CREQ_QUERY_FUNC_RESP_SB_MAX_SRQ_EXTENDED                         0x40UL
+ 	#define CREQ_QUERY_FUNC_RESP_SB_MODIFY_QP_RATE_LIMIT_SUPPORTED           0x400UL
+ 	#define CREQ_QUERY_FUNC_RESP_SB_MIN_RNR_RTR_RTS_OPT_SUPPORTED            0x1000UL
++	#define CREQ_QUERY_FUNC_RESP_SB_CQ_OVERFLOW_DETECTION_ENABLED            0x2000UL
+ 	__le16	max_xp_qp_size;
+ 	__le16	create_qp_batch_size;
+ 	__le16	destroy_qp_batch_size;
 -- 
 2.39.3
 
