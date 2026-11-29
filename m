@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963877;
-	b=W10RFLmg+E6leHVx4GG3WhuzetxV1O0IpG4Tghc1OH4LbievMuI0N7OvauB4/Xcxzkri
-	 VvjTVbdGrZc+FwsrxSfaqHUD1HYLffLrcu8GkTtjf4rZZmfyS7Ofuo+4dq4GTX1tZQj5m
-	 whNGsTagHETvZLdIpaXjiciKWt+qz49wM5nsbokTIxg1QaikHuZNKckaiF1BMR74U+nhT
-	 mSn86b2oshF1rG/kWxUozKzfpj3i0MRCRLsMcisgnlNUb+6qF+UNejK3z9BVZe4XT7G2K
-	 JY17upnHk5TyPhKUYK5wK5KYr3BXUeS8Tm3PNrBzDSKhhrLo4pLJDd+Lfa3V6hNGuPw==
+	t=1795964728;
+	b=jitbUvvieNFBFX4x7vTsUvT4+6VdqvC/HIDtSGg2jwiHp8yJ2Cq6886mzrBhpf4wqaEB
+	 jMX90FMwutJazliEoYROS/+nLSMyYLMsGl2tgnMn1Rd2uScWKgdqz9OzHuCNpdqc2a9Jf
+	 BVpVCyQ0VzkYlgs+0EvhNgt98fuj9/0ik1To416PAQeE3oifOtjEFRY8GlSq+a0d2WTjQ
+	 N5bbkrc1/mOcbEfw2lSl8GkNUC4bxiOdt9YBhrTrErdP90J6WvFXT+u9CpRqeWzUcaXK5
+	 gIBppe85BeYRAECcAo2IrAITk1uYLfGoc+x55Lxi5XVmFgGanmlpjXgzbVKH7ghqf5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963877;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=jZZ5vQQELcsBhemoDQ52zSZ5Zzc3cGO5DHFbEhHCROM=;
-	b=3e4+KpoBTzRlV7CkQp/ucjbTN2pUTVFUmvvKNriu2rMDoXR12Kv+WLUcfiOWwCyDsvpy
-	 yLG4pf78hFVIclJXhnSJw6W8w1YOyBU//M7SNorWt8sWwaJDw7S+1eRe141Y6H1X5GqMb
-	 qFzDwCaI9Bpp5b/NT1rAOL0Phqv+tW2uZyBK+OoE9vEw/6oDiqqfmM2aTNfhfRWBJjWuF
-	 btEm4wtD++m1E3xteyRlP0RC1YURxnl5QsJgbvVUqfk2ERnBCUBc8A9BM05RfxR0eYVgU
-	 mU2vak9Gcye/JBUsWCciuHeunSEnC1cXeSTAW/MgfZL3oNdHFXGED9SlBw4i7lfYGAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964728;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=FR9dk7pcMf90aqxd7OBAaD3gMR16vC5OOGbk4iggohY=;
+	b=fBa4dWXgRAJoysb2aTtf3dmVmLYBQNznoqX6pnAg0D2EphFV6Sh6RADMESUcWfVsNh69
+	 vV3ujrzck0vpiBQeiOLtiuR53HhN6a12NwtXf0N6ktGceXgQX2BbwaH4DhjRCsSaH9zCZ
+	 nJ2cNp6NMu5xpuW11IBckrD19Iz2bmcKN3lEiVERuQW6F6vRmBgBHL1HD/RjPkJ7KDHd2
+	 URyTIBWhZe2X55YUuzIlyqlivrfqH2sef4rJIvE8h6zsBi53YPSV1Zcdskg9PurHyzWUy
+	 T9ybE2x6+yZF/V1kdBVAGdpcbHZagI6YLZINcZUdfcjcCKa+rVDQRL2ORHYKe47nDGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TvOmqg8Z;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luZ5TX23;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED54F606A331
-	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 14:51:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED54F606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCA0606A31C;
+	Sun, 29 Nov 2026 15:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TvOmqg8Z
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-92125ff2d08so102177346d6.2
-        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 06:51:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795963876; x=1796568676; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jZZ5vQQELcsBhemoDQ52zSZ5Zzc3cGO5DHFbEhHCROM=;
-        b=TvOmqg8ZbQM6+KbL1rxzDq9+am8C/ygrEXHzRWh/Thzn1d1CJ5yZC3EIChbJy65XxF
-         P0G1ZXXWM4rO2hf5vACTan6b6Vffc4ZPZp3PUAWADOwTMLQzDVXQarCRsHcIHt+k8Inr
-         osGPnPxvGD+1jJVQqJBe5Jv9Z/RPNHnybC/qDZvXsfO74/MrJeKdM0pOoo4vx8fmzadY
-         qxqy8+8AwHVzFMfyctTNSY6ceoh3+oEYGUHZ01HRhKbfzoYGqKmuTHHXDhObw+r+wWZA
-         8K8oVssPy0MXWfs/spEIISXcqHmwz4SwvOkair2qHOrEF0ZA2LdRPoNUwoTHt44VKKbp
-         /HJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963876; x=1796568676;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jZZ5vQQELcsBhemoDQ52zSZ5Zzc3cGO5DHFbEhHCROM=;
-        b=CROo5AYvVGp/Ucd/OczWm47HQ5pPO+oUFkuGxNuiswwmoE5nnU9cEpnuzeF9FvoQJF
-         wbueYpZlSCpz27zfew5up+CjvlL2IbYpr/GyswlhNHwJxlvzx3xIAlFp9JaPxmJxk/Ix
-         cxGlqM9k/Gch6sKFcYDf8vQYQS6O9Y6wVaMcyQwxE6YLgFVzl6XLSn9cA3XT4Xp8bpDW
-         p48qWWSuge7xbydqMzh2Fdc/JKaOJ1B8clGHSaCZxAqIlapZEGvehFMHLmF09lYfpwcW
-         SlrFTOxEpT3wDTW4XonevvRFIg+VtZyJ11pQ1xGP/1+iToD1YPPQ5MKUdBCpgGoTweL7
-         kx8A==
-X-Forwarded-Encrypted: i=1; AL+hErH0z0oIsSe0ff5ICCWn7hc7FY9cI7SfCFI/JqoYjUcZGt8CDgcWO3YAHWtbKMza3DlWFUEIhA0X/l//@vger.kernel.org
-X-Gm-Message-State: APuU4Z9aVSzTZ3FwUPgmCM7Eo4vLjadEjZi6P0DhZwngMcrP3CJZ7Qvc
-	94+N8odDu2MAGMX72FUrXpp/HK5jj9TYnC27qOPRq6atbZBT9hXwFqKM8EvcmzJ/0w0VwtkT0XG
-	hkBYsxuBd1g==
-X-Received: from qvnt18.prod.google.com ([2002:a0c:f992:0:b0:91e:9cba:4fe9])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:53c9:b0:921:890c:442a
- with SMTP id 6a1803df08f44-921890c48c7mr245488636d6.46.1795963875663; Sun, 29
- Nov 2026 06:51:15 -0800 (PST)
-Date: Sun, 29 Nov 2026 09:51:14 -0500
-In-Reply-To: <20261124074927.3622245-1-mjambigi@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luZ5TX23
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B3BB1F00897;
+	Sun, 29 Nov 2026 15:05:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795964728;
+	bh=FR9dk7pcMf90aqxd7OBAaD3gMR16vC5OOGbk4iggohY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=luZ5TX23oaTm0YzpwSinEXqlgiBT9XslHHK2G8Nk9AdMThkEjRBDllj2tz4Q6Gzfe
+	 s3b6dgfw+wydqvRhr6qKXrmtfBviAvLYDItkxyRb3AzXFngNPLXXGI65h+XxtzN1bS
+	 MHhN5HAculvjVhkhIQtOP8fdw3XiTiyB9EN14kIUY+dCualgL74RaaUdQgm+KjodSZ
+	 dFWrQxqdLlk+qXuay9L+Cxhe8WXFU/UeUYucpSNjtTqCEUCucQt22f2zsBui8HRcCt
+	 bvxje7MQZv6hKXIQ8s0KjabE1SbomrmjOSXCeNTE2HLTXeeE0zyve24D3O3KCpvalq
+	 CIdMAsE9Apn3w==
+Message-ID: <sashiko-outbox-239731@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3 2/2] net/smc: do not reuse the DMB of a nocopy
+ device
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bryam Vargas" <hexlabsecurity@proton.me>
+Cc: linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261128-b4-disp-2c190c90-v3-2-c566f64196c8@proton.me>
+References: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
+ <20261128-b4-disp-2c190c90-v3-2-c566f64196c8@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 15:05:27 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -77,85 +62,117 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261124074927.3622245-1-mjambigi@linux.ibm.com>
-Message-ID: <willemb.3b7ecba3698bb@google.com>
-Subject: Re: [PATCH net-next v2 0/3] net/smc: fix clcsock lifetime vs
- asynchronous paths
-From: willemb@google.com
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
-	alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, sidraya@linux.ibm.com
-Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org, 
-	tonylu@linux.alibaba.com, guwen@linux.alibaba.com, netdev@vger.kernel.org, 
-	linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org, 
-	Mahanta Jambigi <mjambigi@linux.ibm.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Mahanta Jambigi wrote:
-> The internal TCP socket (clcsock) of an SMC socket is freed by
-> asynchronous paths: link group termination reaches
-> smc_close_active_abort() and peer close reaches
-> smc_close_passive_work(), and both can run while the SMC socket is still
-> referenced by an open file descriptor. A task that uses the fd at that
-> moment, for example getsockopt() or a socket diag dump, then operates on
-> a released socket.
-
-> Free the clcsock only when no socket file can reference it: from the
-> socket release paths, after the socket has been unhashed, and from the
-> abnormal close paths once the socket has no file left. The decision is
-> made under the socket lock, and the accept path holds the same lock
-> across the accept-queue state check and sock_graft(), so a connection
-> that is being accepted cannot lose its clcsock to an asynchronous close.
-> The clcsock_release_lock is no longer needed: a socket operation on a
-> file is serialized with smc_release() by the file reference, and the
-> listen work is covered by flush_work() and cancel_work_sync() in
-> smc_clcsock_release().
-
-> Trade-off: with an open file, a clcsock now stays allocated after an
-> abnormal close until the application closes the SMC fd. The SMC
-> connection is already torn down and its TCP connection has been reset or
-> shut down; only the local TCP socket remains allocated until then.
-
-> Patch 1 makes the lifetime change and is self-contained. Patch 2 removes
-> the lock and the checks it made necessary, and serializes the accept
-> path with the asynchronous close. Patch 3 documents the invariant and
-> adds a destructor warning for it. The diag dump keeps its NULL check: a
-> socket is hashed in smc_sk_init(), before its clcsock is created.
-
-> This is hardening found by code walk, not a fix for a reported
-> regression, so the series targets net-next and carries no Fixes: tag.
-
-> ---
-> Changes in v2:
-> - Rebased onto net-next (eb6d6c80d354) instead of the torvalds tree
->    (7e1392a42ea2). The patch content is unchanged; the only differences
->    are unrelated net-next context: patch 2 now shows the READ_ONCE()
->    around limit_smc_hs, and hunk labels were re-derived.
-> - Patch 1: clarify the commit message to say the issue was found by code
->    inspection rather than from a reported regression, and to describe the
->    conn->freed rationale more precisely.
-> - No functional change to the series.
-
-> Mahanta Jambigi (3):
->    net/smc: keep clcsock until socket release
->    net/smc: remove the clcsock release lock
->    net/smc: document the clcsock lifetime
-
->   net/smc/af_smc.c    | 123 +++++++++++++++++---------------------------
->   net/smc/smc.h       |   8 ++-
->   net/smc/smc_close.c |  35 +++++++++----
->   net/smc/smc_diag.c  |   3 ++
->   net/smc/smc_inet.c  |   9 ++--
->   5 files changed, 82 insertions(+), 96 deletions(-)
-
-
-> base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
-
-This series no longer applies cleanly to current net-next (conflict in  
-net/smc/af_smc.c reported by NIPA contest). Please rebase onto current  
-net-next and repost v3.
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] net/smc: stale rmb_desc and sndbuf_desc in smc_buf_unuse() and
+  smc_conn_free()
 --
 
-pw-bot: cr
+commit 983dbaf62d65e0621212eee027d711a6e8acfec1
+Author: Bryam Vargas <hexlabsecurity@proton.me>
+
+net/smc: do not reuse the DMB of a nocopy device
+
+This commit unregisters and frees the RMB descriptor on DMB-nocopy SMC-D
+devices when a connection ends instead of returning it to the link group
+pool, and clears conn->rmb_desc when the link group is off its list.
+
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index a3164201c1420..509fc4c17bb8a 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -1243,6 +1243,22 @@ static void smcd_buf_detach(struct smc_connection =
+*conn)
+>  	kfree(buf_desc);
+>  }
+> =20
+> +/* With DMB nocopy the peer writes into the RMB through its own
+> + * attachment, which can outlive this connection: unregister the DMB
+> + * instead of pooling it, so the next connection gets a new one.
+> + */
+> +static void smcd_rmb_drop(struct smc_connection *conn,
+> +			  struct smc_link_group *lgr)
+> +{
+> +	struct smc_buf_desc *rmb_desc =3D conn->rmb_desc;
+> +
+> +	down_write(&lgr->rmbs_lock);
+> +	smc_lgr_buf_list_del(lgr, true, rmb_desc);
+> +	up_write(&lgr->rmbs_lock);
+> +	WRITE_ONCE(conn->rmb_desc, NULL);
+> +	smc_buf_free(lgr, true, rmb_desc);
+> +}
+> +
+>  static void smc_buf_unuse(struct smc_connection *conn,
+>  			  struct smc_link_group *lgr)
+>  {
+> @@ -1266,8 +1282,13 @@ static void smc_buf_unuse(struct smc_connection *c=
+onn,
+>  			smcr_buf_unuse(conn->rmb_desc, true, lgr);
+>  		} else {
+>  			bufsize +=3D sizeof(struct smcd_cdc_msg);
+> -			memzero_explicit(conn->rmb_desc->cpu_addr, bufsize);
+> -			WRITE_ONCE(conn->rmb_desc->used, 0);
+> +			if (smc_ism_support_dmb_nocopy(lgr->smcd)) {
+> +				smcd_rmb_drop(conn, lgr);
+> +			} else {
+> +				memzero_explicit(conn->rmb_desc->cpu_addr,
+> +						 bufsize);
+> +				WRITE_ONCE(conn->rmb_desc->used, 0);
+> +			}
+>  		}
+>  		SMC_STAT_RMB_SIZE(smc, is_smcd, true, false, bufsize);
+>  	}
+> @@ -1306,6 +1327,8 @@ void smc_conn_free(struct smc_connection *conn)
+>  	 */
+>  	if (!list_empty(&lgr->list))
+>  		smc_buf_unuse(conn, lgr); /* allow buffer reuse */
+> +	else if (lgr->is_smcd && smc_ism_support_dmb_nocopy(lgr->smcd))
+> +		WRITE_ONCE(conn->rmb_desc, NULL); /* freed with the lgr */
+
+[Severity: High]
+Can leaving conn->rmb_desc and conn->sndbuf_desc set when a non-nocopy link
+group is unused or freed cause a use-after-free or double free if a retried
+handshake switches to a DMB-nocopy link group?
+
+If a first handshake attempt on a non-nocopy SMC-R or SMC-D link group
+allocates conn->sndbuf_desc and conn->rmb_desc in smc_buf_create() and then
+aborts via smc_conn_abort() -> smc_conn_free(), both pointers remain set
+after the buffers are returned to the first link group or freed with it.
+When connect() is retried on the same socket and selects a DMB-nocopy
+device, smc_buf_create() skips allocating sndbuf_desc:
+
+net/smc/smc_core.c:smc_buf_create() {
+	/* create send buffer */
+	if (is_smcd &&
+	    smc_ism_support_dmb_nocopy(smc->conn.lgr->smcd))
+		goto create_rmb;
+...
+create_rmb:
+	/* create rmb */
+	rc =3D __smc_buf_create(smc, is_smcd, true);
+	if (rc && smc->conn.sndbuf_desc) {
+		down_write(&smc->conn.lgr->sndbufs_lock);
+		smc_lgr_buf_list_del(smc->conn.lgr, false,
+				     smc->conn.sndbuf_desc);
+		up_write(&smc->conn.lgr->sndbufs_lock);
+		smc_buf_free(smc->conn.lgr, false, smc->conn.sndbuf_desc);
+		smc->conn.sndbuf_desc =3D NULL;
+	}
+}
+
+If __smc_buf_create() for the RMB fails on the new link group,
+smc_buf_create() unlinks and frees the stale conn->sndbuf_desc against the
+new link group, and the subsequent smc_conn_abort() -> smc_conn_free() ->
+smc_buf_unuse() -> smcd_rmb_drop() unlinks and frees the stale
+conn->rmb_desc as well.  Even if RMB creation succeeds, a later failure in
+smcd_buf_attach() will cause smcd_buf_detach() to kfree() the stale
+conn->sndbuf_desc.
+
+Should smc_buf_unuse() and the list_empty(&lgr->list) path in
+smc_conn_free() clear both conn->rmb_desc and conn->sndbuf_desc
+unconditionally?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-b4-disp-2c=
+190c90-v3-0-c566f64196c8@proton.me?part=3D2
