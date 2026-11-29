@@ -1,84 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983995;
-	b=vF/2yry5d5MoHTHOfJQRKbKRAm+UnxEVoQgqg7OJlzjorcdhPStbFl2fJqtLUO2M5GWa
-	 3gkW5LrhUzqRq0VEfgHKbGtFKZ+8STaiTt+4XBKsa3J9RKxMqSNrz5uqnemHfJyIMWjO9
-	 zVRFnxX9y1NmQrLrzmqPulSqeQ4LqDp9ixObDP6VqDPEL8t+MGAUJIREEj/Rl6h8uD6e3
-	 958Rgx7r+U4ITufZp4Q/2csOnoLB3n2hKxlRflNW2lxG6yEKm1+wrfnDMvt+F5UmGxkwK
-	 dKoO2G7kcXr830C5Ol25+NLN0bEkdYBOeyZGCISdQs0lXSoT7wCdYDLd3Wm0DZa5XfQ==
+	t=1795990389;
+	b=p4mHWXyCldjP9kjgCQAnvxWT1yjYvokc1arX2hAL4GSuEv1QxdUqOmXPkB4NpGJW37e7
+	 2H3jBjZGU+/I90TS74BKoXemRL2pGLnkP/J53B5TMzjRa/tnFTkB8njz/K0I8lmhfD6cg
+	 b4H/q5xGryo24fDIcbShRjw9nPuVPgzP/eSUGiXWeCwv0kEZGHhUg6AtSSKvxa0Asvvi1
+	 OfNQZ0MFh8s4u5i4MySrAdqaYcPKFGZafMKDz9TlpujOpIm/PTD4rpmqaxTNh/UQOKTvB
+	 YQjGVBUMAk47MSo6GtBLyTZb6+W/2nIaPuQF9ZMQRtsLkE+q9EP1k4vRDN6dQ2FvNsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983995;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=OWMEfVeYt9ImaJ+3TZkGFqZyFpJXGuKxYks0PoVAKW8=;
-	b=3gX6fPsP5m7ViE9wF9aRvK0BJezofaSNQ6zqu5vL8P6iWZjM3aD3mBPri+h0jnzFN5l1
-	 rx0UhmwvqP6QDFEXm8OcwlWvfCLj2Hn1o/cCFaThluZzlvGeo/hIiwvLAlNKeKFmi7kr7
-	 7sL/XRovuTIol/BgySHSVF9H3dHGfflbwV72rdkCxa94+Elw1do/EWvlgx2tnFvDl2N5f
-	 vynPLwSgC5TavyCq3U0aEl99S1SMyxsxg9yLLR2m+kI0mRgVtGEnwPM4lZB4MY3toKfMM
-	 C/LJOKInHarAnhESMRmQZcLqRMIrbZDtKBhD5/e9RDeJU8S/v1mRin1T+6EeT4Wo1oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795990389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=cfMR1BGMakHlkTt5sRrodvjaQPofLCO2w+qtffXL1fk=;
+	b=P2QAztRt2pu0f6+rAmCKVFzmFZjMQYIp++aSIlT/RTwvB3BL9tCcEpQBEhEWdprKfd0p
+	 qOYf4Zcm79atdZlWC7pWP5OG5Q1kZRMQcLltmH6+eSW7BAnYYUzXjzNITOV21Eql0czMP
+	 zJvVKzNnKEEmFEMAcV6BoCi3k/xwI4Wy4mnVRMU9t7XsURRJCG8i0PzegtrfuvDhw3DhN
+	 S6Q6Eb9ZNIRmPy+c8bAidr+rH7J/zUOHHTNkWL+QGMAG/83fky9v3rIqQ8VsWOjF2NLtC
+	 MU95UBE99+aWOtByvLFeizke9Hs1QkeEgx1jgcnA7tKIxeTSYKk6P7N4qtgdQ79jOFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="W5/E/2zj";
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eY4skEhi;
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F3E606A327;
-	Sun, 29 Nov 2026 20:26:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F3E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42EA606A31C
+	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 22:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B42EA606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W5/E/2zj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795983995; x=1827519995;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=nufbEJUj2fxT/1KRKfUF9U8Hvo97ICYtpgqPV20IPlo=;
-  b=W5/E/2zjVscs4oYrBcXRy+UQHFyTu7zyzPPhGgzOU4HztyAT11MBNHa8
-   HPQMv42gQnlNl7repS+csRypopGyKQ26Lw3xVc3zXml35ARXYUkrhZUGV
-   5UwDEoUNEokV1vTplK5b0+AsGN+RvKHdos+viQXJ+wS1FOb1cYXuDxB13
-   U+zUT/XthdX6iicIbzLcB2AHgMrbz8yeB6d1/ER2a6OkxXOECeOXKiA21
-   UN4uszWYKsvkSU6Ko2/ybxdEaRzw7nHG4icmsXmancTvEyQZdVJqwThFm
-   g8vK19TIE5AhzZ7F4Az8QSN48deBNyYZlofcKATZFA33NwHLVLUzh+T1e
-   A==;
-X-CSE-ConnectionGUID: rMh3nMVEQmaZ3GWMfnF4Zg==
-X-CSE-MsgGUID: uZlpvRm4TWCqrkQpUfhdWA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4692986"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4692986"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 12:26:35 -0800
-X-CSE-ConnectionGUID: jo8AmzIXTGu49jZGOtCJhw==
-X-CSE-MsgGUID: Xqu1M0/USpuvA8+JvNO2NQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12944552"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa001.jf.intel.com with ESMTP; 29 Nov 2026 12:26:31 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXlTg-00000001ZV3-0gZw;
-	Sun, 29 Nov 2026 20:26:28 +0000
-Date: Mon, 30 Nov 2026 04:25:29 +0800
-From: kernel test robot <lkp@intel.com>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>, achender@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, jgg@ziepe.ca, leon@kernel.org,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com,
-	linux-kernel@vger.kernel.org, hdanton@sina.com,
-	syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
-	Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-Message-ID: <20261130042230.yz5LTggD-lkp@intel.com>
-References: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eY4skEhi
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-702dedeb70dso5654934eaf.1
+        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 14:13:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795990388; x=1796595188; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=cfMR1BGMakHlkTt5sRrodvjaQPofLCO2w+qtffXL1fk=;
+        b=eY4skEhikMu+6CU/z6wkTodfnIGzP3+6ezMPRr1xaelSBYvAKZqwNZg74Pa1zNK3es
+         PfuRtqkx89j3Y7Vugpx0h+5URfpyyAzb0s5Uz7kCGjFLXGwgQyslFhkL7Ac2YJ9FJup5
+         ScieYGx69nf+E2igVNIY4OMaefH8D3ET5GJgmuBCaZ+y0JbKK9A/guYjBtLHlDYv7ktZ
+         hXOaS9ejDOXQTz4sRRckYgHWxNfO5QL+kLFG2CxIqNHabSuVdTgEotK6oEHJUe1HPzDc
+         BsW5XipDJsJ2CqRvHnJyz6Sw9as1Gn3ywqZELgk4uFIMRXGIfl8RwMVUK5IruXCSFVuo
+         +g/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795990388; x=1796595188;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cfMR1BGMakHlkTt5sRrodvjaQPofLCO2w+qtffXL1fk=;
+        b=E52y2ACrgy9azZ2piuOJ4Wn/mc+cfBMRQkP/BUAbZnwoAWjAzc3ppWSG2ZsrvV+Ujl
+         i4dgTdh+F4U1NVITpuzbeB0QW+h9HZHDf8CstTE74GEUWc3/Fy3BJT1l7OV2FDRYTtmo
+         rjK0+a/MwmJooKIFfx2cEqkaL3Gptf28OADRZ7DirRfpXIcF43TAlqjF627PPQnHlRPx
+         lwnKGRfaq+BQnTqiidxddL6Ni4hraN80M2vZCIjYEoq39p615zvt6l3yPQX0T3ueiVJ6
+         BlAnyNkxY8p58vNtzx9/WaKWO/ANX41wSJgco3bH6+CAmi4vG7hfzqVK8rqZdL6O4WrM
+         JRLw==
+X-Forwarded-Encrypted: i=1; AL+hErF1BM+yiqDR6WSm7N0HDDvkBY/WjeXJ7tIknBVO6hSs0JOiimlKHOW4uy9rCIiToR82x1eJoORdxOzU@vger.kernel.org
+X-Gm-Message-State: APuU4Z8KnJ0ysH5yE8dPg+3Hx4E8i9lgGQCKO42vdn0l3szIWs89vI71
+	1StFHUxkKpF7PRkeCS78eM2Zmr5sBs7ELCKphVCug3H+1r/pQP0UUeI=
+X-Gm-Gg: AZFdTZfi+TeuZYkB/zvh7ezZ8mTdx7EqoHl40Pr6NqDvkcHPCN19vFBiypA8z7EsSnr
+	J2iL8F9UQbaHVzefennckwbMKhmhSBd72Twb8Tr2ImM7f7LZvGjJf0+4KZLNQFgIaAePBHt49qS
+	pT7gq/gfXnkA9+CjlgXrTWWa289BlK3Ivuptp1BuGwjyyu+TNFdoru4InOWO/jYy0cW8jPVidGs
+	PPN5pwor3a523nhdu/qO4jivHIyubR7tmk1tu+PZOGdfZrytRHqIEx8R/QBKsSenPe8x9VxteeE
+	n8e6JQTipLq313mUkgLZku4zE8C1776RSZaFwvY1ag9Aahh+KJQm6mWh3f3tlr3IyWQs+Higy1C
+	OUFlWammhSjGMyUesRi/EdMKd1x8tld+awxwEFj2Pt08QdqP8p9TLrDAcm2lTVCgdErwRrH0QlI
+	JGgynoeAVLQ8QU20ofRVlvjpsGZH/HpUGboM5+A+r0icKaXSKRN3NrSuw1F7DpZFyjM0x/IkBg7
+	QvzLd5fvS/e+8f6/ZJlGXWWn1jCMt6gsw/CjsHGKo9DrO/hqDSuehGLKNFjSJ8/9+5NW/ribFJt
+	MjzaRRduOzjSLRXcqkOJlFrADlC36gYZYtZ9yOUDSm21VZx3Xt5Srn4Rb28mAp7cl8fzTRKkRuj
+	jNEXg+cwxU3CW7L9XFdq9OP38bjsqhmjHQ2ckZ8pPxtKfnLWl2+iLmZRX41OHtbLRvz9MiteTqk
+	CEigoZ1UU1huXs
+X-Received: by 2002:a4a:ec44:0:b0:703:4766:16c with SMTP id 006d021491bc7-71b3929439cmr26712960eaf.1.1795990387589;
+        Sun, 29 Nov 2026 14:13:07 -0800 (PST)
+Received: from [192.168.75.157] (162-232-235-235.lightspeed.livnmi.sbcglobal.net. [162.232.235.235])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc6108104esm26623482fac.14.2026.11.29.14.13.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 14:13:06 -0800 (PST)
+Message-ID: <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
+Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
+From: Trond Myklebust <trondmy@gmail.com>
+To: lixiasong1@huawei.com
+Cc: cel@kernel.org, jlayton@kernel.org, neil@brown.name,
+ okorniev@redhat.com, 	Dai.Ngo@oracle.com, tom@talpey.com, anna@kernel.org,
+ linux-nfs@vger.kernel.org, 	linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org, yuehaibing@huawei.com, 	zhangchangzhong@huawei.com,
+ weiyongjun1@huawei.com
+Date: Sun, 29 Nov 2026 17:13:03 -0500
+In-Reply-To: <20261124021842.130141-4-lixiasong1@huawei.com>
+References: <20261124021842.130141-4-lixiasong1@huawei.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -88,55 +105,531 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
 
-Hi Aibing,
+On Tue, 24 Nov 2026 10:18:42 +0800, Li Xiasong <lixiasong1@huawei.com>
+wrote:
+> diff --git a/net/sunrpc/xprtrdma/verbs.c
+b/net/sunrpc/xprtrdma/verbs.c
+> index b8dfdabd8a5a..1f2a3cea073f 100644
+> --- a/net/sunrpc/xprtrdma/verbs.c
+> +++ b/net/sunrpc/xprtrdma/verbs.c
 
-kernel test robot noticed the following build errors:
+[ ... ]
 
-[auto build test ERROR on net/main]
+> case RDMA_CM_EVENT_ESTABLISHED:
+> - rpcrdma_ep_get(ep);
+> - ep->re_connect_status =3D 1;
+> + if (READ_ONCE(ep->re_connect_status))
+> + return 0;
+> rpcrdma_update_cm_private(ep, &event->param.conn);
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Aibing-Chen/net-rds-defer-CM-id-destruction-to-a-workqueue/20261129-174231
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261129094231.1368-1-chenaibing%40cmss.chinamobile.com
-patch subject: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-config: i386-randconfig-1004-20261129 (https://download.01.org/0day-ci/archive/20261130/20261130042230.yz5LTggD-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130042230.yz5LTggD-lkp@intel.com/reproduce)
+[ ... ]
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130042230.yz5LTggD-lkp@intel.com/
+> case RDMA_CM_EVENT_DISCONNECTED:
+> - ep->re_connect_status =3D -ECONNABORTED;
+> - rpcrdma_force_disconnect(ep);
+> - return rpcrdma_ep_put(ep);
+> + rpcrdma_ep_disconnect(ep, -ECONNABORTED, true);
+> + return 0;
 
-All errors (new ones prefixed by >>):
+[ ... ]
 
-   net/rds/ib.c: In function 'rds_ib_destroy_id_work':
->> net/rds/ib.c:408:21: error: 'rds_ib_probe_pending' undeclared (first use in this function); did you mean 'rds_destroy_pending'?
-     408 |         atomic_dec(&rds_ib_probe_pending);
-         |                     ^~~~~~~~~~~~~~~~~~~~
-         |                     rds_destroy_pending
-   net/rds/ib.c:408:21: note: each undeclared identifier is reported only once for each function it appears in
+> @@ -369,6 +385,7 @@ static struct rdma_cm_id
+*rpcrdma_create_id(struct rpcrdma_xprt *r_xprt,
+>  static void rpcrdma_ep_destroy(struct kref *kref)
+>  {
+> struct rpcrdma_ep *ep =3D container_of(kref, struct rpcrdma_ep,
+re_kref);
+> + struct ib_device *device =3D ep->re_id->device;
+> =20
+> if (ep->re_id->qp) {
+> rdma_destroy_qp(ep->re_id);
 
+With the ESTABLISHED reference gone, rdma_destroy_qp() now runs from
+rpcrdma_xprt_disconnect() right after rdma_disconnect() and the drain,
+while the connection is still closing. On iWARP devices, can this block
+until the iWARP close completes?
 
-vim +408 net/rds/ib.c
+rdma_disconnect() starts a graceful close there with
+iw_cm_disconnect(id, 0), and the iw_cm holds a QP reference from
+iw_cm_connect() until the IW_CM_EVENT_CLOSE upcall or
+iw_destroy_cm_id():
 
-   398	
-   399	static void rds_ib_destroy_id_work(struct work_struct *work)
-   400	{
-   401		struct rds_ib_destroy_work *w =
-   402			container_of(work, struct rds_ib_destroy_work, work);
-   403	
-   404		rdma_destroy_id(w->cm_id);
-   405		kfree(w);
-   406	
-   407		/* Matched by the decrement in this function. */
- > 408		atomic_dec(&rds_ib_probe_pending);
-   409	}
-   410	
+drivers/infiniband/core/iwcm.c:iw_cm_connect() {
+    ...
+ cm_id->device->ops.iw_add_ref(qp);
+ cm_id_priv->qp =3D qp;
+    ...
+}
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Provider destroy paths wait for that reference, for example:
+
+drivers/infiniband/hw/cxgb4/qp.c:c4iw_destroy_qp() {
+    ...
+ c4iw_qp_rem_ref(ib_qp);
+
+ wait_for_completion(&qhp->qp_rel_comp);
+    ...
+}
+
+rdma_destroy_id() would drop the iw_cm reference, but it now runs after
+rdma_destroy_qp():
+
+xprt_autoclose()
+  xprt_rdma_close()
+    rpcrdma_xprt_disconnect()     <- takes rx_unmap_rwsem for write
+      rdma_disconnect()           <- graceful iWARP close starts
+      rpcrdma_xprt_drain()
+      rpcrdma_ep_put()
+        rpcrdma_ep_destroy()
+          rdma_destroy_qp()
+            c4iw_destroy_qp()     <- waits for IW_CM_EVENT_CLOSE
+          rdma_destroy_id()
+
+On cxgb4 the close upcall arrives when the peer completes the TCP
+close, or from the endpoint timer (ep_timeout_secs, 60 seconds by
+default) when the peer does not answer. XPRT_LOCKED and rx_unmap_rwsem
+stay held for that time, so reconnects and frwr_unmap_sync() wait as
+well.
+
+Before this patch, the DISCONNECTED handler made the final put after
+cm_close_handler() had already dropped the iw_cm QP reference. Commit
+e28ce90083f0 ("xprtrdma: kmalloc rpcrdma_ep separate from
+rpcrdma_xprt")
+describes that as intended:
+
+    Change the rpcrdma_xprt_disconnect() function so that it no longer
+    waits for the DISCONNECTED event.  This prevents blocking if the
+    remote is unresponsive.
+
+Is the synchronous wait on iWARP intended? IB and RoCE do not appear to
+be affected, since cm_destroy_id() cancels an outstanding DREQ and
+enters timewait without waiting for the DREP.
+
+[ ... ]
+
+I've kept 1/3 and 2/3 in my testing branch, but dropped this one for
+now.
+
+On Mon, Nov 23, 2026 08:53 PM, Li Xiasong <lixiasong1@huawei.com>
+wrote:
+> Device removal only forces a transport disconnect, leaving a connect
+> worker asleep while re_connect_status is zero and blocking endpoint
+> cleanup.
+>=20
+> Set -ENODEV and wake pending connects on removal. Give -ENODEV
+> precedence over other failures so late CM events cannot mask device
+> removal. Force established connections to disconnect and use atomic
+> transitions to prevent late ESTABLISHED events from overwriting
+> errors.
+> Handle REJECTED with an atomic status update. Wake the connect worker
+> if the connection is still pending, or force an established
+> connection
+> to disconnect without relying on CQ flushes.
+>=20
+> The final endpoint put can free id->context before rdma_destroy_id()
+> synchronizes with CM callbacks. Destroy the CM ID in the endpoint
+> destructor before freeing its context to close this window. Remove
+> the
+> CM callback get/put pairs so final puts occur outside CM callbacks.
+> Initialize the connect waitqueue before notification registration.
+>=20
+> If transport pinning fails, fail and wake a pending connect under the
+> device mutex before skipping the notification. The final transport
+> put
+> can be waiting for that worker to release XPRT_LOCKED.
+>=20
+> Translate -ENODEV from the connection status to -ENOTCONN so pending
+> RPCs retry on a hard mount when the device disappears during setup.
+>=20
+> Fixes: 3f4eb9ff9234 ("xprtrdma: Handle device removal outside of the
+> CM event handler")
+> Signed-off-by: Li Xiasong <lixiasong1@huawei.com>
+> ---
+> =C2=A0net/sunrpc/xprtrdma/transport.c |=C2=A0 =C2=A02 +-
+> =C2=A0net/sunrpc/xprtrdma/verbs.c=C2=A0 =C2=A0 =C2=A0| 120 ++++++++++++++=
+++++++----------
+> --
+> =C2=A02 files changed, 75 insertions(+), 47 deletions(-)
+>=20
+> diff --git a/net/sunrpc/xprtrdma/transport.c
+> b/net/sunrpc/xprtrdma/transport.c
+> index e38637c2ec78..88bf9c9d9cf5 100644
+> --- a/net/sunrpc/xprtrdma/transport.c
+> +++ b/net/sunrpc/xprtrdma/transport.c
+> @@ -488,7 +488,7 @@ xprt_rdma_connect(struct rpc_xprt *xprt, struct
+> rpc_task *task)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 WARN_ON_ONCE(!xprt_lock_connect(xprt, task, r=
+_xprt));
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 delay =3D 0;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ep && ep->re_connect_status !=3D 0) {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ep && READ_ONCE(ep->re_connect_status)) {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 delay =3D xprt_re=
+connect_delay(xprt);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 xprt_reconnect_ba=
+ckoff(xprt, RPCRDMA_INIT_REEST_TO);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
+> diff --git a/net/sunrpc/xprtrdma/verbs.c
+> b/net/sunrpc/xprtrdma/verbs.c
+> index b8dfdabd8a5a..1f2a3cea073f 100644
+> --- a/net/sunrpc/xprtrdma/verbs.c
+> +++ b/net/sunrpc/xprtrdma/verbs.c
+> @@ -75,7 +75,7 @@ static void rpcrdma_reps_unmap(struct rpcrdma_xprt
+> *r_xprt);
+> =C2=A0static void rpcrdma_mrs_create(struct rpcrdma_xprt *r_xprt);
+> =C2=A0static void rpcrdma_mrs_destroy(struct rpcrdma_xprt *r_xprt);
+> =C2=A0static void rpcrdma_ep_get(struct rpcrdma_ep *ep);
+> -static int rpcrdma_ep_put(struct rpcrdma_ep *ep);
+> +static void rpcrdma_ep_put(struct rpcrdma_ep *ep);
+> =C2=A0static struct rpcrdma_regbuf *
+> =C2=A0rpcrdma_regbuf_alloc_node(size_t size, enum dma_data_direction
+> direction,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 int node);
+> @@ -124,6 +124,23 @@ void rpcrdma_force_disconnect(struct rpcrdma_ep
+> *ep)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 xprt_force_discon=
+nect(ep->re_xprt);
+> =C2=A0}
+>=20
+> +/* Device removal takes precedence over other connection failures.
+> */
+> +static void rpcrdma_ep_disconnect(struct rpcrdma_ep *ep, int status,
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bool force_disconnect)
+> +{
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0int old =3D READ_ONCE(ep->re_connect_status);
+> +
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0do {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (old =3D=3D -E=
+NODEV || (old < 0 && status !=3D -ENODEV))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0return;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0} while (!try_cmpxchg(&ep->re_connect_status,=
+ &old, status));
+> +
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!old)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0wake_up_all(&ep->=
+re_connect_wait);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0else if (old =3D=3D 1 && force_disconnect)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_force_dis=
+connect(ep);
+> +}
+> +
+> =C2=A0/**
+> =C2=A0 * rpcrdma_flush_disconnect - Disconnect on flushed completion
+> =C2=A0 * @r_xprt: transport to disconnect
+> @@ -222,13 +239,14 @@ static void rpcrdma_update_cm_private(struct
+> rpcrdma_ep *ep,
+> =C2=A0 * @id: rdma_cm_id on which an event has occurred
+> =C2=A0 * @event: details of the event
+> =C2=A0 *
+> - * Called with @id's mutex held. Returns 1 if caller should
+> - * destroy @id, otherwise 0.
+> + * Called with @id's mutex held. Always returns 0: the endpoint
+> owner
+> + * destroys @id and waits for these callbacks before freeing @id's
+> context.
+> =C2=A0 */
+> =C2=A0static int
+> =C2=A0rpcrdma_cm_event_handler(struct rdma_cm_id *id, struct rdma_cm_even=
+t
+> *event)
+> =C2=A0{
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct rpcrdma_ep *ep =3D id->context;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0int status;
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 might_sleep();
+>=20
+> @@ -247,41 +265,32 @@ rpcrdma_cm_event_handler(struct rdma_cm_id *id,
+> struct rdma_cm_event *event)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 complete(&ep->re_=
+done);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_ADDR_CHANGE:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0switch (xchg(&ep-=
+>re_connect_status, -ENODEV)) {
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case 0:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0goto wake_connect_worker;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case 1:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0/* The later DISCONNECTED event balances the
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 * ESTABLISHED get; do not put here.
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 */
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0rpcrdma_force_disconnect(ep);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0return 0;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, -ENODEV, true);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_ESTABLISHED:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_get(ep=
+);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_connect_st=
+atus =3D 1;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (READ_ONCE(ep-=
+>re_connect_status))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 rpcrdma_update_cm=
+_private(ep, &event->param.conn);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (cmpxchg(&ep->=
+re_connect_status, 0, 1))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 trace_xprtrdma_in=
+line_thresh(ep);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 wake_up_all(&ep->=
+re_connect_wait);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_CONNECT_ERROR:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_connect_st=
+atus =3D -ENOTCONN;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto wake_connect=
+_worker;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, -ENOTCONN, true);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_UNREACHABLE:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_connect_st=
+atus =3D -ENETUNREACH;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto wake_connect=
+_worker;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, -ENETUNREACH, true);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_REJECTED:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_connect_st=
+atus =3D -ECONNREFUSED;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0status =3D -ECONN=
+REFUSED;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (event->status=
+ =3D=3D IB_CM_REJ_STALE_CONN)
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0ep->re_connect_status =3D -ENOTCONN;
+> -wake_connect_worker:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0wake_up_all(&ep->=
+re_connect_wait);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0status =3D -ENOTCONN;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, status, true);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_DISCONNECTED:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_connect_st=
+atus =3D -ECONNABORTED;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_force_dis=
+connect(ep);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return rpcrdma_ep=
+_put(ep);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, -ECONNABORTED, true);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 default:
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
+> @@ -308,11 +317,18 @@ static void rpcrdma_ep_removal_done(struct
+> rpcrdma_notification *rn,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* for the connect worker, which may nee=
+d the mutex to
+> unregister.
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 xprt =3D xprt_get(ep->re_xprt);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!xprt)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!xprt) {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * The final xprt=
+_put() can be waiting for the
+> connect worker's
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * XPRT_LOCKED bi=
+t. The device mutex protects @ep
+> until
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * unregister. Wa=
+ke pending connects without using
+> the transport.
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, -ENODEV, false);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 release->release =3D rpcrdma_xprt_removal_put=
+;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 release->data =3D xprt;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_force_disconnect(ep);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_disconnect(ep, -ENODEV, true);
+> =C2=A0}
+>=20
+> =C2=A0static struct rdma_cm_id *rpcrdma_create_id(struct rpcrdma_xprt
+> *r_xprt,
+> @@ -369,6 +385,7 @@ static struct rdma_cm_id
+> *rpcrdma_create_id(struct rpcrdma_xprt *r_xprt,
+> =C2=A0static void rpcrdma_ep_destroy(struct kref *kref)
+> =C2=A0{
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct rpcrdma_ep *ep =3D container_of(kref, =
+struct rpcrdma_ep,
+> re_kref);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0struct ib_device *device =3D ep->re_id->devic=
+e;
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (ep->re_id->qp) {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 rdma_destroy_qp(e=
+p->re_id);
+> @@ -386,7 +403,14 @@ static void rpcrdma_ep_destroy(struct kref
+> *kref)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ib_dealloc_pd(ep-=
+>re_pd);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_pd =3D NULL;
+>=20
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_rn_unregister(ep->re_id->device, &ep-=
+>re_rn);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Removal callbacks also access re_id, inclu=
+ding from
+> tracepoints. */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_rn_unregister(device, &ep->re_rn);
+> +
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * All puts occur outside CM callbacks. Fence=
+ queued and
+> running
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * callbacks before freeing the context, even=
+ if no
+> connection formed.
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rdma_destroy_id(ep->re_id);
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 kfree(ep);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 module_put(THIS_MODULE);
+> @@ -397,13 +421,10 @@ static noinline void rpcrdma_ep_get(struct
+> rpcrdma_ep *ep)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 kref_get(&ep->re_kref);
+> =C2=A0}
+>=20
+> -/* Returns:
+> - *=C2=A0 =C2=A0 =C2=A0%0 if @ep still has a positive kref count, or
+> - *=C2=A0 =C2=A0 =C2=A0%1 if @ep was destroyed successfully.
+> - */
+> -static noinline int rpcrdma_ep_put(struct rpcrdma_ep *ep)
+> +/* Must not be called from an RDMA CM event handler. */
+> +static noinline void rpcrdma_ep_put(struct rpcrdma_ep *ep)
+> =C2=A0{
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0return kref_put(&ep->re_kref, rpcrdma_ep_dest=
+roy);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0kref_put(&ep->re_kref, rpcrdma_ep_destroy);
+> =C2=A0}
+>=20
+> =C2=A0static int rpcrdma_ep_create(struct rpcrdma_xprt *r_xprt)
+> @@ -419,6 +440,7 @@ static int rpcrdma_ep_create(struct rpcrdma_xprt
+> *r_xprt)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -ENOTCONN;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_xprt =3D &r_xprt->rx_xprt;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 kref_init(&ep->re_kref);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0init_waitqueue_head(&ep->re_connect_wait);
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 id =3D rpcrdma_create_id(r_xprt, ep);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (IS_ERR(id)) {
+> @@ -446,7 +468,6 @@ static int rpcrdma_ep_create(struct rpcrdma_xprt
+> *r_xprt)
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_send_batch =3D ep->re_max_requests >> =
+3;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_send_count =3D ep->re_send_batch;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0init_waitqueue_head(&ep->re_connect_wait);
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_attr.send_cq =3D ib_alloc_cq_any(devic=
+e, r_xprt,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 ep-
+> >re_attr.cap.max_send_wr,
+> @@ -514,7 +535,6 @@ static int rpcrdma_ep_create(struct rpcrdma_xprt
+> *r_xprt)
+>=20
+> =C2=A0out_destroy:
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 rpcrdma_ep_put(ep);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0rdma_destroy_id(id);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 return rc;
+> =C2=A0}
+>=20
+> @@ -550,12 +570,17 @@ int rpcrdma_xprt_connect(struct rpcrdma_xprt
+> *r_xprt)
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (xprt->reestablish_timeout < RPCRDMA_INIT_=
+REEST_TO)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 xprt->reestablish=
+_timeout =3D RPCRDMA_INIT_REEST_TO;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0wait_event_interruptible(ep->re_connect_wait,
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_connect_status !=3D 0);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ep->re_connect_status <=3D 0) {
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rc =3D ep->re_con=
+nect_status;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rc =3D wait_event_interruptible(ep->re_connec=
+t_wait,
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0READ_ONCE(ep-
+> >re_connect_status));
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rc)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto out;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/* The ESTABLISHED cmpxchg publishes the nego=
+tiated CM
+> parameters. */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rc =3D smp_load_acquire(&ep->re_connect_statu=
+s);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Let pending RPC tasks retry after the devi=
+ce disappears.
+> */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rc =3D=3D -ENODEV)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rc =3D -ENOTCONN;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rc < 0)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto out;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0}
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 rc =3D rpcrdma_sendctxs_create(r_xprt);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (rc) {
+> @@ -622,8 +647,11 @@ void rpcrdma_xprt_disconnect(struct rpcrdma_xprt
+> *r_xprt)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 rpcrdma_reqs_reset(r_xprt);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 rpcrdma_mrs_destroy(r_xprt);
+>=20
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rpcrdma_ep_put(ep))
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rdma_destroy_id(i=
+d);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * The destructor destroys the CM ID, fencing=
+ any callback
+> still
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * returning before the endpoint context is f=
+reed.
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_put(ep);
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 r_xprt->rx_ep =3D NULL;
+>=20
+> @@ -920,7 +948,7 @@ void rpcrdma_mrs_refresh(struct rpcrdma_xprt
+> *r_xprt)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* If there is no underlying connection, it's=
+ no use
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* to wake the refresh worker.
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ep->re_connect_status !=3D 1)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (READ_ONCE(ep->re_connect_status) !=3D 1)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 queue_work(system_highpri_wq, &buf->rb_refres=
+h_worker);
+> =C2=A0}
+> --=20
+> 2.34.1
+>=20
+>=20
+
+--=20
+Trond Myklebust
+Linux NFS client maintainer, Hammerspace
+trondmy@kernel.org, trond.myklebust@hammerspace.com
