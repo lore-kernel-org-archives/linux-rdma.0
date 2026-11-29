@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911551;
-	b=aZZFNyHjUtMG2+5AvXgdrj9tM7pU9RPULhuK0LZBIKgBP0Ovp4sOtQs55ddHzfe8a3om
-	 fbyVx2HYWBk5r/QjyJy6PjSpcPlyRclfNyWDSYDoa03wiIBZsj9KdLWVccxyx2vvRWM1t
-	 MbiUMqCq0e/VRI0XwX09YMqi9NW++GMUuuj70/dB3AT68244pGgypL7dHXIU/nRTLQspR
-	 BMVoMogR3zCiDLpfvvUqHvslOC8NzxDF47HuPJHJr6s7Q2ObDQK4ittxnZfRqhpx0Jyo2
-	 jVGtn/kuVbRSkYbGEJxy/V4NMedur5PHcHvc6JmK4Tc943eGHZwE+PLndo9lYg5Jjpg==
+	t=1795912587;
+	b=J41meuB0YQIaTegzVkG9RbgCDP3mwmqQjf7SYIx0vKjKgRqaCs2YhlVfmQuyY96Oxrpw
+	 4IdgZnloA7OHq81DgWELZGRrRL0kkCjHGPT5xB9chF/LPfI6R0vAPP09VpYmx3RftOLk7
+	 3/0Te91Zw1gyh0miCsphv8j+1GHfrXmDu9txPMMk7gmK765+v2NCAQ6uwG/Diie+vX8pW
+	 ls0ZYS4vbD5DEFEyD3AZ2eIA43xxDVqK8q99ukdBrkwvmUhFj4TPj8vsRgL0GxeD0x7KA
+	 m+uYOjPP9qLcrOwqntwkLrd8kwo+WTMoFU3fRoBcxl2LdtoLJ2qzz0RmlyDWoEDkUyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911551;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=x4YdykEfcAQocIaDTXbEJkkfYQ6a1YoShIOxrQX1NL0=;
-	b=EpBZf93yNsvaUDKXb4xblioHEaL5epRR4F79uOCDeIHRiCoBkBqQOzikuehktDsLfGIQ
-	 9BWx+a0raJxuwPrN6cw9ghzC4rdJa7NBBjmfjI3ZZfBYy5EsDD3QUSpm6WK2AQ2F+Jvr+
-	 0sdljXM6cjsxEfCwWtZPKCdVHCYIUA5ysfGqItmjdLGC4xq2dJTMp1QuoVEi6T6pxISMB
-	 hucLP+FC4qSrPsTpoJleNrxyfTK6siksh6hoBLEoaIvuC5Km2pv6jLZgS0670k1IHGUOR
-	 txrR7fAGPoeLpcJClh96i3BIik5o90SgV9UqVI4dOldpqonxVZA3aURLx/qHhWNJ4Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912587;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EQJil8fexHSWVR8uca/jMpJ9f82+uAnW8vvjzZo7B0I=;
+	b=f3TfXpnduTosurwBUmRae7E+JAjhn4++tg66W8zviEzqy4znpw98yMe81G9VGSbVkEi7
+	 Q5ZLLVmZz7iKfpQ99Zovog0HLR2pD9LuEySlNZb3CMaQ4lYg/d+el0glKP6JpWZ0gsNKN
+	 OC7MpbEFSbXA1TCDPv8Q4sFA6KEhx5hpcEH64NTYUAz0pj0bJEby/aRdpMdzNBQNjC2B3
+	 ca2FF8T5aCqldiDRzJX//9t8AQaX8mx7Ej2J7/J7j8o5g5KH8a/8jVczwwWT9VEGNG020
+	 9S+jqiG2n+i2kdEQxKG+1YfMcBSPMY8FWVcRVFGgKA0cST+WR0O6FmBHZw+cRjxgBIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IPK6ZWGT;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ACJrouNZ;
+	arc=none smtp.remote-ip=91.218.175.74
+Received: from mta0.migadu.com (out-74.mta0.migadu.com [91.218.175.74])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A67606A321
-	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 00:19:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66A67606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61FC7606A321
+	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 00:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61FC7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IPK6ZWGT
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55d3563e50eso80370551cf.0
-        for <linux-rdma@vger.kernel.org>; Sat, 28 Nov 2026 16:19:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795911550; x=1796516350; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x4YdykEfcAQocIaDTXbEJkkfYQ6a1YoShIOxrQX1NL0=;
-        b=IPK6ZWGTS1qrygHKXm7UsNMskTnPQKTToamXyMiwASnA0ROetFzTzPEHaiOQR0xgcO
-         VBI//+itdf03GjTWTObnBY87VmRkTkAkzZ3vIgxE/3a/ZCEVfIXjPFnQlmnMoqo970li
-         jzEJmYsVrdKiA2lYD+OuUhalokhE3WngfVqJnl7zjoXLC74G7wmlyIX0oAzcy/wwdw69
-         dYDMvDCCItYaxbh2IbTgic+XyO/AbCAUagvxTm9n+59FuSZyF6cLKadUAcZBHRghmCn3
-         kr/QambJ/oX/MKRw22+p0Nzo5hjiHzmfklnFTS0iL4iX4qrafsi3ew7Cbw2PIrjAEibE
-         5dhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795911550; x=1796516350;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x4YdykEfcAQocIaDTXbEJkkfYQ6a1YoShIOxrQX1NL0=;
-        b=e6fel6gqm2GfLaa38/qepqDtaGxXUrjzWy6UI7PGLRj+1G3HY+rVEOr5ereWioo9LR
-         sNhQIUl80SrKPmvr/L+6tzgt2jcxRVzoiV88E33TRUubEbGWJHxc5ozBF67lct61gNQv
-         iBXXsijCp5ZdAPITVjVuMVunvyzTj1CgsUEKodSWyelFyBkJULU07pjHgwS95FuYqWt5
-         rmrnKJV4yopm6+F4SzmcMF/+gCh01On1rTCENTn//3CxJ5Jx6mdPAB703gYQcNhyPyP+
-         SQrNu/SsDllmhGfTwDJeJULA4P9tGRfrtjG7pJURsw+TW+Irluh+7/HL3aYi+QXgwrP8
-         qgDw==
-X-Forwarded-Encrypted: i=1; AL+hErGe9yBZggM0C2wZNxeQUzZko5ue45zGyMH16ALD7yxQ7ga7hgf3XQG3f8kC4kc5oHPKUm53He06rrc0@vger.kernel.org
-X-Gm-Message-State: APuU4Z8OAuGlbnfeLzoHjM2jWKDRYAMiYREmv09kTkmFFeTL3qQScyve
-	EjbtLz3FQkitwepy3ai0M5PMfHMZCanMcAe6MciRBUidj75PVSlUY3hJ3XWzD/tMe0A=
-X-Gm-Gg: AZFdTZe4XMpeb8Daa5UQ+IMlHRoEWlzbvLUTbzb2aMWvFpvSVJZ8sN5HDW8wiMgwVft
-	nvqJ4ABx6Yrz5TyU+0Gvabve1XFo6hSIoJS42EkyUmUf4Ah9HUCR+geC6u2GLYGFSWmyAuGXI16
-	N18J+zJMDlIQrO0LQoiaH6qOJhXSsUx+8upwaQdpEyjl7akRc2x6L54bWFDN/w5Ma+G9q8QKinm
-	zvjLzhcOW3hqrB23zkcOfoBCPLUKRJzSyshMhEcMfwatXQxYDXrw6tnVn/KA1VZb6BBorw6kRIk
-	pK6nnt3QeTMiDzlAY0SlZs8LjB+nDrlZHXO9rjpsEFvsBXRqxCSk8sM1oWp4mgga+G57ZeC9BPV
-	8EV1SrNZ+SjlG7ZSwxsJC0aP7HJvqSSpnQvi+Z1tCuF9ADVVdeiBslgTocyNf/EJBqYyFbNBQJr
-	KjJMAGotUm0q87nbgN14ce9yvgl/ACQG0D5y177V02OyNWulEfStdCZEYcRS8evlA9pGAjxtG0J
-	2Mpf3dEv/biosFOTI2xEBs3GNyogalMi8ky91bqrBziIdScoxKPWA+CJivwA3IbUp+XtVxJwTXt
-	9GctU1v6hjP6SCZw/ySFnHG1rGInU1vOFlmYljKVyzt/DaOAGg4zz6bphzo971VxfCkkrLmPdFt
-	EpvtCsUekLDmw1Sol+QfKYgc=
-X-Received: by 2002:a05:622a:1904:b0:55c:a7a8:c648 with SMTP id d75a77b69052e-55d769314c4mr530075211cf.11.1795911550336;
-        Sat, 28 Nov 2026 16:19:10 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3c29:a645:a023:b4a7])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7887bec2sm244303141cf.22.2026.11.28.16.19.09
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 16:19:09 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Zhu Yanjun <yanjun.zhu@linux.dev>,
-	Zhu Yanjun <zyjzyj2000@gmail.com>
-Cc: Li Zhijian <lizhijian@fujitsu.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR pages
-Date: Sat, 28 Nov 2026 19:19:04 -0500
-Message-ID: <20261129001904.79077-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
-References: <20261128140840.59003-1-bugs@stellman-greene.com> <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ACJrouNZ
+X-Envelope-To: linux-rdma@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=VVRAscIXrugAH0BGCeqTbQcdj0lV0klkm6NmMNV5Ylc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795912584; v=1; x=1796517384;
+ b=ACJrouNZm6Gnqa1PSAPfiXiEaikMxR0p6+yRcZwQnxiZihdjr7bCA1LdJnRKs8PTzW1+2ul8
+ 4rzk8LHwkkqONBVgxvpBIq3LXRjjw5ehUbkVrcUHA3x3sr7PULOXMLZQGirIV/7KkpdlQMn6riN
+ pFQDIGLqOPsE8CPECTmb1ZTA=
+X-Envelope-To: linux-rdma@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a92ac5320260c7ae;
+	Sun, 29 Nov 2026 00:36:24 +0000
+X-Mizu-Trace-ID: a92ac5320260c7ae
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <77aba02e-64a7-4987-80f8-46c5301ac106@linux.dev>
+Date: Sat, 28 Nov 2026 16:36:17 -0800
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -102,19 +58,45 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
+ pages
+To: Andrew Stellman <bugs@stellman-greene.com>,
+ Zhu Yanjun <zyjzyj2000@gmail.com>,
+ "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
+Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261128140840.59003-1-bugs@stellman-greene.com>
+ <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
+ <20261129001904.79077-1-bugs@stellman-greene.com>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261129001904.79077-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 28, 2026 at 09:21:58AM -0800, Zhu Yanjun wrote:
-> Please also modify rxe_mr_fill_pages_from_sgt() to account for
-> mr_page_size(mr) relative to PAGE_SIZE when populating MR page
-> entries and offsets, and remove the obsolete WARN_ON() check.
 
-Thanks for looking at this. As far as I can see, that case can't
-happen on current rdma for-rc and mainline. The only caller of
-rxe_mr_fill_pages_from_sgt() is rxe_mr_init_user(), which calls
-rxe_mr_init() first, and that sets mr->ibmr.page_size = PAGE_SIZE.
-Nothing changes it before the fill. The 4 KiB MR pages this patch is
-about come from fast registration, which goes through rxe_map_mr_sg()
-and rxe_set_page() instead.
+在 2026/11/28 16:19, Andrew Stellman 写道:
+> On Sat, Nov 28, 2026 at 09:21:58AM -0800, Zhu Yanjun wrote:
+>> Please also modify rxe_mr_fill_pages_from_sgt() to account for
+>> mr_page_size(mr) relative to PAGE_SIZE when populating MR page
+>> entries and offsets, and remove the obsolete WARN_ON() check.
+> Thanks for looking at this. As far as I can see, that case can't
+> happen on current rdma for-rc and mainline. The only caller of
+> rxe_mr_fill_pages_from_sgt() is rxe_mr_init_user(), which calls
+> rxe_mr_init() first, and that sets mr->ibmr.page_size = PAGE_SIZE.
+> Nothing changes it before the fill. The 4 KiB MR pages this patch is
+> about come from fast registration, which goes through rxe_map_mr_sg()
+> and rxe_set_page() instead.
+>
+> So I'd like to keep this patch to the copy and flush bound.
 
-So I'd like to keep this patch to the copy and flush bound.
+Do you make tests in your local host? Or just use AI to make static 
+analysis?
+
+Yanjun Zhu
+
+-- 
+Best Regards,
+Yanjun.Zhu
+
