@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795957107;
-	b=B+ClVNcy4P47J7RScFwob9Gl2jcEilX0df2jptuxwTJ8tgTKC35DnY8SbGci7nQlD4Av
-	 bMuUHQT78j2u4JNlqR0Mmm1jQ8bv6YmVaYc6NhFqOdP5bpnpPB1DnTSQMkrFC3iCjgoTx
-	 rcqLExkCLAnHftDwL9GVaDNKzmmeBlGV941synRinaAIGwQ2BdeOOvFNMaH9SpeCdxvT4
-	 zChyrYIBLoyF62hZJQaysv5WoiqdgmeMIKKbhHpmZPxn7QObFB5Unn0sXrRoX4qgkQGBH
-	 Zb9QnO0miiC+cCC5figpbfuGUtwAn1dEhjsD1b/KL2BufvNQvIF2srCZq/4GKFCmeEA==
+	t=1795960381;
+	b=M8yTZRC1CZ22Ix4RKNnm4RdjxuJ/m+DFbz2P3mMkdtTtVF2Mw3ydHDfZsh/V9l7HC+kv
+	 UkU7cEqMp9Ps9usFCLV8wqDJqwxhgwPJ6BWxt+BDfpBhGeD/NlrT8mHGPeXjvIy392svc
+	 0U6e5d+mVdUch6TsyMV1vQ0eWIHGx5D5sigfv93F8fOUjJbxnhIEPRNg5oimltGcRDaf/
+	 KaM7ee7YUmaLnFplpWy83EqXIbgJl8Qyb0yn+yHCjEhqT7541wjIVqqtmpPsxCaLNtdhb
+	 PJgfumXTEtFyWjdUWJEyUi1OyQN6vJEyD6RJqVG19WSRB/u1Jdc6rZvj7ngDomX9gWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795957107;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gte71ROIlsNr8Y36is/5RVdBfW/xM532UKELDoWeN9I=;
-	b=zMrIgoazKTbles46y6ewIMpbAHl46QW5LDLc/4Vguqs0e3y3Jb3D0xVv0Jla0rkvLzMF
-	 w268TBsU+VhTYfUfeZF7JYOoCNRkgn1Oerlf77RopSJabbnLD0vaehEX6+YepwxfWOg4U
-	 BqURtPaGPYSiTNtLLA7cD80tSDZlKlGXg2rQ+pkYaVh+3pkzA2MjDNz2t1QwyPlV0EzsF
-	 z2tEV/nQlTh4l4NiF5J1G2DVWi/+Xkens35MiVJ9utkB5B68Q9owoeFC6cc5c4i1b5PGZ
-	 6jR0wze8p6vrm8+DQFD6SHxlK2dsTCxQ1VPOU9myRoV6go8CfM/a3HihJ3Hz8zUV5uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960381;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=L06l8WqArR/hJ2b7MA0BjgHz+xDgnReUS+VQ4/GGnow=;
+	b=eFw7wtKFuSCeCM7x5czVl7Ww0ixXCeLKjedp6ltK+N8BhgtPCRuDPlUYJB3sc3R22eVR
+	 mA79ABXpmlE9gE4E+h3zHwd8uRe17qAc3Ho6mxpJ+t7r0ZaqDyFEyy5NfyjvJPKUnmgvw
+	 rDtHG74lyDNCnjnsp+7y+SS/91/SK6so8zKmvIafE9DVL/w/7/BrDlDy8cOj6qsIHT1S0
+	 QjuDxWxBH7HvY9/ezH3+4xdxlwESbOQj+pTGgZ6m/L+O3fMp5cEe+QrF5pNgOlrhKUj8K
+	 JzsdzoygJitPeGkBa1ELE4hV38vBW9asKiVhhSh/LORwVeF0uXytHoIBJOGfKj41JEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HMKZde+y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ENxJVbbf;
+	arc=none smtp.remote-ip=74.125.230.203
+Received: from mail-qk2-f11.google.com (mail-qk2-f11.google.com [74.125.230.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40F6606A336;
-	Sun, 29 Nov 2026 12:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82737606A323
+	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 13:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82737606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HMKZde+y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98FDF1F0089A;
-	Sun, 29 Nov 2026 12:58:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795957107;
-	bh=gte71ROIlsNr8Y36is/5RVdBfW/xM532UKELDoWeN9I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HMKZde+yXYs5wYVK47s2S5nrnWQ9/oyL1pY2h4sNdYcLqhsZKpgRnJTVM4Alo9Fhh
-	 3IfXmZsHJXN+VmtXzI+6YNx58PWtCp7oDaGpBmO3xl1Mts8doJO2SnUOOREwLKkca2
-	 tCDlK6B4MZlr4bB/bgEo2OE5D1SJaBcGgi53eowxP5F2TKUdclfFD/TuoK4Y7ZlSOH
-	 qEFrQTYeJp1k16PuPzViNG6PqU28ASGcelOjiAKUiOnFNpxHCUbsaQ8sT9jtKH1QVu
-	 9hX1kTFfFxar0icF/IsVpBO/wRuOAgdfgk49D98R68lgNKEWt1xJ19Zp0bVoD6BP2k
-	 P7fg+b57qwQWQ==
-Date: Sun, 29 Nov 2026 14:58:23 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Yishai Hadas <yishaih@nvidia.com>
-Cc: jgg@ziepe.ca, linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
-	saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com,
-	kuba@kernel.org, pabeni@redhat.com, edumazet@kernel.org,
-	davem@davemloft.net, andrew+netdev@lunn.ch, dtatulea@nvidia.com,
-	moshe@nvidia.com, maorg@nvidia.com
-Subject: Re: [PATCH V2 rdma-next 00/21] mlx5: Adversarial mode for
- confidential computing guests
-Message-ID: <20261129125823.GH774860@unreal>
-References: <20261117170914.27410-1-yishaih@nvidia.com>
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ENxJVbbf
+Received: by mail-qk2-f11.google.com with SMTP id d75a77b69052e-5364605e711so26530131cf.0
+        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 05:53:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795960379; x=1796565179; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L06l8WqArR/hJ2b7MA0BjgHz+xDgnReUS+VQ4/GGnow=;
+        b=ENxJVbbfUL8AUsFlF8ECIEtCHz5rHPtqWznzNLGCYiagyLinL8blCXG84WdDjxjIcN
+         E6TIS0SDlDIbRUzCQ7BYDSiBAKdQYcjqC9eqCGzINXSV6d+rRuQRtbMN1p8VRw9o+ee3
+         bmOKtAakkrlheEf/WU9Q43m9/28B3W4IKsz3iDR0NDcIIOnJaVdgmXW94zjGueS3Gi5X
+         HhHyYnw1yTq/G38hmlmdIP/OuG8XYinyHXtE6aBSZcQn85mjg2mQ7I4mvsV5bI1m7pWs
+         RI163SGfNwZ8+JRuyTv+/7LltsvVSsa4/DJoP/SldeKOnUul3sY5eBB35ZXZJ2jvm18Y
+         msuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795960379; x=1796565179;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L06l8WqArR/hJ2b7MA0BjgHz+xDgnReUS+VQ4/GGnow=;
+        b=n2uLxozXKjC3rNQIUO/PiQGAg2DI03uJWljE09GHZlhhsRhp06aerI4owb2T7dcfcC
+         ga7gOckfzyxsKvWkRTCJF6He8d3U4QQR8LrgyHyNQkUCX3q2CfAyxvRAV4pi81RZS+u3
+         lvseURKuluOCOsqNKwHKJv08EQ1rmlDd459RQ7yL7yd1XlS/VdYnCoHpA4DuOKOX9Y0q
+         rGrwW0LIPr4wydpMtKHolCwWncfVwn/W5lqTvi/BseD83iYC2OPmVww2t/PpW6492MtJ
+         atBCxhu/rXOAdDvOvqGfnV5n66DPzOLJf7g5gXgXUXcwmE0FGpKlBiJjFfcKl7oJqjG5
+         clmw==
+X-Forwarded-Encrypted: i=1; AL+hErEgegbVVcmFNHqo0r6vARw7tvkxKHRhfntcTyfsLpiVnFfTNQQLcO13tSdfBNC1vBnWhSbg4ywbsflk@vger.kernel.org
+X-Gm-Message-State: APuU4Z/vhYEjkXjPjXddFZq5kTLUsylT/D7NWvYhiZx3k0mi0ddA1Mwm
+	AzzcGHa0ck2v1m7d7KfgT+DiWUs1U7HutbFuxWqm74f6nZr8seECbqmsmvmxoHK52wI=
+X-Gm-Gg: AZFdTZeYY5esiMBP8zPR2m89s/i0R2utFGBNHiQwUiDihYZTQDLbPlEGOuixmZ8PyF/
+	Jzv8mDn3rJyJ2317oG98r5FnLfmMf3jahudytwRw+8hFDRwrf2AtKCD8lHn1oHnarC1QsqY1bfq
+	03wyWdFvmKQRwmn6qxvhpQB6D4+1LxeN0fcEhiZNsZfyQDN1pVx0iJuGUTmh10Ie6WaF2sYeBEX
+	CQZDSL+65GBnwKDdXq+cEgkxoOFeSSypXy5LDAW+b7C8LOCm3DCK85g9jD5DtsAGitjy6sljeRj
+	IyBxDAW8+ct1MgwECJBb8KfIvXAAi9RX8N4p8LrX+XSkhsloG0GSlqiGqgcvZHPEIL6Zzd07t15
+	Dx+6820JQFQ8TNACN/xLjJhYAr7bY0rojaIFTuxXbFAwn9cDyq8gIPK0s2tEw+C61Bk9qxU84I5
+	LtYtj4+A9SdzS5+pLGBiMNQi9Qv538bQs5zPqGNQysITQNGT4XtzvBLqWBAJvotui+VX3ge0MPY
+	rChGK03UWuDNx5nrtMX55LZPWEXGtVm4fdlLR6hkNsV7UYVaWuuVdQNMJdC67t3WraoYXJXeZTq
+	YAAvI7RfrseG/AnBatjVE87M/CZdVJP3JKPi+gOYZQQ25lEO0wDVxhK5ZZqD/2mbb1gwQTxwsEK
+	8MA==
+X-Received: by 2002:a05:622a:1ba2:b0:55c:d707:598c with SMTP id d75a77b69052e-55d76a5402amr598197761cf.60.1795960379332;
+        Sun, 29 Nov 2026 05:52:59 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3c29:a645:a023:b4a7])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55dc8895beesm79214981cf.11.2026.11.29.05.52.58
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 05:52:59 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Bernard Metzler <bernard.metzler@linux.dev>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 rdma-rc] RDMA/iwcm: Handle CLOSE before passive establishment
+Date: Sun, 29 Nov 2026 08:52:57 -0500
+Message-ID: <20261129135257.80754-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261129001745.78689-1-bugs@stellman-greene.com>
+References: <20261129001745.78689-1-bugs@stellman-greene.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,218 +100,141 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261117170914.27410-1-yishaih@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 17, 2026 at 07:08:53PM +0200, Yishai Hadas wrote:
-> In a confidential computing (CC) guest, the hypervisor and any device
-> assigned to the guest are outside its trust boundary. The mlx5 drivers,
-> like most drivers, trust the NIC: they use the capabilities, events and
-> completions it reports to size buffers, index arrays and pick the memory
-> they work on. A malicious or compromised NIC can turn that trust into
-> memory corruption or information leaks inside the guest.
-> 
-> This series adds an adversarial mode, in which the mlx5 drivers treat
-> the NIC as untrusted. It is enabled automatically in CC guests, based on
-> cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT), with no administrator
-> configuration. Outside a CC guest the behaviour is unchanged.
-> 
-> The approach is to keep the attack surface small rather than harden
-> every path. In adversarial mode only the uverbs path is exposed: kernel
-> ULPs don't bind to the device and unneeded features are not offered.
-> The data path is owned by rdma-core, which must be aware of the mode.
-> When it opens a context, rdma-core declares that it supports adversarial
-> mode, and the kernel reports back that the device is in it, so rdma-core
-> validates what the NIC writes to the user queues. An rdma-core that
-> doesn't declare support is refused a context, so it can't use the device
-> while trusting the NIC. What remains in the kernel validates what it
-> gets from the NIC. A NIC can always stop working, so denial of service
-> is out of scope.
-> 
-> We believe that this series provides comprehensive security against an
-> adversarial device within rdma. Many teams at NVIDIA have been involved
-> in evaluating the various attack vectors and developing a comprehensive
-> mitigation, including AI analysis of the driver, fuzzing, and first
-> principles architecture review. It chooses to block and disable
-> functions that may open risk, and results in a reduction in driver
-> functionality rather than leave open potential security holes.
-> 
-> The series is organized as follows:
-> 
-> mlx5_core (patches 1-5)
-> - Derive adversarial mode from CC guest memory encryption, and keep it
->   per device.
-> - Filter the FW capabilities: start from none, pass through an allow
->   list, and validate or clamp the numeric ones, failing the load on
->   unexpected values.
-> - Fail the load when the FW reports fewer EQs than the async EQs need.
-> - Add helpers to read log-encoded capabilities without an undefined
->   shift.
-> - Add a forced health recovery, for faults the health sensors can't see,
->   such as a NIC that keeps answering while forging completions.
-> 
-> Attack surface reduction (patches 6-9)
-> - Check the FW capability for every QP transport type, and accept the DC
->   vendor flags only on IB_QPT_DRIVER.
-> - Add ib_device::adversarial_mode, set by mlx5_ib from mlx5_core, and
->   keep kernel ULPs off such a device by clearing kverbs_provider, so only
->   uverbs binds.
-> 
-> UMR completion verification (patches 10-13)
-> - Verify each UMR CQE against a shadow FIFO of the posted requests,
->   instead of trusting its wqe_counter. The UMR CQ is the only CQ the
->   kernel polls, so the generic CQ poll path, which trusts the CQE, is not
->   used in adversarial mode.
-> - On a forged CQE, keep the UMR path failed and force the health
->   recovery.
-> 
-> Validation of FW reported values (patches 14-20)
-> - Set the CQ completion handler only once its poll context is set up,
->   and ignore completion events for a kernel CQ that is not ready yet.
-> - Bound port numbers from EQEs and caps.
-> - Bound RQ/SQ states from QUERY_RQ and QUERY_SQ.
-> - Clamp the log_max_* shifts used for the CQ, QP and device limits.
-> 
-> Userspace interface (patch 21)
-> The GET_CONTEXT handshake: the new
-> UVERBS_ATTR_GET_CONTEXT_FLAG_ADVERSARIAL_SUPPORTED input flag and the
-> IB_UVERBS_CORE_SUPPORT_ADVERSARIAL core_support bit, also reported by
-> QUERY_CONTEXT.
-> 
-> The matching rdma-core series [1] declares the support and validates
-> what it reads from the NIC.
-> 
-> [1] https://github.com/linux-rdma/rdma-core/pull/1844
-> 
-> Changes in V2:
-> V1: https://lore.kernel.org/r/20261110134320.34408-1-yishaih@nvidia.com
-> - Patch #2: Keep the mode per device in mlx5_core_dev, set when the PCI
->   function is probed. An SF inherits it from its parent function.
->   mlx5_is_adversarial() takes the device.
-> - Patch #4: Reject only a negative count, as 0 completion EQs is valid,
->   e.g. for an SF whose max_io_eqs is 0.
-> - Patch #9: Set ib_device::adversarial_mode from mlx5_core during
->   capability init, instead of a mlx5_ib global, and read it in the
->   mlx5_ib checks. It replaces V1 patches #8 and #24, and comes after the
->   RDMA/core kverbs_provider patch.
-> - Drop V1 patches #11 and #15. mlx5_ib_poll_cq() checks adversarial mode
->   once per call, and then polls only the UMR CQ, by its verifying poller.
->   The generic poll path is unchanged, with no indirect call. Patch #12
->   carries the rationale.
-> - Patch #20: Saturate max_res_rd_atom and max_total_mcast_qp_attach with
->   check_mul_overflow() instead of min_t(), and cap max_cqe with min().
->   Make srq->msrq.max a u32, so the rounded up SRQ size always fits, and
->   drop the check after rounding.
-> 
-> Changes in V1:
-> V0: https://lore.kernel.org/r/20261103163949.1554-1-yishaih@nvidia.com
-> - Patch #1: Do nothing in the forced work when the command interface is
->   down, as the path that brought it down owns the flush and the
->   recovery. Fall back to force teardown when fast teardown fails, as
->   mlx5_try_fast_unload() does.
-> - Patch #3: Bound log_min_mkey_entity_size by PAGE_SHIFT, and the max
->   mkey entity size caps by BITS_PER_LONG - 1.
-> - Patch #4: New patch from Dragos, fail the load when the FW reports too
->   few EQs to leave a completion EQ.
-> - Patch #7: Add a Fixes tag.
-> - Patches #8, #12, #15, #21, #24: Commit message improvements.
-> - Patch #13: Accept a non-flush UMR error CQE only by moving the UMR
->   state from ACTIVE to RECOVER with cmpxchg, and treat it as forged
->   otherwise, so a single recovery runs at a time. Narrow the
->   mlx5_ib_cq_stop_polling() kernel-doc.
-> - Patch #15: Fix the comment, the uverbs POLL_CQ command doesn't reach
->   this path.
-> - Patch #17: Cover kernel CQs that are not set up yet. In adversarial
->   mode, kernel CQ events are ignored until the first arm, published with
->   release/acquire, so a weakly ordered CPU can't see the handler without
->   the poll context. Renamed from "Ignore completion events for a CQ
->   without a handler".
-> - Patch #18: Move the port check into handle_port_change(), before
->   devr.ports[] is indexed, and drop the now dead check in
->   mlx5_ib_handle_event().
-> - Patch #20: Use check_mul_overflow() for the kernel and user CQ buffer
->   sizes.
-> - Patch #22: Cap max_cqe to the largest CQ size the create path accepts,
->   and reject SRQ sizes and buffer sizes that don't fit in an int.
-> 
-> Yishai
-> 
-> Dragos Tatulea (3):
->   net/mlx5: Add capability filtering in adversarial mode
->   net/mlx5: Catch too low max number of EQs
->   net/mlx5: Add macros for reading log-based caps
-> 
-> Yishai Hadas (18):
->   net/mlx5: Add mlx5_trigger_health_work_force()
->   net/mlx5: Derive adversarial mode from CC guest memory encryption
->   RDMA/mlx5: Reject QP transport types not enabled by FW capability
->   RDMA/mlx5: Require IB_QPT_DRIVER for the DC vendor QP types
->   RDMA/core: Suppress kverbs_provider for adversarial_mode devices
->   RDMA/mlx5: Set ib_device::adversarial_mode from mlx5_core
->   RDMA/mlx5: Remove duplicate mlx5_ib_umr_context struct
->   RDMA/mlx5: Add shadow FIFO infrastructure for UMR completions
->   RDMA/mlx5: Verify UMR CQ polling against a hostile NIC
->   RDMA/mlx5: Keep the UMR QP failed once a forged CQE is detected
->   RDMA/core: Set the CQ comp_handler after its poll context is set up
->   RDMA/mlx5: Ignore completion events for a kernel CQ that is not ready
->   RDMA/mlx5: Validate EQE port and GSI port before indexing devr.ports[]
->   RDMA/mlx5: Validate firmware RQ/SQ state before sqrq_trans[] lookup
->   RDMA/mlx5: Clamp log_max_cq_sz shift in CQ size checks
->   RDMA/mlx5: Clamp log_max_* shifts in QP and WQ limit checks
->   RDMA/mlx5: Clamp log_max_* shifts in query_device and ucontext paths
->   RDMA/core: Report and enforce adversarial mode via GET_CONTEXT
-> 
->  drivers/infiniband/core/cq.c                  |  19 +-
->  drivers/infiniband/core/device.c              |   8 +
->  drivers/infiniband/core/uverbs_cmd.c          |   5 +
->  .../infiniband/core/uverbs_std_types_device.c |  16 +
->  drivers/infiniband/hw/mlx5/cq.c               | 275 ++++++++++++-
->  drivers/infiniband/hw/mlx5/gsi.c              |   4 +
->  drivers/infiniband/hw/mlx5/mad.c              |   2 +-
->  drivers/infiniband/hw/mlx5/main.c             |  78 ++--
->  drivers/infiniband/hw/mlx5/mlx5_ib.h          |  23 +-
->  drivers/infiniband/hw/mlx5/qp.c               |  68 ++--
->  drivers/infiniband/hw/mlx5/srq.c              |   7 +-
->  drivers/infiniband/hw/mlx5/srq.h              |   2 +-
->  drivers/infiniband/hw/mlx5/umr.c              | 113 +++++-
->  drivers/infiniband/hw/mlx5/umr.h              |   6 +
->  .../net/ethernet/mellanox/mlx5/core/Makefile  |   2 +-
->  .../ethernet/mellanox/mlx5/core/caps_filter.c | 381 ++++++++++++++++++
->  drivers/net/ethernet/mellanox/mlx5/core/eq.c  |   8 +-
->  .../net/ethernet/mellanox/mlx5/core/health.c  |  95 ++++-
->  .../net/ethernet/mellanox/mlx5/core/main.c    |  17 +-
->  .../ethernet/mellanox/mlx5/core/mlx5_core.h   |   2 +
->  .../mellanox/mlx5/core/sf/dev/driver.c        |   1 +
->  include/linux/mlx5/device.h                   |  20 +
->  include/linux/mlx5/driver.h                   |   4 +
->  include/rdma/ib_verbs.h                       |   2 +
->  include/uapi/rdma/ib_user_ioctl_cmds.h        |   5 +
->  include/uapi/rdma/ib_user_ioctl_verbs.h       |   1 +
->  26 files changed, 1041 insertions(+), 123 deletions(-)
->  create mode 100644 drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-The series doesn't apply.
+An accepted siw MPA v2 connection enters RDMA mode before receiving the
+peer's RTR frame. If the peer sends a malformed RTR frame, siw reports
+CLOSE while the passive IWCM ID is still in CONN_RECV.
+cm_close_handler() treats that state as impossible and hits BUG():
 
-Applying: net/mlx5: Add mlx5_trigger_health_work_force()
-Applying: net/mlx5: Derive adversarial mode from CC guest memory encryption
-Applying: net/mlx5: Add capability filtering in adversarial mode
-Applying: net/mlx5: Catch too low max number of EQs
-Applying: net/mlx5: Add macros for reading log-based caps
-Applying: RDMA/mlx5: Reject QP transport types not enabled by FW capability
-Patch failed at 0006 RDMA/mlx5: Reject QP transport types not enabled by FW capability
-error: patch failed: drivers/infiniband/hw/mlx5/qp.c:2824
-error: drivers/infiniband/hw/mlx5/qp.c: patch does not apply
-hint: Use 'git am --show-current-patch=diff' to see the failed patch
-hint: When you have resolved this problem, run "git am --continue".
-hint: If you prefer to skip this patch, run "git am --skip" instead.
-hint: To restore the original branch and stop patching, run "git am --abort".
-hint: Disable this message with "git config set advice.mergeConflict false"
-Press any key to continue...
+  kernel BUG at drivers/infiniband/core/iwcm.c:966!
+  Internal error: Oops - BUG: 00000000f2000800 [#1]  SMP
+  Workqueue: iw_cm_wq cm_work_handler
+  pc : cm_work_handler+0xf40/0x1098
+  Call trace:
+   cm_work_handler+0xf40/0x1098 (P)
+   process_one_work+0x5f0/0xcb8
+   worker_thread+0x3ac/0xaa0
+   kthread+0x36c/0x420
+   ret_from_fork+0x10/0x20
 
-Thanks
+The fix belongs in the IWCM core rather than siw, because siw can't
+report this as ESTABLISHED with an error status: cm_conn_est_handler()
+moves CONN_RECV to ESTABLISHED regardless of status, and the CMA turns
+it into RDMA_CM_EVENT_ESTABLISHED.
 
-> 
-> -- 
-> 2.18.1
-> 
+Handle CLOSE in CONN_RECV as a failed passive connection. Move the ID to
+IDLE, clear the connect wait flag, notify the consumer with
+-ECONNRESET if the provider gave status zero, and wake waiters. The
+existing exit path drops the QP reference. The consumer now gets a
+disconnect event for this case instead of the BUG().
+
+If the peer sends its RTR frame and then FIN, siw can queue CLOSE before
+ESTABLISHED. After CLOSE has moved the ID to IDLE, ESTABLISHED would hit
+the BUG_ON() in cm_conn_est_handler(), so ignore ESTABLISHED in IDLE.
+ESTABLISHED in CONN_RECV is handled as before.
+
+Tested in QEMU (arm64) on mainline 7.4.0-rc4 with KASAN. A peer
+running as uid 1000 with no capabilities that sent a malformed RTR
+frame hit the BUG() without the patch. With the patch, the server got
+RDMA_CM_EVENT_DISCONNECTED with status -104 and no BUG(). rping and a
+valid RTR connection behaved the same with and without the patch.
+
+The RTR-then-FIN ordering only occurred with test-only delays added to
+siw (50 ms after it queues PEER_CLOSE, 100 ms after its CLOSE upcall).
+With those delays, a peer that sent a zero-length RTR frame and then
+shut down its socket hit the BUG_ON() in cm_conn_est_handler() with v1
+of this patch. With this version, the server got
+RDMA_CM_EVENT_DISCONNECTED with status -104 and no BUG. Without the
+delays, one run with v1 and one with this version got ESTABLISHED
+before CLOSE.
+
+The issue was found by OpenAI GPT-6 (Codex) while reproducing another
+siw bug. The fix was drafted with OpenAI GPT-6 (Codex) and this
+changelog with Claude Opus 5.5, and both were reviewed by me.
+
+Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v2: Ignore ESTABLISHED after CLOSE has moved the ID to IDLE. Sashiko
+    reported this ordering in its review of v1:
+    https://lore.kernel.org/linux-rdma/20261129001745.78689-1-bugs@stellman-greene.com/
+    Dropped the TCP reset case from the testing note, since it wasn't
+    retested on v2.
+
+Tested at mainline f93eb7cfc4bf (7.4.0-rc4).
+
+A reproducer is available on request.
+
+ drivers/infiniband/core/iwcm.c | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/infiniband/core/iwcm.c b/drivers/infiniband/core/iwcm.c
+index 4b05867dad895..71929fb71f301 100644
+--- a/drivers/infiniband/core/iwcm.c
++++ b/drivers/infiniband/core/iwcm.c
+@@ -843,9 +843,10 @@ static void cm_conn_req_handler(struct iwcm_id_private *listen_id_priv,
+  * FPDU mode.
+  *
+  * This event can only be received in the CONN_RECV state. If the
+- * remote peer closed, the ESTABLISHED event would be received followed
+- * by the CLOSE event. If the app closes, it will block until we wake
+- * it up after processing this event.
++ * remote peer closes after establishment, ESTABLISHED is followed by
++ * CLOSE. If it closes before establishment, CLOSE can arrive first.
++ * If the app closes, it will block until we wake it up after processing
++ * this event.
+  */
+ static int cm_conn_est_handler(struct iwcm_id_private *cm_id_priv,
+ 			       struct iw_cm_event *iw_event)
+@@ -861,6 +862,11 @@ static int cm_conn_est_handler(struct iwcm_id_private *cm_id_priv,
+ 	 * from a callback handler is not allowed.
+ 	 */
+ 	clear_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
++	if (cm_id_priv->state == IW_CM_STATE_IDLE) {
++		/* CLOSE won the race with passive establishment. */
++		spin_unlock_irqrestore(&cm_id_priv->lock, flags);
++		return 0;
++	}
+ 	BUG_ON(cm_id_priv->state != IW_CM_STATE_CONN_RECV);
+ 	cm_id_priv->state = IW_CM_STATE_ESTABLISHED;
+ 	spin_unlock_irqrestore(&cm_id_priv->lock, flags);
+@@ -950,6 +956,8 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
+ 	struct ib_qp *qp;
+ 	unsigned long flags;
+ 	int ret = 0, notify_event = 0;
++	bool wake_connect = false;
++
+ 	spin_lock_irqsave(&cm_id_priv->lock, flags);
+ 	qp = cm_id_priv->qp;
+ 	cm_id_priv->qp = NULL;
+@@ -960,6 +968,15 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
+ 		cm_id_priv->state = IW_CM_STATE_IDLE;
+ 		notify_event = 1;
+ 		break;
++	case IW_CM_STATE_CONN_RECV:
++		/* The accepted connection closed before establishment. */
++		cm_id_priv->state = IW_CM_STATE_IDLE;
++		clear_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
++		if (!iw_event->status)
++			iw_event->status = -ECONNRESET;
++		notify_event = 1;
++		wake_connect = true;
++		break;
+ 	case IW_CM_STATE_DESTROYING:
+ 		break;
+ 	default:
+@@ -971,6 +988,8 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
+ 		cm_id_priv->id.device->ops.iw_rem_ref(qp);
+ 	if (notify_event)
+ 		ret = cm_id_priv->id.cm_handler(&cm_id_priv->id, iw_event);
++	if (wake_connect)
++		wake_up_all(&cm_id_priv->connect_wait);
+ 	return ret;
+ }
+ 
+-- 
+2.53.0
+
