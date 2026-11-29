@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.30
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.26
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1795951667;
-	b=dKulBtlfr0rfSoqqpZ74rr0WqgniLX5GmUEeqz+64ju3uh+O27Tv6/SkzG2mmyXFcQVM
-	 AFNHhPx1Dg0LgA7A3DnwoqhyZHJgKAAt8kABmj57SqK2oAYPcBO52IzgcoIlet4bVUIDa
-	 Y/NBW6ltseTQ9KtS3PV2sGxIGS1mAJA/yArFFIvMGQFhGq2r4GPjehOEzu7tYBT1YKG1+
-	 CKxv+/mcO4mQEHBH796rCwfKRUc/UMlYbcLUTfdI2P2PHMN4XEeHTW+sPbR31WkTQWLAv
-	 tTTsFmRmhZsrsDWZgP54PF8Q6N+95Vom8lQC1iE1C5O83ivlz7cR9A8RH1g0mhZb5tw==
+	b=2zvJ0VlIQLtLnbj+Bf1XvJNLLz/P3vtQdQeS6W7z/BPPbzkQkAYLykMknWH9vPCZskoZ
+	 FkV8/KH363dssvudSW6QjBJnCxmPgH7o+uR2JqbpxALohr3sT42lE2pnfQsIswRAsaURR
+	 X+nIAZlJoDlY+7A5ZKJlCkpcw+PQg7Um8h6KEXEa6yAkMXLutKVTphnG0Y3cWyWmlzgul
+	 8gshiVT37qij4S+9/xc6FvG36MesrByNhgYRIrgakHbGWZ3F2eb+Nq7H/1quqEb1Sa59S
+	 olnItVYZklBWMdDI/EkDgsmqeaFGCkOusLSM9vm5MuzqD66w+ZIn+Evn5G8CAptGlTw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795951667;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IdqXB7eg1A8Ojjbwv6UnDnXr8xPIsMM/jBXg+e+PxWE=;
-	b=kpJ5/m2hOTU05FH3QsFxnC4RfFVwt7D4ikbFpM+UR7hc9ZGWPLHYv7irxAvKFgUnf2/P
-	 PAV/0HTQbLwGfQod03/Bpo+mqwl6p7A6dF8vkur8udnEyN0JUqo7qSmiwEXc+qNj9mYOD
-	 XIjmZn1wx300ytbiqhawgW0vkNFZe7xiXvks9vqlVes3pnEbL/OAdX8sFc6Ri8P4qruOS
-	 Bmg8sdbcHe5WbXqsnahvjYqfBtLbmoRWHNsqNJlCKh2AjH8VR3uMJp8MEY51n7wPly7Mc
-	 SmGe21yatItc10XdbLTXspw8aXnzH8/v1mgr+iGrnooimX27SymxGZ8SpxT8UoQnzHQ==
+	bh=0d/CS1kJOZQFppkMPKlZ33cOEzlQt4zz/MlyIns5M30=;
+	b=vwSg5N58K4BaJvaAnh2fN+YCGtUGdUCAlfyvZ/IiZtcX+XYY6ruVnJOwr9uTwLeqEk4m
+	 I8HkW5/XMvSb1JwPmFTTrB1mZvwRejfCGKksjFSHFEtkIz/SoMe735pIVzskqSkTiOxB+
+	 5V+GaKwOP6hrZO4iF/bJPyp9ZAPTvZ1M98uw1HeVceJHttO2iP3inuw0/Ku+ynkRvIY9D
+	 UE/th1fjZTRyDbhGwYyz5SbwjnX9SyjQXFypomuxD1VZc63QoA1uc9vr+3T9UKXJz7GEe
+	 qYUoi0ePsOwhHzvQuzVK0T85I3yN5RnXg/xHHwl5ZkjedIDwiSFBy8GPSLm+PgNc62Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K6h204mC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.30
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010030.outbound.protection.outlook.com [52.101.193.30])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SznD5+Tj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.26
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012026.outbound.protection.outlook.com [52.101.48.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 341CB606A31C;
-	Sun, 29 Nov 2026 11:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 341CB606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68991606A323;
+	Sun, 29 Nov 2026 11:27:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68991606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K6h204mC
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SznD5+Tj
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=S7D4AJDGzl7+dmE0lTKRwdrrRrLkxltXzVdi2E1kh028TvGdPyLM/gVr2+PVi3Ed76cjMQZxm4qmZAuNf1vLFKMqvSwo2beR6pKsffM9ac6N2l7S48IhKUwbwbA08vLvKK+V9hisJa6G5ZxP1U+uibiGa/u9LDIBKjhCyYKUOrQDcBZ7Au5oMGraGxIsiWs950/FpfcTlA38kngSQCeA8D945nQSPrHQqNQtMnv3M9BxzZdgnWBR34JnSfvHMLL5BnYVVtHKfTZNGWIi+Up/wqKCf2iYqgX6IxGB0dJ25veBtUgAUZje4c8SKcpYeovPk56basrpTUim7kA/mUkdlQ==
+ b=rfsgIt/Q9Fl2Yv4aLsQnroakWOQWrTRPG3nMFH1EyR9DCG9FEzf7Xix/7tQHDeWM5xfgyzQ3oU/9/2EkVjljiNGi44kS0BgHpw7E8glRO+hZU8xZTB4BW2u3uxkO5u5qtaDKmz2s+c73NxlXXGdxgpzLQV8fhO+azcLWSSeRUDrfRLvNoPHFu9PUOoO/GljKmQ+gD4iGGYnKwKtjahDnLiEDSaoPixjGzyXbMWTIJEp1tjO0RIcDKvtU5KmrYlLHadtO5D9Uv5n3rXPnFdd7EFvdH7UrUgIYr2hafMp8XFfrKxRD3RkRvErprz67nCfjJnlRQzJj1T6y0uUgCLvAuA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IdqXB7eg1A8Ojjbwv6UnDnXr8xPIsMM/jBXg+e+PxWE=;
- b=AnBdawA13jRTPy96DQt4jEERp1W0BdBX5PrnrguUr6oGkhS8jz38XiGqCgumgj8dMYyM03LnRVOVJvar4/tfGTWQcQ9P36w5hk0Emnv4EBsElCkiU3M205PSVeaXg01VkYCfI89ZQ6G/El7sf/v6EUayXOMLZOhLkYhvcoCbZyh/mV3rcyI2KuFADtZ+WF0bmhTej6nAppUiGbLQxpHdqvcksdfVQpvpLhipj1ORgTx0mwVfJ6dDEw5crrCLfvarAOgcBrV/D53rfTkvHaI//b3MTK6WRYXxwGxXKFjgD3fUviInQ/aZ+zGjp36suX4VMHoF9ekAKF4vZFaCb2Xf7Q==
+ bh=0d/CS1kJOZQFppkMPKlZ33cOEzlQt4zz/MlyIns5M30=;
+ b=h/fb8r7tdlX3S78A4aahJj4uyWVqI7DKV1wRwxSKZlTeYqoPmOQXWmoVds9GA/3kPU/yI6m/+AfqaQGXY/V+fVP+tltFnCstCPQnzQeHcy5yDyQ8X9LUrvNPvnWtzLeZ2YsO21jEK+Xn37iUH/Fs5EAvnOjYibjhbBQCTprdJFo9bspNueLLzupg2CTocEaGU432ozkYSyB2HoP4S0rQHHuI3mWxUqR1QwmGd86RaJiQxzK4XQJ/Db1EK2nlpVywEyFgY1HqV7vJME7Jx/oMh2sEO85PmJU/cJlNthomEZ3/0zix/WHtsagmB/tarAj52MxCP0PhQ5hpHt+dJr86JA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.160) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IdqXB7eg1A8Ojjbwv6UnDnXr8xPIsMM/jBXg+e+PxWE=;
- b=K6h204mCuRwSJy6Ke3QKOh4RkBp6kPJyQAbcv0eqpFiNaKffuQrDboCM+8yOIZoh2KxoWWWjhm0buJgb1PLWKpHgc4j6QMnNs7nKC828VD589511x/9ENnu53pvAKtsAaBnuRuM9HjXGr+Z3v3nDDMYqMH9A1XMb4wSNFEQde7vlhekmRazerA02WWyfNcgRWE+yFpSAYDcUcqXqMOjXNydhOClIRR+Iz1PJqAgML8A3NmvzygNzi4pxE8c70m+fMxEH+IZrVM9xq/Knu+j7Kk8kj/FtKOVU5p/DgNfDSZ14vH2nXbcH6tgBAhiT6t93cHWhvJn/+pXg9+FcCV9dEw==
-Received: from CH5P221CA0006.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:1f2::19)
- by PH8PR12MB7352.namprd12.prod.outlook.com (2603:10b6:510:214::16) with
+ bh=0d/CS1kJOZQFppkMPKlZ33cOEzlQt4zz/MlyIns5M30=;
+ b=SznD5+Tj9drwcXrKSCStInUSctCbw30r+2BwWXdIsEdfLeSTAccyyljbejphWSwMsg4DyV0ZbpYWdzOToIPZGtb8+aYf9uH/K/DXSftq9FrMm/fHM8C0SUQ4xez5PYEH8Z7UZw4FZQgiWkBZ+ZEtI5tlsZzMI9pcDfKWrWPTogVuEVszGyjIn3kFhDOSXzBqZT+dhwnws5WIPjDQIoMdnAuN/5Wkao7nO96gD1XDuQsr+1V7s1fyMqVQo8iLOEpgeEwKcB6VqKrTeDUw/hpRJFnw89N32wvqlpcvmT+1EhiMSsmKNPiYs3+voj77GWzmTmwzuO0CIYsNTdJMYqtRVg==
+Received: from BN9PR03CA0750.namprd03.prod.outlook.com (2603:10b6:408:110::35)
+ by SJ2PR12MB8784.namprd12.prod.outlook.com (2603:10b6:a03:4d0::11) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Sun, 29 Nov
- 2026 11:27:40 +0000
-Received: from BL6PEPF0006C3DC.namprd02.prod.outlook.com
- (2603:10b6:610:1f2:cafe::8b) by CH5P221CA0006.outlook.office365.com
- (2603:10b6:610:1f2::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 11:27:43 +0000
+Received: from BL6PEPF0006C3DD.namprd02.prod.outlook.com
+ (2603:10b6:408:110:cafe::64) by BN9PR03CA0750.outlook.office365.com
+ (2603:10b6:408:110::35) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 11:27:40 +0000
+ 29 Nov 2026 11:27:43 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,20 +81,20 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.160 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.160) by
- BL6PEPF0006C3DC.mail.protection.outlook.com (10.167.249.230) with Microsoft
+ BL6PEPF0006C3DD.mail.protection.outlook.com (10.167.249.232) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 11:27:39 +0000
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 11:27:42 +0000
 Received: from rnnvmail205.nvidia.com (10.129.68.10) by mail.nvidia.com
  (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 03:27:28 -0800
+ 2026 03:27:32 -0800
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by rnnvmail205.nvidia.com
  (10.129.68.10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 03:27:27 -0800
+ 2026 03:27:32 -0800
 Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.8)
  with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport; Sun, 29
- Nov 2026 03:27:24 -0800
+ Nov 2026 03:27:28 -0800
 From: Tariq Toukan <tariqt@nvidia.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -104,9 +104,9 @@ CC: Carolina Jubran <cjubran@nvidia.com>, Gal Pressman <gal@nvidia.com>, "Leon
  Romanovsky" <leon@kernel.org>, <linux-rdma@vger.kernel.org>, Mark Bloch
 	<mbloch@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Shay Drori
 	<shayd@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>
-Subject: [PATCH net-next 1/2] net/mlx5: Avoid RCU synchronization when detaching IRQ notifiers
-Date: Sun, 29 Nov 2026 13:27:05 +0200
-Message-ID: <20261129112706.1797994-2-tariqt@nvidia.com>
+Subject: [PATCH net-next 2/2] net/mlx5: Use a single EQ notifier for core events
+Date: Sun, 29 Nov 2026 13:27:06 +0200
+Message-ID: <20261129112706.1797994-3-tariqt@nvidia.com>
 X-Mailer: git-send-email 2.44.0
 In-Reply-To: <20261129112706.1797994-1-tariqt@nvidia.com>
 References: <20261129112706.1797994-1-tariqt@nvidia.com>
@@ -124,138 +124,168 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL6PEPF0006C3DC:EE_|PH8PR12MB7352:EE_
-X-MS-Office365-Filtering-Correlation-Id: 76004f37-a4e8-4689-c451-08df4e0bc6b5
+X-MS-TrafficTypeDiagnostic: BL6PEPF0006C3DD:EE_|SJ2PR12MB8784:EE_
+X-MS-Office365-Filtering-Correlation-Id: b4ce4e7b-4cd6-477b-ffa6-08df4e0bc89f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|376014|23010399003|1800799024|11063799006|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261022075727099003|261028144727099003|261022105027099003|261026140227099003|261021123027099003|261021121427099003|261026121527099003|261102123227099003;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	BSvpAzaCrcfHW+K+CCkQiWgDTUsKYY4HnrHq0lxHIxsYrZnBJ7JSJ871xaybxQdHrJloocKyxNVO393I3xufxK8w+FtqXu526Py+Ywes4iTleqDlQt2UnjAHo0kQo+vgXLMBz9NEK9yl0DdRTzMxdq1gJky3tT1snZ6pmJ9F+g5zJF7RSct1DoljEop9f4iGbdAezk6ccfeoMe/hUu/hdS/mc0j83nGQ22aE9O9qNQmXpypc20QgSTar0ORlhE4N3mFLK5egDGmeenJds3Fbn1zuN5M9WOTQQwxSWl4hMiaa2KBlQ6UmXaGx5J2U9wB1HnhoHLP7IBDobSbw/SBmQTPU2pbM+YVEbY6pN5WA34F6prRQd61kYS+UWtOTU6OwgCjZEIz2sh/TKoNBrX7OQ9VI3/L40zO308jGVj0iiMGNDQ6khfNXdeJ7knawX1qVhyMRJhBa+Qkdl+DUyoCHwrI1ssvlzrx9OtzSUKXY+gs8L72wXHcXtHISiJ7w6hS7Yw5vuBWP7ssh4NrBimW1xOYtYwC4FXGCikGjXecwq0GaA7yeM8Z6woWsWKzOVgcVE42l3lFtoKrQydaJTVqD7x29DaYzBqc25qZec5PGstnAjiebkpMowtSvTPqhIWWkoYME+IfZsLQyGCdlBgtdflxhixlVaqRz+a94XxacVynfYAxMVbdr4VGRQcCriWEVH06Y67wrrz+8gBOyNIdRug==
+	2hyiw1FhHgYa59QKRHjbV9G+B4t9DY2D4AyT/lw0c+9Y240Bed0zGfcpsFuYXk/swkefYeTbQjCWgCoyVwt1Uvtj0tTlKtfWHPK547dDpMnqjnyBk6Mr1MZsLsfJMsZYbReqBigRWWu47kCwCKzjyROYAEfyRYiHxawBppns3d8zXlybzEINejt5GeEUDXySqx6KxDk8zt8jf2r8kmFUdX9a0RhDx5iQOyR0dJvQUVfsWXI4Ut2aLEIP4y2lLwkx4toJEreviZQGNwkk+4mvf0C2nbNI7GUY6O7MOtMWkZkQG60Kj8cBB+4HCsC6nU08TcgSie4KqigeiqBbAjuYLrP1QIqika1/UQ+s6h5jzP+w4eDVndMp8NFqhcl684J81tK2op2Xa7bzUv65vmOzPAmJkU50V8gwztUmr/XVK1pm8MaI/SnLsKKtrVQ9hG/XwnJhBsPOw1f8FTryU6r/iC8caoL4gQimGZkHFhsgY0SQtnADRbnXyi3QK2vF3Ef1PK3UJokGDOAPkNjXJIeBjeQGiRAqXQGJILUOh+RTOYYO5tfXxB0kj1SZ1WVonk9S9nX4TrgQ3DOnPBTpE6hHhPWcG62k/wDNwat+nWsvoeathmKayD2YVbbSeHpp6Uq3N+zI8WUEd4FAJHvH0sXGyGLTmrJJGM9UOS9z2vGn8XtGKE0FhNeoprJzsadgeuQPfovfNUEzFyf/aRyNhBk8Og==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(376014)(23010399003)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	tvD1e+4yV8CO6n3GL5/lHTaAzrU6aG9aWyqEx3hUoNSmnbIZgEE3fTBNrrbBxPo82dXcRjVs5T+V1DUjSZAYrVz35UumdAiP6o0O4wu7gPUYo9xwTtc9UsuYzLKHw6WVtOEXu3r2gw2CmBYbLOOrKnlw1ynJsfcwcNYy4TFn6Obd1th4g10PB/OL7TC/9i3Qa7x3fYVGrxCJFSXFTnpzrmE8MA3oQS9oMTcgHwcL+BBRArQ3QMiTP4rD89YdEufVurQsawJw2NTVDezb9chYXKSnkA7MqlUtrPBgDPeRvb/9L33Y0wDGLyxuDJTLO+W0jAisLrT8uzx5c9VrT34TbimJaHjirLxg3pD1BOBcl76WJQe6hg7rV/Ll5sJoBblPBhLsck/t7w7VogT3yIlLqep2Y8nSyDsPPKPa5R12zEyuFKsdpvgZtKZyitfvgaiH
+	hYksmfnnzyrM7NaU+0LoNG66W4jCdYXoX4vi+3lWuVWNyP/LBod0PVDeHjS9mk/a5o7EkSWeJMBW5yrc0Yc8KL1Ng5xELTIUvfZLLnf5iqqLuygyZhpXMhpK97dJAX/MdKOP1Jg09TteVoHa4q+gb/aMfh2NYq2pJHMT5mouNg0PdGKPb7LHJE6txExPPvhIc7iBMRityXGzIUyXZQZdFAzMX3FdKhCKp5IHpeAQucDUNnyieaLaWuFbtjDKDbyhA6hMZ/G/LJQQu4U66XnTLxhR0k+q2HwSdj49+4lSUhKWuMWoy1yr8s86RvA3PND2r8qaWe2BnPma1knDI4NjH0p0C4ETSkMaWoixRcsKZQKkOyFuBG/5HgQvc1c/6YYTVjoENLzQVif8SaeVUQiYzsg4k4MnjzDKmq6/zEI5mNOLs9PUPJWqAnGijZqtLbGk
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 11:27:39.3580
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 11:27:42.5830
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 76004f37-a4e8-4689-c451-08df4e0bc6b5
+X-MS-Exchange-CrossTenant-Network-Message-Id: b4ce4e7b-4cd6-477b-ffa6-08df4e0bc89f
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BL6PEPF0006C3DC.namprd02.prod.outlook.com
+	BL6PEPF0006C3DD.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7352
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8784
 
 From: Carolina Jubran <cjubran@nvidia.com>
 
-EQ teardown unregisters IRQ notifiers individually, with each
-unregister waiting for an RCU grace period. This introduces
-significant latency when destroying multiple EQs.
+mlx5_events_start() registers 18 EQ notifiers, one per event type
+handled by the core, and mlx5_events_stop() unregisters them one by
+one. Each unregister waits for an RCU grace period, which adds
+significant latency to device teardown.
 
-The IRQ notifier chain is walked only by the handler of the same IRQ,
-so once a notifier is unlinked, synchronize_irq() is enough to ensure
-no handler still uses it.
-
-Use a raw notifier chain and synchronize_irq() instead.
+Register a single NOTIFY_ANY notifier and dispatch the events by type,
+so mlx5_events_stop() waits for one grace period instead of 18.
 
 Measurements of "rmmod mlx5_ib mlx5_dpll mlx5_fwctl mlx5_core", with
-rcu_expedited=0, two PFs, and 72 channels per PF:
+rcu_expedited=0, two PFs, 72 channels per PF and with the IRQ notifier
+optimization already applied:
 
-Before: 6.316 s, 239 synchronize_rcu() calls
-After:  4.287 s,  89 synchronize_rcu() calls
+Before: 4.287 s
+After:  3.878 s
 
 Signed-off-by: Carolina Jubran <cjubran@nvidia.com>
 Reviewed-by: Shay Drori <shayd@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 ---
- .../net/ethernet/mellanox/mlx5/core/pci_irq.c | 28 +++++++++++++++----
- 1 file changed, 22 insertions(+), 6 deletions(-)
+ .../net/ethernet/mellanox/mlx5/core/events.c  | 78 ++++++++++---------
+ 1 file changed, 42 insertions(+), 36 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c b/drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c
-index 2bcafc572a42..4bf1af8ef205 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c
-@@ -4,6 +4,7 @@
- #include <linux/pci.h>
- #include <linux/interrupt.h>
- #include <linux/notifier.h>
-+#include <linux/rcupdate.h>
- #include <linux/mlx5/driver.h>
- #include <linux/mlx5/vport.h>
- #include "mlx5_core.h"
-@@ -28,7 +29,9 @@
- #define MLX5_EQ_SHARE_IRQ_MIN_CTRL (4)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/events.c b/drivers/net/ethernet/mellanox/mlx5/core/events.c
+index 4d7f35b96876..56c06edd6770 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/events.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/events.c
+@@ -27,36 +27,10 @@ static int pcie_core(struct notifier_block *, unsigned long, void *);
+ /* handler which forwards the event to events->fw_nh, driver notifiers */
+ static int forward_event(struct notifier_block *, unsigned long, void *);
  
- struct mlx5_irq {
--	struct atomic_notifier_head nh;
-+	/* Walked only by irq_int_handler(), see mlx5_irq_detach_nb() */
-+	struct raw_notifier_head nh;
-+	spinlock_t nh_lock; /* serializes nh updates */
- 	cpumask_var_t mask;
- 	char name[MLX5_MAX_IRQ_FORMATTED_NAME];
- 	struct mlx5_irq_pool *pool;
-@@ -213,7 +216,9 @@ static int irq_get(struct mlx5_irq *irq)
- 
- static irqreturn_t irq_int_handler(int irq, void *nh)
- {
--	atomic_notifier_call_chain(nh, 0, NULL);
-+	rcu_read_lock();
-+	raw_notifier_call_chain(nh, 0, NULL);
-+	rcu_read_unlock();
- 	return IRQ_HANDLED;
+-static struct mlx5_nb events_nbs_ref[] = {
+-	/* Events to be processed by mlx5_core */
+-	{.nb.notifier_call = any_notifier,  .event_type = MLX5_EVENT_TYPE_NOTIFY_ANY },
+-	{.nb.notifier_call = temp_warn,     .event_type = MLX5_EVENT_TYPE_TEMP_WARN_EVENT },
+-	{.nb.notifier_call = port_module,   .event_type = MLX5_EVENT_TYPE_PORT_MODULE_EVENT },
+-	{.nb.notifier_call = pcie_core,     .event_type = MLX5_EVENT_TYPE_GENERAL_EVENT },
+-
+-	/* Events to be forwarded (as is) to mlx5 core interfaces (mlx5e/mlx5_ib) */
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_PORT_CHANGE },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_GENERAL_EVENT },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_OBJECT_CHANGE },
+-	/* QP/WQ resource events to forward */
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_DCT_DRAINED },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_PATH_MIG },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_COMM_EST },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_SQ_DRAINED },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_SRQ_LAST_WQE },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_WQ_CATAS_ERROR },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_PATH_MIG_FAILED },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_WQ_INVAL_REQ_ERROR },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_WQ_ACCESS_ERROR },
+-	/* SRQ events */
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_SRQ_CATAS_ERROR },
+-	{.nb.notifier_call = forward_event,   .event_type = MLX5_EVENT_TYPE_SRQ_RQ_LIMIT },
+-};
+-
+ struct mlx5_events {
+ 	struct mlx5_core_dev *dev;
+ 	struct workqueue_struct *wq;
+-	struct mlx5_event_nb  notifiers[ARRAY_SIZE(events_nbs_ref)];
++	struct mlx5_event_nb notifier;
+ 	/* driver notifier chain for fw events */
+ 	struct atomic_notifier_head fw_nh;
+ 	/* port module events stats */
+@@ -372,6 +346,42 @@ static int forward_event(struct notifier_block *nb, unsigned long event, void *d
+ 	return NOTIFY_OK;
  }
  
-@@ -281,7 +286,8 @@ struct mlx5_irq *mlx5_irq_alloc(struct mlx5_irq_pool *pool, int i,
- 		irq_set_name(pool, name, i);
- 	else
- 		irq_sf_set_name(pool, name, i);
--	ATOMIC_INIT_NOTIFIER_HEAD(&irq->nh);
-+	RAW_INIT_NOTIFIER_HEAD(&irq->nh);
-+	spin_lock_init(&irq->nh_lock);
- 	snprintf(irq->name, MLX5_MAX_IRQ_FORMATTED_NAME,
- 		 MLX5_IRQ_NAME_FORMAT_STR, name, pci_name(dev->pdev));
- 	err = request_irq(irq->map.virq, irq_int_handler, 0, irq->name,
-@@ -325,6 +331,7 @@ struct mlx5_irq *mlx5_irq_alloc(struct mlx5_irq_pool *pool, int i,
- 
- int mlx5_irq_attach_nb(struct mlx5_irq *irq, struct notifier_block *nb)
++/* Dispatch internal events through a single EQ notifier. */
++static int mlx5_event_dispatch(struct notifier_block *nb, unsigned long type,
++			       void *data)
++{
++	switch (type) {
++	case MLX5_EVENT_TYPE_TEMP_WARN_EVENT:
++		temp_warn(nb, type, data);
++		break;
++	case MLX5_EVENT_TYPE_PORT_MODULE_EVENT:
++		port_module(nb, type, data);
++		break;
++	case MLX5_EVENT_TYPE_GENERAL_EVENT:
++		pcie_core(nb, type, data);
++		fallthrough;
++	case MLX5_EVENT_TYPE_COMM_EST:
++	case MLX5_EVENT_TYPE_DCT_DRAINED:
++	case MLX5_EVENT_TYPE_OBJECT_CHANGE:
++	case MLX5_EVENT_TYPE_PATH_MIG:
++	case MLX5_EVENT_TYPE_PATH_MIG_FAILED:
++	case MLX5_EVENT_TYPE_PORT_CHANGE:
++	case MLX5_EVENT_TYPE_SQ_DRAINED:
++	case MLX5_EVENT_TYPE_SRQ_CATAS_ERROR:
++	case MLX5_EVENT_TYPE_SRQ_LAST_WQE:
++	case MLX5_EVENT_TYPE_SRQ_RQ_LIMIT:
++	case MLX5_EVENT_TYPE_WQ_ACCESS_ERROR:
++	case MLX5_EVENT_TYPE_WQ_CATAS_ERROR:
++	case MLX5_EVENT_TYPE_WQ_INVAL_REQ_ERROR:
++		forward_event(nb, type, data);
++		break;
++	default:
++		break;
++	}
++
++	return any_notifier(nb, type, data);
++}
++
+ int mlx5_events_init(struct mlx5_core_dev *dev)
  {
-+	unsigned long flags;
- 	int ret;
- 
- 	ret = irq_get(irq);
-@@ -333,7 +340,9 @@ int mlx5_irq_attach_nb(struct mlx5_irq *irq, struct notifier_block *nb)
- 		 * on non-existing IRQ.
- 		 */
- 		return -ENOENT;
--	ret = atomic_notifier_chain_register(&irq->nh, nb);
-+	spin_lock_irqsave(&irq->nh_lock, flags);
-+	ret = raw_notifier_chain_register(&irq->nh, nb);
-+	spin_unlock_irqrestore(&irq->nh_lock, flags);
- 	if (ret)
- 		mlx5_irq_put(irq);
- 	return ret;
-@@ -341,9 +350,16 @@ int mlx5_irq_attach_nb(struct mlx5_irq *irq, struct notifier_block *nb)
- 
- int mlx5_irq_detach_nb(struct mlx5_irq *irq, struct notifier_block *nb)
+ 	struct mlx5_events *events = kzalloc_obj(*events);
+@@ -402,22 +412,18 @@ void mlx5_events_cleanup(struct mlx5_core_dev *dev)
+ void mlx5_events_start(struct mlx5_core_dev *dev)
  {
--	int err = 0;
-+	unsigned long flags;
-+	int err;
+ 	struct mlx5_events *events = dev->priv.events;
+-	int i;
  
--	err = atomic_notifier_chain_unregister(&irq->nh, nb);
-+	spin_lock_irqsave(&irq->nh_lock, flags);
-+	err = raw_notifier_chain_unregister(&irq->nh, nb);
-+	spin_unlock_irqrestore(&irq->nh_lock, flags);
-+	/* The chain is walked only by irq_int_handler(), so waiting for
-+	 * in flight handlers is enough to stop using nb.
-+	 */
-+	synchronize_irq(irq->map.virq);
- 	mlx5_irq_put(irq);
- 	return err;
+-	for (i = 0; i < ARRAY_SIZE(events_nbs_ref); i++) {
+-		events->notifiers[i].nb  = events_nbs_ref[i];
+-		events->notifiers[i].ctx = events;
+-		mlx5_eq_notifier_register(dev, &events->notifiers[i].nb);
+-	}
++	events->notifier.nb.nb.notifier_call = mlx5_event_dispatch;
++	events->notifier.nb.event_type = MLX5_EVENT_TYPE_NOTIFY_ANY;
++	events->notifier.ctx = events;
++	mlx5_eq_notifier_register(dev, &events->notifier.nb);
  }
+ 
+ void mlx5_events_stop(struct mlx5_core_dev *dev)
+ {
+ 	struct mlx5_events *events = dev->priv.events;
+-	int i;
+ 
+-	for (i = ARRAY_SIZE(events_nbs_ref) - 1; i >= 0 ; i--)
+-		mlx5_eq_notifier_unregister(dev, &events->notifiers[i].nb);
++	mlx5_eq_notifier_unregister(dev, &events->notifier.nb);
+ 	flush_workqueue(events->wq);
+ }
+ 
 -- 
 2.44.0
 
