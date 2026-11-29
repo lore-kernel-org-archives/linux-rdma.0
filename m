@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795955490;
-	b=wnSgHXWMHtMTtz6LQEL14DF2z+vgPkV8mgSGjHqJOGiFssqrXhFZlcXW7RH4phrdYCGG
-	 TKp+wo/ALRv1iIzhWO17mjm1h74tkbOB21OrGddw+iQJxlelqYnOgS/FGCBWDXkq4qJEY
-	 iLBrmUAFDrFN6yHFdU8HkuJi8WfB8pMnOBNM5g1+p97fDcEoKEi3NDgBs9xXuT2c8TLdF
-	 lq1aHImLnLu+blJsj4H2+VgUC4mzOxLB5nrUWbzZHDkzNJeZawHj9QZ0ZcvjhTENR8ULX
-	 fhebT1snd96zqSyTC58tbb6jNxp0Vp9D86f2PTg2M1chIPj3HbdDOIvzN7R3XLgViJA==
+	t=1795955766;
+	b=bpmwXhuC7khc/NT4WGw/q+lFZMTBG4+cUuEyYVXX2xfta6CdXc2CfZPAjRlD1SE4Io4+
+	 Ku0MSmuEpK3iy/dZGRDzzmweUezjq7xp1kNvRhjS+Y0X2itSZXm8gZ78OxM9kVCrGcGzM
+	 maZiNQJ0LnglRtXVOKkywi/Te8p79jSKHzzAu1/NEob8B7atB74LB238MXbVPw7M9vp74
+	 K3DNX8ywRACLzeKbopODxYpwWT7eYySfsTyr7dP8CLWygUHiMLfTTKtsVfdObb144faF1
+	 3zCnFmxQxCFPAkQ7DydjkrestbmaQfI5GaX3ceMUtT3s8G3q2YICVqj5litD6KFLgDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955766;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=6GeEDrrJ/qOQAY5/vSdXRTh7AJFIDoGq99dZnODKzAw=;
-	b=GG98NMr3eEDehHYql7tom/5BL8iJQyXKdmzOYy0hKNjCvRhptQI8Z81BXYCr14xaTN65
-	 BJXPuJi9hkKIxVZaOz9XsN61cNfkr+kjkaw+Uhz6WRwOsrNj68MGEMzuhA+xtcMrWAn5W
-	 bXiSFnBE5B1l2bjoNrDwGr/9DGnZaZ6m2LY06y60hPZt1zX8/f/J9i0LycDH9rCvpcqkl
-	 KALX96D9UKiXeVUgSBo0W6bwEuKCOrYNP+szCKSldyZsIygPsAnQZaU+ANqsD3yxHKqQ8
-	 S1YexS8wzED5TbSvtC6gfbJ5EVRg07/uXwr5F/8LHgghI9P7iOhCMUCg42T7exSl6TA==
+	bh=OL4Iq119Jc/1l6KFwhM3T2P6H/ELSBFHrcug/h/tgGU=;
+	b=HdzcpXyVt9YWQRLKt8SMKsKpozJn5BPdkuNgvIBEowL+4ZKGcsGXWq84O7aFpBa6Y7A8
+	 VVWIws2TF4bVLDnle83maM6gt9luiDRECFO2E8HCYLPxNw0pVLNEjJKJcBr4pfsQbew0U
+	 kG0AlGHkN2huvOZR7lbnNrBKpNbBQRLsVM1b1TuJkWA56F+EQXxDGOKBZf5Ou8b7Omw9m
+	 eyOgwxd0z7UI86N0VyOxllkSSpHser/4QEQNgmSiPrd/tuA8X+vu4BXu3lmXQN/TNDyhk
+	 1kT5j7TZmnRAyhpGoNT74O2Wzkfwakg87C743u2DcW7VpNdiQ3JvysOjJ1wi70FJUyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMZoomjd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4CQGhzq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A532606A31C;
-	Sun, 29 Nov 2026 12:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D7A606A323;
+	Sun, 29 Nov 2026 12:36:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMZoomjd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205A11F00896;
-	Sun, 29 Nov 2026 12:31:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4CQGhzq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DCAB1F000C1;
+	Sun, 29 Nov 2026 12:36:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955489;
-	bh=6GeEDrrJ/qOQAY5/vSdXRTh7AJFIDoGq99dZnODKzAw=;
+	s=k20260515; t=1795955765;
+	bh=OL4Iq119Jc/1l6KFwhM3T2P6H/ELSBFHrcug/h/tgGU=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=fMZoomjdLTlu6t3eXkhkRwf+bwgb/M8koHnV4wjQbxzQ9cQhD0hG/8VtmkhwkzQEX
-	 konORT+cdFcM6+0yrx7dXVaLCRlmOcdEWMmI68DtBY0dBa7IpltNw3W4/I/qzZKoqt
-	 7pfF+XH7Q70v8xLoW5SUmC8+m5JqAHlpbVwRRnNLZ5NEVAmjlOmtG0N2FIaxvc2hnq
-	 OsI8Emnd2Hu1S/1kptnI2xU/lKZBNXWymQu4kFD9plof0h9aD9bVj+JgDczY7Y4QKJ
-	 TEPCZAkdLJSQ7m9wa6EiUeaEIZ5nn7HCjB+WX3tMDvqVNSAOOg3bxvBTTkgccdRhd3
-	 6bCpiVJEFI5UA==
+	b=J4CQGhzqGucUFLO2ymUA1XTsYHCNmlcH8XAIsRIRLOZs5ADnUj+9uVBy/1KJ+VPI9
+	 I3RZlk29pRgWqZPp8KZu36QbprUAiu862CvAzihx/I0Owu3xQqncg5Y/V5VchWrRof
+	 dTXPiKMQpX4E3SMGyNKRxpbm+mjACaDhofF632ngUFLDyq5fyr2Vi+Rtew9xA6zfpw
+	 xLXlIgb+DjatjEg9efQQJ4DQtIbHATGv9iu3qGGX1r/ucZowYnmnQ1aCbjeOrHwkXM
+	 4lmvUVyvULmuzH1rLBVV9n+mHLH0WoHqZdQq5l9JFiFXxX51In4KPctU04gKgeCLXK
+	 f87Yt6MwY9NPg==
 From: Leon Romanovsky <leon@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Edward Srouji <edwards@nvidia.com>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Akiva Goldberger <agoldberger@nvidia.com>, 
- Michael Gur <michaelgur@nvidia.com>
-In-Reply-To: <20261128-mlx5-sd-prep-v2-0-751878123711@nvidia.com>
-References: <20261128-mlx5-sd-prep-v2-0-751878123711@nvidia.com>
-Subject: Re: [PATCH rdma-next v2 00/11] RDMA/mlx5: Preparation for SD
- support
-Message-Id: <179595548593.1476292.12697977062439372489.b4-ty@kernel.org>
-Date: Sun, 29 Nov 2026 14:31:25 +0200
+To: Zhu Yanjun <zyjzyj2000@gmail.com>, 
+ Andrew Stellman <bugs@stellman-greene.com>
+Cc: Zhu Yanjun <yanjun.zhu@linux.dev>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261128191732.30232-1-bugs@stellman-greene.com>
+References: <20261128191732.30232-1-bugs@stellman-greene.com>
+Subject: Re: [PATCH rdma-next] RDMA/rxe: Release responder MR on receive CQ
+ overflow
+Message-Id: <179595576258.1478132.2686542613834297770.b4-ty@kernel.org>
+Date: Sun, 29 Nov 2026 14:36:02 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,45 +65,59 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15-dev-3ae27
 
 
-On Sat, 28 Nov 2026 15:01:13 +0200, Edward Srouji wrote:
-> This series prepares mlx5_ib for Socket Direct (SD), where one IB device
-> spans several core devices, one per PCIe function. Today the driver
-> assumes a single core device per IB device and reaches it through
-> dev->mdev all over the code.
+On Sat, 28 Nov 2026 14:17:32 -0500, Andrew Stellman wrote:
+> When rxe_cq_post() fails in do_complete() because the receive CQ is
+> full, rxe_receiver() goes from RESPST_ERR_CQ_OVERFLOW straight to
+> RESPST_ERROR and skips cleanup(). For an RDMA WRITE with immediate
+> data, qp->resp.mr keeps its reference, so deregistering the MR while
+> the QP still exists waits for the pool timeout and then warns:
 > 
-> Instead, each call site now finds its core device through the resource
-> it works on: QPs, SRQs, AHs and MWs through their PD, and DEVX objects,
-> UARs and mmaps through their ucontext. A CQ and an MR store the core
-> device they were created on, since they cannot always reach their owner
-> when they need it. The SD series can then change where a resource lives
-> in the resolvers, without touching the call sites.
+>   rxe0: cq#4 rxe_cq_post: queue full
+>   ------------[ cut here ]------------
+>   WARNING: drivers/infiniband/sw/rxe/rxe_pool.c:212 at __rxe_cleanup+0x230/0x2bc, CPU#4: cq_overflow_rep/371
+>   Modules linked in:
+>   CPU: 4 UID: 1000 PID: 371 Comm: cq_overflow_rep Not tainted 7.4.0-rc4-g7cd8495c0f16 #18 PREEMPT(full)
+>   Hardware name: linux,dummy-virt (DT)
+>   pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+>   pc : __rxe_cleanup+0x230/0x2bc
+>   lr : __rxe_cleanup+0x22c/0x2bc
+>   sp : ffff8000827f7680
+>   x29: ffff8000827f7680 x28: 0000000000000000 x27: 0000000000000000
+>   x26: ffff8000827f7a20 x25: 1ffff000104feeda x24: 0000000000000000
+>   x23: ffff0000c1898c10 x22: 0000000000000001 x21: ffff0000e0b8cf48
+>   x20: ffff0000c1898c28 x19: ffff0000c1898c00 x18: 0000000000000000
+>   x17: 0000000000000000 x16: 0000000000000000 x15: ffffb8805418cf00
+>   x14: ffff00029d6ba300 x13: 0000000000000006 x12: ffff600018313187
+>   x11: 1fffe00018313186 x10: ffff600018313186 x9 : dfff800000000000
+>   x8 : ffff0000c1898c30 x7 : 0000000000000001 x6 : ffff600018313186
+>   x5 : ffff0000c1898c30 x4 : ffff600018313187 x3 : 1ffff000104feeb2
+>   x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
+>   Call trace:
+>    __rxe_cleanup+0x230/0x2bc (P)
+>    rxe_dereg_mr+0x6c/0x1d4
+>    ib_dereg_mr_user+0xdc/0x220
+>    uverbs_free_mr+0x38/0x60
+>    destroy_hw_idr_uobject+0x6c/0xc8
+>    uverbs_destroy_uobject+0xc4/0x5e0
+>    uobj_destroy+0x64/0x110
+>    ib_uverbs_cmd_verbs+0xa5c/0x31a0
+>    ib_uverbs_ioctl+0x184/0x2a4
+>    __arm64_sys_ioctl+0x128/0x1a8
+>    invoke_syscall+0x74/0x2c0
+>    el0_svc_common.constprop.0+0xac/0x230
+>    do_el0_svc+0x40/0x58
+>    el0_svc+0x38/0xa0
+>    el0t_64_sync_handler+0xa0/0xe4
+>    el0t_64_sync+0x198/0x19c
+>   ---[ end trace 0000000000000000 ]---
+>   rxe0: mr#4 rxe_dereg_mr:  cleanup failed, err = -110
 > 
 > [...]
 
 Applied, thanks!
 
-[01/11] RDMA/mlx5: Enforce dev/mdev naming for device pointers
-        https://git.kernel.org/rdma/rdma/c/147f90e88ca227
-[02/11] RDMA/mlx5: Rename to_mdev() helpers that return an IB device
-        https://git.kernel.org/rdma/rdma/c/48698012f2a24d
-[03/11] RDMA/mlx5: Select the PD and SRQ core device through the PD
-        https://git.kernel.org/rdma/rdma/c/fa96aece91ca47
-[04/11] RDMA/mlx5: Select the core device through PD for QP commands
-        https://git.kernel.org/rdma/rdma/c/97ea184a768c1a
-[05/11] RDMA/mlx5: Cache the MR core device and resolve the MW's via its PD
-        https://git.kernel.org/rdma/rdma/c/1e13941d12a7f3
-[06/11] RDMA/mlx5: Select the AH core device through their PD
-        https://git.kernel.org/rdma/rdma/c/318d14c1447cd0
-[07/11] RDMA/mlx5: Select the QP core device through its PD
-        https://git.kernel.org/rdma/rdma/c/582902d8df8fab
-[08/11] RDMA/mlx5: Resolve core device from ucontext for DEVX resources
-        https://git.kernel.org/rdma/rdma/c/889356b6e27676
-[09/11] RDMA/mlx5: Cache the CQ core device and resolve it via cq_to_mdev()
-        https://git.kernel.org/rdma/rdma/c/606d9a123dc0cf
-[10/11] RDMA/mlx5: Resolve the bfreg UAR-index core device from the ucontext
-        https://git.kernel.org/rdma/rdma/c/6e2dcaca0d5bb8
-[11/11] RDMA/mlx5: Resolve UAR and mmap core devices via the ucontext
-        https://git.kernel.org/rdma/rdma/c/b0e77cee288556
+[1/1] RDMA/rxe: Release responder MR on receive CQ overflow
+      https://git.kernel.org/rdma/rdma/c/a8671ee9bde181
 
 Best regards,
 -- 
