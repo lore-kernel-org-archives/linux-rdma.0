@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943623;
-	b=YU95MRcy6TI72NQLbLWHeKlKfSSFEAlXCEBOkk3q+VJvajLZ59rJzV6o5pSyePxHjySW
-	 QpvOe9GLYLyhCJ78uwQHcfcQq/KbecmhSjp4NYAtyIHKeCcf7doYGqeA3ILLlwcRQEx4t
-	 Hz6+CgyzeM/sBa5Sl8z+7oKl0+lw7MxlVTo6Nc76BSPUVE8Q440nLL2xZvkcgOe4zJd3z
-	 yBWnsnLQ9TYi20QS0lKtWDj7/RrYRpIqGWqZUAMpSxjcNmmzrCgRzUSQFk08YcuQQW6zI
-	 y6G0l1OhMSx9gpvyZr+Et9WBAbc8A7raMDxE59CoooM4svPtgDKclfbYFS2GATn2GbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943623;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=7aEb9yQkq3mKbatSrEDjdwnrg15lj9zZaza3e08xbfs=;
-	b=Zlb2iJhZfsbYAelIECdq9bD0+l7o4OVVNXpYcyWl8/yjQqeEkS895fCoJLMqpVsdVvi/
-	 +f05u0mjI8GvK5F1x+tQ1oR5fhgPdJUl31C76yIdkd0NhXK3Alb8gocRQFfPeTx6lbrYj
-	 tFkfcS2wb4zNaop/BMPtU7EdvQVHhwtmRNi0xfb8hqSUlfU7w/H4NFaccY0dJBR6lfbGd
-	 Xyv3aPt/fK6mPlU/15s8Cy66y1zMrgdxH+h75F4qKxgeigINWJRA/rnfSCCx9QBfjcSYE
-	 Eg11Rp0VQSg7NQdLaBGUwNQ6TXyMhgQIh1OaeWJhT6GbdeNx3jEZMqXwAO77VLU4ffA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795943783;
+	b=fn/2INZ5QgNgNvl6lhlXId37UdDXUZVziYa5p6VuIDJt8piaQeo16tS0dDG+9y+IiOHJ
+	 gzjeyPEM7M+SB1jlHLWUV02EKFk2mw9ePCVDiQwxD+eKfxQXxbUvE4+1pvKeiEymr6ony
+	 g4Hnt1nORKkqj6lnwXp6tsbDdBI0PC5lnzG1xA2gNiZGYcZvQgRQy0LWhdWmkYOFFzUNZ
+	 RwaZb/HRudUht3pEJ05UzjN1UNJ69Nla812Ekzk7pb1XiB+HAfUBUuSYLNHXulmVcO0U2
+	 7VVdyt7DzKqUXnkvHOTxoAq9qjDWf8M0nco1JMotLAvYebxKDiHRjGcM3tW0vZzbRcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943783;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=td5FBvcQVqHpzEWJ3oUYFvKVD94Lm7YAtXmO5p4bK98=;
+	b=2CiPePpmdKSoBDtFEOComrTWfKRdWKH8103FiTj9xyWXD0YSHep0thqJB0tXEV5SMSE+
+	 cdNoH5YKHuaOhymvMhE5aHzcQvPO8W9buZGtpeos4ifj3zJH4FRV9tZpztMRNUSWfiGdJ
+	 E6W2wJ+qCVxP2uQmEP1vijx6C7I7qLW0DFvBmcGrMnaPlnsqKXbZg9P/jACwFqlB3rVdj
+	 GmOo3Z4Jap/lxB4WNtm15eL28lhjy+dAjEi1yxNoImkFPwRwgBkBEXQ3ew+SbKwu8CCWT
+	 Uf1SgV7xkKZAlmoPDfgK0HAwBZM3ltZRy8RNxdqEGBKKSH3+Jkkw1vYPM8uZxWQbqXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kAYyCsy5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.16
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011016.outbound.protection.outlook.com [40.93.194.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 228F3606A32A
-	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 09:13:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 228F3606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5384e381fbbso8133457b6e.2
-        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 01:13:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795943622; x=1796548422;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7aEb9yQkq3mKbatSrEDjdwnrg15lj9zZaza3e08xbfs=;
-        b=s7A1w0XUBgLI8n+c9sDexL5FQ34UxjUFGBfSrlEHC4NpAhiG6gIPWGek3Z3k0wL9w0
-         uDxHmbqmmYDwHGCqx6RWrF+zki+YSAqmBQhDv2NyKsjp6YVEoT9V45O+Al3q8EBUbznN
-         tJMXXkSZcRkA+2NDITbTMoUqm/uqUbfrzI0C16wx3u0UNy6DvOQRxuFVqq2JlnrMVbnE
-         QeSEYZ4bDnVfTaq0Zx65fAGA8sJ/48LHEqxjOzk2PyFYnnGCSME8+JIqbzsrwzt7k9iI
-         zRlRdZ8U7L9QIppi1vXFqhg718famPiSNJyebPpJEnOo83/IstZ+3lQdBT/9wFZ53H+x
-         8M9w==
-X-Forwarded-Encrypted: i=1; AL+hErHntbCdELy6IfyB0q5KHky02MC38416Gw6K+aPl8CrBwYrTyeS53R4XXX19t6i49xj+ecBzUl+tZdvc@vger.kernel.org
-X-Gm-Message-State: APuU4Z9w5TrLId4ig8jECdFfRmcOfkK++LclYaZfd6KkLy4/DVwziWAP
-	F2zF+iQrtFSnkzjAZSfevfGcdWpuWOFKH1vvIKuZwwh7meS0jpQR6X9laM9G5LdosJtf8I5Qb7h
-	ZvAERAPaG3NYRXMu6tcTrx7ak5j6C5xBoZMEoysNF/9HyQZbdv01Qy2aCtpE=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9A9606A325;
+	Sun, 29 Nov 2026 09:16:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F9A9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kAYyCsy5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=exoEi5OLwq/wQv+iPYSFSo3dWFm7r3wuGQUhha051y55F2KH9iw7+6gjIws6zwb0qjino0PoOuSOWxb/lIWjmjnPaChyGgdrDsFeBeYgZpyszKKdb5CeLW8HsHWxcpMiSBVvn9h0q9sxRg/LsCVl3/NSSKQpfm6lt8ya02GtZzOiiZ9nkJsyxjsjew4IuXt53tIsmykjEVb5/wx2rAIjzibPEFBK2TP8YHYWGtdrtMwkZfcTqVWSIGeJFVHXyCLpg2XCcBqR9wSmpwzso49ERdnI5CQrZidIrHLvvf4/OyaGVTolhUhvv4nTBmQDhFEixquY4R8EmIKIyFn+AojtVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=td5FBvcQVqHpzEWJ3oUYFvKVD94Lm7YAtXmO5p4bK98=;
+ b=PHWkHWznPN6g5XGyO1YqnMA7Iy+CLMLQY5oLmYg3SL3L46tKueGOOJk3L3TS6Vj7Wu93EEvpcdxwwSjnJlueSQ7CqOWNSxvaw5P56W0OnC6duFUjrJGJdVQ/ePfT0HgbCQOzT0MBPFdsGogemamYPHYMd0nNNMjFgw7OfeN/dxDr4/0UopsAycUQ9oCvIIWSg1DbPqEcrJX5BWEP4/SpzR3CzKoJB5jYgck/ObM8NJ/vn4UMedyFQdfbJ7tAUd4jZE0kd4j1JpBItFEa8niB3cLZvCmD8RpindWr+kj/TYi9cuuyfWEz+bFVcaeazpKoEgUWv5w02UmJs5Y6uGLJBA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=td5FBvcQVqHpzEWJ3oUYFvKVD94Lm7YAtXmO5p4bK98=;
+ b=kAYyCsy5Qyjhv+ldvRXAwbzsLraqgoBuN3Yvo6DKJfDW/wdQAW3PW3Bg31LcMa7p/jOa9Hw1ivMd5Q7a59cnPjLHUsC35grwSWp2G9lXLEFN4yNZkuDlb39BlegScSCmTS0QAJNXzAQk2fDEthQK3D3ZTD1q7F9PRsNaKJ/t2l4R6EqNP582OhLqp4fu6njdZcflkkrT3udHOzS5uJ0qqfZTixD8iAospbI/cOJKFBDaLCF9eThb7JtZ8+H5OGBmbO83ZiEd8QhPmS8HBbWQAXwUR8YJwWXlXjsOaJ5ET+qZK4rX3tfmRLLKOsWO4x0ibhpg4sTPETsakY+UhnlSDg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15) by IA4PR12MB176581.namprd12.prod.outlook.com
+ (2603:10b6:207:141::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sun, 29 Nov
+ 2026 09:16:19 +0000
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f%5]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 09:16:19 +0000
+Message-ID: <6a2e2a9d-090e-4bd4-ad13-be5dbb595cca@nvidia.com>
+Date: Sun, 29 Nov 2026 11:16:14 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net/mlx4: fix error propagation in mlx4_load_one()
+To: netdev-bot+sashiko@kernel.org, mdshahid03@gmail.com
+Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+References: <20261125022913.205366-1-mdshahid03@gmail.com>
+ <179591990200.3146.7754207940035693581@kernel.org>
+Content-Language: en-US
+From: Tariq Toukan <tariqt@nvidia.com>
+In-Reply-To: <179591990200.3146.7754207940035693581@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL0P290CA0013.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::20) To IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,342 +99,226 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:6d92:b0:574:93c0:5aea with SMTP id
- 5614622812f47-57a0c6c050dmr27428358b6e.63.1795943622192; Sun, 29 Nov 2026
- 01:13:42 -0800 (PST)
-Date: Sun, 29 Nov 2026 01:13:42 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0becc6.c4dd33ab.25911d.0027.GAE@google.com>
-Subject: [syzbot] [nbd?] [rds?] possible deadlock in rds_tcp_recv_path (3)
-From: syzbot <syzbot+c6bddbec1a368100eb25@syzkaller.appspotmail.com>
-To: achender@kernel.org, axboe@kernel.dk, davem@davemloft.net, 
-	edumazet@google.com, edumazet@kernel.org, horms@kernel.org, 
-	josef@toxicpanda.com, kartikey406@gmail.com, kuba@kernel.org, 
-	kuniyu@google.com, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rdma@vger.kernel.org, nbd@other.debian.org, ncardwell@google.com, 
-	netdev@vger.kernel.org, pabeni@redhat.com, rds-devel@oss.oracle.com, 
-	syzkaller-bugs@googlegroups.com, willemb@google.com
-Content-Type: text/plain; charset="UTF-8"
-
-Hello,
-
-syzbot found the following issue on:
-
-HEAD commit:    28a371228d4e selftests: bridge_mdb: Test failed source lis..
-git tree:       net
-console output: https://syzkaller.appspot.com/x/log.txt?x=149248e9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b17c6161667d112d
-dashboard link: https://syzkaller.appspot.com/bug?extid=c6bddbec1a368100eb25
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/066001d29ea3/disk-28a37122.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/e158c7ce539f/vmlinux-28a37122.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/8154a3d65bd1/bzImage-28a37122.xz
-
-The issue was bisected by AI to:
-
-commit 9280e6edf65662b6aafc8b704ad065b54c08b519
-Author: Deepanshu Kartikey <kartikey406@gmail.com>
-Date:   Sun Jun 21 23:52:55 2026 +0000
-
-    nbd: don't warn when reclassifying a busy socket lock
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=5151cf29-ebf6-4c4e-93bb-337afc0bd9de
-
-AI-generated root cause summary:
-Lockdep reports a circular locking dependency (`fs_reclaim -> sk_lock-AF_INET6
--> k-sk_lock-AF_INET6 -> fs_reclaim`) due to lockdep class aliasing across
-unrelated AF_INET6 sockets. In `drivers/block/nbd.c`, `nbd_reclassify_socket()`
-silently skips moving an NBD socket out of the generic `sk_lock-AF_INET6` class
-if `sock_allow_reclassification(sk)` returns false (e.g., when the socket lock
-or slock is concurrently held), causing NBD's block-reclaim lock ordering
-(`fs_reclaim -> ... -> nsock->tx_lock -> sk_lock`) to be recorded on
-`sk_lock-AF_INET6`. Combined with MPTCP nesting `sk_lock-AF_INET6 ->
-k-sk_lock-AF_INET6` in `mptcp_setsockopt_first_sf_only()` and RDS-TCP performing
-`GFP_KERNEL` allocations (`fs_reclaim`) while holding `lock_sock(sock->sk)`
-(`k-sk_lock-AF_INET6`) in `rds_tcp_recv_path()`, lockdep detects a cycle.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c6bddbec1a368100eb25
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+c6bddbec1a368100eb25@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
-
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-kworker/u8:11/3383 is trying to acquire lock:
-ffffffff902954c0 (fs_reclaim){+.+.}-{0:0}, at: might_alloc include/linux/sched/mm.h:316 [inline]
-ffffffff902954c0 (fs_reclaim){+.+.}-{0:0}, at: slab_pre_alloc_hook mm/slub.c:4673 [inline]
-ffffffff902954c0 (fs_reclaim){+.+.}-{0:0}, at: slab_alloc_node mm/slub.c:5011 [inline]
-ffffffff902954c0 (fs_reclaim){+.+.}-{0:0}, at: kmem_cache_alloc_noprof+0x5f/0x600 mm/slub.c:5047
-
-but task is already holding lock:
-ffff88807d634720 (k-sk_lock-AF_INET6){+.+.}-{0:0}, at: lock_sock include/net/sock.h:1717 [inline]
-ffff88807d634720 (k-sk_lock-AF_INET6){+.+.}-{0:0}, at: rds_tcp_recv_path+0xfe/0x340 net/rds/tcp_recv.c:304
-
-which lock already depends on the new lock.
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|IA4PR12MB176581:EE_
+X-MS-Office365-Filtering-Correlation-Id: a210949f-815a-4ffe-04f4-08df4df96def
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|56012099006|10067099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|18002099003|22082099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	2pVLk1TLIIywqGNeMl6UfC3LLHa7cInIltxuyW2ZQXOeA5rqrw/3vV77pyAtYBQbBD2Ge/zOmb4JtXfBh06tGh/mFfRzwCKeS4woXMjb7ReO5SL/TQJGVAg42Xf498Re2L8GB+0icF4Pw9X9pAU7sCEAQ+cyFislUZjT0/wnvwAtnz5k7ufhCneQDL1QKze/untv37+MEu5BCQ234Ts4HVbs0wJNvwBXbdIYtArqnZzG9xp1LrU7yROzVMBR9KVcH6MrtczGd/eorbU0QzyeVHj0wJrpZ1vdvlhPaXoVzD6oI3bw2q4rCrA79Whgtpio2X4CZ2sijK5oQiw2qTyiMfyTDwmKRqlMUHN59435I9awhEnXZj1a93meA+ynYZ+RsM+KWgDbX713xRV1ArUJUqje/MhnJdMNZZ866s/GxUtx6IlLxqjU7DyhlWBVMueHBlV857VGjUhGRnEk+KFw7iuloMDUDiJxpi2TL0H8lCU0PeYn5O6xHe1iH9yqXfieY0YQhGVjMOU0vAR1nPPVDHb77+431UxIKAvBP9C0B73bPcX7PZnn8yCpqA+z/6cM1C5mS929OGG66Il1NTSYI22zCCIzUAjuBRI1BRI7lxGEBPjNJyuFSDM7FwA20epQlqH7bDK2FcYTv4CCAxmhtW9oZ+XgAwNibmpCga+IAJA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(56012099006)(10067099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VEFKQmhtNXdQdEk5L2c2cDdNWUVQVUJ5c1BqQnJ2cC80NEg0U0piNnNxWk5u?=
+ =?utf-8?B?cVVBenVJazJUeTB1OUY0aFJXTjl6eVd5Ty92S2lodWRLYlpxelBuYzZxRTND?=
+ =?utf-8?B?alRXN2dDbWNYbUVxMUFLYmQxbHhHK2UyRXFGYi9hZlY4a0luZkpuQXBlR2V1?=
+ =?utf-8?B?OE5ZaE9sOWw5S3pWZW1KUFJiODQ1bTVGRk5FaVNqekFJZ2FhWEg4SHlEMmNn?=
+ =?utf-8?B?M2ovaHFNZjdVUElocmtxNTJhaENhRkNIbXhxbWRMZE8xM3lGbGhKZ3ZnQmlk?=
+ =?utf-8?B?VGF0WDduQ1hRZ1FNbGdkajdseXdrcWNnM0dvTVlMNzQybm5qZW1iT0E4bWMr?=
+ =?utf-8?B?UmMvVS9iWXI3WGdJL09JNFFhUGEwWVNSSjZQQ0EwZFA0bHRzNXg5dTR1elEv?=
+ =?utf-8?B?eEY2SU8xV3ZhcHRidTNFS1Z2d1hmY0dwVDRUeVpHTTJ5eVZkeWt4V3hjeWVl?=
+ =?utf-8?B?WVVJQ3AxazdvZUo1enRwRVRNU3VoWktvUUVqeDFTSjNoV2Q5Z3VkZWVyVHlH?=
+ =?utf-8?B?ditraUJ0TDQ1Y2piOGhtdHZUTXBKLzlpL252Q0FISnhyaFZ4b0N3V0dnUDFo?=
+ =?utf-8?B?RThGK3RmZGMvTDZmN3czdlJKbUh4ZUJqbmoxdjNLcHRMSXBwQUUvMVc0Zm5I?=
+ =?utf-8?B?ZXZCU3ZyT2xHVDEwNytpWDBKOUl1TWJtYk1YWTFDVW5MdU1xaEhPajgxQlRE?=
+ =?utf-8?B?MzFaOERFK3pweWhtQXNZT3ZpeWxUU01hTlZiVWQ3c1I1MVhNMHA3enFjYlpa?=
+ =?utf-8?B?N0dnWnZTbjlWbThMYzdUZVlkMFBhYnlrMkJPQjNFSVo5TUlGMHBGS1RjRWly?=
+ =?utf-8?B?cGpCSHpmZHBTdVZ3WDg3dmRFcytCa2JCdmNhdEtUR05teUswU1U0Q1JvN1Yw?=
+ =?utf-8?B?WldlcTgrQUpTMlE5S2hKMlBOb1Jyd0gvM3NmT0MyTGswU0hMcE5LWWRubzJ3?=
+ =?utf-8?B?ZGFFZjc3YUtFV1c5Z3djZW1VNXc1V2tEdGl5RTJwNXJsaUpjcFpSK2dRWTUz?=
+ =?utf-8?B?WThtWjF3UWlqTnlBQWRoNmgvZG93a1hibk9JeTBlVVhtdGcrUkYrYml5Vko3?=
+ =?utf-8?B?bE5makZ1bXROcUFxL1JzRHJpWEoycWE2Y0hTSmVKMDZ6b2pNd2MrN1NHVEhn?=
+ =?utf-8?B?S2lmd012cVF0bDlid2czeFFwK25sb29QYlBDNC9HWnNUVE1mcDMydThzZzVM?=
+ =?utf-8?B?S1ZNcDgrYkQyb2g5YlRNejBiZGg1V04rOVozZ1k2SDZjUWYrQmNGL0VmVndB?=
+ =?utf-8?B?bFI2U3BwdEFOZWVlZUxVMjdKSnZuaVlLcUNaR3hVKytxUG5HclBtVFNQTDFE?=
+ =?utf-8?B?aUxTTUtRb0UreUtvdkdGWTFCajlRcHJ5UGtCdllwcHVIL2JPSFdiS25FUWhG?=
+ =?utf-8?B?THNvNGhtaHVtbWVDdUFHQVdQdWZ0Z3QxYWRpalFjamV3U2VqTmRlQUcxSUV4?=
+ =?utf-8?B?WndxZWM5aDZSWFA5TVF6NWgzMDVBQVlUVFU3QjA0dW8rNUlWOG1IQ0hrcnFu?=
+ =?utf-8?B?WlpXemhpaFRac3hOVG9ldWJsWHNSRFBjd0EzUFhCREg1a1lRVE5xTVM1cHdp?=
+ =?utf-8?B?b1JOSmdGQlc2ZElWd25FRXV6TE45T3dRQTJpWmQ4aDhnblA3MWlORk5XSzNJ?=
+ =?utf-8?B?NzlkVWs3K3VpTFFVM05mMnU0Y2I0L3hCbCtpRklpZ0trbTFwdVJETjNYY1No?=
+ =?utf-8?B?MFlhdlNnN01tMXY1WWZ4UEcvaGg5Nmh6c2Y4TWZLNUwvOVRWbUJJVFpVOUhj?=
+ =?utf-8?B?M2Z1ZzFDTnRrdmt4TUxnbUJObU40Q1RvNVNteENwZXFWc0dVcHRHUlB2RXhr?=
+ =?utf-8?B?c3VJS0dLc3E3cTAvNzJMZkpPc3BvcTRJSytQcXFNSTlCZ09taEY2ak13M3BC?=
+ =?utf-8?B?UlhkOFV1YmdIanBWOGI0OWJzd1kzQU93eUVyQnF3MkdnYy8vUVA5aGM4MVBG?=
+ =?utf-8?B?YmVxZW5kdzV0QytIUGU3Qy9PMSt3K0k2Q2NURGVBd25DSG9jMCszcE1mbUVq?=
+ =?utf-8?B?a0RBOVpZOGYyZXkyQ0c3SjVEc2xOSHdhN3NadGdBdmR5bGs3M2FlMklrU2Jl?=
+ =?utf-8?B?NWFBV1ROeG5CMENiY1p2SVhBSDV0WTVyYzZIcWNjbm1ZaEc4OWVzT29mWDFq?=
+ =?utf-8?B?WUFmZm9oYmpMaDU4STRadHI2Vy93VDJWOGFMd2phNFNlU2xpTlAybVRGTkxy?=
+ =?utf-8?B?TVJHU3Y5a0ZSeExJUHZWRUJhT25paVNDZVdNZ29mOTRZTXhyZ2xPMUlKclNC?=
+ =?utf-8?B?NWQxK0tIQW5vRXZlTTlzQVUvbStXQmJUcVJPWmJWRm1zN000c04zVWtZSDRr?=
+ =?utf-8?B?aS85b2gycUo1WTJWZlRhQkRabXNPMGt1aU45ZjdxTVZ1R1Z4N0tlZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a210949f-815a-4ffe-04f4-08df4df96def
+X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 09:16:19.7265
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: qp6PpGs8X5Agi2UDbODOy/2NL5sq5xWqUlaTrqNySFqXuThW+QIsYgwvCJzt2CfJdvcO+xAcDcsKlM+7dHQcdw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB176581
 
 
-the existing dependency chain (in reverse order) is:
 
--> #7 (k-sk_lock-AF_INET6){+.+.}-{0:0}:
-       lock_sock_nested+0x41/0x100 net/core/sock.c:3909
-       do_tcp_setsockopt+0x8ec/0x1f70 net/ipv4/tcp.c:3977
-       mptcp_setsockopt_first_sf_only net/mptcp/sockopt.c:804 [inline]
-       mptcp_setsockopt_sol_tcp net/mptcp/sockopt.c:852 [inline]
-       mptcp_setsockopt+0x1165/0x3550 net/mptcp/sockopt.c:940
-       do_sock_setsockopt+0x17c/0x1b0 net/socket.c:2399
-       __sys_setsockopt net/socket.c:2424 [inline]
-       __do_sys_setsockopt net/socket.c:2430 [inline]
-       __se_sys_setsockopt net/socket.c:2427 [inline]
-       __x64_sys_setsockopt+0x13d/0x1b0 net/socket.c:2427
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+On 29/11/2026 4:38, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 1 · Medium: 0 · Low: 2
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [High] The fix leaves the same bug in place a few lines further down
+>    the same block of mlx4_load_one()…
+> - [Low] The commit fixes a real, user-triggerable bug, but the message
+>    does not describe its impact and has no Fixes: tag.
+> - [Low] mlx4_load_one() now passes on the raw return value of
+>    mlx4_check_dev_cap(), which is the private enum sentinel…
+> 
+> --
+> 
+> net/mlx4: fix error propagation in mlx4_load_one()
+> 
+> This patch assigns the return value of mlx4_check_dev_cap() to err at both
+> call sites in mlx4_load_one(). Before this, the goto err_fw paths could
+> return 0 left over from the previous successful command.
+> 
+>> If the helper return an error ,execution jumps to err_fw,but err may
+>> still contain zero from the previous successful operation.
+> 
+> [Severity: Low]
+> Could the commit message describe the user-visible impact, and could it
+> carry a Fixes: tag?
+> 
+> Before this patch, the failure happens when the num_vfs module parameter
+> requests 64 or more VFs in total on firmware without
+> MLX4_DEV_CAP_FLAG2_80_VFS (for example CX2). mlx4_check_dev_cap() fails
+> while err is still 0 from mlx4_QUERY_DEV_CAP().
+> 
+> mlx4_load_one() then runs the full err_fw unwind and returns 0, and
+> __mlx4_init_one() and mlx4_restart_one_up() treat the device as loaded.
+> 
+> The unchecked call appears to come from:
+> 
+> Fixes: de966c592802 ("net/mlx4_core: Support more than 64 VFs")
+> 
 
--> #6 (sk_lock-AF_INET6){+.+.}-{0:0}:
-       lock_sock_nested+0x41/0x100 net/core/sock.c:3909
-       lock_sock include/net/sock.h:1717 [inline]
-       inet_shutdown+0x6a/0x390 net/ipv4/af_inet.c:913
-       nbd_mark_nsock_dead+0x2cb/0x550 drivers/block/nbd.c:319
-       sock_shutdown+0x15e/0x260 drivers/block/nbd.c:420
-       nbd_clear_sock+0x24/0x170 drivers/block/nbd.c:1464
-       nbd_config_put+0x477/0x7e0 drivers/block/nbd.c:1493
-       nbd_genl_connect+0x19b8/0x1cd0 drivers/block/nbd.c:2320
-       genl_family_rcv_msg_doit+0x233/0x340 net/netlink/genetlink.c:1114
-       genl_family_rcv_msg net/netlink/genetlink.c:1194 [inline]
-       genl_rcv_msg+0x614/0x7a0 net/netlink/genetlink.c:1209
-       netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2585
-       genl_rcv+0x28/0x40 net/netlink/genetlink.c:1218
-       netlink_unicast_kernel net/netlink/af_netlink.c:1336 [inline]
-       netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1362
-       netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1921
-       sock_sendmsg_nosec+0x14e/0x190 net/socket.c:800
-       __sock_sendmsg net/socket.c:818 [inline]
-       ____sys_sendmsg+0x49f/0x790 net/socket.c:2713
-       ___sys_sendmsg+0x2f8/0x3d0 net/socket.c:2770
-       __sys_sendmsg net/socket.c:2802 [inline]
-       __do_sys_sendmsg net/socket.c:2807 [inline]
-       __se_sys_sendmsg net/socket.c:2805 [inline]
-       __x64_sys_sendmsg+0x1b1/0x290 net/socket.c:2805
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Please address.
 
--> #5 (&nsock->tx_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
-       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
-       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
-       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
-       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
-       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
-       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
-       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
-       process_one_work kernel/workqueue.c:3497 [inline]
-       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
-       kthread+0x38b/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+>> diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c b/drivers/net/ethernet/mellanox/mlx4/main.c
+>> index 036135df23bf1..9d89721077c94 100644
+>> --- a/drivers/net/ethernet/mellanox/mlx4/main.c
+>> +++ b/drivers/net/ethernet/mellanox/mlx4/main.c
+>> @@ -3505,7 +3505,8 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
+>>   				goto err_fw;
+>>   			}
+>>   
+>> -			if (mlx4_check_dev_cap(dev, dev_cap, nvfs))
+>> +			err = mlx4_check_dev_cap(dev, dev_cap, nvfs);
+>> +			if (err)
+>>   				goto err_fw;
+> 
+> [Severity: Low]
+> Which value gets propagated here? mlx4_check_dev_cap() returns a private
+> enum sentinel, not an errno:
+> 
+> enum {
+> 	MLX4_DEV_CAP_CHECK_NUM_VFS_ABOVE_64 = -1,
+> };
+> 
+> With this change mlx4_load_one() returns -1. __mlx4_init_one() passes that
+> to the PCI core as the probe result, and mlx4_restart_one_up() returns it
+> up the devlink reload path. Both will report -EPERM ("Operation not
+> permitted") for what is really an invalid VF configuration. The same
+> applies to the second call site in the legacy-mode branch.
+> 
+> Other configuration errors in mlx4_load_one() use -EINVAL, such as the
+> "Trying to configure VFs on port 2" check.
+> 
+> Would it be better for mlx4_check_dev_cap() to return -EINVAL, or for the
+> call sites to set err = -EINVAL?
+> 
 
--> #4 (&cmd->lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
-       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
-       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
-       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
-       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
-       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
-       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
-       process_one_work kernel/workqueue.c:3497 [inline]
-       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
-       kthread+0x38b/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+Please address.
 
--> #3 (set->srcu){.+.+}-{0:0}:
-       srcu_lock_sync include/linux/srcu.h:261 [inline]
-       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1662
-       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
-       elevator_change+0x2fa/0x480 block/elevator.c:681
-       elevator_set_default+0x375/0x440 block/elevator.c:754
-       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
-       __add_disk+0x6b8/0xdb0 block/genhd.c:531
-       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
-       add_disk include/linux/blkdev.h:799 [inline]
-       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
-       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
-       do_one_initcall+0x250/0x870 init/main.c:1432
-       do_initcall_level+0x10a/0x1a0 init/main.c:1494
-       do_initcalls+0x59/0xa0 init/main.c:1510
-       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
-       kernel_init+0x22/0x1d0 init/main.c:1635
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+>>   
+>>   			if (!(dev_cap->flags2 & MLX4_DEV_CAP_FLAG2_SYS_EQS)) {
+> 
+> [Severity: High]
+> Is the same problem still present a few lines further down in this block?
+> Once mlx4_check_dev_cap() succeeds, err is 0. The invalid SRIOV state
+> check then jumps to err_sriov without setting err:
+> 
+> drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_load_one() {
+>      ...
+> 				dev->flags = dev_flags;
+> 				if (!SRIOV_VALID_STATE(dev->flags)) {
+> 					mlx4_err(dev, "Invalid SRIOV state\n");
+> 					goto err_sriov;
+> 				}
+>      ...
+> }
+> 
+> This state looks reachable. mlx4_enable_sriov() starts from
+> dev_flags = dev->flags. If kzalloc_objs() for dev->dev_vfs fails, it
+> exits through:
+> 
+> disable_sriov:
+> 	atomic_dec(&pf_loading);
+> free_mem:
+> 	dev->persist->num_vfs = 0;
+> 	kfree(dev->dev_vfs);
+> 	dev->dev_vfs = NULL;
+> 	return dev_flags & ~MLX4_FLAG_MASTER;
+> 
+> Suppose dev->flags already had MLX4_FLAG_SRIOV (existing_vfs != 0, or the
+> reset_flow path). Then this returns SRIOV set and MASTER cleared, so
+> SRIOV_VALID_STATE() is false.
+> 
+> The err_sriov unwind then tears everything down, including
+> mlx4_adev_cleanup(), and mlx4_load_one() returns 0. __mlx4_init_one()
+> takes its success path:
+> 
+> 	err = mlx4_load_one(pdev, pci_dev_data, total_vfs, nvfs, priv, 0);
+> 	if (err)
+> 		goto err_catas;
+> 
+> 	return 0;
+> 
+> On the reload path, mlx4_restart_one_up() would also continue into
+> restore_current_port_types() on the torn-down device.
+> 
+> priv->removed stays 0. Can a later mlx4_unload_one() then run the teardown
+> a second time, including a second kfree(priv->adev) and ida_free() in
+> mlx4_adev_cleanup()?
+> 
+> The matching check in the SYS_EQS path already sets err:
+> 
+> 		if (!SRIOV_VALID_STATE(dev->flags)) {
+> 			mlx4_err(dev, "Invalid SRIOV state\n");
+> 			err = -EINVAL;
+> 			goto err_close;
+> 		}
+> 
+> Should the non-SYS_EQS check also set err = -EINVAL before the
+> goto err_sriov?
+> 
+> [ ... ]
+> 
 
--> #2 (&q->elevator_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       elevator_change+0x1af/0x480 block/elevator.c:679
-       elevator_set_none+0xb5/0x140 block/elevator.c:769
-       blk_mq_elv_switch_none block/blk-mq.c:5171 [inline]
-       __blk_mq_update_nr_hw_queues block/blk-mq.c:5216 [inline]
-       blk_mq_update_nr_hw_queues+0x60b/0x1b70 block/blk-mq.c:5284
-       nbd_start_device+0x189/0xb30 drivers/block/nbd.c:1531
-       nbd_genl_connect+0x167d/0x1cd0 drivers/block/nbd.c:2311
-       genl_family_rcv_msg_doit+0x233/0x340 net/netlink/genetlink.c:1114
-       genl_family_rcv_msg net/netlink/genetlink.c:1194 [inline]
-       genl_rcv_msg+0x614/0x7a0 net/netlink/genetlink.c:1209
-       netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2585
-       genl_rcv+0x28/0x40 net/netlink/genetlink.c:1218
-       netlink_unicast_kernel net/netlink/af_netlink.c:1336 [inline]
-       netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1362
-       netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1921
-       sock_sendmsg_nosec+0x14e/0x190 net/socket.c:800
-       __sock_sendmsg net/socket.c:818 [inline]
-       ____sys_sendmsg+0x49f/0x790 net/socket.c:2713
-       ___sys_sendmsg+0x2f8/0x3d0 net/socket.c:2770
-       __sys_sendmsg net/socket.c:2802 [inline]
-       __do_sys_sendmsg net/socket.c:2807 [inline]
-       __se_sys_sendmsg net/socket.c:2805 [inline]
-       __x64_sys_sendmsg+0x1b1/0x290 net/socket.c:2805
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+It can be a separate patch, as it has a different Fixes tag:
 
--> #1 (&q->q_usage_counter(io)#51){++++}-{0:0}:
-       blk_alloc_queue+0x544/0x690 block/blk-core.c:503
-       blk_mq_alloc_queue block/blk-mq.c:4471 [inline]
-       __blk_mq_alloc_disk+0x194/0x390 block/blk-mq.c:4518
-       nbd_dev_add+0x494/0xb60 drivers/block/nbd.c:1997
-       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
-       do_one_initcall+0x250/0x870 init/main.c:1432
-       do_initcall_level+0x10a/0x1a0 init/main.c:1494
-       do_initcalls+0x59/0xa0 init/main.c:1510
-       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
-       kernel_init+0x22/0x1d0 init/main.c:1635
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+Fixes: 7ae0e400cd93 ("net/mlx4_core: Flexible (asymmetric) allocation of 
+EQs and MSI-X vectors for PF/VFs")
 
--> #0 (fs_reclaim){+.+.}-{0:0}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-       __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
-       fs_reclaim_acquire+0x71/0x100 mm/page_alloc.c:4402
-       might_alloc include/linux/sched/mm.h:316 [inline]
-       slab_pre_alloc_hook mm/slub.c:4673 [inline]
-       slab_alloc_node mm/slub.c:5011 [inline]
-       kmem_cache_alloc_noprof+0x5f/0x600 mm/slub.c:5047
-       rds_tcp_data_recv+0x174/0xa00 net/rds/tcp_recv.c:174
-       __tcp_read_sock+0x18d/0x970 net/ipv4/tcp.c:1706
-       rds_tcp_read_sock net/rds/tcp_recv.c:277 [inline]
-       rds_tcp_recv_path+0x200/0x340 net/rds/tcp_recv.c:305
-       rds_tcp_conn_path_shutdown+0x29b/0xac0 net/rds/tcp_connect.c:269
-       rds_conn_shutdown+0x46d/0xb20 net/rds/connection.c:440
-       process_one_work kernel/workqueue.c:3497 [inline]
-       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
-       kthread+0x38b/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+Please target net branch in your V2.
 
-other info that might help us debug this:
-
-Chain exists of:
-  fs_reclaim --> sk_lock-AF_INET6 --> k-sk_lock-AF_INET6
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(k-sk_lock-AF_INET6);
-                               lock(sk_lock-AF_INET6);
-                               lock(k-sk_lock-AF_INET6);
-  lock(fs_reclaim);
-
- *** DEADLOCK ***
-
-locks held by kworker/u8:11/3383: 3, on CPU#0:
- #0: ffff888079cbd948 ((wq_completion)krds_cp_wq#11/2){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff888079cbd948 ((wq_completion)krds_cp_wq#11/2){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff888079cbd948 ((wq_completion)krds_cp_wq#11/2){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3462 [inline]
- #0: ffff888079cbd948 ((wq_completion)krds_cp_wq#11/2){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x1650 kernel/workqueue.c:3580
- #1: ffffc9000ecf7c40 ((work_completion)(&cp->cp_down_w)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000ecf7c40 ((work_completion)(&cp->cp_down_w)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000ecf7c40 ((work_completion)(&cp->cp_down_w)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3462 [inline]
- #1: ffffc9000ecf7c40 ((work_completion)(&cp->cp_down_w)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x1650 kernel/workqueue.c:3580
- #2: ffff88807d634720 (k-sk_lock-AF_INET6){+.+.}-{0:0}, at: lock_sock include/net/sock.h:1717 [inline]
- #2: ffff88807d634720 (k-sk_lock-AF_INET6){+.+.}-{0:0}, at: rds_tcp_recv_path+0xfe/0x340 net/rds/tcp_recv.c:304
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 3383 Comm: kworker/u8:11 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Workqueue: krds_cp_wq#11/2 rds_shutdown_worker
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
- fs_reclaim_acquire+0x71/0x100 mm/page_alloc.c:4402
- might_alloc include/linux/sched/mm.h:316 [inline]
- slab_pre_alloc_hook mm/slub.c:4673 [inline]
- slab_alloc_node mm/slub.c:5011 [inline]
- kmem_cache_alloc_noprof+0x5f/0x600 mm/slub.c:5047
- rds_tcp_data_recv+0x174/0xa00 net/rds/tcp_recv.c:174
- __tcp_read_sock+0x18d/0x970 net/ipv4/tcp.c:1706
- rds_tcp_read_sock net/rds/tcp_recv.c:277 [inline]
- rds_tcp_recv_path+0x200/0x340 net/rds/tcp_recv.c:305
- rds_tcp_conn_path_shutdown+0x29b/0xac0 net/rds/tcp_connect.c:269
- rds_conn_shutdown+0x46d/0xb20 net/rds/connection.c:440
- process_one_work kernel/workqueue.c:3497 [inline]
- process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
