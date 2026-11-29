@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795912587;
-	b=J41meuB0YQIaTegzVkG9RbgCDP3mwmqQjf7SYIx0vKjKgRqaCs2YhlVfmQuyY96Oxrpw
-	 4IdgZnloA7OHq81DgWELZGRrRL0kkCjHGPT5xB9chF/LPfI6R0vAPP09VpYmx3RftOLk7
-	 3/0Te91Zw1gyh0miCsphv8j+1GHfrXmDu9txPMMk7gmK765+v2NCAQ6uwG/Diie+vX8pW
-	 ls0ZYS4vbD5DEFEyD3AZ2eIA43xxDVqK8q99ukdBrkwvmUhFj4TPj8vsRgL0GxeD0x7KA
-	 m+uYOjPP9qLcrOwqntwkLrd8kwo+WTMoFU3fRoBcxl2LdtoLJ2qzz0RmlyDWoEDkUyg==
+	t=1795912625;
+	b=ZAdKWszcujKPlEtTxD8Xbb3scd6d4D4N6kNse6xOHmx706xl3i/xCSl5++iEkgNk17mf
+	 wgMQXPPG4qx/bk9h2Fa5twHFLRQbTxHx20eRlRqjlkgcwMY0E2bAplEwxqFSTMsRE5CrC
+	 yvetV0GPT1kYfWeJsu38OxZGB9A9z+GCxdbSXk8YCOTB0+cERflGhi0JS77Jad9lCKl6d
+	 EggWTPkCdAdJszcUtWYHEMDaXuZB7X4wd4K3pWzxAlLhFPU7n2ScgnSgzZko2KVbkv0xs
+	 LwY264Eyiu1xfLt64ZV6QQIgPkGOYf6kcscWccrLMf47QsPoc1jB+PRsaPAPDGgY1qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795912587;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EQJil8fexHSWVR8uca/jMpJ9f82+uAnW8vvjzZo7B0I=;
-	b=f3TfXpnduTosurwBUmRae7E+JAjhn4++tg66W8zviEzqy4znpw98yMe81G9VGSbVkEi7
-	 Q5ZLLVmZz7iKfpQ99Zovog0HLR2pD9LuEySlNZb3CMaQ4lYg/d+el0glKP6JpWZ0gsNKN
-	 OC7MpbEFSbXA1TCDPv8Q4sFA6KEhx5hpcEH64NTYUAz0pj0bJEby/aRdpMdzNBQNjC2B3
-	 ca2FF8T5aCqldiDRzJX//9t8AQaX8mx7Ej2J7/J7j8o5g5KH8a/8jVczwwWT9VEGNG020
-	 9S+jqiG2n+i2kdEQxKG+1YfMcBSPMY8FWVcRVFGgKA0cST+WR0O6FmBHZw+cRjxgBIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912625;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=VF9daFSL/EfBLWCAqpgx+mMA3bfaGupJ8LQao97i/Tw=;
+	b=bwjU2xTBt3e9shotUp3ShPqbZty2X8KSnBJdhqlXMPeyRG4rqoKyha7UV1aej30s1tpG
+	 OWdNH4lm2qqI+TNRhPqlXZQd0O+OrH4u7h38gWqql9Jk7mz1i1BJONQMAK45wmDiWW0za
+	 Os5MhNGrbUAQImkK0mt0AAvE5jMAgHAG9SCe0rt5muMDOrte1jHeXc0FY21tyh5RAjIWI
+	 QpRIOrBieuC1SI3PEvIWQig022PEMJTxdKCSFANWHN5GfZ/e2k6hBA29w8b8KOgDgFbRv
+	 iVT1U9PkA6qiQelkpraI6Gy8VmkJQp2gFLs/lyvCGnVjN1HeWxx4TprkLXur6mgE9ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ACJrouNZ;
-	arc=none smtp.remote-ip=91.218.175.74
-Received: from mta0.migadu.com (out-74.mta0.migadu.com [91.218.175.74])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkoFaRAm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61FC7606A321
-	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 00:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61FC7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B3EB606A33C
+	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 00:37:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ACJrouNZ
-X-Envelope-To: linux-rdma@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VVRAscIXrugAH0BGCeqTbQcdj0lV0klkm6NmMNV5Ylc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795912584; v=1; x=1796517384;
- b=ACJrouNZm6Gnqa1PSAPfiXiEaikMxR0p6+yRcZwQnxiZihdjr7bCA1LdJnRKs8PTzW1+2ul8
- 4rzk8LHwkkqONBVgxvpBIq3LXRjjw5ehUbkVrcUHA3x3sr7PULOXMLZQGirIV/7KkpdlQMn6riN
- pFQDIGLqOPsE8CPECTmb1ZTA=
-X-Envelope-To: linux-rdma@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a92ac5320260c7ae;
-	Sun, 29 Nov 2026 00:36:24 +0000
-X-Mizu-Trace-ID: a92ac5320260c7ae
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <77aba02e-64a7-4987-80f8-46c5301ac106@linux.dev>
-Date: Sat, 28 Nov 2026 16:36:17 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkoFaRAm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA2F1F00899;
+	Sun, 29 Nov 2026 00:37:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795912624;
+	bh=VF9daFSL/EfBLWCAqpgx+mMA3bfaGupJ8LQao97i/Tw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fkoFaRAmOKYsR3RXIkKiPnZSxRrwqZyG94Pcuj/XLj1+qzeBWpKj4ICMcWdLJDeUq
+	 Rb5tTKb7vCCmZgEt4rYDVztCTkD8pNNZjFXinXSE5YwHj9x8bM/ocHna/m+iw1/hEJ
+	 oIqC1/1QCC++1dwPKS8bZG5Tf0xDJa/m8IdJ7ANVDn8PPS9cWqPSvQwxAxD9BsCGU+
+	 g6om83DpTYaOfrJhnDt74OtNZnB8fmJ4KcbHnVj30jFv14muKQPFVvfzP3keG+g7lu
+	 7VsLYffVgE67Jlxt+7FVwnCN5H3XnNNL/gxamEPVoln0xE0iNbs/wbN2z51TiMwQpg
+	 qVjWEl6ISSPXw==
+Message-ID: <sashiko-outbox-239200@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma-rc] RDMA/iwcm: Handle CLOSE before passive
+ establishment
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrew Stellman" <bugs@stellman-greene.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261129001745.78689-1-bugs@stellman-greene.com>
+References: <20261129001745.78689-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 00:37:04 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -57,46 +59,104 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
- pages
-To: Andrew Stellman <bugs@stellman-greene.com>,
- Zhu Yanjun <zyjzyj2000@gmail.com>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261128140840.59003-1-bugs@stellman-greene.com>
- <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
- <20261129001904.79077-1-bugs@stellman-greene.com>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261129001904.79077-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] RDMA/iwcm: BUG_ON() in cm_conn_est_handler() when CLOSE
+  precedes ESTABLISHED
+--
 
-在 2026/11/28 16:19, Andrew Stellman 写道:
-> On Sat, Nov 28, 2026 at 09:21:58AM -0800, Zhu Yanjun wrote:
->> Please also modify rxe_mr_fill_pages_from_sgt() to account for
->> mr_page_size(mr) relative to PAGE_SIZE when populating MR page
->> entries and offsets, and remove the obsolete WARN_ON() check.
-> Thanks for looking at this. As far as I can see, that case can't
-> happen on current rdma for-rc and mainline. The only caller of
-> rxe_mr_fill_pages_from_sgt() is rxe_mr_init_user(), which calls
-> rxe_mr_init() first, and that sets mr->ibmr.page_size = PAGE_SIZE.
-> Nothing changes it before the fill. The 4 KiB MR pages this patch is
-> about come from fast registration, which goes through rxe_map_mr_sg()
-> and rxe_set_page() instead.
->
-> So I'd like to keep this patch to the copy and flush bound.
+commit 987e45dea45deac1e061d0f23777d7b22f32b888
+Author: Andrew Stellman <astellman@stellman-greene.com>
 
-Do you make tests in your local host? Or just use AI to make static 
-analysis?
+RDMA/iwcm: Handle CLOSE before passive establishment
 
-Yanjun Zhu
+This commit updates cm_close_handler() to handle IW_CM_EVENT_CLOSE while an
+accepted passive IWCM ID is still in IW_CM_STATE_CONN_RECV, transitioning it
+to IW_CM_STATE_IDLE and notifying the consumer.
 
--- 
-Best Regards,
-Yanjun.Zhu
+> diff --git a/drivers/infiniband/core/iwcm.c b/drivers/infiniband/core/iwc=
+m.c
+> index 94a92434063ae..554cef2469aac 100644
+> --- a/drivers/infiniband/core/iwcm.c
+> +++ b/drivers/infiniband/core/iwcm.c
+> @@ -867,9 +867,10 @@ static void cm_conn_req_handler(struct iwcm_id_priva=
+te *listen_id_priv,
+>   * FPDU mode.
+>   *
+>   * This event can only be received in the CONN_RECV state. If the
+> - * remote peer closed, the ESTABLISHED event would be received followed
+> - * by the CLOSE event. If the app closes, it will block until we wake
+> - * it up after processing this event.
+> + * remote peer closes after establishment, ESTABLISHED is followed by
+> + * CLOSE. If it closes before establishment, CLOSE can arrive first.
+> + * If the app closes, it will block until we wake it up after processing
+> + * this event.
+>   */
+>  static int cm_conn_est_handler(struct iwcm_id_private *cm_id_priv,
+>  			       struct iw_cm_event *iw_event)
+> @@ -974,6 +975,8 @@ static int cm_close_handler(struct iwcm_id_private *c=
+m_id_priv,
+>  	struct ib_qp *qp;
+>  	unsigned long flags;
+>  	int ret =3D 0, notify_event =3D 0;
+> +	bool wake_connect =3D false;
+> +
+>  	spin_lock_irqsave(&cm_id_priv->lock, flags);
+>  	qp =3D cm_id_priv->qp;
+>  	cm_id_priv->qp =3D NULL;
+> @@ -984,6 +987,15 @@ static int cm_close_handler(struct iwcm_id_private *=
+cm_id_priv,
+>  		cm_id_priv->state =3D IW_CM_STATE_IDLE;
+>  		notify_event =3D 1;
+>  		break;
+> +	case IW_CM_STATE_CONN_RECV:
+> +		/* The accepted connection closed before establishment. */
+> +		cm_id_priv->state =3D IW_CM_STATE_IDLE;
+> +		clear_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
+> +		if (!iw_event->status)
+> +			iw_event->status =3D -ECONNRESET;
+> +		notify_event =3D 1;
+> +		wake_connect =3D true;
+> +		break;
 
+[Severity: High]
+Can cm_conn_est_handler() hit BUG_ON(cm_id_priv->state !=3D
+IW_CM_STATE_CONN_RECV) if IW_CM_EVENT_CLOSE is queued before
+IW_CM_EVENT_ESTABLISHED?
+
+When a peer sends a TCP packet with FIN (such as an MPA v2 RTR frame with
+TCPHDR_FIN), tcp_data_queue() runs tcp_fin() before tcp_data_ready().  In
+siw, siw_cm_llp_state_change() queues SIW_CM_WORK_PEER_CLOSE without setting
+qp->rx_stream.rx_suspend, while siw_rtr_data_ready() runs without
+siw_cep_set_inuse() and queues IW_CM_EVENT_ESTABLISHED if rx_suspend is
+still zero:
+
+<softirq>                         siw_cm_wq / iw_cm_wq
+tcp_data_queue()
+  tcp_fin()
+    siw_cm_llp_state_change()
+      siw_cm_queue_work(...,
+        SIW_CM_WORK_PEER_CLOSE)
+                                  siw_cm_work_handler()
+                                    siw_cm_upcall(..., IW_CM_EVENT_CLOSE)
+  tcp_data_ready()
+    siw_rtr_data_ready()
+      if (!qp->rx_stream.rx_suspend)
+        siw_cm_upcall(...,
+          IW_CM_EVENT_ESTABLISHED)
+                                  cm_close_handler()
+                                    cm_id_priv->state =3D IW_CM_STATE_IDLE
+                                  cm_conn_est_handler()
+                                    BUG_ON(cm_id_priv->state !=3D
+                                           IW_CM_STATE_CONN_RECV)  <-- BUG()
+
+Since cm_close_handler() now transitions cm_id_priv->state from
+IW_CM_STATE_CONN_RECV to IW_CM_STATE_IDLE without crashing, a subsequent
+IW_CM_EVENT_ESTABLISHED reaches cm_conn_est_handler() in IW_CM_STATE_IDLE
+(when the consumer callback does not destroy the cm_id on disconnect) and
+triggers the BUG_ON().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129001745.7868=
+9-1-bugs@stellman-greene.com?part=3D1
