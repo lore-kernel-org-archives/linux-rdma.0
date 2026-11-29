@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795938530;
-	b=gOOKER/FYDDjWJvM2x1QkCw2ZPmbXcMNQuxOC17qOYuQBMz5wkFa4wrXkc85rR5PNUlh
-	 Zd4znxc2EYjNSvmo0TP5N88cX1z2N8dskXy5nmiE54Nj9IyqKm81HnTXJUbp+PUogJBks
-	 GsxiwISW5VngSW9r/yPhASil4RrZqdF16R2z03zXljHNQuEfr0tDNBOLhyunsaJBaVH+I
-	 HFk8w4erZRCYt/NXTGxDYooGet2KzIcvppswavvzcKYz3NysytW12/BuuMeXAGOxbXxDA
-	 fS1iU9kBdeSoZoFItbqMcPPGHqpnWrK9xrn6HADpBUUszVW4aSONAY8DHdoU+VHwKbA==
+	t=1795939285;
+	b=2iZaGautZUVNCq0C6A7lFp7RS4+vxNvqW+tUbr8ytMoXyUbkEytvUzbCXFpgzbhGz2MP
+	 0fVXLBzszWax8ZOZdUnA24CVBIpDSkBX53dLSbutfHFUo/sf5QqaR00A3p0ER6nbyeIZj
+	 9YNS2CWoRl3UEm+ZDsg36trgVm1Gr4rvcLj1Ta8afnrRynD6XIXnWR+yL0AuALJEjcanU
+	 CXL3qmal66AQppMNMzDz+xExB/cJq7WuXYlnAE8ECO8NlgWiilLs/bgcBqqZ8BJqTSRcN
+	 jyE1KXxvhYlxHQkdFBgnMVEBiOd5jnP1K8VesA7mpsqTKta4VLSu5fC8TJVhlCG2qLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795938530;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TJBejYvyryUEAiGHPouHzK5NjGZWtDbQ+hmIxXeWNv4=;
-	b=G22G6GsHrqkrVD62xQE4tPxMcdRJeRnNQN+6f0Xoa7ltArXLBqnNen1toOzCNg51LDDo
-	 BkAXRZyWwBMJvcJGUQT7rrQjdK/f0bCHOxHpDGsIxGmlt0e1KZ2w1wBRk95/an8dIvc3J
-	 apxgIz2oR1KZr/H3zpcfriE8qDAg0ekCls0w7Qc8QjEh/9b6h1+SN9fSo/DwmrJZbLYjj
-	 Sn2JyHsjZN1la453cITT2/xefICnKlH+4YUG5j9PynshQhwAFR93puQcIQRDkU5dUmQ3/
-	 Rsl7q4PPR7izd2jDjSyd9jrfcPlipjrpwyvjcdaIl+Y5JnWe/7xPyKW1KWxFHYcxdkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795939285;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zgP22/PBr5YnsEITu+sriy+HdfOrY4Qid/r4sZRjLVY=;
+	b=2WSvXUZYWNUp6iq/0PGCQOw8/+N/tTqrtQhwCsnbPkkh4FiS51sfFHOfz+pDCN8x2bmS
+	 mowBM/Zx4tQU2y61ezk/rWxNaRJDyIUkADuFb7gIl31w6n33l7crk84Gu9ai0gBY1GBTv
+	 PkxWHLxvyVoW+zmKi3Q0Y5pf+CSu6M77s+9uw/tafqFAX9R8YVSW5Aae9F/SE5/49axSc
+	 LCCxn6TKS6fVBFrFRtEtZ7PSBBNOW9zvhWLJ3qkukvimudQGzg0mX3vwvMDWwWJ5hNXym
+	 ymaawAHW90ne/Y9EUqcMI2cTKPY0Bpk6h151Inh7q4TmyIazYrkObHnKqROkEDBkiQA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNoo6naY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K9OmsX5T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.51
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010051.outbound.protection.outlook.com [40.93.198.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9007D606A323
-	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 07:48:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9007D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE64606A31C;
+	Sun, 29 Nov 2026 08:01:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FE64606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNoo6naY
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c15ccd7fb5so5957760e87.2
-        for <linux-rdma@vger.kernel.org>; Sat, 28 Nov 2026 23:48:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795938528; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Gk8Oq0X3H1BN9t+G/XhQCFcq41llf7iIXyZoPYun2a2rhzZffoGnihDJInwRe2giY1
-         trvKvY5msh+QBipS537vcd4WMSI0BzmKf8h6Sz0BEg3Ltwzx/oKo7xAlyLf9zSmFPYL7
-         iASBJgI/mPVNWfLDu9xtnLip6TtWz5qP90xeygGxhQPACKqQarvH9/ODqS8rAuwIgOa9
-         LvXVtwc4ngbcWzUzfSAtIZ0li1zZbcAFrRLRvvuxbUCMf/30U37hR4ooRnuNKmnYJvsc
-         az6+0/iYEGsKxoF3h7S+DJsRGdJQ3w8/foYX2E5AmN8coadJMjk/v5xzaiFqdbW74Q7h
-         pvhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TJBejYvyryUEAiGHPouHzK5NjGZWtDbQ+hmIxXeWNv4=;
-        fh=ZGRnbBIhL4qTjpjNd9yAShIVMhjFOwlBnMBEOTdqAjc=;
-        b=AyeAOR4hwijPoOEFABPW6gG13+/UhqFk7dwaC/ADFKWF0IpTviGuSB+OdOhBXsh8c6
-         fbuHS0nt37kBaZ1NOkPUb3wGQf2Jrw5R0CU3KVUv43WHM3XFes1x4yCKc7OzUaUMmotv
-         IW0hx2BxtM5JwbPU6Ljp1qwwnZDHCV1gtispAJ6906/ow6WfluZNyjyo1bAvgfLpdwji
-         oekTNyG/CBNS8IhK6Fh7UynWZHt75NPTaprUS5xFgTFixp5kqeIkjYLSB0V58yMhOpIO
-         GGWAp9mBhzTE6j6fNrPsh5f0vnXjVQrTZP5oBdhIX8E86c855zJbCPZvgD2noNyiJwX+
-         WJgQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795938528; x=1796543328; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TJBejYvyryUEAiGHPouHzK5NjGZWtDbQ+hmIxXeWNv4=;
-        b=cNoo6naYfg1hk4XarwLMFXXKzDn/fKV5cLVBVHGB9D3ZMHRQva0n+iya7K8F3fMVCM
-         eCdl65IVTFzWM5CzrrRAV2nl4b+FnGmz8OhaMz4V2t+mbhyt1m8CnLgsx9FcMa3S485P
-         PJ1BgsFm5B6vuvq9iqjUIQtLzbElyCEUelLPTpmfR3oGpxGSwUXGUk9nqESPljZkBZo1
-         lraMBM5Wbhu7AKth7hH/0lWBc/Dx6wuoFqkEv1uMnMyTfu7FNLyiURbV0d4CT2qaeN2j
-         DvPQwWaKuF2JnGr/GGfo0gIbwCJ51VolarUwpewnN8+6QGGNAhmBzh2x336NLv1uR4e7
-         wWIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795938528; x=1796543328;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TJBejYvyryUEAiGHPouHzK5NjGZWtDbQ+hmIxXeWNv4=;
-        b=U98BQqA6SnSpVFZ0rv5e892CxMtC/zCBpmc+9ugDxWzzQ0pBSa3nrtRBA1hIGJRZ6i
-         7N7OMSinNlEkYJvzcRIpd8LbCAtMkg1dFfuwAGfNiDrijXoN9lDi2SoCQRt8oXC0nTuT
-         +RiSVNZ7EEBD4Y8FToxnO74CnGWZbsj+CQsQcls0loIb4Vi2hQgXvLfti9LVcWSLL2r/
-         ZP6Yyt5x1hOczsb7CQjQ/+hBNM9bN/IBLEQPxlFJLldYx31HRfnawzNBGd+4bSIJKiuw
-         LDV+mumyROf6QD0rGVzWUkdIYNh7DcvE1wtYagSDmhgvwnPBgxX6BjKjBROx+LqanTRc
-         GYEg==
-X-Forwarded-Encrypted: i=1; AL+hErGknvTpFKKRwcBCLtS7Nbtk5TNbviCVurXT5qjw5ie+b50vsEZeIPYIBQxniowjXqkZ+UfmE3Huzuzm@vger.kernel.org
-X-Gm-Message-State: APuU4Z/nQJgeGszLeANFmPOv+CjgTICPoPfit+pP/ZoovIUz2X3UK5hO
-	v54LuMV1v/a+Evhl0n7CgPc/OCKPHe08U020FQ8pwui9oiOnZ+KcxrLj99CIOsLTZ2pX22Deidy
-	+WI7BwaWgrZR8oC3xH9DfaCCaRa4wbqtWP6nXmp8=
-X-Gm-Gg: AZFdTZdhUx/ZZLPhoCM39pzYPcQl+evCQHC7qpkE20ctC4pdyp7H4yQ/upQPTsahyC6
-	PBiR5RTXIfimkFnRQYPueuevWICIzacxbXCzhAjpTqnI43uxi1co7bgtOgE309JBrvE/e+vVRHe
-	UQoBegLaZepdxkkx0jtB5dlQFRJSVc9VzStogR7fYbnKfDieIbJhXZyWvJxquyMTnnkbBqtEGQt
-	2uLtxsqG++lJsjmxLYifNEn2aMapYdd90lXzkXmNXDnIH9aovB1zPP4dFiWRBVDbu18I3vz9YAB
-	mWIce6yjHRKjOoteIjNG3OPgghssjUG0pU0uQJTJI47stBhTnoUEH7W6gtjYambCMW8d316+yeD
-	GERAx5LDrgT73WVTlt5e+vKwMug+pProhGhbFQXesvriYfmdoS7uqBIZLgB0dTopPMnQPqevu9u
-	nzEU1/Y07Pmus1wi5/YYW5IFedyhS/JZ5U7vsoICbxls5M/TdMqZz+
-X-Received: by 2002:a05:6512:1282:b0:5c3:3e1f:54a4 with SMTP id
- 2adb3069b0e04-5c33e1f5582mr2721667e87.27.1795938527546; Sat, 28 Nov 2026
- 23:48:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K9OmsX5T
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sxlR2ern2gx797pTutuE9z3+6eNBsbKnIfjYGcXIK0Os6Y2VsX0ive5OuwJukNYGyiNhqnASY8qxl6R6yuCstan5YvEGV+ix6hAwVo+P05LPcAHoUBt8EuiWZ3O8xScwnZE1IovHnLfTywDgADF7NHOFR49WwfWksEuKuLU/IqwBgdY4u+qgJyLV4Rufoju2tCy/ytXQUdsnoeCC2HOF/8xAX/zHx9DbKFle4u7Q+4vT//fjOnnYH80LItb5szhPeVzUX+Xn+pzvrDJQDxq8X8WITu0wkAKzGrvh8E6Ljf/RXqh2ZC1x97FHOSA2xkUkMBg4ZcmOmO0JT/LwQLa5mg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zgP22/PBr5YnsEITu+sriy+HdfOrY4Qid/r4sZRjLVY=;
+ b=IbwMFFXrJVh/LxwO+/EA/PUUUnXcr+3wsOchiGQy37qJT5xAvq1+z1Gh5d4vl71u+Z8sDY3oByAW9VoPEWk9ilAXBQ3eUUfbdRTEYs25yLXvYUWSbIg+OiptgUgSJy0/yguhcMotDtZ9KpDJ5g3EQlIm10k/llLkxj5T7PJV1XhxNrBcZcHAw7i7OQsr3o7+/zAqGiomUeXx/Z89hLJcdlZuTk395srhlVXI0wJ2q++mBz1qOSV7FiNFiKahmcbop9a4dqURemfX7SMG9ws90xjQE5L6ciDlxepYDcR/3VUmPbS5loQ3bYU5ENtNDDl+j2nAyqSgDYZQD20HnJFrjA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zgP22/PBr5YnsEITu+sriy+HdfOrY4Qid/r4sZRjLVY=;
+ b=K9OmsX5TvesxJZpw9O+/45DNVtAG7S+ldA2cw80cVU22qEbQcTFpn4IUIw6EOmvSRb62ye9tAT+7nNEqeOLKEB+TjDQz0wDhY4EOYi4mly7m1TEujAmFjQR0t1/GRC4h8XLKmXZSrMNkRU4IMe2pr4Y7H0Huk0KtH25IJJl4hwy4B27X+fY6a9TvpZIaieFu11K45aG6OeocQ8rk74ltVbLpgK8XZmNuz55kLtuiLbJNH6wpcyrmZ2zok7cigBstYTkm14kSwPBjkKg601THBOuRloCYmEHdENBDgcn+jZIA8oClzp06Mpa7Qyodvg5esYYPZT7mf07HHDeJizS/tA==
+Received: from DS1P221CA0001.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:451::6) by
+ DM6PR12MB4354.namprd12.prod.outlook.com (2603:10b6:5:28f::22) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.11; Sun, 29 Nov 2026 08:01:20 +0000
+Received: from CY6PEPF00000048.namprd03.prod.outlook.com
+ (2603:10b6:8:451:cafe::3) by DS1P221CA0001.outlook.office365.com
+ (2603:10b6:8:451::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
+ 29 Nov 2026 08:01:20 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ CY6PEPF00000048.mail.protection.outlook.com (10.167.247.133) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Sun, 29 Nov 2026 08:01:20 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
+ 2026 00:01:05 -0800
+Received: from [10.221.197.139] (10.126.230.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
+ 2026 00:01:00 -0800
+Message-ID: <9f4d06db-3c65-4c28-be31-ff7e35f93f81@nvidia.com>
+Date: Sun, 29 Nov 2026 10:00:48 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -105,124 +103,119 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126145711.70868-1-tianx@yunsilicon.com> <20261126145721.70868-5-tianx@yunsilicon.com>
-In-Reply-To: <20261126145721.70868-5-tianx@yunsilicon.com>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Sun, 29 Nov 2026 15:48:09 +0800
-X-Gm-Features: Aa3M54rD4o7CTbEBrj3m1yTyoyxz7ZtryOgpbGJpkO5AHRrBDGdTQ5jSyRQJnYU
-Message-ID: <CAL+tcoAZrQsDOtDwb7LT6jBi8-ZeMM+5Fr8qhw5+j9QE4cwN3w@mail.gmail.com>
-Subject: Re: [PATCH v2 04/11] net/xsc: query HCA capabilities and reset function
-To: Xin Tian <tianx@yunsilicon.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
-	Junxian Huang <huangjunxian6@hisilicon.com>, weihg@yunsilicon.com, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V2 rdma-next 21/21] RDMA/core: Report and enforce
+ adversarial mode via GET_CONTEXT
+To: Leon Romanovsky <leon@kernel.org>
+CC: Jason Gunthorpe <jgg@ziepe.ca>, <linux-rdma@vger.kernel.org>,
+	<netdev@vger.kernel.org>, <saeedm@nvidia.com>, <tariqt@nvidia.com>,
+	<mbloch@nvidia.com>, <kuba@kernel.org>, <pabeni@redhat.com>,
+	<edumazet@kernel.org>, <davem@davemloft.net>, <andrew+netdev@lunn.ch>,
+	<dtatulea@nvidia.com>, <moshe@nvidia.com>, <maorg@nvidia.com>
+References: <20261122073156.GA12665@unreal>
+ <761ca80e-a772-41f3-b8e9-cc332e4ba5d9@nvidia.com>
+ <20261124125327.GR14811@unreal> <20261124125950.GC9566@ziepe.ca>
+ <20261124133353.GT14811@unreal> <20261124134751.GJ9566@ziepe.ca>
+ <20261124140906.GU14811@unreal> <20261124143024.GO9566@ziepe.ca>
+ <20261125090309.GY14811@unreal>
+ <e8eaaaa7-545e-4019-9d7f-d2aab00c3217@nvidia.com>
+ <20261126155723.GT774860@unreal>
+Content-Language: en-US
+From: Yishai Hadas <yishaih@nvidia.com>
+In-Reply-To: <20261126155723.GT774860@unreal>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY6PEPF00000048:EE_|DM6PR12MB4354:EE_
+X-MS-Office365-Filtering-Correlation-Id: 489d266c-d6c9-4dc4-18c3-08df4deef438
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|82310400026|36860700016|376014|23010399003|22082099003|18002099003|261021135927099003|261021121427099003|261028144727099003|261022105027099003|261026140227099003|4143699003|5023799004|11063799006|56012099006|10067099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	1sLNretUE8KjOABxeEkJgK7+ktaaE27FsGpfmpoaO5d0Vnm0RMG+NuOWn7kkzNTxE2Xgnw6bW05Wt8aTeswK7rERcr7zSBL47lriW32ssCZ1a515i/y0XOAFDs0FqxWgaxTI+cS1IdWxJUqQ/beu6yuiQcV4nGyDjKUshbCffePtcK/fRpzJCyHQKOKs5Ja837sk1TO/9V7oVtt06ZOit7xPjobrMrA8fHwhMpCijmVgVpU/+8106yBmp3pS1fgrJrlwdZ2t3J3WMsuPfXj7aw4Dac0AH86YaYTpMiA8k1aa+o6/MeYS/cfBlrEA0VdTaKu31qL88sXNZq8CpCwV1AL7skK1SllmkeKWRfr/kZlz5VsVG98aDBm6l4AathTmY+CmZ729pv2npD8qokqamXIjLAgen56OGpzun2x8JgahUQK/k12ejs75BepHOP6fXbO6Gc7RYtKHVL8O+WRLVVBLit1FNHRexW4g+QvDXuxJ2quVbUvvpTlc97Q1PogObnrTOdRPE+R6gFeUEbvO8Ph7kvlHnijv1U8T/H+vHU61sz6HMKjco0k9qYQzKc2yVql5ypLm85Ud8+9oIGnyKAJBHf4jt6d8oEJOFgx/gdDzCdCY/QoW7xCGB+RJrGiJDV+In9Fmya2Za+tvK8pOUtvD9S6KI1C5RnOvDFlkocZ+5xvCdtRr/cGVLtK9eoLKoeuGqjoSnxNNi5TxAUbnbg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(376014)(23010399003)(22082099003)(18002099003)(261021135927099003)(261021121427099003)(261028144727099003)(261022105027099003)(261026140227099003)(4143699003)(5023799004)(11063799006)(56012099006)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	qdhfTt+VHJhTa7OSn4UAtvllKqNB3BdQ+ckCvQrJzPJRmM2R4qgFn065iGdfRO3IYKqP/QZ8wR5nUH48qEG+eraAwa/i24RnFozR11p/jG84UOYG8tlIYgze91GHjkbkWGJuDIKrAmkBH79zGnuwUGhntZRSw+FSf3Vl3j08J8LW6qPYZSQBRF9NqwHAVGmwpGy3eUTexh8H0K75/MnmTiJ9qUNBlX5I4xVmGM4aQmSOqNCky2y/ig6CMXI2jyEEc74veHgNX6sYyhk6G5hT3IHz00UTyOL++BMfIxxQX3rZTtv//bd6jgr+lfxjkDBYu63kEmLlpvEJdt80GGO7o/RIZVop2Chu96Bke3TPCbo/Om14HyezDZrtYvqyV88MfmesC0VfK/UgUvYjV+jjlSMcezxIE/QP71dXLozc8ReAXDrFBxfwJomLxzjFOFT0
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 08:01:20.3831
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 489d266c-d6c9-4dc4-18c3-08df4deef438
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY6PEPF00000048.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4354
 
-On Thu, Nov 26, 2026 at 10:57=E2=80=AFPM Xin Tian <tianx@yunsilicon.com> wr=
-ote:
->
-> resources
+On 26/11/2026 17:57, Leon Romanovsky wrote:
+> On Wed, Nov 25, 2026 at 01:41:50PM +0200, Yishai Hadas wrote:
+>> On 25/11/2026 11:03, Leon Romanovsky wrote:
+>>> On Tue, Nov 24, 2026 at 10:30:24AM -0400, Jason Gunthorpe wrote:
+>>>> On Tue, Nov 24, 2026 at 04:09:06PM +0200, Leon Romanovsky wrote:
+>>>>> On Tue, Nov 24, 2026 at 09:47:51AM -0400, Jason Gunthorpe wrote:
+>>>>>> On Tue, Nov 24, 2026 at 03:33:53PM +0200, Leon Romanovsky wrote:
+>>>>>>> On Tue, Nov 24, 2026 at 08:59:50AM -0400, Jason Gunthorpe wrote:
+> 
+> <...>
+> 
+>> Would the below commit message make it clearer ?
+>>
+>> RDMA/core: Report and enforce adversarial mode via GET_CONTEXT
+>>
+>> In adversarial mode the NIC is not trusted. The kernel protects itself,
+>> but user space has to protect its own memory as well, since rdma-core
+>> parses HW-written data, such as CQEs, directly. Hardened user space
+>> might use a different data path with extra checks, so it has to know
+>> when a device is in adversarial mode.
+>>
+>> An rdma-core without this support uses that data without validating
+>> it, so on a device in adversarial mode the process runs without
+>> protection from the NIC, a silent mismatch. Such versions are already
+>> released and can't detect this, so fail GET_CONTEXT in the kernel to
+>> turn the mismatch into a visible error.
+> 
+> This part is fine for the rdma-core-to-kernel direction. You should also
+> explain why the kernel-to-rdma-core direction is important.
+> 
+> The main reason is that rdma-core wants to move away from sysfs files.
+> They are unreliable in RDMA containers, are prone to races with device
+> renaming, and provide no generic way to locate the trust-level sysfs file
+> for an IB device. That file is buried under the device's PCI directory.
+> 
+> Thanks
 
-Please say more than one word :)
+Thanks, Leon. How about the below?
 
-I just saw you CC'd the kernel mailing list. Please trim it in the
-next revision.
+RDMA/core: Report and enforce adversarial mode via GET_CONTEXT
 
->
-> Query the firmware HCA capabilities needed by the ethernet driver and
-> reset the function resources during probe.
->
-> Signed-off-by: Xin Tian <tianx@yunsilicon.com>
-> ---
->  .../ethernet/yunsilicon/xsc/common/xsc_core.h | 18 +++++
->  .../net/ethernet/yunsilicon/xsc/pci/main.c    | 70 +++++++++++++++++++
->  2 files changed, 88 insertions(+)
->
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h b/driv=
-ers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
-> index a6f0149ed..1ffbc2daa 100644
-> --- a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
-> @@ -24,6 +24,18 @@
->  #define XSC_PAGE_SHIFT_4K              12
->  #define XSC_PAGE_SIZE_4K               (_AC(1, UL) << XSC_PAGE_SHIFT_4K)
->
-> +struct xsc_caps {
-> +       u32             max_cqes;
-> +       u32             send_ds_num;
-> +       u32             recv_ds_num;
-> +       u8              log_max_qp_depth;
-> +       u16             msix_base;
-> +       u16             msix_num;
-> +       u32             nic_caps;
-> +};
-> +
-> +#define XSC_CAP_MAC_PORT_MASK                  GENMASK(15, 8)
-> +
->  struct xsc_cmd;
->
->  struct xsc_core_device {
-> @@ -33,6 +45,12 @@ struct xsc_core_device {
->         void __iomem            *bar;
->         int                     bar_num;
->
-> +       u8                      mac_port;
-> +       u8                      pcie_no;
-> +       u8                      pf_id;
-> +       u16                     glb_func_id;
-> +
-> +       struct xsc_caps         caps;
->         struct xsc_cmd          *cmd;
->  };
->
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/net=
-/ethernet/yunsilicon/xsc/pci/main.c
-> index 9b08580f5..42c5a1bae 100644
-> --- a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
-> @@ -29,6 +29,63 @@ static int xsc_set_dma_caps(struct pci_dev *pdev)
->         return err;
->  }
->
-> +static int xsc_cmd_query_hca_cap(struct xsc_core_device *xdev,
-> +                                struct xsc_caps *caps)
-> +{
-> +       struct xsc_cmd_query_hca_cap_mbox_out *out;
-> +       struct xsc_cmd_query_hca_cap_mbox_in in;
-> +       int err;
-> +
-> +       out =3D kzalloc_obj(*out, GFP_KERNEL);
-> +       if (!out)
-> +               return -ENOMEM;
-> +
-> +       memset(&in, 0, sizeof(in));
-> +       in.hdr.opcode =3D cpu_to_be16(XSC_CMD_OP_QUERY_HCA_CAP);
-> +       in.cpu_num =3D cpu_to_be16(num_online_cpus());
-> +
-> +       err =3D xsc_cmd_exec(xdev, &in, sizeof(in), out, sizeof(*out));
-> +       if (err)
-> +               goto err_free;
-> +
-> +       xdev->glb_func_id =3D be32_to_cpu(out->hca_cap.glb_func_id);
-> +
-> +       caps->max_cqes =3D 1 << out->hca_cap.log_max_cq_sz;
-> +       caps->send_ds_num =3D out->hca_cap.send_seg_num;
-> +       caps->recv_ds_num =3D out->hca_cap.recv_seg_num;
-> +
-> +       caps->nic_caps =3D (caps->nic_caps & ~XSC_CAP_MAC_PORT_MASK) |
+In adversarial mode the NIC is not trusted. The kernel protects itself,
+but user space has to protect its own memory as well, since rdma-core
+parses HW-written data, such as CQEs, directly. Hardened user space
+might use a different data path with extra checks, so it has to know
+when a device is in adversarial mode.
 
-xdev/caps is allocated via kzalloc, so caps is already zeroed.
+rdma-core would like to move away from sysfs files, so the mode is
+reported on the ucontext rather than through the trust-level sysfs
+file, which has no generic path from an IB device, is unreliable in
+RDMA containers and races with device renaming.
 
-> +                        FIELD_PREP(XSC_CAP_MAC_PORT_MASK,
-> +                                   out->hca_cap.mac_port & 0xff);
+An rdma-core without this support uses that data without validating
+it, so on a device in adversarial mode the process runs without
+protection from the NIC, a silent mismatch. Such versions are already
+released and can't detect this, so fail GET_CONTEXT in the kernel to
+turn the mismatch into a visible error.
 
-mac_port is an u8 field. 0xff should be dead code here?
+The kernel reports adversarial mode in the GET_CONTEXT core_support,
+and user space declares its support with a new optional GET_CONTEXT
+flag. In adversarial mode, a GET_CONTEXT without that flag fails. In
+generic mode, nothing changes for older user space.
 
-Then 'xdev->mac_port =3D out->hca_cap.mac_port;' is fine.
+Yishai
 
-Thanks,
-Jason
