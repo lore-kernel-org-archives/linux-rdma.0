@@ -1,95 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795969478;
-	b=svoNYUtqOodVBpAVOB1rJKU+7baNuujk5PRZbsWhQYLi3T74GxOvcy83JbMmgeDGAi3i
-	 bwlu+ns7PXkbgSdMK4qu9pzdGXYTjDxTj/+xJ0br+8oZkhCdzkV8081QlOEeK1WveofeK
-	 UBQqVd82eZ+oRCxZCVchsqu8dOAyvXJAzj1GGq82d7E8ry6VqYkOiIiSAy+GQhKW5pvQ/
-	 gTeifqrkNGnAsrpQ6HVlo7jZMHOQ46U73BUXmhkVSekQi5VYb2KAUBa9qS45yXgPvroNz
-	 P0Qwi8cbogj4eFJxxOLnQDLudg1UvnODvxdraXX3BO7mWItMMurCUsAA/NiKB8b6Ndg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969478;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795971954;
+	b=Ulfrnnubz+UaDPCYNxxKJhBLiO0qXgkeV/FcSRIs2ou4ThJnRswpaSQj4xqZs28vejvo
+	 6fY/KDch7ej7Hgl8Ve5b9TECn0IWCP2tSgVU6aMUBZTGaDyLLs3OUHWb609wTOX8x0jqy
+	 YGLR3m3dej3B7EW4KV+NFwUvkClN5s44Nf1Kjc8+xb9kfwWledc0CNMVmVG+UbCElexw9
+	 7yKfvhDqP9OEtwDwBrBKnRnSMaMelDoZ/XJm9x+gRwugpMD0kTT/ACm+msz9EVSt5bNon
+	 JQGpGTvWTEGaYWFyySnOs02YGje21Z9tDZPzoq6pz/jBXUQDnJk2Uf6CztMw4GBL41g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971954;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xQW64yE4VkO2FchQ3qK3dKMr9rGBEZvRrd8nQ6SkpHw=;
-	b=TJoF4NctxGw1p+YXCMEuHHnu7Oy8ZFnQ5FudMRHe+m+UP50O/yNf+WiO2cYlSfzkIb+e
-	 I7ENOXjrVTSG99fkYygSf3F2+kZmGw+jL+El0MlomwYmB2tRQbmGS0FffrAYs/2WBI06V
-	 gs5vE4xnU1HyY+hLnaOa9J6dq2DZALx6+LSZXndzRLoc3DJyo2iuPA4ldA4TdiW4VTI8O
-	 pYBM1ckjR3bA4O5N5L40ViJK4yBiEF0e/D8A5dOCS1/ZQZGYFJWN1ndujJaTMVk/3Dsw1
-	 IZjLuajEwhI48o8bH7MTsL+wq2JHhn3/A+5vudCwt6mWumWt406ajLnKbIArBeKzT2w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="TC/cBuaY";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.58
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013058.outbound.protection.outlook.com [40.93.196.58])
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fgvTCNJPWvcMh/DuH4dPzjC1505DYQ9buxjrV7s2C+U=;
+	b=DYgAvJumIdVAz9z80wyLZx1w9BkS2fjXMFGnXagxitE+RjflF/WZFqHtLBgHxCGKpSCP
+	 6VonZD2ik99ZlzTSpkDOb3qo1poIy22oR0PlmaCwbBucm6tSHM2YqlHFdkeG1C2Vv9j4i
+	 c7AaLxSD7CiJkdYFhxKzKq5HXC6uo7GCTNq1b53AsTt5KFeeJJlvTKTRXW08/gM/v0K6E
+	 GMigDRZjqXNHOMc41X+j6U11KNElNlB6Q+bdjg3Fg+exUt/FZcqkfdEHDq1hamnzMwKxl
+	 g9/fieVS2ieaAzHvRtk1knRNEdXjNDHICWOY9TzVVVoWMG+fiWj5rLERuYri6BA+bRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=IPi7iuVv;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D9A606A31C
-	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 16:24:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D9A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A081D606A681;
+	Sun, 29 Nov 2026 17:05:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A081D606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TC/cBuaY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=i/YFz5/XnXo3Lyhjk0FHJfrhrFsI/hYkRLDt3ZH/kCMK+l4tDldbtPs/Tfd7Y64etNQv6jmLkyvj0IZfh9Jw+Y2sVTk73kGHn2W+c2JkfHPCmK1DBH55yyA/modlmjOZGBxto07FkPML4sNFxzIwxpoU4v9qeAH5dOtuuYomijuthe19uPu2soRi3FgB6PpR+wv4m4hKX6X3fuSKY3G31EdzPE3KqJ0LO+55Rks2TeqBI58HzgXcRuWBoD2d5ZrBisB4UbjocsSbfRZ3vLobmw7/VkLmmU79C1JSi4Is9j5vmdlH76JEykdmvJyUYHnUEaYdLzLXWXygtxzY4skazw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xQW64yE4VkO2FchQ3qK3dKMr9rGBEZvRrd8nQ6SkpHw=;
- b=BFxzRH9GFdxyIUvUpR6veS2CB/ALkNoQ0v/3RrXEDratQbAAvmGboREozkiaki+5lw2TO5JfNmJWZ6CEFlhRpCOboDXaO+Unh63G979xQnXb+TX88VeQFsPiJv1wUjHLTQVvEIJdiM9hRcoHV0+3BcyKCPuWKGieiUgYp5JWGSsHrURViJmNJVb9b8f3C200KUMd2PrijTlmGFDRO+96yGPAlL0MCdig1qLKJwNvEjy/gaZgnLwShNb0PMc2O2preu/kncQOkUFQg5KFksfKjjVmbB+jW3SCw26OHa836wFS9YsMabIR7NolioiueSZkcUx30JqEjnq2QM9sl+yzUw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xQW64yE4VkO2FchQ3qK3dKMr9rGBEZvRrd8nQ6SkpHw=;
- b=TC/cBuaYPDQM66uAMhKxbGBuvnm5jPKeLzC8/sEjY7lTryZK4DsPjsGcNdDbxOx7KLe2qWoDjUrd2DnJLapx3RnkPjCNS48+LrSuozmsIyTmpsXtbJcCO6GW7/4PIInWeHeMogcw9vWlvS+OT5Hn1lIOIyD1CxSrv9qzleL1x0u4cCvpXTTHXf0WBW/Vf93F6admuTuu+/BQ2UWK8P5M73R9fMSqr3xsKnYkz4Jj3t1NecoHseW9L2/7nxAMoU5uSU2eyOFzscNBAg05BbI61j7grANFn25zuI7Jdw/0EfvGBAPrE2u+l5aWWB0BwTjfDzznqzjbF5l08f8GLB9hzg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL3PR12MB6473.namprd12.prod.outlook.com (2603:10b6:208:3b9::16)
- by DS0PR12MB8414.namprd12.prod.outlook.com (2603:10b6:8:fb::7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.11; Sun, 29 Nov 2026 16:24:34 +0000
-Received: from BL3PR12MB6473.namprd12.prod.outlook.com
- ([fe80::778:72e1:e792:df81]) by BL3PR12MB6473.namprd12.prod.outlook.com
- ([fe80::778:72e1:e792:df81%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 16:24:34 +0000
-Message-ID: <bd632d18-41ca-4dd4-8694-e31e91df53fb@nvidia.com>
-Date: Sun, 29 Nov 2026 18:24:30 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-next v2 3/3] RDMA/mlx5: Try pinned revocable dmabuf
- import by default
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org, dri-devel@lists.freedesktop.org,
- media-ci@linuxtv.org
-References: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
- <20261129-mlx5-pinned-revocable-dmabuf-v2-3-830a412a3369@nvidia.com>
- <sashiko-outbox-239770@kernel.org>
-Content-Language: en-US
-From: Edward Srouji <edwards@nvidia.com>
-In-Reply-To: <sashiko-outbox-239770@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TL0P290CA0012.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::12) To BL3PR12MB6473.namprd12.prod.outlook.com
- (2603:10b6:208:3b9::16)
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=IPi7iuVv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1795971945; bh=s1Tn9ktpWe9anEXkEAIyqUeRE64NT3N11F8xx1vXhuc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=IPi7iuVvRYcmqEWOWMNjS6hYZunAriflMfp4m12V5Pcjrer4zrf98ce4adcKGSH1O
+	 /CtQYUOJ/GtLaXS6diLfSwVM8EjERmTxj4yt2I4itv3FajjcAm+QBmhtJEZltAcOx0
+	 ena5jkq1DuwVDxV2alRKl1yQNpzfIwQV84YsVnTxORwaguqcJ0GXiwJQ8gSGz8fnwi
+	 438S0wRS6YUREIV+LXbqJj0Wrz6tqnUmWyZSs2t+AtMbbPTBqT/JUEkk6pgDBySfZf
+	 WjF/Oe14ISQxA2jTHt5MXQsz2Z11RV05jWTIclte9uU7LxYMCFdzjc+uZY9f0iRjBp
+	 +1MaCiOudo3tQ==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 4EA7A44C0DFC;
+	Sun, 29 Nov 2026 18:05:43 +0100 (CET)
+Message-ID: <fff9081c-3152-4476-a1a1-6046ace7d86f@corp.free.fr>
+Date: Sun, 29 Nov 2026 18:05:42 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -99,124 +56,143 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL3PR12MB6473:EE_|DS0PR12MB8414:EE_
-X-MS-Office365-Filtering-Correlation-Id: c11ddc59-9e6c-4398-dec9-08df4e3540f0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|11063799006|4143699003|261009223027099003|18002099003|22082099003|6133799003|56012099006|10067099003|261102130727099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	fmTVbzsqXPKOj6bSdFkN8p4+SkzW6Be5k2gruPA1SyVeeh9olgWkRY7JHmmmPqFxHT/x+8zc5eexXqkhkHw/plTo2PyVx89ndxsCfZfSpM96qYKQchy9D0Br70tgmXXJQq4le3xD6qBFixlSfv9D2COicTNPealqYu2BE4aXinEUX0KSgfN16oYC521am9WULFqMkXt1BRGD4y5t//OZ2KMv9Q3D8BnJHLhtW6tqDnchrisi3WiMrMTkp1NAp6QXl36584vwBODHaBl3dpzRAbprrAAJDMuw2JToZvOahhYJlaA1l6mMjr8aJ5jhvJiQcNJ/4O9TBAVR8A+vvQipYGd366YRZyMpNGzlo9I81U23bBFv4AdXP59ZmFA7VeM0uWs30aQXZE899yPVqqaWGDN8bVxSqrNn2WNU2EBLSU079+48rqd850Y2iXF34h6Nis5+ojNM1823JC8T2yqsPF1xMtkfs6GFviOUOyjZfy/e8AkDowsbChmvRYGDYTi8mrXsu0tVRD0UDkehelaD5xhIR1+GOBQI8dhz/ni4oYQ0/CzAuwGD3qV3Ns6rxTbLYjxNNwToAeNa7rgzx+v6QhI1+AWBtNyfijhhvJZ4dUpJ+nksMC7DKKvNyBPJlkra//qjkZ+N1TI05Rk1Dj7uZ8TlYOP1x2vJzegRM2YUJrg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL3PR12MB6473.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(6133799003)(56012099006)(10067099003)(261102130727099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?b3FNWno0NnEyWEpna3JyWXNBY3FrSVdkZmJsRG40MCtrbmh6TGxCQVErQXli?=
- =?utf-8?B?TFhYOG9IUWtlNzdCaHh2Qkt6d3ljbGFYM2ZsdE1Ka2cveXFPekNHY0l4M1V5?=
- =?utf-8?B?ajg3K0daVHl3UGtwNlhzdFNGdG5WNGw3V3RiOG5ucEJEeHM1YlpaY2Jpbm51?=
- =?utf-8?B?Wk1Ra3FhbnlxVHRsSkRjUFEyaVBJeHNKQ1hxN0ZxaWNzamIxdHVpb1VGSFN6?=
- =?utf-8?B?WCtTM1NHeHhvTTN2T2FFNE0vbWNseGlvU1RtMDRyV2JqTFdDQU5oMnpHYlFW?=
- =?utf-8?B?dE5oVUpnUjN1aVQ2QkM4SXd2ME16cWRoUTlUQnZKc0xJcy9HcHlqdVBWVG9C?=
- =?utf-8?B?MCsvTHM4azBURzZjWkpUb216N25tRnpQOHlwbVRwcU9QRGw2ZVJ3N2h3K0hn?=
- =?utf-8?B?M3N0VkhZTXU2K2dKRDl4TnZjSlRwSDNKUTFxYWR0VndRZFN4TVFzYklOaXIv?=
- =?utf-8?B?MUJndG9jWUcxc2l3cktRY2ZmTzJUZnhsN1JmamNDMzZiWUxNV1d1Y3VKM2lB?=
- =?utf-8?B?dlFSZURqdDRRci9QWlY5S20yMU5WNVhwWVVQZmFuQmVzRHlJcmVLWEc0bWhG?=
- =?utf-8?B?UGhDM2FPUUI1SHdzRXo0WUxvRkVXdGF1RUlHM0lWdGhuNi81bmpzaEJpbG1K?=
- =?utf-8?B?Wk04OHI0QXprUnBRN01aWnlZYWtYZGNmeUxmT0tDMFVrRUFQVHRiTVphTDVz?=
- =?utf-8?B?Sm0rVXhUT3dXOCsxejIxM2duREFtcFFXK0RTRjYvemZZVVFubHF4TEpWR0Zn?=
- =?utf-8?B?RzZjVFNDNGRVbXk5VTZtM1hoay9lYWVhVlN6M3d5Zyt4WXA3SnhHNHhXWXNQ?=
- =?utf-8?B?ZDVBTVJVU2RLRTM1c0hmR0VqOVFFa3dBbUo1Y0Q0TFBNekpScHhSYXVxNjN5?=
- =?utf-8?B?ZW9RQUJHSng4V3BlVmtsRlNGRWowZTZXOCtuQTZOYThOc0gwSU9IbnNxZlcx?=
- =?utf-8?B?RWREVnBLRVF0cnNiWnVJVUJ4OU1LM05yUWhwZHRZa29IRE1nRnRtcklnZ1Zr?=
- =?utf-8?B?elZtN0UreXhKYnFPbVFyUkZ0SE1LREpqV0pKd0ViWVhUOEJUWWpoWnVQT3JG?=
- =?utf-8?B?VTgrQy9mYkJnbU1vNzhuUnhXQ09NZVNnY01SZWJCdUFpRFBZb3NRNWlObm0z?=
- =?utf-8?B?L01jK090UURzWEQ4Z0hXSWIxUDhaUmVjaHhwMWRpNDc5S3VMWjdiUmxYOFZK?=
- =?utf-8?B?dHZYS2ZIZG82YWJIZHRCczhqeGhEQUkrc2RSYnJIVTZwSkRTdHlJejczbHNu?=
- =?utf-8?B?eEJRMlprdGZZSzQzOXkxRkpidk00MktKUDVCZXkyZkszb0pVQTllRnkxZW9X?=
- =?utf-8?B?SSsrYlZBWXJBdzBVeFc3bkk0bzRIdmhHbDBDWFNaanhDc1pJZXdoVGJsN2Rq?=
- =?utf-8?B?NzNJRHVzb2swN1lzclpGODFEYXVYWmU1anlFMmtBdEFUNFNVWUdXNlBmRUgy?=
- =?utf-8?B?RXA4RVJ4cHZ0K3M5bDNRT0NvdVJDTEhmSnlPMTVha2xiU3ZkcENBYVA0UmZQ?=
- =?utf-8?B?ZEYrbnVIZDg1Q1hXQ3FTNzlnSWlVMW5maCtVZ2MybU52VXBTb1QyR0JJN0Q2?=
- =?utf-8?B?RHI2YnEzd1ZnS1lBVjVTeW11OVBBVWFFb3F3YlB0SC9tS1p6Uy8xSnJLTy9Y?=
- =?utf-8?B?UXIzbnVCWE1EYjJpZi9IeTRSOG5XcFl2M0hxMzVwdzliQU1qWU1PZmhMWVZv?=
- =?utf-8?B?QUwreFhRc0xwbUd2SFpRRWVmQ1c1bTlNMjlmL25iNDV1Uk0wTDVBWXYveTlx?=
- =?utf-8?B?NkFRS2RYMWhJKzlDRzNJV3JPRlJnVldHSXJSbnUwN3Fuc0srVm5pMm81elNk?=
- =?utf-8?B?aW1nTktsamtwRHF5T09SRDNSRDRUTG9UOGkzUXVUVDBUbGQ2Y01MTytvdEhy?=
- =?utf-8?B?OS9ucTFsZTltcDVvWTRhRmE3TkVkc01rQzF0TUhZN2FMQjU4Ty9Ha3RqNFg0?=
- =?utf-8?B?R0ZDdkdmV01NcUpaeEVoZmZ1Zkl6NDU3SHp6ZTVXM3FCN2RhU2ZMQ0lmTkh6?=
- =?utf-8?B?Z3JFZ1BqVW50OGR4bE9kMzdpQUxrWHBRV3JjSnNpM3h3TTJRT3FLWlN0R1lG?=
- =?utf-8?B?MlkwUlVNd3dPbHQ5cW94OUtRc3RvYkQvK05nRkhuZStDYnN4ejJkNnRxbnJJ?=
- =?utf-8?B?Sk5PeUZ1ZEpEQTFXVmNKbGxqcUxodXh4TUZGVDIzNmQzUWN0Z3YxN3V0RUNm?=
- =?utf-8?B?Vit4VitrbjkyN0ZMVmdsc0VWL3lyMVBNU0lqMENnMEo0RmE5R3VKUW12WWhC?=
- =?utf-8?B?bVptYnBmM3VNcFVWRnJpVThqekgrZW8xKzdpL0J4a1orS0pyVEY2WXZHMS9E?=
- =?utf-8?B?QVR2UnJ6QmdFSFEyaHZ4LzBEaFFPcFI5YStmVkFQY1VKZU5UTExTdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c11ddc59-9e6c-4398-dec9-08df4e3540f0
-X-MS-Exchange-CrossTenant-AuthSource: BL3PR12MB6473.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 16:24:34.1117
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fow+tjx0c33t6LS+PzXMvnZDLfIQXbmm7nihdxJ7JP2SbUqrXlqpsvizHCzucEu5lqwmFWuBD3ScWQZDtNeKEw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8414
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 11/11] docs: networking: describe tunnel key
+ partitioning in TC queue filtering
+To: netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, michael.chan@broadcom.com,
+ pavan.chebbi@broadcom.com, bharat@chelsio.com, donald.hunter@gmail.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ dsahern@kernel.org, idosch@nvidia.com, shuah@kernel.org,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ oss-drivers@corigine.com
+References: <20261122213200.3207385-12-acassen@corp.free.fr>
+ <179546967590.3135.7112800630047842498@kernel.org>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <179546967590.3135.7112800630047842498@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
 
-On 11/29/2026 5:45 PM, sashiko-bot@kernel.org wrote:
-> External email: Use caution opening links or attachments
+On 11/23/26 22:34, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
 > 
+> Low priority / nit picks for your consideration:
 > 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] RDMA/mlx5: user-triggerable WARN_ON(!page_size) in
->    alloc_cacheable_mr()
+> - [Low] The new mlx5 paragraph in Documentation/networking/tc-queue-
+>    filters.rst (lines 54-55) says 'ip_proto 0x2f, or udp with dst_port…
+> - [Low] The new mlx5 paragraph in Documentation/networking/tc-queue-
+>    filters.rst (lines 51-56) leaves out two conditions the driver…
+> 
 > --
 > 
-> commit 3a4c35010e9f8b10e62196ece5aade6e6065212c
-> Author: Yishai Hadas <yishaih@nvidia.com>
+> docs: networking: describe tunnel key partitioning in TC queue filtering
 > 
-> RDMA/mlx5: Try pinned revocable dmabuf import by default
+> This patch documents tunnel key partitioning in tc-queue-filters.rst,
+> where an enc_key_id mask steers blocks of tunnel flows to RX queues. It
+> gives a GTP-U example and describes how mlx5 matches enc_key_id on a
+> physical port. It also describes what happens to such a filter when its
+> channel is removed.
 > 
-> This commit attempts a pinned, revocable dma-buf attachment by default
-> when registering a dma-buf MR so that the mkey can be sized exactly,
-> falling back to a movable ODP import only when the exporter does not
-> grant it.
+>> diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
+>> index 6b417092276f6..14032375d6308 100644
+>> --- a/Documentation/networking/tc-queue-filters.rst
+>> +++ b/Documentation/networking/tc-queue-filters.rst
 > 
->> diff --git a/drivers/infiniband/hw/mlx5/mr.c b/drivers/infiniband/hw/mlx5/mr.c
->> index 3c59cfbbbd19f..0ba82356963dd 100644
->> --- a/drivers/infiniband/hw/mlx5/mr.c
->> +++ b/drivers/infiniband/hw/mlx5/mr.c
->> @@ -443,7 +443,7 @@ static struct mlx5_ib_mr *alloc_cacheable_mr(struct ib_pd *pd,
->>        struct mlx5_ib_mr *mr;
->>        unsigned long page_size;
->>
->> -     if (umem->is_dmabuf)
->> +     if (umem->is_dmabuf && !to_ib_umem_dmabuf(umem)->pinned)
->>                page_size = mlx5_umem_dmabuf_default_pgsz(umem, iova);
->>        else
->>                page_size = mlx5_umem_mkc_find_best_pgsz(pd_to_mdev(pd), umem,
+> [ ... ]
 > 
-> [Severity: Medium]
-> Can userspace trigger WARN_ON(!page_size) right below this when
-> registering a pinned dma-buf MR?
+>> +  # GTP-U TEIDs whose two top bits are 01 go to queue 1
+>> +  tc filter add dev eth0 ingress protocol ip flower skip_sw \
+>> +      ip_proto udp dst_port 2152 enc_key_id 0x40000000/0xc0000000 \
+>> +      action skbedit queue_mapping 1 skip_sw
+>> +
+>> +Not all drivers can program a partial mask.
+>> +
+>> +On mlx5 devices such a filter runs on a physical port where nothing
 > 
-> Previously all dma-buf MRs took the mlx5_umem_dmabuf_default_pgsz()
-> branch here and checked mlx5_umem_dmabuf_find_best_pgsz() later in
-> mlx5_ib_dmabuf_mr_update_pas(), which returns -EINVAL without a warning
-> when page_size is 0.  Now pinned dma-buf MRs call
-> mlx5_umem_mkc_find_best_pgsz() -> ib_umem_find_best_pgsz() in
-> alloc_cacheable_mr().  Because UVERBS_METHOD_REG_DMABUF_MR only checks
-> that offset and iova share the same sub-page alignment, a user-supplied
-> iova where iova + umem->length - 1 overflows u64 causes
-> ib_umem_find_best_pgsz() to return 0 and hit WARN_ON(!page_size).
+> [Severity: Low]
+> Should this paragraph list the conditions mlx5 checks before it will
+> offload the GTP-U example above?
 > 
+> First, the GTP-U TEID match depends on the firmware flex parser profile.
+> In mlx5e_tc_tun_parse_outer_key_gtp():
+> 
+> drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_gtp.c:
+> 	if (!(MLX5_CAP_GEN(priv->mdev, flex_parser_protocols) &
+> 	      MLX5_FLEX_PARSER_GTPU_TEID_ENABLED)) {
+> 
+> If that capability is not set, the rule fails with -EOPNOTSUPP and
+> "Matching on GTP-U TEID is not supported".
+> 
+> The commit "net/mlx5e: TC, match the tunnel key without a tunnel device"
+> says GTP-U needs flex parser profile 3 and GENEVE needs profile 0. That
+> means 2152 and 6081 cannot both be used on one device. The text below
+> lists them without any condition.
+> 
+> Second, skbedit queue_mapping is only registered for NIC flows:
+> 
+> drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c:tc_acts_nic[]
+> 	[FLOW_ACTION_RX_QUEUE_MAPPING] = &mlx5e_tc_act_rx_queue,
+> 
+> drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c:mlx5e_tc_act_get()
+> 	tc_acts = ns_type == MLX5_FLOW_NAMESPACE_FDB ? tc_acts_fdb : tc_acts_nic;
+> 
+> tc_acts_fdb[] has no entry for it. In switchdev mode the physical port is
+> the uplink representor, and its ingress rules are FDB flows. Can the
+> example command be offloaded there at all?
+> 
+> Third, mlx5e_tc_tun_parse_outer_key() accepts the wire-header enc_key_id
+> match on FDB flows for VF representors when inline mode is none:
+> 
+> drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun.c:mlx5e_tc_tun_parse_outer_key()
+> 	if (fs_type == FS_FT_FDB && !mlx5e_is_uplink_rep(priv) &&
+> 	    esw->offloads.inline_mode != MLX5_INLINE_MODE_NONE) {
+> 
+> That covers more than "a physical port". Would it help to say that the
+> example applies to NIC (legacy) mode with a flex parser profile that
+> supports GTP-U?
 
-Already addressed in v1: 
-https://lore.kernel.org/linux-rdma/sashiko-outbox-238738@kernel.org/T/#mf3002ed7cdefdc2b7f21dd9511debb84ff6bc0e7
 
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com?part=3
+No, as on v2 [1]. The document doesn't repeat each driver limit. The 
+driver refuses such a filter with an extack. The paragraph covers a 
+filter that steers to a queue (a representor never takes it).
+
+
+
+
+> [Severity: Low]
+> This lists 4789 and 6081 next to 2152, but the 24-bit VNI limit for
+> VXLAN and GENEVE is not mentioned. Both
+> mlx5e_tc_tun_parse_outer_key_vxlan() and
+> mlx5e_tc_tun_parse_outer_key_geneve() have this check:
+> 
+> 	if (key >= MLX5E_TC_TUN_N_VNI || !(mask & (MLX5E_TC_TUN_N_VNI - 1))) {
+> 
+> MLX5E_TC_TUN_N_VNI is BIT(24). The only example uses mask 0xc0000000,
+> which has no bits in the low 24 bits.
+> 
+> Suppose the example is copied and only dst_port is changed to 4789 or
+> 6081. The rule is then always refused with -EOPNOTSUPP and "Tunnel key
+> does not fit the 24 bit VNI".
+> 
+> The commit message says the patch documents "what enc_key_id means on a
+> physical port of mlx5". Could the text state that for VXLAN and GENEVE,
+> the key and mask must fit in the 24-bit VNI?
+
+
+No, as on v2 [1]. The VNI width comes with the protocol, the example is 
+GTP-U...
+
+
+[1] 
+https://lore.kernel.org/netdev/bfa7625b-1452-4ced-b172-604216264cfc@corp.free.fr/
+
 
