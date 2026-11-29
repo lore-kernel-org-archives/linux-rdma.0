@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.39
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795953898;
-	b=rTR2D0Lg12AzTt9rhRo/xGj0oJZ0Avli2K3K/fA8aP/OPXyzkSTMYJxzOSRKUpyJcKDS
-	 cLK54LKRrD9skgWwp2AM64pjFfZslEUkSpqJq4Ts9+jSHq6c24aey2E7h/TlDjqMrcd41
-	 lfDz7kaZogU3LHsZE5lpN8hsi6QCaQVtieD5XFX8BqAD0agXchWgyfGRNkYJC3i8YdK9L
-	 qg1FJ8DYSn76uhrvz2jUu3G+Hn+HeQIjhH/rgqNxdhI7chxmBRc2rsrL5e/Xpokak8tul
-	 N77H4ZYqpjiTfj2RX9UVE7TfTsy7VWx4otuplJJkGeC3ETCxJS/6iUuUfHfcQ7fzKbw==
+	t=1795953910;
+	b=nrJG0eOOIQmhXKdXBHBlTDv2UPzFB66/Eha3kHXCCzp94rIZlcPD1YkoX6HVq/dtyLz9
+	 PkH6fMqM/+6U2VbkxYyV441QRG0DO3//yz7rjpfZVmYClK2qYdoIfIoGMhJM+VYHBWbod
+	 Hgc+eNhZaUOS+kzXKZAJpzZgrYlQ/Or3DLMF6/quBUyMw49NXlbbFTiD2IIDvLW/eR4cl
+	 /9X8Jkn6tyCjt8RWMB4GN0WTTIJlPVQ6Dj5gfDD/P4/Z1Gcaef5HfP1BGbvYfUz444J3q
+	 MKizBosJFs+gC0Mwt+izvAkfwHc2WOcvrhA+/1RI7E3S72OK+XgX+ESvN4eY4NVQt+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795953910;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HjnHBg9ZI6COISvql7EkzfBmLBMzCNCP7mBBeQ8fTfI=;
-	b=rfI2GEN3Hvaf+WTNy4Y5uVOSw1P+/RKkg6sn+vgdnmf7+PbTWBw84+DJldWGZIYy9pAR
-	 AFHQ9VcfGBVKwbuLamo6yG02iNAwdMquUCbD05U6AHPIg/7JQp1r7DZJf4Ob6gtRHTKiZ
-	 CTy1rPm3YxgSRdrDn5v3v0K2LsGl5bnNZfjaTGM7qW1ZWfbX5PG7vqzMLBaZ2mVfmZ/IW
-	 Ecvsde8sOGSS5qCy6OhvO+WH2t1tf8SC50oYuzdC/fSondfPBI0vkiRsH50Y8jLm2daBX
-	 pbkSb8qcZ1xyJy8znBk0XiGlp3esDfgwzLl2iNEFNrDY9pDg0S/FfhCi9o+yUNTX/ww==
+	bh=PeHx1rRYvf8VH/U+MlYQVjBNT6lHI8OCECCqlaxUMjA=;
+	b=flIeeVIdqfOXtdSROaHRMUFfw6SSL+WAVBbAYxqt3E45vD6NNGWl+E9BAIrMGcLVgVd/
+	 bHScmPfkhxZjt12XSkzWWRq2wqB99zl10dLnnppWKYqzhPH3XrS+4Q4gGHbM6fBCRKPFA
+	 WQsL1KOZSuaifPQtqzjeTKfR8NZsa7GImgwn0YKz6rlkmKll0vMAfGn/UirxDGXY17Eic
+	 cllMoHroMKMntomwDfyfeLJl8COOBzDCx7YHN1LEBWtBlkbzCPG70ifGdEVtR+6cD56Fl
+	 0VuYFjZ7SPmVsGwdI1NlK1XUlNp8Xuwbfv0fmkeiXH2awcjx2pb1YS3cK4p+t9ntpHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ho9JmJSc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.39
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010039.outbound.protection.outlook.com [40.93.198.39])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SHHT38RE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.45
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012045.outbound.protection.outlook.com [52.101.53.45])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD75606A334;
-	Sun, 29 Nov 2026 12:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFD75606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C586606A689;
+	Sun, 29 Nov 2026 12:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C586606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ho9JmJSc
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SHHT38RE
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Doi3DFSu8TzNOu2qdKV1pH5l7K3kocdrJ3Ux1z1spdQyouSAj3Opau/wtSAnc90wO1lld2DYwhL2p61ZJ593yPlph+HeJVS/u7bk1QSA4dS3F2mRJe0V4CX3x112PB50jIMKE/5NH02jj/cgLrXVxN3Sh5a3mK0BvVySr6C9jLGbdApAPf5VMEckvOneGNCf7gg/5VeQp2mWM+8nVM2v6VGoB4bBvlA0q+gCLbBefWELE49BtJUfm74A/sa5O9XVjADdv0RVefQICrli9CeH6CZQLpQnt/EDseDjuSOvb1LAET1S6ajqdkSwrP4kY9UwrUHJExfutxdUkiV6UA7Ruw==
+ b=lyMabCYUJB6Df5QqT7uWqguILkIhIDKsh2Un/uQXJ6et++wlr02cIE89gVDMFgwBcXapYmIBXLIMaiXHtPFMHFQzIfyxVMmqhB6NetrNZp8TV3zO/xMfTDKqccYiMH54Q2aRfBg34HzGuB58ZZNOw+/Ve1ryN0FFnPSB3+u61+i/HuD6d7ftewW/S5057THdteaRnvvHfqoa9GndYUeNRxnDVKFx/oHDGKEdmdhYGptBOK5MqRkSE2TPu5o88FW15NK1mFE8eAbSsXqt3BK+/lDnmZ/RDF4209rMmjMn0x0B/1dRQcn6rP3PfU0vEhmSQRvgreJ08agj+1OW7IaspA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HjnHBg9ZI6COISvql7EkzfBmLBMzCNCP7mBBeQ8fTfI=;
- b=a7l3O3N7BSrzlfxd4VxpxVELCrJsZsEfaWzIAEq+hb8mk0YIyJb1/mMzlbZJma08bawrO83cgodl+HsILJxy9sGD5l4WNMsqo0cjZH+gCh/Xd73Q37scLtMrDEfegp83mld8BFFeehu7zvJTDOhcvA3GBPtuqGUvTYOLAS/KZLuJnullMAZCk5ka5SxlwP61gQtoczagoWYoz1Aq64vet/i5qsuGpkYOtiUnq/e77kR7Q5WOXlvudVmhPl8B49vlC+YTIyq2JHXU1qZW9fxAW5UWb2Vnj7jEBC4Peojl3PrgXDWC00G3mL3IHWlfFaIfGen8WqI4mk3O1SNMSEWY8g==
+ bh=PeHx1rRYvf8VH/U+MlYQVjBNT6lHI8OCECCqlaxUMjA=;
+ b=nFrRXsV0SfIivmbU/ZlgyGURdy4R2AwUAHjFgh8Bs8+jScUN/1pzcajG7vVEQ95/EQlGDzxCRGt7r87kdDW4Jiv70g/1uUzxE3RBbedEpfbAYX6JoRlu8s5gtW9eA1gkD4AtRn4dPZvutmMhhr4B8KM2fKnc7KQa9ZNZUhKbuF1JPbTszUrXzXpSQJJsAlnbjdRaPCclUC4Hs8s1p2IK03RmsV48lY8h0pU8cT/0i1UP4qQ30d+TWn22YgRjbnBzCdA4r1D/nRqUMiivMcyN16uPUc0aHXhMKb8jSa/SEAgFHyPamY6U8m95Vg8WZX3pAucwLvOmmoTz6xot0eM2eg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.118.232) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HjnHBg9ZI6COISvql7EkzfBmLBMzCNCP7mBBeQ8fTfI=;
- b=ho9JmJSclf3xV4ozJ8r4lPMJY4mlvGflK2IPuTkeVUlzRISPIQKRX+dWOhhWE03rq+UoiDF5pwhidb1BIoyFdvMOwmyIIuz0aKx3f97aAPrnTWtroY0t5APT5/KcjQ62tAs2lsDgOmVrmvO19sCaXi8Mym9e/ePdtYKxrLESuuWOuZRdILunXbxEmYJ1cgupMyAUQmxNe0H+UDa+LggphXtA4w+StIrVKUgHUsS+AFSbd829gTKeIoWP0kehl3ezs3XZ+OkBHCuuaVpCfk9fabBpFgo/JleHDQemD5u5bqojPo5UEAgYF9GysA/F33sFSEQiLVLG12w2mcgpSjVIug==
-Received: from PH1PEPF00013316.namprd07.prod.outlook.com (2603:10b6:518:1::5)
- by LV2PR12MB474436.namprd12.prod.outlook.com (2603:10b6:408:416::9) with
+ bh=PeHx1rRYvf8VH/U+MlYQVjBNT6lHI8OCECCqlaxUMjA=;
+ b=SHHT38REcWo1lpV1lma06Q3N2XxlJTR7WPpjTMOrT8zcCcX2eixq/eP3QFX303oayM05NVFarIpcNV+SqPPguDletMLxbxk9jxgMXiGDVGPQ5jI0N+FDIMqQYAjUydvYXAOSYWs9BnAkTtIgiDxeTx4PrrpPiiA6xRVFGQ7Jz3qIs9AYnAeYMTrpA5k+lblakEXjFzSWbtfdMzlLmzPEHjbOPbWMfcUuQF2jCuXTwCdG9o9uUyUW+xgiOY+JOzNgwjsJ++Kq24ys70S1ZZCpfe27fqik2RsbBNqOxpNMWIX6iC2gC4f72ll536TTLzyjJuYCA9xhjvpQiTjMGW6PSg==
+Received: from PH1PEPF00013317.namprd07.prod.outlook.com (2603:10b6:518:1::7)
+ by IA1PR12MB6138.namprd12.prod.outlook.com (2603:10b6:208:3ea::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 12:04:53 +0000
+ 2026 12:05:02 +0000
 Received: from SJ1PEPF000037A0.namprd04.prod.outlook.com
- (2a01:111:f403:c918::1) by PH1PEPF00013316.outlook.office365.com
+ (2a01:111:f403:c918::1) by PH1PEPF00013317.outlook.office365.com
  (2603:1036:903:47::9) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 12:04:53 +0000
+ 29 Nov 2026 12:05:02 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.118.232) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -83,18 +83,18 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
 Received: from mail.nvidia.com (216.228.118.232) by
  SJ1PEPF000037A0.mail.protection.outlook.com (10.167.244.132) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 12:04:53 +0000
-Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 12:05:02 +0000
+Received: from drhqmail203.nvidia.com (10.126.190.182) by mail.nvidia.com
  (10.127.129.5) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 04:04:47 -0800
+ 2026 04:04:54 -0800
 Received: from drhqmail203.nvidia.com (10.126.190.182) by
- drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
+ drhqmail203.nvidia.com (10.126.190.182) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 29 Nov 2026 04:04:46 -0800
+ 15.2.2562.57; Sun, 29 Nov 2026 04:04:53 -0800
 Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com
  (10.126.190.182) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Sun, 29 Nov 2026 04:04:39 -0800
+ Transport; Sun, 29 Nov 2026 04:04:47 -0800
 From: Tariq Toukan <tariqt@nvidia.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -112,9 +112,9 @@ CC: Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Andrea Parri
 	<mbloch@nvidia.com>, "Patrisious Haddad" <phaddad@nvidia.com>, Ralf Lici
 	<ralf@mandelbit.com>, Saeed Mahameed <saeedm@nvidia.com>, Simon Horman
 	<horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>
-Subject: [PATCH net-next V5 5/7] net/mlx5e: psp: Move RX marker from ft_metadata to flow_tag
-Date: Sun, 29 Nov 2026 14:03:29 +0200
-Message-ID: <20261129120331.1910180-6-tariqt@nvidia.com>
+Subject: [PATCH net-next V5 6/7] net/mlx5e: ipsec: Move RX marker from ft_metadata to flow_tag
+Date: Sun, 29 Nov 2026 14:03:30 +0200
+Message-ID: <20261129120331.1910180-7-tariqt@nvidia.com>
 X-Mailer: git-send-email 2.44.0
 In-Reply-To: <20261129120331.1910180-1-tariqt@nvidia.com>
 References: <20261129120331.1910180-1-tariqt@nvidia.com>
@@ -132,202 +132,187 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A0:EE_|LV2PR12MB474436:EE_
-X-MS-Office365-Filtering-Correlation-Id: 111adf3e-e869-4a7d-4897-08df4e10fa2b
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A0:EE_|IA1PR12MB6138:EE_
+X-MS-Office365-Filtering-Correlation-Id: 643ef19f-bca0-4c10-a5ed-08df4e10ffa8
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|22082099003|18002099003|3023799007|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022113327099003|261022105027099003|261102123227099003|261021121427099003|261021123027099003;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261021135927099003|261021123027099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	EC6hlUgfof5cSufkj9qC2qHQjFkJRbeOel57Y8Dd1YX/ERYya/cs1BAeq8nehCaVHF8xpkEmlUt49/5+DBb5YAJ/FeSfpyjW5nCmdFq6Isw8rUXNQyWz2W6yeHIg8rtLDqKLbZPv/yl3FyK187fMWE/PmgBnjNA1ccCBBiEwJBmJPmMGOtP0hG3gWTkrQpLhKkxsTuk1W2rXuUR3nZueLlt3Ih1hH5TVAl3u0NWur9yIiXhQO+WmKbfkuMchCsVdgiyb+wU6stuvzWMo1sdKu/2M+ZYb76pcThFD3RPpYQVNANBxYWLGRZ4oBJhPAv/jJXylBcCEnZfVpCY07f7BQVb1eADWt8DxB+uHOamlK9+CSSJt/OEaRzl2m059ovsCp1WcfTqEll2E1xecoOSrJXg4uQc+WHzeBAo61cz2lbeKU9zBRX9IMgN6yT1Yy2Lhj0NANIgJFv3zOvAKCsNerOd5tJh3LDvfcuPepGNK7Y5J/0r43+hSg5T9aHUCnxYzClMuZIDPacFiXmcwfLeXSOTCkZGYU2kEqRWg7PcUjwelkoR3COqvN5Fq/hgRmnKag/zj3/PaKzie1NGlu+moHVzeWf8hGdhp+T42kAd921zddmKD9fxr6z3tofVfzKCh990WKepEaxza1hYLaFw6ew+Mo/O5dbcrt80zNSXHJqQec3anbT6mOmGwaiCfwA13
+	7h+72u5qoFdTi83PHcvmeQn0rmXogUFB4bOPGDcZVO4l6siGOA0mzexh5cD5JcWTvWZzpt8j2lH6cOLAmgCPpKgMoFwjSiyAb9XsWZYMkkqd9+HZ/BsIaTd3Qa1UyU0VOHwORkFoNLt3WOECt89uJFI9m2Y1uxRt27veFRf0cXUTb73xfXRgrxrEByofi/n5TldEgJhv5ogWTDcxqpuodgBv5SAC87yvVqGaxqQHuFgPqB14CCh1JlC/HX4sRV37cTW7zf5+rxi0j6lyMKMBF+BL4+0JELT4OuQjLMxlXoZuJtC82gzGFe5zge/eLj/j6dUa7wgH782EYV/IjFsKpMGEjWlKbhVc15dnGQZYgF2OX+uFnKzssUBmRhFk8HunGFQ7uZJ1MtYoNkn8U2wNSfPbu9jHBQjfdMrA9Gog/34J1BTyTjMcvr0BsA/Vvs2wlB1zMPv3Slk7Sw9dSbtBmVkhu0soY0Mgz8f84Rqd7GYzwkqHeZl4PPabbBnxIMyABDU7jCGfXtSzvY0wC2vgD/YGgmYQDLiG+L5Vn3V8CHTPOql9El5DSWSLGBjIVjv+Wumkr+gpzqKF9pehphmtJdQKH8OwIHxY3fJspzX/716JOcQRaJqMz9+Bt0zUcZxMUWiDNOTCmSQKQfS0CUZOo6ELYeUEbHHBTKer3fYP0FquqrbHkkUUblyEB3VLCCLMH2aIAEz7OoXIdirGm5CCZA==
 X-Forefront-Antispam-Report:
-	CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022113327099003)(261022105027099003)(261102123227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
+	CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261021135927099003)(261021123027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	tuQ5bEEiXHFbhvi0LfX8ref2G+AafJ4XR4WrAB/eFMO2Z7kbicF628IDbmgwPeTlByC3zx6MU/lQVp6Rk29tW2OSOnJJxtBLW8QvJaE203LmXDzEfEojHzsUxph89NqkuAWJhrNpYcY2FtkJQeAoe1T9r3ibZmHjmEmvMtbGiwpConVvYmpQy+xIyyuMz4hhMNeF4f4Vsh5LtJQb3O9q3gQK0Tr8HjRtPHvn13mlQLDU8FDdRqdL8Pccfw+pplSBDMUotmXW177Vza6ZTXY2+OTQ9AdpVaEdFrVRuLc6DH6NINE44y9dE503O/lr5Ayceo9KpWujxLHbTDdW/nLiSYYA/LIYNsOzi0HsOgBSISBPBX57d2U18LvixJM94pAwIAnCc7cy5d3uPPCZZ13haBKjRVrTlWhJPF8oD0paDAj3n0KJn6SjjvSsGjjQ+pcL
+	cfmr2Sokb5yK+X9xOKEc0C0M774h1WNFXkm8Bq8CT4fW5lyQTMuMFzlIhLmp4OjwxAsXq2MGHRQso+PFbEfPtJFE+boS0KsmYn7XHAlmfF12+iqH3hPAaUDTnZEGGYbAfsjBbta2j0qO8fwqR7C0dn7B0Dv/RRxxVevb07Z3uFBszienhj6mhga0R0+eUkFAJxiH/nj6GhiCB1zdLPWCxXqSWkj8DV668mCDtnqg6p7K/hWdmmivLFmdrXkQugx4usLxBR4VLcMHTDWIDWgFzAQ5bNhakqpo81/8kElJnfWyRyAeRjL3U3UF3VjO+9w625qaDyYGGeGXnxwQrMpC4+sBEG2HX0UZWyK7iYKS7dB4kQpG2K8rkUuOOo6zxUjB/58m6Y3YeqdSFu5qvfh+Rwkm9Lia7HD8WRzKU8Cfi9EBH9zYW2681EvnPR85yeu6
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 12:04:53.3262
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 12:05:02.5287
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 111adf3e-e869-4a7d-4897-08df4e10fa2b
+X-MS-Exchange-CrossTenant-Network-Message-Id: 643ef19f-bca0-4c10-a5ed-08df4e10ffa8
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.232];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	SJ1PEPF000037A0.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB474436
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6138
 
 From: Cosmin Ratiu <cratiu@nvidia.com>
 
-Move PSP RX marker from ft_metadata (set via modify_hdr action) to
-flow_tag (set via flow_context). This frees ft_metadata for storing
-SPI for future decapsulated PSP packets.
+IPsec used BIT(31) in cqe.ft_metadata as a marker for ingress
+IPsec-decrypted packets. This will conflict with PSP which stores SPI
+in ft_metadata - an SPI with bit 31 set would falsely trigger
+mlx5_ipsec_is_rx_flow().
 
-All mlx5e accel protos have to move to avoid misinterpreting packets
-with high bits of ft_metadata as IPsec or Macsec. This patch is the
-first step, defining a new header, bit layout and macros.
+Define a new marker for IPsec in flow_tag and use it in steering rules.
+The obj_id stays in ft_metadata bits[23:0].
+Remove the unused MARKER and SYNDROM (sic) macros.
+
+This is only done for IPsec NIC RX flows. The esw path uses a different
+mechanism and is unaffected: RX handling in mlx5e_rep_tc_receive() makes
+use of a few bits in ft_metadata to detect and hand off IPsec packets to
+mlx5e_ipsec_offload_handle_rx_skb().
+
+An additional complication is that mlx5e_cqe_regb_chain() used the high
+order bits of ft_metadata to differentiate between TC chains and
+protocol markers. With the IPSec marker moving to flow_tag, this would
+falsely trigger mlx5e_cqe_regb_chain() to believe the chain is set, when
+in fact, ft_metadata is something completely different. Solve that by
+requiring that the new flow_tag proto is NONE, since only those packets
+can carry a chain id in ft_metadata.
 
 Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
 Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 ---
- .../mellanox/mlx5/core/en_accel/flow_tag.h    | 41 +++++++++++++++++++
- .../mellanox/mlx5/core/en_accel/psp.c         | 36 ++++------------
- .../mellanox/mlx5/core/en_accel/psp_rxtx.h    |  9 ++--
- 3 files changed, 54 insertions(+), 32 deletions(-)
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
+ .../ethernet/mellanox/mlx5/core/en_accel/flow_tag.h   |  4 +++-
+ .../ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c   | 11 +++++++++--
+ .../ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h |  8 ++++----
+ drivers/net/ethernet/mellanox/mlx5/core/en_tc.h       |  7 +++++--
+ 4 files changed, 21 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
-new file mode 100644
-index 000000000000..b6fcd4b63031
---- /dev/null
+index b6fcd4b63031..cf30096d6a37 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
-@@ -0,0 +1,41 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB */
-+/* Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved. */
-+
-+#ifndef __MLX5E_FLOW_TAG_H__
-+#define __MLX5E_FLOW_TAG_H__
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/kernel.h>
-+#include <linux/types.h>
-+#include <linux/mlx5/device.h>
-+
-+/* Unified accel flow_tag layout in CQE sop_drop_qpn [23:0]:
-+ *
-+ *   [23:21] = protocol ID (3 bits):
-+ *              0 = none (default)
-+ *              3 = PSP (HW decrypted, PSP header present)
-+ *              1,2,4-7 = reserved
-+ *   [20:16] = reserved
-+ *   [15:0]  = used by other subsystems (e.g. TC).
-+ */
-+#define MLX5E_ACCEL_FLOW_TAG_MASK		GENMASK(23, 0)
-+#define MLX5E_ACCEL_FLOW_TAG_PROTO_MASK		GENMASK(23, 21)
-+
-+enum {
-+	MLX5E_ACCEL_FLOW_TAG_PROTO_NONE		= 0,
-+	MLX5E_ACCEL_FLOW_TAG_PROTO_PSP		= 3,
-+};
-+
-+static inline u32 mlx5e_accel_flow_tag(struct mlx5_cqe64 *cqe)
-+{
-+	return be32_to_cpu(cqe->sop_drop_qpn) & MLX5E_ACCEL_FLOW_TAG_MASK;
-+}
-+
-+static inline u32 mlx5e_accel_flow_tag_proto(struct mlx5_cqe64 *cqe)
-+{
-+	return FIELD_GET(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-+			 mlx5e_accel_flow_tag(cqe));
-+}
-+
-+#endif /* __MLX5E_FLOW_TAG_H__ */
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-index 6cc4b9d54f6e..20d7f14fb4ac 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-@@ -8,6 +8,7 @@
- #include "lib/crypto.h"
- #include "en_accel/en_accel.h"
- #include "en_accel/psp.h"
-+#include "en_accel/psp_rxtx.h"
- #include "fs_core.h"
+@@ -14,8 +14,9 @@
+  *
+  *   [23:21] = protocol ID (3 bits):
+  *              0 = none (default)
++ *              1 = IPsec
+  *              3 = PSP (HW decrypted, PSP header present)
+- *              1,2,4-7 = reserved
++ *              2,4-7 = reserved
+  *   [20:16] = reserved
+  *   [15:0]  = used by other subsystems (e.g. TC).
+  */
+@@ -24,6 +25,7 @@
  
- enum accel_fs_psp_type {
-@@ -42,7 +43,6 @@ struct mlx5e_psp_rx_decrypt_table {
- 	struct mlx5_flow_table *ft;
- 	struct mlx5_flow_group *miss_group;
- 	struct mlx5_flow_handle *miss_rule;
--	struct mlx5_modify_hdr *rx_modify_hdr;
- 	struct mlx5_flow_handle *rule;
+ enum {
+ 	MLX5E_ACCEL_FLOW_TAG_PROTO_NONE		= 0,
++	MLX5E_ACCEL_FLOW_TAG_PROTO_IPSEC	= 1,
+ 	MLX5E_ACCEL_FLOW_TAG_PROTO_PSP		= 3,
  };
  
-@@ -408,10 +408,6 @@ accel_psp_fs_rx_decrypt_ft_destroy(struct mlx5e_psp_fs *fs,
- 				   struct mlx5e_psp_rx_decrypt_table *decrypt)
- {
- 	accel_psp_fs_del_flow_rule(&decrypt->rule);
--	if (decrypt->rx_modify_hdr) {
--		mlx5_modify_header_dealloc(fs->mdev, decrypt->rx_modify_hdr);
--		decrypt->rx_modify_hdr = NULL;
--	}
- 	accel_psp_fs_del_flow_rule(&decrypt->miss_rule);
- 	accel_psp_fs_destroy_flow_group(&decrypt->miss_group);
- 	accel_psp_fs_destroy_ft(&decrypt->ft);
-@@ -431,8 +427,6 @@ accel_psp_fs_rx_decrypt_ft_create(struct mlx5e_psp_fs *fs,
- 				  struct mlx5e_psp_rx_decrypt_table *decrypt,
- 				  struct mlx5_flow_destination *default_dest)
- {
--	u8 action[MLX5_UN_SZ_BYTES(set_add_copy_action_in_auto)] = {};
--	struct mlx5_modify_hdr *modify_hdr = NULL;
- 	struct mlx5_flow_table_attr ft_attr = {};
- 	struct mlx5_flow_destination dest = {};
- 	struct mlx5_core_dev *mdev = fs->mdev;
-@@ -482,28 +476,16 @@ accel_psp_fs_rx_decrypt_ft_create(struct mlx5e_psp_fs *fs,
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+index b6cf5c3eb5ff..f5dd6320fc78 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+@@ -5,6 +5,7 @@
+ #include "en.h"
+ #include "en/fs.h"
+ #include "en_accel/en_accel.h"
++#include "en_accel/flow_tag.h"
+ #include "eswitch.h"
+ #include "ipsec.h"
+ #include "fs_core.h"
+@@ -190,7 +191,7 @@ static void ipsec_rx_rule_add_match_obj(struct mlx5e_ipsec_sa_entry *sa_entry,
+ 				 misc_parameters_2.metadata_reg_c_2);
+ 		MLX5_SET(fte_match_param, spec->match_value,
+ 			 misc_parameters_2.metadata_reg_c_2,
+-			 sa_entry->ipsec_obj_id | BIT(31));
++			 sa_entry->ipsec_obj_id);
  
- 	/* Add PSP RX decrypt rule */
- 	setup_fte_udp_psp(spec, PSP_DEFAULT_UDP_PORT);
--	flow_act.crypto.type = MLX5_FLOW_CONTEXT_ENCRYPT_DECRYPT_TYPE_PSP;
--	/* Set bit[31, 30] PSP marker */
--#define MLX5E_PSP_MARKER_BIT (BIT(30) | BIT(31))
--	MLX5_SET(set_action_in, action, action_type, MLX5_ACTION_TYPE_SET);
--	MLX5_SET(set_action_in, action, field, MLX5_ACTION_IN_FIELD_METADATA_REG_B);
--	MLX5_SET(set_action_in, action, data, MLX5E_PSP_MARKER_BIT);
--	MLX5_SET(set_action_in, action, offset, 0);
--	MLX5_SET(set_action_in, action, length, 32);
--
--	modify_hdr = mlx5_modify_header_alloc(mdev, MLX5_FLOW_NAMESPACE_KERNEL, 1, action);
--	if (IS_ERR(modify_hdr)) {
--		err = PTR_ERR(modify_hdr);
--		mlx5_core_err(mdev, "fail to alloc psp set modify_header_id err=%d\n", err);
--		modify_hdr = NULL;
--		goto out_err;
--	}
--	decrypt->rx_modify_hdr = modify_hdr;
- 
-+	/* Set PSP marker via flow_tag */
-+	spec->flow_context.flags = FLOW_CONTEXT_HAS_TAG;
-+	spec->flow_context.flow_tag =
-+		FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-+			   MLX5E_ACCEL_FLOW_TAG_PROTO_PSP);
-+
-+	flow_act.crypto.type = MLX5_FLOW_CONTEXT_ENCRYPT_DECRYPT_TYPE_PSP;
- 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_FWD_DEST |
--			  MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT |
--			  MLX5_FLOW_CONTEXT_ACTION_MOD_HDR;
--	flow_act.modify_hdr = modify_hdr;
-+			  MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT;
- 	dest.type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
- 	dest.ft = fs->check.ft;
- 	rule = mlx5_add_flow_rules(decrypt->ft, spec, &flow_act, &dest, 1);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-index 9fd1ee789de0..f8eaf80653e5 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-@@ -9,10 +9,7 @@
- #include <net/psp.h>
+ 		spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_2;
+ 	}
+@@ -2077,7 +2078,7 @@ static int rx_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
+ 	if (!attrs->drop) {
+ 		if (rx != ipsec->rx_esw)
+ 			err = setup_modify_header(ipsec, attrs->type,
+-						  sa_entry->ipsec_obj_id | BIT(31),
++						  sa_entry->ipsec_obj_id,
+ 						  XFRM_DEV_OFFLOAD_IN, &flow_act);
+ 		else
+ 			err = mlx5_esw_ipsec_rx_setup_modify_header(sa_entry, &flow_act);
+@@ -2110,6 +2111,12 @@ static int rx_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
+ 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_DROP;
+ 	else
+ 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
++	if (!attrs->drop && rx != ipsec->rx_esw) {
++		spec->flow_context.flags |= FLOW_CONTEXT_HAS_TAG;
++		spec->flow_context.flow_tag =
++			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
++				   MLX5E_ACCEL_FLOW_TAG_PROTO_IPSEC);
++	}
+ 	dest[0].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
+ 	dest[0].ft = rx->ft.status;
+ 	dest[1].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+index 45b0d19e735c..57aabd5e61ec 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+@@ -38,10 +38,9 @@
+ #include <net/xfrm.h>
  #include "en.h"
  #include "en/txrx.h"
--
--/* Bit30: PSP marker, Bit22-0: PSP obj id */
--#define MLX5_PSP_METADATA_MARKER(metadata)  ((((metadata) >> 30) & 0x3) == 0x3)
--#define MLX5_PSP_METADATA_HANDLE(metadata)  ((metadata) & GENMASK(22, 0))
 +#include "en_accel/flow_tag.h"
  
- struct mlx5e_accel_tx_psp_state {
- 	u32 tailen;
-@@ -82,7 +79,9 @@ static inline unsigned int mlx5e_psp_tx_ids_len(struct mlx5e_accel_tx_psp_state
+-/* Bit31: IPsec marker, Bit30: reserved, Bit29-24: IPsec syndrome, Bit23-0: IPsec obj id */
+-#define MLX5_IPSEC_METADATA_MARKER(metadata)  ((((metadata) >> 30) & 0x3) == 0x2)
+-#define MLX5_IPSEC_METADATA_SYNDROM(metadata) (((metadata) >> 24) & GENMASK(5, 0))
++/* IPsec obj id in ft_metadata bits[23:0] */
+ #define MLX5_IPSEC_METADATA_HANDLE(metadata)  ((metadata) & GENMASK(23, 0))
  
- static inline bool mlx5e_psp_is_rx_flow(struct mlx5_cqe64 *cqe)
+ struct mlx5e_accel_tx_ipsec_state {
+@@ -74,7 +73,8 @@ static inline unsigned int mlx5e_ipsec_tx_ids_len(struct mlx5e_accel_tx_ipsec_st
+ 
+ static inline bool mlx5_ipsec_is_rx_flow(struct mlx5_cqe64 *cqe)
  {
--	return MLX5_PSP_METADATA_MARKER(be32_to_cpu(cqe->ft_metadata));
-+	u32 proto = mlx5e_accel_flow_tag_proto(cqe);
-+
-+	return proto == MLX5E_ACCEL_FLOW_TAG_PROTO_PSP;
+-	return MLX5_IPSEC_METADATA_MARKER(be32_to_cpu(cqe->ft_metadata));
++	return mlx5e_accel_flow_tag_proto(cqe) ==
++		MLX5E_ACCEL_FLOW_TAG_PROTO_IPSEC;
  }
  
- static inline bool
+ static inline bool mlx5e_ipsec_eseg_meta(struct mlx5_wqe_eth_seg *eseg)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
+index e1b8cb78369f..53b6043e33d2 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
+@@ -36,6 +36,7 @@
+ #include <net/pkt_cls.h>
+ #include "en.h"
+ #include "eswitch.h"
++#include "en_accel/flow_tag.h"
+ #include "en/tc_ct.h"
+ #include "en/tc_tun.h"
+ #include "en/tc/int_port.h"
+@@ -370,11 +371,13 @@ struct mlx5e_tc_table *mlx5e_tc_table_alloc(void);
+ void mlx5e_tc_table_free(struct mlx5e_tc_table *tc);
+ static inline bool mlx5e_cqe_regb_chain(struct mlx5_cqe64 *cqe)
+ {
+-	u32 chain, reg_b;
++	u32 flow_tag, reg_b, chain;
+ 
++	flow_tag = mlx5e_accel_flow_tag_proto(cqe);
+ 	reg_b = be32_to_cpu(cqe->ft_metadata);
+ 
+-	if (reg_b >> (MLX5E_TC_TABLE_CHAIN_TAG_BITS + ESW_ZONE_ID_BITS))
++	if (flow_tag != MLX5E_ACCEL_FLOW_TAG_PROTO_NONE ||
++	    (reg_b >> (MLX5E_TC_TABLE_CHAIN_TAG_BITS + ESW_ZONE_ID_BITS)))
+ 		return false;
+ 
+ 	chain = reg_b & MLX5E_TC_TABLE_CHAIN_TAG_MASK;
 -- 
 2.44.0
 
