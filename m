@@ -1,78 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795945364;
-	b=1qTblaueMiEBXF9jpEK6jYW95cJTIHBM6Gnu8T/t229tng7p9p5jyJFuMw3ZPonyofKn
-	 Uy+0Dqi//jU8BelDI7U7k0yAooT3lXs1/YTgmApvhQiNnw754aXE/k0qrHBkAEuZmL78i
-	 ejUnbCXs1Jz2fjeZY6C/tW6ge41yL3gTA3mX1g2BDExX0mPQc5HFokcnVtCFcTk6k8hq0
-	 EDrwQ7ZESgNK+aVaNlM7htEKmaDJuvecIRUh0OhAb21FMNibrQmh1E6ofmB2t/wP1fEIZ
-	 wYQE4DVsrV5IYi71sUbdMaSE49Z3eIUufPekUiU+nk6L9085Ru7Lhp6DHJVSecCiXUQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795945364;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Yqyxp4oRleRbo5UxCxCekrbhNQ1uFrJ23ulTFkCK5Jg=;
-	b=Ur3W+NmFP/IgEKMUw+hC1mP0OXrEvm74W8CSx/hVzCnB7nmTdaWY4hfy29Naafs2cwl4
-	 z2CeOKdHxdmXVeldcs7Gwu+Gq2o8a6dXC5mgREm/f/EZNrScBB1vWnhuDHfkqb8ownV8x
-	 lyMpBi6Of+V76BSGtYBYqcoD3miyXsWlmRvxap2oLjHNrDjKmZEFdwaBWc3Um1svr3+pH
-	 3xgS6i6RLJwBhZzcHj7RBxVh8nYjRmOqM44/uJ+EiffUjcYA0Raa6YqpAiBW3UzKM8NWQ
-	 YLNTzn/xDCb6i0Ht2B/V9WFEKOqC+5DWpMYNqqXuy7ybe2zU43Tm7H9XLaTtsyME61w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CWWz8uLI;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44EAB606A31C;
-	Sun, 29 Nov 2026 09:42:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44EAB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.140
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795948911;
+	b=5ZYaBzdzH4kuofHWf30m1Noqd65KkCSyM3OWbgbe1emmVz9QS7WCxwkZiAx39+Oge0tx
+	 OV4MWJBuqiSO/t5VvRWQhLRH7F8xQNsIFntP5ExJ4OyCIAs5vMLdIMvlY0AlQORyLJGdT
+	 jSRPrzixDRybvKrt82weewo63vOUw8Gd2saHoHITkfDK1C+CGK0qSg8/3frT8efm0PaWA
+	 S28A0jZGo0CP+Skmww2AJ8EWGgssODN4iycOPkXmDn1aahOhCmVQa0MPzwqvjISHU8Msw
+	 1Baxy6vgzkaxhFky5+kkSVgj2InWArbLZ/Ln+qlHignwClcuWqdyK0hc/7hZEizBP4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948911;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dM2yYSINr8hVXj7g13EJ3Kw+26308TSyUKRa0bV6/XM=;
+	b=ejuM9/miHLJomzTkGfDEmRhbQePZvESJlUKt/XJG9p5qUoczKmVgRWOgKBZ1K6+A6vcO
+	 le4Z0ozHS0Iu4Q/gAEmV2WWR0uVnX9KrUh93OJhgzGAcELsB5MmRVZQaGBRK3nB4US5LZ
+	 7H5iIfVIZXUWzwoF5Np8IIRzQSHKqfAOWDJk5O6I0O+z75rBhyPRjR5GO8RHIg2ADWe7b
+	 Thlyh029VRD3V1T5uPdAFikR7sTIavd0rrMHzvSPDipkUyOERBhtSMPwmqQTNg7itkBvi
+	 N0Cu/Z8IBYShvZRg+KmOmm7Wp/XmQiqEqKV/D/ZuQPSACieQi1cELExrS1Orofsv/Jw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microsoft.com;
+	spf=pass smtp.mailfrom=microsoft.com;
+	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=dc6QlHNI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.140
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022140.outbound.protection.outlook.com [52.101.126.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 929A5606A31C;
+	Sun, 29 Nov 2026 10:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 929A5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CWWz8uLI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=CWWz8uLI7gATsYBONc+RDsZBRGvYFB2QeTk7SYLMbq62/TtkFzVUIzLz97vB3rRcRfraD4pReIf0B
-	 Sex9z4YptmDK5bTq1IRfo48rlZcIV8kyf+1qhhR60DSG00UQt5Rg51V9mi3suWgoe9IQ00tYfml3GD
-	 df40gJzngmBYL/P0=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b0bf38a728-ad27c;
-	Sun, 29 Nov 2026 17:42:34 +0800 (CST)
-X-RM-TRANSID:2ee26b0bf38a728-ad27c
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b0bf387c36-cce06;
-	Sun, 29 Nov 2026 17:42:34 +0800 (CST)
-X-RM-TRANSID:2ee96b0bf387c36-cce06
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: achender@kernel.org
-Cc: jgg@ziepe.ca,
-	leon@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	rds-devel@oss.oracle.com,
-	linux-kernel@vger.kernel.org,
-	hdanton@sina.com,
-	syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
-	Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-Date: Sun, 29 Nov 2026 17:42:31 +0800
-Message-ID: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261117082145.1737-1-chenaibing@cmss.chinamobile.com>
-References: <20261117082145.1737-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=dc6QlHNI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jxc/IO46zd09xsRK1s/EThFr2jq2nx1/s+LJioUAzxy0Z985zRSQSaRJ0o6QM5nZ1VRtDDS+1JCT3pCNcS/r4vX/4GrfHQZ64bNa/hX0O5APYCDAoekn6nuWeO2t6FQ6Y4G6J2adJrQ6CkCJjSytD0HsPZJgwR4VmrEP4+UunOQIZn3qYYh9kAMRlyJNEm2oVtzpqxkhMvFNaelNvvVpC9WfqSXJd5GjhZpjGmSeRBPAwGVtPTYixWIQe5nFlB0Gmwoz+qxfqgP7irKqlV4eOAtg8bL8xI6wp4XQ+CqUY2zMp4iSKkooJF1LVlrLAnsfkBWeY3nm+yB4VPZ092MnyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=dM2yYSINr8hVXj7g13EJ3Kw+26308TSyUKRa0bV6/XM=;
+ b=HISrE3WglJmsYgaXs6q/NkbhZ8DpSMYDKiHgyf7uJlL0GCKt7+l4ThkbFJqnGpp3syzRpzHDlInbQI/hSDViPKv0cddtQ9QUvJyA3VM3zyddZQarpB+OLOtpVMZlWrCNl5c2MiEQA00qO2iJWdJPk1XPRpeICTrChU34pqDWmw8HtAS1lr1alPK44ovvm2iREgjyCMabaYv9GQPdHZTWyi8AB6X5qfQ1ut4AQJFoP1o55Sl2nIv6avwvlBi+dMWH/aKiiVhiY9snqU+vzz+ys2V7jXQvv86e/m+nZfHhoHsrDOOZALNEfiM7At+EDD9s4/uER1TAWWMSfLLS7FM3KA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=microsoft.com; dmarc=pass action=none
+ header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dM2yYSINr8hVXj7g13EJ3Kw+26308TSyUKRa0bV6/XM=;
+ b=dc6QlHNI1CVzX1PttS/yusr4V93OF9pf9NVXRxGc9PBkeU4xIfokSpbOgzwjmXnO+lo5s041HXYV5JJ5OTXdzMowg9PAa6p1apU4U+W9UGgeCOov0NbTkm1Fr7ZhWLqr2vZFiy4/05aKNEQqxJVseiETL/bZSpLPhIAoNizsYJc=
+Received: from SE3P153MB1848.APCP153.PROD.OUTLOOK.COM (2603:1096:101:340::5)
+ by KUXP153MB1681.APCP153.PROD.OUTLOOK.COM with HTTP via P2P; Sun, 29 Nov 2026
+ 10:41:42 +0000
+Received: from SE3P153MB1848.APCP153.PROD.OUTLOOK.COM
+ ([fe80::8f4e:575a:4706:a56e]) by SE3P153MB1848.APCP153.PROD.OUTLOOK.COM
+ ([fe80::8f4e:575a:4706:a56e%4]) with mapi id 15.21.0709.000; Sun, 29 Nov 2026
+ 10:41:42 +0000
+From: Wei Hu <weh@microsoft.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>,
+	"weh@linux.microsoft.com" <weh@linux.microsoft.com>
+CC: "longli@kernel.org" <longli@kernel.org>, Konstantin Taranov
+	<kotaranov@microsoft.com>, "kuba@kernel.org" <kuba@kernel.org>,
+	"davem@davemloft.net" <davem@davemloft.net>, "pabeni@redhat.com"
+	<pabeni@redhat.com>, "edumazet@google.com" <edumazet@google.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "jgg@ziepe.ca"
+	<jgg@ziepe.ca>, "leon@kernel.org" <leon@kernel.org>, Haiyang Zhang
+	<haiyangz@microsoft.com>, "wei.liu@kernel.org" <wei.liu@kernel.org>, Dexuan
+ Cui <DECUI@microsoft.com>, "shradhagupta@linux.microsoft.com"
+	<shradhagupta@linux.microsoft.com>, "horms@kernel.org" <horms@kernel.org>,
+	"ernis@linux.microsoft.com" <ernis@linux.microsoft.com>,
+	"stephen@networkplumber.org" <stephen@networkplumber.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-rdma@vger.kernel.org" <linux-rdma@vger.kernel.org>,
+	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"gargaditya@linux.microsoft.com" <gargaditya@linux.microsoft.com>,
+	"kees+treewide@kernel.org" <kees+treewide@kernel.org>, "kees@kernel.org"
+	<kees@kernel.org>, "mawasthi@linux.microsoft.com"
+	<mawasthi@linux.microsoft.com>, "edumazet@kernel.org" <edumazet@kernel.org>,
+	"shacharr@microsoft.com" <shacharr@microsoft.com>
+Subject: RE: [EXTERNAL] Re: [PATCH net-next v12 4/5] net: mana: support
+ concurrent HWC requests
+Thread-Topic: [EXTERNAL] Re: [PATCH net-next v12 4/5] net: mana: support
+ concurrent HWC requests
+Thread-Index: AQHdfCpNFe/R9BAh30K3SxIrQ0ssL7dDtdiAgAEs5nA=
+Date: Sun, 29 Nov 2026 10:41:42 +0000
+Message-ID:
+ <SE3P153MB1848D599C3CD236EEBA52DC3BB4F2@SE3P153MB1848.APCP153.PROD.OUTLOOK.COM>
+References: <hwc-v12.91ec3eff9cb647d5bc5cc932b3c6f60c.4@linux.microsoft.com>
+ <179588399135.3135.15300357859014042755@kernel.org>
+In-Reply-To: <179588399135.3135.15300357859014042755@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ActionId=053a4183-e123-4dcf-b72a-95433bbad88f;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ContentBits=0;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Enabled=true;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Method=Standard;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Name=Internal;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SetDate=2026-11-29T10:36:47Z;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SiteId=72f988bf-86f1-41af-91ab-2d7cd011db47;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Tag=10,
+ 3, 0, 1;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=microsoft.com;
+x-ms-traffictypediagnostic: SE3P153MB1848:EE_|KUXP153MB1681:EE_
+x-ms-publictraffictype: Email
+client-request-id: 35d166ab-31ef-4b41-ba17-ce77f8f2a326
+request-id: fd34d378-0437-41f2-7f72-08df4e055b31
+x-ms-office365-filtering-correlation-id: fd34d378-0437-41f2-7f72-08df4e055b31
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|42112799006|366016|376014|7416014|1800799024|23010399003|11063799006|4143699003|261009223027099003|22082099003|18002099003|7053199004|56012099006|10067099003|261102123227099003|261026140227099003|261021121427099003|261028144727099003|261026121527099003|261022105027099003|38070700021|7146999003;
+x-microsoft-antispam-message-info:
+ kDap9eGrtNhOB8Xd7fT/9OosV8os3QmJWKmffOkflUXE4auma+2cHDGjyU0PGKZrZk4xBj1VqWbzmQBiwAjoDdEDeiuv4wePEjyKKtuPXqup2RLxXdNyU7cfIkADZfMyqIh7beO5fu2/WLMjgKehUEpmiQMOqHbzzLoNdfLD9sTFXWKBm0EsrND0Rhs0q0x8/irpP/BPpN1Xh/IiFja/2BoeD+6eDSVvqlhk03nKOEz7OXtm/bPhZccc7Cryxfhs/zOZ1ep5P8CFJILcWhDVduF1yvFaHAe/IMuzYMHVfIKXM5gZHMM3rowOaEbhsASOeLK1L+e4edCsJ0QBwIalylFm8QydGHZ9W4ICSEEEJEeEw+NF0oR22TB9AEDnKxTSg4J7/p3dWvtGSEuOYupBiIFy740dhN+15YecFmvpKvYT8HPecc1gbOv45BVY+gMvm/nxXSaMh2MqdMTqgzhvs+4pm7WAp7ZQCjZYvntdOHDKI2nsiECgYLqDMjiJphhC3JOy98n29WES+RdaN6JJd0u1hGPNvAVu9PpN+WJ4hI4gyOqf8zx58ZA+AHAb8UP6pzgYGGk5zotvmGd5QMYJbPgSZYQ3rewKvYYDjFFeVktbsVTiMjkjI5l0mJtKks77Nm9ilamkGWIbmPdd7HgwK2uWsSOVylI82ye05i7gsoe6i0s9G0UR0/dIfKXVFHqjYLT6AyQr5dsAYNauXMtXR69rTgaXMyfDhQDZEP2WV2k=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(42112799006)(366016)(376014)(7416014)(1800799024)(23010399003)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(7053199004)(56012099006)(10067099003)(261102123227099003)(261026140227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022105027099003)(38070700021)(7146999003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?ngUWHRAPfr0IVU2GvDqQ1Z4v4G5lGWtksPzUr5YQPytwSBKtmz6vaIn5JjH4?=
+ =?us-ascii?Q?6ijbiUT7xzgmUMIpY5OeTk6ZoFOKYSUXkxtcPvBygslbk5cL0YJ6sVK2qr+f?=
+ =?us-ascii?Q?rgqqK/dh9dxFEHI3zojURC4HRRdiKM9rJDLppt3EU+aVNbe/a54bwPxA6pWK?=
+ =?us-ascii?Q?QUzle9j1pf2wE8Qa5aDQnmUiYsP4DXBbzAgTmDwGbI1GFjr7pZkK87Fwvk4T?=
+ =?us-ascii?Q?rb3ApEoIaWc8inhrQ8r/L7fxJkwSjIB9EylkodxqwTSkV8KOxGJ+3OZgi9fv?=
+ =?us-ascii?Q?mjhsLTdNBbNMY65qUmcewr6cGdwlxTptezUmm+XHy7TidZSwwbo2y4+InL6o?=
+ =?us-ascii?Q?0rmNc9hYxbKNbpoD5Ba80J86CkwdPRAZLXWGfh/luaOOuqprjjztDfgxFMop?=
+ =?us-ascii?Q?z5aU3/rrrL8fyYJyVKGXQwVTXvJmi1sD0h8bSblVRVGIJyTd0xYIv9sju99d?=
+ =?us-ascii?Q?cZARB8T8IPUQ7sVPGkNKsq/r9oFgDBkODU+QS2B0IIGvbb89OdL8zis799SG?=
+ =?us-ascii?Q?j/hvsLTMuax0ukyH9zx45gbl7F+SfQaTtgpkXr8G40D9mWA34BGSXa3F2eqM?=
+ =?us-ascii?Q?rQk5TfwJlO1zyrgcBfdhoF1u/oVlSZhuYRWeSqz3ZaZ+htVZYGMrutkbaLc7?=
+ =?us-ascii?Q?LGBaD0TzpQ92xBzv1Rax1x3JkwQBY2GVN96O2N6So2xHz1BcxGhtvHZFGvoD?=
+ =?us-ascii?Q?plIXxnmtG2tI39SAe4eMVodbd8kWZTQHbxJ/h59L9CqbfjEeovHTlWg5aHhK?=
+ =?us-ascii?Q?E3pyLItrO9n7Nmn52gYbk+rKZZU5sBAZVhSmDLSPGVzrGUP9ZeOVqK8IIRcu?=
+ =?us-ascii?Q?c5AVJOZ7O5cUhUvJyVe5ebesb2dTA8xSzgFG/XkHE2M1qgbjkyIhQWDhK//V?=
+ =?us-ascii?Q?s8lvDa2xAW9nKMbBlwF/oWJvimlgmxZF0ww43JckvGVUJtPtjyOenMi4UHW4?=
+ =?us-ascii?Q?P/+MEvms2vsYgenBkWLqp/Tih7egTbG600ik4Vr7xJE9Jid4t6DgYrAEDlLU?=
+ =?us-ascii?Q?yeQtjJ842y3HVgyVbcuVR/NanPb5QkBsrj82AYlxLIk05aOueg6j9M336KH2?=
+ =?us-ascii?Q?fXe4PEhkiWUXN7xJEU9UN0G3gNGNBf7RageLAekrWSv4NK5TlWoIGLSWb3Lr?=
+ =?us-ascii?Q?2oKQqwn0BJapa8+L6Ff2X5kCq/OF0rFbh2YomQmuJBc2aDxCGSAMuqlEjqGo?=
+ =?us-ascii?Q?7OXyKhuhRnKo+96bk/LabRJxmZ8BPZWmNSnya2jmYVkBA6WVoJsrTPk395JY?=
+ =?us-ascii?Q?4k+DWT6711XZkaioOoI65fs6fGYq/nSzpv6nmbwFWTE3phtWQ0RtM4DIfx61?=
+ =?us-ascii?Q?LL5COIbxn/b/3csCXNAFK3UinCwpm4AjXYuyOIfm249O8M1ee+fP3d738Vxj?=
+ =?us-ascii?Q?eaAJ3DcOQ5ndt9Kjd/6+Otn649t/Srl0B9yLR7RJxBsAU9FcRATvo1CtyYT6?=
+ =?us-ascii?Q?OdHziuUSjgIjvG/LVnBt5koMcYWHWQTO8k0lF+wcwmcp0exrzV+DpdK/Sta3?=
+ =?us-ascii?Q?G/ogb3VGi5odsBkYC/a82WbTGSSrJrT+ZTS1xyQ2OQds8VXRw3MW5B/FsMOi?=
+ =?us-ascii?Q?XRWF+2so+oRGNfqQ4Ia2xGor+FHTEFtM+5u5TDAXLqSj0wvjtmrdc9ypDwQ0?=
+ =?us-ascii?Q?vGaBhr4vb/ErVEZkb5QDhVENfEcQ+VBo+EiQ/T+7KH8C3eGF0mQ+T5DaH1uz?=
+ =?us-ascii?Q?+b344LvLZVwSwa4C5epFlE8FaUn7H9tyEEB/d8WRUZUtzCw3?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -82,174 +167,43 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: microsoft.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SE3P153MB1848.APCP153.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: fd34d378-0437-41f2-7f72-08df4e055b31
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Nov 2026 10:41:42.0890
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: E0oH1Fn2hlWwQEaZq2agkzSCuO81CCpwUSMOH2qGQCRWM84/0HTYnZeSfQXRWmR0pRj/DnDyTuyxnG3c6S3AYg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXP153MB1681
 
-rds_ib_laddr_check_cm() destroys the RDMA CM id it created while
-rds_trans_get_preferred() holds rds_trans_sem for reading.  The bind
-path then takes rds_trans_sem and afterwards handler_mutex in
-rdma_destroy_id(), while the CM callback path takes handler_mutex in
-cma_ib_req_handler() and afterwards rds_trans_sem through
-rds_conn_create().  lockdep reports the resulting cycle.
-
-Queue the destruction on rds_wq instead, so that rds_trans_sem is
-released before handler_mutex is taken.  The work item is allocated
-before the CM id is created and owns the id until rdma_destroy_id()
-has run; if the allocation fails, the address check fails with
--ENOMEM rather than falling back to the synchronous destroy, which
-would bring the deadlock back under memory pressure.
-
-Deferring the destruction leaves each probe cm_id alive on rds_wq
-until the worker runs.  rds_wq is an ordered single-worker queue
-shared with the rest of RDS, and each pending item holds a
-rdma_id_private, a cma_dev reference and an ephemeral RDMA_PS_TCP
-port, so an unprivileged bind() loop could pin memory, exhaust ports
-needed by other RDMA users (NVMe-oF, iSER, NFS/RDMA) and delay IB
-device removal.  Bound the number of pending probe destroys with an
-atomic counter: rds_ib_laddr_check_cm() returns -EAGAIN once
-RDS_IB_MAX_PROBE_PENDING (64) destroys are queued, and the counter is
-released on every error path and in the worker.
-
-rds_ib_exit() flushes rds_wq after rds_trans_unregister() so that no
-queued destroy runs after the module text is gone.
-
-Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
-Suggested-by: Hillf Danton <hdanton@sina.com>
-Suggested-by: Jason Gunthorpe <jgg@ziepe.ca>
-Suggested-by: Allison Henderson <achender@kernel.org>
-Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
-v4:
-- bound the number of pending probe destroys with an atomic counter
-  (cap 64, -EAGAIN above it); the deferred destroy leaves each probe
-  cm_id, its cma_dev reference and an ephemeral RDMA_PS_TCP port alive
-  on the ordered rds_wq until the worker runs, and nothing previously
-  limited the backlog (Allison Henderson).
-
-v3:
-- allocate the work item before rdma_create_id() and fail with -ENOMEM
-  instead of falling back to the synchronous destroy, which would bring
-  the deadlock back under memory pressure.
-- free the work item when rdma_create_id() fails and drop the now
-  redundant fallback in the out path.
-
-v2:
-- move the workqueue from RDMA core into RDS, as suggested in review.
-- flush rds_wq in rds_ib_exit() so a queued destroy cannot run after
-  the module text is freed.
-- add the Fixes tag, drop the Tested-by tags.
----
- net/rds/ib.c | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 63 insertions(+), 2 deletions(-)
-
-diff --git a/net/rds/ib.c b/net/rds/ib.c
-index 4ea9838d0..b83220de9 100644
---- a/net/rds/ib.c
-+++ b/net/rds/ib.c
-@@ -391,6 +391,31 @@ static void rds6_ib_ic_info(struct socket *sock, unsigned int len,
- }
- #endif
- 
-+struct rds_ib_destroy_work {
-+	struct work_struct work;
-+	struct rdma_cm_id *cm_id;
-+};
-+
-+static void rds_ib_destroy_id_work(struct work_struct *work)
-+{
-+	struct rds_ib_destroy_work *w =
-+		container_of(work, struct rds_ib_destroy_work, work);
-+
-+	rdma_destroy_id(w->cm_id);
-+	kfree(w);
-+
-+	/* Matched by the decrement in this function. */
-+	atomic_dec(&rds_ib_probe_pending);
-+}
-+
-+/*
-+ * Bound the number of probe cm_ids pending destruction on rds_wq: each
-+ * holds a rdma_id_private, a cma_dev reference and an ephemeral
-+ * RDMA_PS_TCP port until the worker runs.
-+ */
-+#define RDS_IB_MAX_PROBE_PENDING	64
-+static atomic_t rds_ib_probe_pending = ATOMIC_INIT(0);
-+
- /*
-  * Early RDS/IB was built to only bind to an address if there is an IPoIB
-  * device with that address set.
-@@ -411,14 +436,42 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
- #endif
- 	struct sockaddr_in sin;
- 	struct sockaddr *sa;
-+	struct rds_ib_destroy_work *w;
- 	bool isv4;
- 
-+	/*
-+	 * Bound the probe backlog: each queued destroy pins the cm_id, a
-+	 * cma_dev reference and an ephemeral RDMA_PS_TCP port until the
-+	 * worker runs.
-+	 */
-+	if (atomic_inc_return(&rds_ib_probe_pending) > RDS_IB_MAX_PROBE_PENDING) {
-+		atomic_dec(&rds_ib_probe_pending);
-+		return -EAGAIN;
-+	}
-+
- 	isv4 = ipv6_addr_v4mapped(addr);
-+
-+	w = kzalloc_obj(*w, GFP_KERNEL);
-+	if (!w) {
-+		atomic_dec(&rds_ib_probe_pending);
-+		return -ENOMEM;
-+	}
-+
- 	/* Create a CMA ID restricted to IB devices and try to bind it. */
- 	cm_id = rdma_create_id(&init_net, rds_rdma_cm_event_handler,
- 			       NULL, RDMA_PS_TCP, IB_QPT_RC);
--	if (IS_ERR(cm_id))
-+	if (IS_ERR(cm_id)) {
-+		kfree(w);
-+		atomic_dec(&rds_ib_probe_pending);
- 		return PTR_ERR(cm_id);
-+	}
-+
-+	/*
-+	 * The id is destroyed from rds_wq: rds_trans_get_preferred() calls this
-+	 * function with rds_trans_sem held for reading, and rdma_destroy_id()
-+	 * takes handler_mutex, which the CM callback path acquires before
-+	 * taking rds_trans_sem.
-+	 */
- 	ret = rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
- 	if (ret)
- 		goto out;
-@@ -484,7 +537,9 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
- 		 cm_id->device ? cm_id->device->node_type : -1);
- 
- out:
--	rdma_destroy_id(cm_id);
-+	INIT_WORK(&w->work, rds_ib_destroy_id_work);
-+	w->cm_id = cm_id;
-+	queue_work(rds_wq, &w->work);
- 
- 	return ret;
- }
-@@ -542,6 +597,12 @@ void rds_ib_exit(void)
- 	rds_ib_sysctl_exit();
- 	rds_ib_recv_exit();
- 	rds_trans_unregister(&rds_ib_transport);
-+
-+	/*
-+	 * rds_ib_laddr_check_cm() may have queued rdma_destroy_id() on rds_wq;
-+	 * wait for it before the module text goes away.
-+	 */
-+	flush_workqueue(rds_wq);
- 	rds_ib_mr_exit();
- }
- 
--- 
-2.50.1.windows.1
-
-
-
+On Sat, Nov 28, 2026, netdev-bot+sashiko@kernel.org wrote:
+ > Can this throw away a reply the PF has already sent?
+=20
+ Yes. V12 can overwrite a reply the VF already stored if another request
+ times out before the sender runs. I'll fix that in v13 so the sender
+ gets the original reply, including any error from the PF.
+=20
+ > Should mana_hwc_check_deadlines() run before the reply in hand has been
+ > accepted?
+=20
+ Yes. The deadline is the full PF response timeout as seen by the VF.
+ If it expires before the VF accepts a posted command's reply, the PF
+ guarantees that old client DMA has stopped, even if the PF wrote the
+ reply on time and the VF serviced the interrupt late.
+=20
+ > Can this report a DESTROY_MR, DESTROY_DM or DESTROY_PD as successful
+ > when the PF never received it?
+=20
+ Yes. Once that timeout covers all posts on the channel, zero means
+ the teardown helper can finish local cleanup, not that the PF acked
+ the destroy. Ordinary requests get -ETIMEDOUT. A failed post or a wait
+ for a free slot gives no such guarantee. The HWC buffers still need a
+ DESTROY_HWC ack before they can be freed.
+=20
+ Thanks,
+ Wei
+=20
+ pw-bot: cr
