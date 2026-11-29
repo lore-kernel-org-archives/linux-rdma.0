@@ -1,102 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911465;
-	b=0WtRUQ5sU/UZ16/vZpmgaHuqhCGvE/wDuUZ1c1U3b8ixgIuD2OmPE6z1yKJn21CafQ+j
-	 mkpkQblUPcJK9/b/qT5Ck2GnHPHTz4E0PmEfZ5qDpi7sVu6UNZr0Ei8Vrv0Tr9zusR5Ul
-	 pbdDIIt/Uyz9jiV34t0lo07Y0oSaiwet+Em/kZArb2rfvpBLXGTE0Do73Kp3O0XIhGoJq
-	 v6P3wdfK7isqO5voaxGAVgdE7+BPPoo/agGNZCh4j+Wh0tCMWs17BUv1qealrgaGLHmWi
-	 dEM++UVzaah8FxpOwcwAdVCkBDyeSADiqSjZUX2qcUNulX7QtYBF03+WbseJ3qZhVwA==
+	t=1795911468;
+	b=bEbci/fEXG3vblGoyKnLrSJj0nsjxRcFujivRrXkRS3OzMDvKAvZHAn75DF/MNohAwD/
+	 9sbHXfGG1nVQMopizKNWloB80LfSexBO14WCfq+vAKNwodwhsyF0sPU8QtTVtY+aALSy/
+	 VdwkO6HxkdR5cLX+p6pWgYwHf7rvec4U78TUikWBYJcWhD+zAOSuNG69RCtgOqPDQ4a20
+	 px6c9AW5A3NfHJY7EP+yU22YnB9BimGIvZqt5YVcZKT2WEVjc7duxuQzddiQhqidRHzCv
+	 6Oj2qoqLd3+XKNFbfPxv+KnblxR0j/3Owex9naJOgDOFleloj1G4rArhaUmdCfanc4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795911468;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LKOKrg4SbqeC+hFS3XZQG465+jKzzFCxa8xCKeYR89A=;
-	b=HzVxLsHNHCFQAPqCLpDQfdIHHbvxMZIKbN99hUzeGDTrltbBy4wO7zpr4EqZYa/LJahR
-	 mXAW/ywUg+Kv21OWh5A4BE/4kOXcH6GQ6iCBW5jbjDAQK1UzmefixEXELzUGsdTUgm+eF
-	 Yr4MX5KngeJXLfAcn3AokG5tebUIFDd2FyHIyIjVdz9tMP1vs6WHtep1NV+wxiBZHvis4
-	 g0sf3B7COobvaMF9V/BmsNCaIYPOwkyc6t/fYS+LFuomXgfHSDuPGoeCYV4Hy9G5wIWdk
-	 qI8QGQFMQjukIQfvwGkyw9qov9z8Td3/oK1lElno8Uo4ehbGjOjR1gc4FqvFU/jU0Zw==
+	bh=jcO7ilu2zmEnkU8TjUqV2QFg/KfTku4v5rRPTj3CyE0=;
+	b=dQ1oHdShpzz46bBht7kI7fA343taj9xcGWh/1hRu7HzYoTmhPjsGStHDDEz7qhTRzD4E
+	 yqb66JB24hJtuQMyP8Tv5SRW/H535tQP/B4YWGjX5763QLgbSRFK39u56lz43ISocyNZZ
+	 ZbqOUiWha3G65lIoYbjqWcPgwihjYr0+mN/2WGyneF+8G8blzYXXXCHABstJJTenfs6Dl
+	 V0wftJcPI/x2zkygofhUJPTiKeZTJs3FHWyfGVqVmfVhe/Jj7sXc4EXHZsci5Jv/cab06
+	 pakjXC9lKatvGZYyanYDyaK1vmK6dZZIhUdyaXXLdIhb12vtPFKKMifZCO5PuFrK7/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aFSzpRoV;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="h5k/RXcN";
+	arc=none smtp.remote-ip=74.125.230.197
+Received: from mail-qk2-f5.google.com (mail-qk2-f5.google.com [74.125.230.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14D8606A323
-	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 00:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14D8606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB3B606A325
+	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 00:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB3B606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aFSzpRoV
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55d360ca878so82257251cf.2
-        for <linux-rdma@vger.kernel.org>; Sat, 28 Nov 2026 16:17:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=h5k/RXcN
+Received: by mail-qk2-f5.google.com with SMTP id af79cd13be357-94964904dafso419566385a.1
+        for <linux-rdma@vger.kernel.org>; Sat, 28 Nov 2026 16:17:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795911464; x=1796516264; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795911467; x=1796516267; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LKOKrg4SbqeC+hFS3XZQG465+jKzzFCxa8xCKeYR89A=;
-        b=aFSzpRoV9GhvmkxkPsmVXes9W42kQ4l8uF6L+s1ks2y5WavccBTgcxjoDI6mHhhs7A
-         ZeaisN/szmjtVQwKvkPONKQ55sC7i6vNp5FczjwuMAt4coMKtDdz+AF/3j2Ge07RkeSJ
-         whKAK+2CrSa5E/NAoma3oLkV+4RsslvrF7TWgElphnZumpQuJhFMGTnFeBCCQMM0XeCX
-         35SkNXbJu5q0oxvAQ185Lt8zZAdnRUdvKgKgWxj6Rm0SwFQe7eDqIxpejYEa82UiyqWT
-         MMFvhspa+/6qQa9aS4FkFcdncSVZ4VF0DPWa8xTuJF00BE4IGlNdZ5kdgOZu1COdJ/Fw
-         PRAA==
+        bh=jcO7ilu2zmEnkU8TjUqV2QFg/KfTku4v5rRPTj3CyE0=;
+        b=h5k/RXcNj5A4fF6BsPS+fpwrGZjIFw7J15dNw4gNDw2RmsmVu2BFxU19H1Gi5UuGZ+
+         GQBMMgqTSTFnGaYI1zW2MKUtYJkpRIhbAiA7jwZTdxw653/6BZLcjs4s3FfLeTveI+In
+         n7Ar/Jz06DqEelq4Iy/iy7XxCwBckYGvI5NwyBwLPy4eLUOjwd0+TSxQUMsq+YCxTeJi
+         XGozMyMUoCaROOdo7bRJwUedPfGC1qBW9u51CGZr/KkC5/DDeJwDBsjHPC1vq3+MLUTF
+         zHg1uvH5uMwy9Pyf53OQ+AkHiXLP5BOyyTOSk0/cZPXkJokfRMDtOmGvc0UWp/oFn3TN
+         Qoyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795911464; x=1796516264;
+        d=1e100.net; s=20260707; t=1795911467; x=1796516267;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LKOKrg4SbqeC+hFS3XZQG465+jKzzFCxa8xCKeYR89A=;
-        b=G2SOI1tkX0W0firmlwCheTbuoP5JaO3sP8Z67cqTg6efbta93NbJnl5dtLZJ/RM5UE
-         7D3kxhyEhE9DVg9ZdJximwcqY98FuMTByOF428elh5eeHYEoXGj3SAs4P+EdTgp3LQE4
-         tV8FScNYs4MV5f1P3JQz+4GuieG5r9feAoxCDn/WKSDi6Ef+cJBubPXHcndNqmJ+C44S
-         x8xicrU2xtuDrJlCWpjo9dPeaGPiZyDyPTbBAD1t2TJIAapXqQkvoHrPn1AszuVdKspb
-         ox+izAF2QYGY8/TZHDnD59/Wug3wvVac23YIRXdg6IqFcl58uPb3BQ6/9wozEUNogBVL
-         P/kw==
-X-Forwarded-Encrypted: i=1; AL+hErEQE5j46MSZMZLcgLd8CCiw0DnKoJN5McU+V6RwI9dE4pUHWkkSlWiBb9VuDudPMpSqrJ/r9ggg86o9@vger.kernel.org
-X-Gm-Message-State: APuU4Z8wgHTXvwdL2tyoypeT2FhYQMo5SRfWQsCKcjrikR2hRKorr/xj
-	t9oP/ogRiEDvn32Os10hSltksCrRZJbla56UF4xnApNKyW4RtttvinQYQUjR2bW+v0g=
-X-Gm-Gg: AZFdTZfUA5HGxDFxtXYRNH2g2k/bhKBVoQQ6RXL/kj5QOi26EfP3Adlq0K01jt4L+RV
-	S5PfW08Fdkdk21OW+Jp+lJc1ugpZYpGHBFplHwo+sSqUOEr5e9Z1CPU12b1T2Yr1ZK43gRmd2zv
-	95I2GTdnEMKHBi99R7/r6lO92Jk4+M1JdHHwNGXEA9VY6shjA5/mClTp/JCf4U910Bkh8c2YHhv
-	I+MJH6yO+e8RGBQOkrBOf84vpcATvlRJUCio/q9JuQnzeSt2WaAZerGkq6yQu54935ngXWbOMHd
-	RrJ2KVMPNfM4o+5wDvnuhr8vo/VhzZRpc/WribX8UreKaxNZaH7UPHkuZQ8yGoy7oaaxZN8gFAq
-	GW/qXrDRCYAhLN5d/kA0Q33vmsjf8mY+ngcHsJDgyb8zY3gfr0dxKSJaHrKy6Kc1h+3yLpkAlEg
-	0gk7WNhSge0x1ozVU/iuCopUpLCRead2e8+cj+6b1hrN/ZqDEqXF3NQSp9Ch8iXepGZ+xR9kdat
-	+Ad8uePwMBqIaCzECzCdMgPl1+OwrEYOxxBO152ydTJLrUuOOOYmuCI2ABtlLHQunAVw+qjjtKR
-	1sXgWMonvul+3oiJCLULzFRJ7wBpmKmFW70sFOZFe8itjIksPjPUkg6bhjtubWuHB28rWWlBCey
-	U+kqpsR44wivUBamZ2QRgAew=
-X-Received: by 2002:a05:622a:8ce:b0:537:8412:e659 with SMTP id d75a77b69052e-55d76aaa5f9mr559605871cf.34.1795911463660;
-        Sat, 28 Nov 2026 16:17:43 -0800 (PST)
+        bh=jcO7ilu2zmEnkU8TjUqV2QFg/KfTku4v5rRPTj3CyE0=;
+        b=NKwfHep35Q+8l6IvRHQKWY5J7UOKcgKExA20VlioS7MNxYH44gXEDS6J7HvaQWDFHC
+         LijgcRA0P5NGU8CisFhQ49fRdUJZWhQVDcVupsO9loE+LgtQPfnHq2M56oqndMa4aghN
+         wXXdanzOw/BFxjQO/WPoMfiiGK9ZEbrnILIhvBHGIyDsc93kQmClOTmCnVGeliZANeqa
+         IY6Tvu+ayYUMnfWaP/iFDl1ML3McPIaYW/6pnJ76M6LnsRaBI2C7xy8N/4Hm771t1WpG
+         YplKmjA2TBwhoPH+lLV5qzzpTBZfVgiyXMZPpSvbTgT6aPyRCsJk+e0gxa8upLyqTIaW
+         M/3Q==
+X-Forwarded-Encrypted: i=1; AL+hErE6RM7qgfxiat7tVoTIj7R9/CoYyW29syw8XtBqYC+9rmHbwtmRbqr4pkRcmIi821RTCY5cxnZGuvnY@vger.kernel.org
+X-Gm-Message-State: APuU4Z/vHwoFXNcpM27W+0gWo7PaTd4CXR3txa8JKf76uX5RP96ICyV/
+	MQjxWyDudIIz0AFE9a/iWkDxKNEKNGyS2DiQt3OJMONTKAxBuS19+yCfKCj6dyS/Cpc=
+X-Gm-Gg: AZFdTZdSl0m6nYGQVq+4tvuItMIWBHyWD2jY4iKiDpe0zgo2RQmS7MdJLBs1N3oTgaJ
+	GMivfFn9iJj6J7S5OILGhr7grubcnFS8eMwiCGC2ZJYfmfEnOA+u4KqH6vUpfHZadLZ7zinKgrV
+	chmMgRxQaVPCDh8hZs2ikSmSVlL6sOqVTp1w3WNoqQ7BZE7pQbjazx+pOe5q3xriadJC0eD8kA1
+	Ic/uwA7LxMllXBkD2GRMondNFsbM5vfGFHqrNX4Y9BYkz13TsSxmwPF7TrSFib2SzJ8Hv8UF0CD
+	/6K5480P3saF7gx3T+npxxW3wKe/YXVQwd8qOrVKJ+cLME9AmL+fyD6ILnwxdvqbGqawdqaeiRJ
+	lPqsHmBCIy29ga+4N5zAEeC2E1m05+ms///hmovOlOykfY6L85LtctO1qzweCGDFG9RytxfWesW
+	JU7VJHgNH05FK2shq+BSJXFAaRd44iPFYj3JiS9jfdnysVX2S6hp+ZJg/TW3MLgAil2GxmyINdz
+	rVeuCF744ZVlxetGl9p4KVlZ6A/a/hotROl6kiXsxDqcixo0eMr4VcCOgcX6E0KNgtriwfG+uol
+	EkR8eMuqblDSO2vHeVVdEuC+nM3SyKBRrOgKVbgDgwmMP84tImYFsJzcbkCE8VtBoesuKFnOOBb
+	OLw==
+X-Received: by 2002:a05:620a:700e:b0:949:735c:90c4 with SMTP id af79cd13be357-949bab1df97mr5066552385a.70.1795911466698;
+        Sat, 28 Nov 2026 16:17:46 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3c29:a645:a023:b4a7])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349ec64csm255535976d6.28.2026.11.28.16.17.42
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3ba04bsm2206516185a.24.2026.11.28.16.17.46
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 16:17:43 -0800 (PST)
+        Sat, 28 Nov 2026 16:17:46 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
-To: "D. Wythe" <alibuda@linux.alibaba.com>,
-	Dust Li <dust.li@linux.alibaba.com>,
-	Sidraya Jayagond <sidraya@linux.ibm.com>,
-	Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Bernard Metzler <bernard.metzler@linux.dev>,
 	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net] net/smc: abort old connection when peer reuses RMB element
-Date: Sat, 28 Nov 2026 19:17:34 -0500
-Message-ID: <20261129001734.78551-1-bugs@stellman-greene.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH rdma-rc] RDMA/iwcm: Handle CLOSE before passive establishment
+Date: Sat, 28 Nov 2026 19:17:45 -0500
+Message-ID: <20261129001745.78689-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -111,245 +101,102 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-If a peer repeats an RMB rkey and DMA address in a later CLC handshake,
-smc_rtoken_add() reuses the existing rtoken slot. If the peer also
-repeats the RMB element index, two connections in the link group write
-to the same peer buffer.
+An accepted siw MPA v2 connection enters RDMA mode before receiving the
+peer's RTR frame. If the peer resets TCP or sends a malformed RTR frame,
+siw reports CLOSE while the passive IWCM ID is still in CONN_RECV.
+cm_close_handler() treats that state as impossible and hits BUG():
 
-After resolving the rtoken, abort any existing connection that has the
-same rtoken and element index. Set rtoken_idx to -1 in
-smc_conn_create() so a connection still in its handshake can't match.
-Both handshake paths already hold the new socket's lock, so take the
-old one with lock_sock_nested(), and keep that lock class when
-smc_close_active_abort() drops and retakes it.
+  kernel BUG at drivers/infiniband/core/iwcm.c:966!
+  Internal error: Oops - BUG: 00000000f2000800 [#1]  SMP
+  Workqueue: iw_cm_wq cm_work_handler
+  pc : cm_work_handler+0xf40/0x1098
+  Call trace:
+   cm_work_handler+0xf40/0x1098 (P)
+   process_one_work+0x5f0/0xcb8
+   worker_thread+0x3ac/0xaa0
+   kthread+0x36c/0x420
+   ret_from_fork+0x10/0x20
 
-The abort is synchronous because, from the source, queueing the old
-connection's abort_work instead looks unsafe: a close path can call
-smc_conn_free() with the socket lock held and wait in
-cancel_work_sync() for that work, which needs the same lock, and a
-cancelled work item never drops the socket reference taken for it.
+The fix belongs in the IWCM core rather than siw, because siw can't
+report this as ESTABLISHED with an error status: cm_conn_est_handler()
+moves CONN_RECV to ESTABLISHED regardless of status, and the CMA turns
+it into RDMA_CM_EVENT_ESTABLISHED.
 
-This changes existing behaviour: when a peer presents an rtoken and
-element index that another connection on the link group is using, the
-older connection is now aborted.
+Handle CLOSE in CONN_RECV as a failed passive connection. Move the ID to
+IDLE, clear the connect wait flag, notify the consumer with
+-ECONNRESET if the provider gave status zero, and wake waiters. The
+existing exit path drops the QP reference. The consumer now gets a
+disconnect event for this case instead of the BUG().
 
-Tested on mainline in arm64 QEMU with KASAN, lockdep and SoftRoCE. With
-a test-only peer that repeated the first connection's rtoken and element
-index in a second ACCEPT and a second CONFIRM, the old server socket
-read the second connection's data before the patch; after it, send() on
-both old sockets failed with EPIPE, with no lockdep or KASAN warning.
-Ordinary two-connection traffic passed with and without the patch.
+Tested in QEMU (arm64) on mainline as of 2026-11-28 with KASAN. A peer
+running as uid 1000 with no capabilities that sent a malformed RTR
+frame, or reset TCP after the MPA reply, hit the BUG() without the
+patch. With the patch, the server got RDMA_CM_EVENT_DISCONNECTED with
+status -104 and no BUG(). rping and a valid RTR connection behaved the
+same with and without the patch.
 
-The issue was found by Claude Opus 5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
-Claude Opus 5.5, and both were reviewed by me.
+The issue was found by OpenAI GPT-6 (Codex) while reproducing another
+siw bug. The fix was drafted with OpenAI GPT-6 (Codex) and this
+changelog with Claude Opus 5.5, and both were reviewed by me.
 
-Fixes: bd4ad57718cc ("smc: initialize IB transport incl. PD, MR, QP, CQ, event, WR")
+Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
 A reproducer is available on request.
 
- net/smc/af_smc.c    |  2 +-
- net/smc/smc_close.c | 20 +++++++++++++-------
- net/smc/smc_close.h |  2 +-
- net/smc/smc_core.c  | 46 +++++++++++++++++++++++++++++++++++++++++----
- 4 files changed, 57 insertions(+), 13 deletions(-)
+ drivers/infiniband/core/iwcm.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-index bfc0c7e71a12b4..fbf710f4308818 100644
---- a/net/smc/af_smc.c
-+++ b/net/smc/af_smc.c
-@@ -356,7 +356,7 @@ int smc_release(struct socket *sock)
- 
- 	if (old_state == SMC_INIT && sk->sk_state == SMC_ACTIVE &&
- 	    !smc->use_fallback)
--		smc_close_active_abort(smc);
-+		smc_close_active_abort(smc, false);
- 
- 	rc = __smc_release(smc);
- 
-diff --git a/net/smc/smc_close.c b/net/smc/smc_close.c
-index 736abfbd2aafaa..88c82a7b74efd9 100644
---- a/net/smc/smc_close.c
-+++ b/net/smc/smc_close.c
-@@ -111,7 +111,7 @@ int smc_close_abort(struct smc_connection *conn)
- 	return smc_cdc_get_slot_and_msg_send(conn);
- }
- 
--static void smc_close_cancel_work(struct smc_sock *smc)
-+static void smc_close_cancel_work(struct smc_sock *smc, bool nested)
- {
- 	struct sock *sk = &smc->sk;
- 
-@@ -120,13 +120,16 @@ static void smc_close_cancel_work(struct smc_sock *smc)
- 		sock_put(sk);
- 	if (cancel_delayed_work_sync(&smc->conn.tx_work))
- 		sock_put(sk);
--	lock_sock(sk);
-+	if (nested)
-+		lock_sock_nested(sk, SINGLE_DEPTH_NESTING);
-+	else
-+		lock_sock(sk);
- }
- 
- /* terminate smc socket abnormally - active abort
-  * link group is terminated, i.e. RDMA communication no longer possible
+diff --git a/drivers/infiniband/core/iwcm.c b/drivers/infiniband/core/iwcm.c
+index 4b05867dad895a..60579e2a0999a3 100644
+--- a/drivers/infiniband/core/iwcm.c
++++ b/drivers/infiniband/core/iwcm.c
+@@ -843,9 +843,10 @@ static void cm_conn_req_handler(struct iwcm_id_private *listen_id_priv,
+  * FPDU mode.
+  *
+  * This event can only be received in the CONN_RECV state. If the
+- * remote peer closed, the ESTABLISHED event would be received followed
+- * by the CLOSE event. If the app closes, it will block until we wake
+- * it up after processing this event.
++ * remote peer closes after establishment, ESTABLISHED is followed by
++ * CLOSE. If it closes before establishment, CLOSE can arrive first.
++ * If the app closes, it will block until we wake it up after processing
++ * this event.
   */
--void smc_close_active_abort(struct smc_sock *smc)
-+void smc_close_active_abort(struct smc_sock *smc, bool nested)
- {
- 	struct sock *sk = &smc->sk;
- 	bool release_clcsock = false;
-@@ -141,7 +144,7 @@ void smc_close_active_abort(struct smc_sock *smc)
- 	case SMC_APPCLOSEWAIT1:
- 	case SMC_APPCLOSEWAIT2:
- 		sk->sk_state = SMC_PEERABORTWAIT;
--		smc_close_cancel_work(smc);
-+		smc_close_cancel_work(smc, nested);
- 		if (sk->sk_state != SMC_PEERABORTWAIT)
- 			break;
- 		sk->sk_state = SMC_CLOSED;
-@@ -151,7 +154,7 @@ void smc_close_active_abort(struct smc_sock *smc)
- 	case SMC_PEERCLOSEWAIT2:
- 	case SMC_PEERFINCLOSEWAIT:
- 		sk->sk_state = SMC_PEERABORTWAIT;
--		smc_close_cancel_work(smc);
-+		smc_close_cancel_work(smc, nested);
- 		if (sk->sk_state != SMC_PEERABORTWAIT)
- 			break;
- 		sk->sk_state = SMC_CLOSED;
-@@ -163,7 +166,7 @@ void smc_close_active_abort(struct smc_sock *smc)
- 	case SMC_PROCESSABORT:
- 	case SMC_APPFINCLOSEWAIT:
- 		sk->sk_state = SMC_PEERABORTWAIT;
--		smc_close_cancel_work(smc);
-+		smc_close_cancel_work(smc, nested);
- 		if (sk->sk_state != SMC_PEERABORTWAIT)
- 			break;
- 		sk->sk_state = SMC_CLOSED;
-@@ -183,7 +186,10 @@ void smc_close_active_abort(struct smc_sock *smc)
- 	if (release_clcsock) {
- 		release_sock(sk);
- 		smc_clcsock_release(smc);
--		lock_sock(sk);
-+		if (nested)
-+			lock_sock_nested(sk, SINGLE_DEPTH_NESTING);
-+		else
-+			lock_sock(sk);
- 	}
- }
- 
-diff --git a/net/smc/smc_close.h b/net/smc/smc_close.h
-index 634fea2b7c95b1..1fa9bc211f4751 100644
---- a/net/smc/smc_close.h
-+++ b/net/smc/smc_close.h
-@@ -25,6 +25,6 @@ int smc_close_shutdown_write(struct smc_sock *smc);
- void smc_close_init(struct smc_sock *smc);
- void smc_clcsock_release(struct smc_sock *smc);
- int smc_close_abort(struct smc_connection *conn);
--void smc_close_active_abort(struct smc_sock *smc);
-+void smc_close_active_abort(struct smc_sock *smc, bool nested);
- 
- #endif /* SMC_CLOSE_H */
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a3164201c14204..cb45c36cdce66d 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -1537,7 +1537,7 @@ static void smc_sk_wake_ups(struct smc_sock *smc)
- }
- 
- /* kill a connection */
--static void smc_conn_kill(struct smc_connection *conn, bool soft)
-+static void smc_conn_kill(struct smc_connection *conn, bool soft, bool nested)
- {
- 	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
- 
-@@ -1571,7 +1571,7 @@ static void smc_conn_kill(struct smc_connection *conn, bool soft)
- 		smc_cdc_wait_pend_tx_wr(conn);
- 	}
- 	smc_lgr_unregister_conn(conn);
--	smc_close_active_abort(smc);
-+	smc_close_active_abort(smc, nested);
- }
- 
- static void smc_lgr_cleanup(struct smc_link_group *lgr)
-@@ -1625,7 +1625,7 @@ static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
- 		 * link group by a retried handshake in the meantime.
- 		 */
- 		if (conn->lgr == lgr)
--			smc_conn_kill(conn, soft);
-+			smc_conn_kill(conn, soft, false);
- 		release_sock(&smc->sk);
- 		sock_put(&smc->sk); /* sock_hold above */
- 		read_lock_bh(&lgr->conns_lock);
-@@ -1788,7 +1788,7 @@ static void smc_conn_abort_work(struct work_struct *work)
- 	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
- 
- 	lock_sock(&smc->sk);
--	smc_conn_kill(conn, true);
-+	smc_conn_kill(conn, true, false);
- 	release_sock(&smc->sk);
- 	sock_put(&smc->sk); /* sock_hold done by schedulers of abort_work */
- }
-@@ -2024,6 +2024,7 @@ int smc_conn_create(struct smc_sock *smc, struct smc_init_info *ini)
- 	spinlock_t *lgr_lock;
- 	int rc = 0;
- 
-+	conn->rtoken_idx = -1;
- 	lgr_list = ini->is_smcd ? &ini->ism_dev[ini->ism_selected]->lgr_list :
- 				  &smc_lgr_list.list;
- 	lgr_lock = ini->is_smcd ? &ini->ism_dev[ini->ism_selected]->lgr_lock :
-@@ -2757,6 +2758,42 @@ int smc_rtoken_delete(struct smc_link *lnk, __be32 nw_rkey)
- 	return -ENOENT;
- }
- 
-+/* Abort a connection if the peer reuses its RMB element for this handshake. */
-+static void smc_rtoken_resolve_conflict(struct smc_connection *conn, u8 rmbe_idx)
-+{
-+	struct smc_link_group *lgr = conn->lgr;
-+	struct smc_connection *old;
-+	struct smc_sock *old_smc;
-+	struct rb_node *node;
+ static int cm_conn_est_handler(struct iwcm_id_private *cm_id_priv,
+ 			       struct iw_cm_event *iw_event)
+@@ -950,6 +951,8 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
+ 	struct ib_qp *qp;
+ 	unsigned long flags;
+ 	int ret = 0, notify_event = 0;
++	bool wake_connect = false;
 +
-+	for (;;) {
-+		read_lock_bh(&lgr->conns_lock);
-+		for (node = rb_first(&lgr->conns_all); node; node = rb_next(node)) {
-+			old = rb_entry(node, struct smc_connection, alert_node);
-+			if (old != conn && !old->freed &&
-+			    old->rtoken_idx >= 0 &&
-+			    old->rtoken_idx == conn->rtoken_idx &&
-+			    old->peer_rmbe_idx == rmbe_idx)
-+				break;
-+		}
-+		if (!node) {
-+			read_unlock_bh(&lgr->conns_lock);
-+			return;
-+		}
-+		old_smc = container_of(old, struct smc_sock, conn);
-+		sock_hold(&old_smc->sk);
-+		read_unlock_bh(&lgr->conns_lock);
-+
-+		lock_sock_nested(&old_smc->sk, SINGLE_DEPTH_NESTING);
-+		if (old->lgr == lgr && old->alert_token_local && !old->freed &&
-+		    old->rtoken_idx == conn->rtoken_idx &&
-+		    old->peer_rmbe_idx == rmbe_idx)
-+			smc_conn_kill(old, true, true);
-+		release_sock(&old_smc->sk);
-+		sock_put(&old_smc->sk);
-+	}
-+}
-+
- /* save rkey and dma_addr received from peer during clc handshake */
- int smc_rmb_rtoken_handling(struct smc_connection *conn,
- 			    struct smc_link *lnk,
-@@ -2766,6 +2803,7 @@ int smc_rmb_rtoken_handling(struct smc_connection *conn,
- 					  clc->r0.rmb_rkey);
- 	if (conn->rtoken_idx < 0)
- 		return conn->rtoken_idx;
-+	smc_rtoken_resolve_conflict(conn, clc->r0.rmbe_idx);
- 	return 0;
+ 	spin_lock_irqsave(&cm_id_priv->lock, flags);
+ 	qp = cm_id_priv->qp;
+ 	cm_id_priv->qp = NULL;
+@@ -960,6 +963,15 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
+ 		cm_id_priv->state = IW_CM_STATE_IDLE;
+ 		notify_event = 1;
+ 		break;
++	case IW_CM_STATE_CONN_RECV:
++		/* The accepted connection closed before establishment. */
++		cm_id_priv->state = IW_CM_STATE_IDLE;
++		clear_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
++		if (!iw_event->status)
++			iw_event->status = -ECONNRESET;
++		notify_event = 1;
++		wake_connect = true;
++		break;
+ 	case IW_CM_STATE_DESTROYING:
+ 		break;
+ 	default:
+@@ -971,6 +983,8 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
+ 		cm_id_priv->id.device->ops.iw_rem_ref(qp);
+ 	if (notify_event)
+ 		ret = cm_id_priv->id.cm_handler(&cm_id_priv->id, iw_event);
++	if (wake_connect)
++		wake_up_all(&cm_id_priv->connect_wait);
+ 	return ret;
  }
  
 -- 
