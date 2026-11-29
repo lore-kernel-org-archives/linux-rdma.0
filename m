@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795919903;
-	b=02OcrfdQYPLQ3oB+Zs5sOAJDJ5qE3IpdtNSGNRrQBIf4qFaG7hYrkDRcMM7i1mMUnnPb
-	 dqVxiv1+CFe9CrZbfjnZ12OsnWtg7zeIXkNKF2xA9Rc8w9dwrsi4h8X7Xl6XCaM2NTvkn
-	 KqUKOQ41P7buhx0nOPWvHru1uby/U865tJ+SGpSTKErl0N+E1eIf4h93gpZNPVqMkykDz
-	 zXg4pEiat4pg5OLyFl8P1QV7AqYZcmJdxijqP0Sn6OWkHLKWwA3ocTYpUQLaNtKUTI5OM
-	 qpCjvFcANubppICBxIOKoTSo10e3684oHOAuamOSkS8alV2bsQsgJzUi6StJz0VfJPA==
+	t=1795920423;
+	b=QpYl6dD3gcfR+C6lovrHvFIEa9Bb/TFncaSIxCD60qFS79Aw+sgv+K+5eCymuIxcTUf0
+	 YCPQjQjAiiERMIy3qunOCEyD+Fhx/POtjXX850vn0G+02GzE+koFFKLB2ST6gVr9O5V4S
+	 1QIyfYbKReK3e0b+twvWXwPKUMYdqqojZswl13Oe0khTpFkV7lfHFZ/HHLUVD3og1hScI
+	 GwD4BSgJXz6B3Yk0qLTX9FDa12KOUleNjW51n8MsFefItYPJryK9MaXtMbcEoV84YNR4h
+	 KrSfB/0NyWm0Z8vz6XihFCIeLRegj9rKMjuIHFrtDHdzV3Pn2CC0VFVAo6NsQoQwhDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795919903;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=QIfTetId5Raig8Cj0B4D78VNTHdoGkrfeuxiBaNxCL4=;
-	b=t/P0/hu0CZ5S7qT9uxBkT4m/+0CCQva6tU6Ou8gaHFtJm2e51qLakJSf01QphumJ/EYg
-	 upMBzMr8lirZ6rnTWNUMw8wyniu/HQHlgJ4uSqIroBRgV2l8+ywO+/TdbcBP1wFDBPmU7
-	 RCZmdpG1HPtNPEaT0vwOP4iQV+WiPMP8Vp3Qq0LwQhK8p/Gf5RQ78RxJy6bCYBUsz9XT+
-	 fsgicRX0bOKcNFqLX7YwcdPM33HEg30vPbfT3nHUNKgrgNRGZayyDD0emY0W7Gf5wVBkh
-	 bJAINQFzpmX4QNtPGXltUXn3QCqyugUpY7J4opJ7kQtG9vP3JlzwPzQYrytS2gityXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795920423;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=GUshJKOWpO1iEeD494r9s1iokZQ/sBDLo85MqRjtqNE=;
+	b=E8wxeEoapegFDrA6J2hBJFXm5csvawwegk1u2wjMcneBWy1cd1c4o4ALgRX66I5AQFWu
+	 GF1inGdqztNerhIPBUuOjCIx3E6czA3rPCIhgTaM2IPI6CvbOBtBOrjIpYzCxXNcfSNWQ
+	 SOOik6GnDuYD27bY3JrDlSV6RpJEbwG1znW530x0NHVsr7lxV7zAhRONw/tFDEeJPYfg1
+	 H8BYuMyKD7gf/NV13phu97Korpe1mj2IB608/szvjpDEku7RM99gvXEfyQEuMImQp9QU+
+	 wxTd3CR7zDoUL42OJYELeYuMtwqMjJM9V1bBY7pjTwly3UaRv/cdAux3mFGc/IywH3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnUzrNK6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HyWW5nTu;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72878606A31C;
-	Sun, 29 Nov 2026 02:38:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BBE606A324
+	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 02:47:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77BBE606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnUzrNK6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79BDB1F000C1;
-	Sun, 29 Nov 2026 02:38:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795919903;
-	bh=QIfTetId5Raig8Cj0B4D78VNTHdoGkrfeuxiBaNxCL4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VnUzrNK6tddyIlGOCvYa0uBe4Scyw17ja7AUgxhGFG7LW31//1EflrG+0dXHRNsOg
-	 +8T6FlBGO7Db32WaqYwitLMRN9BTYQPCSr92KGB9VvkrbazbF4vLMp5ZupZk3z5cRG
-	 gTRanHpm4NJK5885gc0BXM50Vcd5gnR0X54oE5q4JIRHUt5Q5FyumXuVLfgFdNaat3
-	 ONJWSXkStF41Lcoshcx8a6BJYd0GWS9+0Iw9Mx8rfYSZhyCZxpHfLC+PZKSuUAouW4
-	 +v4RLS4OkBRrAZHQxOSHkjWcNIyf2+DELkmuqW71m7zAZ/tMJ2CVdHckcR3tWA2LLK
-	 7ZZGd1aIEcuog==
-Subject: Re: [PATCH] net/mlx4: fix error propagation in mlx4_load_one()
-From: netdev-bot+sashiko@kernel.org
-To: mdshahid03@gmail.com
-Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org
-Date: Sun, 29 Nov 2026 02:38:22 +0000
-Message-ID: <179591990200.3146.7754207940035693581@kernel.org>
-In-Reply-To: <20261125022913.205366-1-mdshahid03@gmail.com>
-References: <20261125022913.205366-1-mdshahid03@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HyWW5nTu
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b191f8a9b3so10683046a91.1
+        for <linux-rdma@vger.kernel.org>; Sat, 28 Nov 2026 18:47:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795920422; x=1796525222; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GUshJKOWpO1iEeD494r9s1iokZQ/sBDLo85MqRjtqNE=;
+        b=HyWW5nTukwTVwvuE9OllarfxPScUm+svdNPhyC/1fEx/2kwr35MiXoknvrPlJZkGow
+         KETnkjO6X4xoYnZJsxJzeXa1zM0yWEaR17JmqGPg95VUU3T1nAXkSPSBuKgLk20wG24V
+         Kik72THCJA29TsPg6pKLpxUJYJWEpZjxqRkn+9eUSjnriCREr75wh9WgNhCqOntor5cv
+         Z+kdG5/TG/x7MWPM79+Qam5y0NSYYWP0O9A8i5bWIVIgXPCXCbUwW/W+uGMsHr1pjqWZ
+         0CN+nzN62yxUHT5zV6xSQDEZCpQ+wpqnLF0RhDPBENUD8XTEGrDrqXRYCONyCKH1w6lE
+         m2pQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795920422; x=1796525222;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GUshJKOWpO1iEeD494r9s1iokZQ/sBDLo85MqRjtqNE=;
+        b=Vrb+tovyZu/K7gos+XxwTFBFUm2GDg+ETH7IkE7vTQG6mPxMdnmUZN3aIfHQ9QsrJM
+         TmCCv3+mOz2aNMngiRFSJ7iyatfnlwl5vczwWklvbVm6U/Cxrl4re6tMe/eImAF/qr0B
+         /iXns6t5zFN3rHhd7FzAEW/EsOU3gHsQImRU9ot8GjES45gVQnGuRqUoA6OWnyY+Ajn4
+         2x9eLzXXc9Ls+YPoCbSZprr4NbjSqgqPrnLlwBAkwOpZL/hURo+RsOW6HI3pwpIDApov
+         iTGXgFEMvrbLUww+OLwOkX9k08csl1aVO9O5OCIxspqhdaKMmO8Slx4UUPNfh+iFqOIb
+         bowA==
+X-Forwarded-Encrypted: i=1; AL+hErGbLTavbtqahq0nC1UzJ86k/iw0v21qCvDukpF2jvwDTQWLAFNWkJVUAGjnZoObMPVTNcybf0nxfm8/@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cqFa12ofTlYS3gvmktFslj3cNSBbL+ba0/fVET7bmr4+y9ZN6
+	4UwFBlRGxAOTQGzjGij2PGMb/mBwFT6kbCp6BFRq05wWHt6fzlarmvybiRK3IycxnvdrUc/hcuo
+	anIrXm7QjN7EXmM5x4PJFjNSNoRW0sg==
+X-Received: from pjo6.prod.google.com ([2002:a17:90b:5666:b0:3b3:e838:829d])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:5543:b0:3b0:a1af:e4fa with SMTP id 98e67ed59e1d1-3b41c9e4290mr30147594a91.24.1795920421657;
+ Sat, 28 Nov 2026 18:47:01 -0800 (PST)
+Date: Sun, 29 Nov 2026 02:47:01 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,149 +75,76 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261129024701.277838-1-zhenwenliang@google.com>
+Subject: [PATCH net] net/rds: use wq_has_sleeper() in rds_ib_ring_free()
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: Allison Henderson <achender@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+rds_ib_ring_free() returns slots to a work ring with atomic_add() and
+then checks waitqueue_active() on rds_ib_ring_empty_wait to decide
+whether anyone needs waking. atomic_add() carries no ordering and
+waitqueue_active() is a plain load, so nothing orders the counter update
+before the wait queue read. The waiter does the mirror image:
+rds_ib_conn_path_shutdown() adds itself to rds_ib_ring_empty_wait in
+wait_event_timeout(), which sets the task state with a full barrier, and
+then checks, among other conditions, whether the receive ring is empty.
+That is the store-buffering pattern described above waitqueue_active()
+in include/linux/wait.h: the waker can observe an empty wait queue while
+the waiter still observes the ring as not empty, and no wakeup is
+issued, so connection shutdown in rds_ib_conn_path_shutdown() stalls: on
+kernels with commit 16f48efaeb69 ("net/rds: Don't sleep inside
+rds_ib_conn_path_shutdown") or its stable backports, the waiter wakes
+after at most about 1 s; on kernels without it, it waits until the next
+wakeup.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
+Use wq_has_sleeper(), which is waitqueue_active() preceded by the
+required full barrier, as was done for the same pattern in
+commit d4f484661961 ("net/rds: use wq_has_sleeper() in
+rds_cong_map_updated()") and commit 6d0c8b707391 ("net/rds: use
+wq_has_sleeper() in release_in_xmit()"); commit 17c4476dbb9c ("net/rds:
+use clear_bit_unlock() in release_refill()") also switched to
+wq_has_sleeper().
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The outcome is allowed by the Linux kernel memory model for a litmus
+test derived from the code, and by the AArch64 and PPC models for a
+litmus test of the same pattern. With smp_mb() added before the wait
+queue check, where wq_has_sleeper() places it, herd7 forbids it (LKMM,
+AArch64 and PPC models).
 
-- [High] The fix leaves the same bug in place a few lines further down
-  the same block of mlx4_load_one()…
-- [Low] The commit fixes a real, user-triggerable bug, but the message
-  does not describe its impact and has no Fixes: tag.
-- [Low] mlx4_load_one() now passes on the raw return value of
-  mlx4_check_dev_cap(), which is the private enum sentinel…
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
---
+Compile-tested with clang on arm64 and x86-64 with W=1, and checked that
+the barrier is emitted between the atomic_add() and the wait queue load
+in arm64 object code; not runtime-tested.
 
-net/mlx4: fix error propagation in mlx4_load_one()
+Fixes: f528efe276ec ("RDS/IB: Ring-handling code.")
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+ net/rds/ib_ring.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This patch assigns the return value of mlx4_check_dev_cap() to err at both
-call sites in mlx4_load_one(). Before this, the goto err_fw paths could
-return 0 left over from the previous successful command.
-
-> If the helper return an error ,execution jumps to err_fw,but err may
-> still contain zero from the previous successful operation.
-
-[Severity: Low]
-Could the commit message describe the user-visible impact, and could it
-carry a Fixes: tag?
-
-Before this patch, the failure happens when the num_vfs module parameter
-requests 64 or more VFs in total on firmware without
-MLX4_DEV_CAP_FLAG2_80_VFS (for example CX2). mlx4_check_dev_cap() fails
-while err is still 0 from mlx4_QUERY_DEV_CAP().
-
-mlx4_load_one() then runs the full err_fw unwind and returns 0, and
-__mlx4_init_one() and mlx4_restart_one_up() treat the device as loaded.
-
-The unchecked call appears to come from:
-
-Fixes: de966c592802 ("net/mlx4_core: Support more than 64 VFs")
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c b/drivers/net/ethernet/mellanox/mlx4/main.c
-> index 036135df23bf1..9d89721077c94 100644
-> --- a/drivers/net/ethernet/mellanox/mlx4/main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx4/main.c
-> @@ -3505,7 +3505,8 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
->  				goto err_fw;
->  			}
->  
-> -			if (mlx4_check_dev_cap(dev, dev_cap, nvfs))
-> +			err = mlx4_check_dev_cap(dev, dev_cap, nvfs);
-> +			if (err)
->  				goto err_fw;
-
-[Severity: Low]
-Which value gets propagated here? mlx4_check_dev_cap() returns a private
-enum sentinel, not an errno:
-
-enum {
-	MLX4_DEV_CAP_CHECK_NUM_VFS_ABOVE_64 = -1,
-};
-
-With this change mlx4_load_one() returns -1. __mlx4_init_one() passes that
-to the PCI core as the probe result, and mlx4_restart_one_up() returns it
-up the devlink reload path. Both will report -EPERM ("Operation not
-permitted") for what is really an invalid VF configuration. The same
-applies to the second call site in the legacy-mode branch.
-
-Other configuration errors in mlx4_load_one() use -EINVAL, such as the
-"Trying to configure VFs on port 2" check.
-
-Would it be better for mlx4_check_dev_cap() to return -EINVAL, or for the
-call sites to set err = -EINVAL?
-
->  
->  			if (!(dev_cap->flags2 & MLX4_DEV_CAP_FLAG2_SYS_EQS)) {
-
-[Severity: High]
-Is the same problem still present a few lines further down in this block?
-Once mlx4_check_dev_cap() succeeds, err is 0. The invalid SRIOV state
-check then jumps to err_sriov without setting err:
-
-drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_load_one() {
-    ...
-				dev->flags = dev_flags;
-				if (!SRIOV_VALID_STATE(dev->flags)) {
-					mlx4_err(dev, "Invalid SRIOV state\n");
-					goto err_sriov;
-				}
-    ...
-}
-
-This state looks reachable. mlx4_enable_sriov() starts from
-dev_flags = dev->flags. If kzalloc_objs() for dev->dev_vfs fails, it
-exits through:
-
-disable_sriov:
-	atomic_dec(&pf_loading);
-free_mem:
-	dev->persist->num_vfs = 0;
-	kfree(dev->dev_vfs);
-	dev->dev_vfs = NULL;
-	return dev_flags & ~MLX4_FLAG_MASTER;
-
-Suppose dev->flags already had MLX4_FLAG_SRIOV (existing_vfs != 0, or the
-reset_flow path). Then this returns SRIOV set and MASTER cleared, so
-SRIOV_VALID_STATE() is false.
-
-The err_sriov unwind then tears everything down, including
-mlx4_adev_cleanup(), and mlx4_load_one() returns 0. __mlx4_init_one()
-takes its success path:
-
-	err = mlx4_load_one(pdev, pci_dev_data, total_vfs, nvfs, priv, 0);
-	if (err)
-		goto err_catas;
-
-	return 0;
-
-On the reload path, mlx4_restart_one_up() would also continue into
-restore_current_port_types() on the torn-down device.
-
-priv->removed stays 0. Can a later mlx4_unload_one() then run the teardown
-a second time, including a second kfree(priv->adev) and ida_free() in
-mlx4_adev_cleanup()?
-
-The matching check in the SYS_EQS path already sets err:
-
-		if (!SRIOV_VALID_STATE(dev->flags)) {
-			mlx4_err(dev, "Invalid SRIOV state\n");
-			err = -EINVAL;
-			goto err_close;
-		}
-
-Should the non-SYS_EQS check also set err = -EINVAL before the
-goto err_sriov?
-
-[ ... ]
-
+diff --git a/net/rds/ib_ring.c b/net/rds/ib_ring.c
+index 006b2e441418..4bbd3426b724 100644
+--- a/net/rds/ib_ring.c
++++ b/net/rds/ib_ring.c
+@@ -120,7 +120,7 @@ void rds_ib_ring_free(struct rds_ib_work_ring *ring, u32 val)
+ 	atomic_add(val, &ring->w_free_ctr);
+ 
+ 	if (__rds_ib_ring_empty(ring) &&
+-	    waitqueue_active(&rds_ib_ring_empty_wait))
++	    wq_has_sleeper(&rds_ib_ring_empty_wait))
+ 		wake_up(&rds_ib_ring_empty_wait);
+ }
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125022913.205366-1-mdshahid03%40gmail.com
+2.56.1.839.g22a8290db9-goog
+
