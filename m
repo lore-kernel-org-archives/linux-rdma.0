@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796002418;
-	b=ewp5kLPDc33ttQbpLW/L7EwfVCaeaTK22yuxMA2M5vWfafSJC24vkw1KL4xDSJa0CKhT
-	 xJdBNHuJStqVvX9dfrEpyQSGS2tuS6ZHoH0nqDsgbj5UeTONDD4JF9lnyGDsLPNl6Ociv
-	 m2Ft64kuqQWa954r4eBUej12FY2RGMxQPtPjkcRrjorN50t9eZ4fpVp5YUgLuTaEy2YSL
-	 kszToC9IkwIsFbMuisciGG7eFGO88thgl8pR2/nO0WZ97XLjeTA57huXTQ8ymLLIAZNpg
-	 LW+JAJoblXthMrM+c9tc9BDSTq0ZvUo/9nTioIVtHhIHYWBiVp8yKFEuUy4Bobo14tA==
+	t=1796002421;
+	b=lilxTMkxkHbPO4M+aYvesDk3S5XbtrdwJT/WF98qn2NZuSI8J7oIgHIO1nPQG6A36zez
+	 A3rY7k2slQxaLfo9TaT/nE9T+BU7rCJShD33jMPa/gFXZ38YUyyyd8Dn/1R4A6Dw6PY5b
+	 hXFyutrnN4X+/FWgo8s/ibgRGUUjBHEG9CEeVTMzqVcnRN2vThrVCjjKqJ2q6JPcrm7r7
+	 amVBLjN6r+acDYqtJydwo1Vqg9RbeCS6qVcjSQhaRqSHpi7nayCe6kxLFZcIhwF0CI2dx
+	 +duqscpuFRUt8Xmzo/0qDkZsuJMXdg8fqyrv1RXX+qIdsbplTqb8R7du4NH8ytIhgmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796002418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=T6IC5BzZGHUiMS5wFKo/7XDiKZDCOwbfORWVD4gvrPM=;
-	b=z2lpWaIOJxQYdy9wY/+DjmddosHPs/hdQvtkstWJhI4ybgWXflY7o166PNe1DsKCItrj
-	 lmUw1uwARQl/AezyiUmIXtC20Vt+nKLCfNovdxWwaOOi3IZcwS3TjeaQ2IA+Ji+/GvUhH
-	 dzxPiYV1mz4GvjTdqhew57/Xjb85FL6u72ZCxKIerft8aoSnnrw8Ddn5RgmrXpXuFM7XZ
-	 xBOGEfwogmXDSa0IfgnRFdiVJsVob/yZoRT2bwI68Wiylt5JVsuPH8N1wouF3tpqA0Zlv
-	 1d72PoEShLpjz+s3qQCNEOLwV5B5Ukpp+AmQJdTa6xmWB2XJKDVYh1WL3izqqBqA7Cw==
+	bh=C2f5Xm4Eq2UOJ7X6ZQmE+0ZIf6PdeT+Xfv3UXkcG0Tg=;
+	b=16J15YYxgryJvsfS6EMQsT61ozldeDlPD3CR+FhXPRunGGygL4Uao3hlnNaap1MuH1R6
+	 3RXH1jyke2NViKoGJdCjLmDRM379fhNJO9C9z+XXLyJIetSc11v54B6ALAC7XO8Sz2pW2
+	 LOSV7F1CHz503O+rBpWAtv8HLAGtDRWGunYYaFsS7TcbNcleIHWmMAm8kv0RMVFceFWGX
+	 EtGFvyLKDxOr73BglozYXgef0vh08dlvNYalg+8dQEjzH4UCM2JnJR970bWuKdR5ixj48
+	 T2HXdZvPuDaVUOAlvzuQa0WKSLIRHjnDPI20Km76c8r6q+QbgeTUGEUUjvZY4aiR1cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CyANglgS;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=l+XnkB34;
+	arc=none smtp.remote-ip=209.85.128.199
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF44D606A32D
-	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 01:33:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF44D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C980606A32A
+	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 01:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C980606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CyANglgS
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9210ec7cb34so105485746d6.0
-        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 17:33:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=l+XnkB34
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b4d9d2e261so146024887b3.0
+        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 17:33:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796002417; x=1796607217; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796002419; x=1796607219; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=T6IC5BzZGHUiMS5wFKo/7XDiKZDCOwbfORWVD4gvrPM=;
-        b=CyANglgSaTG988rNXKT3pMNwlUQhCZZoAZh0M+w+5nDGbynmvZJvtj+7bub3I2yjkG
-         NxzudH7I6fKITBoJzNkAEULoDgfyzT2Vyc46+5dLPKrNP7SyFbWYsfVS17NOoZnjZlAC
-         34wFt+pXIaewjvxEET79PDD7FeuQPbiLiMsEaHyPDN3gzocYOnD/d4NXBkvK78Q5gm6D
-         Cx3c8uPIEmdDHTUkMuWMhw8TnblKjgFbqDWAZS0CE6bQT5PXe9GXTURm8G3TH6kygrBR
-         rscQlOpltnnzPk4/N3H+1TEabSQZbxYnbMT6cblZf0UhzWpDxymJ45Qf4WqZp50Lm+24
-         73/w==
+        bh=C2f5Xm4Eq2UOJ7X6ZQmE+0ZIf6PdeT+Xfv3UXkcG0Tg=;
+        b=l+XnkB348lyZpsKOf/SvCuBQaFLInaQ4mbQ+eiesFkZaSEw/q0kWa5shCz7gU/Ejpq
+         T7Q4ltIiiI7tZ+HMAuSIAZwUxnXrvBYEQt5p6BxOT66VvuERiNX1+4G7Jz/iyLLGjv35
+         fkiwEoUVuTIy+xLkZSJBE7luOqwbfNuXVc/0E57ZUW+oRbo5geRe0QPOgX1koDBVMnfs
+         UpxDURXMJoHtaV1kPIdRhmJX31wrtY+KTzIhFRM2XduWIBVtDfLGsZE3yyxiKdMhFvYY
+         y7IJ/wPUh7oYU2OVey/ZgjkXVC2JRQWy3xgg2vnykYtccVHHDa0ExrJSTnnMDaKA/Bm3
+         b7cg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796002417; x=1796607217;
+        d=1e100.net; s=20260707; t=1796002419; x=1796607219;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=T6IC5BzZGHUiMS5wFKo/7XDiKZDCOwbfORWVD4gvrPM=;
-        b=1yE5iukZUhpOrBeGsO2c3VGU7v/a911CMty416GrgoAlNpOIR0L5rQh59weN/5Qlz9
-         QDhJfAlR2eozrN5QsKTpfssb3unEHmH90jQCu+x5DYIaU/uHAidZyH0H3RD7ewneq1vl
-         7/XnXRx/m857qWbhix/vQg0VvD5X+Ia/bNjhUlbgenfrxO3xn1DUsO0UNlGBtRxfduEC
-         ZGcLoeBJ1TN0TNDhJhYdCmbmVZTtOKbyMrHAhnX07OAaq3YF4Kw+nUYfAJe2iNVZ8/RC
-         SgAQDAYl3LcdBoDzo2MKwe6G1YJqoFaXrYUd5YT5rjmvPPHTTbPfTYrRifC4aPhr9WHS
-         ZchQ==
-X-Gm-Message-State: APuU4Z+/wmc8FIXvcsQGgNd15CHoefbsg47sgwyax/5gQJ8uGEN58iiU
-	Lf/xkHJzYYr0iewW0nyJeOl37fNj2sbGd6N688qYd3BTnsVKL6Vc0ynzA0ovYmxOpWMrYFjfWG/
-	2g31ee8Y26Q==
-X-Received: from qvbfe14.prod.google.com ([2002:a05:6214:b8e:b0:921:2c6b:6931])
- (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:528a:b0:921:122b:80f0
- with SMTP id 6a1803df08f44-92134b27629mr614559986d6.46.1796002416714; Sun, 29
- Nov 2026 17:33:36 -0800 (PST)
-Date: Mon, 30 Nov 2026 01:33:06 +0000
+        bh=C2f5Xm4Eq2UOJ7X6ZQmE+0ZIf6PdeT+Xfv3UXkcG0Tg=;
+        b=XnJsGPMmX3qaQxpil+kpiEfQbvg3XTOZiOJrvBMHD8OiCqJ5582ipqO9rwedsiS6kw
+         GufnpOLTZlU1s8aahjQRsOhwYpqMiOQRscUNRTGPW/tlQ3vlV+E+p3E/OCxZY/uiCWyD
+         8qC7/Vfk8qgW8YE45qKxwAMBc/QhFd7TsPjUBIHafmQoJA/YVyc/9ebfuujwfL5R3OIU
+         ldfiHMZv6jR+wLS9MK2QJs/8/hnkwZAx+Gca0iT+/m40dziX3DZe68Ahyida24cR1WB1
+         NMPpebW+nBj2svZ8s8cqomZBldLw/SdDj3G6TaUlao2ci2yHLEOxuhWGdkbbnCTwp+uA
+         6j/Q==
+X-Gm-Message-State: APuU4Z/vqujVVOpCcBIBCKUwRFnkQ+ifuOdXd7FH8ejAmvB8RNXscPLS
+	y6mHUSahOGGsMSS6uNZ57tG3O/2MO11lzcJ/UHpOlbQbA5B1MMbIfi7Fl3f+jI0zaHxf/YYJXI5
+	LKYPIbLuVjA==
+X-Received: from ywjj2-n1.prod.google.com ([2002:a05:690c:a082:10b0:8b4:e03d:7895])
+ (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:690c:a08e:10b0:8b3:90db:a83c
+ with SMTP id 00721157ae682-8b52043c59bmr87205157b3.35.1796002419464; Sun, 29
+ Nov 2026 17:33:39 -0800 (PST)
+Date: Mon, 30 Nov 2026 01:33:07 +0000
 In-Reply-To: <20261130013307.2848330-1-jmoroni@google.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -79,146 +79,58 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130013307.2848330-1-jmoroni@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130013307.2848330-8-jmoroni@google.com>
-Subject: [PATCH rdma-next 7/8] RDMA/irdma: Validate iWARP TCP option lengths
+Message-ID: <20261130013307.2848330-9-jmoroni@google.com>
+Subject: [PATCH rdma-next 8/8] RDMA/irdma: Fix MPA v2 private data length handling
 From: Jacob Moroni <jmoroni@google.com>
 To: tatyana.e.nikolova@intel.com, jgg@ziepe.ca, leon@kernel.org
 Cc: linux-rdma@vger.kernel.org, jdz@google.com, 
 	Jacob Moroni <jmoroni@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-irdma_process_options() walks the TCP options using the length byte of
-each option, but only the MSS option has its length checked. The issue
-is that an option with a length of zero never advances the offset, so
-the loop never terminates and the CPU is stuck in the CEQ tasklet. A
-length that runs past the end of the options results in an out of
-bounds read. This can be hit with a single SYN to a listening port.
+For MPA v2, the private data length in the frame includes the 4 byte
+RTR message that precedes the private data. irdma_build_mpa_v2() sets
+it up this way, but irdma_parse_mpa() treats the entire length as
+private data.
 
-Fix this by checking that each option length is at least 2 and fits in
-what is left of the options. Also reject a negative options size,
-require the window scale option to be 3 bytes, and clamp the shift
-count to 14 as per RFC 7323.
+The issue is that a v2 frame with a length below 4 passes the length
+check without containing a full RTR message, so the RTR message is read
+from past the end of the received data. For a valid v2 frame, the
+private data copy reads 4 bytes past the end of the received data and
+hands them to the application.
 
-When a SYN has bad options, irdma_handle_tcp_options() no longer calls
-irdma_passive_open_err() since irdma_handle_syn_pkt() already does.
-Calling it twice underflows the cm_node refcount on GEN1.
+Fix this by rejecting v2 frames with a private data length below 4 and
+by excluding the RTR message from the private data. Note that the
+private data length reported to the application is now the length that
+the peer actually sent.
 
-Tested on an Intel E830 in iWARP mode by sending crafted SYNs with a
-zero-length option, an option length past the end, and an oversized
-window scale. The first two are dropped, the scale is clamped, and a
-well-formed SYN is still accepted.
+Tested on an E830 in iWARP mode with a small program that connects
+over loopback with known private data in both directions (verified
+with 0 bytes and 16 bytes). The private data now matches what was
+sent and MPA v2 is still negotiated.
 
 Fixes: 146b9756f14c ("RDMA/irdma: Add connection manager")
 Signed-off-by: Jacob Moroni <jmoroni@google.com>
 ---
- drivers/infiniband/hw/irdma/cm.c | 58 ++++++++++++++++++++++----------
- 1 file changed, 40 insertions(+), 18 deletions(-)
+ drivers/infiniband/hw/irdma/cm.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/drivers/infiniband/hw/irdma/cm.c b/drivers/infiniband/hw/irdma/cm.c
-index bc30e465c670..b3394f084098 100644
+index b3394f084098..d39e0e174fbf 100644
 --- a/drivers/infiniband/hw/irdma/cm.c
 +++ b/drivers/infiniband/hw/irdma/cm.c
-@@ -693,22 +693,35 @@ static int irdma_process_options(struct irdma_cm_node *cm_node, u8 *optionsloc,
- 	u32 offset = 0;
- 	union all_known_options *all_options;
- 	char got_mss_option = 0;
-+	u8 optlen;
+@@ -1112,6 +1112,12 @@ static int irdma_parse_mpa(struct irdma_cm_node *cm_node, u8 *buf, u32 *type,
  
- 	while (offset < optionsize) {
- 		all_options = (union all_known_options *)(optionsloc + offset);
--		switch (all_options->base.optionnum) {
--		case OPTION_NUM_EOL:
--			offset = optionsize;
-+		if (all_options->base.optionnum == OPTION_NUM_EOL)
- 			break;
--		case OPTION_NUM_NONE:
-+
-+		if (all_options->base.optionnum == OPTION_NUM_NONE) {
- 			offset += 1;
- 			continue;
-+		}
-+
-+		/* Every other option has a length, which counts the kind and
-+		 * length bytes as well and has to fit in what is left.
+ 	switch (mpa_frame->rev) {
+ 	case IETF_MPA_V2:
++		/* The private data length of a v2 frame includes the RTR
++		 * message, which is not private data.
 +		 */
-+		if (optionsize - offset < 2)
++		if (priv_data_len < IETF_RTR_MSG_SIZE)
 +			return -EINVAL;
-+
-+		optlen = all_options->base.len;
-+		if (optlen < 2 || optlen > optionsize - offset)
-+			return -EINVAL;
-+
-+		switch (all_options->base.optionnum) {
- 		case OPTION_NUM_MSS:
- 			ibdev_dbg(&cm_node->iwdev->ibdev,
- 				  "CM: MSS Length: %d Offset: %d Size: %d\n",
--				  all_options->mss.len, offset, optionsize);
-+				  optlen, offset, optionsize);
- 			got_mss_option = 1;
--			if (all_options->mss.len != 4)
-+			if (optlen != 4)
- 				return -EINVAL;
- 			tmp = ntohs(all_options->mss.mss);
- 			if ((cm_node->ipv4 &&
-@@ -720,8 +733,14 @@ static int irdma_process_options(struct irdma_cm_node *cm_node, u8 *optionsloc,
- 				cm_node->tcp_cntxt.mss = tmp;
- 			break;
- 		case OPTION_NUM_WINDOW_SCALE:
-+			if (optlen != 3)
-+				return -EINVAL;
-+			/* A larger shift count is treated as the largest one,
-+			 * as per RFC 7323.
-+			 */
- 			cm_node->tcp_cntxt.snd_wscale =
--				all_options->windowscale.shiftcount;
-+				min_t(u8, all_options->windowscale.shiftcount,
-+				      TCP_MAX_WSCALE);
- 			break;
- 		default:
- 			ibdev_dbg(&cm_node->iwdev->ibdev,
-@@ -729,7 +748,7 @@ static int irdma_process_options(struct irdma_cm_node *cm_node, u8 *optionsloc,
- 				  all_options->base.optionnum);
- 			break;
- 		}
--		offset += all_options->base.len;
-+		offset += optlen;
- 	}
- 	if (!got_mss_option && syn_pkt)
- 		cm_node->tcp_cntxt.mss = IRDMA_CM_DEFAULT_MSS;
-@@ -749,20 +768,23 @@ static int irdma_handle_tcp_options(struct irdma_cm_node *cm_node,
- 				    int passive)
- {
- 	u8 *optionsloc = (u8 *)&tcph[1];
--	int ret;
-+	int ret = 0;
- 
--	if (optionsize) {
-+	if (optionsize < 0)
-+		ret = -EINVAL;
-+	else if (optionsize)
- 		ret = irdma_process_options(cm_node, optionsloc, optionsize,
- 					    (u32)tcph->syn);
--		if (ret) {
--			ibdev_dbg(&cm_node->iwdev->ibdev,
--				  "CM: Node %p, Sending Reset\n", cm_node);
--			if (passive)
--				irdma_passive_open_err(cm_node, true);
--			else
--				irdma_active_open_err(cm_node, true);
-+	if (ret) {
-+		/* The caller drops a bad SYN on a listening node itself */
-+		if (cm_node->state == IRDMA_CM_STATE_LISTENING)
- 			return ret;
--		}
-+
-+		if (passive)
-+			irdma_passive_open_err(cm_node, true);
-+		else
-+			irdma_active_open_err(cm_node, true);
-+		return ret;
- 	}
- 
- 	cm_node->tcp_cntxt.snd_wnd = ntohs(tcph->window)
++		priv_data_len -= IETF_RTR_MSG_SIZE;
+ 		mpa_hdr_len += IETF_RTR_MSG_SIZE;
+ 		ret = irdma_negotiate_mpa_v2_ird_ord(cm_node, buf);
+ 		if (ret)
 -- 
 2.56.1.839.g22a8290db9-goog
 
