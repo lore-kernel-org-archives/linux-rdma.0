@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040457;
-	b=eGWA0GdMbtwLg2W+EU0ouZF02bBJIZnhQNbbI6Co+/E/OSzf+qSHbmosR/AMc8YBzXUN
-	 4g19YLooetGL7aLLVwJqBEeOeqWBO6vDBUMOSpVIEIMGiswnLry/FKT+h2E+8i2hjdE49
-	 YBMlOCXWHyi5SWuao7oFQes3RjXgj2HHxFIwJ3TR50VZoiG/f1J/nGQsW+5f7VBXjOgwL
-	 JY31pTQem6xeAeg7Q6qdpdtSOyspKoKyMdZORYNqKQAP2xZow2paxgwNnEHgd5Arpf+wy
-	 qQ2TzS4ozrcZsufciwX6saqxlKeYRnCxczll29a578MqoQKC/O3xpM366xUHp/cZwfA==
+	t=1796040459;
+	b=g5Lyux1SlUMydEw6ISM2YKec+XxDsiTN87RHHkPMUsUrS8FopeZ+Nysl8nvzgHiIldmZ
+	 BOYQ1uMv6zDr3EmU1eApYlJQt9Saz/O36Cdw9oYmyNoIQ7H4nrC2HPBDciPkCwUYDwZ1o
+	 dEMZfOo8KmECSB/D7JsFL4zppfj7Vl6314fm0eAo7cbl3nXYVxe0vw/LW4jEZQuG0Whj9
+	 EpBjCPkwtxodjKcytmG9Hnx/MZq5VZrEPBYM/SnmGpSM5bi8c1L5d4eBHNnCMEo6agqsc
+	 4RaEZ0s59yOYAwSmQhZ4PW+Al4B0RWZhd+ohSua8EVa86zgmbwws4jO3tmF6NiYYvbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040459;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=DHNlKNBgdQdF3ez3r8dN/5VS9r3LzuEzh5TuAGagUu0=;
-	b=Q290mXw2P2XnahX7Tm2/R1ToHnMor4KWd2ua5UCkKyu/dhOVNdiZjXxz/5gvsJEaobEX
-	 Mxlcm9XXUiK2pCgoYFtW+spBi0gzXETfGNszIH+/aRDDNWlPRW0JOhQwM4zWqHDANqpky
-	 aAZzpyVEh1hPV2J/5j7wukdhE4LL+H9Njm4xWoJPQJS/EejnSLn9ZaHOghmsfjgL7bjG3
-	 TJBuXeLmOAs7Twc+vxKt6zxVUVBVT43J6foI7SA3CUEeAquz5VnHoIS+Mmzu7+6UR8BbE
-	 16yyWYDduX2gnvoe57i+30baaok1m3tXJKrnvGAcIJMOEu2dqgQG1BtScj6GV7uNXlg==
+	bh=Ndu2TpOr8uam4K4Rd2aLA0WAEzqhJAgMb9LiOaVghFo=;
+	b=wxZPbdfJaotLNGgzeot1gpNA5vv3QJPkWvSD61Gp3m8+yNiui7vHrD+ouY5oUNvHWvE7
+	 awbTwLf2pFObx0EGpGb7VQz+X6OboiJBj7z9xcJPhRefy/BTeSYsJoU8ZVqWD6CPm2NAk
+	 KgZrwNnCftnDtQ1GqBOLqEjkXY8nXSkU1/dmL8rv2XHoTfRcHsNi+EFhB0HVZ9XQ7BQMf
+	 1vY0jd7WRTBiokYJ15W0OILpHBhF/n05dEBO7JAKmNASZostliZDTLHjoyrNuhP9fnMdk
+	 ZpmaZ3dbgcOf4M+5IUtvQmiHNDLb16JeQ7kf6tGo3JPSvf+vG1/UXlquU4OVUhAS+ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tge+MOAC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3gku9Z3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D359606A325;
-	Mon, 30 Nov 2026 12:07:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EE8606A32C;
+	Mon, 30 Nov 2026 12:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tge+MOAC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F5E51F000C1;
-	Mon, 30 Nov 2026 12:07:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3gku9Z3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69F601F000C1;
+	Mon, 30 Nov 2026 12:07:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796040456;
-	bh=DHNlKNBgdQdF3ez3r8dN/5VS9r3LzuEzh5TuAGagUu0=;
+	s=k20260515; t=1796040458;
+	bh=Ndu2TpOr8uam4K4Rd2aLA0WAEzqhJAgMb9LiOaVghFo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Tge+MOACptBT3WAOP+YZhXpIZpMQUxy4kXjTmS3XoEnSPNC4SfDl0ogwPMs0E0yKy
-	 9cG6faGeaXB/IoOpxcOSu+YxGXPCtW5EmranWDOy4FonR6XObblIiEoc22PzqD8xMZ
-	 pt9J7MAhFzmg8eVhUsWmXZurkawzFReeB6KrtnXzwD8wX7KJ7gzBhCV39GYnbhcWcc
-	 +rroyCAollJGZirH9ATcRGdBCtoVOLm8LlJxqgQfk81L/URwY+TOCtzQ8/5Jkwj+we
-	 LhY6C9WFpmkGHh/0feVz9FQgECBAh5Bm+eLa0Min+sjh5cfo0IXNWcN2A/O22iJ0oa
-	 EzKuTgIdldgUw==
-Subject: Re: [PATCH net-next V5 4/7] net/mlx5e: macsec: Block TC offload when
- MACsec is enabled
+	b=V3gku9Z3REWxhEH4T+VN2+WnEcHz/cyKJOyUAWJ0ikBidsu+unZV7RYgTbaTkkJnX
+	 6lf6W8UO2+fGowMdBfFRuZM4XHNtq7jkEh+SW10bb/4Oyk7LIwDuXZ+nXazlAcmSoy
+	 64TfC36bioeU6nuYjFxxhiQ7MZWqxGNBto06UoKZ5io7dQd6MoSfvY2Mlaz8J0we8v
+	 AvXyaAOaitOLOdWp9NhotHNrrZXzTz/9V2jnUYM38vnWBrNXo748LnCDVnhN53Yhve
+	 4Zv+gWlpixVcUmIXnXlYmaH4XAebMn8msWAwgkeud10t2Ed3giRzt5EKbaWrOr225q
+	 3NlCgoaC2rSvQ==
+Subject: Re: [PATCH net-next V5 5/7] net/mlx5e: psp: Move RX marker from
+ ft_metadata to flow_tag
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -53,11 +53,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  gal@nvidia.com, jianbol@nvidia.com, joasantonio108@gmail.com, leon@kernel.org,
  linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org, mbloch@nvidia.com,
  phaddad@nvidia.com, ralf@mandelbit.com, saeedm@nvidia.com, horms@kernel.org
-Date: Mon, 30 Nov 2026 12:07:34 +0000
-Message-ID: <179604045496.3146.10459707437454849888@kernel.org>
-In-Reply-To: <20261129120331.1910180-5-tariqt@nvidia.com>
-References: <20261129120331.1910180-5-tariqt@nvidia.com>
-X-sashiko-severity: Medium
+Date: Mon, 30 Nov 2026 12:07:37 +0000
+Message-ID: <179604045701.3146.674579475787317900@kernel.org>
+In-Reply-To: <20261129120331.1910180-6-tariqt@nvidia.com>
+References: <20261129120331.1910180-6-tariqt@nvidia.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -70,116 +70,86 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch makes every installed MACsec RX decrypt rule take a
-  device-wide TC block.
+- [Low] The layout comment in the new
+  drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h splits the…
 
 --
 
-net/mlx5e: macsec: Block TC offload when MACsec is enabled
+net/mlx5e: psp: Move RX marker from ft_metadata to flow_tag
 
-This patch makes each installed MACsec RX decrypt rule hold a device-wide
-TC offload block. The block is taken in mlx5e_macsec_init_sa_fs() and
-released in mlx5e_macsec_cleanup_sa_fs(). macsec_upd_secy_hw_address()
-also keeps TC blocked while it rebuilds the RX rules.
+This patch moves the PSP RX marker out of ft_metadata, where a modify_hdr
+action wrote it, and into the flow_tag set in the flow_context of the PSP
+decrypt rule. It adds a new en_accel/flow_tag.h header that defines a
+shared accel flow_tag bit layout and helpers. mlx5e_psp_is_rx_flow() now
+reads the protocol ID from the CQE flow_tag.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c
-> index 13896e9c1d331..146f1036dba42 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c
-
-[ ... ]
-
-> @@ -325,6 +326,8 @@ static void mlx5e_macsec_cleanup_sa_fs(struct mlx5e_macsec *macsec,
->  	mlx5_macsec_fs_del_rule(macsec->mdev->macsec_fs, sa->macsec_rule, action, netdev,
->  				fs_id);
->  	sa->macsec_rule = NULL;
-> +	if (!is_tx)
-> +		mlx5e_accel_unblock_tc_offload(macsec->mdev);
->  }
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
+> new file mode 100644
+> index 0000000000000..b6fcd4b630311
+> --- /dev/null
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
 
 [ ... ]
 
-> @@ -354,13 +358,26 @@ static int mlx5e_macsec_init_sa_fs(struct macsec_context *ctx,
->  	rule_attrs.action = (is_tx) ? MLX5_ACCEL_MACSEC_ACTION_ENCRYPT :
->  				      MLX5_ACCEL_MACSEC_ACTION_DECRYPT;
->  
-> +	if (!is_tx) {
-> +		err = mlx5e_accel_block_tc_offload(priv->mdev);
-> +		if (err)
-> +			return err;
-> +	}
-> +
+> +/* Unified accel flow_tag layout in CQE sop_drop_qpn [23:0]:
+> + *
+> + *   [23:21] = protocol ID (3 bits):
+> + *              0 = none (default)
+> + *              3 = PSP (HW decrypted, PSP header present)
+> + *              1,2,4-7 = reserved
+> + *   [20:16] = reserved
+> + *   [15:0]  = used by other subsystems (e.g. TC).
+> + */
 
-[Severity: Medium]
-Can mdev->offload_block.num_block_tc leak here when the NIC profile is
-torn down while RX SAs are still installed?
+[Severity: Low]
+This isn't a bug, but could this comment be read as saying the accel
+protocol ID and a TC mark can be carried together in one packet's
+flow_tag?
 
-The only place this block is released is mlx5e_macsec_cleanup_sa_fs().
-When the eswitch moves from legacy to switchdev, the path is:
+As far as I can tell, there is only one flow_tag per packet. Each FTE sets
+the whole value, and the last rule that sets it overwrites the earlier
+one. The "net/mlx5e: Generalize TC <-> IPsec mutual exclusion" patch in
+this series says the same thing.
 
-mlx5e_vport_uplink_rep_load()
-  mlx5e_netdev_change_profile()
-    priv->profile->cleanup(priv) == mlx5e_nic_cleanup()
-      mlx5e_macsec_cleanup()
+The PSP decrypt rule in accel_psp_fs_rx_decrypt_ft_create() writes the
+full tag, so bits [15:0] are zero:
 
-mlx5e_macsec_cleanup() tears everything down without walking the RX SAs:
+    spec->flow_context.flags = FLOW_CONTEXT_HAS_TAG;
+    spec->flow_context.flow_tag =
+        FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
+                   MLX5E_ACCEL_FLOW_TAG_PROTO_PSP);
 
-	mlx5_notifier_unregister(mdev, &macsec->nb);
-	mlx5_macsec_fs_cleanup(mdev->macsec_fs);
-	destroy_workqueue(macsec->wq);
-	mlx5e_macsec_aso_cleanup(&macsec->aso, mdev);
-	mutex_destroy(&macsec->lock);
-	kfree(macsec);
+mlx5e_add_offloaded_nic_rule() in en_tc.c also always writes the whole
+tag:
 
-The netdev stays registered during a profile change. The MACsec core
-(macsec_notify() in drivers/net/macsec.c) only deletes secys on
-NETDEV_UNREGISTER, so mdo_del_secy is never called either.
+    flow_context->flags |= FLOW_CONTEXT_HAS_TAG;
+    flow_context->flow_tag = nic_attr->flow_tag;
 
-Unlike IPsec, MACsec does not call mlx5_eswitch_block_mode(), so nothing
-prevents this mode change.
+Both mlx5e_psp_is_rx_flow() and mlx5e_build_rx_skb() read this same field:
 
-After the switch, num_block_tc stays above zero in struct mlx5_core_dev.
-It is only initialized at mdev init and is never reset. The uplink
-representor reuses the same netdev, and is_tc_accel_check_needed()
-returns true for it. Every mlx5e_configure_flower() on the uplink would
-then fail in mlx5e_tc_block_accel_offload():
+    skb->mark = be32_to_cpu(cqe->sop_drop_qpn) & MLX5E_TC_FLOW_ID_MASK;
 
-	if (mdev->offload_block.num_block_tc)
-		ret = -EBUSY;
+Today this works only because TC offload and accel RX offload are mutually
+exclusive. That comes from the earlier patches in the series, such as
+"net/mlx5e: psp: Block TC offload when PSP is enabled". This header does
+not mention that.
 
-Going back to legacy mode doesn't seem to recover either.
-mlx5e_macsec_init() allocates a fresh, empty context, so a later
-mdo_del_secy can't find the device and never unblocks. TC offload on the
-uplink/NIC netdev would stay disabled until the mlx5_core_dev is
-re-probed.
+The same comment stays at the end of the series, which only adds IPsec=1
+and MACsec=2.
 
-Dropping SA rules during profile teardown is an older problem. The
-persistent device-level TC block is what turns it into a lasting TC
-offload outage. Later patches in the series don't seem to touch
-mlx5e_macsec_cleanup() or the profile-change path.
+Would it help to say in this comment that each packet's flow_tag has one
+effective writer? It could also say that the [15:0] split only keeps the
+TC and accel value ranges from overlapping, and that TC offload and accel
+RX offload are mutually exclusive.
 
-Should mlx5e_macsec_cleanup() release the TC blocks held by installed RX
-rules? Alternatively, should MACsec RX offload block the eswitch mode
-change?
-
->  	macsec_rule = mlx5_macsec_fs_add_rule(macsec_fs, ctx, &rule_attrs, fs_id);
-> -	if (!macsec_rule)
-> -		return -ENOMEM;
-> +	if (!macsec_rule) {
-> +		err = -ENOMEM;
-> +		goto out_unblock_tc;
-> +	}
+> +#define MLX5E_ACCEL_FLOW_TAG_MASK		GENMASK(23, 0)
+> +#define MLX5E_ACCEL_FLOW_TAG_PROTO_MASK		GENMASK(23, 21)
 
 [ ... ]
 
