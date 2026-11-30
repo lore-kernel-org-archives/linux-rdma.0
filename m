@@ -1,81 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076635;
-	b=T6UAjLGfEFu1Vq7g0sr/YVIrkSN5eG02kpgso+nQxw9g4dGLgjp1DxngYEKa50vlvWC9
-	 EPizhdccoBM2hQcXRIKCZQNG1wET8m8kercZVvEkb1ycolmo1Pcy08DWJflP1nGZZfcHY
-	 JLghn1SAJ3Re3cTdjcOv1wgun4wkmKxV/3MrKFuaGJqADGbwQiEOAF2/RfR4zm/KsEt0t
-	 7gCw1UlkUb57hEvokKca0LT5PnOFeuGBex89xWV/4985Tq2fd6/RBHrWJvvwWxjzFEg2Z
-	 T/xxgaFUU9XoB3EwDWH7uOcC7kysjRpU9Cp30ZISNhdYfTsxbpiRcRBmBGivweYgd0g==
+	t=1796076754;
+	b=t+mh1ssJUO7f4c5hJEHvStwPezh+42BGtabzPCYHZL130a6yvQPLXldNkIwRGxXJu7HY
+	 mHGLMBVWOIz02tYgb70q6DSBRv2bdj0x+J/nzMOUMLKV6EI2o4aV2aHYsnzjnFf4r2S2L
+	 O9dAJhvsSGgR5PVKPkX3T4L96yVsHnRCd0hW+L7TQVkKFOZWVPjpvlGwviyyN8M3DCldg
+	 JHIUwnhW31U0rxlYOReXJ7MlEPjne3hSrJbS8m1AUHYc13ajbv9+zFAY4mrA6sP0NQt12
+	 BJy6gWmi5JFVour7mjxJbhmZ5mkaGqSd1UauVJSvY3Z8kFvqBL+Q8WbQPsOf7EiJxVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076635;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NYuUz8WwADW6NQ3L5sI1R4eqIxxyBH9fdlHkc9AMhJ0=;
-	b=N7Cvva6kltxWLkeOz85OOo3O0u00mcaLzny3qTjCesxwm9ESBnEbjq52egQsCgSvebhd
-	 TfJ+YGgk/Rk1ta04ERuiYiCfZ8+TL2X8w6Bis0t8rWbmRlBQWmU3T76+F68aUupi2yPcX
-	 kh9AivGszoTgfF40Wi+WoKEOXuVYnR7M6mYGB1tuxn/rQ6t6qPAYj09YYettPVGLisRXe
-	 o0KalG887x4zLq0anZFDO845rhhv+3lBlH9UK1Iq3d556+krUdPFWjPY1nPKgqWu4iPiz
-	 CFkeBtR3XQXHY1R+fPj4utpwlKSagdPEYyiWMXg4PIZI2QBQvYbYyC3bZuS2a2Ht4FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076754;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yMbbooXOGO2RQkHSuysFcMDqAufpFFzsfGb0nypR/gg=;
+	b=CNjtgCl8YMBssMnOvGq6FvjSWN5WnDkERtO615w+DRSCihf+/leemj7taCGd/I0TGuTl
+	 unRrEFMyRmZoCre4Cbs6eN+7Im8PxruVLdw81gralLRjHU+kElpLfmcPuR6kzf7hKnk6h
+	 GT9YkutwvhVcGhCIuILHofpqM+LYeiF3d3AyXwY12oZEXhXHeh7u4V3O1V3Mm3V/Z0x7U
+	 78cHiXhtFMs0adTXKYPUyD+jqGaD6m0NGEXoLrJYxw2FhoYYIcVJq6BcsLzlGKaaaRkgm
+	 cWZ6Wk89TTYfXPjQVZxHYWO0ZRn/v2NR4eLROw9Jh98sTqzSULUMAzbYzfEJJfxnRpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="QRDAO9b/";
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ai9lHkT8;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD872606A32A;
-	Mon, 30 Nov 2026 22:10:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD872606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDCB606A337
+	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 22:12:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCDCB606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=QRDAO9b/
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=NYuUz8WwADW6NQ3L5sI1R4eqIxxyBH9fdlHkc9AMhJ0=; b=QRDAO9b/1VZP6EimIRTOHNXUAe
-	n9/svkU+dBRiPpnmhEm0PRDg4y5MTu7E/YjXl01vnlPHW7xmr61I2Og/dMo/fSzBo7WEh8pOv30Mk
-	ycJE6Pvjbc81B34RHRWcEx0vWHZC89iHSoM4Or6kCUKEfyZ9IqzF47ZMht/fL05eZwrJj3155r7zi
-	5/8CByhL1Y6g3v/d03s9Q7NRH2iaKnjevwESW6uuw6PooDIIxQ9FUTXUt1+gv90RwQaJHA0szCcVO
-	5HhR0IX3BXVFzYG+NT5WjHu2ValcEj01snhaR3aHMGizIKTyQwWhA4NpHEetI+xer4SeD9NG+wx7P
-	N7/eIrpbA40AacMpQU9UQvXNF5En1g8btXFTDJYyHnDzWCZCyjDytZzHpuZweJYvdvQt0IZDODzdR
-	0YNUz8FV5y0LUMdI0QJ+yGlx5aQ3lwUxLiDcBsYvKE7Qsiua7iMfRMwNETTPeNaRfnkpm7AjM6S8R
-	/VAdObKn2uyMDSzevZaO4akR;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xY9Zw-000000005iK-0R9Z;
-	Mon, 30 Nov 2026 22:10:32 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: netdev@vger.kernel.org
-Cc: metze@samba.org,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
-	Jacob Moroni <jmoroni@google.com>,
-	Jiri Pirko <jiri@resnulli.us>,
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ai9lHkT8
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5365d26ccbdso118720881cf.0
+        for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 14:12:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796076753; x=1796681553; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yMbbooXOGO2RQkHSuysFcMDqAufpFFzsfGb0nypR/gg=;
+        b=Ai9lHkT86QsE3GOyQtt4NjBpTiJJPc80i8bj5pzAqNDoesamZ8Ky3FbWKhtdaFU+K9
+         WKV5OLNxGCigjd40PfXQOiPe7UBCtZPSwLnY01ickfzv275JwyXIrh6RUJI4BKHNScO7
+         HXV4PTpJQlWwrdn7AIujYJWx7zaYC1BK/h+tffRg0LS0qb1HB/V5rrbBDZHnFVv7cnPJ
+         dNV4jZ5DIKuAzXEH8b4oToniAbPdY/CQz9ZqT/gxaquG7BBrEFoBR2DQuSs0c/C/ipuH
+         Q7nKeMb6RIR2r7qHp1EjLoTWoPpTXC+npuD5XAcgEXgox5ynptq6R6Nvg1Rp++g9C16c
+         ePEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796076753; x=1796681553;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yMbbooXOGO2RQkHSuysFcMDqAufpFFzsfGb0nypR/gg=;
+        b=yXcaTIms1CdmsIlaQvvgnljVV3vZv8Oiyam0h1xHO/km1Ey/krjC0Ng+QX3mpTA0CV
+         CNZkSXU5/Tw8RzFxMm6LgxvB/Pk2kl6dEZhgwsL49ugncDPP9FzfWasfud2+yn5VXSvd
+         Lcujmw5br4VLEdIVNweqPiVx8QImwFmdWvqQicWv7PtXg7+C7l8Hm7KnsGeURqH8CCzj
+         ++5iiMg/0a94MVACTvtRmC6eoN+FEfzyJ1bZejgWJz0yCdopic+HXTufDrBzxgaOdWY1
+         FBNQLnCGZRVIAZD4fVEZ/gDIGYdVcmVhmdUbkQ02BQka4DAkwtxnh4+1xnyxKOgrRhQ5
+         MYwg==
+X-Forwarded-Encrypted: i=1; AL+hErHF1ICJcsqDcoY02/AP0AZ2f0SlfmbukF2rcVLoBaaB1kSx3/Lkcub/jj/T7lYWn92q1ZkOQkIls+Xh@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pGJQGDqDiBgrP0+w03sjLr2PfcFOtWDgiiZ1sSEBJ1lyLTPm3
+	yeEnalMb2+YmCwDEOvUdZb0WACwMgckd+EoNIE8IjAjlHv1F87qkUDyJZL3wbpNVPW0=
+X-Gm-Gg: AZFdTZe/rDLroUHrefzj+jOtEjaLjJJlYqiUSsQqkM6YP+nQJ7nACGg+Z/GyAiyVVQ6
+	qNwS2aBYPRJFM3QSlPfdVg1bkjmirUmAGl/xzOWh/t2HImKhxbPI+c+tnU58ffheBI3ugYHxsYl
+	DjlJFcb/04KL4p7od7M2AR09a9buUY+gXhXoBo4DGvm8sWFFe42/Hzjb2N8fbEF5wQs3+Ai8K1W
+	ZkapVzDyDnMdAvNoFc0LhdyPaQJBi/cr+hRUW3QOeBTcAgTZiUonTZrcqw5XGqNLUQaAmh5D5Kr
+	b+7Fi2jyes2nnbTZipqYybqKC/8stVGeoThwGP1vW/Vpu69/oZzc987FhP4/6n+HlQQVFes3xK5
+	mGOMPc1kfhoHDIJmoVhmJvwLd6Lgr+pvWRA/PpA/xxozksMybf6Wu+Y3nuNyeHzAVlANDn1YiK0
+	Oy4+SpIUpx0K3L3vCw42kB3lYBs90EuX5u2x5MS7A9Z0z1iATwJcVmeGQ/R5lXDTb0Lt6X3qyrN
+	ALiVpLu9bsZ3UjeB7BdHwd8U/xdqhutEGClInWmB9tOiCgQzq8OFbzrpPJwxkJK7vZ0DnX+WOpQ
+	jv27ORQCfwzfv1ZQKg5KZlPjPaOoIzyb9pZu/3ltlEcpBLU/JOcRKt4DNzReK5fHFevH/LbC3lA
+	yfw==
+X-Received: by 2002:ac8:598f:0:b0:536:620e:90f7 with SMTP id d75a77b69052e-55d76a2027amr643525751cf.39.1796076752687;
+        Mon, 30 Nov 2026 14:12:32 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:7452:97b9:f50c:483])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55dc7a6700csm118888831cf.7.2026.11.30.14.12.31
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 14:12:32 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Zhu Yanjun <yanjun.zhu@linux.dev>,
+	Zhu Yanjun <zyjzyj2000@gmail.com>
+Cc: Li Zhijian <lizhijian@fujitsu.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>,
-	intel-wired-lan@lists.osuosl.org,
 	linux-rdma@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	linux-doc@vger.kernel.org
-Subject: [PATCH net-next 3/3] ice: support the enable_rdma devlink param in runtime cmode
-Date: Mon, 30 Nov 2026 23:10:00 +0100
-Message-ID: <04b80a45d0b1544b0b32e9ee72223f09005fa51c.1796076486.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796076486.git.metze@samba.org>
-References: <cover.1796076486.git.metze@samba.org>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR pages
+Date: Mon, 30 Nov 2026 17:12:31 -0500
+Message-ID: <20261130221231.76622-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <920a6176-c633-4e10-97aa-cde8103e94b5@linux.dev>
+References: <20261128140840.59003-1-bugs@stellman-greene.com> <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev> <20261129001904.79077-1-bugs@stellman-greene.com> <77aba02e-64a7-4987-80f8-46c5301ac106@linux.dev> <20261129135306.80838-1-bugs@stellman-greene.com> <87a40abe-30e3-414c-ac13-ed166c91239d@linux.dev> <20261130041003.16909-1-bugs@stellman-greene.com> <920a6176-c633-4e10-97aa-cde8103e94b5@linux.dev>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -87,192 +104,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The enable_rdma devlink param controls whether the RDMA auxiliary
-device (irdma) is instantiated, but only in driverinit cmode. Changing
-it requires a devlink reload, which also unregisters the netdev, so
-its addresses, routes and other configuration are lost.
+On Sun, Nov 29, 2026 at 08:57:43PM -0800, Zhu Yanjun wrote:
+> In rxe, mr_page_size() always returns PAGE_SIZE and never changes.
 
-Add the runtime cmode, which only unplugs or plugs the RDMA auxiliary
-device and leaves the netdev alone:
+I ran it to check, this time with no page-size hook. In one arm64 QEMU
+guest on mainline 7.4-rc5 with 64 KiB pages and KASAN, I connected the
+NVMe/RDMA host to an nvmet-rdma target over rxe. The only test change
+was a pr_info in rxe_map_mr_sg(), and during direct I/O it logged
+mr_page_size=4096 and PAGE_SIZE=65536.
 
-  devlink dev param set pci/0000:03:00.0 name enable_rdma \
-          value false cmode runtime
+With a 512-byte-sector namespace and eight scattered iovecs, reading
+the data back failed at the first byte of the second iovec in each of
+three ten-round runs. With this patch applied, all ten rounds passed
+in each of three runs, and going back to the unpatched module brought
+the same failure back. Aligned 4 KiB I/O passed with both.
 
-Unlike setting both enable_roce and enable_iwarp to false, the
-selected RDMA protocol is kept, and the auxiliary device stays
-unplugged after a reset or when switching between RoCEv2 and iWARP,
-as ice_plug_aux_dev() checks the new ICE_FLAG_RDMA_RUNTIME_DIS.
+So on this path the MR page size isn't PAGE_SIZE, and without this
+patch the data read back is wrong.
 
-Enabling it at runtime requires it to be enabled in driverinit cmode
-and enable_roce or enable_iwarp to be set, and a reload resets it to
-the driverinit value, like for mlx5.
+> If you intend to support different page_size values in rxe, patches
+> implementing that feature would be very welcome.
+>
+> From my perspective, however, the current patch does not yet actually
+> deliver that capability.
 
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>
-Cc: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
-Cc: Jacob Moroni <jmoroni@google.com>
-Cc: Jiri Pirko <jiri@resnulli.us>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: intel-wired-lan@lists.osuosl.org
-Cc: netdev@vger.kernel.org
-Cc: linux-rdma@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: linux-doc@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- Documentation/networking/devlink/ice.rst      |  7 ++
- .../net/ethernet/intel/ice/devlink/devlink.c  | 66 ++++++++++++++++++-
- drivers/net/ethernet/intel/ice/ice.h          |  1 +
- drivers/net/ethernet/intel/ice/ice_idc.c      |  5 +-
- 4 files changed, 75 insertions(+), 4 deletions(-)
+The patch isn't trying to add support for another page size.
+rxe_map_mr_sg() already accepts the 4 KiB MR pages nvme-rdma asks for
+on this kernel, as the log above shows, and the patch fixes the copy
+for that case.
 
-diff --git a/Documentation/networking/devlink/ice.rst b/Documentation/networking/devlink/ice.rst
-index 792e9f8c846a..0db36e85e522 100644
---- a/Documentation/networking/devlink/ice.rst
-+++ b/Documentation/networking/devlink/ice.rst
-@@ -22,6 +22,13 @@ Parameters
-    * - ``enable_iwarp``
-      - runtime
-      - mutually exclusive with ``enable_roce``
-+   * - ``enable_rdma``
-+     - driverinit, runtime
-+     - Controls whether the RDMA auxiliary device (irdma) is instantiated.
-+       In runtime mode it is unplugged or plugged again without reloading
-+       the PF, so the netdev and its configuration stay. Enabling it in
-+       runtime mode requires it to be enabled in driverinit mode, and a
-+       reload resets the runtime mode to the driverinit value.
-    * - ``tx_scheduling_layers``
-      - permanent
-      - The ice hardware uses hierarchical scheduling for Tx with a fixed
-diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-index 5a69f0f8a7bc..8d816631df69 100644
---- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-+++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-@@ -1268,6 +1268,9 @@ static int ice_devlink_reinit_up(struct ice_pf *pf)
- 	if (err)
- 		goto unroll_pf_init;
- 
-+	/* a reload resets enable_rdma to its driverinit value */
-+	clear_bit(ICE_FLAG_RDMA_RUNTIME_DIS, pf->flags);
-+
- 	/* No need to take devl_lock, it's already taken by devlink API */
- 	err = ice_load(pf);
- 	if (err)
-@@ -1626,6 +1629,62 @@ ice_devlink_msix_min_pf_validate(struct devlink *devlink, u32 id,
- 	return 0;
- }
- 
-+static int ice_devlink_enable_rdma_get(struct devlink *devlink, u32 id,
-+				       struct devlink_param_gset_ctx *ctx,
-+				       struct netlink_ext_ack *extack)
-+{
-+	struct ice_pf *pf = devlink_priv(devlink);
-+
-+	ctx->val.vbool = ice_is_rdma_ena(pf) &&
-+			 !test_bit(ICE_FLAG_RDMA_RUNTIME_DIS, pf->flags);
-+
-+	return 0;
-+}
-+
-+/*
-+ * In runtime cmode the RDMA auxiliary device is unplugged or plugged
-+ * again, without reloading the PF, so the netdev and its configuration
-+ * stay. While it is disabled, ice_plug_aux_dev() does nothing, e.g. after
-+ * a reset or when switching between RoCEv2 and iWARP. A reload resets it
-+ * to the value of the driverinit cmode.
-+ */
-+static int ice_devlink_enable_rdma_set(struct devlink *devlink, u32 id,
-+				       struct devlink_param_gset_ctx *ctx,
-+				       struct netlink_ext_ack *extack)
-+{
-+	struct ice_pf *pf = devlink_priv(devlink);
-+	bool disable = !ctx->val.vbool;
-+	int ret;
-+
-+	if (!disable && !ice_is_rdma_ena(pf)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "RDMA is disabled in driverinit cmode, enable it there and reload");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (test_bit(ICE_FLAG_RDMA_RUNTIME_DIS, pf->flags) == disable)
-+		return 0;
-+
-+	if (disable) {
-+		set_bit(ICE_FLAG_RDMA_RUNTIME_DIS, pf->flags);
-+		ice_unplug_aux_dev(pf);
-+		return 0;
-+	}
-+
-+	if (!pf->cdev_info || !pf->cdev_info->rdma_protocol) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Neither enable_roce nor enable_iwarp is set");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	clear_bit(ICE_FLAG_RDMA_RUNTIME_DIS, pf->flags);
-+	ret = ice_plug_aux_dev(pf);
-+	if (ret)
-+		set_bit(ICE_FLAG_RDMA_RUNTIME_DIS, pf->flags);
-+
-+	return ret;
-+}
-+
- static int ice_devlink_enable_rdma_validate(struct devlink *devlink, u32 id,
- 					    union devlink_param_value *val,
- 					    struct netlink_ext_ack *extack)
-@@ -1654,8 +1713,11 @@ static const struct devlink_param ice_dvl_rdma_params[] = {
- 			      ice_devlink_enable_iw_get,
- 			      ice_devlink_enable_iw_set,
- 			      ice_devlink_enable_iw_validate),
--	DEVLINK_PARAM_GENERIC(ENABLE_RDMA, BIT(DEVLINK_PARAM_CMODE_DRIVERINIT),
--			      NULL, NULL, ice_devlink_enable_rdma_validate),
-+	DEVLINK_PARAM_GENERIC(ENABLE_RDMA, BIT(DEVLINK_PARAM_CMODE_DRIVERINIT) |
-+			      BIT(DEVLINK_PARAM_CMODE_RUNTIME),
-+			      ice_devlink_enable_rdma_get,
-+			      ice_devlink_enable_rdma_set,
-+			      ice_devlink_enable_rdma_validate),
- };
- 
- static const struct devlink_param ice_dvl_msix_params[] = {
-diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-index 432da05c48c0..98555265fbaa 100644
---- a/drivers/net/ethernet/intel/ice/ice.h
-+++ b/drivers/net/ethernet/intel/ice/ice.h
-@@ -526,6 +526,7 @@ enum ice_pf_flags {
- 	ICE_FLAG_GNSS,			/* GNSS successfully initialized */
- 	ICE_FLAG_DPLL,			/* SyncE/PTP dplls initialized */
- 	ICE_FLAG_LLDP_AQ_FLTR,
-+	ICE_FLAG_RDMA_RUNTIME_DIS,	/* enable_rdma disabled in runtime cmode */
- 	ICE_PF_FLAGS_NBITS		/* must be last */
- };
- 
-diff --git a/drivers/net/ethernet/intel/ice/ice_idc.c b/drivers/net/ethernet/intel/ice/ice_idc.c
-index 102d63c3018b..01a14b9f8f6a 100644
---- a/drivers/net/ethernet/intel/ice/ice_idc.c
-+++ b/drivers/net/ethernet/intel/ice/ice_idc.c
-@@ -299,9 +299,10 @@ int ice_plug_aux_dev(struct ice_pf *pf)
- 	int ret;
- 
- 	/* if this PF doesn't support a technology that requires auxiliary
--	 * devices, then gracefully exit
-+	 * devices, or it was disabled via enable_rdma in runtime cmode,
-+	 * then gracefully exit
- 	 */
--	if (!ice_is_rdma_ena(pf))
-+	if (!ice_is_rdma_ena(pf) || test_bit(ICE_FLAG_RDMA_RUNTIME_DIS, pf->flags))
- 		return 0;
- 
- 	cdev = pf->cdev_info;
--- 
-2.43.0
+I can send you the test program, setup scripts and logs off-list if
+you'd like to run it.
 
+Andrew
