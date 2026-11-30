@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040454;
-	b=ap9ARZB97dflAuyuWVuaH1hNGT+Ws7HA+yPxvKnYbUjM5K95H2avfjuxj0lK1WUp0wZE
-	 V2Kf4WPJ3PYqSiCnq507v47k3fypJhRRdfBRQ4OLFHvtx/Ntdua8RsuaO4QuRfHstbUOl
-	 iYrR84my7H3FKkDEMuoLkyDULm9/cz7dEeyhQ+v+nH8xFbFWvOoYtvLR8gIZK+T2keJlf
-	 hYTfL3kjIy0hQHt5lqUviA/YHPWSbA0SKVs5t4dGorqpY4P/qG5B3iiZKTvhSk693F0Ao
-	 xfekpyWqCI+feadbiC8GhN4GRnwOZQEALAMhKeuC4Ot8k2uet9lRXYzITTJqhjgvlHw==
+	t=1796040457;
+	b=eGWA0GdMbtwLg2W+EU0ouZF02bBJIZnhQNbbI6Co+/E/OSzf+qSHbmosR/AMc8YBzXUN
+	 4g19YLooetGL7aLLVwJqBEeOeqWBO6vDBUMOSpVIEIMGiswnLry/FKT+h2E+8i2hjdE49
+	 YBMlOCXWHyi5SWuao7oFQes3RjXgj2HHxFIwJ3TR50VZoiG/f1J/nGQsW+5f7VBXjOgwL
+	 JY31pTQem6xeAeg7Q6qdpdtSOyspKoKyMdZORYNqKQAP2xZow2paxgwNnEHgd5Arpf+wy
+	 qQ2TzS4ozrcZsufciwX6saqxlKeYRnCxczll29a578MqoQKC/O3xpM366xUHp/cZwfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040457;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vIvmBum3nzOJEscENG3kF3HxAfKoZPxPl+lvO1fN9b4=;
-	b=KhMXF9DHIPMKjxg+l/dvAaEhX2DilPmThx+EFwcqt4uN+R0VgTGjClYOqQCKhjWX17yE
-	 nLS1cQ4XsB8wfq+KTjgYMPlm3PKKpHZcnwARB3tiX9OlMGRFIftnwDOz+TGeQBS7A0rZW
-	 +sA8Kna5F56bmGE9Fvm0ZtIl9bTczt7dVfg0u1QsDvI32ptmCnay07Bs+P+wRM3g+i1kV
-	 yS/wkdMjRIdpMRi5lEzb7JKdkGwfZNGqGI9hcHIcNUSrNTHtYXq9ZUgCOt8POysUMquCi
-	 H16MGOW7JImspRQMKbtURYK65Oz+Vt4SvtI3XE7qVVHa/8aRRbcU2k/taHF1Q2Q5kww==
+	bh=DHNlKNBgdQdF3ez3r8dN/5VS9r3LzuEzh5TuAGagUu0=;
+	b=Q290mXw2P2XnahX7Tm2/R1ToHnMor4KWd2ua5UCkKyu/dhOVNdiZjXxz/5gvsJEaobEX
+	 Mxlcm9XXUiK2pCgoYFtW+spBi0gzXETfGNszIH+/aRDDNWlPRW0JOhQwM4zWqHDANqpky
+	 aAZzpyVEh1hPV2J/5j7wukdhE4LL+H9Njm4xWoJPQJS/EejnSLn9ZaHOghmsfjgL7bjG3
+	 TJBuXeLmOAs7Twc+vxKt6zxVUVBVT43J6foI7SA3CUEeAquz5VnHoIS+Mmzu7+6UR8BbE
+	 16yyWYDduX2gnvoe57i+30baaok1m3tXJKrnvGAcIJMOEu2dqgQG1BtScj6GV7uNXlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2yLQEto;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tge+MOAC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DE4606A31C;
-	Mon, 30 Nov 2026 12:07:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D359606A325;
+	Mon, 30 Nov 2026 12:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2yLQEto
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFF371F0089A;
-	Mon, 30 Nov 2026 12:07:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tge+MOAC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F5E51F000C1;
+	Mon, 30 Nov 2026 12:07:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796040454;
-	bh=vIvmBum3nzOJEscENG3kF3HxAfKoZPxPl+lvO1fN9b4=;
+	s=k20260515; t=1796040456;
+	bh=DHNlKNBgdQdF3ez3r8dN/5VS9r3LzuEzh5TuAGagUu0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=g2yLQEtobONA7AGJEuKr+b2xPzvP31TGUdJ9xyecNXkDEJgE1mnrIaCkIlbKBgjv2
-	 4lj5y5GT2cMzE3JnqyGbjsIMllADZMY6/hALNy5f64yJFPM3p5KKmPoah7eVna+514
-	 zJLXrfd1hE4Of2GVWHT1Ycz7XSr/UpR5g4jG+52aMFHUq6ME3MX++C9viLkfVYP2rP
-	 kyUlEs4RzVCFr4jh7WX+4hVTNX2Zrl3Ql6mrpeF3MCRuQinp8Cev760mHMScS+TfFa
-	 zQYfsQaxlmLIlBhmEOSXo3pEzz0tYXa3XUUkXHJ0TJ9VcTIe2Zq/HCsK+jcMPO+z/U
-	 RwKcA31GbwXGQ==
-Subject: Re: [PATCH net-next V5 1/7] net/mlx5e: Generalize TC <-> IPsec mutual
- exclusion
+	b=Tge+MOACptBT3WAOP+YZhXpIZpMQUxy4kXjTmS3XoEnSPNC4SfDl0ogwPMs0E0yKy
+	 9cG6faGeaXB/IoOpxcOSu+YxGXPCtW5EmranWDOy4FonR6XObblIiEoc22PzqD8xMZ
+	 pt9J7MAhFzmg8eVhUsWmXZurkawzFReeB6KrtnXzwD8wX7KJ7gzBhCV39GYnbhcWcc
+	 +rroyCAollJGZirH9ATcRGdBCtoVOLm8LlJxqgQfk81L/URwY+TOCtzQ8/5Jkwj+we
+	 LhY6C9WFpmkGHh/0feVz9FQgECBAh5Bm+eLa0Min+sjh5cfo0IXNWcN2A/O22iJ0oa
+	 EzKuTgIdldgUw==
+Subject: Re: [PATCH net-next V5 4/7] net/mlx5e: macsec: Block TC offload when
+ MACsec is enabled
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -53,10 +53,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  gal@nvidia.com, jianbol@nvidia.com, joasantonio108@gmail.com, leon@kernel.org,
  linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org, mbloch@nvidia.com,
  phaddad@nvidia.com, ralf@mandelbit.com, saeedm@nvidia.com, horms@kernel.org
-Date: Mon, 30 Nov 2026 12:07:32 +0000
-Message-ID: <179604045242.3146.11465224103483791527@kernel.org>
-In-Reply-To: <20261129120331.1910180-2-tariqt@nvidia.com>
-References: <20261129120331.1910180-2-tariqt@nvidia.com>
+Date: Mon, 30 Nov 2026 12:07:34 +0000
+Message-ID: <179604045496.3146.10459707437454849888@kernel.org>
+In-Reply-To: <20261129120331.1910180-5-tariqt@nvidia.com>
+References: <20261129120331.1910180-5-tariqt@nvidia.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -81,107 +81,105 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The num_block_accel count leaks on PM suspend/resume while TC
-  flower rules are installed on the PF netdev in NIC (legacy) mode.
+- [Medium] This patch makes every installed MACsec RX decrypt rule take a
+  device-wide TC block.
 
 --
 
-net/mlx5e: Generalize TC <-> IPsec mutual exclusion
+net/mlx5e: macsec: Block TC offload when MACsec is enabled
 
-This commit moves the TC/IPsec mutual exclusion helpers to en_accel.h as
-mlx5e_accel_{,un}block_tc_offload() and renames num_block_ipsec to
-num_block_accel. It also drops the CONFIG_MLX5_EN_IPSEC check from
-is_tc_accel_check_needed(), so that follow-up patches can use the same gate
-for PSP and MACsec.
+This patch makes each installed MACsec RX decrypt rule hold a device-wide
+TC offload block. The block is taken in mlx5e_macsec_init_sa_fs() and
+released in mlx5e_macsec_cleanup_sa_fs(). macsec_upd_secy_hw_address()
+also keeps TC blocked while it rebuilds the RX rules.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> index 615af3acdb9eb..03bade86c38c2 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> @@ -4821,14 +4821,15 @@ static bool is_flow_rule_duplicate_allowed(struct net_device *dev,
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c
+> index 13896e9c1d331..146f1036dba42 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c
 
 [ ... ]
 
-> -static bool is_tc_ipsec_order_check_needed(struct net_device *filter, struct mlx5e_priv *priv)
-> +static bool is_tc_accel_check_needed(struct net_device *filter,
-> +				     struct mlx5e_priv *priv)
->  {
-> -	if (!IS_ENABLED(CONFIG_MLX5_EN_IPSEC))
-> -		return false;
-> -
->  	if (filter != priv->netdev)
->  		return false;
+> @@ -325,6 +326,8 @@ static void mlx5e_macsec_cleanup_sa_fs(struct mlx5e_macsec *macsec,
+>  	mlx5_macsec_fs_del_rule(macsec->mdev->macsec_fs, sa->macsec_rule, action, netdev,
+>  				fs_id);
+>  	sa->macsec_rule = NULL;
+> +	if (!is_tx)
+> +		mlx5e_accel_unblock_tc_offload(macsec->mdev);
+>  }
+
+[ ... ]
+
+> @@ -354,13 +358,26 @@ static int mlx5e_macsec_init_sa_fs(struct macsec_context *ctx,
+>  	rule_attrs.action = (is_tx) ? MLX5_ACCEL_MACSEC_ACTION_ENCRYPT :
+>  				      MLX5_ACCEL_MACSEC_ACTION_DECRYPT;
+>  
+> +	if (!is_tx) {
+> +		err = mlx5e_accel_block_tc_offload(priv->mdev);
+> +		if (err)
+> +			return err;
+> +	}
+> +
 
 [Severity: Medium]
-Without the IS_ENABLED(CONFIG_MLX5_EN_IPSEC) check, every successful
-mlx5e_configure_flower() on the PF netdev now increments num_block_accel in
-every build. That count is becoming the gate for IPsec, PSP and MACsec. Can
-it leak across PM suspend/resume in NIC (legacy) mode?
+Can mdev->offload_block.num_block_tc leak here when the NIC profile is
+torn down while RX SAs are still installed?
 
-The only decrement is in mlx5e_delete_flower(). It only runs when the
-flow's cookie is still in the driver's tc hashtable.
+The only place this block is released is mlx5e_macsec_cleanup_sa_fs().
+When the eswitch moves from legacy to switchdev, the path is:
 
-On system suspend the netdev stays registered, so the TC core keeps its
-filters. The driver still frees its flows, though:
+mlx5e_vport_uplink_rep_load()
+  mlx5e_netdev_change_profile()
+    priv->profile->cleanup(priv) == mlx5e_nic_cleanup()
+      mlx5e_macsec_cleanup()
 
-mlx5_suspend()
-  mlx5_unload_one(dev, true)
-    mlx5_detach_device(dev, true)
-      mlx5e_suspend()
-        _mlx5e_suspend()
-          mlx5e_detach_netdev()
-            profile->cleanup_rx() == mlx5e_cleanup_nic_rx()
-              mlx5e_tc_nic_cleanup()
-                rhashtable_free_and_destroy(&tc->ht, _mlx5e_tc_del_flow, NULL);
+mlx5e_macsec_cleanup() tears everything down without walking the RX SAs:
 
-The destroy callback does not drop the count:
+	mlx5_notifier_unregister(mdev, &macsec->nb);
+	mlx5_macsec_fs_cleanup(mdev->macsec_fs);
+	destroy_workqueue(macsec->wq);
+	mlx5e_macsec_aso_cleanup(&macsec->aso, mdev);
+	mutex_destroy(&macsec->lock);
+	kfree(macsec);
 
-drivers/net/ethernet/mellanox/mlx5/core/en_tc.c:_mlx5e_tc_del_flow() {
-	...
-	mlx5e_tc_del_flow(priv, flow);
-	kfree(flow);
-}
+The netdev stays registered during a profile change. The MACsec core
+(macsec_notify() in drivers/net/macsec.c) only deletes secys on
+NETDEV_UNREGISTER, so mdo_del_secy is never called either.
 
-On resume, mlx5e_attach_netdev() creates a new, empty hashtable. When the
-user later deletes the filters, mlx5e_delete_flower() misses the lookup.
-It returns before it reaches mlx5e_tc_unblock_accel_offload():
+Unlike IPsec, MACsec does not call mlx5_eswitch_block_mode(), so nothing
+prevents this mode change.
 
-	flow = rhashtable_lookup(tc_ht, &f->cookie, tc_ht_params);
-	if (!flow || !same_flow_direction(flow, flags)) {
-		err = -EINVAL;
-		goto errout;
-	}
+After the switch, num_block_tc stays above zero in struct mlx5_core_dev.
+It is only initialized at mdev init and is never reset. The uplink
+representor reuses the same netdev, and is_tc_accel_check_needed()
+returns true for it. Every mlx5e_configure_flower() on the uplink would
+then fail in mlx5e_tc_block_accel_offload():
 
-offload_block is set up only once, in mlx5_mdev_init(), and is never reset.
-esw->user_count, by contrast, is reset on the legacy and offloads init
-paths. So num_block_accel would stay non-zero for the life of the mdev.
-
-Wouldn't every later mlx5e_accel_block_tc_offload() call on this mdev then
-return -EBUSY until the driver is reloaded?
-
-	if (mdev->offload_block.num_block_accel)
+	if (mdev->offload_block.num_block_tc)
 		ret = -EBUSY;
 
-The leaking teardown path dates from commit c8e350e62fc5, where it only
-affected IPsec packet offload in CONFIG_MLX5_EN_IPSEC builds. With this
-patch and the follow-ups, one leaked TC count would block IPsec SA and
-policy add, PSP RX enable and MACsec RX SA add. That includes builds
-without IPsec. At the end of the series, the _mlx5e_tc_del_flow() and
-mlx5e_tc_nic_cleanup() path still has no unblock.
+Going back to legacy mode doesn't seem to recover either.
+mlx5e_macsec_init() allocates a fresh, empty context, so a later
+mdo_del_secy can't find the device and never unblocks. TC offload on the
+uplink/NIC netdev would stay disabled until the mlx5_core_dev is
+re-probed.
 
-The other teardown paths look fine:
+Dropping SA rules during profile teardown is an older problem. The
+persistent device-level TC block is what turns it into a lasting TC
+offload outage. Later patches in the series don't seem to touch
+mlx5e_macsec_cleanup() or the profile-change path.
 
-- Health recovery, fw reset, devlink reload and driver unload use
-  suspend=false.
-- _mlx5e_remove() calls unregister_netdev() before _mlx5e_suspend(), so
-  the TC core flushes the filters through mlx5e_delete_flower() first.
-- In switchdev mode, mlx5e_vport_uplink_rep_unload() unregisters the
-  netdev before the profile change.
+Should mlx5e_macsec_cleanup() release the TC blocks held by installed RX
+rules? Alternatively, should MACsec RX offload block the eswitch mode
+change?
 
-So this appears specific to PM suspend in NIC mode.
-
-Should mlx5e_tc_nic_cleanup() also drop the num_block_accel count for each
-flow it frees?
+>  	macsec_rule = mlx5_macsec_fs_add_rule(macsec_fs, ctx, &rule_attrs, fs_id);
+> -	if (!macsec_rule)
+> -		return -ENOMEM;
+> +	if (!macsec_rule) {
+> +		err = -ENOMEM;
+> +		goto out_unblock_tc;
+> +	}
 
 [ ... ]
 
