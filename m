@@ -1,56 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041813;
-	b=jHaGENBX5ypSk86lvuVtnd35shnWGgQr/4xzxSEUOM8eh60D51zBEXxvpgfmqNqzGZTw
-	 YsNwRnQ/RgsiinTe67Ln1B+/8ZfuPsuElX30w7cMUbdV8B3WoLOXfkAzJWmbnCygk+FPH
-	 eXX1BpjCoYoNCtRNezGp8gq/G/iaw9wETeR33OvbRmNzj9kHdBVhg3Mi6alcZxGtN0iZ1
-	 rPWWkMpSdLavwShJh7Em/Ca5X3RjNYzcDIY0Rz0mQeMSOrqlfhaMP2yi+vb5hiKLJzNOC
-	 EA9dLIh8S/69bDLeJzThBy6tIEBr0kJW3wuDaxUpIS2bx0e0UmcRMLxAwsZ5Ts+DGDQ==
+	t=1796044555;
+	b=SJ5V9P5AeLAwfGK3XRSY4FUbAZe8fCcoV3DA0vFfQvPbIVCSnDjNfHxde/yGyI/VXN1c
+	 SXJKko/B38q3C1bFU9nTTqumhdS1s43peT8na6oQ2hhiCW1SQwycRa+IrUjN8YzHq+x3G
+	 Y0eYGqRC9ZOps0xoBquq3BRT3+21QjuB7JUvB9bJg9QF9THk5T2iZLdBcVRnfTD0m1GiR
+	 sDp/Q5AB3T+r3u1eoqqxhfhDomL/QPelPioDApvfVM4etAXMesN1CbUa/HWMyC7dAUN0Y
+	 d38n7/PKrfIm4teVbwIPAOSB3aapYSMK/upriHWw/EbqtLHzdr3tmJifFiggCUsOHLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041813;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8mv8qwJ4dsy0AL0jlNAAAgajRof2/YeVrhHIL7Rs+KI=;
-	b=aYtidiH5MREGI4RmrhsgIrvh8gS2d1AAWSAS34Q9wZPOxYZmUK2ITU9h5iBm75U4KQ/s
-	 L8G5BITRjK7eGy4pdUFhvM6jslqO0Ivx24uWdxMUFQPZ/Qm3wyVPoiRK9ndnc45OKzwzw
-	 irsL6/ogr4IRtdbCy6SRoggetoCMWaDWaSl6zui+/YKTJ2OyG/JfvTC6zDhvfFIludFLz
-	 kH34siTqZKdaaxKaCclQw0ZgTzOfeCKTGqWczRL2PkNdslZgFcTDBBsXh4sUiAp+ox1HM
-	 DFj/vPvhkTo/tT22o2of0HwputpnQVzCq3TjrBT7u0LQp65Yce3Okb6C1S/zC/TZ4DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044555;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=O66PeBSm+iwUCTeXO0GOgveqYkPVo8gqRTxKoFKY+A8=;
+	b=OY4yAzClJLJza63YlDcd23p0GTbKaPAWSvtL1ePd5eva9Sro4oo76/lFhWMcm5VAM3IZ
+	 auTPkhPGyUq0AafRTY15gXqOnR6C/Rj5/si2mYMZW/B8c+9+F3OIPBOpjvBKhxj4LCrua
+	 F2C1EVHy7isUHjmvyqZ4VQmBT0okjCuOuKuXeaI/3icEGoj3QfzqYp1q42MOkv+Y8ia8b
+	 X83uhdLA3SX7eCEwjYg6PL/JiR1CAo1hxgnGHtKU0pLhZJ2liAmPpX1QiJpOaAqPTEnUU
+	 Woq3LuK6P+jZaewieZTtzCt24Ub02Ad3+g9R3L5ZjKB5m61WxUsoQLoGNHgNAi2R0tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5QFINss;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=k5QBC4Ld;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73701606A329
-	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 12:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B51606A332
+	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 13:15:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70B51606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5QFINss
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0B7C1F00899;
-	Mon, 30 Nov 2026 12:30:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041812;
-	bh=8mv8qwJ4dsy0AL0jlNAAAgajRof2/YeVrhHIL7Rs+KI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R5QFINssLb4gcezHSvW3UTdvoqWx6Gc39WHXSmv7vh3eKyvsGnCyPpWmJvtz7KatB
-	 Wy59/FHYiwtt5Yz6tsLR0D7uXIznwT/d5GVmO6T77kIfOMB6eYtpClJYTcJ1bu530k
-	 tTYgm/vMqw02+6Lj0stmD/VEcenzwX5ZIoxTjwd1yhaBEzxOvebUoBdKnV+iPFSz17
-	 xduGmtUtx5yv7lhey7BMynNSFwbbjkHu1yi/PKbhGksoQAAAl879Oj4gujR+Wbr5EM
-	 tFdxrbwA4pywNPU+jKOSvChS2lruxBfBQ9sTPXG1AXQHYC5ZA9j+1aMOTZOyAb8145
-	 6qiS9FVfH8Ygw==
-Message-ID: <sashiko-outbox-241055@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next v2] RDMA/mlx5: Don't WARN on a user iova that
- can't be mapped
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Edward Srouji" <edwards@nvidia.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261130-mlx5-no-warn-page-size-v2-1-319b66de65af@nvidia.com>
-References: <20261130-mlx5-no-warn-page-size-v2-1-319b66de65af@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 12:30:12 +0000
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=k5QBC4Ld
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5361e313e63so147698861cf.3
+        for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 05:15:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796044554; x=1796649354; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O66PeBSm+iwUCTeXO0GOgveqYkPVo8gqRTxKoFKY+A8=;
+        b=k5QBC4LdT6ydJFQFyZUxwEa1NHr3rx1eTB80puLHXYT9S+BcMsqGJNoBTCvX4IR9eR
+         ZiTT+Qf1vqb0pckBYgk6uhyXhymineW8FSZXdXLHSwS4TLOQyXhdaqbT+y4mXgOQ/zSl
+         iZLj0OsDq+saWlQ1RT9lz588O4/dV8z/yxnqmZjvlL+UIq7TMAiw88VH2DM4fIWVcbLZ
+         GTXWhAbB7ljACH21bq53tkY/ImDNvv9bUHTbTlhvTVkbUJ8blEWpvcGw09mjI2fbJy4i
+         gJlZyCh97OEMSa04i1y1Z3hmiY4r4BZERlIzFVUiDSDu2fqLoVli8gB+nf3qDmXEfhkB
+         3sjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796044554; x=1796649354;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O66PeBSm+iwUCTeXO0GOgveqYkPVo8gqRTxKoFKY+A8=;
+        b=XOO8K0MNKn5wzDQiTl3aW/CMsFh9TvzsqOQ7HzHft9NYkjBXpuc01grZknSzJBxYDZ
+         7EPcMxjqdfF+RTvi3hEgaP4eIlFabDSJhTGfEyYXC8qTh3QwoDYpp5rIv4MryH2bw/mx
+         6xA489my61icdfV/fdWG/M8NM0zWj96mjYAjC56uzogOPE/9P0JWtyknI88j+qE4FEbV
+         3JofrjDqpykeNFaLF3uTinv3LxHaLkgoCoUQiFTgmDSW58qL8TGxQDMp4HllKU2nqWLH
+         6bO1iKcKPBG9ClH4IWxGcXiphufeboJqQj0LQTGedhNOunkgU/voq7mctsqv7eFZqzbJ
+         m1pw==
+X-Forwarded-Encrypted: i=1; AL+hErHGXu9s4yzU6pSw3wxz/SkVNo0cz8SShWl7VMwgV3dARkKTXjyhKsrE+ZcCsBjDcoMxbge/fFKPBrTE@vger.kernel.org
+X-Gm-Message-State: APuU4Z8AdWPj492HqdLsoCZ5jvoeDZV7koZeK6+7gUA8fEEs2TqoNVPK
+	+thtDa5chKcSLuiTDOTfjZQtyXKZMKWLYMmM1SRMUWSiOZwa7aeO0NAI3NTIw3i+IQ2oihxeCG1
+	gudo1NC4NIw==
+X-Gm-Gg: AZFdTZdMUjZtabpKaqPxshL9xKvxCpIHdNeNojGc5/WunytIaLBCACjSJbagGEO/1Gt
+	xDBMl1USTcJXl/6JCni/MvTq1rlj593ptwsvI7eTRnaB4BgOWZMrjy6fnegXsxAMqdYoyPESSd4
+	CdUv/p34lV/MRD/pQgkoJJGBMrYdWSE87V/XpkXScd3GSGXZMog3ORC0MX16+Ti6uFwHYCAr2zL
+	UYmoqj8/NEEObOndayILGGOhb3Sva3cXuMPA8sC9xh1OYQtygpmtO0rXupG0n1wnEFY11Tz2b+J
+	gp2O90P+I1OTWN3LidB8VlZETRCVedUPZCwpWPmkrzlVMA4fcZ9epft9uag2MIOIawtZFZZZeDp
+	1vNjFDB1nb4WqVChWqgYEQGnQGgtDxFjwUWVu3Qj9kcB2V9xsmeudUS7lLPtv6dBGHW4NXB33k3
+	gzFkcft79DgewR8yjBSEjc1pJUP133yIaV2JsNxu27UfBLbR7n71NVvZUF/Yj18KMJrhYM9VkcT
+	PAFSmU2wdQVy+IE2nA2zb7NCZxcUUlG3a657+V00zNdB4Ft6KlGKMQ2lWSOw8/wdIBsj2bcKJ89
+	3dYaND7XxjEj7MRDgSKOP12r8hMdia7+wkcyswb0j6tsZRXbtD2dsRexoFNc2PmNMxHlF+L20Er
+	07D+vkaC3Z0TBrGUqusa81Zk=
+X-Received: by 2002:a05:622a:2297:b0:535:a5fb:6446 with SMTP id d75a77b69052e-55dcd66266bmr235145961cf.64.1796044554204;
+        Mon, 30 Nov 2026 05:15:54 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:c430:30ff:570a:a90e])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7884b5e9sm283814781cf.18.2026.11.30.05.15.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 05:15:53 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Dust Li <dust.li@linux.alibaba.com>,
+	"D. Wythe" <alibuda@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net] net/smc: cap ADD LINK v2 rkeys to the receive limit
+Date: Mon, 30 Nov 2026 08:15:49 -0500
+Message-ID: <20261130131549.25764-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <awzd3U0ESwkeze_F@linux.alibaba.com>
+References: <20261128191730.30196-1-bugs@stellman-greene.com> <awzd3U0ESwkeze_F@linux.alibaba.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,28 +110,29 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-> From: Yishai Hadas <yishaih@nvidia.com>
->=20
-> alloc_cacheable_mr() and can_use_umr_rereg_pas() warn when no page size
-> fits the MR. The WARNs rely on ib_umem_find_best_pgsz() never returning
-> 0 for drivers that support PAGE_SIZE, as its kdoc promises.
->=20
-> commit 09ea6837a043 ("RDMA/umem: Be careful about boundary
-> conditions in ib_umem_find_best_pgsz()") broke that promise, the
-> function now returns 0 when iova + length overflows. The iova is
-> provided by the user on MR registration and rereg, so any user can
-> trigger the WARN and panic a system running with panic_on_warn.
->=20
-> Drop the WARN in both places, and handle it as any other bad input.
->=20
-> Fixes: 09ea6837a043 ("RDMA/umem: Be careful about boundary conditions in =
-ib_umem_find_best_pgsz()")
-> Signed-off-by: Yishai Hadas <yishaih@nvidia.com>
-> Signed-off-by: Edward Srouji <edwards@nvidia.com>
+On Mon, Nov 30, 2026 at 10:22:21AM +0800, Dust Li wrote:
+> How did you force the connection to 508? Connections in a link group
+> are supposed to be limited to 255. Did you modified the kernel?
+>
+> If this comes from a malicious/non-compliant peer bypassing the 255
+> limit, we should look closely at the receive path.
 
-Sashiko has reviewed this patch and found no issues.
+Yes, I modified the kernel for that test. A test-only change set the
+count to 508 inside smc_llc_fill_ext_v2() and reused one real RMB for
+the extra entries, so it shows what the writer does with that count.
+It wasn't 508 real connections, and no peer sent anything unusual.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-mlx5-no-wa=
-rn-page-size-v2-1-319b66de65af@nvidia.com?part=3D1
+From reading the code, the 255 limit is only enforced for the server
+role. smc_conn_create() skips the max_conns and rtoken bitmap check
+for a client link group, and smc_rtoken_add() reuses a slot when the
+peer repeats an RMB rkey and address. I haven't actually run a case
+where a peer gets a client link group past 255, though, so I can't
+say for sure it's reachable.
+
+If you'd rather fix this on the receive side or when the connection
+is created, I'm happy to rework the patch that way.
+
+Andrew
