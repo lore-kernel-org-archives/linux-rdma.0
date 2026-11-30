@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060667;
-	b=YAMQiPYomtUFjBhQFFsMbEtxNYNY/OlntT93jaFxAMhlnB3ue6n+mEABdFH7it32TNV6
-	 DKo1ncuXFQHBOf55uDxTUi6+CZIYML+Xl4mhu0IOAdTOBz1xkYU1eMBuRS+LB/tCMiNEr
-	 BUvWl/xec18nmiXS6tC0kR95j6nvrcKbSirsGZOz8YSRW2FxWN01SCB+9Rz93+S46FJPh
-	 nBRzNiUU35aUA8evBLWCSTS/w3r6mjQXunNRtlpyc9mj3qEEwN8wM+qrc+p9U0K/gEGCf
-	 gieQAfNolzNyLuX1blDisSZNlviSoZdxCJvZzM/epx1KzBCFcieubTY+YqRIV0WOiAw==
+	t=1796060668;
+	b=plxbG7ZhxFMY1JhCNf4oOMlpFLf7MUMXVhMQ4va71Am91AwhOuC2agymE5v8c5YxLKw8
+	 FwW/wXxuA9Wmgi1qSEULUjhYF6BFUMYfnCrWgoNgpNQtJvZJ62hFeQA+hOd6hVkPSa2+n
+	 WiFYzOnt29M7rK8Kt4aHETVmYnhwxQOmpyKJGLIts444yT2Pup9RlBPkD3nfNwnPgAo3K
+	 jfpjaRbKDn8QUm7fovQs2nOmXDoP/xzaffNtImbSdGEavRRQwWm4HPf8el8pw54G9UM/0
+	 b+TQfcAoK9mgnwePEs5RjJRbeyNDdF8jJiMW5U26b5IThATRfF4O+Eb2QMbWuYpLWPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060668;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=szjInqmiwDe4lNMnKXo/zIeQZUJyxq+5dn1Sg4tuaXo=;
-	b=K5RVP08aIMePCX3pCcJVPmeCNOT0FazfGUwMeQZKA8dcc2Asq6kXeHTUvtiFgUrLKJsz
-	 EBeAjtkMayfgxWjgBov85Di4WA/4XheUiiolDWLqILiE2Wcn5TCCE8TWkYGdhdGMdFhrF
-	 ju8pv6T2SLtNots6q3LLnSKEZ1Pce8mGW1vke/xeUeO+Ul/2HIReQR7Sm3PuAko8FQg+b
-	 4tp4zVZ99ybhQDk9SQB2kWTSi4k6nZrANOQzKv5mz15cjIlrfi5RW0qQgFrcwy4rjyoXt
-	 yTJ9SHn/LanXOwySweDtDj9mJhUxOMp/DQJoHIvgvuzdlmE7gq+fDelipzcaiyEcsxA==
+	bh=3a1Cq17ykGxwJqimZjXwpETB0ByCR0dQ6E0zrdHuy9Q=;
+	b=dSuUsFZpNysDBknvAMwvdKFDGjJZ7BREhfj/SLeUZREBuVxHlplH3wULKUlY6PrZao6w
+	 TIhZyanBN728pnYVxKaB6/FcseV9PCpFJEkQk38g+CjSR8RLW/hTJBO4dgXGWVigkLF3I
+	 7Kwwz05iCVob+XSn3ykrlZfRruOQJVV6z4pMAzAHiMuTJw9dxVQ5pe6kussfmmC7Av+PV
+	 yjTpAxDT9nUfkJRa5QtHx5b7QWCdeMhuqg8v59JJmwXh58+lEWd1GGPMmAlRrBAcKZ0dm
+	 C7KoOr/XhDYwVYgkZ/un/JsYV/yhcmqdVdojQUsqHauqQk8yF4eNiwXF9JjEIwQ+avA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQK9Oblx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vfpr2CqE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D43606A31C
-	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 17:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CA5606A31C
+	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 17:44:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQK9Oblx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82EC31F00897;
-	Mon, 30 Nov 2026 17:44:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vfpr2CqE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339CA1F00896;
+	Mon, 30 Nov 2026 17:44:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796060666;
-	bh=szjInqmiwDe4lNMnKXo/zIeQZUJyxq+5dn1Sg4tuaXo=;
+	s=k20260515; t=1796060667;
+	bh=3a1Cq17ykGxwJqimZjXwpETB0ByCR0dQ6E0zrdHuy9Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BQK9OblxoaZSsGyM4UjBo1BxevEidaXWi2OC1jzf7O1uVrKgyCxiiE9SSy8If1Ewh
-	 OLhHE5Y2l0Tflvt+UAUCJ8KvqpCkTFIEnekPSF7q1kLvsz3R1BZTgBpNA94EWLajdY
-	 YoZ8jvy91VLrFdnrtXi6/KL3ZAcU2DY1v1dQ6HhWdX59dNViX3dEeEhQEnyJxE+SoX
-	 mtPzmTIAbyTbS/24yLWIPyonjZCOaW9e/naKqgfxf5W46wupKw6uP6Oy5yowNld5T3
-	 ZObt2ytaoH+9FW3ok1lx9tPJ71VLfUIMAK31hlkQCIw1UklnPZ6gWAsDP40Ecw2sDS
-	 3JdOshXjWVUFQ==
-Message-ID: <sashiko-outbox-241712@kernel.org>
+	b=Vfpr2CqEIJ+yDJfcUMSX++raVkA49153TrrPe9j95hzdOZFb9ed7F+sOEqr9TtPvk
+	 zB+v9HWJaBsAmn5Qzeeh8AbMpr2idqN58gfVM006hvz3lIfL6qFoIjG8f9dDsSrD3U
+	 Q0+3w0p9LCpgs2Jy5xZqgd5MxAaP1i2c3PqTJTD82pQ0KvMvb6ozneFmwfuwFYujWn
+	 AN3KUSsdzgP+6DgqGx62pvzXge0MebhwUXWwLM51xAGu3bSi7CNfx/4K4JDI7R9GbV
+	 4I52m3WEiThuxkSOkkyKQq3jCgb3GIwXjZcz43KIGthFmzUlvmtCIvpCLZGluQWRNA
+	 +jQ1FH8sTlPCA==
+Message-ID: <sashiko-outbox-241714@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V3 rdma-next 04/21] net/mlx5: Catch too low max number
- of EQs
+Subject: Re: [PATCH V3 rdma-next 06/21] RDMA/mlx5: Reject QP transport types
+ not enabled by FW capability
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yishai Hadas" <yishaih@nvidia.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261129174146.34295-5-yishaih@nvidia.com>
+In-Reply-To: <20261129174146.34295-7-yishaih@nvidia.com>
 References: <20261129174146.34295-1-yishaih@nvidia.com>
- <20261129174146.34295-5-yishaih@nvidia.com>
+ <20261129174146.34295-7-yishaih@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Mon, 30 Nov 2026 17:44:26 +0000
@@ -63,64 +63,53 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] net/mlx5: divide-by-zero in alloc_rmap() when get_num_eqs()
-  returns 0
+- [Low] RDMA/mlx5: check_qp_type() uses dev->mdev instead of mdev for
+  rc/uc/ud caps
 --
 
-commit e8727098c000c47151229e65962383ae8dc418d2
-Author: Dragos Tatulea <dtatulea@nvidia.com>
+commit 907152164d83f67ba2e02d4f5f693e13d2ac393d
+Author: Yishai Hadas <yishaih@nvidia.com>
 
-net/mlx5: Catch too low max number of EQs
+RDMA/mlx5: Reject QP transport types not enabled by FW capability
 
-This commit checks for a negative return value from get_num_eqs() in
-mlx5_eq_table_create() and returns -EINVAL before setting
-eq_table->max_comp_eqs.
+This commit updates check_qp_type() to verify the firmware rc, uc, and ud
+capability bits before allowing IB_QPT_RC, IB_QPT_UC, and IB_QPT_UD QP
+creation.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eq.c b/drivers/net/e=
-thernet/mellanox/mlx5/core/eq.c
-> index d11ec263d53c9..b34670eb037cf 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/eq.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
-> @@ -1195,9 +1195,13 @@ static int get_num_eqs(struct mlx5_core_dev *dev)
->  int mlx5_eq_table_create(struct mlx5_core_dev *dev)
->  {
->  	struct mlx5_eq_table *eq_table =3D dev->priv.eq_table;
-> -	int err;
-> +	int err, num_eqs;
-> +
-> +	num_eqs =3D get_num_eqs(dev);
-> +	if (num_eqs < 0)
-> +		return -EINVAL;
-> =20
-> -	eq_table->max_comp_eqs =3D get_num_eqs(dev);
-> +	eq_table->max_comp_eqs =3D num_eqs;
->  	err =3D create_async_eqs(dev);
->  	if (err) {
->  		mlx5_core_err(dev, "Failed to create async EQs\n");
+> diff --git a/drivers/infiniband/hw/mlx5/qp.c b/drivers/infiniband/hw/mlx5=
+/qp.c
+> index 9bbd3c506b9f4..49e3e683b68b3 100644
+> --- a/drivers/infiniband/hw/mlx5/qp.c
+> +++ b/drivers/infiniband/hw/mlx5/qp.c
+> @@ -2841,15 +2841,24 @@ static int check_qp_type(struct ib_qp *ibqp, stru=
+ct ib_qp_init_attr *attr,
+>  	case IB_QPT_XRC_INI:
+>  		if (!MLX5_CAP_GEN(mdev, xrc))
+>  			goto out;
+> -		fallthrough;
+> +		break;
+>  	case IB_QPT_RC:
+> +		if (!MLX5_CAP_GEN(dev->mdev, rc))
+> +			goto out;
+> +		break;
+>  	case IB_QPT_UC:
+> +		if (!MLX5_CAP_GEN(dev->mdev, uc))
+> +			goto out;
+> +		break;
+> +	case IB_QPT_UD:
+> +		if (!MLX5_CAP_GEN(dev->mdev, ud))
+> +			goto out;
+> +		break;
 
-[Severity: High]
-Can allowing num_eqs =3D=3D 0 here trigger a divide-by-zero in alloc_rmap()=
- on
-non-SF devices?
+[Severity: Low]
+Should these new MLX5_CAP_GEN() checks pass the local mdev instead of
+dev->mdev?
 
-When firmware on a PF or VF reports max_dev_eqs =3D=3D MLX5_MAX_ASYNC_EQS,
-get_num_eqs() returns 0.  In alloc_rmap(), only SFs return early:
-
-drivers/net/ethernet/mellanox/mlx5/core/eq.c:alloc_rmap() {
-	if (mlx5_core_is_sf(mdev))
-		return 0;
-
-	eq_table->rmap =3D alloc_irq_cpu_rmap(eq_table->max_comp_eqs);
-	...
-}
-
-For a PF or VF, alloc_irq_cpu_rmap(0) -> alloc_cpu_rmap(0, GFP_KERNEL)
-then executes cpu % size with size =3D=3D 0.  Even when alloc_rmap() returns
-early, leaving eq_table->max_comp_eqs =3D=3D 0 makes mlx5_comp_vectors_max()
-return 0, which also causes divide-by-zero faults in consumers such as
-mlx5_ib (ib_cq_pool_get() divides by ib_dev.num_comp_vectors) and
-mlx5_vfio_pci (mlx5vf_create_cq() divides by mlx5_comp_vectors_max()).
+check_qp_type() resolves mdev =3D qp_to_mdev(ibqp) at the top of the
+function, as converted by commit 582902d8df8f ("RDMA/mlx5: Select the QP
+core device through its PD"), and uses mdev for the dct and xrc capability
+checks right above. Using dev->mdev here bypasses qp_to_mdev(ibqp).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129174146.3429=
-5-1-yishaih@nvidia.com?part=3D4
+5-1-yishaih@nvidia.com?part=3D6
