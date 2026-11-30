@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068348;
-	b=h9kAPplp8rQnQv06gUjPi3QPny9QoI5HTyhBacyRqvOEBuOi24xp9AY6pQWvrGOnXYPC
-	 /9zfkef0FhHwwoJb0aVcnh80EwJF9UJo5I9tMadE+BXYIEwbNSAIaI3EI+xgOAYD5F97U
-	 aGg4c6T4qUcpAo0QL65nDzQrG1fMKjq8wbG5s3cKbGXtAwftcQtJv0w+2lAei5ycQqDbY
-	 PMOs8wRThkIZg+zjEOqm62BRrNdcQ04eUg7WhV0OH84KOTYdymE1VDstJm5qrctgx+ZdG
-	 amYMkGW37n9COrWvdyJZKDp+KLVinCstAqaHySTO7EKM22R1OGbANDs5EopV9ivYHZg==
+	t=1796068368;
+	b=JsApsmg1zAX8ZKsVzbqMBzTUkWCS9wsTGUh0/76D44ndqBsIy1zUD0nnBucGcca6/oCP
+	 cmBn5aUby5HTLP1Pt+h9ZIHr/UlX+a3IkLsxjpDg9w8dC/u0iDRpKlRyGBM2kC3NkPQj1
+	 rlUebwhp5LS71mW30GhOK3+uL96UFlZjt4Jpi+K/eN4Vd0TKBOpPF0j+e2H6xgBew8nX0
+	 HHdWH/80EBVZUNKTMl+fKMDl0AZSYJHQ2LE7lcqpzy0T6/k15oi6ektDTXvI0XBRTLJ+m
+	 MJziiHdiP37rftDSYeLopk27H034qKU5sRyLwToZrMUbPBVr0sANXfSDwzEuww1GKaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068368;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=w+AQbpaIFmi1TWDe+xslsSnLVX1f96kV+02J6yjfVXs=;
-	b=It5230DQApeLDGjKkYqH/e2RRDE1aJYSYC6UxuYREj5LQDsJ6JWAAv6uDTQ3/tsBII8d
-	 LqYbZ4JX3BmCz7X11sGrNg6dOtaCyNq68NP8oLA1CbTMJlTzxPKOJSFKRsBeOnIU8V8sF
-	 ZeoTwFWjQkkKcpdpc10z3oVL2mgzTGRtEg/juL8v7W+ib8Fo31zDUHoFvhFZ6nMGyVe9m
-	 /yTv+hYUmgmSKbM1/sZmu3FM5+Pr7Br6cy3eM0kJ/oO3qffDlIpcRPNFoeUJWgpZBQKn3
-	 w8CYAmN9qhVNL/dOilVTd4a7oKhSMw1USldmn8Bh1IY+4W3hxVa+7yHVxvZs8Tc5DUw==
+	bh=PxnYKsxnw+shc0a0CUyOgtWTBGLe3WyFCDxp2tEzhOo=;
+	b=aQZiQ+LQsBgBPwNrz5xbWbUfSdhBzPPrgcmKK8H7G/cngCVcW0fu7saPNiKhtVEwEhX+
+	 7nk3VwlFdsKlyvEPnIlaJqiVrqeJX+IeDtcOUWE1z4gtTdzRvgdVAYynXybOk5pMurFVQ
+	 imO3dAvA4f/Yabz6iz/Th2gnRGhCmwGgNzEyrVKn4RZsrwFV5QFbJP1wY0AZOXeV+EaEF
+	 KwMzkFMeZIP+TVpgwlr0f0SC0KVjh4ehPrrMLr/I2SsIdenCGGCXpp//a90J9P6JnA8AT
+	 AYecxD1vSq4EbYdvOgOSotHhT7CuZLMre3PtRuTmzjNfEJ/dhfZeX7v0f2kgLrT1kXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoNhzhBS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+jY+Wj9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3763606A320;
-	Mon, 30 Nov 2026 19:52:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE732606A33B;
+	Mon, 30 Nov 2026 19:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoNhzhBS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBE081F000C1;
-	Mon, 30 Nov 2026 19:52:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+jY+Wj9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDB5B1F0089A;
+	Mon, 30 Nov 2026 19:52:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796068347;
-	bh=w+AQbpaIFmi1TWDe+xslsSnLVX1f96kV+02J6yjfVXs=;
+	s=k20260515; t=1796068367;
+	bh=PxnYKsxnw+shc0a0CUyOgtWTBGLe3WyFCDxp2tEzhOo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IoNhzhBS16Tf22bDvlSpwVp0yH8vBRTatG6oDuTUj5IsbMV6oCcxnc9FefHZTfoKU
-	 pYBYx80w2fB5sDIccnuW8cGZXiztNY+PZe8b2XYfwVABTgafBJWYlRPk9ik/Vv6zTu
-	 IQp9kWSwNygOUDu7h1hqCF2/MH40ysIFxQcHRkS3ANog/9uaBDLXrGAzx7ZrCPddWI
-	 r/auFOnwJZiyjhIOjueAZOUjnKUcachuzp/0Tx1u6Wlb1e3Uw6G1NHLISIOmtMB66O
-	 +bOA7llncTrpWXaYcbgwK5r1DoB3Xz3fEm3c5/st34PoIiaKbFnRG2pBL7b8IAeLEO
-	 Ua5qaOLBN31Rw==
-Date: Mon, 30 Nov 2026 19:52:22 +0000
+	b=M+jY+Wj9mtMy3MfIPS/N+Ltk9XwMFxDrBubSoKWA2A5BMKwWPiSdh8Jr1kYthH7pG
+	 humNybiNJp9eR3yLMS13wTEaJbNBlnIG5E/xjf9luk+OWmDpAViw5WHWlINd7yKhf0
+	 Szu0JUbsNLtLlkhM8CNt+kiFofftI6+moWTeZ4bbx+sypj9QaWivXAzu2yF826QUqZ
+	 /o5N+HLh9pelt2GJMzaEruf6focWsKjoHup8Uze2AHPTVe1NaKmm6ahgZfBMh5oQES
+	 gPqooP6Rlf4WvZtQwp/7ACOWl/M4Mc/1IlcHuk7pjSiPMV/WNRVgmAa75SCoG7vOLk
+	 lHk+LFpaJVMOw==
+Date: Mon, 30 Nov 2026 19:52:42 +0000
 From: Simon Horman <horms@kernel.org>
 To: Tariq Toukan <tariqt@nvidia.com>
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -53,11 +53,11 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Mark Bloch <mbloch@nvidia.com>, Moshe Shemesh <moshe@nvidia.com>,
 	Or Har-Toov <ohartoov@nvidia.com>,
 	Saeed Mahameed <saeedm@nvidia.com>, Shay Drory <shayd@nvidia.com>
-Subject: Re: [PATCH net-next V2 2/5] net/mlx5: E-switch, match master egress
- rule by vport metadata
-Message-ID: <20261130195222.GG804035@horms.kernel.org>
+Subject: Re: [PATCH net-next V2 3/5] net/mlx5: E-switch, drop master egress
+ rule under a SW vport LAG
+Message-ID: <20261130195242.GH804035@horms.kernel.org>
 References: <20261120075959.2533702-1-tariqt@nvidia.com>
- <20261120075959.2533702-3-tariqt@nvidia.com>
+ <20261120075959.2533702-4-tariqt@nvidia.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -69,21 +69,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261120075959.2533702-3-tariqt@nvidia.com>
+In-Reply-To: <20261120075959.2533702-4-tariqt@nvidia.com>
 
-On Fri, Nov 20, 2026 at 09:59:55AM +0200, Tariq Toukan wrote:
+On Fri, Nov 20, 2026 at 09:59:56AM +0200, Tariq Toukan wrote:
 > From: Shay Drory <shayd@nvidia.com>
 > 
-> The master egress-ACL bounce group and rule matched the slave uplink by
-> source_port + source_eswitch_owner_vhca_id. Virt LAG master cannot match
-> that way; it must match by vport metadata (reg_c_0).
+> VPORT_LAG steers all traffic of a LAG slave to the LAG master. The
+> eswitch master egress rule does the opposite direction: it bounces
+> traffic that reached the master's manager vport into the slave eswitch.
+> With a FW vport LAG the FW steers that bounced packet to the LAG master,
+> so the two coexist.
 > 
-> Virt LAG only supports MPESW, where every uplink has a unique metadata.
-> Hence, use metadata matching when LAG is virt LAG, and keep the
-> source_port + source_eswitch_owner_vhca_id match otherwise.
+> The software vport LAG emulation cannot. It is a catch-all rule in the
+> slave eswitch's egress ACL that forwards to the master's manager vport,
+> while the master egress rule redirects the packet after the FDB - past
+> the point where the slave egress rule is evaluated - so the bounced
+> packet never reaches it.
+> 
+> The two therefore cannot coexist: drop the master egress rule when the
+> software vport LAG is installed, and restore it when it is removed. Both
+> rules are keyed by the peer vhca_id, so each slave swaps its own pair
+> independently. Restoring needs the ACL size, so pass ldev->max_fns down
+> to mlx5_eswitch_offloads_vport_lag_del_one(), as the single FDB path
+> already does.
+> 
+> Also, release the MPESW metadata after the shared FDB is destroyed,
+> mirroring the creation order. Releasing it first makes all slaves fall
+> back to the same default uplink metadata, so the restored master egress
+> rules collide.
+> 
+> Note that vport LAG on its own only gets traffic to the LAG master; the
+> distribution to the other slaves esw managers, which was managed by
+> master egress rules, is done by the LAG demux.
 > 
 > Signed-off-by: Shay Drory <shayd@nvidia.com>
-> Reviewed-by: Akiva Goldberger <agoldberger@nvidia.com>
 > Reviewed-by: Moshe Shemesh <moshe@nvidia.com>
 > Reviewed-by: Mark Bloch <mbloch@nvidia.com>
 > Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
