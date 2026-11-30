@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051211;
-	b=Sl6LuNBcpMfjicyh1H77FJELabLF4LgwfAwn2ojPsaKPFk2lcEbXr9aEHREYTvSwLCuA
-	 C/FkdTDY5Hyalq3DBjROyvSFzDoXEpt0ZSjsnx0spNsRMu+K3Wt3Rqna7DP0Bch3/L3/M
-	 TdFqQIhLlpT42awIr9J0yL2xK1wOACKNlyuAiOzk8FgtzrB0D9GQand1RH6ri9eCO+u1q
-	 lc8Z818LKxq9O6y+cNLsV/reOZT52GroDwKOQROtcL6rDNMTIyvFcSfiK8937oc02X5Y7
-	 MEZd4VggS4iqcKIS/EYe1E1JKX29MypSk0A6PTJVm3tY7OcC/lQbi9QFxGgF724gOcQ==
+	t=1796051214;
+	b=u0B2Hj91O+8jDxanXIkdAKkQRA+G9Xnaq/0NCaQ04KRoGVQe0f488Uzqry0Myyb2/rQl
+	 jkjp4uzKIeS2dXB5+RpCseAsc7zWc4063h0vXjURZo03Y0EmR8kMhU3UHg4zEgOtqBGSg
+	 BdwzLxouWulwTvlLxid3YWm6bJ+lNG0BnddxIQCJH4oSBYS5CatEOC4aUMiP0DgyYeUxC
+	 wZyo0TToYAJpm+zk6ssG7ttJ8D1XzNk9EWyljVYwHGTQG4f+58u7SsElMJ8RP9Gv/uaWP
+	 /Zp4qvOZvlGn23EghmmMdaja/pUP4i2e0u2hdAi7TflCwcDKZrBmrqYgGtME2AE/L9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051214;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=OxJAYvHQ76IhU7ZmUgNUELCkYH8GLvq5sUxgozwPuLo=;
-	b=PccvW5XQMncGEcmOOdRDnxoZapnSv0KRL89/9CSZnshwlVschqw7lqnnZlQcMpBBdysd
-	 w2ZkGPrxbzv38sOVSZOksp3cvtyxL+QNk2+AwwGxjRACUJil0MhgyzdvgNP+TbR486WTi
-	 oaxBl2oPjlNjJUwjfJYiolNf527x42k0aXg8MBqg+n8ojcJtA/juHYPWdaq3Iga4jA7DT
-	 894wMnAXumkiEnLMyMbGRKPoB8LRECfU0uT2FF+5x5qJ7vrTpGwsAJjWJ13o7wa0/IB52
-	 ZM9cRkt7eWThh5dKKEYWcDaxPUMaDv5YKK4pISLv/pnvt5ToDUbiOidmNIeGEzDOoZQ==
+	bh=Hg6MkjXL7ku0EUn3b+DV3RPXXJqiD/uhf2nWCIZmclY=;
+	b=FpHvyPPt+Mlwz2o2aiAw0N5IRdN31kidLtANydZf/Op/MoNNXk6WL7yDSKptnNJ3pwTN
+	 qfz9fcqjRr9i37JdLY8b9eqLBKLMnGRdSRKgW5nw2YSeD6x7/TP+BrTk7g0zchzFKIB0D
+	 gbuTF5Y6p/9ssfIF9mS7SBI+YguSJ4cGRhvN01eXBGMvNgeUAtG+DXAK//Eg4LuEw9+g9
+	 nfVuwJm3JdpDY8Uh1a6kJwbPe+wD36m11PtupB4m9F19aXPGCSUU4DP9gt8Y3EJO97Vby
+	 p+9Q0v9sKujBl84G6KJ/tqPKKDA8aZ2GFYniWyWZRVyWmiuepCB/Rddcm0AlP8SXx+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaMCcVn8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Eh/1vMDV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319CB606A32D;
-	Mon, 30 Nov 2026 15:06:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6631B606A32F;
+	Mon, 30 Nov 2026 15:06:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaMCcVn8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26E71F00896;
-	Mon, 30 Nov 2026 15:06:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eh/1vMDV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B8601F00925;
+	Mon, 30 Nov 2026 15:06:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796051210;
-	bh=OxJAYvHQ76IhU7ZmUgNUELCkYH8GLvq5sUxgozwPuLo=;
+	s=k20260515; t=1796051214;
+	bh=Hg6MkjXL7ku0EUn3b+DV3RPXXJqiD/uhf2nWCIZmclY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SaMCcVn8nm+j56CaV7TDk8D6TJzZ5Bs9ykkuKn3WHmcJUr2e/44IS78vFJfHLuniv
-	 3tm4ecXlCa9MiGGoxEO1rnHVW5b/sE4yU39wuBEeyNUVzJQ1v4nXyytS5CAGOsrJrV
-	 NZaw7Xzdp6wS0GRd35pKddgARX8PipNRoTbl0mENuElA1eH8Z2EOsCRFt5DIZdMo45
-	 EVnybJ+aRE/gq/uJHPy7yNzcCWOsiEQql3ffGhKIkXiBZuMM3YhXnZjU8g+Z9iVnch
-	 al0IdrZsgmCcCslQYOACw17HbyTHAExj6bEtwsdjDqYw/0TfhzutV3Rwd31uIpaMQ5
-	 Zrjd6KOEi9W5w==
+	b=Eh/1vMDVLSONQ7uHrLkjLGZ6rpiguEDxDi9dN4S3HvasJQHEYZzpMafQozelouULH
+	 sYqhIYTQyTP3sb+QZUWD4+kWYUUsji0j9P0+IDy4JoQ/PFIe4t/ONfgzaVJQm8nK3w
+	 D0u30lBnLZcPBO15Ax+dw9UxQ7IN+VLa7knybBn0qEIkuPyx5kfiyyOCyDA/9hgKAF
+	 SUbZs7SHCCddeccyNR0Jw8FGrcYWivlXePC9v4cKrIa0l9vTQQZHh2ddDwZmNaEswx
+	 oBJjSK8wm190p0uN2gzYHgchZM64TDWBmp9lCmj7Zyn24qXzsgX9RtImrdeZm3zRCW
+	 5VMs4xh7hbyIA==
 From: Leon Romanovsky <leon@kernel.org>
 To: Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>,
@@ -49,9 +49,9 @@ To: Jason Gunthorpe <jgg@ziepe.ca>,
 Cc: linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH rdma-next 2/5] RDMA: Document requirements for stable fixes
-Date: Mon, 30 Nov 2026 17:06:32 +0200
-Message-ID: <20261130-b4-rdma-maintainer-profile-split-v1-2-73818fc6eeb9@nvidia.com>
+Subject: [PATCH rdma-next 3/5] RDMA: Document SIW and RXE reporting policy
+Date: Mon, 30 Nov 2026 17:06:33 +0200
+Message-ID: <20261130-b4-rdma-maintainer-profile-split-v1-3-73818fc6eeb9@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130-b4-rdma-maintainer-profile-split-v1-0-73818fc6eeb9@nvidia.com>
 References: <20261130-b4-rdma-maintainer-profile-split-v1-0-73818fc6eeb9@nvidia.com>
@@ -70,36 +70,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-RDMA stable requests need evidence of a reproduced bug affecting the
-UAPI or other user-visible behavior. Inspection alone does not establish
-that a suspected problem can be triggered.
+SIW and RXE have a different maintenance scope from hardware RDMA
+drivers, which affects where their bugs and fixes should be directed.
 
-Document the reproduction and reporting requirements for stable fixes,
-and exclude cleanups and speculative changes from stable requests.
+Document their role as virtual devices for development and their
+exclusion from security reports and stable@ tag.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- Documentation/infiniband/maintainer-profile.rst | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ Documentation/infiniband/maintainer-profile.rst | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/Documentation/infiniband/maintainer-profile.rst b/Documentation/infiniband/maintainer-profile.rst
-index 13e92e2b06ce..57442ea7f309 100644
+index 57442ea7f309..ea47be5cc51c 100644
 --- a/Documentation/infiniband/maintainer-profile.rst
 +++ b/Documentation/infiniband/maintainer-profile.rst
-@@ -21,4 +21,12 @@ Its branches represent different stages of patch acceptance:
- 
- Base new development on ``for-next`` and fixes for the current release on
- ``for-rc``.  Indicate the intended target with the ``rdma-next`` or
--``rdma-rc`` subject prefix, respectively.
+@@ -30,3 +30,19 @@ reproduced bugs that affect the userspace API (UAPI) or have another
+ user-visible effect.  In both cases, the bug must be triggerable and have
+ been reproduced; a suspected problem found by inspection alone is not
+ enough.
 +
-+Stable fixes
-+------------
++SIW and RXE
++-----------
 +
-+For RDMA patches, add ``Cc: stable@vger.kernel.org`` only for fixes to
-+reproduced bugs that affect the userspace API (UAPI) or have another
-+user-visible effect.  In both cases, the bug must be triggerable and have
-+been reproduced; a suspected problem found by inspection alone is not
-+enough.
++Soft iWARP (SIW) and Soft RoCE (RXE) provide virtual RDMA devices for
++development and testing without RDMA hardware.  The RDMA subsystem
++maintains these drivers as testing devices.
++
++Do not target SIW or RXE for reports to security@kernel.org or for
++backports through stable@vger.kernel.org.  Report bugs specific to these
++drivers, and submit their fixes, through the normal RDMA mailing list and
++review process without copying either address.
++
++This policy applies to the SIW and RXE drivers themselves.  Bugs in shared
++RDMA core code discovered using these devices must be assessed for their
++impact on other RDMA devices under the usual stable and security rules.
 
 -- 
 2.56.1
