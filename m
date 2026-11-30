@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795994267;
-	b=fswEAMD5IIMomtpQN5mlsUbR39Tz9aS9ynt1i2XoJmns3Txmrlwt9ViEd8s7II30DNnq
-	 zoIDb6lCsRoRn7odCj5phzdkUSjGiGGuNcY9OExjI73rk1aYvS3BZNzevJ+VCnNq6JPxn
-	 PfjyFbjApo5SzyfhdABT5S7dWBlPvC8XqGccJMDrU4/9U8z2XEdjQ4AknHLtCPnCTT3p4
-	 ASzP8E/N5rjxSgiEYNxdE3jwwfiOjXnw3Vxt84jYiRG/tN1USHFlVMBJsIUkBLTVwUWZr
-	 IyM7Gz/4Wi6d/Jp/xBC63J3nommhMtqIFejT5hvsApkF3a+rm/X5HzwAOdNzcyaK1zA==
+	t=1795997872;
+	b=i/x1/MKXmbWIsmtVPNsgIx5239iaItxDwlve0zj/44NMmdOMaL8FjVqrsMveIYIRvan5
+	 Lqnsoy3lvaeGeNcXXT89r5LTPpqPYjcM2+clYV8LjvY1YIFNmbtmW9GojobgE5WZ5eC9h
+	 tpwCXG7ZgDqO6Uyi5aywCQyIl711E+HEZj4ZNT/UuItAU32YmLijNxIwmlht35hgd0NNE
+	 mJIy4I0aL1KRvkB5uoW9XYg2jqGPSMAb0Ej3UCy8P3K9NhV6Sy9ro2ZZzSRy/pgzK6XQT
+	 6pL0L1rYLZyztY7rOY7i0p07OYpOHp0zWe16TY0tbXgbCIyGPuo81R76AoOB7DJ6cwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994267;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=o/IT1ZT32Pa1PUjSRWcOvyLhsAYwTxyLN15fH5gMLQk=;
-	b=wdx5S7NeBlzuXWLY2QCx21W3XoH2Bv2KBQB+X8CqpD7/bcPfN6q38L33UwUeVi59VGnT
-	 v5DC2zmN6X9/SLA+PxoXbltl6zOJQY+cYAc/d8ug45TeZ5dgXL8/gh0w4TKm/K9Knq0X8
-	 MN+xdM5ODG1t3z8OPO+2olPtiBGacQlyvxBRzgXy10eFnsahBywrUneWso8OmgtmWfYDd
-	 EtXL3R18saTfuMW4cWufszhv6mwxlfWiuVRpirlZZ/2hk6zyKQs04NM3OIU0BHCwxh5tE
-	 FIN5e6+mgqS8pkCYwSKkzJc91rFDJX9YJvXqkj/cxpIFR/iuMcZb6FIoneckrbZVAlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997872;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=6HnRw6kcT96XNupVBI4JBgRVe8oHf/0bT2HxDlw4yk4=;
+	b=SLxBRrNkrWTAH56yW/dKOyBhd0yINcfA1IZOqJqWQpWFxM2D8AwK/HDY4Yi7Uu5NZ5mt
+	 7e5aoM1m6cmzsaWE9X+ycjNCQUfpb7l+WMOWV+JI1qaVFkUbrk0jtSNuDETU/cDx+3fXb
+	 JBq9uo4XftEaSKdkJMhfpLpyeqdYLpdmajTbvUokySPdX1kikwZuiKHHTEFWP9KHWVFD8
+	 fSogr6Qz+3Wi6OWoKJz8AUwk2JnN0rH629ePd1Wwe7qU4KJtp1lnJmBnJaQKxOKP/BHRY
+	 wLKFprPXZGb7PjSGx5QeEMF5sQs4p1SnUv6lCwRyySAlHmCFUylamy844OrMtceCVbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzh6OSU+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B59606A327
-	for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 23:17:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B59606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8638cec661bso1386797a34.3
-        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 15:17:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795994266; x=1796599066;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o/IT1ZT32Pa1PUjSRWcOvyLhsAYwTxyLN15fH5gMLQk=;
-        b=jqG9mZvcRETk5/1fnRLKmonVClDlfnyx3J3E/TODyZC5VUocCaNgzMa73/YBcZdRpv
-         Vv1rtwaBijKN5AkessxCxA7u7E4BTzr2WAmJUOt22b8tDz6bz6TyVswFCzgYGVqhnYVD
-         umqCD5ECngnPL2qyrZx2T61hMZOyrp6By6plruD9jB0zI9iByhSRpDCw8jwLBkmhAyjL
-         eoda8rqb552db8qz86BBIkyhosYJhnb0YR3P1oZQcF7Izr2UPk+z7XiSEvE0sMWiTvjv
-         mRiSBQFab85t+1Mubccp2n+2qLDOEEJFpVrAACCQrs6DwGCvzg64zHFe6CmLWTjZuKDY
-         3aOQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYggRqg1nUoiE8xoetYloZQKVzhTeDo2va0tr416vcXy0cLlTskXUEdx898xl8o6i84PbAf3hYE6Vg@vger.kernel.org
-X-Gm-Message-State: APuU4Z9DWL1Fb2PjmIYt1bpQYdk6cnHrCRPE/7Gv+6ezRdtQM19iX+3f
-	SOYVdBtUgcYmw+/Q3SvWJoB9gEfNGiPrkonwFmwHxbisqUTtBfRQVZ7GcW6YYiv6HSsUTvw7NLi
-	nCkjg9d+hXYz5w7idv24+ZPxa5N+Sws+/vgm0OqeqeN+9Tw/CdWLVkx2fSfc=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C40606A31C;
+	Mon, 30 Nov 2026 00:17:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzh6OSU+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D880C1F000C1;
+	Mon, 30 Nov 2026 00:17:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795997872;
+	bh=6HnRw6kcT96XNupVBI4JBgRVe8oHf/0bT2HxDlw4yk4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jzh6OSU+KhGi14AZ86grdMAsUTUhijFm46FfRZbKbO+3tkKavcFNhwUETNKj3hfZ1
+	 2Apv/LJgZQerpZgUaHnWOs29Jz2vE/uIziSj+f1WYqUfyWHGSvOiKZg0yandQV4RYj
+	 48Is/4Pe2OOrn8iCYFyNm9+cTdyB7ZnJrhDisE+hxiAxHaf4leczLmp0PKT0ytZgrD
+	 3UCG2676ib6MpIWoGa/B/LcRQOLL9TeUhrLxdCYdxnUsKvkYuPDnuvHg53dLNz39yc
+	 B4MVXj30pFEHmNUK28CZwinbYTUX7cCmjB6aVqashVE1cky/0tkPMl3PR2S355zTr8
+	 nN+pm7U2jkZqQ==
+Message-ID: <sashiko-outbox-240129@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net/smc: abort old connection when peer reuses RMB
+ element
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrew Stellman" <bugs@stellman-greene.com>
+Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261129001734.78551-1-bugs@stellman-greene.com>
+References: <20261129001734.78551-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 00:17:51 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -57,146 +61,242 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:50ab:b0:4fa:8d48:3a6a with SMTP id
- 5614622812f47-57a0a21202dmr33271579b6e.18.1795994266049; Sun, 29 Nov 2026
- 15:17:46 -0800 (PST)
-Date: Sun, 29 Nov 2026 15:17:46 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0cb29a.c4dd33ab.25911d.002b.GAE@google.com>
-Subject: [syzbot] [rds?] memory leak in rds_sendmsg
-From: syzbot <syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com>
-To: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	horms@kernel.org, kuba@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rdma@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
-	rds-devel@oss.oracle.com, santosh.shilimkar@oracle.com, 
-	sowmini.varadhan@oracle.com, syzkaller-bugs@googlegroups.com, 
-	willemb@google.com
-Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] net/smc: leak of lgr buffers and rkeys when smc_conn_kill()
+  aborts conn
+- [Medium] net/smc: race in smc_listen_work() misses rtoken conflict
+  before peer_rmbe_idx set
+- [Medium] net/smc: lockdep subclass and work-flush inversions in
+  smc_rtoken_resolve_conflict()
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [Critical] net/smc: use-after-free in smc_conn_create() [1]
+--
 
-syzbot found the following issue on:
+commit 4e5079bdaa97283bcbcfcf6f66e253a14973ca98
+Author: Andrew Stellman <astellman@stellman-greene.com>
 
-HEAD commit:    7cd8495c0f16 Merge tag 'io_uring-7.4-20261127' of git://gi..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=130406bd580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=8025cb9d600652c3
-dashboard link: https://syzkaller.appspot.com/bug?extid=b3f058b8e3b0d80d5bfb
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=162bc1d9580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=170406bd580000
+net/smc: abort old connection when peer reuses RMB element
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/65e3c2f2accb/disk-7cd8495c.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/bab7aacdf4c7/vmlinux-7cd8495c.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/267cdac798e7/bzImage-7cd8495c.xz
+This commit aborts any existing SMC-R connection in a link group whose
+peer RMB rtoken and element index are reused by a later CLC handshake.
 
-The issue was bisected by AI to:
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index a3164201c1420..cb45c36cdce66 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+[ ... ]
+> @@ -2024,6 +2024,7 @@ int smc_conn_create(struct smc_sock *smc, struct sm=
+c_init_info *ini)
+>  	spinlock_t *lgr_lock;
+>  	int rc =3D 0;
+> =20
+> +	conn->rtoken_idx =3D -1;
+>  	lgr_list =3D ini->is_smcd ? &ini->ism_dev[ini->ism_selected]->lgr_list :
+>  				  &smc_lgr_list.list;
+>  	lgr_lock =3D ini->is_smcd ? &ini->ism_dev[ini->ism_selected]->lgr_lock :
 
-commit 401910db4cd425899832a093539222b6174f92a2
-Author: Sowmini Varadhan <sowmini.varadhan@oracle.com>
-Date:   Tue Feb 27 17:52:43 2018 +0000
+[Severity: Critical]
+This problem wasn't introduced by this patch, but can smc_conn_create() hit=
+ a
+use-after-free on lgr [1] when smc_lgr_register_conn() fails concurrently
+with link group teardown?
 
-    rds: deliver zerocopy completion notification with data
+CPU0                                CPU1
+smc_conn_create()
+  smc_lgr_create()
+    // lgr list refcnt =3D 1
+                                    smc_smcr_terminate_all()
+                                      list_del_init(&lgr->list)
+                                      __smc_lgr_terminate(lgr, false)
+  write_lock_bh(&lgr->conns_lock)
+  smc_lgr_register_conn() // fails
+  write_unlock_bh(&lgr->conns_lock)
+                                        read_lock_bh(&lgr->conns_lock)
+                                        // 0 connections found
+                                        read_unlock_bh(&lgr->conns_lock)
+                                        smc_lgr_free(lgr)
+                                          kfree(lgr)
+  if (rc)
+    smc_lgr_cleanup_early(lgr)  <-- use-after-free
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=3aeb77a2-ddcd-480e-94a3-97a0c28d61ad
+smc_lgr_create() publishes lgr on lgr_list with only the list reference, and
+smc_conn_create() does not call smc_lgr_hold() until after
+smc_lgr_register_conn() succeeds:
 
-AI-generated root cause summary:
-A struct rds_msg_zcopy_info object allocated in rds_message_zcopy_from_user()
-can be leaked when an RDS socket is closed before all of its queued zerocopy
-rds_message objects have been freed. rds_release() purges rs->rs_zcookie_queue
-after rds_send_drop_to(), which removes messages from the socket and connection
-queues but does not clear rm->m_rs or wait for transport references such as
-cp->cp_xmit_rm to be dropped. When the last reference to the rds_message is
-later released, rds_message_purge() unconditionally calls
-rds_rm_zerocopy_callback(), inserting the rds_msg_zcopy_info into
-rs->rs_zcookie_queue before calling sock_put() to drop the final socket
-reference. Because rds_sock_destruct() does not purge rs->rs_zcookie_queue, the
-socket is freed while the zcopy notification object remains linked in the
-now-freed queue.
+net/smc/smc_core.c:smc_conn_create() {
+    ...
+	if (ini->first_contact_local) {
+		rc =3D smc_lgr_create(smc, ini);
+		if (rc)
+			goto out;
+		lgr =3D conn->lgr;
+		write_lock_bh(&lgr->conns_lock);
+		rc =3D smc_lgr_register_conn(conn, true);
+		write_unlock_bh(&lgr->conns_lock);
+		if (rc) {
+			smc_lgr_cleanup_early(lgr);
+			goto out;
+		}
+	}
+    ...
+}
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b3f058b8e3b0d80d5bfb
+If teardown unlinks lgr while smc_lgr_register_conn() fails,
+__smc_lgr_terminate() sees an empty conns_all tree and frees lgr before
+smc_conn_create() runs smc_lgr_cleanup_early(lgr).
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+> @@ -2757,6 +2758,42 @@ int smc_rtoken_delete(struct smc_link *lnk, __be32=
+ nw_rkey)
+>  	return -ENOENT;
+>  }
+> =20
+> +/* Abort a connection if the peer reuses its RMB element for this handsh=
+ake. */
+> +static void smc_rtoken_resolve_conflict(struct smc_connection *conn, u8 =
+rmbe_idx)
+> +{
+> +	struct smc_link_group *lgr =3D conn->lgr;
+> +	struct smc_connection *old;
+> +	struct smc_sock *old_smc;
+> +	struct rb_node *node;
+> +
+> +	for (;;) {
+> +		read_lock_bh(&lgr->conns_lock);
+> +		for (node =3D rb_first(&lgr->conns_all); node; node =3D rb_next(node))=
+ {
+> +			old =3D rb_entry(node, struct smc_connection, alert_node);
+> +			if (old !=3D conn && !old->freed &&
+> +			    old->rtoken_idx >=3D 0 &&
+> +			    old->rtoken_idx =3D=3D conn->rtoken_idx &&
+> +			    old->peer_rmbe_idx =3D=3D rmbe_idx)
+> +				break;
+> +		}
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 401910db4cd4 ("rds: deliver zerocopy completion notification with data")
+[Severity: Medium]
+Can a concurrent server handshake on smc_hs_wq miss a conflicting connection
+here because peer_rmbe_idx is written only after smc_rmb_rtoken_handling() =
+and
+mutex_unlock(&smc_server_lgr_pending)?
 
-BUG: memory leak
-unreferenced object 0xffff88812a3e1880 (size 64):
-  comm "syz.5.22", pid 5979, jiffies 4294947590
-  hex dump (first 32 bytes):
-    d8 2c fa 09 81 88 ff ff d8 2c fa 09 81 88 ff ff  .,.......,......
-    01 00 00 00 42 00 00 00 00 00 00 00 00 00 00 00  ....B...........
-  backtrace (crc cc362ab):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4733 [inline]
-    slab_alloc_node mm/slub.c:5033 [inline]
-    __kmalloc_cache_noprof+0x35f/0x3f0 mm/slub.c:5676
-    _kmalloc_noprof include/linux/slab.h:991 [inline]
-    _kzalloc_noprof include/linux/slab.h:1312 [inline]
-    rds_message_zcopy_from_user net/rds/message.c:456 [inline]
-    rds_message_copy_from_user+0x219/0x4d0 net/rds/message.c:513
-    rds_sendmsg+0x1486/0x1d00 net/rds/send.c:1338
-    sock_sendmsg_nosec net/socket.c:800 [inline]
-    __sock_sendmsg net/socket.c:818 [inline]
-    ____sys_sendmsg+0x54a/0x580 net/socket.c:2713
-    ___sys_sendmsg+0x12c/0x160 net/socket.c:2770
-    __sys_sendmsg+0xcd/0x140 net/socket.c:2802
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+CPU0 (smc_listen_work #1)           CPU1 (smc_listen_work #2)
+mutex_lock(&smc_server_lgr_pending)
+smc_listen_rdma_finish()
+  smc_rmb_rtoken_handling()
+    old->rtoken_idx =3D idx
+mutex_unlock(&smc_server_lgr_pending)
+                                    mutex_lock(&smc_server_lgr_pending)
+                                    smc_listen_rdma_finish()
+                                      smc_rmb_rtoken_handling()
+                                        smc_rtoken_resolve_conflict()
+                                          old->peer_rmbe_idx =3D=3D rmbe_idx
+                                            // still 0, no match
+smc_conn_save_peer_info()
+  old->peer_rmbe_idx =3D rmbe_idx
 
-BUG: memory leak
-unreferenced object 0xffff8881274f96c0 (size 64):
-  comm "syz.2.19", pid 6180, jiffies 4294947912
-  hex dump (first 32 bytes):
-    d8 1a 5b 03 81 88 ff ff d8 1a 5b 03 81 88 ff ff  ..[.......[.....
-    01 00 00 00 42 00 00 00 00 00 00 00 00 00 00 00  ....B...........
-  backtrace (crc fce564):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4733 [inline]
-    slab_alloc_node mm/slub.c:5033 [inline]
-    __kmalloc_cache_noprof+0x35f/0x3f0 mm/slub.c:5676
-    _kmalloc_noprof include/linux/slab.h:991 [inline]
-    _kzalloc_noprof include/linux/slab.h:1312 [inline]
-    rds_message_zcopy_from_user net/rds/message.c:456 [inline]
-    rds_message_copy_from_user+0x219/0x4d0 net/rds/message.c:513
-    rds_sendmsg+0x1486/0x1d00 net/rds/send.c:1338
-    sock_sendmsg_nosec net/socket.c:800 [inline]
-    __sock_sendmsg net/socket.c:818 [inline]
-    ____sys_sendmsg+0x54a/0x580 net/socket.c:2713
-    ___sys_sendmsg+0x12c/0x160 net/socket.c:2770
-    __sys_sendmsg+0xcd/0x140 net/socket.c:2802
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+In smc_listen_work(), smc_listen_rdma_finish() sets new_smc->conn.rtoken_idx
+and smc_server_lgr_pending is released before smc_conn_save_peer_info() sto=
+res
+new_smc->conn.peer_rmbe_idx:
 
-connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
+net/smc/af_smc.c:smc_listen_work() {
+    ...
+	if (!ini->is_smcd) {
+		rc =3D smc_listen_rdma_finish(new_smc, cclc,
+					    ini->first_contact_local, ini);
+		if (rc)
+			goto out_unlock;
+		mutex_unlock(&smc_server_lgr_pending);
+	}
+	smc_conn_save_peer_info(new_smc, cclc);
+    ...
+}
 
+Because the rbtree scan under lgr->conns_lock checks old->peer_rmbe_idx bef=
+ore
+taking old_smc->sk, the second server worker sees 0 instead of the 1-based
+rmbe_idx and leaves both connections sharing the same peer RMB element.
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+> +		if (!node) {
+> +			read_unlock_bh(&lgr->conns_lock);
+> +			return;
+> +		}
+> +		old_smc =3D container_of(old, struct smc_sock, conn);
+> +		sock_hold(&old_smc->sk);
+> +		read_unlock_bh(&lgr->conns_lock);
+> +
+> +		lock_sock_nested(&old_smc->sk, SINGLE_DEPTH_NESTING);
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+[Severity: Medium]
+Does locking old_smc->sk with SINGLE_DEPTH_NESTING and running
+smc_close_active_abort() while the caller still holds lock_sock() on the new
+socket invert the sk_lock-AF_SMC lockdep hierarchy and flush work items und=
+er
+the outer socket lock?
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+CPU0                                CPU1
+----                                ----
+lock_sock_nested(listen_sk, 1)
+                                    lock_sock(new_sk)
+lock_sock(child_sk)
+                                    lock_sock_nested(&old_smc->sk, 1)
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+ *** DEADLOCK ***
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+CPU0: smc_release() -> __smc_release() -> smc_close_active() ->
+      smc_close_cleanup_listen() -> smc_close_non_accepted()
+CPU1: smc_connect_rdma() / smc_listen_work() -> smc_rmb_rtoken_handling() ->
+      smc_rtoken_resolve_conflict()
 
-If you want to undo deduplication, reply with:
-#syz undup
+In addition, smc_close_cancel_work(old_smc, true) and smc_clcsock_release()
+only release old_smc->sk (subclass 1) while the caller still holds the new
+socket lock (sk_lock-AF_SMC subclass 0) and smc_server_lgr_pending across
+cancel_work_sync(&close_work), cancel_delayed_work_sync(&tx_work), and
+cancel_work_sync(&smc_listen_work), whose callbacks acquire sk_lock-AF_SMC
+subclass 0 (and smc_server_lgr_pending).
+
+> +		if (old->lgr =3D=3D lgr && old->alert_token_local && !old->freed &&
+> +		    old->rtoken_idx =3D=3D conn->rtoken_idx &&
+> +		    old->peer_rmbe_idx =3D=3D rmbe_idx)
+> +			smc_conn_kill(old, true, true);
+
+[Severity: High]
+Does killing old on a live link group leak old->sndbuf_desc and old->rmb_de=
+sc
+in lgr?
+
+smc_conn_kill() calls smc_lgr_unregister_conn(old), which clears
+old->alert_token_local =3D 0 without calling smc_buf_unuse().  When
+smc_conn_free() later runs for old, smc_conn_lgr_valid(old) is already fals=
+e,
+so it jumps past smc_buf_unuse():
+
+net/smc/smc_core.c:smc_conn_free() {
+    ...
+	conn->freed =3D 1;
+	if (!smc_conn_lgr_valid(conn))
+		/* Connection has already unregistered from
+		 * link group.
+		 */
+		goto lgr_put;
+    ...
+	if (!list_empty(&lgr->list))
+		smc_buf_unuse(conn, lgr); /* allow buffer reuse */
+    ...
+}
+
+Unlike __smc_lgr_terminate(), where the entire link group is being torn dow=
+n,
+lgr stays active here, so old's send buffer and RMB remain marked used for =
+the
+rest of the link group's lifetime and their rkeys and rmbuse counters are n=
+ot
+released.
+
+[1] https://sashiko.dev/#/bug/linux-7780bd9b-22d1-46dc-9181-5d1b941b3794
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129001734.7855=
+1-1-bugs@stellman-greene.com?part=3D1
