@@ -1,158 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796050078;
-	b=xmVERLGwl/OwSsL064r8povdqw47PzsQKKGv2UYIigXh3KhZLRUncaAWkd1A8NWLbvpy
-	 fzG1yBYj+KvTEihL9vTzxrcIRHBG17PYHxx5lnh0XgdOdl/mQGFXf/gck/N3VZaeikq2X
-	 Y6GGvAJGcjSjfXyYazj5sTHK/FcHpr0LpVSo1fFzwvAp+RZY3Rcx0awTnQT2BBwp8Gkka
-	 DGUoKhDVftq+j/st8x3WS/6cio+i20pCO9u8PCa+TGK9ZQgNWRXFA7yyQq0/1BHVWnK7o
-	 jGxrIrTvwaUZpOkTE1c1noAZMPsVhI14S0uPAb0bA0YjmwADFL3icnVY9W0mvgSa0sA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050078;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=2yX2Vsn7+Or9kzzi/on8Z9MJdVVdpNZO9SUl8WNjKCQ=;
-	b=suMLYa9uAO3Foi0yz3v9uiyQoolnBKVpIx0GcSnvWgYnrG/00hB6kZtwoIF/sNNsYMsw
-	 y2liZE9ctfwqSg2YTJPCy3aOjI/488uU2iFkLtQt57IkB8ajMYGYuNWnEdDEooylydKwD
-	 0HVhOvIzacXyt1GVbTReNPLOZs3Flxss3RaOHJyQI9/ePunLX6xLIbq0gact4zRAeN0mw
-	 txnCcqdNTC7epUKUiLZFtJYm99XBLV6bFfZq0Ypd/hmneMFDtMIDTkrmVgOdN9Bs20+9/
-	 avvdIoZ2kRay0pT/DMpWtOZma4vF3/8WGLiTr1PmV2mW89ae9ncpDVv9/vF0Bdp0n5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FkGPg8Ba;
-	arc=fail smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796050233;
+	b=GOJPo+IJNGDTTirmuQUeyV/eAytHr5gv8ROLq30YYnC9iTFYwaqOfRKwrbFp3Q/1pZLl
+	 hIPusonculr7EcA0GZFZsD6+/rZSqTZZkCVM9qY907xzmZr/yyBZbdHDcak9VTO2apb+S
+	 0IYf1CzB+8VCAQCxJcvFytCiG+nv2hxU66tdEZnR48uROXwefX3VFb68fFtIarE+MVOUV
+	 QTWpCXfUkpVRQ++97Rzunkfrnn2xTiGUmwvyaAkN60hRSlt6sRDW84D1jbcxW1riaFaK2
+	 kgN85VTeaHR956886TShYL/OBFum6eJOkjVsmQ85liTXjQ54wUXbX/tcto9+CTzegXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050233;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=B0B0wSHJ5vjknORh+V6QdK+ooXOq3/1az0+gbryey+w=;
+	b=P1Kaj1AqJtxV4RHmVAjPjXzUFJHCUj08//16v3J3LSR1FLVfBPsP92WJA5lb79j8+Bm2
+	 oymxRr/Ww4imjSMw+/+Tp+FIdS85fMPBMvIwWzhhiveqUh5wLkMMTEzdFFCSvck7qMaxi
+	 Xbo7a83pv2kdSuhLSIiXVyowJoPFs3nMPWvsXCh93h8Oy46LcjX6dtwMwigUGAM0OI6ZF
+	 wlALjt+YtM+mmShYRo8r7eyfTmSTsLQTytMt6LBSOtr0zI87FeYMobSDSh1LzXv9fKnjO
+	 ux632eaMqZXHUyCoLwrRmjqPnI1DgtlBT40tZObDLiMqsGuUAv1GLomvjOaiUnsjsmQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rs75bX35;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D22606A31C;
-	Mon, 30 Nov 2026 14:47:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D22606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC52606A336
+	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 14:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BC52606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FkGPg8Ba
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rs75bX35
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so5052698b3a.2
+        for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 06:50:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796050078; x=1827586078;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=2yX2Vsn7+Or9kzzi/on8Z9MJdVVdpNZO9SUl8WNjKCQ=;
-  b=FkGPg8Ba7ax6WlrTXXLqNdFcriZgg0iYBaS9qDQIon33PFyP9UUsxk7C
-   QGEWfbZtxg8Xdr+9VdoBm+4x4iUXWXWS8DCf1d7TK1uue77zuIQioZqDR
-   gsu190HZwJsnxSa6T3nYtKesqfwzy6GSyyOSe+xQEaFfd/+WZOIcbODjB
-   3bmgO2MBRcMHi/WALYerLd1w/b6Y7ylhsOsCG9FKiS/TDA4Y7SJVdBOEe
-   m6iWHuvTW9YBoFgK5T9NTAkNpVCxF0mwIjEKcaxh2bQMRH+7wXE00QT9Q
-   DW8OviFUJAgrq1DVFmo3IgCpKlLaNXKKuAbL4KkTUtAUZqYi+c9R7k8/V
-   g==;
-X-CSE-ConnectionGUID: mIVvu3KsQ/isvbYAgmJKvg==
-X-CSE-MsgGUID: eEVad+njQpiRWlU7w0MSqw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4789972"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4789972"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:47:53 -0800
-X-CSE-ConnectionGUID: JbehTVUtQb2HPGEUODu0dw==
-X-CSE-MsgGUID: Com/omBOQ7WXvWGaTDSyKg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12842784"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:47:52 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 06:47:52 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 06:47:52 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.52) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 06:47:49 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dNEWEp2Mr9Nxgmyf6bMmgEr2p21yew95BcZj9aHDH3HWIl1McP8MxKXHVuB2dOCNS9Rv8KpIqEnVOp9or4QkHxfSNJZqJKmTQCA1xNmbV3K+341A7oHSuyrbkSKrNyDz9vQ33dE/trsPXG4n/vYYIvYSPGxAsG/13CM1Ewk7E4UJcqftrOImRZC3krr8i9kj2cT6iWvOEAOo8825ZM6BhYJprwp2pRhWUd38+2dayMcw0oXXiKcxR/OotlscnT0DnIobXgwP5HQZlZV/snrpJEnavBda29/wOuPks/q/aIL/l1iwdWUU9+/Fv8doTFgTPfpCe5OP5inrGkckM199UA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9ypBYlaA6sEZ2+w3ZoVvLLATLekDHoHKLTB8+u3qpXE=;
- b=qa8CfOgqMKfaG5IOE3k7rbmLYni+McZt7t2PjLGlPm67bOBT25k71Z74Xr28taAXXtp2IUPoTcApr3IoUvt9FjCVK32AxDc+63b+qeUKukYA+t6pa9dp2XKSXaZGzCHiD1OKgjvvVDAaKec3QGS0iTAhJjeZOnjXFQj4NPcW/Uo7dtH3k4XV9CAlGAXOt+DGOD+rAFHyL8LuJ/kWWHzQNNHS4U5+y9YAH3ddh5lem1qmrNuz+TF4ltQuHCWaxNvHORNUit8C2kTHstH01TaBGF6gLmwzdn9eh11osobqWedacrGuEOssIXmph2rupbJe4F99L5YhoII0v9HCRgUGqg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV2PR11MB868673.namprd11.prod.outlook.com
- (2603:10b6:408:422::13) by PH7PR11MB6548.namprd11.prod.outlook.com
- (2603:10b6:510:210::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 14:47:35 +0000
-Received: from LV2PR11MB868673.namprd11.prod.outlook.com
- ([fe80::5bfd:6afe:a9db:b7de]) by LV2PR11MB868673.namprd11.prod.outlook.com
- ([fe80::5bfd:6afe:a9db:b7de%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 14:47:35 +0000
-Date: Mon, 30 Nov 2026 15:47:14 +0100
-From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-To: =?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>
-CC: Magnus Karlsson <magnus.karlsson@intel.com>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
-	<daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, "John
- Fastabend" <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
-	<memxor@gmail.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	"Alexander Duyck" <alexanderduyck@fb.com>, Saeed Mahameed
-	<saeedm@nvidia.com>, "Tariq Toukan" <tariqt@nvidia.com>, Mark Bloch
-	<mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Michael Chan
-	<michael.chan@broadcom.com>, Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
-	<bpf@vger.kernel.org>, <netdev@vger.kernel.org>, "Stuart Clark"
-	<stuclar@meta.com>, Stanislav Fomichev <sdf@fomichev.me>, Simon Horman
-	<horms@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, Mina Almasry
-	<almasrymina@google.com>, Song Liu <song@kernel.org>, Yonghong Song
-	<yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
-	<emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Randy Dunlap
-	<rdunlap@infradead.org>, <kernel-team@meta.com>, Dimitri Daskalakis
-	<dimitri.daskalakis1@gmail.com>, Bobby Eshleman <bobbyeshleman@meta.com>,
-	Mohsin Bashir <mohsin.bashr@gmail.com>, Kees Cook <kees@kernel.org>, "Breno
- Leitao" <leitao@debian.org>, Maxime Chevallier
-	<maxime.chevallier@bootlin.com>, Tao Cui <cuitao@kylinos.cn>, Vadim Fedorenko
-	<vadim.fedorenko@linux.dev>, "Mike Marciniszyn (Meta)"
-	<mike.marciniszyn@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, "Jiayuan
- Chen" <jiayuan.chen@linux.dev>, Martin Karsten <mkarsten@uwaterloo.ca>,
-	Nikolay Aleksandrov <razor@blackwall.org>, David Wei <dw@davidwei.uk>, "Pavel
- Begunkov" <asml.silence@gmail.com>, <linux-rdma@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net-next 08/15] xsk: Receive in the device's buffer layout
-Message-ID: <aw2Mct5zt+68akXR@boxer>
-References: <20261124112707.118678-1-bjorn@kernel.org>
- <20261124125654.183091-8-bjorn@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124125654.183091-8-bjorn@kernel.org>
-X-ClientProxiedBy: DUZP191CA0058.EURP191.PROD.OUTLOOK.COM
- (2603:10a6:10:4fa::18) To LV2PR11MB868673.namprd11.prod.outlook.com
- (2603:10b6:408:422::13)
+        d=gmail.com; s=20260707; t=1796050232; x=1796655032; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B0B0wSHJ5vjknORh+V6QdK+ooXOq3/1az0+gbryey+w=;
+        b=Rs75bX356aRKYjcWSEJcJJtH89SPbiDTnzf9LlepZs46h9YP/FnEEUdbez3tS5bTcY
+         ht3Toxuk4temvlNXh7nNjjqKD6sGTahywGXt4Z3bbIRso7BlFReZbD96nl7qaByGJGWH
+         Movh5Iep2ysuI3yep5M/JJpa2R2Dg2frkufrbVipM5AJC/OoFVOkQdnfAvqG+IM1ca/b
+         ax4pR503N2LSHfUAHNaP42V1OlHoLjSyBSEke+0403TGfOFLGtzvww9huQeDHMAq+Sp1
+         +a1xn8+M5xaeQqtMEG1djXu+fwIm5VDl0Js31HOXxHqByTGwp7Gt1H4TTHH2fW4xsHZC
+         YqbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796050232; x=1796655032;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B0B0wSHJ5vjknORh+V6QdK+ooXOq3/1az0+gbryey+w=;
+        b=l5MIhDMcWyGEG6Zp4/notPp06d0sO6int1YxApjRRt3+xtDoyYk/KhKZjPGJKcIgHn
+         Hn2lIwlHUoTwVklJFngHlIc2EswQVDg81LSJx0zlLtb/vuULADkOu8pPZse0SamrbGdo
+         G5TKeyweGkNeMTto4yi8Nx+JjRsW0uie6VT6B99hossHOaQu7z/ooykzs+ZmWEaY7/rS
+         C98MEJhyMK+i+2z0Rp1Kvao3onw5lB52HQa4OueXNHldPe7EbdBrty/V5/iQk0QVA/IV
+         llEDpRxtGLXmG2+vHha68j9kSbrIYC6lfJ3tbReINpc37/Gv6K4mo/MShe6kWcfSR++o
+         +d0Q==
+X-Forwarded-Encrypted: i=1; AL+hErHTbVCqu9GSb46Rn+p8Phd5C2sGJfCojC9MlT0Y0qkBP2V05hCtbWfOwWn/36p6hUYRuLVw19nZ16J3@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Rqn6pxGkBoCcvcDOEok8YHxQn3/cKcAQk5upxGhgKgjZcFi/M
+	k3AH5houLDmkzWcyme06sK/zjoYRdVhqBLtVt6Mww+hsxd6+0FD7FG7G
+X-Gm-Gg: AZFdTZcONEN8rWQWRJiEplvdnTEtYedCQOtRdp3p5M6zdm7gpVU4ABHizUsof91XBib
+	s34ZxGM03tlp6Reb2z2KVrob6WAQBriZxb4KU/lHTAzTzfBoocSUElSomj/284wXkGd1QM5MwD4
+	K0qgKFaSc1yPKtxhHzdecR+/zBmOL23JshgvU2yW2FpGG53LPBCae+gzjvDJuVN+uOKiTyxuD7c
+	cqrvENKewgjahUm40pgIHOfO4LwYAzHUE8CLspWaKphQjGcYZjLd8jyogVI58MHc490rU8NCtDc
+	EAwd30qHMCf3ZbRRMaO5KN/MPbdn/lBLgqene8GnLKqmSyEADDyQnY/j5gZ/xnK5/xEkI6uFzOm
+	dKF/EOl+B11LR9IBkcRvRh1iiOrPWGeIkraP7DhjJ5xO79If+ghlmWlGoqaEF8xYtN/SjqGyuZt
+	RhiS9GGrw6xS0wVJ2h4Hl1w1YuRSbkJw+Ct/DCYW4ywUfoCtzTWGikHmQ0N/xocRO3Tw69rERHf
+	zkYHMDJhnNEmjF7BDhu1TkEwbOz7QLsSrNWDtNaLkZaZK2Tb5HYVdjv8o9nN7yfCsmZPX1nMC8i
+	wxc4gf+EYHgFPTtcNYkcev0SCyaGS6Cl
+X-Received: by 2002:a05:6a21:6f89:b0:3e2:7225:d14b with SMTP id adf61e73a8af0-4014c94c9famr35579326637.72.1796050231794;
+        Mon, 30 Nov 2026 06:50:31 -0800 (PST)
+Received: from thangnn-ASUS.. ([2a09:bac5:d45c:2e1e::498:28])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d0332bfsm18398602a12.22.2026.11.30.06.50.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:50:31 -0800 (PST)
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+To: Allison Henderson <achender@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Santosh Shilimkar <santosh.shilimkar@oracle.com>,
+	Sowmini Varadhan <sowmini.varadhan@oracle.com>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	rds-devel@oss.oracle.com,
+	linux-kernel@vger.kernel.org,
+	syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+Subject: [PATCH net] rds: free zerocopy cookies when the socket is destroyed
+Date: Mon, 30 Nov 2026 21:50:25 +0700
+Message-ID: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -162,252 +105,88 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB868673:EE_|PH7PR11MB6548:EE_
-X-MS-Office365-Filtering-Correlation-Id: 818be9fc-b00b-420c-2d0a-08df4ef0df35
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|5023799004|4143699003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102130727099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261102123227099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: 46uv0aSKvVpZSxD8EI6981JDXbP4HdUE5x7Qq8Chy79Z2DpyFuONgSDdrCIQT2V1ZvMcm+OwDu9f8YZSjLhJ3eDofZc66tKTNaRpUhEH/3NErB8DnH+AFbTMJ0jmVOHJGQFTcF/55IoMr+vmya1L5jdVQQtk1te+NDukz//9+NVmLO0KB7Jq9wXtm/p/gjij10k3csN1sL8H5AizTuue1islRH9YlD8eDG/fuukVf4qjehkNFvYQR+IpjY+ANnkAt+nYUNHYbdkRf98u+WfeENXGqaynUgRQtMteKfvmBK+cZj0FH/BIc2Ax2aghSOstiOGm97PeOJn2VD/KtXS5Vp6XJRpyGPLc+RchbVruI+amzKqUh2d3crVtCw2uwei+3wxNyY/rM7hWFWX36HO2PMY9XbN3AzwFbXyG+dntRlbdPa7keg1TvYThgVgVc4OF1Cs94bYQiyhC3PSlM3uZeZzsvfb+CdElio0/xW2Is3e63Se7aHEBH6xPzL79/7VCYZJDhaaPNBaxmtCe0zdN0vQ5gYFrNXsmvU/YDPJKnfI/UUnSrJIUiYpPVle4FRswYuGutzj23RHJ7qJOORb94vbe1WDf86QIHu2yTGecOgZ1BpKgFx18V2NlnRPqN8XR9wCvd0egQzwHe+mwRepN1rVvHjYKX9XmJb6e4js+kVo=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB868673.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(5023799004)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102130727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?6AImqVMihgc9+zTEB9hNiPvxyoQXorwAeN0xKyq+64GnL7zUZVpKyzrDVd?=
- =?iso-8859-1?Q?oCu64XR99u2JDXZGAmPxSoRCoCjx20jyW1b4744AqXAk4QwmVA8q3kfziJ?=
- =?iso-8859-1?Q?7Qbjm9W/PmW47cPP8nIIZ/UIE3NQWvOg+n5jZlE+8DVEkbyfgRQVpFckvV?=
- =?iso-8859-1?Q?Y3UZYG6MlFBM185UymEZtG4tHEcD7rS9RoKdFQ1hfBdBnpgxcDAAZEmRl9?=
- =?iso-8859-1?Q?08PPoNVIgcd34TW9VlRZZHW4SbniOOE1bn58y2SCQIBHoerrGfNqqBo6Ij?=
- =?iso-8859-1?Q?tLAURC7v2AntY2mlpdwpFakKTWpN/2H7fC7nRqmbnmV51AbMSlIXJT4uOl?=
- =?iso-8859-1?Q?ayVHusnQti+vZFh4K0eH9c59jru6hoJHQ+EqSBOUNu2Ofy7dRDkWebnWIh?=
- =?iso-8859-1?Q?QpSyhLqQdpsZ4VgPsWzqTdLdgTa0wBQlBPIVzFnOOvwdydc8C8PCdcs/17?=
- =?iso-8859-1?Q?Lb0H2URywfmbaLx1c5GUKuQcign6thCaVMOg6hajQhoHEisoBekhKcHUTg?=
- =?iso-8859-1?Q?xNHqny3dBvRfwIGWOGDyeuJcLNqoQ3NnTEwSegTYmIjzSIL8tJRCtZHCzF?=
- =?iso-8859-1?Q?Ua1MMVWeshubmKDXXfbkCKm1McN1SxuhOTV3VDhn1CP25RtQCkNCsUdlx/?=
- =?iso-8859-1?Q?QZBXQFVp+1Hwx8sQ6HWxlLb72K2smWwiUKQwQHxnOPOukUF3rqtt2YTD2K?=
- =?iso-8859-1?Q?fIeNVBdvOwpyVRXnME4NfkYoMbutkVYXgW5bXv0LMkXDIYetcDWdVyurmD?=
- =?iso-8859-1?Q?3zWFpR5ALYUUvsxozucU0vOByVGZNmpjUAdwD1wcSTcqxU3yQAjoFvV7BG?=
- =?iso-8859-1?Q?5SZcQEeawAH8r1WVDITqW8Da97wemE/SAWDyXk0Mmw+8pykg6CSmQCp8xy?=
- =?iso-8859-1?Q?2YmFUIWWj0r1TMKXwytj4mrlDQMhrZ2/MI5xlBNB/n13mucMKKs8sj2oBa?=
- =?iso-8859-1?Q?CKe1Fa3i0s0LN9QskPL23zAFUfmJXWcqTz3gL7w3RbQRLaGKUAisEz0mCZ?=
- =?iso-8859-1?Q?MFAk+QDMj4HZZg9z6+W5dlmzSsDfadjFRFcu11DKToYEoEkSIuULE+1e2K?=
- =?iso-8859-1?Q?UzPwrCuJ0/5knptRbvkdxhOgUal+tY7sXV9T3T/5dAfwlUc2O7GziWFSCa?=
- =?iso-8859-1?Q?nd6LZn3w0TAOmBgs4dQBU5BJaVRIF6S7TFTn+pKIwdEMgZkhlnXi572Xxv?=
- =?iso-8859-1?Q?WvIx8I8R1GusyuCSfDmn5kjBpMOlQWaKrnjiO47lGIus88M/t5rImge+Oy?=
- =?iso-8859-1?Q?Ssqc0EdtMnLxHvX/tG4imsoalQTHF/GHsjiWn/M0+vw4WJMkWuX7CyFl9f?=
- =?iso-8859-1?Q?K7/GmiQB3K9VDRDRzWkZz5kWjCOEHh2P3r6DszAH4Kxq0uyzTwHsiN4QAg?=
- =?iso-8859-1?Q?1BwZNMYSKw5irbXRHVmUNk7BOTd/MJfCFq5U2tfP0ADgI2YUQ9qK6Skvdk?=
- =?iso-8859-1?Q?0xP84sLp+0Sc1T0S2eeJX1toowE3bItJCYKpQMi19u1AlqIxifJqk5a5lL?=
- =?iso-8859-1?Q?HwTqBzPBrfdo5U1ofvr1Vab0pZU9r+ZdSPKy+OfS68ctzNsO38PDu3VivY?=
- =?iso-8859-1?Q?yUQA2DnZuL/UAmRC289VLa9xuJS5m0bD41eqPl1aRnMCFn5lq7V8kpZGi4?=
- =?iso-8859-1?Q?jAbe5JLhWrXUwzTCHVpaRcTmEEYVRJ8m2k8Rj29QXCC+Q5qWWsukFaILxD?=
- =?iso-8859-1?Q?nnNllLXvpjEWAkZsQXpuC6lWXlPTg7mSLJyAZOldNkZiDWLqGxC9mpnDds?=
- =?iso-8859-1?Q?Adfonv9lO24X5CbLX3+y0O/SnlXdrTahM4kT91lz/s88pOzFasqKczwTW7?=
- =?iso-8859-1?Q?WIRMi84RotguYuyVvGsI3Wlu1Vf2wNk=3D?=
-X-Exchange-RoutingPolicyChecked: L2oTok1KWOrBLeDT96SgU79uXr755PNVytXvvMGhlZFMHeqeimuOEVUh6eqDRyvsGOvlCdzNdaZnE88vmqMQyIwRU5+rLmuC0YFrUW1hGgbduQEQmVlgQM/sBnMoZoyszKrMzRuZpVYNWXrpdauZw/LYQ1GebjyvdFe/MrW0KPaVjQrGavqfxm8gvnaN37Yqb+2dMsUginwqc59lQu0KQPXSusviyoz0sFKcLNJRGrEnMErIgHHiLcTzOiv0ovIdHRbIOr7E9rzrxmTtvOdqOhgYBD61975GtvEa3RfP198M9m/eLYLMMubGuZyix3Ff0+QXPTUWnLuN+gFWEuFUgg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 818be9fc-b00b-420c-2d0a-08df4ef0df35
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB868673.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 14:47:35.5406
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WzX+J6+9XXRLEcaygmQIFxZF2v+Iohz6sv/TddEAeYkK7i2Dz29JRyhfCrAiWa1kOr7l+uJM2et+tjQeAA20BtjEexHlYXBxbdyY0d9qtds=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6548
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 01:56:43PM +0100, Björn Töpel wrote:
-> Currently, userspace cannot use the device's buffer layout of the
-> previous two patches.
-> 
-> Accept XDP_UMEM_DRV_LAYOUT at UMEM registration, with aligned
-> page-sized chunks and no headroom, and install the provider when a
-> socket with such a UMEM binds to a queue.
-> 
-> A queue in the device's buffer layout has one receiving socket, the
-> first that binds with an RX ring. Another socket with an RX ring gets
-> -EBUSY, also after the receiving socket went, as nothing would fill
-> its RX ring. Sockets that share the UMEM may transmit in copy mode.
-> The provider goes when the receiving socket closes, not with the last
-> socket of the pool, so that the program can be detached right after.
-> The UMEM has no copy mode, so a bind with XDP_COPY fails, and a bind
-> that cannot install the provider fails instead of falling back.
-> 
-> recvmsg() and poll() wake the queue NAPI when the RX need_wakeup flag
-> asks for it, as they wake the driver for zero copy. A wakeup that
-> races with unbind finds no queue, and recvmsg() returns -ENETDOWN. The
-> queue NAPI changes the need_wakeup flags while sendmsg(), recvmsg()
-> and poll() read them without a lock, so mark those accesses, and let
-> poll() read the flags once.
-> 
-> Signed-off-by: Björn Töpel <bjorn@kernel.org>
+rds_release() frees the zerocopy completion cookies still queued on the
+socket, but more can be queued after that. A cookie is only queued when
+the last reference to its message is dropped, and rds_send_drop_to()
+does not wait for references held elsewhere:
 
-minor comments
+ - over loopback, the receiver's queue holds the message itself, so it
+   outlives the sender if the sender closes first;
 
-> ---
->  net/xdp/xdp_umem.c |  5 +++
->  net/xdp/xsk.c      | 82 +++++++++++++++++++++++++++++++++++++++-------
->  net/xdp/xsk_sink.c | 25 ++++++++++++--
->  net/xdp/xsk_sink.h |  1 +
->  4 files changed, 98 insertions(+), 15 deletions(-)
-> 
-> diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
-> index cd8643360eb3..5989e5e0e17e 100644
-> --- a/net/xdp/xdp_umem.c
-> +++ b/net/xdp/xdp_umem.c
-> @@ -153,6 +153,7 @@ static int xdp_umem_account_pages(struct xdp_umem *umem)
->  		XDP_UMEM_UNALIGNED_CHUNK_FLAG | \
->  		XDP_UMEM_TX_SW_CSUM | \
->  		XDP_UMEM_TX_METADATA_LEN | \
-> +		XDP_UMEM_DRV_LAYOUT | \
->  	0)
->  
->  static int xdp_umem_reg(struct xdp_umem *umem, struct xdp_umem_reg *mr)
-> @@ -207,6 +208,10 @@ static int xdp_umem_reg(struct xdp_umem *umem, struct xdp_umem_reg *mr)
->  		       SKB_DATA_ALIGN(sizeof(struct skb_shared_info)) - 128)
->  		return -EINVAL;
->  
-> +	if (mr->flags & XDP_UMEM_DRV_LAYOUT &&
-> +	    (unaligned_chunks || chunk_size != PAGE_SIZE || headroom))
-> +		return -EINVAL;
-> +
->  	if (mr->flags & XDP_UMEM_TX_METADATA_LEN) {
->  		if (mr->tx_metadata_len >= 256 || mr->tx_metadata_len % 8)
->  			return -EINVAL;
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 0753fac8d4a8..c015894a6ccb 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -55,7 +55,8 @@ void xsk_set_rx_need_wakeup(struct xsk_buff_pool *pool)
->  		return;
->  
->  	pool->fq->ring->flags |= XDP_RING_NEED_WAKEUP;
-> -	pool->cached_need_wakeup |= XDP_WAKEUP_RX;
-> +	WRITE_ONCE(pool->cached_need_wakeup,
-> +		   pool->cached_need_wakeup | XDP_WAKEUP_RX);
+ - rds_send_xmit() holds a reference to the message it is sending, and
+   may be running in a worker or in another socket's sendmsg().
 
-could the ONCE'ing around need_wakeup be sent separately out of the set maybe?
+rds_message_purge() then adds the cookie to the closed socket and drops
+the message's socket reference. Nothing empties the queue again before
+the socket is freed, so the cookie is leaked:
 
->  }
->  EXPORT_SYMBOL(xsk_set_rx_need_wakeup);
->  
-> @@ -72,7 +73,8 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
->  	}
->  	rcu_read_unlock();
->  
-> -	pool->cached_need_wakeup |= XDP_WAKEUP_TX;
-> +	WRITE_ONCE(pool->cached_need_wakeup,
-> +		   pool->cached_need_wakeup | XDP_WAKEUP_TX);
->  }
->  EXPORT_SYMBOL(xsk_set_tx_need_wakeup);
->  
-> @@ -82,7 +84,8 @@ void xsk_clear_rx_need_wakeup(struct xsk_buff_pool *pool)
->  		return;
->  
->  	pool->fq->ring->flags &= ~XDP_RING_NEED_WAKEUP;
-> -	pool->cached_need_wakeup &= ~XDP_WAKEUP_RX;
-> +	WRITE_ONCE(pool->cached_need_wakeup,
-> +		   pool->cached_need_wakeup & ~XDP_WAKEUP_RX);
->  }
->  EXPORT_SYMBOL(xsk_clear_rx_need_wakeup);
->  
-> @@ -99,7 +102,8 @@ void xsk_clear_tx_need_wakeup(struct xsk_buff_pool *pool)
->  	}
->  	rcu_read_unlock();
->  
-> -	pool->cached_need_wakeup &= ~XDP_WAKEUP_TX;
-> +	WRITE_ONCE(pool->cached_need_wakeup,
-> +		   pool->cached_need_wakeup & ~XDP_WAKEUP_TX);
->  }
->  EXPORT_SYMBOL(xsk_clear_tx_need_wakeup);
->  
-> @@ -817,9 +821,16 @@ u32 xsk_tx_peek_release_desc_batch(struct xsk_buff_pool *pool, u32 nb_pkts)
->  }
->  EXPORT_SYMBOL(xsk_tx_peek_release_desc_batch);
->  
-> +/* Context: RCU read side, see xsk_sink_unbind() for a sink */
->  static int xsk_wakeup(struct xdp_sock *xs, u8 flags)
->  {
->  	struct net_device *dev = xs->dev;
-> +	struct xsk_sink *sink;
-> +
-> +	if (xsk_drv_layout(xs)) {
-> +		sink = READ_ONCE(xs->pool->sink);
-> +		return sink ? xsk_sink_wakeup(sink) : -ENETDOWN;
+  unreferenced object 0xffff88812a3e1880 (size 64):
+    backtrace:
+      __kmalloc_cache_noprof
+      rds_message_copy_from_user
+      rds_sendmsg
 
-nahh. return xsk_sink_wakeup() is enough.
+Free the cookies in rds_sock_destruct() instead. Each queued message
+holds a socket reference until its cookie has been queued, so none can
+be added after that. The purge doesn't sleep, so it is safe in the RCU
+callback that destroys bound sockets.
 
-> +	}
->  
->  	return dev->netdev_ops->ndo_xsk_wakeup(dev, xs->queue_id, flags);
->  }
-> @@ -1418,7 +1429,7 @@ static int __xsk_sendmsg(struct socket *sock, struct msghdr *m, size_t total_len
->  		return 0;
->  
->  	pool = xs->pool;
-> -	if (pool->cached_need_wakeup & XDP_WAKEUP_TX) {
-> +	if (READ_ONCE(pool->cached_need_wakeup) & XDP_WAKEUP_TX) {
->  		if (xs->zc)
->  			return xsk_wakeup(xs, XDP_WAKEUP_TX);
->  		return xsk_generic_xmit(sk);
-> @@ -1458,7 +1469,9 @@ static int __xsk_recvmsg(struct socket *sock, struct msghdr *m, size_t len, int
->  	if (xsk_no_wakeup(sk))
->  		return 0;
->  
-> -	if (xs->pool->cached_need_wakeup & XDP_WAKEUP_RX && xs->zc)
-> +	/* A sink socket receives without driver zero copy */
-> +	if (READ_ONCE(xs->pool->cached_need_wakeup) & XDP_WAKEUP_RX &&
-> +	    (xs->zc || xsk_drv_layout(xs)))
->  		return xsk_wakeup(xs, XDP_WAKEUP_RX);
->  	return 0;
->  }
-> @@ -1481,6 +1494,7 @@ static __poll_t xsk_poll(struct file *file, struct socket *sock,
->  	struct sock *sk = sock->sk;
->  	struct xdp_sock *xs = xdp_sk(sk);
->  	struct xsk_buff_pool *pool;
-> +	u8 need_wakeup;
->  
->  	sock_poll_wait(file, sock, wait);
->  
-> @@ -1489,13 +1503,19 @@ static __poll_t xsk_poll(struct file *file, struct socket *sock,
->  		goto out;
->  
->  	pool = xs->pool;
-> +	/* Drivers change it from their NAPI */
-> +	need_wakeup = READ_ONCE(pool->cached_need_wakeup);
->  
-> -	if (pool->cached_need_wakeup) {
-> -		if (xs->zc)
-> -			xsk_wakeup(xs, pool->cached_need_wakeup);
-> -		else if (xs->tx)
-> -			/* Poll needs to drive Tx also in copy mode */
-> -			xsk_generic_xmit(sk);
-> +	if (need_wakeup) {
+Fixes: 401910db4cd4 ("rds: deliver zerocopy completion notification with data")
+Reported-by: syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=b3f058b8e3b0d80d5bfb
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+---
+Testing (QEMU, 4 vCPUs, kmemleak and PROVE_LOCKING, on net e2fb9368a416):
 
-code flattening maybe?
+I used my own test program rather than the syzbot reproducer. It sends to
+a local, non-127/8 address, so the sockets use TCP but the connection
+uses the loopback transport.
 
-	if (!need_wakeup)
-		goto or_masks;
-	
-	if (xs->zc) {
-		...
-	else {
-		...
-	}
+ - Sender closes before the receiver reads, 51 messages. This needs no
+   race. Leaked cookies: 51 before, 0 after.
+ - 8 threads that each open a socket, send to it and close it: one run
+   of 400 sends, then three of 40000. Total leaked cookies, including
+   the 51 above: 2243 before, 0 after, in each of three boots.
+ - Cookies are still delivered to an open sender: 100 of 100, both
+   before and after the 40000-send runs.
 
-or_masks:
-	if (xs->rx && !xskq_prod_is_empty(xs->rx))
+Lockdep reported nothing up to and including the 400-send run. The
+40000-send runs then hit "MAX_LOCKDEP_KEYS too low!", with and without
+this patch, which turns lockdep off. The trace points at workqueues that
+__rds_conn_create() allocates and destroys, so it is a separate issue.
 
-> +		if (xs->zc) {
-> +			xsk_wakeup(xs, need_wakeup);
-> +		} else {
-> +			if (xsk_drv_layout(xs) && need_wakeup & XDP_WAKEUP_RX)
-> +				xsk_wakeup(xs, XDP_WAKEUP_RX);
-> +			if (xs->tx)
-> +				/* Poll needs to drive Tx also in copy mode */
-> +				xsk_generic_xmit(sk);
-> +		}
->  	}
->  
->  	if (xs->rx && !xskq_prod_is_empty(xs->rx))
-> @@ -1585,6 +1605,29 @@ static void xsk_delete_from_maps(struct xdp_sock *xs)
->  	}
+This does not apply directly to linux-next, where net-next adds code next
+to the line removed from rds_release(), but a 3-way merge is clean.
+
+ net/rds/af_rds.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/net/rds/af_rds.c b/net/rds/af_rds.c
+index fb6b8ddb2d111..2e4d7888c9851 100644
+--- a/net/rds/af_rds.c
++++ b/net/rds/af_rds.c
+@@ -78,7 +78,6 @@ static int rds_release(struct socket *sock)
+ 	rds_send_drop_to(rs, NULL);
+ 	rds_rdma_drop_keys(rs);
+ 	rds_notify_queue_get(rs, NULL);
+-	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+ 
+ 	spin_lock_bh(&rds_sock_lock);
+ 	list_del_init(&rs->rs_item);
+@@ -672,6 +671,9 @@ static void rds_sock_destruct(struct sock *sk)
+ 
+ 	WARN_ON((&rs->rs_item != rs->rs_item.next ||
+ 		 &rs->rs_item != rs->rs_item.prev));
++
++	/* Messages hold a sock ref until they have queued their cookie. */
++	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+ }
+ 
+ static int __rds_create(struct socket *sock, struct sock *sk, int protocol)
+
+base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+-- 
+2.43.0
+
