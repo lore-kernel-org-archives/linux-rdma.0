@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796024470;
-	b=bJkiw5JyzZU78cY9joNErx2Hbme9dtUm1tLpRIdGsTIy9Oy7YNsNsog9XJ/SrGzs4G3E
-	 YPP3UGLWHTcbPsLWk2YO5wQuSDCGDnKsDtCbmjqBQBPRPebEPGD4VJbdWZLbw3Qzo4CXM
-	 o6QDKpvzfpx2ncaj2FDtV9xFCq8qsqCRTFO0mL0oStpvgbyrfmNFlYn3OkJbHeReIRvjA
-	 vLideFIPtTxWtK7WkBMhKarTcutOA19VqyQAFjHQt1JxsQ1oGMs6McfRn4j9aWR5puVfu
-	 3DiU6j5GMeLGYLXvMNqw58CJ5Gv69JcbaJTn0VCDNFlqkrqirylWdOpTvn4lFu9p+Dw==
+	t=1796024987;
+	b=mDKcbkO+W6mR4NIG6oOXyJWYi+opCrUWliZ6+/or6T6ERWkYsQXlV0gdAkHnRDjrtoNT
+	 hnPN9oYqsryJW0/0aMUntMKtLyeHijkt4r/79MQ8sN3uUaiK43KCRr6Qs1yAMUkVsD9fy
+	 1T0Gi0cUy56Jsa1ex954qGP4brN330+QgpyJZdBeRpCjS10DtozkAXdWGTRGGTf/MTDwh
+	 Q8nKBIQ25A09DMWXafvNBX21MXMMpeMtcx1Kgjqd0ePgB3f6vMK1uUyMKB9/CHPbAST6b
+	 ZGOO3uz7EktfbML1gebZRpXDlr6C9wuOjcJDqQE6iRcoElQHiDtVM1VE4wqR2xBP5oQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024470;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024987;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=r5dk+3YzptDjdVSIaekLsqRC8o74AE0KD3I9sD5IJ6w=;
-	b=xvBuYP1aCzsJ5K9m8irPN8TdoSBL3cPuvbXpB+7Jzs/17dgsbXS1eBnn1yAfK1aSb4sY
-	 jAgW8xi+OMRom2DjgRaw7hJyx57qDioeEc4gEeO3NFRI79vrNtrktyb1iWSJf4BuXBIjD
-	 R2i4bgfibF7mypM9U2NrHty2YK1bY4kvYHfNoMtRTFY2i/92nbzALDZ8T8VMkRCEclhnb
-	 34Eh85KtmakEzFgFWeujBaxgX4fVW71XEBwbJgHb561WM62JrOk2rDTc6LLWXpdkRnX5H
-	 WdjH4C4H9R8Un9U5wGUFroUe4Z3//epRqmX+SWVYcjgwCcPrFcdHI2FnOiyjUyugoYg==
+	bh=djdoMajooFklm3A90Yv3P9gxHY1SwLTeSwkRgG+vC8Y=;
+	b=PijETcstBDmfc5DpffebP70SGqHAqYgBiDiZq9BWMQly6Mb9go69ns2Hqao8krShhJzO
+	 Z991iWgAO1vx6ugWl+LWHZMod5cxcpFyRDin/XHZR2XkObvqzjSdSPD+mt9cZlnlJJioh
+	 8nzNW0DhSss6iZWZayJetq4D/R0+3mjzu7l7I3iZkipw+ODxVfD+PJe4dWvzl6cVcCMWG
+	 Gsb4vPgfCc3RM/CRBO626WOKHLObKQMS3EZn4Pho5O3IF60YD68ofbknqPq7mfXrwL7/5
+	 GlLYaYM104w6Sz0mFiLC9dVKq6PC5FFmBYOtC7nqLEObbUHCotX91rcfYLzEmHkzPBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=S6Y0DBJ5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.15
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010015.outbound.protection.outlook.com [52.101.201.15])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cVTDC9p1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.12
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010012.outbound.protection.outlook.com [40.93.198.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCCD606A31C;
-	Mon, 30 Nov 2026 07:41:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCCD606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6AAB606A31C;
+	Mon, 30 Nov 2026 07:49:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6AAB606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=S6Y0DBJ5
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cVTDC9p1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=B9ZbS3jn+6oUaZRrgVvIz5LgRyrRFNxPuLuc4pXHJgSCO4oTGKjjYne8KYJI12cdqrdaJRzAQ7DbAPWx6eAvbUyxbGZmpIKY+SXjlNV5b/k5n/LU5fcGBbahkxNGOqmVE23ogACOSwuyM3OxXDbtJUu/s+z/QMBlqjw+yRT4eMuKsRKhMUBRyWXtLdJ1C2ivTQ7ERZ5OMlCsRwBP4Lal80z+8DIoDrG9Azbxar28JZ9myaFGP4LWsWC0b7vCTHN5ZpdUNt2rsKzG6fWSZDj5vQljD0WLifB8ALTabQXWdfqYSqlpYzQQRyuMkzctDYl2F8C8TJN6YxZRHQTBYwIjiA==
+ b=H8Jhgrz4DrJIzkFyRKL0ySYAyBCmnVmW4kJK+2ZGr/xZGSNUebix5dnFFUsrNNSDqaOcreWzhMqYh6CX/vUTcz9AEKXTCMTQcm6ykCyjC8kFBq1qOzufFlOfmGbJUGfln0D216RVi0d5mbgrZ0LyDE8HzcYPBi0B471/xAOmYWEzVElJ2FcBnnKmaqq62j8Q2QhS5f3Z1pt40/kUfA97s7cs1qmNAe6o62IDemlybukQNryA8KMiZJEI6hGujvQEU4onCK4yrvy3JBDVfabE/aTk5O4r/aDcV41j1R7iohNqDB8Uy5eXv8fJQ0SxoCF5WzFtBseAdnS51OYEDwu1FA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r5dk+3YzptDjdVSIaekLsqRC8o74AE0KD3I9sD5IJ6w=;
- b=hw749YhfzB+aqAq0nrBVwAlANdOTXBLuZBGmtXHjk3XaI0nPtHzndzKk2xbXfeQpv4rl6D0RlY1xVw44RfpbjA1LkphULANU0U0gNxBFMIpqGe9wHO6GyRB0MciZbUpeMdxWyMTbRI/Uw2IJ0tDEgVf1jFrlhRuof2ZFDodoYextoYyY7j9gQTxikK9pahg7+hLVnYIgZvCx1tcsKs4rEJCF58MeClQfPbbOYARfDc4cryupPfby6ax+dnCrkJcozGUREycuHPv/BCojeUCpD1jzl9RUi3fBH2cVMSVKzFfcz4GtZqQX8JpmL9LWyLIYJHiBKAJ3XPT1+Fp6KA87EQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
+ bh=djdoMajooFklm3A90Yv3P9gxHY1SwLTeSwkRgG+vC8Y=;
+ b=aLQ4orP8j4pBRh4WcqgWUZtIl/rK5B16WH5SwxUPnKX/sfA0XzIQsOoaUm+2V3PfjJYYUgbEJ5yM57x+eW70UgTDfQp4cefyvmd38x2XSGOqEzWfs2DyxadNx8c//Wv/hyetzyU5N30c2eh8l9Fl3bECbrSLHNnPpaF3+3NDTPYC77QX0jRLVtRHcGW1hq7F1Q+E9ki0fY+ZHJim8Yvjc7vRuD14p/VtyhexYRLHXIASeLSeQWfHbXYZginzNaxg7pBkfGghcTC2pkWHqRXt6xXI7ZJk9BgJL3YhRBk19ZYio61cVy/7S9FaIryJ2/shl5C3lTBPhiqQfBG5gWC1Hw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r5dk+3YzptDjdVSIaekLsqRC8o74AE0KD3I9sD5IJ6w=;
- b=S6Y0DBJ5nogLRZ+/AR6Ra5ZIVtufasubSxtrTNUJwtGS/hULhEWZwQkXFzYuX+R8njGQlKdDEVYN1NGjRUppnxKH35bT8UzBWwzrWFJ7q/fVg20YDkDKsfOZdk1Z/1ryuisL4uw7HKlVQdNdmtvQb08T50M77UYcVYSFjG5K9u/nFI1Hgm1CLO84xSCNtyWCeYmftp+Xx9UOl9kVgBfds3NoXrkHdZKK1E5KUCEZRe2cHAXciLYDiaHKZR7kGNU74y4theJAIopFyoLhnG/HXQTz6jSDWW2nYi3P9DF6kO8B0OnvfUqaC2gZ864ynISavpFiV4tbuso9bhDKpVgI1g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by LV8PR12MB9262.namprd12.prod.outlook.com
- (2603:10b6:408:1e7::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 07:41:06 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 07:41:06 +0000
-Message-ID: <922daa79-0cc7-49a0-80f4-095c8c5d99fb@nvidia.com>
-Date: Mon, 30 Nov 2026 15:40:51 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 05/10] net/mlx5e: Drop IPsec tunnel traffic if the
- neigh cannot be created
-To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, parri.andrea@gmail.com, borisp@nvidia.com,
- cratiu@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com, jmassar@nvidia.com,
- kuniyu@google.com, leon@kernel.org, linux-rdma@vger.kernel.org,
- mbloch@nvidia.com, phaddad@nvidia.com, raeds@nvidia.com, saeedm@nvidia.com,
- horms@kernel.org, sridhar.samudrala@intel.com, steffen.klassert@secunet.com
-References: <20261126215614.792598-6-tariqt@nvidia.com>
- <179581873325.3135.13078869091632134545@kernel.org>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <179581873325.3135.13078869091632134545@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: JH0PR01CA0096.apcprd01.prod.exchangelabs.com
- (2603:1096:990:58::10) To SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21)
+ bh=djdoMajooFklm3A90Yv3P9gxHY1SwLTeSwkRgG+vC8Y=;
+ b=cVTDC9p1DgMSC8Ij42vVGgPvo08zyPJxVCtjbhTzCQKU5lLbuXUljxYr+aVx/SGr0j0hRPeiekStuHZQnyabYYJtEs2GJx6XKkB0uI6RTgo5nED77F9FzUAztKEI7RktW/O8N7VEpAw0YOTogID63v6zc6MtWF84LfFnqT823WvIZlP4kgmBKlZeBqmw6hPZPNNshZWG5t5WAo7B/fXWrdo1Kud2/vMGkMrS4KUBNLqIMtT0YExGEBmlU+Wk8BFFteU6sxDkimEx6+EaFEn/qyiUo4KdG6F1M9NuuyZoE0b3gvDuQ/DQFopkVCecLm8S5q225c3mvQRpcwbRzv82PA==
+Received: from PH8P221CA0061.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:349::17)
+ by LV3PR12MB9141.namprd12.prod.outlook.com (2603:10b6:408:1a7::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 07:49:41 +0000
+Received: from BY1PEPF000264AF.namprd02.prod.outlook.com
+ (2603:10b6:510:349:cafe::21) by PH8P221CA0061.outlook.office365.com
+ (2603:10b6:510:349::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 07:49:41 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BY1PEPF000264AF.mail.protection.outlook.com (10.167.242.116) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 07:49:40 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
+ 2026 23:49:28 -0800
+Received: from [10.125.204.195] (10.126.230.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
+ 2026 23:49:19 -0800
+Message-ID: <1b7839bc-e300-4684-a771-5badc8a9c5df@nvidia.com>
+Date: Mon, 30 Nov 2026 09:49:16 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -104,77 +104,63 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/mlx5e: TC, use the owner eswitch for encap neigh
+ updates
+To: <netdev-bot+sashiko@kernel.org>, <tariqt@nvidia.com>
+CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+	<kuba@kernel.org>, <netdev@vger.kernel.org>, <pabeni@redhat.com>,
+	<willemb@google.com>, <fmancera@suse.de>, <gal@nvidia.com>,
+	<idosch@nvidia.com>, <jianbol@nvidia.com>, <kuniyu@google.com>,
+	<leon@kernel.org>, <linux-rdma@vger.kernel.org>, <maord@nvidia.com>,
+	<mbloch@nvidia.com>, <razor@blackwall.org>, <roid@nvidia.com>,
+	<saeedm@nvidia.com>
+References: <20261125210629.239095-1-tariqt@nvidia.com>
+ <179572951791.3135.13703182913006010599@kernel.org>
+Content-Language: en-US
+From: Shay Drori <shayd@nvidia.com>
+In-Reply-To: <179572951791.3135.13703182913006010599@kernel.org>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|LV8PR12MB9262:EE_
-X-MS-Office365-Filtering-Correlation-Id: bc4e3e9b-5b1b-4087-0e25-08df4eb54ae1
+X-MS-TrafficTypeDiagnostic: BY1PEPF000264AF:EE_|LV3PR12MB9141:EE_
+X-MS-Office365-Filtering-Correlation-Id: 44598fe8-d656-4959-3ed2-08df4eb67dab
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261022075727099003|261022105027099003|261022113327099003|261009223027099003|7136999003|11062099010|18002099003|22082099003|4143699003|11063799006;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261022105027099003|261022075727099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
 X-Microsoft-Antispam-Message-Info:
-	mCeCZ4j/XIN/vrQHlrY4Eb15S8CdkxYBOxCAomiUSAc6BPddBXzjtIirtBbVk8uSyGj/bMD+9w6z8GIaCLN1HsQIDxT3LLeqfDQPEfElxPa1P+/7ZQuYj1Ra+eD/w/5svYj3oeDeJ0Gvi2Y+O28ipEImST3k7SSo/y9hUt8FcZGhqidSmtDYioY7AkS3GPSQJvmgRDijj3UOfBsOgfEdX6x6E9qOF/94qof2nW/i1iw9qWvzi/ekrxQj+hcn7WlgB6F84XJgLnVb4cBbaEcxyWxj1+NRsMbGdH7ni8/7cGm6wXbPpaqSmajVl5oftieiKm3RCVvAhyJJSrOXJqki92KBcqgbzwmqrwDab44MVKmOi83vcUIQOM8JMFcVXUmBIKxg9Z37tNDDb3ougaFJAXgPNTHF0KyZod4XsaQMMDOGvkAkZJi2AX19HpBX8rdCcG22WjIKBjgvJjI6T1dt5BhjKcWERI0FQV7AuUXAV0t4kF/XU+FVd4oli+B/9qPuTHEI+1AwpZ7tpjGLYEToBWdymx6TFiY0I4DfHt+Ci+DgM4p7MeHDMqKFtW9iDCoA5SralXjrx2TRiuxOCWtMo9ZYzKQSl8irpg4IL3g31ZQsQa/Sy51dI8nLKsBd0xoWo9Zc5HUs0XzZATj/dtnHueekcqkCBeYdXYpA8RLKDm8=
+	t36DT2k1wOIjFqe/cEiobXB4W46BTrz7jKZ/r9zTsrSo13WFKJ7yaHQ2bo0DI5elh3VtFndgTZ0MS+AraEOIIR4LG6filMiuv5HHE+8VP/rL0DAdvVb3U3Pbt1cHoV5FwAOp+uVYlxTSyWanLd4mfPXYEd4ujfdQ/bcnqhSk3Tzv6ExT2RIqBrawlrCLR6717x5ACPlX1hl00UbTw2dbfIp+U8kETaA4BfbAX8kWW63OW3Loj6ZGxYOpBya+0HHs0jLj58tncIpGNoqDX2MkHZBgCkauoxNvhdGNEMiKUzm3oXwfJiThNqTIPd2DFmDBiRKyqBBdq1gQOpaDmSx/YQvoUjwkbLjWYe3QP4wewNQKEYoSS0OPC/puOAeaZ6i66OyR5sXkX2FNS6vNmU6gUT8KkIqedJAk615O0UTtjqzLdSU7sYTnFE++RBQsqPsMmHT6bi1/qvLhS2/QNVepiZWW6tXSoAuhitEWoZHVom+8x7WqQ2dmgvmyp6teahLoMIO8EKzYVV9bI0LuLF57YFqOcNIfz4p0NSM8/DAPRWc9RCgU/modDyySRQ8AAph91Arvy/zCMIsiaOOQ7EFltj5FEPVru0gf7/2jDsTFFXTxxSyztiG/cSyGKCHSUijiz5nqbOlDrKdt4Z+SkjY6OgEJf1ZSZAE9VFtZEG9p0ZHZRHGQf/+6aZ/aIMfywyZyC6IcwFw+7DS6HR7rmo232Q==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261022075727099003)(261022105027099003)(261022113327099003)(261009223027099003)(7136999003)(11062099010)(18002099003)(22082099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NHYyclMrUFp2UFRhbHA2MndtRnlwMGJkNDZrOVlFelovWWYwK1ZCNDdvdVhm?=
- =?utf-8?B?TzlkSXhsOTd6YzRLOGYzYjIxblcrbUkvMXQzckZScTdISmdBYktEbFcxa1F3?=
- =?utf-8?B?VCtENmYwS1JGTW5IcU5mRjBSY0NOeE5xS1RNeWttWlNCUWIrekRPZWF1ZW52?=
- =?utf-8?B?bGY5WXRGdm1JeHY1RlkrenF4NzJ4aFBnWFNjNWlhYWFlc2U3dEVtbUVFNXAw?=
- =?utf-8?B?WjR1UC9KOWZ6SUJNK3QyNFdmNjdlNXp4VzM3UEI3bU5wUUtIOFRYT3VoT3Rx?=
- =?utf-8?B?eG5xbGdKemI0MnlIamFKWWZFVktlL3dzR2t3b09zaDlDN0xhNTJGL0RRaXcr?=
- =?utf-8?B?c2hyYTFWUS9hc1hhMlhzZjlRVmlCWnhoSE5nRzZpdjQ5TGtwNmRzZlVZbE5h?=
- =?utf-8?B?VkhZazVHMlNwcW12cFZmNm9CbjhEeGF0OVliUS9rVFhBbjFDc0tWR2o5MndE?=
- =?utf-8?B?Um5KWHRFbXFBOWJUQUNwYWJGUENUS0V4aWh5WkhPOFBLZjA5c3d5Y21vVy9G?=
- =?utf-8?B?SWZ4RDY0M2M2dDJxaVN6Uk5tL0dlSmlsWHdSZVl2WXEwVmVSZFVZY3F5ZmZy?=
- =?utf-8?B?MHZ3TkQvR0lVcDhIdzl2UWJvVWFtTEV3bmV5anlVTHVpeVEvZnlVcC9FeTNo?=
- =?utf-8?B?TG9BQjhYYmlyVklmb2FZS2E2OWMzNDFzYTU2dkJDdThqb3YxNXlUQTF4MzAy?=
- =?utf-8?B?THpEQnV3eHEwR1dqU2hrQ1hkZ0Nub0pYTmxYR0dkazljWlZJNnZCdmF1MXdq?=
- =?utf-8?B?Yit6T0FHcWxxNjEyYWx4eTBXNGFzZkJtNy8wdDBKai9PN3BPVFpvU3MxcUd6?=
- =?utf-8?B?Nk9IeTY1QlJwZmM4cDE4aDhUcGFMd1JXTHVVZHEvVW1YSUlWU0J6RFIwZXd2?=
- =?utf-8?B?SUlrNGY2SGJPTlJGZ3E4RldZNXRidHUyRHNWSFFPM2FvZVMvM28zS1ZMZXZj?=
- =?utf-8?B?V1E5cDYzUkx0NDRRUFFBVDdqZHVWUDBJYkl4YndkSW8xS0l5OXJMaFN6cThK?=
- =?utf-8?B?ak9kVExDT2IwUHF0NTFIbUpwTVo4OFF3Uit5OFhXWjJsVytOcGR3S0Q0Z2VP?=
- =?utf-8?B?eGFpTFZ0R2VjS0UwSUJqb1RzWXdzdW84MG1BTHJRWGNxbG9ZTUtwQldXKzBo?=
- =?utf-8?B?c0o5TTUxaUxIaFJ3VlBPRnJ5d2h4L1NnNFMwQzYwbGRrQ01tYmozS2ZYWENI?=
- =?utf-8?B?NmVzUUlpQUM5R0xWcDRpNFQzZnpOVjNrNXFPMnV5NVdtdWw5cExhc0VZK0lD?=
- =?utf-8?B?V1BZWnZXRVBuSmtqYmdKOU1JQUloaW1HWG10VVFQL3pJUW1SaGhzMnllUHYy?=
- =?utf-8?B?UXdyYkhRRnhMajd1cGN6aHJWOVM5SDFEVWgyblJWYmRuQTU3WEJMZlRIdWxY?=
- =?utf-8?B?ejlGR2xkZXErcktBNUxtNHBTVFpzaUZLRFRXSmpaZDFJVmdKOEprN3FYbWJ5?=
- =?utf-8?B?WWI5dGhBcUc4V0RqV1Z4RXZOZVU3c1B4dDFQMXRVYi9WZGJzYnIxeVZMRlcw?=
- =?utf-8?B?d1puRzZ6aU0zTXNWNGpRN0pXVDJQZ1poK1JzZUxZcEg5SmNQbmJsdFZjcG45?=
- =?utf-8?B?RlFIN2tUNGRyeWxwZ1pLVGJwdURzUW9EbDdLU25nTW01alFnN3JiZnB3VGl0?=
- =?utf-8?B?OVYzbXZzNVdEWFRjcVRUbno1YkZjRzNqY0NML2N1NGkySTBWcGJjUnBpS004?=
- =?utf-8?B?WVBHUzFUSEZaWXk2RVpFTVJCWWJ5MldJV2FuYXNkcEpLQ1lrRzYycGZVWTBi?=
- =?utf-8?B?Y1dFT2FHYVI0ZGZBK0l5SVhDcE5ISlpXc21uR0dNMzRaNy9wb3dtV3Bnc2ZR?=
- =?utf-8?B?czA5MytwbU04Q2UwWXlOOVg2UnA0eDVOT2RtSUFQZGQ5dXBMNnlMdHZ5aVhF?=
- =?utf-8?B?V2hqcWg3Sjl2WUJaenB6dGlia3NHQ2ljZDhDeE5maTFka0NDWVlzWWRhN1JP?=
- =?utf-8?B?YnlxQ1dieENQTDg5S2hoUG01Y3RKVzB0cFBaTmQ3QnpyL1djSGE0ck5SejZE?=
- =?utf-8?B?eTRBcmdyZklsS29SL1ZpMDgrK1lncjdnemFVR29YRE9CK2tOVndEUDZnbHgy?=
- =?utf-8?B?UGIxQlZmTnBjdDJqUE1PWkhlblhMdW1wSmJObWRIeHBhZkdEUnZMMFZaRGRX?=
- =?utf-8?B?bjZTdFVaSFNXYlNWNHpGdjN6VVc4MXlIYVAyejUrTFZpeFJ6S1lCUnR2Yyt6?=
- =?utf-8?B?MGFpZTFwSjI3STRYR2ZTVk1RRkR4OGtoT29oRWxnaTJ1WmhJTGtSNkZLYUli?=
- =?utf-8?B?cFRqTGhwMms2ZTlBR2JJTkZaNmx4em1YZ0FRaERENzdWZTZ0M1VheW9yOGJw?=
- =?utf-8?B?NmN4VEdUSHU3SmN1MjM5azJGNDYwT0dzYUdubUxOaGl5KzU0MEdZUT09?=
+	jqYSDyNr3Ib7B84zbbQUZsxTz1K0dkLRKfSmyPsimHpoFNwSFu3hC8ftbvgtf8RIc0QPnYCM2dyWLJY2TEViXtZNgs35x6z4tiGVWlHzaFxzyIGRQxUUxB4FmKmUMa2vqb3R+XC8QbcBNzrGVwaZrW/rPs/NJlcv1dLX7HxtpouYpFyQUfJo/QgqOkC9icavNz4yN9U+zddQgmA7LIoyDW8eHz1QGYWlaD5K454J9NwwwhnKtmFQVBQi2arCSF7pURiyPofJUDLvJ0wVmWpvG9wIOfdxFtmbiQnLJVjUsTiKOkv81jANdlTUC+vIWSS9SCR7Qo0/4/BZrzoKEZz5dFt32e1napgZZaPbs2WLcSJTix1OmDOTp/6+/dnZ1JxJ8QQKPZUVEYuZZzp7Gni+xNxB8KWW9eyHF0+xip/geVX7w+NXuNzR7GT3Kw5rRFxS
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bc4e3e9b-5b1b-4087-0e25-08df4eb54ae1
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:41:06.5134
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:49:40.9077
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Network-Message-Id: 44598fe8-d656-4959-3ed2-08df4eb67dab
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: k9Wkee4rMi0EpKtbWAbTCnyvHcLmhd8uTR3i5Z5+/A737SxQY1TeGkS6os3XiN2EjzMcOOfLYvwwhDgpx5ovKA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9262
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BY1PEPF000264AF.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9141
 
 
 
-On 11/28/2026 6:32 AM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
+On 26/11/2026 23:45, netdev-bot+sashiko@kernel.org wrote:
+> External email: Use caution opening links or attachments
+> 
+> 
+> Thank you for your contribution! Sashiko AI review found 1 potential
 > issue(s) to consider.
 > 
-> Critical: 0 · High: 0 · Medium: 3 · Low: 0
+> Critical: 0 · High: 1 · Medium: 0 · Low: 0
 > 
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -182,187 +168,106 @@ On 11/28/2026 6:32 AM, netdev-bot+sashiko@kernel.org wrote:
 > know by including "pw-bot: cr" as a separate line at the end of your reply
 > (one such reply per series is enough).
 > 
-> - [Medium] The patch only covers the case where neighbour creation fails.
-> - [Medium] Setting attrs->drop = true when the neighbour cannot be
->    created permanently stops the SA's software lifetime worker.
-> - [Medium] The new 'attrs->drop = true' on neighbour-creation failure in
->    mlx5e_ipsec_init_macs() (ipsec.c:371) is not limited to the TX…
+> - [High] The fix does not record the owner eswitch for encap entries
+>    created on a Socket Direct (SD) secondary eswitch, so the neigh-update…
 > 
 > --
 > 
-> net/mlx5e: Drop IPsec tunnel traffic if the neigh cannot be created
+> net/mlx5e: TC, use the owner eswitch for encap neigh updates
 > 
-> This patch moves the attrs->drop assignment in mlx5e_ipsec_init_macs() so
-> it happens before the IS_ERR() check on the result of ipv4_neigh_create().
-> When the peer neighbour cannot be created, the tunnel packet offload SA
-> is now installed as a drop rule. Before, it forwarded traffic with an
-> all-zero destination MAC.
+> The neigh update and neigh-used paths used to derive the eswitch from
+> netdev_priv(e->out_dev). In MPESW, an encap entry of one eswitch can route
+> through another eswitch's uplink, so that eswitch was not always the owner.
+> This patch records the owner eswitch uplink priv in the encap entry, uses it
+> for flow updates and entry release, and keeps out_dev for neigh handling.
 > 
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
->> index ea7a1ae2056fa..4daad648460fe 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
->> @@ -368,10 +368,10 @@ static void mlx5e_ipsec_init_macs(struct mlx5e_ipsec_sa_entry *sa_entry,
->>  	n = ipv4_neigh_lookup(netdev, pkey);
->>  	if (!n) {
->>  		n = ipv4_neigh_create(netdev, pkey);
->> +		attrs->drop = true;
->>  		if (IS_ERR(n))
->>  			return;
+>> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
+>> index 4f9f8beffbc8d..d23cf60613ea7 100644
+>> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
+>> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
 > 
-> [Severity: Medium]
-> Should this drop be limited to XFRM_DEV_OFFLOAD_OUT?
+> [ ... ]
 > 
-> For an inbound SA, mlx5e_ipsec_init_macs() sets src = attrs->dmac (the
-> netdev's own MAC) and dst = attrs->smac (the peer MAC). The unresolved
-> peer MAC only becomes the source MAC of the L2 header that
-> setup_pkt_reformat() adds to the decrypted inner frame:
+>> @@ -871,6 +871,7 @@ int mlx5e_attach_encap(struct mlx5e_priv *priv,
+>>        init_completion(&e->res_ready);
+>>        entry_created = true;
+>>        INIT_LIST_HEAD(&e->route_list);
+>> +     e->priv = netdev_priv(mlx5_eswitch_uplink_get_proto_dev(esw, REP_ETH));
 > 
-> drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c:setup_pkt_reformat() {
->      ...
-> 	ether_addr_copy(eth_hdr->h_dest, attrs->dmac);
-> 	ether_addr_copy(eth_hdr->h_source, attrs->smac);
->      ...
+> [Severity: High]
+> 
+> Does this record the owner eswitch for encap entries created on a Socket
+> Direct secondary eswitch? mlx5_eswitch_uplink_get_proto_dev() redirects to
+> the SD primary:
+> 
+> void *mlx5_eswitch_uplink_get_proto_dev(struct mlx5_eswitch *esw, u8 rep_type)
+> {
+>          struct mlx5_core_dev *primary = mlx5_sd_get_primary(esw->dev);
+> 
+>          if (primary)
+>                  esw = primary->priv.eswitch;
+> 
+>          return mlx5_eswitch_get_proto_dev(esw, MLX5_VPORT_UPLINK, rep_type);
 > }
 > 
-> Before this patch, an RX SA in this state still delivered decrypted
-> traffic to the host, with h_source set to 00:00:00:00:00:00. With drop
-> set, rx_add_rule() now installs CRYPTO_DECRYPT|DROP:
+> SD secondaries also have no uplink representor of their own, as the comment
+> in mlx5_eswitch_reload_ib_reps() says:
 > 
-> drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c:rx_add_rule() {
->      ...
-> 	if (attrs->drop) {
-> 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_DROP;
-> 		rule = mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, NULL, 0);
->      ...
-> }
+>          /* SD secondary devices share the primary's uplink and do not
+>           * have their own uplink representor. Only load VF/SF vports.
+>           */
 > 
-> n is an ERR_PTR here, so neigh_event_send() is never called and no
-> resolution starts.
+> Take a tc flower encap rule added on a VF representor of an SD secondary:
 > 
-> Could inbound traffic for this SA stay blackholed until some unrelated
-> event creates and validates the neighbour? That can't happen while the
-> table is still full.
+> - is_peer_flow_needed() handles this case explicitly via
+>    mlx5_lag_is_sd(in_mdev) && !mlx5_sd_is_primary(in_mdev).
+> - mlx5e_tc_add_fdb_flow() installs the original flow in the secondary's
+>    chains.
+> - e goes into the secondary's encap_tbl under the secondary's
+>    encap_tbl_lock.
+> - mlx5e_tc_tun_create_header_ipv4() allocates e->pkt_reformat on the
+>    secondary mdev.
 > 
-> The commit message only describes the TX case ("add the TX SA ...").
+> But e->priv->mdev->priv.eswitch is the SD primary's eswitch.
 > 
+> On a neighbour change, mlx5e_rep_neigh_update() calls
+> mlx5e_rep_update_flows(e->priv, ...). It looks like that would:
+> 
+> - take the primary's encap_tbl_lock while walking e->flows in
+>    mlx5e_take_all_encap_flows(). Meanwhile mlx5e_attach_encap() and
+>    mlx5e_detach_encap() change the same list under the secondary's lock.
+> 
+> - add and remove the slow path and encap rules through the primary's
+>    fs_chains, for flows whose rules live in the secondary's chains.
+> 
+> - allocate the replacement pkt_reformat on the primary mdev. Later,
+>    mlx5e_detach_encap() frees it through mlx5e_encap_dealloc(priv, e) with
+>    the secondary's priv.
+> 
+> The other converted paths have the same problem. When
+> mlx5e_get_next_matching_encap() calls mlx5e_encap_put(e->priv, e) on the
+> last reference, it would take the primary's lock and call hash_del_rcu() on
+> an entry in the secondary's encap_tbl. mlx5e_tc_update_neigh_used_value()
+> also walks e->flows under the primary's lock.
+> 
+> For SD, the old netdev_priv(e->out_dev) resolved to the same SD primary
+> uplink, so this behavior is not new. Still, the problem the commit message
+> describes stays reachable for SD secondary owners, including SD under MPESW.
+> 
+> Would it work better to record the owner eswitch or mdev directly, for
+> example priv->mdev->priv.eswitch without the SD primary redirection, instead
+> of an uplink priv?
 
-The drop in this path is not limited to TX. Commit 4c24272b4e2b
-added it for the IN case as well as the OUT case, and the code
-before this patch drops both directions for a neighbour that this
-path has just created. The patch makes a failed create do the same.
+This is correct, but this is a pre-existing issue; this patch is fixing
+the MPESW case. a fix for the Socket-Direct will be sent separately
 
-Right, no probe is sent in this branch, there is no neighbour to
-probe. mlx5e_ipsec_netevent_event() still finds the SA, and it is
-switched to forward when a neighbour entry for the peer address
-becomes valid. Until then the SA drops, and no such entry is learned
-while the table is full. A created neighbour that gets no answer to
-the probe leaves the SA in the same state today.
-
-> [Severity: Medium]
-> Does setting drop here permanently stop the software lifetime worker for
-> this SA?
 > 
-> mlx5e_xfrm_add_state() queues sa_entry->dwork once, MLX5_IPSEC_RESCHED
-> after install. mlx5e_ipsec_handle_sw_limits() returns early when drop is
-> set and only re-queues itself at the end:
+>>
+>>        tun_info = mlx5e_dup_tun_info(tun_info);
+>>        if (!tun_info) {
 > 
-> mlx5e_ipsec_handle_sw_limits() {
-> 	...
-> 	if (sa_entry->attrs.drop)
-> 		return;
-> 	...
-> 	xfrm_state_check_expire(x);
-> 	spin_unlock_bh(&x->lock);
+> [ ... ]
 > 
-> 	queue_delayed_work(sa_entry->ipsec->wq, &dwork->dwork,
-> 			   MLX5_IPSEC_RESCHED);
-> }
-> 
-> This IS_ERR() branch sends no probe. Drop is therefore almost certainly
-> still set when the worker first runs, and the worker is never queued
-> again.
-> 
-> If the neighbour resolves later, mlx5e_ipsec_handle_netdev_event()
-> clears the flag and reprograms the rules to forward:
-> 
-> 	attrs->drop = false;
-> 	mlx5e_accel_ipsec_fs_modify(sa_entry);
-> 
-> It does not re-arm the dwork. Would the SA then forward traffic without
-> any xfrm_state_check_expire() calls, so the soft and hard byte limits
-> are never enforced?
-> 
-> Before this patch, the IS_ERR() branch left drop false and the worker
-> kept running. The root cause seems to be that attrs->drop means both
-> "expired" and "neighbour unresolved".
-> 
-> A later commit in the series, "net/mlx5e: Copy back only replay_esn
-> after an IPsec ESN update", fixes the ESN rebuild variant of this
-> problem. At the end of the series, the early return in
-> mlx5e_ipsec_handle_sw_limits() and the missing re-arm in
-> mlx5e_ipsec_handle_netdev_event() are both still there.
-> 
->>  		neigh_event_send(n, NULL);
->> -		attrs->drop = true;
->>  	} else {
->>  		neigh_ha_snapshot(addr, n, netdev);
->>  		ether_addr_copy(dst, addr);
-> 
-
-Yes, the work returns when it finds the SA in the drop state and is
-not queued again. It is an existing problem, which needs a seperate fix, 
-as I said in the reply to patch 2.
-
-> [Severity: Medium]
-> The commit message says this makes creation failure behave "as for a
-> created but still unresolved neigh". Does that hold outside the create
-> branch of the fallback path?
-> 
-> In this else branch, ipv4_neigh_lookup() can return an existing
-> neighbour that is INCOMPLETE or FAILED. Its zero ha is copied into dmac,
-> drop stays false, and no probe is sent.
-> 
-> The route path earlier in mlx5e_ipsec_init_macs() shows the same
-> symptom. dst_neigh_lookup() goes through
-> ipv4_dst_neigh_lookup()->ip_neigh_gw4(), which calls __neigh_create()
-> on a miss. It returns a new unresolved neighbour instead of NULL, so the
-> fallback is never reached:
-> 
-> 	n = dst_neigh_lookup(rt_dst_entry, pkey);
-> 	...
-> 	neigh_ha_snapshot(addr, n, netdev);
-> 	ether_addr_copy(dst, addr);
-> 	if (attrs->dir == XFRM_DEV_OFFLOAD_OUT &&
-> 	    is_zero_ether_addr(addr))
-> 		neigh_event_send(n, NULL);
-> 
-> attrs->drop is never set on that path, and tx_add_rule() chooses the
-> action from attrs->drop alone:
-> 
-> drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c:tx_add_rule() {
->      ...
-> 	if (attrs->drop)
-> 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_DROP;
-> 	else
-> 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
->      ...
-> }
-> 
-> Suppose a route to the peer exists but the next hop is not resolved yet,
-> for example the first SA toward a new peer. Won't the TX SA still be
-> installed with dmac 00:00:00:00:00:00 and forwarding enabled? That is
-> the symptom this commit describes.
-> 
-> Commit 9ab89bde13e5 describes this route path case ("the hardware rule
-> is programmed with an all-zero destination MAC address") but only adds a
-> probe, not a drop. The route path still has no drop at the end of the
-> series.
-> 
-> A later commit in the series, "net/mlx5e: Validate neighbour events
-> before updating IPsec SAs", fixes the related problem that gateway
-> neighbour updates were never matched.
-> 
-
-It seems irrelevant. This patch is only about the failed create.
+> --
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125210629.239095-1-tariqt%40nvidia.com
 
