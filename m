@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031777;
-	b=0KB6f0jSB5ReiaSGM0Tjm55qkxVw56Su4J/0Ic0peWZT8JCp314P9BZU+fdoeZeyyG9I
-	 KUpgGlFP7s2nc6PXinehWBB4IhfPzpDXZGJ8pf15yuSc3TjRTzNKnC4Lob1TzO0xy13qV
-	 nvOy7hUR4rF2VbWFDKA8ofwjnCl8gc5JHdF4CkCpq99fS3A7FhkqdQywwbqIf7GMTp/SZ
-	 pxW3YSbqIOJhn4GDAQh8Ht1OdI+oMi1D+5LqBQ8ls7WO3tZMKwWNFrs6sTJhk4MgOoYwk
-	 v0j7ZFggAh752OXiZ0uk/5+e6lt7j5mIw5yJRQVXTDYgGlBtDPBTEYsjEoqUHs4BfhQ==
+	t=1796032278;
+	b=GGaP6JpdPqan1n8HGyt9068pBN3hbJGKiMpWMjGnAD4/GlqShvKaeY4PBJeVxrutfuwR
+	 eZOoGxODTMZF/m0LozxQgNJ5LBGpPv3fj1fSHh1evtdKnss4kqXVhb4ufxhDeBlo0s8mL
+	 /4t8ddOUkiRbcdfBdgLpDgaktTZSj1t7lhxkuQxPhH5dbKD5FrbAseD6WGPv0vSoYT6v8
+	 f3QB6fbhcEn98cfTvpnKUDgjOt7hJDn0yZL+5jFQ6OEDYV/fgQswstDzMuHhdKdt/w66Z
+	 G1fR54YtkQxZW0a1j7hfwPKP+Af1z9fagTx1EDIi3ZT9z+yc0/Hrywj/H1TFbFu+LWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032278;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=qys9hli0ag4vTRnCZYUG+02fy/vgEAvBSZUmdXul/w0=;
-	b=c05FFoels2TMY77JZN8Ul1Z+D8FlvwF/NQay4kufXE2iH7yiju6wVjZ3Y1jNt9fpA7BR
-	 WjG7T9cAnSiQuQ8uK/g1gpBuhpNSlhmS4SLBI2261sRTxPllVRVK5STQjF2VOJOeaiQDR
-	 qnOZMUkDDDWe8JexWLEnbpDxFvwcUPVagpq4zI8NEQjDOV2H1e3OP5DTePdWCqah0GLN4
-	 ItUa2TmMNVG6pLK/3iCAz6GfvnsRNZx1gakrDFcXxmzScm6DzLiLX0m8rkTegAYq0RV2U
-	 AyNi/QiH1jegqDvg1OcPdP4Upvr6wILbhlFIQbYnwjGi7e9uFT9g/6N3azwgIyBDDLw==
+	bh=ORgSu3Z3ltMYBic63eHD1j/B1DfB9tKdqlcyQn7Cis0=;
+	b=V7BWTNwQgat3feh97MU0pcdmRU70F436+oCI7o2M/qC5J0obwrTAQywopVL2neRl4waa
+	 dPJkalgQHnDL7spGQzDcfN91Ol72GMbA7z36iYevFD8MJc2/zuC+McQ0ttly+pCwO6GaW
+	 5Oy1T+XKRH3S6MVy3tPd/2KY9Jveb9YsPegN54SwqywYWW9Jg6TdtMvVIKU7z/BsXv3/K
+	 yfVF+mJUrLu99I+9fFtLkpDSLa55WHFI0aBtk/9AJUzwA5qenYjoRY0AlYw0eAXroFOIF
+	 DHOcyF2Q9vsGewVGXEp1yh+Gw8xLeDc7oVjrvx44YgkyC6jquxM0m4TO7bQ9o0YyIog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTG30ThB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mKY/z3/3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2C7606A31C
-	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 09:42:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75193606A693
+	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 09:51:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTG30ThB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA4651F000C1;
-	Mon, 30 Nov 2026 09:42:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKY/z3/3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00B511F00899;
+	Mon, 30 Nov 2026 09:51:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031776;
-	bh=qys9hli0ag4vTRnCZYUG+02fy/vgEAvBSZUmdXul/w0=;
+	s=k20260515; t=1796032278;
+	bh=ORgSu3Z3ltMYBic63eHD1j/B1DfB9tKdqlcyQn7Cis0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iTG30ThBb+Qekurga9HPAxE3GbHpM3eUCcb7F309h2J50MA3rKbQ981zRR2g6SjZg
-	 n41znXOi9o7FmAAalehji3kc8idyzf1azvQxsdhDXADD/RlFbudXnYqw6pSlgNDsp2
-	 biMhhjvBtshgrrsvVeSKNjp0Dd+c/ofAQNcXbt/ej52Wx0oS079pjRP892dho4LqVm
-	 OyBVygBJ4aumUowrXVngLjrLvM/h+q6fm9HyIpPQQrEpkqcSzLTft/z91lgh9HctKS
-	 B6mQ25Xf+2cIZTp8sl4KqKB/Tta0WFa58UGAXia/V1+TU1r/jYCeMJaw5jrMR/Og5p
-	 S90kMK9Zj6dSw==
-Message-ID: <sashiko-outbox-240799@kernel.org>
+	b=mKY/z3/3h6xf1UjeKTM4ZdNnW6CE79p2M6iZ8Ez+2toz1A296YO2i5IT6/AASosZW
+	 axvFR8DDr0A2r+Yd+qE8EkbrkmqJ379jHs70g0rBlupJBQsl54teB6WOc4dnrQl5yd
+	 SmyUms3rUPdZwy+2p2A3uu6QNtWs2EIMQQldkOKcBecjTaCTLMy+0mX3yt9YBtE3k8
+	 2O/uUb4erZNGY1HRBpZJMYGSTBCyWFRjVl1tjzwjrj5ufg952AWXml7lSAY5CqVXU2
+	 N3///vtA+vpGCq5Uqs+ASHm2tabbIbaW2eE4NL6AiH7UV0jJeWaWj3yjJyOWToB7jF
+	 jHYGWR+EELFXQ==
+Message-ID: <sashiko-outbox-240813@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
+Subject: Re: [PATCH for-next v2 4/4] RDMA/bnxt_re: Allow user library to
+ request STATIC WQE mode per-QP
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aibing Chen" <chenaibing@cmss.chinamobile.com>
+To: "Selvin Xavier" <selvin.xavier@broadcom.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
-References: <20261117082145.1737-1-chenaibing@cmss.chinamobile.com>
- <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+In-Reply-To: <20261130145344.322857-5-selvin.xavier@broadcom.com>
+References: <20261130145344.322857-1-selvin.xavier@broadcom.com>
+ <20261130145344.322857-5-selvin.xavier@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 09:42:49 +0000
+Date: Mon, 30 Nov 2026 09:51:16 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,169 +61,113 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] net/rds: rds_ib_probe_pending used before declaration in
-  rds_ib_destroy_id_work()
-- [Medium] net/rds: silent TCP fallback and lost -EAGAIN when
-  rds_ib_laddr_check_cm() hits cap
-- [Medium] net/rds: deferred cm_id destroy cap breaks
-  rds_trans_get_preferred()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] RDMA/bnxt_re: wrong sq->max_wqe upper bound in
+  bnxt_re_init_sq_attr()
 --
 
-commit 5d5ae2e4ce33977f5f5c4a838c5ab4ec75ae672a
-Author: Aibing Chen <chenaibing@cmss.chinamobile.com>
+commit f833eaacd18642dcd75e27a7ef54dc8560c17fce
+Author: Abhishek Mohapatra <abhishek.mohapatra@broadcom.com>
 
-net/rds: defer CM id destruction to a workqueue
+RDMA/bnxt_re: Allow user library to request STATIC WQE mode per-QP
 
-This commit defers rdma_destroy_id() in rds_ib_laddr_check_cm() to rds_wq
-to avoid taking handler_mutex while holding rds_trans_sem, caps pending
-probe destroys at 64, and flushes rds_wq in rds_ib_exit().
+This commit adds a wqe_mode field and BNXT_RE_QP_REQ_MASK_WQE_MODE flag to
+struct bnxt_re_qp_req so userspace can explicitly request static WQE mode
+per QP and size the SQ from sq_slots.
 
-> diff --git a/net/rds/ib.c b/net/rds/ib.c
-> index 4ea9838d090c3..b83220de964ca 100644
-> --- a/net/rds/ib.c
-> +++ b/net/rds/ib.c
-> @@ -391,6 +391,31 @@ static void rds6_ib_ic_info(struct socket *sock, uns=
-igned int len,
->  }
->  #endif
+> diff --git a/drivers/infiniband/hw/bnxt_re/ib_verbs.c b/drivers/infiniban=
+d/hw/bnxt_re/ib_verbs.c
+> index 92d8995b58952..ac7db219bfc1f 100644
+> --- a/drivers/infiniband/hw/bnxt_re/ib_verbs.c
+> +++ b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
+[ ... ]
+> @@ -1598,17 +1611,24 @@ static int bnxt_re_init_sq_attr(struct bnxt_re_qp=
+ *qp,
+>  		if (rc)
+>  			return rc;
 > =20
-> +struct rds_ib_destroy_work {
-> +	struct work_struct work;
-> +	struct rdma_cm_id *cm_id;
-> +};
-> +
-> +static void rds_ib_destroy_id_work(struct work_struct *work)
-> +{
-> +	struct rds_ib_destroy_work *w =3D
-> +		container_of(work, struct rds_ib_destroy_work, work);
-> +
-> +	rdma_destroy_id(w->cm_id);
-> +	kfree(w);
-> +
-> +	/* Matched by the decrement in this function. */
-> +	atomic_dec(&rds_ib_probe_pending);
-> +}
-> +
-> +/*
-> + * Bound the number of probe cm_ids pending destruction on rds_wq: each
-> + * holds a rdma_id_private, a cma_dev reference and an ephemeral
-> + * RDMA_PS_TCP port until the worker runs.
-> + */
-> +#define RDS_IB_MAX_PROBE_PENDING	64
-> +static atomic_t rds_ib_probe_pending =3D ATOMIC_INIT(0);
-
-[Severity: High]
-Does rds_ib_destroy_id_work() reference rds_ib_probe_pending before it is
-declared, breaking compilation when CONFIG_RDS_RDMA is enabled?  Also, the
-comment above atomic_dec() says "Matched by the decrement in this
-function" rather than the increment in rds_ib_laddr_check_cm().
-
-> @@ -411,14 +436,42 @@ static int rds_ib_laddr_check_cm(struct net *net, c=
-onst struct in6_addr *addr,
->  #endif
->  	struct sockaddr_in sin;
->  	struct sockaddr *sa;
-> +	struct rds_ib_destroy_work *w;
->  	bool isv4;
-> =20
-> +	/*
-> +	 * Bound the probe backlog: each queued destroy pins the cm_id, a
-> +	 * cma_dev reference and an ephemeral RDMA_PS_TCP port until the
-> +	 * worker runs.
-> +	 */
-> +	if (atomic_inc_return(&rds_ib_probe_pending) > RDS_IB_MAX_PROBE_PENDING=
-) {
-> +		atomic_dec(&rds_ib_probe_pending);
-> +		return -EAGAIN;
-> +	}
+> -		/* Allocate 128 + 1 more than what's provided */
+> -		if (qplqp->wqe_mode !=3D BNXT_QPLIB_WQE_MODE_VARIABLE)
+> -			diff =3D BNXT_QPLIB_RESERVED_QP_WRS;
+> -		sq->max_wqe =3D bnxt_re_init_depth(
+> -			init_attr->cap.max_send_wr + diff + 1,
+> -			dev_attr->max_qp_wqes + diff + 1, uctx);
+> -		if (qplqp->wqe_mode =3D=3D BNXT_QPLIB_WQE_MODE_VARIABLE)
+> -			sq->max_sw_wqe =3D bnxt_qplib_get_depth(sq, qplqp->wqe_mode, true);
+> -		else
+> +		if (uctx && fixed_que_attr) {
+> +			sq->max_wqe =3D ((u64)ureq->sq_slots * bnxt_qplib_get_stride()) /
+> +				       sq->wqe_size;
+> +			/* Bound the depth by the device limit */
+> +			if (!sq->max_wqe || sq->max_wqe > dev_attr->max_qp_wqes + 1)
+> +				return -EINVAL;
+>  			sq->max_sw_wqe =3D sq->max_wqe;
+> -
+> +		} else {
+> +			/* Allocate 128 + 1 more than what's provided */
+> +			if (qplqp->wqe_mode !=3D BNXT_QPLIB_WQE_MODE_VARIABLE)
+> +				diff =3D BNXT_QPLIB_RESERVED_QP_WRS;
+> +			sq->max_wqe =3D bnxt_re_init_depth(init_attr->cap.max_send_wr + diff =
++ 1,
+> +							 dev_attr->max_qp_wqes + diff + 1, uctx);
+> +			if (qplqp->wqe_mode =3D=3D BNXT_QPLIB_WQE_MODE_VARIABLE)
+> +				sq->max_sw_wqe =3D bnxt_qplib_get_depth(sq, qplqp->wqe_mode, true);
+> +			else
+> +				sq->max_sw_wqe =3D sq->max_wqe;
+> +		}
+>  	}
+>  	if (!fixed_que_attr) {
+>  		sq->q_full_delta =3D diff + 1;
+> @@ -1618,6 +1638,12 @@ static int bnxt_re_init_sq_attr(struct bnxt_re_qp =
+*qp,
+>  		 * unexpected Queue full condition
+>  		 */
+>  		qplqp->sq.q_full_delta -=3D 1;
+> +	} else if (qplqp->wqe_mode =3D=3D BNXT_QPLIB_WQE_MODE_STATIC &&
+> +		   !bnxt_qplib_is_chip_gen_p5_p7(rdev->chip_ctx)) {
+> +		/* Legacy chips need 128 WQEs reserved for HW (8916) */
+> +		if (sq->max_wqe <=3D BNXT_QPLIB_RESERVED_QP_WRS)
+> +			return -EINVAL;
+> +		sq->q_full_delta =3D BNXT_QPLIB_RESERVED_QP_WRS;
+>  	} else {
+>  		sq->q_full_delta =3D 0;
+>  	}
 
 [Severity: Medium]
-Can returning -EAGAIN here cause rds_trans_get_preferred() to silently
-demote an IPoIB socket to rds_tcp_transport?
+Does capping sq->max_wqe at dev_attr->max_qp_wqes + 1 reject valid static
+WQE SQ sizes when fixed_que_attr is set?
 
-rds_trans_get_preferred() checks only whether trans->laddr_check() =3D=3D 0,
-so any non-zero return from rds_ib_laddr_check() is treated as a transport
-mismatch rather than a transient error:
+In bnxt_qplib_get_dev_attr(), dev_attr->max_qp_wqes has already been
+reduced for legacy chips or overwritten for variable-WQE chips:
 
-net/rds/transport.c:rds_trans_get_preferred() {
-    ...
-	for (i =3D 0; i < RDS_TRANS_COUNT; i++) {
-		trans =3D transports[i];
-
-		if (trans && (trans->laddr_check(net, addr, scope_id) =3D=3D 0) &&
-		    (!trans->t_owner || try_module_get(trans->t_owner))) {
-			ret =3D trans;
-			break;
-		}
+drivers/infiniband/hw/bnxt_re/qplib_sp.c:bnxt_qplib_get_dev_attr() {
+	...
+	attr->max_qp_wqes =3D le16_to_cpu(sb->max_qp_wr) - 1;
+	if (!bnxt_qplib_is_chip_gen_p5_p7(rcfw->res->cctx)) {
+		/*
+		 * 128 WQEs needs to be reserved for the HW (8916). Prevent
+		 * reporting the max number on legacy devices
+		 */
+		attr->max_qp_wqes -=3D BNXT_QPLIB_RESERVED_QP_WRS + 1;
 	}
-    ...
+
+	/* Adjust for max_qp_wqes for variable wqe */
+	if (cctx->modes.wqe_mode =3D=3D BNXT_QPLIB_WQE_MODE_VARIABLE)
+		attr->max_qp_wqes =3D BNXT_VAR_MAX_WQE - 1;
+	...
 }
 
-Once 64 probe destroys are queued on the single-threaded rds_wq (from
-concurrent binds or new connections calling rds_trans_get_preferred() in
-__rds_conn_create()), rds_trans_get_preferred() falls through from
-RDS_TRANS_IB to RDS_TRANS_TCP, where rds_tcp_laddr_check() accepts any
-local IPv4 or IPv6 address and permanently binds IPoIB sockets to TCP
-(or fails rds_bind() with -EADDRNOTAVAIL / -ENOPROTOOPT when rds_tcp is
-not used, and leaves conn->c_loopback unset in __rds_conn_create()).
-
-> +	isv4 =3D ipv6_addr_v4mapped(addr);
-> +
-> +	w =3D kzalloc_obj(*w, GFP_KERNEL);
-> +	if (!w) {
-> +		atomic_dec(&rds_ib_probe_pending);
-> +		return -ENOMEM;
-> +	}
-> +
->  	/* Create a CMA ID restricted to IB devices and try to bind it. */
->  	cm_id =3D rdma_create_id(&init_net, rds_rdma_cm_event_handler,
->  			       NULL, RDMA_PS_TCP, IB_QPT_RC);
-> -	if (IS_ERR(cm_id))
-> +	if (IS_ERR(cm_id)) {
-> +		kfree(w);
-> +		atomic_dec(&rds_ib_probe_pending);
->  		return PTR_ERR(cm_id);
-> +	}
-> +
-> +	/*
-> +	 * The id is destroyed from rds_wq: rds_trans_get_preferred() calls this
-> +	 * function with rds_trans_sem held for reading, and rdma_destroy_id()
-> +	 * takes handler_mutex, which the CM callback path acquires before
-> +	 * taking rds_trans_sem.
-> +	 */
->  	ret =3D rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
->  	if (ret)
->  		goto out;
-> @@ -484,7 +537,9 @@ static int rds_ib_laddr_check_cm(struct net *net, con=
-st struct in6_addr *addr,
->  		 cm_id->device ? cm_id->device->node_type : -1);
-> =20
->  out:
-> -	rdma_destroy_id(cm_id);
-> +	INIT_WORK(&w->work, rds_ib_destroy_id_work);
-> +	w->cm_id =3D cm_id;
-> +	queue_work(rds_wq, &w->work);
-
-[Severity: Medium]
-As reported by Allison Henderson on v4 [1], could rds_trans_get_preferred()
-take the module reference under rds_trans_sem and drop rds_trans_sem before
-calling trans->laddr_check(), instead of deferring rdma_destroy_id() to
-rds_wq?
-
-Destroying the probe cm_id synchronously with rds_trans_sem released avoids
-taking handler_mutex under rds_trans_sem without needing workqueue deferral
-or the 64-probe cap that breaks transport selection in
-rds_trans_get_preferred().  In addition, because the probe cm_id is created
-with a NULL context and never listens, its callbacks in
-rds_rdma_cm_event_handler_cmn() never acquire rds_trans_sem, so the commit
-message should describe the issue as a class-level lockdep report rather
-than a runtime deadlock.
-
-[1] https://lore.kernel.org/r/d83709308a038467b3a4849d814978b84328d2bc.came=
-l@kernel.org
+On non-P5/P7 chips, fixed_que_attr static QPs still reserve
+BNXT_QPLIB_RESERVED_QP_WRS (128) WQEs out of sq->max_wqe via
+sq->q_full_delta, so checking sq->max_wqe against dev_attr->max_qp_wqes + 1
+without adding BNXT_QPLIB_RESERVED_QP_WRS (unlike the else branch) rejects
+QPs sized near the reported max_qp_wr limit with -EINVAL.  On chips where
+cctx->modes.wqe_mode is BNXT_QPLIB_WQE_MODE_VARIABLE, dev_attr->max_qp_wqes
+is 4351, so the check caps static WQE SQs at 4352 WQEs (34816 slots) even
+though bnxt_re_init_qp_attr() allows ureq->sq_slots up to
+BNXT_RE_MAX_SQ_SLOTS (65536 slots, or 8192 static WQEs).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129094231.1368=
--1-chenaibing@cmss.chinamobile.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130145344.3228=
+57-1-selvin.xavier@broadcom.com?part=3D4
