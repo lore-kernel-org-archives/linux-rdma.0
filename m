@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796002401;
-	b=2VrJBQht6uPk6LmCorN/jqxLD59Bd9JswesAvzAuu0hZFX1hJETDqmpwAo45vizAXmeh
-	 ZRE3mTA9OEKwNMMr8YE4XsHo7iDJlW02pXPj3JPOfxgw7e14I6rfDDaJ8oUFLbe1/NKeW
-	 vpaLaL3q3JUH+dttIhj7Ou+cmMVb3H7qKpXQ27iAdcLGza9o8LpdOmyvQYTjjj/fg38gs
-	 aqZms4Ru1DNbXvuC53Zqup/l0JX3ppu3fTHODihW9zgpLzQ8J5JTPL1q8DoDbFxrwe3ZP
-	 3wc02u6Iv7BaUR8DAeni10CakdSyAwe1VmpAnbw8q7K9xoF+UVr7G9s4MNavYZ8YQnw==
+	t=1796002404;
+	b=l485+3MBUdUHXo+0tnXcqPN+y6TLPgFEwGoF14mXkN8nsCYQSCPUeK+KV7dBEOu/b/+Z
+	 CaQq3su1tRhPn+uorXQQtYa4bHQy0iAYWtcpgNVZB93aF5iAG9GWANctkd7lXRKVz6s+6
+	 jwa6/IXdffSawQo2rGLQ+khml07eyebgP6Oj/Av22uchCzOcjiqc5YOvep6tynZoOOOlK
+	 QK/FN5UuivjDZ3YJZM+xXmv76eS/YSEeQ5A1KgcCcGgXu9XMZ9yqd+Bou19Z54HQx63Z0
+	 nsVaK9XVZ3OpqIFZOMkLZxnUSNhiGfkzWSPSlFAYUAUjoI1YTHLitIRo6VqroQj8VgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796002401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002404;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=quFSDihLEKfzLFNMd+9IdXNcPfdmAse1ZROWwmOUS8k=;
-	b=gYsUWOKJ/tpQ/TzYd9HNhuXMLtFGLfSKchOXyOYOD7CLSC52B9YNOBFxLehWTle5lmV5
-	 sXlrXLo5S0fb2mnIyXV5uh/kCp3dYgOn93K8mhSs0PcJ9NeaA4ayOQiDm+c7LO84muRgy
-	 vi2drJePfohttVCg0U3OkT9CY7QwO+/kZWfEXqNg9SKaWo39XBlphBm+wGJZotSiHgU70
-	 iqbh1dPaid4RHBsqirZXMSdOpRERlitwYDkVSvwRdPkCdOPX4V2y+DQGbO0zP1yhbD3xB
-	 B47AR6pUYohgRCpgtZ0wINotUeITMq48FjeFrMPGTlqZUT7BGwOAAIvhqonRXIG2eKw==
+	bh=I+mEqZu449hDqTNDDf3IrqehIXIL8MuI/fb1i1lwCo0=;
+	b=Tx4xpDqYO94LMkoafC8uZvRSx2PpE1kgqroYX7eWGb0SXqsMqvA8xS1XxYdmAP6lF45T
+	 gFP03e1ZPOd0StfKXZZMuM4yxr7SNy0JsS/kZ/7b+vnQX+PZYG7+/P+4MSuvqQZwb1Pla
+	 CnWoItX5Qdef/wPc2wU0tFFV3SILqa3dbQkMLxCnd5pAq0uRYLlpRMunX/Y6bGS5CXzId
+	 ESYt84JXhGODcIOH3Xuh7pj6v5YIejmKx8qvqZM3G6GFLCxDyUpr5fa5yq0wL5ozrHRsv
+	 QdO3k0R66mb2k/36ebCFqrZbAk+RfmpWoI477SBtj6iX94a+I9j3rGNvIx7hzowfY2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P1+V9VGP;
-	arc=none smtp.remote-ip=74.125.224.70
-Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f8VHI+RI;
+	arc=none smtp.remote-ip=209.85.160.197
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D0B7606A31C
-	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 01:33:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D0B7606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8675B606A31C
+	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 01:33:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8675B606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P1+V9VGP
-Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67994010b21so7895120d50.3
-        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 17:33:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f8VHI+RI
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55c16eb248eso160052501cf.2
+        for <linux-rdma@vger.kernel.org>; Sun, 29 Nov 2026 17:33:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796002400; x=1796607200; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796002403; x=1796607203; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=quFSDihLEKfzLFNMd+9IdXNcPfdmAse1ZROWwmOUS8k=;
-        b=P1+V9VGPxsJRGbXminUNOFS/+Q1tMxOuXNvbDg3y2Ij5m6EhGG6mNBcT3kB3BJwCw2
-         MG9Vb1FmGe/MdECB5vcx//3e+yjV2Cj05X7DlJdCOUhFU8vNmY9qST4DHiEkjySFS4uP
-         rEKvyBwNjDcl0R63O4h1fEtwY4B9on2/Jwbl00P3wmHbFmwHeSlxg7ZJmswF6l92oiDy
-         TJGaqywH2w9k1HRlrayE5WyeU38EifqQGwNIr677kVEwUD11WaaxIVRreRF8nPIgXr4h
-         zx7NDwHsoTMdec8dm7AL95MjK8PM4PBlxFdqs6XYZ6PjVz2NF14/wUM4E8hyUZj7qVQ+
-         Spfw==
+        bh=I+mEqZu449hDqTNDDf3IrqehIXIL8MuI/fb1i1lwCo0=;
+        b=f8VHI+RIWgyk0T8YKJMeeh/5kezNz0oiLepbDvOmpi038A/rQVX9R8MyEzViNv/MJW
+         A1R9lO6UTNtldShRd4jSAkrOQX9YkIy5l4pDdJqEpjbzs+S00XOvWXjedya3uPizt0Nh
+         IowusMJPXVpgYIZTeB5Uu/5f0gpQLsRv6pV20pi/ucJuFIeVCYVQrG4D2Lq6YUHzY3Xk
+         d/uUNCmkHXRVf5prp1SKP0n0BB8htHuUVkabCMm1DRhlvuuQElwAU8hfuPJYmYCScd0y
+         0nDQVAGwnMls56FGFMreDLXuHPhIQicu5T0MpXT5ORHWK0yNfUpQ0mpThooPFyilAPv9
+         0h+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796002400; x=1796607200;
+        d=1e100.net; s=20260707; t=1796002403; x=1796607203;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=quFSDihLEKfzLFNMd+9IdXNcPfdmAse1ZROWwmOUS8k=;
-        b=oFRCu1QrNk0g7xyUCVBeVz2LFYt1tog39N2AVErQDDHGVOAZsHb2qa+1VT2ezqRqjd
-         8b++Xbbw22d4aCBGqbXmFjBdB61aw8VQDHXSuAMfQNjlk3oHzZqRDpK1ckdlKst48SoQ
-         GZw5M+3Clv8OLSpL0HLKDzwzEYZ5MC0XdJEO8mgyT5ifQoNRN2sGzLT0dcYVjotXxA7j
-         IeL3nvX39QigKhWxs1ES3Ir5nxELfWmpItTZz3mET5hzmdRBxWC7iK2r6lvn25CkFeuh
-         sRDfnmYBm5xptgKQ8VqFlMnlB8rTdKH2xGbyhIJoHVlfHaP6aQkQ33tBhEKCml+azhu8
-         9qWw==
-X-Gm-Message-State: APuU4Z85k8d69plCbwnWAvv8cfearpqUDIQ13IwolGkKC3FGis3nUWXI
-	JXs7iZ8/c6zTA0tHU10XNDsFZcZwg79hb5jMFRaUB8n6CmpnpFANFtaQ4k4Fi8L8wqDtv4BACak
-	5VJrMxCYJYQ==
-X-Received: from yxpn1.prod.google.com ([2002:a53:c4c1:0:b0:67b:ebbb:a796])
- (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:690e:1286:b0:67c:1b09:b8a3
- with SMTP id 956f58d0204a3-67df44101a7mr14095401d50.28.1796002400016; Sun, 29
- Nov 2026 17:33:20 -0800 (PST)
-Date: Mon, 30 Nov 2026 01:33:00 +0000
+        bh=I+mEqZu449hDqTNDDf3IrqehIXIL8MuI/fb1i1lwCo0=;
+        b=T4h+/bZANBGN2DyvQVY5s3lTYgHaq/5SOJR5SFqnUNZrdMiPBG9P0YWzYbPbMO19tC
+         V3cxC2CLdmv2VTdPAMRUC1pe54Z0AXLzoX7/WvrA2QUnYKJiRqWOU6IG/ZuSEB0bt5ul
+         /NQXyx50KfsGzXliokGJo9IEDjd2P3jvtVmpkLrkeusL3o1yptUpxpGpY2LtXJ73DjoQ
+         AWdjG0UuByLJCGQvrZUhXxFAgcA/BQzKbx1buMEkSz2rN5F2mBem3mcPuez5TcTiFgV3
+         0Uk8SetoKrFRNOY02QvM1va7DpuTLHNnAq+Mfztneqpfl/phKmOTXBgZS+oHWdJ9Hgv/
+         W5Wg==
+X-Gm-Message-State: APuU4Z+YLvPDRmDjtrqHM6MWCDXX5taBy0ljqx/+8fo18jfFldcDXjbh
+	DwQcoZY4hQYQKvmUsESMfmr6FXCdoRvzkjSXVB2KnZ/JUXbjKadxAotmaVzkyHgh8gQ+03hz7LF
+	84HT0WUc0rg==
+X-Received: from qtbli26-n2.prod.google.com ([2002:a05:622a:845a:20b0:55a:9488:ca86])
+ (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5742:0:b0:533:32f3:1db9
+ with SMTP id d75a77b69052e-55d76938de3mr639114131cf.11.1796002403249; Sun, 29
+ Nov 2026 17:33:23 -0800 (PST)
+Date: Mon, 30 Nov 2026 01:33:01 +0000
 In-Reply-To: <20261130013307.2848330-1-jmoroni@google.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -79,44 +79,43 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130013307.2848330-1-jmoroni@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130013307.2848330-2-jmoroni@google.com>
-Subject: [PATCH rdma-next 1/8] RDMA/irdma: Fix QP ID leak when QP creation
- fails early
+Message-ID: <20261130013307.2848330-3-jmoroni@google.com>
+Subject: [PATCH rdma-next 2/8] RDMA/irdma: Fix SRQ ID leak when the SRQ depth
+ is rejected
 From: Jacob Moroni <jmoroni@google.com>
 To: tatyana.e.nikolova@intel.com, jgg@ziepe.ca, leon@kernel.org
 Cc: linux-rdma@vger.kernel.org, jdz@google.com, 
 	Jacob Moroni <jmoroni@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-irdma_free_qp_rsrc() frees the QP ID stored in sc_qp.qp_uk.qp_id, but
-that field is not set until irdma_uk_qp_init(). If QP creation fails
-before then, the field is still zero and the allocated ID is leaked.
-For a GEN3 GSI QP, the vport and hwqp1_rsvd are not released either.
+irdma_create_srq() allocates the SRQ ID before it validates the
+requested depth, and returns directly if the depth is rejected, so the
+ID is leaked.
 
-Fix this by storing the QP ID as soon as it is allocated.
+max_wr comes from user space, so a user can repeat this until no SRQ
+IDs are left.
 
-While in there, remove the redundant assignment of qp.
+Fix this by jumping to the existing unwind label to free the ID.
 
-Fixes: d6ed4b69b8ea ("RDMA/irdma: Add GEN3 virtual QP1 support")
+Fixes: 563e1feb5f6e ("RDMA/irdma: Add SRQ support")
 Signed-off-by: Jacob Moroni <jmoroni@google.com>
 ---
  drivers/infiniband/hw/irdma/verbs.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index 04ebba436eea..5c4da4bb0779 100644
+index 5c4da4bb0779..9a673669b72a 100644
 --- a/drivers/infiniband/hw/irdma/verbs.c
 +++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -1117,8 +1117,8 @@ static int irdma_create_qp(struct ib_qp *ibqp,
- 		iwqp->ibqp.qp_num = qp_num;
- 	}
+@@ -2603,7 +2603,7 @@ static int irdma_create_srq(struct ib_srq *ibsrq,
+ 	err_code = irdma_get_srqdepth(ukinfo->uk_attrs, attr->max_wr,
+ 				      shift, &depth);
+ 	if (err_code)
+-		return err_code;
++		goto free_rsrc;
  
-+	qp->qp_uk.qp_id = qp_num;
- 	iwqp->iwpd = iwpd;
--	qp = &iwqp->sc_qp;
- 	iwqp->iwscq = to_iwcq(init_attr->send_cq);
- 	iwqp->iwrcq = to_iwcq(init_attr->recv_cq);
- 	iwqp->host_ctx.va = init_info.host_ctx;
+ 	/* Actual SRQ size in WRs for ring and HW */
+ 	ukinfo->srq_size = depth >> shift;
 -- 
 2.56.1.839.g22a8290db9-goog
 
