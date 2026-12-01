@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138767;
-	b=syrONBtX5woe+Yg9j13ynqsCWyuD3gkBc2eBTOnKZ+JkEvg7tqpQ6nyreAxdElnA8Jun
-	 YFIdGF9ECJoF6Eh1i+LdnIGtT1UAp/yJs9NldcAzt2uuzYE55PQWyCIsaVf+2G6Q/FDvG
-	 mDNDPaPxi0+kS0jeU6ddII6LUXFkK2ct4lr9hKjhAHD9vxwkAI8P8dTH0gAFf3d2dGXIc
-	 g7wL2O+x6GdluAZVVbQgDDaHeCHBJGygQ97YMrJArKRUDL5vsG4NZkTxLh2XbkXD5maIN
-	 kydyYDHRkCOBk16oZ95PYyErtpycNRVAUJZFRdzqZ0o0RANXwpKYCO40JUWodE1s0Tg==
+	t=1796139005;
+	b=DfVn63eZaVBqFIBNgYsHvgyHGXa1oVdX5SebYf6MhwnEbls5+dxPIlvzZp5eV6oxbHko
+	 FKfQ0RS3DlccLZ5As7rKtHq6k86l0Vxlxfx8WLVsoDsxT7F/ATjzA5HmoSWhzr+CbtWFQ
+	 bkn+Y5PgvYROfZ9n875I/HIZ9hrS4Q+xA0EbMHKvYP1HfP9qypOPwiqH5boSpwdRpPhsz
+	 LWMVpjiArNdOCEt7H6yK/dhlq3KuZflPWTVEfLzJtZRmT4zQ778dIfms0DSItc1pg+Wjq
+	 PNk/zwsZ6itT845tsuI+ElbK3iP/eIaZdDhdsTnvF6lsnrqZTLAXX8XMHwBgycGkPjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139005;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=vxyrPnGJYo2/uRZUuIlob5dPhu8zTFU0TwhT9numrYs=;
-	b=GTFYd+Dm710h5nllRq2Ei7UuX9n3oriSDNefbeI38ZcsBF/WsICHV8xEZcR3pNP/YUkc
-	 cNipnv6sWykdlPMGNAET2zoUIw7sPD1LmRE/hsMJ+zzdJ5tavbFqScAo6CyRySWmCwSaI
-	 cqPpjXr32UrqKm7CDcmWVV9SPVoKKQpSy3Aq7mvvykNWg0MftsxXJjcEw2b0t5DqyWw5r
-	 3gxx89+DVVbOqqeH+fi5D9JZu98Pe/fMRyn9JbvwD9d4dOxOuEOUXDt9NbUzvGO8TVwfa
-	 VKOeN3WAODxgv62z2fPhHM5aDlFxYTuBk9eTPgbWRF0xAk5dj6qS0K2JnnybrxVW+kw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xx0A/PrVXmDqtHODNO1hHDmuLO7LubAJFk0V2T6FoQw=;
+	b=Ri0BwqhbL+h7B9KODyloGHFhAjW/XVI2gtwvrXDIPxRJPA3lR7uvMBQbZunkOnWBatm3
+	 tcKYs3M6kL2L/ngQC/nN26iJP7cqmm32PEoU6jNQr3zIkcUA2KEW1mQfyZiOJRIENXkGv
+	 klMrfzDyHgMhtmMXcjn7PDU1XjLz4ipHLQCkQDLwmhNAIxE/96ty3kw2in58Zf5UDBIX3
+	 ZR2ATCoJgI2jRbbDnZcqItxJpAA7n1vv319xQ6kW4b6tKrVIl1OHkKStlIo9Msp4OzKnf
+	 GD/UkeSoBWJMn419Nc0CiXGihBkCtwwVq0l5PNOxZ5JeAQ4Cfuil4qHU9siNSwOl/3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbQkBRoA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYzdbrfb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77AC606A31A;
-	Tue,  1 Dec 2026 15:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E09606A322;
+	Tue,  1 Dec 2026 15:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbQkBRoA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4A461F00893;
-	Tue,  1 Dec 2026 15:26:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYzdbrfb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17B821F00893;
+	Tue,  1 Dec 2026 15:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138767;
-	bh=vxyrPnGJYo2/uRZUuIlob5dPhu8zTFU0TwhT9numrYs=;
+	s=k20260515; t=1796139004;
+	bh=xx0A/PrVXmDqtHODNO1hHDmuLO7LubAJFk0V2T6FoQw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BbQkBRoA1+oct8rBZKcHIGYqmVHgwGozcH31sC4cEKR+nlYw7V2dwT6eP1fhjPnTl
-	 mYOIhG4dDPDx4Fol3gvrutDr6CFlJW810ZBB9TLMiqiTaYXtzNDWy/0BX10bqwwYbm
-	 XLPFcU6U8QDSpfOhWtySZoOvoA0PrqjYCxDDbPcHgSriIzeTL7gcM4BQi1KA0BF9W8
-	 EOQgSKNCkP5OxOHGwTZ3hGl2PxH9ZZBrpA9p49eFk7/6wq1f1+ST8he6abDwNQFEok
-	 yOua7lpBTakQizhaunwToV30XJU9IHi86uyCncY/D1aGe1I8s8b+wFuAsBsPOx0YTI
-	 M+Y7Z6Btigq0Q==
-Date: Tue, 1 Dec 2026 17:26:03 +0200
+	b=FYzdbrfbIxpgeqMCG8by584HNzVSjqk6Yhw4RnU+BPem8N73sT5LiwWpH/mpl4zAY
+	 mL+KuAh2SUw41qdvpIKPyICQVvG/fgAlLkCZ7/QhmwgQ/VProB3IhElYYWcYAU6+LX
+	 yDEvSbssTHZrcvDMapd16FbsfBwH8+FclDgXVDtI+bnZPiEL4EKBFu3JtBDMRwxEbI
+	 5N4R/UPusKlrLKjtnH3eRxhmY0vFWHM7MGUt1x/euDLFtFOqO2tfa6+s9HBidDs5dJ
+	 LM9ApiJxQvBIj/VR2kvQOOK7r2YIgg4W8Ymcjk8dM3LKZxgLLUa8W1PlhagUULVTy+
+	 RcXyQrdaEOccw==
+Date: Tue, 1 Dec 2026 17:30:00 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: Ziyu Zhang <ziyuzhang201@gmail.com>
-Cc: sagi@grimberg.me, mgurtovoy@nvidia.com, jgg@ziepe.ca,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v2] IB/iser: Fix blocking connect hang and endpoint
- double free
-Message-ID: <20261201152603.GF31440@unreal>
-References: <20261124090121.77115-1-ziyuzhang201@gmail.com>
+To: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Artemy Kovalyov <artemyko@mellanox.com>,
+	Yishai Hadas <yishaih@mellanox.com>, linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3] RDMA/mlx5: Preserve DEVX objects after failed output
+ copy
+Message-ID: <20261201153000.GG31440@unreal>
+References: <20261111105346.3220427-1-lee@jaeyeong.cc>
+ <20261115135123.GD42525@unreal>
+ <20261122103715.51731-1-lee@jaeyeong.cc>
+ <179574905000.68536.2524255610860968331@jaeyeong.cc>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,76 +61,105 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124090121.77115-1-ziyuzhang201@gmail.com>
+In-Reply-To: <179574905000.68536.2524255610860968331@jaeyeong.cc>
 
-On Tue, Nov 24, 2026 at 05:01:21PM +0800, Ziyu Zhang wrote:
-> iser_connect() waits for up_completion while holding
-> iser_conn->state_mutex.  The RDMA CM callback that advances the
-> connection state machine needs the same mutex, so a blocking connect
-> can never finish establishing and the wait only returns when a signal
-> arrives.  The caller then sits there with rx_queue_mutex held, which
-> stalls the iscsi netlink path for the whole daemon.
+On Fri, Nov 27, 2026 at 03:10:55AM +0000, Jaeyeong Lee wrote:
+> A DEVX create command can succeed before indirect mkey registration or
+> copying the command output to userspace fails. The current unwind path
+> destroys the hardware object directly, ignores a destroy failure, and
+> frees struct devx_obj.
 > 
-> Dropping the mutex around the wait is not enough on its own:
-> up_completion is only completed on RDMA_CM_EVENT_ESTABLISHED, so an
-> address, route, connect or reject error still leaves the waiter asleep
-> forever; complete it from iser_connect_error() as well.  The cleanup
-> events are the other way an attempt can end without an establishment:
-> DISCONNECTED, ADDR_CHANGE, TIMEWAIT_EXIT and DEVICE_REMOVAL reach
-> iser_cleanup_handler() with the connection still ISER_CONN_PENDING,
-> where iser_conn_terminate() does nothing because it only acts on an
-> established connection.  Terminate a PENDING connection there and wake
-> the waiter, leaving the established-connection cleanup unchanged.
-> iscsi_iser_ep_poll() must then look at the connection state when the
-> completion fires, otherwise a failed attempt is reported as a
-> successful connection.
-> 
-> Finally, the failure paths left the connection in ISER_CONN_PENDING or
-> ISER_CONN_TERMINATING.  iser_conn_release() destroys iser_conn->ep when
-> the state is not DOWN, and iscsi_iser_ep_connect() destroys the same
-> endpoint again on the error return, so the endpoint was freed twice.
-> Terminate the connection and mark it DOWN under the state mutex instead,
-> so the endpoint keeps a single owner, and so that no handler can keep
-> operating on a connection that is being torn down.
-> 
-> DOWN is terminal: iser_connect() drops state_mutex before the cma_id is
-> destroyed, so a late CM error event can still reach iser_connect_error().
-> That handler used to move the state to TERMINATING unconditionally, so
-> iser_conn_release() destroyed the endpoint first and
-> iscsi_iser_ep_connect() destroyed it again when iser_connect() returned.
-> Leave a DOWN connection alone there.
-> 
-> Fixes: 504130c039f9 ("IB/iser: Protect iser state machine with a mutex")
-> Fixes: 9a3119e4b787 ("IB/iser: Release the iscsi endpoint if ep_disconnect wasn't called")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
-> 
-> ---
-> Changes in v2:
-> - Wake up the blocking waiter on connection errors and on cleanup events
->   received while the connection is PENDING, including device removal.
-> - Check the return value of wait_for_completion_interruptible() and
->   propagate signal interruption errors.
-> - Terminate the connection and set its state to DOWN under state_mutex
->   on connect failure, leaving endpoint destruction to the caller.
-> - Keep DOWN terminal in iser_connect_error() so a late CM error cannot
->   trigger endpoint destruction in iser_conn_release().
-> - Check the connection state after a positive completion result in
->   iscsi_iser_ep_poll() to distinguish successful and failed connections.
-> - Expand the commit message to explain the failure wakeups and endpoint
->   cleanup ordering.
-> 
-> v1: https://lore.kernel.org/linux-rdma/20261123144440.65441-1-ziyuzhang201@gmail.com/
-> 
->  drivers/infiniband/ulp/iser/iscsi_iser.c | 11 +++++-
->  drivers/infiniband/ulp/iser/iser_verbs.c | 50 +++++++++++++++++++++++-
->  2 files changed, 58 insertions(+), 3 deletions(-)
+> If the object cannot be destroyed,
 
-Sorry, but I’ll have to drop this patch. The commit message is long but
-says very little. The code appears to be AI-generated, with no meaningful
-human review, and I suspect you don’t have the hardware needed to test it.
+How can this happen? This is exactly why your reproducer is invalid, it
+does not account for how real hardware behaves.
 
 Thanks
+
+> it remains live while its software wrapper is gone. A later event or
+> cleanup can then access the freed wrapper.
+> 
+> Mark the uobject as containing a valid hardware object once all state
+> required by devx_obj_cleanup() is initialized. Return later errors
+> directly so the uverbs abort path runs devx_obj_cleanup(). If destruction
+> fails, rdma_alloc_abort_uobject() commits the uobject and keeps it alive
+> for another cleanup attempt at file close.
+> 
+> This also routes indirect mkey registration failures through the same
+> cleanup path and removes the duplicate manual unwind.
+> 
+> Fixes: 7efce3691d33 ("IB/mlx5: Add obj create and destroy functionality")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Finder16 <nakamurajames123@gmail.com>
+> Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+> ---
+> Changes in v3:
+> - Finalize the uobject before indirect mkey registration and output copy.
+> - Route both failure paths through the uverbs abort cleanup.
+> - Remove the manual obj_destroy unwind.
+> - Describe the generic failed-destroy lifetime issue instead of relying on
+>   the DCT-specific reproducer.
+> 
+>  drivers/infiniband/hw/mlx5/devx.c | 23 +++++++++--------------
+>  1 file changed, 9 insertions(+), 14 deletions(-)
+> 
+> diff --git a/drivers/infiniband/hw/mlx5/devx.c b/drivers/infiniband/hw/mlx5/devx.c
+> index 5ba783bc7f9b7..b6ba6d7aa5c8f 100644
+> --- a/drivers/infiniband/hw/mlx5/devx.c
+> +++ b/drivers/infiniband/hw/mlx5/devx.c
+> @@ -1535,7 +1535,6 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_DEVX_OBJ_CREATE)(
+>  	struct mlx5_ib_ucontext *c = rdma_udata_to_drv_context(
+>  		&attrs->driver_udata, struct mlx5_ib_ucontext, ibucontext);
+>  	struct mlx5_ib_dev *dev = to_mdev(c->ibucontext.device);
+> -	u32 out[MLX5_ST_SZ_DW(general_obj_out_cmd_hdr)];
+>  	struct devx_obj *obj;
+>  	u16 obj_type = 0;
+>  	int err, err2 = 0;
+> @@ -1614,29 +1613,25 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_DEVX_OBJ_CREATE)(
+>  				   &obj_id);
+>  	WARN_ON(obj->dinlen > MLX5_MAX_DESTROY_INBOX_SIZE_DW * sizeof(u32));
+>  
+> -	err = uverbs_copy_to(attrs, MLX5_IB_ATTR_DEVX_OBJ_CREATE_CMD_OUT, cmd_out, cmd_out_len);
+> -	if (err)
+> -		goto obj_destroy;
+> -
+>  	if (opcode == MLX5_CMD_OP_CREATE_GENERAL_OBJECT)
+>  		obj_type = MLX5_GET(general_obj_in_cmd_hdr, cmd_in, obj_type);
+>  	obj->obj_id = get_enc_obj_id(opcode | obj_type << 16, obj_id);
+> +	uverbs_finalize_uobj_create(attrs,
+> +				    MLX5_IB_ATTR_DEVX_OBJ_CREATE_HANDLE);
+>  
+>  	if (obj->flags & DEVX_OBJ_FLAGS_INDIRECT_MKEY) {
+>  		err = devx_handle_mkey_indirect(obj, dev, cmd_in, cmd_out);
+>  		if (err)
+> -			goto obj_destroy;
+> +			return err;
+>  	}
+> +
+> +	err = uverbs_copy_to(attrs, MLX5_IB_ATTR_DEVX_OBJ_CREATE_CMD_OUT,
+> +			     cmd_out, cmd_out_len);
+> +	if (err)
+> +		return err;
+> +
+>  	return 0;
+>  
+> -obj_destroy:
+> -	if (obj->flags & DEVX_OBJ_FLAGS_DCT)
+> -		mlx5_core_destroy_dct(obj->ib_dev, &obj->core_dct);
+> -	else if (obj->flags & DEVX_OBJ_FLAGS_CQ)
+> -		mlx5_core_destroy_cq(obj->ib_dev->mdev, &obj->core_cq);
+> -	else
+> -		mlx5_cmd_exec(obj->ib_dev->mdev, obj->dinbox, obj->dinlen, out,
+> -			      sizeof(out));
+>  obj_free:
+>  	kfree(obj);
+>  	return err2 ?: err;
+> 
+> base-commit: 94e81a1f3ffabb388f7d0a9674bb1d3acc067e00
+> -- 
+> 2.43.0
+> 
+> 
+> 
