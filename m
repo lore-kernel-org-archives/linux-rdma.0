@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093564;
-	b=ATV5QAiuzCqJOZNREsee/+awh27YhGgaJ2kh8mncpfZpBtDepSZrB3V8h07Eu6Vn+9T3
-	 fttGf6GyReeUT7iOqI1lFY/AAUxmuyIy30yHIXUdQqC9NpUGelDRQ6GwVp1BttNR80wx7
-	 17DVUZ2d1iDvqZeSkwMIgOKXBu0z+zgz9e0LmkGZTgeL4usoPJtsSy+cmrKRlmxORbKEI
-	 8ImM+o0PgFfRaVWkJp0UR++xOKAYlIBgpGyVPev/2jmHSeyn8Wd8H5O3+Ir4MYu1jgjTX
-	 /ziTyq3Du0kIgd6JwshsWpiVFHPrBWHmftFUbBJNSIz6PBcllknmg3ctopsEWh+HqEw==
+	t=1796093659;
+	b=gjumiowtqjcYMiHnLTkTHZQhrKfqoFaalM9uvVgFRUfU7af0pYLhqHwdeArUfa6A4Skf
+	 o2+ypss+1Abryou+zl1RXNn6l3OrbvGuqNkKSx+Qde1q/OdAMpaWZaUz9xJ7JDw6pVb6H
+	 akEcwTNJosUb2/lBhMZ7jZsYuTfWJNX0pEkAMfv2XmCPQlY9xGunFYpsbN76EngPcR7SW
+	 vr9dhWyXCt8D4HH/bLgmNCXBBcEyusX+x2UTMPb5VeYq8FMqIn28TyxPAwTMeMDahUbhj
+	 QOofW17sbWVGlVPbSGwBQnA+3akR7Y0KLj4kBf+LzUblLh3RaPOPRKdG0Hcuno1wfAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093564;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=b604eSCxKyZo+/uXsyzYjI1+g5W1EePHR2yJRUx8Njc=;
-	b=iw/2/pYqhoDc86rQqvd9jTv7+LKJ4yCEClfdndQkeeRhtpH/kUqOkmmOKK7nvlY2WeX7
-	 3SzRrNd60s0cxSbBLMgTtPhweCpCOZJ2nK7jmx4L+PBvJr6n4ABLZCSXqhdKGQXRtUxfp
-	 pFsbQp+laKYgdFaJN70g9CT457J/7G6MMDa8dWJ7to02DoEVq0rKw5b2dcnINzhBJ8Fpl
-	 yoW6gV4/py44ihPL3UH5GHQzMr7Q8Psj/ucbNQ6cwrAYUZiRviMr74HUVw01ve08jvNNG
-	 Of812YD5/HMVmxnjHfWxmW/a5kAs0zKxI7s2A/WcPQiW0GNryWFQvvWWukt8KNTenTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093659;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XwkJzQrNBsB97OuYp4CajwQJej1UXwyZBQoW5J/cEFI=;
+	b=LKfHprczwYLz7Ue5X9MRX211lrlAMhcGBj4Lg8XM/9wxE4vp/NQvZrIqf1GALQS+POlM
+	 s1zVO28DzjiR5E1bM97GxRVnfpbPdaGJFJKNnXs15QZF0uxQyVEiKwZfQqgJWzxHNwgEZ
+	 l8E9sTF6x7qD0LQaf+nRWxx47yj+LIyIUK66p0eppob6drt0O3trwi5FfjJuXRvwY6k2d
+	 DwxbZuAO4w8q62LON/Z7A4wERgUdQ9Ndjzlmzl9Ycgrmw95Hvn9+80t0s6WZL/BiRDpL+
+	 ZbWRhEM3GPPda5eiPLyNrZn8R5w6PPswaVCGp2s5QOrpcyLq0qjQRFvA2EYWEVS5Qpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hKqbSeh/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KpDiTbWR;
+	arc=none smtp.remote-ip=209.85.160.197
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091D7606A320;
-	Tue,  1 Dec 2026 02:52:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BAA2606A320
+	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 02:54:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BAA2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKqbSeh/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C171F00899;
-	Tue,  1 Dec 2026 02:52:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796093563;
-	bh=b604eSCxKyZo+/uXsyzYjI1+g5W1EePHR2yJRUx8Njc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hKqbSeh/8p1DFXcRmnIZv5Y2C8K9OxV8G0ubRhkPSqK/kd9JEPF0vd5XyFuElqOf1
-	 7+/xqz0F5kpx+8IkeU8DN3uhVUCP04tKQ70AlptAXuxXEgVQaanGNOA0UkBSEUBaQX
-	 2w2J6dtBZ8kZMfYI2MRRMDnvCKwetLc/96seFq3zNbSsPr1CZISBw5wBpuPaNDGGgO
-	 A1vDHXkgUyZM6syrER7VVKtapprlgOasIY3dKraSMP93oDd6qGF/UHw/5nX2ti5z34
-	 wYj1N7Lp58o8ALGuLGhdtDFZ+mYEew6F6vdL0bTyQN+IlJEvR/yT3nmk8wrQcLPMgY
-	 zPsdMcgv/ms+Q==
-Subject: Re: [PATCH net v2] net/mlx4: fix error propagation in mlx4_load_one()
-From: netdev-bot+sashiko@kernel.org
-To: mdshahid03@gmail.com
-Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org
-Date: Tue, 01 Dec 2026 02:52:42 +0000
-Message-ID: <179609356279.3146.3334572665888004070@kernel.org>
-In-Reply-To: <20261130024959.13483-1-mdshahid03@gmail.com>
-References: <20261130024959.13483-1-mdshahid03@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KpDiTbWR
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5363b06bcb2so210814491cf.2
+        for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 18:54:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796093658; x=1796698458; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XwkJzQrNBsB97OuYp4CajwQJej1UXwyZBQoW5J/cEFI=;
+        b=KpDiTbWR/PIzN/iogn/Sv/lSy8LCNjQrtK0/O52LR3QA1mCsR1IONehEuqciQoa7LN
+         WGdyFsJQZALI79TDyJz3PZFObL08UYeogg55DpqWGypoNYR1TQvuTu0H9g91kroJWLTI
+         Fl6E33X5duaT1U1T3wccDZ/bgxQj4MZ9ZEPmYozdy7LuufKNJzt352lil9K1v2cjf9Rw
+         nhh4eb+NmWiN+FcXr85kd2aXxcoCwItssIbqi83mL5Q5267vDm79h09EsTJdMaD41264
+         TzD4T8Z/pAEsZ4pxOH9zYQEIewWpgEsxWESRA2vKgGdqBoR333g8PKloL9QSrBNUQDAv
+         +mag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796093658; x=1796698458;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XwkJzQrNBsB97OuYp4CajwQJej1UXwyZBQoW5J/cEFI=;
+        b=yGqv984O83MzICWCrywcks7RzJWRrYJU4Yx7mHTUABegpbyDxz+Kh956GgOSBRXkDy
+         S18HUO+k71mWVWZDHBskXSNRpjQDH5DAtUp70fRuFvNl2MorlWppEaZ7smlpO9+Qcpgc
+         x/AJug/CE/m60oUHQigqffnsi0LjJKFEUAuM2D69x5bDGrvTJECCaoelTHtntKlUgutx
+         wbPIFYgwn4or0AYV3VUjU1dEhxGxDZEtGEqCzwBLF9c5k6rN/oKrltE2o3IkNLBcZfiO
+         cxwUwrCOld5inYONGWGjlNGSoqdAQ6NBrKLZTDhPrwQIhc3e0dr6cNMLzbAuve0iD9sk
+         pSLA==
+X-Forwarded-Encrypted: i=1; AL+hErETV6/67pW2ietP5zAF3CtQhV4UdMhWuDNP5LDYxm+RE3zrvi+iZl2yenydDp5bzOavk1mxEaj6O/sb@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AzAyqhMNl03RhYDWWczdeS3c0xFQvYufeph0hpvUAWjOY9oD5
+	PI9oV5MkbjUbZQTvhBpTQ6UtGKn9gf8QVRvj90cBsQVKOc6gnxPPyoy4FyKf6f4dexV9Uj/uesM
+	w3dcFsFPqkQ==
+X-Received: from qvhh8.prod.google.com ([2002:a05:6214:da8:b0:920:f726:dc37])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1212:b0:535:a5fc:3b53
+ with SMTP id d75a77b69052e-55d76b25bdcmr691071041cf.63.1796093657865; Mon, 30
+ Nov 2026 18:54:17 -0800 (PST)
+Date: Mon, 30 Nov 2026 21:54:17 -0500
+In-Reply-To: <179550535135.21127.16258389542236461283@gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,136 +77,103 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <179550535135.21127.16258389542236461283@gmail.com>
+Message-ID: <willemb.db8d33da2b70@google.com>
+Subject: Re: [PATCH net v2] net/smc: serialize clcsock release against CDC
+ receive path
+From: willemb@google.com
+To: Qican Ma <goonsomeway@gmail.com>, alibuda@linux.alibaba.com, 
+	dust.li@linux.alibaba.com, sidraya@linux.ibm.com, mjambigi@linux.ibm.com
+Cc: tonylu@linux.alibaba.com, guwen@linux.alibaba.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Qican Ma wrote:
+> In smc_cdc_msg_recv_action(), receiving a close or senddone flag writes
+> RCV_SHUTDOWN to smc->clcsock->sk->sk_shutdown while holding only
+> bh_lock_sock(&smc->sk). Meanwhile __smc_release() drops the socket lock
+> and calls smc_clcsock_release() (which clears smc->clcsock and calls
+> sock_release() under clcsock_release_lock) before calling
+> smc_conn_free(&smc->conn). Even on paths that call smc_conn_free() first,
+> an in-flight SMC-R softirq that already looked up the connection in
+> smc_cdc_rx_handler() can still enter smc_cdc_msg_recv() concurrently with
+> smc_clcsock_release() and dereference or write through a freed clcsock.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+> Free the SMC connection before releasing clcsock in __smc_release(),
+> matching smc_close_active_abort() and smc_close_passive_work(). Because
+> smc_conn_free() sets conn->freed = 1 while lock_sock(sk) is held and
+> release_sock(sk) synchronizes on sk->sk_lock.slock before
+> smc_clcsock_release() runs, checking !smc->conn.freed under
+> bh_lock_sock(&smc->sk) in smc_cdc_msg_recv() guarantees that no CDC
+> handler accesses smc->clcsock once smc_clcsock_release() can start.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> Found with an LLM-assisted code review tool and verified by inspection on
+> v7.4-rc4 (b6a9fa34ce4). Build-tested only; not runtime-tested due to lack
+> of an SMC-R/SMC-D setup.
 
-- [High] The fix is incomplete.
-- [Low] The commit message understates the impact of the bug it fixes.
+> Fixes: b38d732477e4 ("smc: socket closing and linkgroup cleanup")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Qican Ma <goonsomeway@gmail.com>
+> ---
+> v2: resend via direct SMTP to fix line-wrapping corruption in v1;
+>      verified clean git am on net/main both standalone and on top of
+>      Bryam Vargas's v9 CDC cursor bounds series.
 
---
+>   net/smc/af_smc.c  | 4 ++--
+>   net/smc/smc_cdc.c | 3 ++-
+>   2 files changed, 4 insertions(+), 3 deletions(-)
 
-net/mlx4: fix error propagation in mlx4_load_one()
+> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+> index bfc0c7e71a1..1d8a602729c 100644
+> --- a/net/smc/af_smc.c
+> +++ b/net/smc/af_smc.c
+> @@ -313,13 +313,13 @@ static int __smc_release(struct smc_sock *smc)
+>   	sk->sk_prot->unhash(sk);
 
-This commit assigns the return value of mlx4_check_dev_cap() to err at
-both call sites in mlx4_load_one(). A failed VF count check is now
-propagated instead of returning 0. It also changes mlx4_check_dev_cap()
-to return -EINVAL instead of a private enum value.
+>   	if (sk->sk_state == SMC_CLOSED) {
+> +		if (!smc->use_fallback)
+> +			smc_conn_free(&smc->conn);
+>   		if (smc->clcsock) {
+>   			release_sock(sk);
+>   			smc_clcsock_release(smc);
+>   			lock_sock(sk);
+>   		}
+> -		if (!smc->use_fallback)
+> -			smc_conn_free(&smc->conn);
+>   	}
 
-> If the helper returns an error, execution jumps to err_fw, but err
-> may still contain zero from the previous successful operation.
+>   	return rc;
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 32d6d03df32..499a2473b79 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc,  
+> struct smc_cdc_msg *cdc)
+>   {
+>   	sock_hold(&smc->sk);
+>   	bh_lock_sock(&smc->sk);
+> -	smc_cdc_msg_recv_action(smc, cdc);
+> +	if (!smc->conn.freed)
+> +		smc_cdc_msg_recv_action(smc, cdc);
+>   	bh_unlock_sock(&smc->sk);
+>   	sock_put(&smc->sk); /* no free sk in softirq-context */
 
-[Severity: Low]
-This isn't a bug, but is "may" accurate here? On both patched paths the
-preceding mlx4_QUERY_DEV_CAP() call has just succeeded:
+     smc_conn_free() sets conn->freed = 1 (net/smc/smc_core.c:1287) under
+     lock_sock(sk) without holding sk->sk_lock.slock, whereas
+     smc_cdc_msg_recv() now reads smc->conn.freed concurrently under
+     bh_lock_sock(&smc->sk). Even though release_sock(sk) synchronizes on
+     sk->sk_lock.slock before smc_clcsock_release() starts, the concurrent
+     write and read are not mutually excluded and will trigger a KCSAN data
+     race. Use READ_ONCE(smc->conn.freed) here paired with
+     WRITE_ONCE(conn->freed, 1) in smc_conn_free() (and WRITE_ONCE() in
+     smc_conn_create()).
 
-    err = mlx4_QUERY_DEV_CAP(dev, dev_cap);
-    if (err) {
-        mlx4_err(dev, "QUERY_DEV_CAP command failed, aborting.\n");
-        goto err_fw;
-    }
+>   }
+> --
+> 2.50.1 (Apple Git-155)
 
-So err is always 0 when the old check jumped to err_fw.
 
-Could the changelog also describe the user-visible effect? Suppose the FW
-lacks MLX4_DEV_CAP_FLAG2_80_VFS and 64 or more VFs are requested. Then
-mlx4_load_one() runs the full err_fw ... err_adev teardown and returns 0.
 
-__mlx4_init_one() then reports a successful probe, and devlink gets
-registered for a torn-down device. The reset_flow callers (devlink reload,
-catas restart, PCI resume/slot_reset) also report success.
-
-A later devlink reload goes through mlx4_unload_one() with priv->removed
-still 0 and repeats the teardown. That includes a second kfree(priv->adev)
-in mlx4_adev_cleanup(). mlx4_remove_one() is protected by the
-MLX4_INTERFACE_STATE_UP check, but the devlink reload path is not.
-
-This patch has a Fixes: tag. Could the changelog state this consequence?
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c b/drivers/net/ethernet/mellanox/mlx4/main.c
-> index 036135df23bf1..96d1e7b58fb77 100644
-> --- a/drivers/net/ethernet/mellanox/mlx4/main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx4/main.c
-
-[ ... ]
-
-> @@ -3505,7 +3501,8 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
->  				goto err_fw;
->  			}
->  
-> -			if (mlx4_check_dev_cap(dev, dev_cap, nvfs))
-> +			err = mlx4_check_dev_cap(dev, dev_cap, nvfs);
-> +			if (err)
->  				goto err_fw;
->  
->  			if (!(dev_cap->flags2 & MLX4_DEV_CAP_FLAG2_SYS_EQS)) {
-
-[Severity: High]
-Is there one more exit in this same block that still returns 0? After
-mlx4_check_dev_cap() succeeds here, err is 0. The legacy path then does
-this:
-
-drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_load_one() {
-    ...
-				mlx4_close_fw(dev);
-				mlx4_cmd_cleanup(dev, MLX4_CMD_CLEANUP_ALL);
-				dev->flags = dev_flags;
-				if (!SRIOV_VALID_STATE(dev->flags)) {
-					mlx4_err(dev, "Invalid SRIOV state\n");
-					goto err_sriov;
-				}
-    ...
-}
-
-The err_sriov ... err_adev chain tears everything down and ends with
-"return err;", which returns 0 here.
-
-Can this state be reached? mlx4_enable_sriov() returns
-"dev_flags & ~MLX4_FLAG_MASTER" with MLX4_FLAG_SRIOV still set when the
-dev_vfs allocation fails. That can happen in the reset_flow branch
-(goto free_mem). It can also happen on a probe where SR-IOV was already
-enabled (goto disable_sriov).
-
-The callers then treat the device as loaded:
-
-- __mlx4_init_one() returns 0 and devlink gets registered.
-- mlx4_restart_one_up() and mlx4_pci_resume() call
-  restore_current_port_types() on a device whose FW and command interface
-  are closed.
-
-A later devlink reload would go through this chain:
-
-mlx4_devlink_reload_down()
-  mlx4_restart_one_down()
-    mlx4_unload_one()
-
-mlx4_unload_one() checks only priv->removed, so it repeats the teardown:
-
-- mlx4_close_fw() and mlx4_cmd_cleanup() run a second time.
-- mlx4_uar_free() runs on an uninitialized bitmap.
-- mlx4_adev_cleanup() runs a second time. It does kfree(priv->adev)
-  without clearing the pointer, so priv->adev is freed twice.
-
-The SYS_EQS path has the same check, and it sets err first:
-
-		if (!SRIOV_VALID_STATE(dev->flags)) {
-			mlx4_err(dev, "Invalid SRIOV state\n");
-			err = -EINVAL;
-			goto err_close;
-		}
-
-Should the legacy path also set err = -EINVAL before goto err_sriov?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130024959.13483-1-mdshahid03%40gmail.com
