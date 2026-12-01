@@ -1,103 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145393;
-	b=pBqrdXvNuZwSwSWp1Lr21JPeBEx3ozte0NF+A9KMoWva2GWesVFd4ZjtcxVA5kDrEijX
-	 S4zHMtDo6VWzdNILCut3cT4EMM4rwtev416KdYe0Vb/+Gq1HFpd80Tm5mpaEmjKwpnr1T
-	 b/iL+KXwa8By7sw1Lbk9DOS2sgWopC6FSR8lDou/XcfNi1pgrM2ojtBvZr4ovVvbKMWKB
-	 VrsYOcJQc/9oTWfuxYXfsyis7hesAh5zlhahUC6E/JZraXIXHbjbesfw+OdbA1oYgdRjj
-	 cO1ZJyfuYAS3vbjPYpL9sJQB20gPUKPuNXqABmRDL10d2HrgrV3EEjfExiiAiGFyyyw==
+	t=1796145559;
+	b=1981MDH/LfA9FbOCYa/0FamWXKHfQQEmBMRoKx9SahxKl3ePlfgOypLB/fHl0iH1bLKw
+	 Q0OCBwhkPy3IhmvIrcrzJ3JxJRFsNN9Y51zwuidw8SdyXAEgueeJWvLnZ4MHk2yYy44/f
+	 JT5Ov6PGZktrbP1VsGZ4GXzaniig+/+v161P1KjunTU3Y4teKx1VDpXgw65xprKb8Mht8
+	 Z6D60maGcPxYfztfC3U9hhH8OIbVVSb9KM2hk2g299T/z2WjMluHzykePstZbdiNZaN5e
+	 o+OTDzoz+HVtXMdtCf1tmIPkRoP2c9UyL0AdpGJ5bhR8/XI5qLeR2UVGGZuzAA3aTgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145559;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9qDnFKBLllB4vVs0b90a9cp7wk9WHMB+4+uHz7Om1mM=;
-	b=EA2S1GQcnDrB4BozTpHd38PXz9JDYGXgRLDAZ3EdPdJBctt3o8SuKL1jP71GaeCrjKC+
-	 P0LbXlX5WJwsuEsxuwaCBuNiz4+NaypSVPx+6GLefwYWOLcDLoCzYFVG33PCsa24R82+E
-	 Fz6DFqJiHKP1W86qIYdCHP/BgP4N4JlBSbVPb08e8Qpb9//jdl5OBIzR5VNjRXezk5ZJi
-	 uT677EC4zdfcdnkhZmLX40AyJzPgstiVO3GFQs3x+sKUI/7sQEe67bI2+U0gY0eo0wnqU
-	 B1p+nuXzKW7M0AmagHcP7vGilBk7n8c3dQh6XYVKkSPLtbQhWywSSltVIs91Q5WkFGQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=42mf9neKgj7fPC7thl05SGKBd57VxyAY2kdUmXdM8O0=;
+	b=PL9pWSDC5fE29/3tcMoqhsOjrrAsaSeA+iFroU01s1T/fz5TggEKByQKXlMmY6qBixF2
+	 vcQsdTwLjlT5o9rmG1zHzN2//ZZNwmccmf4NRppSV2uOCx+XeefEmbk68bEBbuqoikX5l
+	 H+CiLi7FsoXLGPefedGlrAliSCc1bUSwPHP1xKsNiywtRFJGwxoE2booJcSa5d1cWqDjB
+	 sDg/DduoG/6yNxZnI4N577RbTc6VdCnmKy6j/OlcJ1jL73tJFSpeBMw7kheI5TKZDza3C
+	 ztnAgwivI4qWr06khRra1mHEitTPmJtGTG+n6nEbcxrgGGnhN66T0La3Okr6o4r+iBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b="JXQvLuT/";
-	arc=none smtp.remote-ip=209.85.217.45
-Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IB1npD04;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10CC606A31A
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 17:16:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D10CC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8F1606A320
+	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 17:19:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B8F1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=JXQvLuT/
-Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7cc1cf48a39so4692137137.1
-        for <linux-rdma@vger.kernel.org>; Tue, 01 Dec 2026 09:16:32 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IB1npD04
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4c55ba309c2so13704581b6e.1
+        for <linux-rdma@vger.kernel.org>; Tue, 01 Dec 2026 09:19:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796145392; x=1796750192; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9qDnFKBLllB4vVs0b90a9cp7wk9WHMB+4+uHz7Om1mM=;
-        b=JXQvLuT/5EFqWxbIsn3/pSZzXgfq2jp8Ueo8gd4yx00OyJswW+oLI1Gq+UmiIY1YZo
-         g0k5HifO7Im72DobA3TbuQ6DYFylaQUvqZdM4Us/GFUXNbo/h0IlsAbBHJqVs70N2NUD
-         ry3zM2QTPwIcMdksVi/jH7gyMMKCjawuf9MWoYqIQZniuk6h2DNTOEGQMyf+HKCOgM6k
-         T6m2etegTHxXFP7Zi6I8PvfEh+Lg4X5Lmm71YfFd3II3HXfxbX5YizG5vllny3AtTmMY
-         Cie+7UNUh4BM9D5afOVJ5Ywyyo6uWrXOunWF5IZMPufLVKQCQiqZZWSdAvHHiGRHfoIl
-         Hyrw==
+        d=google.com; s=20260707; t=1796145558; x=1796750358; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=42mf9neKgj7fPC7thl05SGKBd57VxyAY2kdUmXdM8O0=;
+        b=IB1npD04VEmN5P3qLFTjBzuLwqO+bwmsZ5DGIeE8CY30gGicWBTFX4jeurRncvdXfx
+         NyfUvmF9wIWpl+aLdTbrMeVPh4i3TcWKfzffIf1hspA6MW/5dRP3+8I+PapFUi6YCC0J
+         YgglPhxEfbGMJf/FkFO/E0sCDb5J28t/ohLp6NL0OzfwoUPxCVGY8A8h5mf5baqotofL
+         KfUe6ajdIANq+LYj/wcHUsMsPC88tHwyGQVdwe+snbT+4QoKZeIcmOfV7PgLsFU9dk8d
+         L/9HGdki8+M5sV1h1UffieZLPeeDG44ewTUnR5CTrV0oaZXbN1HecQb3UdY1xqLCV98x
+         Ilow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145392; x=1796750192;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796145558; x=1796750358;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9qDnFKBLllB4vVs0b90a9cp7wk9WHMB+4+uHz7Om1mM=;
-        b=L9bxl2BGdyV4fCaa8xXGFKBZocxAcmjAhYz0pZLWojUcGqCMw3H/XCql8midCbHvxG
-         C/Wz1I0raWvQA0xecVGeQaQ85DZT9R0kjYVNKlutBalE3U8wC+PKQqASHKr3xDhxXxIg
-         qZF5DxekDT5YXpNOSODdUkVzg/RNdmAOZuvp8KwM4Q+0MPfHTPAm7Catu2WBzXq0pHul
-         TM4wUBsR9r2JCgoO998FUAIi4UqJIR/r4eQf1qYL79s/iUROMeKvFH0R/DnbXuiCGYQF
-         R8PEIuOm51wVzbsHQ9uHHp5TI37wkiqkMKOH3LktnpCmMuoRWDx6wu9DMNQ0rZP7vA/m
-         N5xA==
-X-Forwarded-Encrypted: i=1; AL+hErFmJ3y9WTZ1Cwu+8abmSru0Tl2Xbzp0nIfLHkquX4wSL/sb9TX32mORzzt6zuFD68vBOW8Z4Ebmewk3@vger.kernel.org
-X-Gm-Message-State: APuU4Z+YrT5e+62xQMz9lnsfetBaB0DlJ/3B+1uKX3n+Cq+QGO2NC4R+
-	IkNARo6ztBU4sIC6cuPfQBfNWWueghngv2/elMOpjyjc9pWW+HeVq5lmFhJQ4uBqs2ESVqJ6FyU
-	QV9C/
-X-Gm-Gg: AZFdTZe0U5ZWSdfi9cEDDbHkuR+I+gssZ/Z0YTDtATDQmnTwoTbzHktFbOG3OIbv4t8
-	QbAJ6/Qekq1jehLvlMtjslAQaRGDuwoXWHwTmSzqBjij1rdPplsS/IFXtNqAem5TJZLIaUcKkQq
-	WKOae5WII/ze3qxylyKH+Yd6GOKYtSebfylY9G+TeBpeqauvsf83XmAJDsRPh26+rKs3zfF0Rin
-	PQ7R9zFG3D6G1sFKpxC7msG9GRfyCT/zrc8JpyK7+b+CqPJHYP/C1udJsLd3XTCxuynv3y72wdd
-	kV05D3pRyzUTPw8WFT8CByR/tt93mkkPtXDythr7t3oUpdHNHjqQddZWg1G/2/n/uUQQM1kkfLb
-	p0/wcGsZ3CiWObgn8dwaW4uGoATPLpKfpftunsB2Ysj8q6PPaMKJachMq0OCA+P5FTvgAwz/jqa
-	KaXRFapM+IONElZ5sD/tByw70dN/0tXZ0QBpC5m7CnQ2E8iigQrzPCEiZ8cdFiZmzUvc9/rNQuT
-	w+VavDAnNm3wMnr1ZuGoEbZQerO0MGpeRWT0CconvwP5/Y+0jAm6yn0MWp8y8iBYWEyNhbTuwxe
-	LcjD
-X-Received: by 2002:a05:6102:160b:b0:7cc:9d82:61e2 with SMTP id ada2fe7eead31-7d739696e23mr23665358137.13.1796145391747;
-        Tue, 01 Dec 2026 09:16:31 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349f2186sm333180266d6.29.2026.12.01.09.16.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:16:31 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYRSw-00000001GOG-2lJr;
-	Tue, 01 Dec 2026 13:16:30 -0400
-Date: Tue, 1 Dec 2026 13:16:30 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Jaeyeong Lee <lee@jaeyeong.cc>, Artemy Kovalyov <artemyko@mellanox.com>,
-	Yishai Hadas <yishaih@mellanox.com>, linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3] RDMA/mlx5: Preserve DEVX objects after failed output
- copy
-Message-ID: <20261201171630.GK1856591@ziepe.ca>
-References: <20261111105346.3220427-1-lee@jaeyeong.cc>
- <20261115135123.GD42525@unreal>
- <20261122103715.51731-1-lee@jaeyeong.cc>
- <179574905000.68536.2524255610860968331@jaeyeong.cc>
- <20261201153000.GG31440@unreal>
+        bh=42mf9neKgj7fPC7thl05SGKBd57VxyAY2kdUmXdM8O0=;
+        b=ifhu/jGQABxrCQ5FDrl6qhxvy3MtNeYOMUnj+gOzoC1TY4/fLomvMfsrSSsfJG86Kz
+         qHG5UIhLEP3WNA0AWMn2dxOCE6P8fuh6qK7yAUY/ChY1nrjghNtPELB9i0AxFLTznqnY
+         FEG94FRhgEU4V0jbZVLHuJ7kw33DQVFEBruL56IPk3Tw3pSaGj2pAf80CLS9Veibwd2K
+         B9IMcdUYtUDpkAppevl5MaKQzAeg3djGJh7hrlhnWHWJ2D9vs/vNH3FP0ED4B/h8ns/V
+         1XFmu5NDoTJbW434tfJk50jfSqC/Pdi2poCc8gb1WaGj3OnBEX8vulhKhR+f8zzxqxua
+         9p3Q==
+X-Forwarded-Encrypted: i=1; AL+hErEN+OF/qfcb7zvtckSTC+4K8jPRRMq1RyqE4o01+v1hIK8t2nb3vGxkJNx5RNhdy3EQKT/cG0JTld1N@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ch4ijwtZsMPJSMXEvzc9d+HshifytGM1Pf+AGjc//J39OlmcB
+	UbvxQOTdV+gQmg2BNJV1apphpk5jbCAyg5Uu6tr6XYHeJbjBii61+swU+xJw4t1NiR07dXIskPn
+	EuQZDru4cEvlfq3aQt1jT6Q1JzgD27w==
+X-Received: from ilbeh26-n2.prod.google.com ([2002:a05:6e02:4c1a:20b0:50c:2841:18fc])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:319b:b0:4c4:28a5:1885 with SMTP id 5614622812f47-57a07d175fbmr34141697b6e.9.1796145558159;
+ Tue, 01 Dec 2026 09:19:18 -0800 (PST)
+Date: Tue,  1 Dec 2026 17:19:15 +0000
+In-Reply-To: <179614365498.3146.898864177949613339@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -106,36 +79,36 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201153000.GG31440@unreal>
+Mime-Version: 1.0
+References: <20261130164729.981519-1-zhenwenliang@google.com> <179614365498.3146.898864177949613339@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261201171915.1974397-1-zhenwenliang@google.com>
+Subject: Re: [PATCH net] net/rds: use wq_has_sleeper() in rds_transition_frwr_state()
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: Allison Henderson <achender@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 05:30:00PM +0200, Leon Romanovsky wrote:
-> On Fri, Nov 27, 2026 at 03:10:55AM +0000, Jaeyeong Lee wrote:
-> > A DEVX create command can succeed before indirect mkey registration or
-> > copying the command output to userspace fails. The current unwind path
-> > destroys the hardware object directly, ignores a destroy failure, and
-> > frees struct devx_obj.
-> > 
-> > If the object cannot be destroyed,
-> 
-> How can this happen? This is exactly why your reproducer is invalid, it
-> does not account for how real hardware behaves.
+On Tue, Dec 01, 2026 at 04:47:34PM +0000, netdev-bot+sashiko@kernel.org wro=
+te:
+> - [High] The patch fixes only one of the two unordered wakers of
+>   rds_ib_ring_empty_wait.
 
-It definately can happen, I gave an example intending him to paste it
-over..
+rds_ib_ring_free() is fixed by a separate patch, which Allison has
+reviewed:
+https://lore.kernel.org/r/20261129024701.277838-1-zhenwenliang@google.com/
 
-You can create a PD with devx, stall the kernel thread through various
-well known means and then make the copy fail.
+> - [High] The wakeup that the patch makes reliable fires before the
+>   shutdown wait condition can be true, and nothing wakes the waiter once=
+=E2=80=A6
 
-During the stall you guess the PDN and create a MR within it.
+Right. Every caller of rds_transition_frwr_state() still holds an
+i_fastreg_wrs slot at that point, so the wait condition cannot hold
+there, and this patch alone does not help. I will send a v2 that wakes
+the waiter after the slot is returned.
 
-Now FW will not destroy the object due to its refcounting.
-
-There are probably many examples beyond this.
-
-The patch looks OK to me and the code now matches how this was
-expected to be used, with finalize preceeding a manual copy to user.
-
-Jason
+pw-bot: cr
