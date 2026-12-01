@@ -1,106 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160718;
-	b=qesSOdy89uzHaj0SYTSHoFaGtJrZ6emnf4Z2zLyz1kBRSbx1pVD9l29QG7Mfft+Q6CS+
-	 LyZEUFYcG4CY7RhiocWI2aSPuS6EDn26cx7Rg8u+kqNV+eZIHm7VPazfI3X+tJDbr97cy
-	 05VrzF6C1E8Kh/e/7/JrRfPeFOOuaacq3dMOKYh51tCds27u+ARBqGOYQPwbtHMh3pt3d
-	 2uaWLwsu4QdyRR6QhgrV06dL5NLh4+zf+jOMB5PWPJHq/AiS56JL9dFEB80KYtBTI2ABB
-	 0I8SLqP58CgE9WFbTVDubLOT7eG+CL1ekWI/Lp+m3UVIcMJy910fNxjOgih16o7W4uw==
+	t=1796162156;
+	b=DsacrULlQQv+DeUiNKd33JROS7hRZfcoFVVPSoKCIa8gAU/fscDxbf/2D4jI+1LDF0P9
+	 fdVaDrFrCtVEGwA9RMh5Hn+CnUPdeCvByevA3SUulbdK+Gw+/JiwuFbTU5rscimT3KlTe
+	 hTE6Gj982tvHZe2gl9f7JEY9BroNU47LQ91LkXqSyhE1Ns82FQBIeJm+IAt1VsCqehcjE
+	 FKC96//JnKr4ED8pM6dbCVHR7hC7Gw/kb2DdcatOQ7BcORUVJuLP2kqmCw7XyD/AePWDX
+	 wr2a1khHrL1tM/YzpIq2kfbc6qmNtDFF74jGU5Ly4XBnwGP2dnBbsE84JBEMgAyxOEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160718;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tkmnPI0kSLp4OZM3KPv4kQXNF3c5EOATjedZgW5wH3w=;
-	b=3s/X2tpvPyvyxzCOHDcrIESlV3yhDOWCtbcQPZ/5gVfEq9xBBKdp3v9p1ny4X1xgeXr4
-	 nGPTT0+dv3BFfOgpCAosJAJZw/kZZIpYviH8yMmJnlO8t6/sbAJlD8/WACKKz83dGGzmG
-	 uAwnoJUB7uLLbm0rrO9J6YrpaoydL03YZAXYlu8iPghHMuTqKizUmnfdxvHu5O4OEXEXG
-	 FautxEt9XcyvZ9YIJ9nulAdUtl168CeMPseoxX4HcnQoZMZ8p39pMTGFjzooVj0BMHzlD
-	 HqfFoQ1s6tBKVxwK4o727UQCkLnRqltgRz6gzc90IU2e6+RkRsu6oWDC9tYeOZFolYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162156;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=ophzPsb90DmnSdrZ9P3otwMm69UGgGiAa/YPJHrRgtU=;
+	b=xw5QcnD6i4dPrNh8mGcRyqa0/zG50Nslet8tETdB7zOuf/XHbcrpyQG9W3tC6AxWBLG0
+	 0QTPFzZruoX5Rw6KWVrGfMwceib5azM81tawR3FzGstlZgvPBHChENe/jEgPvipdw8p6F
+	 wFL9E+OUwmloocOkpBAD/F3TqI+GHDhQpBcT89pvNXvKziwbGFECYaQ9AqkgbVXK2mHcW
+	 yn2n0sZyLjnxLjYCjTxgJlcsQHUIYoDXfVs0Z+rfhLQDwDpfUP1LV6vc9OgjmUknGtE3E
+	 5e41pBJ/xVhSolqaDNqK08nZf6+2SG2wfQ+9bP/KZXtDZqzkOcOL0+7cP31D7UiICXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IyB2k9Jt;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbLyOYPk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB8A606A334
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 21:31:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB8A606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BF8606A31A;
+	Tue,  1 Dec 2026 21:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IyB2k9Jt
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-9495e8ae23aso989256385a.2
-        for <linux-rdma@vger.kernel.org>; Tue, 01 Dec 2026 13:31:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796160717; x=1796765517; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tkmnPI0kSLp4OZM3KPv4kQXNF3c5EOATjedZgW5wH3w=;
-        b=IyB2k9Jt9lkjMCHFWhL7sQqeNxbV68Dzv5ETRmmg29EHFsRggo2dEmorl+mcza4jsf
-         qXZdwg1EHeGYhiiARgUX5JLs7K6NtKHcQhXos4bAz+pXLz4bHVPp+UgKUHYpm3lqemuh
-         PpMI2DT2fJQtCakQR/bgazyK2LIJAOJBhkXNu3tkkiilcLTST15l5wF87KXKhK6blXls
-         Cgz746uaEDnmLyXTDO5rWRwe+zpYkDDTCtTuIbwB75xhT/8App9pxTog12EklDN2xFmr
-         ML6JzKpZOzf6bRKib+POBuvHzqkdzUlZ94cQoYjUsnnbxAz/eVK/k2PpIz/OGpsCqVvb
-         eeMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796160717; x=1796765517;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tkmnPI0kSLp4OZM3KPv4kQXNF3c5EOATjedZgW5wH3w=;
-        b=wmy/bm2uZnRsldx+vwXomVccDPEAHmKEwvvLSyz0N+YLl+oddTw9O1LnoEbgmrwfuN
-         VJOErHI9i1aora5fMHNj2vW94fTYCrPht2fpYvySgT2mtJ9ZUGbGIEh5bZZ0xQCc0gPo
-         iO1X38gbQxhsojXgdonbUK67uTkq0ipCtyuAoiPxEV95UQk6VuBBCk10qNEpNPoBVhP+
-         /Hq39M+y1cmM5ZYHFy0dFKJ6FMa2M9sZopLw+aCELn8F2TC/y31bykRfrX+BgBbMcHU8
-         UE8mElkEXE0cjAYHKOYpFlId3kV6l8WQrakRv1h1GiyevMhZXjqcCP9FIHqO4sTXZxpD
-         nMPw==
-X-Forwarded-Encrypted: i=1; AL+hErHCwmvPFh5x1YzIayYLCDDa/TrwzykQi7EeXC55vStsxouPoOEelQaev2n4iKOSqZCkG7dBWLtCW7Y4@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4qCrBBVp5AOKFhwsJsGE4q29sAwy09AcU722J3HXK/Abh3KE1
-	4r52xNu11CJZ/3HM4BTYHq2QoGspe3tQV/R7Dq6xmAjuKKUw50MOwr5dt2CN72pP65I=
-X-Gm-Gg: AZFdTZdR8iEwbcnwJuIAD+Fk18gEKmpyGqr1Gsqrbyj9y7b1oW/zx7K6f3FXSRNkXjh
-	5uBaAFRKmAY6UzZ4miDpjZBr08sTB+civG7h4BRz7SJ0tKVqxiE51zTnd4MpsH5G6bcfdv6bn/r
-	0IFZuM1tkwU3X/5kbnDdiBIVhHA4m/+vAl0aPfGYsHh/cqD17rNdpn0IFT5w9lWGe0WhmUQMojh
-	jhCSmFwkFNcxlO2kRXMhh2FWhWQtepRHyPtQQ9Lnh2rbWgqfCciqHOaRO1p/s4nQaxiDIAKBBnY
-	7kFC9mnixRN487PSd7WzHjwg1+cXBxziJA5qj9m5qWPRPpJMpIsjqstt5wJucMv1kOQ+1Fm8are
-	pw4XXd2p+HhPvfKe/j3fO/aYJxX6mxAwK76wTSNh+gGEZdi5SOeX97MAjbYVWLHxmp9T/pjZ0mg
-	7PT8ZfZK/ZzXhtfRqAPj69uj+9BmjYdEhFzEVKGbCB7ChKqN81Xp9md+5LnYDR0v2jLNFpQFWa2
-	+ohGfgw4cwMduReiOou3saUW43D2F3WOI3FaEtfnqtvqjqncCBiX9N2dXkb1Hk13ZXK8HYUs+9x
-	uS5KboDSLvp+ixyMohorS236BmgWrxJGEhziaoyKYkZJOEJdXxSdtd1O60NQsVpE+bkG231YWLR
-	VWfEIr26sNSL/Z6tFPNhwjDI=
-X-Received: by 2002:a05:620a:2956:b0:93f:2d10:ea49 with SMTP id af79cd13be357-949bab2fcf2mr7041597585a.45.1796160717063;
-        Tue, 01 Dec 2026 13:31:57 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:f93e:7018:6806:9e16])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3f2de5sm2901148485a.29.2026.12.01.13.31.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 13:31:56 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>,
-	"D. Wythe" <alibuda@linux.alibaba.com>,
-	Dust Li <dust.li@linux.alibaba.com>,
-	Sidraya Jayagond <sidraya@linux.ibm.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] net/smc: cap ADD LINK v2 rkeys to the receive limit
-Date: Tue,  1 Dec 2026 16:31:55 -0500
-Message-ID: <20261201213155.65668-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <d4a8844e-9c1c-48c9-969c-f03696ace29a@linux.ibm.com>
-References: <20261128191730.30196-1-bugs@stellman-greene.com> <d4a8844e-9c1c-48c9-969c-f03696ace29a@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbLyOYPk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A261A1F00897;
+	Tue,  1 Dec 2026 21:55:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796162156;
+	bh=ophzPsb90DmnSdrZ9P3otwMm69UGgGiAa/YPJHrRgtU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QbLyOYPklPSRVPMwK4XgZyerPmgEZcy3jNV0a6tthkPqwNCi64Px9wS6V9jn63RN7
+	 kzw88AdLREwQktYullhJyN1TuRva1E/5OlVUWDowSG/A3P338D7+Jsb7FVD7Bb50gC
+	 oP7LBZXLPVf9y31guJKSacTiSN+6DWUNj7zgfd0oP/2vF8R4B6lLCAj5AgfZ7RKYvR
+	 cQO+C5jvfAnzuRI1xL6wOTpM+9HK3ZTUc32YKyupxL9DFGrUGeY3b9DGYIOu9QRDlQ
+	 yfBuhiRq/mQAWRlRvE6JcaK4LJDGWZ+OktBd0OCJKTWXyGpcOrLwsS3imerjzICAQX
+	 oR5t5Ro51T+jg==
+Message-ID: <5b08f3401e844c184fdf3fba5ff403b716862d55.camel@kernel.org>
+Subject: Re: [PATCH net] rds: free zerocopy cookies when the socket is
+ destroyed
+From: Allison Henderson <achender@kernel.org>
+To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de Bruijn
+ <willemb@google.com>, Santosh Shilimkar <santosh.shilimkar@oracle.com>,
+ Sowmini Varadhan <sowmini.varadhan@oracle.com>,  netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
+ linux-kernel@vger.kernel.org, 
+ syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+Date: Tue, 01 Dec 2026 14:55:54 -0700
+In-Reply-To: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
+References: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -110,26 +68,96 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 02:45:27PM +0530, Mahanta Jambigi wrote:
-> Would dropping role == SMC_CLNT be the *better fix*?
+On Mon, 2026-11-30 at 21:50 +0700, Nguyen Ngoc Thang wrote:
+> rds_release() frees the zerocopy completion cookies still queued on the
+> socket, but more can be queued after that. A cookie is only queued when
+> the last reference to its message is dropped, and rds_send_drop_to()
+> does not wait for references held elsewhere:
+>=20
+>  - over loopback, the receiver's queue holds the message itself, so it
+>    outlives the sender if the sender closes first;
+>=20
+>  - rds_send_xmit() holds a reference to the message it is sending, and
+>    may be running in a worker or in another socket's sendmsg().
+>=20
+> rds_message_purge() then adds the cookie to the closed socket and drops
+> the message's socket reference. Nothing empties the queue again before
+> the socket is freed, so the cookie is leaked:
+>=20
+>   unreferenced object 0xffff88812a3e1880 (size 64):
+>     backtrace:
+>       __kmalloc_cache_noprof
+>       rds_message_copy_from_user
+>       rds_sendmsg
+>=20
+> Free the cookies in rds_sock_destruct() instead. Each queued message
+> holds a socket reference until its cookie has been queued, so none can
+> be added after that. The purge doesn't sleep, so it is safe in the RCU
+> callback that destroys bound sockets.
+>=20
+> Fixes: 401910db4cd4 ("rds: deliver zerocopy completion notification with =
+data")
+> Reported-by: syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Db3f058b8e3b0d80d5bfb
+> Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-I tried it. On mainline (fe6ff8d5d675) in arm64 QEMU with KASAN,
-lockdep and SoftRoCE, I opened 260 SMC-R connections from one client to
-one server, held them, and then closed them.
+Hi Nguyen,
 
-Without any patch, both runs closed cleanly. With role == SMC_CLNT
-dropped, the client hung in close() in both runs. The stacks show a
-link-group termination worker waiting in smc_cdc_wait_pend_tx_wr()
-while close() waits for the same socket lock in smc_release(). With 64
-connections, both builds closed cleanly.
+This looks correct to me.  Thanks!
+Reviewed-by: Allison Henderson <achender@kernel.org>
 
-I haven't found why the CDC completion never comes, and I haven't run a
-peer that reuses its QPN. Dust, as I said before, the 508 count came
-from a test-only change inside the writer, not from real connections.
+Allison
 
-Given that, would you rather keep the cap in smc_llc_fill_ext_v2() as
-sent, or should I keep looking into the hang with the client bound?
+> ---
+> Testing (QEMU, 4 vCPUs, kmemleak and PROVE_LOCKING, on net e2fb9368a416):
+>=20
+> I used my own test program rather than the syzbot reproducer. It sends to
+> a local, non-127/8 address, so the sockets use TCP but the connection
+> uses the loopback transport.
+>=20
+>  - Sender closes before the receiver reads, 51 messages. This needs no
+>    race. Leaked cookies: 51 before, 0 after.
+>  - 8 threads that each open a socket, send to it and close it: one run
+>    of 400 sends, then three of 40000. Total leaked cookies, including
+>    the 51 above: 2243 before, 0 after, in each of three boots.
+>  - Cookies are still delivered to an open sender: 100 of 100, both
+>    before and after the 40000-send runs.
+>=20
+> Lockdep reported nothing up to and including the 400-send run. The
+> 40000-send runs then hit "MAX_LOCKDEP_KEYS too low!", with and without
+> this patch, which turns lockdep off. The trace points at workqueues that
+> __rds_conn_create() allocates and destroys, so it is a separate issue.
+>=20
+> This does not apply directly to linux-next, where net-next adds code next
+> to the line removed from rds_release(), but a 3-way merge is clean.
+>=20
+>  net/rds/af_rds.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/net/rds/af_rds.c b/net/rds/af_rds.c
+> index fb6b8ddb2d111..2e4d7888c9851 100644
+> --- a/net/rds/af_rds.c
+> +++ b/net/rds/af_rds.c
+> @@ -78,7 +78,6 @@ static int rds_release(struct socket *sock)
+>  	rds_send_drop_to(rs, NULL);
+>  	rds_rdma_drop_keys(rs);
+>  	rds_notify_queue_get(rs, NULL);
+> -	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+> =20
+>  	spin_lock_bh(&rds_sock_lock);
+>  	list_del_init(&rs->rs_item);
+> @@ -672,6 +671,9 @@ static void rds_sock_destruct(struct sock *sk)
+> =20
+>  	WARN_ON((&rs->rs_item !=3D rs->rs_item.next ||
+>  		 &rs->rs_item !=3D rs->rs_item.prev));
+> +
+> +	/* Messages hold a sock ref until they have queued their cookie. */
+> +	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+>  }
+> =20
+>  static int __rds_create(struct socket *sock, struct sock *sk, int protoc=
+ol)
+>=20
+> base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
 
-Andrew
