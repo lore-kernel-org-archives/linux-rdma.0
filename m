@@ -1,57 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163039;
-	b=AEm1q/I6gSA5+pjQx5zPCpVbuNyZ+eo6nSTVW4v3WfNhZy5qGsNil+3ENacGvWd90mRr
-	 oWd1mwZuIJod6QDqv7MvvfwyNGIEkGfa/cy+62FpuN5d56ut7OuIkdMHxRIfvelIHjh97
-	 QHEvDKDHfGzVhNml10LPN9GpirixVxaEUl7Xe4VFAmq7WdLteRHD79aU4VdPl4ipjZce5
-	 VPtkVLGSN/uNxribZigWgXMUqel0/M+W3L6AefClXUaEMyrnKc4C3RvUuE6nTtjk+zKG4
-	 2DQrIEr0lHkGOUSua9AkkzEH2nm6nAyXP+3A4z5P3s/fNQxl4EhrX7AaHk9kgheDPVw==
+	t=1796163728;
+	b=rS5+BIQGQGSIpcCqyGdJrYG36NVkPCTQXf1JQpkDY8AOFfLQo7rocCAO2S3fi19/X1fp
+	 yKGlHSZbwKILurt75llG1RANLVNiqXW63/JJWLQR9P8drhGspb9pDYdAxK2j87rgqmIzf
+	 MJv0Z9pdGhLucSpMsczQ9LEeE2IYKao8No7zVVCSPW4t+R5y2wniRj+esTIm79BU3rt1w
+	 nZOB20A1RWUaeAh5MI9uTjY3kPT/dgWpF99VsMAJHa9j2ZL1NhkQcLulZ+q9Od2nL6d01
+	 tpBZliD9gIAGbXItXp0FGPbXV/BAKlaq7RmHPLpM24+nAHRjLqBsNkOPtMkQGC6I7LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163039;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zh8pKBNm7QBunqnMNXzFtDQZnKCqjxc1GeqSLTp6KUY=;
-	b=wI8hRKe3NUxrS9fryfCMoxLGWLWH1drImTpjKO9vFDOdrT88XQBmBmZteQzGWEjVHzH4
-	 9EwgdxwygLJRLn4N8eF+rdug0/EChLRSqwWR6LGSWyjmyCWy3y1H+oAWRCToU1iNtZYod
-	 p5Be2WA/OawyynkmRMAbcYp7mktBdOjIqploue8Ngj6o11dF/nLVCxC6UMMr7LWPGO+kM
-	 j7MqsSCBcPWoAQ0B5ZFoSlRZgQKnSOLz1pq3HBphobZri0N5bMtuIZe+Gs7YqZBH1aboF
-	 pzzAChGtYEcbw0+D9EJI1SGcNnoJCjF3Wm8RgLbt2Rps04zkpacvaJDDUab7LijSNzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163728;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=xYqRKAeCZ1A655vsBBG1nSY65pw/uKqjPXNk3x/pArA=;
+	b=ziPzu1kF6qyqIVcHxf/u/v/I7Dkt+bjTOlqU4DbdG6JolVH9bw+zmm5Gg5aQVgoTxUcu
+	 wtFn9GHCdrF23fFjRwcUYAV7Pri0j5OuMyTtZRY+xX8jxzpdzBECpgYSXMVt4P+OdSgTL
+	 5ppp3cf8G7YPHsEOI0WnOY4n6+RYAxGlMRcLdd1qQMt+YZI3/u7YhWrSo2Qps/bJrlw/E
+	 eeFKpoFoCR9qwINN9fLOJ7MxFBQw6b6Cmy1P4jPkGzDzb4rtNUkWP+KFejR8FBzENNvUS
+	 nGRR853our4fa1J8W3JzKC9p7eMbUbS7c54zQL61kyG8uwqjUtG+FUAyxFaR7VwrvzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgBcXxz6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohGJX6vD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA87606A325
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 22:10:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B21606A31A;
+	Tue,  1 Dec 2026 22:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgBcXxz6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 667581F00898;
-	Tue,  1 Dec 2026 22:10:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohGJX6vD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B61381F00897;
+	Tue,  1 Dec 2026 22:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163039;
-	bh=zh8pKBNm7QBunqnMNXzFtDQZnKCqjxc1GeqSLTp6KUY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FgBcXxz6QHwjny8wh0avGN5GheByB+u1G3LWc8iIanr0LekXvZJKFYcBVgowxJ850
-	 Mvoj3reH3qdm1wzP/Cnp6qS9+6EuFDyktnvb/Jl9OjV6r080T0pmcBze5PQ2b7/WKC
-	 yyG6wbdPD0XOAMafKX/0rYirEBqJ6tqQoPUKlwQQwBz0Vw1PG5sQnxrGxS+2HFfb9D
-	 fAVfNh5v0vWVqRhcpYfJYHP2+kQNe8y2ll7/aaoMBmx7X8M3oyF5xrrP7Ibq/41Zxb
-	 Bd/ah1zHBQEPkw+eChQTfVpkHHKGyT48mBrb2M3K/0+WEKjJUvfstBR7w1B9ZfkxNC
-	 CMczZM/P8OLkw==
-Message-ID: <sashiko-outbox-244321@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 2/3] net/mlx5: support the enable_rdma devlink
- param in runtime cmode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Metzmacher" <metze@samba.org>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <1541f82d368a2a364c6acf1fc1334c2a5307d8a3.1796076486.git.metze@samba.org>
-References: <cover.1796076486.git.metze@samba.org>
- <1541f82d368a2a364c6acf1fc1334c2a5307d8a3.1796076486.git.metze@samba.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 22:10:39 +0000
+	s=k20260515; t=1796163728;
+	bh=xYqRKAeCZ1A655vsBBG1nSY65pw/uKqjPXNk3x/pArA=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=ohGJX6vDpSlDhOT/Oup0MksviSdqS1lKfD08y1OSt44V/x83xvs+w99jqF7I/JrVD
+	 9CXeIqGOICmc0t3pKy21goFVBcbMLGx4xvmjl2Qdkg6P17SvXMNf7mFZpq/Dqn1IL1
+	 pA5V7hfokJ6LpCQYdzIgH52ViK3G6/DzD1zK7aHypeKi+BqpnoNcjk8D1oya88F7oR
+	 TdmbLzl3XltkxtiJmivvqXx+Rtp4eCAcbALqtoTxrvTqd531/TYzdOw3uixwUAIEJc
+	 MG/fPDiENzHHEP9+ntoYl7IGMyc8ARTCgAXnBL07MRX1y8iDasBoe+pLcv4A1hhx02
+	 WryqidaxZO+jg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id EB3A0F40068;
+	Tue,  1 Dec 2026 17:22:06 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Tue, 01 Dec 2026 17:22:06 -0500
+X-ME-Sender: <xms:jkgPa-QHUmlgol_Rdkppik-NRqkof0j4YsgH3lHwkVLDJ2mYedJCEA>
+    <xme:jkgPa-kHw2S5x64M6X33-XUKvhhZl4Bw99Oj03jXhW1EychZGaJp3R7lFXqVX7LSB
+    brzoqzumg4xKZjqfpFeMK1Q1vXJ5ESwgq2fVsLz9k2TEYWWWxgbjg7Y>
+X-ME-Proxy-Cause: dmFkZTE9I+tVAjppTNqtbhsAvDf4sZ7mZ2kxH1pTjncU1OVZqkEBqySSwMPGk5ILZyaYw6
+    RVlbbhCt+srbiok9PDcLibSuXGkubtGymQcMzP1NWoVHcanuyPt0vPg8talqYYSU8n09Ev
+    z8MNGyLhVKEf2M7W/PfJfsUoGx57S3pm+fzo6PhpphoeSe00mjVkUHa+RPFv0Wu8jX1xrQ
+    UhAaLGQLlwEU7uXLw7MiqPv5KbGZtlPpbZj+MRvD6o8pzWf8UQvKFfI5SWhCnIQDx5+Cmb
+    088QdNQlxRLLuIlQZQ/XyBcGmYi5xhrzXX+0xh/y9Htxq8iJ8R5rAINqa3DtKhYUjn1knH
+    gFNFcgOVKWpvKVF9JX50urFqu0dHInhFRj/N7/URO/VCjdIX9MX8TfNBcmLX2f9jqrWcKZ
+    ohzfZl4uY4M2fyacT3jVsoDfvF2h5IwCYh+NfnhHs26gC9LbPSeqVcXPcO27GYiS4OcNpq
+    n+wKwwWV1LZ9CWNgVRkbUwJ8Mz1dssO0f1RY1CZw2yP2ZNyixsJF98e4hU097sm/+9YtP1
+    atQApqUEtIC2V4a1zeJeYj6HaaVDJ1SmNNtZOG5dnPDxTHAND9W4xLTaYnXQJsj7wJF+eB
+    xCzDPjW8hM5dyfeZqZKdXltaag3Nz9TSXyMq6sYEsFn0/dqHCR00iJhlIwRg
+X-ME-Proxy: <xmx:jkgPa83pzXSu9hoxGWdvB59WPlEGImI9EhBMyz4poAbPYVhFka475g>
+    <xmx:jkgPa_1V36enRfGxvA2okbx4TpwZ5GPvW2Qo39MSUViD1yZqnHHAHw>
+    <xmx:jkgPazkKNBeoa-iZZlTAn8TUmxsKwZoJ_Ckpt0_0jzBYcGFSIQbkDg>
+    <xmx:jkgPa4Mn_t653VnlgeYzBo0mQdwzrG6DmwtElk6qhdhLJyz34J7eLw>
+    <xmx:jkgPay5EMexe-ZTEE1_GistZKIAXj8SmFutM4LQRV8eG0zdlp5nI2zFa>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id C572E780070; Tue,  1 Dec 2026 17:22:06 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,175 +76,59 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-ThreadId: A_umGGPHPaig
+Date: Tue, 01 Dec 2026 17:21:46 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: lixiasong1@huawei.com
+Cc: trondmy@gmail.com, jlayton@kernel.org, neil@brown.name,
+ okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, trondmy@kernel.org,
+ anna@kernel.org, linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
+ weiyongjun1@huawei.com, tmenninger@everpuredata.com, ammrat13@gmail.com,
+ leon@kernel.org
+Message-Id: <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
+In-Reply-To: <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
+References: <20261124021842.130141-4-lixiasong1@huawei.com>
+ <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
+Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] net/mlx5: is_ib_enabled() blocks RoCE LAG RDMA creation when
-  disabled on dev0
-- [Medium] net/mlx5: unlocked and misordered LAG checks in
-  mlx5_devlink_enable_rdma_set()
-- [Medium] net/mlx5: mlx5_devlink_enable_rdma_set() fails to reject
-  multiport master
---
+On Sun, 29 Nov 2026 17:13:03 -0500, Trond Myklebust wrote:
+> I've kept 1/3 and 2/3 in my testing branch, but dropped this one for
+> now.
 
-commit 40c38becdfb875eecd41d559b9c2709d9abe8e93
-Author: Stefan Metzmacher <metze@samba.org>
+With 3/3 dropped, the failed-connect underflow Tim reported on v7.4-rc3
+is unfixed. An NFS/RDMA client here on v7.4-rc5 (RoCE, mlx5) hit the
+same bug at boot as a KASAN use-after-free:
 
-net/mlx5: support the enable_rdma devlink param in runtime cmode
+ BUG: KASAN: slab-use-after-free in rpcrdma_ep_put+0x1c/0x220 [rpcrdma]
+ Write of size 4 at addr ff1100026d5e3400 by task kworker/u50:0/90
+ Workqueue: events_dfl_long xprt_rdma_connect_worker [rpcrdma]
+ Call Trace:
+  rpcrdma_ep_put+0x1c/0x220 [rpcrdma]
+  rpcrdma_xprt_disconnect+0xf14/0x13a0 [rpcrdma]
+  xprt_rdma_connect_worker+0xc8/0x280 [rpcrdma]
 
-This commit adds runtime cmode support to the enable_rdma devlink
-parameter so that a function's RDMA auxiliary device can be unplugged or
-plugged without reloading the function or tearing down the netdev.
+ Freed by task 90 on cpu 11 at 146.297216s:
+  rpcrdma_ep_put+0x1c2/0x220 [rpcrdma]
+  rpcrdma_xprt_disconnect+0x1c1/0x13a0 [rpcrdma]
+  xprt_rdma_connect_worker+0xc8/0x280 [rpcrdma]
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/dev.c b/drivers/net/=
-ethernet/mellanox/mlx5/core/dev.c
-> index df2e3ad01819f..a9aa12dabb70a 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/dev.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/dev.c
-> @@ -193,7 +193,7 @@ bool mlx5_rdma_supported(struct mlx5_core_dev *dev)
->  	return true;
->  }
-> =20
-> -static bool is_ib_enabled(struct mlx5_core_dev *dev)
-> +bool mlx5_rdma_driverinit_enabled(struct mlx5_core_dev *dev)
->  {
->  	union devlink_param_value val;
->  	int err;
-> @@ -204,6 +204,14 @@ static bool is_ib_enabled(struct mlx5_core_dev *dev)
->  	return err ? false : val.vbool;
->  }
-> =20
-> +static bool is_ib_enabled(struct mlx5_core_dev *dev)
-> +{
-> +	if (dev->priv.rdma_runtime_disabled)
-> +		return false;
-> +
-> +	return mlx5_rdma_driverinit_enabled(dev);
-> +}
-> +
+The underflow is new in v7.4. Since ba88a28b47a7 ("RDMA/core: Force
+disconnect if DREP and DREQ fail"), rdma_disconnect() queues a
+DISCONNECTED event through cma_force_disconnect() when an ID in
+RDMA_CM_CONNECT cannot send a DREQ or a DREP. A connect that fails
+before ESTABLISHED leaves the ID in RDMA_CM_CONNECT. When
+rpcrdma_xprt_disconnect() calls rdma_disconnect() on that ID, the
+forced event reaches the DISCONNECTED arm, which drops a reference
+ESTABLISHED never took. Tim's trace shows the same DISCONNECTED event
+without a prior ESTABLISHED.
 
-[Severity: Medium]
-Does checking dev->priv.rdma_runtime_disabled unconditionally in
-is_ib_enabled() prevent the RoCE LAG RDMA device from being created if
-enable_rdma was runtime-disabled on the primary LAG function (dev0) before
-bonding?
+Ammar, Leon: is DISCONNECTED meant to reach an ID that never reported
+ESTABLISHED? The description of ba88a28b47a7 covers only the
+connected case.
 
-Although the commit message and documentation state that a RoCE LAG
-activated later is not affected by the runtime value of its functions, RoCE
-LAG creates its bonded RDMA auxiliary device using MLX5_INTERFACE_PROTOCOL_=
-IB
-on dev0 via mlx5_do_bond() -> mlx5_lag_rescan_dev_locked(ldev, dev0, true)
--> mlx5_rescan_drivers_locked(dev0) -> add_drivers(dev0).  When
-dev0->priv.rdma_runtime_disabled is true, is_ib_enabled(dev0) returns false
-and add_drivers(dev0) skips creating the RoCE LAG RDMA device, while
-mlx5_do_bond() still calls mlx5_nic_vport_enable_roce() on the secondary
-function's NIC vport so incoming RoCEv2 packets on the secondary port are
-consumed by the NIC with no mlx5_ib driver bound:
-
-drivers/net/ethernet/mellanox/mlx5/core/lag/lag.c:mlx5_do_bond() {
-    ...
-			if (roce_lag) {
-				struct mlx5_core_dev *dev;
-
-				mlx5_lag_rescan_dev_locked(ldev, dev0, true);
-				mlx5_ldev_for_each(i, 0, ldev) {
-					if (i =3D=3D idx)
-						continue;
-					dev =3D mlx5_lag_fn(ldev, i)->dev;
-					if (mlx5_get_roce_state(dev))
-						mlx5_nic_vport_enable_roce(dev);
-				}
-			}
-    ...
-}
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/devlink.c b/drivers/=
-net/ethernet/mellanox/mlx5/core/devlink.c
-> index 30a97e48dda7b..94bab50cf22c6 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/devlink.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/devlink.c
-[ ... ]
-> @@ -793,9 +796,72 @@ static int mlx5_devlink_enable_rdma_validate(struct =
-devlink *devlink, u32 id,
->  	return 0;
->  }
-[ ... ]
-> +static int mlx5_devlink_enable_rdma_set(struct devlink *devlink, u32 id,
-> +					struct devlink_param_gset_ctx *ctx,
-> +					struct netlink_ext_ack *extack)
-> +{
-> +	struct mlx5_core_dev *dev =3D devlink_priv(devlink);
-> +	bool disable =3D !ctx->val.vbool;
-> +	int err;
-> +
-> +	if (!disable && !mlx5_rdma_driverinit_enabled(dev)) {
-> +		NL_SET_ERR_MSG_MOD(extack,
-> +				   "RDMA is disabled in driverinit cmode, enable it there and reload=
-");
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	if (dev->priv.rdma_runtime_disabled =3D=3D disable)
-> +		return 0;
-> +	if (!mlx5_rdma_supported(dev)) {
-> +		NL_SET_ERR_MSG_MOD(extack,
-> +				   "RDMA can't be changed at runtime in switchdev or multiport mode"=
-);
-> +		return -EOPNOTSUPP;
-> +	}
-
-[Severity: Medium]
-Does relying on !mlx5_rdma_supported(dev) fail to reject multiport master
-devices?
-
-is_mp_supported(dev) only checks mlx5_core_is_mp_slave(dev), and
-is_ib_rep_supported(dev) returns false when mlx5_core_mp_enabled(dev) is
-true, so mlx5_rdma_supported(dev) returns true on a multiport master
-(mlx5_core_is_mp_master(dev)) and allows runtime cmode to unplug the shared
-multiport master RDMA device.  In addition, when setting enable_rdma to
-true while !mlx5_rdma_supported(dev), mlx5_devlink_enable_rdma_validate()
-runs before mlx5_devlink_enable_rdma_set() and returns -EOPNOTSUPP without
-setting extack.
-
-> +	if (mlx5_lag_is_active(dev)) {
-> +		NL_SET_ERR_MSG_MOD(extack, "RDMA can't be changed at runtime while LAG=
- is active");
-> +		return -EBUSY;
-> +	}
-> +
-> +	mlx5_devcom_comp_lock(dev->priv.hca_devcom_comp);
-
-[Severity: Medium]
-Can checking mlx5_rdma_supported(dev) and mlx5_lag_is_active(dev) before
-acquiring dev->priv.hca_devcom_comp race with asynchronous LAG activation,
-and does checking !mlx5_rdma_supported(dev) before mlx5_lag_is_active(dev)
-return the wrong error on secondary LAG ports?
-
-mlx5_do_bond_work() runs on ldev->wq without devl_lock and serializes LAG
-state transitions and MLX5_PRIV_FLAGS_DISABLE_IB_ADEV updates with
-hca_devcom_comp:
-
-CPU0                                  CPU1 (ldev->wq)
-mlx5_devlink_enable_rdma_set()
-  mlx5_lag_is_active(dev0) -> false
-                                      mlx5_do_bond_work()
-                                        mlx5_devcom_comp_trylock(...)
-                                        mlx5_do_bond()
-                                          mlx5_activate_lag()
-                                          mlx5_lag_rescan_dev_locked(dev0)
-                                        mlx5_devcom_comp_unlock(...)
-  mlx5_devcom_comp_lock(...)
-  dev0->priv.rdma_runtime_disabled =3D true
-  mlx5_rescan_drivers_locked(dev0)
-    delete_drivers(dev0)              <-- unplugs active RoCE LAG RDMA dev
-
-Also, while LAG is active, MLX5_PRIV_FLAGS_DISABLE_IB_ADEV is set on
-non-primary LAG functions (and on all functions in Shared-FDB LAG), causing
-mlx5_rdma_supported(dev) to return false.  Because !mlx5_rdma_supported(dev)
-is checked before mlx5_lag_is_active(dev), changing enable_rdma at runtime
-on a non-primary LAG port while LAG is active fails with -EOPNOTSUPP and the
-switchdev/multiport extack message instead of -EBUSY.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796076486.gi=
-t.metze@samba.org?part=3D2
+-- 
+Chuck Lever
