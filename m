@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116365;
-	b=JHVIJSfdq5KoXvRdIW0LXDJHkVs5bjTyLUW/n8ti/KWBZ8LKYK2Jr9onjovvesKWt8nI
-	 0Zmh8smrBKCQEDx83+IUw5BHeBjylLO/QpEV+g1pu0NjCVwTHvfPRlwt+Xi2Qu7AlU+6V
-	 jzDctYPSIuoxHPhHC+GZWGqhT6o6xOpaYKluB4E5ipzxMyjhPofIqgoFthveBw73bo/Y3
-	 88hJKJK6y67dC1dYjg+L11Q4+ryEiDqThZs4PSu9+mM2pTUqrPphH1q0LU0B4af9nkCsk
-	 dkrdd2f6xrg3oK7Ylie1e+sisHjRWSJ2ur2gfCF9fiZmQQYnVWxD2Z00QxPxdb9aJLw==
+	t=1796116551;
+	b=TRJKLV4izWT9W3OAztQA2+YwzAUiTrPfxrqspNyiC00W4SV0WILbJLSAWwcD8iWD9hlp
+	 aVumB1Hc9+zx2IBpZka0S0ighRbWtRxXNS9zdZjAiM/lb/HzyO5MbPe1L2XDbCeqNqukv
+	 9pmPpzYvXTDwifvkuHhXGpegExxb0mlA/C64fxZpJ9ia40dWdID3HHUkXSl/biBvP+hwA
+	 qM+WoU38qWOEJAY7S2Dkyc6rGj4ZeDrE5Q9dewT1UUo1bTlt8qzHNEPxgFtfWShiAEpf+
+	 n4fE+5auK8NChhT30EMvr+U+G+Lt6YTn/mNIMt1ftaxkB1Ow75tcdYtVicWEdhGFOcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116365;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RD2R//9r4UBJSijirw9neNk93IgpAYjS80hS6xwW7uA=;
-	b=wuwjG4C06snSvrLRDOvqQ9H/edM/SUo4ajxXUz6NmuGIb0WdcpWS+ecoyVVBR78LFwPM
-	 YqOPk+L4gS18O1TkRlZGgSTYDIqUcotzPTuz4s9OQtWG+D3oj8dqa175zmqE5fOA7/tYh
-	 lCr2m+e0rEG3JD99HP+k3zHjHa1EoCvE9JvI7A2AvlwW/gmyOyB9Oo1JuVOxzT7yyeuqW
-	 nY0JszcNRzHXDFvFWC6tXQ7k0uvBDPh+fyU8kYOQi6RUaBws8bZCaz+x0l1uAETsjbpKy
-	 77N/SjIPtBCVeh/JS2r+aV56Fh03/4MViEGJqEw/KMqCkE67jsRuKp95ew4/bw5dFHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116551;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=bQhpu7FVLQlL5yHb5W6A6lxcYnPa3coVDwhiAVdPZ8I=;
+	b=THQkVJsVhfhH3VH+bf655VmHanEpBcY01whEqGlM7Rlxa64+iOV8pbVwEncgu2VLCnyl
+	 za4RcKroTaOOblxxHldcvOj6w0Z1sNe/umweEuIKZSHpDiScLwygJNmh3JUwRWdNlE8Kg
+	 d95KUPa4K+nSu8X/zfUe9qx9RDF+aR1+NTl7sRdKcAUmPTBEYOesZWvLwDHwqUaqYLv/B
+	 j3DcEmzloGcj0SQc0Jr8F72jmp2FeLh6Xg/4v2mR26Q5HvL+0bNa/AsI25Cu3eHD4vNLM
+	 8hjiIAqgCi50pwM34AspcNLCJzEvk2KN7dQusKJgirC9RPNLJBjSWGsgiokxSWty5zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElIkTqOD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="grS/hPSt";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52518606A31A;
-	Tue,  1 Dec 2026 09:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51243606A31A;
+	Tue,  1 Dec 2026 09:15:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51243606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElIkTqOD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AFFB1F000C1;
-	Tue,  1 Dec 2026 09:12:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796116364;
-	bh=RD2R//9r4UBJSijirw9neNk93IgpAYjS80hS6xwW7uA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ElIkTqODLJa4F8qHdW0hgXkernQTaUcTlEu8LXEtHsj2UWbGglTj1w0hCJvMoOJO/
-	 VE/x69MX8RlLA6+W7RCTSJmys5rdlb/4JlrlrIiTlZSUu5Imq8tjTRT9MnFhkDXFp9
-	 +3da7psHrdfkDlf9nMbpm51QXWJmjCWLfFHVPtu80ckxsGZu4etKmo01lMxvSAjMkd
-	 BXvpxzq7duMc/8vaIjvNcJpoeb3ULA2aulv/g1pWvuVCzZpbWo5MGIZuu8sDs0C6Gj
-	 nb9CeyU40CCuFIZ/HC5AwphM7pSC9xUtq1CVGHzUUchAP5fkJ4VOZvBewFqudydc5G
-	 rja4k406aZ/Zg==
-Message-ID: <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
-Date: Tue, 1 Dec 2026 10:12:29 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=grS/hPSt
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12ZEkC783404;
+	Tue, 1 Dec 2026 09:15:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=bQhpu7
+	FVLQlL5yHb5W6A6lxcYnPa3coVDwhiAVdPZ8I=; b=grS/hPStXODSKDoD4toV5N
+	/wHDvkZ7qQVAVZfidS0zNkgg1XtUrfwNEdpKtRqnsJMY+uzQ/Q2JKPGx5X68Ck50
+	kR5bOFRoqDTVH0+/8+jZ+JPqLSJSiOXIeJ0R4S0Mtd7hsQrwNAiW05cenKfFI4ly
+	ek+GoO814oSd/W/C8e2LMFlr4TbGxyHylAoDph6OwWcAh0K3zMFSuI6S+zUhcIbC
+	iZwygxpgsYzVKTGNsZ5xpiOkgzaID1TZ6hedo+EH1aKTaOzdKcAZz0Ohatw3lT7c
+	BCoqa+QvS5nCqORETIhU2M4llgSrL/HIEJ8vGHC7TrjO/RDhM5jzBofwDmN5Jq2w
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3v08c-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 09:15:36 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17hEoX939185;
+	Tue, 1 Dec 2026 09:15:36 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byy09gb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 09:15:35 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B19FZIA11207536
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 09:15:35 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2FE6158054;
+	Tue,  1 Dec 2026 09:15:35 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 90E2E58050;
+	Tue,  1 Dec 2026 09:15:29 +0000 (GMT)
+Received: from [9.123.8.233] (unknown [9.123.8.233])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  1 Dec 2026 09:15:29 +0000 (GMT)
+Message-ID: <d4a8844e-9c1c-48c9-969c-f03696ace29a@linux.ibm.com>
+Date: Tue, 1 Dec 2026 14:45:27 +0530
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -51,111 +85,129 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
-Content-Language: fr
-To: Todd Freed <toddfreed@meta.com>, Alexandre Cassen <acassen@corp.free.fr>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
- <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
- Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Wei Wang <weiwan@google.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Qingfang Deng <qingfang.deng@linux.dev>,
- =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
- Hangbin Liu <hangbin.liu@linux.dev>
-References: <20261124221758.3230929-1-toddfreed@meta.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261124221758.3230929-1-toddfreed@meta.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/smc: cap ADD LINK v2 rkeys to the receive limit
+To: Andrew Stellman <bugs@stellman-greene.com>,
+        "D. Wythe" <alibuda@linux.alibaba.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Sidraya Jayagond <sidraya@linux.ibm.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Willem de Bruijn <willemb@google.com>, linux-rdma@vger.kernel.org,
+        linux-s390@vger.kernel.org, netdev@vger.kernel.org
+References: <20261128191730.30196-1-bugs@stellman-greene.com>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <20261128191730.30196-1-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfX7uPiyk3w9/Hq
+ TW7ZE4NXX62YY+GFg/Zt6D9bNJmZ7IqPsqOM8slDxzg5nq05l/O4ygOW7QIQV7t8Pf/mgoSdnxV
+ 7Pq5VJcF/kaCOqEgJT5RRkOaMU5R6FQ=
+X-Proofpoint-ORIG-GUID: GP9LYFoULF7LsJMTgLhwUEO8C_O3MI4B
+X-Proofpoint-GUID: eXIfsDW_0SBXdoK_g9Vvdf5ux9FjD6Tp
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0e9039 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=NEAV23lmAAAA:8
+ a=9FA5dTSvAAAA:8 a=BoTYRqmFJG70V9sb93wA:9 a=QEXdDO2ut3YA:10
+ a=SJrKH111sO7Rm7Y-nST0:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfX+lfu8L5MGAjE
+ /JPntIw9e334/SRaLw+1P7FfoatEKvI+EjCEyDcaKKshGZbPTWuu6hFzKESly5YVWz1FlpVze5r
+ WobcYVTqGfI3YzJjOa/7X6wQItSxWeITmdoCutw+SjP8heeBIbRJf9w5FZzzYT7QyvvaU1zk3Du
+ OT8V2Y83ahZoqrhCw47GWI4AlveXPnIl4NVDpsjZt7PUBOnKu8O5MS6sZ69WUU+2W0+Tj34AW2I
+ CZJfUOv3HH0zo6qngT/hZdGR00vN7+4oS6+1YQV6C3vEWZ6MERHV26qialNj/N3mLzpt+8IFoYw
+ nbWFAaX2afT/j82VCWf4CIqKy4xf/Cx0VQoA1/UJ69aqVrTk1UeLguqX+pZK5SsmN1JT16qUreJ
+ r2p1n+rlqWkYFkrcqraAbZ7Pav3if/N6cm+Ro53cU+ChY1Bc4VaZtjC9p1ucZuBXN2ZJYdAHpFN
+ o+Q9cvosHx0wDh7s80g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010036
 
-Hi Todd, Alexandre,
 
-On 24/11/2026 23:17, Todd Freed wrote:
-> PSP associations today are bound to a TCP socket when created. Traffic
-> on that socket is encapsulated in transport mode PSP, and encrypted.
+
+On 29/11/26 12:47 am, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
 > 
-> This series adds PSP which isn't bound to a socket, which allows PSP
-> encapsulation and encryption to be applied to forwarded traffic. You can
-> use this to transparently apply PSP to flows, with help from userspace
-> to manage the tc rules and orchestrate key exchange.
+> smc_llc_fill_ext_v2() writes one 16-byte rkey entry per connection in
+> the link group into the 8192-byte SMC-Rv2 work-request buffer. The
+> count is lgr->conns_num and has no upper bound. After the headers there
+> is room for 507 entries, so a count of 508 writes eight bytes past the
+> buffer.
+> 
+> smc_conn_create() checks max_conns and the rtoken bitmap only for the
+> server role, and smc_rtoken_add() reuses an rtoken slot when the peer
+> repeats an RMB rkey and address, so a client link group isn't limited
+> to 255 connections. I didn't run a case where a peer brought a link
 
-FYI, this series is conflicting with the one from Alexandre:
+The overflow mechanism is right, but I think the missing bound belongs
+one layer up: the client link group is the only one that can grow past
+255, because smc_conn_create() exempts that role from the limit it
+applies to the server:
 
+    (role == SMC_CLNT || ini->is_smcd ||
+     (lgr->conns_num < lgr->max_conns && ...))
 
-https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
+Would dropping role == SMC_CLNT be the *better fix*? A conforming peer
+never notices: max_conns is the negotiated minimum, so the server moves
+to a new link group, with a new QPN(Queue Pair Number), before the
+client's limit is reached, and smcr_lgr_match() then no longer matches
+the old group. For a peer that keeps the QPN, smc_conn_create() already
+returns SMC_CLC_DECL_SYNCERR when the client cannot join the group the
+server reused, so the connection is declined instead of growing the
+group. That bounds conns_num at 255, which is what keeps the rkey list
+inside the work-request buffer.
 
-Especially in include/uapi/linux/pkt_cls.h.
-
-It would be good if you could sync to avoid such conflicts: for the
-moment, the CI cannot validate both series at the same time. The same
-conflict is visible in the IPRoute2 patches.
-
-Regarding IPRoute2 patches, Alexandre's ones were used, but now that
-this series is in "changes-requested" status, I switched to Todd's ones.
-Before sending a new version, please ping me to know what to put in
-place there.
-
-Cheers,
-Matt
+> group to 508 connections.
+> 
+> Cap the count at SMC_LLC_RKEYS_PER_MSG_V2 (255), the limit that
+> smc_llc_save_add_link_rkeys() applies on receive. This changes existing
+> behaviour: in a group with more than 255 connections, ADD LINK now
+> carries only the first 255 rkeys, and later connections get no rkey on
+> the new link.
+> 
+> Tested on mainline (7.4.0-rc4) in arm64 QEMU with KASAN and SoftRoCE.
+> A test-only change forced a count of 508 and reused one RMB for the
+> extra entries, and KASAN reported an 8-byte out-of-bounds write. With
+> this patch there was no report, and reverting only the cap brought it
+> back. A two-connection SMC-R run with only this patch applied gave no
+> KASAN report.
+> 
+> The issue was found by Claude Opus 5 running Quality Playbook, an
+> LLM-driven code review tool:
+> https://github.com/andrewstellman/quality-playbook
+> The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
+> Claude Opus 5.5, and both were reviewed by me.
+> 
+> Fixes: b4ba4652b3f8 ("net/smc: extend LLC layer for SMC-Rv2")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> A reproducer is available on request.
+> 
+>  net/smc/smc_llc.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/smc/smc_llc.c b/net/smc/smc_llc.c
+> index c9ccd8480369ca..9f6ba5f75b8f2b 100644
+> --- a/net/smc/smc_llc.c
+> +++ b/net/smc/smc_llc.c
+> @@ -638,7 +638,8 @@ static int smc_llc_fill_ext_v2(struct smc_llc_msg_add_link_v2_ext *ext,
+>  	prim_lnk_idx = link->link_idx;
+>  	lnk_idx = link_new->link_idx;
+>  	down_write(&lgr->rmbs_lock);
+> -	ext->num_rkeys = lgr->conns_num;
+> +	ext->num_rkeys = min_t(unsigned int, lgr->conns_num,
+> +			       SMC_LLC_RKEYS_PER_MSG_V2);
+>  	if (!ext->num_rkeys)
+>  		goto out;
+>  	buf_pos = smc_llc_get_first_rmb(lgr, &buf_lst);
 
