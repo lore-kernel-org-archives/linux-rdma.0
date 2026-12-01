@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118304;
-	b=GtZdA2Q+NmMP4KjvRuamVhSwTSol6+tYMqM74iDeI6azjBxvFpCQcdE6ockswhcZNAmB
-	 ivRsr69EpnkuUu6XOUiCsG2/1kqqiJyCy+xK8tuW/+pf+lNYiaGifsGfNNkM67qcEnFGU
-	 dX/EdEZoovHhJgpSjpuHs8u/pR12bWQyGbvzgul/l48oA7USkK8IPeaY62ggkNYl2jSYr
-	 me1hwCqv37hQTfPS6lmw2lgjCvsBShYZJZQqVLV4CkMLVBnuIk0T+BffVd+HXRX5YfE72
-	 rAA/4F06DzAfCe0OihOSbPRWl6cRNwuCxukIOjYHu6JeOJfX06P2tEEdi35KFdm0Rrw==
+	t=1796118511;
+	b=2SoqfU+mbbof4pNAk4GIpPaF9WC4lRuH/2ds9PebKqlnJGqavp2G7LmJXs4441dWNZoi
+	 NuXlhuhnXqnXLJDlCuWtND021sNjvOBR/usL9jQuGpa96jgAVOOfNInzay/wrXtRyWyUw
+	 C5t7yp6S3jaTJKh135aUI9ahHPGwgPfeKtvHSxehNV9Imq6ChpaY071nghjPMGTjMhOQ2
+	 T/sJhC7Wyp5ARL682hyNp4B/Zeok9W46rq6vMsFv7Zeh6E7f+VwcgeRRtKGoIvAcTNL5m
+	 aLYR46nMUlii7ow8ML5g/4K0LbcKABm64YZSeodcIe2eotlTeIK+hazTqZAlHIXgkIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118304;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sLo6EZTxkeesV9/8wS9pNIBCtIu/zo/btQra2ZZK9dk=;
-	b=JHaDLTm955kWvD9Ui1JLNAJQ4dFquDeb0ID0tW47gDkPkKXyj0jr7vo0TZsL3QWMkTv9
-	 tXqaAVm638TLdkDU7BsJ+dMQTMZAictjkp56JPmkSeY8xPBXkWEO2fJ0Fglo92wXAIuiE
-	 JlZXWbwyXOaU0q9Kvnd+c7WeDyUNJ6arid8FBGxGLeviIELyI0+Yh4U9it9lIe7OqK1sg
-	 ECs5Z+zWX431ceuq5uM9aP8wAQcqstE/yvQPdKsfmguwVNAK7WBXalbUWy5uiZsCJ5n/Y
-	 KU6B9v4KqmUf/TUAxEwNyaDUTgr3GDEhhR4OU1bwvwKyw9iMrqpZy/ZxzRUy757hrJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118511;
+	h=DMARC-Filter:DKIM-Signature:Cc:Date:Received:To:Subject:Message-Id:
+	 In-Reply-To:Mime-Version:References:Content-Type:From:
+	 X-Lms-Return-Path:X-Original-From:Content-Transfer-Encoding:
+	 User-Agent;
+	bh=VQPO9JbtSdqQFRDze6kIDMudqrZsk7EllJc5IiI/cZ4=;
+	b=z+z/tT1yu8zrFxdMgInhWCALc51dx/FDDAgDY8CggQTzZ9wi4BpAp/G7vIdeR+tMF+QK
+	 Sdm/KPb7HvgaJ53bJ81yLFyZZDuzuNyVtEUzE7kqVAz6+Ezp2RplILkcIXm/Ug5eDT0se
+	 ol0PYHrcS/cX1jiGY0YjRwM+moX7VPXu7Kap34xeAF9ZAc5zZrxeqcFjgTP99izuGTIQQ
+	 IWlpkexCVDYkHylezd+m0xZKoKZsihbkM8KHAvoZE36JfTdvqbBLYb6Zt7yaQNquuqQnu
+	 s6mzULHzT1etzLgHForJGEQqQQ4jGV8fCwQ5WzXi5BPIX5vVjsAmX8BXUa/Tv1kFJsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7ANeJIp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=yunsilicon.com;
+	spf=pass smtp.mailfrom=yunsilicon.com;
+	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=dAob9QZ3;
+	arc=none smtp.remote-ip=209.127.231.28
+Received: from va-2-28.ptr.blmpb.com (va-2-28.ptr.blmpb.com [209.127.231.28])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BDC606A32E
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 09:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 020D2606A33B
+	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 09:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 020D2606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7ANeJIp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C761F0089A;
-	Tue,  1 Dec 2026 09:45:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118303;
-	bh=sLo6EZTxkeesV9/8wS9pNIBCtIu/zo/btQra2ZZK9dk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A7ANeJIp6tcNvtSTwojaV0wWbhSEh/yowY/5WCCtybloc5bd/PlVD2d8I+20JB1BM
-	 ZW3pDXevV3ZUR8g7OOrg+0n1gOZ2uY7b4PptMp4w4cAn74Ys1379QikZCxXCLey4jO
-	 /13XleHFeCeGcdEfpdDzJuwY8uPU6dWIUdxaUWBlyZE+6LopnLyZ4770ZnDbgaoOqA
-	 rolTj+0WezoLnM3KlGTN0JIXRQ0PiIVd11bNFU3JmLQ8VTHZA84ejwV4S5oSfZcFO4
-	 dsZ94z6OSEkizznAz9/uU1CRNBC2EBhdZs0yIjL7+nZ6SsgrI2SEjkxxDnh1L3g1Gl
-	 r4cLX+8GJJP5Q==
-Message-ID: <sashiko-outbox-242992@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] RDMA/ionic: unmap query QP buffers with their mapped
- size
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Thomas Fourier" <fourier.thomas@gmail.com>
-Cc: =?utf-8?b?b3BlbiBsaXN0OkFNRCBQRU5TQU5ETyBSRE1BIERSSVZFUg==?= <linux-rdma@vger.kernel.org>
-In-Reply-To: <20261201093543.6922-2-fourier.thomas@gmail.com>
-References: <20261201093543.6922-2-fourier.thomas@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 09:45:02 +0000
+	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=dAob9QZ3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2403070942; d=yunsilicon.com; t=1796118507; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=VQPO9JbtSdqQFRDze6kIDMudqrZsk7EllJc5IiI/cZ4=;
+ b=dAob9QZ3K3hylcr/IJOY7EEQYlkVB9Vxxrx2XnmBxsarbx0VEZdn9Xlw/DxCO+hvTcZ9rf
+ 8wOl04SbM4O/59f+300BfPU+lU7ul7V3BC7HwefOM2mOLs7Eadgn3lJuD0zjGg95NoOXDW
+ oJ7ji+5hoA2rHZ/aQTjIF/MBX03YY8KrmpiWDkG0EqLTd+dwtTBfAxylzoHDvNzecCPwPs
+ +Dq2SC2b5lrLTC+iPDoJBhJALq8tIJOF4XmmqNYWydw1/blArOdC3IlhhcCcRD/s8eUW3b
+ ooXxHTLmgk9OHOzEJDxRCogTxxId7jiXJSvJd7habECF3+TMAJOJupKRyEAmhg==
+Cc: "Andrew Lunn" <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@google.com>, "Jakub Kicinski" <kuba@kernel.org>, 
+	"Paolo Abeni" <pabeni@redhat.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, 
+	"Leon Romanovsky" <leon@kernel.org>, 
+	"Junxian Huang" <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
+	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
+Date: Tue, 1 Dec 2026 17:48:12 +0800
+Received: from [127.0.0.1] ([183.193.56.176]) by smtp.feishu.cn with ESMTPS; Tue, 01 Dec 2026 17:48:21 +0800
+To: "Andrew Lunn" <andrew@lunn.ch>
+Subject: Re: [PATCH v2 01/11] net/xsc: add Yunsilicon XSC ethernet PCI driver
+Message-Id: <93241e3d-01c2-4472-a17b-f20cf4a185a6@yunsilicon.com>
+In-Reply-To: <d16e0b39-2f00-48ae-8012-95461ce94ce5@lunn.ch>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,18 +66,40 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+References: <20261126145711.70868-1-tianx@yunsilicon.com> <20261126145711.70868-2-tianx@yunsilicon.com> <d16e0b39-2f00-48ae-8012-95461ce94ce5@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+From: "Xin Tian" <tianx@yunsilicon.com>
+X-Lms-Return-Path: <lba+26b0e97e6+ffd10e+vger.kernel.org+tianx@yunsilicon.com>
+X-Original-From: Xin Tian <tianx@yunsilicon.com>
+Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
 
-> ionic_query_qp_cmd() maps query_sqbuf and query_rqbuf with PAGE_SIZE but
-> unmaps them with sizeof(*query_sqbuf) and sizeof(*query_rqbuf). This may
-> lead to leaving part of the buffer mapped.
->=20
-> Unmap both buffers with PAGE_SIZE.
->=20
-> Fixes: e8521822c733 ("RDMA/ionic: Register device ops for control path")
-> Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+On 11/29/2026 1:32 AM, Andrew Lunn wrote:
+>> +static int __init xsc_init(void)
+>> +{
+>> +	int err;
+>> +
+>> +	err = pci_register_driver(&xsc_pci_driver);
+>> +	if (err) {
+>> +		pr_err("failed to register pci driver\n");
+>> +		return err;
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static void __exit xsc_fini(void)
+>> +{
+>> +	pci_unregister_driver(&xsc_pci_driver);
+>> +}
+> module_pci_driver()
+>
+> 	Andrew
 
-Sashiko has reviewed this patch and found no issues.
+Will replace the hand-written init/exit with module_pci_driver().
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201093543.6922=
--2-fourier.thomas@gmail.com?part=3D1
+
+Thanks,
+
+Xin
