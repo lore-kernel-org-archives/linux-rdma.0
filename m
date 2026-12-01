@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796111932;
-	b=aGPm6qlCzJaej7dRtrhkffhT9pQJTHGuE/gcD2gXsMKVn8gCpa49rlW57NUu7ZsqTRkz
-	 MFzlmazh9AlCNEOy85afDYFcff71PmzJ9AgAfWTknoxM3PeoAqI9E8LXhLopPNa1zD/Rk
-	 Yq82mqzgwzeMjqhRBAFAO9E4whEu0PxTswYlqKmuz87tzfQAIsZ76L17XRahtfQ+ucvgD
-	 y4AsdvLTJQTQgoTNji2YKhVH+8TKIdCpsHGgmkHg8VsOeTd9qQcy4tO1exy7u+hgUczMS
-	 ferIbreEsn17cM9nlnRWZtcfBo6RQBreVZ3jKPJRkwmuBAD6ROjmo8IysC2zr60f4Zg==
+	b=GIiu+ELgF5mdAMq6pz95age82gJunNekec7E4XPNXexKLpGfaIWPsLU/Di6Xtd3IgP+i
+	 Fo7aOdIZLQv0aU8/GyMbLFqY0en5EeMz9z8Ugc2mSij0YlgSWtlaXN1/7gll5Y+W919XW
+	 peZAGwB2Jeio07cie/rlvqAVlvxmVpb6k3Ag/zHZFtsusNBjUSVXHF+tvm4NAeNQovLZv
+	 y/FvMbEJGhlDmufVJzfv07IMovqXCyGAuKCsQunJMeP61LFWybkmZp1uv3r/SgEVK6uIV
+	 iNW5ZPmEbpkoib7kAKllhH2VnrNu6hHYZmXtGqlEhRKGSgxH3i6J4lyrWmi+xvtgSYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796111932;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=3bsvWpBUpRBK+mS17Sjk5u/JuUSXJYX6vEVuRTO72yQ=;
-	b=LeZb8u4xe4XhW2ZE7XqqW8qx9wg5kpcRfBBazeZWf3Y6rL8TNIsGA+pkwJPFCd+betdr
-	 jeHE2F8WgzM3CjG8gTOKtPq0HBkio00j8hLQtXhaV3yjEj9IAnWxlSv1WbNUi6uy8ZFMo
-	 qQm9V9Gcs5Yh0QiwpkqewmOLC1SCwur2beF5XhqqioW5ecAroX14wFOeBc2+Lo5Z0TFOF
-	 BjMnDTyXxRw0AiEWObJI7UH/1304TH2CGJHCBkITLOJdJ31xeZzIhwDRjK6CzuRP6kR1G
-	 FUPAv0bYoEERzB3abrNy9bdsxy7+jDp8j6ZqnF3n4kyEBKsCxj4trcBWVgPjWAKCldA==
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=IMrFWKlPh9lEa1K6ig4VLtU1y6muyMsi8Rz6eG3GM7E=;
+	b=OMGeLH95VhZvx2/SG2ZWWzQ6J/Njx+O2BrwS724yFB+Kc93ancWPltQIsm8U6nHl6Y66
+	 /9ATMeDvulQ4Tt+mYb0Xv+iqyl1tR+mNWIBKdwnxW2xkPLVxCFFWYrj7sP/3JnN19XNyP
+	 17yCGr5vk0L0Z0JNI3Yij8P7RZ8svjWdnY/73LvPuV0b57+LQE3pZrOjly5r067tiauQ2
+	 vuJkKNjC3NOc4dHWu45/Hi+7cQ/CxiApFtHTkQjb+fgaZsBx8GrH4dwZgc+9PyW9g3lY0
+	 lqQUIF/10vv26c+/0PS6ptRb7/eUvO+Vy4BGRqA/ebJy6f+lL3wCeAlIEVVP/Tx6LhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OXYnJX1b;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gjDLEody;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0518606A31A;
-	Tue,  1 Dec 2026 07:58:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0518606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4A4606A325;
+	Tue,  1 Dec 2026 07:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A4A4606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OXYnJX1b
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Z2r0599208;
-	Tue, 1 Dec 2026 07:58:37 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gjDLEody
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12YvHf3201050;
+	Tue, 1 Dec 2026 07:58:38 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=3bsvWpBUpRBK+mS17
-	Sjk5u/JuUSXJYX6vEVuRTO72yQ=; b=OXYnJX1bpK6ae8FtgJW9Uby2ty4WR9Nv+
-	HltP9cME1QvKn3N+ZKnWVE6daCvpcrgiLCrd3IgIahW89VhJ9EhFaCCDZJedCUEn
-	ObPZjRwwClkaa4U/aU2HY9cdDIe6K9IdJkkuUYE7EbOO9YF21t/DetnSUxmmbwMD
-	XX7LdGfYjS+ddql7wEM/Vnqku4Y2td0TC1UTooqpUc6EK00yeHRMox83Xpf5+7Z6
-	/5VfoaDQBDt0uR/JAYsYvhZQL7MRrvi84koeXpywsR+ZaiJbgP2UXCPkYnEf0UOt
-	RCl+/xV9FpwPERnIfbh/8XqzFrYB1rORWMz8ycS/DtNiMcknjLk0Q==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mckbdcv-1
+	:mime-version:references:subject:to; s=pp1; bh=IMrFWKlPh9lEa1K6i
+	g4VLtU1y6muyMsi8Rz6eG3GM7E=; b=gjDLEodylOy4xfG+5NL+zJnXQlNzznPw0
+	Sv/+F8x1TzBAaWyFi4nmj5M49fGOUFSp9iZY1pqK2jBVn6bpgZ+9eJqo9E2AoTdK
+	NB1J+y66JiDWCL+0zMx6OfDryDX47lpn5Cei/SxNqM72zbsoBqYDFDMmEbZdrP0H
+	IxA+uniKH3ln6fdjYg0vH36g7mGz9FJ+oawYA/+0+KYb2Z5122KB6+8Dkd4ETEGA
+	LrAfZqF0Gn/gET2BDDASS8RSClJm/Xnf59RiSOJ9W06xJY9G/Q5VzLN2/snTsH/u
+	zvwzWiAOvfcI7lhKG+MfM1eweLCytabXXK0UNyf+x70K9Db/5jv4w==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt3nbv-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 07:58:36 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17li6W3950068;
+	Tue, 01 Dec 2026 07:58:37 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17hEYv939185;
 	Tue, 1 Dec 2026 07:58:36 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8bggg3pt-1
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byy01py-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
 	Tue, 01 Dec 2026 07:58:36 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B17wWF843385240
+Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B17wUY043254236
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 07:58:32 GMT
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7C2822004D;
-	Tue,  1 Dec 2026 07:58:32 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 39B342004B;
-	Tue,  1 Dec 2026 07:58:32 +0000 (GMT)
+	Tue, 1 Dec 2026 07:58:30 GMT
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 13C1F2004B;
+	Tue,  1 Dec 2026 07:58:30 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D2D3620040;
+	Tue,  1 Dec 2026 07:58:29 +0000 (GMT)
 Received: from tuxmaker.boeblingen.de.ibm.com (unknown [9.87.85.9])
-	by smtpav01.fra02v.mail.ibm.com (Postfix) with SMTP;
-	Tue,  1 Dec 2026 07:58:32 +0000 (GMT)
+	by smtpav06.fra02v.mail.ibm.com (Postfix) with SMTP;
+	Tue,  1 Dec 2026 07:58:29 +0000 (GMT)
 Received: by tuxmaker.boeblingen.de.ibm.com (Postfix, from userid 56341)
-	id 20C9B16086E; Tue, 01 Dec 2026 08:58:32 +0100 (CET)
+	id BE1D116086E; Tue, 01 Dec 2026 08:58:29 +0100 (CET)
 From: Mahanta Jambigi <mjambigi@linux.ibm.com>
 To: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
         kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
@@ -84,9 +83,9 @@ Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
         tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
         netdev@vger.kernel.org, linux-s390@vger.kernel.org,
         linux-rdma@vger.kernel.org, Mahanta Jambigi <mjambigi@linux.ibm.com>
-Subject: [PATCH net-next v3 3/3] net/smc: document the clcsock lifetime
-Date: Tue,  1 Dec 2026 08:58:15 +0100
-Message-ID: <20261201075815.2159547-4-mjambigi@linux.ibm.com>
+Subject: [PATCH net-next v3 1/3] net/smc: keep clcsock until socket release
+Date: Tue,  1 Dec 2026 08:58:13 +0100
+Message-ID: <20261201075815.2159547-2-mjambigi@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201075815.2159547-1-mjambigi@linux.ibm.com>
 References: <20261201075815.2159547-1-mjambigi@linux.ibm.com>
@@ -102,131 +101,121 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzMCBTYWx0ZWRfX+WRJIjJaA1V2
- DsGPG5cx3s8HvzsQWtn3QMmek6CCLOhE4V+t+npmoGZ7piPtPbnQazxYiyQQzdIMiH9cXB8dGr/
- Vpgn2edd6nBnaHpzE/24Sd5meQ9ZMuQ=
-X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b0e7e2d cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-ORIG-GUID: LPp2V_veOwLwgjqMlcCi2WAlLDh3gjqi
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzMCBTYWx0ZWRfX8XmmQdgAieVR
+ kwpN9Ek8upzaXYiElvYzSGazMEXpY9BaYQGmnW5LRMPLwH/N7yCRp6llcgdfAZL0EQHNSwAnuU0
+ LNfgUK/AuxYYjziLMDO/mXsHPVUP5cgv7D3FOIt3hEOfX/tfl+bS7jPk55TCTwt84jRs82KM4Ev
+ ZjMoChxQkTf9/y06RufgSqAgJBTJxm1owp8gN3P5sQEQJ8qws9J5EqQbFmWmBLQ2gp311Z2sYJL
+ TXPJiv6+gW1cvIqHyfNAnyy5V2dgA4nXcs0Jp3LnSSMp/5XafsWHG3sjiW7Q+UskxXWKGNKob0t
+ FxqdUi8vB5XeqjHjSF1bE6P+LCtPTCBNsU6+mhQpILZlDX+Kk6la1rN0O6F5+AIA7zUcKWcna2q
+ Rt4RnE3p0hEhuZpZkdMyD9xQ8HnE0l9BQIrt96/VFQo8PNamDWiEcFMyv2uV5rENgPN1O7nmnv2
+ qp/QCStP5wqnuYPvV6g==
+X-Proofpoint-GUID: 5thT9ZF0EQ1-tq5ktYZzPprwuC7WAzis
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzMCBTYWx0ZWRfX9x2cUOfweOuM
+ 2q/pC6npE6vTQRszDkV/kVEWCzAJAzGPyFuzxEzI1v1ouEjaB0ggXDnjFdudCBPJEJJcEbqfLq+
+ nxQteWJ1pagarDUDE3AlAbKcz/T9cSs=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0e7e2d cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=yV60tvTADACx1VT-17AA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzMCBTYWx0ZWRfXx1+0P7ZrMnCa
- ln9LVygZT7NgEePSXzX5+CROd7Vrn8A+xhvo98FgDHsCNk+qmW/ucoDYxhMAT9WopVpMe7V2+Yl
- hYYCAWwZeJxo5MKXs0/YreHBsNOa8TRabBq3uOfXOTSr4FU8dF7/dYS5+TW4sl+i2AEcSjyUORd
- LgMcqqTfy8+HTK8lEuyPV5t74LZeWhuGsOkLdfd0enehJbU4XHgMQVQOK15Z2q2130H5B3+/3su
- H4ibLiVsxzA6SkhIzcbGd8U6NUVP3oQ7UErJyq47+eiXqjv7RirDt2LWP/iv83Y5k1CLitfB4KW
- PE1xkigzYV+gz1KjyelMFXVsM9EngZBeOBqXf3/mKq8jLxCVjdO8xwE0E8NMShP6lLCZn//lZds
- i0Hsy3mSjJGiOrtUgWJO+LeWyOnSuSbHKS3jRLXHGd6606YSA/LN/Z1Ifro1whHcr4F1KyvTMHJ
- iaZwy+ulD+WoIOGYQ1g==
-X-Proofpoint-GUID: KSPdae_ItXuZ2JwB1puHeU5NL_tCEoVo
-X-Proofpoint-ORIG-GUID: NQFh4x1bEINX_6vDHG_EW0KSQbFzsJdb
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=zmzxMRKWTMvrz3c1K5kA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010030
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010030
 
-The clcsock is freed only when no socket file can reference it. Record
-that invariant where it is relied upon: at the clcsock field, at the
-release helper, at the diag dump, which can find a socket before its
-clcsock has been created, at the accept cleanup, which must not wait for
-the listen work with the child and listener locks held, and in the
-destructor, which warns if a clcsock is left.
+The clcsock of an SMC socket can be freed from asynchronous contexts:
+link group termination reaches smc_close_active_abort() and peer close
+reaches smc_close_passive_work(), and both can run while the socket is
+referenced by an open file. A task that uses the fd then operates on a
+released socket; this was found by code inspection, not from a reported
+regression.
 
-Freeing the clcsock from the destructor is not possible: it can run from
-an RCU callback or a softirq.
+Free the clcsock only when no socket file can reference it: from the
+release paths, and from the abnormal close paths only once the socket
+has no file left. __smc_release() now tears the connection down before
+releasing the clcsock, which is safe because smc_conn_kill() and
+smc_close_passive_work() return early once conn->freed is set, so a
+clcsock can stay allocated until the application closes the socket.
 
 Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
 ---
- net/smc/af_smc.c    | 13 +++++++++++++
- net/smc/smc.h       |  4 +++-
- net/smc/smc_close.c |  7 ++++++-
- net/smc/smc_diag.c  |  3 +++
- 4 files changed, 25 insertions(+), 2 deletions(-)
+ net/smc/af_smc.c    |  4 ++--
+ net/smc/smc_close.c | 16 +++++++++++++---
+ 2 files changed, 15 insertions(+), 5 deletions(-)
 
 diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-index 7fd79bbba..912da20f5 100644
+index c0d905140..7415829da 100644
 --- a/net/smc/af_smc.c
 +++ b/net/smc/af_smc.c
-@@ -373,6 +373,14 @@ int smc_release(struct socket *sock)
+@@ -313,13 +313,13 @@ static int __smc_release(struct smc_sock *smc)
+ 	sk->sk_prot->unhash(sk);
 =20
- static void smc_destruct(struct sock *sk)
- {
-+	struct smc_sock *smc =3D smc_sk(sk);
-+
-+	/* The destructor can run from an RCU callback or a softirq, where
-+	 * sock_release() must not be called. Every path that drops an SMC
-+	 * socket therefore releases its clcsock before the final
-+	 * sock_put().
-+	 */
-+	WARN_ON_ONCE(smc->clcsock);
- 	if (sk->sk_state !=3D SMC_CLOSED)
- 		return;
- 	if (!sock_flag(sk, SOCK_DEAD))
-@@ -1825,6 +1833,11 @@ struct sock *smc_accept_dequeue(struct sock *paren=
-t,
- 		lock_sock(new_sk);
- 		if (new_sk->sk_state =3D=3D SMC_CLOSED) {
- 			new_sk->sk_prot->unhash(new_sk);
-+			/* The child is on the accept queue, so its
-+			 * smc_listen_work() no longer uses the clcsock. Do not
-+			 * wait for that work here, the child and listener locks
-+			 * are held.
-+			 */
- 			tcp =3D xchg(&isk->clcsock, NULL);
- 			release_sock(new_sk);
- 			if (tcp)
-diff --git a/net/smc/smc.h b/net/smc/smc.h
-index 616bb3245..c6bfe63a9 100644
---- a/net/smc/smc.h
-+++ b/net/smc/smc.h
-@@ -288,7 +288,9 @@ struct smc_sock {				/* smc sock container */
- 		struct sock		sk;
- 		struct inet_sock	icsk_inet;
- 	};
--	struct socket		*clcsock;	/* internal tcp socket */
-+	struct socket		*clcsock;	/* internal tcp socket, freed
-+						 * when no file can use it
-+						 */
- 	void			(*clcsk_state_change)(struct sock *sk);
- 						/* original stat_change fct. */
- 	void			(*clcsk_data_ready)(struct sock *sk);
+ 	if (sk->sk_state =3D=3D SMC_CLOSED) {
++		if (!smc->use_fallback)
++			smc_conn_free(&smc->conn);
+ 		if (smc->clcsock) {
+ 			release_sock(sk);
+ 			smc_clcsock_release(smc);
+ 			lock_sock(sk);
+ 		}
+-		if (!smc->use_fallback)
+-			smc_conn_free(&smc->conn);
+ 	}
+=20
+ 	return rc;
 diff --git a/net/smc/smc_close.c b/net/smc/smc_close.c
-index e71245dbb..d359436e5 100644
+index 736abfbd2..cf1add1ff 100644
 --- a/net/smc/smc_close.c
 +++ b/net/smc/smc_close.c
-@@ -20,7 +20,12 @@
- #include "smc_cdc.h"
- #include "smc_close.h"
+@@ -36,6 +36,14 @@ void smc_clcsock_release(struct smc_sock *smc)
+ 	mutex_unlock(&smc->clcsock_release_lock);
+ }
 =20
--/* release the clcsock that is assigned to the smc_sock */
-+/* Release the clcsock.  Call this only after the socket has been
-+ * unhashed, and only when no socket file can reach the clcsock: from
-+ * smc_release(), from the listener cleanup, and from the abnormal
-+ * close paths once the socket has no file left. While a file is open,
-+ * the clcsock stays in place until smc_release() runs.
++/* The clcsock can be released once no socket file can reach it; while a
++ * file is still open, smc_release() releases it.
 + */
- void smc_clcsock_release(struct smc_sock *smc)
++static bool smc_clcsock_can_release(struct smc_sock *smc)
++{
++	return smc->clcsock && !smc->sk.sk_socket;
++}
++
+ static void smc_close_cleanup_listen(struct sock *parent)
  {
- 	struct socket *tcp;
-diff --git a/net/smc/smc_diag.c b/net/smc/smc_diag.c
-index 15485a08d..42828ffe9 100644
---- a/net/smc/smc_diag.c
-+++ b/net/smc/smc_diag.c
-@@ -39,6 +39,9 @@ static void smc_diag_msg_common_fill(struct smc_diag_ms=
-g *r, struct sock *sk)
- 	memset(r, 0, sizeof(*r));
- 	r->diag_family =3D sk->sk_family;
- 	sock_diag_save_cookie(sk, r->id.idiag_cookie);
-+	/* The socket is hashed in smc_sk_init(), before its clcsock is
-+	 * created, so a dump can find it without one.
-+	 */
- 	if (!smc->clcsock)
- 		return;
- 	r->id.idiag_sport =3D htons(smc->clcsock->sk->sk_num);
+ 	struct sock *sk;
+@@ -157,7 +165,8 @@ void smc_close_active_abort(struct smc_sock *smc)
+ 		sk->sk_state =3D SMC_CLOSED;
+ 		sk->sk_prot->unhash(sk);
+ 		smc_conn_free(&smc->conn);
+-		release_clcsock =3D true;
++		if (smc_clcsock_can_release(smc))
++			release_clcsock =3D true;
+ 		sock_put(sk); /* passive closing */
+ 		break;
+ 	case SMC_PROCESSABORT:
+@@ -169,7 +178,8 @@ void smc_close_active_abort(struct smc_sock *smc)
+ 		sk->sk_state =3D SMC_CLOSED;
+ 		sk->sk_prot->unhash(sk);
+ 		smc_conn_free(&smc->conn);
+-		release_clcsock =3D true;
++		if (smc_clcsock_can_release(smc))
++			release_clcsock =3D true;
+ 		break;
+ 	case SMC_INIT:
+ 	case SMC_PEERABORTWAIT:
+@@ -452,7 +462,7 @@ static void smc_close_passive_work(struct work_struct=
+ *work)
+ 		    (sock_flag(sk, SOCK_DEAD) || !sk->sk_socket)) {
+ 			sk->sk_prot->unhash(sk);
+ 			smc_conn_free(conn);
+-			if (smc->clcsock)
++			if (smc_clcsock_can_release(smc))
+ 				release_clcsock =3D true;
+ 		}
+ 	}
 --=20
 2.50.1 (Apple Git-155)
 
