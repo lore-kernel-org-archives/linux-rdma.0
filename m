@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098726;
-	b=PsNc2B/TQI/c1r6W7Gc9I2uhGU2oqTtGLKvZ3dJoOO97M81szqDpEjSPmjdwN5MDmjEO
-	 0Nk5EkCxJkJLmpHzi75K+8Q47+ECdgwDO7OYLBi6kMQZrbNZ5LHbVUcE1kd/FlJOG1N9G
-	 FIuIjA6yD1ZvsiP0vITQM0yu4k8TdGvE5H3xi1nbXjAh+e9aPCrEwHD6MUCR1xlWH5VM/
-	 W7Ee2RyJolohF1V8mKGTED8iGcQjZZVWn9e/s5H/W6lal2pOG+FecwdDMJkWHUwCn6/JD
-	 ChRKZ+iDopgUjveHIsRVtVGNS5s5UdqH2dRSz3CwaQ84DBZlHR5hb9HwSTu0jlWrboA==
+	t=1796100842;
+	b=HflFBMUgZHe03QBcI47ppoq5fExJRqx7Wii9K3yZ8KUee+80aVQkU8ZDJgmnHSEomnwK
+	 vHiKm6ttl0Hshp/kiH/bDjxLrOcsgJzg8/mkv8f/8h80CeoJU04dkYDi7NWYtE7Js+BqP
+	 ZFLr+oiUaSHEZOUE+4SsgwsmT83jF3T6qV+0JaMbu3HBCuJNhWGBqvwHwsRjmx+Ghu904
+	 HsmqKJyjxKXLYeU9Kzl4n1bl8h0TVJeVHQnvmtXICSRMV6IYQnbO/clHNkhZkPub9PF5Z
+	 W4unetmRvD0jQFNxrw6SrEttglDSnnhUhgY5Zipdm2FV0R+J7LQIrSvZ0gLcoNuriug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098726;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=GIgwFoOvdXH8M89nvif9mlXRR40TRwCwj4SpQ2E7imI=;
-	b=1QH7CdFd6B3TPPM70cPeH0dhxroHAWifkCBQZyYU1I7pzjFLueQxUUChfEHoyElp395G
-	 ++dkx7ufgf2zUJZOAvJ8ht6SQ1Jt3yfofYl8eVjF28gD+XfuA0iQqGAF7uGcfSTjj/Rxq
-	 le/Ps9NU5Dm+Bo5kgFSDuHYovZ94skTm8alSEXgswbhXFt6wuGklcnTpNTc2q+djslsxN
-	 6TNOHvJ8hZ3uWitFDdrgwt5MWpSLOE0O8o6JQPV0BiK3uZMxEr+8EF7+RKHAIoLJCCtU9
-	 QB2VrPW8FTPp+0N3LM9OeHlR1IMw3M8TGtblfOvobEmO1wLV9TvahTPXw5gl9fBbjWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100842;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PcmBnwjNgo6uxz2C3Lhfmh/dqWSohlQp30+QVOBhg+E=;
+	b=k5qmpvvM/HMMvm7taBu7l/aAULNG1MYWOeUaNWgT7pFDfcnZq2raihVBgsM1mspcxW3r
+	 GjaXHr20KqmmyKH74KTHxUXbBZqHw54xkkS7iU9zrsJh0ZNWnFOu9CdwTYlU1uyyseT2s
+	 9OzHCemgZR2EKKzdilk+7DgnEIVQVj+LHFHBaTb9kt4vQ9AiJdmo8I1qZeB6KtHdZXKZC
+	 gO+3LDjArdTiDkDZi/zGmuAEporgv0XWITpiwbjQc/TfxriGFQLaeMmj5O526Qd4mnPA2
+	 abufB/7e69JjNpXLpboJSdpelripPtF33CWYtiA4nFeZnJUdDFblG67D7sUhbbE92pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UL7Z83nx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EBm1AXA0;
+	arc=none smtp.remote-ip=95.215.58.236
+Received: from mta1.migadu.com (out-236.mta1.migadu.com [95.215.58.236])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBA5606A31A
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 04:18:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C34606A320
+	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 04:54:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C34606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UL7Z83nx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 974571F000C1;
-	Tue,  1 Dec 2026 04:18:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796098725;
-	bh=GIgwFoOvdXH8M89nvif9mlXRR40TRwCwj4SpQ2E7imI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UL7Z83nxNW26LO1AVMu+dxFFu3eHiOb6WueOZ+XaJ7Od7vyhwUfGrPcz4RHLqHFkl
-	 OAQiFTSA3bVdNkW1w+/SQ2SHA4iFtim6ak9jXy9uJj4qI5waRBwGXiVTOlDXKefqG2
-	 ZqHCz3l14bN1gpZAFj9i2cMNTNF5zsEPWhDmMqaLl7u4h7vqucEHeBmOn9g5ILkk/E
-	 15FMPax54gZy9OXZWmEvoneQQdcdO9zVY823ETqtmW+GrrgYoowYnbckeKqbGX+Uyq
-	 md7N0MbaesXRLwnoCrMOTCMdogqVOY5yyFYT41qQx3AIkyiOIDnkDZBtDZP1gvZnSr
-	 U3y/x+1b++GvA==
-Message-ID: <sashiko-outbox-242492@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v13 0/5] net: mana: concurrent HWC requests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wei Hu" <weh@linux.microsoft.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.0@linux.microsoft.com>
-References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.0@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 04:18:45 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EBm1AXA0
+X-Envelope-To: linux-rdma@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=YPFPU8IPTgMhElvMN6TvUtEmrt3gDDpnQexK1sMg1i8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796100839; v=1; x=1796705639;
+ b=EBm1AXA0NSiJkMeoUycz5P/gd2s9N7TLhoWawdrSMN6XqzZQA9y8jXpuvBmDx/6nL+vzHMWh
+ 4SCF2kPqCvdod17N+/9lVEplx8pND4Ke093rmndm/kleqAejau5k5USAV4U+7N/qh+AjIVoIQ5C
+ neZE+f53Sadb4RZ1frTJHTvI=
+X-Envelope-To: linux-rdma@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5876d417eb850abe;
+	Tue, 01 Dec 2026 04:53:58 +0000
+X-Mizu-Trace-ID: 5876d417eb850abe
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e7ef0930-f64a-448f-a8d6-ef5ef12813ad@linux.dev>
+Date: Mon, 30 Nov 2026 20:53:55 -0800
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,9 +57,78 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
+ pages
+To: Andrew Stellman <bugs@stellman-greene.com>,
+ Zhu Yanjun <zyjzyj2000@gmail.com>,
+ "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
+Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261128140840.59003-1-bugs@stellman-greene.com>
+ <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
+ <20261129001904.79077-1-bugs@stellman-greene.com>
+ <77aba02e-64a7-4987-80f8-46c5301ac106@linux.dev>
+ <20261129135306.80838-1-bugs@stellman-greene.com>
+ <87a40abe-30e3-414c-ac13-ed166c91239d@linux.dev>
+ <20261130041003.16909-1-bugs@stellman-greene.com>
+ <920a6176-c633-4e10-97aa-cde8103e94b5@linux.dev>
+ <20261130221231.76622-1-bugs@stellman-greene.com>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261130221231.76622-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Sashiko has reviewed this 5-patch series and found no issues.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/hwc-v13.ab4ca86c3bf=
-24a51ad8a84cc8a0220d1.0@linux.microsoft.com
+在 2026/11/30 14:12, Andrew Stellman 写道:
+> On Sun, Nov 29, 2026 at 08:57:43PM -0800, Zhu Yanjun wrote:
+>> In rxe, mr_page_size() always returns PAGE_SIZE and never changes.
+> I ran it to check, this time with no page-size hook. In one arm64 QEMU
+> guest on mainline 7.4-rc5 with 64 KiB pages and KASAN, I connected the
+> NVMe/RDMA host to an nvmet-rdma target over rxe. The only test change
+> was a pr_info in rxe_map_mr_sg(), and during direct I/O it logged
+> mr_page_size=4096 and PAGE_SIZE=65536.
+>
+> With a 512-byte-sector namespace and eight scattered iovecs, reading
+> the data back failed at the first byte of the second iovec in each of
+> three ten-round runs. With this patch applied, all ten rounds passed
+> in each of three runs, and going back to the unpatched module brought
+> the same failure back. Aligned 4 KiB I/O passed with both.
+>
+> So on this path the MR page size isn't PAGE_SIZE, and without this
+> patch the data read back is wrong.
+
+Interesting. Would you like to add logs to check if the returned value 
+of the function mr_page_size is changed?
+
+Based on your commit, we just need to compare PAGE_SIZE with mr_page_size.
+
++        unsigned int chunk = min_t(unsigned int, PAGE_SIZE,
++                       mr_page_size(mr)) - page_offset;
+
+Thanks a lot.
+
+Yanjun Zhu
+
+>
+>> If you intend to support different page_size values in rxe, patches
+>> implementing that feature would be very welcome.
+>>
+>>  From my perspective, however, the current patch does not yet actually
+>> deliver that capability.
+> The patch isn't trying to add support for another page size.
+> rxe_map_mr_sg() already accepts the 4 KiB MR pages nvme-rdma asks for
+> on this kernel, as the log above shows, and the patch fixes the copy
+> for that case.
+>
+> I can send you the test program, setup scripts and logs off-list if
+> you'd like to run it.
+>
+> Andrew
+
+-- 
+Best Regards,
+Yanjun.Zhu
+
