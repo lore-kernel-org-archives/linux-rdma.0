@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796097869;
-	b=42dIjFGMfLsQvPSaA4AwhuaH8yF7+9FogtAF/cTVa3eK+NH0iQLlMNTV5gK/hP+7zWSk
-	 sXQM70oY4CGGFLbd4gSEPR6YaxxjBNvWaxfwoEglMkVLx2X3j4h/WTq7SqQLEajGYW3zH
-	 U2L8lCFLQ4ZOdOlC5TIKNhfSOWOkvritv5FNkSnm20nt97y05AbWbcfyGQnZKO6uJNRkk
-	 IZaF1Nsjt16y+OhBWddwmfX9i0haqma1RyAYhLUDhMHtl46tq4rFxez1HyfjrdMkwp3IC
-	 O8BJFkwnP2y6FNmTmZr2PrteW4q5i+cNcHPyQJrtuVONV85RyRmmncmCFTTgJK/w8KQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796097869;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=fG6e32uqEtRwpRdZqb2zCOZz9g1QsChc5vOCA7VMrJ8=;
-	b=tJM9ss+cBI/WEzEA5YVWJqkkdMCK+Za6x4Xd+Nrr5STR8+7GEkPjAjmjIghGl7qVHcdH
-	 oTJ+gTJIYz+0fzx++WPGwFD6KKZ05tNzTjJb6EyhwUyNjwJtSQyEs0Ac1waTc/d4JzHr+
-	 GuKvj6GMDAHXfyY7QbuBKouw2pmVtiPbCcPHoZ3yuMNpmZueUK7WT3d3LZTzlZj/HODaO
-	 Id13jJtcHG2LdAiqefV1ufuvcl5zMMw2MapMqEV6eBIbptVN7WnkLGQ11tseE+PW4/7fZ
-	 cAACkaDYS+s7Nefw5ubpwjUWPZcKWvs4D5M/tyuLTol9zyxb/rUE/4sFOqGtpfBSW4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Tc3Wanwf;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74075606A68B;
-	Tue,  1 Dec 2026 04:04:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74075606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796097955;
+	b=XG5qOeZdB2NTtaW9FttMQ0qspzawzz4VTqrtySrTJWitXeWlleG5Tmw5nzqtGQs40sKO
+	 oUZObWGIDQDDvQmjyA+UqAi5wQXzbaW1BQ0D9vvJlaU8X7Fi9WoJpJpiEZvX0fewvonHE
+	 3Kp6a9CcOF2NbR2XbiP0LdC9rjF6JWlR/JskcIri7PBw3WVpEyHKZoaH9uTJXXP2QokuY
+	 0m0SPJXmrVn5pY4/csmxWBnxH1OW4QXuGSDNH+APHCx1hfjOyiXr7BHK/HvsbN+9hS4wR
+	 c/xc/Ft6/PGQTzGkZu6Vi8oi0ip9BTTuqWAqgUJZ/sKHq1VT9l4x4VWiwDSNK2X8H1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796097955;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
+	b=3Hg41BtPVPGnXsH/UcSXJamJQtHI8Y9pcc7uyE8iw+Q5JDqxJbNHCvlXSWtJd7ahr/j3
+	 0P0QuNbM/F39EATfZH8bWertp4DcSzn2BPlq/9zk0xegJ6usaleMz/JbDuEM7Eb9nKc/Q
+	 Qfue6aGL7xP/x/9AmdeanNHq0hv0mFswtOx1uqwYzFrVgvYFiZzkXI7yIGytBHRhkfG09
+	 iOLjgzYMnfzkFQ08RVEO0E3bd/ra8UbU+ZGYZthKBlbtm3//BtkqpHtBNpkxvwp+iJEEP
+	 nDhQYdDXupRsi8YYLJZS0t2p4ltBw97NUr/vXQYbmikVi34n+6V4eCiwlKKCeWOSucQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=moIeUUMi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E6E606A329
+	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 04:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2E6E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Tc3Wanwf
-Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 22E9720B7168;
-	Mon, 30 Nov 2026 20:04:17 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 22E9720B7168
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796097858;
-	bh=fG6e32uqEtRwpRdZqb2zCOZz9g1QsChc5vOCA7VMrJ8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Tc3WanwfD//xki/3dEeLS+5qN3GSp7sAx79JTIwcKgeTzjgghjiGBvm8E3hND/TPV
-	 vUXEcgbHfu+1Q/XulTgOybLcOFlLd7P7RF8OCR8utUBoUGiNEq8PmKZ4KqahlmQh5r
-	 yipLJejX7jSnEt7PaQ4zR1duyAynAu4CxN3jCKrA=
-From: Wei Hu <weh@linux.microsoft.com>
-To: longli@kernel.org,
-	kotaranov@microsoft.com,
-	kuba@kernel.org,
-	davem@davemloft.net,
-	pabeni@redhat.com,
-	edumazet@google.com,
-	andrew+netdev@lunn.ch,
-	jgg@ziepe.ca,
-	leon@kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	shradhagupta@linux.microsoft.com,
-	horms@kernel.org,
-	ernis@linux.microsoft.com,
-	stephen@networkplumber.org
-Cc: netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	gargaditya@linux.microsoft.com,
-	kees+treewide@kernel.org,
-	kees@kernel.org,
-	mawasthi@linux.microsoft.com,
-	weh@microsoft.com,
-	edumazet@kernel.org
-Subject: [PATCH net-next v13 5/5] net: mana: use the reported HWC queue depth
-Date: Tue,  1 Dec 2026 04:04:01 +0000
-Message-ID: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.5@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.0@linux.microsoft.com>
-References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.0@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=moIeUUMi
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5495d549924so118199611cf.1
+        for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 20:05:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796097954; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jjeZblYopPXxrhnC0/6SfIXV5H/smEHAWlGZ8e4BWJQwqAHAquqpXuoC3qIOTPgdyc
+         VaIPU8ns5q8PgoI4yM3nN3EWZUq+NClBh8fneP3L+zVsD8E9lw9qmjadl0sZKiA70xOk
+         H0W0diOAbZqJmq1wpC3gZosPu6fz7nqnQz05WUC/z6sy12lJLpQGGPHg+LLjBN/C3z7y
+         y5BML6lNitVQBJUkHZgXl+t5mG6qYJ4myr0fmM0oSeaqMZPDjKRU+rXeYKWzslmjtuGa
+         Ux/wJ02foGzTy5F5nidLraoa518ZxDD0k8FOeyN6UpWJArUL8zzQgqBitZp/RwUKIo2a
+         AQbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
+        fh=MUJjDg6bFv8uN0Ok8YNu4yu0WMnT1L47v7pAy2GEofI=;
+        b=BBVvu9HjtYidkUwtz+PGCR6dyfjfQ6R9msgG/1jPT4orgC6Hxiw+mQE3qEFV9KA5qD
+         4DvGYB8ZUJSyjUhWKSWXboD67QRUA88nZX4OVHa2+yhY2ykd/aVxnHnYpSPT2Tgq0Fri
+         Ito5DRLu6Vy5vpI/duJx9zXWEunIf/a10am/NU3S0qI+NvLutMZCClE8HaQkJb+6KWqD
+         kSttEn/xtSwEUJuzwmdV5kuKecQYVwJpdcJgwwZietOSKflutrqVQgzZj2SwxXXKikX2
+         LPiCJvoQQBNxQiZLg5LFPMMlhWv6+/5nOYSXd4BXIlndi5VK+8nrhPv5njypijpc8sKH
+         iaaA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796097954; x=1796702754; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
+        b=moIeUUMi8J1+INo1ci0FZG8LJhDS70mxviSvprxOEhV5uZF0FkzlSgKSewICzQGCRd
+         VVj+oBVO11eFFtW+GubJcrpjPXUir7JAyK6EWU07amfuG/MSvuOCJBmzuoDTKErfcz//
+         Ox6v0gSJ+pVesUaS6nFt5o06+EXYu8y1DB0CncyEcTCs00wBN0nZ9lEo17x3OepHqteB
+         gJtVNiLojUHDiWdVVFLkT+Lfm8yWavNvPwSTZeehSmzzmITrhdm94D0DAGQrM6kQ4LxF
+         r9B4zYoSyeDJSpjKXfwSCXmSeXdv5z1mhwMrCGBUCj2oufZGXe/q5fcfQiQGz1jlo/Do
+         FqSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796097954; x=1796702754;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uRwI8wJfDpRdD+Mbk6LcTunwcJgGZCgxCWQ7WSvPYMA=;
+        b=L2eop4JY9vsMdjkTpPMIJbuxPgD6ZqfUBLF4V1njenCWNSEedtruFXDzS75amHfaTY
+         vPFHSP4LXUMnEVneuXNj4Todl/Ua2IpXvlETXzpX8HkaeqDjChy/a3U0H//+X4BCP/Iq
+         nG+mM7P2/drGMiKp4kSzrIC4wRxsyfyG4fm9PmHHB38BnUUOOqQpjxy0b9kYauSePJPa
+         eK3tNMv9XOE4njtmKLvHgenvWakWaY9KDwj+iueiDgO2R6OBjb2iMf2Put6WekMBlabB
+         tXq/pxu1HcnM6MI1me0Z7/ofVoK6PH2x06x4VeVdECwzMojBoOs/uiX65YFyyVp2roE2
+         Y4oA==
+X-Forwarded-Encrypted: i=1; AL+hErGMEYkU0NMh9XqnNmfKzifaxnh28486zmZJmKjLhzspjT9rJddurakaqdGkaD7Tky4xUmL8Q1wcC5te@vger.kernel.org
+X-Gm-Message-State: APuU4Z9SBBN+PDmk5Qy84iPU+1genQHkf0hnllnIBkwFbHq+F2inSUZ2
+	yLy9jr7+ZQyPF08LHu3JjVpBBArWANgZGsjtqRvjD3nhDYZRwKGjYb8m3gc6ReG/BUKdDLpNjVb
+	lm3S5DYQhaUVp8jBUioNQHsMGHd7fxXk=
+X-Gm-Gg: AZFdTZdgTWnPjrG0zbUbYI5lUjlXo+RZ0Z5u5KXbA4Dt7iYfHynFFAxDxUpoM9tK+px
+	89e/ctDzMKr7PjIXTHMYHoYapVNDX0P94b5BCTwLiRKwImmaMzLaTwSf+LhQO/2z+LE+BICneQ0
+	Fj8nvZLg8KbmkMIwbCoJ4YahBohzHtnk4jop+z/DhB4yhbo/SYWlRGWvxs5GGmcPSNoSxqOL/ar
+	5DEnrh2F46/mnOfchelC+IirkYmcKEx2L1nm3iL13JFuYUu0eGZetS2RaLSTAUnippjuWLlASOB
+	wrRhFHrLWsV9Dw2oA6JwP5gHkfuG3klXesURd3XueYLvPpcHy2zyj7twr9jZ8IEORx0hgDTHqGg
+	S5SkLNGTiihjblYB2kguldkWyP0uBYOG+qRdpLtWrzKVLltnaSzL1P51ALHAy1Ly3J/Oi2Zj6gV
+	+bQ7XpBPnBsN8affPG4b8XsoDdAF7+XvBm51y76zpb4dI=
+X-Received: by 2002:ac8:5d09:0:b0:536:8f5a:64a with SMTP id
+ d75a77b69052e-55d76a75b90mr682137301cf.63.1796097953659; Mon, 30 Nov 2026
+ 20:05:53 -0800 (PST)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -83,578 +104,88 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261120-dma_mapping_type_v4-v3-3-c0183a409bdf@nvidia.com>
+ <ad46d60a-189d-4dd5-9ad8-ecfd3c90f9d9@amd.com> <20261123165716.GM179082@ziepe.ca>
+ <7ac7edd0-5c38-440a-b26a-21bcbb6f4702@amd.com> <awT8prWsj11TBdmP@nvdebian.thelocal>
+ <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com> <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com> <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com> <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+In-Reply-To: <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+From: Dave Airlie <airlied@gmail.com>
+Date: Tue, 1 Dec 2026 14:05:40 +1000
+X-Gm-Features: Aa3M54o-bpGWoABen3axD2pNW-sj4XReU30jcIVFfDxKi4ZFUmwsn4f55BVrQiM
+Message-ID: <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+To: Alistair Popple <apopple@nvidia.com>
+Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Sumit Semwal <sumit.semwal@linaro.org>, 
+	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+	Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Dongwon Kim <dongwon.kim@intel.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
+	Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>, 
+	Felix Kuehling <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com, 
+	chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Long Li <longli@microsoft.com>
-Date: Mon, 24 Aug 2026 20:04:01 +0000
+> The problem is I can't figure out how to build that low level API.
+>
+> The current low level DMA API can't correctly handle PCIe P2P, or IOMMUFD, or
+> the KVM/confidential compute use-cases (I'm less familiar with those). It can
+> only handle creating a DMA mapping for system memory for a specific importing
+> device.
+>
+> So I assume you are talking about some new API. Following Dave's lead lets call
+> that shared_buf_map(). That would need to take some importing device context
+> so that it could dispatch to the correct mapping code and a list of physical
+> locations the exporter needs mapped.
+>
+> At a high level something like:
+>
+> struct dma_addr_list *shared_buf_map(import_context, location_list);
+>
+> Where the import_context is some importer specific struct opaque to the exporter
+> and the location list is a list of either PCIe MMIO or system RAM physical
+> addresses.
+>
+> Every exporter ->map_dma_buf() should call shared_buf_map() instead of
+> open-coding their own mapping code, as I think we all agree we don't want that
+> open-coded.
+>
+> Placement selection can be dealt with as a separate topic, so setting that
+> aside means passing in the same location list regardless of importing device.
+> shared_buf_map() then has to dispatch to the correct mapping generation code -
+> either DMA API, PCIe peer-to-peer API, IOMMUFD API, KVM API or maybe some other
+> importing device/driver specific API.
+>
+> I could see how that could be made to work, but it seems more complex than
+> a dma_buf exporter op that returns a list of physical locations and a helper
+> library that importers call to do the mapping into whatever importer specific
+> context is needed. Instead you would have to add importer specific callbacks
+> that the shared_buf_map code could call along with plumbing the importer context
+> through.
 
-The bootstrap channel handles one request at a time. Rebuild it at the
-PF-reported depth if the descriptors fit in the fixed 4 KiB rings and
-the reported message sizes match the bootstrap allocations. Otherwise
-keep the bootstrap queues. MAX_RESPONSE limits what the VF can send;
-MAX_REQUEST limits what it can receive.
+This is where I got to thinking it might end up, not that we have an
+export function that actually exports anything, but merely advertises
+this provider has an object with this fd and it can export it in these
+ways.
 
-Test the rebuilt channel before publishing it. If the test fails,
-restore and test a depth-one channel without overwriting the firmware
-timeout. Reuse no queue memory until the PF acknowledges teardown.
+Then on import we'd have to go into the exporter and setup the object
+that gets shared between that specific importer/exporter combination
+and not always have a singular export, but one per import, that I
+suppose could be refcounted per export if lots of importers wanted the
+same thing.
 
-Signed-off-by: Long Li <longli@microsoft.com>
-Signed-off-by: Wei Hu <weh@microsoft.com>
----
- drivers/infiniband/hw/mana/main.c             |  12 +-
- .../net/ethernet/microsoft/mana/gdma_main.c   |   2 +-
- .../net/ethernet/microsoft/mana/hw_channel.c  | 295 +++++++++++++++---
- include/net/mana/hw_channel.h                 |  15 +-
- 4 files changed, 266 insertions(+), 58 deletions(-)
+Now maybe we can't call this dma-buf, but I think dma-buf is a subset of this.
 
-diff --git a/drivers/infiniband/hw/mana/main.c b/drivers/infiniband/hw/mana/main.c
-index 60a9f15e5e8c1d0c807ded7177d8da909a0626da..baf894342c156d1e4e71ec0476c829ee90957c82 100644
---- a/drivers/infiniband/hw/mana/main.c
-+++ b/drivers/infiniband/hw/mana/main.c
-@@ -415,28 +415,31 @@ static int mana_ib_gd_create_dma_region(struct mana_ib_dev *dev, struct ib_umem
- 	unsigned int create_req_msg_size;
- 	struct hw_channel_context *hwc;
- 	struct ib_block_iter biter;
--	size_t max_pgs_add_cmd = 0;
-+	size_t max_pgs_add_cmd;
- 	size_t max_pgs_create_cmd;
- 	struct gdma_context *gc;
- 	size_t num_pages_total;
- 	unsigned int tail = 0;
-+	u32 req_limit;
- 	u64 *page_addr_list;
- 	void *request_buf;
- 	int err = 0;
- 
- 	gc = mdev_to_gc(dev);
- 	hwc = gc->hwc.driver_data;
-+	req_limit = mana_hwc_get_max_req_size(hwc);
- 
- 	num_pages_total = ib_umem_num_dma_blocks(umem, page_sz);
- 
- 	max_pgs_create_cmd =
--		(hwc->max_req_msg_size - sizeof(*create_req)) / sizeof(u64);
-+		(req_limit - sizeof(*create_req)) / sizeof(u64);
-+	max_pgs_add_cmd = (req_limit - sizeof(*add_req)) / sizeof(u64);
- 	num_pages_to_handle =
- 		min_t(size_t, num_pages_total, max_pgs_create_cmd);
- 	create_req_msg_size =
- 		struct_size(create_req, page_addr_list, num_pages_to_handle);
- 
--	request_buf = kzalloc(hwc->max_req_msg_size, GFP_KERNEL);
-+	request_buf = kzalloc(req_limit, GFP_KERNEL);
- 	if (!request_buf)
- 		return -ENOMEM;
- 
-@@ -479,9 +482,6 @@ static int mana_ib_gd_create_dma_region(struct mana_ib_dev *dev, struct ib_umem
- 			if (err)
- 				goto out;
- 
--			max_pgs_add_cmd = (hwc->max_req_msg_size -
--				sizeof(*add_req)) / sizeof(u64);
--
- 			add_req = request_buf;
- 			add_req->dma_region_handle = *gdma_region;
- 			add_req->reserved3 = 0;
-diff --git a/drivers/net/ethernet/microsoft/mana/gdma_main.c b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-index c921a4065daf98c11accdaa2daaee923144cba18..470ee6f08a195b2e34880be0be13b5c148fe86e3 100644
---- a/drivers/net/ethernet/microsoft/mana/gdma_main.c
-+++ b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-@@ -1360,7 +1360,7 @@ static int mana_gd_create_dma_region(struct gdma_dev *gd,
- 	/* The caller must keep the HWC alive throughout queue creation. */
- 	hwc = gc->hwc.driver_data;
- 	req_msg_size = struct_size(req, page_addr_list, num_page);
--	if (req_msg_size > hwc->max_req_msg_size)
-+	if (req_msg_size > mana_hwc_get_max_req_size(hwc))
- 		return -EINVAL;
- 
- 	req = kzalloc(req_msg_size, GFP_KERNEL);
-diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-index 5c2385c4e162078fcbc9c12b14eac079d189cb25..34987ee19a31eddc770831c9b141858ac47207cc 100644
---- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
-+++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-@@ -4,6 +4,7 @@
- #include <net/mana/gdma.h>
- #include <net/mana/mana.h>
- #include <net/mana/hw_channel.h>
-+#include <linux/sizes.h>
- #include <linux/vmalloc.h>
- 
- /* Only this private result permits local teardown without a PF response. */
-@@ -67,12 +68,12 @@ static void mana_hwc_check_timeouts(struct hw_channel_context *hwc, ktime_t now)
- }
- 
- static int mana_hwc_try_get_msg_index(struct hw_channel_context *hwc,
--				      void *resp, u32 resp_len,
-+				      u32 req_len, void *resp, u32 resp_len,
- 				      struct hwc_caller_ctx **caller_ctx)
- {
- 	struct gdma_resource *r = &hwc->inflight_msg_res;
- 	struct hwc_caller_ctx *ctx;
--	u32 index;
-+	u32 req_limit, resp_limit, index;
- 
- 	guard(spinlock_irqsave)(&r->lock);
- 	if (hwc->state == HWC_TIMED_OUT)
-@@ -80,6 +81,15 @@ static int mana_hwc_try_get_msg_index(struct hw_channel_context *hwc,
- 	if (hwc->state != HWC_READY)
- 		return -ENODEV;
- 
-+	req_limit = mana_hwc_get_max_req_size(hwc);
-+	resp_limit = min(hwc->rx_msg_size_limit, hwc->max_req_msg_size);
-+	if (req_len > req_limit || resp_len > resp_limit) {
-+		dev_err(hwc->dev,
-+			"HWC: message sizes req=%u/%u resp=%u/%u exceed channel maxima\n",
-+			req_len, req_limit, resp_len, resp_limit);
-+		return -EMSGSIZE;
-+	}
-+
- 	index = find_first_zero_bit(r->map, r->size);
- 	if (index >= r->size)
- 		return -EBUSY;
-@@ -228,7 +238,8 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
- 			break;
- 
- 		case HWC_INIT_DATA_QUEUE_DEPTH:
--			hwc->hwc_init_q_depth_max = (u16)val;
-+			/* Preserve the full 24-bit report for validation. */
-+			hwc->hwc_init_q_depth_max = val;
- 			break;
- 
- 		case HWC_INIT_DATA_MAX_REQUEST:
-@@ -605,7 +616,8 @@ static int mana_hwc_alloc_dma_buf(struct hw_channel_context *hwc, u16 q_depth,
- 
- 	dma_buf->num_reqs = q_depth;
- 
--	buf_size = MANA_PAGE_ALIGN(q_depth * max_msg_size);
-+	/* mana_gd_alloc_memory() requires a power-of-two length. */
-+	buf_size = roundup_pow_of_two(MANA_PAGE_ALIGN(q_depth * max_msg_size));
- 
- 	gmi = &dma_buf->mem_info;
- 	err = mana_gd_alloc_memory(gc, buf_size, gmi, false);
-@@ -804,10 +816,15 @@ static int mana_hwc_test_channel(struct hw_channel_context *hwc)
- 	return err;
- }
- 
--static int mana_hwc_establish_channel(struct hw_channel_context *hwc,
--				      u16 *q_depth,
--				      u32 *max_req_msg_size,
--				      u32 *max_resp_msg_size)
-+struct mana_hwc_init_report {
-+	u32 queue_depth;
-+	u32 max_req_msg_size;
-+	u32 max_resp_msg_size;
-+};
-+
-+static int
-+mana_hwc_establish_channel(struct hw_channel_context *hwc,
-+			   struct mana_hwc_init_report *report)
- {
- 	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
- 	struct gdma_queue *rq = hwc->rxq->gdma_wq;
-@@ -819,6 +836,15 @@ static int mana_hwc_establish_channel(struct hw_channel_context *hwc,
- 	u32 cq_id;
- 	int err;
- 
-+	hwc->hwc_init_q_depth_max = 0;
-+	hwc->hwc_init_max_req_msg_size = 0;
-+	hwc->hwc_init_max_resp_msg_size = 0;
-+	hwc->hwc_init_max_num_cqs = 0;
-+	hwc->hwc_init_cq_id = 0;
-+	gc->hwc.pdid = INVALID_PDID;
-+	hwc->dest_vrq_id = 0;
-+	hwc->dest_vrcq_id = 0;
-+
- 	gc->hwc.doorbell = INVALID_DOORBELL;
- 	WRITE_ONCE(hwc->hwc_init_error, 0);
- 	init_completion(&hwc->hwc_init_eqe_comp);
-@@ -839,9 +865,9 @@ static int mana_hwc_establish_channel(struct hw_channel_context *hwc,
- 	if (err)
- 		return err;
- 
--	*q_depth = hwc->hwc_init_q_depth_max;
--	*max_req_msg_size = hwc->hwc_init_max_req_msg_size;
--	*max_resp_msg_size = hwc->hwc_init_max_resp_msg_size;
-+	report->queue_depth = hwc->hwc_init_q_depth_max;
-+	report->max_req_msg_size = hwc->hwc_init_max_req_msg_size;
-+	report->max_resp_msg_size = hwc->hwc_init_max_resp_msg_size;
- 
- 	/* Snapshot the device-reported count and id once, so the same value
- 	 * sizes, bounds and indexes cq_table even across the sleeping
-@@ -891,6 +917,9 @@ static int mana_hwc_init_queues(struct hw_channel_context *hwc, u16 q_depth,
- {
- 	int err;
- 
-+	if (q_depth > U16_MAX / 2)
-+		return -EINVAL;
-+
- 	err = mana_hwc_init_inflight_msg(hwc, q_depth);
- 	if (err)
- 		return err;
-@@ -923,10 +952,11 @@ static int mana_hwc_init_queues(struct hw_channel_context *hwc, u16 q_depth,
- 
- 	hwc->num_inflight_msg = q_depth;
- 	hwc->max_req_msg_size = max_req_msg_size;
-+	hwc->max_resp_msg_size = max_resp_msg_size;
- 
- 	return 0;
- out:
--	/* mana_hwc_create_channel() will do the cleanup.*/
-+	/* The setup path tears down any partially initialized queues. */
- 	return err;
- }
- 
-@@ -942,6 +972,33 @@ static void mana_hwc_clear_cq_table(struct gdma_context *gc)
- 	vfree(cq_table);
- }
- 
-+/* Setup is private; runtime teardown has unpublished and drained senders. */
-+static void mana_hwc_destroy_queues(struct hw_channel_context *hwc)
-+{
-+	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
-+
-+	mana_hwc_clear_cq_table(gc);
-+
-+	if (hwc->cq) {
-+		mana_hwc_destroy_cq(gc, hwc->cq);
-+		hwc->cq = NULL;
-+	}
-+
-+	if (hwc->txq) {
-+		mana_hwc_destroy_wq(hwc, hwc->txq);
-+		hwc->txq = NULL;
-+	}
-+	if (hwc->rxq) {
-+		mana_hwc_destroy_wq(hwc, hwc->rxq);
-+		hwc->rxq = NULL;
-+	}
-+
-+	kfree(hwc->caller_ctx);
-+	hwc->caller_ctx = NULL;
-+	mana_gd_free_res_map(&hwc->inflight_msg_res);
-+	hwc->num_inflight_msg = 0;
-+}
-+
- static int mana_hwc_publish_channel(struct hw_channel_context *hwc)
- {
- 	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
-@@ -1028,45 +1085,39 @@ static void mana_hwc_fence_channel(struct gdma_context *gc,
- 		mana_hwc_unpublish_cq(gc, hwc->cq->gdma_cq);
- }
- 
--static bool mana_hwc_release_channel(struct hw_channel_context *hwc)
-+static int mana_hwc_teardown_queues(struct hw_channel_context *hwc)
- {
- 	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
- 	int err;
- 
--	mana_hwc_stop_channel(hwc);
--
--	/* An unacknowledged destroy leaves the PF's mappings live.  Fence
--	 * software dispatch, but retain every PF-visible allocation.
--	 */
- 	err = mana_smc_teardown_hwc(&gc->shm_channel, false,
- 				    &hwc->setup_active);
- 	if (err) {
-+		hwc->teardown_failed = true;
- 		dev_err(hwc->dev,
- 			"HWC teardown failed: %d, retaining PF-visible resources\n",
- 			err);
- 		mana_hwc_fence_channel(gc, hwc);
--		mana_hwc_retain_channel(hwc);
--		return false;
-+		return err;
- 	}
- 
--	mana_hwc_clear_cq_table(gc);
--
--	/* Fence the EQ before releasing the remaining HWC state. */
--	if (hwc->cq)
--		mana_hwc_destroy_cq(hwc->gdma_dev->gdma_context, hwc->cq);
-+	mana_hwc_destroy_queues(hwc);
- 
--	if (hwc->txq)
--		mana_hwc_destroy_wq(hwc, hwc->txq);
--
--	if (hwc->rxq)
--		mana_hwc_destroy_wq(hwc, hwc->rxq);
-+	return 0;
-+}
- 
--	kfree(hwc->caller_ctx);
--	hwc->caller_ctx = NULL;
-+static bool mana_hwc_release_channel(struct hw_channel_context *hwc)
-+{
-+	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
- 
--	mana_gd_free_res_map(&hwc->inflight_msg_res);
-+	mana_hwc_stop_channel(hwc);
- 
--	hwc->num_inflight_msg = 0;
-+	if (hwc->teardown_failed || mana_hwc_teardown_queues(hwc)) {
-+		/* Leave any retry to the next destroy, not this unwind. */
-+		hwc->teardown_failed = false;
-+		mana_hwc_retain_channel(hwc);
-+		return false;
-+	}
- 
- 	hwc->gdma_dev->doorbell = INVALID_DOORBELL;
- 	hwc->gdma_dev->pdid = INVALID_PDID;
-@@ -1115,32 +1166,176 @@ void mana_hwc_free_retained_channel(struct gdma_context *gc)
- 	gc->hwc.gdma_context = NULL;
- }
- 
--static int mana_hwc_create_bootstrap_channel(struct hw_channel_context *hwc)
-+static int
-+mana_hwc_validate_report(struct hw_channel_context *hwc,
-+			 const struct mana_hwc_init_report *report,
-+			 u32 expected_depth, bool check_depth,
-+			 bool require_exact_msg_sizes)
-+{
-+	if (!report->queue_depth || !report->max_req_msg_size ||
-+	    !report->max_resp_msg_size) {
-+		dev_err(hwc->dev,
-+			"HWC: invalid maxima depth=%u req=%u resp=%u\n",
-+			report->queue_depth, report->max_req_msg_size,
-+			report->max_resp_msg_size);
-+		return -EPROTO;
-+	}
-+
-+	if (require_exact_msg_sizes &&
-+	    (report->max_req_msg_size != HW_CHANNEL_MAX_REQUEST_SIZE ||
-+	     report->max_resp_msg_size != HW_CHANNEL_MAX_RESPONSE_SIZE)) {
-+		dev_err(hwc->dev,
-+			"HWC: rebuilt message maxima req=%u resp=%u, expected %u/%u\n",
-+			report->max_req_msg_size, report->max_resp_msg_size,
-+			HW_CHANNEL_MAX_REQUEST_SIZE,
-+			HW_CHANNEL_MAX_RESPONSE_SIZE);
-+		return -EPROTO;
-+	}
-+
-+	if (check_depth && report->queue_depth != expected_depth) {
-+		dev_err(hwc->dev, "HWC: rebuilt depth %u, expected %u\n",
-+			report->queue_depth, expected_depth);
-+		return -EPROTO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mana_hwc_finish_channel(struct hw_channel_context *hwc,
-+				   const struct mana_hwc_init_report *report)
-+{
-+	int err;
-+
-+	/* The VF receives up to MAX_REQUEST and sends up to MAX_RESPONSE. */
-+	hwc->rx_msg_size_limit = report->max_req_msg_size;
-+	hwc->tx_msg_size_limit = report->max_resp_msg_size;
-+
-+	err = mana_hwc_test_channel(hwc);
-+	if (err)
-+		dev_err(hwc->dev, "Failed to test HWC: %d\n", err);
-+
-+	return err;
-+}
-+
-+static int mana_hwc_build_channel(struct hw_channel_context *hwc, u16 q_depth,
-+				  struct mana_hwc_init_report *report)
- {
--	u32 max_req_msg_size, max_resp_msg_size;
--	u16 q_depth_max;
- 	int err;
- 
--	err = mana_hwc_init_queues(hwc, HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
-+	err = mana_hwc_init_queues(hwc, q_depth,
- 				   HW_CHANNEL_MAX_REQUEST_SIZE,
- 				   HW_CHANNEL_MAX_RESPONSE_SIZE);
- 	if (err) {
--		dev_err(hwc->dev, "Failed to initialize HWC: %d\n", err);
-+		dev_err(hwc->dev, "Failed to initialize HWC depth %u: %d\n",
-+			q_depth, err);
- 		return err;
- 	}
- 
--	err = mana_hwc_establish_channel(hwc, &q_depth_max, &max_req_msg_size,
--					 &max_resp_msg_size);
--	if (err) {
--		dev_err(hwc->dev, "Failed to establish HWC: %d\n", err);
-+	err = mana_hwc_establish_channel(hwc, report);
-+	if (err)
-+		dev_err(hwc->dev, "Failed to establish HWC depth %u: %d\n",
-+			q_depth, err);
-+
-+	return err;
-+}
-+
-+static int
-+mana_hwc_restore_bootstrap(struct hw_channel_context *hwc,
-+			   struct mana_hwc_init_report *report)
-+{
-+	int err;
-+
-+	err = mana_hwc_build_channel(hwc,
-+				     HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
-+				     report);
-+	if (err)
- 		return err;
--	}
- 
--	err = mana_hwc_test_channel(hwc);
-+	err = mana_hwc_validate_report(hwc, report, 0, false, false);
- 	if (err)
--		dev_err(hwc->dev, "Failed to test HWC: %d\n", err);
-+		return err;
- 
--	return err;
-+	return mana_hwc_finish_channel(hwc, report);
-+}
-+
-+static int mana_hwc_rebuild_channel(struct hw_channel_context *hwc,
-+				    u16 q_depth,
-+				    struct mana_hwc_init_report *report)
-+{
-+	int cleanup_err;
-+	int err;
-+
-+	err = mana_hwc_teardown_queues(hwc);
-+	if (err)
-+		return err;
-+
-+	err = mana_hwc_build_channel(hwc, q_depth, report);
-+	if (!err)
-+		err = mana_hwc_validate_report(hwc, report, q_depth,
-+					       true, true);
-+	if (!err)
-+		err = mana_hwc_finish_channel(hwc, report);
-+	if (!err)
-+		return 0;
-+
-+	dev_warn(hwc->dev,
-+		 "HWC depth %u rebuild failed, restoring bootstrap: %d\n",
-+		 q_depth, err);
-+
-+	cleanup_err = mana_hwc_teardown_queues(hwc);
-+	if (cleanup_err)
-+		return cleanup_err;
-+
-+	return mana_hwc_restore_bootstrap(hwc, report);
-+}
-+
-+static bool mana_hwc_depth_fits(u32 depth)
-+{
-+	/* ESTABLISH_HWC supplies addresses, not ring sizes. The PF keeps the
-+	 * same 4 KiB descriptor ring wrap points when the depth changes.
-+	 */
-+	return depth <= SZ_4K / GDMA_MAX_SQE_SIZE &&
-+	       depth <= SZ_4K / GDMA_MAX_RQE_SIZE &&
-+	       depth <= SZ_4K / (2 * GDMA_CQE_SIZE) &&
-+	       depth <= SZ_4K / (2 * GDMA_EQE_SIZE);
-+}
-+
-+static int mana_hwc_prepare_channel(struct hw_channel_context *hwc)
-+{
-+	struct mana_hwc_init_report report;
-+	u16 rebuild_depth;
-+	int err;
-+
-+	err = mana_hwc_build_channel(hwc,
-+				     HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
-+				     &report);
-+	if (err)
-+		return err;
-+
-+	err = mana_hwc_validate_report(hwc, &report, 0, false, false);
-+	if (err)
-+		return err;
-+
-+	if (!mana_hwc_depth_fits(report.queue_depth)) {
-+		dev_warn(hwc->dev,
-+			 "HWC depth %u exceeds ring capacity, keeping bootstrap\n",
-+			 report.queue_depth);
-+	} else if (report.queue_depth >
-+		   HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH &&
-+		   (report.max_req_msg_size != HW_CHANNEL_MAX_REQUEST_SIZE ||
-+		    report.max_resp_msg_size != HW_CHANNEL_MAX_RESPONSE_SIZE)) {
-+		dev_warn(hwc->dev,
-+			 "HWC maxima req=%u resp=%u differ from rebuild policy %u/%u, keeping bootstrap\n",
-+			 report.max_req_msg_size, report.max_resp_msg_size,
-+			 HW_CHANNEL_MAX_REQUEST_SIZE,
-+			 HW_CHANNEL_MAX_RESPONSE_SIZE);
-+	} else if (report.queue_depth >
-+		   HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH) {
-+		rebuild_depth = report.queue_depth;
-+		return mana_hwc_rebuild_channel(hwc, rebuild_depth, &report);
-+	}
-+
-+	return mana_hwc_finish_channel(hwc, &report);
- }
- 
- int mana_hwc_create_channel(struct gdma_context *gc)
-@@ -1173,7 +1368,7 @@ int mana_hwc_create_channel(struct gdma_context *gc)
- 	gd->pdid = INVALID_PDID;
- 	gd->doorbell = INVALID_DOORBELL;
- 
--	err = mana_hwc_create_bootstrap_channel(hwc);
-+	err = mana_hwc_prepare_channel(hwc);
- 	if (err) {
- 		mana_hwc_release_channel(hwc);
- 		return err;
-@@ -1301,8 +1496,8 @@ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
- 	int err;
- 
- 	wait_event(hwc->admission_waitq,
--		   (err = mana_hwc_try_get_msg_index(hwc, resp, resp_len,
--						    &ctx)) != -EBUSY);
-+		   (err = mana_hwc_try_get_msg_index(hwc, req_len, resp,
-+						    resp_len, &ctx)) != -EBUSY);
- 	if (err)
- 		goto out;
- 
-diff --git a/include/net/mana/hw_channel.h b/include/net/mana/hw_channel.h
-index 6ff445da89f443f06eec4d95fbab33eab0486f3e..c8261609161058e736fe4a3833e3b172ac845e12 100644
---- a/include/net/mana/hw_channel.h
-+++ b/include/net/mana/hw_channel.h
-@@ -5,6 +5,7 @@
- #define _HW_CHANNEL_H
- 
- #include <linux/ktime.h>
-+#include <linux/minmax.h>
- 
- #define DEFAULT_LOG2_THROTTLING_FOR_ERROR_EQ  4
- 
-@@ -195,8 +196,12 @@ struct hw_channel_context {
- 
- 	u16 num_inflight_msg;
- 	u32 max_req_msg_size;
-+	u32 max_resp_msg_size;
-+	/* Immutable reported maxima for the final RQ and SQ directions. */
-+	u32 rx_msg_size_limit;
-+	u32 tx_msg_size_limit;
- 
--	u16 hwc_init_q_depth_max;
-+	u32 hwc_init_q_depth_max;
- 	u32 hwc_init_max_req_msg_size;
- 	u32 hwc_init_max_resp_msg_size;
- 	u32 hwc_init_max_num_cqs;
-@@ -224,6 +229,7 @@ struct hw_channel_context {
- 
- 	/* The PF may own the HWC queues while this is true. */
- 	bool setup_active;
-+	bool teardown_failed;
- 
- 	/* mana_gd_send_request() callers, including waiters; under hwc_lock. */
- 	unsigned int active_senders;
-@@ -231,6 +237,13 @@ struct hw_channel_context {
- 	struct hwc_caller_ctx *caller_ctx;
- };
- 
-+/* Host-to-PF requests are bounded by the negotiated TX limit and SQ stride. */
-+static inline u32
-+mana_hwc_get_max_req_size(const struct hw_channel_context *hwc)
-+{
-+	return min(hwc->tx_msg_size_limit, hwc->max_resp_msg_size);
-+}
-+
- int mana_hwc_create_channel(struct gdma_context *gc);
- void mana_hwc_destroy_channel(struct gdma_context *gc);
- void mana_hwc_free_retained_channel(struct gdma_context *gc);
+Dave.
