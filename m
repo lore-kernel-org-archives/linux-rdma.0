@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153781;
-	b=QbjFXje8llLOUBocgT4MqqCE+67+puYDFmsrM3ioIjjoeuKHBvTb7tK5djZnulC8MJho
-	 Kln7SaVh/BuHI/Jd0dEnobNtPud0d1JBM0am5qb0hIcTE04qycmRLG6/eF6SLbfLL5gzu
-	 ZFbrpXBZC4VoEWhG18miHclWIME1JCNpCl/fUAVSV4r4vokuYJUbpAuxoCtmWq6OByR9V
-	 frEpbljDlgc3R/H5Yx6mU4ywon0a/mNQMP1+RchULV7siA8O7oA/3F3bptmziDSKYRSSj
-	 M7A+/7oY/qq/epJ0Ztr+sTY8gIBZO4UbG8SumDSY1CWSqbNRPEGVrx9E/mHfzVAUkqw==
+	t=1796157303;
+	b=J8NXjX3giqMQfXTCz0W+2YKhooZcP4FMCtgUViAV0Sn8neoDxwu2Ai1DWfCHCk0a/pRs
+	 T3f2wOyCA2HeB/z9xllczMkQPX7mqrntkUDqxZbFnclFGvdCPqVos58/fsZk0HaB8sJ7h
+	 M7m4Gd9VPq3i9vuWxrsb8JEZJyJqJK2wnCmyBkZoRWWwZSzmJ0fuILIdMkAzbMtlJj+W6
+	 jyTThDFFHEyFjk39vzgyGdIH4Unk0Q7J/1HSsW1n0OOkef7A8S5prrHM/d2Kxo3FpdjUZ
+	 rQtz6UdzuQpFe7nh4nlI2qRY5fbFL28ZiwR3sTURYpTuIXsQHIbZ9kL5g638e7aYqdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153781;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=aBA1nthABK7aW05lYdIkgtcWSr8LjATYfSvUejtrrlk=;
-	b=vVyLLMJ/qPu5FDlZXunKYiWFomdOmbgrujEJGcuLaKXALDYaxv8OCdgUZqM4l/mQAJA3
-	 MlI5uDafSL5TJOLjJ18bihaI6/mJ0WsROlkuMSH3A0qV4y+C98hZoi0UQrdO2jx5ddEih
-	 B6jsgj50v7Qfg7VqkqUIUlKt4OqeM/lXK86lLkPqsUWourtxTVYfxS4lPNBoyJkXJdiaN
-	 Cj6ae5Zl3/igqKUML4VyV7OOMZqmqw8i3oHg/keG+egoMo3R/Q7Ct2Jh0VFxZ9KSFrrGf
-	 uHJK9mbSkJ0RLoXrVpgAj3pbG6CCkN4MNpGaM1Ji5OhvrhO8dDAZ+3ExmhRMta6KXpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157303;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6rRPmgfUR1Q2vAbJzOXkOenzqbnrUxWE6GI2xf0MYBA=;
+	b=ihBuUQ4wlYdh5ps6K/MoWAQvdYIZ7F2YjGmEBdZubbxltNkqDvK2G9+nre95tGn3+Igl
+	 e1PO1qRnzXwHCEjKIksMCtuoLNHTYVnNS0FWa1Zt/v4J5oYPWYAaAvte5pPhtORruTLRQ
+	 D/Lukc/30vCnPXWn/kn8wAoDcTZ+cT/Q1FVSiTYUQd51qvJvhY9MeY3gVJD0EteNGkiYA
+	 eT7B3frhQdrPUsCu+0FbAhAWmgd++iXxrvocPEf7fKgSR0xJ2OcfsCa1w+1d+utGQ48WD
+	 2L/opQvKsfkshb0CHAuPlVFbMrQaF/pxrf4kUVahOweFUjmk2ag9HdIaSrZQOo+nyOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=jpvR6A5c;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B8C606A325
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 19:36:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B8C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ob94Wx9l;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A151A606A320;
+	Tue,  1 Dec 2026 20:35:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A151A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=jpvR6A5c
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-92125687442so118163086d6.2
-        for <linux-rdma@vger.kernel.org>; Tue, 01 Dec 2026 11:36:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796153780; x=1796758580; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aBA1nthABK7aW05lYdIkgtcWSr8LjATYfSvUejtrrlk=;
-        b=jpvR6A5cmn11AcPocf7Hg/o/kyGTTFPSpFQvRKCXSjbezWXiasmCPnTJ2dsLtLJuIM
-         03rf6kFkkek+3rGID+lTN6tkMJvbAhuaiGokmugtFl9XEW0u7t7GANy1I+pj06U9CCos
-         /2t1q1lX9MYRZ42geWq177ffgTFOJq7RAyQnecSE8KbNzPB8ge6A6SdaXw5Rw3VFMDCc
-         i4n1jjMMfeZsRKpjMQ1MP+6+Zr2JNqf/cks+NmNMNdtLAvVYImbxR8mINyIeRa8/8q2u
-         Nu6ukML5O318OGMbdG/PwrNx4I2b6oGR3W9H8m7r9xwGgDk5bZZTIzAFBmY9RwO0bpXK
-         cKZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796153780; x=1796758580;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aBA1nthABK7aW05lYdIkgtcWSr8LjATYfSvUejtrrlk=;
-        b=XAfsTWr5nwYCPDmY3WPeOgeUk4AfOXIz5z6b/ovbIawoGQI6CyJKsFfhvupmpXOlII
-         loOnn3rbVO/A7jtGV1hucKpw0Xw+FlE74wO9RWhg4kuHoUPI/aX+qvCsaAqqnR1yQWJZ
-         +T34h7IDV5mdVGmbuFNnwMUfIIyxYVjtLpqye7GA1NbY0nPHC+ecumI/6bk1SflVJsQk
-         7XAA/YOdZjsGRV90v1sMI1jerkIEelfbZa8Dg3sS78ki1CUOaRTcpahR6nHlcKPnHr7S
-         23CSg27I1jQuqMLnsE8vHDSbqO03URlY75vuZ43eS+ioaxqT8X3lUFWWAHEZN1payf5f
-         igxQ==
-X-Forwarded-Encrypted: i=1; AL+hErFSiZNBSCFFKD+uqmE+HP1dM26d/XCldrSJ8mKSvd6LNcn/EO16ChoKJ754At1kJ0rFxrMlVLoAkEP5@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cmEtMFOv5PTrdAP5OfA0cKsAN5nPBtNq5UZzxOZD/qYbwbTF0
-	UiYG4aRIIIwT2tHY6l+gNAVLNRKlosEoqA6GrnKEGuZqvgKq8rHIwlE8tAZlI7ra7iA=
-X-Gm-Gg: AZFdTZfREY10BSAeFuVoWiO1QBzpmsWNcyXdlDsh+0sNVIWtzGRNJ/caS9zV1njzlsF
-	4pZT8R5LiJK2wPluwbJPmgjkaDYNfOzj5Hu6I8rXWl6CkEmOTux4kESMRhsNC+lxxGXwmWRXs2b
-	pnHHS8ghtJY+utJ6ZF9uZrVz3KL8Q6f9rrDYJFqs1yRjmui/F7XetyBTeLrx8w5I+ny+r3nP//Z
-	LWnp2rkGT4xjzF6lEpKX2CVGUic8aBymtEDXw9Wjgyg3UH5z8FCUjZZv8CtQdNoMNHVvu/2+0Hw
-	1+qFxe73wGid5X7eee3RELdihsHwydU+BipFVSSe2PkalxoGoF/u/YhaBhOs9s99TFDiCJKqblL
-	BKde+FDIP21Nlm73IERLr696ZU8Jz52xnjVfRakKqEZ9NThYgeF8b2kPbNYsRQcpBgmuwnq3FBF
-	gb9eTfGaDzzvbNabIw7pKNYp7kgR8rolz1kJD+5NzEksrcyKFl9JgYnTXBvbC2W/NaJJg1yvxtW
-	2cdeLdRg8sM6bxM05Bu/Slvg2qAgksM/pcKhHBK5iPw4Uc/ATuCy1aU0Z3fi0TRATvYTtjmsugw
-	FsuXQzUuCo0BCqRkpEFP141kmg==
-X-Received: by 2002:a05:622a:5517:b0:537:deab:afe0 with SMTP id d75a77b69052e-55d768a487bmr678441201cf.10.1796153779786;
-        Tue, 01 Dec 2026 11:36:19 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm331829626d6.37.2026.12.01.11.36.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:36:19 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYTeE-00000001Xfw-3NeK;
-	Tue, 01 Dec 2026 15:36:18 -0400
-Date: Tue, 1 Dec 2026 15:36:18 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Abhijit Gangurde <abhijit.gangurde@amd.com>
-Cc: leon@kernel.org, allen.hubbe@amd.com, nikhil.agarwal@amd.com,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [for-next v3 2/3] RDMA/ionic: Accept CQ ring buffers as ioctl
- umem attributes
-Message-ID: <20261201193618.GA351887@ziepe.ca>
-References: <20261127040832.16908-1-abhijit.gangurde@amd.com>
- <20261127040832.16908-3-abhijit.gangurde@amd.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ob94Wx9l
+Received: by linux.microsoft.com (Postfix, from userid 1249)
+	id E249520B7166; Tue,  1 Dec 2026 12:35:01 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E249520B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796157301;
+	bh=6rRPmgfUR1Q2vAbJzOXkOenzqbnrUxWE6GI2xf0MYBA=;
+	h=From:To:Cc:Subject:Date:From;
+	b=ob94Wx9lCk9tYMNnObnLfbctF87mmiQVRQlWICMHZW8rVRCfzPXL8V/WK/eDs5Yu1
+	 hpiQE4T3U10RfSXDRol+XyKOjyeFoQmdF38EeaYM/XDKriXoEslScwUtbtWU95HVHi
+	 EF34sfy5JpS3RDZTXFUElwTQIwNdgW4uxTwko3D4=
+From: Snehal Sanghvi <snsanghvi@linux.microsoft.com>
+To: kotaranov@microsoft.com,
+	snsanghvi@microsoft.com,
+	jgg@ziepe.ca,
+	leon@kernel.org
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH rdma-next v2] RDMA/mana_ib: support enhanced connection establishment
+Date: Tue,  1 Dec 2026 12:34:32 -0800
+Message-ID: <20261201203432.136760-1-snsanghvi@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -102,40 +59,287 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127040832.16908-3-abhijit.gangurde@amd.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 09:38:31AM +0530, Abhijit Gangurde wrote:
-> +static int ionic_cq_get_user_umem(struct ionic_ibdev *dev, struct ionic_cq *cq,
-> +				  const struct ionic_qdesc *req_cq,
-> +				  const struct uverbs_attr_bundle *attrs,
-> +				  int udma_idx)
-> +{
-> +	struct ib_umem_dmabuf *umem_dmabuf;
-> +	struct ib_uverbs_buffer_desc desc;
-> +	struct ib_umem *umem;
-> +	u16 attr_id;
-> +	int rc;
-> +
-> +	if (udma_idx < 0 || udma_idx >= ARRAY_SIZE(ionic_cq_buf_attrs))
-> +		return -EINVAL;
-> +
-> +	attr_id = ionic_cq_buf_attrs[udma_idx];
-> +	if (attrs && uverbs_attr_is_valid(attrs, attr_id)) {
-> +		rc = uverbs_get_buffer_desc(attrs, attr_id, &desc);
-> +		if (rc)
-> +			return rc;
-> +
-> +		if (desc.length < req_cq->size)
-> +			return -EINVAL;
-> +
-> +		if (desc.type == IB_UVERBS_BUFFER_TYPE_DMABUF) {
+From: Snehal Sanghvi <snsanghvi@microsoft.com>
 
-No other driver is touching this IB_UVERBS_BUFFER_TYPE_DMABUF and yet
-they support DMABUF, why is this touching internal info?
+Expose ECE when the firmware supports it. Return the firmware ECE offer
+for RC and UC QPs, and use the RNIC set-state V4 layout for every modify
+so that user ECE options reach the firmware and its current options are
+returned; 0 means no update, and option bits are interpreted by the
+firmware. Without firmware support, requests keep their legacy layout.
 
-It was supposed to be generic, you get a desc and then you map
-it. Driver doesn't care what is in the desc.
+Preserve legacy validation and output clearing for inputs shorter than
+the original ECE request, including short zero-filled provider buffers.
 
-Jason
+Reviewed-by: Konstantin Taranov <kotaranov@microsoft.com>
+Signed-off-by: Snehal Sanghvi <snsanghvi@microsoft.com>
+---
+v2:
+- Preserve acceptance of short zero-filled modify-QP udata and legacy
+  output clearing. Parse and respond with ECE data only when the input
+  reaches the original ece_options boundary.
+
+v1: https://lore.kernel.org/linux-rdma/20261120010851.616472-1-snsanghvi@linux.microsoft.com/
+
+Matching rdma-core userspace implementation:
+https://github.com/linux-rdma/rdma-core/pull/1866
+
+ drivers/infiniband/hw/mana/main.c    | 12 +++++++--
+ drivers/infiniband/hw/mana/mana_ib.h | 20 +++++++++++---
+ drivers/infiniband/hw/mana/qp.c      | 40 +++++++++++++++++++++-------
+ include/uapi/rdma/mana-abi.h         | 15 +++++++++--
+ 4 files changed, 69 insertions(+), 18 deletions(-)
+
+diff --git a/drivers/infiniband/hw/mana/main.c b/drivers/infiniband/hw/mana/main.c
+index 8181b0cecd..75403e6bdf 100644
+--- a/drivers/infiniband/hw/mana/main.c
++++ b/drivers/infiniband/hw/mana/main.c
+@@ -250,6 +250,8 @@ int mana_ib_alloc_ucontext(struct ib_ucontext *ibcontext,
+ 	ucmd_resp.comp_mask |= MANA_IB_UCNTX_RC_EXT_SUPPORT;
+ 	if (mdev->adapter_caps.feature_flags & MANA_IB_FEATURE_RC_QP_SQ_POW2_SUPPORT)
+ 		ucmd_resp.comp_mask |= MANA_IB_UCNTX_RC_SQ_POW2_SUPPORT;
++	if (mana_ib_ece_supported(mdev))
++		ucmd_resp.comp_mask |= MANA_IB_UCNTX_ECE_SUPPORT;
+ 	ret = ib_respond_udata(udata, ucmd_resp);
+ 	if (ret)
+ 		return ret;
+@@ -1054,7 +1056,8 @@ int mana_ib_gd_destroy_cq(struct mana_ib_dev *mdev, struct mana_ib_cq *cq)
+ }
+ 
+ int mana_ib_gd_create_rc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
+-			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags)
++			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags,
++			    u32 *ece_options)
+ {
+ 	struct mana_ib_cq *send_cq = container_of(qp->ibqp.send_cq, struct mana_ib_cq, ibcq);
+ 	struct mana_ib_cq *recv_cq = container_of(qp->ibqp.recv_cq, struct mana_ib_cq, ibcq);
+@@ -1092,11 +1095,14 @@ int mana_ib_gd_create_rc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
+ 		/* The GDMA regions are now owned by the RNIC QP handle */
+ 		qp->rc_qp.queues[i].gdma_region = GDMA_INVALID_DMA_REGION;
+ 	}
++	if (ece_options && mana_ib_ece_supported(mdev))
++		*ece_options = resp.ece_options;
+ 	return 0;
+ }
+ 
+ int mana_ib_gd_create_uc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
+-			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags)
++			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags,
++			    u32 *ece_options)
+ {
+ 	struct mana_ib_cq *send_cq = container_of(qp->ibqp.send_cq, struct mana_ib_cq, ibcq);
+ 	struct mana_ib_cq *recv_cq = container_of(qp->ibqp.recv_cq, struct mana_ib_cq, ibcq);
+@@ -1131,6 +1137,8 @@ int mana_ib_gd_create_uc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
+ 		/* The GDMA regions are now owned by the RNIC QP handle */
+ 		qp->uc_qp.queues[i].gdma_region = GDMA_INVALID_DMA_REGION;
+ 	}
++	if (mana_ib_ece_supported(mdev))
++		*ece_options = resp.ece_options;
+ 	return 0;
+ }
+ 
+diff --git a/drivers/infiniband/hw/mana/mana_ib.h b/drivers/infiniband/hw/mana/mana_ib.h
+index b7079af5d1..90e767d323 100644
+--- a/drivers/infiniband/hw/mana/mana_ib.h
++++ b/drivers/infiniband/hw/mana/mana_ib.h
+@@ -339,6 +339,7 @@ enum mana_ib_adapter_features {
+ 	MANA_IB_FEATURE_EXTENDED_WQE_FORMAT = BIT(9),
+ 	MANA_IB_FEATURE_RC_QP_SQ_POW2_SUPPORT = BIT(14),
+ 	MANA_IB_FEATURE_MULTI_PORT_GSI_SUPPORT = BIT(15),
++	MANA_IB_FEATURE_ECE_SUPPORT = BIT(19),
+ };
+ 
+ struct mana_ib_query_adapter_caps_resp {
+@@ -476,7 +477,7 @@ struct mana_rnic_create_qp_resp {
+ 	struct gdma_resp_hdr hdr;
+ 	mana_handle_t rc_qp_handle;
+ 	u32 queue_ids[MANA_RC_QUEUE_TYPE_MAX];
+-	u32 reserved;
++	u32 ece_options;
+ }; /* HW Data*/
+ 
+ struct mana_rnic_destroy_rnic_qp_req {
+@@ -509,7 +510,7 @@ struct mana_rnic_create_uc_qp_resp {
+ 	struct gdma_resp_hdr hdr;
+ 	mana_handle_t qp_handle;
+ 	u32 queue_ids[MANA_UC_QUEUE_TYPE_MAX];
+-	u32 reserved;
++	u32 ece_options;
+ }; /* HW Data*/
+ 
+ struct mana_rnic_create_udqp_req {
+@@ -585,11 +586,15 @@ struct mana_rnic_set_qp_state_req {
+ 	u8 local_ack_timeout;
+ 	u8 max_rd_atomic;
+ 	u16 reserved2;
++	u32 mana_attr_mask;
++	u32 ece_options;
+ 	u32 reserved3;
+ }; /* HW Data */
+ 
+ struct mana_rnic_set_qp_state_resp {
+ 	struct gdma_resp_hdr hdr;
++	u32 ece_options;
++	u32 reserved;
+ }; /* HW Data */
+ 
+ enum WQE_OPCODE_TYPES {
+@@ -913,6 +918,11 @@ static inline bool mana_ib_is_rnic(struct mana_ib_dev *mdev)
+ 	return mdev->gdma_dev->dev_id.type == GDMA_DEVICE_MANA_IB;
+ }
+ 
++static inline bool mana_ib_ece_supported(struct mana_ib_dev *mdev)
++{
++	return mdev->adapter_caps.feature_flags & MANA_IB_FEATURE_ECE_SUPPORT;
++}
++
+ static inline struct net_device *mana_ib_get_netdev(struct ib_device *ibdev, u32 port)
+ {
+ 	struct mana_ib_dev *mdev = container_of(ibdev, struct mana_ib_dev, ib_dev);
+@@ -1046,10 +1056,12 @@ int mana_ib_gd_create_cq(struct mana_ib_dev *mdev, struct mana_ib_cq *cq, u32 do
+ int mana_ib_gd_destroy_cq(struct mana_ib_dev *mdev, struct mana_ib_cq *cq);
+ 
+ int mana_ib_gd_create_rc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
+-			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags);
++			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags,
++			    u32 *ece_options);
+ int mana_ib_gd_destroy_rnic_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp);
+ int mana_ib_gd_create_uc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
+-			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags);
++			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags,
++			    u32 *ece_options);
+ int mana_ib_gd_create_ud_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
+ 			    struct ib_qp_init_attr *attr, u32 doorbell, u32 type);
+ int mana_ib_gd_destroy_ud_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp);
+diff --git a/drivers/infiniband/hw/mana/qp.c b/drivers/infiniband/hw/mana/qp.c
+index 62980e0762..ae61bc3883 100644
+--- a/drivers/infiniband/hw/mana/qp.c
++++ b/drivers/infiniband/hw/mana/qp.c
+@@ -656,7 +656,7 @@ static int mana_ib_create_rc_qp(struct ib_qp *ibqp, struct ib_pd *ibpd,
+ 		qp->rc_qp.wqe_size_in_bu = wqe_size / GDMA_WQE_BU_SIZE;
+ 	}
+ 
+-	err = mana_ib_gd_create_rc_qp(mdev, qp, attr, doorbell, flags);
++	err = mana_ib_gd_create_rc_qp(mdev, qp, attr, doorbell, flags, &resp.ece_options);
+ 	if (err) {
+ 		ibdev_err(&mdev->ib_dev, "Failed to create rc qp  %d\n", err);
+ 		goto destroy_queues;
+@@ -720,7 +720,7 @@ static int mana_ib_create_uc_qp(struct ib_qp *ibqp, struct ib_pd *ibpd,
+ 			goto destroy_queues;
+ 	}
+ 
+-	err = mana_ib_gd_create_uc_qp(mdev, qp, attr, doorbell, flags);
++	err = mana_ib_gd_create_uc_qp(mdev, qp, attr, doorbell, flags, &resp.ece_options);
+ 	if (err)
+ 		goto destroy_queues;
+ 
+@@ -920,7 +920,7 @@ static int mana_ib_create_rc_qp_kernel(struct ib_qp *ibqp, struct ib_pd *ibpd,
+ 	if (err)
+ 		goto destroy_queues;
+ 
+-	err = mana_ib_gd_create_rc_qp(mdev, qp, attr, doorbell, flags);
++	err = mana_ib_gd_create_rc_qp(mdev, qp, attr, doorbell, flags, NULL);
+ 	if (err)
+ 		goto deinit_queues;
+ 
+@@ -996,18 +996,35 @@ static int mana_ib_gd_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr,
+ 	struct mana_ib_qp *qp = container_of(ibqp, struct mana_ib_qp, ibqp);
+ 	struct mana_rnic_set_qp_state_resp resp = {};
+ 	struct mana_rnic_set_qp_state_req req = {};
++	struct mana_ib_modify_qp_resp uresp = {};
++	struct mana_ib_modify_qp ucmd = {};
+ 	struct gdma_context *gc = mdev_to_gc(mdev);
+ 	struct mana_port_context *mpc;
+ 	struct net_device *ndev;
++	bool ece = mana_ib_ece_supported(mdev);
++	bool has_ece_udata = udata &&
++		udata->inlen >= offsetofend(typeof(ucmd), ece_options);
+ 	int err;
+ 
+-	err = ib_no_udata_io(udata);
+-	if (err)
+-		return err;
++	if (has_ece_udata) {
++		err = ib_copy_validate_udata_in_cm(udata, ucmd, ece_options, 0);
++		if (err)
++			return err;
++	} else {
++		err = ib_no_udata_io(udata);
++		if (err)
++			return err;
++	}
+ 
+-	mana_gd_init_req_hdr(&req.hdr, MANA_IB_SET_QP_STATE, sizeof(req), sizeof(resp));
++	/* ece_options 0 means no ECE update; only firmware with ECE gets V4. */
++	req.ece_options = ucmd.ece_options;
++	mana_gd_init_req_hdr(&req.hdr, MANA_IB_SET_QP_STATE,
++			     ece ? sizeof(req) : offsetofend(typeof(req), mana_attr_mask),
++			     ece ? sizeof(resp) : sizeof(resp.hdr));
+ 
+-	req.hdr.req.msg_version = GDMA_MESSAGE_V3;
++	req.hdr.req.msg_version = ece ? GDMA_MESSAGE_V4 : GDMA_MESSAGE_V3;
++	if (ece)
++		req.hdr.resp.msg_version = GDMA_MESSAGE_V2;
+ 	req.hdr.dev_id = mdev->gdma_dev->dev_id;
+ 	req.adapter = mdev->adapter_handle;
+ 	req.qp_handle = qp->qp_handle;
+@@ -1056,11 +1073,14 @@ static int mana_ib_gd_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr,
+ 		req.ah_attr.flow_label = attr->ah_attr.grh.flow_label;
+ 	}
+ 
+-	err = mana_gd_send_request(gc, sizeof(req), &req, sizeof(resp), &resp);
++	err = mana_gd_send_request(gc, req.hdr.req.msg_size, &req, req.hdr.resp.msg_size, &resp);
+ 	if (err)
+ 		return err;
+ 
+-	return 0;
++	if (!has_ece_udata)
++		return 0;
++	uresp.ece_options = resp.ece_options;
++	return ib_respond_udata(udata, uresp);
+ }
+ 
+ static bool mana_ib_modify_qp_state(struct ib_qp *ibqp, struct ib_qp_attr *attr,
+diff --git a/include/uapi/rdma/mana-abi.h b/include/uapi/rdma/mana-abi.h
+index ebc9a655b8..5149bd45ba 100644
+--- a/include/uapi/rdma/mana-abi.h
++++ b/include/uapi/rdma/mana-abi.h
+@@ -64,7 +64,17 @@ struct mana_ib_create_rc_qp {
+ struct mana_ib_create_rc_qp_resp {
+ 	__u32 queue_id[4];
+ 	__u32 mmq_id;
+-	__u32 reserved;
++	__u32 ece_options;
++};
++
++struct mana_ib_modify_qp {
++	__u32 comp_mask;
++	__u32 ece_options;
++};
++
++struct mana_ib_modify_qp_resp {
++	__u32 comp_mask;
++	__u32 ece_options;
+ };
+ 
+ struct mana_ib_create_uc_qp {
+@@ -75,7 +85,7 @@ struct mana_ib_create_uc_qp {
+ 
+ struct mana_ib_create_uc_qp_resp {
+ 	__u32 queue_id[3];
+-	__u32 reserved;
++	__u32 ece_options;
+ };
+ 
+ struct mana_ib_create_wq {
+@@ -112,6 +122,7 @@ enum mana_ib_ucontext_support {
+ 	MANA_IB_UCNTX_ALLOC_PDN_SUPPORT = 1 << 0,
+ 	MANA_IB_UCNTX_RC_EXT_SUPPORT = 1 << 1,
+ 	MANA_IB_UCNTX_RC_SQ_POW2_SUPPORT = 1 << 2,
++	MANA_IB_UCNTX_ECE_SUPPORT = 1 << 3,
+ };
+ 
+ struct mana_ib_alloc_ucontext_resp {
+
+base-commit: 7404c82cbf1246e0e84e2ec21834d23c26f9a8ed
