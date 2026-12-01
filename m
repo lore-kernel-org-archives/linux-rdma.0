@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158011;
-	b=vMj9HecCxh1SdHn7Jqs0gxrLfULtld9mdZcmmot9ev1gvcDphiLqRsIUBtNPru+MBzOn
-	 86FF4j30awfAUm4vmoi2eebpUOal1ce784a77hMDJPx9Rh7Sz7u0Mi8yjU3qknnmMvKu3
-	 5Ko3KJgD/DpMj7R/ISmxS2xcCbSMlNjl2w35+9RxL2vDHMyxrPGk927N99cjNSYG6ScKb
-	 cNYWMW27rkMDt2vDTocg8zVpQCOMLxMA09gvlXpFrRuk/dnEsdFg4IDHHVYBytHKOH3VW
-	 bwgA91ZRWguWY4nq/3kDNSZ/2vg3MpTXvrPYaDrxt8KNOWjWY0wMmojvkwNtUYgiIPA==
+	t=1796158455;
+	b=HK/vQmAh+LtU9KYXWtQdbfCAG2LFRwfWallvU2R+jXEApRL5c8IBmBKHVnxAFhjqabYw
+	 2yMkihAxXSkyq1eiTHriLVVIIihm9k6u7Jy5rkiwGRbVdzd7lXiOtnkadaJeb4muTmZOw
+	 x9sWph8AEcrvZVm4edckFRLuxEN3wXEryrYsH4Elt1umRGd/LxleTPxhn4rcN/Ohj2Ry/
+	 f7HezTYGKf6QGxWHKH+mlabFKkYPJJszax6BAtdi+L9tygdbAFEyB0jXO/vnzwnlIGeLG
+	 K8PbpgfifoVP2EjDyGXcKVw8MY7aRWnkK9xCJUs+VPV1kwudbqs1Nf0qHMN+8JDJWEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158011;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fLA50COVteT+OA/EXWtZF0+UWzl9PvaXqE+baSwKfu4=;
-	b=m5oF28S1DIBIWdJP3z4z/9LNFHKE5oBDCjHxTb1gDgXIycJi5L/ciedJHq22NfvBSUr3
-	 SEK1Pw+ssXELWqBkDkhy7agejrNMpNaSyBj+2xTSaYjra0NybjX2yY41o3DOr01MQNrMq
-	 4F0SGpyCNErGKDTYU+Gu3pCbG+mfU9CEQY6P8hpfNLrVZhfKh/Tb2q98+SL1ZeoNi6CaQ
-	 H5UpAbEJpuUVxQwpVGcPlWPftjjK0NW8F+3ce3GKifxNrHxadKz4wG7sVoFn6IEsaIKTG
-	 wWR0wF1fwvOdlx0ZiKHA+BSDugMy5IYoyhlH0bGxMcDmbNuvaVWLrxaklRKUBIo+Ajg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158455;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=OEYW+5CrWT1yZPqfFmkCEoD+aavWTS3F0USE2eNBceU=;
+	b=u1bfHp06NAmYsNEnb2AbZ8iuK5q4/R714788ZVbRAHpxRQKhWKmRKtyBfFF2eR3u2VTB
+	 7j5CVann6PQJ4svkxvL2Tojhk6m8VlJZk3v7UGGnNDoAmPNQ+0b2NRtUZ+tuEi3yCfRwQ
+	 DMBs4Sq11nlquNwe1fspmeROnmMMfnvhQucoPI9iaoEEno8r3yqq70aKUfe8WvIshXci/
+	 uJxgoiB1s4oEd1yP+qvOcSihAdGkoqWgsIobWl9OwoelG2iUiLfc/y+L65hXh0mOIHgIX
+	 hfveEXO12CCCPjVBDPqA07V+rY0mkJ86ZTQskbazTYS5u+3eDUTmVDggGn3ZjfFUoDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nehbmFeD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8579606A327
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 20:46:51 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SKGwMcob;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C5FA606A31A;
+	Tue,  1 Dec 2026 20:54:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C5FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nehbmFeD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042651F00893;
-	Tue,  1 Dec 2026 20:46:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796158011;
-	bh=fLA50COVteT+OA/EXWtZF0+UWzl9PvaXqE+baSwKfu4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nehbmFeDXPJuksYUV1+2+H/dgIA6J9wNqdYVug1/ey4783RXOjunh425Ve3A7Ix9m
-	 7sSVXaqXR8WyO8nY+HAsfHns2AjSz1yJRRGLJuMqJ1wVnSsv02Cn56sjxnINRr+n2e
-	 uWCjH73+Mx4Tw9fl79Ypu9mSc6PjYKYF30sqKRZBQ7kwQSgjv1vD0Ar53hwDGayokJ
-	 ZpH7dodE737CVJnHyZslDzQwZl9L+/fXnQOrF3iwEvM41jq1NH4dQ0A9xilLbdot0H
-	 w2/t7vLwuwnpnn2FHRM8Ravw4ee4KpNJkMIyQZA8mFoE/2NzFNEqFDfasxBHFMvhs/
-	 kmB+Fz2OFViuQ==
-Message-ID: <sashiko-outbox-244243@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next v2] RDMA/mana_ib: support enhanced connection
- establishment
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Snehal Sanghvi" <snsanghvi@linux.microsoft.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261201203432.136760-1-snsanghvi@linux.microsoft.com>
-References: <20261201203432.136760-1-snsanghvi@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 20:46:50 +0000
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SKGwMcob
+Received: from [192.168.1.66] (unknown [4.194.122.144])
+	by linux.microsoft.com (Postfix) with ESMTPSA id DD01520B7166;
+	Tue,  1 Dec 2026 12:54:11 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DD01520B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796158454;
+	bh=OEYW+5CrWT1yZPqfFmkCEoD+aavWTS3F0USE2eNBceU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SKGwMcobL7+edDJrVEPg70xaMpG1uos8spx5nenq8eS0qTOhczx3/op6VRLkhqd03
+	 /YmnSssyhQSQcPxzY1vxFNWRn/Tt7obQ6ycU+Hxs2vobB144R0HbEMriXuR1LicDZ2
+	 UeSs95Lbz3pqZEJxi+YBDbIlhGLjgaJ4HKByQTSU=
+Message-ID: <b49440ae-d6a4-4138-b759-ab0321d632c1@linux.microsoft.com>
+Date: Tue, 1 Dec 2026 12:54:13 -0800
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,23 +52,43 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-next] RDMA/mana_ib: support enhanced connection
+ establishment
+To: Leon Romanovsky <leon@kernel.org>
+Cc: kotaranov@microsoft.com, snsanghvi@microsoft.com, jgg@ziepe.ca,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261120010851.616472-1-snsanghvi@linux.microsoft.com>
+ <20261124124519.GQ14811@unreal>
+Content-Language: en-US
+From: Snehal Sanghvi <snsanghvi@linux.microsoft.com>
+In-Reply-To: <20261124124519.GQ14811@unreal>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> From: Snehal Sanghvi <snsanghvi@microsoft.com>
->=20
-> Expose ECE when the firmware supports it. Return the firmware ECE offer
-> for RC and UC QPs, and use the RNIC set-state V4 layout for every modify
-> so that user ECE options reach the firmware and its current options are
-> returned; 0 means no update, and option bits are interpreted by the
-> firmware. Without firmware support, requests keep their legacy layout.
->=20
-> Preserve legacy validation and output clearing for inputs shorter than
-> the original ECE request, including short zero-filled provider buffers.
->=20
-> Reviewed-by: Konstantin Taranov <kotaranov@microsoft.com>
-> Signed-off-by: Snehal Sanghvi <snsanghvi@microsoft.com>
+On 11/24/2026 4:45 AM, Leon Romanovsky wrote:
+> This is not the correct way to extend udata support, it breaks backward
+> compatibility. Before this change, users could provide udata with four zero
+> bytes of provider input and no provider output:
+>
+> struct ib_uverbs_attr uhw_in = {
+> 	.attr_id = UVERBS_ATTR_UHW_IN,
+> 	.len = 4,
+> 	.data = 0,
+> };
+>
+> Now, ib_copy_validate_udata_in_cm(..., ece_options, 0) requires eight bytes
+> and returns -EINVAL if fewer are provided.
+Hi Leon, thanks for catching this.
 
-Sashiko has reviewed this patch and found no issues.
+You're right, the previous helper accepted zero-filled provider input of 
+any length. In v2, inputs shorter than the original ECE request retain 
+ib_no_udata_io()validation and output clearing. ECE parsing and response 
+copying are now used only when the input reaches the end of ece_options.
+v2: 
+https://lore.kernel.org/linux-rdma/20261201203432.136760-1-snsanghvi@linux.microsoft.com/ 
+<https://lore.kernel.org/linux-rdma/20261201203432.136760-1-snsanghvi@linux.microsoft.com/>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201203432.1367=
-60-1-snsanghvi@linux.microsoft.com?part=3D1
+Thanks,
+Snehal
