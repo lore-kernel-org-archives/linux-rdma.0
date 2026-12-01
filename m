@@ -1,101 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160299;
-	b=bRpy5z35qyBC75RAXuGTjSeIgzSA06ykYxoQmRzIAExelaxTip91ts80tDrAhT0yQYZd
-	 EYxLpLu8aGktm5LDl3/BAx18ZUvoNPiG+G4mplZdqVSVbjMXsaM06rgcVIHR58pQt25AJ
-	 ujWApFsozfGSgXeyBmK1gu2w+Z0nEgPrNejIRjgbQsPMzaLRoi5u30/SeExKnXHreT2x3
-	 cv3xGsYttVbeddpkqwQiCw+eNpgKrzbT7SRFWhZ3nDCgHBlH3RWDILleEnBBfE32nb6fm
-	 dI4+dZ0FlF5zgvPTDOnfGCZ/Ccd8juH+miSG4Mjw0LuY9CGrqSUosTWPlycg78+N9yQ==
+	t=1796160718;
+	b=qesSOdy89uzHaj0SYTSHoFaGtJrZ6emnf4Z2zLyz1kBRSbx1pVD9l29QG7Mfft+Q6CS+
+	 LyZEUFYcG4CY7RhiocWI2aSPuS6EDn26cx7Rg8u+kqNV+eZIHm7VPazfI3X+tJDbr97cy
+	 05VrzF6C1E8Kh/e/7/JrRfPeFOOuaacq3dMOKYh51tCds27u+ARBqGOYQPwbtHMh3pt3d
+	 2uaWLwsu4QdyRR6QhgrV06dL5NLh4+zf+jOMB5PWPJHq/AiS56JL9dFEB80KYtBTI2ABB
+	 0I8SLqP58CgE9WFbTVDubLOT7eG+CL1ekWI/Lp+m3UVIcMJy910fNxjOgih16o7W4uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160718;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NRyifO5iSotKaq/o36WJTSBl7ODoWawNsSti8c6gFE8=;
-	b=jr6mvE1AbIdjiYKETfWf0Km8/ZcvxwEOjI8eycD8GaKkTO9D7+nddAlVxiqqZfPpHWG4
-	 6MJaTErtia+RNCyc9ZcDJMhQYhrg7L2dLDoCNoUlCuyWAK+VT+lBBDi75tA/Ll+o0Itz0
-	 7z5ymLoruiqSUAouRAwVgaDTkLSf+kYyxtnGKU82vvAarJ9qTVsz+iTRLs2RyBU40Aonf
-	 3dGttPtyBm4Q9HE8/JD6WCKJo+O21fNl6t+X+V6QBLPGdgantf7/BQXnIRLZXadeGOwpQ
-	 p2xpaup0xVXtGYjPQSf3p9tMl7zcMK/cA85sshsmKT6ilHrMQlZdVyMBqdeFrQ6vddQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tkmnPI0kSLp4OZM3KPv4kQXNF3c5EOATjedZgW5wH3w=;
+	b=3s/X2tpvPyvyxzCOHDcrIESlV3yhDOWCtbcQPZ/5gVfEq9xBBKdp3v9p1ny4X1xgeXr4
+	 nGPTT0+dv3BFfOgpCAosJAJZw/kZZIpYviH8yMmJnlO8t6/sbAJlD8/WACKKz83dGGzmG
+	 uAwnoJUB7uLLbm0rrO9J6YrpaoydL03YZAXYlu8iPghHMuTqKizUmnfdxvHu5O4OEXEXG
+	 FautxEt9XcyvZ9YIJ9nulAdUtl168CeMPseoxX4HcnQoZMZ8p39pMTGFjzooVj0BMHzlD
+	 HqfFoQ1s6tBKVxwK4o727UQCkLnRqltgRz6gzc90IU2e6+RkRsu6oWDC9tYeOZFolYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Os+fOKeT;
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IyB2k9Jt;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CC6606A322
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 21:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4CC6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB8A606A334
+	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 21:31:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB8A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Os+fOKeT
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8629c7cc36eso6931537a34.3
-        for <linux-rdma@vger.kernel.org>; Tue, 01 Dec 2026 13:24:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IyB2k9Jt
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-9495e8ae23aso989256385a.2
+        for <linux-rdma@vger.kernel.org>; Tue, 01 Dec 2026 13:31:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796160298; x=1796765098; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NRyifO5iSotKaq/o36WJTSBl7ODoWawNsSti8c6gFE8=;
-        b=Os+fOKeTBM8ddADNAqb60znnYgJ+24kghWz3JbtkmgAEcxBvlUEvYvx+sCilKoYep3
-         +91LQZ6113vcHPL66iCksydLkKQyH5lBiSDYY8nNRu2/WcLopfJqs92BQS1c9vBc4NwV
-         IH5J4P0uiKJKVwoD9d0lotzAhMWT94PQbV//k929bi+vaFjt+qXzdXI6PWEBK9tv8Kq1
-         A+IXIoTCZZMyQWkBpLQ+1FNmVfdYaBoV2lstiEdZ3zhVgOCDuvryYFS/NJbKgHhigLdE
-         uEi+RS7oXOFf4qtX4ituYhhve+K8N+R68Y4fFKsHWRTBC6WjHP1TCyBVguTtnUoDorlO
-         mOrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796160298; x=1796765098;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796160717; x=1796765517; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NRyifO5iSotKaq/o36WJTSBl7ODoWawNsSti8c6gFE8=;
-        b=KCFgo9GRXJiDWNjzo5JazHmIQoJH8tFNIVZtTaibOZYkC4XrHmNVyenb8WKosuCHgW
-         fCKiUlKTOcp1ycLMbiMfV+h+K6q9KXQgqHogQim4M+0CQ+FdTkgFtMo0rwzVd0dbMz6t
-         UATH9NpOBjf5GxgA5PoMJN5J85+8DmqmZPQDeNhXlHOVBk3fUvF+WXL0LHoyfsFBIm/I
-         x8iaIejgT5tKxKxf9VeNLdLEMI6rbSM6QAyY26YWVYlf0aAZxuZ9o2XEE3dhiGw0HFix
-         KY2cqTfRbCkWR6MUU2dIqsuPbUMRUUrhYeyPY7NATSmi1cUuX2LpUDlgyTDB9mc9L6xi
-         tVuQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJSyR8mSDxud0ykvpys9Te8gqPLKnY3OsR2ihT6Gl1CO7RFfto14LNbD2H8ERN0lfQBN4mBkOz01oo@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7OrIC3ktQAiSxne7WiAXowpyBdE2Sjcs4SRQQTulOqclGBPSi
-	l7c0h8ScAYOybtAtfixcWIzdNm0WRM/DM6nzOd2Q4gOsfyNUq0scBti+
-X-Gm-Gg: AZFdTZeN3fYaChEteqGAMDU6qY4QxXn2Yj8mWHCi01L3f33iIx98TsWtt3SjyWFPA5B
-	quIHd2s1ww97UWULZfDqIXqcSueHPUUreWKtBr6gdUNV5OCi0DrsLyvTPLXEyEWVG3kR2ZNyxkZ
-	f8FGVzA99vvfFgS4+nn0sRpf7mq1v9vcQBE5GscXpq5IUeFEvDngwe3Q0BLoWGGDvswmuiNxfJw
-	IxWhUVEc/aVcyvdprlfMva3vdivaLBFXX1US0sUrLrkKHVRlOaxqYePBP/4b6z+hdLjAvYzQnbd
-	F1GPbTRJBxTbjiPJQruZZLwZOZpZDvdwoekvNQsp3NLUO4lk/sJULvwkvSHbRhtlJG1e+20vPeF
-	53AlVYNlwCovGsFzg9yePs1nOG1gpN9KS7bq4GUV4jvpluZsVQ6VFqKfD4bWvVpZKAXRSEzuk97
-	Peavi09O5qyqcW/oRFgq41k05xgVuwuNNBgUjcHc+SyYX/GBw7oLTWGXDKPg1D7GhZNubQ37ALq
-	qKOGQMTDNVcE17T0mMxeQ+6mSOneY72WEv87Qe+pbOx5seKEhUOXYU6RKNv0Gi7lniXivFIh3it
-	V1NxUEWuea+7/WvacT+0ecr917U=
-X-Received: by 2002:a05:6830:438e:b0:862:cfd7:747 with SMTP id 46e09a7af769-863152cdcf1mr43081687a34.2.1796160297713;
-        Tue, 01 Dec 2026 13:24:57 -0800 (PST)
-Received: from localhost ([2a03:2880:31ff:4e::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f6da9sm27517918a34.15.2026.12.01.13.24.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 13:24:57 -0800 (PST)
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-To: netdev@vger.kernel.org
-Cc: saeedm@nvidia.com,
-	leon@kernel.org,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	cjubran@nvidia.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mohsin.bashr@gmail.com,
+        bh=tkmnPI0kSLp4OZM3KPv4kQXNF3c5EOATjedZgW5wH3w=;
+        b=IyB2k9Jt9lkjMCHFWhL7sQqeNxbV68Dzv5ETRmmg29EHFsRggo2dEmorl+mcza4jsf
+         qXZdwg1EHeGYhiiARgUX5JLs7K6NtKHcQhXos4bAz+pXLz4bHVPp+UgKUHYpm3lqemuh
+         PpMI2DT2fJQtCakQR/bgazyK2LIJAOJBhkXNu3tkkiilcLTST15l5wF87KXKhK6blXls
+         Cgz746uaEDnmLyXTDO5rWRwe+zpYkDDTCtTuIbwB75xhT/8App9pxTog12EklDN2xFmr
+         ML6JzKpZOzf6bRKib+POBuvHzqkdzUlZ94cQoYjUsnnbxAz/eVK/k2PpIz/OGpsCqVvb
+         eeMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796160717; x=1796765517;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tkmnPI0kSLp4OZM3KPv4kQXNF3c5EOATjedZgW5wH3w=;
+        b=wmy/bm2uZnRsldx+vwXomVccDPEAHmKEwvvLSyz0N+YLl+oddTw9O1LnoEbgmrwfuN
+         VJOErHI9i1aora5fMHNj2vW94fTYCrPht2fpYvySgT2mtJ9ZUGbGIEh5bZZ0xQCc0gPo
+         iO1X38gbQxhsojXgdonbUK67uTkq0ipCtyuAoiPxEV95UQk6VuBBCk10qNEpNPoBVhP+
+         /Hq39M+y1cmM5ZYHFy0dFKJ6FMa2M9sZopLw+aCELn8F2TC/y31bykRfrX+BgBbMcHU8
+         UE8mElkEXE0cjAYHKOYpFlId3kV6l8WQrakRv1h1GiyevMhZXjqcCP9FIHqO4sTXZxpD
+         nMPw==
+X-Forwarded-Encrypted: i=1; AL+hErHCwmvPFh5x1YzIayYLCDDa/TrwzykQi7EeXC55vStsxouPoOEelQaev2n4iKOSqZCkG7dBWLtCW7Y4@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4qCrBBVp5AOKFhwsJsGE4q29sAwy09AcU722J3HXK/Abh3KE1
+	4r52xNu11CJZ/3HM4BTYHq2QoGspe3tQV/R7Dq6xmAjuKKUw50MOwr5dt2CN72pP65I=
+X-Gm-Gg: AZFdTZdR8iEwbcnwJuIAD+Fk18gEKmpyGqr1Gsqrbyj9y7b1oW/zx7K6f3FXSRNkXjh
+	5uBaAFRKmAY6UzZ4miDpjZBr08sTB+civG7h4BRz7SJ0tKVqxiE51zTnd4MpsH5G6bcfdv6bn/r
+	0IFZuM1tkwU3X/5kbnDdiBIVhHA4m/+vAl0aPfGYsHh/cqD17rNdpn0IFT5w9lWGe0WhmUQMojh
+	jhCSmFwkFNcxlO2kRXMhh2FWhWQtepRHyPtQQ9Lnh2rbWgqfCciqHOaRO1p/s4nQaxiDIAKBBnY
+	7kFC9mnixRN487PSd7WzHjwg1+cXBxziJA5qj9m5qWPRPpJMpIsjqstt5wJucMv1kOQ+1Fm8are
+	pw4XXd2p+HhPvfKe/j3fO/aYJxX6mxAwK76wTSNh+gGEZdi5SOeX97MAjbYVWLHxmp9T/pjZ0mg
+	7PT8ZfZK/ZzXhtfRqAPj69uj+9BmjYdEhFzEVKGbCB7ChKqN81Xp9md+5LnYDR0v2jLNFpQFWa2
+	+ohGfgw4cwMduReiOou3saUW43D2F3WOI3FaEtfnqtvqjqncCBiX9N2dXkb1Hk13ZXK8HYUs+9x
+	uS5KboDSLvp+ixyMohorS236BmgWrxJGEhziaoyKYkZJOEJdXxSdtd1O60NQsVpE+bkG231YWLR
+	VWfEIr26sNSL/Z6tFPNhwjDI=
+X-Received: by 2002:a05:620a:2956:b0:93f:2d10:ea49 with SMTP id af79cd13be357-949bab2fcf2mr7041597585a.45.1796160717063;
+        Tue, 01 Dec 2026 13:31:57 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:f93e:7018:6806:9e16])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3f2de5sm2901148485a.29.2026.12.01.13.31.56
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 13:31:56 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	"D. Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v4] net: mlx5: Allow police as the last action of a TC rule
-Date: Tue,  1 Dec 2026 13:24:55 -0800
-Message-ID: <20261201212455.2836814-1-mohsin.bashr@gmail.com>
-X-Mailer: git-send-email 2.53.1
+	linux-s390@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net] net/smc: cap ADD LINK v2 rkeys to the receive limit
+Date: Tue,  1 Dec 2026 16:31:55 -0500
+Message-ID: <20261201213155.65668-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <d4a8844e-9c1c-48c9-969c-f03696ace29a@linux.ibm.com>
+References: <20261128191730.30196-1-bugs@stellman-greene.com> <d4a8844e-9c1c-48c9-969c-f03696ace29a@linux.ibm.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -107,231 +112,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Mohsin Bashir <hmohsin@meta.com>
+On Tue, Dec 01, 2026 at 02:45:27PM +0530, Mahanta Jambigi wrote:
+> Would dropping role == SMC_CLNT be the *better fix*?
 
-In switchdev mode, mlx5 does not offload a rule where police is the last
-action, although TC needs no other action for such a rule. The upcoming
-selftest series relies on these rules. With nothing after police, the
-police result alone decides where the packet goes, so each result must
-be offloaded as TC executes it. The driver does not do that today. An ok
-result is handled as pipe and runs the actions after police, a pipe
-result always returns to the post action table, and a jump is counted
-from police while TC counts it from the start of the action list. A rate
-police is also rejected by verify_attr_actions(), as its forward to the
-post meter table is added only after the check.
+I tried it. On mainline (fe6ff8d5d675) in arm64 QEMU with KASAN,
+lockdep and SoftRoCE, I opened 260 SMC-R connections from one client to
+one server, held them, and then closed them.
 
-Make the offloaded rule behave as it does in TC. An ok result ends
-processing in TC. A pipe result does the same when police is the last
-action. Send both to the end of the TC chains as the driver already does
-for gact ok. For jump, offload only the case where police is the first
-action, no pedit or police is skipped, and no action follows itself. The
-driver counts a jump in flow action entries and merges only consecutive
-entries of the same action, so a pedit with both set and add keys counts
-more than once, and an action repeated in a row counts once. A skipped
-police takes over the jump. Reject the rest. Existing rules where police
-is followed by other actions also change. An ok result now accepts the
-packet instead of running those actions. Finally set the forward to the
-post meter table while parsing police. This is already done for police
-with mtu and lets a police-only rule pass verify_attr_actions().
+Without any patch, both runs closed cleanly. With role == SMC_CLNT
+dropped, the client hung in close() in both runs. The stacks show a
+link-group termination worker waiting in smc_cdc_wait_pend_tx_wr()
+while close() waits for the same socket lock in smc_release(). With 64
+connections, both builds closed cleanly.
 
-Tested on a ConnectX-7 in switchdev mode with the commands below. The
-hardware drop counter showed that the rules are offloaded and limit the
-traffic to the configured rate, that the second police only sees the
-packets conforming to the first, and that the jump lands on its target.
+I haven't found why the CDC completion never comes, and I haven't run a
+peer that reuses its QPN. Dust, as I said before, the 508 count came
+from a test-only change inside the writer, not from real connections.
 
-  tc filter add dev eth0 ingress pref 100 protocol ipv6 flower skip_sw \
-    ip_proto udp dst_port 5201 \
-    action police rate 100mbit burst 1m conform-exceed drop/ok
+Given that, would you rather keep the cap in smc_llc_fill_ext_v2() as
+sent, or should I keep looking into the hang with the client bound?
 
-  tc filter add dev eth0 ingress pref 100 protocol ipv6 flower skip_sw \
-    ip_proto udp dst_port 5201 \
-    action police rate 200mbit burst 1m conform-exceed drop/pipe \
-    action police rate 100mbit burst 1m conform-exceed drop/pipe
-
-  tc filter add dev eth0 ingress pref 100 protocol ipv6 flower skip_sw \
-    ip_proto udp dst_port 5201 \
-    action police rate 100mbit burst 1m conform-exceed drop / jump 2 \
-    action drop action ok
-
-Cc: Carolina Jubran <cjubran@nvidia.com>
-Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
----
-Changelog:
-v4:
-  - Reject only a skipped pedit or police, instead of allowing only
-    skipped actions that are all drop or all ok, as suggested by Mark:
-    https://lore.kernel.org/netdev/c5ad051b-5ae8-47d7-ab90-c3853a379335@nvidia.com
-v3: https://lore.kernel.org/netdev/20261124220251.776944-1-mohsin.bashr@gmail.com
-v2: https://lore.kernel.org/netdev/20261119040010.1405900-1-mohsin.bashr@gmail.com
-v1: https://lore.kernel.org/netdev/20261117031337.4126403-1-mohsin.bashr@gmail.com
----
- .../mellanox/mlx5/core/en/tc/act/police.c     | 59 ++++++++++++++++++-
- .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 26 +++++---
- 2 files changed, 75 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c
-index 1bd1c94fb977..1e6babff8b2b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c
-@@ -37,6 +37,52 @@ static int police_act_validate(const struct flow_action_entry *act,
- 	return 0;
- }
- 
-+static bool
-+police_act_can_offload_jump(struct mlx5e_tc_act_parse_state *parse_state,
-+			    const struct flow_action_entry *act,
-+			    int act_index, u32 target)
-+{
-+	const struct flow_action *flow_action = parse_state->flow_action;
-+	struct netlink_ext_ack *extack = parse_state->extack;
-+	const struct flow_action_entry *prev, *entry;
-+	u32 i;
-+
-+	if (act_index) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Jump is only supported when police is the first action");
-+		return false;
-+	}
-+
-+	if (!target || target >= flow_action->num_entries) {
-+		NL_SET_ERR_MSG_MOD(extack, "Jump target must be a later action");
-+		return false;
-+	}
-+
-+	prev = act;
-+	for (i = 1; i <= target; i++) {
-+		entry = &flow_action->entries[i];
-+
-+		if (i < target &&
-+		    (entry->id == FLOW_ACTION_MANGLE ||
-+		     entry->id == FLOW_ACTION_ADD ||
-+		     entry->id == FLOW_ACTION_POLICE)) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "Jump over a pedit or police action is not supported");
-+			return false;
-+		}
-+
-+		if (entry->id == prev->id && entry->hw_index == prev->hw_index) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "Jump over the same action twice in a row is not supported");
-+			return false;
-+		}
-+
-+		prev = entry;
-+	}
-+
-+	return true;
-+}
-+
- static bool
- tc_act_can_offload_police(struct mlx5e_tc_act_parse_state *parse_state,
- 			  const struct flow_action_entry *act,
-@@ -49,6 +95,16 @@ tc_act_can_offload_police(struct mlx5e_tc_act_parse_state *parse_state,
- 	if (err)
- 		return false;
- 
-+	if (act->police.exceed.act_id == FLOW_ACTION_JUMP &&
-+	    !police_act_can_offload_jump(parse_state, act, act_index,
-+					 act->police.exceed.extval))
-+		return false;
-+
-+	if (act->police.notexceed.act_id == FLOW_ACTION_JUMP &&
-+	    !police_act_can_offload_jump(parse_state, act, act_index,
-+					 act->police.notexceed.extval))
-+		return false;
-+
- 	return !!mlx5e_get_flow_meters(parse_state->flow->priv->mdev);
- }
- 
-@@ -94,13 +150,14 @@ tc_act_parse_police(struct mlx5e_tc_act_parse_state *parse_state,
- 		      MLX5_FLOW_STEERING_CAP_MATCH_RANGES))
- 			return -EOPNOTSUPP;
- 
--		attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
- 		attr->flags |= MLX5_ATTR_FLAG_MTU;
- 	} else {
- 		attr->action |= MLX5_FLOW_CONTEXT_ACTION_EXECUTE_ASO;
- 		attr->exe_aso_type = MLX5_EXE_ASO_FLOW_METER;
- 	}
- 
-+	attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-+
- 	return 0;
- }
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 615af3acdb9e..ddf488e7cb68 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -3877,7 +3877,7 @@ static int
- alloc_branch_attr(struct mlx5e_tc_flow *flow,
- 		  struct mlx5e_tc_act_branch_ctrl *cond,
- 		  struct mlx5_flow_attr **cond_attr,
--		  u32 *jump_count,
-+		  u32 *jump_count, bool last,
- 		  struct netlink_ext_ack *extack)
- {
- 	struct mlx5_flow_attr *attr;
-@@ -3894,11 +3894,17 @@ alloc_branch_attr(struct mlx5e_tc_flow *flow,
- 	case FLOW_ACTION_DROP:
- 		attr->action |= MLX5_FLOW_CONTEXT_ACTION_DROP;
- 		break;
--	case FLOW_ACTION_ACCEPT:
- 	case FLOW_ACTION_PIPE:
--		err = set_branch_dest_ft(flow->priv, attr);
--		if (err)
--			goto out_err;
-+		if (!last) {
-+			err = set_branch_dest_ft(flow->priv, attr);
-+			if (err)
-+				goto out_err;
-+			break;
-+		}
-+		fallthrough;
-+	case FLOW_ACTION_ACCEPT:
-+		attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-+		attr->flags |= MLX5_ATTR_FLAG_ACCEPT;
- 		break;
- 	case FLOW_ACTION_JUMP:
- 		if (*jump_count) {
-@@ -3970,7 +3976,7 @@ dec_jump_count(struct flow_action_entry *act, struct mlx5e_tc_act *tc_act,
- static int
- parse_branch_ctrl(struct flow_action_entry *act, struct mlx5e_tc_act *tc_act,
- 		  struct mlx5e_tc_flow *flow, struct mlx5_flow_attr *attr,
--		  struct mlx5e_tc_jump_state *jump_state,
-+		  struct mlx5e_tc_jump_state *jump_state, bool last,
- 		  struct netlink_ext_ack *extack)
- {
- 	struct mlx5e_tc_act_branch_ctrl cond_true, cond_false;
-@@ -3983,7 +3989,7 @@ parse_branch_ctrl(struct flow_action_entry *act, struct mlx5e_tc_act *tc_act,
- 	tc_act->get_branch_ctrl(act, &cond_true, &cond_false);
- 
- 	err = alloc_branch_attr(flow, &cond_true,
--				&attr->branch_true, &jump_count, extack);
-+				&attr->branch_true, &jump_count, last, extack);
- 	if (err)
- 		goto out_err;
- 
-@@ -3991,7 +3997,7 @@ parse_branch_ctrl(struct flow_action_entry *act, struct mlx5e_tc_act *tc_act,
- 		jump_state->jumping_attr = attr->branch_true;
- 
- 	err = alloc_branch_attr(flow, &cond_false,
--				&attr->branch_false, &jump_count, extack);
-+				&attr->branch_false, &jump_count, last, extack);
- 	if (err)
- 		goto err_branch_false;
- 
-@@ -4055,7 +4061,9 @@ parse_tc_actions(struct mlx5e_tc_act_parse_state *parse_state,
- 
- 		dec_jump_count(act, tc_act, attr, priv, &jump_state);
- 
--		err = parse_branch_ctrl(act, tc_act, flow, attr, &jump_state, extack);
-+		err = parse_branch_ctrl(act, tc_act, flow, attr, &jump_state,
-+					flow_action_is_last_entry(flow_action, act),
-+					extack);
- 		if (err)
- 			goto out_free_post_acts;
- 
--- 
-2.53.1-Meta
-
+Andrew
