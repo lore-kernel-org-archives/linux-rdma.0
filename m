@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080888;
-	b=B1tRmmIphD643MRCOromAqeVr1qq6EofAsV4+S7Vv1fFm9BtSOkANSneOZqBIf2O87+Y
-	 wG2yb8W+kQx2OvP+OS5OKswnvTLoWIt2xuyXl/Co2mbC22I5or0vlJF1VPWn5IhmiU7sw
-	 HZ4dbyqrNVK5lXqdxQsCvRcifrbih/VOkYh2hpnlDOaxj9DynNg/jb+bCdhj9I5BTeFxi
-	 Ib30GBVfhMwTsZMsDw0RvbcmAE+lZB4hoidrFPYOnG3tX9TrtS6mpoTt3zLWMiJwfPExa
-	 sSDUp8aoc7cGWEqmj44OzudJvyUNgQWmDHvh5VLo1Wj1Umhryoc4eHE94yA1fpIBa1g==
+	t=1796093564;
+	b=ATV5QAiuzCqJOZNREsee/+awh27YhGgaJ2kh8mncpfZpBtDepSZrB3V8h07Eu6Vn+9T3
+	 fttGf6GyReeUT7iOqI1lFY/AAUxmuyIy30yHIXUdQqC9NpUGelDRQ6GwVp1BttNR80wx7
+	 17DVUZ2d1iDvqZeSkwMIgOKXBu0z+zgz9e0LmkGZTgeL4usoPJtsSy+cmrKRlmxORbKEI
+	 8ImM+o0PgFfRaVWkJp0UR++xOKAYlIBgpGyVPev/2jmHSeyn8Wd8H5O3+Ir4MYu1jgjTX
+	 /ziTyq3Du0kIgd6JwshsWpiVFHPrBWHmftFUbBJNSIz6PBcllknmg3ctopsEWh+HqEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080888;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lGhvmBS9T1gpf4KESSR7VnkoHRzKcym/BfNX07Q+hT4=;
-	b=RNpe9WghHAIDSN2VfCuBTOUq/8o0QLSc/CDbC5DQjIO5wfUeLHSBHYKv8gQZWpf4wO6K
-	 jf2DGpGM+xdEitXOQMSZRI894gIfMlNXDSTlnPjKmzz9E7sn5JVvjLW2dZzikgYki3ylF
-	 wKs+lUxAphTzGK/p7KctOE8Z1IMitnrg++iJy9iNupSaaxgEAZ1RkPHTWZpWF6pWizKlR
-	 GlWLGDla7U7stFAKes9s6t4BHtpgD9fDu/7ZAIjjVAAGuO+hxUzZb9Sz99Vn748JmfxYN
-	 6q0s7HbIOFFRuIbHxTKsw2HMe/9f57rFpJvLODMDk97ZSEtpejWWHVNBE29b5cAxfeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093564;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=b604eSCxKyZo+/uXsyzYjI1+g5W1EePHR2yJRUx8Njc=;
+	b=iw/2/pYqhoDc86rQqvd9jTv7+LKJ4yCEClfdndQkeeRhtpH/kUqOkmmOKK7nvlY2WeX7
+	 3SzRrNd60s0cxSbBLMgTtPhweCpCOZJ2nK7jmx4L+PBvJr6n4ABLZCSXqhdKGQXRtUxfp
+	 pFsbQp+laKYgdFaJN70g9CT457J/7G6MMDa8dWJ7to02DoEVq0rKw5b2dcnINzhBJ8Fpl
+	 yoW6gV4/py44ihPL3UH5GHQzMr7Q8Psj/ucbNQ6cwrAYUZiRviMr74HUVw01ve08jvNNG
+	 Of812YD5/HMVmxnjHfWxmW/a5kAs0zKxI7s2A/WcPQiW0GNryWFQvvWWukt8KNTenTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXQsGGKh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hKqbSeh/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D260C606A32D
-	for <linux-rdma@vger.kernel.org>; Mon, 30 Nov 2026 23:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091D7606A320;
+	Tue,  1 Dec 2026 02:52:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXQsGGKh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 722AC1F00897;
-	Mon, 30 Nov 2026 23:21:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKqbSeh/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C171F00899;
+	Tue,  1 Dec 2026 02:52:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796080888;
-	bh=lGhvmBS9T1gpf4KESSR7VnkoHRzKcym/BfNX07Q+hT4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UXQsGGKhPEzJuwUtCj/eSJKbSN1T0SaaufTjQTwwWdSV5uFJODhEU0/vf6knCICA/
-	 F7BuaDb8OnGElIv2A/+8J6gVxHhF8dLqKPh7pGpatNUf5z4eQmgPOwMAH2DpChfpXo
-	 ScfGzzpleZELWDgi1yA3hMdv2HSNKLdoZDdKOx6RfGnf/ilM4yFW2ozIC3NwI47ZNu
-	 /G61xKRUNyc5q0ILdaXXSJyi1qLtET7NEj0SU+npAvSsDuk73i/KwKcqS6bsImK1rq
-	 mTQKRlR1DwI44Ffg9FEGrZyttKKa/iaOshL7N1ZWJ6FwAknY5fLqmpPP2ZRZOcRbPl
-	 8s6HupM3w7P8Q==
-Message-ID: <sashiko-outbox-242217@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hamza Mahfooz" <hamzamahfooz@linux.microsoft.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
-References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 23:21:28 +0000
+	s=k20260515; t=1796093563;
+	bh=b604eSCxKyZo+/uXsyzYjI1+g5W1EePHR2yJRUx8Njc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=hKqbSeh/8p1DFXcRmnIZv5Y2C8K9OxV8G0ubRhkPSqK/kd9JEPF0vd5XyFuElqOf1
+	 7+/xqz0F5kpx+8IkeU8DN3uhVUCP04tKQ70AlptAXuxXEgVQaanGNOA0UkBSEUBaQX
+	 2w2J6dtBZ8kZMfYI2MRRMDnvCKwetLc/96seFq3zNbSsPr1CZISBw5wBpuPaNDGGgO
+	 A1vDHXkgUyZM6syrER7VVKtapprlgOasIY3dKraSMP93oDd6qGF/UHw/5nX2ti5z34
+	 wYj1N7Lp58o8ALGuLGhdtDFZ+mYEew6F6vdL0bTyQN+IlJEvR/yT3nmk8wrQcLPMgY
+	 zPsdMcgv/ms+Q==
+Subject: Re: [PATCH net v2] net/mlx4: fix error propagation in mlx4_load_one()
+From: netdev-bot+sashiko@kernel.org
+To: mdshahid03@gmail.com
+Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+Date: Tue, 01 Dec 2026 02:52:42 +0000
+Message-ID: <179609356279.3146.3334572665888004070@kernel.org>
+In-Reply-To: <20261130024959.13483-1-mdshahid03@gmail.com>
+References: <20261130024959.13483-1-mdshahid03@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,31 +61,136 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-> The hardware segments both TCP and UDP. In LSO mode it takes the L4
-> protocol from the parsed header, rewrites the IP total/payload length,
-> the IPv4 ID and the UDP length of each segment, and computes the L4
-> checksum from scratch. However, it reports a non-fatal error if neither
-> the TCP nor the UDP checksum offload bit is set in the TX OOB.
->=20
-> Advertise NETIF_F_GSO_UDP_L4 and, for SKB_GSO_UDP_L4 skbs, set
-> comp_udp_csum instead of comp_tcp_csum and seed the UDP checksum
-> rather than the TCP one. Everything else, including the header size
-> calculation in mana_get_gso_hs(), is shared with TSO.
->=20
-> Advertise this change to the PF with the new driver capability flag
-> GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD.
->=20
-> Tested between two Azure Standard_E372is_v7 VMs on different hosts,
-> [ ... ]
-> segmented in software until netvsc supports USO as well. Where the
-> MANA device is the VM's network interface, as in the tests above,
-> this patch is enough.
->=20
-> Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Sashiko has reviewed this patch and found no issues.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130231409.2567=
-518-1-hamzamahfooz@linux.microsoft.com?part=3D1
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+- [Low] The commit message understates the impact of the bug it fixes.
+
+--
+
+net/mlx4: fix error propagation in mlx4_load_one()
+
+This commit assigns the return value of mlx4_check_dev_cap() to err at
+both call sites in mlx4_load_one(). A failed VF count check is now
+propagated instead of returning 0. It also changes mlx4_check_dev_cap()
+to return -EINVAL instead of a private enum value.
+
+> If the helper returns an error, execution jumps to err_fw, but err
+> may still contain zero from the previous successful operation.
+
+[Severity: Low]
+This isn't a bug, but is "may" accurate here? On both patched paths the
+preceding mlx4_QUERY_DEV_CAP() call has just succeeded:
+
+    err = mlx4_QUERY_DEV_CAP(dev, dev_cap);
+    if (err) {
+        mlx4_err(dev, "QUERY_DEV_CAP command failed, aborting.\n");
+        goto err_fw;
+    }
+
+So err is always 0 when the old check jumped to err_fw.
+
+Could the changelog also describe the user-visible effect? Suppose the FW
+lacks MLX4_DEV_CAP_FLAG2_80_VFS and 64 or more VFs are requested. Then
+mlx4_load_one() runs the full err_fw ... err_adev teardown and returns 0.
+
+__mlx4_init_one() then reports a successful probe, and devlink gets
+registered for a torn-down device. The reset_flow callers (devlink reload,
+catas restart, PCI resume/slot_reset) also report success.
+
+A later devlink reload goes through mlx4_unload_one() with priv->removed
+still 0 and repeats the teardown. That includes a second kfree(priv->adev)
+in mlx4_adev_cleanup(). mlx4_remove_one() is protected by the
+MLX4_INTERFACE_STATE_UP check, but the devlink reload path is not.
+
+This patch has a Fixes: tag. Could the changelog state this consequence?
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c b/drivers/net/ethernet/mellanox/mlx4/main.c
+> index 036135df23bf1..96d1e7b58fb77 100644
+> --- a/drivers/net/ethernet/mellanox/mlx4/main.c
+> +++ b/drivers/net/ethernet/mellanox/mlx4/main.c
+
+[ ... ]
+
+> @@ -3505,7 +3501,8 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
+>  				goto err_fw;
+>  			}
+>  
+> -			if (mlx4_check_dev_cap(dev, dev_cap, nvfs))
+> +			err = mlx4_check_dev_cap(dev, dev_cap, nvfs);
+> +			if (err)
+>  				goto err_fw;
+>  
+>  			if (!(dev_cap->flags2 & MLX4_DEV_CAP_FLAG2_SYS_EQS)) {
+
+[Severity: High]
+Is there one more exit in this same block that still returns 0? After
+mlx4_check_dev_cap() succeeds here, err is 0. The legacy path then does
+this:
+
+drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_load_one() {
+    ...
+				mlx4_close_fw(dev);
+				mlx4_cmd_cleanup(dev, MLX4_CMD_CLEANUP_ALL);
+				dev->flags = dev_flags;
+				if (!SRIOV_VALID_STATE(dev->flags)) {
+					mlx4_err(dev, "Invalid SRIOV state\n");
+					goto err_sriov;
+				}
+    ...
+}
+
+The err_sriov ... err_adev chain tears everything down and ends with
+"return err;", which returns 0 here.
+
+Can this state be reached? mlx4_enable_sriov() returns
+"dev_flags & ~MLX4_FLAG_MASTER" with MLX4_FLAG_SRIOV still set when the
+dev_vfs allocation fails. That can happen in the reset_flow branch
+(goto free_mem). It can also happen on a probe where SR-IOV was already
+enabled (goto disable_sriov).
+
+The callers then treat the device as loaded:
+
+- __mlx4_init_one() returns 0 and devlink gets registered.
+- mlx4_restart_one_up() and mlx4_pci_resume() call
+  restore_current_port_types() on a device whose FW and command interface
+  are closed.
+
+A later devlink reload would go through this chain:
+
+mlx4_devlink_reload_down()
+  mlx4_restart_one_down()
+    mlx4_unload_one()
+
+mlx4_unload_one() checks only priv->removed, so it repeats the teardown:
+
+- mlx4_close_fw() and mlx4_cmd_cleanup() run a second time.
+- mlx4_uar_free() runs on an uninitialized bitmap.
+- mlx4_adev_cleanup() runs a second time. It does kfree(priv->adev)
+  without clearing the pointer, so priv->adev is freed twice.
+
+The SYS_EQS path has the same check, and it sets err first:
+
+		if (!SRIOV_VALID_STATE(dev->flags)) {
+			mlx4_err(dev, "Invalid SRIOV state\n");
+			err = -EINVAL;
+			goto err_close;
+		}
+
+Should the legacy path also set err = -EINVAL before goto err_sriov?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130024959.13483-1-mdshahid03%40gmail.com
