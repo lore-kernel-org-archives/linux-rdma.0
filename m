@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100842;
-	b=HflFBMUgZHe03QBcI47ppoq5fExJRqx7Wii9K3yZ8KUee+80aVQkU8ZDJgmnHSEomnwK
-	 vHiKm6ttl0Hshp/kiH/bDjxLrOcsgJzg8/mkv8f/8h80CeoJU04dkYDi7NWYtE7Js+BqP
-	 ZFLr+oiUaSHEZOUE+4SsgwsmT83jF3T6qV+0JaMbu3HBCuJNhWGBqvwHwsRjmx+Ghu904
-	 HsmqKJyjxKXLYeU9Kzl4n1bl8h0TVJeVHQnvmtXICSRMV6IYQnbO/clHNkhZkPub9PF5Z
-	 W4unetmRvD0jQFNxrw6SrEttglDSnnhUhgY5Zipdm2FV0R+J7LQIrSvZ0gLcoNuriug==
+	t=1796104102;
+	b=Am2HaOjpmdMLIKDVuXvfrdrEs4vuWpPbVIkitcS/lJP5aeAoKj9VuPl899ikQASSInmN
+	 7dxP6hn7pPymIljVYsiL43kPDOgbhn8lbMYTB6Ne1120WXBvaoLvdww8fT5O1BB/F3Mhz
+	 gVaKOaaRCStzty+pdYpR0M1MCy1I57jR6oJvqLN+KEavL0rEzBOFzMY4c6b5NDRHuZ6QF
+	 RUZXooqZErYh33TIfJpq5oZpVF9YDP6luPTqrPYVmPuwElrrVh4Pqrc37Cu8kYlOEgcNh
+	 NWQMwJgGkbI1mwQfa6Z5LLFWb2R2kmM7dgcZFALo77hfSz0tfVA5scIIPkVbZ+zV7ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100842;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PcmBnwjNgo6uxz2C3Lhfmh/dqWSohlQp30+QVOBhg+E=;
-	b=k5qmpvvM/HMMvm7taBu7l/aAULNG1MYWOeUaNWgT7pFDfcnZq2raihVBgsM1mspcxW3r
-	 GjaXHr20KqmmyKH74KTHxUXbBZqHw54xkkS7iU9zrsJh0ZNWnFOu9CdwTYlU1uyyseT2s
-	 9OzHCemgZR2EKKzdilk+7DgnEIVQVj+LHFHBaTb9kt4vQ9AiJdmo8I1qZeB6KtHdZXKZC
-	 gO+3LDjArdTiDkDZi/zGmuAEporgv0XWITpiwbjQc/TfxriGFQLaeMmj5O526Qd4mnPA2
-	 abufB/7e69JjNpXLpboJSdpelripPtF33CWYtiA4nFeZnJUdDFblG67D7sUhbbE92pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104102;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=4xHyqbCnnxSzN0PaFfOtIJ9dJV32whqubBJSqzKrNtw=;
+	b=VNy4kzQK2e9lBEhO45T97kUoCAwnrsQkJpfyCqqETnV3fj+DSEmkPkwT4825bY/PuMQB
+	 /oXTHJALpDA0k+FcIj533mtHBiCGBb8RYUQZ1d38TpvHWETNrc2B/ndYmO9kQmS6pSe5f
+	 TORxjCiDsYPgYL33Tw7CplZdefFxpdiDkRf1vP3mpj6rg9Fopox+ZVRCigmHNYfwwadpl
+	 qyMu8bn1c5e+qCuVtg593ChD5M0zjYRYKDN4FfXBGKE9fR1oSzjW6dy4/2FsWQxWW9QzZ
+	 FUKRiqTtW0QQgP5f9L7GUeyJjakP1p/x5PzwDO8MBGk2okOyh6E6xElrBhKvhyTWpaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EBm1AXA0;
-	arc=none smtp.remote-ip=95.215.58.236
-Received: from mta1.migadu.com (out-236.mta1.migadu.com [95.215.58.236])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qMe0N1+C;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C34606A320
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 04:54:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C34606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25EA6606A32A;
+	Tue,  1 Dec 2026 05:48:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25EA6606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EBm1AXA0
-X-Envelope-To: linux-rdma@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YPFPU8IPTgMhElvMN6TvUtEmrt3gDDpnQexK1sMg1i8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796100839; v=1; x=1796705639;
- b=EBm1AXA0NSiJkMeoUycz5P/gd2s9N7TLhoWawdrSMN6XqzZQA9y8jXpuvBmDx/6nL+vzHMWh
- 4SCF2kPqCvdod17N+/9lVEplx8pND4Ke093rmndm/kleqAejau5k5USAV4U+7N/qh+AjIVoIQ5C
- neZE+f53Sadb4RZ1frTJHTvI=
-X-Envelope-To: linux-rdma@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5876d417eb850abe;
-	Tue, 01 Dec 2026 04:53:58 +0000
-X-Mizu-Trace-ID: 5876d417eb850abe
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e7ef0930-f64a-448f-a8d6-ef5ef12813ad@linux.dev>
-Date: Mon, 30 Nov 2026 20:53:55 -0800
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qMe0N1+C
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Z5N3783164;
+	Tue, 1 Dec 2026 05:48:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=4xHyqb
+	CnnxSzN0PaFfOtIJ9dJV32whqubBJSqzKrNtw=; b=qMe0N1+C8ZKUA81udNvcQ+
+	GMg4FEWkjln3rnLOJX3vfLMn99yRxaw+OAprdftZB5hk+f49MGJSiMDrmVwXHDTk
+	7VLYCNtIj3ADsVhMn3+9Ksk8kxkQot+5ZZ+bEh/9rloKHJ6pe/T0bSyDyaOaDo5Y
+	b13Wd7E+e6GfkEPAZW1iObGl6t4AQvPYk34HiTRbjsgkLriIS8VvY4NROepFHOvJ
+	OlbauCpLdMIlb4ZHQ0NZN1vxIJvLIKkUASlsYeskdVg1QvJ4wgkJ3Ktrs4pH/tnw
+	a3hm9xIF1JfMqNwiTfQNlXKjY2JEH4QSH+oVUYiGBf5nBb/zTPy1S92sLWYkBG0g
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3ua4h-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 05:48:14 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12JLCL939098;
+	Tue, 1 Dec 2026 05:48:13 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byxynpn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 05:48:13 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B15mCCU7471680
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 05:48:12 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A53885805C;
+	Tue,  1 Dec 2026 05:48:12 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B21FA58051;
+	Tue,  1 Dec 2026 05:48:06 +0000 (GMT)
+Received: from [9.123.8.233] (unknown [9.123.8.233])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  1 Dec 2026 05:48:06 +0000 (GMT)
+Message-ID: <f515dff5-1d88-441b-972c-4b4f0cde0f89@linux.ibm.com>
+Date: Tue, 1 Dec 2026 11:18:05 +0530
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,76 +86,79 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
- pages
-To: Andrew Stellman <bugs@stellman-greene.com>,
- Zhu Yanjun <zyjzyj2000@gmail.com>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261128140840.59003-1-bugs@stellman-greene.com>
- <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
- <20261129001904.79077-1-bugs@stellman-greene.com>
- <77aba02e-64a7-4987-80f8-46c5301ac106@linux.dev>
- <20261129135306.80838-1-bugs@stellman-greene.com>
- <87a40abe-30e3-414c-ac13-ed166c91239d@linux.dev>
- <20261130041003.16909-1-bugs@stellman-greene.com>
- <920a6176-c633-4e10-97aa-cde8103e94b5@linux.dev>
- <20261130221231.76622-1-bugs@stellman-greene.com>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261130221231.76622-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net/smc: fix sock reference leak on abort_work cancel
+To: netdev-bot+sinfo@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+        kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
+        dust.li@linux.alibaba.com, sidraya@linux.ibm.com,
+        hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+        tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org, stable@vger.kernel.org
+References: <20261124073602.2341904-1-mjambigi@linux.ibm.com>
+ <179550622759.3294.11500155506194750683@kernel.org>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <179550622759.3294.11500155506194750683@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX28edkgid7iWL
+ 58E+Gx0IXclejzQXI4OVemLgsA+urEE7hs3X+gsfA73mILY0iCMeWzDvUQ7ZceKBRfbU3lJVyMt
+ 3W8x1H1vebJg64GIiqFJinT1c+3gKhQ=
+X-Proofpoint-ORIG-GUID: dLZai7Ao-5NqQVWoh2PZxjG3YuevPESW
+X-Proofpoint-GUID: CYX-UPlQWJ6KbPmZCjHAvhQ08p4OqJv9
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0e5f9e cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=dcj2vVfg1v-xAQKbY6oA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX4d6pMvb7gVJk
+ fO9HQAZGGzIZ44NlBjs0DRQWNsnUqX6zJ/A4xuhTP/ZFu0u+s3d6SwWntuozjarw5LgnCCCwbUz
+ E5euOxFCHFPiY+WkEROQVCjq/h97pIDddj7eJo+5XbhPJaBBFHhdZ2EoQ3yvwpDJC2cH6o9HCdP
+ CieZYskd13vkjqmsHkQqHvK5JY0/BcvjovJEWDPcDlXzPkCtrWC7zZvHGs7/6uJTRhjkS6bHE06
+ VVO3f2CqV7PSW5+WZiIWpjFjuE1ptX6MgPg2Er89QS6LkrlmOsowdT9ACwowgk0DWS440vLNdxi
+ nq37GM1zuJ7bITxLDm5IOAev61pNIRkJjQ847VHSsZsGKoFMJ9Ukgv/fdm02T2UkzvDnYCO9Ml9
+ BpsMY9X8Vam9D750EdZtdTbI9Jl6Jxxa04Urgq7LmOQYD9m6xsrYCC2QH2UqmvZeqE5gS58+DQf
+ oJYhutduw8//oJ1zGgw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010022
 
 
-在 2026/11/30 14:12, Andrew Stellman 写道:
-> On Sun, Nov 29, 2026 at 08:57:43PM -0800, Zhu Yanjun wrote:
->> In rxe, mr_page_size() always returns PAGE_SIZE and never changes.
-> I ran it to check, this time with no page-size hook. In one arm64 QEMU
-> guest on mainline 7.4-rc5 with 64 KiB pages and KASAN, I connected the
-> NVMe/RDMA host to an nvmet-rdma target over rxe. The only test change
-> was a pr_info in rxe_map_mr_sg(), and during direct I/O it logged
-> mr_page_size=4096 and PAGE_SIZE=65536.
->
-> With a 512-byte-sector namespace and eight scattered iovecs, reading
-> the data back failed at the first byte of the second iovec in each of
-> three ten-round runs. With this patch applied, all ten rounds passed
-> in each of three runs, and going back to the unpatched module brought
-> the same failure back. Aligned 4 KiB I/O passed with both.
->
-> So on this path the MR page size isn't PAGE_SIZE, and without this
-> patch the data read back is wrong.
 
-Interesting. Would you like to add logs to check if the returned value 
-of the function mr_page_size is changed?
+On 24/11/26 1:13 pm, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+> 
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
 
-Based on your commit, we just need to compare PAGE_SIZE with mr_page_size.
+Manual code inspection while reviewing the CDC validation and tear-down
+paths. No report, no reproducer, no tool.
 
-+        unsigned int chunk = min_t(unsigned int, PAGE_SIZE,
-+                       mr_page_size(mr)) - page_offset;
+> 
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
 
-Thanks a lot.
+Not triggered at runtime, and there is no stack trace to include: the
+failure is silent, the socket is simply never freed.
 
-Yanjun Zhu
-
->
->> If you intend to support different page_size values in rxe, patches
->> implementing that feature would be very welcome.
->>
->>  From my perspective, however, the current patch does not yet actually
->> deliver that capability.
-> The patch isn't trying to add support for another page size.
-> rxe_map_mr_sg() already accepts the 4 KiB MR pages nvme-rdma asks for
-> on this kernel, as the log above shows, and the patch fixes the copy
-> for that case.
->
-> I can send you the test program, setup scripts and logs off-list if
-> you'd like to run it.
->
-> Andrew
-
--- 
-Best Regards,
-Yanjun.Zhu
+smc_cdc_msg_validate() holds a reference only when queue_work()
+succeeds, and smc_conn_abort_work() is the only place that drops it.
+When smc_conn_free() cancels the work while it is still pending,
+cancel_work_sync() removes it, the handler never runs and the reference
+is lost. Once the work is running, cancel_work_sync() waits for it and
+returns false, so the leak needs the queued-but-not-started window, for
+example a close racing with a failed CDC validation.
 
