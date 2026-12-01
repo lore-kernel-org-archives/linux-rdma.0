@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796097860;
-	b=rr8DtwdJY2fZpv0TDknezPgfiGgksCKTzStv9CCdejcwfBj8zCnGWbI1jgJZHUKOrt3f
-	 z7FIH9Xaa9+6mxeKKeAvvj/msF+bPWza8pF1mzkrVpxo4vHRWZ2WAAPO1V6n17K6ySZJE
-	 Z0D5oZ6kAsxtMABa3wG/HyukwbkDYfFHcGFTqvF0FMfSWw/mNhHmZC7aojdubPLG3QvJ6
-	 rY3p936RCk8MFGnO6act4E6JPVt2mTBHN+YEEBj+kB9Uyl7t+GhVUF4h3VmymZgO580Kv
-	 CVDd+QHNZFOzXtieAugFEyORwj500D9k7JES69fCVCfZ/He3JAuqg4DUG3/Q/WPY8LQ==
+	t=1796097865;
+	b=vZHy2zKbfEjBRcspVw69aE9vxKCZGgmsx6EQhjrrI1XenYYHW2xqnQNBISL21sYFy36I
+	 QxXA3lrIN/JjiIzXtPm8DwfWvnM3xpxCMv2teu24UAyLJTPHz9ER2VEL9yKvOQ4tUXVTC
+	 YZUI/+kzd9mW0BQ1J1CvXYzM4snGAX7sWkoT9iVongVNfckOopoG6SjJGr45uEwPOo5vE
+	 w7JM6+4kwIV/jCPENMR0i2il3VDihog0R0RSrSW5nNOj/D+dkG+e2Iz8ih2Sn564jYQBH
+	 Mn7LVYlN3ay2MH1M7W8LcTDZIc++0uIQz855m3xnt4N1J6a4THipM1NlRBoGSbIr2sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796097860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796097865;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=NgWbpuz7Ro3WAQbO94PC6nqQsYfAYAMgmtRpYnvzJyE=;
-	b=cgafd8BdSvABd8FeJqiGDDUh1tREaH41g4i/Qz3FR7UWrKAVZWH/1U5FKdvCZWlVA2ck
-	 d0b5j+FIAa8uMZbN2aICkPbmtmQWaYm0nilZVS7IicZjSqidmvKiy23aR+gPhnOSs38PO
-	 u7DrhqAmiWxvmeiDL/3l6nGpP50rTXXACLZqZvrQqUlLKEnwlt8tE8fwcKEqzVQVVSlAn
-	 Fc86bqAU8u1QGZ2U3ZzVxqtW4VABOxzBqEeFEimogSLXY6hl4mUWUOA69q/qV9RPCNG4F
-	 MneN2IuBkVOmMy7AfLHg1ZqHfKlN6BATeUnt91SRYiQmODkzY2boAn62geWAGV2aqVg==
+	bh=DsHYt2ogVu9MYzDrXnomiQ9abiOqx0gohRJgWHgzVoA=;
+	b=qlXrjF19bY9HmmPRNsg8IqfzhSqzq4Oc1nit48IcmOEM4VjuZwuw1uuC+oVuE6ncjOOV
+	 RxsIe3gE/o/neF4mXn0Z2Yu/p1Unr4nMJ9vZRHQMNpFfuoRyZQGFzvwjsE1Ag5u0I3eNl
+	 C5v+0ZM9i+fWQmGZWfd8b40TBOHzzawQyeqMLD61gmEpW0b/RUHoHHEpSegqvcIF8cld2
+	 AAwPzPJMce+Vl7Vv7r/KiH9GMB1MU/aaAx7/5pbU1DTqFxargbAOCiDClyLi/BfoDiGCL
+	 wIuvfz40XkGKnmbV1jt0sxhrMS4gJTTq7Xb84gTci+bhnEEXt1xtRwupkSNzFDhyCfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Gsp7Fm4x;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=MWRmbBGQ;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0162F606A33C;
-	Tue,  1 Dec 2026 04:04:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0162F606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDF2B606A31A;
+	Tue,  1 Dec 2026 04:04:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDF2B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Gsp7Fm4x
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=MWRmbBGQ
 Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 905AA20B7169;
-	Mon, 30 Nov 2026 20:04:09 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 905AA20B7169
+	by linux.microsoft.com (Postfix) with ESMTPSA id EDA2A20B716B;
+	Mon, 30 Nov 2026 20:04:13 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com EDA2A20B716B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796097850;
-	bh=NgWbpuz7Ro3WAQbO94PC6nqQsYfAYAMgmtRpYnvzJyE=;
+	s=default; t=1796097855;
+	bh=DsHYt2ogVu9MYzDrXnomiQ9abiOqx0gohRJgWHgzVoA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Gsp7Fm4x1ea2Q9PZ0ZfKfkkAcItTygtVlVGIptySsW8bpGAQWyZ/krYJ8kavliqjX
-	 jPBxWzw3tCcSWd8212fDPKER/P2syT/Kg5EZrCB/8TZ5Y3HeKRqvWD50stlXTY/NRD
-	 6yj2zV83PXcCMYs0tq89zLwEWz8+Gq3AzRp88muo=
+	b=MWRmbBGQ5UMuIewYnOpJi9XzU+tUf3SqQ1ZakrAOf95MGof1XWNE9IMZ7YjDBJkEo
+	 mmky+rTpIYu3ProCo8s/aahxvVUvkvKoKcpHxcZna5AdaYqqOV1XCt3GhQeYxkbztI
+	 36cc5lm1SaNr4KAXHHdhYbetXjYIGlj/J/mmAvpA=
 From: Wei Hu <weh@linux.microsoft.com>
 To: longli@kernel.org,
 	kotaranov@microsoft.com,
@@ -68,9 +68,9 @@ Cc: netdev@vger.kernel.org,
 	mawasthi@linux.microsoft.com,
 	weh@microsoft.com,
 	edumazet@kernel.org
-Subject: [PATCH net-next v13 2/5] net: mana: keep HWC queues until the PF acknowledges teardown
-Date: Tue,  1 Dec 2026 04:03:58 +0000
-Message-ID: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.2@linux.microsoft.com>
+Subject: [PATCH net-next v13 4/5] net: mana: support concurrent HWC requests
+Date: Tue,  1 Dec 2026 04:04:00 +0000
+Message-ID: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.4@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.0@linux.microsoft.com>
 References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.0@linux.microsoft.com>
@@ -86,569 +86,865 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 From: Long Li <longli@microsoft.com>
-Date: Mon, 7 Sep 2026 20:51:55 -0700
+Date: Mon, 7 Sep 2026 20:51:57 -0700
 
-The PF may have installed the HWC queue addresses even when the VF
-does not receive a successful ESTABLISH_HWC response. Serialize the
-shared-memory transactions and record submission before the MMIO write.
-Once submitted, free the rings and buffers only after an acknowledged
-DESTROY. If it fails, stop IRQ dispatch and retain the channel. Retry
-its DESTROY before allocating a replacement on the same binding.
+Serialize SQ posts, not response waits. Keep each message ID and TX
+buffer until both its sender and its response are done. Close admission
+and drain senders before dismantling the channel.
 
-Snapshot the CQ count and ID after initialization. Use the allocated
-table's bound in EQ dispatch, dropping absent and out-of-range entries.
-Withdraw the table and wait for IRQ readers before releasing the queues;
-keep the parent EQ until its child CQ has been detached.
+The PF retires old client DMA and interrupts when the VF does not receive
+a posted command's reply within the normal PF response interval. Check
+that deadline before accepting a reply, not just when the sender runs.
+Leave responses already accepted by the VF alone.
 
-On final PCI or CDX detach, free only software state if the PF may
-still use the DMA. A PCI probe that abandons such a bundle must not
-queue its own delayed rescan: each failed probe could otherwise lose
-another bundle. Distinguish that retry from reset work for a live
-binding. If resume cannot tear down its retained channel, leave it
-bound rather than escalating to PCI removal.
-
-This stops the failed probe from perpetuating its own recovery loop.
-It does not veto an independent FPGA rescan, infer ownership from a
-sibling's binding, or prevent an already queued retry or later hotplug
-from probing again. Such a probe can lose another bundle.
+If the timeout covers all submissions, stop posting and wake the senders
+of still-unanswered commands. A later doorbell can cross the deadline
+even under the SQ lock; its command keeps its own result and timeout.
+Let established-object teardown finish locally on a covered timeout,
+without manufacturing a PF reply. Neither admission delay nor a reset
+notification provides that guarantee. Keep HWC mappings until the PF
+acknowledges DESTROY_HWC.
 
 Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
-Link: https://lore.kernel.org/r/179527856753.3135.1812581824985082274@kernel.org
 Signed-off-by: Long Li <longli@microsoft.com>
 Signed-off-by: Wei Hu <weh@microsoft.com>
 ---
- .../net/ethernet/microsoft/mana/gdma_cdx.c    |   4 +-
- .../net/ethernet/microsoft/mana/gdma_main.c   |  41 +++-
- .../net/ethernet/microsoft/mana/gdma_pci.c    | 102 +++++-----
- .../net/ethernet/microsoft/mana/hw_channel.c  | 187 +++++++++++++++---
- drivers/net/ethernet/microsoft/mana/mana_en.c |   4 +-
- .../net/ethernet/microsoft/mana/shm_channel.c |  58 +++++-
- include/net/mana/gdma.h                       |   4 +
- include/net/mana/hw_channel.h                 |   8 +
- include/net/mana/shm_channel.h                |  10 +-
- 9 files changed, 334 insertions(+), 84 deletions(-)
+ drivers/infiniband/hw/mana/main.c             |   3 +-
+ drivers/infiniband/hw/mana/mr.c               |   6 +-
+ .../net/ethernet/microsoft/mana/gdma_cdx.c    |   2 +
+ .../net/ethernet/microsoft/mana/gdma_main.c   |  99 ++-
+ .../net/ethernet/microsoft/mana/gdma_pci.c    |  12 +-
+ .../net/ethernet/microsoft/mana/hw_channel.c  | 587 ++++++++++++------
+ include/net/mana/gdma.h                       |  14 +
+ include/net/mana/hw_channel.h                 |  42 +-
+ 8 files changed, 517 insertions(+), 248 deletions(-)
 
+diff --git a/drivers/infiniband/hw/mana/main.c b/drivers/infiniband/hw/mana/main.c
+index 858bbc325eb29fbb677499e251941a5909ccf29d..60a9f15e5e8c1d0c807ded7177d8da909a0626da 100644
+--- a/drivers/infiniband/hw/mana/main.c
++++ b/drivers/infiniband/hw/mana/main.c
+@@ -100,7 +100,8 @@ static int mana_gd_destroy_pd(struct mana_ib_dev *mdev, u64 pd_handle)
+ 
+ 	req.pd_handle = pd_handle;
+ 
+-	return mana_gd_send_request(mdev_to_gc(mdev), sizeof(req), &req, sizeof(resp), &resp);
++	return mana_gd_send_teardown_request(mdev_to_gc(mdev), sizeof(req),
++					     &req, sizeof(resp), &resp);
+ }
+ 
+ int mana_ib_alloc_pd(struct ib_pd *ibpd, struct ib_udata *udata)
+diff --git a/drivers/infiniband/hw/mana/mr.c b/drivers/infiniband/hw/mana/mr.c
+index 1233685b4b8906210a7648823265bccb6efaf578..9810aee3381e81fb63b96b73f8249d2cb629ad3b 100644
+--- a/drivers/infiniband/hw/mana/mr.c
++++ b/drivers/infiniband/hw/mana/mr.c
+@@ -94,7 +94,8 @@ static int mana_ib_gd_destroy_mr(struct mana_ib_dev *dev, u64 mr_handle)
+ 
+ 	req.mr_handle = mr_handle;
+ 
+-	return mana_gd_send_request(gc, sizeof(req), &req, sizeof(resp), &resp);
++	return mana_gd_send_teardown_request(gc, sizeof(req), &req,
++					     sizeof(resp), &resp);
+ }
+ 
+ struct ib_mr *mana_ib_reg_user_mr(struct ib_pd *ibpd, u64 start, u64 length,
+@@ -428,7 +429,8 @@ static int mana_ib_gd_destroy_dm(struct mana_ib_dev *mdev, struct mana_ib_dm *dm
+ 	mana_gd_init_req_hdr(&req.hdr, GDMA_DESTROY_DM, sizeof(req), sizeof(resp));
+ 	req.dm_handle = dm->dm_handle;
+ 
+-	return mana_gd_send_request(gc, sizeof(req), &req, sizeof(resp), &resp);
++	return mana_gd_send_teardown_request(gc, sizeof(req), &req,
++					     sizeof(resp), &resp);
+ }
+ 
+ int mana_ib_dealloc_dm(struct ib_dm *ibdm, struct uverbs_attr_bundle *attrs)
 diff --git a/drivers/net/ethernet/microsoft/mana/gdma_cdx.c b/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
-index 0d01e3d2f0d96f67dda17f40a8266bf663697c0d..2e0dcb902d7e263fad7341a1756441ec10d8339d 100644
+index 2e0dcb902d7e263fad7341a1756441ec10d8339d..1f124cfbdefdcde94f9ea3d0e78eb1e9170d77c2 100644
 --- a/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
 +++ b/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
-@@ -279,7 +279,7 @@ unmap_bar:
- 	iounmap(bar0_va);
- free_gc:
- 	dev_set_drvdata(&cdx_dev->dev, NULL);
--	vfree(gc);
-+	mana_gd_free_context(gc);
- clear_master:
- 	cdx_clear_master(cdx_dev);
- 	return err;
-@@ -298,7 +298,7 @@ static int mana_cdx_gd_remove(struct cdx_device *cdx_dev)
- 	iounmap(gc->bar0_va);
+@@ -221,6 +221,8 @@ static int mana_cdx_gd_probe(struct cdx_device *cdx_dev)
  
- 	dev_set_drvdata(&cdx_dev->dev, NULL);
--	vfree(gc);
-+	mana_gd_free_context(gc);
- 	return 0;
- }
- 
+ 	mutex_init(&gc->eq_test_event_mutex);
+ 	mutex_init(&gc->gic_mutex);
++	spin_lock_init(&gc->hwc_lock);
++	init_waitqueue_head(&gc->hwc_drain_waitq);
+ 	dev_set_drvdata(&cdx_dev->dev, gc);
+ 	gc->bar0_pa = cdx_resource_start(cdx_dev, 0);
+ 	gc->bar0_size = cdx_resource_len(cdx_dev, 0);
 diff --git a/drivers/net/ethernet/microsoft/mana/gdma_main.c b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-index 88280452d6576ed917e0cbcdc766fb23bd0100a1..6eea3f6df8801df9d15ab74a242de66b8d49e692 100644
+index 6eea3f6df8801df9d15ab74a242de66b8d49e692..c921a4065daf98c11accdaa2daaee923144cba18 100644
 --- a/drivers/net/ethernet/microsoft/mana/gdma_main.c
 +++ b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-@@ -11,6 +11,7 @@
- #include <linux/irqdomain.h>
- #include <linux/export.h>
- #include <linux/uaccess.h>
-+#include <linux/vmalloc.h>
- 
- #include <net/mana/mana.h>
- #include <net/mana/hw_channel.h>
-@@ -780,9 +781,15 @@ void mana_gd_free_service_wq(struct gdma_context *gc)
- static void mana_gd_schedule_eq_cqs(struct gdma_queue *eq)
- {
- 	struct gdma_context *gc = eq->gdma_dev->gdma_context;
-+	struct gdma_queue **cq_table;
- 	struct gdma_queue *cq;
- 	u8 i;
- 
-+	/* The IRQ's RCU read-side section protects this table snapshot. */
-+	cq_table = smp_load_acquire(&gc->cq_table);
-+	if (!cq_table)
-+		return;
-+
- 	for (i = 0; i < GDMA_EQ_MAX_CHILD_CQ; i++) {
- 		cq = rcu_dereference(eq->eq.child_cq[i]);
- 
-@@ -790,7 +797,7 @@ static void mana_gd_schedule_eq_cqs(struct gdma_queue *eq)
- 			continue;
- 
- 		if (cq->id >= READ_ONCE(gc->max_num_cqs) ||
--		    !gc->cq_table || gc->cq_table[cq->id] != cq)
-+		    READ_ONCE(cq_table[cq->id]) != cq)
- 			continue;
- 
- 		if (cq->cq.callback)
-@@ -805,6 +812,7 @@ static void mana_gd_process_eqe(struct gdma_queue *eq)
- 	union gdma_eqe_info eqe_info;
- 	enum gdma_eqe_type type;
- 	struct gdma_event event;
-+	struct gdma_queue **cq_table;
- 	struct gdma_queue *cq;
- 	struct gdma_eqe *eqe;
- 	u32 cq_id;
-@@ -816,11 +824,16 @@ static void mana_gd_process_eqe(struct gdma_queue *eq)
- 	switch (type) {
- 	case GDMA_EQE_COMPLETION:
- 		cq_id = eqe->details[0] & 0xFFFFFF;
--		if (WARN_ON_ONCE(cq_id >= gc->max_num_cqs))
-+		/* HWC teardown unpublishes this table and waits for these
-+		 * RCU readers before freeing it, then fences its own EQ.
-+		 */
-+		cq_table = smp_load_acquire(&gc->cq_table);
-+		if (!cq_table || cq_id >= READ_ONCE(gc->max_num_cqs))
- 			break;
- 
--		cq = gc->cq_table[cq_id];
--		if (WARN_ON_ONCE(!cq || cq->type != GDMA_CQ || cq->id != cq_id))
-+		cq = READ_ONCE(cq_table[cq_id]);
-+		if (!cq || WARN_ON_ONCE(cq->type != GDMA_CQ ||
-+					cq->id != cq_id))
- 			break;
- 
- 		if (cq->cq.callback)
-@@ -1052,23 +1065,32 @@ out:
- 	return err;
+@@ -142,22 +142,21 @@ int mana_gd_init_registers(struct gdma_context *gc)
+ 		return mana_gd_init_vf_regs(gc);
  }
  
--static void mana_gd_destroy_eq(struct gdma_context *gc, bool flush_evenets,
-+static void mana_gd_destroy_eq(struct gdma_context *gc, bool flush_events,
- 			       struct gdma_queue *queue)
+-/* Suppress logging when we set timeout to zero */
++/* Once admission is closed, follow-on request failures are expected. */
+ bool mana_need_log(struct gdma_context *gc, int err)
  {
- 	int err;
- 
--	if (flush_evenets) {
-+	if (queue->eq.msix_index == INVALID_PCI_MSIX_INDEX)
-+		return;
-+
-+	if (flush_events) {
- 		err = mana_gd_test_eq(gc, queue);
- 		if (err && mana_need_log(gc, err))
- 			dev_warn(gc->dev, "Failed to flush EQ: %d\n", err);
- 	}
- 
- 	mana_gd_deregister_irq(queue);
-+	queue->eq.msix_index = INVALID_PCI_MSIX_INDEX;
- 
- 	if (queue->eq.disable_needed)
- 		mana_gd_disable_queue(queue);
- }
- 
-+void mana_gd_fence_eq(struct gdma_context *gc, struct gdma_queue *queue)
-+{
-+	mana_gd_destroy_eq(gc, false, queue);
-+}
-+
- static int mana_gd_create_eq(struct gdma_dev *gd,
- 			     const struct gdma_queue_spec *spec,
- 			     bool create_hwq, struct gdma_queue *queue)
-@@ -2141,6 +2163,13 @@ void mana_gd_cleanup(struct gdma_context *gc)
- }
- EXPORT_SYMBOL_NS(mana_gd_cleanup, "NET_MANA");
- 
-+void mana_gd_free_context(struct gdma_context *gc)
-+{
-+	mana_hwc_free_retained_channel(gc);
-+	vfree(gc);
-+}
-+EXPORT_SYMBOL_NS(mana_gd_free_context, "NET_MANA");
-+
- static int __init gdma_core_init(void)
- {
- 	mana_debugfs_root = debugfs_create_dir("mana", NULL);
-diff --git a/drivers/net/ethernet/microsoft/mana/gdma_pci.c b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-index 208dadbcf977ca965fb48a37bef0db7b5019d7f1..1cfeb6997372704428b7cc51250cf98cf74ab41e 100644
---- a/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-+++ b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-@@ -19,7 +19,6 @@
- struct mana_dev_recovery {
- 	struct list_head list;
- 	struct pci_dev *pdev;
--	enum gdma_eqe_type type;
- };
- 
- static struct mana_dev_recovery_work {
-@@ -32,49 +31,49 @@ static struct mana_dev_recovery_work {
- 
- static int mana_gd_suspend(struct pci_dev *pdev, pm_message_t state);
- static int mana_gd_resume(struct pci_dev *pdev);
-+static struct pci_driver mana_driver;
- 
- #define MANA_SERVICE_PERIOD 10
- 
--static void mana_serv_rescan(struct pci_dev *pdev)
-+enum mana_rescan_reason {
-+	MANA_RESCAN_PROBE,
-+	MANA_RESCAN_RESET,
-+	MANA_RESCAN_FPGA,
-+};
-+
-+static void mana_serv_rescan(struct pci_dev *pdev,
-+			     enum mana_rescan_reason reason)
- {
-+	struct pci_dev *target = pdev;
- 	struct pci_bus *parent;
-+	bool rescan;
- 
--	pci_lock_rescan_remove();
--
--	parent = pdev->bus;
--	if (!parent) {
--		dev_err(&pdev->dev, "MANA service: no parent bus\n");
--		goto out;
--	}
--
--	pci_stop_and_remove_bus_device(pdev);
--	pci_rescan_bus(parent);
--
--out:
--	pci_unlock_rescan_remove();
--}
--
--static void mana_serv_fpga(struct pci_dev *pdev)
--{
--	struct pci_bus *bus, *parent;
-+	/* Filter stale work. A separate bind can still race PCI removal. */
-+	device_lock(&pdev->dev);
-+	if (reason == MANA_RESCAN_PROBE)
-+		rescan = !pdev->dev.driver;
-+	else
-+		rescan = pdev->driver == &mana_driver;
-+	device_unlock(&pdev->dev);
-+	if (!rescan)
-+		return;
- 
- 	pci_lock_rescan_remove();
--
--	bus = pdev->bus;
--	if (!bus) {
--		dev_err(&pdev->dev, "MANA service: no bus\n");
-+	if (!device_is_registered(&pdev->dev))
- 		goto out;
--	}
- 
--	parent = bus->parent;
--	if (!parent) {
-+	if (reason == MANA_RESCAN_FPGA)
-+		target = pci_upstream_bridge(pdev);
-+	if (!target || !target->bus) {
- 		dev_err(&pdev->dev, "MANA service: no parent bus\n");
- 		goto out;
- 	}
- 
--	pci_stop_and_remove_bus_device(bus->self);
-+	parent = target->bus;
-+	pci_stop_and_remove_bus_device(target);
- 
--	msleep(MANA_SERVICE_PERIOD * 1000);
-+	if (reason == MANA_RESCAN_FPGA)
-+		msleep(MANA_SERVICE_PERIOD * 1000);
- 
- 	pci_rescan_bus(parent);
- 
-@@ -82,19 +81,18 @@ out:
- 	pci_unlock_rescan_remove();
- }
- 
--static void mana_serv_reset(struct pci_dev *pdev)
-+/* Return true if recovery needs to escalate to PCI re-enumeration. */
-+static bool mana_serv_reset(struct pci_dev *pdev)
- {
--	struct gdma_context *gc = pci_get_drvdata(pdev);
  	struct hw_channel_context *hwc;
-+	struct gdma_context *gc;
- 	int ret;
++	unsigned long flags;
++	bool log;
  
--	if (!gc) {
--		/* Perform PCI rescan on device if GC is not set up */
--		dev_err(&pdev->dev, "MANA service: GC not setup, rescanning\n");
--		mana_serv_rescan(pdev);
--		return;
--	}
-+	guard(device)(&pdev->dev);
-+	if (pdev->driver != &mana_driver)
-+		return false;
+-	if (err != -ETIMEDOUT)
+-		return true;
+-
+-	if (!gc)
++	if (!gc || (err != -ETIMEDOUT && err != -ENODEV))
+ 		return true;
  
-+	gc = pci_get_drvdata(pdev);
++	spin_lock_irqsave(&gc->hwc_lock, flags);
  	hwc = gc->hwc.driver_data;
- 	if (!hwc) {
- 		dev_err(&pdev->dev, "MANA service: no HWC\n");
-@@ -114,8 +112,7 @@ static void mana_serv_reset(struct pci_dev *pdev)
- 	if (ret == -ETIMEDOUT || ret == -EPROTO) {
- 		/* Perform PCI rescan on device if we failed on HWC */
- 		dev_err(&pdev->dev, "MANA service: resume failed, rescanning\n");
--		mana_serv_rescan(pdev);
--		return;
-+		return true;
- 	}
- 
- 	if (ret)
-@@ -125,17 +122,19 @@ static void mana_serv_reset(struct pci_dev *pdev)
- 
- out:
- 	clear_bit(GC_IN_SERVICE, &gc->flags);
-+	return false;
+-	if (hwc && hwc->hwc_timeout == 0)
+-		return false;
+-
+-	return true;
++	log = hwc && READ_ONCE(hwc->state) == HWC_READY;
++	spin_unlock_irqrestore(&gc->hwc_lock, flags);
++	return log;
  }
  
- static void mana_do_service(enum gdma_eqe_type type, struct pci_dev *pdev)
+ int mana_gd_query_max_resources(struct gdma_context *gc)
+@@ -310,20 +309,29 @@ int mana_gd_query_max_resources(struct gdma_context *gc)
+ 	return 0;
+ }
+ 
+-static int mana_gd_query_hwc_timeout(struct gdma_context *gc, u32 *timeout_val)
++static int mana_gd_query_hwc_timeout(struct gdma_context *gc)
  {
- 	switch (type) {
- 	case GDMA_EQE_HWC_FPGA_RECONFIG:
--		mana_serv_fpga(pdev);
-+		mana_serv_rescan(pdev, MANA_RESCAN_FPGA);
- 		break;
- 
- 	case GDMA_EQE_HWC_RESET_REQUEST:
--		mana_serv_reset(pdev);
-+		if (mana_serv_reset(pdev))
-+			mana_serv_rescan(pdev, MANA_RESCAN_RESET);
- 		break;
- 
- 	default:
-@@ -160,7 +159,7 @@ static void mana_recovery_delayed_func(struct work_struct *w)
- 		list_del(&dev->list);
- 		spin_unlock_irqrestore(&work->lock, flags);
- 
--		mana_do_service(dev->type, dev->pdev);
-+		mana_serv_rescan(dev->pdev, MANA_RESCAN_PROBE);
- 		pci_dev_put(dev->pdev);
- 		kfree(dev);
- 
-@@ -632,8 +631,16 @@ unmap_bar:
- 	xa_destroy(&gc->irq_contexts);
- 	pci_iounmap(pdev, bar0_va);
- free_gc:
-+	/* No binding remains to retry DESTROY. Do not start another probe
-+	 * which could abandon another set of coherent allocations.
-+	 */
-+	if (gc->hwc.driver_data) {
-+		dev_err(&pdev->dev,
-+			"HWC teardown failed, disabling probe recovery\n");
-+		err = -ENOTRECOVERABLE;
-+	}
- 	pci_set_drvdata(pdev, NULL);
--	vfree(gc);
-+	mana_gd_free_context(gc);
- release_region:
- 	pci_release_regions(pdev);
- disable_dev:
-@@ -658,7 +665,6 @@ disable_dev:
- 			return err;
- 
- 		dev->pdev = pci_dev_get(pdev);
--		dev->type = GDMA_EQE_HWC_RESET_REQUEST;
- 
- 		spin_lock_irqsave(&mana_dev_recovery_work.lock, flags);
- 		list_add_tail(&dev->list, &mana_dev_recovery_work.dev_list);
-@@ -686,7 +692,7 @@ static void mana_gd_remove(struct pci_dev *pdev)
- 
- 	pci_iounmap(pdev, gc->bar0_va);
- 
--	vfree(gc);
-+	mana_gd_free_context(gc);
- 
- 	pci_release_regions(pdev);
- 	pci_disable_device(pdev);
-@@ -714,7 +720,7 @@ static int mana_gd_resume(struct pci_dev *pdev)
- 
- 	err = mana_gd_setup(gc);
- 	if (err)
--		return err;
-+		goto check_hwc;
- 
- 	err = mana_probe(&gc->mana, true);
- 	if (err)
-@@ -728,6 +734,10 @@ static int mana_gd_resume(struct pci_dev *pdev)
- 
- cleanup_gd:
- 	mana_gd_cleanup(gc);
-+check_hwc:
-+	/* Keep the binding and DMA handles for a later DESTROY retry. */
-+	if (gc->hwc.driver_data)
-+		return -ENOTRECOVERABLE;
- 	return err;
- }
- 
-diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-index 130b249318f208ae8369c98facf5113a3743cfd4..39a0ed32e43c7953885146b647249db6e03fb8bb 100644
---- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
-+++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-@@ -143,7 +143,7 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
- 
- 		switch (type) {
- 		case HWC_INIT_DATA_CQID:
--			hwc->cq->gdma_cq->id = val;
-+			WRITE_ONCE(hwc->hwc_init_cq_id, val);
- 			break;
- 
- 		case HWC_INIT_DATA_RQID:
-@@ -167,7 +167,11 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
- 			break;
- 
- 		case HWC_INIT_DATA_MAX_NUM_CQS:
--			gd->gdma_context->max_num_cqs = val;
-+			/* Store only; establish_channel() commits it to
-+			 * max_num_cqs once, so a later event cannot grow the
-+			 * bound past the allocation; pairs with READ_ONCE().
-+			 */
-+			WRITE_ONCE(hwc->hwc_init_max_num_cqs, val);
- 			break;
- 
- 		case HWC_INIT_DATA_PDID:
-@@ -395,9 +399,43 @@ static void mana_hwc_comp_event(void *ctx, struct gdma_queue *q_self)
- 	mana_gd_ring_cq(q_self, SET_ARM_BIT);
- }
- 
-+static int mana_hwc_publish_cq(struct gdma_context *gc,
-+			       struct gdma_queue *cq)
-+{
-+	struct gdma_queue **cq_table = READ_ONCE(gc->cq_table);
-+	u32 id = READ_ONCE(cq->id);
-+
-+	if (!cq_table || id >= READ_ONCE(gc->max_num_cqs) ||
-+	    READ_ONCE(cq_table[id]))
-+		return -EINVAL;
-+
-+	WRITE_ONCE(cq_table[id], cq);
-+
-+	return 0;
-+}
-+
-+static void mana_hwc_unpublish_cq(struct gdma_context *gc,
-+				  struct gdma_queue *cq)
-+{
-+	struct gdma_queue **cq_table = READ_ONCE(gc->cq_table);
-+	u32 id;
-+
-+	if (!cq_table || !cq)
-+		return;
-+
-+	id = READ_ONCE(cq->id);
-+	if (id < READ_ONCE(gc->max_num_cqs) &&
-+	    READ_ONCE(cq_table[id]) == cq)
-+		WRITE_ONCE(cq_table[id], NULL);
-+}
-+
- static void mana_hwc_destroy_cq(struct gdma_context *gc, struct hwc_cq *hwc_cq)
- {
--	kfree(hwc_cq->comp_buf);
-+	/* Fence callbacks first, but keep the parent EQ alive until CQ
-+	 * destruction has detached its child entry.
-+	 */
-+	if (hwc_cq->gdma_eq)
-+		mana_gd_fence_eq(gc, hwc_cq->gdma_eq);
- 
- 	if (hwc_cq->gdma_cq)
- 		mana_gd_destroy_queue(gc, hwc_cq->gdma_cq);
-@@ -405,6 +443,7 @@ static void mana_hwc_destroy_cq(struct gdma_context *gc, struct hwc_cq *hwc_cq)
- 	if (hwc_cq->gdma_eq)
- 		mana_gd_destroy_queue(gc, hwc_cq->gdma_eq);
- 
-+	kfree(hwc_cq->comp_buf);
- 	kfree(hwc_cq);
- }
- 
-@@ -687,6 +726,9 @@ static int mana_hwc_establish_channel(struct gdma_context *gc, u16 *q_depth,
- 	struct gdma_queue *sq = hwc->txq->gdma_wq;
- 	struct gdma_queue *eq = hwc->cq->gdma_eq;
- 	struct gdma_queue *cq = hwc->cq->gdma_cq;
-+	struct gdma_queue **cq_table;
-+	u32 num_cqs;
-+	u32 cq_id;
++	struct hw_channel_context *hwc = gc->hwc.driver_data;
+ 	struct gdma_query_hwc_timeout_resp resp = {};
+ 	struct gdma_query_hwc_timeout_req req = {};
  	int err;
  
- 	gc->hwc.doorbell = INVALID_DOORBELL;
-@@ -698,7 +740,7 @@ static int mana_hwc_establish_channel(struct gdma_context *gc, u16 *q_depth,
- 				 cq->mem_info.dma_handle,
- 				 rq->mem_info.dma_handle,
- 				 sq->mem_info.dma_handle,
--				 eq->eq.msix_index);
-+				 eq->eq.msix_index, &hwc->setup_active);
- 	if (err)
- 		return err;
- 
-@@ -713,15 +755,45 @@ static int mana_hwc_establish_channel(struct gdma_context *gc, u16 *q_depth,
- 	*max_req_msg_size = hwc->hwc_init_max_req_msg_size;
- 	*max_resp_msg_size = hwc->hwc_init_max_resp_msg_size;
- 
--	/* Both were set in mana_hwc_init_event_handler(). */
--	if (WARN_ON(cq->id >= gc->max_num_cqs))
-+	/* Snapshot the device-reported count and id once, so the same value
-+	 * sizes, bounds and indexes cq_table even across the sleeping
-+	 * vcalloc() and a concurrent init event.
-+	 */
-+	num_cqs = READ_ONCE(hwc->hwc_init_max_num_cqs);
-+	cq_id = READ_ONCE(hwc->hwc_init_cq_id);
-+
-+	/* Both operands come from untrusted HWC bootstrap events; a missing
-+	 * MAX_NUM_CQS leaves num_cqs at 0.  Reject rather than WARN_ON() so a
-+	 * malformed device response cannot panic a panic_on_warn guest.
-+	 */
-+	if (cq_id >= num_cqs) {
-+		dev_err_ratelimited(hwc->dev,
-+				    "HWC: bad CQ id %u >= max %u\n",
-+				    cq_id, num_cqs);
- 		return -EPROTO;
+ 	mana_gd_init_req_hdr(&req.hdr, GDMA_QUERY_HWC_TIMEOUT,
+ 			     sizeof(req), sizeof(resp));
+-	req.timeout_ms = *timeout_val;
++	scoped_guard(spinlock_irqsave, &hwc->inflight_msg_res.lock) {
++		hwc->timeout_query = true;
++		req.timeout_ms = hwc->hwc_timeout;
 +	}
-+
-+	/* Init events remain enabled, so commit the validated CQ ID once. */
-+	WRITE_ONCE(cq->id, cq_id);
+ 	err = mana_gd_send_request(gc, sizeof(req), &req, sizeof(resp), &resp);
+ 	if (err || resp.hdr.status)
+ 		return err ? err : -EPROTO;
  
--	gc->cq_table = vcalloc(gc->max_num_cqs, sizeof(struct gdma_queue *));
--	if (!gc->cq_table)
-+	cq_table = vcalloc(num_cqs, sizeof(*cq_table));
-+	if (!cq_table)
- 		return -ENOMEM;
- 
--	gc->cq_table[cq->id] = cq;
-+	/* Publish the bound and the initialised table together; the release
-+	 * pairs with smp_load_acquire() in mana_gd_process_eqe().
-+	 */
-+	WRITE_ONCE(gc->max_num_cqs, num_cqs);
-+	/* Pairs with smp_load_acquire() in mana_gd_process_eqe(). */
-+	smp_store_release(&gc->cq_table, cq_table);
-+
-+	err = mana_hwc_publish_cq(gc, cq);
-+	if (err) {
-+		dev_err_ratelimited(hwc->dev,
-+				    "HWC: failed to publish CQ %u: %d\n",
-+				    cq_id, err);
-+		return err;
-+	}
+-	*timeout_val = resp.timeout_ms;
++	guard(spinlock_irqsave)(&hwc->inflight_msg_res.lock);
++	/* Don't overwrite a newer reconfiguration event. */
++	if (hwc->timeout_query && resp.timeout_ms)
++		hwc->hwc_timeout = resp.timeout_ms;
++	hwc->timeout_query = false;
++	dev_dbg(gc->dev, "set the hwc timeout to %u\n", hwc->hwc_timeout);
  
  	return 0;
  }
-@@ -770,6 +842,18 @@ out:
+@@ -375,15 +383,47 @@ int mana_gd_detect_devices(struct gdma_context *gc)
+ 	return gc->mana.dev_id.type == 0 ? -ENODEV : 0;
+ }
+ 
++static int mana_gd_send(struct gdma_context *gc, u32 req_len, const void *req,
++			u32 resp_len, void *resp, bool teardown)
++{
++	struct hw_channel_context *hwc;
++	unsigned long flags;
++	int err;
++
++	spin_lock_irqsave(&gc->hwc_lock, flags);
++	hwc = gc->hwc.driver_data;
++	if (!hwc) {
++		spin_unlock_irqrestore(&gc->hwc_lock, flags);
++		return -ENODEV;
++	}
++	hwc->active_senders++;
++	spin_unlock_irqrestore(&gc->hwc_lock, flags);
++
++	err = mana_hwc_send_request(hwc, req_len, req, resp_len, resp,
++				    teardown);
++
++	spin_lock_irqsave(&gc->hwc_lock, flags);
++	if (--hwc->active_senders == 0)
++		wake_up(&gc->hwc_drain_waitq);
++	spin_unlock_irqrestore(&gc->hwc_lock, flags);
++
++	return err;
++}
++
+ int mana_gd_send_request(struct gdma_context *gc, u32 req_len, const void *req,
+ 			 u32 resp_len, void *resp)
+ {
+-	struct hw_channel_context *hwc = gc->hwc.driver_data;
+-
+-	return mana_hwc_send_request(hwc, req_len, req, resp_len, resp);
++	return mana_gd_send(gc, req_len, req, resp_len, resp, false);
+ }
+ EXPORT_SYMBOL_NS(mana_gd_send_request, "NET_MANA");
+ 
++int mana_gd_send_teardown_request(struct gdma_context *gc, u32 req_len,
++				  const void *req, u32 resp_len, void *resp)
++{
++	return mana_gd_send(gc, req_len, req, resp_len, resp, true);
++}
++EXPORT_SYMBOL_NS(mana_gd_send_teardown_request, "NET_MANA");
++
+ int mana_gd_alloc_memory(struct gdma_context *gc, unsigned int length,
+ 			 struct gdma_mem_info *gmi, bool allow_scatter)
+ {
+@@ -1016,7 +1056,9 @@ static void mana_gd_deregister_irq(struct gdma_queue *queue)
+ 	synchronize_rcu();
+ }
+ 
+-int mana_gd_test_eq(struct gdma_context *gc, struct gdma_queue *eq)
++static int mana_gd_test_eq_request(struct gdma_context *gc,
++				   struct hw_channel_context *hwc,
++				   struct gdma_queue *eq)
+ {
+ 	struct gdma_generate_test_event_req req = {};
+ 	struct gdma_general_resp resp = {};
+@@ -1034,9 +1076,14 @@ int mana_gd_test_eq(struct gdma_context *gc, struct gdma_queue *eq)
+ 	req.hdr.dev_id = eq->gdma_dev->dev_id;
+ 	req.queue_index = eq->id;
+ 
+-	err = mana_gd_send_request(gc, sizeof(req), &req, sizeof(resp), &resp);
++	if (hwc)
++		err = mana_hwc_send_request(hwc, sizeof(req), &req,
++					    sizeof(resp), &resp, false);
++	else
++		err = mana_gd_send_request(gc, sizeof(req), &req,
++					   sizeof(resp), &resp);
+ 	if (err) {
+-		if (mana_need_log(gc, err))
++		if (hwc || mana_need_log(gc, err))
+ 			dev_err(dev, "test_eq failed: %d\n", err);
+ 		goto out;
+ 	}
+@@ -1065,6 +1112,16 @@ out:
  	return err;
  }
  
-+static void mana_hwc_clear_cq_table(struct gdma_context *gc)
++int mana_gd_test_eq(struct gdma_context *gc, struct gdma_queue *eq)
 +{
-+	struct gdma_queue **cq_table;
-+
-+	cq_table = READ_ONCE(gc->cq_table);
-+	WRITE_ONCE(gc->max_num_cqs, 0);
-+	/* Stop new table readers before waiting for prior RCU readers. */
-+	smp_store_release(&gc->cq_table, NULL);
-+	synchronize_rcu();
-+	vfree(cq_table);
++	return mana_gd_test_eq_request(gc, NULL, eq);
 +}
 +
- int mana_hwc_create_channel(struct gdma_context *gc)
++int mana_gd_test_hwc_eq(struct hw_channel_context *hwc, struct gdma_queue *eq)
++{
++	return mana_gd_test_eq_request(hwc->gdma_dev->gdma_context, hwc, eq);
++}
++
+ static void mana_gd_destroy_eq(struct gdma_context *gc, bool flush_events,
+ 			       struct gdma_queue *queue)
  {
- 	u32 max_req_msg_size, max_resp_msg_size;
-@@ -778,6 +862,13 @@ int mana_hwc_create_channel(struct gdma_context *gc)
- 	u16 q_depth_max;
+@@ -1300,6 +1357,7 @@ static int mana_gd_create_dma_region(struct gdma_dev *gd,
+ 	if (gmi->nr_pages == 0 && !MANA_PAGE_ALIGNED(gmi->virt_addr))
+ 		return -EINVAL;
+ 
++	/* The caller must keep the HWC alive throughout queue creation. */
+ 	hwc = gc->hwc.driver_data;
+ 	req_msg_size = struct_size(req, page_addr_list, num_page);
+ 	if (req_msg_size > hwc->max_req_msg_size)
+@@ -1501,10 +1559,8 @@ int mana_gd_verify_vf_version(struct gdma_context *gc)
+ {
+ 	struct gdma_verify_ver_resp resp = {};
+ 	struct gdma_verify_ver_req req = {};
+-	struct hw_channel_context *hwc;
  	int err;
  
+-	hwc = gc->hwc.driver_data;
+ 	mana_gd_init_req_hdr(&req.hdr, GDMA_VERIFY_VF_DRIVER_VERSION,
+ 			     sizeof(req), sizeof(resp));
+ 
+@@ -1542,12 +1598,11 @@ int mana_gd_verify_vf_version(struct gdma_context *gc)
+ 			   &gc->pf_cap_flags1);
+ 
+ 	if (resp.pf_cap_flags1 & GDMA_DRV_CAP_FLAG_1_HWC_TIMEOUT_RECONFIG) {
+-		err = mana_gd_query_hwc_timeout(gc, &hwc->hwc_timeout);
++		err = mana_gd_query_hwc_timeout(gc);
+ 		if (err) {
+ 			dev_err(gc->dev, "Failed to set the hwc timeout %d\n", err);
+ 			return err;
+ 		}
+-		dev_dbg(gc->dev, "set the hwc timeout to %u\n", hwc->hwc_timeout);
+ 	}
+ 	return 0;
+ }
+diff --git a/drivers/net/ethernet/microsoft/mana/gdma_pci.c b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
+index 1cfeb6997372704428b7cc51250cf98cf74ab41e..ec435382b9c94d3e63c91036ae2cb13af158b9c3 100644
+--- a/drivers/net/ethernet/microsoft/mana/gdma_pci.c
++++ b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
+@@ -14,7 +14,6 @@
+ #include <linux/xarray.h>
+ 
+ #include <net/mana/mana.h>
+-#include <net/mana/hw_channel.h>
+ 
+ struct mana_dev_recovery {
+ 	struct list_head list;
+@@ -84,7 +83,6 @@ out:
+ /* Return true if recovery needs to escalate to PCI re-enumeration. */
+ static bool mana_serv_reset(struct pci_dev *pdev)
+ {
+-	struct hw_channel_context *hwc;
+ 	struct gdma_context *gc;
+ 	int ret;
+ 
+@@ -93,14 +91,14 @@ static bool mana_serv_reset(struct pci_dev *pdev)
+ 		return false;
+ 
+ 	gc = pci_get_drvdata(pdev);
+-	hwc = gc->hwc.driver_data;
+-	if (!hwc) {
++	if (!gc->hwc.driver_data) {
+ 		dev_err(&pdev->dev, "MANA service: no HWC\n");
+ 		goto out;
+ 	}
+ 
+-	/* HWC is not responding in this case, so don't wait */
+-	hwc->hwc_timeout = 0;
++	/* A service notification is not a DMA fence. Keep the normal HWC
++	 * response window for cleanup, including when all slots are in use.
++	 */
+ 
+ 	dev_info(&pdev->dev, "MANA reset cycle start\n");
+ 
+@@ -581,6 +579,8 @@ static int mana_gd_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	mutex_init(&gc->eq_test_event_mutex);
+ 	mutex_init(&gc->gic_mutex);
++	spin_lock_init(&gc->hwc_lock);
++	init_waitqueue_head(&gc->hwc_drain_waitq);
+ 	pci_set_drvdata(pdev, gc);
+ 	gc->bar0_pa = pci_resource_start(pdev, 0);
+ 	gc->bar0_size = pci_resource_len(pdev, 0);
+diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+index a98e58b83f9c75bf8b40183c73a9286670d4aef4..5c2385c4e162078fcbc9c12b14eac079d189cb25 100644
+--- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
++++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+@@ -6,48 +6,107 @@
+ #include <net/mana/hw_channel.h>
+ #include <linux/vmalloc.h>
+ 
+-static int mana_hwc_get_msg_index(struct hw_channel_context *hwc, u16 *msg_id)
++/* Only this private result permits local teardown without a PF response. */
++enum { HWC_DMA_RETIRED = 1 };
++
++static void mana_hwc_finish_pending(struct hw_channel_context *hwc, int err)
++{
++	struct gdma_resource *r = &hwc->inflight_msg_res;
++	unsigned int i;
++
++	lockdep_assert_held(&r->lock);
++	for_each_set_bit(i, r->map, r->size) {
++		struct hwc_caller_ctx *ctx = &hwc->caller_ctx[i];
++
++		if (!ctx->pending || ctx->error != -EINPROGRESS)
++			continue;
++		/* Keep the ID and TX buffer until the response or teardown. */
++		ctx->error = err;
++		complete(&ctx->comp_event);
++	}
++}
++
++static void mana_hwc_expire(struct hw_channel_context *hwc,
++			    struct hwc_caller_ctx *ctx, ktime_t now)
++{
++	lockdep_assert_held(&hwc->inflight_msg_res.lock);
++
++	if (!ctx->pending || ctx->error != -EINPROGRESS ||
++	    ktime_before(now, ktime_add_ms(ctx->posted_at, ctx->timeout_ms)))
++		return;
++
++	ctx->error = -ETIMEDOUT;
++	complete(&ctx->comp_event);
++
++	/* If the VF hasn't received a response for the full PF interval,
++	 * old client DMA and interrupts are drained and old MRs revoked,
++	 * even if the PF wrote a reply that the VF didn't receive in time.
++	 * Unanswered old creates cannot grant access later. HWC memory
++	 * still needs DESTROY_HWC.
++	 *
++	 * Start the wait after the doorbell. To cover an independent post,
++	 * it must have finished before even the earliest possible expiry.
++	 * The lock alone doesn't prevent a post from crossing the deadline.
++	 */
++	if (hwc->state == HWC_READY &&
++	    (hwc->last_msg_id == ctx->msg_id ||
++	     ktime_before(hwc->last_post, ctx->earliest_expiry))) {
++		WRITE_ONCE(hwc->state, HWC_TIMED_OUT);
++		mana_hwc_finish_pending(hwc, HWC_DMA_RETIRED);
++		wake_up_all(&hwc->admission_waitq);
++	}
++}
++
++static void mana_hwc_check_timeouts(struct hw_channel_context *hwc, ktime_t now)
++{
++	struct gdma_resource *r = &hwc->inflight_msg_res;
++	unsigned int i;
++
++	for_each_set_bit(i, r->map, r->size)
++		mana_hwc_expire(hwc, &hwc->caller_ctx[i], now);
++}
++
++static int mana_hwc_try_get_msg_index(struct hw_channel_context *hwc,
++				      void *resp, u32 resp_len,
++				      struct hwc_caller_ctx **caller_ctx)
+ {
+ 	struct gdma_resource *r = &hwc->inflight_msg_res;
+ 	struct hwc_caller_ctx *ctx;
+-	unsigned long flags;
+ 	u32 index;
+ 
+-	down(&hwc->sema);
+-
+-	spin_lock_irqsave(&r->lock, flags);
++	guard(spinlock_irqsave)(&r->lock);
++	if (hwc->state == HWC_TIMED_OUT)
++		return HWC_DMA_RETIRED;
++	if (hwc->state != HWC_READY)
++		return -ENODEV;
+ 
+-	index = find_first_zero_bit(hwc->inflight_msg_res.map,
+-				    hwc->inflight_msg_res.size);
++	index = find_first_zero_bit(r->map, r->size);
++	if (index >= r->size)
++		return -EBUSY;
+ 
+ 	ctx = &hwc->caller_ctx[index];
+-	spin_lock(&ctx->lock);
+ 	reinit_completion(&ctx->comp_event);
+-	ctx->output_buf = NULL;
+-	ctx->output_buflen = 0;
++	ctx->output_buf = resp;
++	ctx->output_buflen = resp_len;
+ 	ctx->error = -EINPROGRESS;
+ 	ctx->status_code = 0;
+-
+-	bitmap_set(hwc->inflight_msg_res.map, index, 1);
+-
+-	spin_unlock(&ctx->lock);
+-	spin_unlock_irqrestore(&r->lock, flags);
+-
+-	*msg_id = index;
+-
++	ctx->msg_id = index;
++	ctx->sender = true;
++	__set_bit(index, r->map);
++	*caller_ctx = ctx;
+ 	return 0;
+ }
+ 
+-static void mana_hwc_put_msg_index(struct hw_channel_context *hwc, u16 msg_id)
++static void mana_hwc_put_slot(struct hw_channel_context *hwc,
++			      struct hwc_caller_ctx *ctx)
+ {
+ 	struct gdma_resource *r = &hwc->inflight_msg_res;
+-	unsigned long flags;
+ 
+-	spin_lock_irqsave(&r->lock, flags);
+-	bitmap_clear(hwc->inflight_msg_res.map, msg_id, 1);
+-	spin_unlock_irqrestore(&r->lock, flags);
+-
+-	up(&hwc->sema);
++	lockdep_assert_held(&r->lock);
++	if (!ctx->sender && !ctx->pending) {
++		__clear_bit(ctx->msg_id, r->map);
++		wake_up(&hwc->admission_waitq);
++	}
+ }
+ 
+ static int mana_hwc_verify_resp_msg(const struct hwc_caller_ctx *caller_ctx,
+@@ -90,40 +149,36 @@ static void mana_hwc_handle_resp(struct hw_channel_context *hwc, u32 resp_len,
+ 				 struct hwc_work_request *rx_req, u16 msg_id)
+ {
+ 	const struct gdma_resp_hdr *resp_msg = rx_req->buf_va;
++	struct gdma_resource *r = &hwc->inflight_msg_res;
+ 	struct hwc_caller_ctx *ctx;
+-	int err;
+ 
+-	if (!test_bit(msg_id, hwc->inflight_msg_res.map)) {
++	spin_lock(&r->lock);
++	if (!test_bit(msg_id, r->map)) {
+ 		dev_err(hwc->dev, "hwc_rx: invalid msg_id = %u\n", msg_id);
+-		mana_hwc_post_rx_wqe(hwc->rxq, rx_req);
+-		return;
++		goto repost;
+ 	}
+ 
+-	ctx = hwc->caller_ctx + msg_id;
+-
+-	spin_lock(&ctx->lock);
+-	if (!ctx->output_buf) {
+-		spin_unlock(&ctx->lock);
+-		mana_hwc_post_rx_wqe(hwc->rxq, rx_req);
+-		return;
+-	}
+-
+-	err = mana_hwc_verify_resp_msg(ctx, resp_msg, resp_len);
+-	if (!err) {
+-		ctx->status_code = resp_msg->status;
+-		memcpy(ctx->output_buf, resp_msg, resp_len);
++	ctx = &hwc->caller_ctx[msg_id];
++	if (!ctx->pending)
++		goto repost;
++
++	/* A peer's timeout may cover this reply before its waiter runs. */
++	mana_hwc_check_timeouts(hwc, ktime_get());
++	ctx->pending = false;
++	if (ctx->error == -EINPROGRESS) {
++		ctx->error = mana_hwc_verify_resp_msg(ctx, resp_msg, resp_len);
++		if (!ctx->error) {
++			ctx->status_code = resp_msg->status;
++			memcpy(ctx->output_buf, resp_msg, resp_len);
++		}
++		complete(&ctx->comp_event);
+ 	}
+ 
+-	ctx->output_buf = NULL;
+-	ctx->error = err;
+-
+-	/* Must post rx wqe before complete(), otherwise the next rx may
+-	 * hit no_wqe error.
+-	 */
++	mana_hwc_put_slot(hwc, ctx);
++repost:
++	/* Replenish the RQ before a sender can reuse this ID and TX buffer. */
+ 	mana_hwc_post_rx_wqe(hwc->rxq, rx_req);
+-
+-	complete(&ctx->comp_event);
+-	spin_unlock(&ctx->lock);
++	spin_unlock(&r->lock);
+ }
+ 
+ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
+@@ -227,7 +282,11 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
+ 
+ 		switch (type) {
+ 		case HWC_DATA_CFG_HWC_TIMEOUT:
+-			hwc->hwc_timeout = val;
++			if (val) {
++				guard(spinlock)(&hwc->inflight_msg_res.lock);
++				hwc->hwc_timeout = val;
++				hwc->timeout_query = false;
++			}
+ 			break;
+ 
+ 		case HWC_DATA_HW_LINK_CONNECT:
+@@ -647,7 +706,7 @@ out:
+ 	return err;
+ }
+ 
+-static int mana_hwc_post_tx_wqe(const struct hwc_wq *hwc_txq,
++static int mana_hwc_post_tx_wqe(struct hwc_wq *hwc_txq,
+ 				struct hwc_work_request *req,
+ 				u32 dest_virt_rq_id, u32 dest_virt_rcq_id,
+ 				bool dest_pf)
+@@ -687,6 +746,7 @@ static int mana_hwc_post_tx_wqe(const struct hwc_wq *hwc_txq,
+ 	req->wqe_req.client_data_unit = 0;
+ 
+ 	err = mana_gd_post_and_ring(hwc_txq->gdma_wq, &req->wqe_req, NULL);
++
+ 	if (err)
+ 		dev_err(dev, "Failed to post WQE on HWC SQ: %d\n", err);
+ 	return err;
+@@ -697,51 +757,59 @@ static int mana_hwc_init_inflight_msg(struct hw_channel_context *hwc,
+ {
+ 	int err;
+ 
+-	sema_init(&hwc->sema, num_msg);
+-
+ 	err = mana_gd_alloc_res_map(num_msg, &hwc->inflight_msg_res);
+ 	if (err)
+ 		dev_err(hwc->dev, "Failed to init inflight_msg_res: %d\n", err);
+ 	return err;
+ }
+ 
+-static int mana_hwc_test_channel(struct hw_channel_context *hwc, u16 q_depth,
+-				 u32 max_req_msg_size, u32 max_resp_msg_size)
++static int mana_hwc_test_channel(struct hw_channel_context *hwc)
+ {
+-	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
+ 	struct hwc_wq *hwc_rxq = hwc->rxq;
+ 	struct hwc_work_request *req;
+ 	struct hwc_caller_ctx *ctx;
++	unsigned long flags;
+ 	int err;
+ 	int i;
+ 
+ 	/* Post all WQEs on the RQ */
+-	for (i = 0; i < q_depth; i++) {
++	for (i = 0; i < hwc->num_inflight_msg; i++) {
+ 		req = &hwc_rxq->msg_buf->reqs[i];
+ 		err = mana_hwc_post_rx_wqe(hwc_rxq, req);
+ 		if (err)
+ 			return err;
+ 	}
+ 
+-	ctx = kzalloc_objs(*ctx, q_depth);
++	ctx = kzalloc_objs(*ctx, hwc->num_inflight_msg);
+ 	if (!ctx)
+ 		return -ENOMEM;
+ 
+-	for (i = 0; i < q_depth; ++i) {
++	for (i = 0; i < hwc->num_inflight_msg; ++i)
+ 		init_completion(&ctx[i].comp_event);
+-		spin_lock_init(&ctx[i].lock);
+-	}
+ 
+ 	hwc->caller_ctx = ctx;
+ 
+-	return mana_gd_test_eq(gc, hwc->cq->gdma_eq);
++	/* Setup owns hwc directly; runtime publication follows this test. */
++	spin_lock_irqsave(&hwc->inflight_msg_res.lock, flags);
++	WRITE_ONCE(hwc->state, HWC_READY);
++	spin_unlock_irqrestore(&hwc->inflight_msg_res.lock, flags);
++
++	err = mana_gd_test_hwc_eq(hwc, hwc->cq->gdma_eq);
++	if (err) {
++		spin_lock_irqsave(&hwc->inflight_msg_res.lock, flags);
++		WRITE_ONCE(hwc->state, HWC_STOPPED);
++		spin_unlock_irqrestore(&hwc->inflight_msg_res.lock, flags);
++	}
++
++	return err;
+ }
+ 
+-static int mana_hwc_establish_channel(struct gdma_context *gc, u16 *q_depth,
++static int mana_hwc_establish_channel(struct hw_channel_context *hwc,
++				      u16 *q_depth,
+ 				      u32 *max_req_msg_size,
+ 				      u32 *max_resp_msg_size)
+ {
+-	struct hw_channel_context *hwc = gc->hwc.driver_data;
++	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
+ 	struct gdma_queue *rq = hwc->rxq->gdma_wq;
+ 	struct gdma_queue *sq = hwc->txq->gdma_wq;
+ 	struct gdma_queue *eq = hwc->cq->gdma_eq;
+@@ -874,68 +942,77 @@ static void mana_hwc_clear_cq_table(struct gdma_context *gc)
+ 	vfree(cq_table);
+ }
+ 
+-int mana_hwc_create_channel(struct gdma_context *gc)
++static int mana_hwc_publish_channel(struct hw_channel_context *hwc)
++{
++	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
++	unsigned long flags;
++	int err = 0;
++
++	spin_lock_irqsave(&gc->hwc_lock, flags);
++	if (WARN_ON_ONCE(gc->hwc.driver_data))
++		err = -EBUSY;
++	else
++		gc->hwc.driver_data = hwc;
++	spin_unlock_irqrestore(&gc->hwc_lock, flags);
++
++	return err;
++}
++
++static struct hw_channel_context *
++mana_hwc_unpublish_channel(struct gdma_context *gc)
+ {
+-	u32 max_req_msg_size, max_resp_msg_size;
+-	struct gdma_dev *gd = &gc->hwc;
+ 	struct hw_channel_context *hwc;
+-	u16 q_depth_max;
+-	int err;
++	unsigned long flags;
+ 
+-	/* Retry a retained context before assigning queues to the PF again. */
+-	if (gd->driver_data) {
+-		mana_hwc_destroy_channel(gc);
+-		if (gd->driver_data)
+-			return -ETIMEDOUT;
+-	}
++	spin_lock_irqsave(&gc->hwc_lock, flags);
++	hwc = gc->hwc.driver_data;
++	gc->hwc.driver_data = NULL;
++	spin_unlock_irqrestore(&gc->hwc_lock, flags);
+ 
+-	hwc = kzalloc_obj(*hwc);
+-	if (!hwc)
+-		return -ENOMEM;
++	return hwc;
++}
+ 
+-	gd->gdma_context = gc;
+-	gd->driver_data = hwc;
+-	hwc->gdma_dev = gd;
+-	hwc->dev = gc->dev;
+-	hwc->hwc_timeout = HW_CHANNEL_WAIT_RESOURCE_TIMEOUT_MS;
++static void mana_hwc_retain_channel(struct hw_channel_context *hwc)
++{
++	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
++	unsigned long flags;
+ 
+-	/* HWC's instance number is always 0. */
+-	gd->dev_id.as_uint32 = 0;
+-	gd->dev_id.type = GDMA_DEVICE_HWC;
++	spin_lock_irqsave(&gc->hwc_lock, flags);
++	if (WARN_ON_ONCE(gc->hwc.driver_data))
++		dev_err(hwc->dev, "HWC retention slot is already occupied\n");
++	else
++		gc->hwc.driver_data = hwc;
++	spin_unlock_irqrestore(&gc->hwc_lock, flags);
++}
+ 
+-	gd->pdid = INVALID_PDID;
+-	gd->doorbell = INVALID_DOORBELL;
++static bool mana_hwc_senders_drained(struct gdma_context *gc,
++				     struct hw_channel_context *hwc)
++{
++	unsigned long flags;
++	bool drained;
+ 
+-	/* mana_hwc_init_queues() only creates the required data structures,
+-	 * and doesn't touch the HWC device.
+-	 */
+-	err = mana_hwc_init_queues(hwc, HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
+-				   HW_CHANNEL_MAX_REQUEST_SIZE,
+-				   HW_CHANNEL_MAX_RESPONSE_SIZE);
+-	if (err) {
+-		dev_err(hwc->dev, "Failed to initialize HWC: %d\n", err);
+-		goto out;
+-	}
++	spin_lock_irqsave(&gc->hwc_lock, flags);
++	drained = hwc->active_senders == 0;
++	spin_unlock_irqrestore(&gc->hwc_lock, flags);
+ 
+-	err = mana_hwc_establish_channel(gc, &q_depth_max, &max_req_msg_size,
+-					 &max_resp_msg_size);
+-	if (err) {
+-		dev_err(hwc->dev, "Failed to establish HWC: %d\n", err);
+-		goto out;
+-	}
++	return drained;
++}
+ 
+-	err = mana_hwc_test_channel(gc->hwc.driver_data,
+-				    HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
+-				    max_req_msg_size, max_resp_msg_size);
+-	if (err) {
+-		dev_err(hwc->dev, "Failed to test HWC: %d\n", err);
+-		goto out;
+-	}
++static void mana_hwc_stop_channel(struct hw_channel_context *hwc)
++{
++	struct gdma_resource *r = &hwc->inflight_msg_res;
++	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
+ 
+-	return 0;
+-out:
+-	mana_hwc_destroy_channel(gc);
+-	return err;
++	if (hwc->num_inflight_msg) {
++		guard(spinlock_irqsave)(&r->lock);
++		mana_hwc_check_timeouts(hwc, ktime_get());
++		if (hwc->state != HWC_TIMED_OUT) {
++			WRITE_ONCE(hwc->state, HWC_STOPPED);
++			mana_hwc_finish_pending(hwc, -ENODEV);
++		}
++	}
++	wake_up_all(&hwc->admission_waitq);
++	wait_event(gc->hwc_drain_waitq, mana_hwc_senders_drained(gc, hwc));
+ }
+ 
+ static void mana_hwc_fence_channel(struct gdma_context *gc,
+@@ -951,13 +1028,12 @@ static void mana_hwc_fence_channel(struct gdma_context *gc,
+ 		mana_hwc_unpublish_cq(gc, hwc->cq->gdma_cq);
+ }
+ 
+-void mana_hwc_destroy_channel(struct gdma_context *gc)
++static bool mana_hwc_release_channel(struct hw_channel_context *hwc)
+ {
+-	struct hw_channel_context *hwc = gc->hwc.driver_data;
++	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
+ 	int err;
+ 
+-	if (!hwc)
+-		return;
++	mana_hwc_stop_channel(hwc);
+ 
+ 	/* An unacknowledged destroy leaves the PF's mappings live.  Fence
+ 	 * software dispatch, but retain every PF-visible allocation.
+@@ -969,7 +1045,8 @@ void mana_hwc_destroy_channel(struct gdma_context *gc)
+ 			"HWC teardown failed: %d, retaining PF-visible resources\n",
+ 			err);
+ 		mana_hwc_fence_channel(gc, hwc);
+-		return;
++		mana_hwc_retain_channel(hwc);
++		return false;
+ 	}
+ 
+ 	mana_hwc_clear_cq_table(gc);
+@@ -994,11 +1071,10 @@ void mana_hwc_destroy_channel(struct gdma_context *gc)
+ 	hwc->gdma_dev->doorbell = INVALID_DOORBELL;
+ 	hwc->gdma_dev->pdid = INVALID_PDID;
+ 
+-	hwc->hwc_timeout = 0;
+-
+ 	kfree(hwc);
+-	gc->hwc.driver_data = NULL;
+ 	gc->hwc.gdma_context = NULL;
++
++	return true;
+ }
+ 
+ static void mana_hwc_free_retained_wq(struct hwc_wq *wq)
+@@ -1016,12 +1092,12 @@ static void mana_hwc_free_retained_wq(struct hwc_wq *wq)
+  */
+ void mana_hwc_free_retained_channel(struct gdma_context *gc)
+ {
+-	struct hw_channel_context *hwc = gc->hwc.driver_data;
++	struct hw_channel_context *hwc = mana_hwc_unpublish_channel(gc);
+ 
+ 	if (!hwc)
+ 		return;
+ 
+-	gc->hwc.driver_data = NULL;
++	mana_hwc_stop_channel(hwc);
+ 	mana_hwc_clear_cq_table(gc);
+ 
+ 	if (hwc->cq) {
+@@ -1039,11 +1115,129 @@ void mana_hwc_free_retained_channel(struct gdma_context *gc)
+ 	gc->hwc.gdma_context = NULL;
+ }
+ 
+-static int mana_hwc_response_status(struct hw_channel_context *hwc,
+-				    u32 command, int error, u32 status)
++static int mana_hwc_create_bootstrap_channel(struct hw_channel_context *hwc)
++{
++	u32 max_req_msg_size, max_resp_msg_size;
++	u16 q_depth_max;
++	int err;
++
++	err = mana_hwc_init_queues(hwc, HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
++				   HW_CHANNEL_MAX_REQUEST_SIZE,
++				   HW_CHANNEL_MAX_RESPONSE_SIZE);
++	if (err) {
++		dev_err(hwc->dev, "Failed to initialize HWC: %d\n", err);
++		return err;
++	}
++
++	err = mana_hwc_establish_channel(hwc, &q_depth_max, &max_req_msg_size,
++					 &max_resp_msg_size);
++	if (err) {
++		dev_err(hwc->dev, "Failed to establish HWC: %d\n", err);
++		return err;
++	}
++
++	err = mana_hwc_test_channel(hwc);
++	if (err)
++		dev_err(hwc->dev, "Failed to test HWC: %d\n", err);
++
++	return err;
++}
++
++int mana_hwc_create_channel(struct gdma_context *gc)
+ {
+-	if (error)
+-		return error;
++	struct gdma_dev *gd = &gc->hwc;
++	struct hw_channel_context *hwc;
++	int err;
++
 +	/* Retry a retained context before assigning queues to the PF again. */
 +	if (gd->driver_data) {
 +		mana_hwc_destroy_channel(gc);
@@ -656,324 +952,369 @@ index 130b249318f208ae8369c98facf5113a3743cfd4..39a0ed32e43c7953885146b647249db6
 +			return -ETIMEDOUT;
 +	}
 +
- 	hwc = kzalloc_obj(*hwc);
- 	if (!hwc)
- 		return -ENOMEM;
-@@ -827,25 +918,45 @@ out:
- 	return err;
- }
- 
-+static void mana_hwc_fence_channel(struct gdma_context *gc,
-+				   struct hw_channel_context *hwc)
-+{
-+	if (!hwc->cq)
-+		return;
++	hwc = kzalloc_obj(*hwc);
++	if (!hwc)
++		return -ENOMEM;
 +
-+	if (hwc->cq->gdma_eq)
-+		mana_gd_fence_eq(gc, hwc->cq->gdma_eq);
++	gd->gdma_context = gc;
++	hwc->gdma_dev = gd;
++	hwc->dev = gc->dev;
++	WRITE_ONCE(hwc->hwc_timeout, HW_CHANNEL_WAIT_RESOURCE_TIMEOUT_MS);
++	init_waitqueue_head(&hwc->admission_waitq);
 +
-+	if (hwc->cq->gdma_cq)
-+		mana_hwc_unpublish_cq(gc, hwc->cq->gdma_cq);
-+}
++	/* HWC's instance number is always 0. */
++	gd->dev_id.as_uint32 = 0;
++	gd->dev_id.type = GDMA_DEVICE_HWC;
 +
- void mana_hwc_destroy_channel(struct gdma_context *gc)
- {
- 	struct hw_channel_context *hwc = gc->hwc.driver_data;
-+	int err;
- 
- 	if (!hwc)
- 		return;
- 
--	/* gc->max_num_cqs is set in mana_hwc_init_event_handler(). If it's
--	 * non-zero, the HWC worked and we should tear down the HWC here.
-+	/* An unacknowledged destroy leaves the PF's mappings live.  Fence
-+	 * software dispatch, but retain every PF-visible allocation.
- 	 */
--	if (gc->max_num_cqs > 0) {
--		mana_smc_teardown_hwc(&gc->shm_channel, false);
--		WRITE_ONCE(gc->max_num_cqs, 0);
-+	err = mana_smc_teardown_hwc(&gc->shm_channel, false,
-+				    &hwc->setup_active);
++	gd->pdid = INVALID_PDID;
++	gd->doorbell = INVALID_DOORBELL;
++
++	err = mana_hwc_create_bootstrap_channel(hwc);
 +	if (err) {
-+		dev_err(hwc->dev,
-+			"HWC teardown failed: %d, retaining PF-visible resources\n",
-+			err);
-+		mana_hwc_fence_channel(gc, hwc);
-+		return;
- 	}
- 
--	if (hwc->cq)
--		mana_gd_detach_cq(gc, hwc->cq->gdma_cq);
-+	mana_hwc_clear_cq_table(gc);
- 
--	synchronize_rcu();
-+	/* Fence the EQ before releasing the remaining HWC state. */
-+	if (hwc->cq)
-+		mana_hwc_destroy_cq(hwc->gdma_dev->gdma_context, hwc->cq);
- 
- 	if (hwc->txq)
- 		mana_hwc_destroy_wq(hwc, hwc->txq);
-@@ -853,9 +964,6 @@ void mana_hwc_destroy_channel(struct gdma_context *gc)
- 	if (hwc->rxq)
- 		mana_hwc_destroy_wq(hwc, hwc->rxq);
- 
--	if (hwc->cq)
--		mana_hwc_destroy_cq(hwc->gdma_dev->gdma_context, hwc->cq);
--
- 	kfree(hwc->caller_ctx);
- 	hwc->caller_ctx = NULL;
- 
-@@ -871,9 +979,44 @@ void mana_hwc_destroy_channel(struct gdma_context *gc)
- 	kfree(hwc);
- 	gc->hwc.driver_data = NULL;
- 	gc->hwc.gdma_context = NULL;
-+}
- 
--	vfree(gc->cq_table);
--	gc->cq_table = NULL;
-+static void mana_hwc_free_retained_wq(struct hwc_wq *wq)
-+{
-+	if (!wq)
-+		return;
++		mana_hwc_release_channel(hwc);
++		return err;
++	}
 +
-+	kfree(wq->msg_buf);
-+	kfree(wq->gdma_wq);
-+	kfree(wq);
++	err = mana_hwc_publish_channel(hwc);
++	if (err) {
++		mana_hwc_release_channel(hwc);
++		return err;
++	}
++
++	return 0;
 +}
 +
-+/* Final disposal after IRQ and service-work teardown, not a retry path.
-+ * Free only software state: unacknowledged HWC DMA allocations stay live.
-+ */
-+void mana_hwc_free_retained_channel(struct gdma_context *gc)
++void mana_hwc_destroy_channel(struct gdma_context *gc)
 +{
-+	struct hw_channel_context *hwc = gc->hwc.driver_data;
++	struct hw_channel_context *hwc;
 +
++	hwc = mana_hwc_unpublish_channel(gc);
 +	if (!hwc)
 +		return;
 +
-+	gc->hwc.driver_data = NULL;
-+	mana_hwc_clear_cq_table(gc);
++	mana_hwc_release_channel(hwc);
++}
 +
-+	if (hwc->cq) {
-+		kfree(hwc->cq->gdma_eq);
-+		kfree(hwc->cq->gdma_cq);
-+		kfree(hwc->cq->comp_buf);
-+		kfree(hwc->cq);
++static int mana_hwc_submit_request(struct hw_channel_context *hwc,
++				   struct hwc_caller_ctx *ctx,
++				   struct hwc_work_request *tx_wr)
++{
++	struct gdma_resource *r = &hwc->inflight_msg_res;
++	ktime_t start;
++	int err;
++
++	guard(spinlock_irqsave)(&r->lock);
++	if (hwc->state == HWC_STOPPED || !hwc->hwc_timeout)
++		return -ENODEV;
++
++	/* Check pending timers before ringing another doorbell, even if
++	 * their senders haven't been scheduled since the deadlines passed.
++	 */
++	mana_hwc_check_timeouts(hwc, ktime_get());
++	if (hwc->state == HWC_TIMED_OUT)
++		return HWC_DMA_RETIRED;
++
++	start = ktime_get();
++	err = mana_hwc_post_tx_wqe(hwc->txq, tx_wr, hwc->dest_vrq_id,
++				   hwc->dest_vrcq_id, false);
++	if (err)
++		return err;
++
++	ctx->timeout_ms = hwc->hwc_timeout;
++	ctx->earliest_expiry = ktime_add_ms(start, ctx->timeout_ms);
++	ctx->posted_at = ktime_get();
++	hwc->last_post = ctx->posted_at;
++	hwc->last_msg_id = ctx->msg_id;
++	ctx->pending = true;
++	return 0;
++}
++
++static int mana_hwc_response_result(struct hw_channel_context *hwc,
++				    u32 command, int err, u32 status)
++{
++	if (err)
++		return err;
+ 
+ 	if (!status || status == GDMA_STATUS_MORE_ENTRIES)
+ 		return 0;
+@@ -1058,108 +1252,87 @@ static int mana_hwc_response_status(struct hw_channel_context *hwc,
+ 	return -EPROTO;
+ }
+ 
+-static void mana_hwc_finish_request(struct hw_channel_context *hwc,
+-				    struct hwc_caller_ctx *ctx, u16 msg_id)
++static int mana_hwc_wait_for_response(struct hw_channel_context *hwc,
++				      struct hwc_caller_ctx *ctx,
++				      u32 command)
+ {
+-	unsigned long flags;
++	struct gdma_resource *r = &hwc->inflight_msg_res;
++	unsigned long flags, remaining;
++	ktime_t deadline, now;
++	u32 status;
++	int err;
+ 
+-	spin_lock_irqsave(&ctx->lock, flags);
+-	ctx->output_buf = NULL;
+-	spin_unlock_irqrestore(&ctx->lock, flags);
++	spin_lock_irqsave(&r->lock, flags);
++	deadline = ktime_add_ms(ctx->posted_at, ctx->timeout_ms);
++	while (ctx->error == -EINPROGRESS) {
++		now = ktime_get();
++		mana_hwc_expire(hwc, ctx, now);
++		if (ctx->error != -EINPROGRESS)
++			break;
++		remaining = msecs_to_jiffies(ktime_ms_delta(deadline, now));
++		spin_unlock_irqrestore(&r->lock, flags);
++		wait_for_completion_timeout(&ctx->comp_event, remaining ?: 1);
++		spin_lock_irqsave(&r->lock, flags);
 +	}
-+
-+	mana_hwc_free_retained_wq(hwc->txq);
-+	mana_hwc_free_retained_wq(hwc->rxq);
-+	kfree(hwc->caller_ctx);
-+	mana_gd_free_res_map(&hwc->inflight_msg_res);
-+	kfree(hwc);
-+	gc->hwc.gdma_context = NULL;
++	err = ctx->error;
++	status = ctx->status_code;
++	spin_unlock_irqrestore(&r->lock, flags);
+ 
+-	mana_hwc_put_msg_index(hwc, msg_id);
++	if (err == -ETIMEDOUT) {
++		dev_err(hwc->dev, "Command 0x%x timed out: %u ms\n",
++			command, ctx->timeout_ms);
++		/* A posted destroy's own target predates its timeout, even
++		 * when an overlapping post precludes retiring the whole HWC.
++		 */
++		return HWC_DMA_RETIRED;
++	}
++	return mana_hwc_response_result(hwc, command, err, status);
  }
  
  int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3e1a861a8fe37bb553b009757e827b19..4ddf9f78ea7b364d6b383fa09c7bf45bc82bf8bf 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -2730,8 +2730,8 @@ static void mana_destroy_txq(struct mana_port_context *apc)
- 		if (apc->tx_qp[i]->txq.napi_initialized) {
- 			/* Detach the CQ only after the WQ object is destroyed,
- 			 * so a completion EQE that arrives before then still
--			 * finds the CQ in cq_table[] rather than hitting the
--			 * WARN in mana_gd_process_eqe(). One grace period then
-+			 * finds the CQ in cq_table[] rather than being dropped
-+			 * by mana_gd_process_eqe(). One grace period then
- 			 * covers both mana_gd_intr() and NAPI users.
- 			 */
- 			mana_gd_detach_cq(gc, apc->tx_qp[i]->tx_cq.gdma_cq);
-diff --git a/drivers/net/ethernet/microsoft/mana/shm_channel.c b/drivers/net/ethernet/microsoft/mana/shm_channel.c
-index d21b5db06e5092d82249fb1053d07f65aa38490c..df9d05062dd57b465bfab5dba0c476867526ed3b 100644
---- a/drivers/net/ethernet/microsoft/mana/shm_channel.c
-+++ b/drivers/net/ethernet/microsoft/mana/shm_channel.c
-@@ -125,13 +125,24 @@ static int mana_smc_read_response(struct shm_channel *sc, u32 msg_type,
- void mana_smc_init(struct shm_channel *sc, struct device *dev,
- 		   void __iomem *base)
+-			  const void *req, u32 resp_len, void *resp)
++			  const void *req, u32 resp_len, void *resp,
++			  bool teardown)
  {
-+	/* The first call precedes channel publication. Later calls refresh the
-+	 * BAR mapping after reset or resume without reinitializing a live lock.
-+	 */
-+	if (!sc->transaction_lock_initialized) {
-+		mutex_init(&sc->transaction_lock);
-+		sc->transaction_lock_initialized = true;
-+	}
-+
-+	mutex_lock(&sc->transaction_lock);
- 	sc->dev = dev;
- 	sc->base = base;
-+	mutex_unlock(&sc->transaction_lock);
- }
- 
--int mana_smc_setup_hwc(struct shm_channel *sc, bool reset_vf, u64 eq_addr,
--		       u64 cq_addr, u64 rq_addr, u64 sq_addr,
--		       u32 eq_msix_index)
-+static int mana_smc_setup_hwc_locked(struct shm_channel *sc, bool reset_vf,
-+				     u64 eq_addr, u64 cq_addr, u64 rq_addr,
-+				     u64 sq_addr, u32 eq_msix_index,
-+				     bool *submitted)
- {
- 	union smc_proto_hdr *hdr;
- 	u16 all_addr_h4bits = 0;
-@@ -144,6 +155,9 @@ int mana_smc_setup_hwc(struct shm_channel *sc, bool reset_vf, u64 eq_addr,
- 	int err;
- 	int i;
- 
-+	lockdep_assert_held(&sc->transaction_lock);
-+	*submitted = false;
-+
- 	/* Ensure VF already has possession of shared memory */
- 	err = mana_smc_poll_register(sc->base, false);
- 	if (err) {
-@@ -229,6 +243,7 @@ int mana_smc_setup_hwc(struct shm_channel *sc, bool reset_vf, u64 eq_addr,
- 	/* Write 256-message buffer to shared memory (final 32-bit write
- 	 * triggers HW to set possession bit to PF).
- 	 */
-+	*submitted = true;
- 	dword = (u32 *)shm_buf;
- 	for (i = 0; i < SMC_APERTURE_DWORDS; i++)
- 		writel(*dword++, sc->base + i * SMC_BASIC_UNIT);
-@@ -248,11 +263,32 @@ int mana_smc_setup_hwc(struct shm_channel *sc, bool reset_vf, u64 eq_addr,
- 	return 0;
- }
- 
--int mana_smc_teardown_hwc(struct shm_channel *sc, bool reset_vf)
-+int mana_smc_setup_hwc(struct shm_channel *sc, bool reset_vf, u64 eq_addr,
-+		       u64 cq_addr, u64 rq_addr, u64 sq_addr,
-+		       u32 eq_msix_index, bool *submitted)
-+{
-+	int err;
-+
-+	mutex_lock(&sc->transaction_lock);
-+	err = mana_smc_setup_hwc_locked(sc, reset_vf, eq_addr, cq_addr,
-+					rq_addr, sq_addr, eq_msix_index,
-+					submitted);
-+	mutex_unlock(&sc->transaction_lock);
-+
-+	return err;
-+}
-+
-+static int mana_smc_teardown_hwc_locked(struct shm_channel *sc, bool reset_vf,
-+					bool *setup_active)
- {
- 	union smc_proto_hdr hdr = {};
++	struct gdma_resource *r = &hwc->inflight_msg_res;
+ 	struct hwc_work_request *tx_wr;
+-	struct hwc_wq *txq = hwc->txq;
+ 	struct gdma_req_hdr *req_msg;
+ 	struct hwc_caller_ctx *ctx;
+-	unsigned long flags;
+-	u32 dest_vrcq;
+-	u32 dest_vrq;
+ 	u32 command;
+-	u32 status;
+-	u16 msg_id;
  	int err;
  
-+	lockdep_assert_held(&sc->transaction_lock);
-+
-+	if (!*setup_active)
-+		return 0;
-+
- 	/* Ensure already has possession of shared memory */
- 	err = mana_smc_poll_register(sc->base, false);
- 	if (err) {
-@@ -283,5 +319,19 @@ int mana_smc_teardown_hwc(struct shm_channel *sc, bool reset_vf)
- 		return err;
+-	err = mana_hwc_get_msg_index(hwc, &msg_id);
++	wait_event(hwc->admission_waitq,
++		   (err = mana_hwc_try_get_msg_index(hwc, resp, resp_len,
++						    &ctx)) != -EBUSY);
+ 	if (err)
+-		return err;
+-
+-	tx_wr = &txq->msg_buf->reqs[msg_id];
+-	ctx = hwc->caller_ctx + msg_id;
++		goto out;
+ 
++	tx_wr = &hwc->txq->msg_buf->reqs[ctx->msg_id];
+ 	if (req_len > tx_wr->buf_len) {
+ 		dev_err(hwc->dev, "HWC: req msg size: %d > %d\n", req_len,
+ 			tx_wr->buf_len);
+-		mana_hwc_finish_request(hwc, ctx, msg_id);
+-		return -EINVAL;
++		err = -EINVAL;
++		goto put;
  	}
  
-+	*setup_active = false;
-+
- 	return 0;
- }
-+
-+int mana_smc_teardown_hwc(struct shm_channel *sc, bool reset_vf,
-+			  bool *setup_active)
-+{
-+	int err;
-+
-+	mutex_lock(&sc->transaction_lock);
-+	err = mana_smc_teardown_hwc_locked(sc, reset_vf, setup_active);
-+	mutex_unlock(&sc->transaction_lock);
-+
+-	spin_lock_irqsave(&ctx->lock, flags);
+-	ctx->output_buf = resp;
+-	ctx->output_buflen = resp_len;
+-	spin_unlock_irqrestore(&ctx->lock, flags);
+-
+-	req_msg = (struct gdma_req_hdr *)tx_wr->buf_va;
++	req_msg = tx_wr->buf_va;
+ 	if (req)
+ 		memcpy(req_msg, req, req_len);
+-
+-	req_msg->req.hwc_msg_id = msg_id;
++	req_msg->req.hwc_msg_id = ctx->msg_id;
+ 
+ 	tx_wr->msg_size = req_len;
+ 	command = req_msg->req.msg_type;
+ 
+-	/* The hardware reports the HWC destination queues through
+-	 * HWC_INIT_DATA_DEST_RQ_ID and HWC_INIT_DATA_DEST_CQ_ID, and
+-	 * always supplies values that are valid for this function, so no
+-	 * PF-specific handling is needed here.
+-	 */
+-	dest_vrq = hwc->dest_vrq_id;
+-	dest_vrcq = hwc->dest_vrcq_id;
+-
+-	err = mana_hwc_post_tx_wqe(txq, tx_wr, dest_vrq, dest_vrcq, false);
+-	if (err) {
+-		dev_err(hwc->dev, "HWC: Failed to post send WQE: %d\n", err);
+-		mana_hwc_finish_request(hwc, ctx, msg_id);
+-		return err;
+-	}
+-
+-	if (!wait_for_completion_timeout(&ctx->comp_event,
+-					 msecs_to_jiffies(hwc->hwc_timeout))) {
+-		spin_lock_irqsave(&ctx->lock, flags);
++	err = mana_hwc_submit_request(hwc, ctx, tx_wr);
++	if (!err)
++		err = mana_hwc_wait_for_response(hwc, ctx, command);
++put:
++	scoped_guard(spinlock_irqsave, &r->lock) {
+ 		ctx->output_buf = NULL;
+-		err = ctx->error;
+-		status = ctx->status_code;
+-		spin_unlock_irqrestore(&ctx->lock, flags);
+-
+-		if (err != -EINPROGRESS) {
+-			mana_hwc_finish_request(hwc, ctx, msg_id);
+-			return mana_hwc_response_status(hwc, command, err,
+-							status);
+-		}
+-
+-		if (hwc->hwc_timeout != 0)
+-			dev_err(hwc->dev, "Command 0x%x timed out: %u ms\n",
+-				command, hwc->hwc_timeout);
+-
+-		/* Reduce further waiting if HWC no response */
+-		if (hwc->hwc_timeout > 1)
+-			hwc->hwc_timeout = 1;
+-
+-		mana_hwc_finish_request(hwc, ctx, msg_id);
+-		return -ETIMEDOUT;
++		ctx->sender = false;
++		mana_hwc_put_slot(hwc, ctx);
+ 	}
+-
+-	spin_lock_irqsave(&ctx->lock, flags);
+-	ctx->output_buf = NULL;
+-	err = ctx->error;
+-	status = ctx->status_code;
+-	spin_unlock_irqrestore(&ctx->lock, flags);
+-
+-	mana_hwc_finish_request(hwc, ctx, msg_id);
+-	return mana_hwc_response_status(hwc, command, err, status);
++out:
++	if (err == HWC_DMA_RETIRED)
++		return teardown ? 0 : -ETIMEDOUT;
 +	return err;
-+}
+ }
 diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
-index 22cb44c1360e0a2a8d845331fff3947ab3c40e69..0f3f38f4c52acf7d68d79e3c551efb79cd5caff8 100644
+index 0f3f38f4c52acf7d68d79e3c551efb79cd5caff8..849c68a1bc9bdf5b535cbe11d59e6502531b2a36 100644
 --- a/include/net/mana/gdma.h
 +++ b/include/net/mana/gdma.h
-@@ -600,6 +600,9 @@ int mana_gd_create_mana_wq_cq(struct gdma_dev *gd,
+@@ -548,6 +548,12 @@ struct gdma_context {
+ 	/* Hardware communication channel (HWC) */
+ 	struct gdma_dev		hwc;
  
- void mana_gd_destroy_queue(struct gdma_context *gc, struct gdma_queue *queue);
- 
-+/* Stop EQ dispatch and disable the hardware EQ if needed; keep its memory. */
-+void mana_gd_fence_eq(struct gdma_context *gc, struct gdma_queue *queue);
++	/* Sender drain; the final wakeup runs under hwc_lock. */
++	wait_queue_head_t	hwc_drain_waitq;
 +
- int mana_gd_poll_cq(struct gdma_queue *cq, struct gdma_comp *comp, int num_cqe);
++	/* Protects HWC publication and active sender references. */
++	spinlock_t		hwc_lock;
++
+ 	/* Azure network adapter */
+ 	struct gdma_dev		mana;
  
- void mana_gd_ring_cq(struct gdma_queue *cq, u8 arm_bit);
-@@ -1154,6 +1157,7 @@ int mana_gd_verify_vf_version(struct gdma_context *gc);
- int mana_gd_query_max_resources(struct gdma_context *gc);
- int mana_gd_setup(struct gdma_context *gc);
- void mana_gd_cleanup(struct gdma_context *gc);
-+void mana_gd_free_context(struct gdma_context *gc);
- int mana_gd_detect_devices(struct gdma_context *gc);
- int mana_gd_init_registers(struct gdma_context *gc);
- irqreturn_t mana_gd_intr(int irq, void *arg);
+@@ -1201,6 +1207,14 @@ void mana_gd_free_memory(struct gdma_mem_info *gmi);
+ int mana_gd_send_request(struct gdma_context *gc, u32 req_len, const void *req,
+ 			 u32 resp_len, void *resp);
+ 
++/* For software teardown of an object whose lifetime excludes HWC replacement.
++ * If the PF's response timeout has retired the object, return zero for
++ * local cleanup without filling resp or implying a PF response.
++ * Callers needing response fields must use mana_gd_send_request().
++ */
++int mana_gd_send_teardown_request(struct gdma_context *gc, u32 req_len,
++				  const void *req, u32 resp_len, void *resp);
++
+ int mana_gd_destroy_dma_region(struct gdma_context *gc, u64 dma_region_handle);
+ void mana_register_debugfs(void);
+ void mana_unregister_debugfs(void);
 diff --git a/include/net/mana/hw_channel.h b/include/net/mana/hw_channel.h
-index 113b01325137bfbab4a0b4c42f1ee883dbcbedb5..fc2c26f809047703244ffd30ff4a7a115c682617 100644
+index bcaf276976a81dca825ee08804a3b2fa5ee24a9a..6ff445da89f443f06eec4d95fbab33eab0486f3e 100644
 --- a/include/net/mana/hw_channel.h
 +++ b/include/net/mana/hw_channel.h
-@@ -185,6 +185,8 @@ struct hw_channel_context {
- 	u16 hwc_init_q_depth_max;
- 	u32 hwc_init_max_req_msg_size;
- 	u32 hwc_init_max_resp_msg_size;
-+	u32 hwc_init_max_num_cqs;
-+	u32 hwc_init_cq_id;
+@@ -4,6 +4,8 @@
+ #ifndef _HW_CHANNEL_H
+ #define _HW_CHANNEL_H
  
- 	int hwc_init_error;
- 	struct completion hwc_init_eqe_comp;
-@@ -200,11 +202,17 @@ struct hw_channel_context {
++#include <linux/ktime.h>
++
+ #define DEFAULT_LOG2_THROTTLING_FOR_ERROR_EQ  4
+ 
+ #define HW_CHANNEL_MAX_REQUEST_SIZE  0x1000
+@@ -166,15 +168,25 @@ struct hwc_wq {
+ 	struct hwc_cq *hwc_cq;
+ };
+ 
++enum hwc_state {
++	HWC_STOPPED,
++	HWC_READY,
++	HWC_TIMED_OUT,
++};
++
++/* inflight_msg_res.lock protects the slot and the SQ producer. */
+ struct hwc_caller_ctx {
+ 	struct completion comp_event;
+-	/* Protects initialization, output storage and response state. */
+-	spinlock_t lock;
+ 	void *output_buf;
+ 	u32 output_buflen;
+-
+-	int error; /* Linux error code */
++	int error;
+ 	u32 status_code;
++	u16 msg_id;
++	bool sender;
++	bool pending;
++	ktime_t earliest_expiry;
++	ktime_t posted_at;
++	u32 timeout_ms;
+ };
+ 
+ struct hw_channel_context {
+@@ -197,18 +209,25 @@ struct hw_channel_context {
+ 	struct hwc_wq *txq;
+ 	struct hwc_cq *cq;
+ 
+-	struct semaphore sema;
++	/* Wait for a free slot or channel shutdown. */
++	wait_queue_head_t admission_waitq;
+ 	struct gdma_resource inflight_msg_res;
++	ktime_t last_post;
++	u16 last_msg_id;
++	enum hwc_state state;
+ 
+ 	u32 dest_vrq_id;
  	u32 dest_vrcq_id;
++	/* Normal response window, sampled at submission under the SQ lock. */
  	u32 hwc_timeout;
++	bool timeout_query;
  
-+	/* Once ESTABLISH_HWC submits the queue addresses, a setup error
-+	 * does not release them. The PF may still use the rings and buffers
-+	 * until it acknowledges DESTROY_HWC.
-+	 */
-+	bool setup_active;
+-	/* Once ESTABLISH_HWC submits the queue addresses, a setup error
+-	 * does not release them. The PF may still use the rings and buffers
+-	 * until it acknowledges DESTROY_HWC.
+-	 */
++	/* The PF may own the HWC queues while this is true. */
+ 	bool setup_active;
++
++	/* mana_gd_send_request() callers, including waiters; under hwc_lock. */
++	unsigned int active_senders;
++
  	struct hwc_caller_ctx *caller_ctx;
  };
  
- int mana_hwc_create_channel(struct gdma_context *gc);
- void mana_hwc_destroy_channel(struct gdma_context *gc);
-+void mana_hwc_free_retained_channel(struct gdma_context *gc);
+@@ -217,6 +236,9 @@ void mana_hwc_destroy_channel(struct gdma_context *gc);
+ void mana_hwc_free_retained_channel(struct gdma_context *gc);
  
  int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
- 			  const void *req, u32 resp_len, void *resp);
-diff --git a/include/net/mana/shm_channel.h b/include/net/mana/shm_channel.h
-index dbabcfb95daf3e87b39a657e3a5f23a1508d4f31..c8daa61fa759e167a97059887fb88a8b9626ed8f 100644
---- a/include/net/mana/shm_channel.h
-+++ b/include/net/mana/shm_channel.h
-@@ -4,6 +4,8 @@
- #ifndef _SHM_CHANNEL_H
- #define _SHM_CHANNEL_H
+-			  const void *req, u32 resp_len, void *resp);
++			  const void *req, u32 resp_len, void *resp,
++			  bool teardown);
++int mana_gd_test_hwc_eq(struct hw_channel_context *hwc,
++			struct gdma_queue *eq);
  
-+#include <linux/mutex.h>
-+
- #define SMC_APERTURE_BITS 256
- #define SMC_BASIC_UNIT (sizeof(u32))
- #define SMC_APERTURE_DWORDS (SMC_APERTURE_BITS / (SMC_BASIC_UNIT * 8))
-@@ -13,6 +15,9 @@
- struct shm_channel {
- 	struct device *dev;
- 	void __iomem *base;
-+	/* Protects base and complete aperture request/response transactions. */
-+	struct mutex transaction_lock;
-+	bool transaction_lock_initialized;
- };
- 
- void mana_smc_init(struct shm_channel *sc, struct device *dev,
-@@ -20,8 +25,9 @@ void mana_smc_init(struct shm_channel *sc, struct device *dev,
- 
- int mana_smc_setup_hwc(struct shm_channel *sc, bool reset_vf, u64 eq_addr,
- 		       u64 cq_addr, u64 rq_addr, u64 sq_addr,
--		       u32 eq_msix_index);
-+		       u32 eq_msix_index, bool *submitted);
- 
--int mana_smc_teardown_hwc(struct shm_channel *sc, bool reset_vf);
-+int mana_smc_teardown_hwc(struct shm_channel *sc, bool reset_vf,
-+			  bool *setup_active);
- 
- #endif /* _SHM_CHANNEL_H */
+ #endif /* _HW_CHANNEL_H */
