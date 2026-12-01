@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796152469;
-	b=vgpPlWahHu95mjlIPn89X+t/sutKAGrdfnfYb5uALxSjU5g3cPd1nllQSFiutzQO3kWW
-	 cTF42BBrurx5TPC6NE9JdsQCR7VU9nKpwo3ADfd9d0+IiC8fQfiMyJG0bRUTSdvp+yxe8
-	 /W4fJgL4m5dNuDHWVt1q7Byj9KUh2Kj270PiyS5L7mRtJ1rDcvwouCAOtaN9pURpYb0k7
-	 u6voPFu74Co1B8IDrvKwo2CUhfGwdPZMrfvKHNJqSuXdtmsgZge6o7wIYGTDbL4AX7TvL
-	 4k8PxBCKTc0pm5zRmq3lt4kRWcqDIi3VoVVvZMIJP8+03dkEShtPXGlX2wY5m444Z9Q==
+	t=1796152982;
+	b=e7UfxjV/h6rF2m5f7/zfrha7v8j2O73PN4hqwXGxSE4CVCDZ6aZFm8qXhKfLZrwSzv4e
+	 QxiCxucSk9dvY80pVznMMUtKmQszgg0HHZLuRgOb3SboBxnvf88Obmx+X+wnppfavV2wS
+	 OATrZ512hDQPd10Pa1XWZH6X9CqzXWd6wbUpzvGYR/Oiip3yDT6W4Lsa811Y9XZ1y+2Fu
+	 JV7l/n8VFB3M8PwIMOEH98yWkOvRZ+4GsXkUmrODi2rid3uNqN4gD5flHWuatD5fYPXw1
+	 eOAlg4i5CoHWOSDTwcLc8eFSDiZsSoeSQFOKacrDYlAuMMtWHawjG69iQ4y7wnOlJzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152982;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=V7lxnMIriXniyg0ZGbX3+sF7s3X+IrB6CHn19fzAoYg=;
-	b=5Dti/PurPoI+0hpJXu3kCWu5cC80v6QDq84hHO9g/StTQWhbD9Pdt657gwBsiyZBEWPk
-	 4XrfW2DuBlpxKW2h8RZDdiuRHDaqztZNCG69UMNMxN3d0V1oq4TyFXy+g9J+KxTKy83Ew
-	 2NkDHD3dXxb01VdN4RItffJWOExdD0JqsmwS5zbmdF/B75VWM4xXQYfR3vRNnpGgANo0H
-	 lY8A1dxJR1vNN9QOaLKgAz850Q3ix5PJ04K1omi6sz5YhyYMU7MBXj+z39p5jjOP63+6H
-	 hLD9AMbaqizQ1nj9gNTa0i69l3fuKB/60RD6g/n/iyH6jbkfRJidIhHsDjM8twlaKIg==
+	bh=Y9NE/9yfuKWdlalo+FBcBawk2j4lZFn6lYs1LpY7QtU=;
+	b=AsId/tuR94JgtmMwArhuXtrZ0cguLLz/PuGozbzjSz1sfj1oXO8prbxfN2357zEr2Ytf
+	 e5YlQjwMxM5LKynA6Y64uR7utf5ouj30Pq3/YAj0tL9MtZgjEks6u9bJUJytWrKO0xKoG
+	 056PgvJMYXAp8kqEgm5r1i7Wlpdq6IX4zg2p/dp0whvH5TDmfpPKhNxEtQwAYs/68viCS
+	 Ga5u9pBRYlBWxd9lbA0vAr6XpFc8vI7hb1GTKFuWiG0DpP3UKKmzrnamEJ+JeW66HYaIq
+	 HeNgq/5fX8YgKSgTI4rFq2ajPzLQF1LECbKcB5ivCX5IzljYS8Q8b8+1SomZLKClH/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XAN/vEqG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ5+oNvu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130D9606A322
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 19:14:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A29606A31A;
+	Tue,  1 Dec 2026 19:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAN/vEqG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB72D1F00919;
-	Tue,  1 Dec 2026 19:14:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ5+oNvu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69BE1F0089A;
+	Tue,  1 Dec 2026 19:23:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152468;
-	bh=V7lxnMIriXniyg0ZGbX3+sF7s3X+IrB6CHn19fzAoYg=;
+	s=k20260515; t=1796152981;
+	bh=Y9NE/9yfuKWdlalo+FBcBawk2j4lZFn6lYs1LpY7QtU=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=XAN/vEqGzcXpaJDAGx3Fq7uvx16pe4VV2oviIDZfTYA38DQ6KfKv/4S6RQ6LA0FNR
-	 syEoGCA7Jp8vHuC4ksEJPZBE11pKo0JrmUDsFsXhebeWqaDN9GbWYqkNZg9yZ9Bkke
-	 2Gc3t6aEKwGbMW4DlpBF1ZX1J6sj3ByKWHfpKOWpt+1lv3skFNiPl6ZOXocl6i4Kju
-	 hbw+0rbZJoN8sYbsDufLj/q59LOX6LxutmWwnzez0+kreDhhlANghK554beiaK2FmK
-	 r/VAULahoR2d//xr1qDePMSRlXJpWgBnWKvVmTSCv94yrzCrN1Tk9EfAD1u/XMRFQg
-	 T5MlyuMiIvmeQ==
+	b=OQ5+oNvuAGab1sOUFe9EcWgt5IrBJaouOIg+Ie2FuQ20TuZ1BPvlNfJV7lZ/hqc1X
+	 n5BDn5blaaHnJbKHrdj9QxFhKFXiyRHIIqGeIltIGmSQ3jSF10EM7uhfbh5jGi6DOL
+	 Pz2ZCg+X8A+mk1bGaGN3+yOB+0zxvkQkaZzQ2aV84GhP5Z3cv24nNp/DkrFvhnkuWO
+	 4tjpv249cQKzT3WjO3ONiuYuEYGsz+R0UTzijdoacT71kaTGhc338tueqJ1DnmgCvH
+	 PmLRiSPBuC7sI+8eaps85Ib52peU8OPXI6Eib0nJm2/W3qeoyFRyz//V7dfnGm1E68
+	 HV+BO1uVrqE+g==
 From: Leon Romanovsky <leon@kernel.org>
-To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, 
- Jack Wang <jinpu.wang@ionos.com>, Zhenwen Liang <zhenwenliang@google.com>
-Cc: linux-rdma@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>
-In-Reply-To: <20261129024708.279044-1-zhenwenliang@google.com>
-References: <20261129024708.279044-1-zhenwenliang@google.com>
-Subject: Re: [PATCH] RDMA/rtrs-clt: Fix a lost wakeup in
- rtrs_clt_put_permit()
-Message-Id: <179615246435.444380.13171212813194430901.b4-ty@b4>
-Date: Tue, 01 Dec 2026 21:14:24 +0200
+To: Jason Gunthorpe <jgg@ziepe.ca>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Edward Srouji <edwards@nvidia.com>
+Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linaro-mm-sig@lists.linaro.org, Chiara Meiohas <cmeiohas@nvidia.com>, 
+ Yishai Hadas <yishaih@nvidia.com>
+In-Reply-To: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
+References: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
+Subject: Re: [PATCH rdma-next v2 0/3] RDMA/mlx5: Support pinned revocable
+ dma-buf import
+Message-Id: <179615297780.446826.7403965973568984703.b4-ty@b4>
+Date: Tue, 01 Dec 2026 21:22:57 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -64,21 +68,24 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-d2b70
 
 
-On Sun, 29 Nov 2026 02:47:08 +0000, Zhenwen Liang wrote:
-> rtrs_clt_put_permit() releases a permit with clear_bit_unlock() and then
-> calls waitqueue_active() without holding the wait queue lock.
-> clear_bit_unlock() is a release operation: it orders earlier accesses
-> before the clear, but it does not order the clear before the later
-> waitqueue_active() load. The comment on waitqueue_active() in
-> include/linux/wait.h requires a full barrier on the waker side for this
-> lockless check.
+On Sun, 29 Nov 2026 17:25:07 +0200, Edward Srouji wrote:
+> Today mlx5 imports every dma-buf as movable. The mkey is sized for the
+> worst case, one entry per PAGE_SIZE of the dma-buf, and an invalidation
+> zaps the mkey and relies on ODP page faults to map it again. This makes
+> dma-buf MRs depend on CONFIG_INFINIBAND_ON_DEMAND_PAGING, and wastes
+> translation entries for exporters that never move their memory, such as
+> when GPU or device memory is registered for peer-to-peer DMA.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] RDMA/rtrs-clt: Fix a lost wakeup in rtrs_clt_put_permit()
-      https://git.kernel.org/rdma/rdma/c/7255edf9367014
+[1/3] RDMA/uverbs: Permit dma-buf export to work with pinned importers
+      https://git.kernel.org/rdma/rdma/c/fd94c97b8495c7
+[2/3] RDMA/mlx5: Move dma-buf MR init out of ODP-only compilation
+      https://git.kernel.org/rdma/rdma/c/a460c35a999e00
+[3/3] RDMA/mlx5: Try pinned revocable dmabuf import by default
+      https://git.kernel.org/rdma/rdma/c/bd3cf336bedb1f
 
 Best regards,
 -- 
