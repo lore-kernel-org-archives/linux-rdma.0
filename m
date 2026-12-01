@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796108823;
-	b=Dgk47kBWzPNsZ22SesDJlCrsRZm0SjZKiOZYzPIP/RvCfdjaLTCxXcqRnmgGH8ECmLa+
-	 N+LD4ERMWzjreOpyH6DcsA46eTjmiF8ji5yKZwlPZD4Cmp+EihwbKl0OoqgNYNKVffbWQ
-	 w9WkJrrCbsdDUrEwMX71YclfI6w3CfIKwheix1DQ0b3O+O7GOcDINPgVEhljBMGetvCRV
-	 krboqLfUH8nYqVpnOEW+ngej8ID7k+O3U6+2E+JQqy9RUUeRGTpTwf/lXJbiJ+Gy769bK
-	 4Onx9D91JKWjdYplwVKV++x3hV+eKRULJy56RcRqUtXcSgbgei9e4NTeuXbODxXrOuA==
+	t=1796108839;
+	b=dAcFRwmi9d3t2p9v3I/LF8dC8a1a800n7mkUEokoy2Et09rO7ipD/lyexXQnS1g2kMiq
+	 CuOWI5ktKV6X6N9nvxaJEord040Hksd/FEycqyLCCk1XLO2fq33ML4G0M9gPSCoN2edS3
+	 CWGlVixX4WmMuUMFYGuLXY8JiysyMvpPEyY/+01tgnxadWaj8rzUsBcWbMRVh7ZlLRV7j
+	 J3OG1crrB/rD5jMGWrtk+/fExArnRn1XriAEor84DSF4OorJ87pbJkRWICB/erTmx00tu
+	 tajFbxRo9dFZ5rfYWkq364fijh9MvMKJXfyL8ZboMUHtXl0xTnFTv1cjOdtFrdVIanQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108823;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
-	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108839;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
@@ -25,65 +25,62 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vT7tgetKw4Nrcjvi4rge7+22u1U5ikhlXNnnScb00s4=;
-	b=r+wBlmMKnoTkRHAMo5DvzOD2frTjyvuGuak+b7cueGxlT6Swm766NOSsJCAMsI2OeFby
-	 SCN8gWrNvxF6ezAA6tl/d1wKLAhDturGS5uQlxA+RVUpg7sW098B/GctoS5bgdYO+b5KX
-	 bWEJ7kqkvs0jKSmsUJvXE+y0QSaI1QA+ODY7oF2ImS/oCXfpyvbO5wZJojkKrRiPRPRFi
-	 eElrN4xQM3+/E0AQR5/yJLCClztWovXQ3PjgvEOjOh91JybV/Pf85YEvd35/uecOrFcBc
-	 ninwG+iMvokBn/xDKkajF2ymNvVHjSUxn3mmykRTfK7Xkm4TeDebLJGgN5hxkhW5wyA==
+	bh=knTrxU72mlu9eLiSZedTuEocFk1HrNuc+f75Jub0rCU=;
+	b=WHBk/Irp4vkv8O9LDBBf9F3APJYNp57MynDdW7mGcu6pRP4J8304hBejHlPC5NeHjHCF
+	 u7KxwW+jFEjvdz3ZuYNo1p+WdY694gvjb1nkppt4kVMP2t+Tl09qKvZnmJbEloSEmhFbe
+	 a1fvwnmWzwucTv8BaW6VHyljMnwBGs3x8YrX6BCcXGMPJOgFmfbOEJuX5ETWQUGB5mx8G
+	 0A16kSkp443YYC7hEkhquHBmu8vDViznuB+SiF7ix6ZldQF8VXsObjb9GgU7Kpjf9zUmd
+	 Ys/5eOOr2zV1Pc4/GMo4Uo23CUXoI1efcdhfrY2aM2erxm4Gz45CoQM60XUCFbkqjAA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lWBqy65d;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.47
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011047.outbound.protection.outlook.com [40.107.208.47])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OWX6YvF8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.28
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010028.outbound.protection.outlook.com [52.101.193.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8EB606A31A;
-	Tue,  1 Dec 2026 07:07:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C8EB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE66C606A695;
+	Tue,  1 Dec 2026 07:07:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE66C606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lWBqy65d
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OWX6YvF8
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=psPujPyiMdK367l8nsTf2CBMEKZS1ObAjmyC3+KTmeJ8k78JrcrKxnCM7LHUctdP9VL1G8a56EqB0+uHl/NyOkIZIHz14RCdS7aIiCM0Ph7NVUU/dbeNSdsDElL7CI9QXJqTJGUINluxxO4q0I6gtsxbia4bYlz0hLhvtXlZdor1VlIoa3peNfXQKnoSEwHqwyIX7ceia1/IHHCRfYJwQxwQvBy98OmE+bJdwQQn9eEbhe+8iBaIMrQDaC500pA7rxznx95iCeH2J3ticpfToiYTaQBC5PDbCRBZFTsQ8lJNYUKKqAnTUuNjvmk9n6tlFkHs/639jkQIdRCqUDLunQ==
+ b=KFarno866Ct7F7LvZXlH0pfBCoX4rix9Lh49VlEEonbRBG2jRrEGlrRJZa/pgB2Tqq1lft9o/Gy5uOmrVVBzGLxM9+ycnkRxlFpFsVVUakJA2Tzi6bvj1aYARwBLaybKvC+J5QDTXAQGGmXpuNOYx6dXW2qdP+5FWowmyrxT5iqymvdiSfDnqWRBOPlbLld+zzGSdoPZgaSQHCDXyfuR0TMF6rsgC9P7nVczfLIvxPSHq6m/x8HWXvIH09pYgl20CrUc5SKJBmxYKwEeB8GK0JV2eiUG/A/3GV2UquQEJKM2iXuwr/hYTciR96nmI8dbn3omSGOxC2FBNA550W2Q3w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vT7tgetKw4Nrcjvi4rge7+22u1U5ikhlXNnnScb00s4=;
- b=gToQkUeQkWMK/FWVHyqNZzpmsTw7DLMUJ2do9UENC+uc/9D+uul2Nn4t9fkxLzPAAtqX5Ciurajg/PWUoPHynXqyNirFzWJScHCK1OItbBek/7ZJZ6S5yM3odRZyt2grk7zPI35G+ItIHbxnzqo+72yjoHZ2Q3TsnErWY3uiLmIAeQ9RSbw+Squ9PjSwmaWH2fIt4XKKmjcTXrZRnCyVnmTmssKIhwg/XxWE/WaAUyA9x2X0lpoCO7a4AKZMD/7gOLjw+67g6a1EGJqKPAsXMPRzpzF+vFpigQD+XXjlIZZ0oxrtNQ0ohlUzpy1e0I3qMtr1zfmHvKhSWOSmK/VnHg==
+ bh=knTrxU72mlu9eLiSZedTuEocFk1HrNuc+f75Jub0rCU=;
+ b=BmERNp1ltCa0bjE3Y0Td9axCwM/shxpGLrwtcO1haEpf+m60pMCUqx9owhtRPLvjEgbmqeFOna0Ble/iZNPZr012HgUXXFgL7HB3yE88anpUzvcKBpVuHRYzYXEW8+2PUXRMaWLZm+W4euc7NNSSBhfe6P2/2TgKfou7IWAYu7tAL04CXuMeYeZJKtcuLMdRpa7feUfH8xsjewwl5aW9ngqqe0yZE8z5H/QobDmv6If5q9HBbsVAhhmxL0FErQyt3hIbNObFbCSGSC2M/LOHNPLGWIscejUJAexAtbXKCdqkYkTx2cDjbdOEpWylbvM66Ah3d3g7scUWo43jjawj8g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vT7tgetKw4Nrcjvi4rge7+22u1U5ikhlXNnnScb00s4=;
- b=lWBqy65dfR17FssTRx6E2ZvFgPXeuyoxWP9CRZPHsxS6ExZ2J+zvM+Nkn+TPOrwBLstjwJH6hq7MXqRb7Ju1GEgUTWBkaCzvX9DXRqw+W443LWg1IOgwTnPFYC376gTp1AMP87A1LSX/d5IgdvhP/FWFKZIWFUes7KtlaIBWMxho1osK8wQOVw6m2wlMzvhi1koS0mf9cofpqvoUSF61lZhmP9LCa0AC8n0JeQixthYweGP97dAIivO3sLYnU0m9vym/F57kIkfSSjANEubc2uis8rQqE4+AD/AeYQppJHQYNZV5NJgcqTadf4r3oaJ9rNd140WuJBSV3C3qoEBk7A==
+ bh=knTrxU72mlu9eLiSZedTuEocFk1HrNuc+f75Jub0rCU=;
+ b=OWX6YvF8OFdcrp/ISL0MXgTlEuAS8OKL8Wvc+9BrkBytKAJoFqQSdGFTmDC55vraKtOCwJR+MpjaH/LXrdk7UgUuxrefyE+yKYCGiVa2OxH+LGWDEl2q1clJoR8WmGy83gnSRpHwCi/zgHxsAgLHrZe85N/s/iTaSOAc8LRt0zShTfCKRjXGYmxCtA3pG+AA/kcs70mz2SpTCsCe0aYI/EWsHUCEaTGJuqx4PxjSl5STsapcKr9AthjALg5wyMFczGoyVES2NdkSm7xT32fTDS14FffbW6LjEYBsGtC+5Erw1/zhExD7Atj3KCQnrR0OE77r8CMub5D7/wjsLQS9ug==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SA3PR12MB598757.namprd12.prod.outlook.com
  (2603:10b6:806:52d::14) by DS4PR12MB9564.namprd12.prod.outlook.com
  (2603:10b6:8:27e::15) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 07:06:56 +0000
+ 2026 07:07:09 +0000
 Received: from SA3PR12MB598757.namprd12.prod.outlook.com
  ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
  ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 07:06:56 +0000
+ 07:07:09 +0000
 From: Alistair Popple <apopple@nvidia.com>
-Subject: [PATCH RFC 00/16] dma-buf: Introduce dma_shared_buf and
- dma_addr_list to replace sg_table
-Date: Tue, 01 Dec 2026 18:06:16 +1100
-Message-Id: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
+Date: Tue, 01 Dec 2026 18:06:18 +1100
+Subject: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOlxDmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwND3ZTcxKTStPjijMSi1JR4ELPMML4iNb4o2VTX3MDMMhVEmCeaKAF
- NKChKTcusAJserRTk5qwUCxEsLk3KSk0uAZmrVFsLAAvFJyqEAAAA
-X-Change-ID: 20261201-dmabuf_shared_buf_v1_xe_rc5-7069e70697a4
+Message-Id: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
+In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
 To: Karol Wachowski <karol.wachowski@linux.intel.com>, 
  Sumit Semwal <sumit.semwal@linaro.org>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
@@ -107,17 +104,17 @@ Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
  Karl Mehltretter <kmehltretter@gmail.com>, 
  Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com, 
- Alistair Popple <apopple@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>
+ Alistair Popple <apopple@nvidia.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108809; l=8011;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108809; l=10194;
  i=apopple@nvidia.com; s=20261105; h=from:subject:message-id;
- bh=Twbem3TCwaKWIkE647LJt9DY635YonkoMw97dYeBC2Y=;
- b=YB0zzYgDz5SCz13gbTpay+q+PuG+50CpnXuzJZYrjeNkP5UBQvXXNa79Gsu6SuZ4aMexeM8R+
- tv6sD6VuiL2AK+MMFCpqBVvmn2ni6iR2HIHLzmAA6Wapt1a7/2CZP8w
+ bh=CNwYbEvRGdVxQy7pnBfqZcx8iggYVBbf6BsCDujsruQ=;
+ b=8loBy5Z01t/iuQfM+SIopjO5SOzpRVwxQvk0HkSp04WcrBZ7nTWa1qM5PgBl7YjYVlYH9d9Zz
+ AF5Y2NVv4aWBb7AT7/h+IsTtHWIEnfti1aeTu2wWRSe+YGWkddaBwlh
 X-Developer-Key: i=apopple@nvidia.com; a=ed25519;
  pk=WdWPT9rAq3YNfXldbGv1NSGVLGxzQGFGJvRUiShhNqs=
-X-ClientProxiedBy: SY6PR01CA0148.ausprd01.prod.outlook.com
- (2603:10c6:10:1ba::12) To DS4PR12MB634945.namprd12.prod.outlook.com
+X-ClientProxiedBy: SY5P282CA0158.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:24a::26) To DS4PR12MB634945.namprd12.prod.outlook.com
  (2603:10b6:8:514::7)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -130,217 +127,359 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DS4PR12MB9564:EE_
-X-MS-Office365-Filtering-Correlation-Id: a1f7818c-432d-42a9-5964-08df4f79aee4
+X-MS-Office365-Filtering-Correlation-Id: 802b4ec1-9583-465d-619d-08df4f79b72c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|11063799006|6133799003|261009223327099003|261009220027099003|261009221727099003|261009223027099003|261009221227099003|18002099003|921020|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261102130727099003|261021135927099003|261026121527099003|261021123027099003|261021121427099003;
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|5023799004|11063799006|6133799003|261009223027099003|18002099003|22082099003|921020|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261022105027099003|261102130727099003|261026121527099003|261021123027099003|261021121427099003;
 X-Microsoft-Antispam-Message-Info:
-	glCZSqeFf61hqUFkGqWcxYMALELJyBJeOeUz4vplmmmr7qY6SEUd/NsRKfk2vr06jOcOTmlUA1ahdEREaGm+z4BZAR9Pjq6ytetVfAj8Kctl4lDYr5GoArUgJBaUNfgIhrc3A033NJBO4CxVkkWIFjtRJrgc1Jgodk7SgbUqb/RLfGq77XLpFDPE5AxkNrQtzG1gxyXqHDp/XEwabVkBbn1IKubFJXVu1+b95MVAytkcGZ5OW2YEqP1Q8nFM1TAahkzkM9NIhtGxpXmLlXxPTeOktLIo3ARu3C+tXCC0omb/9NMS7OnSh4/N63J7/QNB4wRWTNhFSQ9NakXKn0ZRzCfsQApK74va0GY4UYJUtUXlVmdn2pSgrVB1zaGTcAA5yCq/ux29MPixAxqgU4Z5Yu9FBCLFQsvXHYalpZg5g2n66AMVd+NPpd7iaOUTWFeqeyVHWwSIPBBeanEbd6kdlFiLkun7TjpI5Tl8i5x8UXrNMjSWdY0Xw/4yY1GfiwnHLTu8TgcuiO5esd75lrDv+tuDoIBuhKxIhcUmmM7mNUtO+pHoisOK7ghLBq9YqY9/74naH8cP9Iqq30aNqvPB/uvU8baT1wsjri2AQmx3sK4BBihbzjQNx1+BMDsLJx6DdOCQALeoWL22fko9ej7SDsx7/d0ka2bsDYGV4YrpY0wIgtoSOebXxrDZFIpVb7YFOIKu/VX5R3zLEz2QOYfwXQ==
+	QLcPqz99IbZHgGQ3dneqgamhqJRulKnkpjprNqw/mJc7riM1QeEUmy1Je5kY5J/UtcSfriA1nFzhEV/UnEiHdqTRP3GDduWnhTSNGrt8Bsye+JQsNE8CLAn6kb3qsSfow+mhzs5465iWDYLHYE+cM4zl+oKmiU3+jSW/nO8iUeE/kmrqQ5NH5BvEvmX7z0cf5Sc3LKYmLuSoiRCMBvZEC8d/92Na+DsH27MP+/eChWG6g/RU4QSCQErZgeGce6TT8Sh+Wm7011aIrfE3za0qTVkldxekoTQqflSWWIuB2U3a8WwZSx98ZJ6FzsmttN4/kUY1jE/jm72TE25tm12f3OVSY1nodgLxka6SeHXl+d7P/dQ8BO8ikBzT8hQb6CwgETiIXiXfMDCLcHgvt2g5aP1pej6CUh9/xHh7EsaLyQbYuGNS5UnIoIfgcpM0dBoKvMTqoAQTtPbFFOUt9OTpHnvFwkhcrNuXRoIuXbSat5Zvdm+FHQLleznQjL/Vicydk1c0kx+I1+8VqoP8xTq9nx9nE8XexoxSk4Sie0NZ7prA6bDSczM9oW6UOBOY2NEkl9LqfDRnCnb8z88CZkbi2qbmjTf025fzYABe3AcykmKbRH6kPsN24KTltNaqfGCrEyScAkrb0dL5GLkqk1rYKX5XpfXNT7dnobSGpQWKvwfWoP8Hnc5B4XR9z/wb52PQxVd2KQX5Gx9vI2j+vQbJYg==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(6133799003)(261009223327099003)(261009220027099003)(261009221727099003)(261009223027099003)(261009221227099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102130727099003)(261021135927099003)(261026121527099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261022105027099003)(261102130727099003)(261026121527099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?b1VnNmVzelFaWDY5d3g2ZkZ6VVVzdU9PeXVBMjIyUkJETmp1TkJCbWZQMTN2?=
- =?utf-8?B?ZTFQVm90YTQ2M0t2V2VhMTBOeWVkNk1DcE1xMkVFNjRMOWpFaXA0dXhqWEN1?=
- =?utf-8?B?a3R1UXRPZEpodGpMTTNETEFGcGxqKzRZWUp1bGNUUXl6bHIwdVUrcUZiQThT?=
- =?utf-8?B?NnBJMjJmZEFLN0hDT291NG1DdU9YUU9GRUR2elNHOGx5Y1dob0JPSFpCNlJL?=
- =?utf-8?B?czl2akY3QVYrdmZqN0RLOG5zWDk1cVp1aUtIbE8vazlUSTE1ZUhlVDV5NG5E?=
- =?utf-8?B?bVZ5VmRBcnBPbnhLTjh5ZU41TkxjSUNHUlBiQkRWMjN3L2NwNHJBY0R3Si9J?=
- =?utf-8?B?eHJNWHNmZjZ2Um5zSElDVzNDZWFadThPTzJFbVFXcVo3TVkrNE5hTlh3UlF3?=
- =?utf-8?B?aVQ1d1lNWmZlc3MvcW1WUFVwOUJkTXExQng2dk5wSjg5TTkxV0JIczRqckVh?=
- =?utf-8?B?MHpBVW9KQzIreGZvQ2dDOFUwSzYyYzNTVkZjc09TQ3M4UlNUVmloS2hhM3ZT?=
- =?utf-8?B?R2ZSNmJmOUZTRUxlVE9IQnZPU3YvcElubXkrRTdDQVhWY0JGYXdvdUs2b0hN?=
- =?utf-8?B?NEorYWtzN0xxL20vSUs1K3FSdlhLbmtMc0dyNmNJbXgwYmpTR3pzZjVYSlpx?=
- =?utf-8?B?MmdTeUVpTXBLNUdMdTZVbWhGMmpIeFhQcVpxN1hpY2NjcUxRdFQ1RHE2WFFo?=
- =?utf-8?B?alZ4SDZMTndjYVNRSHMyRzJrQUZuQ0Vabnk0M2dEOTFoc1I4cEx3SzhjSDA2?=
- =?utf-8?B?MERLNUxjRTZOYityL21TNkw5Zksxb0t1RVl3cGxhbUw0cElWVGFzQm9XZms3?=
- =?utf-8?B?bzFuZ1dLZ0tFcHl0UkVKMWY1OFVVSHh6U2ZnREt1OHJaNUNEYWhwZVFyQlEx?=
- =?utf-8?B?ZnRlMFJuYUhYOHNadVhvZCtYbjF5Uzc4NUM2ZWczdUJMd2pIUVBpVVhtY0I1?=
- =?utf-8?B?ZWtsYmQ0SldGWEdkT3F5MUMyQ055V2o4dEdId0RTS01vV2lmWmc4U0h4THBq?=
- =?utf-8?B?Q04zcTRRMWVFbi9mWnQ0cHQ3N203SE1xSWhaTzJwd2tIQ0oyenk0YjBxcGRJ?=
- =?utf-8?B?L0diMzJuNk9FcmFRVVp5cTJud3A1U1BnVHY1SnBDZEhIUUZQQUxmdmQ1c3FR?=
- =?utf-8?B?TzdNRjdDK1V4NTE4YytPMmczSCtIcG95V3d4eXM5NGVQMlVuZlBZODFLRXFT?=
- =?utf-8?B?cGZ6SFRTYVhUMDJoZEtDdjFVckRYbEh6RXo5em9mZVlEYWo2cmdBZW9RamV1?=
- =?utf-8?B?UFZkb0grVzhkSERkYVAzUE0xUlVyN2NSM2d3TDFJeVpmNGE5ekQwYXQvYlFw?=
- =?utf-8?B?R0NEM0pHLzFJc0l0anZwdEFUeW9lTkc1WStyWTAzd2wyeGUwKy9jQXhmaS9M?=
- =?utf-8?B?bHFrZGZDVUIrN0hPcXd2d3k1bG5SUklSNnBoL1BKRzFpUndDK3pSNXFPSWhK?=
- =?utf-8?B?ZEV2aE8xYnZRSkw1aTJpSWRDR3hpNi9mT241aEJzRlRxenoxR1p1Z01LNC9U?=
- =?utf-8?B?MUFIajNDRnJhVmNINHd6QmtEU0sxYk45VlZGVmN5Q1FUemlWcmd2SXRZdHVr?=
- =?utf-8?B?OGIweE9iRXZNKzR1V25XbWErVWRRdk8rV1ExV2FIQlVXWUJFbVR0L0xrNnBX?=
- =?utf-8?B?ZEM3dnlreW9XYjRnV05iMEE0RWpKMlRnOFpicUFhbVBlTFIwMlpFTEYvVVFz?=
- =?utf-8?B?WDRMakdFejBCeURNdzJhbEc0SHdlMktuWmNXUGhVQjIyVTdIUzBLb2xrYjF4?=
- =?utf-8?B?ZFZSYlVuN25GcXJYeGQxWm9sN1lnN1JPSTNReGFlbWdsNG01Zmo0cnRta1Jq?=
- =?utf-8?B?SlM3RERteHVad21QZ3ZmYlM4QmorM1diWE5sTHl1L3FsMStQWEpTNURzazAy?=
- =?utf-8?B?MkwrdHlLQ1k0STE0Q3d4eXlLUWN6S3VEc2x2d2FhNGJYRnlGMDQxQVp3Y2RQ?=
- =?utf-8?B?ZDZKc0JHWG11RHd5UGljTlRaUlI0cDR2S24vUDVkYXptSnN6RXYrQ1d4TkxD?=
- =?utf-8?B?TFpmaGErOE5VY0lEOHlmaThYQUdkN0xxdmhwQkc3MWwxUVQzSEo2aWE4bEFi?=
- =?utf-8?B?SUpsRDRjS0JlNytPTGJCSzd2SGY1SjRJUnR0VHI2VzJjUmVjdlZUd0xKNVNM?=
- =?utf-8?B?MEY1RTZkZjA1YnRjVmkvOXRSaVZId3V1TStyRXhCeHpXZGRJckdHWGFqZXcr?=
- =?utf-8?B?VjRYQ2JGTHlVZ28zdUZWa3g4L21WNkVybDVIa0tKQjhiVWRES3dUUzFuenN4?=
- =?utf-8?B?NTJaM3FjYi9WNnB1UUF5YUZDdDRHQjBzMWhrZ2Y0alFINmJPYkZjN3NzNzN2?=
- =?utf-8?B?VXg0M29xWFhzemhVZ000dWpwN2hOc2JRcG1rc0V1Y1k5NXhtMG55dz09?=
+	=?utf-8?B?cVl4TXNPV2tnbXlVZTNNbDRkVE1yellpaytCaDV3OVVQcUdydk1wWW5yakhO?=
+ =?utf-8?B?RitMTkpZVFZ0Tzg0RnNETmFyc3B0Z09FQjZ5MlBjY1ZIOTFEems5Vzlvak84?=
+ =?utf-8?B?NS84ZmJVaEVHbkxGTWllcURhbVB0TXBSRzVFV0J5WkNPZHUzWWZHbWtWTURH?=
+ =?utf-8?B?ZmlYL0dWUDdibmlWa2FTNGlnZno4b3pnWGpFQ1lSU3VZNzVFVmcrN2luR0Zp?=
+ =?utf-8?B?eDN4ajR3NzVuYjdwdWhUNFQvQ08xOXE5YVNBeWkyMm1nVnIxSTdIOFFYYjlV?=
+ =?utf-8?B?UTA2dWhqMjlNR3UycExPTHZ5ZmdoL0VEZ3NKemJoWFZNZWFTM2xhUU9KR3F2?=
+ =?utf-8?B?TjlhU2NCa29lZytidEhoMzJlV2FERnRJY3lYdjZxME5QM0xEZUdlUHczOWpB?=
+ =?utf-8?B?Q1N6OG1FdGc0VVhNbkJMT2wvS2p2N3pCS1dXY1VWVDZ2ejZJSXZHZit0YzNO?=
+ =?utf-8?B?dDY2Q1p3VVlRSWMwQ3NkRnlFVVd2aHRMOTVzWGx0dDE1ZUVOdElWV0k5azJ0?=
+ =?utf-8?B?c3M4dzRTbCt3dHI4R3NNUEQ1THRScnJUdHVKcDFKZVdiOS8zSFMwNG41RTk2?=
+ =?utf-8?B?cFAvVHVZVm82Uy82cDVmQ3R1QnRGZ2VTK0R4aFRyMis4d1VKZDQzMFM2NXRI?=
+ =?utf-8?B?WGRhNVdGMWkydDk1d1JCaGxTUG0wak5BbzEveFFVek9wMlV2UnNsc3BPb3gv?=
+ =?utf-8?B?ZlpDWEh4QW9EWmxESmtxWjkvcmJkU1R0am1reFJNZWtaTlZzOGlXa25BSDVv?=
+ =?utf-8?B?TmR6RDgrdTNzazdnZU9sNUZUUmxEK2FHZHkxTExBcysrcHcxVEZZZlBvSzg1?=
+ =?utf-8?B?RzU2T0lFUTFwVFl0MzR5WUd6Zjl4ZGVtbVFyWmZxbnVZOSs3WHkvdG5LbUQr?=
+ =?utf-8?B?SmU2Zy83T09mWGx6MTNGQkNTQWZpRytKTzhrT2RJWWl6c2hMaEFKVkNaMlhR?=
+ =?utf-8?B?WldlUTk4emdiZHJhZGlkZ1o2dXk5bmVjU1BRaVlFaU02djNtSTF4UGc5OHhQ?=
+ =?utf-8?B?ZEs5QTN3WFBiUUEwQ3ZqVmlWQUNoY2NJdEZvUFN0dEdIMEhjQTZDUWFWcE5s?=
+ =?utf-8?B?Rm83OWRWYlZ1QnpvQ0VsK3hFZWhiTXV3UmdPMC8xcjJDS2tRRWVEa0hNZzVn?=
+ =?utf-8?B?U3g1dXlYY09NQnVhUnk2Z1NLSXdnTzNvNlJFVFcxellCQUNyemFHNkdnNTYr?=
+ =?utf-8?B?aXpTN2ZTUU91RGtGdHlCV2Q1aGpwMlFPZzAycGNXaEdsMlpwcnhlTjVDc2Zn?=
+ =?utf-8?B?VlA1Y1pUZ0pLaW90bkl6K2Mrb3V3OCs5OG91SWpyRmRBajNqYnlhNEdGdWY0?=
+ =?utf-8?B?eGxwb05mRzlueVhXRm1IQ245bStnSTdXZE5odHh5Z1dzdjdwUVZ6QzZWY2Jx?=
+ =?utf-8?B?eEY0a3lzYkJpQWRSUzU0UEQ1VUkvN3ZoZlFSSzNHYlM5akpJVGxXbUxNbXBv?=
+ =?utf-8?B?ekRGSSszTlNsMXBHUmlRQlYrVHlkc0JHT0E3bE9vVEtGZnJEaHh2NkJnNE4r?=
+ =?utf-8?B?U2FnclpmUmNtaUovUkh2ZHBjYmRwMkFiWW9Deit1eDJneGNoSWlicTI3Tm9M?=
+ =?utf-8?B?ejZiWU1MRnA5a0tUNm1wa1FBZFh5SEpvcUdGbnpDWWtXblg4YlVBTk1wdjYy?=
+ =?utf-8?B?N013ZGpmT3k4RVRqNlE5Q1lLVS9DVDFzUFAzQ0c0czltZ2ZPeUNTZTNHR2VQ?=
+ =?utf-8?B?OGVZVVh1dVZHZllJVEoxWEVZc3V2MDN5a2pFdjNLTW1iN1pNS2JzTzJsS2s3?=
+ =?utf-8?B?RUV0QVVGYjZQVGNrZXZ2WTlRMVgyOUJKQThXZFBUQk1BbkNmQlpzWlBIN0N4?=
+ =?utf-8?B?WVdwNUFrd1VzVDF4c21JUW5TRnJPZW5UV2VSMmlQeUJRTUVtTFJjNXhLKzBx?=
+ =?utf-8?B?aENTMXF6Q1doZVU1eUZLZUpGdksvSm02NXVTQ1BvV01IN1ZjdVg1UURzQ05U?=
+ =?utf-8?B?LzJBS2hPTitKZm9IbDhlaUM5dGVHR1NqcnBoVTI3Y1lLQjg3T0JOamtUWmNW?=
+ =?utf-8?B?R3VjU010Sk1rU0JVaDJWT05zd1FSM0xzckViRThKT0lJK3BHaVdUQ2crMUtZ?=
+ =?utf-8?B?YWpkUW42R3ZJOWdFb01ONm03ZGpEMXcwNHJKTkhEenNpU0N3ZG90M1RmL2tL?=
+ =?utf-8?B?Q0xCUFgzSnBJNHp5a0d1QUV2R0dwQkJpNnE3YVkvTVpQVjBQUUxaTEpFckRS?=
+ =?utf-8?B?cGhPcGFobkpIM3g4WUFvUVA5V1dTMzhSby9QR2ZPdUd6YWlETWdMR09Damh0?=
+ =?utf-8?B?bDZLQTBpRjlBNDRuMUlkZFRtaDJHNmszTWs1eERKQml5d3ExbEJVbmpJR0xo?=
+ =?utf-8?B?TjA0L2pWakJ5MDlNUnpCVWxtWm5pQ2xuRTBQR2V1clgyWGwyYXVEUT09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a1f7818c-432d-42a9-5964-08df4f79aee4
+X-MS-Exchange-CrossTenant-Network-Message-Id: 802b4ec1-9583-465d-619d-08df4f79b72c
 X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB634945.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:06:55.9448
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:07:09.7117
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xJyQooLmbCuNawKxxHtdbXqW6Yqn0rYI2lI/CTGI6SXt2dDx5eNvO37Qb4QN1Kux2t3FUR/HMNHLgJfwRJjY/A==
+X-MS-Exchange-CrossTenant-UserPrincipalName: a5KHRI6GBur0nsTgOrwW0vYVkn5MDdM4xjPV3o0N5sryilGAtl5fpNQ875KjhoIRCIMe5ej1ANYle3KDOCNqRw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9564
 
-This series is an RFC to assist with figuring out a path forward for
-removing the sg_table usage from dma-buf whilst also removing the
-private interconnect hack in iommufd. This also allows iommufd to map
-other dma-bufs. As this is a prototype of the design I have not fully
-tested it nor polished all the details as I'd rather get general
-agreement on the direction before spending too much time doing that.
+Currently the sg_table is used by dma-buf exporters to describe the
+range of physical addresses to map to the DMA API. This is then passed
+directly back to importers.
 
-It is a simplification of the dma mapping types series [1] following the
-rough plan from [2] which was not immediately NACK'ed. Instead of trying
-to solve both the data-type and buffer placement problem in a single
-series it focusses on the data-types and the usage model for those.
-Buffer placement can be dealt with at a later time.
+This is problematic for a number of reasons. It exposes exporter side
+information to importers and doesn't have the capability to describe
+memory that isn't backed by struct page which is what MMIO such as PCI
+BAR needs.
 
-The Intel Xe driver is converted to the new interfaces as an example of
-how an importer and exporter can be converted to not use sg_table. Other
-exporters are converted as well.
+Add the dma-shared-buf as a library to handle this. A new type to
+replace the exporter's sg_table, struct dma_shared_buf, is added
+to describe a range of physical regions for mapping by the library.
+dma_shared_buf_map() can then be used to map this for a particular
+device.
 
-The basic flow of the patches is:
+The mapping function handles either direct P2P mappings using the PCI
+peer-to-peer core if a p2pdma provider is listed, or system memory
+otherwise. This allows dma-buf exporters to use common logic to
+create mappings instead of open-coding it which is hard to get right,
+especially for P2P cases with complex routing and IOMMU requirements.
 
-1) Introduce a dma_shared_buf data-type to represent a buffer that an
-   exporter wants to share via dma-buf. This contains:
-
-   a) A list of physical locations (PCIe MMIO or system RAM) to export.
-   b) An optional P2PDMA provider only if PCIe MMIO.
-
-2) Introduce a new dma_addr_list data-type that contains a list of the
-   DMA ranges importers need to program hardware. For simplicity this
-   contains fields the importer shouldn't see, but that could be fixed
-   if we want to proceed with this design.
-
-3) Add helpers to convert a dma_addr_list into a sg_table which allows
-   unconverted importers to continue to function with converted
-   exporters.
-
-4) Add two new dma_buf_ops - map_dma_shared_buf() and
-   unmap_dma_shared_buf() - which allows exporters to return the new
-   data-type instead of a table.
-
-5) Add functions dma_buf_map_dma_list() and dma_buf_unmap_dma_list()
-   that converted/new importers supporting dma_addr_list use to create
-   a mapping. This handles converting the results of unconverted
-   sg_table exporters to the new format.
-
-6) Convert some exporters (vfio/pci, RDMA/uverbs and Xe) to use the
-   dma_shared_buf instead of sg_tables.
-
-7) Let iommufd map dma_shared_buf through the dma-shared-buf core.
-
-8) Convert an importer (Intel Xe) to map via the dma-shared-buf core as
-   an example.
-
-Once all the exporter and importer conversions are done this would
-permit the removal of sg_table from dma-buf entirely.
-
-Overall I think this ends up being quite nice, and I _think_ other than
-where mapping happens it addresses most of the feedback at least as I
-understand it. So I would be interested in any code level comments on
-what specifics should change to make it better.
-
-In particular it deals with isolating importer and exporter data-types
-from each other. Christian quite reasonably didn't want importers
-obtaining physical addresses, and Jason didn't want importer specific
-context being available from exporters. This creates a single layer,
-called dma-shared-buf inspired by Dave, which is the only layer handling
-both importer and exporter data thus isolating them from each other and
-minimising the risk of abuse. It also deals with converting to/from
-sg_table so that importers and exporters can be converted incrementally.
-
-[1] - https://lore.kernel.org/dri-devel/20261120-dma_mapping_type_v4-v3-0-c0183a409bdf@nvidia.com/
-[2] - https://lore.kernel.org/dri-devel/awZ_Os1pXelOGaFP@nvdebian.thelocal/
+This is kept in a file of its own as none of it depends on a DMA-buf and
+it could be a library elsewhere.
 
 Signed-off-by: Alistair Popple <apopple@nvidia.com>
+
 ---
-Alistair Popple (15):
-      dma-shared-buf: Add struct dma_shared_buf
-      dma-shared-buf: Add dma_shared_buf_iommu_map()
-      dma-shared-buf: Add dma_addr_list_to_sgt()
-      dma-shared-buf: Add dma_shared_buf_from_pages()
-      dma-buf: Allow exporters to hand out a dma_shared_buf
-      dma-buf: Add dma_buf_iommu_map() for IOMMU domain importers
-      dma-buf: Factor out the pin and fence wait around the exporter's map
-      dma-buf: Add dma_buf_map_dma_list() for DMA address only importers
-      vfio/pci: Export a dma_shared_buf instead of mapping the buffer
-      RDMA/uverbs: Export a dma_shared_buf instead of mapping the buffer
-      dma-buf: Remove dma_buf_phys_vec_to_sgt() and dma_buf_free_sgt()
-      iommufd: Map DMA-bufs through dma_buf_iommu_map()
-      vfio/pci: Remove vfio_pci_dma_buf_iommufd_map()
-      drm/xe/dma-buf: Export a dma_shared_buf instead of mapping the buffer
-      drm/xe: Import DMA-bufs as a DMA address list
 
-Jason Gunthorpe (1):
-      treewide: Rename dma_buf_(un)map_attachment() to dma_buf_(un)map_sgt()
-
- MAINTAINERS                                        |   1 +
- drivers/accel/amdxdna/amdxdna_gem.c                |   6 +-
- drivers/accel/ivpu/ivpu_gem.c                      |   6 +-
- drivers/accel/qaic/qaic_data.c                     |   6 +-
- drivers/dma-buf/Makefile                           |   3 +-
- drivers/dma-buf/dma-buf-mapping.c                  | 316 +++++---------
- drivers/dma-buf/dma-buf.c                          | 452 ++++++++++++++++++---
- drivers/dma-buf/dma-shared-buf.c                   | 348 ++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c            |   4 +-
- drivers/gpu/drm/armada/armada_gem.c                |  16 +-
- drivers/gpu/drm/drm_prime.c                        |   6 +-
- drivers/gpu/drm/i915/gem/i915_gem_dmabuf.c         |   8 +-
- drivers/gpu/drm/i915/gem/i915_gem_object.c         |   2 +-
- .../gpu/drm/i915/gem/selftests/i915_gem_dmabuf.c   |   4 +-
- drivers/gpu/drm/omapdrm/omap_gem_dmabuf.c          |   4 +-
- drivers/gpu/drm/tegra/gem.c                        |  14 +-
- drivers/gpu/drm/virtio/virtgpu_prime.c             |   8 +-
- drivers/gpu/drm/xe/xe_bo.c                         |  52 +--
- drivers/gpu/drm/xe/xe_bo_types.h                   |   6 +
- drivers/gpu/drm/xe/xe_dma_buf.c                    |  55 +--
- drivers/gpu/drm/xe/xe_ggtt.c                       |   2 +-
- drivers/gpu/drm/xe/xe_pt.c                         |   4 +-
- drivers/gpu/drm/xe/xe_res_cursor.h                 |  78 ++++
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c               | 117 ++----
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.h               |  13 +-
- drivers/gpu/drm/xe/xe_vram.c                       |  21 +
- drivers/gpu/drm/xe/xe_vram.h                       |   2 +
- drivers/iio/industrialio-buffer.c                  |   6 +-
- drivers/infiniband/core/umem_dmabuf.c              |   8 +-
- drivers/infiniband/core/uverbs_std_types_dmabuf.c  |  37 +-
- drivers/iommu/iommufd/io_pagetable.c               |   1 +
- drivers/iommu/iommufd/io_pagetable.h               |  27 +-
- drivers/iommu/iommufd/iommufd_private.h            |   8 -
- drivers/iommu/iommufd/pages.c                      | 219 +++++-----
- drivers/iommu/iommufd/selftest.c                   |  66 +--
- drivers/media/common/videobuf2/videobuf2-core.c    |   2 +-
- .../media/common/videobuf2/videobuf2-dma-contig.c  |   8 +-
- drivers/media/common/videobuf2/videobuf2-dma-sg.c  |   4 +-
- .../media/platform/nvidia/tegra-vde/dmabuf-cache.c |   6 +-
- drivers/misc/fastrpc.c                             |   6 +-
- drivers/nvme/host/pci-dmabuf.c                     |   6 +-
- drivers/usb/gadget/function/f_fs.c                 |   4 +-
- drivers/vfio/pci/vfio_pci_dmabuf.c                 |  73 +---
- drivers/xen/gntdev-dmabuf.c                        |   8 +-
- include/linux/dma-buf-mapping.h                    |  21 +-
- include/linux/dma-buf.h                            |  69 +++-
- include/linux/dma-shared-buf.h                     |  88 ++++
- include/linux/vfio_pci_core.h                      |   3 -
- io_uring/zcrx.c                                    |   6 +-
- net/core/devmem.c                                  |   8 +-
- 50 files changed, 1462 insertions(+), 776 deletions(-)
+This is supposed to be used as a library for dma-buf exporters/importers
+so could be moved. I don't love the name so happy for suggestions or
+alternatives.
 ---
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261201-dmabuf_shared_buf_v1_xe_rc5-7069e70697a4
+ MAINTAINERS                      |   1 +
+ drivers/dma-buf/Makefile         |   3 +-
+ drivers/dma-buf/dma-shared-buf.c | 138 +++++++++++++++++++++++++++++++++++++++
+ include/linux/dma-shared-buf.h   |  77 ++++++++++++++++++++++
+ 4 files changed, 218 insertions(+), 1 deletion(-)
 
-Best regards,
---  
-Alistair Popple <apopple@nvidia.com>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..679986e43aca 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -7879,6 +7879,7 @@ F:	include/linux/*fence.h
+ F:	include/linux/dma-buf.h
+ F:	include/linux/dma-buf/
+ F:	include/linux/dma-resv.h
++F:	include/linux/dma-shared-buf.h
+ F:	rust/helpers/dma-resv.c
+ F:	rust/helpers/dma_fence.c
+ F:	rust/kernel/dma_buf/
+diff --git a/drivers/dma-buf/Makefile b/drivers/dma-buf/Makefile
+index 523731b0f83e..ea24bd1bd75c 100644
+--- a/drivers/dma-buf/Makefile
++++ b/drivers/dma-buf/Makefile
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-y := dma-buf.o dma-fence.o dma-fence-array.o dma-fence-chain.o \
+-	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o
++	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o \
++	 dma-shared-buf.o
+ obj-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
+ obj-$(CONFIG_DMABUF_HEAPS)	+= heaps/
+ obj-$(CONFIG_SYNC_FILE)		+= sync_file.o
+diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-shared-buf.c
+new file mode 100644
+index 000000000000..75ab08828ee8
+--- /dev/null
++++ b/drivers/dma-buf/dma-shared-buf.c
+@@ -0,0 +1,138 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * struct dma_shared_buf. Memory described by its owner as a list of ranges, to
++ * be mapped for whichever device needs to access it.
++ */
++#include <linux/dma-shared-buf.h>
++#include <linux/overflow.h>
++#include <linux/pci-p2pdma.h>
++#include <linux/slab.h>
++
++/**
++ * dma_shared_buf_map - Map a dma_shared_buf for a device
++ * @dev: The device to map for
++ * @shared_buf: The memory to map
++ * @dir: Direction of the DMA transfer
++ *
++ * A dma_shared_buf with a p2pdma provider goes where the P2P core directs it.
++ * Bus addresses need no mapping at all, otherwise it is mapped through the host
++ * bridge like system memory with DMA_ATTR_MMIO. Either way the ranges are
++ * linked into a single IOVA when @dev has one and mapped one by one otherwise,
++ * so the result holds one DMA range or one per range of @shared_buf.
++ *
++ * Nothing of @shared_buf is referenced once this returns.
++ *
++ * Returns: the DMA addresses, to be released with dma_shared_buf_unmap(),
++ * or a negative error value wrapped into a pointer.
++ */
++struct dma_addr_list *
++dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
++		   enum dma_data_direction dir)
++{
++	struct dma_addr_list *addrs;
++	size_t mapped = 0;
++	size_t i;
++	int ret;
++
++	if (WARN_ON(!shared_buf->nr_ranges || shared_buf->nr_ranges > UINT_MAX))
++		return ERR_PTR(-EINVAL);
++
++	addrs = kvzalloc(struct_size(addrs, ranges, shared_buf->nr_ranges),
++			 GFP_KERNEL);
++	if (!addrs)
++		return ERR_PTR(-ENOMEM);
++	addrs->size = shared_buf->size;
++	addrs->nr_ranges = shared_buf->nr_ranges;
++	addrs->attrs = shared_buf->attrs;
++
++	if (shared_buf->provider) {
++		addrs->attrs |= DMA_ATTR_MMIO;
++		switch (pci_p2pdma_map_type(shared_buf->provider, dev)) {
++		case PCI_P2PDMA_MAP_BUS_ADDR:
++			for (i = 0; i < shared_buf->nr_ranges; i++) {
++				const struct phys_vec *vec =
++					&shared_buf->ranges[i];
++
++				addrs->ranges[i].addr =
++					pci_p2pdma_bus_addr_map(shared_buf->provider,
++								vec->paddr);
++				addrs->ranges[i].len = vec->len;
++			}
++			addrs->bus_addr = true;
++			return addrs;
++		case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
++			break;
++		default:
++			ret = -EINVAL;
++			goto err_free;
++		}
++	}
++
++	if (dma_iova_try_alloc(dev, &addrs->state, 0, shared_buf->size)) {
++		for (i = 0; i < shared_buf->nr_ranges; i++) {
++			ret = dma_iova_link(dev, &addrs->state,
++					    shared_buf->ranges[i].paddr, mapped,
++					    shared_buf->ranges[i].len, dir,
++					    addrs->attrs);
++			if (ret)
++				goto err_iova;
++			mapped += shared_buf->ranges[i].len;
++		}
++		WARN_ON_ONCE(mapped != shared_buf->size);
++		ret = dma_iova_sync(dev, &addrs->state, 0, mapped);
++		if (ret)
++			goto err_iova;
++		addrs->ranges[0].addr = addrs->state.addr;
++		addrs->ranges[0].len = mapped;
++		addrs->nr_ranges = 1;
++		return addrs;
++	}
++
++	for (i = 0; i < shared_buf->nr_ranges; i++) {
++		dma_addr_t addr = dma_map_phys(dev, shared_buf->ranges[i].paddr,
++					       shared_buf->ranges[i].len, dir,
++					       addrs->attrs);
++
++		ret = dma_mapping_error(dev, addr);
++		if (ret)
++			goto err_unmap;
++		addrs->ranges[i].addr = addr;
++		addrs->ranges[i].len = shared_buf->ranges[i].len;
++	}
++	return addrs;
++
++err_unmap:
++	while (i--)
++		dma_unmap_phys(dev, addrs->ranges[i].addr, addrs->ranges[i].len,
++			       dir, addrs->attrs);
++	goto err_free;
++err_iova:
++	dma_iova_destroy(dev, &addrs->state, mapped, dir, addrs->attrs);
++err_free:
++	kvfree(addrs);
++	return ERR_PTR(ret);
++}
++
++/**
++ * dma_shared_buf_unmap - Unmap and free the result of dma_shared_buf_map()
++ * @dev: The device the dma_shared_buf was mapped for
++ * @addrs: The DMA addresses it was mapped to
++ * @dir: The direction it was mapped with
++ */
++void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
++			  enum dma_data_direction dir)
++{
++	unsigned int i;
++
++	if (addrs->bus_addr) {
++		; /* Bus addresses: nothing was mapped */
++	} else if (dma_use_iova(&addrs->state)) {
++		dma_iova_destroy(dev, &addrs->state, addrs->size, dir,
++				 addrs->attrs);
++	} else {
++		for (i = 0; i < addrs->nr_ranges; i++)
++			dma_unmap_phys(dev, addrs->ranges[i].addr,
++				       addrs->ranges[i].len, dir, addrs->attrs);
++	}
++	kvfree(addrs);
++}
+diff --git a/include/linux/dma-shared-buf.h b/include/linux/dma-shared-buf.h
+new file mode 100644
+index 000000000000..53f506e0cc85
+--- /dev/null
++++ b/include/linux/dma-shared-buf.h
+@@ -0,0 +1,77 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * struct dma_shared_buf. Memory described by its owner as a list of ranges, to
++ * be mapped for whichever device needs to access it.
++ */
++#ifndef _LINUX_DMA_SHARED_BUF_H
++#define _LINUX_DMA_SHARED_BUF_H
++
++#include <linux/dma-mapping.h>
++#include <linux/types.h>
++
++struct p2pdma_provider;
++
++/**
++ * struct dma_shared_buf - Memory to be DMA mapped, as described by its owner
++ * @provider: The P2P provider of all of @ranges when they are MMIO, NULL for
++ *            system memory
++ * @attrs: DMA attributes to map with, eg. DMA_ATTR_SKIP_CPU_SYNC when the
++ *         owner looks after CPU cache synchronisation itself. DMA_ATTR_MMIO
++ *         is added when there is a @provider.
++ * @size: Sum of the range lengths
++ * @nr_ranges: Number of entries in @ranges
++ * @ranges: The ranges, in order
++ */
++struct dma_shared_buf {
++	struct p2pdma_provider *provider;
++	unsigned long attrs;
++	size_t size;
++	size_t nr_ranges;
++	struct phys_vec ranges[] __counted_by(nr_ranges);
++};
++
++/**
++ * struct dma_addr_range - A run of addresses in a device's DMA address space
++ * @addr: Start of the run
++ * @len: Length of the run in bytes
++ */
++struct dma_addr_range {
++	dma_addr_t addr;
++	size_t len;
++};
++
++/**
++ * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
++ *                        space
++ * @size: Sum of the range lengths
++ * @nr_ranges: Number of entries in @ranges
++ * @priv: For the owner of the list, which is whoever called
++ *        dma_shared_buf_map() or built the list itself
++ * @state: IOVA state when the list was linked into a single IOVA
++ * @attrs: The DMA attributes the list was mapped with
++ * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
++ * @ranges: The DMA addresses covering the memory in order. For a mapped
++ *          dma_shared_buf that is one entry per range of it, or a single
++ *          entry when it was linked into one IOVA.
++ *
++ * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
++ * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
++ * the list to reads @size, @nr_ranges and @ranges and nothing else.
++ */
++struct dma_addr_list {
++	size_t size;
++	unsigned int nr_ranges;
++	void *priv;
++	struct dma_iova_state state;
++	unsigned long attrs;
++	bool bus_addr;
++	struct dma_addr_range ranges[] __counted_by(nr_ranges);
++};
++
++struct dma_addr_list *
++dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
++		   enum dma_data_direction dir);
++void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
++			  enum dma_data_direction dir);
++
++#endif /* _LINUX_DMA_SHARED_BUF_H */
+
+-- 
+2.54.0
 
