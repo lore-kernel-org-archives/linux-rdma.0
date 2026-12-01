@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150244;
-	b=vpmzaJhW44cuowG6k5/qiPf2MDUCHFvD/FO5eBYRNLQjl12Nc3ptYqh8ytn9nqdjTHnv
-	 Ic9YJ/0ICTMKO1z35cJdmFP8DjWrbR3NWa8Loq7fjHdz0f/5lhm8rOcidyhm4qLh/rzrO
-	 jsVFGbf71yoIfnB0B8/DZ2wapI7eaE8bRI2ebP01/jUux3A9c/3r7QEpcXjk7QqmZR4xW
-	 GdVVQz5Bzlb6Wg/Cmmu0RAkp4PeWv2qeGCAT5JZtjj0gZfItnpnMyD/gJcmcSA8G5xNpL
-	 wLyIlYnA+yYT6vnkYyfGMWO6Y7nIhlMDsJqHH4BAIP4Clnm4zyFEM39xfokV951hOJA==
+	t=1796150248;
+	b=JDllW3LFqYOK7npnaZYH+I4rNbmTD7HLRo6Pk0gfaSQzSlrtPy3HncWSsQGpNQoWXVVA
+	 z4Fed9IKpUP2OFQczk5E/Ry6l/nb1yII0OxQ8J++MZJbGCRPiOYib+stPZI1qxokoAnrX
+	 sVDp7ann7aP86VVIGVDDBpNtCmCYgqU2PGHjEnOyVkOeSlpozHauq6xX7fF7Q5IQSwJYZ
+	 g1tZJYQ1nljNb9KroEHZjTb++Rv76iPPfdMw1mYlV8XqSrdBFMr2awSyfN2sFTRmXNX5p
+	 NAbrk47slmQXTgX/rrZYUSVBbYMMoKMMkqvU8dATcefOxL4s1K+dbCNLLhD4cT1cDUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150248;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=u7BEnobDtwA87ZOHWhTQUXfE9cAc3wuT1LFHtjRli8A=;
-	b=bck360jKd3uwZkTEFMYN0L9f6Bk7IlQfTAWH61d2p2piP+WCLxPHOCv7oNwFoUeU8l7E
-	 c1tnAgcKzRSsjZ+jOiunHkNT51ftMSKS1xhZ4qqG/lqq0JNbUPz31RxYS1JlDJOPpo7we
-	 +BxFHuiu3JZfKVQp31H5Iyc4RFWm78ASDaWtrn/5ZF4Erh24ZR2TRncuFReh0+xN2WKf/
-	 VlhYxh8Z6ERWiXtW5QY49hkg1GmIe/xCMcbAjdCqQzPf5LdyIPPe7OtQabPIHeO+8U+Kw
-	 y0fmuAfGk4gFPZmw0q7EVizy4PIBSthGMNk0IvQKXPaILxvLiRH34AGkgpH2XmM+k9Q==
+	bh=JVbXA0Gs3JE/YlD6WODwXtvQdKHQ8g9u9V1MjvA3NgE=;
+	b=2RgDLvDHR4pTwogZG60MnAioL7XLoOoxVU1MJYOoYssoo7VYv/mAX2SkiErQL4qmCj9V
+	 n6xcgD0vg3CMqNlAT6OeXmB7wFXf9XadvlSZlcN95NjbVFXQh9qQe5xS5uy0ihVHTpFlh
+	 L1z9YSqioA2awV6/M3itRTBLUS9L3W059zm7PHUrioksqHipBC9OuAYDDH054rWmitBdi
+	 11Tv4n+cxoTiu4SLjEWgXvSwqszE1NLLjLlKtmomUAPAGupTL1HFtCdlNxGRHeeXekTXj
+	 WPQVQWKP4vBpu1boNs1YVUxUYJTmddvR1WNcN8Y0/HmYXmcRTcl4YEIxQ+N4xG6dR5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9Ohd4bZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNTwUmp8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3023F606A327;
-	Tue,  1 Dec 2026 18:37:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21CD7606A320;
+	Tue,  1 Dec 2026 18:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9Ohd4bZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F7E21F00893;
-	Tue,  1 Dec 2026 18:37:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNTwUmp8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2046A1F00897;
+	Tue,  1 Dec 2026 18:37:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796150243;
-	bh=u7BEnobDtwA87ZOHWhTQUXfE9cAc3wuT1LFHtjRli8A=;
+	s=k20260515; t=1796150247;
+	bh=JVbXA0Gs3JE/YlD6WODwXtvQdKHQ8g9u9V1MjvA3NgE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g9Ohd4bZspoxt6pgE6J0p+dPX42y/B1DlE86TV9uEoFwbd8Ndei0+Tm+5nT5LZnlA
-	 PdTi/dxR6vNGWmyDj8W4F6JxI/i2rMJ2T+fCgX6cVIlRsXAGhUrGol4ohxA1Ls6XH+
-	 ssWRr4/XQ1mkJCzBNVb+pqb4gVeHzV0emC3TmbsLfoyocPCPzKxsZpnJhsBa2MhmCd
-	 kv6CXZrPyp7pjlFff0htpRx5AFFZT4k0S9vbpbtbg3x0wrLdbeIo8Q4jsDChRg1XeG
-	 ZFKfFJrA4YMLOR3R5FPb+9j5zh7tmc5CFRlXRQK5qBPAZe78KIf844XRFsG4Ztc0YF
-	 dUMZmZ3iVCHmg==
+	b=ZNTwUmp8gB2f5a8aFD6DYqTTY/GOjmBKAMIJvYsHJdSFCbmU2Tc3AZsLfzWKGhFLs
+	 PSc4EjMIelmIoIa9jyha87FXyFlmypMoXixikoFe14WnvSTHr0iWwo/wEXO4op7hWS
+	 Z8Mr4v0VbZXTDbez7UJwBO473MneMCD60PRxYJmf0TDyEKelo+bNp5pI4bw+MCYj/U
+	 tPjzjUyCVs99LLaVw0HFSBR/aM8xxVVfNKSNm0xqgH+rP9KSC1M0Es0ypOkZF0vSNu
+	 cvT8e+5hHu0dz+0P5NOCV9PvGqNJllZ/OboOFgZO+kRmLlNKEkByqT5bTBF1mj1zzy
+	 zE+xJU0ovEg3Q==
 From: Leon Romanovsky <leon@kernel.org>
 To: Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>,
@@ -49,9 +49,9 @@ To: Jason Gunthorpe <jgg@ziepe.ca>,
 Cc: linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH rdma-next v2 4/5] RDMA: Document release-cycle rules for bug fixes
-Date: Tue,  1 Dec 2026 20:36:59 +0200
-Message-ID: <20261201-b4-rdma-maintainer-profile-split-v2-4-4a2e9b5ee349@nvidia.com>
+Subject: [PATCH rdma-next v2 5/5] RDMA: Require full panic output in bug-fix commit messages
+Date: Tue,  1 Dec 2026 20:37:00 +0200
+Message-ID: <20261201-b4-rdma-maintainer-profile-split-v2-5-4a2e9b5ee349@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201-b4-rdma-maintainer-profile-split-v2-0-4a2e9b5ee349@nvidia.com>
 References: <20261201-b4-rdma-maintainer-profile-split-v2-0-4a2e9b5ee349@nvidia.com>
@@ -70,39 +70,29 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-The fixes eligible for the current release narrow as the cycle advances.
-Contributors also need to identify the origin of every bug.
+A claim that a bug causes a kernel panic needs diagnostic evidence so
+reviewers can assess the reported failure.
 
-Document the -rc4 cutoff for for-rc submissions and require Fixes tags
-on all bug fixes. Route fixes specific to RXE and SIW to for-next
-throughout the release cycle.
+Require the full kernel panic output in the commit message whenever a
+fix makes that claim. Summaries, excerpts and external links do not
+satisfy this requirement.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- Documentation/infiniband/maintainer-profile.rst | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ Documentation/infiniband/maintainer-profile.rst | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/Documentation/infiniband/maintainer-profile.rst b/Documentation/infiniband/maintainer-profile.rst
-index 1b566a7bb7cc..eef8d690c7f4 100644
+index eef8d690c7f4..4808be01538a 100644
 --- a/Documentation/infiniband/maintainer-profile.rst
 +++ b/Documentation/infiniband/maintainer-profile.rst
-@@ -23,6 +23,20 @@ Base new development on ``for-next`` and fixes for the current release on
- ``for-rc``.  Indicate the intended target with the ``rdma-next`` or
- ``rdma-rc`` subject prefix, respectively.
+@@ -37,6 +37,10 @@ Every bug fix must include a ``Fixes:`` tag identifying the commit that
+ introduced the bug.  This requirement applies regardless of the target
+ branch.
  
-+Bug fixes
-+---------
-+
-+Before -rc4 is released, almost all bug fixes should target ``for-rc``.
-+From -rc4 onward, only fixes for build failures or user-triggerable kernel
-+panics are eligible for ``for-rc``.  Send other fixes to ``for-next``.
-+
-+Fixes specific to RXE and SIW must target ``for-next`` throughout the
-+release cycle.
-+
-+Every bug fix must include a ``Fixes:`` tag identifying the commit that
-+introduced the bug.  This requirement applies regardless of the target
-+branch.
++When claiming that a bug causes a kernel panic, include the full kernel
++panic output in the commit message.  A summary, an excerpt or a link to
++the output is not sufficient.
 +
  Stable fixes
  ------------
