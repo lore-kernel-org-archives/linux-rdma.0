@@ -1,77 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796152244;
-	b=1s34HxQRNguQwzecvxvLr5dfpTWDuh0vlBjJE84/PakQb3sJSo6T7c5HuzwpIodeJ8eI
-	 0Oc+PRF/BY8FslNxTUd49X2dU1OpNlZvNM4bY15hFbrqFJhFtdzscgUTj9AQkb8Oe2/ed
-	 gQs8uFWdQIv31B21R1rtayaycb+toaZ3CUY+JlagNyRgWpA+wafheMoDyuh+AgmjfULal
-	 7WaZz/amd2SwWJybCXvGLtx9JyjzHEtkZAxytFJcJ8BDGKnJB7hsrORQ6MYZnFdH6v/52
-	 gO7/uQUxDJWoclmQvqvrJ8g7JmqBb8HjSGowaFsupCG5HEPTBN2v2v56AJpO47me7iA==
+	t=1796152292;
+	b=0kH6XDAt427lH0RDCusdsmEgFQU28iKjKL5ag0E834jZg/xvrPCkLtpPYuc5MQLQFH9y
+	 K1MXrPCCnkW0VoDFS9JHYUDnElhysQgN3snXZzWLewGBrK39YzjOTCgYiX0PNdTCwjCLh
+	 4VM4bUwdtppGxZIN8vtvzU6J9bxBL/oMyJIoCpE2qQ6mbvmhkWm0560dX95iTWOxrjI6u
+	 oEJlY2KP+K8M2GT/TmrVckugTJI+AIZWP/rKSi+UsDQKvTHvQDX2ILryHQna9zNsSB/8C
+	 I+RsGq/fvZhx7czQljDT/hmwfXBY2q02bLUHn/Dog0zoKSpLrwlgE1Vn2wVW0aAla9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152244;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=C/i7i68MMCsNYsUfifHBGYOHF8vNdiMvjY2DXbIITfI=;
-	b=owZ9g527561tl5adc7u0z2A5Kr6+DJJz4a8K+NopItO7zDF2fbMXS0yRrDbVSr+lUOPH
-	 HYvDSVOwjembz4vBDXhOi1dbeuy/puaP+PVBYMBknPoaDyZZP9X8s4ipy2ln2Icn6e39F
-	 iVs3gCM46W6fLCKdxOVJgqg2qTzgxasJ+cq3YJGde6swho1JIRrbqQJTuS97VA0vk0N5n
-	 CCUv40t796nsbRV/dEYpltMSWv3PL8hHoM7pbjVHf251V6is6qU53oOF710MDLMnFGdKb
-	 GzZLcuFJkduRguSWaZr/y/XV3TEyCxnmyq9g+9x0vsIW9umDb0iWsRqd54acJ0oxHRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152292;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=VxeZZiOPKQvFuj8AX/wMuuI7QggmpSH1T+Cdx/Pkedo=;
+	b=jrPvZIjRsmmYU9uTea/OVQ/ntDAYgKUmnKNDi2QK8HS4Y31lWGBHQhnvPJ7/YUgoQAx4
+	 1GQmO/gXtbiXErw9HrehphfulkAvJy+gnHdSqkea+UFIDLe6B/FVGATL0jSnPvzWJatjN
+	 UMX9dBLpiwCgclbqGLrIJq7sIttdk/oWFZ26gmazrEpX5D6w0PWijfWRo3drEjfEdI6cD
+	 hTwVxyeQDREJ7vTn4b/0KU4MYWI3akkv9yMkGVppLsb7kIxjGLEQNrDy0bgjccYhoxYRT
+	 U8Oj/fZcpNXc4JkgYYVPJYCyLiVwzJJUZsc6AdnnXEOUqrPxA0mwQfqZMxh95ZfCAbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzC+J75E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1IcLsTE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E25606A31A;
-	Tue,  1 Dec 2026 19:10:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D606A606A325;
+	Tue,  1 Dec 2026 19:11:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzC+J75E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B121F000C1;
-	Tue,  1 Dec 2026 19:10:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1IcLsTE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A24B1F00897;
+	Tue,  1 Dec 2026 19:11:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152244;
-	bh=C/i7i68MMCsNYsUfifHBGYOHF8vNdiMvjY2DXbIITfI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=MzC+J75EtTQWvx+3CGBoQf56MAJ+sGbKmI5mZm3dDco0eFbaaGBT9z2c1HQOSEznG
-	 OoyEMF5q7RTIxe/XMqn1n/bRG0DeH6uxjlaAgJQcYr2V4oE8ogA36Nasj3vyK9HEpE
-	 zfbiLyg7yB6IoGiQCRR4Gc3/EKn8Lssr4jXadLfUdv6SIKwquhNk9IBSXL96LDOE2b
-	 J8ft403PLMNKsAn8iHEB+BYnCWcaF+bTcANm3B3ntFwFkgOwMMFC5/r3P/fG+Gkjfm
-	 51heuH2XoGU2pBR5hdgnj22cNqGe/ONlcaBthwnrIbsVBobhC2fRlBsfvEr44n572O
-	 ufiBTMoMlcVeg==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Todd Bert Freed <toddfreed@meta.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, Andrew
- Lunn <andrew+netdev@lunn.ch>, Boris Pismenny <borisp@nvidia.com>, Cosmin
- Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>, Donald
- Hunter <donald.hunter@gmail.com>, Dragos Tatulea <dtatulea@nvidia.com>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, Leon
- Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>, Paolo Abeni
- <pabeni@redhat.com>, Pedro Tammela <pctammela@mojatatu.com>, Saeed
- Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>, Tariq
- Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>, Willem de Bruijn
- <willemdebruijn.kernel@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- bpf@vger.kernel.org, =?utf-8?Q?Asbj=C3=B8rn?= Sloth =?utf-8?Q?T=C3=B8nnes?=
- =?utf-8?Q?en?= <ast@fiberby.net>, Qingfang
- Deng <qingfang.deng@linux.dev>, Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgense?=
- =?utf-8?Q?n?= <toke@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
- Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
- Jonas =?utf-8?Q?K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>, Hangbin Liu
- <hangbin.liu@linux.dev>
-Subject: Re: [PATCH net-next v3 04/12] psp: add support for socket-less psp
- associations
-In-Reply-To: <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
-References: <20261124221758.3230929-1-toddfreed@meta.com>
- <20261124221758.3230929-5-toddfreed@meta.com>
- <87cxrriqcl.fsf@all.your.base.are.belong.to.us>
- <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
-Date: Tue, 01 Dec 2026 20:10:40 +0100
-Message-ID: <87qzg0olzj.fsf@all.your.base.are.belong.to.us>
+	s=k20260515; t=1796152292;
+	bh=VxeZZiOPKQvFuj8AX/wMuuI7QggmpSH1T+Cdx/Pkedo=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=D1IcLsTEIB42OqD8OyLu/rcCfe5oqB8ET6AHLYVcYR5jiT4htFiMMOj2Aaut4YgfZ
+	 NFPOrJFgL6PfU6nWnSvW+pY8qhNEerbo2jF+3sHqwqJ7n9tAz7vxAbwvP0RxtAkqBi
+	 YQhdxAbOBUBoH1rrGBZtr/NCw1HZ1zjUNvrbFLJ2H4iCcrxA8ADAawR5aNvuTROrO+
+	 r4UzBeVmWNJCo45EkjSHvHl0ARwcDu6h0PMrwdKgPgdE8YAR+LURdXB09BKvIqO43+
+	 UV9syM8gOH9FTpLieDJWb0ce0rCAuV9FvfR0G6sEOGI78L8NIhL0VP7CONOpf+45sU
+	 4v6yZhxY787kg==
+From: Leon Romanovsky <leon@kernel.org>
+To: Bernard Metzler <bernard.metzler@linux.dev>, 
+ Andrew Stellman <bugs@stellman-greene.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, linux-rdma@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261128140838.58976-1-bugs@stellman-greene.com>
+References: <20261128140838.58976-1-bugs@stellman-greene.com>
+Subject: Re: [PATCH rdma-rc] RDMA/siw: Reject an MPA reply too short for
+ the IRD/ORD block
+Message-Id: <179615228902.442966.6043810302184476330.b4-ty@b4>
+Date: Tue, 01 Dec 2026 21:11:29 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -81,41 +60,28 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
 
-Todd Bert Freed <toddfreed@meta.com> writes:
 
->> > The kernel doesn't enforce key rotation for socket-less Rx the way it
->> > does for socket associations. A tc filter which matches a SPI of one
->> > generation will also match that SPI if subsequently re-used in another
->> > generation. It is up to userspace to deal with this eventuality by
->> > removing such rules in time. Userspace may subscribe to rotation
->> > notifications for this purpose.
->>
->> Could you talk about the rationale here? rx-spi-alloc returns the key
->> rotations, why not make the generation part of the flower match?
->
-> Thanks for taking a look. The reason for doing it this way, is to enable
-> hardware offload. The device can check the psp spi, psp version
-> (packet fields), and psp device (it won't be seeing the packet otherwise).
->
-> The rotations counter is stored on the psp device object (psd->stats).
-> The device would not be able to perform a check against that.
+On Sat, 28 Nov 2026 09:08:38 -0500, Andrew Stellman wrote:
+> When a siw initiator uses enhanced connection setup (MPA v2),
+> siw_proc_mpareply() reads the IRD/ORD block from the reply's private
+> data without checking that the responder sent one. The responder
+> chooses the PD_Length of its reply.
+> 
+> With a PD_Length of 0 there is no private data buffer and siw
+> dereferences NULL:
+> 
+> [...]
 
-Thanks, that makes sense...
+Applied, thanks!
 
-I was thinking of the generation as part of the rule's lifetime. Could
-flower remember the generation returned by rx-spi-alloc and still
-program just the SPI match on the PSP device?
+[1/1] RDMA/siw: Reject an MPA reply too short for the IRD/ORD block
+      https://git.kernel.org/rdma/rdma/c/d0249cf2185a0c
 
-The rule would stay valid through the first rotation. On the second
-rotation, could the PSP core and the driver make sure the old rule is
-inactive in hardware before the device can hand out that SPI again? That
-would keep the generation check out of the packet path and avoid the
-window where userspace is reacting to a rotation but the stale rule can
-already match a new owner's packets.
+Best regards,
+-- 
+Leon Romanovsky <leon@kernel.org>
 
-Is there a hardware or ordering constraint that makes that difficult?
-
-Bj=C3=B6rn
