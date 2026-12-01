@@ -1,114 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146565;
-	b=iksvyPU6zBoYM/u+9xXbPlpKkn8agdEeokVH24GYk1Kgq88deXjLGqgVbXOfYEiHIdz5
-	 Zy68Ck5GBM97KylhrHGBONK7V8cs+cJIVRxwoqOYU89Ujt2EiGObl7p99eM/m84qkswUk
-	 kVP42vRwvV00Zx2VQaQgX2J0aqhDP2/jsMmGn25pTnZg/L0QWqDcrzdjy5PZglwuo7JoQ
-	 bYd5/uH1s8ol8Axyc3qDLl6K8TnjWlp7CWYbtupYmugKnIgMw8LiMpD7KnIdhtlAXxWRR
-	 68F689x0s57XBQNgq5K99U1OiSXysRc/RIX5aXbBFssEjow0gbAzl1gBZX/9l3WcN1A==
+	t=1796146688;
+	b=RgnaBGjEA9yePPQbEUiPsKRqPvEIvPOonj1fsh7eOqWHN4jj4RkWg/aYwO7syogfYNsx
+	 /qLC/7fW0F6jQi6RzE5b9nXAUjHjI4WA3pGxS9gaBLq47eHEcv9l9WTejCVOiUAT7ZhWc
+	 R3VOgDq273q0MXu0EeX31Nbv6ufwu+SOSYXN3KThWWaGmxbbbWu2dlxpTpN8vHcPIfb1w
+	 7HVV8zdf8tUvAokvZMKESSn67Xs/MNn0weLMceAockjXes/UDpLzje+a/kDOO+8evcSrO
+	 zCJihosCUcCvVGnWdhxfHqUDyL4h+zIsnMLHMtESroYdd+rptZqFxcNGWcuZB7C4PBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146688;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H8KZzNMqcJjupKJsPfPMnc4YVjp3tJhmz2pDEpX6b+0=;
-	b=O6dzaYp0Pus1IcCXGXxdaWKQq43qJxoqnIBjf3Prqv0LCYlndf9BjAmVWbWk82DWYK2L
-	 YpuPHyXTYw+uPaUqqU5JEOjBXSqyb6V62BCHAs5KTju5fPRE3Os8QnEPMevnBL9nK/eA1
-	 BuzaG1HDJ8B7Mqql27JAYLiGkDNlk2uVBq4sjYmODP0X8cs5AelI5rzC064cGDk8OcPFC
-	 oRH7Auv6m04X6f0w5R5FZLb6qQzhvAjaruDTcqYBMQctqqjPDmeyIAm7d+rSWdc18dv46
-	 aFZIFSApuD0leOOHzWYqrn3Uv8V+XE7dz2MRQ44VMYiUEd1DX+JPDAfTRMmFdHgdP2Q==
+	bh=sU3THwXabV/sK5uejzKaQE06ZwTawv5Emcqixp3jIsA=;
+	b=c1qv9ecdkHWHyXMiDg2+a14+lgTKOCgKGUIAf7/ubGh5yEWR6/hAS2okW5GBIZPWzPit
+	 XVMl1SHLKJ7elqdNN2gkazl2FYTOSzlcQ+WW9zOgJTtB+CxTGFi4r4zVynU9esYyNqB94
+	 XysqamCdr6xT1+4Fl74Rg8WkOvaCXqqftJ0tgKBtQ2Gl+5t6iTWXx51wzWgCcNmHlPyZB
+	 GNogMtRbZIrIfWP/N/kOiIoGXdFNAbthZDjrhLk8+6uKJyD9DUu+EV/dWb7PoSKNWqUSl
+	 Tntl0w+k9hprhHvNknWYhUe5Kk4jZWpMeKhU3/lGM4wOkudgUbZjh8SZKkRxbHQ3+Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dama.to;
 	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Fq7QhIkd;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hrrVLD43;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D115606A31A
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 17:36:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D115606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED6A606A320
+	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 17:38:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED6A606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Fq7QhIkd
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso705792b3a.2
-        for <linux-rdma@vger.kernel.org>; Tue, 01 Dec 2026 09:36:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hrrVLD43
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0481b35c9so71224815ad.0
+        for <linux-rdma@vger.kernel.org>; Tue, 01 Dec 2026 09:38:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796146564; x=1796751364; darn=vger.kernel.org;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796146687; x=1796751487; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H8KZzNMqcJjupKJsPfPMnc4YVjp3tJhmz2pDEpX6b+0=;
-        b=Fq7QhIkdWXRwtxoOju4yy+ZTxugplg/ppGbHlpra+3k9vxZ4OurG/Nm5TIBS8MN9zn
-         axXE817gQ7z6arMaC6jUykPyhYQn+5p9iPrnTykwoA/UZhtmtgYCw8EMenqgkkDAm0Aj
-         P2H1qxDO03sVr+gOpXSBQHWJABs06L+SRnp+9mBtyr4kFjUxJmujqrCipoOGTPJvE1E/
-         2iG5L7xfUjchXaTItyRaA+oFIfgz+DnH0UHrjUwZ3jVIn0euU3PrmVSGOGAAziDOGQfl
-         kwiXK5FW8KVj/HuXsQo1yD9n2RNRcU2i3V+uldBLgNI3v9DObrHxW7tnh3Via9J1c78J
-         ko2Q==
+        bh=sU3THwXabV/sK5uejzKaQE06ZwTawv5Emcqixp3jIsA=;
+        b=hrrVLD4341QluOt0Gy5GLE9aAT7r5JPnxT/KsOn4T9fcwK4CevHQknOGtvLfudUpyf
+         ykF06lWXqkGTT0LZcbZo/JpVitIIaBj7ycjIWoPNRQdRFZxL/GpWb+rg1bhwqxSSte2g
+         8g/M+BcGsO8MGHARlExi3s/gecBoqzFnflkIto1LripYywOlKRhKdvAnN8akqYQhBp7u
+         s/HXWdZz1lqrm2zon0nH2BvqzRtLDGRNQXWaSXeiLiHjimLsokthEQVcW7x/QzKM9GTC
+         KLgLVtinUXA+q8Gso5xTybDv0BgeS0gss6a/+AhZCRoXXyjeqaxIL3ovlENw/TC3D/15
+         8B2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146564; x=1796751364;
+        d=1e100.net; s=20260707; t=1796146687; x=1796751487;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=H8KZzNMqcJjupKJsPfPMnc4YVjp3tJhmz2pDEpX6b+0=;
-        b=FNZCEJvMuPnGlfVWFXfakzlXwmSoPGg7wJhiCUa7BfsZvh1I+cDf3iWHTlBLIPyavw
-         Z+xILLKu9lWYqVfLEXj+le6bT++dwU7ChX6ToD6h8o426WbKk8FR1iGRLtJmLBhFcvAz
-         MLQf6z9iiqvFJYR6MzDvzM44rkSvF8TrUDrtRpHUizLmzZRQXv0NzpLjHxkXEil7CjQM
-         l0UXFH/KPL3GkVBwYqR4poDtVfLMazSgg2NUaud+m+Ut8iPcSE3ZRM9WnXz+fqVpfeCd
-         jivuRU5dUd+hZBdNJH4qbraYZ747Ie7AchdXaJNFmgT1BMlHoCX76o2AOSpy9xPB1PJW
-         SptQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPAGvT83ZhLUO7Gb4MF4+dAFgsDXe2s0mrrwEOu0p9iA0yvdkFE/Q3A3wQJpiF9awyWEnSkWrDnj4C@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Edhf0IwaKCdJja4QcbQ3YZ30qbVjoqLJtjX+Rkpk3AtDaQIf3
-	Xq91DqPqcdwIVi3SH2/0asCAx0ZLWimAZ15A1iC00ut7/F/Jn4hzhdnl8fXzzRMrj8I=
-X-Gm-Gg: AZFdTZcjbOU9w4x4lLSYPZEvzd7vULzhGOAIApFYsUYrblxl5gtHAb+oEL/S5pysiLv
-	Nm6TQBVlck2oF2aRRJ6r7FwZgWkVzBAQ1xLsURJD/We92PXsjc70Zkgw/rXcv/z5Y6cCIkRe5dS
-	O0ooGfU7wsA8ABIBXisEDPT8HscXXOX2F/mofp7zrzfYJAL9u3prBTEDNQOJf9n7yZ7V6uYDU2o
-	nK1t6m6WI61Q+Acv9SUxruMSE4TkzpOONFy9dSrN0YhIBvROjxzMA4CTSdCeYuuEY7yA7kJHYKs
-	+4eIZY/rNXqF9FF0tND3sn0WGelETxG3qqj8m4I1ITJBpOOWKwVUnYsh7vDvNlN5jE0hzuNmaE+
-	6AXKWOU7anwMYYv0rIM9E4dc9ulR7LGKmrgSsa/dqbkRLp25L5XQYgFw0CAy+7Xy1EEymoyXm+3
-	7wwkyQl09CKIWuLwWTLh7jRaBiFzoRxe92ay/nX/t7ahC2nfc0z9heGhhAXRuCScF83VNTomCAk
-	TMZLljAQ0TlI+l+6mavZkXo1tlIi1lXdheDLjw4i2maVTX5WJqFXy1vUwFUcEcE5lU4G+Tl3hjF
-	iLiEOXWthhSyXcU3UEya1TMmVhDhEFzzQzE5iezVqA==
-X-Received: by 2002:a05:6a21:a92:b0:3dd:a196:30a1 with SMTP id adf61e73a8af0-4014e255570mr37161086637.81.1796146563590;
-        Tue, 01 Dec 2026 09:36:03 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:43::])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdebb45c972sm11780854a12.20.2026.12.01.09.36.02
+        bh=sU3THwXabV/sK5uejzKaQE06ZwTawv5Emcqixp3jIsA=;
+        b=WOmLcXICebWK7ewz2WXYGgQ0I4lUyrAvhLGW8hbLrS7DUqARjV1zowq8xeFKTkTLWw
+         KAerTCOH6Fhk4Eqs2YOj+2dP0wE5orRDTlKqoEmoH4TEHHGwxiYMIxDAN9p2k9sfeaf7
+         CIx3Ny+cIMayQapnyJIIKeXleaoiMx8UEa2w1Hp4FqKi5q37lL3j/8SpgbqSkAbBcsrs
+         3mmgRY4MmRGmS+5cNumj+SsRVYg29J9FihiLx8b+XOsN1F0EJWsKDg7DURu0pzxVfH0r
+         I8aE1FEurRqeGPhvQRMPjhdq7OJTS6pJBWBGhSWPAkF4PfezGsT3cEkhbX1CCJMVDuTy
+         beRQ==
+X-Forwarded-Encrypted: i=1; AL+hErF8DEz8FEbh2TsIQCHuQHWwEtHiemh+U6EQGxioffRJxfd8q9JReYBmh2P44q8fSuOZXWyViaXknxVO@vger.kernel.org
+X-Gm-Message-State: APuU4Z+45Z75+KenCwvHBdxfxq93cakivlYLPwrZKPdgUK+r12HeC2Xn
+	CPhYEJVOHQIHqrWhHDgGEWRh0nvYpvtl+9N0q2UGgfmQFO1Uxu+Ge381AH2K+1Bcrko=
+X-Gm-Gg: AZFdTZfRqDGRzSnRIStYFNMPZjHg+FwK6kRWqyYX9y5j5fmXvnG3F0DMlNcX5sqba3U
+	QBZsKfYVbcdqhhDNeCMt7cFNSDnqM8xruZwyoI6WNdQrtJ4fqn2sPTUgwMEMBLE2YeLlkQQbUv5
+	+m26i9rSJVA6SQgDsTMwUearLG9v4SLOs1OvoGuZmEt7XD+THqi+MX8WjpWCuko8cP9wHHWUeev
+	sfXempns+12wQneHmI7f5ysvc32PTl62C+Qn42Ob8MJVNPP/EO5dUTTc965EXdVEz2c6LyRFh/G
+	+5Ly2QZdkh0esxGrMs+f6o+3xyY7meafKFbFUn77a1PzlJmHDDM0C2HyJx8GS9pNM4vZkeRs2gj
+	tFuFSENlj77OyXp7kYNMpa7vmWQbbJ6gcG2HTt/0q61s/+l4AsMnKpKjhqrzR49sQ1b0ABiun7s
+	fix/pRQs+VSQnb2JLbhzlXotR5FQoDUpcPuIQPhfs+M/o1BnC5pScN41G7yivirSb2vWmLfIHAG
+	gAheSdhnoOvzy86GWJsa8Cl/fc+VKpTtuinXzdlOIH0oqDOCgKUznIJgpenmetPWjSS4eiEdTlg
+	E4tWXAXsfIqycN7WepOeWXp0dv+qCE2wzlVW2QQXMQ==
+X-Received: by 2002:a17:903:19e7:b0:2e9:9a19:c54 with SMTP id d9443c01a7336-2f03f24206fmr334203555ad.50.1796146687397;
+        Tue, 01 Dec 2026 09:38:07 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:47::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm30393805ad.36.2026.12.01.09.38.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:36:03 -0800 (PST)
-Date: Tue, 1 Dec 2026 09:36:02 -0800
+        Tue, 01 Dec 2026 09:38:06 -0800 (PST)
+Date: Tue, 1 Dec 2026 09:38:05 -0800
 From: Joe Damato <joe@dama.to>
-To: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-Cc: netdev@vger.kernel.org, Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Wei Hu <weh@microsoft.com>,
-	Konstantin Taranov <kotaranov@microsoft.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, linux-hyperv@vger.kernel.org,
+To: mdshahid03@gmail.com
+Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	matanb@mellanox.com, ogerlitz@mellanox.com,
+	jackm@dev.mellanox.co.il, netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload support
-Message-ID: <aw8FgmiM7MUFcwSt@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>,
-	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>,
-	netdev@vger.kernel.org, Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Wei Hu <weh@microsoft.com>,
-	Konstantin Taranov <kotaranov@microsoft.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, linux-hyperv@vger.kernel.org,
+Subject: Re: [PATCH net] net/mlx4: fix missing error code in SR-IOV validation
+Message-ID: <aw8F/cP2NGbu0/pB@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>, mdshahid03@gmail.com,
+	tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	matanb@mellanox.com, ogerlitz@mellanox.com,
+	jackm@dev.mellanox.co.il, netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org
-References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
+References: <20261130031453.15554-1-mdshahid03@gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -120,78 +107,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
+In-Reply-To: <20261130031453.15554-1-mdshahid03@gmail.com>
 
-On Mon, Nov 30, 2026 at 06:14:09PM -0500, Hamza Mahfooz wrote:
-> The hardware segments both TCP and UDP. In LSO mode it takes the L4
-> protocol from the parsed header, rewrites the IP total/payload length,
-> the IPv4 ID and the UDP length of each segment, and computes the L4
-> checksum from scratch. However, it reports a non-fatal error if neither
-> the TCP nor the UDP checksum offload bit is set in the TX OOB.
+On Mon, Nov 30, 2026 at 08:44:53AM +0530, mdshahid03@gmail.com wrote:
+> From: Mohammad Shahid <mdshahid03@gmail.com>
 > 
-> Advertise NETIF_F_GSO_UDP_L4 and, for SKB_GSO_UDP_L4 skbs, set
-> comp_udp_csum instead of comp_tcp_csum and seed the UDP checksum
-> rather than the TCP one. Everything else, including the header size
-> calculation in mana_get_gso_hs(), is shared with TSO.
+> Set err to -EINVAL when SRIOV_VALID_STATE() fails in the
+> non-SYS_EQS path of mlx4_load_one()
 > 
-> Advertise this change to the PF with the new driver capability flag
-> GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD.
+> Otherwise, mlx4_load_one() may return success even though
+> SR-IOV initialization failed.
 > 
-> Tested between two Azure Standard_E372is_v7 VMs on different hosts,
-> where the MANA device is the VM's only network interface. The changes
-> below are relative to the same kernel with tx-udp-segmentation turned
-> off.
-> 
-> udpgso_bench_tx, one sender pinned to a CPU, 61600 byte sends split
-> into 1400 byte segments, median of three 10 second runs:
-> 
->                  throughput  CPU per byte
->   IPv4                +307%          -84%
->   IPv6                +348%          -84%
->   IPv4 zerocopy       +498%          -80%
->   IPv6 zerocopy       +190%          -79%
-> 
-> CPU is the user plus system time of the sending process. With USO a
-> single sender is no longer CPU bound. Its throughput varied widely,
-> both within and between runs, but its CPU time per byte did not.
-> 
-> With 8 IPv4 senders, each on its own core, the total throughput went
-> up by 432% while the senders' CPU usage went down by 51%. With the
-> default 212992 byte send buffer, a socket can only have about three
-> such sends in flight, so the rate also depends on TX completion
-> latency. With net.core.wmem_default raised to 4 MiB, 8, 16 and 32
-> senders all came close to the VMs' network limit, with 604% to 656%
-> more throughput than software GSO.
-> 
-> Uploads with msquic's secnetperf (which uses UDP_SEGMENT):
-> 
->                  throughput  CPU per byte
->   1 connection         +39%          -48%
->   8 connections       +104%          -56%
-> 
-> IPv6 results were similar. Sending without GSO is unaffected.
-> 
-> NOTE: netvsc does not advertise NETIF_F_GSO_UDP_L4. On VMs with
-> accelerated networking, where traffic goes through the netvsc device
-> and is then passed to the VF, UDP GSO packets are therefore still
-> segmented in software until netvsc supports USO as well. Where the
-> MANA device is the VM's network interface, as in the tests above,
-> this patch is enough.
-> 
-> Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+> Fixes: 7ae0e400cd93 ("net/mlx4_core: Flexible (asymmetric) allocation of EQs and MSI-X vectors for PF/VFs")
+> Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
 > ---
->  drivers/net/ethernet/microsoft/mana/mana_en.c | 26 ++++++++++++-------
->  include/net/mana/gdma.h                       |  6 ++++-
->  2 files changed, 22 insertions(+), 10 deletions(-)
->
-
-Did you run uso.py from the selftests? Asking because it wasn't mentioned and
-it might be worth running if you already have the test environment setup. You
-might want to run it from the latest net-next because I recently added small
-MSS size tests.
-
-Other than the nit above about running the selftests, I spent a bit of time
-reading the patch and it looks vaguely right to me with the caveat that I am
-not super familiar with this driver, but:
+>  drivers/net/ethernet/mellanox/mlx4/main.c | 1 +
+>  1 file changed, 1 insertion(+)
 
 Reviewed-by: Joe Damato <joe@dama.to>
