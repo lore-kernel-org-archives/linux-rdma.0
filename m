@@ -1,56 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133783;
-	b=Kge5YHuve2DQlrgImTEOcd/iIDIQ3RzQSOFl+3WJABoHyeB8nVrYMtbiYoKjquZ6apVJ
-	 3nCCGH+LWq5QKkFr1gxV35l3kdIA8dGIVnw2ItXPVpwK/SWd6ElPsKuICln3jO1BxqcUX
-	 wFuT8+tU7QLkKY1fhbOCttKTm38kO5UjYvxcWQoaoihTfiuShHWOlyph8oN5nhS13IeNK
-	 0rW47CXLLp/xPZoHXjjFt5NQ/EVhNIF7RquGsXmH8bj8eG41eP+v1n4VB/n5Dspzcx4me
-	 cjKEVNH2ulJ+zo/SNvPyDlJARGWFN5w2WKUgw2SvTcJzveuf8Uf5AfPgtZgNWTRpE2A==
+	t=1796134310;
+	b=eyxKiJ/0wjUi0x024dYc/OGjjgX6FZ6oQ/hOZgFre6Q5ATXM+h7sZlYpR9lGhAgum97k
+	 zVhKGAbX0IlMtSYMyveVj9rjSHJwXU7NRvOO+Pp+4Xi9U/MS+PQZ8/f5R6P4PdeTwzTMG
+	 qc5Z1YwePSfpWXapuvGgxXxCsfCgDozp6jZjCfH4tyxn38b2VpfEngmm6h8S7VJUEgmxc
+	 CDnPtREucQUeSfnFJhvxR5JvCFUSDeoLFG6kBMibMg9sbQaEKOS+mMNXQAoZtIWulvRsC
+	 PFiHHpdGdMPQq4VQ1WrfH5vVlSFlHu188yB9ipm6XX/lJ1xS4/d/CxQbBZcHnbVEugQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133783;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XWSuoOW6v0u+xjkAD4Xm/68pUAOicT4KRFphLLaHSZE=;
-	b=Onb3Jei9ZIVQZlHCS2++1SrG/PmRm1YKUb1PF1QCFwqlIyCvAxgmXPoE+PSb+wa5+27R
-	 c3M2gZNkuot9sk7hmx6j7C0T0YljQrfdG5CxceiZfCoxT/4S+0sdYf9lgZJF8EaJgtiWk
-	 pzwlkBDjgYRo7hohaKhtNzrberoQwRaE3k7bH+MhUmbF0HiXW3HlUdhe/9wh829n2R/SQ
-	 Y03eQrvN6paZ92pXcOhWCeaFXDi1qmuBJbYjn8tKLyC+q7/Zw0PImY8/c4CaIVxjl3cj+
-	 gDb22b2HEfW8Kys/MGnkLlt5Jfs/mBwknzWRjs39kKRblQVub+UcubyeEFJQQAMPkig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134310;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=brN6pWJbFGk3v0+ipTn+APpw/DdPmoBg2OJaY1t3e00=;
+	b=LOW6JVY7A1vmxuwXW/RrbKQEo0olUxKBFjBHbzaK9aHaK4GqdVAuArHMMDNVurritkTo
+	 stYDWupaQyvYYE4YlUoPqWNUmPimXiFMIlESjoj4qRXKyiZtMHgPpR8N/HylwfwLoNS4V
+	 Xfd+sO75aFPdF868yY0F2/sfPj0A14wnk2CewkhIRITyMxC/eSlAwMmESA8T+6yIZHKRw
+	 4JhoLI6xajt95zADFON5+DoZV/N02nNqYIlkANSVnsdVdx9Klia7yIudNuuK5GHu1QLW2
+	 1fJvc6uvQRqV4PqXFEiVG/EEaN4OEfi6//F56c00gdpTtMXi+YZprHkAl/PlN/Uqx0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWjMxhtm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="z/AJLfiI";
+	arc=none smtp.remote-ip=195.10.208.51
+Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E93606A32D
-	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 14:03:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD885606A339;
+	Tue,  1 Dec 2026 14:11:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD885606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWjMxhtm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FA251F000C1;
-	Tue,  1 Dec 2026 14:03:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796133782;
-	bh=XWSuoOW6v0u+xjkAD4Xm/68pUAOicT4KRFphLLaHSZE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PWjMxhtmwV5sHzWeI7Hu7qLD8pBR2btq8YaczGNkdZh+BK2kk6Pb7Lx9j3DvKdbwA
-	 4PI6d8hEeiRPZz3+0YIG16G6MG5TVkRVZX1rLsd1tFNCh6f3sp86bmNIMLjhLn4Rd9
-	 fAKAIP7NVbtV+ImkDpZ3akqjf+rWqA4nX6I1oz3fPqUm5BkbiPOn0yAIE+aFrE6JgD
-	 Ri4NNdLUMze+dhgvF4pMx3awPs4KRVWhgr/pTD8XEZ8ZghXsDzqXdCjij2dgik2/zu
-	 nDDQqul987oTMKCX6pIHqb8DxwUiBQ46OWTeebsDcr0zMLpLHs10yaHKvYac+hWCvB
-	 rs2UhbUeH0VEg==
-Message-ID: <sashiko-outbox-243446@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3] net/mlx5e: Wait for flow setup outside
- encap_tbl_lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ziyu Zhang" <ziyuzhang201@gmail.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261130140215.66953-1-ziyuzhang201@gmail.com>
-References: <20261130140215.66953-1-ziyuzhang201@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 14:03:02 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=z/AJLfiI
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jf2rK2xVhzZy;
+	Tue, 01 Dec 2026 15:11:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796134305;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=brN6pWJbFGk3v0+ipTn+APpw/DdPmoBg2OJaY1t3e00=;
+	b=z/AJLfiIfNLkYbSJCTo6rqaYJ7Ujvihsh4V8NMYHjrPfpEp1701sInwJgelKNXibZ6VSCe
+	Pf2kT8m7Uq4hILlW1LwzLjVKlfwJU5EMUjSpSFcZ1bGu8QpOi/x4ut/2M+tXocP2lDaHBv
+	ksFioWCBocaOH2LGwaQgNyaFIxyRnq1B68kLH4PxWOi0aDjRCdNz11BJq5s/YweXW0Wscp
+	dghTVWC15sLvJjFMV/8L4dZf/n+XxsorucpLZ7OjdZ28eh0U57nqvv4Pz5G0x2XIz3HOOR
+	BncBCWunSB4UXkWcGUdrrevwERrZ/Zr9pQ2fsptYlKarzlA3U/3oNm+muyPP9Q==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: Dragos Tatulea <dtatulea@nvidia.com>
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	netdev@vger.kernel.org,
+	saeedm@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	leon@kernel.org,
+	cratiu@nvidia.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	linux-rdma@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
+Date: Tue,  1 Dec 2026 15:11:31 +0100
+Message-ID: <20261201141133.1747734-1-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201112031.2657332-1-dtatulea@nvidia.com>
+References: <20261104195241.1883539-1-antonio@mandelbit.com> <a31e1e60-7e31-4a14-a087-428d1e3627f2@nvidia.com> <674eb8ef-c93f-4926-a760-62df154ed3eb@mandelbit.com> <20261125215233.3422038-1-dtatulea@nvidia.com> <b201287c-002e-421b-880e-be1da8419e37@mandelbit.com> <20261201112031.2657332-1-dtatulea@nvidia.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,127 +90,87 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jf2rK2xVhzZy
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] net/mlx5e: mismatched eswitch encap_flow_wait waitqueue across
-  peer eswitches
-- [Medium] net/mlx5e: premature flow->init_done publication on multipath
-  retry
+Hi Dragos,
+
+On 01/12/2026 12:20, Dragos Tatulea wrote:
+> I was trying to reproduce this and am not able to see such a large diff.
+> Any steps on how to reproduce this?
+>
+> I ran 3 ovpn tunnels over a single queue, one TCP stream per queue and
+> was a very small diff.
+
+Thanks a lot for trying ovpn out :-)
+I re-measured today and found why: my numbers were taken with the ovpn
+code we are working on, not with the ovpn in net-next, and the two
+behave very differently herei (we are testing GRO/GSO and other
+techniques to squeeze every single Bps out of it!).
+
+Same setup as before (Ryzen 9 9950X, ConnectX-5, MTU 1500, stock ring
+and coalescing, one RX queue with its IRQ on a dedicated CPU, AES-GCM,
+mean of 3 rounds), Gb/s:
+
+                                   off     v2   v2 w/o shinfo
+  net-next ovpn, 1 tunnel         17.8   17.9      17.9
+  net-next ovpn, 3 tunnels        18.0   20.5      19.7
+  ovpn perf branch, 1 tunnel      33.0   44.9      37.5
+  ovpn perf branch, 3 tunnels     30.8   41.3      38.1
+
+("3 tunnels" is your layout: 3 tunnels over a single queue, one TCP
+stream each.)
+
+With the net-next ovpn the sender is the bottleneck: without GSO, every
+packet is encrypted in the sending application's context, which caps a
+tunnel at about 18 Gb/s. The receiver gets cheaper with v2, but that
+doesn't show as throughput. That's the small difference you saw.
+
+Our perf branch adds UDP GSO/GRO batching to ovpn (Ralf Lici's series on
+openvpn-devel) and other RX/TX work, which makes the receiving CPU the
+bottleneck. There v2 gives +34-36%, also with your layout. The
+skb_shared_info line is worth +20% of that with one tunnel and +8% with
+three; my earlier "+4-5% without it" came from an older version of our
+GRO code and is outdated.
+
+If you want to try it: the branch is antonio/ovpn-perf-next at
+https://github.com/mandelbitdev/ovpn-net-next (4a8182fa1798). It needs
+its own kernel (it changes UDP GRO too); the tunnels can be set up with
+the ovpn-cli of its selftests.
+
+The quickest way to see the throughput effect without ovpn is plain TCP
+with several flows on one RX queue, the application on another CPU:
+
+  receiver:  ethtool -L <if> combined 1
+             echo <cpuA> > /proc/irq/<mlx5_comp0 IRQ>/smp_affinity_list
+             taskset -c <cpuB> iperf3 -s
+  sender:    iperf3 -c <receiver> -P 4 -t 20
+
+That gives here, mean of 3 rounds:
+
+                                   off     v2
+  TCP, 4 streams, Gb/s            56.1   89.8   +60%
+  RX CPU cycles/packet            1172    664   -43%
+  TCP, 1 stream, Gb/s             50.4   49.5
+  RX CPU cycles/packet            1176    663   -44%
+
+With 4 streams and no prefetch the RX CPU is saturated and drops (about
+10 million TCP retransmits per 20 s run, 130 thousand with v2). A single
+stream stays at about 50 Gb/s either way, so there the gain shows only
+as RX CPU time.
+
+I can share the scripts I used for both if they help.
+
+Ah, one last note: for convenience I run my tests on a single host, with
+the two ports of the CX5 connected to each other and two netns that set
+them apart (but as long as you have enough cores, this shouldn't make a
+difference for us).
+
+Cheers,
+
 --
+Antonio Quartulli
 
-commit b29fecbbd509d028a51eb87566d082bb9f3fbba8
-Author: Ziyu Zhang <ziyuzhang201@gmail.com>
-
-net/mlx5e: Wait for flow setup outside encap_tbl_lock
-
-This commit replaces the per-flow init_done completion with a boolean flag
-and a per-eswitch waitqueue so neighbour and FIB updates drop
-encap_tbl_lock while waiting for in-flight flow setup to finish. It also
-retires post-action rules before signalling del_hw_done and processes
-encap entries during FIB updates even when no flow reference is taken.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c b/driver=
-s/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
-> index e1ebc9b2d061d..1522458213bff 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
-> @@ -103,6 +103,9 @@ void mlx5e_rep_update_flows(struct mlx5e_priv *priv,
->  	if (encap_connected =3D=3D neigh_connected && ether_addr_equal(e->h_des=
-t, ha))
->  		goto unlock;
-> =20
-> +	wait_event_cmd(esw->offloads.encap_flow_wait, mlx5e_encap_flows_ready(e=
-),
-> +		       mutex_unlock(&esw->offloads.encap_tbl_lock),
-> +		       mutex_lock(&esw->offloads.encap_tbl_lock));
->  	mlx5e_take_all_encap_flows(e, &flow_list);
-> =20
->  	if ((e->flags & MLX5_ENCAP_ENTRY_VALID) &&
-
-[Severity: High]
-Can waiting on esw->offloads.encap_flow_wait miss wakeups when the flow
-and the encap or route entry belong to different eswitch instances?
-
-In mlx5e_rep_neigh_update(), mlx5e_rep_update_flows() is called with
-netdev_priv(e->out_dev), so it sleeps on the encap output device's
-esw->offloads.encap_flow_wait while holding rtnl_lock(). In multiport
-eswitch or LAG setups, get_route_and_out_devs() allows e->out_dev to be a
-peer eswitch uplink representor, and mlx5e_tc_fib_event_work() similarly
-sleeps on the uplink device's eswitch waitqueue. However,
-__mlx5e_add_fdb_flow() and mlx5e_tc_del_fdb_flow() only wake
-flow->priv->mdev->priv.eswitch->offloads.encap_flow_wait.
-
-If a flow added on one eswitch attaches to an encap or route entry owned
-by the peer eswitch (for example, in alloc_flow_post_acts()) and a
-neighbour or FIB update sees flow->init_done =3D=3D false, the wakeup fires=
- on
-the originating eswitch waitqueue and leaves the waiter hung in
-TASK_UNINTERRUPTIBLE with rtnl_lock() held:
-
-CPU0                                  CPU1 (neigh/FIB update)
-__mlx5e_add_fdb_flow() [esw0]
-  parse_tc_fdb_actions()
-    alloc_flow_post_acts()
-      mlx5e_attach_encap()
-        /* attaches to e on esw1 */
-                                      rtnl_lock()
-                                      mlx5e_rep_update_flows() [esw1]
-                                        wait_event_cmd(
-                                          esw1->offloads.encap_flow_wait,
-                                          mlx5e_encap_flows_ready(e), ...)
-  /* setup fails or finishes */
-  wake_up_all(
-    &esw0->offloads.encap_flow_wait)
-                                        <-- never woken; hangs with RTNL
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/ne=
-t/ethernet/mellanox/mlx5/core/en_tc.c
-> index 011741553f5b9..1688f8951581e 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-
-[ ... ]
-
-> @@ -4584,7 +4601,6 @@ __mlx5e_add_fdb_flow(struct mlx5e_priv *priv,
->  		goto err_free;
-> =20
->  	err =3D mlx5e_tc_add_fdb_flow(priv, flow, extack);
-> -	complete_all(&flow->init_done);
->  	if (err) {
->  		if (!(err =3D=3D -ENETUNREACH && mlx5_lag_is_multipath(in_mdev)))
->  			goto err_free;
-> @@ -4592,6 +4608,9 @@ __mlx5e_add_fdb_flow(struct mlx5e_priv *priv,
->  		add_unready_flow(flow);
->  	}
-> =20
-> +	/* Publish the initialized attributes to neighbour and FIB updates. */
-> +	smp_store_release(&flow->init_done, true);
-> +	wake_up_all(&priv->mdev->priv.eswitch->offloads.encap_flow_wait);
->  	return flow;
-> =20
->  err_free:
-
-[Severity: Medium]
-Does setting flow->init_done =3D true when mlx5e_tc_add_fdb_flow() fails
-with -ENETUNREACH under multipath LAG expose an uninitialized flow to
-concurrent neighbour and FIB updates?
-
-When a flow with a multi-table post-action encap hits -ENETUNREACH and is
-queued via add_unready_flow(), alloc_flow_post_acts() has already attached
-the flow to e->flows and offloaded the post-action rule using
-e->pkt_reformat, while MLX5E_TC_FLOW_FLAG_OFFLOADED remains clear. Because
-flow->init_done is published anyway, a concurrent
-mlx5e_tc_encap_flows_del() or mlx5e_invalidate_encap() does not wait, sees
-!mlx5e_is_offloaded_flow(flow), skips mlx5e_tc_unoffload_flow_post_acts(),
-and frees e->pkt_reformat via mlx5_packet_reformat_dealloc() while the
-post-action rule in hardware still references it.
-
-In addition, when mlx5e_tc_reoffload_flows_work() later retries
-mlx5e_tc_add_fdb_flow() on the unready flow, flow->init_done is already
-true, so concurrent neighbour or FIB updates bypass wait_event_cmd() and
-race with the retry while it modifies flow->attr.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130140215.6695=
-3-1-ziyuzhang201@gmail.com?part=3D1
+Mandelbit Srl
+https://www.mandelbit.com
