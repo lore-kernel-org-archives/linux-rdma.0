@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796163039;
-	b=xrcjBwhm9oZd7hzGf8HTPtabFd48Wb/HieLB2wwOopytkE2WR/4VNfo7Rb/8ZRq+Qz9v
-	 25qwN3XOjXB8mPE1OxzoxCSfvY6kJgYKAP8cfBhtQX4KsQc7k9eWyCZyfMiITCm24BhqS
-	 fhWhEzmoVn9w5jWyFIZcAtJEbbcbAehAcPvPgSoTlRfqnQK0O++/EkenMAF9X7/l4+DIp
-	 ortpaH7pOugQuZ9V8MGkvT9K7XwbeY030Th8xxcxy1HHJ8cAGZAkZuPpW6eNib+gOKqyS
-	 jZwjm1LwN8lmkx8ypskZNthnfHPApUecgQfEL3i7tt4JbqNy3J6TXd+eg+7BKMFgVWQ==
+	b=AEm1q/I6gSA5+pjQx5zPCpVbuNyZ+eo6nSTVW4v3WfNhZy5qGsNil+3ENacGvWd90mRr
+	 oWd1mwZuIJod6QDqv7MvvfwyNGIEkGfa/cy+62FpuN5d56ut7OuIkdMHxRIfvelIHjh97
+	 QHEvDKDHfGzVhNml10LPN9GpirixVxaEUl7Xe4VFAmq7WdLteRHD79aU4VdPl4ipjZce5
+	 VPtkVLGSN/uNxribZigWgXMUqel0/M+W3L6AefClXUaEMyrnKc4C3RvUuE6nTtjk+zKG4
+	 2DQrIEr0lHkGOUSua9AkkzEH2nm6nAyXP+3A4z5P3s/fNQxl4EhrX7AaHk9kgheDPVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796163039;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=b9Fu4j6A48KdRdm4YVk4to9wbs8nsvuLry6T+lINWLc=;
-	b=haZ3n/LQN75NHSSAzTNegpOCsUhxWwCMd/VNGGPFLIzfDE6YQaI0gxvfPSFUmLrAelMb
-	 85XHKVfm26G3jI9B5poTD//W7C403jLCjxEDXFdaQp5C/kmd8dQhomr3olaHFWxJRumhJ
-	 i+3hVzBIyDBLEEXaAQm1hQ5I48UDIvyxyEk5x8Vdvyin35syKpJ+HqgJj8fsDUys3ObnL
-	 FYxMO3JQz4JCqvsYve4MbJrGg86lFzUINT6B/Z+yL89oN5SqY/dpCRX/bYnfLBnZUMXro
-	 /HRLxqBRMGlE518+HVK5axpDabtOBOdhXhmGZ3fv421+lWCHwEXMN0W9qO62+VpRlZQ==
+	bh=zh8pKBNm7QBunqnMNXzFtDQZnKCqjxc1GeqSLTp6KUY=;
+	b=wI8hRKe3NUxrS9fryfCMoxLGWLWH1drImTpjKO9vFDOdrT88XQBmBmZteQzGWEjVHzH4
+	 9EwgdxwygLJRLn4N8eF+rdug0/EChLRSqwWR6LGSWyjmyCWy3y1H+oAWRCToU1iNtZYod
+	 p5Be2WA/OawyynkmRMAbcYp7mktBdOjIqploue8Ngj6o11dF/nLVCxC6UMMr7LWPGO+kM
+	 j7MqsSCBcPWoAQ0B5ZFoSlRZgQKnSOLz1pq3HBphobZri0N5bMtuIZe+Gs7YqZBH1aboF
+	 pzzAChGtYEcbw0+D9EJI1SGcNnoJCjF3Wm8RgLbt2Rps04zkpacvaJDDUab7LijSNzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMqHBetB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgBcXxz6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A8F606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA87606A325
 	for <linux-rdma@vger.kernel.org>; Tue,  1 Dec 2026 22:10:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMqHBetB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E743A1F000C1;
-	Tue,  1 Dec 2026 22:10:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgBcXxz6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 667581F00898;
+	Tue,  1 Dec 2026 22:10:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796163039;
-	bh=b9Fu4j6A48KdRdm4YVk4to9wbs8nsvuLry6T+lINWLc=;
+	bh=zh8pKBNm7QBunqnMNXzFtDQZnKCqjxc1GeqSLTp6KUY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mMqHBetB6FNSlRH953YADNIrGbbr1jl/vq3WxBhJEHgIz5b0Cagtti3wztfAwQroq
-	 tDAw/mezn8UZTk6TuJgRNEFV/2RVaa8retQSXizIT7G/JR2KMxVCrmkfKgW4goGopA
-	 9UBnQ8avCvbj89IQtXyL2PNySjvZag2t9TlzZ5zOq/ilyosKBFa0S7ezKHm4P2NOeh
-	 Zx4ggrVBtgtDPdc4Fs8Bg0BGryw1oGd+fm/CSGVu7ox4jRzx2LcU+SXETzHjDK/v3w
-	 gj+dqppJfpCW5JKOQ+dPFFZow6lRC+SBsiQqA90vy2WWM/WW5YF3u8eTTMIJYulzlv
-	 XrpQFsHuUn4kw==
-Message-ID: <sashiko-outbox-244320@kernel.org>
+	b=FgBcXxz6QHwjny8wh0avGN5GheByB+u1G3LWc8iIanr0LekXvZJKFYcBVgowxJ850
+	 Mvoj3reH3qdm1wzP/Cnp6qS9+6EuFDyktnvb/Jl9OjV6r080T0pmcBze5PQ2b7/WKC
+	 yyG6wbdPD0XOAMafKX/0rYirEBqJ6tqQoPUKlwQQwBz0Vw1PG5sQnxrGxS+2HFfb9D
+	 fAVfNh5v0vWVqRhcpYfJYHP2+kQNe8y2ll7/aaoMBmx7X8M3oyF5xrrP7Ibq/41Zxb
+	 Bd/ah1zHBQEPkw+eChQTfVpkHHKGyT48mBrb2M3K/0+WEKjJUvfstBR7w1B9ZfkxNC
+	 CMczZM/P8OLkw==
+Message-ID: <sashiko-outbox-244321@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 1/3] cxgb4: support the enable_rdma devlink
+Subject: Re: [PATCH net-next 2/3] net/mlx5: support the enable_rdma devlink
  param in runtime cmode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefan Metzmacher" <metze@samba.org>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <2532e7d175c698b77b7a733641608eed83d07f90.1796076486.git.metze@samba.org>
+In-Reply-To: <1541f82d368a2a364c6acf1fc1334c2a5307d8a3.1796076486.git.metze@samba.org>
 References: <cover.1796076486.git.metze@samba.org>
- <2532e7d175c698b77b7a733641608eed83d07f90.1796076486.git.metze@samba.org>
+ <1541f82d368a2a364c6acf1fc1334c2a5307d8a3.1796076486.git.metze@samba.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 22:10:38 +0000
+Date: Tue, 01 Dec 2026 22:10:39 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,229 +61,174 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] cxgb4: implicit declaration of module_refcount() when
-  !CONFIG_MODULE_UNLOAD
-- [Medium] cxgb4: race with c4iw_exit_module() in cxgb4_uld_set_rdma()
-  without module pin
-- [Medium] cxgb4: NULL uld_info.owner when built-in bypasses
-  cxgb4_uld_set_rdma() check
-- [Medium] cxgb4: struct uld_ctx memory leak across cxgb4_uld_set_rdma()
-  toggle cycles
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] cxgb4: resource leak in setup_sge_queues_uld() [1]
+- [Medium] net/mlx5: is_ib_enabled() blocks RoCE LAG RDMA creation when
+  disabled on dev0
+- [Medium] net/mlx5: unlocked and misordered LAG checks in
+  mlx5_devlink_enable_rdma_set()
+- [Medium] net/mlx5: mlx5_devlink_enable_rdma_set() fails to reject
+  multiport master
 --
 
-commit 5d2fd6080d0c69d62f374ea901aaa5147340d6f5
+commit 40c38becdfb875eecd41d559b9c2709d9abe8e93
 Author: Stefan Metzmacher <metze@samba.org>
 
-cxgb4: support the enable_rdma devlink param in runtime cmode
+net/mlx5: support the enable_rdma devlink param in runtime cmode
 
-This commit registers a devlink instance for offload-capable cxgb4 adapters
-and implements the generic enable_rdma parameter in runtime mode to attach =
-or
-detach the iw_cxgb4 RDMA upper layer driver per adapter.
+This commit adds runtime cmode support to the enable_rdma devlink
+parameter so that a function's RDMA auxiliary device can be unplugged or
+plugged without reloading the function or tearing down the netdev.
 
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c b/drivers/net=
-/ethernet/chelsio/cxgb4/cxgb4_uld.c
-> index 23244cdfc1bc6..f66899b4f9322 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c
-> @@ -732,6 +732,8 @@ static void cxgb4_uld_alloc_resources(struct adapter =
-*adap,
->  		return;
->  	if (type =3D=3D CXGB4_ULD_ISCSIT && is_t4(adap->params.chip))
->  		return;
-> +	if (type =3D=3D CXGB4_ULD_RDMA && adap->rdma_disabled)
-> +		return;
->  	ret =3D cfg_queues_uld(adap, type, p);
->  	if (ret)
->  		goto out;
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but in
-cxgb4_uld_alloc_resources() [1], when setup_sge_queues_uld() fails
-it jumps to free_queues instead of free_rxq:
-
-drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c:setup_sge_queues_uld() {
-	...
-	ret =3D alloc_uld_rxqs(adap, rxq_info, lro);
-	if (ret)
-		return ret;
-
-	/* Tell uP to route control queue completions to rdma rspq */
-	if (adap->flags & CXGB4_FULL_INIT_DONE && uld_type =3D=3D CXGB4_ULD_RDMA) {
-		...
-		for_each_port(adap, i) {
-			...
-			ret =3D t4_set_params(adap, adap->mbox, adap->pf,
-					    0, 1, &param, &cmplqid);
-		}
-	}
-	return ret;
-}
-
-If t4_set_params() fails after alloc_uld_rxqs() has allocated the hardware
-RX queues, jumping to free_queues skips free_sge_queues_uld() and frees
-only the software structures via free_queues_uld(), leaking the ULD RX
-queues and leaving active hardware DMA rings pointing to freed memory.
-
-> @@ -771,6 +773,78 @@ static void cxgb4_uld_alloc_resources(struct adapter=
- *adap,
->  		 "ULD registration failed for uld type %d\n", type);
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/dev.c b/drivers/net/=
+ethernet/mellanox/mlx5/core/dev.c
+> index df2e3ad01819f..a9aa12dabb70a 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/dev.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/dev.c
+> @@ -193,7 +193,7 @@ bool mlx5_rdma_supported(struct mlx5_core_dev *dev)
+>  	return true;
 >  }
 > =20
-> +/**
-> + * cxgb4_uld_set_rdma - detach or attach the RDMA ULD of an adapter
-> + * @adap: the adapter
-> + * @enable: attach (true) or detach (false) the RDMA ULD
-> + *
-> + * Detaching has the same effect as unloading iw_cxgb4, but only for
-> + * this adapter, the netdevs stay. While detached, loading iw_cxgb4
-> + * doesn't attach it to this adapter. If iw_cxgb4 isn't loaded,
-> + * attaching only allows it to attach once it's loaded. Used for the
-> + * enable_rdma devlink param.
-> + *
-> + * iw_cxgb4 doesn't support disassociating user contexts, so detaching
-> + * waits in ib_unregister_device() until all user space applications
-> + * closed the RDMA device, while holding uld_mutex. So detaching is
-> + * refused with -EBUSY while iw_cxgb4 is in use, like unloading it. The
-> + * module refcount covers the RDMA devices of all adapters, so an
-> + * application using the RDMA device of another adapter also makes
-> + * detaching fail. An application opening the device right after that
-> + * check still makes detaching wait until it's closed.
-> + */
-> +int cxgb4_uld_set_rdma(struct adapter *adap, bool enable)
+> -static bool is_ib_enabled(struct mlx5_core_dev *dev)
+> +bool mlx5_rdma_driverinit_enabled(struct mlx5_core_dev *dev)
+>  {
+>  	union devlink_param_value val;
+>  	int err;
+> @@ -204,6 +204,14 @@ static bool is_ib_enabled(struct mlx5_core_dev *dev)
+>  	return err ? false : val.vbool;
+>  }
+> =20
+> +static bool is_ib_enabled(struct mlx5_core_dev *dev)
 > +{
-> +	struct cxgb4_uld_list *uld_entry;
-> +	int ret =3D 0;
+> +	if (dev->priv.rdma_runtime_disabled)
+> +		return false;
 > +
-> +	if (!is_offload(adap))
-> +		return -EOPNOTSUPP;
+> +	return mlx5_rdma_driverinit_enabled(dev);
+> +}
 > +
-> +	mutex_lock(&uld_mutex);
-> +	if (adap->flags & CXGB4_SHUTTING_DOWN) {
-> +		ret =3D -ESHUTDOWN;
-> +		goto out;
-> +	}
-> +	if (adap->rdma_disabled =3D=3D !enable)
-> +		goto out;
-> +
-> +	if (!enable && adap->uld[CXGB4_ULD_RDMA].handle) {
-> +		list_for_each_entry(uld_entry, &uld_list, list_node) {
-> +			struct module *owner =3D uld_entry->uld_info.owner;
-> +
-> +			if (uld_entry->uld_type =3D=3D CXGB4_ULD_RDMA &&
-> +			    owner && module_refcount(owner) > 0) {
-> +				ret =3D -EBUSY;
-> +				goto out;
-> +			}
-> +		}
-> +	}
-
-[Severity: High]
-Does calling module_refcount() here break the build when
-CONFIG_MODULE_UNLOAD is disabled?
-
-In include/linux/module.h, module_refcount() is only declared under
-CONFIG_MODULE_UNLOAD, with no stub for !CONFIG_MODULE_UNLOAD or
-!CONFIG_MODULES, and CONFIG_CHELSIO_T4 does not depend on MODULE_UNLOAD.
 
 [Severity: Medium]
-What happens when CONFIG_INFINIBAND_CXGB4=3Dy is built into the kernel?
+Does checking dev->priv.rdma_runtime_disabled unconditionally in
+is_ib_enabled() prevent the RoCE LAG RDMA device from being created if
+enable_rdma was runtime-disabled on the primary LAG function (dev0) before
+bonding?
 
-When iw_cxgb4 is built-in, THIS_MODULE is NULL, so owner is NULL and this
-check is skipped.  Disabling enable_rdma while user-space RDMA contexts
-are open then proceeds into state_change(CXGB4_STATE_DETACH) ->
-c4iw_remove() -> ib_unregister_device() and blocks until all applications
-close the device while holding uld_mutex and the devlink instance lock.
+Although the commit message and documentation state that a RoCE LAG
+activated later is not affected by the runtime value of its functions, RoCE
+LAG creates its bonded RDMA auxiliary device using MLX5_INTERFACE_PROTOCOL_=
+IB
+on dev0 via mlx5_do_bond() -> mlx5_lag_rescan_dev_locked(ldev, dev0, true)
+-> mlx5_rescan_drivers_locked(dev0) -> add_drivers(dev0).  When
+dev0->priv.rdma_runtime_disabled is true, is_ib_enabled(dev0) returns false
+and add_drivers(dev0) skips creating the RoCE LAG RDMA device, while
+mlx5_do_bond() still calls mlx5_nic_vport_enable_roce() on the secondary
+function's NIC vport so incoming RoCEv2 packets on the secondary port are
+consumed by the NIC with no mlx5_ib driver bound:
 
-[Severity: Medium]
-Can cxgb4_uld_set_rdma() race with c4iw_exit_module() during iw_cxgb4
-module unload because owner is never pinned with try_module_get()?
+drivers/net/ethernet/mellanox/mlx5/core/lag/lag.c:mlx5_do_bond() {
+    ...
+			if (roce_lag) {
+				struct mlx5_core_dev *dev;
 
-drivers/infiniband/hw/cxgb4/device.c:c4iw_exit_module() {
-	mutex_lock(&dev_mutex);
-	list_for_each_entry_safe(ctx, tmp, &uld_ctx_list, entry) {
-		if (ctx->dev)
-			c4iw_remove(ctx);
-		kfree(ctx);
-	}
-	mutex_unlock(&dev_mutex);
-	destroy_workqueue(reg_workq);
-	cxgb4_unregister_uld(CXGB4_ULD_RDMA);
+				mlx5_lag_rescan_dev_locked(ldev, dev0, true);
+				mlx5_ldev_for_each(i, 0, ldev) {
+					if (i =3D=3D idx)
+						continue;
+					dev =3D mlx5_lag_fn(ldev, i)->dev;
+					if (mlx5_get_roce_state(dev))
+						mlx5_nic_vport_enable_roce(dev);
+				}
+			}
+    ...
 }
 
-During delete_module(), try_stop_module() decrements the module refcount
-so module_refcount(owner) becomes -1 before c4iw_exit_module() runs, and
-c4iw_exit_module() tears down all uld_ctx entries and reg_workq before
-cxgb4_unregister_uld() acquires uld_mutex:
-
-CPU0                                CPU1
-delete_module()
-  try_stop_module()
-    /* module_refcount() is now -1 */
-  c4iw_exit_module()
-    mutex_lock(&dev_mutex)
-                                    cxgb4_uld_set_rdma(adap, false)
-                                      mutex_lock(&uld_mutex)
-                                      module_refcount(owner) > 0 /* false */
-                                      state_change(ctx, CXGB4_STATE_DETACH)
-                                        c4iw_remove(ctx)
-    c4iw_remove(ctx)
-    kfree(ctx)  <-- concurrent c4iw_remove() and use-after-free
-
-Similarly, on the enable path, if cxgb4_uld_set_rdma(adap, true) runs
-after c4iw_exit_module() has destroyed reg_workq but before
-cxgb4_unregister_uld() acquires uld_mutex, uld_attach() allocates a new
-ctx and queues reg_work onto the destroyed workqueue.  Taking a module
-reference with try_module_get(owner) under uld_mutex (and releasing it
-with module_put() after detaching or attaching) would prevent
-c4iw_exit_module() from running concurrently.
-
-> +	adap->rdma_disabled =3D !enable;
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/devlink.c b/drivers/=
+net/ethernet/mellanox/mlx5/core/devlink.c
+> index 30a97e48dda7b..94bab50cf22c6 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/devlink.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/devlink.c
+[ ... ]
+> @@ -793,9 +796,72 @@ static int mlx5_devlink_enable_rdma_validate(struct =
+devlink *devlink, u32 id,
+>  	return 0;
+>  }
+[ ... ]
+> +static int mlx5_devlink_enable_rdma_set(struct devlink *devlink, u32 id,
+> +					struct devlink_param_gset_ctx *ctx,
+> +					struct netlink_ext_ack *extack)
+> +{
+> +	struct mlx5_core_dev *dev =3D devlink_priv(devlink);
+> +	bool disable =3D !ctx->val.vbool;
+> +	int err;
 > +
-> +	if (!enable) {
-> +		if (adap->uld[CXGB4_ULD_RDMA].handle)
-> +			adap->uld[CXGB4_ULD_RDMA].state_change(adap->uld[CXGB4_ULD_RDMA].hand=
-le,
-> +							       CXGB4_STATE_DETACH);
-> +		cxgb4_shutdown_uld_adapter(adap, CXGB4_ULD_RDMA);
-> +		goto out;
+> +	if (!disable && !mlx5_rdma_driverinit_enabled(dev)) {
+> +		NL_SET_ERR_MSG_MOD(extack,
+> +				   "RDMA is disabled in driverinit cmode, enable it there and reload=
+");
+> +		return -EOPNOTSUPP;
 > +	}
 > +
-> +	list_for_each_entry(uld_entry, &uld_list, list_node) {
-> +		if (uld_entry->uld_type !=3D CXGB4_ULD_RDMA)
-> +			continue;
-> +		cxgb4_uld_alloc_resources(adap, CXGB4_ULD_RDMA,
-> +					  &uld_entry->uld_info);
-> +		if (!adap->uld[CXGB4_ULD_RDMA].handle) {
-> +			adap->rdma_disabled =3D true;
-> +			ret =3D -EIO;
-> +		}
+> +	if (dev->priv.rdma_runtime_disabled =3D=3D disable)
+> +		return 0;
+> +	if (!mlx5_rdma_supported(dev)) {
+> +		NL_SET_ERR_MSG_MOD(extack,
+> +				   "RDMA can't be changed at runtime in switchdev or multiport mode"=
+);
+> +		return -EOPNOTSUPP;
 > +	}
 
 [Severity: Medium]
-Does toggling enable_rdma off and back on leak a struct uld_ctx on every
-cycle?
+Does relying on !mlx5_rdma_supported(dev) fail to reject multiport master
+devices?
 
-On disable, c4iw_uld_state_change(CXGB4_STATE_DETACH) destroys ctx->dev
-via c4iw_remove(ctx) but leaves ctx allocated on uld_ctx_list, while
-cxgb4_shutdown_uld_adapter() frees rxq_info->rspq_id (leaving
-ctx->lldi.rxq_ids and ciq_ids dangling) and clears
-adap->uld[CXGB4_ULD_RDMA].handle.  On re-enable, cxgb4_uld_alloc_resources()
--> uld_attach() -> c4iw_uld_add() allocates and links a new struct uld_ctx
-onto uld_ctx_list without freeing or reusing the detached one.  As noted
-in the commit message, avoiding this leak requires the companion iw_cxgb4
-change; since this commit already touches drivers/infiniband/hw/cxgb4/devic=
-e.c,
-should that fix be included before or together with this change so bisection
-and trees without the separate patch do not leak memory on each toggle?
+is_mp_supported(dev) only checks mlx5_core_is_mp_slave(dev), and
+is_ib_rep_supported(dev) returns false when mlx5_core_mp_enabled(dev) is
+true, so mlx5_rdma_supported(dev) returns true on a multiport master
+(mlx5_core_is_mp_master(dev)) and allows runtime cmode to unplug the shared
+multiport master RDMA device.  In addition, when setting enable_rdma to
+true while !mlx5_rdma_supported(dev), mlx5_devlink_enable_rdma_validate()
+runs before mlx5_devlink_enable_rdma_set() and returns -EOPNOTSUPP without
+setting extack.
 
-[1] https://sashiko.dev/#/bug/linux-000bf912-26b7-4dd2-95b7-a98a4da8e793
+> +	if (mlx5_lag_is_active(dev)) {
+> +		NL_SET_ERR_MSG_MOD(extack, "RDMA can't be changed at runtime while LAG=
+ is active");
+> +		return -EBUSY;
+> +	}
+> +
+> +	mlx5_devcom_comp_lock(dev->priv.hca_devcom_comp);
+
+[Severity: Medium]
+Can checking mlx5_rdma_supported(dev) and mlx5_lag_is_active(dev) before
+acquiring dev->priv.hca_devcom_comp race with asynchronous LAG activation,
+and does checking !mlx5_rdma_supported(dev) before mlx5_lag_is_active(dev)
+return the wrong error on secondary LAG ports?
+
+mlx5_do_bond_work() runs on ldev->wq without devl_lock and serializes LAG
+state transitions and MLX5_PRIV_FLAGS_DISABLE_IB_ADEV updates with
+hca_devcom_comp:
+
+CPU0                                  CPU1 (ldev->wq)
+mlx5_devlink_enable_rdma_set()
+  mlx5_lag_is_active(dev0) -> false
+                                      mlx5_do_bond_work()
+                                        mlx5_devcom_comp_trylock(...)
+                                        mlx5_do_bond()
+                                          mlx5_activate_lag()
+                                          mlx5_lag_rescan_dev_locked(dev0)
+                                        mlx5_devcom_comp_unlock(...)
+  mlx5_devcom_comp_lock(...)
+  dev0->priv.rdma_runtime_disabled =3D true
+  mlx5_rescan_drivers_locked(dev0)
+    delete_drivers(dev0)              <-- unplugs active RoCE LAG RDMA dev
+
+Also, while LAG is active, MLX5_PRIV_FLAGS_DISABLE_IB_ADEV is set on
+non-primary LAG functions (and on all functions in Shared-FDB LAG), causing
+mlx5_rdma_supported(dev) to return false.  Because !mlx5_rdma_supported(dev)
+is checked before mlx5_lag_is_active(dev), changing enable_rdma at runtime
+on a non-primary LAG port while LAG is active fails with -EOPNOTSUPP and the
+switchdev/multiport extack message instead of -EBUSY.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796076486.gi=
-t.metze@samba.org?part=3D1
+t.metze@samba.org?part=3D2
