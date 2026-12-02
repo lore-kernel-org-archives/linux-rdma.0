@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220079;
-	b=RbCuQH7k9Xyl7paPQZOB6ksEviyg6CMMeBbuGXXMp5r8oiaVNqep1kYkGMnM008U90Dg
-	 jwwYhEpF8/b6UREvnOzbs6zURr6N6AXpycn83nLhLFNyGxtv6jewBtnEZFGhBBA+Iu8Vn
-	 f8llt/wnyPzR/+xMJaicplabKap5hBg9zP3FjIFHOnt2ZpNuJr+CfovKShVv5Ivvmy8iZ
-	 jcpQg0CrQde6XAHgAYNveAF+DslqgehOvQhfZkwPQFkF0zSknVv6JwTxgba41J7FLc+AZ
-	 Ov2cO8Bk01LyDwEHfQOopUPtSL6JA/eePwzinqNHhRg+XUgr3EUZN86o//jKnkNkYzA==
+	t=1796220586;
+	b=X1GGmYBVMAjQaPamDPkaFlO7mDz7gkfl2+PXh0ah/jfUzp4el2GVgJAHRL4Vt51o0Vsp
+	 J6k/wW0cGpSOymNog28oK1MJrdUv13V+IYO+veksFqJIORQYOX/mZRWZBkB/c0pdRxEgC
+	 Ta7rRgG0xaRGztkeRw8NP/lol19nh3Fa3fQAGsb8UsK6eVnFp5P2gOJuFTHqEnjP9RCPI
+	 LJaMuF7Doijrk19kfyK/V3Icc8KNWH0UHdfIH4sAq1NZvYETOl5i01Y7a7zKDzZvotJC7
+	 4fIFb4qZpbo+KcrJPHdwdZ5SSfOg8QDM81N06gVpoxWKCIveQReVgU1wAhTLOzoPwhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220586;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=r7ee8KM5G/bpyVOo4mUxRZsE0DSmYziOojJ5CkEU/xc=;
-	b=X3e2CcjIUNratdRZcoPqOkxxmIIEOtHItrdrTfbMcrwdU3w/ZaAFdt+v26kllBk51H6u
-	 usJ/Yx4nYpx6kjqGFYPOI37A72vj5PPbK2Wjtny1C19Tacq+R1Vfu3rDfD7XybMRqCg5O
-	 0EUWSuiu+oN/3pNgPUvJlunqaklsAnB2FFS1tal6du5anOcWHOl3q/76WsbUODeB8aVW9
-	 hnQCR3Q8LgdjtFf9b3Cd3DB/H6UpYE/DL/w52e98+w1UrjZKp9JXF1HunrhAuADQ1bH1+
-	 dveFVrMvEr4qGr9cp7noWrzM86QnXo4DBlHaQ6XPWDNEodev67AQVEgo/nrNJQo+Ryg==
+	bh=EN85NP5IMBQI66n37AT8AHGB1vWJOfxcvAaH64JrhUg=;
+	b=qkW3NDp8Pu3u4ezU3ec3mAycQ+d+9NL0hXzzELj3aYRLpKGoRixzENkxOtJLL3lpQmk9
+	 kkvR/xCIMrgnEXdw9+ERYxYcCmr/kR7M9WUMdmJ/4nr0sjVNYyoVfxrvlbUxaiv5nPk0L
+	 +0ahFn8nfi0PkkNB1/1C3iTnctCs6JkiWfSCwgxcH4Vt5ngsBA3ritS8R1ZOKdMZ4ZfDE
+	 Ki6NZu+p9Nh7VUeKhkMkg6K9kZkqueXr5BTGnjk7YYQZxbYkgznvNUNjYkQJbu2iUgmYj
+	 TXUJY/p8ZN9xkiQpj8uR3E0FtZx5cor5k06KLDFxX/CibklF5htY9T6VaPC9302Flig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyQ27cs5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zzljbvms;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B4EC606A32D;
-	Wed,  2 Dec 2026 14:01:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139EF606A327
+	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 14:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyQ27cs5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982591F00919;
-	Wed,  2 Dec 2026 14:01:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zzljbvms
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DBEE1F00893;
+	Wed,  2 Dec 2026 14:09:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796220079;
-	bh=r7ee8KM5G/bpyVOo4mUxRZsE0DSmYziOojJ5CkEU/xc=;
+	s=k20260515; t=1796220585;
+	bh=EN85NP5IMBQI66n37AT8AHGB1vWJOfxcvAaH64JrhUg=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OyQ27cs5BlK1eBBk4+braBE5ZSHqSz/g2aKvDS4SVD6qIXHWMz34TCkTKOi/btj+o
-	 Hqydn9BYSiHBGkaEteecuR9/lxGx5zfgZYMX+HKf69M5BMK3JHxBnevx4v2tEMsns8
-	 FdJJSOtLjXsY3VY/FoUFJFbHTiRoDeNvJ864fQebLGmiNBm4D5BNzvNSuRSUdUxFLV
-	 KYnA2hijjD1PyUtenTuRWjJUUDE5s9zImtq5CFh3v/PUNoBglZut8R7NYB6R8IRkxx
-	 RJJ0B2QxhD5MBndCXBAexCgYV6wdyVswwMNU/r54L+7WcavjgiObfKuqvDc86yTlBq
-	 9D+LyxZvxaMxQ==
+	b=ZzljbvmsbpaqcoGGMQJJIHYUvt8sZSXlD5P+nTCIa/cFF+BqM+f7YF1wbPa0sbY1T
+	 exOQdFtKUlxmJK9uJd+kn7maLX5BzFA6jc1ISZwbn2aMjuED7gMj3iO2xKbYW2IJxU
+	 056AvGaqEW7eku4D5xyEr9FnBz2mnUZNNniDQK6CjiefFpRgG9etJ1DJmTuUuV9TnH
+	 Sh2GmURnx2JQ1QWXikm4TlitwpHhgctuz6uBzMdeStraIKUGM2EKKEnELEt5bQcK/M
+	 thH2dtS5F8Bh8sY5v8XT4n8rft8zP8mD6AjkKTccStFy8TjYUkJdciEfwX4FKcK/uV
+	 7pV7C2F04CXGw==
 From: Leon Romanovsky <leon@kernel.org>
-To: jgg@ziepe.ca, Yishai Hadas <yishaih@nvidia.com>
-Cc: linux-rdma@vger.kernel.org, netdev@vger.kernel.org, saeedm@nvidia.com, 
- tariqt@nvidia.com, mbloch@nvidia.com, kuba@kernel.org, pabeni@redhat.com, 
- edumazet@kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch, 
- dtatulea@nvidia.com, moshe@nvidia.com, maorg@nvidia.com
-In-Reply-To: <20261129174146.34295-1-yishaih@nvidia.com>
-References: <20261129174146.34295-1-yishaih@nvidia.com>
-Subject: Re: (subset) [PATCH V3 rdma-next 00/21] mlx5: Adversarial mode for
- confidential computing guests
-Message-Id: <179622007505.667696.1489122271551381676.b4-ty@b4>
-Date: Wed, 02 Dec 2026 16:01:15 +0200
+To: Thomas Fourier <fourier.thomas@gmail.com>
+Cc: Abhijit Gangurde <abhijit.gangurde@amd.com>, 
+ Allen Hubbe <allen.hubbe@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andrew Boyer <andrew.boyer@amd.com>, linux-rdma@vger.kernel.org
+In-Reply-To: <20261201093543.6922-2-fourier.thomas@gmail.com>
+References: <20261201093543.6922-2-fourier.thomas@gmail.com>
+Subject: Re: [PATCH] RDMA/ionic: unmap query QP buffers with their mapped
+ size
+Message-Id: <179622058221.680265.11034195189265786352.b4-ty@b4>
+Date: Wed, 02 Dec 2026 16:09:42 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -66,50 +65,20 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-d2b70
 
 
-On Sun, 29 Nov 2026 19:41:25 +0200, Yishai Hadas wrote:
-> In a confidential computing (CC) guest, the hypervisor and any device
-> assigned to the guest are outside its trust boundary. The mlx5 drivers,
-> like most drivers, trust the NIC: they use the capabilities, events and
-> completions it reports to size buffers, index arrays and pick the memory
-> they work on. A malicious or compromised NIC can turn that trust into
-> memory corruption or information leaks inside the guest.
+On Tue, 01 Dec 2026 10:35:41 +0100, Thomas Fourier wrote:
+> ionic_query_qp_cmd() maps query_sqbuf and query_rqbuf with PAGE_SIZE but
+> unmaps them with sizeof(*query_sqbuf) and sizeof(*query_rqbuf). This may
+> lead to leaving part of the buffer mapped.
+> 
+> Unmap both buffers with PAGE_SIZE.
+> 
 > 
 > [...]
 
 Applied, thanks!
 
-[06/21] RDMA/mlx5: Reject QP transport types not enabled by FW capability
-        https://git.kernel.org/rdma/rdma/c/19e6206e37fa56
-[07/21] RDMA/mlx5: Require IB_QPT_DRIVER for the DC vendor QP types
-        https://git.kernel.org/rdma/rdma/c/1b10cfb2d2ed27
-[08/21] RDMA/core: Suppress kverbs_provider for adversarial_mode devices
-        https://git.kernel.org/rdma/rdma/c/74015e71efec30
-[09/21] RDMA/mlx5: Set ib_device::adversarial_mode from mlx5_core
-        https://git.kernel.org/rdma/rdma/c/29d87125f3aa1b
-[10/21] RDMA/mlx5: Remove duplicate mlx5_ib_umr_context struct
-        https://git.kernel.org/rdma/rdma/c/14dec112c93e1c
-[11/21] RDMA/mlx5: Add shadow FIFO infrastructure for UMR completions
-        https://git.kernel.org/rdma/rdma/c/9481ebbd5b29fb
-[12/21] RDMA/mlx5: Verify UMR CQ polling against a hostile NIC
-        https://git.kernel.org/rdma/rdma/c/d9aa36f52b3f75
-[13/21] RDMA/mlx5: Keep the UMR QP failed once a forged CQE is detected
-        https://git.kernel.org/rdma/rdma/c/132ddd95112d23
-[14/21] RDMA/core: Set the CQ comp_handler after its poll context is set up
-        https://git.kernel.org/rdma/rdma/c/26bde9ad7732a8
-[15/21] RDMA/mlx5: Ignore completion events for a kernel CQ that is not ready
-        https://git.kernel.org/rdma/rdma/c/3812e2800a1efe
-[16/21] RDMA/mlx5: Validate EQE port and GSI port before indexing devr.ports[]
-        https://git.kernel.org/rdma/rdma/c/e562548fa2852c
-[17/21] RDMA/mlx5: Validate firmware RQ/SQ state before sqrq_trans[] lookup
-        https://git.kernel.org/rdma/rdma/c/8c77b6cd6b8400
-[18/21] RDMA/mlx5: Clamp log_max_cq_sz shift in CQ size checks
-        https://git.kernel.org/rdma/rdma/c/b0693972d24293
-[19/21] RDMA/mlx5: Clamp log_max_* shifts in QP and WQ limit checks
-        https://git.kernel.org/rdma/rdma/c/ae946a93eebb4c
-[20/21] RDMA/mlx5: Clamp log_max_* shifts in query_device and ucontext paths
-        https://git.kernel.org/rdma/rdma/c/0a147a2a8112e3
-[21/21] RDMA/core: Report and enforce adversarial mode via GET_CONTEXT
-        https://git.kernel.org/rdma/rdma/c/846cb60820e283
+[1/1] RDMA/ionic: unmap query QP buffers with their mapped size
+      https://git.kernel.org/rdma/rdma/c/dbdfbc3279f441
 
 Best regards,
 -- 
