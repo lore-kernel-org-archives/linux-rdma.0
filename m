@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181657;
-	b=FSIslqVaOENDDs4gKyg7/QJeQtxDGiaDJJFZSRg0APcg+QeaJ58WoIbP8BGbaoE1/J4k
-	 tgNFJI7I1TEfp71Hoch6dfeGVa+2PwXZSlXnCnFq1D1lt/ogUCGTuqV9uI/wD+GNgSxVo
-	 dwtV1Xb6VFuycMNiKO0FdeI3piUdO/QjVfz7hYmspdjFST3JePWeqPYu2Ldfjbb5GyiAy
-	 OiR3ZExZ0vLtQmdWUpeI34G4D+wTh2FGFxka21WNEb6IA1vVRErxZXjo6V6ooTzObJFx3
-	 rbq6TF6mHe5T24DowQ1GposXxboRoFgiwLMQLfC82f3kY1NF+1wkxmrYkX73+aiJeSA==
+	t=1796181658;
+	b=P1DRfu8rGAx91UOPCtWQKIFpDq+JPBfs2a2qhQ1yjXiJtZDfUZaPSNpt8+OELT/J6qJt
+	 3ET6/3ME+061F67yDvpJ19orD3BGQaf0MXZLrDxV/Z/pB3A1O4ZL3gcC0oMakJlqGvUxz
+	 7yUDbc4eYzW+8kJ0WIm1cb9eyCi/TIo49SXNoOyBLW2amPmresgwx5Zjv1829ZepvRfrF
+	 PZZqZHSwz4VvOCw6eLqYrGmpzZ+AET7Qbt9nzso4nY/HnbEhW/5Br5HmETuSJttSl0c8S
+	 +8x4lmFAbXWooXWZbqDic/eQiuT2FYQ+uLLOJ1AVHDN+LDuaKP9pmSTNTHMSotIFcig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181658;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QnVGs1SQmb49oEDVK6oOJz3dyP2/ydkGEZAEElkw9Ag=;
-	b=Vpw2DT5kq8QYKdbcPzdXcpZqdMn7KMmpzrjxMl/OzqGAIM6UXo5/p7yMgaJukXv6217t
-	 LsTVme89xi1jX2N3fd5dM4bCmOiDAOlhKsC3X8aWOublxjYCZ8EHWPYXdmInt/INtOS/8
-	 C4B+5AO9TZxDpQCol8JTQnQjtcDCOVjucrjK10z7be86ip31JOkV380crrlkfSZLC6EWQ
-	 3YIXvgZhjK6yhe6oQWSexMu988xZcfKt1c2g0ZSPdS0XH4tblO9MsmdyyS4XLVMK1dAQm
-	 Pd1nS/6i1bQ5o6dINsGgii7ofsMCiC8SV2mZ2+uZRiXMSprTYGG4TBKyR2CxfbMICBw==
+	bh=gkoJyP8iZPadZE0+4ecJJ3ayyOWlLioqyM6hRG07Ktg=;
+	b=vNVcBnv0rlZm3Ke1DaYk7L+9xGYKFYHzLEoYJUXlsBm35aY7KlTZyykDzFDHOXAXcHSy
+	 dx8X1w7cEsCUYrFMtX51V708Gl5026NtPWGuaL2uU2BfK72cAC2QBW7bIlFEP5Vmb5xSt
+	 ZkoRv0zJUQXdOCFDSTLy2w2VG0+5WA21AG/KLw8b5C2rIAbXNOXyo13JABL6TAOhXkH5o
+	 NwxkRRiXpi2zkeJxi38dUy50kvon0loyvKb5PjpVFzrb76dK9J6dO/47IPNmwx2M+msKE
+	 CgNSUKuEc+CwH1t93X5kpTw4WV/24xwOm25Vf1uC3MjXtVMo9VqJw1zC5xr7lsZfo5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUClr7ZI;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4NfB+L6;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D2D606A323
-	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 03:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20D2D606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59706606A331
+	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 03:20:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59706606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUClr7ZI
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb606491faso64467155e9.3
-        for <linux-rdma@vger.kernel.org>; Tue, 01 Dec 2026 19:20:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4NfB+L6
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so105171785e9.0
+        for <linux-rdma@vger.kernel.org>; Tue, 01 Dec 2026 19:20:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181655; x=1796786455; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181657; x=1796786457; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QnVGs1SQmb49oEDVK6oOJz3dyP2/ydkGEZAEElkw9Ag=;
-        b=VUClr7ZIqDcGamUjTIIzSGP8OoOt4i6cGen3P45ZsTwocXnPL5SCKl22h6IOdnobnD
-         ZUjJkgPMVp7hc+MOnjtUdwg8dSvpC0wbTF6f7DJMOJbz2ewNHKy4iBCxtq6VQORTzNto
-         Ew80mM5Hy3jJtD89S3nw47Vy6SSbuNepCcQvlOuzWQqBqhQukrsSzmG/aQ1n2YQiiVMc
-         tC6L+OaqZiqaG7vHG48NO4EfYg41HR09kFjkMPwWypxWOqfs12meIglpBd/eOO5FDqZA
-         o/qXaCb3o3M4ebXNrw28EVeyuW02lQVF7oOjjeIatvDu1qfnxYRt/+ysfe+SlnQ1PTN/
-         lbPQ==
+        bh=gkoJyP8iZPadZE0+4ecJJ3ayyOWlLioqyM6hRG07Ktg=;
+        b=a4NfB+L69UWTirhliOBNvQgqHOctT5om6b3qK5KbhCc1jrveels5XrnIdMPWSfl5SI
+         79F/SwKQbRBQp8CrlGtrIeRwo2QvGR7EFBHBeQQx0bvtKq3GKm/iVudvEwy+l+QPSdTf
+         4dmASgUlg2YcAjxgbV+oEA+D6dYjeJntAKYDxnhgeH8qMkhytrVwcIKtS/6ZeFwJBRAJ
+         il0xwVVgjh8/rwFIDZU+SWv06SS4ZAWHtIcNuiYbCoDTymM/WqGPbCBFEl3Q7MmUDsLP
+         EK4MY/7dRKitPa9DfMviI0VtMHFHaDhQRzh06FjEuZFkzxMFMA9oKMKoknHoPVU27a9H
+         7bBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181655; x=1796786455;
+        d=1e100.net; s=20260707; t=1796181657; x=1796786457;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QnVGs1SQmb49oEDVK6oOJz3dyP2/ydkGEZAEElkw9Ag=;
-        b=F2nODbSbwu6BSyBwZZrYTY+RpvD6ifzD3/4J9RXfJl0caMSsdz7pt7DemghKe3SgHh
-         hrIiSA6rFk8zlGmkRwEyVStNb6yLTuNAuw7UMzBxuyT7dD3q8HJC0pvP+U6IJXTXbv+k
-         M8PUXWgRgy8AmecbIf/+xSYnepX+Yof3oTMgplFirjuEwZ9GQlvciiC6wK/Q+ITZiZ4H
-         3tqQKajqIy5HeHlKfXMAptWRvenK0qF/eNt3YVHl1MhPSDHQ9RDxtveioBjRQUPN1lXF
-         Fj8tZMdkKsMbyh1YmBG6fuebXUNy1bQ6F1er2U1oDhwrQs9JzayWovFgld4JgNIjeOQy
-         OEWw==
-X-Forwarded-Encrypted: i=1; AL+hErHR/wwPVmxpzFkabtsWDdH/C+OsQo6s5YPcn1hbcLqPErWlzQnlQ2z8zy89bP4jBgvxj/fsvS78HaGY@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2ky2KUnVJ7JnFvn7FtQyJpH0o1MgyBx66D90vmoGZ+syDrf7c
-	aoL8PE3GCmYQy/P0ZcNSOihb17QTFDvOmqPS7B4ZACUb/VZHHKneahu8
-X-Gm-Gg: AZFdTZckl1DzrzTQVI6xw85x5qRAsIR69fgV22jQ2lkEtMk85tupmjZE1L3rE6xPpUf
-	sj0+vu2jp8n7QyBHqyk+NG96Pi7iRODRXB2n5YvLvp/dJeY518JO+X4akjuDHFzWQ3SQeoPYYgB
-	DyM/a6ajCI5e+rw5yqjQfb1WP6tG5i592C3gNL3TXGYB18vG35JEi0YXBArvVtUqxFY8Eq66y5b
-	z8ZeTlEEA1ePas4bt6kVfuSfJT1h+qHghNdphwqcww6YJEKucedPs9Ek3m/IIZGxdxzxeW0Qp3z
-	zQeT5nIoO48d66VWXK2sVhjAhr/5Zgy2X97rLjrO8mYlYS22QOJORQ8Yy/CEum7HaS17IVK1aDR
-	zW/H8jvCgxlX3oE+V3C62d0tigt7/cUpJxf4TohHg5jgULMPVjTzfEGrecv2ymk3olDfRet7aTb
-	IAECMkbviO1QKMUCOZQKGHqTdu2mt+Pqhe4SSAW2SAA/tSjKqrnH7P9cjjTz9WxOFPtOMIMZLjc
-	yYKdWN16ZVRsuvf06QRdyENdvNeH6cEv78Vf/RsBs28YuW+LjdyZC+kMif7lzMHt2f4VfliWidx
-	Rv1dn9qCoGZ+mmnvOAz718D6y5CpmX6/45ZQoA==
-X-Received: by 2002:a05:600c:4584:b0:4a7:c366:d791 with SMTP id 5b1f17b1804b1-4bb887e266amr750762995e9.1.1796181655507;
-        Tue, 01 Dec 2026 19:20:55 -0800 (PST)
+        bh=gkoJyP8iZPadZE0+4ecJJ3ayyOWlLioqyM6hRG07Ktg=;
+        b=ro10wihPw6Hjan42uRl143DfCo7doIWP8/FhQvwk5slfGV0JtXAq7cEXOM8JChbXI1
+         rsVnYX4FYuitHF7sKoPPfgNoq+9pluDpW5mFNuN7195OfrpBpfaA+JFkKzABqtePEEVj
+         2788VzxsVpeNDmKA5w5NLPuH6dnq/FYa3QM2bIhC5NdKnvJdjvOx96CqC6mCspr5Z0F1
+         9gSi6JY6tLBHJbVh5fZpWWnXFFdAwKwcsEqpfWtLjj6LE41VcIMARFLCkC1N7L4NdRTM
+         HCoE7tsaZO7otD4ibankRdXWfFj+b8NFkJQTgc2OZ26T191RY00dA6StcMmct/gIJjjn
+         0Alg==
+X-Forwarded-Encrypted: i=1; AL+hErG92b02lKrZCfWijtFbWD3F+zvFxwtHbsuo6DcQPyTvNmpcA0jO77kI/wZEwwsEfD/fazgbx8803wuT@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NWz7kf6CSH2wRbwFmnb2lDvXcrJaotPJhWY/ykd1C9exM+bon
+	PN6cYn5QkjYDwJBbEsULKN2yNPTNq0QIg8GSfJpdgn7Xkg0IDK95zw5i
+X-Gm-Gg: AZFdTZeSBahMg36VlhScFfCcpgvm5GY1IKuof3V/rV8LZSU7eRxd290gfuX84D0Ntxp
+	nKEi1Y14OxgyShoI3rl0CF9+on2pCWu3a0ZZZDlL0kEtaRrF64B6/ZqIYUhu8E0jeqkcB7jc7gv
+	LxV1hgQp4XpkqC7J1dTzrCxDVMnf3iUGMQ8Q+bNK6g8PhV/6Qn780mL2qLmzg7D5it1BcZt2Tk1
+	heXvQgxw4DSzrXNIK5Fa+jvpNQivGIfbJOpchjWBezJufvAqkGYpQkUH79thk7BSylRmqAvDNN7
+	UORjuDDWPc1nj0nhl+YLI1Cssce5DuD17+kgZaFeCQgB6nD1qPnfjBeq6p7uBhF2CFC4/l5D/QF
+	LtldHeo939bNcPmVJ2gy6f0EirdAUCxiZmfteQWsyh511X02evqSB2Nr+3ap/GpTyQxtaLJznuQ
+	qWA78AHb/zr2d+LHsXGgymJX9hrrSvymUmkubpkLDU4jFgEZBIgSLjX2Ln36oJSr4J85/UeQkxu
+	S0Lo+QVVmczg4DMf0EsqPffizFajq//Vhx34H/xqBi01o0sqOLn1uYMTc2yWOkYu2RkP36tJK1k
+	3ClzYQAQqTPKm2BPeMpzYgrrA7H/K67Od7PbaA==
+X-Received: by 2002:a05:600c:a085:b0:4bb:7bee:5496 with SMTP id 5b1f17b1804b1-4bb8880f04dmr808508395e9.13.1796181656697;
+        Tue, 01 Dec 2026 19:20:56 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067a0e6sm571874835e9.4.2026.12.01.19.20.54
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067a0e6sm571874835e9.4.2026.12.01.19.20.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:20:55 -0800 (PST)
+        Tue, 01 Dec 2026 19:20:56 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
 	linux-rdma@vger.kernel.org
-Subject: [RFC PATCH v2 1/5] RDMA/mthca: Make the direct buffer size limits macros
-Date: Wed,  2 Dec 2026 03:17:37 +0000
-Message-ID: <20261202032044.1705331-2-ericcurtin17@gmail.com>
+Subject: [RFC PATCH v2 2/5] RDMA/mlx5: Use PAGE_SIZE_MIN/MAX in build-time page size checks
+Date: Wed,  2 Dec 2026 03:17:38 +0000
+Message-ID: <20261202032044.1705331-3-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202032044.1705331-1-ericcurtin17@gmail.com>
 References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
@@ -104,64 +104,47 @@ Content-Transfer-Encoding: 8bit
 From: Eric Curtin <eric.curtin@docker.com>
 
 With arm64 boot-time page size selection PAGE_SIZE is not a
-compile-time constant, so it cannot initialise an enumerator.
+compile-time constant, so it cannot be used in BUILD_BUG_ON() or
+static_assert().
 
-Convert MTHCA_MAX_DIRECT_CQ_SIZE, MTHCA_MAX_DIRECT_QP_SIZE and
-MTHCA_MAX_DIRECT_SRQ_SIZE from enum members to macros of 4 * PAGE_SIZE.
-They are only used as arguments to mthca_buf_alloc(), so they can be
-evaluated at run time.
+In calc_total_bfregs(), check that MAX_BFREGS is a multiple of
+MLX5_NON_FP_BFREGS_IN_PAGE_MAX and not smaller than
+MLX5_NON_FP_BFREGS_IN_PAGE_MIN. In mlx5r_umr_alloc_xlt(), check that
+PAGE_SIZE_MIN is a multiple of MLX5_UMR_FLEX_ALIGNMENT.
 
-No functional change.
+No functional change for compile-time page sizes.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/infiniband/hw/mthca/mthca_cq.c  | 4 +---
- drivers/infiniband/hw/mthca/mthca_qp.c  | 3 ++-
- drivers/infiniband/hw/mthca/mthca_srq.c | 4 +---
- 3 files changed, 4 insertions(+), 7 deletions(-)
+ drivers/infiniband/hw/mlx5/main.c | 4 ++--
+ drivers/infiniband/hw/mlx5/umr.c  | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/infiniband/hw/mthca/mthca_cq.c b/drivers/infiniband/hw/mthca/mthca_cq.c
-index 39d4ff15849e..0dc018319340 100644
---- a/drivers/infiniband/hw/mthca/mthca_cq.c
-+++ b/drivers/infiniband/hw/mthca/mthca_cq.c
-@@ -46,9 +46,7 @@
- #include "mthca_cmd.h"
- #include "mthca_memfree.h"
+diff --git a/drivers/infiniband/hw/mlx5/main.c b/drivers/infiniband/hw/mlx5/main.c
+index 2ab38068db83..6e7bbd1317a4 100644
+--- a/drivers/infiniband/hw/mlx5/main.c
++++ b/drivers/infiniband/hw/mlx5/main.c
+@@ -1910,8 +1910,8 @@ static int calc_total_bfregs(struct mlx5_ib_dev *dev, bool lib_uar_4k,
+ 	if (req->total_num_bfregs == 0)
+ 		return -EINVAL;
  
--enum {
--	MTHCA_MAX_DIRECT_CQ_SIZE = 4 * PAGE_SIZE
--};
-+#define MTHCA_MAX_DIRECT_CQ_SIZE (4 * PAGE_SIZE)
+-	BUILD_BUG_ON(MLX5_MAX_BFREGS % MLX5_NON_FP_BFREGS_IN_PAGE);
+-	BUILD_BUG_ON(MLX5_MAX_BFREGS < MLX5_NON_FP_BFREGS_IN_PAGE);
++	BUILD_BUG_ON(MLX5_MAX_BFREGS % MLX5_NON_FP_BFREGS_IN_PAGE_MAX);
++	BUILD_BUG_ON(MLX5_MAX_BFREGS < MLX5_NON_FP_BFREGS_IN_PAGE_MIN);
  
- enum {
- 	MTHCA_CQ_ENTRY_SIZE = 0x20
-diff --git a/drivers/infiniband/hw/mthca/mthca_qp.c b/drivers/infiniband/hw/mthca/mthca_qp.c
-index 53f43649f7d0..c0578ae29ef3 100644
---- a/drivers/infiniband/hw/mthca/mthca_qp.c
-+++ b/drivers/infiniband/hw/mthca/mthca_qp.c
-@@ -49,8 +49,9 @@
- #include "mthca_memfree.h"
- #include "mthca_wqe.h"
+ 	if (req->total_num_bfregs > MLX5_MAX_BFREGS)
+ 		return -ENOMEM;
+diff --git a/drivers/infiniband/hw/mlx5/umr.c b/drivers/infiniband/hw/mlx5/umr.c
+index 711075e3d9ea..1401040526c8 100644
+--- a/drivers/infiniband/hw/mlx5/umr.c
++++ b/drivers/infiniband/hw/mlx5/umr.c
+@@ -500,7 +500,7 @@ static void *mlx5r_umr_alloc_xlt(size_t *nents, size_t ent_size, gfp_t gfp_mask)
+ 	size_t size;
+ 	void *res = NULL;
  
-+#define MTHCA_MAX_DIRECT_QP_SIZE (4 * PAGE_SIZE)
-+
- enum {
--	MTHCA_MAX_DIRECT_QP_SIZE = 4 * PAGE_SIZE,
- 	MTHCA_ACK_REQ_FREQ       = 10,
- 	MTHCA_FLIGHT_LIMIT       = 9,
- 	MTHCA_UD_HEADER_SIZE     = 72, /* largest UD header possible */
-diff --git a/drivers/infiniband/hw/mthca/mthca_srq.c b/drivers/infiniband/hw/mthca/mthca_srq.c
-index a85935ccce88..f2e52f410c46 100644
---- a/drivers/infiniband/hw/mthca/mthca_srq.c
-+++ b/drivers/infiniband/hw/mthca/mthca_srq.c
-@@ -43,9 +43,7 @@
- #include "mthca_memfree.h"
- #include "mthca_wqe.h"
+-	static_assert(PAGE_SIZE % MLX5_UMR_FLEX_ALIGNMENT == 0);
++	static_assert(PAGE_SIZE_MIN % MLX5_UMR_FLEX_ALIGNMENT == 0);
  
--enum {
--	MTHCA_MAX_DIRECT_SRQ_SIZE = 4 * PAGE_SIZE
--};
-+#define MTHCA_MAX_DIRECT_SRQ_SIZE (4 * PAGE_SIZE)
- 
- struct mthca_tavor_srq_context {
- 	__be64 wqe_base_ds;	/* low 6 bits is descriptor size */
+ 	/*
+ 	 * MLX5_IB_UPD_XLT_ATOMIC doesn't signal an atomic context just that the
