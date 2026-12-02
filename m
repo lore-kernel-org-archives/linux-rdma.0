@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200270;
-	b=DgYFOe2VISBDWhxAKz2/kvMqXznDwOS6SPfXNpjEiLgJQBgoxEZUC+0Nf1F/hxJ9RSLU
-	 ct91zf3Q+pVF6hwI0/8j29poRbdp9agETnRy3cM5SrM29jQOD/Ninu+QfaeLHsaGcQ/eQ
-	 /9TiftOy+jVrkFQO6Wp6c7S4PS8QsHy9s+vxxg2epOafLRV0KnZGhsOMNbayErksyQqUj
-	 TOBdRTG0pSCdV5GaDM5QiuI0BJay/BXH8qUcZu8RY1AA9rw5wNV1+qs8HcvA0/Ltg/Jqo
-	 KjN+4q9ribD+RheuR/LpFmtFGSvT1+n5IAlw+r9uXWytarhwEePyiv5yclZ7oi94KvQ==
+	t=1796200506;
+	b=XCivs5N1Fp4qe2OnMt2t/gAdWopX5u+iC9m0qbV7EsLpobv4H4DLnY/8LE1p79aqqV1s
+	 QYHi6DY9VOJyE0yQYyCqMVoQGnN/0eUpimAPe9bIOWWnBpqwbeXeopB595iwcqr/zJHQn
+	 5l/y0Ujym8GChekzD3a2L+OY/WTFt7L10XP1jDWLtgm+nlpOGDlHFwL9Knrp9da9YICCq
+	 ES6ZKhb7TFKS9FXQmNPUKvXYcF22UF4YmVeAHAvm992e9buquEil8y5EsQksLvAoD5ETJ
+	 ZslgWPxS7tfhTicddLpv2VMyFV9/x98TNxsZn7BCf/3Nxpz3oItvryQujZn3t8CXf2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200270;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=577E88+13PUSRbcA4RPOHeGOKOxsSrNDpM6qxg+uIJ0=;
-	b=vW9XwM70eJJOO7pqv+guEQVrEzOqs+/cbQwe2YCXxIQ2MqQ4gdq1bjnQxfK63hO1NgkQ
-	 uupx0XvpLzb86pSRUmgK2NjQOb4hD7Qoue088xRUbnj4CSAeKrUCq439TUkLfUhsQUQjf
-	 oc430ejJV3+M5gSmQjDk7yG6NzTN3lnvkFLQ2Lz9mfFdJI+kdGFCMvyN2igD6mLT0rxMo
-	 oXH5lcfJX/NWK94lpDy5aikiqdDWl5HVNqSC3KSkoErhWYebnRHi2MHeCuInFkq6kyEw0
-	 y8pUp21a5UVEvJBh400SqKEAD+3mZXU1cIrbhF9T4gXPCX3RDN5HzFd4RpGDdnWFTgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200506;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=CICe6YaZaeeTb8QoUPnJhokNdd7SCPpH3lu3cMWfr2E=;
+	b=NnRfy5eL4nAQaac71IOQPsAnouHA/+ZsbnMG2yrKWF2gL9wuh4tNbn/XK6XOv2DtH3q/
+	 XB3ed0ASrGWPIz6nqEXPrP8uBQNZgnikr59oHT1qBQwHyQB3Vj2jKmwQJUM+9LJJmR5V5
+	 bsFoMjWfQ7jD+/hvVN6DXm/7I/RjYU8UnfvUSOf8zZoiVYtfjIB7RT6DpHvHPz4YY6SUe
+	 h3bFxMlRjiHO2jvUvqIht3LHEi07nTqFJPQ1GYUPE2zeT4wvj8jzbypouDUZ+UWXR4PiQ
+	 UBooi7itupxIwA2OMOXDmSIVPkqWMBAsEIAvIMDrHvsJd67cIFrNcgPc1zUvIqm5O4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPmOn7Vd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MG+i/ShT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D1AD606A32D
-	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 08:31:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A81DC606A325;
+	Wed,  2 Dec 2026 08:35:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPmOn7Vd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466491F00896;
-	Wed,  2 Dec 2026 08:31:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MG+i/ShT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 286CC1F00899;
+	Wed,  2 Dec 2026 08:35:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796200269;
-	bh=577E88+13PUSRbcA4RPOHeGOKOxsSrNDpM6qxg+uIJ0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nPmOn7VdosDMRvdTC+YPwfxvi/Jur10BVxxsUmpU1Q+iGWxG352hTT9e7PLGZW5Tw
-	 aMPsTlNSjPB32lm9iqwJUOSZvuD4gHX1HIZ/Ld0KVlvFViNW5SewFB+b5u5SgexoKN
-	 yQm+xSCki5PifWR5au2ZMjhc7U2Y1AOBETknIU9fZhzkmvBrg0zlI5ZgTSUva6hCTK
-	 VQFNNgUX3KwTpC9RLegasFwMqHFKL8RCZEfRbXfLJ0zZ2WDvmzJsQLYB26FWh865l5
-	 7uKHkq8xbGgtzrzepIPD4FXTaTEM0UlZslDMn856qWVIcDdCA2RKoX1OeElKtuHPCi
-	 0av8xEWwfmfEg==
-Date: Wed, 2 Dec 2026 10:31:06 +0200
+	s=k20260515; t=1796200505;
+	bh=CICe6YaZaeeTb8QoUPnJhokNdd7SCPpH3lu3cMWfr2E=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=MG+i/ShTiCJNx7Y6bYnvBTrsuvtD98uUuF9NwJGn+K2XYW9gl/PBIu3ON2S69XFxn
+	 Noa866y7ADUkOoLVMhBQnFnyDHRV/7/qsgLMjIuJRg8Zqm/ZP43dVnKW3Y+iFJUWJc
+	 9hmkWKBbid0OJ7h8dZ/3luYB2W/UZdUTOIO3ASXfsabUFteeC5pu6UG7JeVMxMqQpf
+	 vUajt931ipcOpP5NFHnSd414uaZyKC/OerPs1G6Zv986sIShA9lQh94b5ZIb2dySHd
+	 kjJFy0Tc2w88gm9Taoo1rjIF5F1xhBYEp+4kUM9GuTWe9c3LvSZsLmLEKrk1/RCVvm
+	 iOWWPj+8m9Hnw==
 From: Leon Romanovsky <leon@kernel.org>
-To: Selvin Xavier <selvin.xavier@broadcom.com>
-Cc: jgg@ziepe.ca, linux-rdma@vger.kernel.org,
-	andrew.gospodarek@broadcom.com, kalesh-anakkur.purayil@broadcom.com
-Subject: Re: [PATCH for-next v2 0/4] RDMA/bnxt_re: CQ and QP updates for app
- allocated queues
-Message-ID: <20261202083106.GK31440@unreal>
-References: <20261130145344.322857-1-selvin.xavier@broadcom.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>, Edward Srouji <edwards@nvidia.com>
+Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Yishai Hadas <yishaih@nvidia.com>
+In-Reply-To: <20261130-mlx5-no-warn-page-size-v2-1-319b66de65af@nvidia.com>
+References: <20261130-mlx5-no-warn-page-size-v2-1-319b66de65af@nvidia.com>
+Subject: Re: [PATCH rdma-next v2] RDMA/mlx5: Don't WARN on a user iova that
+ can't be mapped
+Message-Id: <179620050254.572428.15567402120581054779.b4-ty@b4>
+Date: Wed, 02 Dec 2026 10:35:02 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -57,36 +59,30 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130145344.322857-1-selvin.xavier@broadcom.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
 
-On Mon, Nov 30, 2026 at 06:53:40AM -0800, Selvin Xavier wrote:
-> This series has two CQ updates (CQ overflow detection on P7, CQ
-> coalescing for depth-1 CQs), a cleanup of the PSN size and QP HWQ setup
-> paths, and support for requesting STATIC WQE mode per QP from user space.
+
+On Mon, 30 Nov 2026 14:24:13 +0200, Edward Srouji wrote:
+> alloc_cacheable_mr() and can_use_umr_rereg_pas() warn when no page size
+> fits the MR. The WARNs rely on ib_umem_find_best_pgsz() never returning
+> 0 for drivers that support PAGE_SIZE, as its kdoc promises.
 > 
-> Please review and apply
+> commit 09ea6837a043 ("RDMA/umem: Be careful about boundary
+> conditions in ib_umem_find_best_pgsz()") broke that promise, the
+> function now returns 0 when iova + length overflows. The iova is
+> provided by the user on MR registration and rereg, so any user can
+> trigger the WARN and panic a system running with panic_on_warn.
 > 
-> Thanks,
-> Selvin Xavier
-> 
-> v1 -> v2:
->  - Patches 1-3: no changes.
->  - Patch 4: tighten validation of the STATIC WQE request (device SGE
->    limit, sq_slots alignment), keep the HW reserved WQEs on legacy
->    chips, and drop the power-of-two requirement on SQ/RQ depth.
-> 
-> Abhishek Mohapatra (4):
->   RDMA/bnxt_re: Disable CQ overflow detection on P7 adapters based on FW
->     support
->   RDMA/bnxt_re: Set CQ coalescing max buffers to 1 for CQs with depth 1
->   RDMA/bnxt_re: Simplify PSN size and QP HWQ setup paths
+> [...]
 
-I applied these 3 patches.
+Applied, thanks!
 
->   RDMA/bnxt_re: Allow user library to request STATIC WQE mode per-QP
+[1/1] RDMA/mlx5: Don't WARN on a user iova that can't be mapped
+      https://git.kernel.org/rdma/rdma/c/a7f7039d3346d9
 
-This needs to be resend.
+Best regards,
+-- 
+Leon Romanovsky <leon@kernel.org>
 
-Thanks
