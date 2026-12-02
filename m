@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240934;
-	b=VSYWPmcEYdbtnd/85kAzk/RZ/+rv5ngg6fqjI2+dddDEEgwc5TGDEg+CS4awuNkPGhla
-	 +SI0B/5QaBvtd+Uu0nrBZ91ecKbRQ1OhR+GLHP1IZ9F/MjnKe3G9mTDluHCmeOJvbLdkj
-	 SJqvU5seZzeoDC2tsUwP9rSMToeSLNroWmvvTImLxKLWtjOQS+7hvZY4V3ElhRf1gTfXh
-	 1/Mo2nKURCFkCz521jjhfJSngQzz7lKXXVTpszsXFeeaRFF0Gwg/ev2TDXWpdn9sWQdk0
-	 aI/TRIKtFb9LKXKbo+GjU+rloYQZGpZ38omjRO1R1ezQ1I9g7L3kSJLsQHZHXLJVuJg==
+	t=1796240942;
+	b=LNTM47WjnWVkAkuLe+UTj05GqX5cBHp1W8W0A0dxicvcscnn0o23CxF37wt1tYdTSnA+
+	 VF7yEl3F6fyceSqlrmWYNQhGI+nmmm9GXCZUkQxgG2fRocem6sh5lF1U/VRPp/lurv7Sq
+	 YUHsgrp1q/Jwj0EbOXPnsK4q7S+uyPoOvaw8/omBDeljWY/9/F7eLDROMilftRCpvezEx
+	 Ao9TzBVEHUCH1+YTJ4ILl+qsXli1W0U7s7wlopuDPjwnQTcXKs7P8uHeFHO+iQ32PeyMv
+	 CNS7nzoVO0CIMVBhAdXwx8ogqaQdP+bcB5c/d8H6Q5VCXbIzaHavYO1vCrwHxhwyNAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240942;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	b=y97uGb/RBGYKKoL5c6v1DWAKhggZ3PL4MzoQfCdwOPqK95YSaYhDEzHlYt6l7/iZkT1E
-	 neemAXawbXA9Z+SA6g1PRrunO5MxQpDgNuK6hZFBf1c24nqJ74n55jPSSa8g25OOBMLB/
-	 +yucVRD0F/UV1OOfww2csjVjaOlUifKB3ZFOiAouq6uZhJfQQtScpMl1XRKFjhBs9Q/Bv
-	 qsCx2y4U5p/04S7UFtX1y//6SolCj93VWzz/W+sOt1DrnDVzQLTnj4uwRpyaSnmRzwWKe
-	 Dr3qFzxEIoR5d6pQ4ZkI4s5AVCtiQvxX/8eQOUPqnUvLtlJHpI6fM1rL7qPV1+gGGUg==
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=LnWhP367E7xHE59M9YGAxMnCniFlyJd/ahiqxcrNPGy506DLb8x6ycRyf1sNJhL/KpjD
+	 2X4bJHMMdIk/YwIB0dBo/2MxRNJvSG+WsALulwmSM8RPXtIGiKmIn3+5dMEaySxhyGCe8
+	 OJqsAmDFNLNvG6K+Ilg1HyZPhlD9ruC4QBrMb+35VyqFOGBBU+qxZ2639MFWDpxXiwHfq
+	 tbdaRoM08u0ogVVRoERuRIZ31OH/APX+spjQpVzz8psWFkZdqinnWrtYPfEj4wyKLSxnx
+	 pULyik30m/yg9WseqwB1kYPOfuW0q8Hg+y9Ot5qB13cU045CnCSZQ+s0Uge7F9RwW5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYFWmrD3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oo2MeZfM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F33606A334;
-	Wed,  2 Dec 2026 19:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C97606A337;
+	Wed,  2 Dec 2026 19:49:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYFWmrD3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F4EC1F00897;
-	Wed,  2 Dec 2026 19:48:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oo2MeZfM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 905161F000C1;
+	Wed,  2 Dec 2026 19:49:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796240933;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	s=k20260515; t=1796240942;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LYFWmrD3uYAAgWUUWbZca3fGigzba0k0a856JjhNMf2yMqxgzZUSwzuspc1c2Shtq
-	 PZyIQLAQGxu5sMKmjvIZTcT/VByyvnTjTWmK6mM5bpHJhXld/1nl0FGnC8ckQdglXK
-	 NuYkIkZj+lLVKYn2YrLcwv5P+MtiRm1T856MhF/etJsCwsw+fo3ByTA8qqIjotsoQ2
-	 eYog22+OlSOpX9nTkOjkPb531XMDiA1LAjXne1kb1Z/EMdvjYGljgAM07RuWwqILiV
-	 hGUzXuVDLnIqZC7WzYc5rT6nSS12mOehKixYQh8rN2FNVsMNthT7PN6U4K1+MnXJjs
-	 vn8J6DxEweOpA==
+	b=oo2MeZfMUGGRROP8tgMOVQRTYxSeSknbsy7R2pXjb5SqSnLg9uPrrkQkqTMr+98bh
+	 P/2uEgKt+SmmKXWjCrrHo+JZqYxtLE2kRBXl4/dUAw3sFBtgoqO0zWmGfRN3KkBGKl
+	 GWpdO2n+rGAeocAu6f2f4ZI3/UhmnYDRAeJ6vNm8EtC57vN0AGZMjGBPX+Nlpd/sBF
+	 5s4ZmU2eqYmSHOwiHEmw/XR6l7TuXJmgeto7iL6gpL573bZHJik/A8ULwLiYa7Fg6j
+	 f/+cOU/Etn93oevzxsXa0Mwug3sMa3owSbl5S/rgL5J7JcrVH3dGvmrnO3fVuIG9B3
+	 qLlnovIckKX0w==
 From: netdev-bot+sinfo@kernel.org
 To: Tariq Toukan <tariqt@nvidia.com>
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -48,14 +48,13 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
  Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
  Gal Pressman <gal@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
  linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
- Moshe Shemesh <moshe@mellanox.com>, Moshe Shemesh <moshe@nvidia.com>,
- Parav Pandit <parav@mellanox.com>, Saeed Mahameed <saeedm@mellanox.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Uri Dar <udar@nvidia.com>
-Subject: Re: [PATCH net] net/mlx5: Enter error state on surprise removal
-Date: Wed, 02 Dec 2026 19:48:52 +0000
-Message-ID: <179624093212.3305.11513983862207296967@kernel.org>
-In-Reply-To: <20261202194317.3593082-1-tariqt@nvidia.com>
-References: <20261202194317.3593082-1-tariqt@nvidia.com>
+ Moshe Shemesh <moshe@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Shay Drory <shayd@nvidia.com>, Uri Dar <udar@nvidia.com>
+Subject: Re: [PATCH net] net/mlx5: Serialize command interface flush
+Date: Wed, 02 Dec 2026 19:49:01 +0000
+Message-ID: <179624094113.3305.4022452308186380654@kernel.org>
+In-Reply-To: <20261202194338.3593396-1-tariqt@nvidia.com>
+References: <20261202194338.3593396-1-tariqt@nvidia.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -77,6 +76,10 @@ commit messages seem to be missing some information:
  - How the issue was discovered, e.g. hit in production, hit during
    development, syzbot report, manual code inspection, LLM or static
    analysis tool scan.
+
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
  - What hardware the change was tested on. For driver fixes please
    mention the device (and if relevant firmware version) used for
