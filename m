@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213906;
-	b=SEk6TuUMd7XbSwl5HdjxtAye57tgZYQPLouoC00sb2JCPKHHV6QQCjAL9nXQB6cbRhLe
-	 usnUXMf3rBA/Z488ZUGSP4qiETjFIsptLjjLtwug2JjGPBireR6L9j0pyrwKajuVdlrh9
-	 jQo4p2fwpbdn9BCY7Mo3D8M2MvRTema7vLZo4fCIfAQhkR2WnawPLuIoslO99JVIuixAo
-	 6/wLaHeTKCVpYHLQYLt4ESqRkGID3nkip6Q5ENMgl3G887iG9D4gb/oMVCjKHz7WgkYVz
-	 xv2gESslQsTTBHenWHKQ8MzsQ75t+d5u9kTcoFzYB1Jo9gii/gM3+7d+sE5zP10r+/g==
+	t=1796214056;
+	b=CCJc37OZaqCnF5jVPJF5qc5UgvXUw4PJi3wurqIBbtLFazqQdAltDDTfszTwOiqjJQiC
+	 4O1nPxWdPypqPPeyfQ2wftqRYCUgqkwpGzywMDH7VVi2HcAs2aM+OtZC1mZxbRTOm2q9z
+	 x3N2uDiOwDXMtUpZTmP+7pjQQ2eGADiMH6Otm5FSw4DKeevPcZREYMioa0PL5RM/zYzYS
+	 ZfY8+KI9yOmpbaP0v+MBlaMfh2I4b+PnBbbYa5lGaGEvOfDIWiIuqg3aPSWi9r54gyC56
+	 N9n3LCoxCoyViMwcgGkalogds+W0aMTPcF3AbQGQ2MVJapMzgkdLLZOD32I9vO0SV+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213906;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=gUdCugKhTlr20zKWvaMyN5l37YytFd7Tfjl7fTs+0bKr+btG+GUus2WanKtDgmDMcSaz
-	 8GVZNp8hneZB0urYfpfHnXAu37WeYHX5LdoGxd+u1MYS1Ftfm/BoTSIi2Ir5ioZ+9N1U5
-	 Gsb6kwdRC4hUa9seyRj+N808moq+AFwOuheURyHq0HcaCZID53dD6CGVLwEFT7arY1HzK
-	 gAnZkeZPGhUeG9gWtnEiOlFE9g0B/S3ZBoR0u287IAG3oAWwAhZKcjKQhOEu92LoOghSK
-	 1lVBK2GmAfcTTO+IwCErSy0h6FyKzf3fFTLkdsRafDk7O0iiO10h2dNcHyB9t2zK21Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214056;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=F0EITQHUv/Nhn2WgFXk7DbRfZ6OmoqFFxxH9v+WOGbY=;
+	b=Fesd0qM1R53cib/QNjdhuaK+jc45pY5ycZ0hebCYkrhT8SRAqgXq3hw57Ses6PwZEPmL
+	 +c1ZElr3b2p7IZ7rtkn31pID81GkZuVac+lziP3JsOPM8KYTEsQ9U2SBYM8IpW7LPF6GY
+	 ruHC0gxJBLB1QkHvcLI0hw9D4azPCYVD2OCJiuncfU2Mr+JYJChsz2nVm7LVL05g0An4n
+	 YjgC9uaHoIg+uXgIE/9PGXVzcTqosdiS+RfK2HdcZhlOqzObs4RtahNKFtiUyD1apFujP
+	 xue4+LNeIQzQo1IXWhzGulqaZOzHs59T/HaWXsiJGKiqhyjMsk+AVJcfUhhWvgxhaSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDJ1F5yX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VitI+74D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84421606A322;
-	Wed,  2 Dec 2026 12:18:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844F8606A31A
+	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 12:20:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDJ1F5yX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A8371F00927;
-	Wed,  2 Dec 2026 12:18:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VitI+74D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAE6B1F00896;
+	Wed,  2 Dec 2026 12:20:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796213905;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WDJ1F5yXMLyzbU9b7eFmRZe1zrXl/ZpJ8V818szxS32gypQm3/YsV9yK1wmvwh5wM
-	 zSJch+qPpiwjleRsEZV3LwyeBlvB9lqdRa9fgdlRSo91WaRr/PbQCDIe+AK96PO2sY
-	 lfK5Y4XZLfO/vrLf11YIfwYb2g1zVhVN53wPAQLwDG1WNiCmcmPMTTr9ichj/6xAp3
-	 WbIAxL3P2HYOhcAwnIAOma6oFpaf7RwumOq6LSGYC7fmdwz6SQ813Bt7MdQuAJlRCH
-	 IjmXPRAlaeDU8kWlpnLyy8a3TMBR+1sp0JKqVPhvMrlXPyIVfDF5NRGylIVstNHI2B
-	 oAtnply6t4fCw==
-From: netdev-bot+sinfo@kernel.org
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
- Mark Bloch <mbloch@nvidia.com>, Saeed Mahameed <saeedm@mellanox.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@mellanox.com>
-Subject: 
- Re: [PATCH net] net/mlx5e: Fix the missing WQE count of large striding RQs
-Date: Wed, 02 Dec 2026 12:18:24 +0000
-Message-ID: <179621390454.3305.15450932707305622648@kernel.org>
+	s=k20260515; t=1796214056;
+	bh=F0EITQHUv/Nhn2WgFXk7DbRfZ6OmoqFFxxH9v+WOGbY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VitI+74DasDaEmEq+LMSe4je71lBaafq8BqAJJd52IiLmHLnCKSwB01ZfmwnPrgv8
+	 C87VB+t75U3U6FzRziEW73cTNDapdLy8Kxz8ioNj+/mheq4wmhdeQzfnRjxtuH98D5
+	 gy542rEMFEJmSOFQBO7zVd76M9U44R9NkXfvxTfpCvV6lp0S/1Ui92RRe5bQtAFTUp
+	 K5GCTXTCFSzdiUm5NiqoAGNL9K68oln4+Rv+pD2Ouwephnb1k/ujIhor3WvxSGU7SP
+	 /nMMNqnuDyAIQS7vBzBtm9S/ENb7oZLz++CyBFgnhG5pkF15Hrf0cLXz5ZAEwUjAoz
+	 zFVZGFHIhyedg==
+Message-ID: <sashiko-outbox-245696@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net/mlx5e: Fix the missing WQE count of large
+ striding RQs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tariq Toukan" <tariqt@nvidia.com>
+Cc: linux-rdma@vger.kernel.org
 In-Reply-To: <20261202121422.3422569-1-tariqt@nvidia.com>
 References: <20261202121422.3422569-1-tariqt@nvidia.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 12:20:55 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -67,23 +59,32 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Hi!
+> mlx5e_post_rx_mpwqes() counts the WQEs to post in a u8, and the RQ
+> keeps its in-flight UMR counters in u8 fields:
+>=20
+> 	missing =3D mlx5_wq_ll_missing(wq) - rq->mpwqe.umr_in_progress;
+>=20
+> A striding RQ can have more than 256 WQEs. Its size is set in packets
+> of up to the MTU, up to 8K of them, and a WQE holds fewer such packets
+> as the MTU grows: with 4K pages and an MTU of 9000, a WQE holds 16 of
+> them, so a ring of 8K packets takes 512 WQEs. An XSK RQ can exceed 256
+> WQEs at any MTU: a WQE holds only 8 or 16 frames of an unaligned UMEM
+> whose frame size is not a power of two, so a ring of 8K frames takes
+> up to 1024 WQEs.
+>=20
+> The first refill of such an RQ computes 511 missing WQEs, truncates
+> that to 255 and posts them. From then on, the missing count is 256
+> [ ... ]
+> packets. In the TCP test, 192 connections on one RX queue send 1MB
+> each at the same time. The XSK frames are of an unaligned UMEM.
+>=20
+> Fixes: fd9b4be8002c ("net/mlx5e: RX, Support multiple outstanding UMR pos=
+ts")
+> Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Sashiko has reviewed this patch and found no issues.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202121422.3422=
+569-1-tariqt@nvidia.com?part=3D1
