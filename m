@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230870;
-	b=dzQA28q+aQSwOGEBuau9WXUrDlADg7GSZ8TzH3tcQhTxl1A4CZpCbaCu7vORkwnTRBsQ
-	 Jp02VFNZ40tzFpoPS1BWmHTTEgFDkAlm43X+4FpoKuuvT4kDNDVxyiitw4981N42qLdpm
-	 eEMqxksrfb1yp211ExxujHeIZG8FMaZxCfW87R+bFNn9F/PscAXo5jGTg6oKfVg4O/gHt
-	 MPKxB+qVvN9+DzcDtl8P2kF7nidJlADQKauXcC0ZvmFmXuYKl2WAsDr/NpovMWs+gYHAY
-	 DOYOJaC/+Q8lOMcUQMrvMim1wxbVvFRyKuWVd6QTRbCAs5F87gtfQgzFT3N+rUQjh3A==
+	t=1796231301;
+	b=3y80XUGyI5oH/7x4sVCF3QfXgCV2TaxgqK4mvJgCfGv16cPhGstxtRcLg2wgS4dH6FbM
+	 K3LL7Pxd2y6SdBooTV7AFGRNN4vS/kvyMVnjwJVQuTKYDrl75uObxvsPXoKGUs+WhJJvB
+	 7YLisTsK/EoenJSe4YCZptEjaC6arC0EuI+z9cw4V4iHAIN0MZ7C7/4na2MFfvOhffsBW
+	 ByjmjZOZ3kOpy4YXJsJgf8hQajcSkzQO8UUrKVR4aTf1t2X9uH5l4//vJe4SNYdxUNZcQ
+	 kPspdgPYWGp0PDoOZmGg2ZY6wnbpRh7mxlqu2SgNsTe0PgEAbdqgKrO8f9Z7s2g+s2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230870;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FCuNBcX3Krz2xO7jnaBjh7fQtD0JPK94ULCfbOTQXqU=;
-	b=KR7vdZSAWAH1s5ors6/zXPfGly4GKh5xTPeEEq7SZfG66GcoEQ2HhtlJo8bfI2O6l8+O
-	 //8PTPi6a7ChsV4x7mjaCMAKzF6WNFHykW7OiceMiiwWzoWlm8H52kkDlmaKSXmDQ+64T
-	 tzI1ahK60JwPmAPXedskvd+htPWyd73zqCCO/Zvh2cgLUAas3y43KgcFXtVJ3WP0SrJNy
-	 bVBF0Au7enVYTnQsP4Z1bHYsij8NEsa6ZDZlcY4zn/aR6FIANCtr6M9JddZVHhy6qbHHx
-	 zKELit0pNlszwreQqrrHFLHwgvJfQQ3VgXq8nS17FAsENolfvvzCEX8aq0Y2jatEk1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231301;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=Lttq0f3fHmTZgOgYpflc/BHYB1jcRCeiywLj+eO7hSw=;
+	b=BKBM/yH/diAuWL2zrN3oijYMdXUbGWhcR++gEy3DxMQlHaD6VdOo5ghqef/pt/fCgIBJ
+	 J7V16wNThDVclu80yK5AqMV0cM6uHzAFkX3vAsdiA0mbNE0gaixuoVXzhGS4WfEjnIjpC
+	 LCxGDa4w1whWBhE1COSR143JxYNfGC8afNzmJbXYyYV4cAHEMqtzKRKkAaq8fH1BpohLj
+	 2mOf3AI9rO+AeBCa8n3E/og4Vcg7gxfcwtYP6leg5HAXvP700japav615o2EqUdPXQpZY
+	 a0BCqQ1OrZMzijTxvsLNNKFpHgvJgv8y34AXwMmKDwSSxwPCsk/H50ck2X/Cu0hzgbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7BPEipT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NhzLu9dX;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E2DA606A31A
-	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 17:01:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA7E606A325
+	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 17:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAA7E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7BPEipT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB851F00896;
-	Wed,  2 Dec 2026 17:01:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230870;
-	bh=FCuNBcX3Krz2xO7jnaBjh7fQtD0JPK94ULCfbOTQXqU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N7BPEipT3IvTnrr+F5QjHNz8EW3Rnw4BSWipRadRvLy/GcEZI9K7CprGV6NJnar6w
-	 g4OHJJClKKCHmRvd03qPoYgsnJncOcYhdVyYDQ8Q4zvqdg2Kdra+yPlxLiCnu/FD3d
-	 97PmSdeJL31gYG7oLwVLN+iBfR1YmQej7u+PwgFB2NUMiN39DA8abjqkxc5EQUd5KE
-	 NarV0YpZCQtppsqWdAtTYCPp6OxreL7L64SWF2IHaQRuVC8BOF4l/GJTPR6edNErvq
-	 aGmxX5uC8TRa6ubx94KEAreZTfTYJhtoj4thYjNrNLl0CgxSeGun+6OcCXPhyiSR5C
-	 fBKT5wGf4N1Cw==
-Message-ID: <sashiko-outbox-246274@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next] RDMA/siw: Fix overflow in inline SGE length
- check
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261202165018.50109-1-bugs@stellman-greene.com>
-References: <20261202165018.50109-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 17:01:09 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NhzLu9dX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796231301; x=1827767301;
+  h=date:from:to:cc:subject:message-id;
+  bh=Lttq0f3fHmTZgOgYpflc/BHYB1jcRCeiywLj+eO7hSw=;
+  b=NhzLu9dXkE3Jl6Oz8Th2GssFSxp18LJKWdGfGvWAHBaWlVYEP2rMDUVU
+   N9ZtqdX0YfQ/DiY6Vz/X0O93wlJvcBue7fjhZDPTPN2i5AF7qtFKXaniW
+   ZS9PanWXgLrqA0lZYp8KZhNJS5NcWAUEfa6243dGHQmtpxSxZp4NZem1h
+   ncFuVsAZQFW9+4+oBe5CTJJ/6gvjDypL70z1gCUnY+IAXGL1NguHD6sIn
+   bhNWCxsvpc9hd0Aa03qqnJKp3qB1Rkqu7KrdyoTa3CjxNheqAYONMMaSI
+   pQoFmDrVQrPC3Q0CyiX8y4GKjaCCF/oyWKbeA0q6tddgQ3VoxcB92emzk
+   A==;
+X-CSE-ConnectionGUID: GesF6l8QQgu/QZZx/w7U0w==
+X-CSE-MsgGUID: AQwq44EgRIiIUaVW7aU3lg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5074053"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5074053"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 09:08:20 -0800
+X-CSE-ConnectionGUID: /sVIFcoUS/6ma8cQjENVcQ==
+X-CSE-MsgGUID: vjbBktTsRvGZmhiawwyjyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13439917"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa003.jf.intel.com with ESMTP; 02 Dec 2026 09:08:17 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYnoV-0000000035u-0cjY;
+	Wed, 02 Dec 2026 17:08:15 +0000
+Date: Wed, 02 Dec 2026 18:07:41 +0100
+From: kernel test robot <lkp@intel.com>
+To: Dragos Tatulea <dtatulea@nvidia.com>
+Cc: oe-kbuild-all@lists.linux.dev, Doug Ledford <dledford@redhat.com>,
+ Jason Gunthorpe <jgg+lists@ziepe.ca>, linux-rdma@vger.kernel.org,
+ Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Yishai Hadas <yishaih@nvidia.com>
+Subject: [rdma:wip/leon-for-next 115/135]
+ include/linux/stddef.h:16:33: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has
+ no member named 'order_write_after_write_umr'
+Message-ID: <20261202180517.K0eg7jvn-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,33 +84,595 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 
-> From: Andrew Stellman <astellman@stellman-greene.com>
->=20
-> siw_copy_inline_sgl() keeps a running total of the inline data length in
-> the int 'bytes'. For each SGE it adds the u32 length to the total first
-> and only then checks the total against SIW_MAX_INLINE. If the lengths
-> add up to 2^32 or more, the total wraps around, and if the wrapped total
-> is small enough, the check passes and memcpy() is called with the full
-> SGE length to copy into the inline area of the send queue entry.
->=20
-> A kernel caller that posts an IB_SEND_INLINE work request with SGE
-> lengths of 16 and 0xfffffff8 gets a total of 8. siw_post_send()
-> returns 0, and KASAN reports:
->=20
-> [   45.087395] =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> [   45.087402] BUG: KASAN: vmalloc-out-of-bounds in siw_copy_inline_sgl.i=
-sra.0+0xdc/0x1e0
-> [ ... ]
-> before adding it, so the total can't wrap. Such a work request now
-> fails with -EINVAL instead of being posted.
->=20
-> Fixes: 303ae1cdfdf7 ("rdma/siw: application interface")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git wip/leon-for-next
+head:   dbdfbc3279f441150311e80fe5fd1ddf175c4835
+commit: ff25d5711f4d3bc1cb7af7b19c5ca2d224f8c2f8 [115/135] net/mlx5: Add capability filtering in adversarial mode
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261202/20261202180517.K0eg7jvn-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202180517.K0eg7jvn-lkp@intel.com/reproduce)
 
-Sashiko has reviewed this patch and found no issues.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202180517.K0eg7jvn-lkp@intel.com/
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202165018.5010=
-9-1-bugs@stellman-greene.com?part=3D1
+Note: the rdma/wip/leon-for-next HEAD dbdfbc3279f441150311e80fe5fd1ddf175c4835 builds fine.
+      It only hurts bisectability.
+
+All errors (new ones prefixed by >>):
+
+   In file included from include/linux/mlx5/device.h:39,
+                    from drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:4:
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c: In function 'mlx5_adversarial_filter_general':
+>> include/linux/stddef.h:16:33: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
+         |                                 ^~~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:41:18: note: in definition of macro 'MLX5_SET'
+      41 |         u32 _v = v; \
+         |                  ^
+   include/uapi/linux/byteorder/little_endian.h:41:26: note: in expansion of macro '__swab32'
+      41 | #define __be32_to_cpu(x) __swab32((__force __u32)(__be32)(x))
+         |                          ^~~~~~~~
+   include/linux/byteorder/generic.h:95:21: note: in expansion of macro '__be32_to_cpu'
+      95 | #define be32_to_cpu __be32_to_cpu
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: in expansion of macro 'offsetof'
+      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
+         |                                   ^~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: in expansion of macro '__mlx5_bit_off'
+      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
+         |                                  ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:63:1: note: in expansion of macro '__mlx5_dw_off'
+      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
+         | ^~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:33: note: in expansion of macro 'MLX5_GET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |                                 ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> include/linux/mlx5/mlx5_ifc_macros.h:16:57: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
+         |                                                         ^~
+   include/linux/mlx5/mlx5_ifc_macros.h:41:18: note: in definition of macro 'MLX5_SET'
+      41 |         u32 _v = v; \
+         |                  ^
+   include/linux/mlx5/mlx5_ifc_macros.h:22:43: note: in expansion of macro '__mlx5_bit_sz'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                           ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:63:30: note: in expansion of macro '__mlx5_dw_bit_off'
+      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
+         |                              ^~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:33: note: in expansion of macro 'MLX5_GET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |                                 ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> include/linux/stddef.h:16:33: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
+         |                                 ^~~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:41:18: note: in definition of macro 'MLX5_SET'
+      41 |         u32 _v = v; \
+         |                  ^
+   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: in expansion of macro 'offsetof'
+      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
+         |                                   ^~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:22:70: note: in expansion of macro '__mlx5_bit_off'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                                                      ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:63:30: note: in expansion of macro '__mlx5_dw_bit_off'
+      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
+         |                              ^~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:33: note: in expansion of macro 'MLX5_GET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |                                 ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> include/linux/mlx5/mlx5_ifc_macros.h:16:57: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
+         |                                                         ^~
+   include/linux/mlx5/mlx5_ifc_macros.h:41:18: note: in definition of macro 'MLX5_SET'
+      41 |         u32 _v = v; \
+         |                  ^
+   include/linux/mlx5/mlx5_ifc_macros.h:23:47: note: in expansion of macro '__mlx5_bit_sz'
+      23 | #define __mlx5_mask(typ, fld) ((u32)((1ull << __mlx5_bit_sz(typ, fld)) - 1))
+         |                                               ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:64:1: note: in expansion of macro '__mlx5_mask'
+      64 | __mlx5_mask(typ, fld))
+         | ^~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:33: note: in expansion of macro 'MLX5_GET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |                                 ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+   In file included from include/uapi/linux/posix_types.h:5,
+                    from include/uapi/linux/types.h:14,
+                    from include/linux/types.h:5,
+                    from include/linux/mlx5/device.h:36:
+>> include/linux/stddef.h:16:33: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
+         |                                 ^~~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: in expansion of macro 'offsetof'
+      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
+         |                                   ^~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: in expansion of macro '__mlx5_bit_off'
+      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
+         |                                  ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:43:27: note: in expansion of macro '__mlx5_dw_off'
+      43 |         *((__be32 *)(p) + __mlx5_dw_off(typ, fld)) = \
+         |                           ^~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+   In file included from include/linux/swab.h:5,
+                    from include/uapi/linux/byteorder/little_endian.h:14,
+                    from include/linux/byteorder/little_endian.h:5,
+                    from arch/x86/include/uapi/asm/byteorder.h:5,
+                    from include/asm-generic/qrwlock_types.h:6,
+                    from arch/x86/include/asm/spinlock_types.h:7,
+                    from include/linux/spinlock_types_raw.h:7,
+                    from include/linux/ratelimit_types.h:7,
+                    from include/linux/printk.h:9,
+                    from include/asm-generic/bug.h:31,
+                    from arch/x86/include/asm/bug.h:195,
+                    from arch/x86/include/asm/alternative.h:9,
+                    from arch/x86/include/asm/barrier.h:5,
+                    from include/asm-generic/bitops/generic-non-atomic.h:7,
+                    from include/linux/bitops.h:28,
+                    from include/linux/bitmap.h:8,
+                    from include/linux/ethtool.h:16,
+                    from include/rdma/ib_verbs.h:15,
+                    from include/linux/mlx5/device.h:37:
+>> include/linux/stddef.h:16:33: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
+         |                                 ^~~~~~~~~~~~~~~~~~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/uapi/linux/byteorder/little_endian.h:41:26: note: in expansion of macro '__swab32'
+      41 | #define __be32_to_cpu(x) __swab32((__force __u32)(__be32)(x))
+         |                          ^~~~~~~~
+   include/linux/byteorder/generic.h:95:21: note: in expansion of macro '__be32_to_cpu'
+      95 | #define be32_to_cpu __be32_to_cpu
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: in expansion of macro 'offsetof'
+      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
+         |                                   ^~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: in expansion of macro '__mlx5_bit_off'
+      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
+         |                                  ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:44:52: note: in expansion of macro '__mlx5_dw_off'
+      44 |         cpu_to_be32((be32_to_cpu(*((__be32 *)(p) + __mlx5_dw_off(typ, fld))) & \
+         |                                                    ^~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> include/linux/mlx5/mlx5_ifc_macros.h:16:57: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
+         |                                                         ^~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:23:47: note: in expansion of macro '__mlx5_bit_sz'
+      23 | #define __mlx5_mask(typ, fld) ((u32)((1ull << __mlx5_bit_sz(typ, fld)) - 1))
+         |                                               ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:24:35: note: in expansion of macro '__mlx5_mask'
+      24 | #define __mlx5_dw_mask(typ, fld) (__mlx5_mask(typ, fld) << __mlx5_dw_bit_off(typ, fld))
+         |                                   ^~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:45:24: note: in expansion of macro '__mlx5_dw_mask'
+      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
+         |                        ^~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> include/linux/mlx5/mlx5_ifc_macros.h:16:57: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
+         |                                                         ^~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:22:43: note: in expansion of macro '__mlx5_bit_sz'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                           ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:24:60: note: in expansion of macro '__mlx5_dw_bit_off'
+      24 | #define __mlx5_dw_mask(typ, fld) (__mlx5_mask(typ, fld) << __mlx5_dw_bit_off(typ, fld))
+         |                                                            ^~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:45:24: note: in expansion of macro '__mlx5_dw_mask'
+      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
+         |                        ^~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> include/linux/stddef.h:16:33: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
+         |                                 ^~~~~~~~~~~~~~~~~~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: in expansion of macro 'offsetof'
+      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
+         |                                   ^~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:22:70: note: in expansion of macro '__mlx5_bit_off'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                                                      ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:24:60: note: in expansion of macro '__mlx5_dw_bit_off'
+      24 | #define __mlx5_dw_mask(typ, fld) (__mlx5_mask(typ, fld) << __mlx5_dw_bit_off(typ, fld))
+         |                                                            ^~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:45:24: note: in expansion of macro '__mlx5_dw_mask'
+      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
+         |                        ^~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> include/linux/mlx5/mlx5_ifc_macros.h:16:57: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
+         |                                                         ^~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:23:47: note: in expansion of macro '__mlx5_bit_sz'
+      23 | #define __mlx5_mask(typ, fld) ((u32)((1ull << __mlx5_bit_sz(typ, fld)) - 1))
+         |                                               ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:45:62: note: in expansion of macro '__mlx5_mask'
+      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
+         |                                                              ^~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> include/linux/mlx5/mlx5_ifc_macros.h:16:57: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
+         |                                                         ^~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:22:43: note: in expansion of macro '__mlx5_bit_sz'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                           ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:46:25: note: in expansion of macro '__mlx5_dw_bit_off'
+      46 |                      << __mlx5_dw_bit_off(typ, fld))); \
+         |                         ^~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> include/linux/stddef.h:16:33: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'order_write_after_write_umr'
+      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
+         |                                 ^~~~~~~~~~~~~~~~~~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: in expansion of macro 'offsetof'
+      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
+         |                                   ^~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:22:70: note: in expansion of macro '__mlx5_bit_off'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                                                      ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:46:25: note: in expansion of macro '__mlx5_dw_bit_off'
+      46 |                      << __mlx5_dw_bit_off(typ, fld))); \
+         |                         ^~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:41:18: note: in definition of macro 'MLX5_SET'
+      41 |         u32 _v = v; \
+         |                  ^
+   include/uapi/linux/byteorder/little_endian.h:41:26: note: in expansion of macro '__swab32'
+      41 | #define __be32_to_cpu(x) __swab32((__force __u32)(__be32)(x))
+         |                          ^~~~~~~~
+   include/linux/byteorder/generic.h:95:21: note: in expansion of macro '__be32_to_cpu'
+      95 | #define be32_to_cpu __be32_to_cpu
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: in expansion of macro 'offsetof'
+      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
+         |                                   ^~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: in expansion of macro '__mlx5_bit_off'
+      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
+         |                                  ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:63:1: note: in expansion of macro '__mlx5_dw_off'
+      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
+         | ^~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:33: note: in expansion of macro 'MLX5_GET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |                                 ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:41:18: note: in definition of macro 'MLX5_SET'
+      41 |         u32 _v = v; \
+         |                  ^
+   include/linux/mlx5/mlx5_ifc_macros.h:22:43: note: in expansion of macro '__mlx5_bit_sz'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                           ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:63:30: note: in expansion of macro '__mlx5_dw_bit_off'
+      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
+         |                              ^~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:33: note: in expansion of macro 'MLX5_GET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |                                 ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:41:18: note: in definition of macro 'MLX5_SET'
+      41 |         u32 _v = v; \
+         |                  ^
+   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: in expansion of macro 'offsetof'
+      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
+         |                                   ^~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:22:70: note: in expansion of macro '__mlx5_bit_off'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                                                      ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:63:30: note: in expansion of macro '__mlx5_dw_bit_off'
+      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
+         |                              ^~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:33: note: in expansion of macro 'MLX5_GET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |                                 ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:41:18: note: in definition of macro 'MLX5_SET'
+      41 |         u32 _v = v; \
+         |                  ^
+   include/linux/mlx5/mlx5_ifc_macros.h:23:47: note: in expansion of macro '__mlx5_bit_sz'
+      23 | #define __mlx5_mask(typ, fld) ((u32)((1ull << __mlx5_bit_sz(typ, fld)) - 1))
+         |                                               ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:64:1: note: in expansion of macro '__mlx5_mask'
+      64 | __mlx5_mask(typ, fld))
+         | ^~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:33: note: in expansion of macro 'MLX5_GET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |                                 ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/stddef.h:16:58: note: in definition of macro 'offsetof'
+      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
+         |                                                          ^~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: in expansion of macro '__mlx5_bit_off'
+      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
+         |                                  ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:43:27: note: in expansion of macro '__mlx5_dw_off'
+      43 |         *((__be32 *)(p) + __mlx5_dw_off(typ, fld)) = \
+         |                           ^~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/uapi/linux/byteorder/little_endian.h:41:26: note: in expansion of macro '__swab32'
+      41 | #define __be32_to_cpu(x) __swab32((__force __u32)(__be32)(x))
+         |                          ^~~~~~~~
+   include/linux/byteorder/generic.h:95:21: note: in expansion of macro '__be32_to_cpu'
+      95 | #define be32_to_cpu __be32_to_cpu
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: in expansion of macro 'offsetof'
+      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
+         |                                   ^~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: in expansion of macro '__mlx5_bit_off'
+      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
+         |                                  ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:44:52: note: in expansion of macro '__mlx5_dw_off'
+      44 |         cpu_to_be32((be32_to_cpu(*((__be32 *)(p) + __mlx5_dw_off(typ, fld))) & \
+         |                                                    ^~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:23:47: note: in expansion of macro '__mlx5_bit_sz'
+      23 | #define __mlx5_mask(typ, fld) ((u32)((1ull << __mlx5_bit_sz(typ, fld)) - 1))
+         |                                               ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:24:35: note: in expansion of macro '__mlx5_mask'
+      24 | #define __mlx5_dw_mask(typ, fld) (__mlx5_mask(typ, fld) << __mlx5_dw_bit_off(typ, fld))
+         |                                   ^~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:45:24: note: in expansion of macro '__mlx5_dw_mask'
+      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
+         |                        ^~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+>> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:22:43: note: in expansion of macro '__mlx5_bit_sz'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                           ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:24:60: note: in expansion of macro '__mlx5_dw_bit_off'
+      24 | #define __mlx5_dw_mask(typ, fld) (__mlx5_mask(typ, fld) << __mlx5_dw_bit_off(typ, fld))
+         |                                                            ^~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:45:24: note: in expansion of macro '__mlx5_dw_mask'
+      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
+         |                        ^~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: in expansion of macro 'offsetof'
+      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
+         |                                   ^~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:22:70: note: in expansion of macro '__mlx5_bit_off'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                                                      ^~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:24:60: note: in expansion of macro '__mlx5_dw_bit_off'
+      24 | #define __mlx5_dw_mask(typ, fld) (__mlx5_mask(typ, fld) << __mlx5_dw_bit_off(typ, fld))
+         |                                                            ^~~~~~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:45:24: note: in expansion of macro '__mlx5_dw_mask'
+      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
+         |                        ^~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:23:47: note: in expansion of macro '__mlx5_bit_sz'
+      23 | #define __mlx5_mask(typ, fld) ((u32)((1ull << __mlx5_bit_sz(typ, fld)) - 1))
+         |                                               ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:45:62: note: in expansion of macro '__mlx5_mask'
+      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
+         |                                                              ^~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+         |                     ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:22:43: note: in expansion of macro '__mlx5_bit_sz'
+      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
+         |                                           ^~~~~~~~~~~~~
+   include/linux/mlx5/mlx5_ifc_macros.h:46:25: note: in expansion of macro '__mlx5_dw_bit_off'
+      46 |                      << __mlx5_dw_bit_off(typ, fld))); \
+         |                         ^~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:9: note: in expansion of macro 'MLX5_SET'
+      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
+         |         ^~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:9: note: in expansion of macro 'MLX5_HCA_CAP_ALLOW'
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |         ^~~~~~~~~~~~~~~~~~
+   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:41: error: 'struct mlx5_ifc_cmd_hca_cap_bits' has no member named 'pci_relaxed_ordered_read_umr'; did you mean 'relaxed_ordering_read_umr'?
+      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
+         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/uapi/linux/swab.h:115:54: note: in definition of macro '__swab32'
+     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
+         |                                                      ^
+   include/linux/byteorder/generic.h:94:21: note: in expansion of macro '__cpu_to_be32'
+      94 | #define cpu_to_be32 __cpu_to_be32
+..
+
+
+vim +16 include/linux/stddef.h
+
+6e2182874324727 Richard Knutsson 2006-09-30  14  
+^1da177e4c3f415 Linus Torvalds   2005-04-16  15  #undef offsetof
+14e83077d55ff4b Rasmus Villemoes 2022-03-23 @16  #define offsetof(TYPE, MEMBER)	__builtin_offsetof(TYPE, MEMBER)
+3876488444e7123 Denys Vlasenko   2015-03-09  17  
+
+:::::: The code at line 16 was first introduced by commit
+:::::: 14e83077d55ff4b88fe39f5e98fb8230c2ccb4fb include: drop pointless __compiler_offsetof indirection
+
+:::::: TO: Rasmus Villemoes <linux@rasmusvillemoes.dk>
+:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
