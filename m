@@ -1,56 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220586;
-	b=X1GGmYBVMAjQaPamDPkaFlO7mDz7gkfl2+PXh0ah/jfUzp4el2GVgJAHRL4Vt51o0Vsp
-	 J6k/wW0cGpSOymNog28oK1MJrdUv13V+IYO+veksFqJIORQYOX/mZRWZBkB/c0pdRxEgC
-	 Ta7rRgG0xaRGztkeRw8NP/lol19nh3Fa3fQAGsb8UsK6eVnFp5P2gOJuFTHqEnjP9RCPI
-	 LJaMuF7Doijrk19kfyK/V3Icc8KNWH0UHdfIH4sAq1NZvYETOl5i01Y7a7zKDzZvotJC7
-	 4fIFb4qZpbo+KcrJPHdwdZ5SSfOg8QDM81N06gVpoxWKCIveQReVgU1wAhTLOzoPwhw==
+	t=1796221060;
+	b=DBy5h5BXds61eSJNeqgbvOiv+HxotW6BL48uD1Pw7JcANsXeo+LwmuuEW2yHAyrylNnk
+	 zJKWXzKMbHOkFQgKSyMV6EK4GgDdbgFpCfL3ZrmXRUz9dtmYcMr/oTcRepgePwO0th5LW
+	 eiT/0p4XsXSij/u26LK9AiUv4aTzQ2JlYYyoux/7Hu06X7SHInj04a4fGJYFxutAI95vP
+	 9fHPvFV/Ky1+rNYHq8ocLCTaZNwNzU1o83LlHIxKpEKCaj0Ub5D5WTA/Ans1WDF+VF7ZP
+	 oJE5qPU5rYhd4vzx0Iw6o4n29U0gi7GxZS1K8+kkszFJZe6T1DKzqusu8k/xYNRpV2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220586;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=EN85NP5IMBQI66n37AT8AHGB1vWJOfxcvAaH64JrhUg=;
-	b=qkW3NDp8Pu3u4ezU3ec3mAycQ+d+9NL0hXzzELj3aYRLpKGoRixzENkxOtJLL3lpQmk9
-	 kkvR/xCIMrgnEXdw9+ERYxYcCmr/kR7M9WUMdmJ/4nr0sjVNYyoVfxrvlbUxaiv5nPk0L
-	 +0ahFn8nfi0PkkNB1/1C3iTnctCs6JkiWfSCwgxcH4Vt5ngsBA3ritS8R1ZOKdMZ4ZfDE
-	 Ki6NZu+p9Nh7VUeKhkMkg6K9kZkqueXr5BTGnjk7YYQZxbYkgznvNUNjYkQJbu2iUgmYj
-	 TXUJY/p8ZN9xkiQpj8uR3E0FtZx5cor5k06KLDFxX/CibklF5htY9T6VaPC9302Flig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221060;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=oW5SF3Yox9XZxyA7zMVW9mpdibcJtvJbVaRJ3IzWZB0=;
+	b=J6dauNj5yNQvHUcCUx+IjXO2F7Zc5oh3YGSLf1SHfmFHlhbdKt/x7l5QhMCL7BkPzETc
+	 p7ROaDs6O5GIQzQ0ziL8P9FP+0QbjdKHwbPDM7uv059Kdta3aW+/Uf/bv7B4tvqta886/
+	 yR7ig8WNib+V9AG83GARKeKkwLpWBAX0wFR4Q5DJgQxRt0YbFvh32JJYpe6n8+FNS0sx+
+	 entrTEThxO3YiNZ/e+XkaBjK77ajJXtW2aKkmdSq+SUmHyZiY5Yis7wmQl4sVLS9h6cEt
+	 3dlpEmrIU4kVN+JGwqV2yKbwchJYS+b3dN4H+wVkaz9/1WSkO6hvvz4e9BiVK8wqhKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zzljbvms;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsWSm9sR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139EF606A327
-	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 14:09:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00BE606A322;
+	Wed,  2 Dec 2026 14:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zzljbvms
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DBEE1F00893;
-	Wed,  2 Dec 2026 14:09:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsWSm9sR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9A01F00923;
+	Wed,  2 Dec 2026 14:17:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796220585;
-	bh=EN85NP5IMBQI66n37AT8AHGB1vWJOfxcvAaH64JrhUg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ZzljbvmsbpaqcoGGMQJJIHYUvt8sZSXlD5P+nTCIa/cFF+BqM+f7YF1wbPa0sbY1T
-	 exOQdFtKUlxmJK9uJd+kn7maLX5BzFA6jc1ISZwbn2aMjuED7gMj3iO2xKbYW2IJxU
-	 056AvGaqEW7eku4D5xyEr9FnBz2mnUZNNniDQK6CjiefFpRgG9etJ1DJmTuUuV9TnH
-	 Sh2GmURnx2JQ1QWXikm4TlitwpHhgctuz6uBzMdeStraIKUGM2EKKEnELEt5bQcK/M
-	 thH2dtS5F8Bh8sY5v8XT4n8rft8zP8mD6AjkKTccStFy8TjYUkJdciEfwX4FKcK/uV
-	 7pV7C2F04CXGw==
-From: Leon Romanovsky <leon@kernel.org>
-To: Thomas Fourier <fourier.thomas@gmail.com>
-Cc: Abhijit Gangurde <abhijit.gangurde@amd.com>, 
- Allen Hubbe <allen.hubbe@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andrew Boyer <andrew.boyer@amd.com>, linux-rdma@vger.kernel.org
-In-Reply-To: <20261201093543.6922-2-fourier.thomas@gmail.com>
-References: <20261201093543.6922-2-fourier.thomas@gmail.com>
-Subject: Re: [PATCH] RDMA/ionic: unmap query QP buffers with their mapped
- size
-Message-Id: <179622058221.680265.11034195189265786352.b4-ty@b4>
-Date: Wed, 02 Dec 2026 16:09:42 +0200
+	s=k20260515; t=1796221060;
+	bh=oW5SF3Yox9XZxyA7zMVW9mpdibcJtvJbVaRJ3IzWZB0=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=FsWSm9sR0k6WMphZVUMp09b0W4VnqcM7D9zUAf2eSh9jLUvWXh6wYwlGV9nr1FTvT
+	 lrrLKeG7kMTy/Dj8X2OnT8g5byAGtQ8ApuX1OxFedwHViuM1qI1hJH4OYX7oKf6kqV
+	 y5Ql0s+uul40r3Fnl+INaw6eQSTmOR/LQ66V7V/5IgCXzakxXiOyw0Nwq8YyP+jj2B
+	 mPFVbUHdIfzetWmkeOfdGdfmECwe7uw6XmWIz8Ggm+E09byW4V2e54Q80KbX2DtoGG
+	 FSBvTuDrgd2N1p892/89YBZ3forznIt4jx/7Uchf88nh76N7RF9qZtAOEQaCzvcO65
+	 tJcaefC0wJ+SA==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 1F121F40066;
+	Wed,  2 Dec 2026 09:17:39 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 09:17:39 -0500
+X-ME-Sender: <xms:gygQa5HApexFeNfjEuDcEMxGVW5yfgVw_Rj3Q-LXs9sp_5bPYe7DUw>
+    <xme:gygQa5IX0MxcMNy60_aRmFxFnlJDxjD717KJs4Lp5u1bUlgaSteSmPbAKO4aLosll
+    uwom-zHq6RN0WErdox5PQ04fXMSuvlSxmtVfIxQCmPRw6VD-qQF9_N0>
+X-ME-Proxy-Cause: dmFkZTEUOz9wRu/oOf3W1Wny+MEdCtQPKZlv2Ny0RVl7B54JXsNybkuB8MxpIkNtPPqK9H
+    qZvOOU5gEI5OP0IDI9ENDP+LfL/GhJYHf81qAj7cvrZgNOl5l4LSQqxDKechJ4LJnMbinA
+    C71rF4s2QYy23SkjHWHis0Ma9ZsqcNAd6gV7BjniVXfUDEMJkNb77iBwhW6QvAlzSnbVDy
+    lLdOnH0eMdQL3P2Vk9PoyY+zNYyMyhWwM7JXoSY4Tg/9vurlpWxvbqglZiWJfQm3qsx3Bc
+    jmTjjcfOjnGTFtHaF85p9xU1aJqwOa7A9qzgsf52KQhlXsdBGvw47R67JmYlvKHIlJjIIx
+    NClC5GmlCQDP019xTAFXxwtge3/WRXJHDDuUeusSlc1qqCdlsIj6qWQTbpaMer63YJFRh3
+    wCtVeU7osQqQVFQNfzzTzI15RfDLqxcNgBYxwWBfaurF9nMv10kaxfKVSlH96lWV9Q70lE
+    y+9P+DJDdvgVtc1752lQ03Rr9X++mW9qu3CVFKp7Kvu5YgFxZw4pA2qYowDUKt1iIq8yha
+    NASW6acmVUj9ayijWxubBXyEPmJsmmf7t8/QQPXsl78tKQzvnM10fNMGyTIhI1szn0vdFv
+    na9jT8/nDw124b2k5XbaUkjkByFIZmpJUgFgIbLApEV7Z6zmbtKof8ZW/qXw
+X-ME-Proxy: <xmx:gygQa0KP3f9x7S2P6MusDjSqjq4EX7pV3kV9EYMkGPP5emZCKc6quQ>
+    <xmx:gygQayg1VqBRI8qofPJibwNuJasuk9GVa0_C-JOf7uu597F1SEguow>
+    <xmx:gygQawtLwuSnIV34JAp4J_w7pJxwrPjbsBBQUasBN0KhsJItKDp0VQ>
+    <xmx:gygQa0hspW4ws7g9MQhgeHcTv9rOEzEy0xHuHwpfdwrIURQRgdydDw>
+    <xmx:gygQazfs4QeSluA12-bjDGWtcfGI-oum1D9qv4LRGknbsCpb2bS8ycg7>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id DE594780075; Wed,  2 Dec 2026 09:17:38 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,27 +77,67 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: A_umGGPHPaig
+Date: Wed, 02 Dec 2026 09:17:18 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Stefan Metzmacher" <metze@samba.org>,
+ "Ammar Ratnani" <ammrat13@gmail.com>, "Li Xiasong" <lixiasong1@huawei.com>
+Cc: "Trond Myklebust" <trondmy@gmail.com>, "Jeff Layton" <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
+ linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
+ weiyongjun1@huawei.com, "Tim Menninger" <tmenninger@everpuredata.com>,
+ "Leon Romanovsky" <leon@kernel.org>, linux-cifs@vger.kernel.org
+Message-Id: <426096d5-42e7-4b67-9e85-f4da470d0a4f@app.fastmail.com>
+In-Reply-To: <a200a36d-0fe2-48ed-83bf-8d3ff558f7f7@samba.org>
+References: <20261124021842.130141-4-lixiasong1@huawei.com>
+ <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
+ <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
+ <f491838c-f364-41a3-b886-ec75d281bf03@gmail.com>
+ <a200a36d-0fe2-48ed-83bf-8d3ff558f7f7@samba.org>
+Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
 
 
-On Tue, 01 Dec 2026 10:35:41 +0100, Thomas Fourier wrote:
-> ionic_query_qp_cmd() maps query_sqbuf and query_rqbuf with PAGE_SIZE but
-> unmaps them with sizeof(*query_sqbuf) and sizeof(*query_rqbuf). This may
-> lead to leaving part of the buffer mapped.
-> 
-> Unmap both buffers with PAGE_SIZE.
-> 
-> 
-> [...]
 
-Applied, thanks!
+On Wed, Dec 2, 2026, at 6:11 AM, Stefan Metzmacher wrote:
+> Am 02.12.26 um 09:16 schrieb Ammar Ratnani:
+>>> Ammar, Leon: is DISCONNECTED meant to reach an ID that never reported
+>>> ESTABLISHED? The description of ba88a28b47a7 covers only the
+>>> connected case.
+>> 
+>> I can say what was going through my head when I wrote the code in Commit
+>> ba88a28b47a7 ("RDMA/core: Force disconnect if DREP and DREQ fail"). I
+>> assumed that anyone calling rdma_disconnect() on a connected RDMA ID
+>> would be prepared for the disconnect to actually happen, and thus would
+>> be prepared to handle an RDMA_CM_EVENT_DISCONNECTED. I thought that
+>> checking that the current state is RDMA_CM_CONNECT would be a sufficient
+>> guard. I did not consider IDs that never reported ESTABLISHED, to answer
+>> your question, Chuck.
+>> 
+>> I'd also like to point out that the reason ba88a28b47a7 exists is
+>> because smbdirect_socket_destroy_sync() waited for the event, and would
+>> hang if it never came. I see that the wait was removed in Commit
+>> 4ca76b89917a ("smb: smbdirect: don't wait for RDMA_CM_EVENT_DISCONNECTED
+>> in smbdirect_socket_destroy_sync()"). Perhaps it would be safe to revert
+>> ba88a28b47a7 altogether? Perhaps that wouldn't be correct though, since
+>> then the event could get dropped.
 
-[1/1] RDMA/ionic: unmap query QP buffers with their mapped size
-      https://git.kernel.org/rdma/rdma/c/dbdfbc3279f441
+> I don't think a revert is right. For an established connection the
+> DREQ and the DREP also fail if the link is down or the address was
+> removed, and without ba88a28b47a7 the ID stays in RDMA_CM_CONNECT and
+> the consumer never gets an event. smbdirect doesn't wait for it anymore
+> since 4ca76b89917a, but other consumers rely on it.
 
-Best regards,
+I disagree: I think a revert now is correct. There is clearly a regression
+in v7.4-rc for RPC/RDMA and it is already late in the -rc window.
+
+But then ba88a28b47a7 should be resubmitted for the next merge window with
+the RPC/RDMA regression addressed properly, to address Metz's concerns.
+
+
 -- 
-Leon Romanovsky <leon@kernel.org>
-
+Chuck Lever
