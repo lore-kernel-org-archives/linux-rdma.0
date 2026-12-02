@@ -1,55 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221766;
-	b=bgPlP/b80L1mbXWXhYNDIXA+4DJoQ12NXSj/IcQuO9s5nqH2J7xwnKHBBKJMNL7B5Tdj
-	 J0bVbFEwNKCbKYf8N8LHH0CSC99ig788u1vYlQYrHCiBzJZCPnR7jz9Zi1RAeGJaud2Ba
-	 ybvH8Al2d05Rh7WHMvbdEMvZlClxn4cHEUjjsV8P1BYaG26ysHdaxO0eIilJGXNzGQ3CJ
-	 u9Q5Cmg/KVOSbU4Dt495S7y05D5G/bQ9kF0Y9cMGIGlU7hMRBLfDCJFP1nyTq+S239uPn
-	 os2PUwYolsEkaSIh8VdGXDMv/g47t/IZaAygJ/PifrjhuP/zo+nOswQNkdpNBlGKO7w==
+	t=1796222656;
+	b=qzxXklfcba8Um4aNwT7Zs8yg1/NtF1XG8z1eCgEo+PRQKjmqnT6jDgHlOIXmn/rtSycV
+	 Vb2NdLCdjHN1BtI4Y3KWzBucmHi1EJjISP24W3sJ3Oqny0NPniDE4MjGvHoNWHyh973pn
+	 qpnC/FWMvsvP5+kuALSICcNz7R6FjWnOyN1dR5rEhLBLT6WJZ1FQyet/UTju9s0R/rzdv
+	 YRjKSO+IDKKBoiZtKo+CpuVFEGV6LCMORYRw1YWrQ4wi3Sxd+ZHCLH8xOy1qCj38cRYjT
+	 FAjI02jbUYTHv6rn+EBIAqAyYKHwkTqZw51r6sCv5zWmPQiph92qc1eIaCqY7GRtw0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221766;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BnXY4zt9+KRAmLZCOtMcTioc8GiWqTrCdZsBA/IwMjc=;
-	b=TH0CFLSENxD0BC59/a1EToRCrveEablECZkBppF0MHMQvR+P65rEmhGFY0KYaNIESclX
-	 Tr2B5YPMpWoPlhruWiZGy91+xrB2EWyNdWvmsu/PjOO0cBbtwH2c6cQG4pjvBOS75Rsyk
-	 DuKD28biCPq12oHSmzNaQ7G9Q80/yh1MBBztRG6ZdLgrjr0eA+QM7VQLH5noQTiyREGsX
-	 KfupFsaCwICw7qobA2qtCHOgjMkHyHKqLm+9BGPsV3A4bcUn24xegX0+7Rqb/yDPxy9lc
-	 CQpI5f651KYT7C//w2fqbBGJtDvXk92Umk/H9fHIxyxemNMoK58pQPJ+BvsXLJ/0U5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222656;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RUr8BQis8BoylNwZK+edVFOFZlfz3CnolPJek01ojaI=;
+	b=JL0huSjWLJEjufu1OB0psA9PIGSodxCuKjrKHMlstfnUIjZVhSHKapkRTEAT4eaHewXm
+	 60/b5m7Tlvf/8ZM3Vp5/0ZBj+iip8++c+/21Tb60LPw7jnmp4hn65RT/GfvgDmt+2Lrrx
+	 jj1KE9hVlZnUCRdLyZpGyl4E6yS/9GbmacPF//svMdjZGvX2CNkb4TooHDsNJCLxg5UtT
+	 adZCyzspT30u2sTvkuQjAVo6DW8C6tYsnxzClTcGiED2jtkzQKxVuA9VJvQFh9q35gC/u
+	 ldTUCJDCPtZe1dxsrW8Gxgx7XYqPRNjhbeqEMm2oaqb8Mr5ji8IgAxLENVLAZa7y6DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=MWVwgr8g;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=everpuredata.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=egcftyXL;
+	arc=none smtp.remote-ip=209.85.217.97
+Received: from mail-vs1-f97.google.com (mail-vs1-f97.google.com [209.85.217.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31196606A31A;
-	Wed,  2 Dec 2026 14:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31196606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B275606A32F
+	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 14:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B275606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=MWVwgr8g
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=From:Cc:To:Date:Message-ID;
-	bh=BnXY4zt9+KRAmLZCOtMcTioc8GiWqTrCdZsBA/IwMjc=; b=MWVwgr8gA8tutizGWv6XN8fO/P
-	QYAsru27jzG2RoYoS4TGobxS0TqJhJWsvdFCI0UerTl80PoPW1nSAQX3L+QIrOLeh7LdiNA1HmzFn
-	bDLV3npIANDiDjWDjbeFxHyIT5ihJSVVmxjHSDfNFICsHOH4+oyEpTf4Inx+UCQWO7f6cClie9LaD
-	IVFd5jq+vkkjeiSr7C2GReOh52JMZUQFUF+lq+8EArQ1NfsHgN4tgYEKiUfd0aGEvJ88HXUPJkW9U
-	jPbqfoSwq6GSdIMxpPZjyvmZr/2HmZeHzy8VbWeIPciPhjrUxGFG7htc+6QXc5ke3GbdeN85G/jB7
-	buREs7c3tgkkDVN5Sua6RE4WF4GC23z5geIQwD1QSY0eZ4xwBLYppc06ADOqb7z7rzABGFUXIiQSg
-	9aTe3xi2BkvOX1oGSHQTYcIDGyX+5kWuHidyGd5AcCNAs41zOAbiJy+LUfGpw7DpSTJUCDAVo7S2A
-	sB4aa82yZBdsvnEnvCzg6FHp;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xYlKi-00000000hht-3YnD;
-	Wed, 02 Dec 2026 14:29:20 +0000
-Message-ID: <67f8735a-f827-4733-854d-579787012ec3@samba.org>
-Date: Wed, 2 Dec 2026 15:29:19 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=egcftyXL
+Received: by mail-vs1-f97.google.com with SMTP id ada2fe7eead31-745497ac8fcso4819895137.0
+        for <linux-rdma@vger.kernel.org>; Wed, 02 Dec 2026 06:44:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=everpuredata.com; s=google; t=1796222654; x=1796827454; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RUr8BQis8BoylNwZK+edVFOFZlfz3CnolPJek01ojaI=;
+        b=egcftyXLt6xKo0WdaijF7W2ycTZWnxKAI4h/F2JNs27UlR67w+eoNSKSmeKKXmbg74
+         w6PTBVe6FP6fFrpw/TJ01KWDz+qNkon7Kj5olmV7so6lYXe/g9dETE2UmFiYSoZeLi3d
+         4g/2Zcm/IrkTdnj4h/C/CkyL3+8ZThBrWZDvtSE7aevU7Ec2boFLyH8XyyHbMZFhQrut
+         NgrDDPZP/0igIVaFG7rwOvHH714S9DiQ8N0N92Rt44pXbZx+4wLboY7JlGKbkaIrCVlb
+         7uaIm+QMqxK9Raq1JTISER0rnb5YweRXhNVf6MAu0vk6s1FfHfcm2ZzyYLfhWWSBc8Pd
+         86jA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796222654; x=1796827454;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RUr8BQis8BoylNwZK+edVFOFZlfz3CnolPJek01ojaI=;
+        b=Gd2lAAYYXFIWRN6jHW+h3nJ8FafvVi9H5VQhkgfTfkefWhsa5Y2JGtRHfft5ExvotB
+         FVWyavdJN0rW25q+WCY7Qj6HZY5TIv9dquU1gTqYxo73ecAPlAXux0lomQSj0fxCnJUh
+         3aIB4alVX5lzCCBUdaSkcJLHPxK8A8YbiLNobhG+aJ3FalNRnxgTm7EqA6sz2I1+b09l
+         e9jvfdc41UWir2vJ9d0U+u3P7zdeeMTxy27Ugi1yqvu0x4lniWjG/4I2muxeNC2PuQZt
+         vI/0H1dbpzI5n83QS2Tz4VimdDQOMx4C4YRos83kDeSp8D3WB7BOIuc7OuAgED6v4nPF
+         lhSw==
+X-Forwarded-Encrypted: i=1; AL+hErFOVrF+FA22UbPP114RwJoktrucpf9KULogKBwjE0qkA9jlweUMfxoMrgzY/GvENlSC3umNRDPxulvz@vger.kernel.org
+X-Gm-Message-State: APuU4Z8keSp12GYmO4prKRO5btI2DpGUX34Lx49MjlAjc9r4wkb/lt+S
+	F2NWg9SG3mg/qIrequLPjOFhnaxFy3zFBAuXf+zR7ZRW1h5z25xf9BY9/V4dHJtS94yN3z7BJDP
+	xjagNz4XLObP3bbiKGOiTldKu5YqGGVPtR8Tq
+X-Gm-Gg: AZFdTZcNqbQkeWr2ACSMtc0hv17B2PM812yBBj/BIR6g5yFj4gBmo0eGwWbVCaj7/iu
+	H2j6yjmuh128LvoP1IURcAB9Lg5uPZySWQPvttdfbel5TD1ji/daDx0CTRXNxX17XLPbErwnKHU
+	Ywsp2QVSizspGx20PGY1FMDWiE2+m3w6WexszDuG8MblbrmKqrs1Z5+8LiVTYI4eALxTWxq7kQ7
+	eenQpm5DL6iDUKY5jbQWWIvfHxzZ5do6Jamd5z9FdEloVhxFpyjMbuqnRLsN95xDK5Ykp5K0agq
+	K5Ryxs0gVaNYEL2vAx7QaFNp5y7sLWELvHm58ra53W2NqgUpqGGJYjWMuq3edLjAjXWzriF778X
+	BrUDGWhhASMXDEg8F4TI7OaTD11o0xtADfFVW8D8=
+X-Received: by 2002:a05:6102:580b:b0:7b2:7490:fd75 with SMTP id ada2fe7eead31-7d7393c670emr26694677137.7.1796222654068;
+        Wed, 02 Dec 2026 06:44:14 -0800 (PST)
+Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
+        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-99e6e0fe353sm2952176241.6.2026.12.02.06.44.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 06:44:14 -0800 (PST)
+X-Relaying-Domain: everpuredata.com
+Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 1C9783405E8;
+	Wed,  2 Dec 2026 06:43:43 -0800 (PST)
+From: tmenninger@everpuredata.com
+To: leon@kernel.org
+Cc: dsahern@kernel.org,
+	idosch@nvidia.com,
+	jgg@ziepe.ca,
+	linux-rdma@vger.kernel.org,
+	netdev@vger.kernel.org,
+	rpatil@everpuredata.com,
+	slingappa@everpuredata.com,
+	tmenninger@everpuredata.com
+Subject: Re: [PATCH] RDMA/core: Use the CM source port in IP route lookups
+Date: Wed,  2 Dec 2026 14:43:42 +0000
+Message-ID: <20261202144342.840594-1-tmenninger@everpuredata.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202111828.GL31440@unreal>
+References: <20261202111828.GL31440@unreal>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,71 +107,34 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
-To: Chuck Lever <cel@kernel.org>, Ammar Ratnani <ammrat13@gmail.com>,
- Li Xiasong <lixiasong1@huawei.com>
-Cc: Trond Myklebust <trondmy@gmail.com>, Jeff Layton <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>,
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
- weiyongjun1@huawei.com, Tim Menninger <tmenninger@everpuredata.com>,
- Leon Romanovsky <leon@kernel.org>, linux-cifs@vger.kernel.org
-References: <20261124021842.130141-4-lixiasong1@huawei.com>
- <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
- <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
- <f491838c-f364-41a3-b886-ec75d281bf03@gmail.com>
- <a200a36d-0fe2-48ed-83bf-8d3ff558f7f7@samba.org>
- <426096d5-42e7-4b67-9e85-f4da470d0a4f@app.fastmail.com>
-Content-Language: en-US
-From: Stefan Metzmacher <metze@samba.org>
-In-Reply-To: <426096d5-42e7-4b67-9e85-f4da470d0a4f@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Am 02.12.26 um 15:17 schrieb Chuck Lever:
+> I asked AI to see if it breaks something and it claims that the commit broke
+> IPv6 RoCE address resolution on ECMP nexthop groups by selecting an outgoing
+> interface while using another interface’s source address. Chelsio is also 
+> broken with this change.
 > 
-> 
-> On Wed, Dec 2, 2026, at 6:11 AM, Stefan Metzmacher wrote:
->> Am 02.12.26 um 09:16 schrieb Ammar Ratnani:
->>>> Ammar, Leon: is DISCONNECTED meant to reach an ID that never reported
->>>> ESTABLISHED? The description of ba88a28b47a7 covers only the
->>>> connected case.
->>>
->>> I can say what was going through my head when I wrote the code in Commit
->>> ba88a28b47a7 ("RDMA/core: Force disconnect if DREP and DREQ fail"). I
->>> assumed that anyone calling rdma_disconnect() on a connected RDMA ID
->>> would be prepared for the disconnect to actually happen, and thus would
->>> be prepared to handle an RDMA_CM_EVENT_DISCONNECTED. I thought that
->>> checking that the current state is RDMA_CM_CONNECT would be a sufficient
->>> guard. I did not consider IDs that never reported ESTABLISHED, to answer
->>> your question, Chuck.
->>>
->>> I'd also like to point out that the reason ba88a28b47a7 exists is
->>> because smbdirect_socket_destroy_sync() waited for the event, and would
->>> hang if it never came. I see that the wait was removed in Commit
->>> 4ca76b89917a ("smb: smbdirect: don't wait for RDMA_CM_EVENT_DISCONNECTED
->>> in smbdirect_socket_destroy_sync()"). Perhaps it would be safe to revert
->>> ba88a28b47a7 altogether? Perhaps that wouldn't be correct though, since
->>> then the event could get dropped.
-> 
->> I don't think a revert is right. For an established connection the
->> DREQ and the DREP also fail if the link is down or the address was
->> removed, and without ba88a28b47a7 the ID stays in RDMA_CM_CONNECT and
->> the consumer never gets an event. smbdirect doesn't wait for it anymore
->> since 4ca76b89917a, but other consumers rely on it.
-> 
-> I disagree: I think a revert now is correct. There is clearly a regression
-> in v7.4-rc for RPC/RDMA and it is already late in the -rc window.
-> 
-> But then ba88a28b47a7 should be resubmitted for the next merge window with
-> the RPC/RDMA regression addressed properly, to address Metz's concerns.
+> Thanks
 
-That's also fine, then I'll wait for the revert and post v2 of:
-https://lore.kernel.org/linux-rdma/cover.1796215022.git.metze@samba.org/
-with that patch included again, ok?
+Hi Leon,
 
-metze
+Thanks, I reproduced the IPv6 case. For a nexthop group, the source address
+comes from the group's first member, not the selected path. That already
+fails on v7.4-rc3 when the port-0 hash picks another member, and this patch
+exposes it per connection. Would it be acceptable to fix that first in
+addr6_resolve()? For a wildcard source only, when the chosen address isn't
+on the egress device, it would pick one there with ipv6_dev_get_saddr().
+That made every ID resolve in my testing.
 
+I can also drop the fl6_sport change in v2, keeping this patch IPv4-only, and
+send the IPv6 fix separately. IPv4 picks the source after the nexthop, so it
+isn't affected.
+
+For Chelsio, could you share a reproducer, including the address family
+and whether the source address was bound? c4iw_connect() does its own
+route lookup on the TCP 4-tuple, but rdma_cm's lookup still picks the
+device, so I may be missing a case. I don't have Chelsio hardware to test.
+
+Thanks,
+Tim
