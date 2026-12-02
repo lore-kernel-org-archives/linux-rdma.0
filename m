@@ -1,104 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217195;
-	b=nqe5ASGSgjRuNaxHJRdL5pn0bIYB2jPl/bBMb5LFjhdpbOQGGSFlQNk7sbB0fLUb5pPP
-	 PtVpHklcRwHew2xHIEBC9RLMf+MMj7onMOlSJOUCVcAXEiPZ5d74dogrJaUSjaceOqRdS
-	 BnMiFq+/oJsAS1jCRwN6wIiQlyp/MeG7zmN/Xq8A3qMdh9zYPykoulMNqIWnMYodP86fA
-	 IvKTHOpNRRXv3SvTNUjUPydHzQBy8VsHsM6m0g5BzufB46wt4opCHZQc9ThCXrbXxzh5H
-	 xYmvihvTvUzbzjf+Rs2/hM0jTdQhSYXXXZ5YAPo02pJrxoMzBCDl7JvUkWL+aJM/JGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z+haLhykWwHBsOvePuRVfdlfsIZI7P1VL61R+ZHgUJ4=;
-	b=4kLgmWbVzFZyZ0FdfnOYUiw4pATaa0T2qI4P0s9vAnHhyIajlgLAfWtiTlcdLSq5Ruby
-	 78qE4XzhBS7q0fmtQCJaPihB5QI2/3NYaokwRKLd/RdHXgrkYDMk84RaddkuanYxTJCaA
-	 5L+vA4eL/ieFqCu6WkSId+cg9U6C5PQN1bpeli5ak/dhkhNytP9acx01Sh4b2ETxVy6AE
-	 sfh/Jh5aTjBk13k6/n9OaNG5loRtKfCEXUM07BYh4qLLicdLWG86TaWPMXytghWFYBkvr
-	 RgXdiMNXR7s5H/q+EuM22PZvw5wU0bmiJvLYgX4QlEdPbnHJIJ+flFiaUBV20uRVSPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jiD1EJvW;
-	arc=none smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796217253;
+	b=iE4egfLp86u2Eag6T7Z3iNaelP463vUk4hkaXmyvV1TLw0uiLhyTam3GuWlprLTnzCoQ
+	 IsWScvyiYy3oKKERtY3HBfMwZY1NCNtlK1aXChszHzE4Bx+ZNibGKTvquE+fVQ6x5jFUp
+	 LhHWA0TFUqUBtD3+jjMK/aXWaYJIDMWjY0lqbRE6F2FEk6V1TKp1NGFAzNlrB1HwR5d+z
+	 jBlqZxsZpDCxssGbwKr1mbtWbj0Ub6rRDeTLCic+SLm3oPJL87xP2qs1tDQuCmnSKLfit
+	 3n34QyxHiichEhLKaI094iTvRHKWbQV7qCnBingdPGDZ9dX2IlleiV9AGvbq7vm/KbQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217253;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=0WznwnClRE+GhXmdTH9BTt4n57RBQR7+YvRKA5KzhjU=;
+	b=gqueDUE8ROUHZRLy/8HJzNBim7qgOmiCoTLa0oefQ54zkj/NWEwRUjFdNb4DApK5LxXA
+	 sUcD28uiCL5bypW9L0vv0DrRk5v4pEXG1ienXtTJWo9HJYw+ioxg+gkcjkQhWuzO/Xetg
+	 9rqcP8a/Nu0Djz3KNW7Zu8opBblzErFnYXqT8/f0qh+G0QXwlDHdBP5s1fEuB68SWKQiU
+	 PY6xrrpRaoQYqmMuRuW2pMcmlZjVtiCYsvEKIDT59Dv9xDe4ANwG0g2yrACaD/VSdWD0N
+	 zFWmGE88Kn5tf/+cnrbtOU8buzaxayq3f1Q9/2J99TaM7Dkmi8i0Be7jPwQIsOuOTxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=krUSI0+x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.68
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012068.outbound.protection.outlook.com [40.93.195.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E23606A32A
-	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 13:13:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E23606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA12606A31A;
+	Wed,  2 Dec 2026 13:14:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA12606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jiD1EJvW
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-99c042cee7dso6840415241.1
-        for <linux-rdma@vger.kernel.org>; Wed, 02 Dec 2026 05:13:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796217192; x=1796821992; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z+haLhykWwHBsOvePuRVfdlfsIZI7P1VL61R+ZHgUJ4=;
-        b=jiD1EJvWU2yvYIRZiwaaGaWJNmEO1M+nAC018AY+v13NbYVGsCsStJTkIOpe8GWzxP
-         wAISd45Vn69X03tnfoKmX7QoEu15NTBCtOjzhCNXkX68uPBERQq/vgSPsKPPqfaR8W5r
-         oAy7lW/lj3o6/pvwFVMHlejzdPY5kIA03jAnerL2/m4XC3re1A8bXS3Zts/RcvFXBSio
-         OV9vEIMd2/wOZvEZaAmOQGBnzUaxFhmhOhnR1WUYiOi+3NWKSHToeWOoEHB1XrSvSI7u
-         rYZ19qLOjq2oOZWLRpvkaaGRyvcI1RHzF6z8AX9fsmYMas8obFdhGK/FhDB0mfQl8FWv
-         hDNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217192; x=1796821992;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z+haLhykWwHBsOvePuRVfdlfsIZI7P1VL61R+ZHgUJ4=;
-        b=cGkAxZzA1pHZ4ZnucEFnqfZUus/Y7Ak6Oi8THgW7hVNo87p7LYLHICVQJ2ajnR8tbQ
-         TwMcIk0t+CPuQV5HGIFOFOrmHz4Gd5LKESb5ULlXem84AvHTwrGIRrmBPdatNdedlslG
-         +AY35gagMc3VEw0nMbkxaN1HEfcPGOpYMfq3T3pWBCWW9Svsp+8ipo5x1DQDqDvxkkC0
-         JlzmerCw7EWC3u1ZmsRQE30/onbT0XZ4dzvPxRlPHARM8Js+s50RErELqaVsco4nyuma
-         a5MS/AtVehD+7LD4mg9Ph6rECh14+hoOdP9TyMXXSQ83D/fPUJRJSt6kextT20FfGM6o
-         cZBw==
-X-Forwarded-Encrypted: i=1; AL+hErFyE4juKxPadLNkxMPzGlzVHT7N7HjAeCD6RvWs3KiIpDOpqZUyaohzrfCJGNri5gQkoJrk9Aza7Aep@vger.kernel.org
-X-Gm-Message-State: APuU4Z/qrreyhSeeUwrFB2msMY9RrRPX5xkHIeEGlq2XbihZ1IJi+qHz
-	F4LYKNREe23IhrdrQGIo5qX4ww8NjB0BtSPV7TtNkjrywc1p6QGIduMz
-X-Gm-Gg: AZFdTZcp9fVhyocQoGVgghFJxs7c+QUnWtBsf9eYwrBsrMWBDYvRmzevZ9KjIgbX9tZ
-	efPWflQIE1fBH3V+w4+toPXo2MD1IYEK+R6uNhtulwE6J+wdJ8S09/LKGC5vUFVJlOMBT4ZmdOo
-	3RXrZTR7rDiDg69L5S3QVXL9F3KDH5Lavondnby6gk2Tz0NZRdbvQ5GpoZFDCcC4t/NvlAvJJTQ
-	Qmbj10kLs3Ikv3/lE1Nf6E71tO8lkjnYjIXdQsEKBTBElGEICbjk+aulBraeO8okAzuN93wbvN1
-	8XoCmsNMulfWAzTfhmG82HqHzKl1SV9jfYz4YMPcMBuIQcawAZgd/m2oQz05alxWcuMaJ4JMdY5
-	VBpSSOCdPkyL1jYWbH/BX1Wr26ZUGux/EAeyF9jlIakHt4wEiUiwMV4CgjJyPQMzBsIRw7GGqfs
-	DUL+GSt1mYuQZHEzzU2TKX8rml0EM4LxWXBhQqBpq47uyoUcXeRlZ0tL/28AAlXKIlZ0g0b5Btj
-	xZOdy93gUO8001+bLZXgmWfuPr9sU/Hq6ZCrwK3kcqT5MzU2khOjghaEVfUOZ3dfbs9jTzjzzDY
-	cWHfzxdAAZK68uJ2IC0+UfTKxzOrv6mZmm6Myni7VOxlKc5vCmbu/OHGelwp5VHVqhW6o2/+mR2
-	NdTMHfipCBEG4hlYm
-X-Received: by 2002:a05:6102:440b:b0:7a8:1837:9eb9 with SMTP id ada2fe7eead31-7d73961db77mr26593508137.27.1796217192359;
-        Wed, 02 Dec 2026 05:13:12 -0800 (PST)
-Received: from zorinLS.. ([2804:19c:2591:7000:82ee:117:ee4d:a646])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e8219b2esm41623791137.9.2026.12.02.05.13.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:13:11 -0800 (PST)
-From: Ermenson Junior <ermenson.sec@gmail.com>
-To: alibuda@linux.alibaba.com,
-	dust.li@linux.alibaba.com,
-	sidraya@linux.ibm.com,
-	mjambigi@linux.ibm.com
-Cc: tonylu@linux.alibaba.com,
-	guwen@linux.alibaba.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	Ermenson Junior <ermenson.sec@gmail.com>
-Subject: [PATCH net-next] net/smc: serialize the server establishment phase per peer, not globally
-Date: Wed,  2 Dec 2026 10:12:43 -0300
-Message-ID: <20261202131243.664308-1-ermenson.sec@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=krUSI0+x
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=SKu21IcV8r0g+hq34xdSCf7EIHq0yY1OFU6ZvVxSpMhxnunesypvwboohyepXpgePgFyZwGiZYz+ANqs2N3PioVj/kac9lSDn4/C7MOEioP0glXo85vvMp2uDUuSlLwBYAwzesEgQI9mx8QxMXVrztFFpf07XYTxyi3vCj8wg1nJ7Ztwfkuj5tMnEKBfQ75z3cOZvipc6erY2D4GRaiY1qDygNei2kwhM+2/ZXJ2sG0f7FtEvxZlM0cp+o1VbvKcOLGhjIFkBhKQ1rvzeKVjRPdHrr4gShcQ3qYB3UD0qE1jwRi0mIaA8uwNyIcJnOsU+jUqq5klPxTt0NsTyXepXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0WznwnClRE+GhXmdTH9BTt4n57RBQR7+YvRKA5KzhjU=;
+ b=OUbkdXnbaqaREcPdhebwyQ8Wpn5mQ9/yTDXFGkBpPNOhoD6fNpkDT0adfTWEpsGkaaGKxSLzUtL1lT/wpwS+tWhU4/ji+270UsI1J6yWf4eTP0yBo3xGic9VZE+mB0ym5T4s3pUEMzXJRsIWqYJoOHcS3pxwdWLEBQOESQ5l4+PcAWk2HAmN5eliE0VABcXDqm/5JADw0hyOE94d6l3S1RBHaJ56IlxVkP6GcJweUsrERgucJsO8vtB47CdLa17R5aYXytZN3ob25lN5AO3N279cFaU3eTi+9aE/ofbAGs4bT+pplSQIPeofMK5IA2Bd29BlUy/mJva4qF0Fz26otw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0WznwnClRE+GhXmdTH9BTt4n57RBQR7+YvRKA5KzhjU=;
+ b=krUSI0+xBDz6am47i0wLApwK7nSGgNvbEVrvqjtyfNBn5fFETYWnmo+CrvCLSiBpx0osARd+AxC+ITDkIgOJwHRz/S3CjTMGxdJJEZ6ViAHtATH7bO8ZkFxn7HM9ucqgmBGgSB1VP6lMVGiYjH7fS0r5o+UNeI9pbjBF/qKlByyUC2Ll/5sckpLc0WvDM9YsZKoLKPj1vHamFB39jhy0xpmjm2wVcZvbAA8hzKXq07R6/gPw8UWz16nTYsEQfxXr/ST1pPa+9GR0fCvDUXVyy1nwjUGJcqIOvGaQL040O03IaUkv69++ofeUztm6N1TwXxX7MVyI1uiadzYeincCbA==
+Received: from CH0PR03CA0438.namprd03.prod.outlook.com (2603:10b6:610:10e::14)
+ by MN0PR12MB6102.namprd12.prod.outlook.com (2603:10b6:208:3ca::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 13:14:07 +0000
+Received: from CH3PEPF00000009.namprd04.prod.outlook.com
+ (2603:10b6:610:10e:cafe::6c) by CH0PR03CA0438.outlook.office365.com
+ (2603:10b6:610:10e::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
+ Dec 2026 13:14:07 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ CH3PEPF00000009.mail.protection.outlook.com (10.167.244.36) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 13:14:06 +0000
+Received: from rnnvmail205.nvidia.com (10.129.68.10) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 05:13:45 -0800
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail205.nvidia.com
+ (10.129.68.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 05:13:44 -0800
+Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.6)
+ with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport; Wed, 2 Dec
+ 2026 05:13:40 -0800
+From: Tariq Toukan <tariqt@nvidia.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+CC: Alex Lazar <alazar@nvidia.com>, Elliot Edmunds <eedmunds@nvidia.com>, "Gal
+ Pressman" <gal@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+	<linux-rdma@vger.kernel.org>, Maher Sanalla <msanalla@nvidia.com>, Mark Bloch
+	<mbloch@nvidia.com>, Moshe Shemesh <moshe@nvidia.com>, Saeed Mahameed
+	<saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>
+Subject: [PATCH net] net/mlx5e: Fix shared buffer size underflow
+Date: Wed, 2 Dec 2026 15:13:31 +0200
+Message-ID: <20261202131331.3445566-1-tariqt@nvidia.com>
+X-Mailer: git-send-email 2.44.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -109,330 +119,68 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PEPF00000009:EE_|MN0PR12MB6102:EE_
+X-MS-Office365-Filtering-Correlation-Id: aae86b57-1fa3-4719-4e82-08df507624ea
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|1800799024|376014|11063799006|18002099003|261009223027099003|260925021911599003|260925022911599003|10067099003|56012099006|260925021311599003|261102123227099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	1SdDKd7gd9Y6HEtUtI9Wo/npU4R+AyIoFVIUVK2GnK7xtN0NRvbtd/xVhkoXkC5e7tiHwMwmGUF/QiSMKVxKOwSY4LPUXGs7BihKINrHrXimdCaCMSfmv/j6aSLLfgAT7BZyfSXn4w8+cOCy69cl6w1COC81rG4ScYGd6illKdFkPRptrUGJOELKcITLCWIuzFlGX2bU/yU/Cp6FEkrtpCnxDVhFCXaM/R5juMe5RX88sLAsr0O4KWjFnlJCMW9vW+D1y+lUkjxjzc+sOR6v+eZgl2taF0KmixhUx1/U/zpenDE53p6YkMC7GVKUXLLopTO9j5lDN/aTrnFd5LVPaPYJptwmKdDEnDjR7gX4i0v+WxDUV027X4xAIrg150XZyc4AMOGSxyPyr76kTa+tHh8KytZfCwYTl7Jo9VNbwF/frn4PR1rTWee+pEnWC9eWWtu0tP1aRgV0yiDly29wPQc74tgLLQWlxANnUHkDBxfZbA1XZkCtOB6Vrycao2b+zkuOAVXR1T9WfJ6wk7hO2uzZt/Ji27qmfQkVb7e650H6hTdXJ04pqHnmPKzxMLxNouT6ZCGswQKgrvRrZuMLAZAeBB44EP934dTzT9fyoJITtcO9FS/L55tvRAhjKYdRWYt+GSbU6Lvzx+89m7KXoguFH0XS18K3BXEw4FiYNQEgS/MloNoeF7DUKxcqVKzSwI9RNZywRHRN/XGmq7MeHw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(376014)(11063799006)(18002099003)(261009223027099003)(260925021911599003)(260925022911599003)(10067099003)(56012099006)(260925021311599003)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	5VzTmoDeVrZTFAC7n8L8WqEXDAF9IipwnP1A3HwfL1GNJ0ek/1Tg/j88o898dZ38YIE8DO4XLHPse6ycKeNeJq4Sh6yNQj9iHcvg4F14wroKBH9YY6hiiLOm5kGmC8H903cCwsX3a8DYJHlkv9Xa8GXx8SpkTho/3ChZgS9nbshXYYDThKvzJyF16Yai4Tqk4PL0OAiwqOOwqGALhm0YX3qbMcb1uAUgSmPADlVi9A+cdiCSiyL0M+tzVtUSqghnrSw1wYf5F+sSKYYN4G7DwS69pvsjEfTyH/We5GG+LIQk6NOGsjROm3Oun+PcJL8CmsCzmBBwXd2kIMO42gJl2jljhiwA4k9cPIvJFhS+bEn8hvjZ+xjDkrvMGM9jGtThPlzd2yhHFwGuQstYRxvBjx4BKbFQPo+15jtZDd0Boo2pyMt5TO6aQElE/kKED6rL
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:14:06.4195
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: aae86b57-1fa3-4719-4e82-08df507624ea
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH3PEPF00000009.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6102
 
-On the SMC-R server path smc_listen_work() holds the module-global
-smc_server_lgr_pending across the wait for the peer's CLC CONFIRM, which
-smc_clc_wait_msg() bounds only by CLC_WAIT_TIME per receive. A peer that
-sends its proposal, reads the ACCEPT and then stays silent holds the
-mutex for six seconds or more, and every other server-side handshake on
-the host waits behind it. Commit 8270d9c21041 ("net/smc: Limit backlog
-connections") already describes the lock as host wide.
+From: Elliot Edmunds <eedmunds@nvidia.com>
 
-The mutex cannot simply be released earlier: a first-contact link group
-has no active link until smcr_serv_conf_first_link() has run, after the
-CONFIRM, and smcr_lgr_match() skips inactive links, so a second
-connection of the same peer would create a duplicate link group.
+port_update_shared_buffer() computes shared_buffer_size as a u32.
+When the new headroom exceeds the current headroom plus both pools,
+it wraps, passes the "< 4" check, and the wrapped split is written
+to SBPR. mlnx_qos exits 0 with the pools reading 32709/32748 cells.
 
-So keep smc_server_lgr_pending for link group creation only, released
-once the ACCEPT is out, and hold a per-peer mutex (one of 64, hashed on
-the proposal's peer system id and both peer gids) across the whole
-establishment phase. Lock order is per-peer, then global.
+Refuse such a request before any register write.
 
-The key is a heuristic. It is exact when a peer's proposals that match
-one link group carry the same gids, which holds for a single-port peer.
-A multi-port peer whose proposal falls back from v2 to v1 can hash two
-such proposals apart, and the server then creates a second link group
-for that peer instead of joining the first. No key built from the
-proposal can be exact, because v1 or v2 is chosen later, under the
-global mutex; making smcr_lgr_match() see a pending link group would be
-exact, and is not attempted here. Connections joining a link group over
-different links can also land in different buckets. That is safe because
-a joining peer sends CONFIRM_RKEY before its CLC CONFIRM, so
-smc_llc_rmt_conf_rkey() has filled the rtoken row before the listen
-worker looks for it; a peer that does not can only harm its own link
-group.
-
-This confines the CLC CONFIRM wait of an unresponsive peer to that peer.
-It does not bound the peer-paced waits that remain under the global
-mutex in smc_listen_rdma_reg() for a peer with an existing link group,
-and it is no defence against a peer that chooses its key.
-
-Tested on v7.4-rc5 with two kernels differing only by this patch, on
-soft-RoCE with two RoCEv2 peers in separate network namespaces: an
-unrelated peer's connect() during a silent peer's handshake went from
-4024.5 ms to 0.5 ms, while a connect from the same peer still waits.
-Details, limits and what was not covered follow the --- line.
-
-The problem was found and this patch, its changelog and the test lab
-were written with Claude (Anthropic), used interactively, and reviewed
-and tested by the author; Documentation/process/generated-content.rst
-asks for this to be stated, and more detail follows the --- line.
-
-Signed-off-by: Ermenson Junior <ermenson.sec@gmail.com>
+Fixes: a440030d8946 ("net/mlx5e: Update shared buffer along with device buffer changes")
+Signed-off-by: Elliot Edmunds <eedmunds@nvidia.com>
+Reviewed-by: Maher Sanalla <msanalla@nvidia.com>
+Reviewed-by: Alex Lazar <alazar@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 ---
+ drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Notes for reviewers, not for the commit message.
-
-HOW THIS WAS TESTED
-
-Two kernels built from v7.4-rc5 (fe6ff8d5d675) with the same config and the
-same script, differing only by this patch, booted in qemu with the same
-initramfs. x86_64 defconfig + kvm_guest.config, SMC/SMC_DIAG/INFINIBAND/
-RDMA_RXE/DIBS built in, DIBS_LO off so SMC-R is selected rather than SMC-D,
-PROVE_LOCKING and DETECT_HUNG_TASK on. Both kernels built with zero warnings.
-
-Topology: two network namespaces joined by a veth pair, a soft-RoCE (rxe)
-device on each end, one UEID configured, two AF_SMC listeners on the server.
-No RDMA hardware. The silent peer is simulated by dropping its CLC CONFIRM
-with an iptables NFQUEUE handler on the server's INPUT chain; the peer keeps
-its socket open, so from the server's side this is exactly a peer that
-completes the proposal, reads the ACCEPT and then says nothing.
-
-The number that matters is how long an UNRELATED peer's connect() takes while
-a silent peer is in flight. All times are the client's measured elapsed_ms,
-all connects returned rc=0.
-
-                                                   unpatched      patched
-  no silent peer (sanity)                              0.6 ms       0.5 ms
-  silent peer; victim is a second RoCEv2 peer,
-    own namespace and rxe device, nothing rewritten 4024.5 ms       0.5 ms
-  silent peer; victim is the SAME peer (control)    4170.1 ms    4352.1 ms
-  silent peer with a rewritten system id (see below) 4196.2 ms      0.8 ms
-  after everything drained                             0.6 ms       0.5 ms
-
-The second row is the deployment that matters: two RoCEv2 peers, both
-announcing the all-zero system id that a v2-only proposal carries, differing in
-gid and in nothing else. The stalls are about four seconds rather than six
-because the victim starts two seconds into the silent peer's six-second window.
-
-The third row is the control and it is meant to stall on both kernels: two
-first contacts of one peer still have to serialize, so a peer can still delay
-itself. If that row had improved too, the improvement in the second row would
-not have been attributable to the key.
-
-A fast victim is only evidence if it really negotiated SMC, since a fallback to
-TCP also returns rc=0 in well under a millisecond. The smc_switch_to_fallback
-tracepoint was enabled for the whole run on both kernels; it fired exactly once
-per run, at about 8 s, for the silent peer of an earlier phase timing out its
-own CONFIRM_LINK wait (SMC_CLC_DECL_TIMEOUT_CL). No victim fell back.
-
-Two things the lab made obvious, in the order I learned them. First, on
-soft-RoCE no SMC-Rv1 can be offered (it needs IB_GID_TYPE_ROCE and rxe only has
-RoCEv2 gids), and smc_clc_send_proposal() fills smc_clc_msg_local only when v1
-is offered, so every proposal in this lab carries an all-zero id_for_peer. A
-first version of this patch keyed the mutex on the system id alone, and the
-only way to measure it was to rewrite id_for_peer in the attacker's proposal in
-flight. That worked in the lab and would have isolated nothing on a real RoCEv2
-deployment, where every peer announces the same zero id. The key now includes
-the gid, and the decisive row above has two peers in separate namespaces with
-their own rxe devices, differing in gid and in nothing else, with no field
-rewritten. Second, that rewrite is itself the demonstration that the key is
-chosen by the peer and authenticated by nothing, which is why the changelog
-makes no claim against a peer that is trying.
-
-In both kernels the silent peer's connection was confirmed to reach the
-server's wait: its proposal was seen and its CONFIRM was dropped eight or
-nine times over the 20 s it held the socket, eight on one kernel and nine on
-the other. Without that check a fast victim would be indistinguishable from an
-attack that never happened.
-
-One thing in the logs I have not investigated: after the test, when the guest's
-init runs poweroff with the silent peers' sockets still open, both kernels print
-a hung-task report for poweroff in smc_cdc_wait_pend_tx_wr(). It is identical
-on the unpatched kernel, so it is not this patch, and it is outside what I set
-out to measure; I mention it so nobody finds it in a log and thinks it was
-hidden.
-
-No lockdep report of any kind appeared on the patched kernel, which is the
-check that matters for the new lock order (per-peer mutex, then
-smc_server_lgr_pending).
-
-WHAT I COULD NOT DO, AND ONE MEASUREMENT I AM NOT QUOTING
-
-Both peers are AF_SMC sockets in the same kernel, so a local client doing
-first contact waits in smcr_clnt_conf_first_link() for a CONFIRM_LINK that
-cannot arrive and holds smc_client_lgr_pending - the other global mutex - for
-about five seconds. A remote attacker cannot touch that lock, but in this lab
-it hides the effect of this patch: measured that way the victim went from
-4333.5 ms to 3052.0 ms, and 3052 ms is within a millisecond of when the
-attacker's own client gave up (5052.5 ms after it started, two seconds before
-the victim). The rows above avoid this by letting each peer complete one
-connection first, so the silent connection that follows is first contact on
-neither side; its client returned in 1.6 ms and 1.7 ms and held no client-side
-lock. I mention it because that contaminated pair of numbers is what the
-obvious version of this experiment produces, and read alone it says the patch
-does not work.
-
-Not covered: real RDMA hardware, SMC-D, SMC-v1 (soft-RoCE offers only RoCEv2
-GIDs, so a v1 proposal cannot be produced on it), link groups with more than
-one link, and s390. The SMC-D path is unchanged by inspection, not by
-measurement.
-
-The reproducer is a set of shell and C files rather than a single script. It
-is not inlined here; I will send it to whoever wants it.
-
-No Fixes tag and net-next, deliberately: the behaviour is as old as the first
-implementation (0cfdd8f92cac, 2017) and was documented as host-wide by the
-maintainers in 8270d9c21041, and this is a change to how the handshake is
-serialized, not a backport candidate.
-
-Per Documentation/process/security-bugs.rst, a reproducer for an AI-assisted
-finding is not posted to a public list. Mine is a few shell and C files for the
-namespace lab above; I will send them to any maintainer who asks.
-
-One observation from reading the surrounding code that I have NOT measured and
-that this patch does not touch. On the SMC-Rv1 path, smc_llc_srv_rkey_exchange()
-re-reads num_rkeys from each ADD_LINK_CONT the peer sends and loops while it is
-non-zero, with no iteration cap; max_links is a fixed 2 on a v1 link group, so
-every v1 first contact reaches it, and before this patch that was under
-smc_server_lgr_pending. Commit 2d1e7c5aaa33 bounded the v2 twin of this loop
-this year and left the v1 one as it was; smc_llc_cli_rkey_exchange() has the
-same shape on the client side. I cannot measure it here because soft-RoCE
-offers no RoCEv1 gid, so SMC-Rv1 cannot be negotiated on this lab. I will send
-a bounded-counter patch for it separately rather than fold it in here.
-
-checkpatch --strict reports no errors and no checks. It reports one "Unknown
-commit id" warning, for 8270d9c21041, the only commit the changelog cites; git
-was not available in the container where checkpatch ran, and the commit
-resolves with the title used here.
-
-Tool use, as Documentation/process/generated-content.rst asks. The tool was
-Claude (Anthropic), driven interactively by me over one session. It read
-net/smc at v7.4-rc5, located the hold across the CONFIRM wait and the
-smcr_lgr_match() active-link condition behind it, proposed the per-peer key,
-and wrote the hunk in this patch, the changelog, these notes, the kernel build
-scripts and the namespace test (the guest init script and the netfilter helper
-that drops or rewrites CLC messages in flight); it also ran the two-kernel
-measurement. Four adversarial review passes by separate model instances were
-run before sending and changed the key (system id alone to system id plus the
-gids), the target tree (net to net-next) and several claims in the changelog
-that did not survive them. I reviewed the patch and the measurement and
-take responsibility for both.
-
- net/smc/af_smc.c | 62 ++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 55 insertions(+), 7 deletions(-)
-
-diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-index bfc0c7e71a12..d2858e75fc1d 100644
---- a/net/smc/af_smc.c
-+++ b/net/smc/af_smc.c
-@@ -26,6 +26,7 @@
- #include <linux/if_vlan.h>
- #include <linux/rcupdate_wait.h>
- #include <linux/ctype.h>
-+#include <linux/jhash.h>
- #include <linux/splice.h>
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+index 4720523813b9..622ea8d9b12a 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+@@ -264,7 +264,7 @@ static int port_update_shared_buffer(struct mlx5_core_dev *mdev,
+ 			    lossless_ipool.size;
+ 	shared_buffer_size = total_buffer_size - new_headroom_size;
  
- #include <net/sock.h>
-@@ -66,6 +67,34 @@ static DEFINE_MUTEX(smc_client_lgr_pending);	/* serialize link group
- 						 * creation on client
- 						 */
- 
-+/* Serialize the server-side establishment phase per peer, hashed on the
-+ * fields of the proposal that smcr_lgr_match() compares: peer system id and
-+ * both peer gids. The system id alone is all zero in a v2-only proposal.
-+ * Keeps further connections of a peer out of smc_conn_create() until a new
-+ * link group's first link is active, which is what smc_server_lgr_pending
-+ * used to cover across the peer-paced CLC CONFIRM wait. See the changelog
-+ * for what the key does not pin.
-+ */
-+#define SMC_SERVER_PEER_PENDING_BITS	6
-+#define SMC_SERVER_PEER_PENDING_SIZE	BIT(SMC_SERVER_PEER_PENDING_BITS)
-+static struct mutex smc_server_peer_pending[SMC_SERVER_PEER_PENDING_SIZE];
-+
-+static struct mutex *
-+smc_server_peer_pending_lock(struct smc_clc_msg_proposal *pclc)
-+{
-+	struct smc_clc_v2_extension *v2_ext = NULL;
-+	u32 key;
-+
-+	key = jhash(pclc->lcl.id_for_peer, SMC_SYSTEMID_LEN, 0);
-+	key = jhash(pclc->lcl.gid, SMC_GID_SIZE, key);
-+	if (smcr_indicated(pclc->hdr.typev2))
-+		v2_ext = smc_get_clc_v2_ext(pclc);
-+	if (v2_ext)
-+		key = jhash(v2_ext->roce, SMC_GID_SIZE, key);
-+
-+	return &smc_server_peer_pending[key & (SMC_SERVER_PEER_PENDING_SIZE - 1)];
-+}
-+
- static struct workqueue_struct	*smc_tcp_ls_wq;	/* wq for tcp listen work */
- struct workqueue_struct	*smc_hs_wq;	/* wq for handshake work */
- struct workqueue_struct	*smc_close_wq;	/* wq for close work */
-@@ -2462,6 +2491,7 @@ static void smc_listen_work(struct work_struct *work)
- 	struct smc_clc_msg_accept_confirm *cclc;
- 	struct smc_clc_msg_proposal_area *buf;
- 	struct smc_clc_msg_proposal *pclc;
-+	struct mutex *pending_lock = NULL;
- 	struct smc_init_info *ini = NULL;
- 	u8 proposal_version = SMC_V1;
- 	u8 accept_version;
-@@ -2524,6 +2554,12 @@ static void smc_listen_work(struct work_struct *work)
- 	if (rc)
- 		goto out_decl;
- 
-+	/* The key comes from the proposal, which has already been received and
-+	 * validated, so the per-peer lock can be taken first. Lock order is
-+	 * always per-peer lock before smc_server_lgr_pending.
-+	 */
-+	pending_lock = smc_server_peer_pending_lock(pclc);
-+	mutex_lock(pending_lock);
- 	mutex_lock(&smc_server_lgr_pending);
- 	smc_rx_init(new_smc);
- 	smc_tx_init(new_smc);
-@@ -2531,18 +2567,25 @@ static void smc_listen_work(struct work_struct *work)
- 	/* determine ISM or RoCE device used for connection */
- 	rc = smc_listen_find_device(new_smc, pclc, ini);
- 	if (rc)
--		goto out_unlock;
-+		goto out_unlock_global;
- 
- 	/* send SMC Accept CLC message */
- 	accept_version = ini->is_smcd ? ini->smcd_version : ini->smcr_version;
- 	rc = smc_clc_send_accept(new_smc, ini->first_contact_local,
- 				 accept_version, ini->negotiated_eid, ini);
- 	if (rc)
--		goto out_unlock;
-+		goto out_unlock_global;
-+
-+	/* Link group creation is complete, so the global lock is not needed
-+	 * across the wait for the peer's CLC CONFIRM below. The per-peer lock
-+	 * still keeps further connections of this peer out of
-+	 * smc_conn_create() until the first link becomes active.
-+	 */
-+	mutex_unlock(&smc_server_lgr_pending);
- 
--	/* SMC-D does not need this lock any more */
-+	/* SMC-D does not need the per-peer lock past the ACCEPT either */
- 	if (ini->is_smcd)
--		mutex_unlock(&smc_server_lgr_pending);
-+		mutex_unlock(pending_lock);
- 
- 	/* receive SMC Confirm CLC message */
- 	memset(buf, 0, sizeof(*buf));
-@@ -2573,7 +2616,7 @@ static void smc_listen_work(struct work_struct *work)
- 					    ini->first_contact_local, ini);
- 		if (rc)
- 			goto out_unlock;
--		mutex_unlock(&smc_server_lgr_pending);
-+		mutex_unlock(pending_lock);
+-	if (shared_buffer_size < 4) {
++	if (new_headroom_size > total_buffer_size || shared_buffer_size < 4) {
+ 		pr_err("Requested port buffer is too large, not enough space left for shared buffer\n");
+ 		return -EINVAL;
  	}
- 	smc_conn_save_peer_info(new_smc, cclc);
- 
-@@ -2589,8 +2632,10 @@ static void smc_listen_work(struct work_struct *work)
- 	smc_listen_out_connected(new_smc);
- 	goto out_free;
- 
--out_unlock:
-+out_unlock_global:
- 	mutex_unlock(&smc_server_lgr_pending);
-+out_unlock:
-+	mutex_unlock(pending_lock);
- out_decl:
- 	smc_listen_decline(new_smc, rc, ini ? ini->first_contact_local : 0,
- 			   proposal_version);
-@@ -3463,7 +3508,10 @@ static struct pernet_operations smc_net_stat_ops = {
- 
- static int __init smc_init(void)
- {
--	int rc;
-+	int i, rc;
-+
-+	for (i = 0; i < SMC_SERVER_PEER_PENDING_SIZE; i++)
-+		mutex_init(&smc_server_peer_pending[i]);
- 
- 	rc = register_pernet_subsys(&smc_net_ops);
- 	if (rc)
+
+base-commit: b6c8f45ed340f00bf2004d407cf7316fe3e24c48
 -- 
-2.43.0
+2.44.0
 
