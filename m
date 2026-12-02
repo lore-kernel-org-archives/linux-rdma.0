@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199375;
-	b=aZb68ZILdjCnhz+XLdjc5ikfy//DRcJqc6bVDo9dlCvuIv6JlajuhHQIL2mjpXVbM8QM
-	 c0FDwU+CZlDN16/KsJYg+lbsnUxbme28zbb69KwEc1gDxpzTi6TL36jF4tgD7EPQn6oyn
-	 DAbgpGLnSWUmZQmKxfO9FyCLqItffbxeUA484u/cFiYqp/GpLmizklH6FVwSjn3z218hC
-	 gOH5cpR/u0kjp0wrPtn9toHtA6fadzjbTfU2w2tn0Unobbx1QMYGN7LJ668rlUZWtQocv
-	 7mTV/m1pmdpKLTaa6IOqzWRH7SHo3eea6tKtuR/QNgX1lYHB2uJNf5kcJF5gkbOt63w==
+	t=1796199882;
+	b=WlRURZkrL1kAzhQMHEuGbTRajuwrCWfawsDStsuIqKGxlxtXpatUuyDx06IyM6Mc9lOJ
+	 TBxrKEqtXIICmy/qLUDFXVP4YwHfod5J+yHJPSaoffeBkUaG+5zANr4FwkrC98e99G2hy
+	 hJXEsb0EhTqeJuiQxSybcpvw9rRA5XwUmieokQjDQeK6aI7NnxbFMxR+7F4gIa5fRM4Fu
+	 zAG8/ipyigHzRkQTS/NrZcaziGkuFBb3Cib/F6SL9Syk7JWlg8BAPHxdOQGNdogXDPdPR
+	 6gUiC3MakpjfB2uqyYKcj4Pbahfk+DOieHnzhkct9XOhOjTHKW0m3gu9EXTXzY7WI5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199375;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WY/O87aAFSrXpbQ2LyM+6aa74Jo2I2am2S/QVhdPNe8=;
-	b=NL+MmCjwswymEAbbJKXDv31o9SaelQinwZVVzvbJulouETAkZD/QHJkHOVZX9dbdGCZa
-	 ZTsK0xa4eFg25nWUEXJnaxC4zdBGrNdKvJKgx/+gIP32l0h7BtIMe+GrZNSZ+SywxY/0z
-	 xxajcNavDf7r3fMXApMBwVOczEyj6ZHeNCma/SPV0rOc5W7c+Ed9rypTcAquBSvPyJbi7
-	 uwc02dLDRtI2UMYW3Bx+9EuOe6EwtajVApnjzdQj7neYVTQ0oXBqDxU7pzhHpCsaYSreO
-	 0ChhmrXHFsC+KpAY8rfp0O4rkkdBF00125pcm7DFIvp9s0FUX0pUwd6BN2k/Ikcj5Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199882;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=UCKndZKWD8p2FtwGUcQBZy5sAyPDD8pHuVWAfLYxAro=;
+	b=HRbJOJLflB3sYougVu5fxJ3xAjhuizduJUt78uypqA3UiZF9r/0poLuSTGVRiD3aMbMJ
+	 qyct5jSBqWeWhl7Pl9F+ksa6ivY8FHjClR8CEPakJwMyV9z6EkFj6rk0TmJrVlKrSKEki
+	 hK3Co+rJlSNxmvH8c9vuUTJxU+4nlxSMsbKaCa9Cp6dDOHW3eNkCHFMmScYMTexX+Bg0M
+	 /kQvmvkezJARTASEToAllC8P0xgJBUPbt+eIUFe4rHEHh5QiSDmypcrUNk9Zgs/hTKEgU
+	 iSXek3Ni90fRZ0Fo84S0Y6Mo9UdbCYYScUcjqBV8M0Xe7QqPDZJbJbpckEynf+x8vVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=otgv2kta;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2ELhQNh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65D0606A32F
-	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 08:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D65D0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2545606A322
+	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 08:24:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=otgv2kta
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b589050416so6273779c88.0
-        for <linux-rdma@vger.kernel.org>; Wed, 02 Dec 2026 00:16:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796199374; x=1796804174; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WY/O87aAFSrXpbQ2LyM+6aa74Jo2I2am2S/QVhdPNe8=;
-        b=otgv2ktabUWR/xnF5U6vJjDK/OkCNEwzWTXh0x4g9wcG2wgms+fRk0hMaMBzezP6Uk
-         F4w+t0xqWohVonhKjJzXLCt3GKD7Ws75yKfxAVAwYou6BWus3dSiXtRwj+BN6SnEQ6wt
-         jkD9sYn9HdHIBoEBvl/fgvyEiGbW4nhpeLjKuevzck9ZmsAHMHPkMZIuNIp0P99bIfjn
-         Ws3ePgW0JuVoCMxIghlqoiITz6ny+ow+TyvAlPVHRuLH0356J23FdFtYrYdp9odDKSL8
-         b//TwPtJaDS95TNM5fNp1iuEZ/KtxY573/sVw6h/NwOyO6khzFr3uHhbPtUU2QspGfVe
-         SV8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199374; x=1796804174;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WY/O87aAFSrXpbQ2LyM+6aa74Jo2I2am2S/QVhdPNe8=;
-        b=fIWkuShbsWV+68qm3PELSmm2AqjJoYsB1AtCWc4LYJSJ3/fLc0fWwjYf4A8HPvlBg3
-         uGUlEvOoTXgZdlUKp+B5ES7rYn3YVM3gAYerKSpFibVf0Tqszs/5uIyphvXOeHfu7qos
-         yPybU7gTke9Y34e9xdGdzkPfa8yQQN860ANY9OISQ/qbat/mZDn0zdG4LMpGGWvWvHPc
-         Bh9Gy4eLxkjEkSeosI/8n+VOu23eEGAwZfyD17yaOjvJKJteJQL8pYKtvmFoccDwj0xD
-         vMBZcdZezEBvEqyI0UCeGLFxNYUbwS99vtVDhu4OH/H20DG9yHXWKtYsRhiDff9CWwmb
-         8PEg==
-X-Forwarded-Encrypted: i=1; AL+hErGKdcfw3wl2844YAx3XHkIfFifxuWQ8ptMVmfu2UOjHo7DKnvJz6NMzwvgkfNmDONX5pzekVrwnlcej@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6anoo6aDZmbs7ZwsVn4mqcsjeAJSQZnEi8skuopIl3PpY5lSe
-	JJfSp9NC8KnGC6NHoxeZwM+hxZivGl+Lp8crKnejxyThr/l2EwvREE25
-X-Gm-Gg: AZFdTZdRryl0jf87ogAQIyZMygscCQ7ug4vYRoIgYrS6y+5AZui6QOZ9YTzoc03fOEB
-	Ch1nNUCaHnBf6W3DdaT1B2BnVNsl3fhrzhfYWbJfByTGEwps18qiTGPoilCo154FmNFoQMxdm43
-	ySjnA1PZisUQyuLnzMZuOUsvrwrDsV8Y32KeaxDnc71qblW3jvDcNkZ03NfIK+/OI4X0GLiCAvp
-	7jW/32iZSwVh+9NmQkU/FK1venKBIgOKZ2v/3BsbrtReXsqiLPloPuE7Xn3X/L2p4gx1LolvCY0
-	CcynToem5u2ScwrFlISZ2aQ4BD4Zx1g1T4tjdY5lEjPI21cjL1LoUhNrD4v1SkAOIviUXkcTE5v
-	myxApx344VV900Da8ZOXzcP0OemFldsf5USA89wDcWQJXEDqKTodNa6iLUqlTpvFuysyrDjV//y
-	BDO1rzvs9zULKJRSkJqwq3re/LYIYLOMK6NR9zQjcoQH8IGdpn6kLn3NGZEVTiUBRF99rAl9UAP
-	BvOgXBQ7VZLvgJYdWoz+Z2o5uzC8EBsPgvFkOBr8keqxvh1tE1Se6kY9YMeZwUGQFAglk7tuos9
-	nFz3PU9D657aQ3btOOCPkPbPmF8E0+hpW+mLxYwPEx3UpvvAFnux5R/eYDK6tzWsKrkIOCAeOHo
-	Ol4kaHBoQIGJUuozWSlKfoYU56nmnq8hjxUJ0fQcVAccHlAYbQA==
-X-Received: by 2002:a05:7022:299:20b0:1b5:7c7b:c1f3 with SMTP id a92af1059eb24-1b57c7bc2a9mr27367729c88.15.1796199373515;
-        Wed, 02 Dec 2026 00:16:13 -0800 (PST)
-Received: from ?IPV6:2600:1702:7bd1:29f:8000::1? ([2600:1702:7bd1:29f:8000::1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566fdce48sm123760430eec.14.2026.12.02.00.16.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 00:16:13 -0800 (PST)
-Message-ID: <f491838c-f364-41a3-b886-ec75d281bf03@gmail.com>
-Date: Wed, 2 Dec 2026 00:16:11 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2ELhQNh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E70781F00893;
+	Wed,  2 Dec 2026 08:24:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796199881;
+	bh=UCKndZKWD8p2FtwGUcQBZy5sAyPDD8pHuVWAfLYxAro=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=i2ELhQNhMQFIi6vPy4736KCClLQWf762QNxVXYlOCT3qGsMMBafWMcH6qsdo5Tp4e
+	 W3RQRbjSxVuqTSwINa24zkiKePQTWV1hER+1PaLMP95ZF2QuykD3SpPOA9D+B6B2RU
+	 JvAIdyNl4zV/z0SqUYCfjDS5qu4KLc9be+GZHVDmSgYDjO7ecfq0F+XO01xG27oUGG
+	 8zjtnvxtJivtmBVmu04/E2TJcyeyOrSjAtaXojSSZD8uH4Ysee/EpcQC6OmkETodxD
+	 Oc88wv+M2U7xHW7fqamYj7DA+LZEOKvHhwee2AOWBfWmO1WSawnI2Yehpypoo+QziY
+	 01b2R0sybQx8g==
+From: Leon Romanovsky <leon@kernel.org>
+To: selvin.xavier@broadcom.com, jgg@ziepe.ca, parav.pandit@emulex.com, 
+ roland@purestorage.com, Wanhui Fu <fuwh1120@163.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261130071131.2304978-1-fuwh1120@163.com>
+References: <20261130071131.2304978-1-fuwh1120@163.com>
+Subject: Re: [PATCH] RDMA/ocrdma: Free the local key when MR continuation
+ fails
+Message-Id: <179619987806.567632.751430777110974879.b4-ty@b4>
+Date: Wed, 02 Dec 2026 10:24:38 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -92,45 +59,29 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
-Content-Language: en-US
-To: Chuck Lever <cel@kernel.org>, lixiasong1@huawei.com
-Cc: trondmy@gmail.com, jlayton@kernel.org, neil@brown.name,
- okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, trondmy@kernel.org,
- anna@kernel.org, linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
- weiyongjun1@huawei.com, tmenninger@everpuredata.com, leon@kernel.org,
- metze@samba.org, linux-cifs@vger.kernel.org, samba-technical@lists.samba.org
-References: <20261124021842.130141-4-lixiasong1@huawei.com>
- <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
- <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
-From: Ammar Ratnani <ammrat13@gmail.com>
-In-Reply-To: <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
 
-> Ammar, Leon: is DISCONNECTED meant to reach an ID that never reported
-> ESTABLISHED? The description of ba88a28b47a7 covers only the
-> connected case.
 
-I can say what was going through my head when I wrote the code in Commit
-ba88a28b47a7 ("RDMA/core: Force disconnect if DREP and DREQ fail"). I
-assumed that anyone calling rdma_disconnect() on a connected RDMA ID
-would be prepared for the disconnect to actually happen, and thus would
-be prepared to handle an RDMA_CM_EVENT_DISCONNECTED. I thought that
-checking that the current state is RDMA_CM_CONNECT would be a sufficient
-guard. I did not consider IDs that never reported ESTABLISHED, to answer
-your question, Chuck.
+On Mon, 30 Nov 2026 15:11:31 +0800, Wanhui Fu wrote:
+> ocrdma_mbx_reg_mr() allocates a local key and stores it in
+> hwmr->lkey. If ocrdma_mbx_reg_mr_cont() fails, this key is
+> required to be released to prevent a resource leak.
+> 
+> Fix it by calling ocrdma_mbx_dealloc_lkey on error path.
+> 
+> Found it by a self-developed static analysis tool and
+> compile-test passed.
+> 
+> [...]
 
-I'd also like to point out that the reason ba88a28b47a7 exists is
-because smbdirect_socket_destroy_sync() waited for the event, and would
-hang if it never came. I see that the wait was removed in Commit
-4ca76b89917a ("smb: smbdirect: don't wait for RDMA_CM_EVENT_DISCONNECTED
-in smbdirect_socket_destroy_sync()"). Perhaps it would be safe to revert
-ba88a28b47a7 altogether? Perhaps that wouldn't be correct though, since
-then the event could get dropped?
+Applied, thanks!
 
---
-Thank you,
-- Ammar Ratnani
+[1/1] RDMA/ocrdma: Free the local key when MR continuation fails
+      https://git.kernel.org/rdma/rdma/c/6008bc4dcb3864
+
+Best regards,
+-- 
+Leon Romanovsky <leon@kernel.org>
+
