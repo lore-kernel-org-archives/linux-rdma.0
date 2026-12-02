@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185208;
-	b=xJkh/tODSe5Hp/KyongQNhtGikBBOe7Y1W6I4JOmWP55Rg5d9Da7Ds1ne2veNd+bAbzh
-	 9cHUm/IJ+svjvVI5lHvaCyiLzaf71c7mQYrrH+nDYox7abG7u6cvEwRbD03LyopQtlOYh
-	 JbPiTVWDmcTZ8OfVGxSmm2nDIteTwPvd+YozyYukI3wTyqyHBsp+ff1DVf2RN5WLeNFk5
-	 5BuJOdGYfE6jhB7SGk14T8SAzvVD/X5LOV04o6UUTxW9k6MJQb2xL4k9uaQPrPXZ5CsPp
-	 7p57Z1RvL1M6+5Rtuv/kpw0frv36s/1xS9RnTcoqyaOaP2KLlv/76p0EbsCRa0FobqA==
+	t=1796185217;
+	b=eJ6PSSuXRiHkN9MHe+eFMGb2opj/5k1UasA+Z/UKdZUlIHx4V0wVgRYTmUQmsdlsLuLX
+	 1wE67PI3XY258y3s58Vpws6yr0X116Q8fn6z9w9dhgretR5JlOwmCKHFPcjpwI0YtLATP
+	 il/y3f2S7NSkjATeQKTzDyOCjdBkV6EarzgwkV0qoHJwG4p4MQyUJp035HmCkY9asdTIT
+	 W341pEBKQ0hRnjkEJ4has6JeEzGa1RUe2UrjLiyv2lWaIAh/IuVBNgYOrPxtRPC+I8JSI
+	 uU46Mu0wfCLagz92Aa34rQFv26NgGmrUjby8XaD+T8knq/rLlX/kjLEn8L9dWVxZ+jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185217;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=QemmhweHtuc5VpxTaoUiKjb4c/Gf8v1F0G3lgnOyd3Y=;
-	b=KhEThhvmjMdcKymUkZpopzaZPI7fUQASuR7KaaJb2uo6FMNw18Ko19+QlO0ZlU1ffEiK
-	 oBZidxd3X7H1L4w0nAHX5+UjANuV4v/tEOBK6Tlq/FFgCK3h6UL5+OqfkIhZfkX6ePg34
-	 lwDNSxAtUHJXCoxeHwV7XnQUA/MEmo3LcnKJtCq1ObA5ZgBZy9Tl6dyW0klGL/iRYoRDm
-	 7IQ1U4n6zK+0lG1sp9hJZMK08nm59wlFagLq77U9iH5O+GGfOkM2HGCdJg5Z/NePQGUP5
-	 0VORyse5krpcEbUxlX59QjEhsIK12qqXXCjWQjsmQ5/8Z3tXOvImb7VVO5jqVeNihEg==
+	bh=/k2DSwFjctrXSMuMYS45W0kxXEQp/Sr+jCpINtNEQO0=;
+	b=LyL2SAK6juKfhH7UWItatSBHF7i+Oqi7OkMhbg9LKwMS21959YRjdrI21inZcevzJ3oR
+	 /vfWztsKmz+FubG3+Xrp33KAbN1qkVZArGDq71kIqZnK8jG+j2Sy5AOg5rRyDvmUnG6Iw
+	 fzbsTtmVJ9yiIYPwTvZlbOqa6sJibluvcCoXyIVV0Eg8XzylKVcztOoHRfKILt/Go/Iq7
+	 hSYetnnkgIf+XnhTfXnLF3+kJL5Ss15uwfTbFh1wW1vdZ8RdyXqlQIWvQ5Nb/Iz/pzjMZ
+	 6pAL5qnIy8ZW57q02CZN02linUFZUnKVTYQoT790ZbGBth5CHGz2P5VNvsbFyNBOfQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1nDvtbr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjm5SJTD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCD7606A322;
-	Wed,  2 Dec 2026 04:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CFE606A6A0;
+	Wed,  2 Dec 2026 04:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1nDvtbr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E19E1F00893;
-	Wed,  2 Dec 2026 04:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjm5SJTD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FF7A1F000C1;
+	Wed,  2 Dec 2026 04:20:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796185208;
-	bh=QemmhweHtuc5VpxTaoUiKjb4c/Gf8v1F0G3lgnOyd3Y=;
+	s=k20260515; t=1796185217;
+	bh=/k2DSwFjctrXSMuMYS45W0kxXEQp/Sr+jCpINtNEQO0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=X1nDvtbrRJco7JcFS3KFtY2CnwN5A5a1kuECQDaPAPK7UsDWxEq6wpVMVCoISkk4k
-	 oPMnuzj8hbFDdxx5UnZMxBXKZRXyap3YEmrbEkYrn0D7XbuNGeT3GRtrFG9CmSOKRr
-	 ObKIKye/dE0gHptJ6OhZeH/9PkoqyaaGDLfwl528ggF1QwYvH/2clADf8fxY8G96+k
-	 pe6QooryV3SfLqcZAicbUCQF409ITM3Lfg5gblEbld4fYlDGfwBjGDKGjXFSGL8Mft
-	 UlAP3T6cIQY0bmkteoRIKGPQI79ukbbotHa2RsKIATY5nugJ+b94IP/NeuKBcbvCW0
-	 OIkwblEwW5OXA==
+	b=kjm5SJTD3Xba7GkEi1M98op7ZbgV4kUdo4dQk0kxymEv2niPs9Ygovvv9TVAQAsIG
+	 Az8fihreGAdPhVk72iEsd6UffvnEyk17Lk8M54GkmkjRDLtRhuBV8axAmO3KK/tB+6
+	 34EtxgJOzIfgmVVUy9FnACg4+iUBqGjrhrBkf+B3IKq+UHPwQHPy7htGu1irZW5vz1
+	 idmqbOxdeJMxt3Z2/EEcY9JYBcW9XybvFTjgDHe4FXzLVwaNT8IdLtTfySNGCXrc2x
+	 Rd6AWH3/HLp954OMpMWHTsTuJMSLWYIeK4c2x6HO6ulLdvZ/TL1jJhLMTN63WjzgTk
+	 TTAHhI+qITkLQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346F1380821E;
-	Wed,  2 Dec 2026 04:20:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3466E380821E;
+	Wed,  2 Dec 2026 04:20:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -54,63 +54,41 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx5: Fix left shift overflow calculating
- sf_bar_length
+Subject: Re: [PATCH net] net/mlx5e: TC,
+ use the owner eswitch for encap neigh updates
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179618520700.1177297.12241661834034360879.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 04:20:07 +0000
-References: <20261126210849.766754-1-tariqt@nvidia.com>
-In-Reply-To: <20261126210849.766754-1-tariqt@nvidia.com>
+ <179618521574.1177297.8593843639381026527.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 04:20:15 +0000
+References: <20261125210629.239095-1-tariqt@nvidia.com>
+In-Reply-To: <20261125210629.239095-1-tariqt@nvidia.com>
 To: Tariq Toukan <tariqt@nvidia.com>
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, amirtz@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, mbloch@nvidia.com, parav@nvidia.com,
- saeedm@nvidia.com, shayd@nvidia.com, vuhuong@nvidia.com
+ willemb@google.com, fmancera@suse.de, gal@nvidia.com, idosch@nvidia.com,
+ jianbol@nvidia.com, kuniyu@google.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, maord@nvidia.com, mbloch@nvidia.com,
+ razor@blackwall.org, roid@nvidia.com, saeedm@nvidia.com, shayd@nvidia.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 26 Nov 2026 23:08:49 +0200 you wrote:
-> From: Amir Tzin <amirtz@nvidia.com>
+On Wed, 25 Nov 2026 23:06:29 +0200 you wrote:
+> From: Shay Drory <shayd@nvidia.com>
 > 
-> If the log_min_sf_size firmware capability is >= 20, the calculation of
-> sf_bar_length overflows [1]. Use BIT_ULL which cast the calculation to
-> unsigned long long.
-> 
-> [1]
-> [] ------------[ cut here ]------------
-> [] UBSAN: shift-out-of-bounds in
->    drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c:346:27
-> [] shift exponent 34 is too large for 32-bit type 'int'
-> [] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
-> [] Hardware name: Nvidia BlueField-4/BlueField-4, BIOS 26.07.3 20260708
-> [] Workqueue: events work_for_cpu_fn
-> [] Call trace:
-> [] show_stack+0x24/0x50 (C)
-> []  dump_stack_lvl+0x80/0x140
-> []  dump_stack+0x1c/0x38
-> []  __ubsan_handle_shift_out_of_bounds+0x154/0x260
-> []  mlx5_sf_dev_table_create+0x4e0/0x4f0 [mlx5_core]
-> []  mlx5_load+0x108/0x3e0 [mlx5_core]
-> []  mlx5_init_one_devl_locked+0x3d0/0x820 [mlx5_core]
-> []  probe_one+0x444/0x618 [mlx5_core]
-> []  local_pci_probe+0x4c/0xe0
-> []  work_for_cpu_fn+0x28/0x58
-> []  process_one_work+0x178/0x430
-> []  worker_thread+0x310/0x430
-> []  kthread+0x114/0x130
-> []  ret_from_fork+0x10/0x20
-> [] ---[ end trace ]---
+> Encap entries are kept in the encap table of the eswitch of the flows
+> that use them, while the neigh hash entry is attached to the out_dev
+> uplink. The neigh update and neigh-used paths took the eswitch from
+> netdev_priv(e->out_dev), assuming out_dev is always the uplink of the
+> owner eswitch.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net/mlx5: Fix left shift overflow calculating sf_bar_length
-    https://git.kernel.org/netdev/net/c/0f8829325889
+  - [net] net/mlx5e: TC, use the owner eswitch for encap neigh updates
+    https://git.kernel.org/netdev/net/c/3de4ad91efcd
 
 You are awesome, thank you!
 -- 
