@@ -1,82 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215820;
-	b=Q0JSZHKw9JdAwVoF7DD6fUhlapIR6hzvTwYDCjgVqb6fHtbl7rtvtY/5inmTtsjWUAv0
-	 4I+hu7oBGsvE7F1EsZ4igdqwDVjqBzvjBE4p00edJHuDxg1WbdR6oZOOz9dTtb8oCaZFP
-	 oPlu7PpmHdleoxcBXI7gszPh6WVccvTMGTh3wUYhD46WZVLsR/wvFt5PBI3WnQPKR2jDw
-	 QotNfZeq6ojTkwhDA2ItcYEW1n/ui/o1kMfiJl//D1u+q46RBOGZ5aZ81UhBdGdulsSH0
-	 +UwDZW7Ky1zL+Owq1IarMBXDJ1s/+0U2hF3fKeaxugMLB43grQgt4Z4Lw3KfbOubtuw==
+	t=1796216539;
+	b=yIvxBAJ/hCwFxhuQuDl2ReWOAUkXHfDk2eiF0D02e3pbxWR2krzG3EJlsmZ6IxAu2xgT
+	 fxb8dPtFFAEtR1CHjUIDIjY6CGon0v/+PMi4OOPyPAYW2elZSk3NxRA4uK6kUypSI0ITK
+	 FIrwqi2Lyf9XDUd+IFHj0jiezHnSQGr6/aXv+5tkPmEQ3Jvsm4ox1qfJuCNpyljQcrrYX
+	 CFXM0PhOLEDkf7ZTXd0d+HMxy9POR4yXQuzenDUJbMUqvieKchNebS9a+dFDCkGdpRMGB
+	 1DiEP5bA/uo7lkp4JJycaTBVf262NRhAJBiVZudkoowvxKzsZ9TTFAppOMCxoYsnyrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215820;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=YGgWiWqUCkNf54mE65Z3mEZU1Nr/9h7ys6a+ju76g6Q=;
-	b=XyKj0qIQ9c9hZfN8de/wkg0ZZPpCaGLsz1N0ZKGH1+LqYDjyge0jthy8p5VE7A0QU3JT
-	 DRCr0i321GNvKufLhAmhivtASlhpQ1oeabdBV/BIJpJg20ulKcun3/dww5JYq6ZnO6biO
-	 DN8oUKKSyByjFSPuwIlbx9+7fGiRTxT2ZJdFHROZ6KbN44HZl/hsJs5PHYPndjZwdAs2M
-	 FODfKT0YEzHi4YzqmKh0Nxt+rSuQTwS54GZRMzSWJbn6l/JI+71Gr9YiQKpLmkpAMQbl2
-	 gspx5urGCBCJA9GjtjJMPfXgRYhuhvdjzLK7qRmHB/75m/DNz+SBoVDgk20J2lu03bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216539;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ntFGlBitPLpcPdZGr3JQMb1tjOx3kkoUUm0lXkC58Pc=;
+	b=XUb2FDm+HAwo4mTbnBsxWybKOcb8WDhtoBrz6N1tXw/ulyEfu3paUOvrrzS1M8dAiPiQ
+	 y1r4X0eUSFm7bvw8++JAJjmdcpfounQBBKcWLoN+btVHYhmcAtfd6GEoPhpAKhQlsZhvC
+	 54k2WDlN9sG9/X0qMhoOv1jE2Ub1CgL8vxhgnel66HF3/fwJd8szIqv3wFHRSh7wakkIT
+	 /fia1Nz3aIEQOdl97knapu1LZJ0i65Zt6NJeeNe1Qgg452wmpS1xydVjxy/t7u5QShM45
+	 E6+HV41MLJuo/isgkGhO09Pdxlm57rjPXTXc7UN1EqdSLTsP5axnwIZ2Op+a4SMmj2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OgtsnAR1;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1Lw5ESf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4818F606A322;
-	Wed,  2 Dec 2026 12:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4818F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01E53606A31A
+	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 13:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OgtsnAR1
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMwsF198978;
-	Wed, 2 Dec 2026 12:49:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=YGgWiW
-	qUCkNf54mE65Z3mEZU1Nr/9h7ys6a+ju76g6Q=; b=OgtsnAR10SPFen3bY+tBBN
-	QH+Xue+A3/5W+nu/kBzN9Ijho/xp74a1kY1gbQG8Yo6K1rPDr9mmlF8W8VyOhLJ3
-	x5Aw747g1Dj7Y4sgKwqPKAKmwY1f41DCkJ3K2+g+/XS31bo2Qg89kQKWJSGWlyRP
-	y5x5UFkON3g9rSVJzCvEnIrn0gDdTzbd9phXc/0KKQC6vwmKTeYdfNA71KBfrx+B
-	vxn3Gr/bXN4o2/KTVjv2bzQcaxwXe8kjl54tY4D0Wv0NWyjPMK8Yyju2w2xZIcWq
-	Y6Q/G1VsxCY2NX0f0WQ5z25is6Z0ZHQhWgK/dO8t9oK/fp3WYiIhpnXXJNeLvoEg
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mckhxva-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:49:57 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BWXSw2799591;
-	Wed, 2 Dec 2026 12:49:56 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9v5w51nh-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:49:56 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2Cnqnb53084558
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 12:49:52 GMT
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C848F20049;
-	Wed,  2 Dec 2026 12:49:52 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3BEFB20040;
-	Wed,  2 Dec 2026 12:49:52 +0000 (GMT)
-Received: from [9.111.163.220] (unknown [9.111.163.220])
-	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 12:49:52 +0000 (GMT)
-Message-ID: <16969941-ef6f-4929-ade6-c3315017d8e0@linux.ibm.com>
-Date: Wed, 2 Dec 2026 13:49:52 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1Lw5ESf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CD731F00896;
+	Wed,  2 Dec 2026 13:02:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796216538;
+	bh=ntFGlBitPLpcPdZGr3JQMb1tjOx3kkoUUm0lXkC58Pc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j1Lw5ESfREFO/f1RVC0hLhs8taOu07Bdkv52LefXPv3yhc2h5VUu5viituNwRI1PX
+	 VJdBEta9Egv9SVIpZ5wkcT9DRANRyjRgUecStR8BrVJmKypTyaL3f5LZJBA0xxuej2
+	 2oRE+2XsUbhbuVHYtFarzECzRrVsBRznBRjfPFe3gxBVZRDFaNQmgEJnxmUysyJchq
+	 9Tdn542733cPhOsEhk4RcCAgmfs7drjdRTwd0xCrlblLUuvk3j5kh/27RWaNEyXcRC
+	 yX1cY/98rnEmUv2vkdpKrhAGUdX9riUAZB0MzXbZFZ46JjKbOmGBP27Lmk+eRIeQ/R
+	 7X3YER5MrwOOw==
+Message-ID: <sashiko-outbox-245835@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] RDMA/cma: reject a pending IB/RoCE connect in
+ rdma_disconnect()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefan Metzmacher" <metze@samba.org>, linux-rdma@vger.kernel.org
+Cc: "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
+ Schumaker" <anna@kernel.org>
+In-Reply-To: <f4db1dba1e6a98cd357fc9ff66164349cd16fbc6.1796215022.git.metze@samba.org>
+References: <cover.1796215022.git.metze@samba.org>
+ <f4db1dba1e6a98cd357fc9ff66164349cd16fbc6.1796215022.git.metze@samba.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 13:02:15 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -85,69 +61,205 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 0/2] net/smc: do not reuse the DMB of a nocopy
- device
-To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
-        "D. Wythe" <alibuda@linux.alibaba.com>,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>,
-        Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
-        Dust Li <dust.li@linux.alibaba.com>
-Cc: Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>,
-        Julian Ruess <julianr@linux.ibm.com>, netdev@vger.kernel.org,
-        linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
-        linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>
-References: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
-Content-Language: en-US
-From: Alexandra Winter <wintera@linux.ibm.com>
-In-Reply-To: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX357qE5k4XpSM
- 5UUwjhRQFLdt1lXTVvwmm25EggFdWE9RfXXresHTCwijxY2SlhksX6gNPc6nqF2OQmJc8y4H4o/
- 6/9i8NR7ZAm4SMfcSCU1OUGA7OnePFI=
-X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b1013f5 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=R1lugKwx1Gr7YwjEsuIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX+jJieMjbHdU6
- f5LhEgS+xWXtE4S7NjR5vvbEZUt3ZTd/vmhOOw6qHix32nNhNgmcNq66PN+MAFdsxwfqwnctf71
- fLwMHDTgfkAxC78bpcssYJ6/zDXm5ROyvLJTvfjxM1J/1kod2E8b7XsmFNWB24eLsifGtEgBpQq
- vYNEL/bQng0uWTT3LLATyVjqKh5vw5qYxn+w06cXhNur09XWJvguZyHebQdXlN0RpiXHXEIBrQH
- hNWXBW0/PINSrKVW641x4H+x+L+Fl3KrW9BV3Wj5o/ReDPR2m96nHz+QL6wf7P6bQbDS9a3i6xl
- BShXiKdf1kM+floZqTqOcBzjHaAjK/+LpwjD3CmfOeNWE0//uZQcLyVL4a08a/8ApfMyRv9Bl9F
- eq1OJ97ebldRk4Rec7m+XiOhopvjNn6FsFNGgZc8Bkff486KfYzclpL3MOqyODarfR6N4fcEZyO
- +IWy7PUFOpbzdXN4QyA==
-X-Proofpoint-GUID: gsn5H8bH-MA7v6drTov1uXAbjj4K3ebO
-X-Proofpoint-ORIG-GUID: 47MA1XizfMZSp3MW7ZHcnO4lvut6hr2n
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020050
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] RDMA/cma: unhandled IB_CM_TIMEWAIT in
+  cma_ib_abort_pending_connect()
+- [Medium] RDMA/cma: unconditional cma_work alloc in
+  cma_ib_abort_pending_connect()
+- [Medium] RDMA/cma: race in cma_ib_abort_pending_connect() drops REP
+  event without QP
+- [Low] RDMA/cma: unconditional trace_cm_send_rej() in
+  cma_ib_abort_pending_connect()
+--
 
+commit dcca139b10a4d4a837fd675d7aac97c93bfbb127
+Author: Stefan Metzmacher <metze@samba.org>
 
-On 28.11.26 16:05, Bryam Vargas via B4 Relay wrote:
-> - No ISM paragraph in the cover: the series does not touch ISM.
+RDMA/cma: reject a pending IB/RoCE connect in rdma_disconnect()
 
-Thanks for pointing out in your v2 reply that 2/2 is `about a DMB that
-is not unregistered`. [1]
-Looking at 2/2 I think it actually affects ISM connections as well. I
-have commented on v3 2/2
+This commit rejects a pending active IB/RoCE connect in rdma_disconnect()
+via ib_cm_reject_pending_connect() and reports RDMA_CM_EVENT_CONNECT_ERROR
+with -ECONNABORTED instead of forcing RDMA_CM_EVENT_DISCONNECTED.
 
-Link:
-https://lore.kernel.org/netdev/20261128151356.1410299-1-hexlabsecurity@proton.me/
-[1]
+> diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
+> index 337a49d1acf72..077a98cd2caae 100644
+> --- a/drivers/infiniband/core/cma.c
+> +++ b/drivers/infiniband/core/cma.c
+> @@ -4846,6 +4846,114 @@ static int cma_force_disconnect(struct rdma_id_pr=
+ivate *id_priv)
+>  	return 0;
+>  }
+> =20
 
+[ ... ]
+
+> +/*
+> + * Returns true if rdma_disconnect() is done with *ret, false if the
+> + * connection is established (or closing) and needs a DREQ or DREP.
+> + */
+> +static bool cma_ib_abort_pending_connect(struct rdma_id_private *id_priv,
+> +					 int *ret)
+> +{
+> +	struct ib_cm_id *cm_id =3D id_priv->cm_id.ib;
+> +	enum ib_cm_state old_state;
+> +	struct cma_work *work;
+> +
+> +	/*
+> +	 * Allocated before the REJ, so that a rejected connect is
+> +	 * always reported.
+> +	 */
+> +	work =3D cma_alloc_abort_work();
+> +	if (!work) {
+> +		*ret =3D -ENOMEM;
+> +		return true;
+> +	}
+
+[Severity: Medium]
+Does calling cma_alloc_abort_work() unconditionally here allocate and
+immediately free an unused struct cma_work on every normal disconnect of
+an established IB/RoCE connection?  If that allocation fails under memory
+pressure on an established connection, rdma_disconnect() returns -ENOMEM
+after moving the QP to IB_QPS_ERR without sending a DREQ or DREP.
+
+Also, in the IB_CM_REP_RCVD / IB_CM_MRA_REP_SENT path without a QP below,
+work is freed and cma_force_disconnect() allocates a second struct
+cma_work after the REJ has already been sent, losing the disconnect event
+if the second allocation fails.
+
+> +
+> +	trace_cm_send_rej(id_priv);
+
+[Severity: Low]
+Doesn't calling trace_cm_send_rej() before ib_cm_reject_pending_connect()
+emit a spurious cm_send_rej trace event on every normal disconnect of an
+established IB/RoCE connection where no REJ is sent?
+
+> +	if (ib_cm_reject_pending_connect(cm_id, &old_state)) {
+> +		kfree(work);
+> +		if (old_state =3D=3D IB_CM_IDLE) {
+> +			/*
+> +			 * The connect already failed, e.g. the peer sent
+> +			 * a REJ or our REQ timed out, and the pending
+> +			 * REJECTED or UNREACHABLE event reports it, or
+> +			 * it was already aborted.
+> +			 */
+> +			*ret =3D 0;
+> +			return true;
+> +		}
+> +		return false;
+> +	}
+
+[Severity: High]
+What happens if the peer rejected the pending connect and cm_rej_handler()
+moved cm_id->state to IB_CM_TIMEWAIT instead of IB_CM_IDLE?
+
+drivers/infiniband/core/cm.c:cm_rej_handler() {
+	...
+	case IB_CM_REQ_SENT:
+	case IB_CM_MRA_REQ_RCVD:
+		ib_cancel_mad(cm_id_priv->msg);
+		if (IBA_GET(CM_REJ_REASON, rej_msg) =3D=3D IB_CM_REJ_STALE_CONN)
+			cm_enter_timewait(cm_id_priv);
+		else
+			cm_reset_to_idle(cm_id_priv);
+		break;
+	case IB_CM_DREQ_SENT:
+		ib_cancel_mad(cm_id_priv->msg);
+		fallthrough;
+	case IB_CM_REP_RCVD:
+	case IB_CM_MRA_REP_SENT:
+		cm_enter_timewait(cm_id_priv);
+		break;
+	...
+}
+
+When a pending connect is rejected with IB_CM_REJ_STALE_CONN (or rejected
+in IB_CM_REP_RCVD or IB_CM_MRA_REP_SENT), cm_id->state remains in
+IB_CM_TIMEWAIT until the timewait timer expires.  Because only
+old_state =3D=3D IB_CM_IDLE is checked here, cma_ib_abort_pending_connect()
+returns false and rdma_disconnect() falls through to
+cma_force_disconnect(), queuing a spurious RDMA_CM_EVENT_DISCONNECTED for
+a connection that was never established.
+
+In xprtrdma, xprt_rdma_connect_worker() calls rpcrdma_xprt_disconnect() ->
+rdma_disconnect() right after waking up from RDMA_CM_EVENT_REJECTED; in
+rpcrdma_cm_event_handler(), receiving the subsequent
+RDMA_CM_EVENT_DISCONNECTED calls rpcrdma_ep_put(ep) without a matching
+rpcrdma_ep_get(ep) from RDMA_CM_EVENT_ESTABLISHED, causing a reference
+count underflow and use-after-free of struct rpcrdma_ep.
+
+> +
+> +	switch (old_state) {
+> +	case IB_CM_REQ_SENT:
+> +	case IB_CM_MRA_REQ_RCVD:
+> +		/*
+> +		 * Still waiting for the REP, so no other event is pending
+> +		 * for the connect: report it as failed connect. A REP
+> +		 * arriving later is dropped by ib_cm.
+> +		 */
+> +		cma_queue_abort_work(id_priv, work);
+> +		*ret =3D 0;
+> +		return true;
+> +	default:
+> +		break;
+> +	}
+> +
+> +	/*
+> +	 * The REP arrived (IB_CM_REP_RCVD or IB_CM_MRA_REP_SENT). With a
+> +	 * QP it is being processed by cma_ib_handler() under the
+> +	 * handler_mutex: cma_rep_recv() fails, as the QP is in error or
+> +	 * ib_send_cm_rtu() fails after the REJ, and the REP upcall
+> +	 * reports RDMA_CM_EVENT_CONNECT_ERROR itself, so we must not
+> +	 * queue a second event.
+> +	 *
+> +	 * Without a QP the caller got (or is about to get)
+> +	 * RDMA_CM_EVENT_CONNECT_RESPONSE and its rdma_accept() fails
+> +	 * after the REJ, so keep reporting RDMA_CM_EVENT_DISCONNECTED via
+> +	 * cma_force_disconnect() as before, librdmacm ignores it if it
+> +	 * created the QP.
+> +	 */
+> +	kfree(work);
+> +	*ret =3D id_priv->id.qp ? 0 : cma_force_disconnect(id_priv);
+> +	return true;
+> +}
+
+[Severity: Medium]
+When old_state is IB_CM_REP_RCVD and id_priv->id.qp is NULL (such as for
+userspace rdma_ucm connections), can cma_force_disconnect() race with
+cma_ib_handler() and drop RDMA_CM_EVENT_CONNECT_RESPONSE?
+
+CPU0 (cm.wq)                      CPU1
+cm_rep_handler()
+  lock(&cm_id_priv->lock)
+  cm_id->state =3D IB_CM_REP_RCVD
+  unlock(&cm_id_priv->lock)
+                                  rdma_disconnect()
+                                    cma_ib_abort_pending_connect()
+                                      ib_cm_reject_pending_connect()
+                                        old_state =3D=3D IB_CM_REP_RCVD
+                                      cma_force_disconnect()
+                                        queue_work(cma_wq, &work->work)
+
+                                  cma_work_handler()
+                                    mutex_lock(&id_priv->handler_mutex)
+                                    id_priv->state =3D RDMA_CM_DISCONNECT
+                                    deliver RDMA_CM_EVENT_DISCONNECTED
+                                    mutex_unlock(&id_priv->handler_mutex)
+cma_ib_handler(IB_CM_REP_RECEIVED)
+  mutex_lock(&id_priv->handler_mutex)
+  state !=3D RDMA_CM_CONNECT
+  goto out;  <-- drops RDMA_CM_EVENT_CONNECT_RESPONSE
+
+cm_rep_handler() sets cm_id->state to IB_CM_REP_RCVD and drops
+cm_id_priv->lock before cma_ib_handler() acquires id_priv->handler_mutex
+and calls ib_prepare_cm_mra() (which moves cm_id->state to
+IB_CM_MRA_REP_SENT).  If cma_work_handler() runs first, cma_ib_handler()
+drops IB_CM_REP_RECEIVED, and because librdmacm ignores
+RDMA_CM_EVENT_DISCONNECTED when it manages the QP in userspace, the caller
+never receives RDMA_CM_EVENT_CONNECT_RESPONSE or fails in rdma_accept().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796215022.gi=
+t.metze@samba.org?part=3D3
