@@ -1,106 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.34.181.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226545;
-	b=wEOFTjcbKWg6uDxiaPX4TV0ijneh7ZM1MKYRzIRGTeq7J8ORhTSPv/uaylBEVM0Mkg9n
-	 jA/QGx7LjArEVELPJ2qhSCC/Y43FxbqEovc16zTLECzY422oMXEAvA5so47O/IgirSklJ
-	 snen9hnvg5weyOA3VKAPTcLq1U40ZDkjt2E2+VSyrQhdOVaeuIkec6wshkga3rMqSM0+C
-	 I57lwiGodHwknn7MXISNZzGuEJi+M5O0nI0mzCTVL1gp7oj0NC9jxH9RGXPi2cz+MHeLy
-	 /6sB684mHZUsOKizOwCFz8Qrncbbj2i3Nsj1xLtop1kVkDNK/Efq6NYBsGT9gUAuDsw==
+	t=1796229743;
+	b=Th1aLZfIIxc1vvvWJpT8jYPKOTgYQKXUZJV6InR1ZN7+odKU8e4CZjyct6ripYe8z2ts
+	 zYODoUXiz2ItdzIfKjny5xbxkPZdZ7GPJ3Ak6BCizq+mwyVnBXQlbJv8/VHZrp6W3/txG
+	 SYRvb7wPN9icclIFPnqO3jtrE9NDrA+YnXvjyB1RcGblcFY/qA3k7IOm0eZ9KOv5MkWVD
+	 h0pH9E0ajjWgbC4MbiVESoGQi7JRZ6q6Q1icfL6PociMj0D4jVgYCCTXwA30NDcR8haW5
+	 qUpCdn41mgK0Zd6ZDaNUrAXqZelGH6mHvCC0A6REXRgUVpJa5drvY2MkbtEF4EqUhVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226545;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=y4EOOkVBWCitv/6EJ1dkAjm2wyqqcD3CznJmOhNxdqE=;
-	b=B1Z6znYrXBjSnsVl3/oyAVP7xBSv7gbh9rcGoC8o6cEKtS7O4x6daiT+xcQaFm5EKDd+
-	 P8tcLBA807mchOYH+zRwKgEQ43clNFHE40dZ2O8gA5EhyF19zj9mlC/4QymLP2ondBFlV
-	 qDyLiWtz6BGmYMqzXP7Ek05biUNsgL2Vy0o2NQTHNPvmNRjLYuOsufg3+7mzoFKOrry93
-	 73xTQfR/irv3WJEmoyh6X6wAJtesNahm3guWzNJkanc/yVrlhEfXboFU0FlbfbpBi0dx1
-	 td0ApeW0qHPnMB+jQzalnAkH6mLgV/hn5SkXm51PuxtL4DMSBC5hSWr6+Qpn2bdFFzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229743;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=OCP3e57VJLumvf6c3DBXoKbWjjd3RgvTQikDfwNN0ks=;
+	b=I3m0MlkdGD9dR151bqWnsKXbIUq2Vh084MfLCZ55ei5R29f02rZwfyyEx5OwhwibhtWv
+	 1is/SsqXkpaM6ZwZmEl8GUQhfFwL1HKOdxoR5xs2gR4uLW5I3x+1/o5Y5fC++ScPFc3vE
+	 iF/8EHQqmkfA0SXPbqrgmXS9hIOi6PrL1WN7V4Vl1dV9unnyI/LGh5Fag0LHhvLnyjc4J
+	 W7mauMn3QfdZ1E2mfBmrulArHa7OC8FKnynYZhU5BOyw3qB+4IWorLHNUCRounSM9/86v
+	 VdyfiAFZ1LuzWU/pTahvvuD++hZGs1yd2KiyPBJTP2F6u9ymQNm89WCSU1wn+hjZ3Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JmaWZGUc;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=QraIf3Of;
+	arc=none smtp.remote-ip=52.34.181.151
+Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.34.181.151])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4DB606A323
-	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 15:49:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D4DB606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A63606A31A
+	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 16:42:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A63606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JmaWZGUc
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9214b9e4d74so74648526d6.1
-        for <linux-rdma@vger.kernel.org>; Wed, 02 Dec 2026 07:49:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=QraIf3Of
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796226539; x=1796831339; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y4EOOkVBWCitv/6EJ1dkAjm2wyqqcD3CznJmOhNxdqE=;
-        b=JmaWZGUcAoJzBSxEC8JQ/go3sh2Tn4oPiJF+ZAYnZQ9aWor38oU6uo4Gd5QnlB37YE
-         UEBe33Pn8Y8/LusCfcsLaINQRg0ECExvrFgy/rVY3N96YyibNtlEjszR3bb0lv1uGV99
-         MKn+d68NWsCcYN6ecS2x6A3UpgCTmXMYKaMlKDAd6pWrI3kVaPvP34m7XX0cq0nNXc+M
-         y7zzhG8AnDnyKFhoP4OuH28VKe0euCh010RI7Wdb5gS6G6SFyqyOGkhrvGtj6PUZTT6S
-         gosjIT1RjhRmAlCDrtJWznJ9N8NpdFlcr7kBoYOBRm5jlaj/jakBPHdbdm5esIQszFmH
-         5EAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796226539; x=1796831339;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y4EOOkVBWCitv/6EJ1dkAjm2wyqqcD3CznJmOhNxdqE=;
-        b=s8cQOTWjWLOdkqbh1Sf/dh5wt2+rPRmwI3XXkNQy62al2qRnBC0Eywzw+qW64cWV/i
-         qh2lIDV1xOeHntRXC7DwImjlQgJBq1SBmWc6ZXOMnzO+ooN0YkZ4+F7lQxfMhEJI/lpE
-         vo4P3BD+FmBlLI8XNbp8au5H3RhTw4eVPmB6YI5etIyUPVFgCPbdHRGWR5uvy0B3Ke/5
-         s157fdna2bI/3A/aLFIEyKKcIebcYA+HOEEH07+6J4JjwWWM6nHbpH++n2hmotj/guOm
-         XkKRRF2zM2ZeKV7WJFB4PmREP4jgbDMQdAsluHKkQ/y4r5OGF7DAUsRzsgXXuior16LQ
-         3fmw==
-X-Forwarded-Encrypted: i=1; AL+hErGoxo0aOkvZceKlE6p+aLMc0kvKDqbx6AfU9OalpkxIKQ9qGksoRLYwDJ3yHujjd6nQ8i5VTNc+dAId@vger.kernel.org
-X-Gm-Message-State: APuU4Z+JftDYpCsjcQaE+V39AW1e1aQh2pfFIRF+y03T6mGW/V24A8/d
-	byGfqIgakRE+aOr3uCmXCWzcvmjXMKKVYnPervXw0KFfvy4DLVDnZ8t1R9fGi59PtBk=
-X-Gm-Gg: AZFdTZdKiyXL2ZkTqj67Ft1I9ALskqDuZXw7+rOS7J2Zttjj65+nG7pZvMtsbTnsYx/
-	O+jQrU++OOaGo90R2aIT5+cwS1dgOUCzhsWMNdRshRzQ59OF8Jx1dbb4It/+Ck1b5soVVkoZ09d
-	RSZjHXfxX6fHGf8+D9WmtQtCsT7QMTtFm7A2p2TpaYo+h4CTbeVkRmRfZCiMfPc5rX4ZtwJFa97
-	KJrQAwXn5BnzyvPToQurQ7ZwKSCCu8TLO1a2ZpY0p2DVdRsss56UQhzF3eQ7xYiI8Cb3i5r5IUX
-	lGWrLp67G00JZwFsJE8XsstkpkbGtMNjJ7xc9aJinIbRVYBdKVszGTgwTGVI1oMdAMMXfLwk6UW
-	dTZ76Mz4iCRQZHgRlNJE5jSGEGwWXi3l5x/bP8HguNjC/rNMsANb3JVRKd6PhVXDfECiSzF/H3K
-	iSN9cOMh0DY+7Q97x8hm9sy18vwCGcUFnUL5BG6BaPqxta6rhOs8QBjFluMdEoZulT5d7O2Fxhk
-	yjwJM4JPGYENjrc5D+QeM2toxVPPjCJQ4AGKAeFbqcKIp2F1YuwAZGmpxa1yfz7k0nPgYnp6zzQ
-	cSmMs6Gz8Z3nUxP674H3DFO/bvB3QqEy8WPu3RoIYh8CK5Q50VI59QrzvXC+/b/oYLmL9hCFAYy
-	S
-X-Received: by 2002:a05:6214:2b9b:b0:921:7c97:3f9d with SMTP id 6a1803df08f44-9217c974c0dmr442496426d6.15.1796226539122;
-        Wed, 02 Dec 2026 07:48:59 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a16754sm351960416d6.39.2026.12.02.07.48.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 07:48:58 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>,
-	"D. Wythe" <alibuda@linux.alibaba.com>,
-	Dust Li <dust.li@linux.alibaba.com>,
-	Sidraya Jayagond <sidraya@linux.ibm.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] net/smc: cap ADD LINK v2 rkeys to the receive limit
-Date: Wed,  2 Dec 2026 10:48:57 -0500
-Message-ID: <20261202154857.41011-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <1d42a8f1-bab2-47be-9a70-4ae63b9d7f8b@linux.ibm.com>
-References: <20261128191730.30196-1-bugs@stellman-greene.com> <d4a8844e-9c1c-48c9-969c-f03696ace29a@linux.ibm.com> <20261201213155.65668-1-bugs@stellman-greene.com> <aw903Y4iowWYuz9G@linux.alibaba.com> <1d42a8f1-bab2-47be-9a70-4ae63b9d7f8b@linux.ibm.com>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796229743; x=1827765743;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=OCP3e57VJLumvf6c3DBXoKbWjjd3RgvTQikDfwNN0ks=;
+  b=QraIf3OfZNxu8cUh4BnrksbWM5zbRryrgPNzwa064sm//O3tsDJSDb6v
+   dzWMBKxbDmaeM/SxIBsZlK/0AR3w92gk+kfNewxGuIssudTk/l88Xw0o5
+   SN4tZITsGPD/JbpOjx3eBr9vcDCHyEnag4h4GLIT9PJwDUOWsgoeTDnnJ
+   7ohtjk+IaxWdAvLAQFTsA6ebxSnqSUx0o8zSECO7rAVnUnfh8UX8gCnD9
+   W2TTevBH8rJ+HPO8Ojs8G2fdvYny5XHa3BqB+VpZVVnTkNgh6QxkQxjkM
+   VQSuIgYZ5xm16YkWmjaHxza5cqCC+FLsQ7CdeTfveTW2JL16Jv+V1mmU8
+   Q==;
+X-CSE-ConnectionGUID: vRqlZIF3RO+l5Q3tIuZxYw==
+X-CSE-MsgGUID: gjD+OriRTbGcd0tBnmD1cg==
+X-IronPort-AV: E=Sophos;i="6.27,247,1787011200"; 
+   d="scan'208";a="35715293"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:42:20 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.111:24651]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.37.107:2525] with esmtp (Farcaster)
+ id 85742ad8-11ac-4f3a-b000-7134f7bd7ff5; Wed, 2 Dec 2026 16:42:20 +0000 (UTC)
+X-Farcaster-Flow-ID: 85742ad8-11ac-4f3a-b000-7134f7bd7ff5
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 2 Dec 2026 16:42:20 +0000
+Received: from dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com
+ (10.253.103.172) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Wed, 2 Dec 2026
+ 16:42:18 +0000
+From: Michael Margolin <mrgolin@amazon.com>
+To: <jgg@nvidia.com>, <leon@kernel.org>, <linux-rdma@vger.kernel.org>
+CC: <sleybo@amazon.com>, <matua@amazon.com>, <gal.pressman@linux.dev>,
+	"Yonatan Nachum" <ynachum@amazon.com>
+Subject: [PATCH for-next] RDMA/efa: Report device node description
+Date: Wed, 2 Dec 2026 16:42:10 +0000
+Message-ID: <20261202164210.4904-1-mrgolin@amazon.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -111,11 +84,148 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Wed, Dec 02, 2026 at 12:28:34PM +0530, Mahanta Jambigi wrote:
-> So please drop the bound, Andrew.
+Query the node description from the device when supported and expose it
+through the node_desc sysfs attribute.
 
-Will do. Thanks, Dust and Mahanta, for working through it with me. I'm
-dropping this patch.
+Reviewed-by: Yonatan Nachum <ynachum@amazon.com>
+Signed-off-by: Michael Margolin <mrgolin@amazon.com>
+---
+ .../infiniband/hw/efa/efa_admin_cmds_defs.h   |  7 +++++
+ drivers/infiniband/hw/efa/efa_com_cmd.c       | 31 +++++++++++++++++++
+ drivers/infiniband/hw/efa/efa_com_cmd.h       |  6 ++++
+ drivers/infiniband/hw/efa/efa_main.c          | 17 ++++++++++
+ 4 files changed, 61 insertions(+)
 
-Andrew
+diff --git a/drivers/infiniband/hw/efa/efa_admin_cmds_defs.h b/drivers/infiniband/hw/efa/efa_admin_cmds_defs.h
+index 30a38e633bfd..d52417dd9554 100644
+--- a/drivers/infiniband/hw/efa/efa_admin_cmds_defs.h
++++ b/drivers/infiniband/hw/efa/efa_admin_cmds_defs.h
+@@ -46,6 +46,7 @@ enum efa_admin_aq_feature_id {
+ 	EFA_ADMIN_HOST_INFO                         = 6,
+ 	EFA_ADMIN_EVENT_QUEUE_ATTR                  = 7,
+ 	EFA_ADMIN_QUEUE_ATTR_2                      = 9,
++	EFA_ADMIN_NODE_DESC                         = 10,
+ };
+ 
+ /* QP transport type */
+@@ -865,6 +866,12 @@ struct efa_admin_hw_hints {
+ 	u16 poll_interval;
+ };
+ 
++/* Returned in the get feature control buffer */
++struct efa_admin_feature_node_desc {
++	/* UTF-8, NULL padded, not necessarily NULL terminated */
++	u8 node_desc[64];
++};
++
+ struct efa_admin_get_feature_cmd {
+ 	struct efa_admin_ctrl_buff_info control_buffer;
+ 
+diff --git a/drivers/infiniband/hw/efa/efa_com_cmd.c b/drivers/infiniband/hw/efa/efa_com_cmd.c
+index 07bfcb093df8..171727c81cdf 100644
+--- a/drivers/infiniband/hw/efa/efa_com_cmd.c
++++ b/drivers/infiniband/hw/efa/efa_com_cmd.c
+@@ -599,6 +599,37 @@ int efa_com_get_hw_hints(struct efa_com_dev *edev,
+ 	return 0;
+ }
+ 
++int efa_com_get_node_desc(struct efa_com_dev *edev,
++			  struct efa_com_get_node_desc_result *result)
++{
++	struct efa_admin_get_feature_resp resp;
++	struct efa_admin_feature_node_desc *nd;
++	u32 buf_size = sizeof(*nd);
++	dma_addr_t nd_dma;
++	int err;
++
++	BUILD_BUG_ON(sizeof(nd->node_desc) > sizeof(result->node_desc));
++
++	nd = dma_alloc_coherent(edev->dmadev, buf_size, &nd_dma, GFP_KERNEL);
++	if (!nd)
++		return -ENOMEM;
++
++	err = efa_com_get_feature_ex(edev, &resp, EFA_ADMIN_NODE_DESC, nd_dma,
++				     buf_size);
++	if (err) {
++		ibdev_err_ratelimited(edev->efa_dev,
++				      "Failed to get node description %d\n",
++				      err);
++		goto out;
++	}
++
++	memcpy(result->node_desc, nd->node_desc, sizeof(nd->node_desc));
++
++out:
++	dma_free_coherent(edev->dmadev, buf_size, nd, nd_dma);
++	return err;
++}
++
+ int efa_com_set_feature_ex(struct efa_com_dev *edev,
+ 			   struct efa_admin_set_feature_resp *set_resp,
+ 			   struct efa_admin_set_feature_cmd *set_cmd,
+diff --git a/drivers/infiniband/hw/efa/efa_com_cmd.h b/drivers/infiniband/hw/efa/efa_com_cmd.h
+index 524407f36d43..8933ed274139 100644
+--- a/drivers/infiniband/hw/efa/efa_com_cmd.h
++++ b/drivers/infiniband/hw/efa/efa_com_cmd.h
+@@ -161,6 +161,10 @@ struct efa_com_get_hw_hints_result {
+ 	u32 reserved[4];
+ };
+ 
++struct efa_com_get_node_desc_result {
++	u8 node_desc[64];
++};
++
+ struct efa_com_mem_addr {
+ 	u32 mem_addr_low;
+ 	u32 mem_addr_high;
+@@ -370,6 +374,8 @@ int efa_com_get_device_attr(struct efa_com_dev *edev,
+ 			    struct efa_com_get_device_attr_result *result);
+ int efa_com_get_hw_hints(struct efa_com_dev *edev,
+ 			 struct efa_com_get_hw_hints_result *result);
++int efa_com_get_node_desc(struct efa_com_dev *edev,
++			  struct efa_com_get_node_desc_result *result);
+ bool
+ efa_com_check_supported_feature_id(struct efa_com_dev *edev,
+ 				   enum efa_admin_aq_feature_id feature_id);
+diff --git a/drivers/infiniband/hw/efa/efa_main.c b/drivers/infiniband/hw/efa/efa_main.c
+index 753ed8430b69..efdff18d7523 100644
+--- a/drivers/infiniband/hw/efa/efa_main.c
++++ b/drivers/infiniband/hw/efa/efa_main.c
+@@ -300,6 +300,22 @@ static void efa_set_host_info(struct efa_dev *dev)
+ 	dma_free_coherent(&dev->pdev->dev, bufsz, hinf, hinf_dma);
+ }
+ 
++static void efa_get_node_desc(struct efa_dev *dev)
++{
++	struct efa_com_get_node_desc_result result;
++
++	BUILD_BUG_ON(sizeof(result.node_desc) > sizeof(dev->ibdev.node_desc));
++
++	if (!efa_com_check_supported_feature_id(&dev->edev, EFA_ADMIN_NODE_DESC))
++		return;
++
++	/* Failures in node description get shall not disturb probe */
++	if (efa_com_get_node_desc(&dev->edev, &result))
++		return;
++
++	memcpy(dev->ibdev.node_desc, result.node_desc, sizeof(result.node_desc));
++}
++
+ static void efa_destroy_eq(struct efa_dev *dev, struct efa_eq *eq)
+ {
+ 	efa_free_irq(dev, &eq->irq);
+@@ -445,6 +461,7 @@ static int efa_ib_device_add(struct efa_dev *dev)
+ 		goto err_release_doorbell_bar;
+ 
+ 	efa_set_host_info(dev);
++	efa_get_node_desc(dev);
+ 
+ 	dev->ibdev.node_type = RDMA_NODE_UNSPECIFIED;
+ 	dev->ibdev.node_guid = dev->dev_attr.guid;
+-- 
+2.47.3
+
