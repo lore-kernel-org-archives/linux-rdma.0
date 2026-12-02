@@ -1,80 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238026;
-	b=IHGwZK7TLiSpjCG08QncRUDadxwOvMYTBwresW32K99mg7IrWIvBe0WtsfUsA66ln2fC
-	 OK8dYTTWUSmcZ6kIiTnTrSCGgF9U5od5viwqTuh14Kal5YoUFAe8mJLnJA/ZNYtMQvHa2
-	 hk3rY+v8T9t7O8gF0VLJJdbJ1FHSSppz1AhFtWXs+O+R7egi4EFRCgU6ddGh8fnclEi4w
-	 qj7lsBffP3qxuLrvdeEgS02LVHUuwtz48aW9gngmDniUB6zwS3HsUnj+l85z5LM2RzFEK
-	 GFHgnZYQKc//gGcTfE7Hz1hVF2lOMMhky1Qh0SNjemvrU1JkyM+lY5GuciNEu+DDmJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238026;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=RptrGFZ7zn4vZAdIWllbSo55KmdqKuf7ccBZAfHPYJk=;
-	b=uHTXMb1aOabHZW9Jod4qQgMunrjBm1RJSk+JEmRP4gw4Spw5pkHMpDlnXhUG/Ees5/3v
-	 MuSpdwCWzS011tjjMcZoqESyPhyLyzvazDiUf+hp4EU96KcCYLFBfvTNXDJ/6ZXNvjJ81
-	 Hm5auMirRIO45toi9P0ohalAsc17tw+cyDrVn0iuEwo6RLNRZkcHIyY+ZIBnWRIW9HsJV
-	 bf+F8HVCS3yAtlU98ws5Myz8c4asF0esPjmYoSEaJRV+0En7S1k+44aiISRWIKMb0Z+Qo
-	 xlV+wF7k6LmMe+eZvGhYR1ru0FITGOl1K7h43guD7eT3rbF8bUxCinKSMqmaU1Hxygw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y2GGyc39;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796238987;
+	b=bfna+SH8YXxijHUWzYlgk04q4S/AiSAJUcgyWHF5X5K5a/f/0NS82JN3CWQ4ZcuKZaP8
+	 C9p8Gut+ekqVvTNIRdSKJDZ6MDzbkHsSPHR9/Uv0JZoqIe36HlXrhygCV/QElLWkLFSCc
+	 534C/2xhr4h0LwKwflHGu59Mwi99DJQ9fKF+DKfqRoHesup5Nh6BiXvJ8/OFepCdosYKc
+	 UWtvjjsaAaMpl6+DNqoZfL2mZfEgG8DDqFhKbl0MtV70JgVXxSvDaQwLkMnB+gxQHn4ay
+	 VREXmaGFPwiXNW06rMioiqImItbb0wJ0TIM8E+jDtitXqTto9aaO96Q/cp2ehildfkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238987;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=iFM3oeIY4P1tp6nUp6LHwzcrfOfZfLPsHDATFibfrn8=;
+	b=biqEJ4Rwo8gr9StqVRtIuKug8RNaahW7Lp8+alIx7eedUU9SmRii/9ZtmoS0nNkbmBoT
+	 OmdQsS9j0jGR7ASnfq/onPkfn4IUTwVvLhYDCl7w8oLd99O6ciuG2PWMr+z5abs1iWrwb
+	 LBw5GdOM3vfEGR8SkPLhWLaheX+hVyfjgD1LtFzes+aj3Mj5xR2I/X2j5iDFe1Hh2CnxG
+	 HZRJ7wUAHF0lGOFEJGSOJdZ9oxtfCJH7pAdk2+n7XcM0mrngfzyJnjX5LsEGGqub2h8c7
+	 2e6eHJPvxwklOE+VhDzkUDG6t08VioaYA3dAmjrBHPklKAjLAF8PmTBH3nXh1hgU/mg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FvtYGbaX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B07606A684
-	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 19:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1B07606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E97606A32D
+	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 19:16:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12E97606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y2GGyc39
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796238021; x=1827774021;
-  h=date:from:to:cc:subject:message-id;
-  bh=RptrGFZ7zn4vZAdIWllbSo55KmdqKuf7ccBZAfHPYJk=;
-  b=Y2GGyc39oDSzdvJDnb4Tb0gJWQw+nNtMD0f0wdBCg3mXLmaa12yj4jqN
-   f2xYoWEL1Yr1xepIEK1EoPWXadI2g0EXN4CkTYCh6gBLzEkhw0BI+au2x
-   vVoSnn7LshcDT+zU6NnAsprcf8P8leWlfg7RUitHGhr0ysIUtKsswS12V
-   R8QCpCtD3YcZnPtJ6P30nqZN4sV/EycMp29HTNXsyx3j4ayHR4yNyXkhG
-   /i5oy7veWAysZ+r4hRc3Wx1zl7tM2aBduRYEXs8grGpg7tqhPbWmlxyDF
-   XuojT5dspqOhijjLZ8dUkdMgUYsBWmhAxmhDiZErm9aJX1cDS/L4SBwZQ
-   Q==;
-X-CSE-ConnectionGUID: /Jd4EKkMQ+m/1wz3NIuDwQ==
-X-CSE-MsgGUID: QOGCRIBVRIO8K4b+HlxJjQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5058960"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5058960"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:41:23 -0800
-X-CSE-ConnectionGUID: AqEBzCHDRp6vhUkKV0csGA==
-X-CSE-MsgGUID: +Hda0qIJQImcnqDZTKFpGw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13798199"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 02 Dec 2026 10:41:21 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYpGY-0000000038V-3n0A;
-	Wed, 02 Dec 2026 18:41:18 +0000
-Date: Wed, 02 Dec 2026 19:40:59 +0100
-From: kernel test robot <lkp@intel.com>
-To: Dragos Tatulea <dtatulea@nvidia.com>
-Cc: oe-kbuild-all@lists.linux.dev, Doug Ledford <dledford@redhat.com>,
- Jason Gunthorpe <jgg+lists@ziepe.ca>, linux-rdma@vger.kernel.org,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Yishai Hadas <yishaih@nvidia.com>
-Subject: [rdma:wip/leon-for-next 115/135]
- drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:2: error: no member
- named 'order_write_after_write_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-Message-ID: <20261202193036.kFGCXSSL-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FvtYGbaX
+Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ItYCs2930052
+	for <linux-rdma@vger.kernel.org>; Wed, 2 Dec 2026 11:16:26 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=iFM3oeIY4P1
+	tp6nUp6LHwzcrfOfZfLPsHDATFibfrn8=; b=FvtYGbaXM7JPfTMCPI988OmpPh/
+	6U5BbR01w52gNwzrR4jtpfJchvpLxt2ILasOOp6D4inBl6HD71RQf+sgMVDr/Xtr
+	PXwCTG0IwfyokPO77HkD1POQNJ49kruRQm+496/sB6RJNf3tYbINwL1vNKNR4I50
+	oMkxPGA33lgnwYHBRByBPT8zZ+AutSkOpmBSncfUY7pbZnwNN53de4omjdaxd7xO
+	SLnmEl+YWc7kTzETtSbwazNjgIVGTBF14ASITSlsPrGdBdTlQYGqTTf1DfO3mCNA
+	M5xZBZgHdc2cpVlaCK1g1FZpn+/4yeFsj8clTFijO1/2stU5hRKRT5lNHlQ==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja3801gxw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-rdma@vger.kernel.org>; Wed, 02 Dec 2026 11:16:26 -0800 (PST)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b7614e9762so9563612b3a.2
+        for <linux-rdma@vger.kernel.org>; Wed, 02 Dec 2026 11:16:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796238985; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fQJOQgC+xNsCsaMVQYWJnMEOxVtjpd6nnAEnPGxkRY8IBQj4vHZHq1DbPD2cmdZHr5
+         TVa7kiVf1rezwxgs3r7gBe9a+aiS+JkrLejXC54yYcYn1zt5Rv65PzAwn26GNQbjHIB5
+         mcFgxCZqNmwvY5Ia5M+yKaQQ32871EjjxJVNx6K/tWNes9FGbe5MOWL6Y/DGDP5/AhfC
+         8m/Cc8faJ+v7c7AbxLNp5o/ZuoWGHKwz5kS9ASLgaCSQXB2Nwc6KCUoR72NVWqvi8A07
+         +qNE20+1t0l8R5Ij4lbAUXm6Z7VqVk6aoPrrybVKYSqQRqvLqGs0I0zAGUL0CNW5hB55
+         obxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version;
+        bh=iFM3oeIY4P1tp6nUp6LHwzcrfOfZfLPsHDATFibfrn8=;
+        fh=UR0qHhu20HiwEgLVJ+XRPuUn8KomtSe2JLj1hkn2L5k=;
+        b=r77r6iCTpg62HRfJ6LweY+X8kKNg1OZKkPbGBbh9sRP3ctp6onjZGC0XLU30MyK8l0
+         WWR2zvQCwyWuwtlp/aagLPMD39B3DV3SrnNzA5X9Cypkvb7vAC/Qj7DjEIP8KLZvYcYM
+         S2CR3PdEpbkRCzrGfMJYqClWrcS3KjaCzrc5StBkNqys76Sh1D1ybvXREBko+FtySPRO
+         Th8GgtQ+ODt759ZWpKOkBYXYPrYEeOFxVBmVIqagS8wNHtKeNN0IO2xhjCETOl4c/y42
+         ytaOVfFAxBALdJ1qrihzBNjcXuMRY/LdjD0+OJ3Awk3BCl+q33+/NwWahdERtkpnd9Zh
+         YBkQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796238985; x=1796843785;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iFM3oeIY4P1tp6nUp6LHwzcrfOfZfLPsHDATFibfrn8=;
+        b=eKMzNcGZfNeIemNU/vmRHUCm8Kyl/dK8uZkWI6L/QVJge5xGZinZXEHC/B6fDewG3i
+         K+UzQen+hmy33QALwXC/6Tn9M7t8GzmyRZMHn9livwHcHIA0iMwgWIUgpDPYoJHtQpOk
+         dkqF1Gva0gFT3bNnFAyHcoafGkapC3RhKt93CInglXUoOhQVjBHgg5z/5t4kxPTie5kO
+         MHe1uQ5pgjE/K5TAVOQiQunzMUaov+mj2Ig7k7QAtMuZm/JX6wnhi/FYJJDIGDSxPRqd
+         aIYSyVCFHNqFzClrBSwKbtddwAIWMqeEBgfkYU8qPxXBhJldJSKflTODGJ/zAo2+GOam
+         AchQ==
+X-Forwarded-Encrypted: i=1; AL+hErF5O7Tx0Qj6Qj6x/I84bZQicmB1mN/d/kNOSgWBY0phU2GFnrJ8GHQ87FGvnTJr8yBsYZQCT8rssdHi@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8hkM+omxGhTDyQ0DRxwnx5eVUUgKqOL6o0IeeW24dLN1qducw
+	Nvq8O7GlRRRZDWkSoGQSnD48mquFLfz4tN9VIDgkzRapt21DHFeX43KejfDbTIpG7iaMP2Rc7Qi
+	uvHFWsnJBDsjB1J5tNhKhimIsu8mewuEHjsMcKfhTIDyL6pbwe7enox2wHXatpCtGyc7t3wTdKp
+	T2Ys97AlM+vGaqI76B59qPQDZPuLrTjpvrePvI
+X-Gm-Gg: AZFdTZeH8sXtdaxCnNU+o680pg8cpBQPvC59uXwXVcLiokYNPVoxnHTLfUs1JWrwxSo
+	O5FO1gE5GYM7fhRJps1oPrScvixBOEXY+RpvZlJ7Ah8utztq291vKpdXcB+S+OGIALkh1eTBeRr
+	4AmYoT7kjIT5x3Rsikl1G7MoObRkN49LTnmKK2430kQMPb7PbqANfORMm4GZsu5s5Du6d+73D8l
+	rf6fOEeAlXIAtWdbUtB7w5X2YdlAVBe
+X-Received: by 2002:a05:6a20:ce49:b0:3f9:9897:4ac with SMTP id adf61e73a8af0-4014d964b2amr39415916637.60.1796238984977;
+        Wed, 02 Dec 2026 11:16:24 -0800 (PST)
+X-Received: by 2002:a05:6a20:ce49:b0:3f9:9897:4ac with SMTP id
+ adf61e73a8af0-4014d964b2amr39415881637.60.1796238984466; Wed, 02 Dec 2026
+ 11:16:24 -0800 (PST)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -83,647 +110,96 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-5-toddfreed@meta.com>
+ <87cxrriqcl.fsf@all.your.base.are.belong.to.us> <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
+ <87qzg0olzj.fsf@all.your.base.are.belong.to.us>
+In-Reply-To: <87qzg0olzj.fsf@all.your.base.are.belong.to.us>
+From: Todd Bert Freed <toddfreed@meta.com>
+Date: Wed, 2 Dec 2026 11:16:12 -0800
+X-Gm-Features: Aa3M54r5u5UHk9a2X0-zwb039Bq18dboqISzthpaiIHkijEuM1DiLMAUoNkLwIg
+Message-ID: <CADh2yMzHgbR5SoOKs+xJ2kgw_9MB5aFhJnhWrF+idaEK+LY0Wg@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 04/12] psp: add support for socket-less psp associations
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
+        Daniel Zahka <daniel.zahka@gmail.com>,
+        Donald Hunter <donald.hunter@gmail.com>,
+        Dragos Tatulea <dtatulea@nvidia.com>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+        Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Pedro Tammela <pctammela@mojatatu.com>,
+        Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
+        Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
+        Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+        Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+        =?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>,
+        Qingfang Deng <qingfang.deng@linux.dev>,
+        =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@redhat.com>,
+        Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
+        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+        Hangbin Liu <hangbin.liu@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+X-Proofpoint-ORIG-GUID: YWlzLkl3sPMFi_5yeSeKVDGPmVfr9uqW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3NiBTYWx0ZWRfX1txQQHpz4u5r
+ SJCR9hF90J9TGAZhPsnz7saANp7SWxcUwJzQrytodTA6oMN0ZmGwEoSDo2WZ076c4uNto7svLsx
+ psKmgX5ZwGyDZCylan7Q0F8OkMqRmRd9hlemRc2Wb7rVwOBRmFHEmxtk0zj+66GgR7bZ2RQCemx
+ MJO+WoI2WwCkyjxYGp52EWnJD2XpsVVB5RqHKMAlMS9KAn20eP6GO+VdfBMHu4VyuIJmanPzFba
+ eMbP7hr4DuiOg3A0rPY3rfaGYOvKa0czE56Kh9zMBbYKK6mk4uKwQFOFh42qo2yu8Spxky9Td2J
+ +lUcfKzQnIEoetcg4QeF7MKLqV7v6lYUGm//6oKdpSE9wFAyiUilM/pJj8moFiaTUGkmJZ/X8mc
+ +Q2fzZgIeKthRcUiXVmy4PeaXU9Y5EcfmRMymzcmCEO8UjlzoCK+8fbn9fG989Sd5gTN2qvP2Xj
+ eT6S3gNoMPq7C1b2ziQ==
+X-Proofpoint-GUID: YWlzLkl3sPMFi_5yeSeKVDGPmVfr9uqW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3NiBTYWx0ZWRfX5Vdotip+2QT+
+ iVr5SGS4tNtGqkrHkA1pFQxZ1lRPQagCq6M3VDWsKsjOVOD8mbIWTmpovHv4QCLNBtCN6AXbQcD
+ 7e5so6UQ03/ifRQwgs7pPjI8RaeHXJQ=
+X-Authority-Analysis: v=2.4 cv=ELWTQFZC c=1 sm=1 tr=0 ts=6b106e8a cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=xtH7KyWI9dI7BmFOsl-x:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=k5Gl4aezDf-GuBWZa-sA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git wip/leon-for-next
-head:   dbdfbc3279f441150311e80fe5fd1ddf175c4835
-commit: ff25d5711f4d3bc1cb7af7b19c5ca2d224f8c2f8 [115/135] net/mlx5: Add capability filtering in adversarial mode
-config: i386-randconfig-2200-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202193036.kFGCXSSL-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202193036.kFGCXSSL-lkp@intel.com/reproduce)
+> I was thinking of the generation as part of the rule's lifetime. Could
+> flower remember the generation returned by rx-spi-alloc and still
+> program just the SPI match on the PSP device?
+>
+> The rule would stay valid through the first rotation. On the second
+> rotation, could the PSP core and the driver make sure the old rule is
+> inactive in hardware before the device can hand out that SPI again? That
+> would keep the generation check out of the packet path and avoid the
+> window where userspace is reacting to a rotation but the stale rule can
+> already match a new owner's packets.
+>
+> Is there a hardware or ordering constraint that makes that difficult?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202193036.kFGCXSSL-lkp@intel.com/
+We had some previous discussion on this topic in v1,
 
-Note: the rdma/wip/leon-for-next HEAD dbdfbc3279f441150311e80fe5fd1ddf175c4835 builds fine.
-      It only hurts bisectability.
+https://lore.kernel.org/netdev/CADh2yMx8MPjcH7Bpj72rNNd_tT=6uSC5Ow9JyGjTMjFgs499Pw@mail.gmail.com
 
-All errors (new ones prefixed by >>):
+Originally I had rx-spi-alloc allocate an rx assoc object, similar to
+tx assoc. In that model, the rx assoc would contain psp spi, version,
+device, and generation. A psp decap rule would make reference to
+an rx assoc object, from which it would source those fields, instead
+of flower matches. And that would allow the kernel to take action
+on key rotation events and deactivate or delete rules which had
+become stale.
 
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:2: error: no member named 'order_write_after_write_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:26: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |                                 ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:62:62: note: expanded from macro 'MLX5_GET'
-      62 | #define MLX5_GET(typ, p, fld) ((be32_to_cpu(*((__be32 *)(p) +\
-         |                                                              ^
-      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
-         |                    ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: expanded from macro '\
-   __mlx5_dw_off'
-      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
-         |                                  ^                   ~~~
-   note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
-   include/uapi/linux/byteorder/little_endian.h:41:59: note: expanded from macro '__be32_to_cpu'
-      41 | #define __be32_to_cpu(x) __swab32((__force __u32)(__be32)(x))
-         |                                                           ^
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
-   include/linux/mlx5/mlx5_ifc_macros.h:41:11: note: expanded from macro 'MLX5_SET'
-      41 |         u32 _v = v; \
-         |                  ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:34: error: no member named 'order_write_after_write_umr' in 'struct mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:45: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:63:53: note: expanded from macro 'MLX5_GET'
-      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
-         |                                                     ^
-   include/linux/mlx5/mlx5_ifc_macros.h:22:62: note: expanded from macro '__mlx5_dw_bit_off'
-      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
-         |                                                              ^
-   include/linux/mlx5/mlx5_ifc_macros.h:16:59: note: expanded from macro '__mlx5_bit_sz'
-      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
-         |                                                           ^
-   include/linux/mlx5/mlx5_ifc_macros.h:41:11: note: expanded from macro 'MLX5_SET'
-      41 |         u32 _v = v; \
-         |                  ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:2: error: no member named 'order_write_after_write_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:26: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |                                 ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:63:30: note: expanded from macro 'MLX5_GET'
-      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
-         |                              ^                      ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:22:70: note: expanded from macro '__mlx5_dw_bit_off'
-      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
-         |                                                                      ^                   ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: expanded from macro '__mlx5_bit_off'
-      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
-         |                                   ^                                      ~~~
-   include/linux/stddef.h:16:32: note: expanded from macro 'offsetof'
-      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
-         |                                 ^                        ~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:41:11: note: expanded from macro 'MLX5_SET'
-      41 |         u32 _v = v; \
-         |                  ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:34: error: no member named 'order_write_after_write_umr' in 'struct mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:45: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:64:18: note: expanded from macro 'MLX5_GET'
-      64 | __mlx5_mask(typ, fld))
-         |                  ^
-   include/linux/mlx5/mlx5_ifc_macros.h:23:66: note: expanded from macro '\
-   __mlx5_mask'
-      23 | #define __mlx5_mask(typ, fld) ((u32)((1ull << __mlx5_bit_sz(typ, fld)) - 1))
-         |                                                                  ^
-   include/linux/mlx5/mlx5_ifc_macros.h:16:59: note: expanded from macro '__mlx5_bit_sz'
-      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
-         |                                                           ^
-   include/linux/mlx5/mlx5_ifc_macros.h:41:11: note: expanded from macro 'MLX5_SET'
-      41 |         u32 _v = v; \
-         |                  ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:2: error: no member named 'order_write_after_write_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:2: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:43:20: note: expanded from macro 'MLX5_SET'
-      43 |         *((__be32 *)(p) + __mlx5_dw_off(typ, fld)) = \
-         |                           ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: expanded from macro '__mlx5_dw_off'
-      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
-         |                                  ^                   ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: expanded from macro '__mlx5_bit_off'
-      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
-         |                                   ^                                      ~~~
-   include/linux/stddef.h:16:32: note: expanded from macro 'offsetof'
-      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
-         |                                 ^                        ~~~~~~
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:2: error: no member named 'order_write_after_write_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:2: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:44:45: note: expanded from macro 'MLX5_SET'
-      44 |         cpu_to_be32((be32_to_cpu(*((__be32 *)(p) + __mlx5_dw_off(typ, fld))) & \
-         |                                                    ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: expanded from macro '__mlx5_dw_off'
-      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
-         |                                  ^                   ~~~
-   note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
-   include/uapi/linux/byteorder/little_endian.h:40:53: note: expanded from macro '__cpu_to_be32'
-      40 | #define __cpu_to_be32(x) ((__force __be32)__swab32((x)))
-         |                                                     ^
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:34: error: no member named 'order_write_after_write_umr' in 'struct mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:21: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:45:30: note: expanded from macro 'MLX5_SET'
-      44 |         cpu_to_be32((be32_to_cpu(*((__be32 *)(p) + __mlx5_dw_off(typ, fld))) & \
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
-         |                      ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      46 |                      << __mlx5_dw_bit_off(typ, fld))); \
-         |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:24:52: note: expanded from macro '__mlx5_dw_mask'
-      24 | #define __mlx5_dw_mask(typ, fld) (__mlx5_mask(typ, fld) << __mlx5_dw_bit_off(typ, fld))
-         |                                                    ^
-   note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
-   include/linux/mlx5/mlx5_ifc_macros.h:16:59: note: expanded from macro '__mlx5_bit_sz'
-      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
-         |                                                           ^
-   include/uapi/linux/byteorder/little_endian.h:40:53: note: expanded from macro '__cpu_to_be32'
-      40 | #define __cpu_to_be32(x) ((__force __be32)__swab32((x)))
-         |                                           ~~~~~~~~~~^~~
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:34: error: no member named 'order_write_after_write_umr' in 'struct mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:21: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:45:30: note: expanded from macro 'MLX5_SET'
-      44 |         cpu_to_be32((be32_to_cpu(*((__be32 *)(p) + __mlx5_dw_off(typ, fld))) & \
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
-         |                      ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      46 |                      << __mlx5_dw_bit_off(typ, fld))); \
-         |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:24:83: note: expanded from macro '__mlx5_dw_mask'
-      24 | #define __mlx5_dw_mask(typ, fld) (__mlx5_mask(typ, fld) << __mlx5_dw_bit_off(typ, fld))
-         |                                                                                   ^
-   note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
-   include/linux/mlx5/mlx5_ifc_macros.h:16:59: note: expanded from macro '__mlx5_bit_sz'
-      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
-         |                                                           ^
-   include/uapi/linux/byteorder/little_endian.h:40:53: note: expanded from macro '__cpu_to_be32'
-      40 | #define __cpu_to_be32(x) ((__force __be32)__swab32((x)))
-         |                                           ~~~~~~~~~~^~~
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:2: error: no member named 'order_write_after_write_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:2: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:45:10: note: expanded from macro 'MLX5_SET'
-      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
-         |                        ^                   ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:24:60: note: expanded from macro '__mlx5_dw_mask'
-      24 | #define __mlx5_dw_mask(typ, fld) (__mlx5_mask(typ, fld) << __mlx5_dw_bit_off(typ, fld))
-         |                                                            ^                      ~~~
-   note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
-   include/linux/stddef.h:16:32: note: expanded from macro 'offsetof'
-      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
-         |                                 ^                        ~~~~~~
-   include/uapi/linux/byteorder/little_endian.h:40:53: note: expanded from macro '__cpu_to_be32'
-      40 | #define __cpu_to_be32(x) ((__force __be32)__swab32((x)))
-         |                                                     ^
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:34: error: no member named 'order_write_after_write_umr' in 'struct mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:21: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:45:65: note: expanded from macro 'MLX5_SET'
-      44 |         cpu_to_be32((be32_to_cpu(*((__be32 *)(p) + __mlx5_dw_off(typ, fld))) & \
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
-         |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
-      46 |                      << __mlx5_dw_bit_off(typ, fld))); \
-         |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:23:66: note: expanded from macro '__mlx5_mask'
-      23 | #define __mlx5_mask(typ, fld) ((u32)((1ull << __mlx5_bit_sz(typ, fld)) - 1))
-         |                                                                  ^
-   include/linux/mlx5/mlx5_ifc_macros.h:16:59: note: expanded from macro '__mlx5_bit_sz'
-      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
-         |                                                           ^
-   include/uapi/linux/byteorder/little_endian.h:40:53: note: expanded from macro '__cpu_to_be32'
-      40 | #define __cpu_to_be32(x) ((__force __be32)__swab32((x)))
-         |                                           ~~~~~~~~~~^~~
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:34: error: no member named 'order_write_after_write_umr' in 'struct mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:21: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:46:34: note: expanded from macro 'MLX5_SET'
-      44 |         cpu_to_be32((be32_to_cpu(*((__be32 *)(p) + __mlx5_dw_off(typ, fld))) & \
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
-         |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      46 |                      << __mlx5_dw_bit_off(typ, fld))); \
-         |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:22:62: note: expanded from macro '__mlx5_dw_bit_off'
-      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
-         |                                                              ^
-   include/linux/mlx5/mlx5_ifc_macros.h:16:59: note: expanded from macro '__mlx5_bit_sz'
-      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
-         |                                                           ^
-   include/uapi/linux/byteorder/little_endian.h:40:53: note: expanded from macro '__cpu_to_be32'
-      40 | #define __cpu_to_be32(x) ((__force __be32)__swab32((x)))
-         |                                           ~~~~~~~~~~^~~
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:2: error: no member named 'order_write_after_write_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-      78 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-         |         ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:2: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:46:11: note: expanded from macro 'MLX5_SET'
-      46 |                      << __mlx5_dw_bit_off(typ, fld))); \
-         |                         ^                      ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:22:70: note: expanded from macro '__mlx5_dw_bit_off'
-      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
-         |                                                                      ^                   ~~~
-   note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
-   include/linux/stddef.h:16:32: note: expanded from macro 'offsetof'
-      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
-         |                                 ^                        ~~~~~~
-   include/uapi/linux/byteorder/little_endian.h:40:53: note: expanded from macro '__cpu_to_be32'
-      40 | #define __cpu_to_be32(x) ((__force __be32)__swab32((x)))
-         |                                                     ^
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:2: error: no member named 'pci_relaxed_ordered_read_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
-         |         ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:26: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |                                 ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:62:62: note: expanded from macro 'MLX5_GET'
-      62 | #define MLX5_GET(typ, p, fld) ((be32_to_cpu(*((__be32 *)(p) +\
-         |                                                              ^
-      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
-         |                    ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: expanded from macro '\
-   __mlx5_dw_off'
-      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
-         |                                  ^                   ~~~
-   note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
-   include/uapi/linux/byteorder/little_endian.h:41:59: note: expanded from macro '__be32_to_cpu'
-      41 | #define __be32_to_cpu(x) __swab32((__force __u32)(__be32)(x))
-         |                                                           ^
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
-   include/linux/mlx5/mlx5_ifc_macros.h:41:11: note: expanded from macro 'MLX5_SET'
-      41 |         u32 _v = v; \
-         |                  ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:34: error: no member named 'pci_relaxed_ordered_read_umr' in 'struct mlx5_ifc_cmd_hca_cap_bits'
-      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:45: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:63:53: note: expanded from macro 'MLX5_GET'
-      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
-         |                                                     ^
-   include/linux/mlx5/mlx5_ifc_macros.h:22:62: note: expanded from macro '__mlx5_dw_bit_off'
-      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
-         |                                                              ^
-   include/linux/mlx5/mlx5_ifc_macros.h:16:59: note: expanded from macro '__mlx5_bit_sz'
-      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
-         |                                                           ^
-   include/linux/mlx5/mlx5_ifc_macros.h:41:11: note: expanded from macro 'MLX5_SET'
-      41 |         u32 _v = v; \
-         |                  ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:2: error: no member named 'pci_relaxed_ordered_read_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
-         |         ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:26: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |                                 ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:63:30: note: expanded from macro 'MLX5_GET'
-      63 | __mlx5_dw_off(typ, fld))) >> __mlx5_dw_bit_off(typ, fld)) & \
-         |                              ^                      ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:22:70: note: expanded from macro '__mlx5_dw_bit_off'
-      22 | #define __mlx5_dw_bit_off(typ, fld) (32 - __mlx5_bit_sz(typ, fld) - (__mlx5_bit_off(typ, fld) & 0x1f))
-         |                                                                      ^                   ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: expanded from macro '__mlx5_bit_off'
-      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
-         |                                   ^                                      ~~~
-   include/linux/stddef.h:16:32: note: expanded from macro 'offsetof'
-      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
-         |                                 ^                        ~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:41:11: note: expanded from macro 'MLX5_SET'
-      41 |         u32 _v = v; \
-         |                  ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:34: error: no member named 'pci_relaxed_ordered_read_umr' in 'struct mlx5_ifc_cmd_hca_cap_bits'
-      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:45: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:64:18: note: expanded from macro 'MLX5_GET'
-      64 | __mlx5_mask(typ, fld))
-         |                  ^
-   include/linux/mlx5/mlx5_ifc_macros.h:23:66: note: expanded from macro '\
-   __mlx5_mask'
-      23 | #define __mlx5_mask(typ, fld) ((u32)((1ull << __mlx5_bit_sz(typ, fld)) - 1))
-         |                                                                  ^
-   include/linux/mlx5/mlx5_ifc_macros.h:16:59: note: expanded from macro '__mlx5_bit_sz'
-      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
-         |                                                           ^
-   include/linux/mlx5/mlx5_ifc_macros.h:41:11: note: expanded from macro 'MLX5_SET'
-      41 |         u32 _v = v; \
-         |                  ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:2: error: no member named 'pci_relaxed_ordered_read_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
-         |         ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:2: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:43:20: note: expanded from macro 'MLX5_SET'
-      43 |         *((__be32 *)(p) + __mlx5_dw_off(typ, fld)) = \
-         |                           ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: expanded from macro '__mlx5_dw_off'
-      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
-         |                                  ^                   ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:17:35: note: expanded from macro '__mlx5_bit_off'
-      17 | #define __mlx5_bit_off(typ, fld) (offsetof(struct mlx5_ifc_##typ##_bits, fld))
-         |                                   ^                                      ~~~
-   include/linux/stddef.h:16:32: note: expanded from macro 'offsetof'
-      16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
-         |                                 ^                        ~~~~~~
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:2: error: no member named 'pci_relaxed_ordered_read_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
-      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
-         |         ^                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:2: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:44:45: note: expanded from macro 'MLX5_SET'
-      44 |         cpu_to_be32((be32_to_cpu(*((__be32 *)(p) + __mlx5_dw_off(typ, fld))) & \
-         |                                                    ^                  ~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:19:34: note: expanded from macro '__mlx5_dw_off'
-      19 | #define __mlx5_dw_off(typ, fld) (__mlx5_bit_off(typ, fld) / 32)
-         |                                  ^                   ~~~
-   note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
-   include/uapi/linux/byteorder/little_endian.h:40:53: note: expanded from macro '__cpu_to_be32'
-      40 | #define __cpu_to_be32(x) ((__force __be32)__swab32((x)))
-         |                                                     ^
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
->> drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:79:34: error: no member named 'pci_relaxed_ordered_read_umr' in 'struct mlx5_ifc_cmd_hca_cap_bits'
-      79 |         MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:10:21: note: expanded from macro 'MLX5_HCA_CAP_ALLOW'
-      10 |         MLX5_SET(cap, dst, fld, MLX5_GET(cap, src, fld))
-         |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:45:30: note: expanded from macro 'MLX5_SET'
-      44 |         cpu_to_be32((be32_to_cpu(*((__be32 *)(p) + __mlx5_dw_off(typ, fld))) & \
-         |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      45 |                      (~__mlx5_dw_mask(typ, fld))) | (((_v) & __mlx5_mask(typ, fld)) \
-         |                      ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      46 |                      << __mlx5_dw_bit_off(typ, fld))); \
-         |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/mlx5/mlx5_ifc_macros.h:24:52: note: expanded from macro '__mlx5_dw_mask'
-      24 | #define __mlx5_dw_mask(typ, fld) (__mlx5_mask(typ, fld) << __mlx5_dw_bit_off(typ, fld))
-         |                                                    ^
-   note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
-   include/linux/mlx5/mlx5_ifc_macros.h:16:59: note: expanded from macro '__mlx5_bit_sz'
-      16 | #define __mlx5_bit_sz(typ, fld) sizeof(__mlx5_nullp(typ)->fld)
-         |                                                           ^
-   include/uapi/linux/byteorder/little_endian.h:40:53: note: expanded from macro '__cpu_to_be32'
-      40 | #define __cpu_to_be32(x) ((__force __be32)__swab32((x)))
-         |                                           ~~~~~~~~~~^~~
-   include/uapi/linux/swab.h:115:54: note: expanded from macro '__swab32'
-     115 | #define __swab32(x) (__u32)__builtin_bswap32((__u32)(x))
-         |                                                      ^
-   fatal error: too many errors emitted, stopping now [-ferror-limit=]
-   20 errors generated.
+I do think that's doable. Daniel suggested to keep that complexity
+out of the kernel and make it the job of userspace to delete rules
+before two rotations take place. That has some merit, too. At the
+end of the day userspace is controlling the key rotation cadence.
 
+Either approach is going to work for me.
 
-vim +78 drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c
-
-    54	
-    55	static int mlx5_adversarial_filter_general(struct mlx5_core_dev *dev, void *dst,
-    56						   void *src)
-    57	{
-    58		int err;
-    59	
-    60		memset(dst, 0, MLX5_UN_SZ_BYTES(hca_cap_union));
-    61	
-    62		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, page_request_disable);
-    63		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vhca_resource_manager);
-    64		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, hca_cap_2);
-    65		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, event_on_vhca_state_teardown_request);
-    66		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, event_on_vhca_state_in_use);
-    67		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, event_on_vhca_state_active);
-    68		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, event_on_vhca_state_allocated);
-    69		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, event_on_vhca_state_invalid);
-    70		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vhca_id);
-    71		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_srq_sz);
-    72		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_qp_sz);
-    73		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, event_cap);
-    74		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_qp);
-    75		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_srq);
-    76		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_sgl_for_optimized_performance);
-    77		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_cq_sz);
-  > 78		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, order_write_after_write_umr);
-  > 79		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read_umr);
-    80		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_cq);
-    81		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, mkc_order_write_after_write_ro);
-    82		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, relaxed_ordering_read_pci_enabled);
-    83		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_mkey);
-    84		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, terminate_scatter_list_mkey);
-    85		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, fast_teardown);
-    86		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_eq);
-    87		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_indirection);
-    88		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, fixed_buffer_size);
-    89		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, force_teardown);
-    90		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, umr_extended_translation_offset);
-    91		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_klm_list_size);
-    92		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, qpc_extension);
-    93		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_ra_req_dc);
-    94		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vnic_env_cq_overrun);
-    95		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_ra_res_dc);
-    96		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, release_all_pages);
-    97		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, roce_accl);
-    98		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_ra_req_qp);
-    99		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_ra_res_qp);
-   100		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, end_pad);
-   101		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, cc_query_allowed);
-   102		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, cc_modify_allowed);
-   103		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, cache_line_128byte);
-   104		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, rts2rts_qp_counters_set_id);
-   105		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vnic_env_int_rq_oob);
-   106		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, sbcam_reg);
-   107		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, qcam_reg);
-   108		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, gid_table_size);
-   109	
-   110		/* Values outside of [0, 4] range are unexpected. */
-   111		err = MLX5_HCA_CAP_CHECK(cmd_hca_cap, gid_table_size, 0, 4);
-   112		if (err)
-   113			return err;
-   114	
-   115		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, out_of_seq_cnt);
-   116		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vport_counters);
-   117		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, retransmission_q_counters);
-   118		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, debug);
-   119		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, modify_rq_counter_set_id);
-   120		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, rq_delay_drop);
-   121		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_qp_cnt);
-   122		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pkey_table_size);
-   123		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vport_group_manager);
-   124		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vnic_env_queue_counters);
-   125		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, ets);
-   126		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, nic_flow_table);
-   127		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, mcam_reg);
-   128		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pcam_reg);
-   129		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, local_ca_ack_delay);
-   130		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, enhanced_error_q_counters);
-   131		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, beacon_led);
-   132		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, port_type);
-   133		/* 0 is invalid, 8 is for MLX5_MAX_PORTS */
-   134		MLX5_HCA_CAP_CLAMP(cmd_hca_cap, num_ports, 1, 8);
-   135		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_msg);
-   136		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_tc);
-   137		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, dcbx);
-   138		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, general_notification_event);
-   139		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, stat_rate_support);
-   140		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_sync_for_fw_update_event);
-   141		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, cqe_version);
-   142		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, umr_modify_entity_size_disabled);
-   143		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, umr_modify_atomic_disabled);
-   144		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, umr_indirect_mkey_disabled);
-   145		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, umr_fence);
-   146		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, cmdif_checksum);
-   147		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, sho);
-   148		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, qos);
-   149		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, eth_net_offloads);
-   150		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, roce);
-   151		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, atomic);
-   152		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, cq_moderation);
-   153		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, cq_period_mode_modify);
-   154		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, cq_period_start_from_cqe);
-   155		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, apm);
-   156		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, umr_ptr_rlky);
-   157		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, qp_packet_based);
-   158		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pkv);
-   159		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, rc);
-   160		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, uar_4k);
-   161		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, fl_rc_qp_when_roce_disabled);
-   162		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_pg_sz);
-   163		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, bf);
-   164		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, driver_version);
-   165		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, mkey_by_name);
-   166		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_bf_reg_size);
-   167		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, disciplined_fr_counter);
-   168		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, qp_error_syndrome);
-   169		MLX5_HCA_CAP_CLAMP(cmd_hca_cap, num_lag_ports, 0, 1);
-   170		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_wqe_sz_sq);
-   171		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, icm_mng_function_id_mode);
-   172		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, tis_tir_td_order);
-   173		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_wqe_sz_rq);
-   174		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, query_host_net_function_num_max);
-   175		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_qp_mcg);
-   176		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_mcg);
-   177		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_transport_domain);
-   178		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pci_relaxed_ordered_read);
-   179		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_pd);
-   180		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, dp_ordering_ooo_all_ud);
-   181		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, dp_ordering_ooo_all_uc);
-   182		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, dp_ordering_ooo_all_xrc);
-   183		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, dp_ordering_ooo_all_dc);
-   184		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, dp_ordering_ooo_all_rc);
-   185		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, pcie_reset_using_hotreset_method);
-   186		MLX5_HCA_CAP_ALLOW(cmd_hca_cap,
-   187				   pci_sync_for_fw_update_with_driver_unload);
-   188		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vnic_env_cnt_steering_fail);
-   189		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vport_counter_local_loopback);
-   190		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, q_counter_aggregation);
-   191		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, q_counter_other_vport);
-   192		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, nic_receive_steering_discard);
-   193		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, receive_discard_vport_down);
-   194		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, transmit_discard_vport_down);
-   195		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, eq_overrun_count);
-   196		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, invalid_command_count);
-   197		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, quota_exceeded_count);
-   198		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_flow_counter_bulk);
-   199		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_rq);
-   200		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_sq);
-   201		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_tir);
-   202		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, basic_cyclic_rcv_wqe);
-   203		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_rqt);
-   204		MLX5_HCA_CAP_CLAMP(cmd_hca_cap, log_max_rqt_size, 0, 13);
-   205		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vnic_env_cnt_bar_uar_access);
-   206		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vnic_env_cnt_odp_page_fault);
-   207		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, roce_rw_supported);
-   208		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_wq_sz);
-   209		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, vhca_state);
-   210		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_vlan_list);
-   211		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_current_mc_list);
-   212		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_current_uc_list);
-   213		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, sq_ts_format);
-   214		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, rq_ts_format);
-   215		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, steering_format_version);
-   216		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, create_qp_start_hint);
-   217		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, ats);
-   218		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, cross_vhca_rqt);
-   219		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_uctx);
-   220		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_num_eqs);
-   221		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_uar_page_sz);
-   222		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_geneve_tlv_options);
-   223		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_geneve_tlv_option_data_len);
-   224		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_dci_stream_channels);
-   225		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, log_max_dci_errored_streams);
-   226		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, crossing_vhca_mkey);
-   227		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, native_port_num);
-   228		MLX5_HCA_CAP_CLAMP(cmd_hca_cap, num_vhca_ports, 0, 1);
-   229		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, sw_owner_id);
-   230		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_num_of_monitor_counters);
-   231		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, num_ppcnt_monitor_counters);
-   232		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, num_q_monitor_counters);
-   233		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, apu);
-   234		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, uctx_cap);
-   235		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, num_total_dynamic_vf_msix);
-   236		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, min_dynamic_vf_msix_table_size);
-   237		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, data_direct);
-   238		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, max_dynamic_vf_msix_table_size);
-   239		MLX5_HCA_CAP_ALLOW64(cmd_hca_cap, vhca_tunnel_commands);
-   240	
-   241		MLX5_SET(cmd_hca_cap, dst, num_of_uars_per_page, MLX5_UARS_IN_PAGE);
-   242	
-   243		MLX5_HCA_CAP_ALLOW(cmd_hca_cap, flow_counter_bulk_alloc);
-   244	
-   245		err = MLX5_HCA_CAP_CHECK(cmd_hca_cap, log_pg_sz,
-   246					 MLX5_ADAPTER_PAGE_SHIFT,
-   247					 MLX5_ADAPTER_PAGE_SHIFT);
-   248		if (err)
-   249			return err;
-   250	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+-Todd
