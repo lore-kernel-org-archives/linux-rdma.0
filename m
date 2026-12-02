@@ -1,92 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234029;
-	b=28CCxSeUj9tII4F239aCkDrskg5k5Q9z8CahZa+QoBBAwgMnZc45GT4UR/DjGNvI/Eeu
-	 3ySS+bsMCYCg9lkMfYIrhqltgLlr9NAtgaGhEG59NTLMnXy+83s+7Xn7OUgbh+i8s1PZ2
-	 drDORXuxAI69+iOnYOb+CwZuI5kj0vLXcRnHIpjlM8mvEgsoXlNF9tB2feROpR3ocVPqy
-	 m1vnkpttLGLYDZfQ7FixYuxYtBYgyrt0+QOvugxOSvkpJ44wNkwTrbHapiSV1qpBHtos4
-	 Rtx1B3o6HXmzhNoBVrZvPwo4Go2IDrLY9eER5kz0LsJ3dsX55yXF8eZkHIua3001rcg==
+	t=1796234360;
+	b=QgcZX/DlKgHwfzgv1R8SYoYCJkCLfEgmK7UMog9G3AfSJYXy5coeZ2G8e6370WseWnR1
+	 TmLmqSnI2IyDq0u9sxugb3XIlCqMg6SZb7FS6OyI+o8V1DQxFtvPMF6/k5+nQ319uFQna
+	 +CFvPpDvUfwbLYc6dWPxXn3YkkGN82p+xeUy+Flh1EKNSuShLqtcQIyVUjZaBFWOiXMJh
+	 i9vJZ7LMTd5WxZNDQz2BUiiDEHbXsuPMJBJS0ud2FkNyoqgCIIuI6PcjGABSNi3p6S6Ka
+	 iEgsZXXGdVHUxUn7PJmQs3V6NoNGWyCXkGnMXK3D824+aErrPVn5esV/oQTtvunVUlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234360;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LhThSFLCFVPYEDStsUF46dh/abfuAWyq5KSraMtBEAU=;
-	b=NPEhBvyyvSL866BiWYZj1pgfxhide8oF/kWB/3YsClVVasx3XS7zSqmdEsbsf4pizd1r
-	 opObv731Tk2Zu+KMUG+5hJuxVmJtTpdkK6Lnmd/SFeqTO+0Ie1O310AQjRWXYERvfly6Z
-	 bvR1UKQ2dE5+AeAWohkhF37grJvblsajjM2hGViQpIOJ7VKNyf2S0SiCBG54b2q0acKRP
-	 w9rOHhOTWw9HdQpnTZtqaHdV/LGxKQiHz680uednf46I8y1tlohWzC8LBosgKwIgM2m1O
-	 R/AIEvoZvsoEO3MeJR6WyHGn33J3RHIQVNfLBJ+L8yVodEbNLqn4nyupClqh/1RsdWQ==
+	bh=cUQSNTA9tzrCZyUbZNDRfJBy2drVzp2dkawB8wYlexw=;
+	b=XYY9Ykl0zuJ9KMk7tbrAulw+yldGxbNT87b5+doeqfKVKnEyo55nVHgeMp0gcGQwLs7d
+	 Ke1kPfqWhI2FfhLVZWPtKO7qwgRPJEK69J1wz73bVDnAvClgw8HOWmuXomNk2MvTZIQoU
+	 Q4CwzyIdlY7Dcoy4vFOtqRQA/FXmwTXfYgwRB4vdQzf2RpUsxzJmjp2/EKmHxQDxwwAeb
+	 /hShkxthQG9033lZXFzxISl96lK44Sllac4FeMStV/b1Um86GKKBPXgKZimz02Mx8MXOt
+	 lBmYPhc3wGrvf0XVHfYaOIUVtSHEokO2iQAn0jutqpzubYKM79tEQYhT97/Coue3vTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YO+YviZ4;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODFzHYhw;
+	arc=none smtp.remote-ip=74.125.229.137
+Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EDC606A32C
-	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 17:53:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14EDC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0D9606A339
+	for <linux-rdma@vger.kernel.org>; Wed,  2 Dec 2026 17:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0D9606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YO+YviZ4
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55d03bfd477so147114471cf.1
-        for <linux-rdma@vger.kernel.org>; Wed, 02 Dec 2026 09:53:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODFzHYhw
+Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-19305bcb6d5so1845293c88.0
+        for <linux-rdma@vger.kernel.org>; Wed, 02 Dec 2026 09:59:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796234027; x=1796838827; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796234359; x=1796839159; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LhThSFLCFVPYEDStsUF46dh/abfuAWyq5KSraMtBEAU=;
-        b=YO+YviZ4bgbLnQvSj7rde72+btERg43KzQ9YY988QV7c//CQv1IvogFkim6WdeFlsP
-         S3JRHc0qUG2zr4poBNU+yoxYTIROkcEDeE8t5nYunWkHyDNsCtmQqLb0tcZkVIfwAGLL
-         ngtw2Ts1UuyqD3RhMQAbhJu2ob67ZdDolbC4pScLiWUI8jxMD7oa1usmCJ+L5JZf+JYb
-         ohHq/0b/8HR4kjg0ZLpfuCL5PUTuwFUW4P9iVOngMGHEStI5V1BTJMa0H9NKSHuTRknJ
-         BbZBCIoQGi1O03DwhrUI7xCMDjS4Wd3Monea34HVlNlnV3ugQG5M/YQQfaQYZCm6NI7q
-         8oGg==
+        bh=cUQSNTA9tzrCZyUbZNDRfJBy2drVzp2dkawB8wYlexw=;
+        b=ODFzHYhwWRbUFjlqb3sjP1vgE0BK14CPGhx+HxaL0B8KbDksSxzMkGZvrgUEZKzrS+
+         BhJ0tzAjtIUce30U6NhebbElxWYiHjlaqTuY2mtptXiLoCxozb4LyYUhmvVRXcJqXuP7
+         quuMTIT3rH/zfhrwWN+65SJphBW9iroAnyEeMS8N1lSQEB06gGkEGVQHu/UIMxUTcK8d
+         w75Gq2KSUq2PC610O7YAn/RO7VdUxKssJFQQLEAthbrZ5tok4UaZf16mCYDZ7a7Y1W6d
+         57eU9MWeCDhZVY2zWGz0pw/7fQ0PXF93ftFKbZYzE7h1EmnObaR6hlZUJlCN4IAjMr8b
+         wPnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796234027; x=1796838827;
+        d=1e100.net; s=20260707; t=1796234359; x=1796839159;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LhThSFLCFVPYEDStsUF46dh/abfuAWyq5KSraMtBEAU=;
-        b=dcyfVW6oqsj0gAYa2yV4y7akzUGoB1ptAsUwn4A2RguvNZqrcr+8gr00n2LL7Em1pN
-         bTHorxaxjn4ivLzkBpCbjY94MTgd4zuLBgLrLCXBzhA9Jp6+gjyTz1D+TEIlhkcVaro0
-         id+g/RBW54gz57dYkJffAxv+kv2533eW/+W+tsXDHcRRHtOcclyGujeNE5cLSR3SJFFJ
-         Y/PWHoqhEQnFRDMj7lR7V24hBcDVdbV6XCb/YSVKxDRikNhWD2bAe9ogcsJhEx4cDOcK
-         nHO+bgbrr6KHzXxmwLHCMnRUK26CVBrgDRs4qXcXJDYL2gOifKDhHboNTVcJp5qCx8dN
-         lPhQ==
-X-Forwarded-Encrypted: i=1; AL+hErEaX01r7D3Wa5IV5Tyz9o6AdTzbgQ3ceR/ifTi0IZBXmCovg4gjMMEi47pp2QmDXpWGXWxM05jSJ/Cu@vger.kernel.org
-X-Gm-Message-State: APuU4Z+/GBvlf33GOwsI2oM5310Nc9eHRHB3szEQjfxYZYf22EuCy4nR
-	2sixRsHeOda9MZWekilDagzCm6YaNr5Kw9qNfqTZiw9n1LwD/UJpoBLFKRzEdeoiV5s=
-X-Gm-Gg: AZFdTZfnNCNpoBwg+z+o45GDEGBE+d7yCcuI3yIgRTppOIseJFA/ZIzorPcYaw+RJyT
-	n6QxJPRF9b0lOaDcqgJXXfwt88orMk9XOJ5pvQ8Rw/+kb2p/27tNsYdB0zbxhvg+X2cXmYxq1xm
-	LbrcYPGLMN3jSV+/+eEikHzCZz72+2nkZF6+jH8SNe+9s4w+O+lLOR7xxWAAnf9VBIGPbhoqdmz
-	pYf+eXaZEF2yW634FgRJQHBiuqgef3PcY5Zx4mdnnY/nk8ndSiXbW7guYzlzforZJUKGOSTzn8T
-	94s2DID9Fij74VCj+49Wu8QCbZU11bWiNVSBubEckJe4+UA3CaAOtXIhYWR06TV9NmCtX46r5se
-	bCjlfkUAcUJB+0E6hCIpA/DOcSvDcDxshDXXsSDW1goAVrk6ZYMSFYPzqwlWbOcZZtq6jqTnoz3
-	lA6lI1/XmBUBsQ2IEY5JOBA1HVCTJjDm4/HPIaAStpEDctW4zLYxcGtSa4J4fGXSUE0v2A49xox
-	Pb0Hl5/Byw2BoYt/LhLIyvkND4omSJ7gkU9piXTXU57rleQt1Zj5h80lKb9ZNepW1QiN2YRx4vc
-	XKotw1vmoCrroRqxeGcXLHFpn97JUi1J5ubhzIhbzWC59bMSRbWxqmZAPMU6HnPNjPjaOvtln1r
-	Cwsjcq4KsceFRCcNpjzc2BQ==
-X-Received: by 2002:ac8:6906:0:b0:53f:8b7e:c0e with SMTP id d75a77b69052e-55d76a27fabmr694221261cf.24.1796234026922;
-        Wed, 02 Dec 2026 09:53:46 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7887b610sm337047781cf.23.2026.12.02.09.53.46
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 09:53:46 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Bernard Metzler <bernard.metzler@linux.dev>,
+        bh=cUQSNTA9tzrCZyUbZNDRfJBy2drVzp2dkawB8wYlexw=;
+        b=zwdglwUcladwBHmTIB4Ht8q7zs70AlkA/axLUlJ+ukeQ1S5nUqTu0kN1Vle4JmH2qP
+         4z28NRJ8Ibl9muhpYSw+WfGmAkXbup+sNCqP8jcPPsC/6aiEYkPuydMhe96x1QD0a5UD
+         IN7sUYuJdPlK8SKRCFR4NT+3ufShkr8uFT8UmBFpXlAnZakaoibNqy4pNctdoEXCZPHw
+         z04p3+JjZYnn1o4uEi3QW6FQA0bTlX6nKRaai0dpQhsXf7zkZ3Fv+adtaIkWe0ncdVv9
+         VEy2OBPZ2f6UiP/ae8tfb/+Z2p2IZrBt8oBpV11UeMfUzUdkS+OIq1qoapyBqckosdPa
+         GdJA==
+X-Forwarded-Encrypted: i=1; AL+hErF1y8bLdRCU6CO171m1bLt+jfC4G/dc2az51xGM3HV0SaT7oBD+DZfGJj1SmgrBJGW31TujmJ4aaEMj@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hhKNDYVwFhlwupXZm8bg+rR0XNw2gHd42ZrXUEqA1blerTqKp
+	SS9MOF81B2A007X6/SsQ5+TZ9eZJvhKxs7FebpvkD8Td6FfYfiRsg9Uy
+X-Gm-Gg: AZFdTZfPfuEkRgB6CC4o/sHErBg7rvkCmlWgjV2Ep3zJziXot71s5yEAAdmu0K6aRxR
+	3D0C+RQjCU2m+rt5mHLd6mAfz2IKoNvxJRmoRZ3zkh7nuuqpWqm3Iy1Be6X9a4j8GS0dZv0N01C
+	UE3zZnljxMYV1TfgsLVaPJlNCt4CStTcBDnJBQ8ldhSD+0v9e6GcSnImuLXRbE6Wb0Kxf44xHME
+	dbJ830ZYEmpDIFBp1XAgJnRQsmcPyaO1X3sUIVQ3foO8ERcbafa75mmVfW0Z3w62vc3O0i2TV6h
+	ZbYGgbI6MX3K4MLeNS2wFp7rmviqFZhKDDobnPJDTHods2N0JMmAxFa2vwbkhU6fks+/s9Nb9Aj
+	5stqLnCgJbx4FvgLfPfpJsGHEI9BvqSP9uCAATkkH/3s0oi3eJY5bs5966rzLz4OZBs6GdZwBgi
+	yCDU+x3XezeU3P8M8dZugTIJkpinbJeAGK/h0j42WHOOUepPG9RFXf+UR5cJjY3D8BrdWOt1xNC
+	nKycN9R0hcYPUBIS82HpN3Ej1gCHu8eL6NOJxBahDU72KUvh+yVJbM7P1cbiZ0Jw8KB4JpuUViP
+	uUH+viEQFjD89ZowjJsFUVrQi7NPv9qjLD02MQp3ZVvprFiTbG7+KBtW
+X-Received: by 2002:a05:7301:6188:10b0:386:9ba8:2864 with SMTP id 5a478bee46e88-3869ba82acfmr33514669eec.0.1796234358897;
+        Wed, 02 Dec 2026 09:59:18 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm152475446eec.11.2026.12.02.09.59.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:59:18 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: "D. Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 rdma-rc] RDMA/iwcm: Handle CLOSE before passive establishment
-Date: Wed,  2 Dec 2026 12:53:45 -0500
-Message-ID: <20261202175345.70627-1-bugs@stellman-greene.com>
+	linux-s390@vger.kernel.org,
+	syzbot+621fd56ba002faba6392@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH net] net/smc: close non-accepted sockets without holding the listen lock
+Date: Wed,  2 Dec 2026 17:59:08 +0000
+Message-ID: <20261202175908.4136866-1-zhangjiayi1014@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -99,158 +110,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+syzbot reports a possible deadlock when a listening SMC socket is
+closed:
 
-An accepted siw MPA v2 connection enters RDMA mode before it receives
-the peer's RTR frame. If that frame is malformed, siw reports CLOSE
-while the passive IWCM ID is still in CONN_RECV, and cm_close_handler()
-hits the BUG() for unexpected states:
+  WARNING: possible circular locking dependency detected
+  ...
+  is trying to acquire lock:
+  ((work_completion)(&new_smc->smc_listen_work)), at: __flush_work
+  but task is already holding lock:
+  (sk_lock-AF_SMC/1), at: smc_release+0x3a5/0x620 net/smc/af_smc.c:353
+  ...
+  -> #1 (sk_lock-AF_SMC/1):
+         lock_sock_nested+0x41/0xf0 net/core/sock.c:3909
+         smc_listen_out+0xf2/0x4b0 net/smc/af_smc.c:1941
+         ...
+         smc_listen_work+0x445/0x5040 net/smc/af_smc.c:2595
+  -> #0 ((work_completion)(&new_smc->smc_listen_work)):
+         ...
+         cancel_work_sync+0xcc/0xf0 kernel/workqueue.c:4795
+         smc_clcsock_release+0x5f/0xe0 net/smc/smc_close.c:29
+         __smc_release+0x5c2/0x880 net/smc/af_smc.c:318
+         smc_close_non_accepted+0xda/0x200 net/smc/af_smc.c:1871
+         smc_close_cleanup_listen net/smc/smc_close.c:45 [inline]
+         smc_close_active+0x4ff/0x11a0 net/smc/smc_close.c:228
+         __smc_release+0x634/0x880 net/smc/af_smc.c:294
+         smc_release+0x1fc/0x620 net/smc/af_smc.c:361
 
-[    4.767386] ------------[ cut here ]------------
-[    4.767396] kernel BUG at drivers/infiniband/core/iwcm.c:966!
-[    4.767406] Internal error: Oops - BUG: 00000000f2000800 [#1]  SMP
-[    4.770343] Modules linked in:
-[    4.770836] CPU: 0 UID: 0 PID: 60 Comm: kworker/u32:1 Not tainted 7.4.0-rc4-gf93eb7cfc4bf #14 PREEMPT(full)
-[    4.771994] Hardware name: linux,dummy-virt (DT)
-[    4.773423] Workqueue: iw_cm_wq cm_work_handler
-[    4.774044] pstate: 814000c5 (Nzcv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
-[    4.774971] pc : cm_work_handler+0xf40/0x1098
-[    4.775547] lr : cm_work_handler+0x240/0x1098
-[    4.776080] sp : ffff800080ac79b0
-[    4.776589] x29: ffff800080ac7b60 x28: ffff0000e8473600 x27: ffff0000e6d87a98
-[    4.777487] x26: 0000000000000000 x25: ffff0000e8473948 x24: ffff0000e6d87800
-[    4.778315] x23: ffff0000e8473548 x22: ffff0000e83af000 x21: ffff0000e6d87a90
-[    4.779282] x20: 1ffff00010158f38 x19: ffff0000e6d87800 x18: ffff0000c8726f78
-[    4.780155] x17: ffffd479c0827da0 x16: ffffd479c2b66c44 x15: 0000000000000000
-[    4.784111] x14: 0000000000000000 x13: 0000000000000000 x12: ffff700010158f27
-[    4.784937] x11: 1ffff00010158f26 x10: ffff700010158f26 x9 : dfff800000000000
-[    4.785840] x8 : 0000000000000003 x7 : 0000000000000001 x6 : ffff700010158f26
-[    4.786664] x5 : ffff800080ac7930 x4 : 1fffe0001cdb0f48 x3 : 0000000000000003
-[    4.787577] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000002
-[    4.788589] Call trace:
-[    4.789495]  cm_work_handler+0xf40/0x1098 (P)
-[    4.790774]  process_one_work+0x5f0/0xcb8
-[    4.791270]  worker_thread+0x3ac/0xaa0
-[    4.791781]  kthread+0x36c/0x420
-[    4.792361]  ret_from_fork+0x10/0x20
-[    4.792811] Code: 978e5ca5 17ffff33 978e5c73 17fffefa (d4210000)
-[    4.793544] ---[ end trace 0000000000000000 ]---
+smc_close_active() closes the sockets left on the accept queue of a
+listening socket with smc_close_cleanup_listen() while it holds the lock
+of the listening socket. Closing such a socket ends in
+smc_clcsock_release(), which waits for the socket's smc_listen_work
+with cancel_work_sync(). smc_listen_work() takes the lock of the
+listening socket in smc_listen_out(). Commit fd57770dd198 ("net/smc: wait
+for pending work before clcsock release_sock") added the
+cancel_work_sync(). Because smc_listen_work() holds the lock of the new
+socket, that commit made __smc_release() drop the socket's own lock
+before smc_clcsock_release(). smc_close_cleanup_listen() still calls it
+with the lock of the listening socket held.
 
-Handle CLOSE in CONN_RECV as a failed connection: move the ID to IDLE,
-clear the connect wait flag, report -ECONNRESET if the provider gave
-status zero, and wake any waiters. Also ignore an ESTABLISHED event that
-arrives after CLOSE or a destroy has already moved the ID to IDLE or
-DESTROYING.
+A socket on the accept queue has already passed that point:
+smc_listen_out() puts it on the queue under the listen lock and does not
+take that lock again. So this does not deadlock today, but lockdep
+cannot tell the listen works apart and reports the dependency on every
+such close.
 
-Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Close the non-accepted sockets after the listen lock is released,
+together with the flush of tcp_listen_work that is already done there,
+and take the lock again afterwards. The listening socket is already in
+SMC_CLOSED at this point. Since commit 185a4caeecab ("net/smc: fix
+TOCTOU race between smc_listen_out() and listener close"),
+smc_listen_out() checks the state under the listen lock and closes a
+new socket itself instead of queueing it, so the accept queue no longer
+grows. This patch depends on that commit. accept() and poll() cannot run on the
+socket any more because the last file reference is gone, so nothing
+else walks the accept queue while smc_close_cleanup_listen() empties it.
+
+Fixes: fd57770dd198 ("net/smc: wait for pending work before clcsock release_sock")
+Reported-by: syzbot+621fd56ba002faba6392@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=621fd56ba002faba6392
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
-Leon, here's v4 as a new thread with the full trace, like you asked.
+Tested with the syzbot C reproducer and the kernel config of the
+report, 5 QEMU instances of 10 minutes each: without the patch all 5
+report the lockdep splat; with the patch none of the 5 reports anything.
+The net selftests were not run.
 
-Here's what this patch is about. cm_close_handler() only expects CLOSE
-after the connection is established. When the peer sends a malformed RTR
-frame, siw reports CLOSE while the passive ID is still in CONN_RECV, and
-that lands in the BUG(). I didn't fix it in siw, because if siw reported
-ESTABLISHED with an error status instead, cm_conn_est_handler() would
-still move the ID to ESTABLISHED and the CMA would deliver
-RDMA_CM_EVENT_ESTABLISHED.
+Mahanta Jambigi's series "net/smc: keep clcsock until socket release"
+(net-next v3, posted 2026-12-01) adds a comment to
+smc_accept_dequeue() saying that the child and listener locks are held.
+With this patch that is no longer true on the cleanup path from
+smc_close_active(). The two do not conflict textually.
 
-The change in cm_conn_est_handler() is for an ESTABLISHED event that's
-already queued when CLOSE gets there first. It then arrives after the ID
-is IDLE or DESTROYING. I only saw that ordering with test-only delays in
-siw and IWCM.
+AI tools assisted with the analysis, the code and the changelog.
 
-Like in my last patch, to be 100% transparent about AI use: OpenAI GPT-6
-(Codex) found this while it was reproducing a different siw bug that my
-Quality Playbook skill
-(https://github.com/andrewstellman/quality-playbook) turned up, and
-GPT-6 drafted the fix. I used Claude Opus 5.5 to help me read the BUG()
-report and the code, and to help me write this up.
+ net/smc/smc_close.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-For the red-green test, the malformed RTR hit the BUG() above without
-the patch. With it, the server got RDMA_CM_EVENT_DISCONNECTED with
-status -104 and no BUG(). A valid RTR still got ESTABLISHED then
-DISCONNECTED, and rping finished three exchanges.
-
-I tested it on mainline ca20d5a011d3 (7.4.0-rc4) in arm64 QEMU with
-KASAN, with the peer running as uid 1000 and no capabilities. The
-unpatched BUG() above was at f93eb7cfc4bf.
-
-v4: no code change from v3; new thread, full trace, new description.
-v3: https://lore.kernel.org/r/20261130044601.28226-1-bugs@stellman-greene.com
-v2: https://lore.kernel.org/r/20261129135257.80754-1-bugs@stellman-greene.com
-v1: https://lore.kernel.org/r/20261129001745.78689-1-bugs@stellman-greene.com
-
-A reproducer is available on request.
-
- drivers/infiniband/core/iwcm.c | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/infiniband/core/iwcm.c b/drivers/infiniband/core/iwcm.c
-index 4b05867dad895..e03e97cd98c8b 100644
---- a/drivers/infiniband/core/iwcm.c
-+++ b/drivers/infiniband/core/iwcm.c
-@@ -843,9 +843,10 @@ static void cm_conn_req_handler(struct iwcm_id_private *listen_id_priv,
-  * FPDU mode.
-  *
-  * This event can only be received in the CONN_RECV state. If the
-- * remote peer closed, the ESTABLISHED event would be received followed
-- * by the CLOSE event. If the app closes, it will block until we wake
-- * it up after processing this event.
-+ * remote peer closes after establishment, ESTABLISHED is followed by
-+ * CLOSE. If it closes before establishment, CLOSE can arrive first.
-+ * If the app closes, it will block until we wake it up after processing
-+ * this event.
-  */
- static int cm_conn_est_handler(struct iwcm_id_private *cm_id_priv,
- 			       struct iw_cm_event *iw_event)
-@@ -861,6 +862,12 @@ static int cm_conn_est_handler(struct iwcm_id_private *cm_id_priv,
- 	 * from a callback handler is not allowed.
- 	 */
- 	clear_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
-+	if (cm_id_priv->state == IW_CM_STATE_IDLE ||
-+	    cm_id_priv->state == IW_CM_STATE_DESTROYING) {
-+		/* CLOSE or destroy won the race with passive establishment. */
-+		spin_unlock_irqrestore(&cm_id_priv->lock, flags);
-+		return 0;
-+	}
- 	BUG_ON(cm_id_priv->state != IW_CM_STATE_CONN_RECV);
- 	cm_id_priv->state = IW_CM_STATE_ESTABLISHED;
- 	spin_unlock_irqrestore(&cm_id_priv->lock, flags);
-@@ -950,6 +957,8 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
- 	struct ib_qp *qp;
- 	unsigned long flags;
- 	int ret = 0, notify_event = 0;
-+	bool wake_connect = false;
-+
- 	spin_lock_irqsave(&cm_id_priv->lock, flags);
- 	qp = cm_id_priv->qp;
- 	cm_id_priv->qp = NULL;
-@@ -960,6 +969,15 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
- 		cm_id_priv->state = IW_CM_STATE_IDLE;
- 		notify_event = 1;
+diff --git a/net/smc/smc_close.c b/net/smc/smc_close.c
+index 736abfb..2c98b77 100644
+--- a/net/smc/smc_close.c
++++ b/net/smc/smc_close.c
+@@ -225,9 +225,9 @@ again:
+ 			write_unlock_bh(&smc->clcsock->sk->sk_callback_lock);
+ 			rc = kernel_sock_shutdown(smc->clcsock, SHUT_RDWR);
+ 		}
+-		smc_close_cleanup_listen(sk);
+ 		release_sock(sk);
+ 		flush_work(&smc->tcp_listen_work);
++		smc_close_cleanup_listen(sk);
+ 		lock_sock(sk);
  		break;
-+	case IW_CM_STATE_CONN_RECV:
-+		/* The accepted connection closed before establishment. */
-+		cm_id_priv->state = IW_CM_STATE_IDLE;
-+		clear_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
-+		if (!iw_event->status)
-+			iw_event->status = -ECONNRESET;
-+		notify_event = 1;
-+		wake_connect = true;
-+		break;
- 	case IW_CM_STATE_DESTROYING:
- 		break;
- 	default:
-@@ -971,6 +989,8 @@ static int cm_close_handler(struct iwcm_id_private *cm_id_priv,
- 		cm_id_priv->id.device->ops.iw_rem_ref(qp);
- 	if (notify_event)
- 		ret = cm_id_priv->id.cm_handler(&cm_id_priv->id, iw_event);
-+	if (wake_connect)
-+		wake_up_all(&cm_id_priv->connect_wait);
- 	return ret;
- }
- 
+ 	case SMC_ACTIVE:
 -- 
 2.53.0
 
