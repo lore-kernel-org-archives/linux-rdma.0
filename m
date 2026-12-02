@@ -1,52 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244455;
-	b=X/U60tGTqIN4PLm5Tmfzrk2qpnsnRqvD67Gzxt6Dc4EDP4Vo1Qv8QTJrdJGLwNIFsS/j
-	 9aqh3NnsnxiybQ03uYv0XoLn5kxRa1o8K3yyGAEPp29e9fWcrKPM/he1iuScse+fCSqQA
-	 QDIkWTomvQy9iaHGLxTY31EKgUF/A3KpD1vA8+RI2MfdlLW7OfEi8pDEDu3Y3qPCC1FoO
-	 hZ08WTYE4/FmiAsihd/sFlruIzJbBwXmz3plKkP9VHIqHXIv5ezq3yGxdZrbVhk4x4pwx
-	 upcYx2x/TokJW3f3tMImDClbyPbV5+klB5In6shCqNWUB0vvQd1503QkmTP23fzRGHg==
+	t=1796244570;
+	b=VpwcMxf3lCVpeDKWpn67EVYilEFoA7Ghfkclf6qXZuQK9Q5JpS8bzodzfhnyafvk9vIT
+	 G+mEq2s/Cpf0Kl4Mo2XEqJNR9XtCgXafdd75W1qzeDTetwuilLdK2T8qp8ShAkDj4Npw7
+	 aYvbyiuMfMfbrS4UZJ6wpS7u83BB30ssBiywCHSLSWx5nMXw6xOST+6QWcJfhNCKrl62T
+	 CGjbh2eJusKdMn+Uci7CvQj1ALeIdLQeLz0uU6u3zcutAoTsYBArIsL2l2ymsATjKtpSv
+	 6yWbXB5LK1PSC3zsi+wz7KNmEf1t1jK82bukA8kTi0P0S/P3kCa/6OE2H5d/AFMDU/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244455;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4R39EuFPHQx0cTUlSGKP6YnfBPp7r31Mc96zLywZ4Ys=;
-	b=V32odkghde2eKi69dbEbyKUqxPl2m5z4UtndKL3D1oUQ0wMZYVV8oVgJsMoYpUII9tdG
-	 Erj8JMGer+vrz+Ytzdxh/AsycEiQvy8SXJPfUT8W37xwJZy0t71Zl0+m6BF+0S493jCqu
-	 rSgw/3Lt38vXElgQlceJ17VjNIONnQqajaddwFYG2zWFDQhoWYtEdu+7jEJXBJHO//n+w
-	 nd31jPsbUO0fgHuBl30/6HPwF+FuuBHX7EHde+MSqyIaGXPBFlkd8P+rGk/Pce66uuipt
-	 4+mDPUYO0OSTt39uN63JJxXEOFphPx80rYiUL17lTp33ckuYcY/TIdEoBRhKVRqJsjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244570;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2rNhGwyhrEO3oSAxUkC9r1bSd6oVxU+ZwaoT/FzET/0=;
+	b=zdntx+zm6JNaCizoBx+9OYASudI8G7gcAqfNgQaSS+5QOdXcHOeQpmEqedPZh0TYRVNt
+	 gtYCWZMHHGzJ0WZgOdCtbMpWWftw3yTXYu8u5hYDg6QyBypR49w4ISk4D6srr+f6wGsu5
+	 pZcVlLMPt92xRKQj8PNYiZxgPKtnQkMzm1RwK+Kzr6VIVHRU2dMjHp39KOgdScpmb0XeQ
+	 Pk6SoMPsxuobXsVgA+m+Evi47TG5Kof4gSo7z/t6DSScLPC4pX8J23sByAcfrtcA3K7wj
+	 LdNUQrgysZzaZyWElSTwA8FuTzhFx0OfYYdc91pcMbCiJgLQKlmH3Y0EclPiohDlXcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=tJvebl1T;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=m59B0ef7;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC74606A322;
-	Wed,  2 Dec 2026 20:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC74606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8210A606A322;
+	Wed,  2 Dec 2026 20:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8210A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=tJvebl1T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796244445; bh=REPUmJvX6xvxwQGon47wevCFzGkjqjkHdWGXTrPAME8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=tJvebl1T3JpKWjwACJFH4vZoQwTGWuXHSqj9MxFpqafUc4iW2DqQNZGjSIfuLedJ6
-	 uZJNHcferMUJuJbXNBM3htF6ZvDWjc13dT4Ib/eBDnwBRVkjImZP34nepuhl6Lx2+H
-	 /4yhlVvfrJDIG0h4oQMYFs+QU6Of7dmIMV2dp42ok1v+Q3XXPI55v/8CEZ1NdYCgXq
-	 tM0AAeKjThT3en6mPXascVQU3PKGFequNl/TCkl9zuYggvQns/49deUF7CodIERoGT
-	 33879WjWWU5iICbW3uSQOSySr+P0aDSLNFBNfGvHTXEEh9XsUaTCea61qF3NurVXm9
-	 wzd3yZvi7RJRA==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 8DDAC44C00EE;
-	Wed,  2 Dec 2026 21:47:23 +0100 (CET)
-Message-ID: <fa6f8511-ce1b-42f1-b057-a5d60a767290@corp.free.fr>
-Date: Wed, 2 Dec 2026 21:47:22 +0100
+	dkim=pass (3072-bit key, unprotected) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=m59B0ef7
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=2rNhGwyhrEO3oSAxUkC9r1bSd6oVxU+ZwaoT/FzET/0=; b=m59B0ef7m2Uq4uPGQWuuxxAzRz
+	kmujL9Q8LkiRci8oX5W9In4oBjLeHjI5JnPgdVdFSwhrwpcDkBLD6GMrWxlO5+6Y6J+J0PW3RHQEG
+	2H6IkqJY6QHGOJCykwpchLtTjUMN/FQFBr4GHQeMKdLG7069nLFg2LjMShgmG0m6oIz02eq5ssnzX
+	QolVkEYd2WBBhu+PQvzQhy8FIzXViCT4xq63OiJB/JMzMUI4ruGh8HeJAmL0RheAw0fONWOnRl/Ok
+	Xdlm/V4EfSgotYbtUOTdbkJIkE9t5ABuUSTzYcXjU773lvDGg2ctkrPRgvTL5AGL3Nw3o56EM17BX
+	1+P3Ve47Inli32DUgihtbpL/5GqMU6X1EqI6LU0fR2FSJ5gGpQn40MENLKCdluYy0DseoEWl7tdxY
+	Jxe/+9fkhrB/N1mGkuQtNDflpdUccwt8VlE6PId6heumYdnIAt3HgtiBkUPgR85BZWNq+OVQ8GRo3
+	eVENQZl5H/tFsX09DXRIhHV0;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xYrGS-00000000nm8-05wm;
+	Wed, 02 Dec 2026 20:49:20 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: metze@samba.org,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/2] smb: smbdirect: don't use the iWarp port mapper
+Date: Wed,  2 Dec 2026 21:49:10 +0100
+Message-ID: <cover.1796244426.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -56,60 +72,71 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
-To: Todd Bert Freed <toddfreed@meta.com>, Matthieu Baerts <matttbe@kernel.org>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
- <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
- Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Wei Wang <weiwan@google.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Qingfang Deng <qingfang.deng@linux.dev>,
- =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
- Hangbin Liu <hangbin.liu@linux.dev>
-References: <20261124221758.3230929-1-toddfreed@meta.com>
- <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
- <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Hi Paulo, hi Namjae, hi Jason, hi Leon,
 
+  - "RDMA/cma: introduce rdma_set_iwpm()" lets the upper layer decide
+    whether the iWarp port mapper is used for an rdma_cm_id. If iwpmd
+    is running, every listening and connecting iWarp cm_id gets its
+    port mapped, and a connect asks the remote iwpmd for the mapped
+    port of the remote listener. For kernel users with a well known
+    port, like smbdirect with port 5445, that's more harmful than
+    helpful: if the iwpmd state on both sides doesn't match the actual
+    listeners, e.g. a listener created before iwpmd was started, the
+    connection goes to a mapped port nobody listens on, while it works
+    fine without iwpmd.
 
-On 12/2/26 8:34 PM, Todd Bert Freed wrote:
-> Thanks for the heads-up. I've applied both, and the two series are
-> compatible, and can be applied in either order. All of the conflicts
-> are additive.
-> 
-> Is there some kind of change I can make, that allows both to be
-> exercised in CI? I don't think so, but please let me know if so.
+  - smbdirect uses rdma_set_iwpm(false), so iWarp devices always listen
+    on and connect to the requested port 5445.
 
+Jason, Leon: the first patch is needed by the smbdirect change, so I'd
+like to take it through the smb tree with your Ack, if that's fine
+with you, like "RDMA/core: introduce rdma_restrict_node_type()" for
+v7.0.
 
-thanks Todd for your action, let me know if I can make something on my side.
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
 
+Testing: two hosts with Intel E810 (irdma) in iWARP mode and iwpmd
+running on both. Without the patches iwpmd mapped the port of ksmbd's
+listener on 5445 and the connect of the client. With the patches
+neither side gets an iwpmd mapping and the mount connects to 5445,
+also with an unpatched client against a patched server. smbdirect
+over iWARP (cxgb4, irdma, siw) has also been running with these
+patches in our test setup since October, there without iwpmd.
 
->> Before sending a new version, please ping me to know what to put in
->> place there.
-> 
-> Will do. There will be a v4 of this series in the next couple of days.
-ack. a v4 is planned my side too for the end of week.
+Changes in v2 (thanks to the review by Sashiko):
 
--- Alexandre
+  - Patch 1: no Fixes tag anymore, only Cc: stable, as it only adds
+    a new function and the problem also exists before dce268ffcddc.
+    It now says that it's a prerequisite for the smbdirect patch.
+
+  - Patch 2: a note for stable, it needs patch 1, and before v7.1 a
+    backport has to call rdma_set_iwpm(false) in the client and in
+    ksmbd, where they create their rdma_cm_ids.
+
+  - Rebased on the current cifs-next, no code changes.
+
+v1: https://lore.kernel.org/linux-cifs/cover.1796142211.git.metze@samba.org/
+
+Base: paulo-linux/cifs-next (5449fa133d3a), the patches also apply
+cleanly to linux-rdma/for-next (a8671ee9bde1).
+
+Stefan Metzmacher (2):
+  RDMA/cma: introduce rdma_set_iwpm()
+  smb: smbdirect: don't use the iWarp port mapper
+
+ drivers/infiniband/core/cma.c      | 22 ++++++++++++++++++++++
+ drivers/infiniband/core/cma_priv.h |  1 +
+ drivers/infiniband/core/iwcm.c     |  7 +++++++
+ fs/smb/smbdirect/socket.c          | 12 ++++++++++++
+ include/rdma/iw_cm.h               |  1 +
+ include/rdma/rdma_cm.h             | 17 +++++++++++++++++
+ 6 files changed, 60 insertions(+)
+
+-- 
+2.43.0
+
