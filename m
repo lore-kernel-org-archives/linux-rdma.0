@@ -1,46 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299837;
-	b=WEIYWl13fyl7di2RZVUYx7A8GRvUGJ1c+ZVDd8msQ8raENdfDHXVoejQAMoQt1M8Sp/s
-	 B5PyVrAXZjU6lrBM4novYrei3f1WBLIw0nffB9qr1x8z3vNxKixCZcpunWXFHbz/1amwx
-	 uZ2cJoELwi/4X4asx3MMwVHH69k7AGzfLxAkjUEMqK99pDeS4Qyzs021YoEbTDUYNk5Mi
-	 E8WVXKF2IhNI581sIVDgbpVv5P3dZK0BbZY48MRv35AV38supWdzADeGivSoSht/G5OPY
-	 qvprgrxkM7H1TEqbZbGXOMrGBWtXnjJb4u4GyJMLBDZWICIkn0UF+RbUUzm67Db/h1g==
+	t=1796300064;
+	b=vWbWFBihOakAvecCi9BA20H5sZnNofzazl3XGUkWzPz0z2lSFZjrdzXK2bCKowxQS7Pv
+	 lMpevTnbiQ56j6vEkdX69Zzvl715G7fUajRjVxUekcxB2m66t/ZFKlS0Bp9JyJ/YHgv6H
+	 vjtHCnu7W0/ZO54FF+TJZ4pURSpocy7ddGagqLTBoJuVqbqw6Fx8TYXm3+UTbNJA2N5ZU
+	 V0kf0HbEtEuN4bZXQo+vEt3B0hBR8o7cKZo3vrFuA1iHgNZKxuZGucOL9wn59EnFB/mlb
+	 xGFZ80uEp826YJ++iMy2ilK0AhclJW8ddD5x9dm7fwS6XjOP548w5xhuSyAYZ9Ana0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299837;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LjbZVXglEwYn39yezfPUXNCZfx2tvZxh4tIbEgmwOL0=;
-	b=cZsuIhtLaqoo6EL5UhuqrIBgyvskolN5j+0TsaWAdgeP0vIx2EbMdRieriztWLi9M19+
-	 r72zpDPWbceAsK1nK/oL3J8we6b/UbE5j4LG8Ihf18LFZNAqVxSH1hDB3jWprTx4yp6md
-	 8HBbl7b7ZJGA541C3DqWnEDqVvfoYsTEWuiXXWEexC7ZaYsXvre177KhrOEGTeJW6V6rS
-	 cMTZiIEFc+G7bSDtKRfwUmDhwDWrMPDOcaAqbGxBAR5aEqOa1L2mGLWW0wxzrJ+3ogPMN
-	 hPX/Sq+DCK6lOHxl7b4xZJDG5IVxzPO4upS2E0XWWyji8uWiuXwP7gXszL4SBA98y7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300064;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=8d3J7KO7do23c5JO0t9SrRiZNS0BdZ7/JtF0J7M4hpM=;
+	b=MwUxxG0tE9SifCy9pXrqWaKpjVNxJtZx+p7iJ4MfruWucPWUhjnXWTwjUFCN76yzwRIo
+	 jDOw7549QZ8nHzvXuMD3VGGvGn3pzKounK6P4a9nvaXpLO0hLnuIRAH2ZVj5jERVEsu9w
+	 ds1h7rucdLp0uTgB/xYZooYmxEWsg9ot7iNPWuvTkrAHJMZ+nStWkcat6soX2skWKyELF
+	 1XEaXlqFCMOZ0PneSbCw6BIghJswhsRYELCUf9n2rcydQBjHuxe1pjWO2mkf7lEXjVcsx
+	 8Vz1xP4Y32YtwDJkFpBWlxFKzANd22YCAEgT3JfUUFe95j5QD+Ek54N//oC5FYgBGPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chelsio.com;
-	spf=pass smtp.mailfrom=chelsio.com;
-	arc=none smtp.remote-ip=12.32.117.8
-Received: from stargate.chelsio.com (unknown [12.32.117.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ey/y11d6";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41848606CE3D
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 12:10:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41848606CE3D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
-Received: from t7qa4.blr.asicdesigners.com (t7qa4.blr.asicdesigners.com [10.193.80.218])
-	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6B3CAVg3028617;
-	Thu, 3 Dec 2026 04:10:31 -0800
-From: Showrya M N <showrya@chelsio.com>
-To: linux-rdma@vger.kernel.org
-Cc: jgg@ziepe.ca, leon@kernel.org, Potnuri Bharat Teja <bharat@chelsio.com>,
-        Showrya M N <showrya@chelsio.com>
-Subject: [PATCH v2] RDMA/cxgb4: program the upper 32 bits of the fast-reg MR length
-Date: Thu,  3 Dec 2026 16:40:18 -0500
-Message-ID: <20261203214018.40717-1-showrya@chelsio.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261203185637.27223-1-showrya@chelsio.com>
-References: <20261203185637.27223-1-showrya@chelsio.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF970606A339
+	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 12:14:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ey/y11d6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71F121F00893;
+	Thu,  3 Dec 2026 12:14:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796300064;
+	bh=8d3J7KO7do23c5JO0t9SrRiZNS0BdZ7/JtF0J7M4hpM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ey/y11d6Ppd2/Dj/i/5cuvEG6a8IDpisLxhnVA9va5qHJXWNmBmu7zrQofSJKww1x
+	 yao+SU5vbDkv9W2w5R7UGMs3PkP2UaIOq5jx7Vp6E0Lvle6gGjVYpcneSyuIGuG9YD
+	 /4DUuRGr307UIbQkSbuIrImsXh4ygTtZLwtAc2Y7mG41FDuJEYjPFCLg/YZxWfgmBd
+	 STJxtmI8qXOuYjGqJbdjgcmtj/Y6tZBRYdiYUG8nerlVQ0ogTSZD67bLzxnbuDDh16
+	 yPJCn1H+7OwoA05FqpuO10xQkz154rRnq33k8elF68ypxbgZG73e/5nd7K8S31Uv9q
+	 Qi5t0EdkN56yg==
+Message-ID: <sashiko-outbox-247704@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] RDMA/rtrs-srv: Fix potential session use-after-free on
+ sysfs failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261203115553.2318954-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261203115553.2318954-1-liguangshuo@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 12:14:24 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -49,59 +59,73 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Potnuri Bharat Teja <bharat@chelsio.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] RDMA/rtrs-srv: dec_ref rollback allows re-adding deleted
+  srv->dev
+--
 
-ib_mr.length is a u64 and cxgb4 advertises max_mr_size as ~0ULL, but
-build_memreg() and build_tpte_memreg() always program len_hi as 0 and
-truncate the length into len_lo. A kernel fast-reg MR of 4GB or more,
-e.g. one mapped with a large page size, is therefore registered in HW
-with a truncated length.
+commit be8058b540e2d69d724eccc0f72faf8f78caad2c
+Author: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-Program len_hi/len_lo from the upper and lower 32 bits of the MR length,
-as write_tpt_entry() already does for regular MRs.
+RDMA/rtrs-srv: Fix potential session use-after-free on sysfs failure
 
-Fixes: edd31551148c ("IB: Correct MR length field to be 64-bit")
-Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
-Signed-off-by: Showrya M N <showrya@chelsio.com>
+This commit moves the per-path get_device(&srv->dev) into
+rtrs_srv_create_once_sysfs_root_folders(), removes put_device() from its
+error paths while decrementing srv->dev_ref on failure, and unlocks
+srv->paths_mutex before put_device() on teardown.
 
----
-v2:
-- Fixes: point to edd31551148c, which widened ib_mr.length to u64;
-  at 8376b86de7d3 the length was still 32 bits.
----
----
- drivers/infiniband/hw/cxgb4/qp.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv-sysfs.c b/drivers/infin=
+iband/ulp/rtrs/rtrs-srv-sysfs.c
+> index 9dd9141c86a54..938082369b158 100644
+> --- a/drivers/infiniband/ulp/rtrs/rtrs-srv-sysfs.c
+> +++ b/drivers/infiniband/ulp/rtrs/rtrs-srv-sysfs.c
 
-diff --git a/drivers/infiniband/hw/cxgb4/qp.c b/drivers/infiniband/hw/cxgb4/qp.c
-index e295f79e0cd3..cff7f4b4519e 100644
---- a/drivers/infiniband/hw/cxgb4/qp.c
-+++ b/drivers/infiniband/hw/cxgb4/qp.c
-@@ -803,8 +803,8 @@ static void build_tpte_memreg(struct fw_ri_fr_nsmr_tpte_wr *fr,
- 	fr->tpte.nosnoop_pbladdr = cpu_to_be32(FW_RI_TPTE_PBLADDR_V(
- 		PBL_OFF(&mhp->rhp->rdev, mhp->attr.pbl_addr)>>3));
- 	fr->tpte.dca_mwbcnt_pstag = cpu_to_be32(0);
--	fr->tpte.len_hi = cpu_to_be32(0);
--	fr->tpte.len_lo = cpu_to_be32(mhp->ibmr.length);
-+	fr->tpte.len_hi = cpu_to_be32(upper_32_bits(mhp->ibmr.length));
-+	fr->tpte.len_lo = cpu_to_be32(lower_32_bits(mhp->ibmr.length));
- 	fr->tpte.va_hi = cpu_to_be32(mhp->ibmr.iova >> 32);
- 	fr->tpte.va_lo_fbo = cpu_to_be32(mhp->ibmr.iova & 0xffffffff);
- 
-@@ -831,8 +831,8 @@ static int build_memreg(struct t4_sq *sq, union t4_wr *wqe,
- 	wqe->fr.pgsz_shift = ilog2(wr->mr->page_size) - 12;
- 	wqe->fr.addr_type = FW_RI_VA_BASED_TO;
- 	wqe->fr.mem_perms = c4iw_ib_to_tpt_access(wr->access);
--	wqe->fr.len_hi = 0;
--	wqe->fr.len_lo = cpu_to_be32(mhp->ibmr.length);
-+	wqe->fr.len_hi = cpu_to_be32(upper_32_bits(mhp->ibmr.length));
-+	wqe->fr.len_lo = cpu_to_be32(lower_32_bits(mhp->ibmr.length));
- 	wqe->fr.stag = cpu_to_be32(wr->key);
- 	wqe->fr.va_hi = cpu_to_be32(mhp->ibmr.iova >> 32);
- 	wqe->fr.va_lo_fbo = cpu_to_be32(mhp->ibmr.iova &
--- 
-2.52.0
+[ ... ]
 
+> @@ -177,19 +177,22 @@ static int rtrs_srv_create_once_sysfs_root_folders(=
+struct rtrs_srv_path *srv_pat
+>  	err =3D device_add(&srv->dev);
+>  	if (err) {
+>  		pr_err("device_add(): %pe\n", ERR_PTR(err));
+> -		put_device(&srv->dev);
+> -		goto unlock;
+> +		goto dec_ref;
+>  	}
+>  	srv->kobj_paths =3D kobject_create_and_add("paths", &srv->dev.kobj);
+>  	if (!srv->kobj_paths) {
+>  		err =3D -ENOMEM;
+>  		pr_err("kobject_create_and_add(): %pe\n", ERR_PTR(err));
+>  		device_del(&srv->dev);
+> -		put_device(&srv->dev);
+> -		goto unlock;
+> +		goto dec_ref;
+>  	}
+>  	dev_set_uevent_suppress(&srv->dev, false);
+>  	kobject_uevent(&srv->dev.kobj, KOBJ_ADD);
+> +get_ref:
+> +	get_device(&srv->dev);
+> +	goto unlock;
+> +dec_ref:
+> +	srv->dev_ref--;
+>  unlock:
+>  	mutex_unlock(&srv->paths_mutex);
+
+[Severity: Medium]
+Can rolling back srv->dev_ref here cause device_add() to be called more
+than once on the same srv->dev?
+
+When kobject_create_and_add() fails, device_del(&srv->dev) runs and
+dec_ref resets srv->dev_ref to 0.  Because srv is shared across all
+paths of a multi-path session, another path entering this function will
+see srv->dev_ref =3D=3D 0 and call device_add(&srv->dev) a second time.
+
+The driver core forbids calling device_add() more than once on a struct
+device: device_del() leaves dev->p allocated with dev->p->dead set and
+unlinks dev->p->knode_class asynchronously, so re-adding srv->dev leaves
+it in a broken state and can corrupt the class klist on klist_add_tail().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203115553.2318=
+954-1-liguangshuo@mail.sdu.edu.cn?part=3D1
