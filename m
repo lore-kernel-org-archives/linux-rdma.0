@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796266025;
-	b=hEdnYdILxWseMRQOAVpuKOYIBXGrS81Ci5TgRCGWTwpXP1i60FTgWQPgRZxTNTOqsdwl
-	 hH3dAQEGhG+E6C43BmhB7oKiPj9hCP0oErzREW4h+tCs1Kn8z8us2OQGS8FDTWWsLPRR6
-	 XKU1vHyk9VYOduHLYJrOaWVNojSU5kIpgIomGkFessLaLGsDZcfpXY23eWOZK2y1n3V29
-	 5Ho27Ny97ZwKh9Li5x88h2PUu0MKcXw4bhhnk7Dhu87RlcpXr9AersZ4sn64bDJPgfY5r
-	 6Pn5VHfhL73jUftU1GrJLzlrEfR1EzvbaQX9xRhLTOm5E8Mbk53sWKsoD1muwZoq0Nw==
+	t=1796267771;
+	b=PJRWAp3XvV5xAN3TwJOgGtRlukw2gMQ2nTC99ejzZUuLFd1OmoXk3Szxf5kAUfLfbax5
+	 Z4oNTii4COxNexmL3yawjPL7WvCVMDBnQGQHGZONWVEJkDNKaysChGlFd70enPivKYZi2
+	 /AZ2DL7ZNONrOgUQN+dsuFFeA+xEJuqe8Yxz956i6TMj3po54cReiYHst4AeZzCgjAgpx
+	 x5lxmRQnR8EiCZew7+o5o+nC8CwDanNXpJHXpdgT6XfZM/6D5mlEzNmaAq+uLiyNBR3xa
+	 5Tb5E9kiXSlUVxZPLXGepOrYsckg4KWNB4aKNZgc3hhKVPG9sfw/hkcXN8LSnT7kBAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796266025;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=84tszUpafMX63TP89jpgpwTGgpaSFWbx58xxGF/qr7Q=;
-	b=TqDSZbAPpvQVQsl1QZ8kw47bNTC5xF3N4aX21+5YI48phanpKQZzP3QVBiorA0ID9SKk
-	 VO1eioDexddRVOve/a1hy+8l1eFgLFys8Cb60T5araH/nK5r3e+RCi3yDeuQhRqQdSHY3
-	 n7KrTfyuB6p7V6xRTu4sHknyBdIDyr2j4i8ECjJsa/nedJ4y3BA/9NTEb/xUyInlm/PFZ
-	 adDlhueY02kQ+iGQ/aVuMJ+byr6yOrvE/VxbWtcAIgRYKWZm41S8LDhJMKUO7bpylyf/G
-	 z7ySn/8BVLUHRmzGmPjYlCYJ7uvs2bd/UGUCjQe40nevurHFsiLl87xfKNqShbYMFuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267771;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lpJCU78Ntyg/1rSxH2CsDl8GT5yOctT/O8m5+jcmhI4=;
+	b=IqZ33m3ybAJfSmxRrsLh1I+PHtWCGtS9TWfk1NNMYA2jbGIhoRiPOe4F2PGhLOflR54U
+	 vaD1qniUExRxhAMBUqDSV4NsFX5IfiEP+4fIV5uYMx1W2Q5N9lYuTIVJVqCKDZnj6DxOv
+	 sZBr9/+vJDduUXeokQaghq9bI5LIjlU65QG4mBzgnq6IjZhpEk0DPnauDISFAYPi5T0CO
+	 P/J6tiNBml91FoG85RH562E+t5vVk0FUxAUj42PwEo64IwKAMKlWr0BCKzrZ7EKPBIPIZ
+	 nNHKqdVKOVVoL6ygc12qwjtV/Ar9w2jhddPboEvfLddmM6SQd+d/IuyQ9SbshFhhqVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZlHSu8f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b="RuL/ydol";
+	arc=none smtp.remote-ip=185.70.43.23
+Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C6D606A322
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 02:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC5F606A689;
+	Thu,  3 Dec 2026 03:16:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC5F606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZlHSu8f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959D31F00898
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 02:47:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796266024;
-	bh=84tszUpafMX63TP89jpgpwTGgpaSFWbx58xxGF/qr7Q=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=fZlHSu8fZLDWmoPWFbIf7lSXSxyhWbGkgVqOVBPm3+eTiPImxKtI9bBqoh6Ae3beM
-	 9y7dft59Ky14g/Ggjj/z5I+rGQNPBRAS9EQX0qMHBSdjxE/sDd5rsICICWvOpJoHhH
-	 TMBrj1vBFBGRA+vMr+FFKKcid2d6nknxPz6fBCbo2bpj3U1Ljc4mWcIbX4zQK6LxBT
-	 dBqj9w/fXKmnzhX30AawEswt+tjgk3alBegp9qDSW8ok9HqEuLoZJvBIhFeaZoweJi
-	 aj4UaA7x7dh4gEfHvGFSR7vKkbF80TspkdPBl5j670SgnVIIKGXHrqinb7lP7+OqJC
-	 UnmvrHfOIYsCA==
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c4d5b2db4bbso94948766b.0
-        for <linux-rdma@vger.kernel.org>; Wed, 02 Dec 2026 18:47:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHuNAoJU9OgKspN8v080M3s8UwKB4ceLkWmHPpf/DJPGJWL/IRm9c4qBbDV/0mh78y0fBYOELhlSImp@vger.kernel.org
-X-Gm-Message-State: APuU4Z8CmMv2Oo4qAV5tsno/xyrLS9mK9cmnI7Grn4zWzYWadPuu7eWY
-	uvJo8Wlh6u48rwk1MaFTMYUpkn8NQAmzIFQppOj2kSTaeyXcOnouxmgqN5VOA5xDyXBHG/O1abd
-	ZkqE+s/VtxGSyP1V/EYXbmWaJCqMdEAQ=
-X-Received: by 2002:a17:906:eecd:b0:c42:bc58:f21 with SMTP id
- a640c23a62f3a-c5248fddd95mr40800666b.15.1796266023320; Wed, 02 Dec 2026
- 18:47:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=RuL/ydol
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1796267768; x=1796526968;
+	bh=lpJCU78Ntyg/1rSxH2CsDl8GT5yOctT/O8m5+jcmhI4=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=RuL/ydolHS5Xnzef+INTu3CT6SZazuH8IgjkxAn9Dozl0PxoKHb/ifASQEbIlN9t2
+	 FU7451mQEnM1X6jGTOwE9G7lecmTvXfQ+kAoA9hycC3w2bcTCbGsID7m6T+8NQo2JW
+	 H2OpYxteg4vv/GDlvt7+4Xt65MlQLQ0wf0gD83rGDSmrwbQjLGPYvvL8LwKHyOTmh3
+	 nIJR3mVcdke1SjcaINRVxBNAS38xh6l0/hPjEbZYWqPJ+V4ueUrOh+e1VMa+2UCe2E
+	 Gsg2bqr/JisHipRJuziQ0Hg5mN2QDvETEcp3pviXccYmJ2KrUSytXcK1dpraRY7l7b
+	 triXyHil0lVcQ==
+Date: Thu, 03 Dec 2026 03:16:03 +0000
+To: linux-rdma@vger.kernel.org
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] RDMA/irdma: do not acquire zero-reference listeners
+Message-ID: <179626775864.1539648.17310868641558658819@jaeyeong.cc>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: e727230ffc3fb75f567ea267078a2dd708f33112
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,47 +61,46 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796244426.git.metze@samba.org>
-In-Reply-To: <cover.1796244426.git.metze@samba.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Thu, 3 Dec 2026 11:46:50 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
-X-Gm-Features: Aa3M54r9wW_JYWejymQoJa1MnR7qnB76RhYep6PIFagTu1MCFIJxiUbgWJyMZLw
-Message-ID: <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] smb: smbdirect: don't use the iWarp port mapper
-To: Stefan Metzmacher <metze@samba.org>
-Cc: Paulo Alcantara <pc@manguebit.org>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
-	Tom Talpey <tom@talpey.com>, linux-cifs@vger.kernel.org, 
-	samba-technical@lists.samba.org, linux-rdma@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 5:49=E2=80=AFAM Stefan Metzmacher <metze@samba.org> =
-wrote:
->
-> Hi Paulo, hi Namjae, hi Jason, hi Leon,
->
->   - "RDMA/cma: introduce rdma_set_iwpm()" lets the upper layer decide
->     whether the iWarp port mapper is used for an rdma_cm_id. If iwpmd
->     is running, every listening and connecting iWarp cm_id gets its
->     port mapped, and a connect asks the remote iwpmd for the mapped
->     port of the remote listener. For kernel users with a well known
->     port, like smbdirect with port 5445, that's more harmful than
->     helpful: if the iwpmd state on both sides doesn't match the actual
->     listeners, e.g. a listener created before iwpmd was started, the
->     connection goes to a mapped port nobody listens on, while it works
->     fine without iwpmd.
->
->   - smbdirect uses rdma_set_iwpm(false), so iWarp devices always listen
->     on and connect to the requested port 5445.
->
-> Jason, Leon: the first patch is needed by the smbdirect change, so I'd
-> like to take it through the smb tree with your Ack, if that's fine
-> with you, like "RDMA/core: introduce rdma_restrict_node_type()" for
-> v7.0.
-Looks good to me.
-I=E2=80=99ll take this series through the ksmbd tree once they have acked t=
-he
-first patch.
-Thanks!
+irdma_dec_refcnt_listen() can drop a listener reference count to zero
+before taking listen_list_lock to remove it from the lookup list. During
+this window, irdma_find_listener() can find the listener and call
+refcount_inc() on the zero count. It then returns a listener that the
+teardown path is about to free.
+
+Use refcount_inc_not_zero() while holding listen_list_lock. If the
+listener has reached zero, skip it and let the teardown path remove it
+from the list.
+
+Fixes: 146b9756f14c ("RDMA/irdma: Add connection manager")
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+---
+Changes since v1:
+- Avoid acquiring a zero reference in the lookup path instead of moving
+  the final decrement under listen_list_lock.
+
+ drivers/infiniband/hw/irdma/cm.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/hw/irdma/cm.c b/drivers/infiniband/hw/irdma=
+/cm.c
+index bc30e465c..8a84b6aef 100644
+--- a/drivers/infiniband/hw/irdma/cm.c
++++ b/drivers/infiniband/hw/irdma/cm.c
+@@ -1487,7 +1487,8 @@ irdma_find_listener(struct irdma_cm_core *cm_core, u3=
+2 *dst_addr, bool ipv4,
+ =09=09if (!memcmp(listen_addr, ip_zero, sizeof(listen_addr)) ||
+ =09=09    (!memcmp(listen_addr, dst_addr, sizeof(listen_addr)) &&
+ =09=09     vlan_id =3D=3D listen_node->vlan_id)) {
+-=09=09=09refcount_inc(&listen_node->refcnt);
++=09=09=09if (!refcount_inc_not_zero(&listen_node->refcnt))
++=09=09=09=09continue;
+ =09=09=09spin_unlock_irqrestore(&cm_core->listen_list_lock,
+ =09=09=09=09=09       flags);
+ =09=09=09trace_irdma_find_listener(listen_node);
+--=20
+2.43.0
+
+
