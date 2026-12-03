@@ -1,107 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796334275;
-	b=b+4bAbcIUHAavYNLEpvybMuL7alSVgbOw+yQCUUfxFG5RSo+on6ElCEwsgqHqq+os9Ji
-	 AnMkDR7bmieXaHssFTeBl2xFrnD/2qdaTTmpqYKTquJdNypB8OixBp4EA7s1vm8rMBwqC
-	 QkIg/ckcuRQjqj1FKqIiHweiYy5ZJ8VFvRbN29Q3wVW946xIZnD4B6eyCJbipVyfH/hx1
-	 SN28egAq1DL3bwCZmmRPmNaJrYq9b25eiUjcEEjkWdQa7yRQlkRo452P7XwdyXTN1FrNt
-	 b6pV2xn/CuzIPEW6Bf0irmj65+gfNuTe8yBWFBf3STAt6sDnKZRtnlGGqUg0PmqM6hA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334275;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=ziWskGks2TyHbwHz9ox/lf3PIaCoKkO63qHBnlDcwt4=;
-	b=FG9rggvT+Bd0SIKVJO9NrwmOZMyu2fALcGLAbXDkuZUjp0XXhVNI2rq5cMRIoFHQApOh
-	 juyrD+nxSdUrm//Zh1B7VhVGAsHH23JqZ4Co5u43VGrRVdjFZokX+yyNmDKfoHwV86nV6
-	 WS5g7e+zRvIL+zVsTq9QVJp3mIP5EILgUH5UZvcKG7TT0U8Yj9zBcNMgbkrOQQPzUmIcg
-	 GDcXFHHSzVFSa9AHNCFlTEu0TQLUXFq/FzQgJEqSGtofN2yq0kA7kMDUUc+sVDgaVAntc
-	 7mXkAFOQJJXlB6C65VKJCyK3UjHMQUiDyCsU2vQE7ai0xz6RDSTeZCpDdefn92PHLIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=i9lB9qIq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796339728;
+	b=vnUvUGxSgDJP0mhKUOtlq/HLxXXvXXPWXiEFBBvnXVXEJI+mH4sEpaK8+/5s/a6b8Xoi
+	 i9chccP0JgIRVBbWqVkfJAmf4Hohalx/at6XgNysShyQFql8bXkE8khdZwv52zH/f/K8F
+	 7oIQOjdPEorNIiEWnoEdiS+j3Zp6sxWdRsVZvRf9pqwzepXW6v/H/weaUQvjPB1PtYUee
+	 Mo476rJYme3bIHcaClCkz3zMj+R/yiDZJQ/2vLmZv29YFy4B7cPGwcEfoCdsWKO8vo+8z
+	 +anzYmcwzhsuBxaJ+KY3T434ac/Cdg3VCDFtcha5Hq81DZpz99EMNpttlkgRJVwyblA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796339728;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HvV4Ziqep54SgwgsoZGbUf1JQX646scVGeb9g16E/Hc=;
+	b=COG1ROgvsCnbLMQtWqxHUMqchpkx+CqP98AlypAFZWuA7PiVEEdXxHUxmqZY0d+ke0F1
+	 dHhPrPqlcMTnE0Wa/MhqzTEFGriGf8qvafAj4rBl0w1/mhxpSI3/sJQW/I7LE4PfkxZ/y
+	 adXY54m3VzcmxHAiRbDFlr2YEwfsiXwIs4eMYWWK4xjVIIN4v6obcNluEpLGbofFhjTyS
+	 i5yAn34YHloVrIRRKFgZprKMTbd6QkplARvQzLja/nCMpEZ7GmDWcmQpcA8ruHvrbToCq
+	 oJ5er85bpSeqeaF7SbM8rUjU9JNRQk0m01Cpe3nCKHe3CGNLpyDqhgrcO/QvovjxjJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF303WK3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2AB606A32F
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 21:44:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A2AB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45204606A322;
+	Thu,  3 Dec 2026 23:15:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=i9lB9qIq
-Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3LBAC51270962
-	for <linux-rdma@vger.kernel.org>; Thu, 3 Dec 2026 13:44:33 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=ziWskGks2Ty
-	HbwHz9ox/lf3PIaCoKkO63qHBnlDcwt4=; b=i9lB9qIqNS0DE3MQwT4P8FjhnMf
-	ampBynH9tM/lbvt8Z5pvCmihCAHZZGvW8BiYROHd5MjyUFJxUpM8mkSTRVUt+3T1
-	KTe7eaz4e73pMS4fJiKf6rwy2e6KcXk7MfRyqcAVQug0GvEfRv2QXhZdy4mV9Hzn
-	ALQWJGOYCmBcGEZpyMOs0VvUGgT7y2w9UbwtgK8+63fkeu5x3En/uLmdQoSOHlb+
-	e1qI0hLmW9vFLXy3AGh8IDQynhyBgwlKZVMMR5l8OcPNHmu94GFa6wkqi8+BLs7G
-	0Ct/3pL6AxzLK6/zHM2cF7mFZEJpWLHy5E8ENudJjbHOrv2ZX+XUQN9NPfQ==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jbg4a09q0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-rdma@vger.kernel.org>; Thu, 03 Dec 2026 13:44:33 -0800 (PST)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b49dd1e77cso227473a91.0
-        for <linux-rdma@vger.kernel.org>; Thu, 03 Dec 2026 13:44:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796334273; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lVLTYAKQWr0H2aN2PkXDbbaCkmSkp/oCuBq+mRAW8Tfu+boNSd9Phb4ZzNoL2M3iHB
-         JNav7v8b5Z5J832OWJLZV87vuCInfhHg4wW13AbSDiOwwGUf4WIPKmCYMs1BZhhzPcfe
-         t35VUudHiUtpct56CeSw2WrzkVcAg04D6lWhf5Biy7+aY0PnvQi9B24ZvkQBS/Dv8g8b
-         KVNdLDAkoywDw8jf2AHa3NpUmotfAckAFgCjC/8twQW3TInmZ+9990/BQg4wssiVgaAq
-         AI26SwNm2zHU5EQvN7Px1ppHzaseUkPkYPKGhQOAUx0iEnSQ0pwQTdIXF+2DIlFONVpD
-         fLtw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version;
-        bh=ziWskGks2TyHbwHz9ox/lf3PIaCoKkO63qHBnlDcwt4=;
-        fh=64J6HXEae4vEniwW4lih+fBjMUSOtkjuj5BXR4EufpE=;
-        b=LP/pf+PS/ngL0S3woDvTx8xY8HIv6WHoz4TwV4INqMjRTUTkVMngeXEtkpyAIjziVL
-         TqvcIoTgNHtCO5+e4dpk1vkz+iCvqPXLDzFB4GCuyONI3WmosWaRzyFXR/A5hMrSp+iO
-         PwvMKu+rTISIOdnEtPjvOGr2m8H9R9Yx069hfwB1uZPnIPiM2lO/NGL0CJ9GpvcJeu6c
-         S+mc//9Nwo303uiI7ke1/WRcrXmwxirnDnA/Ew9wt9sMgREDzK3jURn/LaE7gH3roTpG
-         l/PjcbaBf2XV++cOyM1H1aX9E7gQCZWMPzJzvp2eivnaA9Ahz3y0v7q6HDh7BsmraS7j
-         IIMg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796334273; x=1796939073;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ziWskGks2TyHbwHz9ox/lf3PIaCoKkO63qHBnlDcwt4=;
-        b=jr9oi5inhktquEmaYcacw87W/XjPU7mDf8gKh+Gt5SN1/1PBnuMu9V0AV9C1qcaX+B
-         zgrMboUBCw4dNvQCmokCmkw51gISHlIk3HfVrPdMXZW4uaXVPRUq68fxUWEQQeaKx0tb
-         qwqovP1o03cj7W+0QDJycOeECwre0f3+dcJ7FV00pVvZ+H1RaNscgphjIlJ/zpMA2itB
-         G0iqzRZXR+kloj0lT+VAv3DSeeEDI5jdIc5AWu/WG3lMrkYsgk2PQFFRWvdW6tibmw5V
-         +nDE+XA3uBq2gD4KQxdGiRjPYqK3ejSafhmnPryP0Sp9LkwKDqE8v92pqtqOZ68rlcjA
-         SNnw==
-X-Forwarded-Encrypted: i=1; AL+hErEKJglAGlJEkBizy7pW/GfLxRWE14b3xomBSbWXmP6GKAYW7fzODbWs66KqCdZkZMtappT3g6f8QLQr@vger.kernel.org
-X-Gm-Message-State: APuU4Z8vMZld22kdNuFFgeecmswzTcLVgkajb+y24xbrd1V2CSAQ2dKm
-	l+ObquXM2X2dnYsqRYvGFtaw1/ksadIYl1Dr0fDvO5uYr4hIeRfDfG0dA4LxmK0CMAsRu3R5VYd
-	VUjbFHl1eB6XcSL1STidn1XC4wxwI0Gm/mBa/pkX1rmVgmj+MTT8o07s24t6mNy+95h87PShO3n
-	n4h2fmAAdjPmJdMUDO5UAGu6ulzx+osGuutmZQ
-X-Gm-Gg: AZFdTZfjdsrKPuc4DhvcZaQC48SfNG4EFLGwUqrfGlwoPO2goDoIMZir8xwpkHllJoh
-	SZr4Co67hQI/mZlZPM2Lw71weTreQfVX60PBGp460c6BepRIMOG0G+B7MMbCpfaM6kSxUINE1U5
-	LuTTv1XE/YWs1oMRRDu8V8nTYKQYfAjUzpcOvZzPa0s2LUKjdafpG8JE+0/Ehe5QNHs+IppaLYl
-	W0kcS90ecVEJ1rxLKoLCkYuFjDifPqq
-X-Received: by 2002:a17:90b:3d4d:b0:3b3:b704:119c with SMTP id 98e67ed59e1d1-3b41c938935mr42426147a91.37.1796334272434;
-        Thu, 03 Dec 2026 13:44:32 -0800 (PST)
-X-Received: by 2002:a17:90b:3d4d:b0:3b3:b704:119c with SMTP id
- 98e67ed59e1d1-3b41c938935mr42426127a91.37.1796334271948; Thu, 03 Dec 2026
- 13:44:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF303WK3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0297F1F000C2;
+	Thu,  3 Dec 2026 23:15:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796339727;
+	bh=HvV4Ziqep54SgwgsoZGbUf1JQX646scVGeb9g16E/Hc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iF303WK3Z1SpNHUs4K25lo+R7AOJwC1gzEsRH3GVG2hNvwv6hemwGymT0fc676u7H
+	 XkzWvYbbk19HS/4OsG8mPLkFxjndgi8CrqQXDzzDn6nMWyBqAZ+Ft5SM6GZnnzdRaf
+	 IxEbI+Kr+S3qDP3LmQCiy+hqa/IPbQP3GYxJ6xou2cFT24pWssUJDPcJR7EAWBNrfd
+	 iz7VJjw7YQvCiyvFiML4dJ9qlNDZjnaxDXBwxwP92GqCudPhE54k7Wpy/wVGL0UQ3W
+	 uok7UHCr6bE1ce4NEmTabxmFRP3pY+sVMvZM+TPjJKb73ElozFRZAVbzpODgxJy+IQ
+	 q+O/cnE2lP7wQ==
+Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload support
+From: netdev-bot+sashiko@kernel.org
+To: hamzamahfooz@linux.microsoft.com
+Cc: netdev@vger.kernel.org, haiyangz@microsoft.com, wei.liu@kernel.org,
+ decui@microsoft.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com,
+ kotaranov@microsoft.com, willemb@google.com, horms@kernel.org,
+ linux-hyperv@vger.kernel.org, linux-rdma@vger.kernel.org
+Date: Thu, 03 Dec 2026 23:15:26 +0000
+Message-ID: <179633972649.3146.6197822221634880833@kernel.org>
+In-Reply-To: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
+References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -111,92 +64,235 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-6-toddfreed@meta.com>
- <875wxjipfb.fsf@all.your.base.are.belong.to.us>
-In-Reply-To: <875wxjipfb.fsf@all.your.base.are.belong.to.us>
-From: Todd Bert Freed <toddfreed@meta.com>
-Date: Thu, 3 Dec 2026 13:44:21 -0800
-X-Gm-Features: Aa3M54q_7NYNZjhoK3Q3i5z86TUPqpjUSp6HJZPLIxvRxfXl-GrrdddLQt_JfUU
-Message-ID: <CADh2yMw+9qsgjmhsZNdpHTgtGW6VVhVc6rWo-APtjrCoQXL2LA@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 05/12] net: add METADATA_PSP dst to carry a
- psp association on an skb
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
-        Daniel Zahka <daniel.zahka@gmail.com>,
-        Donald Hunter <donald.hunter@gmail.com>,
-        Dragos Tatulea <dtatulea@nvidia.com>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-        Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Pedro Tammela <pctammela@mojatatu.com>,
-        Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
-        Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
-        Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-        Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
-        =?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>,
-        Qingfang Deng <qingfang.deng@linux.dev>,
-        =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@redhat.com>,
-        Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
-        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
-        Hangbin Liu <hangbin.liu@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-X-Proofpoint-GUID: 2JMMreaA0RCYoCEu4SRlq9PlptSN2HW5
-X-Authority-Analysis: v=2.4 cv=ZbWIpcVA c=1 sm=1 tr=0 ts=6b11e2c1 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22
- a=90P11HVAEgPWT-inH5gA:9 a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfXwz6mbgU4KUtw
- Z9HXLVazUG5x2Zcokt+wH3qDyjEurh4EyqM7FFOwwKIoriPZu++32J5UB55b9aOt8IU9bznVc9p
- HpcahsIcs2tMbN3r0Kzm1R9B2ZPDCi9T7O2gGX0Ht16+KGJXTz1BHuVIV+dRMm3Lq+jF8CtrUmZ
- XzEIfcrXao0abtNMkx6kSJWE359Y1bF5aT0I2CMWZXZBtR1qUktfk/P/gbPq/15ll0lWTCiO112
- PxfwuQfZzIzsm9cWH65ubLm5qj9uHOaKrcvrTuPmPn2OHzF2HN4ORvPaLpct8rLWdh/haXEiccE
- kPLLpVZr00yXNNdhCBwaD5xuFY00dTI0DzZBycvAbAQfqfkRDDScom+03v4SmWx2kl6d8xaZYAD
- rx7HjYNqPVt1EwABnYQcCzB9a8Ka5iao4LCq6VqXGMZrMi6GG61LASvKT6ppacsf6EhxEpH6YJJ
- 6A+bZRuqW0MLEih/unQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfX0PlO/sni2ceM
- z/SAArxGkUk0tzFC2qlB8a86UgZvuPX3MQKtLdqWtgursiWiGkP0JKYH2w+k5J2Xa+DEgVVgZAp
- 9yYz1cDzDXKgkuWbCWw4n+/JQFiG/Vw=
-X-Proofpoint-ORIG-GUID: 2JMMreaA0RCYoCEu4SRlq9PlptSN2HW5
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
 
-> Performance thoughts. These two functions (__dev_queue_xmit and
-> sk_validate_xmit_skb) are in the hotpath. The static key is globally for
-> all netdevs. My worry is that packets that doesn't care about PSP has to
-> touch more cachelines during ptr chasing. Cheaper, less instrusive
-> (flag?) per-skb check possible? (Or proof that it doesn't matter! ;-))
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Good idea. There is already a per-skb flag for this. Whenever a
-METADATA_PSP dst is attached, skb->decrypted is also set. In v4
-I will have the lookup test skb->decrypted before looking at the dst.
-And skb->decrypted is in the same cacheline as mac_header, which
-__dev_queue_xmit() always writes, so that check is cheap.
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
 
-In sk_validate_xmit_skb(), only packets of a socket with its own device
-offload (kTLS, PSP), or packets marked decrypted, look at their dst.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I measured this on x86_64 (AMD EPYC 9D64) with CX7. One thread
-sending 64 byte non-PSP UDP packets, using perf stat on the
-sending CPU. To turn the static key on, I created a psp encap action
-which no filter uses, so it never runs. For the key off, I created a gact
-action instead. Alternating between the two, avg instructions per
-packet,
+- [Medium] USO is advertised to the stack without checking whether the PF
+  supports it.
+- [Medium] The GSO branch of __mana_start_xmit() decides IPv4 vs IPv6
+  from skb->protocol alone (mana_en.c:438-441).
+- [Medium] gso_size is not range-checked for USO skbs.
+- [Low] UDP GSO skbs are now counted in the per-queue
+  tso_packets/tso_bytes (or tso_inner_*) counters in __mana_start_xmit()…
 
-  without the series                  6768
-  with v4  series, static key off     6765
-  with v4  series, static key on      6771
+--
 
-I suppose we could add another bit, psp_decrypted, so that kTLS
-does not need to look at the dst on these paths. What do you
-think?
+I found four possible regressions in this patch: three questions about the transmit path and feature advertising, plus one naming note about the TSO statistics. They are inline below.
 
--Todd
+net: mana: add UDP segmentation offload support
+
+This patch advertises NETIF_F_GSO_UDP_L4 on MANA ports. For SKB_GSO_UDP_L4
+skbs, __mana_start_xmit() now sets comp_udp_csum and seeds the UDP
+pseudo-header checksum instead of the TCP one. It also adds the
+driver capability bit GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to
+GDMA_DRV_CAP_FLAGS1, which is sent to the PF.
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 95bf153c3e1a8..b8c21e26a2aeb 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> @@ -441,6 +441,9 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+>  		ipv6 = true;
+>  
+>  	if (skb_is_gso(skb)) {
+> +		bool is_uso = skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4;
+> +		u8 l4_proto = is_uso ? IPPROTO_UDP : IPPROTO_TCP;
+> +		__sum16 *l4_check;
+>  		int num_sge;
+>  
+>  		gso_hs = mana_get_gso_hs(skb);
+
+[Severity: Low]
+This isn't a bug, but UDP GSO skbs now go through the existing stats
+block just below this in __mana_start_xmit():
+
+	} else {
+		tx_stats->tso_packets++;
+		tx_stats->tso_bytes += skb->len - gso_hs;
+	}
+
+These counters appear in ethtool -S as tx_N_tso_packets and
+tx_N_tso_bytes (and the tso_inner_* variants). USO traffic is now counted
+under TSO-named counters and can't be told apart from TSO.
+
+mlx5 counts SKB_GSO_UDP_L4 under tso_packets too, so this is mostly a
+naming question. Is this the intended accounting?
+
+> @@ -465,7 +468,13 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+>  		pkg.tx_oob.s_oob.is_outer_ipv6 = ipv6;
+>  
+>  		pkg.tx_oob.s_oob.comp_iphdr_csum = 1;
+> -		pkg.tx_oob.s_oob.comp_tcp_csum = 1;
+> +		if (is_uso) {
+> +			pkg.tx_oob.s_oob.comp_udp_csum = 1;
+> +			l4_check = &udp_hdr(skb)->check;
+> +		} else {
+> +			pkg.tx_oob.s_oob.comp_tcp_csum = 1;
+> +			l4_check = &tcp_hdr(skb)->check;
+> +		}
+>  		pkg.tx_oob.s_oob.trans_off = skb_transport_offset(skb);
+>  
+>  		pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
+
+[Severity: Medium]
+Is gso_size range-checked anywhere for USO skbs before it goes into the
+WQE?
+
+mana_gd_write_client_oob() copies client_data_unit into a 14-bit field:
+
+include/net/mana/gdma.h:struct gdma_wqe {
+	...
+			u32 client_data_unit	:14;
+	...
+}
+
+A gso_size above 16383 is silently truncated, and 16384 is encoded as
+an MSS of 0.
+
+Locally generated UDP GSO is limited by the path MTU in udp_send_skb().
+Forwarded or redirected GSO skbs can carry a gso_size up to 65535. This
+covers bridge, macvlan, tc redirect, and tap or AF_PACKET with
+virtio_net_hdr. Before this patch those skbs were segmented in software,
+which kept the datagram boundaries.
+
+At the low end, UDP_SEGMENT accepts any value up to USHRT_MAX. An
+unprivileged user can call setsockopt(UDP_SEGMENT, 1) and send a few
+bytes, which gives client_data_unit = 1. Until now an unprivileged user
+could reach the LSO engine only through TCP, where TCP_MIN_SND_MSS applies.
+
+mana_features_check() only looks at nr_frags. It is also only built when
+MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES:
+
+	if (skb_shinfo(skb)->nr_frags + 2 > MAX_TX_WQE_SGL_ENTRIES) {
+		...
+		features &= ~NETIF_F_GSO_MASK;
+	}
+
+The driver can't show what the hardware does with a truncated or very
+small MSS. i40e, ice and idpf clear GSO in ndo_features_check for MSS
+values their hardware can't handle.
+
+Should mana also fall back to software GSO when gso_size is outside the
+range the hardware accepts?
+
+> @@ -473,16 +482,14 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+>  		if (ipv4) {
+>  			ip_hdr(skb)->tot_len = 0;
+>  			ip_hdr(skb)->check = 0;
+> -			tcp_hdr(skb)->check =
+> -				~csum_tcpudp_magic(ip_hdr(skb)->saddr,
+> -						   ip_hdr(skb)->daddr, 0,
+> -						   IPPROTO_TCP, 0);
+> +			*l4_check = ~csum_tcpudp_magic(ip_hdr(skb)->saddr,
+> +						       ip_hdr(skb)->daddr, 0,
+> +						       l4_proto, 0);
+>  		} else {
+>  			ipv6_hdr(skb)->payload_len = 0;
+> -			tcp_hdr(skb)->check =
+> -				~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
+> -						 &ipv6_hdr(skb)->daddr, 0,
+> -						 IPPROTO_TCP, 0);
+> +			*l4_check = ~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
+> +						     &ipv6_hdr(skb)->daddr, 0,
+> +						     l4_proto, 0);
+>  		}
+
+[Severity: Medium]
+What happens here for a UDP GSO skb whose skb->protocol is neither
+ETH_P_IP nor ETH_P_IPV6?
+
+Earlier in __mana_start_xmit(), ipv4 and ipv6 are set from skb->protocol
+only:
+
+	if (skb->protocol == htons(ETH_P_IP))
+		ipv4 = true;
+	else if (skb->protocol == htons(ETH_P_IPV6))
+		ipv6 = true;
+
+NETIF_F_GSO_UDP_L4 also ends up in vlan_features, but
+NETIF_F_HW_VLAN_STAG_TX isn't advertised. For an 802.1ad VLAN on top of
+mana, the path looks like:
+
+  __netif_skb_features()
+    keeps GSO_UDP_L4 via vlan_features
+    harmonize_features() sees ETH_P_IP via skb_network_protocol()
+  validate_xmit_vlan()
+    vlan_hw_offload_capable(features, ETH_P_8021AD) is false
+    __vlan_hwaccel_push_inside()
+      skb->protocol = ETH_P_8021AD
+
+The unsegmented GSO skb then reaches mana. In-band 802.1Q tagged GSO skbs
+forwarded through a bridge take a similar path.
+
+Both ipv4 and ipv6 are then false, so is_outer_ipv4 and is_outer_ipv6
+are 0. This else arm then runs on an IPv4/UDP header:
+
+- payload_len = 0 overwrites the IPv4 ID field.
+- csum_ipv6_magic() reads saddr and daddr from network offsets 8..39.
+  mana_fix_skb_head() only guarantees gso_hs bytes, which here is
+  network + 20 + 8 = 28. Up to 12 bytes past the headers (tailroom or
+  skb_shared_info in the head) are folded into the UDP checksum seed.
+
+TSO already had this misclassification, but its 40-byte IPv4+TCP header
+covered the read. Before this patch these UDP GSO skbs were segmented in
+software.
+
+The non-GSO path handles this case: mana_checksum_info() returns 0 and
+the code falls back to skb_checksum_help().
+
+Should the GSO path also fall back to software GSO when skb->protocol
+isn't IPv4 or IPv6, for example from ndo_features_check?
+
+[ ... ]
+
+> @@ -4000,6 +4007,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+>  	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
+>  	ndev->hw_features |= NETIF_F_RXCSUM;
+>  	ndev->hw_features |= NETIF_F_TSO | NETIF_F_TSO6;
+> +	ndev->hw_features |= NETIF_F_GSO_UDP_L4;
+>  	ndev->hw_features |= NETIF_F_RXHASH;
+>  	ndev->features = ndev->hw_features | NETIF_F_HW_VLAN_CTAG_TX |
+>  			 NETIF_F_HW_VLAN_CTAG_RX;
+
+[Severity: Medium]
+Should this be gated on the PF reporting USO support?
+
+mana_gd_verify_vf_version() now sends
+GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to the PF in
+GDMA_DRV_CAP_FLAGS1. However, mana_probe_port() sets NETIF_F_GSO_UDP_L4
+for every port whatever the PF replies. No matching PF capability bit is
+defined, and gc->pf_cap_flags1 isn't checked.
+
+Other optional data path features in this driver check the PF side. DIM
+does this:
+
+	if (gc->pf_cap_flags1 & GDMA_PF_CAP_FLAG_1_DYN_INTERRUPT_MODERATION) {
+		cq_spec.req_cq_moderation = true;
+
+CQE8 coalescing does this:
+
+	gc->cqe8_coalescing_sup = !!(resp.pf_cap_flags1 &
+				     MANA_PF_FLAG_1_CQE_8_COALESCING_SUPPORTED);
+
+HWC_TIMEOUT_RECONFIG is also only used when the PF echoes the driver bit
+back.
+
+Take a host or PF that doesn't know bit 35, or doesn't enable UDP LSO for
+the vPort. The driver would still post SKB_GSO_UDP_L4 WQEs with
+comp_udp_csum = 1 and client_data_unit = gso_size. USO is on by default,
+so every UDP_SEGMENT sender would be affected.
+
+Can older hosts handle these WQEs? If not, should NETIF_F_GSO_UDP_L4 only
+be advertised when the PF reports support?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130231409.2567518-1-hamzamahfooz%40linux.microsoft.com
