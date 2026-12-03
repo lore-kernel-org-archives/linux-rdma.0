@@ -1,67 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277569;
-	b=YUmcXkIN45fo+Ffff821ev00hOhvwC1Dmqha6dWTnQ/m9YvVVqALBnFjaBIoybcFDu1G
-	 OCbg6Au74AcLknw1FJ1ka3xf0BbwdzoqnLKxeCm+2AzINEGdajaXukiii/u3AknWxxQQv
-	 SqJPxqwBML1xXgHijigo6TAbLCNoG9qnq4KHF3F7C706ljkooVtMkQu7UXt9/mOwKrikz
-	 TNbRO2Iwe8Oo+5U3oMGtt4qNO02zxxLfgpTuBdBKug71nsehp+NeQU1EUktzKNlvyQ5dJ
-	 2ziMMr1vBbw0SlMZyrqns1zCu64FXe/6J+ootc/RYbTypUr93lcLc+wwqZ+qrFRvmbA==
+	t=1796277894;
+	b=GCbRdvwBmgcqe2w0Rswd1foW8gCljg41NRXhctFBD40jU5tYoXbqfswDz/Anjfg3QEb8
+	 5np6zbFqhJAMo+LfelNWvPL86hqlO/YnLKjTIEWE0oY2hojXYkkdAiJc14bMo87QNgv2R
+	 qmJhA3BfXpgDZT0+HaUM2StbY9uwN72d9hIVqDyHAaUVg6rXQc8aawirG3jPbAwkaE7Ze
+	 mHkYHDg3KCh9lxOfjUK4HPr5LdEoltM2kIXek/+8KjrUuRV1X0e89Hb3+F77ytvzY4+/T
+	 rvSfXsAcIU6XfKqmcjITmZlLwphcxglOLsHxVROV9RBDEDx+JvKl+sHp1Lal7l+9UvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277569;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=QjV3+woRejZ1Ue3nlmWtTaHcjULPFPcJJfpajt/ELDDI8CeM2yZwUxgkyRkb2IQFsYPB
-	 zAgQt+TAg0iSGED6+xmW7IZG+S2YIVJ7otOwNCc7ybvHZ3pqWL1Wvv+Yb4ztg1L1lKGSe
-	 F1+cJvXhBv/FgZ9QDYHe/63eFWQvL4La+DwGCUgcsztwE+/++Hdm+duFta8pPZmhVTRNo
-	 ZPGtptqjv94N8CFbeShpBKnBF5OsQlyuMh2ZJ8rgIp05dORLegBYHn/bSEq1qBStu/nIO
-	 9jiAh92FWCPcPRHEckBjou4+/xUFShWvMwL1YRhcmFsdsmkFc2hLZp8y7l8/4iB97DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277894;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=OaLwCTzZR+e+gOg0aIY7T5cnjlQBB+anmPeaDJ9Boy8=;
+	b=QCOJYdFnI9bpUbbdIzzr5UVQDbEJo2Q8S+iJ85T/G5H2GHvypKvH+l/txuXvcT4jsufQ
+	 /MdnFjcJAMh2SyCxTWsugqE2qqrcxyV9lIQLZ5uIh8vU0BrF3PFqH6o9RKSMaHcZ7ZIGu
+	 vIy3rA6oTg+O6FmrFnScG+XpV48OuKONPg+Kuw/M9gNNOA8dIeJ4co9yKpE8AepR5lVIu
+	 vb6lCv7j2+bCOSJChV5gbXdmizmuy8ovwyB4/Wu2aN1Fbf90LDYLTag3szgz3YEvsx6js
+	 1AM/40fYQjXRPe7zekdx2B4ERAR+PeSZGtoDHxR1f8+hAnfz/PfrvvSaVgGil/nPadg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6XUPRFj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zj5AKXq3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC1F606A322;
-	Thu,  3 Dec 2026 05:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105C2606A32F;
+	Thu,  3 Dec 2026 06:04:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6XUPRFj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AD691F000C1;
-	Thu,  3 Dec 2026 05:59:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zj5AKXq3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9702C1F000C1;
+	Thu,  3 Dec 2026 06:04:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796277568;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U6XUPRFjFS7z1mb+z0e6elOzboCgE6AmwG3XnJPpm/SbFrS4Fa+voQDqoekYiPce1
-	 0EzbFjYjIXF5FHDWYa3mK1yzqQWnErNMJTKjcSMo0vXR6P0Y6iKo0xBSiL61IKDy+M
-	 smHLywNeel9Uuf6q2lpdIbWs3ZNTgeDmi2XByj7b57QEMUcx8ZPoPWtbQn+tOiBgKh
-	 dGvLUStKID8iPLRGX9odjFzCMhO1swufMJO7C9xrqfjCtDCKzka/ZyR9r4Gud7VM7R
-	 AJjxkfwAnDvX3HQ9okPfeQM5c1YN5P03kbjREtDGEdHTF5rnUv2TwqtBX3WAYmty4H
-	 bMg2Ky9+baPTw==
-From: netdev-bot+sinfo@kernel.org
-To: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Alexandra Winter <wintera@linux.ibm.com>,
- Dust Li <dust.li@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>,
- "David S. Miller" <davem@davemloft.net>,
- "D. Wythe" <alibuda@linux.alibaba.com>,
- Sidraya Jayagond <sidraya@linux.ibm.com>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Mahanta Jambigi <mjambigi@linux.ibm.com>,
- linux-rdma@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>,
- Hidayath Khan <hidayath@linux.ibm.com>, Julian Ruess <julianr@linux.ibm.com>,
- linux-s390@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>,
- linux-kernel@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
- netdev@vger.kernel.org, Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net v4] dibs: loopback: reset the client id when the owner
- unregisters a DMB
-Date: Thu, 03 Dec 2026 05:59:26 +0000
-Message-ID: <179627756675.3305.9685694831542580311@kernel.org>
+	s=k20260515; t=1796277893;
+	bh=OaLwCTzZR+e+gOg0aIY7T5cnjlQBB+anmPeaDJ9Boy8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Zj5AKXq3Qiv8HgIz5Y2gVaZdO+WQbsyGCNySMNVz03VecB0sW/58BGM4cj4Ez8mtS
+	 Czdwm3DmnpfT63f2IrsassYbpautSHbItfB9c+LCudCrBobfb4cYbJ9CRDwiUW4ovc
+	 000SxtgrnkS3O2+FdZHVLhDHZyxtHMHLz8V0OxQLArEtH/q/b8UB5OHvvyf2ps0veW
+	 r3vDZ0livd9T9MErO04ztyTrMTtpcXCEHN6mNGB0yq+eIFtuX0ZB6uiSLPO/lmBGyd
+	 2AXqpSvWPFiPL/pzuaoweac4DDbN+15BD4sCN5i2YJI5fqLKVH5cGGLaYiYtwIYO+I
+	 lr/sKkf+TRhZw==
+Message-ID: <sashiko-outbox-247220@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v4] dibs: loopback: reset the client id when the
+ owner unregisters a DMB
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bryam Vargas" <hexlabsecurity@proton.me>
+Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
 In-Reply-To: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
 References: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 06:04:53 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -70,23 +61,30 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Hi!
+> From: Bryam Vargas <hexlabsecurity@proton.me>
+>=20
+> dibs_lo_unregister_dmb() resets the DMB's dmb_clientid_arr[] entry only
+> on the last put. If an attacher still holds the DMB, as when an SMC link
+> group is freed while a peer is still attached, the entry stays set after
+> the attacher's dibs_lo_detach_dmb() frees the DMB.
+> dibs_unregister_client() then warns at rmmod smc and returns -EBUSY,
+> which smc_ism_exit() ignores: smc stays in clients[] and dibs->subs[],
+> and a later dibs_dev_add() or dibs_dev_del() (rmmod dibs, ISM hotplug)
+> calls into the unloaded module.
+>=20
+> Reset the entry when the owner unregisters, before its put, as
+> ism_unregister_dmb() does. The index stays allocated until the last put,
+> and the attacher's writes no longer raise an interrupt for a client that
+> gave the DMB up.
+>=20
+> Fixes: cc21191b584c ("dibs: Move data path to dibs layer")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Alexandra Winter <wintera@linux.ibm.com>
+> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Sashiko has reviewed this patch and found no issues.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-b4-disp-b3=
+30a4df-v4-1-bafca73822d0@proton.me?part=3D1
