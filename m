@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304485;
-	b=oQ0VNcn3cdjibvZgBbxT4We85kfh+rI4x2OVTO+ZRckDGi04smEZBLzGnuWvOZcAGdW/
-	 921k2eqOaQxDaENn3VuzdugV0Oep/YhQBFDwOTOTojL9PvuXlYcxpwquc4c9WTQUwPjkF
-	 zslZNA5PY45y1VaqyANHqxX77ZB1zM4K5geX6nI0wUjniWbUrEnLK27a2BYRn/zFoTTE8
-	 OcGKV0fVVVM/2Ap2NrV7KDRcDybju5hAK+Uz4P34Yi4RSoKdy+3Ks2MB8tpt9RI07y6tF
-	 Z1UFEeQvJI9qO1ZLj0ZFFLoiXIgpiujxj/6toUEVmRPXYZauvS2LKs054qfp3rccKyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304485;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ljiTG/GkQ1k5NW52Q82fPe0DbYCTNT5LK/ps+mF+HYc=;
-	b=A1qO0r+UAEZOelC5lAYtL/KM1EEI31LIWz05tXbNAiMz1o07qzpP8A0RVjkLrrQbE0Sx
-	 ATrGJAtJSrRwjPYAqeSN9GzKXRNWht6EaZjuoJDRP8TlEvdjxWuIvuQmzdf0sqr3z7BoY
-	 mrnPIuhyUY5TE4YIsumIyw/HvROC8/OTYkIl/t6UJ3qHMIkVzhQMrM7kdb0ozVeZ5EQkO
-	 fgJ09W9xoDsndRP9H0x3EfINnWpGebCQtcWJFs4dKQDAeTlGe/5STB+9WMrkAlwwZUg++
-	 2GnxiKqfViFF4YmN1T+58g/HnfUmqPgZt81DNXVRvdsWrIZqfO8bfXNfEZbslalhqcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JC+QIIOd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796304530;
+	b=kg7kLKgCQ7SKH9OoWbJT6ue+HaV4e+RBa8Jrl43FQmt4cGkY57qqQTHpkmKHLv03op/P
+	 eWCOPqprZEQ7XtFzgKcc5QGsIcGEGi9wLQhTRM/c/3euXtlgxpAXQNFZ78a7JAG/KgYrv
+	 4inMNWOykoQE6wgIudKxk+5jOF99evyGBvFiSmhFwMc0QL88VtZgyMkQkkAFG6WLD/ldK
+	 qNTTGRqlEBaNPi/t0BMAyOCmYhOh9b2OhPVmRllG7aA4Kx2hcGkJnZmWdLvYDXIJ2U/9+
+	 t0CRMDGcM+h0KM3KUbCTcpKIJIPsM/cn57gLDmp4c85qUFVjGE3/z46fhf1y+1ZXGeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304530;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=IiaMaa92da+yXt5Z7sAJVWegrvDRUIlWiJPnEsixcKA=;
+	b=JRHIj3VOcMJmvS1YSMqF+gNQi54FwnCXqvVwrxrHjPbtWgupifQHXe7a2lD9ncC3qmQQ
+	 uf/spq3uEQf5Re67cU7l212+nanu26zfHHLi1vH1TzqJxuWbUeFY85ciu6UZuZX4W4LhE
+	 +mMc2SoJZDfGEJlRlGj7ddLRHC5KtzEZzeL8XCO7BA3UTC/PUWwzyDlGf6I9XTg+k6QZK
+	 WFleVV5lI5redEaQV8/egMucpacbql8NC6dlKNN9GcqlxFNlFSCi3dS1PtM+4LTpFrLrv
+	 2RLIG0I76IHouL0m6Pu74/JDJT5IwCRAnopy3QPQx1SKtTrt5EbFtLTFv1RKTm4NA8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qw6Jh82i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.61
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012061.outbound.protection.outlook.com [52.101.43.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD18606A322
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 13:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DBE606A322;
+	Thu,  3 Dec 2026 13:28:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7DBE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JC+QIIOd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2562F1F00893;
-	Thu,  3 Dec 2026 13:28:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796304485;
-	bh=ljiTG/GkQ1k5NW52Q82fPe0DbYCTNT5LK/ps+mF+HYc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JC+QIIOdoBedF9Yx/euUQm8E4kC2Xl+v2abNTEt/nBi4D2roCfuDXvv6h2l8Rcui6
-	 srW9dgHxqnj4lgMnZFUMe0rFkqeNlHoBa0h1nZffdHWl4EodmZE2nEQ2bBpLnIvQoa
-	 j5ptLDJTZuPGjOzvKqUBTXpeoIUXXDIKIpmBqw1W+Z0MNoQiAkST7jLweGkZ+6vgiQ
-	 Z6iFGTse8c/jkeyCVMOVzQ4zb58Yn2t4diNx7z5xj9WeVlXSfCOj9Wn03sJGNNp9uo
-	 roi23dEBqM+ba485LT/TEzINP9emw0f2caHjeZW45k9uK2JU9+Pl6aWuRSqhyoVVZN
-	 ChkG+khblwTiw==
-Message-ID: <sashiko-outbox-247858@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma v10 6/7] RDMA/zrdma: Add device probe and remove
- logic
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yanze Zhang" <zhang.yanze@zte.com.cn>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261203124928.48716-7-zhang.yanze@zte.com.cn>
-References: <20261203124928.48716-1-zhang.yanze@zte.com.cn>
- <20261203124928.48716-7-zhang.yanze@zte.com.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:28:04 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qw6Jh82i
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tWwLq/3dAcavo037WIG3WhHIwCFV127o9y89HJ7BHGmUdDJVgNaKg095iNqzucavXYBhnVH+nO5P4bMHiH2xBhsO/GW+FZNfwkdaVlyEWKMqrcaGbUC9fVUfmIGHgVM+USAF1SnthEJZPmEFzReGWt3T9UXkhT4CD8gMH/pz5yc6OIHzGX0RhdGvTPJVXpxGUQRK++rwQ+/xLKqnBsC9HWaAOzngLFolLHdNn45m6djyr3tU7Ral6QS9M5fbJr0T5N2Oiqia9oCgZQwd++cAbvTksez4ZtzWN9nFdmVI8cTGzrFgabVbFlURUTHEHDaXEJC2Po8uxBAqUYfQNxn7Rw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IiaMaa92da+yXt5Z7sAJVWegrvDRUIlWiJPnEsixcKA=;
+ b=MB6cvLcdUjYnVXco1nXdYJiHZFdYQRs0ASy2tpem1odkEpyVtY77fL6oPyA4Nck6YfXSTA8wxe86OJgR7gGOx0LB4auafnoOLoYoJAmf2TywgopSSd7g969+eedqlNLsTGFMT5dpwMMoyvpfApFXk/1I0Js2oFyKjfjJqcjeOql1XlU2/g2Q39UNNy1XHRptXnFHBehceQbZqHWeldiFcRwrKbjhWE9bkeFRlTpe5v+jbMEO0PSrLyGhs8PQKnbIAuWueOpNpcdGkBrSxNtP6NUV3MY1UkKizo3AnpdETuqbajh72m3yu+KyPzwznivYiQZxKc3Y1HnR7io6Zh4YBg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IiaMaa92da+yXt5Z7sAJVWegrvDRUIlWiJPnEsixcKA=;
+ b=qw6Jh82iETRVRjnv3oIamGbzw8D7HYlHgtu5uz487oZQZqW5toV0ayLZLhpYajDnwQ4AGoE+5FO8nN24+LpbD1g1rzsm1uMxIQZDbqFOAgjhY0NC1cf359vVmcewTeXWzjDncxtPzeXP2o6EbAdbWceHR7D2KxQPbuIZn/A+LrW9uNHmFGuGFZj7PfWzz2x4Y1bRBkndD8N3+gO8ofPI63C7jb+9DI+q/CrU/KEHcfg3WX7/BHuNX3IDOfz6AcMv4OekxkC7VDlTlf11fTi4qRmhWFdErc9o+XYv3+/rmmAxqdMSKwtaPI9nk36hxnabu/FxKfUjjO/8GGdZ72Y/XQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHAPR12MB999248.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::22) by SJ2PR12MB9243.namprd12.prod.outlook.com
+ (2603:10b6:a03:578::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Thu, 3 Dec
+ 2026 13:28:38 +0000
+Received: from CHAPR12MB999248.namprd12.prod.outlook.com
+ ([fe80::4972:8062:d74e:b205]) by CHAPR12MB999248.namprd12.prod.outlook.com
+ ([fe80::4972:8062:d74e:b205%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 13:28:37 +0000
+Date: Thu, 3 Dec 2026 15:28:33 +0200
+From: Dragos Tatulea <dtatulea@nvidia.com>
+To: netdev-bot+sinfo@kernel.org, Tariq Toukan <tariqt@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Gal Pressman <gal@nvidia.com>, Jiri Pirko <jiri@resnulli.us>, 
+	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>, 
+	Parav Pandit <parav@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, 
+	Shahar Shitrit <shshitrit@nvidia.com>, Shay Drory <shayd@nvidia.com>, Yishai Hadas <yishaih@nvidia.com>
+Subject: Re: [PATCH net] net/mlx5: Fix divide by zero when a function has no
+ completion EQs
+Message-ID: <axFuKTAC3c7gP6T7@dtatulea-c5.nvidia.com>
+References: <20261202130435.3442321-1-tariqt@nvidia.com>
+ <179621690676.3305.1852714431801806486@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179621690676.3305.1852714431801806486@kernel.org>
+X-ClientProxiedBy: TL0P290CA0012.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::12) To CHAPR12MB999248.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::22)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,172 +101,83 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHAPR12MB999248:EE_|SJ2PR12MB9243:EE_
+X-MS-Office365-Filtering-Correlation-Id: b6bd04f6-e502-4587-7f80-08df51415686
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|56012099006|10067099003|261021121427099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261102123227099003|18002099003|22082099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	t5RMLTa8kCqSoZbdyAKgqt84d0YSHxMDm3DKGQxnuFepLm9grKiTRnCkXCjiA2VNbAPJnum1Ap1whPGNBfV/tsq9EokfKLv1BTin7pPXIyUr4qNc24ALiDcGwjc9iqsAD9GeA8lTtVrGfB/MiZVnWq+zPiSxpllSFYwOTBQSCUzZhMF1WSTgG1loXMFyaJTw5iU/WtSN2aA6K1PALSO3RC6DujWUxRlKPl5Ifp7qAeABm5cmUHzWSOM/3e1+0EhGMjcrTA4RSCmb76nRq1f2SDaVAOHdvxwY0KGYO/xCvgVeXw7MBEzXat3u0c9oSQRFbPbeFA8dlOgmj/nko4V/aYxk74L3G2n617bRnHR4WuHcr0Pn3ufcnx5WuNR9Ch6cXC5yGPcAiNaRnOqNEDHajbrnaaLYSnA8o+d+Bjs2DbFstMMlH5gjgVk+u36IWEJOTHlmtHG3k4+ug/zg53ctpJWq3ijIw6O7GMx+HRpKhh8XEf9idB0szHzc6wnLiFnYuVMf9EWOqLDKQpTpbMrryh1qBSJ92yes5Q5SzlzP4/UK5A3cPVxxQtYkVK52Ufy+1Pqfbcx8P2xKWB4LPtTJgk5CP49WzKjAmTIEnurm6FHEnq9BjWpppg3aUhJiY6Ab+OOBcin11KH2ViO/jfcObhrKSC8bN1PTPW6adutPLxo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999248.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(56012099006)(10067099003)(261021121427099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261102123227099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+FGkuoV2tBz1PbU0YivbxD1lr+l9M0sZ6eKxXfD4g66EOcd8wsHaXlp5eviI?=
+ =?us-ascii?Q?xhGaClu0FwS2VTfZFZqqKFwcf8xP0vlu1lDVMPpOBU+RpQwfrHlxLJpJd48U?=
+ =?us-ascii?Q?ZfKsoraLpj9Q/nXM09+y8UUAPx6UHohbLKgEPHp8g3HFNIXNTM5wu8s17lHU?=
+ =?us-ascii?Q?cXIgs1GX+06n4zfGCdpC1NZBK72sQwmfzMv+94t28cduT2fkDUuOjZMzBKGD?=
+ =?us-ascii?Q?PkTD5kjMxJ9zIbuPoOC59zQZZCtQ8DrE8NkwIrg8JVA0UAC4aQtFHr0uFI/D?=
+ =?us-ascii?Q?9aM0dKYbud4GNr37Ks9Z8W8J3YqSNBmpCzwWRs1ZSIuvmsYtA7UKXJwnWYxm?=
+ =?us-ascii?Q?V7UYL1dEVQJzzrJ9XwAUgsXTm1IoaOL+DP7oQJbwHF5rd4EjN+Yi3oQD281k?=
+ =?us-ascii?Q?xKH3Be6ymx1efR7A6xyfYCYy5q4lU++qlfzPKoMCBCZMi2nI7c1rND2sApaI?=
+ =?us-ascii?Q?3zRTT5D0z97ydM0IE1ySJc4InzRVeMmnLiLbsVkZtJbJi7MXvLIOJ9bjDeyN?=
+ =?us-ascii?Q?3eujBucydjAVpZsJ4sC1P6UQHZVBRCLS58jgniTd5/DdZMrxeQGkvqA67Akv?=
+ =?us-ascii?Q?wpfRIqVYLdMdRTkC6QrFIPMnhmnYyP5yPWg3cMN/E/jdKh1hR0HFvcLdMSka?=
+ =?us-ascii?Q?jxRJGyV2FzITFIaeMHYz7n09TwzfI7DGtqJX0pnuAGa0ilV5/XsWSf2yFWT2?=
+ =?us-ascii?Q?RXw8fziw5WczwBBSbJxLCR5YZPGAncExzNeka2IRk6rpEgrbl1vGMaRfr37o?=
+ =?us-ascii?Q?jNsQO3q+R3QA4h+ZM/PellStJH8sbnoUIwdb0DOypnHAc8XD7bjt3RqyR5ox?=
+ =?us-ascii?Q?pN18hDl2UsfNsOUv22BjfMZ4p57pDaKc34XNvHSEAc1TaBhaYHVpGmbW+Irx?=
+ =?us-ascii?Q?l2urvUADRMJW2t3rIZxOKs1odBH9JB9p1CzkfnFAaha0CjDtqw11yRP1WTpe?=
+ =?us-ascii?Q?wDPWlV8e1QXqpebKjlDAL7Qhd2bLEWGIad3D4quUmmp7HdKexSgUWAiThpFy?=
+ =?us-ascii?Q?hU2h6NozBXADdpTIMXnbFqFpxeuVFtrjvTuqcuvGOy/aaPOE4IpS9MThlcJ9?=
+ =?us-ascii?Q?eqzN9gHZus0MCQ71tzxgGZwUzW5wpM98H474Cgc+vjysFCb+YGKLJnZ4D8CB?=
+ =?us-ascii?Q?kz11ojaxbD6JE25xEpKBKnjLnReaJsRwwvlJxnfzerUf6lNiuw1u0gPHtNO5?=
+ =?us-ascii?Q?0lwQ/JbxujNHXAtRyLfaiMqSLUGXOWh2PQwVGL4G5XvmNBsk1/xgz7ohNFIb?=
+ =?us-ascii?Q?9OLfRaGEyx36eXfwcsWuCVTyu9JCqoQZW+1YwHi7hcrbHFYrOgRfYjqFf/Kl?=
+ =?us-ascii?Q?LrJUKyFve6/fiwHorVwEyC41nLy4+DlJG3yHnnDvM1Ziy5qVLCwHXiv/olGY?=
+ =?us-ascii?Q?6IqkYKYgqZuYVbFn1i9vGddDFSySn4/Sv55zCDWqJoL/IQePopxmShabkRee?=
+ =?us-ascii?Q?zsiURy32Bcey5umwIcC16Pxl6zfvR9oHKVg0ahiDq22/u5h0x9tRpC+jM1R8?=
+ =?us-ascii?Q?b9HPdOgPDj+1EXodZOE39ukgemuudbL2NfTeOq0EZgFWt79uuXlIT9mtfreh?=
+ =?us-ascii?Q?Mhj6sZQJjdsw8+6QAdT7WPWuFvVjOe0EljVf1BhRlSkPgMhcXDNa70MM4hIj?=
+ =?us-ascii?Q?XheCpGHB9/O/2F4iuqgk2ApYsi1act4qZMsn2hvJ/d8saiyYjbR+T5tSiqBI?=
+ =?us-ascii?Q?cv5fyuTF0JKA0d9DEXzBev9rDH7yGv7QIRsBWbAPhQDW4pK1JgGMlIrm6vUd?=
+ =?us-ascii?Q?+gJtS7K0SA=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b6bd04f6-e502-4587-7f80-08df51415686
+X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999248.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:28:37.8651
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CohnAO4c+BCMn3YBGMK5o4Xt0C/f9+3U0eWinG7gT7m7OwMmCNY44puPvF1hqmlEmAUFmcgkFi72nvzs/EY25A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9243
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] RDMA/zrdma: missing NETDEV_UNREGISTER handling and raw netdev
-  dereference
-- [Medium] RDMA/zrdma: private aux ABI structs lack shared header and
-  in-tree producer
-- [Medium] RDMA/zrdma: unconditional IB_EVENT_PORT_ACTIVE in
-  zxdh_ib_register_device()
-- [Low] RDMA/zrdma: comment in zxdh_remove() references external cover
-  letter
-- [Low] RDMA/zrdma: unnecessary external linkage on
-  zxdh_ib_dealloc_device()
---
+On Wed, Dec 02, 2026 at 01:08:26PM +0000, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+> 
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+Found during AI review of a feature.
 
-commit ad31754b639afef102a3dab9f8f998599b93d10f
-Author: Yanze Zhang <zhang.yanze@zte.com.cn>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+Was not triggered.
 
-RDMA/zrdma: Add device probe and remove logic
+>  - What hardware the change was tested on. For driver fixes please
+>    mention the device (and if relevant firmware version) used for
+>    testing, or say that the change was not tested on real hardware.
+>
+Although change issue was not triggered, change was tested against CX7.
 
-This commit implements the auxiliary bus probe and remove callbacks for
-zrdma, initializing hardware resources, binding the netdev, and
-registering the IB device with its dealloc_driver hook.
-
-> diff --git a/drivers/infiniband/hw/zrdma/zrdma_main.c b/drivers/infiniban=
-d/hw/zrdma/zrdma_main.c
-> index da42494a43c69..fe4187cef68f5 100644
-> --- a/drivers/infiniband/hw/zrdma/zrdma_main.c
-> +++ b/drivers/infiniband/hw/zrdma/zrdma_main.c
-
-[ ... ]
-
-> @@ -26,14 +111,95 @@ MODULE_DEVICE_TABLE(auxiliary, zxdh_auxiliary_id_tab=
-le);
->  static int zxdh_probe(struct auxiliary_device *aux_dev,
->  		      const struct auxiliary_device_id *id)
->  {
-> -	/* Placeholder: Real probe logic will be added in subsequent patches */
-> -	dev_info(&aux_dev->dev, "ZTE DingHai RDMA device detected (stub)\n");
-> +	struct zxdh_auxiliary_dev *zxdh_adev =3D
-> +		container_of(aux_dev, struct zxdh_auxiliary_dev, adev);
-> +	struct zxdh_device *zdev;
-> +	struct zxdh_pci_f *rf;
-> +	struct net_device *netdev;
-> +	int err;
-> +
-> +	if (!zxdh_adev->rdma_ops || !zxdh_adev->rdma_ops->get_rdma_netdev) {
-> +		pr_err("zrdma: rdma_ops or get_rdma_netdev is NULL\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	if (!zxdh_adev->zxdh_info) {
-> +		pr_err("zrdma: zxdh_info is NULL\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	/* The pci device is the DMA capable device of the IB device and
-> +	 * the source of the vendor id, so it has to be there.
-> +	 */
-> +	if (!zxdh_adev->zxdh_info->pdev) {
-> +		pr_err("zrdma: pci device is NULL\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	netdev =3D zxdh_adev->rdma_ops->get_rdma_netdev(zxdh_adev->parent);
-
-[Severity: Medium]
-Should struct zxdh_auxiliary_dev and its ops live in a shared header
-under include/linux/ rather than privately in zrdma_type.h?
-
-The in-tree DINGHAI_PF driver (zxdh_pf_probe() in
-drivers/net/ethernet/zte/dinghai/en_pf.c) never creates a net_device or
-registers dinghai10e.rdma_aux, so zxdh_probe() is unreachable in-tree.
-
-Keeping the auxiliary struct layout and untyped void * callbacks private
-to the RDMA driver also removes compile-time type checking across the
-PF/RDMA boundary, risking memory corruption or bad indirect calls if the
-two sides diverge.
-
-[ ... ]
-
-> +	/* No 'get' on the ib_device, so the _and_put variant would
-> +	 * underflow ib_device.refcount; see cover letter.
-> +	 */
-> +	ib_unregister_device(&zdev->ibdev);
-
-[Severity: Low]
-This isn't a bug, but the "see cover letter" reference will be dangling
-once committed since cover letters are not stored in git.  The first
-clause already explains why ib_unregister_device() is used, so that
-trailing reference can be dropped.
-
-> diff --git a/drivers/infiniband/hw/zrdma/zrdma_verbs.c b/drivers/infiniba=
-nd/hw/zrdma/zrdma_verbs.c
-> index b5322a8e129bb..a410ef4521ad5 100644
-> --- a/drivers/infiniband/hw/zrdma/zrdma_verbs.c
-> +++ b/drivers/infiniband/hw/zrdma/zrdma_verbs.c
-> @@ -11,6 +11,31 @@
->  #include <linux/etherdevice.h>
->  #include <linux/rtnetlink.h>
-> =20
-> +/* Release everything the probe path may have allocated. The hook is
-> + * called from ib_dealloc_device(), so it must tolerate a partially
-> + * initialised device.
-> + */
-> +void zxdh_ib_dealloc_device(struct ib_device *ibdev)
-
-[Severity: Low]
-Can zxdh_ib_dealloc_device() be marked static and its prototype removed
-from zrdma_verbs.h?  Its only caller is zxdh_dev_ops.dealloc_driver in
-this file.
-
-[ ... ]
-
-> @@ -325,13 +361,32 @@ int zxdh_ib_register_device(struct zxdh_device *zde=
-v)
->  	if (ret)
->  		return ret;
-> =20
-> +	ret =3D ib_device_set_netdev(&zdev->ibdev, zdev->netdev, 1);
-> +	if (ret)
-> +		goto error;
-
-[Severity: High]
-Does binding zdev->netdev without a netdevice_notifier hang netdev
-teardown on NETDEV_UNREGISTER?
-
-ib_device_set_netdev() takes a netdev reference and requires detaching
-with NULL or unregistering the ib_device on NETDEV_UNREGISTER.  Because
-zxdh_get_drvinfo() supports a bond master, deleting the bond with "ip
-link del" leaves unregister_netdevice() hung in netdev_wait_allrefs_any().
-
-Also, zxdh_get_drvinfo(), zxdh_query_device(), and zxdh_query_port()
-dereference raw zdev->netdev instead of using ib_device_get_netdev().
-If the PF tears down the aux device asynchronously, zxdh_get_drvinfo()
-can call ethtool_ops->get_drvinfo() on an unregistered netdev.
-
-> +	zdev->rf->hw.device =3D &zdev->rf->pcidev->dev;
-> +	dma_set_max_seg_size(zdev->rf->hw.device, SZ_1G);
-> +
-> +	/* Publish the link state before the device becomes visible to
-> +	 * userspace, so a racing ULP never observes a stale status.
-> +	 */
-> +	zdev->ibdev_status =3D 1;
-> +
->  	ret =3D ib_register_device(&zdev->ibdev, "zrdma%d", zdev->rf->hw.device=
-);
->  	if (ret)
->  		goto error;
-> =20
-> +	zxdh_port_ibevent(zdev);
-
-[Severity: Medium]
-Should zdev->ibdev_status reflect the actual netdev link state instead
-of unconditionally reporting IB_EVENT_PORT_ACTIVE?
-
-When zxdh_probe() runs while zdev->netdev is down or lacks carrier,
-zxdh_port_ibevent() still queues IB_EVENT_PORT_ACTIVE, while
-zxdh_query_port() checks netif_carrier_ok() and netif_running() and
-populates the port cache with IB_PORT_DOWN.
-
-The comment above zdev->ibdev_status is also inaccurate since nothing
-outside zxdh_port_ibevent() reads it.  Deriving it from
-netif_running(zdev->netdev) && netif_carrier_ok(zdev->netdev) would keep
-the initial event consistent with zxdh_query_port().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203124928.4871=
-6-1-zhang.yanze@zte.com.cn?part=3D6
