@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325612;
-	b=dip45ck+//gbpl9SVXFVVOwYPTyY63l9EXBg3y/x3X/eqll/fOJA7igQD4MccltgN1qr
-	 Qvo0GgMualh9C2wQ7TIGffo+ZzT1EU/cZA6QHUk4FVx+7VuoCfHEBaol6EYnLRMsTiSAK
-	 uimvKy73DGgW7KhGAlx9dByDhswLlJaLxuyYOBHweENvGUR0rnm5wbEoWxpEkXi+JFG55
-	 gAFgdJmk/tkpO9Sm5KBjJ35uJDuy8WQvUf/Z9xaNvGqx8l0kkfHbp0Yg2ti43//eYVRK3
-	 pHMa2caoQwd5yRi0VTri4mdlXo8DkNpZQy+wo1wquU+8wQ25N5B6Q5pKdeE26NPAuyA==
+	t=1796326121;
+	b=O3BULq2ewAhwp6VZYbvtewvisDmjBTNBkdUrbux9DjadOvatgxPP9JzwT9id2boJKcfk
+	 sKlv5OB3DEFIt3iphgU03pF0uQ/KBhi6m6ENRUsH9U5BARJflpnWIzpBQJhUxQEqx6PNo
+	 iNlFqsP7H1HI1nD9/YNMTwdJJBDrpdNgkc4o0VihBZ3+1QWrbykVphA1+A7r7AKjaGq/V
+	 tGYszM6MJjjaL99v8y2hD5Ynx48M2wHZVjdDGgKrGsdbFZA2xxXFBVEgRcCZqXftx4PRb
+	 sg0Ko7quYJJg8lsEJYGLdJkLlx03i/TeNVSiqyJKw7XQV17wN+OeM+d89VsSQQXGpSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325612;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=YGWXvcBGUreiy7z91di0ONulJVgvaWge+CZWmq7yU5Q=;
-	b=kOPraNhY3ULoclTCjhyMXpK1oKcMRbTGV1nk4MKXF8b5nYBX/XM7p9q4Qg75S8Bg8onT
-	 43AynT/FVJj5lFNAki6FkDli4tbK4jNoJxLtR/KQcKkZgUptsLULsmy+x0hQvHUxq91L/
-	 DeN9xrQlIeI7TP1CbQQ8OHpIblbAwitYA9MVHV51tBos9ywTdGmavLTF8YMiVPZ7X22MV
-	 FJzGfWr1PrJfJ7b8wbMfnIOapQGGJCclIMC99b9fyy4umn9WAWHK1xaCoEIMkTJMNvGG1
-	 I11lgFa7Q8G4UTqbIc6e7jovbVOEiyaiMpq6nOHZksL8j8WVXUrDvP2l6POkaCELLxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326121;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HkfkLisldvRq23zgbguLn7bSJxGRJLliHek3+JOPaqs=;
+	b=pz+Gw1OpY65eYiMMu1KCooSma5rAQq2VpWD26BCKZIWpd5DeonirZldG46qsJ80iYYcu
+	 fgDWnBzR0ap1FN14MOB54mNJ+JY5T6QxULqwa4DIRjiutMNGmy6G+FEvFtvWydCzIv5AA
+	 dRqv2gh0I4NS4nay7RaUmeFWD8/HBXPwPJm06KJQKGjaCRoA2Dscyv+Utc6mCfepWavrg
+	 8zL1Lo6oUqorybZcKhP7J8jeehOBgEsAj5OsqfCri8IXnrKdtJW6P2JoLz6c73qASbD6B
+	 QuzIOPm/F08KVi73o3Pg7gO6aPZjqvQYF70Hn+UDgUg1CPrRTU+fErbifAjt22Mz2RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHYP62KF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmWLdHAY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82EAB60A2603;
-	Thu,  3 Dec 2026 19:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF485606A6A3;
+	Thu,  3 Dec 2026 19:28:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHYP62KF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2C0F1F000CE;
-	Thu,  3 Dec 2026 19:20:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmWLdHAY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3D8C1F000C2;
+	Thu,  3 Dec 2026 19:28:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325612;
-	bh=YGWXvcBGUreiy7z91di0ONulJVgvaWge+CZWmq7yU5Q=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OHYP62KF42jgD6XHfSjwj/bDb8PvW5G6YUmSFiVFKO8XsQ/6Eu4/MMjbpXymof3+u
-	 IPmR4Hqu0sHXiPnQcBlm7+vRwrzNdr1JF6y4EDa2+vjeofmFGRkfevCISloQyvhjyp
-	 DnaHk+iTatw5NbMSePXWWEnAlnnV89+FpO4iEhM1L3BxhWWMokIZBSduNlrs/3SXy6
-	 UhZTSW+g+dfLCuZHVCpGahBb3SphsJQUcf8iVWqTHrPmxE4+RspqLy5WFKY7qqMGHj
-	 5Zbswmks59YXtRFgygTCoMFvVBIR6+AgLlJhQs92p+CXPAU8JTVD1reW9JiGaRkV+R
-	 ZjWbDRUqen+3A==
+	s=k20260515; t=1796326121;
+	bh=HkfkLisldvRq23zgbguLn7bSJxGRJLliHek3+JOPaqs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XmWLdHAYAecJkzg89P+Qz/BHzY3S7zquj54U6EXO46WhYmEFKxdPpLbXYfm5fdoSk
+	 SF9kZghAnxEPtI095aSseV9ac4TGS7Zvy+MqBqXE2NeFWGnAW0p0kmO1nKC7uWF+br
+	 u6RXccV+7smTHBJkzgAUaNwBY5WBVGeUEDOHlsDcDVyu7blCc/a52x49Piv5FAiqjr
+	 CTBa8MpEiw1O2UY5NZDNfe1ZUe/zaLCXkrHrIJVdvgExBiM53nQjfKh7irvBN5xU7X
+	 sK8pHgm9hF21HB4oODEG0uTQ7B2G8ok63N3s7yLFneKFGP4A9Yf0lPU6JHvyETXfiP
+	 tWzfsAN2ROPew==
+Date: Thu, 3 Dec 2026 21:28:38 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: Zhu Yanjun <zyjzyj2000@gmail.com>, 
- Andrew Stellman <bugs@stellman-greene.com>
-Cc: Zhu Yanjun <yanjun.zhu@linux.dev>, Li Zhijian <lizhijian@fujitsu.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, linux-rdma@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261128140840.59003-1-bugs@stellman-greene.com>
-References: <20261128140840.59003-1-bugs@stellman-greene.com>
-Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
- pages
-Message-Id: <179632560822.1055516.13345096923152884995.b4-ty@b4>
-Date: Thu, 03 Dec 2026 21:20:08 +0200
+To: kernel test robot <lkp@intel.com>
+Cc: Dragos Tatulea <dtatulea@nvidia.com>, oe-kbuild-all@lists.linux.dev,
+	Doug Ledford <dledford@redhat.com>,
+	Jason Gunthorpe <jgg+lists@ziepe.ca>, linux-rdma@vger.kernel.org,
+	Tariq Toukan <tariqt@nvidia.com>, Yishai Hadas <yishaih@nvidia.com>
+Subject: Re: [rdma:wip/leon-for-next 115/135]
+ drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c:78:2: error: no member
+ named 'order_write_after_write_umr' in 'mlx5_ifc_cmd_hca_cap_bits'
+Message-ID: <20261203192838.GW31440@unreal>
+References: <20261202193036.kFGCXSSL-lkp@intel.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,27 +60,32 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202193036.kFGCXSSL-lkp@intel.com>
 
-
-On Sat, 28 Nov 2026 09:08:40 -0500, Andrew Stellman wrote:
-> A fast-reg MR can use 4 KiB pages on a 64 KiB-page kernel, with each
-> MR page in its own page_info entry. rxe_mr_copy_xarray() limits each
-> chunk to the end of the system page, not the end of the MR page, so a
-> copy that crosses an MR-page boundary continues in the same system
-> page instead of moving to the next page_info entry.
-> rxe_mr_flush_pmem_iova() has the same bound.
+On Wed, Dec 02, 2026 at 07:40:59PM +0100, kernel test robot wrote:
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git wip/leon-for-next
+> head:   dbdfbc3279f441150311e80fe5fd1ddf175c4835
+> commit: ff25d5711f4d3bc1cb7af7b19c5ca2d224f8c2f8 [115/135] net/mlx5: Add capability filtering in adversarial mode
+> config: i386-randconfig-2200-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202193036.kFGCXSSL-lkp@intel.com/config)
+> compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+> smatch: v0.5.0-9187-g5189e3fb
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202193036.kFGCXSSL-lkp@intel.com/reproduce)
 > 
-> [...]
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261202193036.kFGCXSSL-lkp@intel.com/
+> 
+> Note: the rdma/wip/leon-for-next HEAD dbdfbc3279f441150311e80fe5fd1ddf175c4835 builds fine.
+>       It only hurts bisectability.
 
-Applied, thanks!
+Yes, mlx5-next did not include commit 82bf8589c13b ("mlx5: Rename IFC bits of
+relaxed ordering fields") from the RDMA tree, which renamed
+relaxed_ordering_write_umr to order_write_after_write_umr.
 
-[1/1] RDMA/rxe: Bound MR copy and flush chunks to MR pages
-      https://git.kernel.org/rdma/rdma/c/6e7e8305f4d2ab
+This is unfortunate, but it is not worth rebasing the entire tree and
+introducing merge conflicts just to fix it.
 
-Best regards,
--- 
-Leon Romanovsky <leon@kernel.org>
-
+Thanks
