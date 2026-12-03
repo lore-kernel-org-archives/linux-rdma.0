@@ -1,56 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299728;
-	b=ovrMK3QSZ+pS2jUAsZl2Q8FmfzPOe27/y2It/1y4EcN1krlpWN3cNIEoM5zFZYBmR5kh
-	 Jk49CaZacuaFUe0abHNBoPtRAcHNIzTwZSCYJ2NCkXM9fWdC2aWluKqtFD52zY4RCRyHc
-	 Ws5+71G9m0YZnj5rX1ap0HLFiXTMV8QfaboYhlG+yVwMjP0dyFq3kG6aa6fv9JcLq5+/1
-	 3lw6ai5og6HGtNZguOuggyHAS12MgvGLsx/KQ1IDIiIX7JOfBGRYJd9D2dZH/NVz3eqsb
-	 Y+QQMDtSagfXY9WnZhqYE722p95DtuWXjhOwtnrv2B0waFuP+ykTcf+NMdgjxhGsEzA==
+	t=1796299837;
+	b=WEIYWl13fyl7di2RZVUYx7A8GRvUGJ1c+ZVDd8msQ8raENdfDHXVoejQAMoQt1M8Sp/s
+	 B5PyVrAXZjU6lrBM4novYrei3f1WBLIw0nffB9qr1x8z3vNxKixCZcpunWXFHbz/1amwx
+	 uZ2cJoELwi/4X4asx3MMwVHH69k7AGzfLxAkjUEMqK99pDeS4Qyzs021YoEbTDUYNk5Mi
+	 E8WVXKF2IhNI581sIVDgbpVv5P3dZK0BbZY48MRv35AV38supWdzADeGivSoSht/G5OPY
+	 qvprgrxkM7H1TEqbZbGXOMrGBWtXnjJb4u4GyJMLBDZWICIkn0UF+RbUUzm67Db/h1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299728;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=i5FJZSgWsJ/xdk//2s+tax0kAVmIBXxwIsUDbh97BHA=;
-	b=npXD39aRTkWVlNCq9/y6iMynfsxd5ldYZk48BjHO+LO5uULnC6lIg4uF67g9ah2J8gEy
-	 19m0NC8Du1KGocyGItG82S9S2bCr9xN1l4dEUeYjWMpPlS2wUm2CcxobHom4acgKSiCMh
-	 dLb5HvbgpwrKlMiiXX8/iqXkV4/AfFfeScL//lJHPQhNQg0ydsOoznFS2V7ZES/9uYGh7
-	 FtbN5f4x+hyH4hP5WQRwVOJRrV2Nw6V2+KHiMCFsZcAajvwnJsOraYO9gW8JAdl4WygO+
-	 odh67TM+KMzDuPCoinPWVpbdM/B4b4O4VnGC+aTmpkqEjFCV9gzsKSiWaXMkpqIqFTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299837;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=LjbZVXglEwYn39yezfPUXNCZfx2tvZxh4tIbEgmwOL0=;
+	b=cZsuIhtLaqoo6EL5UhuqrIBgyvskolN5j+0TsaWAdgeP0vIx2EbMdRieriztWLi9M19+
+	 r72zpDPWbceAsK1nK/oL3J8we6b/UbE5j4LG8Ihf18LFZNAqVxSH1hDB3jWprTx4yp6md
+	 8HBbl7b7ZJGA541C3DqWnEDqVvfoYsTEWuiXXWEexC7ZaYsXvre177KhrOEGTeJW6V6rS
+	 cMTZiIEFc+G7bSDtKRfwUmDhwDWrMPDOcaAqbGxBAR5aEqOa1L2mGLWW0wxzrJ+3ogPMN
+	 hPX/Sq+DCK6lOHxl7b4xZJDG5IVxzPO4upS2E0XWWyji8uWiuXwP7gXszL4SBA98y7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNWM1V89;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chelsio.com;
+	spf=pass smtp.mailfrom=chelsio.com;
+	arc=none smtp.remote-ip=12.32.117.8
+Received: from stargate.chelsio.com (unknown [12.32.117.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499AD606A322;
-	Thu,  3 Dec 2026 12:08:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNWM1V89
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F5661F0089A;
-	Thu,  3 Dec 2026 12:08:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299728;
-	bh=i5FJZSgWsJ/xdk//2s+tax0kAVmIBXxwIsUDbh97BHA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ZNWM1V899CKhG6TJ80cT72jztrXTAxbwhD3U2qPEUVZ0ngqhHWPS6qZ1R10J2XwWc
-	 6tH3u7IDKQ2y7UkVNDf4upYne9BHg/y46f1zygkBG6BWKFYoqn4YW0UJJy4EK4SfKl
-	 eZteX1uep2bt3yV/a6wCgbyob4H24OWksFFxJ6rqpe8LAfUYYire8CV0g1lR48eUtr
-	 /usiLU3OBpYq1d/eFIXIPCvuo5wRvxy0Xj0wwpOr/it+O1B/E4vwlzrnnqKitwgGGt
-	 mXo1ZkDu8iGmtUz3MTNAM7Vq54Yl5iZc+OLdwjvm+ZiUyrPWtCJwAkGDwnIW0SIKQW
-	 YmmNyatKQntGw==
-From: Leon Romanovsky <leon@kernel.org>
-To: Nelson Escobar <neescoba@cisco.com>, Satish Kharat <satishkh@cisco.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Ziheng Wei <zihengw03@163.com>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261202110328.1641413-1-zihengw03@163.com>
-References: <20261202110328.1641413-1-zihengw03@163.com>
-Subject: Re: [PATCH] RDMA/usnic: drop redundant kobject_get() in
- usnic_ib_sysfs_register_usdev()
-Message-Id: <179629972492.973483.2751279671294796194.b4-ty@b4>
-Date: Thu, 03 Dec 2026 14:08:44 +0200
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41848606CE3D
+	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 12:10:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41848606CE3D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
+Received: from t7qa4.blr.asicdesigners.com (t7qa4.blr.asicdesigners.com [10.193.80.218])
+	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6B3CAVg3028617;
+	Thu, 3 Dec 2026 04:10:31 -0800
+From: Showrya M N <showrya@chelsio.com>
+To: linux-rdma@vger.kernel.org
+Cc: jgg@ziepe.ca, leon@kernel.org, Potnuri Bharat Teja <bharat@chelsio.com>,
+        Showrya M N <showrya@chelsio.com>
+Subject: [PATCH v2] RDMA/cxgb4: program the upper 32 bits of the fast-reg MR length
+Date: Thu,  3 Dec 2026 16:40:18 -0500
+Message-ID: <20261203214018.40717-1-showrya@chelsio.com>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261203185637.27223-1-showrya@chelsio.com>
+References: <20261203185637.27223-1-showrya@chelsio.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,29 +50,58 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Transfer-Encoding: 8bit
 
+From: Potnuri Bharat Teja <bharat@chelsio.com>
 
-On Wed, 02 Dec 2026 19:03:28 +0800, Ziheng Wei wrote:
-> usnic_ib_sysfs_register_usdev() takes an explicit reference on
-> &us_ibdev->ib_dev.dev.kobj before calling kobject_create_and_add("qpn",
-> &us_ibdev->ib_dev.dev.kobj). However, kobject_create_and_add() already
-> takes a reference on the parent kobject (and releases it when qpn_kobj is
-> cleaned up), while usnic_ib_sysfs_unregister_usdev() only calls
-> kobject_put(us_ibdev->qpn_kobj). The extra reference on
-> &us_ibdev->ib_dev.dev.kobj is therefore leaked on every successful
-> registration, preventing ib_dev release on unregister.
-> 
-> [...]
+ib_mr.length is a u64 and cxgb4 advertises max_mr_size as ~0ULL, but
+build_memreg() and build_tpte_memreg() always program len_hi as 0 and
+truncate the length into len_lo. A kernel fast-reg MR of 4GB or more,
+e.g. one mapped with a large page size, is therefore registered in HW
+with a truncated length.
 
-Applied, thanks!
+Program len_hi/len_lo from the upper and lower 32 bits of the MR length,
+as write_tpt_entry() already does for regular MRs.
 
-[1/1] RDMA/usnic: drop redundant kobject_get() in usnic_ib_sysfs_register_usdev()
-      https://git.kernel.org/rdma/rdma/c/3bd41caf564c58
+Fixes: edd31551148c ("IB: Correct MR length field to be 64-bit")
+Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
+Signed-off-by: Showrya M N <showrya@chelsio.com>
 
-Best regards,
+---
+v2:
+- Fixes: point to edd31551148c, which widened ib_mr.length to u64;
+  at 8376b86de7d3 the length was still 32 bits.
+---
+---
+ drivers/infiniband/hw/cxgb4/qp.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/infiniband/hw/cxgb4/qp.c b/drivers/infiniband/hw/cxgb4/qp.c
+index e295f79e0cd3..cff7f4b4519e 100644
+--- a/drivers/infiniband/hw/cxgb4/qp.c
++++ b/drivers/infiniband/hw/cxgb4/qp.c
+@@ -803,8 +803,8 @@ static void build_tpte_memreg(struct fw_ri_fr_nsmr_tpte_wr *fr,
+ 	fr->tpte.nosnoop_pbladdr = cpu_to_be32(FW_RI_TPTE_PBLADDR_V(
+ 		PBL_OFF(&mhp->rhp->rdev, mhp->attr.pbl_addr)>>3));
+ 	fr->tpte.dca_mwbcnt_pstag = cpu_to_be32(0);
+-	fr->tpte.len_hi = cpu_to_be32(0);
+-	fr->tpte.len_lo = cpu_to_be32(mhp->ibmr.length);
++	fr->tpte.len_hi = cpu_to_be32(upper_32_bits(mhp->ibmr.length));
++	fr->tpte.len_lo = cpu_to_be32(lower_32_bits(mhp->ibmr.length));
+ 	fr->tpte.va_hi = cpu_to_be32(mhp->ibmr.iova >> 32);
+ 	fr->tpte.va_lo_fbo = cpu_to_be32(mhp->ibmr.iova & 0xffffffff);
+ 
+@@ -831,8 +831,8 @@ static int build_memreg(struct t4_sq *sq, union t4_wr *wqe,
+ 	wqe->fr.pgsz_shift = ilog2(wr->mr->page_size) - 12;
+ 	wqe->fr.addr_type = FW_RI_VA_BASED_TO;
+ 	wqe->fr.mem_perms = c4iw_ib_to_tpt_access(wr->access);
+-	wqe->fr.len_hi = 0;
+-	wqe->fr.len_lo = cpu_to_be32(mhp->ibmr.length);
++	wqe->fr.len_hi = cpu_to_be32(upper_32_bits(mhp->ibmr.length));
++	wqe->fr.len_lo = cpu_to_be32(lower_32_bits(mhp->ibmr.length));
+ 	wqe->fr.stag = cpu_to_be32(wr->key);
+ 	wqe->fr.va_hi = cpu_to_be32(mhp->ibmr.iova >> 32);
+ 	wqe->fr.va_lo_fbo = cpu_to_be32(mhp->ibmr.iova &
 -- 
-Leon Romanovsky <leon@kernel.org>
+2.52.0
 
