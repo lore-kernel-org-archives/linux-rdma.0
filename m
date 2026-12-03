@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796289306;
-	b=223odvWaKx2HXIdb/N8HgnLESoWjzZXyfq2e8EnCZFFaCvLhvGCCIx00M4MX8dDVzl30
-	 u1W1KxuoN58jfGnFyI9+3C9NRu37u4NGlzzvKq3QCRHw42RbA4TCCnPtZ1QGE83GCsBys
-	 O4jHmBZGRgDjbH/PyNxrJwEN7ukDZ9LoAArOXQis0x251nSGw1JpnR3nJ+e61bOl0l5OC
-	 6OjGxwXEKe5ErmNET34zmjZagRrlBDDdd3ijoBMwg/uY2C44FE7QNIa7pJ6YOKXcycwU9
-	 iRh5Oy6mwClMBW6S4jWSl01ITw5+0wa4+9l/4BdMg+BYn2AVjDvHdfUXI1yRIP2lEqw==
+	b=fykXD9OKPQbu3przjdHL72vw/Gm9WcoxdUsrXuF28E9t04m9safGn+ghhA75aCPUYl2u
+	 omr5mcLZf933lkabCzKVq/ZSKbaAA9g8ROSFa3Ec3yXY4wF26lvF7JFB2ZoeA/Ks4LFbt
+	 Zpg4gYczjBHYmnpRXpFZM4AdHf4HpcHp7OlYxD79HcRI0GCv0t6C7s3m9t3j1+lk24bU1
+	 oJQlwxp3l4w35GGUvotJiYwxA5/EQCp51CmIL0RxmgPf0Pou7hSjuxws0gUEi8MDo7OpX
+	 qsp26OWfMeFi0aVFk9otrgat2ot1DcZt4ac+s1KZHFlyovvioY6XdDqAbd42WLBBvzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796289306;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VYZ6B5P39EDDVkw9WVyAdxFN3JdOqQIW8AkSKPlA8qg=;
-	b=dm42srNf6bnugAJWEYv8SokUKxH4HA8mKgSFAHtaaQWvWCSQzD8IXuh7x+euvl4FoRoC
-	 aOlNjnT77QleUexTTzdfKkXi9OTIy3l1ZN/g6RGxJHj6QaZOQ0PNBDh95Zqnl/VqAU6zu
-	 Wlfyhi4jDT9jw9Jb4gC5KiS8mvEs2Gcjjls/QsA/msToPPP/PCjS6at6EuyEhadyxFJ4L
-	 NFePnA45u8ey+7q4CTRul5MTVgpzi54kOri+TqeKKnB90ETmd9LFYXYcGSOtrYA1pWF0W
-	 P/RgZPI2WOK9vhAOAinFcwerHlTN8fbT6U42FBZdoya3tHzd/7jq3ZUJp9dBlmJdGwA==
+	bh=0WvBVLPIRQ2FBrz2ViKQ7fTVHsz+EAx29jVgUcDHar0=;
+	b=cW9NFK4d5okKHV6KPIWdSh4FovjkZajne6XQc5SHjNhnhMTeeO12AYdP9TkjNlNp8xSv
+	 x8INwd4+NV6eaG9JDV+9rMAH85lQuAP0bY6s0Es9WICo+sZeFaLdkMqzSxAyWJumkdDBH
+	 5cwAQdOUQyq3zJ/5PddqwKGdypCvuYPowmlJET8+/Y7wll4QB0RG+6hnOfgEDzOMLhpmB
+	 bz6sXVhxOmDlhLnHo5ZEoii6Fo3ZXDSpno97VLHmejAe9W6nuCxog0j1SAM2fRW+XBB+g
+	 NkMvY58J/2TbEhxyfJCcQ87XkYITU2BmQf7tYtdpJDgv7Ap+kSIpoOU4VWkHXcDq8jw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8cuu0yW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6Yt86me;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00B2606A330;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11C160A2628;
 	Thu,  3 Dec 2026 09:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8cuu0yW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6Yt86me
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796289306;
-	b=oEJadjVZN3O/Jg19ofwiX3cYV57yXV6Cs5ssssKYESsc4OjijbB3ODFCVxh99bYlouhh
-	 7iDFCaP08mX5i9VszXZ8WcUUinAe7t9F701PbDCXdc0OS83U9tn/pgdU1ds5fDPeBr/Ov
-	 xjsjg47QYDHFdfvphWie/lRtFT+g+chtq7ijGsz9gBz8Nye8V01uqSx/uuFhkS4LCm3OS
-	 DfsyMn5RRmzxEKIWLTAu4nocn4bwjH/yxgs+XFPXF3tN4D9KrDtdH8l2adHHZ4HJharSx
-	 QznugSERP1ciB3wX2mvGNthnaAOx6Luda+IfHM2ByH9k/l8yA9a2aE8qCfpEzrkTvEg==
+	b=Y3gQ/hrxwpq37QL9JNCbcRXSdyUUN33Yp4hg0nvnEMnrOUVuSuKWQCcznV0bXIYXXgTD
+	 gb/g7P99GsSP7oJOe8qJWqbPre9+x/AXeZOBUp3y7UYzTDylt+Wcb75TZxSmn5Mdt3o7H
+	 vqIy9OwZP2ABsA09ZU6IRjblMEiH3d8xBXGuo2qXWlcnMkJu8a/myPEcJcA4A2BK+Gk3O
+	 WcgQmV+82o4HYruY/sZ9ndiyAW8DU4nVrB8P0dA4FthIRU3zuiTl8iCkp+jYJI+gbfmaL
+	 nNl4cxUoqvEZ2Ger3TM2LDky/6O+ObOqqyq2JxiBOF4BiY1ZhVpCZfUHeWT/sDwdHOw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796289306;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VYZ6B5P39EDDVkw9WVyAdxFN3JdOqQIW8AkSKPlA8qg=;
-	b=hZv2YN8GYlxSyVzDZC0fR6I5ekWDqja14V3EncNqYFfmiTWuWzGkTemQ6LHGK8Z8/N9E
-	 c+DAzVf2NK42Ds2/cCTgjkbgX0CS7B8AZ7g2nCn2xf5ASStHy+ywCbdmedkKmkRLUV7/S
-	 XS4r0inXwXHEaQEhL18Adm7/VHRd25xON1bhxZmxqj6j6ZgIIIuWTUf8SWexH27MCRNfV
-	 ry6QI/wdflZ3CbvJz5zsrE9oomUyjqxh7TMQwdNYgSQbptK5fkxySRdKDBnTCZPiEK7Jz
-	 BDEeoB+Pp7FHkFsmrBXdfkDtsGq4wR5Vn17BODpwsv1erxAmjtDd+EU8rYC0Wt68eUA==
+	bh=0WvBVLPIRQ2FBrz2ViKQ7fTVHsz+EAx29jVgUcDHar0=;
+	b=u07Yb6KwloZJY4l8M+kZDz6lSrusRqx4CCwh9MPLrGzfP4GVY0Q9EKpE5rAWRPMGK3zH
+	 myASif6nm/f9xL2HH4TVDEWWhAxa6vGA4a1PtddYc3TM6VXpXr3ER6z+wC6EJhWWH7YUS
+	 uC1/ufS1u3awjozEMj06HTBvEKWH8j9+A4JL7gjzAhkmV5OEivpVsJ9k18Y3nm8aZNu2V
+	 vr5pJ5CeIV0doS8bDGjoltA8MbuxBsg/pGW0chmdEuv7YpbsF1d/HgKUWcrDN3kams/kT
+	 YuNJUxfg97Iz2+Qy4FJTJMrrhtOpR/eciz0E4z5a2tWLVKBaHyexq6JB/N10yozendg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4930F1F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4CC4B1F00925;
 	Thu,  3 Dec 2026 09:15:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796289306;
-	bh=VYZ6B5P39EDDVkw9WVyAdxFN3JdOqQIW8AkSKPlA8qg=;
+	bh=0WvBVLPIRQ2FBrz2ViKQ7fTVHsz+EAx29jVgUcDHar0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=X8cuu0yWfeRBWx+ZIM4NCLr4jmCezoDQ/p4FXCdfL3s9xLZuvc54I3YmkYJ+p3sI7
-	 sBxUUny4Ijg4pI6tZHt0NYjeXBjoYO2CVQOg1Rv6jJy11TpwW3E15/XaZWNX96OSje
-	 xR8baVFfk8Jw2Ik2j22wiMZyDtd///DkNJ/a1vExMFcEKseZKvLz0prr3MZ0tz8U09
-	 Ce5lvge0kDrU7/d1bKZJ/ixyyaW4Ad7Weipb9UyBL8LY3u9bx1BZBtAcX1lI9l4djN
-	 Nvbip9O/kFeVaX3nBi8kTGjYbs1uOqWFnlk0fVS9fgT0wueGWyTrUv3Q9Kq3wHZ0R5
-	 ZJ1vx39GZykdw==
+	b=g6Yt86mezFD81xuuO+O1d9Xc8n5FluE1tlBSu7atmTnlZSq4Yf/rvSuMnjBWbp21j
+	 7K91PB8k7djPnEbzZTQez7IRwgd8NTEtK9MG87VRYjxMSd1E6Kwo0SjC3oZ0QqT2DQ
+	 zT/bMGzVBCvMOZmhWPsXWATY/MJ0J8UxZlcfwDrhRU1GDLTfg9PIRDI9sZ7sN88xAP
+	 p8tLpLeSld9Y67Nr5HOUzxESsDmcF1JFvYk/bYKiA/W9s/5DRxHC6zJW1+3pewcjmL
+	 kgrCGxvCil5ziQNKaKOgtIsLooc1JkHqLJBq4KOpNpgv4qnX13uEpDoKPXN4TaZfGO
+	 ZDOAmQ99xkznQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2F9AB4F8BB;
+	by lkml.kernel.org (Postfix) with ESMTP id 567E14F8BF;
 	Thu,  3 Dec 2026 09:15:04 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Thu, 03 Dec 2026 04:15:07 -0500
-Subject: [PATCH net v3 5/7] net/smc: order the urgent mark across the
- cursor wrap rollover
+Date: Thu, 03 Dec 2026 04:15:08 -0500
+Subject: [PATCH net v3 6/7] net/smc: update the urgent state under the
+ socket spinlock
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-b4-disp-ba1ad55e-v3-5-6834ff90c5d0@proton.me>
+Message-Id: <20261203-b4-disp-ba1ad55e-v3-6-6834ff90c5d0@proton.me>
 References: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
 In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
 To: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -101,11 +101,11 @@ Cc: Wen Gu <guwen@linux.alibaba.com>,
  Wenjia Zhang <wenjia@linux.ibm.com>, linux-kernel@vger.kernel.org, 
  Stefan Raspl <raspl@linux.ibm.com>, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796289302; l=4438;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796289302; l=5607;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=S5Jo1jasp68T7YgOl0+ZxwZjf/qZc6tyIhtIv+yOk5o=;
- b=DrtfNW1dhsRst28rGNHTXygLou0OBidwoPvauME/sx1iuhWB9AdpPcIX4y+hBH5Ol7Ai5eEG3
- QD+KKInihckC5gXqWAHXmcDfKOpg/ePOyLs6DhOPvocXuixQJ96E8Q4
+ bh=Fy0dIhaL7VK7j7kQ/CsLxmjr79frEYSGUfZNpefcGG4=;
+ b=li5iM2qvihywQVjsKScBkdDITZGf8R7DXGEgknUvFjiW26iy7UDQUhOP0dPaUxLsZVVevM9i9
+ xRGpYmBJAu1BGywFrf3MO+7rYKwlV35O2mAbySTL2EvmYZQgcbb3tqq
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -116,112 +116,168 @@ Content-Transfer-Encoding: 7bit
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-smc_rx_update_consumer() orders the consumer cursor against urg_curs
-with smc_curs_comp(), which misorders them across the 65535 -> 0
-rollover of the RMB wrap. Without SO_OOBINLINE, with the reader on wrap
-65535 and the urgent byte on wrap 0, the mark reads as already passed:
-urg_state becomes SMC_URG_READ before the byte is reached and
-recv(MSG_OOB) fails with -EINVAL. The urgent byte, which bytes_to_rcv
-leaves out, is then never skipped. The sender waits for its urgent data
-to be consumed before it sends more, so the connection stalls.
-smc_rx_recv_urg() compares the same two cursors with smc_curs_diff(). A
-consumer cursor that is past the mark on the RMB's next wrap reads as
-far behind it, and urg_rx_skip_pend is set with nothing left to skip.
-SIOCATMARK uses smc_curs_diff() as well and does not test urg_state:
-with urg_curs at the start of the RMB, a reader one byte short of the
-RMB's end is told it is at the mark on every wrap except the mark's
-own. That includes a connection that never received urgent data, where
-urg_curs is zero.
+smc_cdc_msg_recv_action() sets a new urgent mark, byte and state under
+the socket spinlock, even while a reader owns the socket, and the
+reader tests and changes urg_state under the socket lock only. In
+smc_rx_recv_urg() a second urgent byte that arrives after the state was
+set to SMC_URG_READ is returned in place of the first, and the next
+recv(MSG_OOB) returns it again. In smc_rx_update_consumer() a mark set
+after the test is overwritten with SMC_URG_READ: its byte is neither
+returned nor skipped, and the sender, which waits for its urgent data
+to be consumed, stalls.
 
-Use smc_curs_sdiff(), which orders the two cursors across the wrap
-rollover, in all three places, and let SIOCATMARK report the mark only
-while it is valid or a skip of its byte is pending. smc_curs_comp() has
-no other user; remove it.
+Take the socket spinlock around both test-and-set sequences.
+smc_rx_update_consumer() takes it only after a test without the lock
+finds a mark or a pending skip, so a read with no urgent data is
+unchanged. The lines of smc_rx_recv_urg() after its SMC_URG_VALID block
+could only be reached through this race; drop them.
 
 Fixes: de8474eb9d50 ("net/smc: urgent data support")
-Cc: stable@vger.kernel.org # depends on 2/7 and 4/7
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-215220@kernel.org/
+Cc: stable@vger.kernel.org
+Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
- net/smc/af_smc.c  |  6 ++++--
- net/smc/smc_cdc.h | 13 -------------
- net/smc/smc_rx.c  | 11 ++++++-----
- 3 files changed, 10 insertions(+), 20 deletions(-)
+ net/smc/smc_rx.c | 102 +++++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 62 insertions(+), 40 deletions(-)
 
-diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-index bfc0c7e71a12..3877a3a4cbae 100644
---- a/net/smc/af_smc.c
-+++ b/net/smc/af_smc.c
-@@ -3277,8 +3277,10 @@ int smc_ioctl(struct socket *sock, unsigned int cmd,
- 		} else {
- 			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
- 			smc_curs_copy(&urg, &conn->urg_curs, conn);
--			answ = smc_curs_diff(conn->rmb_desc->len,
--					     &cons, &urg) == 1;
-+			answ = (conn->urg_state == SMC_URG_VALID ||
-+				conn->urg_rx_skip_pend) &&
-+			       smc_curs_sdiff(conn->rmb_desc->len,
-+					      &cons, &urg) == 1;
- 		}
- 		break;
- 	default:
-diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
-index 4b586a20dfc2..eecd0cc5bb79 100644
---- a/net/smc/smc_cdc.h
-+++ b/net/smc/smc_cdc.h
-@@ -167,19 +167,6 @@ static inline int smc_curs_diff(unsigned int size,
- 	return max_t(int, 0, (new->count - old->count));
- }
- 
--/* calculate cursor difference between old and new - returns negative
-- * value in case old > new
-- */
--static inline int smc_curs_comp(unsigned int size,
--				union smc_host_cursor *old,
--				union smc_host_cursor *new)
--{
--	if (old->wrap > new->wrap ||
--	    (old->wrap == new->wrap && old->count > new->count))
--		return -smc_curs_diff(size, new, old);
--	return smc_curs_diff(size, old, new);
--}
--
- /* signed distance from old to new; the wrap difference is taken as s16,
-  * so it holds across the u16 wrap rollover, for cursors less than 32768
-  * rings apart
 diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-index 63c178c10bf1..564b976426ca 100644
+index 564b976426ca..2680b91e882b 100644
 --- a/net/smc/smc_rx.c
 +++ b/net/smc/smc_rx.c
-@@ -62,14 +62,15 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
- 	struct smc_connection *conn = &smc->conn;
- 	struct sock *sk = &smc->sk;
- 	bool force = false;
--	int diff, rc = 0;
-+	int rc = 0;
-+	s64 diff;
+@@ -67,26 +67,38 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
  
  	smc_curs_add(conn->rmb_desc->len, &cons, len);
  
- 	/* did we process urgent data? */
+-	/* did we process urgent data? */
++	/* did we process urgent data? smc_cdc_msg_recv_action() sets a new
++	 * mark under the socket spinlock, even while we own the socket:
++	 * test again under it. A mark set after the first test is left to
++	 * the next call, like one set after the unlock.
++	 */
  	if (conn->urg_state == SMC_URG_VALID || conn->urg_rx_skip_pend) {
--		diff = smc_curs_comp(conn->rmb_desc->len, &cons,
--				     &conn->urg_curs);
-+		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
-+				      &conn->urg_curs);
- 		if (sock_flag(sk, SOCK_URGINLINE)) {
- 			if (diff == 0) {
- 				force = true;
-@@ -330,8 +331,8 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
- 				rc = memcpy_to_msg(msg, &conn->urg_rx_byte, 1);
- 			len = 1;
+-		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+-				      &conn->urg_curs);
+-		if (sock_flag(sk, SOCK_URGINLINE)) {
+-			if (diff == 0) {
+-				force = true;
+-				rc = 1;
+-				conn->urg_state = SMC_URG_READ;
++		local_bh_disable();
++		bh_lock_sock(sk);
++		if (conn->urg_state == SMC_URG_VALID ||
++		    conn->urg_rx_skip_pend) {
++			diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
++					      &conn->urg_curs);
++			if (sock_flag(sk, SOCK_URGINLINE)) {
++				if (diff == 0) {
++					force = true;
++					rc = 1;
++					conn->urg_state = SMC_URG_READ;
++				}
++			} else {
++				if (diff == 1) {
++					/* skip urgent byte */
++					force = true;
++					smc_curs_add(conn->rmb_desc->len,
++						     &cons, 1);
++					conn->urg_rx_skip_pend = false;
++				} else if (diff < -1)
++					/* we read past urgent byte */
++					conn->urg_state = SMC_URG_READ;
+ 			}
+-		} else {
+-			if (diff == 1) {
+-				/* skip urgent byte */
+-				force = true;
+-				smc_curs_add(conn->rmb_desc->len, &cons, 1);
+-				conn->urg_rx_skip_pend = false;
+-			} else if (diff < -1)
+-				/* we read past urgent byte */
+-				conn->urg_state = SMC_URG_READ;
+ 		}
++		bh_unlock_sock(sk);
++		local_bh_enable();
+ 	}
+ 
+ 	smc_curs_copy(&conn->local_tx_ctrl.cons, &cons, conn);
+@@ -314,42 +326,52 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
+ 	struct smc_connection *conn = &smc->conn;
+ 	union smc_host_cursor cons;
+ 	struct sock *sk = &smc->sk;
++	bool valid;
++	char byte;
+ 	int rc = 0;
+ 
+-	if (sock_flag(sk, SOCK_URGINLINE) ||
+-	    !(conn->urg_state == SMC_URG_VALID) ||
+-	    conn->urg_state == SMC_URG_READ)
++	if (sock_flag(sk, SOCK_URGINLINE))
+ 		return -EINVAL;
+ 
+-	SMC_STAT_INC(smc, urg_data_cnt);
+-	if (conn->urg_state == SMC_URG_VALID) {
+-		if (!(flags & MSG_PEEK))
+-			smc->conn.urg_state = SMC_URG_READ;
+-		msg->msg_flags |= MSG_OOB;
++	/* smc_cdc_msg_recv_action() sets a new mark and byte under the
++	 * socket spinlock, even while we own the socket: take the byte
++	 * together with the state it belongs to.
++	 */
++	local_bh_disable();
++	bh_lock_sock(sk);
++	valid = conn->urg_state == SMC_URG_VALID;
++	if (valid) {
++		byte = conn->urg_rx_byte;
+ 		if (len > 0) {
+-			if (!(flags & MSG_TRUNC))
+-				rc = memcpy_to_msg(msg, &conn->urg_rx_byte, 1);
+-			len = 1;
  			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
--			if (smc_curs_diff(conn->rmb_desc->len, &cons,
--					  &conn->urg_curs) > 1)
-+			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-+					   &conn->urg_curs) > 1)
+ 			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
+ 					   &conn->urg_curs) > 1)
  				conn->urg_rx_skip_pend = true;
- 			/* Urgent Byte was already accounted for, but trigger
- 			 * skipping the urgent byte in non-inline case
+-			/* Urgent Byte was already accounted for, but trigger
+-			 * skipping the urgent byte in non-inline case
+-			 */
+-			if (!(flags & MSG_PEEK))
+-				smc_rx_update_consumer(smc, cons, 0);
+-		} else {
+-			msg->msg_flags |= MSG_TRUNC;
+ 		}
+-
+-		return rc ? -EFAULT : len;
++		if (!(flags & MSG_PEEK))
++			conn->urg_state = SMC_URG_READ;
+ 	}
++	bh_unlock_sock(sk);
++	local_bh_enable();
++	if (!valid)
++		return -EINVAL;
+ 
+-	if (sk->sk_state == SMC_CLOSED || sk->sk_shutdown & RCV_SHUTDOWN)
+-		return 0;
++	SMC_STAT_INC(smc, urg_data_cnt);
++	msg->msg_flags |= MSG_OOB;
++	if (len > 0) {
++		if (!(flags & MSG_TRUNC))
++			rc = memcpy_to_msg(msg, &byte, 1);
++		len = 1;
++		/* Urgent Byte was already accounted for, but trigger
++		 * skipping the urgent byte in non-inline case
++		 */
++		if (!(flags & MSG_PEEK))
++			smc_rx_update_consumer(smc, cons, 0);
++	} else {
++		msg->msg_flags |= MSG_TRUNC;
++	}
+ 
+-	return -EAGAIN;
++	return rc ? -EFAULT : len;
+ }
+ 
+ static bool smc_rx_recvmsg_data_available(struct smc_sock *smc, size_t peeked)
 
 -- 
 2.56.1
