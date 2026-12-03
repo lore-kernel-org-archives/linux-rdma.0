@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312381;
-	b=FI1rmnwDOzHj4qm3BUaWxTy3eO9rFyIj9C9mXm0KUJfE7jW5qroeezfP4eqfuUhRA1Os
-	 ZWcQGqeGkM4Sl+9b0ztk217fDiR6Sr5wDXAYLPVtgPNDn8+SogTH/JlZqKoeb0MVyw74I
-	 xedLUagxzS9wNLjddxjgYBwfbrL1tEboljMMOxAZyeliCvqnxcfNvWKsg5f4gQ5+aYG4b
-	 xqtb9jM368xO68iQERW0BBUYJ0hUosZ/v9mllKjdY4BfPO1e+Qp3yCsvMx9wcF/j3bzUu
-	 JQTTWMWoBzZaChZ+x8KphHpjsmn840HBLVb3G1R1+Qn5XDU1KMp9NJgYv4qnEQfV8qQ==
+	t=1796312391;
+	b=29xCoBQVV6QML8UG7eCXo1b5ovQbVewrwTVVFdtPS4rYRPCMYd31npj7wWppCi36bInc
+	 lvK55kVU8QR9Ng7BZuSR2RL3mfdwRapsBlEmNd13TNAC9tExpa4ltY5yEr5T8uAWTiKAs
+	 lCfbYEkFZVdB8Htts3KyR+WIVuOgOiopNT+zEZSmvFvVO3b5JImaLmYHl07SPjjt1X4TL
+	 h3EvSt3VG5DXLhGV3yRs1352ErTq6PkfGrXOXZ1eeOOhtbDrBSod89H9oR6euayfZFNNN
+	 0pKE8tmOuMduBw67uiQNO31ADXrIkJB8Vy/2A3iZ4lrT4Ml0lbBpoyrD7TIMBFSRjCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312391;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+hTomZnbqpsxrp2IrySY6ypgUVzVnBxRxoO1dz9j7Bc=;
-	b=NcjqKcsB/vpo8z95TLTzurEZI2QjrGHrelbmeHLBzRQ9sC1eFHeBqMWUls47uWoYP9Zx
-	 U/PGpxtm5VVihrcE4QjZvv87ggF9c4S/uOrlnbEqMpDgcD7Arvj/E/4VBB5aFJhEFYm/1
-	 H3jZFdMb0lnwO4gV9pTMML8FQGAAyTHdQ4/utYUQhNpFPPPbPsuRjA3/My3XAVfsZAaWP
-	 B50v4x4IHDxiI4hqpSVC+nPp+zxvhsLVkcjm2LMUdx9WC6zfPYTeg0nN1SKqezwGqCFdV
-	 037UqXgCc3HR7kRivyaOxp1AIDLe8xX1ymfGg+bZ+MTK1qrDMWiZXPy7qKf8XzSkOyw==
+	bh=Fps9f/8OGdhHkSnAYU037RdcAYrD/3A7VVIte/ZpE2o=;
+	b=wXf7fHDhQmZqGAxnLOj8Hklr7z9SfKGwbk56Jf9uzYyKIcGFU8ljq+DQmt/FmSMQsziJ
+	 X6aDuN8Aaoj/C46pQKn3P/IAjIea7bXw6iQb/pMdj5B8eGnKOfZG5rznlfAe8PpG54fLP
+	 iCOQoL6YaoICGgOvn8NjRgwpC/TfAC7oSmHAhQ6ZjezgpuNut3GV3vb2wprijwR70M8Mi
+	 eaNEnqetZ6hz9k7Nqo+qQrc1rGyLiiXJqlxIiUxhkc91OY/xRXv974idyz+QClMuuIL8m
+	 SShx1gCaZyu+ERWQUr2s1m3y1LxfVGqH+vLvqg3gHGca5pVbw0Oyewub4Kg2zEoLNeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AAyIST2X;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozLoqs0f;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B61606A32C
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 15:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B61606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A70606A32D
+	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 15:39:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8A70606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AAyIST2X
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5cd9b3131so225423c88.1
-        for <linux-rdma@vger.kernel.org>; Thu, 03 Dec 2026 07:39:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozLoqs0f
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so9306945c88.0
+        for <linux-rdma@vger.kernel.org>; Thu, 03 Dec 2026 07:39:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796312381; x=1796917181; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796312390; x=1796917190; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+hTomZnbqpsxrp2IrySY6ypgUVzVnBxRxoO1dz9j7Bc=;
-        b=AAyIST2XrDrB1XbEULalazBmFrTx2h8Mw4/nW1GLBGPcPLx6WPmCnw2HfZxm7uOTMx
-         vR609MMvogTk+NqwiSTHtOKftOCStOet/dqVFZIWJ1XMKnMtPzFE2X4BBj3Wa9WYosJB
-         RZpOp/9UvSrjDZPSZ5tuWkHTCIwa4tpy0dz6Z//u7Xz55aEBYkNz20RyENgIDqvtLYpE
-         IAUtQ5AX8VBWukpwObqZNWXrqEqZIx7oYVPtW82Wwhpl0uhgVkEX9Y8Ov3sRfD4hJy+H
-         wPIYlMTnPZ0v6KyfSwdg0MyK1uT6serYN0Pae70TzrB8GHQaoc0xFew0CmHhEqUp7Cu9
-         7exw==
+        bh=Fps9f/8OGdhHkSnAYU037RdcAYrD/3A7VVIte/ZpE2o=;
+        b=ozLoqs0fgfH4JgYLXFmzTlCi5OZm4R1fZRH0KBDZOa+dxmBj0FrVw/NwbpcoTRJ8TL
+         ++oJPloOMxEDSaL3QpwjGny03gm1FYcLy8q+N0hjKwpec/UQt8/J4n26Pl2kEJ71TR9A
+         QKzTOzELrsEx39ghf82DnA+mgNGr6wffU/4iTU1CLXhZrZE1KhNkhJPwD8lpG2MrKs9r
+         tFNsvVeR84YKM7pt+4ebK+DQ/fs/pEwlTDWeHB5wversMo0PJFLDhPqLDa2dUC/WacDY
+         njP7+DtZhDFSSx6wQ2QMKAbONXhGWLZQr4jFfEIEn436Np0MxANljr2vvnp4dUNdG9SV
+         ryPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312381; x=1796917181;
+        d=1e100.net; s=20260707; t=1796312390; x=1796917190;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+hTomZnbqpsxrp2IrySY6ypgUVzVnBxRxoO1dz9j7Bc=;
-        b=RtjFIFyecw0x+llwyBebR7BtR6q9EY6ut6KHHVjhuYL6g8SvsjDa877uA1Gf7kA4IH
-         bCDqkWzzxIVCXRWrOq1rdPaw4hVPIP1aeH1KmpTm1dA4Qj9+6k8z2Yjplkro3mEH1GEQ
-         e//fX/MHk8M+/U0gu1mR4dCSdXgLnoMUplGZSfJBX2oCA7p28rmjFCMdwctHAL6+U0zL
-         lcxZvnBndfG84uM3hfRhz+TI4juQHcGOO9u1/6VhJ7NSlrotxe3e/ATllryaOpLdPWHn
-         A0fB703zzAMj4PE6mQMfbq+Jc+R3Eya8RjFgz45TXZd006KwcB7ImGJMDrZjfyHx168F
-         sCYA==
-X-Forwarded-Encrypted: i=1; AL+hErH9TBmldE4s+mszkyJRqcevklWm0NyrumjZUBALuJ3QwbgFbvb/h3UgQ7UUmheOGhXNrGkKXTXGlFUi@vger.kernel.org
-X-Gm-Message-State: APuU4Z8AhJ3avxmNIDHDor6qma1sJqRuDvcLSH4XrDQE6P/cXubFGznP
-	O0tbcFPowvrcABwT0yqlAqrwCuh9YMsKSKTzvRUkWTBZ30bmkgBZfTj1
-X-Gm-Gg: AZFdTZfPl5lPVttkVNLEPygc/wDTYH52eIoSkAc7d/I6hdaWChri4ZqA8FazvDtACoY
-	B8sodjEH1TMOdtA5Eg79v1tie5DzLwT0p+6ikMCpyX4gD2fvTuBikcxq9lur82imhGLYRe5eKzM
-	kUT6QJPiBxI0RVxTUyXzjG00yL3WFU9v8NV7c2KE45Nz7Z0xOooUkcEEce89s3Bh+HMfKlNcy8p
-	xQD+WZxpuzy+LtXIMIn099peqG+urD9DfXoQK7yuE5YjH1fjCyG6ITd7qzb26RM4oi1fNof9ZN5
-	89DJftyQMURgqABcJ5BCQyulds+7t+2083wvL2hE4ug3Ng4VyN0Bk0NFLJn3k2RSGymIs+HRMy6
-	jFtIiS3UILKRoyIph08bmnRhbvGPZ+AIJRxKk8pk7edBzy+2RBJPugdaD0kyQQKVV3FC/Yti0S/
-	lcS5zFdx/Q2/Re8W1rqqitac0vyoYki9VANdJL0Yyx9M78vkjl0VWm6XaHX9fmnRHcyZpNydM62
-	yx+t3a6bcDledcoH9s04jtWiY16EVC2sJkUeB7SZsVYJ2oDXbJTB7Csrrqkiz4O0Umiyd4iBAxB
-	7su6be3IX82377MQQfmZZSt7TMiS3FtaLOYeZoZw1f1AWoFrsPTGhutEdFbJk7WBiNyeqBITu1r
-	UJIe00AosktELqHsf5pk1BfHDVFO1AD1BnNHOLr0=
-X-Received: by 2002:a05:7022:294:20b0:1b5:6e28:a2a6 with SMTP id a92af1059eb24-1b5ced718a2mr1943770c88.9.1796312380439;
-        Thu, 03 Dec 2026 07:39:40 -0800 (PST)
+        bh=Fps9f/8OGdhHkSnAYU037RdcAYrD/3A7VVIte/ZpE2o=;
+        b=aeAhlnMEgMy2IWC+AAoADt+scwHx5Nk4KpeTkiyo0end306IupcB9s15+XsVx6CuOp
+         /IfDN4ABw6i/Ne49rR3r+Vb3aONN8yr0CohCb+0R12OH0HZbdxhbqJ2CbHEiKgURxEUf
+         SP2+R50Hmy2UCNNbmMkkBaddjf+HOCZRXPICCOePMC7TZ3u1cOvTn5Ti7ewuzv6f/lJw
+         HFcsSEGJNf296Fre8uxb6Txvbn+Lm3qyDk8/ckfz+9+zeYXA6tv9QUI84zfBaza8JzFn
+         dwlRxhlrQsKGUICK6PGXDCnu0dk+PMcrwwtg3xUHHuLcDuNK526mKZ3jYcdL4Xmd3dcV
+         E7Nw==
+X-Forwarded-Encrypted: i=1; AL+hErH1rFDYwLsmeURfiANaeY0w9hLUdJ46tuKj/jfAzUN/Kbe9Gudo9PepVl6tBY4/W3aGEW7byD5JYv3b@vger.kernel.org
+X-Gm-Message-State: APuU4Z83ZvcWH6ZbBhS4/j0FEHW982wIlEAjL0WGaLBX3w7GClvg30EZ
+	0b2m0TVtVJ0YJ5FglKjzpKoVPDV/2YzpgFe6htnhiH2+8mIobcnV+Qms
+X-Gm-Gg: AZFdTZfaq45PenO5FRaHeaQ1M9c7RE4jNwaAsDgYlTSwOzIrWtW+VCNmCcGGEwj91cP
+	klckLMkKvam77n7thPjGcRAsvAvf/timIik0BNoDLTnzt6WukSdPq6+4gzql4rmrSHaBaKtUsYe
+	Nb9vRTWxMAtBZFU1VkduT3tAdxLzXXnWBnZU8SDgjw/XRWZt+a+UGBXzYBqayTgiMJLj6iIJTie
+	D1ZoiRWpCRDlqFvzDTo+Soo/E0Ln+jj8qP48ucmbgIILQAA2PfI+3TzHFz0v4HBuVcHu55IJtTB
+	MrlB6TcY/NPxjxNyeESoaYKfE1rEhQp+eZNuXHbe+bDyHtQ8iHvX06xGWNx1RI6MINIGJ+tcfto
+	zU3aponguedRD8L9s4DcF83r1RoWNBltx7WpBeZ/XkxWj09h5aVfWdTzJq5XREtAgS/HFUUFHB8
+	4xvsHAZPio6jpC9EJDIVcA5ZbHnDuTRPUJf3kqJ0jXzQkdV9AcamKZZjczT3y5cSOYS4TFF9Il3
+	vyNGG+Q+wazAbBr3+F5UjGbMfUukxVt85Ure3z88UoifdJK+bYzFV3xjhxjYNrQPVLG8eHMfaCs
+	eFbTRZ43si4qZm5YMGo2pl85D99QDef/LciqJkkcdF2JyGkyj/yWSuO4nRIGG2pFVnDWs89PHmE
+	qJfbycoTKMQRdv310yg==
+X-Received: by 2002:a05:7022:285:20b0:1a9:f97a:34d with SMTP id a92af1059eb24-1b5763bcdc0mr33759047c88.13.1796312389578;
+        Thu, 03 Dec 2026 07:39:49 -0800 (PST)
 Received: from zorinLS.. ([2804:19c:2591:7000:8394:f950:9202:6c9b])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm129329352c88.5.2026.12.03.07.39.35
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm129329352c88.5.2026.12.03.07.39.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:39:40 -0800 (PST)
+        Thu, 03 Dec 2026 07:39:49 -0800 (PST)
 From: Ermenson Junior <ermenson.sec@gmail.com>
 To: alibuda@linux.alibaba.com,
 	dust.li@linux.alibaba.com,
@@ -95,9 +95,9 @@ Cc: tonylu@linux.alibaba.com,
 	netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	linux-s390@vger.kernel.org
-Subject: [PATCH net-next v2 2/4] net/smc: check the ADD_LINK_CONT send result in the server rkey exchange
-Date: Thu,  3 Dec 2026 12:35:12 -0300
-Message-ID: <20261203153514.1440337-3-ermenson.sec@gmail.com>
+Subject: [PATCH net-next v2 3/4] net/smc: set a new link's peer gid and mac at creation
+Date: Thu,  3 Dec 2026 12:35:13 -0300
+Message-ID: <20261203153514.1440337-4-ermenson.sec@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203153514.1440337-1-ermenson.sec@gmail.com>
 References: <20261203153514.1440337-1-ermenson.sec@gmail.com>
@@ -112,48 +112,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smc_llc_cli_rkey_exchange() checks what smc_llc_add_link_cont() returns
-and leaves the loop when the send fails:
+smcr_link_init() leaves lnk->peer_gid and lnk->peer_mac zero. They are
+filled only once the peer's CLC accept or confirm has been processed, by
+smc_link_save_peer_info(), which copies them out of smc_init_info. Both
+values are already in smc_init_info when the link is created, so set them
+there. This changes when the fields become valid, not what they hold.
+peer_qpn, peer_psn and peer_mtu come from the CLC message and stay where
+they are.
 
-	rc = smc_llc_add_link_cont(link, link_new, &num_rkeys_send,
-				   &buf_lst, &buf_pos);
-	if (rc)
-		break;
+The add-link paths pass a zeroed smc_init_info, so the new link gets zeros
+as before, and smc_llc_save_add_link_info() fills both from the ADD_LINK
+message straight after.
 
-smc_llc_srv_rkey_exchange() discards it and goes on to wait for a reply
-to a message that was never transmitted, so the round can only end in
-the wait timing out. Make the server side behave like the client side.
-
-This is independent of the bounding in the previous patch and can be
-dropped or deferred without affecting it.
-
-This patch was written with the help of an AI coding assistant (Claude).
-
-Fixes: 57b499242cb8 ("net/smc: rkey processing for a new link as SMC
-server")
+No reader changes behaviour: the QP is programmed from the gid only after
+the peer info is saved, smcr_lgr_match() looks at active links, and the
+netlink and diag paths display the field.
 
 Signed-off-by: Ermenson Junior <ermenson.sec@gmail.com>
 ---
- net/smc/smc_llc.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/smc/smc_core.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/net/smc/smc_llc.c b/net/smc/smc_llc.c
-index 818dd84e720f..e41011d19b73 100644
---- a/net/smc/smc_llc.c
-+++ b/net/smc/smc_llc.c
-@@ -1400,8 +1400,10 @@ static int smc_llc_srv_rkey_exchange(struct smc_link *link,
- 		if (timeo > SMC_LLC_WAIT_TIME)
- 			timeo = SMC_LLC_WAIT_TIME;
- 
--		smc_llc_add_link_cont(link, link_new, &num_rkeys_send,
--				      &buf_lst, &buf_pos);
-+		rc = smc_llc_add_link_cont(link, link_new, &num_rkeys_send,
-+					   &buf_lst, &buf_pos);
-+		if (rc)
-+			goto out;
- 		qentry = smc_llc_wait(lgr, link, timeo, SMC_LLC_ADD_LINK_CONT);
- 		if (!qentry) {
- 			rc = -ETIMEDOUT;
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index a3164201c142..d265e83f1845 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -824,6 +824,15 @@ int smcr_link_init(struct smc_link_group *lgr, struct smc_link *lnk,
+ 		lnk->wr_rx_sge_cnt = 1;
+ 		lnk->wr_rx_buflen = SMC_WR_BUF_SIZE;
+ 	}
++	/* peer_qpn, peer_psn and peer_mtu come from the peer's CLC CONFIRM and
++	 * are filled later by smc_link_save_peer_info(). The gid and the mac are
++	 * already in ini here, and smc_link_save_peer_info() copies them from the
++	 * same fields, so this changes when they become valid and not what they
++	 * hold. The add-link callers pass a zeroed ini and overwrite both in
++	 * smc_llc_save_add_link_info() straight after.
++	 */
++	memcpy(lnk->peer_gid, ini->peer_gid, SMC_GID_SIZE);
++	memcpy(lnk->peer_mac, ini->peer_mac, sizeof(lnk->peer_mac));
+ 	get_device(&lnk->smcibdev->ibdev->dev);
+ 	atomic_inc(&lnk->smcibdev->lnk_cnt);
+ 	refcount_set(&lnk->refcnt, 1); /* link refcnt is set to 1 */
 -- 
 2.43.0
 
