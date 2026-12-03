@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289471;
-	b=TVn6whSsiP3qGqnelSC6rmKV9HuMyKqpp9oNVdIc2sAeBEoUB6B6ooSKIDtZMyXr75QZ
-	 QsPVS5JEjAx6ZgJEzy9k/SM8sG3Ad5lDoPap6OrTZ/aO4/+xvc5TAULQM2/DfwGCgxjZo
-	 IA1UYmpz+MzIO2wWO4IOA4zAaTpUf7hgicGrrGTLZt/6rh1tNJYiyQh1cysBT7boAlnpC
-	 gSqzRzBevZACAZmeqK2s7z4tkOX6/RcMlZd1jQ5jKGJ0pqdZmOpQ5VGV93wFeoLCCocQf
-	 Qm6Yxan4h2WzbIrbiCveWL0JZt1iCnTnY4koVy4FEq43ISwb5k0DQAz5z6eol33F4ag==
+	t=1796289481;
+	b=qNjocw8nXNwGLSgEBj17N6HVg477T/zUaKj0P6UkZWhR0h4oqxlF3zK42ZOk171wgZ/k
+	 Bg5n+P3QNbaj646w0Ss1WhGeMVGKfcSxkm+fe6VmOaZy1PE4dtd2T+f7TGKXmZJxk2FtA
+	 NacDQg0SlUFIetvkN0RI/XBOWWj47HgQefd63Xtjeeq8QFOKsCmUKkep3GNUO4lJYr9gC
+	 K7c2/bNVaRnrrbrrcw9pnyVnOsU4i8cEhgZl7EOlkpz2JFcKIlbVSBSubwhXUGpd7IYpO
+	 1OqhgyRQj/HZigtoaXkLAAw1fxrTezP8NeO2BRH7Jirosyrih9CvGD/jjbgoWDZkyyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289481;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=76fa+FmnIklD5TprHu41dj1XkDmuEpQoUpHxVN3U1+Y=;
-	b=sDVyaX/esI9wUl9KWnavsgiKjZkuAek8uqo8v6xDFJ3UOKyq7R744nT2nY2WrTuRXP05
-	 NFIWnXd92HvK0s9Xors4W7Db+EdWHqBAMa4BZbqfXEf2yR48fwhIoQ0yL48oxCsnalJPd
-	 2lUjLp+xC5hfp7d7VoKC3BTcnNzBRo9jhnUw8kKhpqCzqJufisgl43PNjmQt95gzWDOwK
-	 i4wLK2fconmL3qdCRO+uv4vw6m8SZjpZApUmBnyrubZf6Y6KNceBfa2VCWpRn52JEDcI2
-	 yyTxFboPNQhoyAvWb8TKg+3LlmJWl62n1duJsjs9uGnpmrm5zqpOa7tKIX/GtniGOWw==
+	bh=2I2+tpTfUGmj6b4q/H2+rnOdOBtt9UCBgxQZWC7uszs=;
+	b=F6p05+SjltlXVgtQFvaR1wJjkNKoVTDBPH+TqRbO/bBUAfakxjvXO2DfE2xEpQdzBH75
+	 9y1+XFxoou0SIw0P4ZmVtq//ql7mNwQqKu+h0SR6zF1bz1JKiFEmWvRgy639nPd6pxAG4
+	 2g2xH89YagKLwH/l/2vrOAtQrgfs5CiIawJDnTnK+1Xr3wcbwCPLJniI++2oeNBEBljJk
+	 0DWLPCD+WrkPqvqUqauYkeS04LUup9gYei1fN5CJ242+lK6M7TlnhiVaPaRHB49u8MNzC
+	 Nu1oycWUtYeowJdIf53yUfk9x16kxgyS6MDekOpWVQ/hxC/wK9rYKjo/v/DZNE3u7Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cTGSqfDx;
-	arc=none smtp.remote-ip=79.135.106.120
-Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=We45ML64;
+	arc=none smtp.remote-ip=79.135.106.30
+Received: from mail-10630.protonmail.ch (mail-10630.protonmail.ch [79.135.106.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 596F8606A33C;
-	Thu,  3 Dec 2026 09:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 596F8606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C9B606A68D
+	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 09:18:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C9B606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cTGSqfDx
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=We45ML64
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796289468; x=1796548668;
-	bh=76fa+FmnIklD5TprHu41dj1XkDmuEpQoUpHxVN3U1+Y=;
+	s=protonmail2; t=1796289478; x=1796548678;
+	bh=2I2+tpTfUGmj6b4q/H2+rnOdOBtt9UCBgxQZWC7uszs=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=cTGSqfDxto3LWx6NddtAql0yQO6L6Qr5LqmqIV4/US6BWNaJdgIl+kknw/B5/ofgV
-	 IT/lXX8jGDDTxpqnRnTZRbyc0ityU1U4H6ozM9ye0Gz3OwAWTMTFdUQ7GhV+Rhuy7U
-	 SGnG6UcBX70NS8GoJ8hUiA+qc+GoUuXd1GvCKUIqqicbAmPhYSdIbYLh+IN9OrqEg5
-	 CJKq0e/LgVyNl9tA17I3YyvdfQx4KVGSeNVJmto6vVlbriVib+O4KX7OfgB1vUsHrt
-	 jai81LGHOv7zgyk4wwW40468NMoufEeqJXpV3Kju7VoTID2q5Owp7rpoYWynGLYDdu
-	 QISblLZeQRaVA==
-Date: Thu, 03 Dec 2026 09:17:40 +0000
+	b=We45ML64WYvP+8WX6kYoiPnbXEfMp2iHQB3RW0822cTLiB34bm+UkmbGz4zoUbfK+
+	 JAngSgw29ebxp1WSNgFdh7FQiGSKoBgqNP9vI0f6v0VeNjgfGWilC74sp0OqAP8pxE
+	 IzKSZibUu0nfUuBUYqN12JtAazBmz87C2Nu33s53CVeAJCzAclOJU8SU6XeQS2orNZ
+	 cxqIK6ekqeibROqHSISBVmW+aI+98Feq7JA5mlQ4Ybp75Tc1LaFQnLosNe0IRpOVEn
+	 J6XQv8/KMj898sPR0q/OxPx9ylWvjgRv6RlLzD6KHZd8BHghA2q4dByuMmIlmrDiUV
+	 WlC03ClTwOdgQ==
+Date: Thu, 03 Dec 2026 09:17:51 +0000
 To: Sidraya Jayagond <sidraya@linux.ibm.com>
 From: Bryam Vargas <hexlabsecurity@proton.me>
 Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>, "D . Wythe" <alibuda@linux.alibaba.com>, Eric Dumazet <edumazet@kernel.org>, "David S . Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, Dust Li <dust.li@linux.alibaba.com>, Stefan Raspl <raspl@linux.ibm.com>, Simon Horman <horms@kernel.org>, Guangguan Wang <guangguan.wang@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>, Ursula Braun <ubraun@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, Wenjia Zhang <wenjia@linux.ibm.com>
-Subject: Re: [PATCH net v2 6/6] net/smc: update the urgent state under the socket spinlock
-Message-ID: <20261203091733.486365-1-hexlabsecurity@proton.me>
-In-Reply-To: <cba71de0-4d7e-4bb2-8e08-ed7ecf0883f4@linux.ibm.com>
-References: <20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me> <20261128-b4-disp-360e65c5-v2-6-d9c05004d430@proton.me> <cba71de0-4d7e-4bb2-8e08-ed7ecf0883f4@linux.ibm.com>
+Subject: Re: [PATCH net v2 2/6] net/smc: do not credit stale CDC completions after a link switch
+Message-ID: <20261203091743.486413-1-hexlabsecurity@proton.me>
+In-Reply-To: <9814c137-6b38-40c0-839b-107877f4ef66@linux.ibm.com>
+References: <20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me> <20261128-b4-disp-360e65c5-v2-2-d9c05004d430@proton.me> <9814c137-6b38-40c0-839b-107877f4ef66@linux.ibm.com>
 Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: df75cd5f3b55f044982df1426c903b05ebba9068
+X-Pm-Message-ID: 3f1feea77a96adca79e3c2a2ef22bf837e6a249c
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -67,30 +67,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On 01/12/26 3:02 pm, Sidraya Jayagond wrote:
-> Changing the test to "> 0" fixes that case. smc_rx_update_consumer()
-> then sees skip_pend and takes its diff =3D=3D 1 branch.
->
-> A zero-length recv(MSG_OOB) still sets SMC_URG_READ, but it never
-> computes skip_pend or calls smc_rx_update_consumer(), so it leaves
-> the byte behind at any distance. Doing both outside the len > 0
-> check would cover that as well.
->
-> Could you add this as a follow-up patch with the same Fixes tag?
+On 01/12/26 2:30 pm, Sidraya Jayagond wrote:
+> smc_sendmsg() still accepts sends in SMC_APPCLOSEWAIT1 (the peer did
+> shutdown(SHUT_WR) and still reads). RDMA writes queued on the failed
+> link complete as flushed. Your change correctly does not credit them,
+> but nothing sends them again either.
+[...]
+> I don't think this needs to hold up the series, but should the
+> closing states that can still have data in flight (at least
+> SMC_APPCLOSEWAIT1) go through smc_switch_cursor() as well?
 [...]
 
-It is 7/7 of v3, with both changes:
-https://lore.kernel.org/all/20261203-b4-disp-ba1ad55e-v3-7-6834ff90c5d0@pro=
+I read it the same way: smc_switch_conns() only moves a connection in
+SMC_APPCLOSEWAIT1 to the new link. I have not run that case.
+
+I think SMC_APPCLOSEWAIT1 should. I have not checked which of the
+other closing states can still have writes in flight. v3 does not
+change this; it is under "Not fixed here" in the cover:
+https://lore.kernel.org/all/20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@pro=
 ton.me/
 
-After a one-byte send(MSG_OOB) to a reader that has read everything,
-recv(MSG_OOB) returns the byte on net and with v2, and the sender's
-next send() of 4096 bytes times out. With 7/7 the 4096 bytes arrive.
-A zero-length recv(MSG_OOB) gives the same two results. With "> 0"
-and the smc_rx_update_consumer() call left inside the len > 0 check,
-the zero-length case still times out.
-
-Thanks for the review and the tags.
-
+Thanks,
 Bryam
 
