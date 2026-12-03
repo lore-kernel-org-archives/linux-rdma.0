@@ -1,55 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323231;
-	b=rKHugWYZo22zlmlWv05HNPLJdu8aI512ZV5/9PCVFrNCKwYcWWujTAlclkGM39b0fL1t
-	 tUzHZzfpOjgcFDg3UD3h/LjcLbmtQaM67KGDm7hpw+OJMEtDQ7b27W3cGA4yTqcYlk3CF
-	 iX/u69/HFV7yIMt8kL46NGdM7AfL3wXz6y02UYlfwYL2JVmek5uGoKbTocgpdO968volt
-	 502qcXTCkah6+AgcsG6lrdWFU+Xete0B33FkYoUyK877OmV7YQDN+YX0+OwXJKNlwNfsZ
-	 KuLFSs2v+ixKYgVRHGcKEW5uXNwWe7x+wv56B+gTO7m+whvcxVxduMOfEc2KjjPyDGg==
+	t=1796325100;
+	b=KKVJrldEPij2W7fuyRlUL0T8TR7MnnP8w0YomXLLvcnvCu1heSbuE2gEGbvWGzyMt3vz
+	 n7CSkgzNvhjF+LSzoc8/85no3uiPet5p9jAzexWxCAX7HP4cSUFr59wBkGxl6PUjcQ8W7
+	 APygvDvnPv32qPRIi2dGQOlCMq6ErEq0rn/9GJdO71rRlc3lldHFQ2LGWzmi6QsbFWwbv
+	 uQFfooUiGAjhbWtkdJR3N+CnHhmSHwJWeWVgEnX8jbdDOV3VKDEYpDgAzfRWGdjX4sU89
+	 UdpjWhiBgolyEEeCdhyo5p+TqhbwodDUfAThAwbNAKXhsf+MD7lb0K96xgtxEnPt9Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323231;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZefqWG7/N7fkuwU/omURsmkKbjRGc0QK2RLbpk/fJVI=;
-	b=fWL+yh5CnxDGysp+ufHt09Q2A4ZBe0G7wpH5vwOrmnWEpuR7c4crCrr25+FTk8Aa9X7i
-	 3R9dj2BMAxGlcnIPPtBHZC/wikXOmAmAGUIW5wMFjJnOFlnsHs9TeUnLj1IBtOpchQZ86
-	 wNp8HBbLYMYFMX5U19RLQTzIqmV2/lBZ1O7RFGk5OK6Jd6az3+K8LvMeuInY4SfvgdIOH
-	 ZPlH3NXhN9y8W5JoEsu/tZ5n/NIPySQ+xypOyf5YcsSHxbw0B/JE43PNTfzM22CDifr1r
-	 w7/Y+HEvpqlLbyHzTnHGWKSQGWRYZfsSsj1xGPj6i9E2QEZvcWZoRxLhgcDtbtB4Jqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=n3XsyWxBrC4QRIgRsjxK0mxa6iYV8x+WdpJHqHxwlJ4=;
+	b=djzkmylPBHUPSlML7Po7F1QYzDXCQVZMNEZ25+rhgvbYpvFJP9D0OIpvIBBvfO/iOcj1
+	 sQL/rDbbBj+4FSpsY+cRWVDgTnKSfD9MIuv8Xf1ue0eEqbm1sNMuaqkXeMle1e5/IFXDO
+	 wrMmD5KTDWZtq1Fnso6+uyC4pYod31elkquZab+CZD2S/N6tAuBHDzJ+D9GChuvEL6WdD
+	 Iw+C0OFGZaBavEQPp2Vzo/YYRa1oUEzg8AE/HNIxFmoZLAopWjcYdXTulJOZZ956CW/lO
+	 nEBrbVUxIYEHrdgSpgMISSmJ0Vm8fx29iaWnD+E5qSjs1Ix5NtDPaOjgyD/MDJ0cEXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=1niG0W1y;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=PsSJSVFp;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AA9606A322;
-	Thu,  3 Dec 2026 18:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8AA9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E9660A2612
+	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 19:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E9660A2612
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=1niG0W1y
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=From:Cc:To:Date:Message-ID;
-	bh=ZefqWG7/N7fkuwU/omURsmkKbjRGc0QK2RLbpk/fJVI=; b=1niG0W1ycCs299hzgXgQSzlybM
-	rvuwyercXhuMfDHGe1iOAAK1szZLcSyYzjJan36+4ozKozezrRe5VEUp2tyjjiM53+XZGbRn7nvlO
-	fzgq1sLK2mr5OMjIn7l4OeNFvSZb+hOpmjXT/IqFG+X4tEGcyLzqWs8Yu4mHftQTPnthVKnP0ZUbt
-	zYOin2Z9RO61nJZ0F4u3IYaidquWCLWSGmrvR+wlWu0h9miapeb59u8qB85CoJQX/XafHHPV08+gV
-	k2cHBNiTVVqjPE7tP/5O8YhFqOx44VqXCYpWd5xZtGudu9UjEUK1616c/ERkIwXg3KbD7yMMtWwli
-	4bpKCya9+hC+61kAiz/E52FX+I4pW0i+d1g49XWaXSChJesl2jfTAqk2rYLah8zEzXA2Nze+aRScJ
-	bINmK9z6n/GSvwUDkqPRzyWo8YpOx0qUOvqsbLdPjzVqdzqM1y8m1DAvr+l3+vl4huWZ+o/U+FEGe
-	GRaf1eZ2xl59ujLPJDFYwtRt;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xZBjF-000000006o0-3vAi;
-	Thu, 03 Dec 2026 18:40:26 +0000
-Message-ID: <54e6bf73-239a-47e7-8f90-372b761e24b8@samba.org>
-Date: Thu, 3 Dec 2026 19:40:24 +0100
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=PsSJSVFp
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b403511a3eso22138a91.1
+        for <linux-rdma@vger.kernel.org>; Thu, 03 Dec 2026 11:11:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796325099; x=1796929899; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n3XsyWxBrC4QRIgRsjxK0mxa6iYV8x+WdpJHqHxwlJ4=;
+        b=PsSJSVFpmnEkNoAn3UXKlNW+i9gh1Ns70G7gufHpG+ZqBt/ApoBg/2ZQs0A0i3VYJD
+         3k3zI6RNM3S62YXeBNuduBD+FnU/L9C9KQYKW1AbZOIM6uLTK83YSHVbv0W4meU+9+fy
+         dEphAsXxHUWSW49BcoFMdLPjPV8W/bKQEHqeY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796325099; x=1796929899;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n3XsyWxBrC4QRIgRsjxK0mxa6iYV8x+WdpJHqHxwlJ4=;
+        b=VRuoNBacgwSWPMyGBib5H4ePF28TgH8KEXPDCenEYZEqz8Js6AMIq6Cjyy1XH8zYlU
+         tLMOsP1aR3EXN4Ireqv62u9wzazLt0ZW+dYbfqhl9CY7L64YFDuQmaUtIM6qBbiG+enX
+         hF97BRHtA3uPAGia9RwbmLK/PUdFAMPz5M6nT2S5/oOi7j8Mlvz5vQnSY8bMukRY3VLJ
+         9uu/WiA74Ts4rfiN3KOWVokUSErVg3yE4PmVaQm0ShUq3opnF+wfVakMjwLnYhAl3Ylr
+         M6dsBUFlZq+uefzBrVAVvG725/am7W0sowHmGZYqr/m6bVBoJ06JiHRBlhUarD8cYS3R
+         vROw==
+X-Forwarded-Encrypted: i=1; AL+hErGLG+JSwr5RA5weryN64EkS7trXJsBcjI0vKaWNiqF+qnmWhwKsXIHtAWNCJtw0EQHO0QcXHEDY2y78@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IUtBK/I5M93o3G9BlHI6gMM6LYqkIH/dxxKtTEzdbR/DoaybM
+	HQO6XGyAr0YPVrGqHj88JambeQR73fXxZ1Bw3HAjjUprtsJzfGt93IaPkABNWZ/A2w==
+X-Gm-Gg: AZFdTZegzWjcbRfg6vH2GYcn16SKFnUviPJmAHyCIKzYJVGEalV5bxU9imcMbKkigjJ
+	3iQsCxPY1XCHO6Jb2fZQvv8QFrFy9GaVirYu5YbxC49RnmiuZJ7ATgMKB6hX6wsM1BfFQ+WklVQ
+	UVbg1EgXBz5NMoxoVJE+sZtjwxDA9Sj9lZw1zZiy5eqGTm6s4+yrlENsBgLUZFTu1zMyw75S/3I
+	oChxAEtZl/LBjw5raYMS5+YprUQZBFb7kK+WQiBR2+eAqSNUpRRtQI2b1BmIHzQ9aEj26DFPwvi
+	gfMq+MoO9y82qFTiWtClksnMKZE8jx4roo6Hx5WYLb/Ji6ujEyx3RDPwOLD539SedQgF3FjTpdV
+	K9omVhTA0IW/LcdiG/sw+WHop3Ilcfx33Od3UvXOLqe5EfHgGMuthOtiPr0uVJpfeluvnCxvPI8
+	goCPOIoibd/FXM6gxTsmiYQRm84rsPEQIy0xxI/R5C5xiN8SwvUsz1n0f94f0UzVrCwfUCkY14A
+	eOdNwahp2AtoliqQeqyp8TJ0JH0Zg3VpLFIL/9GI939hSvAtIo8XVM6roDOdZsk2v4j67jkQAeX
+	6julEYW7LAOR/POXiet/oM6KaoRzeVm0pqR4jt8otr3Y/Md3UiK+gELM+Bjk9fcw52Zhuw==
+X-Received: by 2002:a17:90a:dfc7:b0:3ac:9c37:9422 with SMTP id 98e67ed59e1d1-3b5ce128adcmr4517988a91.2.1796325098852;
+        Thu, 03 Dec 2026 11:11:38 -0800 (PST)
+Received: from localhost (221.247.125.34.bc.googleusercontent.com. [34.125.247.221])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b44b73b2b3sm34571305a91.2.2026.12.03.11.11.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 11:11:37 -0800 (PST)
+From: Jeff Xu <jeffxu@chromium.org>
+To: Andrey Ryabinin <ryabinin.a.a@gmail.com>
+Cc: Jeff Xu <jeffxu@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	Alexander Potapenko <glider@google.com>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Marco Elver <elver@google.com>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Chia-I Wu <olvaffe@gmail.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Ian Rickards <ian.rickards@arm.com>,
+	Jann Horn <jannh@google.com>,
+	Jeff Vander Stoep <jeffv@google.com>,
+	Jeff Xu <jeffxu@google.com>,
+	Kees Cook <kees@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Collingbourne <peter@pcc.me.uk>,
+	=?UTF-8?q?Pierre-Cl=C3=A9ment=20Tosi?= <ptosi@google.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Tomasz Figa <tfiga@chromium.org>,
+	Will Deacon <will@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Allison Henderson <achender@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-mm@kvack.org,
+	kasan-dev@googlegroups.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	kexec@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	rds-devel@oss.oracle.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] mm: kasan: skip KASAN for GFP_HIGHUSER
+Date: Thu,  3 Dec 2026 11:11:31 -0800
+Message-ID: <20261203191131.329097-1-jeffxu@chromium.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <CAPAsAGyQ8K3vkx+zPewKguYFwFcYc=iqri9ehtHowfGiKPoyqw@mail.gmail.com>
+References: <20261123033111.2349160-1-jeffxu@chromium.org> <20261123033111.2349160-2-jeffxu@chromium.org> <CAPAsAGyQ8K3vkx+zPewKguYFwFcYc=iqri9ehtHowfGiKPoyqw@mail.gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,83 +147,45 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/3] net/mlx5: support the enable_rdma devlink
- param in runtime cmode
-To: Shay Drori <shayd@nvidia.com>, netdev@vger.kernel.org
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- linux-rdma@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- linux-doc@vger.kernel.org
-References: <cover.1796076486.git.metze@samba.org>
- <1541f82d368a2a364c6acf1fc1334c2a5307d8a3.1796076486.git.metze@samba.org>
- <313d066f-b375-4b21-ac30-bfd26bf602d8@nvidia.com>
-Content-Language: en-US
-From: Stefan Metzmacher <metze@samba.org>
-In-Reply-To: <313d066f-b375-4b21-ac30-bfd26bf602d8@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Shay,
+On Tue, Dec 01, 2026 at 12:33:56PM -0600, Andrey Ryabinin wrote:
+> Jeff Xu <jeffxu@chromium.org> writes:
+>
+> > On an Armv9.2-A device (6.12 kernel, kasan.mode=sync), this reduces
+> > 32 MB /dev/dma_heap/system alloc+free latency by ~80% (~59% alloc, ~98%
+> > close) and improves an app-loading OpenGL benchmark by 15-23%.
+> >
+>
+> The changelog describes this as a performance change, however for at least the
+> HugeTLB allocated with GFP_HIGHUSER case this looks like a fix for a
+> false positive.
+>
+> Since the 25c17c4b55de ("hugetlb: arm64: add mte support") can be
+> mapped with PROT_MTE.
+> Anything that can be mapped with userspace tags shouldn't have
+> in-kernel KASAN tags,
+> otherwise it would lead to false positive.
 
- > This isn't the case here. The RDMA function is an auxiliary device,
- > and its driver can already be unbound per function via sysfs, leaving
- > the netdev alone:
- >
- >   echo mlx5_core.rdma.0 > /sys/bus/auxiliary/drivers/mlx5_ib.rdma/unbind
- >
- > is there some special reason to add a devlink runtime knob that
- > duplicates auxiliary driver core bind/unbind?
+Good catch, I agree with you. I'll update the commit message in v3 to
+describe this PROT_MTE false positive fix (referencing 25c17c4b55de)
+alongside the DMA-BUF/GPU performance numbers.
 
-Yes, a manual unbind doesn't stay in place. mlx5_detach_device() deletes
-an RDMA auxiliary device whose driver was unbound through sysfs:
+Should I also add Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
+for stable backporting?
 
-         /* Auxiliary driver was unbind manually through sysfs */
-         if (!adev->dev.driver)
-                 goto skip_suspend;
-...
-skip_suspend:
-         del_adev(&priv->adev[i]->adev);
+> > Callers that access GFP_HIGHUSER pages through kmap_local_page() or
+> > page_address() (such as ramfs, pipe/FUSE buffers, kexec, and RDS) lose
+> > HW_TAGS checking on those pages. None of them store kernel structs
+> > there; this matches the trade-off already made for GFP_HIGHUSER_MOVABLE.
+>
+> I think the main reason GFP_HIGHUSER_MOVABLE skips KASAN tags today is that is
+> because userspace might use tags and has nothing to do with not storing kernel
+> structs there.
 
-and mlx5_attach_device() adds it again, so after a health recovery
-mlx5_ib binds again and enables the RoCE state of the NIC vport again.
-The same happens when mlx5_ib is loaded again, as the driver core
-probes the unbound device.
+Fair point. I'll reword the commit message in v3 so the PROT_MTE
+requirement is stated as the main reason, with the per-granule tagging
+overhead as the additional performance benefit.
 
-I tried it on a ConnectX port (fw 28.48.1000):
-
-   - after the unbind above, "rmmod mlx5_ib; modprobe mlx5_ib" binds
-     mlx5_core.rdma.1 again and the RDMA device is back.
-
-   - after the unbind, "echo 1 > /sys/bus/pci/devices/<bdf>/reset"
-     runs the health recovery and mlx5_core.rdma.1 is bound again.
-
-   - with "devlink dev param set ... name enable_rdma value false cmode
-     runtime" mlx5_core.rdma.1 is gone and stays gone across both, until
-     it's set to true again.
-
-When siw or rxe runs on that port instead, the hardware takes the
-RoCEv2 packets away from rxe again without any notice. Turning off
-drivers_autoprobe of the auxiliary bus would avoid the rebinding, but
-for all auxiliary devices of the system, which then all need to be
-bound by hand.
-
-The other reason is that enable_rdma is already the generic devlink
-param for this, also for mlx5 in driverinit cmode, and the series adds
-the runtime cmode for cxgb4 and ice as well. cxgb4 has no auxiliary
-device per function, its RDMA part is one ULD per adapter, so there's
-no unbind there. With the param the same command works for all of
-them, and "devlink dev param show" tells whether RDMA is enabled,
-while after an unbind it still says true.
-
-Sashiko found some problems in the mlx5 patch with RoCE LAG, the
-multiport master and the locking against the LAG work, I'll fix them
-in v2.
-
-Thanks!
-metze
+Thanks,
+Jeff
