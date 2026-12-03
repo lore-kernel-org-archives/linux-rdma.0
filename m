@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303147;
-	b=CSP7AFU66bWlWXGxrHY7oG1+JmhQ92kaVGFCjh0nBoXbSWAFdGq4b4qxHFGvhBn2YE2F
-	 6ktcjBXzjx/AzbAbp9pifDcd69tzMJk4YfwEqxHBnCMvm2bHnDfmpYiz2bBp5owIgdQHL
-	 XF9DXu1B2joMZhhRqzlyB5byMLvOaVJ+pg0OibPexbdp2x+hV+D7KT4UE86DWqwAg24Hg
-	 iGzYIlxuGUutA6yl7k3TIwCllw7dicpfRq/12UpnG9WcCP0vc7pwrTNu8kvEw9JTLgVTn
-	 y2sn8/dHrdP7hnCWj6Kb7ljxbSZSPCTYE6s185DMuH0L9pZGnW2UljzjkWt8vuUteLw==
+	t=1796303593;
+	b=lgLVg5yi6NwfvlUyhECoul8S34D6duQDdJe8Edp9NIvuzgzXJiPgyLWnqPnMPlmeVwrK
+	 HbIBNk0yrtI3zSBPX/jPInfamgGa0ajr1KNozMNP12OQuul7VinQ+BuDAgbO6RtJvrM+v
+	 wDClAZiDx9SbywjvaBFSVH929BmeP3/7KGWXr2i55OcvZ9WMPEodrvVLQZBM8E9yjuaAA
+	 Muhoze3nzefOFLPsTA/WiF8GhHdgbbSWYHVF58Zti+ZDQmoGyH/QPtKxl0smCtgaqBDfm
+	 1//nWZp++vBYsKtPrD7WSqa5acMUVUOMCWJr88CjRFP+RGkBoOfAI5+95OmaDXcKhOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303147;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VpBsk6uXzYzJ/0QTUIfOGg9JjGF/V2PLxpocqfLYdQs=;
-	b=ugSkUmSUd1cqzqTkDq7+9p9QT5E0WkgOvScYbdcc6oZjRKpSaOf/Vjl8mmWG14KI57j0
-	 t9/246Zoqmst/LDvVQ9BGv8s8n0ZyGWohDimHVewK6CNdMNGFJlvj+lA5wyWo3zKcTEm7
-	 Ajd686kMDQwmkePS0khg9gsIA7mTVKo840dZPr1inY1uEN4rCgtv/EUIOKlSf6N6xruRl
-	 RtjTCjMBdC/JS7mpYaSTg9Ity9KWFhVgYldi5jKTfgMaxizcpLTInD3PnZP17fTr/qYWo
-	 Qq1YiH4Rj9aNBhIIwGcLRkklMwV+5X57KxRI0PYAmnswdnAJ04qCPkUIky2AP/vS4uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303593;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=7mDetniSQU3Sn5mP+6WqjQ0eOfF0CsaLrMKNztzEDUw=;
+	b=xZpmlD8mkYCJSRYYTA8v1jtv4OdW1m4vD2euC9S1Vo18Bt0uALhGW3EPW9HmZdo1D1xg
+	 9iUUwdV09Pz0UyVkNTREl9zRrEBJaaf1YuSN06x0R48RQu4VmtonwbDQYAjQCR6dvmzEJ
+	 nuSwLTVeh1lLUWEwcNAId4MkTp2PRE6WI9mE9NFzcGo0i9jcDlHbJVHozN4SZkdgMDsZW
+	 sBNxPDmVn1PHVfxUlq/PkibjppuQyStHA/3cERJpC87nFL1pekwL6CuHTgO2o3gagSR/D
+	 JjE/UQxn2myWGvEtkd7J+HPjIVTUc/Dyu+1RtToDIRKITBSA5vxYULgkVczWqmUAaCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfPN76wh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ot5U5Qz+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C027606A338
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 13:05:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16770606A322;
+	Thu,  3 Dec 2026 13:13:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfPN76wh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B5B1F0089F;
-	Thu,  3 Dec 2026 13:05:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ot5U5Qz+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 794771F000C1;
+	Thu,  3 Dec 2026 13:13:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796303147;
-	bh=VpBsk6uXzYzJ/0QTUIfOGg9JjGF/V2PLxpocqfLYdQs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YfPN76wh/cFAA8b39CxLI5x3W4bx2hdTU5KFLXQVfdAiOfyWDAsgdRlHdGWttYzQ0
-	 kOHhyb2DvPqLnfhwXzhiWMFA4gCga8vUK8gqEHJ1O7is3EvRF1Mi3AkAUWcifHpvks
-	 atAS5ur857OWY1iG73raBVdKJW+n5oiTsJb1/nESMF0PpbfCsEC+uHFKiapyzuWXoq
-	 Mq4tXELdihs/itswvcc2ae/8m+UgWBVSOKhrVqAjZbwvlJEfTUMQBs0LFmXuyj8XVe
-	 KWNiVI8FNL6RjsZLJvW6cn2RLXSnXeKlE6Id5OlzDNtMR9JPrqYxVAO2vB656WSCOR
-	 Lw27/IVBKNSUw==
-Message-ID: <sashiko-outbox-247821@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1796303592;
+	bh=7mDetniSQU3Sn5mP+6WqjQ0eOfF0CsaLrMKNztzEDUw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Ot5U5Qz+96XnuD7/gSiXlONfTa+RKj51m7H9L71ZXKLAjyjFx6rLoFjpaETKxuDc2
+	 xuLlvNgHWXhz1KhjdG/IPPSSDClWDGE07O94RleUzGn6daQCAnG5HdAdw5WWq2AF3l
+	 uppEQqMHOhbmc9s9UFejbAGOF+ApmgTp21KUyA2lL5jUNZamay21+lQxm8cC2mP23b
+	 9NUb3X7ORE6afu8dpEejFGNV3rs/R3hrUMXjkh9Nc+L8NkjuziyET7Tp1wp9ky5d4z
+	 /doc/kyvu/rc7YMZa59pP79bWzGon2jebey6HpaLW3YOGAfUIfXouW/9t7hknNW6BH
+	 WhvI3amvBxJhQ==
 Subject: Re: [PATCH net] net/mlx5: Fix divide by zero when a function has no
  completion EQs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tariq Toukan" <tariqt@nvidia.com>
-Cc: linux-rdma@vger.kernel.org
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, dtatulea@nvidia.com, gal@nvidia.com, jiri@resnulli.us,
+ leon@kernel.org, linux-rdma@vger.kernel.org, mbloch@nvidia.com,
+ parav@nvidia.com, saeedm@nvidia.com, shshitrit@nvidia.com, shayd@nvidia.com,
+ yishaih@nvidia.com
+Date: Thu, 03 Dec 2026 13:13:10 +0000
+Message-ID: <179630359095.3146.11442998864309690747@kernel.org>
 In-Reply-To: <20261202130435.3442321-1-tariqt@nvidia.com>
 References: <20261202130435.3442321-1-tariqt@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:05:46 +0000
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,74 +65,120 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] net/mlx5: checking max_comp_eqs in alloc_rmap() aborts probe or
-  misses SFs and !CONFIG_RFS_ACCEL
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete: a function with zero completion EQs can
+  still load, and the divide by zero is still reachable.
+- [Low] The new -EINVAL in alloc_rmap() (eq.c:933-934) does more than
+  disable aRFS.
+
 --
-
-commit f8141098642e0cdde28ad4ddb5d332f35642c1ce
-Author: Yishai Hadas <yishaih@nvidia.com>
 
 net/mlx5: Fix divide by zero when a function has no completion EQs
 
-This commit returns -EINVAL from alloc_rmap() when eq_table->max_comp_eqs
-is zero to avoid passing zero to alloc_irq_cpu_rmap().
+This patch adds a zero check on max_comp_eqs to the aRFS version of
+alloc_rmap(). The check stops a divide by zero in alloc_irq_cpu_rmap() when
+an administrator sets max_io_eqs to 0 and ODP is enabled. For non-SF
+functions, alloc_rmap() now returns -EINVAL in that case.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eq.c b/drivers/net/e=
-thernet/mellanox/mlx5/core/eq.c
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eq.c b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
 > index d11ec263d53c9..0795ee24ad7f2 100644
 > --- a/drivers/net/ethernet/mellanox/mlx5/core/eq.c
 > +++ b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
 > @@ -930,6 +930,9 @@ static int alloc_rmap(struct mlx5_core_dev *mdev)
 >  	if (mlx5_core_is_sf(mdev))
 >  		return 0;
-> =20
+>  
 > +	if (!eq_table->max_comp_eqs)
 > +		return -EINVAL;
-> +
->  	eq_table->rmap =3D alloc_irq_cpu_rmap(eq_table->max_comp_eqs);
->  	if (!eq_table->rmap)
->  		return -ENOMEM;
 
 [Severity: High]
-Should eq_table->max_comp_eqs =3D=3D 0 fail device probe or only skip aRFS
-rmap allocation, and why is it checked only here?
+Does this check close the divide by zero for every function that has
+zero completion EQs?
 
-mlx5_eq_table_create() treats any error from alloc_rmap() as fatal,
-tearing down the control EQs and aborting mlx5_load():
+The check is only compiled into the CONFIG_RFS_ACCEL variant of
+alloc_rmap(). The other stub still accepts the zero value:
 
-drivers/net/ethernet/mellanox/mlx5/core/eq.c:mlx5_eq_table_create() {
+#else
+static int alloc_rmap(struct mlx5_core_dev *mdev) { return 0; }
+
+The check also comes after the mlx5_core_is_sf() early return, so SFs
+never reach it, whatever the build config.
+
+With max_io_eqs=0 and CONFIG_INFINIBAND_ON_DEMAND_PAGING=y, get_num_eqs()
+computes max_num_eqs_24b (0 + 4) minus MLX5_MAX_ASYNC_EQS (4), which is 0.
+mlx5_eq_table_create() still succeeds for SFs on any build, and for
+PFs/VFs on CONFIG_RFS_ACCEL=n builds. The exported mlx5_comp_vectors_max()
+then returns 0 to callers that divide by it:
+
+drivers/vfio/pci/mlx5/cmd.c:mlx5vf_create_cq() {
     ...
-	err =3D alloc_rmap(dev);
+	vector = raw_smp_processor_id() % mlx5_comp_vectors_max(mdev);
+    ...
+}
+
+Here mdev is the PF core dev returned by mlx5_vf_get_core_dev(). This code
+runs when VFIO dirty page tracking starts. For example, the ECPF admin sets
+max_io_eqs=0 for the host PF, and the host kernel is built without
+CONFIG_RFS_ACCEL. The host kernel would then hit a divide error here.
+
+mlx5_ib does the same in drivers/infiniband/hw/mlx5/main.c:
+
+	dev->ib_dev.num_comp_vectors    = mlx5_comp_vectors_max(mdev);
+
+That value then reaches ib_cq_pool_get(), which is used by nvme-rdma,
+nvmet-rdma, iser, isert and srpt:
+
+	vector = comp_vector_hint % num_comp_vectors;
+
+It also reaches ipoib_transport_dev_init() in legacy IPoIB:
+
+	cq_attr.comp_vector = req_vec % priv->ca->num_comp_vectors;
+
+Would it be better to reject max_comp_eqs == 0 where it is set, in
+mlx5_eq_table_create() or get_num_eqs()? That would cover every config and
+every user of mlx5_comp_vectors_max(). The check in this patch only
+protects alloc_irq_cpu_rmap(), on aRFS builds, for non-SFs.
+
+[Severity: Low]
+The commit message says:
+
+  Handle the zero case by returning an error for non SFs: aRFS
+  can't function without it.
+
+This -EINVAL does more than disable aRFS. mlx5_eq_table_create() treats it
+as fatal and destroys the async EQs:
+
+	err = alloc_rmap(dev);
 	if (err) {
 		mlx5_core_err(dev, "Failed to allocate rmap\n");
 		goto err_rmap;
 	}
 
-	return 0;
+mlx5_load() then aborts with "Failed to create EQs". As a result, a VF or
+host PF with max_io_eqs=0 no longer loads at all. Meanwhile,
+mlx5_devlink_port_fn_max_io_eqs_set() still accepts 0 with only an
+overflow check.
 
-err_rmap:
-	destroy_async_eqs(dev);
-    ...
-}
+Failing the load seems reasonable, because returning 0 here would leave
+max_comp_eqs == 0 visible to the mlx5_comp_vectors_max() users mentioned
+above.
 
-If the function is meant to keep running with only control EQs and
-without aRFS (where rmap consumers already tolerate a NULL rmap),
-returning -EINVAL here aborts the entire mlx5_core load when
-CONFIG_RFS_ACCEL=3Dy.
+Could the commit message say that the whole function fails to load? And
+could the error message be more specific than "Failed to allocate rmap"?
+Nothing actually failed to allocate here; the real cause is the devlink
+max_io_eqs setting.
 
-Conversely, if probing with zero completion EQs is not supported and is
-intended to fail mlx5_eq_table_create(), placing the check inside the
-CONFIG_RFS_ACCEL version of alloc_rmap() after the mlx5_core_is_sf(mdev)
-return misses both !CONFIG_RFS_ACCEL builds and SFs (which also wire up
-mlx5_devlink_port_fn_max_io_eqs_set()).  In those cases,
-mlx5_eq_table_create() succeeds with max_comp_eqs =3D=3D 0, which still
-triggers a divide-by-zero in callers such as mlx5vf_create_cq()
-(raw_smp_processor_id() % mlx5_comp_vectors_max(mdev)) or
-ib_cq_pool_get() when ib_dev.num_comp_vectors is set to 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202130435.3442=
-321-1-tariqt@nvidia.com?part=3D1
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202130435.3442321-1-tariqt%40nvidia.com
