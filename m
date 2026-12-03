@@ -1,49 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272811;
-	b=bj3LmQfE6fvmG3rQXbDhLTRBAZMO6Phdueko9HWfKHmt210ztOVfua84KkZxP4x0IrF9
-	 oLryzRUzyGegyGpDKpYEMGSt5utWy7ghVc+vucdF2W4bZsQY1pxgUdn/dGsDkqbv00X/q
-	 Y+WyWSei/rI+W2A5eJe1nRoZioR4Zk5i/k5RZ8s37RTbAIb3yuLbLFo8gvVG8gxNf5HRN
-	 mUJHWV94VX5Rh+hFifrIo1WNL5EznXqgjypcpQ1lXWA9O8dwFx6s+c6ffZM6CDUGLrHnl
-	 Vgf0DUtYVOK0xyVWkdzT2DSQgggCvBTHEMfJ883hg1yvLiZno/BTp2rgxPzDRXCDKLQ==
+	t=1796276682;
+	b=bjsIu2hesQWUB7YmB/7PjQOx1/jsgp8IeXxqzvW8Szbf/qijfCZoDokezrBURxN/D50k
+	 iXxWgIeUchkw1hQ3/S6L2tp0v/vkih9Q46NHwVeZS/tJLOJ+Tz/xd2zGPMS9Nt87fFb8W
+	 P/XTkovXBvLfqiyeufgzPrXzxxaZfTeysnfNkeTkxx+qVuDCKfTMwAY6vaW0KZ5S41pgh
+	 lkpQL7ZmwE0TnQcda5jnvgGXegzA+oijzBcxt/QMroMfeMat9EJByGZWaIA90Mfe3ZEGX
+	 sDIiei03qvS+tv1ket7rbtG21+UrK5mVgSUGQdbE0uchLusZ6ATkmTCfzUID/k7TWuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272811;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=gfnc2vDfH8tVydGDwhkB7Id1h0A7syXmB0qrKhOz7fE=;
-	b=IjqngFofnKpxJ6FC3tXqoyRUt4y9JDSCoGrX/7lp/0nEX88mou1wwCKGFgq9S0Aiv20j
-	 UIWxYIro2M+EzEFIu34Lhd+ttCDv63n2jE1BBODSTFeMj8DcrD4zmq7IeRBIPKsPDEN5S
-	 NTS3sOza3MbvxnAv381lujPuRYMhyTMBEUYdNtsxaRaq7p4V/j5eOspzy/wS6h6rArxa5
-	 gB/iLzeVtLB5SyDshwl1cqfYFVSGcjzO8G/SCI9ZC2Z/Ug+XOkiR/dpxAoIfUEyNUhnji
-	 Mcfy8SYelISOeBYfZ9KX6whJ/FwCw1CPCg+ji5Rbkuk1JyDgRRwCHQ4SOdGRaFEg3tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276682;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8LiJChDN2dg/zrc4LyRp1BTkj7acvX2nvgpfzsuF7KU=;
+	b=EMbesCVALdgi0QzolXWanr9/vfONJZHHmCLDLnS2OHIw282dbc/GzE6L+CQ3T1PeEn5j
+	 eknLD0744fmf0897y+jJeeNi5oMpMXsqDhu5NZ19vD2UXNjAdjBuC4/9FKMzvwp1rHBH4
+	 AWVjz3PpNuigBkt9FN2h49uJinnMOlLTqo/GsA1mPFyw5kQd/w8pTUfNg53rT2u5N4Wdn
+	 pMfv7Q2yAPDSAw2Wysufwr5WeqQi1RQJMZdGRA1RwQGFagMvU4rEHYMP3gyxcPolRztyT
+	 NJYOVJKKCLg7OiPWczPfBFWCPi42bCeqDEmKa452E7Fwz6UlSgPbyGsHC4tN4luWtkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kz9UY+Ep;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjiH1NhQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0480606A684;
-	Thu,  3 Dec 2026 04:40:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19928606A322;
+	Thu,  3 Dec 2026 05:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kz9UY+Ep
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8A571F00896;
-	Thu,  3 Dec 2026 04:40:10 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjiH1NhQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAE0C1F000C1;
+	Thu,  3 Dec 2026 05:44:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272810;
-	bh=gfnc2vDfH8tVydGDwhkB7Id1h0A7syXmB0qrKhOz7fE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kz9UY+EpFwuAgixmFzMoLPMd2j5opKxgm+/Kst+C3yX5EBoAEpiRS7zGAhzKRxyPt
-	 dLaBjVi2A+uf15HtMEkUePtbXTTf3bgBTlQKmXEboGJLm7Shwu91k7L4Cmhcm9ihZH
-	 spYhl/cJHDbo3wDcGAx5r/hJSXt9ERTnhlvbKVr3IWdzJ+j1+rwei8FLbnUeN4gTdI
-	 U53bO3tu1cjnlDbLePHZ5uB+hszSzLuiGgrFobYATOpcBSwDRbK5HOoc4mX/0mmVvC
-	 laCGzOlcecuwRn0VUCovIo7wk7zb+nFdrFbrK7s/9wv9o0Zqn675Ns1I63gZHGGhb7
-	 Tqu6S5v+HtubQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8053808236;
-	Thu,  3 Dec 2026 04:40:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796276681;
+	bh=8LiJChDN2dg/zrc4LyRp1BTkj7acvX2nvgpfzsuF7KU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OjiH1NhQ1OlFdaM6RCzOz8Q+BcHSjWU4XMOc9R0Fk06hmaA1tzxdnn6jPvE2lhYSJ
+	 MVSIoxsQISdNBZ8NLeyf13Nhc2MbWyqyj6qhth4tgenSJD8hn2Z3a2tWVCHIJUCRgd
+	 TK2FzTmJ9NdmH7iDh9/9nFdJe/+9P7PJFVQwEiURAYzqZ/EAagg8FoWaGf6UmZ75Yi
+	 lYrhDSNTfF6yyySVs0nxou4ElVYytdiAdr3tESOtnY5x3NN0aXMhdNNUdlskep7hhd
+	 c6+Zb7xkCXfIXEbaN7ygJNW6VP+IQ1suwt6m34rCL2yekDE5oDi5mjCyDK59AJZBcr
+	 XeK42pn1qx1xQ==
+Date: Thu, 3 Dec 2026 07:44:37 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Jaeyeong Lee <lee@jaeyeong.cc>, Artemy Kovalyov <artemyko@mellanox.com>,
+	Yishai Hadas <yishaih@mellanox.com>, linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3] RDMA/mlx5: Preserve DEVX objects after failed output
+ copy
+Message-ID: <20261203054437.GN31440@unreal>
+References: <20261111105346.3220427-1-lee@jaeyeong.cc>
+ <20261115135123.GD42525@unreal>
+ <20261122103715.51731-1-lee@jaeyeong.cc>
+ <179574905000.68536.2524255610860968331@jaeyeong.cc>
+ <20261201153000.GG31440@unreal>
+ <20261201171630.GK1856591@ziepe.ca>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -53,45 +63,27 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] net/mlx5: Free the table after storing failure in
- mlx5dr_domain_get_recalc_cs_ft_addr()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179627280924.2359732.7508204986263120904.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 04:40:09 +0000
-References: <20261126132229.4028110-1-fuwh1120@163.com>
-In-Reply-To: <20261126132229.4028110-1-fuwh1120@163.com>
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, kliteyn@nvidia.com, muhammads@nvidia.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201171630.GK1856591@ziepe.ca>
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Thu, 26 Nov 2026 21:22:29 +0800 you wrote:
-> If xa_store() fails, the entry recalc_cs_ft has not been stored in
-> XArray. Therefore dr_domain_uninit_csum_recalc_fts() would not destroy
-> this entry. Just call mlx5dr_fw_destroy_recalc_cs_ft if xa_store() fails.
+On Tue, Dec 01, 2026 at 01:16:30PM -0400, Jason Gunthorpe wrote:
+> On Tue, Dec 01, 2026 at 05:30:00PM +0200, Leon Romanovsky wrote:
+> > On Fri, Nov 27, 2026 at 03:10:55AM +0000, Jaeyeong Lee wrote:
+> > > A DEVX create command can succeed before indirect mkey registration or
+> > > copying the command output to userspace fails. The current unwind path
+> > > destroys the hardware object directly, ignores a destroy failure, and
+> > > frees struct devx_obj.
+> > > 
+> > > If the object cannot be destroyed,
+> > 
+> > How can this happen? This is exactly why your reproducer is invalid, it
+> > does not account for how real hardware behaves.
 > 
-> Found it by a self-developed static analysis tool and compile-test passed.
-> 
-> Fixes: c0e90fc2ccaa ("net/mlx5: DR, Support csum recalculation flow table on SFs")
-> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
-> 
-> [...]
+> It definately can happen, I gave an example intending him to paste it
+> over..
 
-Here is the summary with links:
-  - net/mlx5: Free the table after storing failure in mlx5dr_domain_get_recalc_cs_ft_addr()
-    https://git.kernel.org/netdev/net-next/c/f9051caa1eae
+I understand your explanation, but I wanted to make clear to the
+submitter that AI-generated emulated hardware behavior is not welcome.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Thanks
