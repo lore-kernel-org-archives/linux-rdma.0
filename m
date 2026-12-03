@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303603;
-	b=r3Lcjyyj10R0iISU316ZucDb3qKQCzs6IVVTL5hjvpDHRev4X9IW5E9Aac7p8+75/BGp
-	 yQxL6B9LFEZWaB/kZijwHoVOaP0X3lskXNFbf3Iscih+v0D2+QErkjxnDZ/hHSWDN4TlJ
-	 IoOD5P1PnhV+OCldoKhCpVYyMnmMOOdQbbsQMZSOr+Yodkm4+pSK913d5PM9L7hkizm0+
-	 c9LMSH7nUvaD7+N+WgELR0ITSvjfid9j/el8qTm+hkEuNcCWS5brXL93hPqmhXUaqixkv
-	 WmnKDguU+saZAKKW+6CpwrDQKSsudKMtIeujBwVjTsfky+fHmMlIC64FrEI2w9avTbA==
+	t=1796303642;
+	b=K9xB7NnoJy1kY0sJ7bHaKBR/sfjqIIuDUxXCWsQqStbsa4J4AuPfnMs0zDdyDB10rbtB
+	 vfMV6Cw11QTFvLHj7/fWYvrw9uvLc8IS6hkQjhQSXVaU4ClqVS/is3rS6v+HaZVs5cRd6
+	 qMOaGCaqgB/e0VAydDXCnh+bprIi8Wse1mcPmxkmZs0xEir/qzVNzLGy1gWskE28/DWlN
+	 azTZNO6XTJCPudI/1S4RDiKPm6qqzPjIIZoi3OSkwaQBQRMnw5rjhJzgJXg+hqRHGRqqB
+	 GOA0L1uB8tu2YwMuYnERLuWmV0Irefmxg6DNpZDnx+PWFSxd7bvZTNyavS08hE336mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303603;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303642;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=wee3g1DEH72AgWSo1Z1n26rmXim+wFaXdjUE5lOX7wU=;
-	b=eJSwRKpuYt7MhrE1/Ze6IgGnHhcnK/kwGmiRuP6RVE//N8BOBPpfAEtc50Yu5uYl/ASa
-	 xMB0caX4c6gsNScwX6Pu0COgztzKA30k3+kHMpUqNA90WwlwIr6mgS14j9flApJca+/R/
-	 vgirBRAM22fkqRFjl1tFIbp8mQPaKUYxMxQY/L3aIh3Yjwk79lDr+wXmIg1zRmEV42Gax
-	 z7PuwZjsUIKKp8zh+e36CncwBokWNdZTyClr5l3NWdPQ2+X8KkoxKENmUWgiiugJWN1sY
-	 NcwL6tYENM5gP+DYXUIz0UE6pntgrdLGzfy6Sj5c7P34EevlHUYJ1+tuttP5DVqB8Yw==
+	bh=59uyQ2J63q/KNPRHY2TjuUzlxSNi3WVmdpMtRHGcA54=;
+	b=nXy+MhkL3TRxEzvNSLvDweEqKHKPSC5KCh3gWJE0cRh+c938uNJpTAgwrgjihXFuKta+
+	 kTbMcImBMsHL2Gi81g4l/YcDToeTg/w0D1w22iZ0y/x1TYK93s9tYTrQmXG+k/48JU7Vh
+	 0mQo9uHEHZ2fMEjtar6onSMu02VQIxWN7M3N4qlxqKH/d0zMweAskSuIZt/4eYaoRVhFw
+	 wAnXK9gnd8wr/iWKnEbS9fsO4vtLJ3VldOnJjbbg0xTgIVLX2SSvjo8I3KIM2dsOw5O2x
+	 BEVTaQcq06ovAolCQJunF+PWXkIkY8iy4AL2eYafgM6gx+52RUCafs750P+bXDnPr3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWHjYEOB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECIgd6dX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAF3606A32D;
-	Thu,  3 Dec 2026 13:13:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FA3606A322
+	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 13:14:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWHjYEOB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16C6B1F000C1;
-	Thu,  3 Dec 2026 13:13:23 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECIgd6dX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C841F00896;
+	Thu,  3 Dec 2026 13:14:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796303603;
-	bh=wee3g1DEH72AgWSo1Z1n26rmXim+wFaXdjUE5lOX7wU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DWHjYEOB2kspL4S7DHoGj8haLJeqOhCRY34ISo9z9MKHTR/TRvvARkt8teuQjqmqe
-	 wK3wNEx7GaAN1wyf2yrccZ6a5S+bpsVOuewrua5x1W/tehb7Nkjox+wZl310JxkbDU
-	 1jdeV++1EYk8oQUyp/yiQAjdR8uydn8jHARCA0FkMruYhaFoAO4zdAVQj97Ll2bGck
-	 UFejvo6MQQ4jog2Qg77zXmES4M5iAHd+zMtL6KPHlUU1WtdCdog6diB/ZPtW8xSfpv
-	 unvhhxLNBnZWCp6/ri6QoWZol76+zkVRRJprXiCAQ6OUAUmblgXj64QFM0dhe2HcB2
-	 PYVb3OwTNarLQ==
-Message-ID: <sashiko-outbox-247832@kernel.org>
+	s=k20260515; t=1796303641;
+	bh=59uyQ2J63q/KNPRHY2TjuUzlxSNi3WVmdpMtRHGcA54=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=ECIgd6dXB6Ou7ixf4/Gsoa8M+ugHkEYdP+bsw0zCZMz5EBil4wZvrVw2iJosHJ2TJ
+	 Obfpo4mlv6NFqaVvAsxABnzAwTIUYJOdnzcZ4dGkyiWhJVnwNT1Tn0ZeTYQIRyK7Ys
+	 pDBOSlXLnaUKyEGFM7rRI2R3f8qJPo6ksswXxPQjd6K2r5GVNYix2eehiDJ2xAONqg
+	 z4B0O/awW1SBZ2MTn3pj//7DDMS7wdzDSf4okS7q85KnJkVFD07Vn2olIPCbAqgvmW
+	 czIwqyVm4UhCzylH0EGFo+iUN1CRKEXBDhuUxzQ9bmghcywAbO+P+lJM1qx9z2j3V/
+	 xb99q9rFVl54g==
+Message-ID: <sashiko-outbox-247834@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next] net/smc: serialize the server establishment
- phase per peer, not globally
+Subject: Re: [PATCH v3] RDMA/cxgb4: fix the length of large fast-reg MRs
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ermenson Junior" <ermenson.sec@gmail.com>
-Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261202131243.664308-1-ermenson.sec@gmail.com>
-References: <20261202131243.664308-1-ermenson.sec@gmail.com>
+To: "Showrya M N" <showrya@chelsio.com>, linux-rdma@vger.kernel.org
+In-Reply-To: <20261203222608.12907-1-showrya@chelsio.com>
+References: <20261203185637.27223-1-showrya@chelsio.com>
+ <20261203222608.12907-1-showrya@chelsio.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:13:22 +0000
+Date: Thu, 03 Dec 2026 13:14:01 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -64,91 +61,49 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] net/smc: missing SMCv1 check in
-  smc_server_peer_pending_lock()
+- [Low] RDMA/cxgb4: inaccurate Fixes tag 2550a88d956f for fast-reg 8GB
+  limit
 --
 
-commit 96c005e08a29bc14d74ae1b6b0b09f1153e206a7
-Author: Ermenson Junior <ermenson.sec@gmail.com>
+commit aee0ad15cad4c821862d1e5049a62a4e608edfbc
+Author: Potnuri Bharat Teja <bharat@chelsio.com>
 
-net/smc: serialize the server establishment phase per peer, not globally
+> RDMA/cxgb4: fix the length of large fast-reg MRs
+>
+> ib_mr.length is a u64 and cxgb4 advertises max_mr_size as ~0ULL, but
+> build_memreg() and build_tpte_memreg() always program len_hi as 0 and
+> truncate the length into len_lo. A kernel fast-reg MR of 4GB or more,
+> e.g. one mapped with a large page size, is therefore registered in HW
+> with a truncated length.
+>
+> Program len_hi/len_lo from the upper and lower 32 bits of the MR length,
+> as write_tpt_entry() already does for regular MRs.
+>
+> Also, T4 and T5 can't handle MRs of 8GB or more. c4iw_reg_user_mr()
+> already rejects such MRs via mr_exceeds_hw_limits(), but fast-reg MRs
+> get their length only in c4iw_map_mr_sg() and are never checked. With
+> DSGL, a fast-reg MR holds up to 128 pages of up to 128MB, so it can
+> reach 16GB. Apply the same limit in c4iw_map_mr_sg() and fail the
+> mapping with -EINVAL.
+>
+> Fixes: edd31551148c ("IB: Correct MR length field to be 64-bit")
+> Fixes: 2550a88d956f ("RDMA/cxgb4: Limit MRs to < 8GB for T4/T5 devices")
+> Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
+> Signed-off-by: Showrya M N <showrya@chelsio.com>
 
-This commit replaces the hold of the global smc_server_lgr_pending mutex
-across the server-side CLC CONFIRM wait with a per-peer mutex hashed on
-the peer system ID and GIDs from the CLC proposal.
+[Severity: Low]
+Does the second Fixes tag accurately identify the introducing commit?
 
-> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-> index c0d905140a10a..f2a8e32a2eea6 100644
-> --- a/net/smc/af_smc.c
-> +++ b/net/smc/af_smc.c
-[ ... ]
-> @@ -66,6 +67,34 @@ static DEFINE_MUTEX(smc_client_lgr_pending);	/* serial=
-ize link group
->  						 * creation on client
->  						 */
-> =20
-> +/* Serialize the server-side establishment phase per peer, hashed on the
-> + * fields of the proposal that smcr_lgr_match() compares: peer system id=
- and
-> + * both peer gids. The system id alone is all zero in a v2-only proposal.
-> + * Keeps further connections of a peer out of smc_conn_create() until a =
-new
-> + * link group's first link is active, which is what smc_server_lgr_pendi=
-ng
-> + * used to cover across the peer-paced CLC CONFIRM wait. See the changel=
-og
-> + * for what the key does not pin.
-> + */
-> +#define SMC_SERVER_PEER_PENDING_BITS	6
-> +#define SMC_SERVER_PEER_PENDING_SIZE	BIT(SMC_SERVER_PEER_PENDING_BITS)
-> +static struct mutex smc_server_peer_pending[SMC_SERVER_PEER_PENDING_SIZE=
-];
-> +
-> +static struct mutex *
-> +smc_server_peer_pending_lock(struct smc_clc_msg_proposal *pclc)
-> +{
-> +	struct smc_clc_v2_extension *v2_ext =3D NULL;
-> +	u32 key;
-> +
-> +	key =3D jhash(pclc->lcl.id_for_peer, SMC_SYSTEMID_LEN, 0);
-> +	key =3D jhash(pclc->lcl.gid, SMC_GID_SIZE, key);
-> +	if (smcr_indicated(pclc->hdr.typev2))
-> +		v2_ext =3D smc_get_clc_v2_ext(pclc);
-> +	if (v2_ext)
-> +		key =3D jhash(v2_ext->roce, SMC_GID_SIZE, key);
-> +
-> +	return &smc_server_peer_pending[key & (SMC_SERVER_PEER_PENDING_SIZE - 1=
-)];
-> +}
+At 2550a88d956f ("RDMA/cxgb4: Limit MRs to < 8GB for T4/T5 devices"),
+c4iw_map_mr_sg() did not exist yet (added in 8376b86de7d3 ("iw_cxgb4:
+Support the new memory registration API")), and wr.fast_reg.length was a
+u32, so fast-reg MRs could never reach 8GB.
 
-[Severity: Medium]
-Should smc_server_peer_pending_lock() check pclc->hdr.version > SMC_V1
-before inspecting pclc->hdr.typev2 and calling smc_get_clc_v2_ext(pclc)?
-
-In an SMCv1 proposal header, the 2-bit typev2 field is reserved and set
-to 0, which matches SMC_TYPE_R (0) and satisfies smcr_indicated().
-When an SMC-Rv1 proposal does not indicate SMC-D (typev1 =3D=3D SMC_TYPE_R,
-iparea_offset =3D=3D 0), smc_get_clc_msg_smcd() does not check iparea_offset
-and returns (pclc + 1), which points into the IP prefix area rather than
-a struct smc_clc_msg_smcd:
-
-net/smc/smc_clc.h:smc_get_clc_msg_smcd() {
-	if (smcd_indicated(prop->hdr.typev1) &&
-	    ntohs(prop->iparea_offset) !=3D sizeof(struct smc_clc_msg_smcd))
-		return NULL;
-
-	return (struct smc_clc_msg_smcd *)(prop + 1);
-}
-
-smc_get_clc_v2_ext() then reads prop_smcd->v2_ext_offset from the prefix
-area (overlapping the first IPv6 prefix entry when ipv6_prefixes_cnt >=3D 1=
-).
-If those bytes fall between 1 and max_offset, v2_ext is non-NULL and 16
-bytes from the buffer are hashed as v2_ext->roce.  Concurrent SMC-Rv1
-first-contact handshakes from the same single-port peer (for example,
-over IPv4 and IPv6) can then hash to different mutex buckets and race to
-create duplicate link groups after smc_server_lgr_pending is released.
+Fast-reg MRs could only reach 4GB or 8GB once ib_mr.length became u64 in
+edd31551148c ("IB: Correct MR length field to be 64-bit"), which is already
+cited by the first Fixes tag.  Dropping the second Fixes tag avoids
+misleading automated stable backporting.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202131243.6643=
-08-1-ermenson.sec@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203222608.1290=
+7-1-showrya@chelsio.com?part=3D1
