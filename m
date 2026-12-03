@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328416;
-	b=CuBx385tbDHomih+Zbcv+THeM+a8IrlI/UXPTFlRNv1S8ZuyxSAw+WBLv8vC1eA+tGCJ
-	 Hw37/ErbjPqRq3M4mjiBpLZASMPHMKXw3S06uW0O73TUTSKmcD9YoHhIftdukNbCp7Lnn
-	 ZWLakbojSxllMaqNpcWvjlW8TK8+3rraEDnir+wtgHJ9Hh2x1vFCbF+/7ePrDxqrmhgUG
-	 +Rguofb/Q4s51eBVrvJ6ID92mf3pAOzli/g0k/OxqQFYXIFhnyDE0vflP9gGijAUdrwev
-	 7TfxtKfEp5Q6/c6f3hgqsDGGZ8bz7UjqIeBy9BRn3JIWBV4W1yJpKa+PxFfAw07EO9g==
+	t=1796328629;
+	b=S3ueopnbcMK4PMb3GLEf8Ttg+rhBHGbGtFgDbmKfNSSxdq3uS1FRfpz8MYAsro/oLDIz
+	 PCigvw572JItL9kXNXVi9IkskjBT+eXQLc8iIcVbbgVNCo7WcnboJwaCmK2Ra702VBEno
+	 fDFF4h9Usea59Qd+Ez0frf04bfhP5wLrM525VWvtyvHFnni4rPBXOjMhMCt9iHACItXGY
+	 KfweYC/EL0KGaX0OKOiOuaKqRj19BVMDpYia5Nfr82+Lx0RTaDVb0uXgsCajb7qSDqwdI
+	 dwP2n7BZOEcaAp3czvxvJt6gjRJ0mdEbi83ITtD9ZpsRFbK0WcqK1fc+DqVXm3Av7oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328629;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SSaXZDSO24dmFTsEJ1ZWmfs56fOwbwkPMfo+00WZbsA=;
-	b=TVJMtlUZCSem5A0Vw20AlG+Bwy6RbUebhsanrr1YdMzGs94xttHynAKf5tFKEXTENTfN
-	 ZiBOp4P20dtpWKoicMzZB1zXKFmqFSLE12My9RrJen9C8eHIMGHUcxKWNfyk1oV/jTofR
-	 3OUu7yHs5tqxSthixWiVfUhJoLbEZTTvyyZgV+3UMTh2rDQ+4cGgcnmL6Dwrvcb+rRXtw
-	 GxWMFFC/qbHndlSsCGESshQHgRY7u1YPTbjmRZw2MxB1f0ovk5qAo+L/fOZwRfXE/qb9L
-	 RE5rCHLnQ2hi2bE9JGZJyEaFJVfgYJ+XJJkKR/RCXl4YEfQ0QOeQpnd6CSLvbY0bQRQ==
+	bh=0rX+IPUq/0UbeS2Wdo8OH0NM4OQxkaF6TnfDhxTERJs=;
+	b=y/UMCbvBgDApUMaS4bCZpIP2KCpRIyvybmJ7bQukXLVFEOVjFz/KwNQ2xAOJo1CKGaa8
+	 tacGyB7x1mRCH1uAeH7IzrJv67D7rnPRpSVAPU6WTpi6fLzOC7vXdmtAWFBylaWv8J3xI
+	 RJb2cdJ/g8E3ah8GsJ+KciF1hnofkwfByWV1siVXjOfImbFd5hD1Dc3JvZf7hE10X7rmt
+	 8B6Rw8f228vLCBNI1ecQCoblUnzEc7vVo4cXil+Khp6VuacRnfxjcxo8FlTWb5rYUm1gl
+	 mIO2bC/0kw7p0nCzhqHTfRjTEIWFTjR+pRcatCVZj/HuP4XgDp+KUaqkns9hvYJwUfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joWcfap6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XccnK9Zh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE03B606A32C;
-	Thu,  3 Dec 2026 20:06:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FF4606A322;
+	Thu,  3 Dec 2026 20:10:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joWcfap6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D50E11F000C2;
-	Thu,  3 Dec 2026 20:06:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XccnK9Zh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AF51F000CE;
+	Thu,  3 Dec 2026 20:10:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328415;
-	bh=SSaXZDSO24dmFTsEJ1ZWmfs56fOwbwkPMfo+00WZbsA=;
+	s=k20260515; t=1796328629;
+	bh=0rX+IPUq/0UbeS2Wdo8OH0NM4OQxkaF6TnfDhxTERJs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=joWcfap6pK3susPbiezMtPvHIV04xa3ovThAlW/MqmC8nBpL78OdVGXJbON4uP2Xd
-	 fn3Sp9h1sDz6SJTKfstq0SEuf6P9AF87BprFRcJ8TBmAhY5pslf0gsQWP527PA74Wd
-	 fvnJLuZmGN8TUrxFn30aYlOsMZtp8ctV1KBblagycjG9b5bqsQK3vZrOwLLpPkXoKR
-	 ZKpGCffepcLHx7d3Mj1u1HiqWAS3/sbzNfFmhPfdUV/WPlug2FGpBTB7HNSPdsbC3H
-	 13xmbZgpCA+/iYwmTWnsQcsGeIv1gzV1lrxAj0d8BjFMBE7Qqy/xR0EUYIrQ1agdox
-	 9JhjNYA3mO9TA==
-Date: Thu, 3 Dec 2026 22:06:52 +0200
+	b=XccnK9ZhUUwRA//mctk8hlU0Z6/orGSMw/E5/u/sfKRxEMSadE16ODj4JVezRme3h
+	 vtli1G0kKJaE0/xQBZAqMQwJjr4F/vgYLzbmrUGOxhdtq/RoyDn19mLqPpPOFjS5U5
+	 6T/Ev9b0UIqjTQdc29z3YyzUwjWwNKOzivL5X9BpBOuqgy1X69r/Ge2wvb1FJyurJy
+	 8cA3V9x13GoKwQor13krxhGErNuC4y00U35p78k63VcaQ4kgT5grkVSpWMow1cCWjI
+	 24HXkUvG08cc5NrGIvmPUa+5YiMSnGhBbQSgoCnyarmq3vdi1I9OIUs+QW5whBmNKG
+	 30nQUgSMLMqxw==
+Date: Thu, 3 Dec 2026 22:10:26 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: Yanze Zhang <zhang.yanze@zte.com.cn>
-Cc: jgg@ziepe.ca, julianbraha@gmail.com, huangjunxian6@hisilicon.com,
-	yanjun.zhu@linux.dev, Markus.Elfring@web.de, lkp@intel.com,
-	linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
-	wei.quan@zte.com.cn, han.junyang@zte.com.cn, ran.ming@zte.com.cn,
-	han.chengfei@zte.com.cn
-Subject: Re: [PATCH rdma v10 7/7] RDMA/zrdma: Implement context, PD, and mmap
- operations
-Message-ID: <20261203200652.GA31440@unreal>
-References: <20261203124928.48716-1-zhang.yanze@zte.com.cn>
- <20261203124928.48716-8-zhang.yanze@zte.com.cn>
+To: Tim Menninger <tmenninger@everpuredata.com>
+Cc: bharat@chelsio.com, jgg@ziepe.ca, linux-rdma@vger.kernel.org,
+	netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+	slingappa@everpuredata.com, rpatil@everpuredata.com
+Subject: Re: [PATCH] RDMA/core: Use the CM source port in IP route lookups
+Message-ID: <20261203201026.GB31440@unreal>
+References: <20261203121952.GR31440@unreal>
+ <20261203151704.2171727-1-tmenninger@everpuredata.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -63,69 +60,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203124928.48716-8-zhang.yanze@zte.com.cn>
+In-Reply-To: <20261203151704.2171727-1-tmenninger@everpuredata.com>
 
-On Thu, Dec 03, 2026 at 08:49:28PM +0800, Yanze Zhang wrote:
-> Add implementation for allocation/deallocation of Protection Domains (PD),
-> User Contexts, and memory mapping (mmap) for doorbells.
+On Thu, Dec 03, 2026 at 03:17:04PM +0000, Tim Menninger wrote:
+> Hi Leon,
 > 
-> The SRQ doorbell area is not page aligned on 16K and 64K page systems, so
-> the mapping length is extended to the page boundary and the size
-> reported to userspace is the very same length. The V1 and V2 contexts do
-> not know the size of the SRQ doorbell area, so only the first page is
-> mapped for them.
+> > I don't have either.
+> > ---- from AI :
+> > Chelsio IPv6 iWARP has a separate connect-time failure path. With two separate adapters,
+> > CM can select one adapter using the source port. cxgb_find_route6() repeats the lookup
+> > with port zero and rejects an egress belonging to the other adapter. c4iw_connect()
+> > then returns -EHOSTUNREACH. I reproduced the routing mismatch in a network namespace
+> > and verified the error path in source. A hardware connect test remains outstanding
+> > -----------
 > 
-> Signed-off-by: Yanze Zhang <zhang.yanze@zte.com.cn>
-> ---
->  drivers/infiniband/hw/zrdma/zrdma_verbs.c | 351 ++++++++++++++++++++++
->  1 file changed, 351 insertions(+)
+> I looked into the Chelsio mismatch further, and it is a pre-existing
+> issue rather than something specific to the source-port change.
+> Replaying both lookups with "ip route get" over two-way ECMP, treating
+> each port as a separate adapter, the IPv4 lookups disagreed for 93 of
+> 200 connections before the change and 97 of 200 after. The IPv6 lookups
+> were all or nothing per destination before, with some destinations
+> disagreeing for every connection, and the source port makes it per
+> connection. So I understand the regression concern for IPv6.
+> 
+> I have a candidate fix that retries the lookup restricted to the
+> adapter's own ports, but it raises questions around policy routing, VLAN
+> interfaces and the iSCSI target, which shares the libcxgb helpers. I
+> also don't have Chelsio hardware to test it.
+> 
+> Would you be open to handling the Chelsio lookup separately? If so, I'll
+> send v2 with the IPv6 source address fix, a selftest for it and the
+> source port change.
 
-<...>
-
-> +	if (err) {
-> +		pr_warn_ratelimited("zrdma: PD allocation failed err=%d\n",
-> +				    err);
-> +		return err;
-> +	}
-> +
-> +	sc_pd = &zpd->sc_pd;
-> +	if (udata) {
-> +		struct zxdh_ucontext *ucontext;
-> +
-> +		ucontext = rdma_udata_to_drv_context(udata,
-> +						     struct zxdh_ucontext,
-> +						     ibucontext);
-> +
-> +		zxdh_sc_pd_init(dev, sc_pd, pd_id, ucontext->abi_ver);
-> +		uresp.pd_id = pd_id;
-> +		if (ib_respond_udata(udata, uresp)) {
-> +			err = -EFAULT;
-> +			goto error;
-> +		}
-> +	} else {
-> +		/* A protection domain that the kernel allocates has no user
-> +		 * context, it uses the default ABI version.
-> +		 */
-> +		zxdh_sc_pd_init(dev, sc_pd, pd_id, ZXDH_ABI_VER);
-> +	}
-
-<...>
-
-> +	struct zxdh_user_mmap_entry *entry =
-> +		kzalloc(sizeof(*entry), GFP_KERNEL);
-
-I haven't reviewed the entire series, but a few things immediately caught
-my attention:
-
-First, the series is structured incorrectly. Add the callbacks at the
-beginning, and make the final patch enable the driver for users by adding
-a Kbuild entry or a driver_id.
-
-Second, use kzalloc_obj instead of kzalloc.
-
-Third, replace the pr_*() calls with ibdev_*() calls.
-
-Finally, ABI does not apply to in-kernel users. I also strongly suspect
-that it is not being used correctly for uverbs too.
+Yes, let's handle Chelsio separately, since none of us can test it.
 
 Thanks
+
+> 
+> Adding Bharat for the Chelsio side.
+> 
+> Thanks,
+> Tim
+> 
