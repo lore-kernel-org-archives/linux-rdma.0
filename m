@@ -1,57 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304022;
-	b=FRmwInrCS2kN09S2nrT2P5LltV8EcmOP7ltl4K0a5xBxZ8zTNJdt8/qd4FkwHi3F0dIQ
-	 U6dTnTGHaUYSxYoGL1lKTEK4qdRPSMpeXUiSINglaz1/NfE4kX2lW5soQPRTPyEnIdkVj
-	 cJXeCV1Wwzs3MeBOcY7NFbatITehsc7/Oi+IQ+rVcAgbZoWWQgFZ3hqXejK2bvAU/JkOo
-	 zlRxcSm6yUYsVNJcZC4mrn1M9eAh0nE7u50zV5tbyq6kNY9hcsdZKLZspFukXoNr0Re/T
-	 ehGTY4rqcXapnxRriivY91pGl1ZDRKkiO49G+2CLfp30wP9gY2frZSRpNX68EcV20XA==
+	t=1796304062;
+	b=cP/NMOfS+D4b29SxMg5YT17X8xmKZ2L4fapgKQ1Cg7pYeWydjOlQ88Ukla0ngEe9bjmY
+	 u1XROU3Hz42R5MvyRmda9X/1jljwJAzR+OhYMYmwh5qPOiu189DxrAm7SsttjzWMnzNvD
+	 74vKHB3PlCYpaz9Xkcgw/h9soM1xcxs4IgbXCOiJnDIj3ynoIHQBFmb+ojIi2NT5Jm9eB
+	 A4thsVIP/Lm/chzuXrvVRjxm28rWHzXaBl/HKNQ2SIyfP1NXIGowZxolgvjkYFTlZQrbk
+	 cDf+YNmWsQZPIQ5aEBG+x7B4fJ6hy8NoXNMzMUeB6dza4CiRr73i5zqKQA8VF77uT7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304022;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zDq4c6J4sT1uQGs3HGcu5WndKYnKEpNDU22i80FigfU=;
-	b=zfGs8agFKxTlI0vvMOxdrZfdpqBtGqgmbWVf0W8v5DrJEeawiRvfWj7Hp6S+JCqcNbEC
-	 9XCfiga376/pG7hy/Wh2bPudBJffWJndIWgNHPtrWidDo+IQED1sPZZi4uNhfjfYV3/Gx
-	 oLQ98wRcdNIuyZN9r0CXt7W+HaPDaR8MAYfsqsv80eE7dReItk+mChE5C4H2ESeLnck8Z
-	 UJHmUahi0Y8Epq6e4zHNG8u7/nJhe8uYeV60FdWFJ1aZJWibxHs87AM/3Tg6djnxmSii/
-	 W2LPgWW6CnSQeaPXCwIkreCk9Ix04Tut5PiZ7ThsVXC7lj55YaK3L7wyUJ0HahMuZ9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304062;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Tb02S/uZQdVWkUIFa+zEkRzoXBwv5GY+VZ55bC7U4ss=;
+	b=cBhqYyqSYpo11ukCeIgeofkbAx8hHXKgDspaNovKXY52IeV9EPZeG18ftEPNnNg1aHeT
+	 SkQl1zbTxPSas78zljqdSYmvXoiM7YZZiwsECW6icNZ3KC2s3+prOxEBg84TgzJZi6ojT
+	 QfZP2f6AuFhW2v0enflh/tC7nmdOCqw9xy20GI5KlA4rg2Cs5xsS3NGl8poEppTGRzOKf
+	 5l2/XfEl5LmQl8q0Ylw2Xz/NtBYITnwQJGV6iY9ZJugadUSZlA88Y5VOTG5vJ3ntRwQtw
+	 4KH6eOQ8o8GsM26IIQ0plD1p8/aqe68NIFHJ40L9+XflRjSGDXhVKj1PJumudLbydAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIvKq1CC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chelsio.com;
+	spf=pass smtp.mailfrom=chelsio.com;
+	arc=none smtp.remote-ip=12.32.117.8
+Received: from stargate.chelsio.com (unknown [12.32.117.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4744C606A322
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 13:20:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIvKq1CC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147CF1F000C1;
-	Thu,  3 Dec 2026 13:20:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796304022;
-	bh=zDq4c6J4sT1uQGs3HGcu5WndKYnKEpNDU22i80FigfU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QIvKq1CC/lgixTDj8JSW+qFIolD0sCUqEyjxpRt0XDHQieRxqJqIuqww9k//yXErO
-	 ivNRXKLHXBs3Qlbs657ytkSS2tNz+9yB52YITyCyB+hzXFhPh7fQL3DjMl7gc7f7B/
-	 ZZ/RLP/m33hspTZPNV2iL4w4Z5eUC4QgUk+o6Fuf+3b74InLZ9loVjqpHBUvMWRck6
-	 fgAsjkkz/vxH37ul/YsNbHmPyaaMtHXTMMhocxdn5QIRc4/STVv3BKvM/2/rx04QNM
-	 lHP77V4h04cfyZqf1xh/dejBXAuOAkXe0qVmXfCP1gZlq7EGS1yAyiD45BZpGMHpRa
-	 vG/+oxecEt/ew==
-Message-ID: <sashiko-outbox-247847@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma v10 4/7] RDMA/zrdma: Add hardware resource
- initialization and verbs skeleton
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yanze Zhang" <zhang.yanze@zte.com.cn>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261203124928.48716-5-zhang.yanze@zte.com.cn>
-References: <20261203124928.48716-1-zhang.yanze@zte.com.cn>
- <20261203124928.48716-5-zhang.yanze@zte.com.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:20:21 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95CB606A322
+	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 13:21:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A95CB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
+Received: from t7qa4.blr.asicdesigners.com (t7qa4.blr.asicdesigners.com [10.193.80.218])
+	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6B3DKtor028671;
+	Thu, 3 Dec 2026 05:20:55 -0800
+From: Showrya M N <showrya@chelsio.com>
+To: linux-rdma@vger.kernel.org
+Cc: jgg@ziepe.ca, leon@kernel.org, Potnuri Bharat Teja <bharat@chelsio.com>,
+        Showrya M N <showrya@chelsio.com>
+Subject: [PATCH v4] RDMA/cxgb4: fix the length of large fast-reg MRs
+Date: Thu,  3 Dec 2026 17:50:44 -0500
+Message-ID: <20261203225044.18030-1-showrya@chelsio.com>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261203185637.27223-1-showrya@chelsio.com>
+References: <20261203185637.27223-1-showrya@chelsio.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,112 +49,97 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] RDMA/zrdma: zxdh_initialize_hw_rsrc() reserves two MR entries
-  undocumented
-- [Low] RDMA/zrdma: zrdma_verbs.h missing zrdma_type.h include for
-  struct zxdh_sc_pd
-- [Low] RDMA/zrdma: MAX_AH and MAX_SRQ in zrdma_verbs.h mismatch
-  zrdma_hw.c pools
---
+From: Potnuri Bharat Teja <bharat@chelsio.com>
 
-commit 5fe108987a433420b66283ff408fc8bd93f00adb
-Author: Yanze Zhang <zhang.yanze@zte.com.cn>
+ib_mr.length is a u64 and cxgb4 advertises max_mr_size as ~0ULL, but
+build_memreg() and build_tpte_memreg() always program len_hi as 0 and
+truncate the length into len_lo. A kernel fast-reg MR of 4GB or more,
+e.g. one mapped with a large page size, is therefore registered in HW
+with a truncated length.
 
-RDMA/zrdma: Add hardware resource initialization and verbs skeleton
+Program len_hi/len_lo from the upper and lower 32 bits of the MR length,
+as write_tpt_entry() already does for regular MRs.
 
-This commit adds hardware resource bitmap initialization in zrdma_hw.c and
-a minimal verbs layer skeleton with device registration in zrdma_verbs.c
-and zrdma_verbs.h.
+Also, T4 and T5 can't handle MRs of 8GB or more. c4iw_reg_user_mr()
+already rejects such MRs via mr_exceeds_hw_limits(), but fast-reg MRs
+get their length only in c4iw_map_mr_sg() and are never checked. With
+DSGL, a fast-reg MR holds up to 128 pages of up to 128MB, so it can
+reach 16GB. Apply the same limit in c4iw_map_mr_sg() and fail the
+mapping with -EINVAL.
 
-> diff --git a/drivers/infiniband/hw/zrdma/zrdma_hw.c b/drivers/infiniband/=
-hw/zrdma/zrdma_hw.c
-> new file mode 100644
-> index 0000000000000..ba0e5760b52ca
-> --- /dev/null
-> +++ b/drivers/infiniband/hw/zrdma/zrdma_hw.c
-> @@ -0,0 +1,118 @@
+Fixes: edd31551148c ("IB: Correct MR length field to be 64-bit")
+Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
+Signed-off-by: Showrya M N <showrya@chelsio.com>
+---
+Changes v3 -> v4:
+- Drop Fixes: 2550a88d956f; fast-reg MRs could only reach 4GB/8GB
+  once ib_mr.length became u64 in edd31551148c, which is already
+  cited (sashiko review).
 
-[ ... ]
+Changes v2 -> v3:
+- Also apply the T4/T5 8GB MR limit (mr_exceeds_hw_limits()) to
+  fast-reg MRs in c4iw_map_mr_sg(); until now only user MRs were
+  checked (sashiko review).
+- Update the subject accordingly.
 
-> +	/* The first entry of the pools that are already in use is
-> +	 * reserved, so that a resource number of zero is not handed out.
-> +	 * The pools of the completion queues, the shared receive queues,
-> +	 * the user priorities and the 8K indices do not reserve an entry
-> +	 * yet, they are not allocated from yet.
-> +	 */
-> +	set_bit(0, rf->allocated_mrs);
-> +	set_bit(1, rf->allocated_mrs);
-> +	set_bit(0, rf->allocated_pds);
-> +	set_bit(0, rf->allocated_qps);
-> +	set_bit(0, rf->allocated_ahs);
-> +	set_bit(0, rf->allocated_mcgs);
+Changes v1 -> v2:
+- Fixes: point to edd31551148c, which widened ib_mr.length to u64;
+  at 8376b86de7d3 the length was still 32 bits. (sashiko review)
 
-[Severity: Low]
-Why is bit 1 also reserved in rf->allocated_mrs here?
+ drivers/infiniband/hw/cxgb4/mem.c | 7 ++++++-
+ drivers/infiniband/hw/cxgb4/qp.c  | 8 ++++----
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
-Both this comment and the commit message say only the first entry is
-reserved, whereas MAX_MR is 0xfffe (ZXDH_MAX_MR - 2).  If index 1 is
-intentionally reserved, the comment and commit message should explain why;
-otherwise set_bit(1, rf->allocated_mrs) can be dropped.
+diff --git a/drivers/infiniband/hw/cxgb4/mem.c b/drivers/infiniband/hw/cxgb4/mem.c
+index c28f76a32d90..4bbc213dcfdb 100644
+--- a/drivers/infiniband/hw/cxgb4/mem.c
++++ b/drivers/infiniband/hw/cxgb4/mem.c
+@@ -679,10 +679,15 @@ int c4iw_map_mr_sg(struct ib_mr *ibmr, struct scatterlist *sg, int sg_nents,
+ 		   unsigned int *sg_offset)
+ {
+ 	struct c4iw_mr *mhp = to_c4iw_mr(ibmr);
++	int n;
+ 
+ 	mhp->mpl_len = 0;
+ 
+-	return ib_sg_to_pages(ibmr, sg, sg_nents, sg_offset, c4iw_set_page);
++	n = ib_sg_to_pages(ibmr, sg, sg_nents, sg_offset, c4iw_set_page);
++	if (n > 0 && mr_exceeds_hw_limits(mhp->rhp, ibmr->length))
++		return -EINVAL;
++
++	return n;
+ }
+ 
+ int c4iw_dereg_mr(struct ib_mr *ib_mr, struct ib_udata *udata)
+diff --git a/drivers/infiniband/hw/cxgb4/qp.c b/drivers/infiniband/hw/cxgb4/qp.c
+index e295f79e0cd3..cff7f4b4519e 100644
+--- a/drivers/infiniband/hw/cxgb4/qp.c
++++ b/drivers/infiniband/hw/cxgb4/qp.c
+@@ -803,8 +803,8 @@ static void build_tpte_memreg(struct fw_ri_fr_nsmr_tpte_wr *fr,
+ 	fr->tpte.nosnoop_pbladdr = cpu_to_be32(FW_RI_TPTE_PBLADDR_V(
+ 		PBL_OFF(&mhp->rhp->rdev, mhp->attr.pbl_addr)>>3));
+ 	fr->tpte.dca_mwbcnt_pstag = cpu_to_be32(0);
+-	fr->tpte.len_hi = cpu_to_be32(0);
+-	fr->tpte.len_lo = cpu_to_be32(mhp->ibmr.length);
++	fr->tpte.len_hi = cpu_to_be32(upper_32_bits(mhp->ibmr.length));
++	fr->tpte.len_lo = cpu_to_be32(lower_32_bits(mhp->ibmr.length));
+ 	fr->tpte.va_hi = cpu_to_be32(mhp->ibmr.iova >> 32);
+ 	fr->tpte.va_lo_fbo = cpu_to_be32(mhp->ibmr.iova & 0xffffffff);
+ 
+@@ -831,8 +831,8 @@ static int build_memreg(struct t4_sq *sq, union t4_wr *wqe,
+ 	wqe->fr.pgsz_shift = ilog2(wr->mr->page_size) - 12;
+ 	wqe->fr.addr_type = FW_RI_VA_BASED_TO;
+ 	wqe->fr.mem_perms = c4iw_ib_to_tpt_access(wr->access);
+-	wqe->fr.len_hi = 0;
+-	wqe->fr.len_lo = cpu_to_be32(mhp->ibmr.length);
++	wqe->fr.len_hi = cpu_to_be32(upper_32_bits(mhp->ibmr.length));
++	wqe->fr.len_lo = cpu_to_be32(lower_32_bits(mhp->ibmr.length));
+ 	wqe->fr.stag = cpu_to_be32(wr->key);
+ 	wqe->fr.va_hi = cpu_to_be32(mhp->ibmr.iova >> 32);
+ 	wqe->fr.va_lo_fbo = cpu_to_be32(mhp->ibmr.iova &
+-- 
+2.52.0
 
-[ ... ]
-
-> diff --git a/drivers/infiniband/hw/zrdma/zrdma_verbs.h b/drivers/infiniba=
-nd/hw/zrdma/zrdma_verbs.h
-> new file mode 100644
-> index 0000000000000..a435891ab7cf5
-> --- /dev/null
-> +++ b/drivers/infiniband/hw/zrdma/zrdma_verbs.h
-> @@ -0,0 +1,119 @@
-
-[ ... ]
-
-> +#define MAX_SRQ 0x200
-> +#define MAX_SRQ_WR 0x7fff
-> +#define MAX_SRQ_SGE 0xf
-> +#define LOCAL_CA_ACK_DELAY 16
-> +#define HCA_CORE_CLOCK (1000 * 1000UL)
-> +#define MAX_WQ_TYPE_RQ 0x3fff
-> +#define MAX_AH 0x10000
-
-[Severity: Low]
-Should MAX_AH be 0xffff and MAX_SRQ match ZXDH_MAX_SRQ?
-
-zxdh_initialize_hw_rsrc() allocates ZXDH_MAX_AH (0x10000) bits for
-rf->allocated_ahs and reserves bit 0, leaving 0xffff usable AH entries,
-unlike MAX_QP, MAX_PD, and MAX_MR which subtract their reserved entries.
-
-Similarly, rf->allocated_srqs is sized to ZXDH_MAX_SRQ (0x2000), which is
-16 times larger than MAX_SRQ (0x200).
-
-[ ... ]
-
-> +struct zxdh_ucontext {
-> +	struct ib_ucontext ibucontext;
-> +	struct zxdh_device *zdev;
-
-[ ... ]
-
-> +struct zxdh_pd {
-> +	struct ib_pd ibpd;
-> +	struct zxdh_sc_pd sc_pd;
-> +};
-
-[Severity: Low]
-Does zrdma_verbs.h fail to compile if included standalone or before
-zrdma_main.h?
-
-struct zxdh_pd embeds struct zxdh_sc_pd by value, which is defined in
-zrdma_type.h, but zrdma_verbs.h does not include zrdma_type.h.
-
-It also uses struct zxdh_device *zdev without a forward declaration, and
-defines generic unprefixed macros (such as CHIP_VERSION, MAX_QP, MAX_CQ,
-MAX_MR, MAX_PD, MAX_AH, MAX_SRQ, TIMESTAMP_MASK, and MAX_MSG_SZ) that risk
-namespace collisions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203124928.4871=
-6-1-zhang.yanze@zte.com.cn?part=3D4
