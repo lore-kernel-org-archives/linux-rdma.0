@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303780;
-	b=0EQKXjJL2pOyOLXTixmfgJHNTvEH76LewYQ9MocTxRK4HX7bYJeUIim+WT+RrEUZQL5H
-	 kSszSdFE5zZgZo8OM1QzwzLgNT3/E0ZZRuaXjbdnA3cwXOjEKaRezLKHeabmyQcJN1nUc
-	 5rH6rcd+Fpu03vHUVIlEXO7x3UwUXg6zRhGALAiJFD5jJptcB5b4wIPyVwsl9zvHGL47+
-	 G7IFr8av55qWgDQKR6dgGeSEAhNmL7IQBUCLPiMOl2vbpxXTwlUp8/JrFqxm0ze+SSXQ0
-	 +bC+ZWUzWQ5gvAtGB+BHAj68k4CYRgsGkKSIFmqDAF/zlpL0BbNLEj749lb6amjMmAA==
+	t=1796303868;
+	b=t/grjdnDjVFz056AD8ROWAEEiL/jIOYi7W7uumjBCNQP9b00VHHUFE+8wHCl035QjNbt
+	 BKFh5Q0Z1wdXKc3886wE4y34mDLAntb5bDSNSnI8b1GJXVdbqv85gP79rsFBcgosjsdxn
+	 azb2z1Kp8p8nnHK0Sdpaabx+Sr/nToIrsloTCKFY4H4BvshXqUuKGPnk13/aHF8/ZZySR
+	 1FYKqkXKln+wz8eGXUB3dMxLy5pA6LYr4+CzAhAan2roZUMwyFlwcZg+xc70YYhISgOyu
+	 Anw8UDNYVWHy74XrufY8LOlCWwp5sdk6QY6Ai4gW7oNNQzUJ561B51Cim3YQ2wTUlfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303780;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zdYVyHKJmls37aGvHovEi3YjicQCnZ6+BzfR9vF/s5w=;
-	b=OXz5iVUyue+WCI3VyaeWza+ZQY4ToJoT0TKhBwEi5bSK/y+ljtE4rCDA3JYkckE1Wn6d
-	 XYkI5CejlTxJMHZ5MiQHYEiHJtDeUIOreKiKx0QhFKkZ2/ESXmy/KQuXYalBzz2/kkUJM
-	 SVaPzqLUxT0cNMnquWC38wLDX8U9LGf7Bg45EUMY1E/ElDq6MN6j+RI33wgzxpAIyMO4I
-	 4M+IQn55ruNZHICaWtUPkxoGtjB9OBondRABZo9TN48m2sBwV2RCpkQ7TVMhHDHdq1c5i
-	 0JmEeA8sXkLyCYJXSz0XmERFJrY+6gaNsZpCoKs9maw4+CQdCmNbpDErDPbjOdTPv6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303868;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=B45IgOtNaA8y5pwjSvTLC2zsXSBSH9YkvksJXsGtS60=;
+	b=KVD5JzbwlNX344KTIHl+wycebRgxxgYMiUvuWYrWhaUtIpY1bQie0bqS0fBnAlLbtDfy
+	 5OLRDxXI5EIGN5IAHA6ouAIvcL+5+yWtYMNABDffzBpGMNNWXrJnvFB2FiVg578yXg4cL
+	 IU4K5ipTfgrQCJrNyjYbgUWN14zN8GY2pNBJf5heub87+I3a3yzWbVl6bv6yff0SWPcVT
+	 TU2hVl6jqFEqyYAs+0vsDyOB3xoUY26i4TTQZofUFMgmoIo8e7Pi0VdriYDcwl2mZmhLF
+	 D7DAiWoeRAshVSwcEhJVdvUIc2rngASi1mPf/1F2MC8piqvvBse8p7k7AA74EkIGSIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLPBajyH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUMdFd6B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587C3606A322;
-	Thu,  3 Dec 2026 13:16:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED9EE606A322
+	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 13:17:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLPBajyH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10F3C1F000C1;
-	Thu,  3 Dec 2026 13:16:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUMdFd6B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AA951F000C1;
+	Thu,  3 Dec 2026 13:17:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796303780;
-	bh=zdYVyHKJmls37aGvHovEi3YjicQCnZ6+BzfR9vF/s5w=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aLPBajyHNeXoyrDAJ9XQFiCfS7u1jqeRTAQGwT450RiuuYMe4HobK+6Z+JZ23QdUP
-	 +nrlIM/glhWK8A3I+d1WcjyREMKZs2wKEXnRz33kML+U2U+7r1konaa7Fpv/Rhn8uH
-	 ZQO7daIj5txScc6Z6qTF6BNKQdi2j7aGpLuOqiXcGfuGVgirHZ4wjHtKL7qCV9iCZT
-	 8T6QtH+YSJpO8aP/9KHHMTzS9m1yQnqkPJBFILP/Fb64OwCpfh/q7YFS0Oe3dHniY4
-	 yLIc0VKRbHpJoRufhi/nzfVjUx4XXnAVhQaPc1NSo3PEF/acwXvi1BQCtPT96EQME0
-	 +AKHj5Hlo7Fgg==
-Subject: Re: [PATCH net] net/mlx5e: Fix shared buffer size underflow
-From: netdev-bot+sashiko@kernel.org
-To: tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, alazar@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com,
- leon@kernel.org, linux-rdma@vger.kernel.org, msanalla@nvidia.com,
- mbloch@nvidia.com, moshe@nvidia.com, saeedm@nvidia.com
-Date: Thu, 03 Dec 2026 13:16:18 +0000
-Message-ID: <179630377858.3146.2768042714544546840@kernel.org>
-In-Reply-To: <20261202131331.3445566-1-tariqt@nvidia.com>
-References: <20261202131331.3445566-1-tariqt@nvidia.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796303867;
+	bh=B45IgOtNaA8y5pwjSvTLC2zsXSBSH9YkvksJXsGtS60=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lUMdFd6B2eXe+Bdg/NgHhfEvBV3U8f2o0aWlPCNQBusRxa5geVadQ9I9MN0rFzosQ
+	 7KtKWlG9BPRX2q95KBvippukAemJvWmMuiPIMLpGY07UyCpLHqKuJm27a1rC232da8
+	 Tm+Krxsvou0XVugEgNl7xqwhc2NAhlYT7jLUYwh1BaiNLmEZVmfyazD8YKNRk1oiDv
+	 HQM6TKjX6R1ijqbWL8xm/bWu449G8KplU46oRqieJ9q/+/xaXyWawED0fD11bY2oia
+	 5CKHfM9Mf5DjrhGiogbm/IHVB1cntiDaTyX5o52plRMFKBUIxc8jcycD9ZxT+c6NqT
+	 PXbYnjzhcrG+g==
+Message-ID: <sashiko-outbox-247840@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma v10 3/7] RDMA/zrdma: Add internal headers and
+ hardware register definitions
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yanze Zhang" <zhang.yanze@zte.com.cn>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261203124928.48716-4-zhang.yanze@zte.com.cn>
+References: <20261203124928.48716-1-zhang.yanze@zte.com.cn>
+ <20261203124928.48716-4-zhang.yanze@zte.com.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 13:17:46 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -63,109 +60,172 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message says the request is refused "before any
-  register write".
-
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] RDMA/zrdma: private duplication of DingHai PF auxiliary
+  device structures
+- [Medium] RDMA/zrdma: unratelimited pr_err() on pool exhaustion in
+  zxdh_alloc_rsrc()
+- [Medium] RDMA/zrdma: redundant double bitmap scan under IRQ lock in
+  zxdh_alloc_rsrc()
+- [Low] RDMA/zrdma: custom bitmap allocator in zxdh_alloc_rsrc()
+  duplicates IDA
+- [Low] RDMA/zrdma: inaccurate commit message and unused include in
+  zrdma_hw.h
 --
 
-net/mlx5e: Fix shared buffer size underflow
+commit 4aa7f9886978b5ae50f8e49fdf3985cfb3bc918d
+Author: Yanze Zhang <zhang.yanze@zte.com.cn>
 
-This commit adds a check to port_update_shared_buffer() that rejects a
-request when the new headroom is larger than the current headroom plus
-the lossy egress and lossless ingress pools. Without the check, the u32
-shared_buffer_size wraps and the wrapped split is written to SBPR.
+RDMA/zrdma: Add internal headers and hardware register definitions
 
-> Refuse such a request before any register write.
+This commit adds zrdma_hw.h and zrdma_main.h with resource capacity limits,
+driver state structures, and inline resource bitmap helpers, and adds a
+comment to zrdma_type.h describing the auxiliary device layout.
 
-Does this hold when one DCB_ATTR_DCB_BUFFER request changes both the
-prio-to-buffer mapping and the buffer sizes? More detail is inline
-below.
+> diff --git a/drivers/infiniband/hw/zrdma/zrdma_hw.h b/drivers/infiniband/=
+hw/zrdma/zrdma_hw.h
+> new file mode 100644
+> index 0000000000000..16c5041ac0757
+> --- /dev/null
+> +++ b/drivers/infiniband/hw/zrdma/zrdma_hw.h
+> @@ -0,0 +1,21 @@
+> +/* SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
+> + *
+> + * ZTE DingHai Rdma driver
+> + * Copyright (c) 2022-2026, ZTE Corporation
+> + */
+> +
+> +#ifndef ZRDMA_HW_H
+> +#define ZRDMA_HW_H
+> +#include "zrdma_main.h"
+> +
+> +#define ZXDH_MAX_CQE 0x200000
+> +#define ZXDH_MAX_QP 0x4000
+> +#define ZXDH_MAX_MR 0x10000
+> +#define ZXDH_MAX_CQ 0x4000
+> +#define ZXDH_MAX_SRQ 0x2000
+> +#define ZXDH_MAX_PD 0x100000
+> +#define ZXDH_MAX_AH 0x10000
+> +#define ZXDH_MAX_MCG 0x4000
+> +#define ZXDH_MAX_8K_IDX 0x1c0
+> +
+> +#endif /* ZRDMA_HW_H */
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
-> index 4720523813b97..622ea8d9b12a5 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
-> @@ -264,7 +264,7 @@ static int port_update_shared_buffer(struct mlx5_core_dev *mdev,
->  			    lossless_ipool.size;
->  	shared_buffer_size = total_buffer_size - new_headroom_size;
->  
-> -	if (shared_buffer_size < 4) {
-> +	if (new_headroom_size > total_buffer_size || shared_buffer_size < 4) {
+[Severity: Low]
+Does zrdma_hw.h need to include zrdma_main.h?  It references nothing from
+zrdma_main.h, and pulling it in here prevents zrdma_main.h from including
+zrdma_hw.h without a circular include.
+
+Also, the commit subject and message state that this adds hardware register
+definitions, whereas zrdma_hw.h only defines ZXDH_MAX_* resource capacity
+limits and the message does not mention the comment added to zrdma_type.h.
+
+> diff --git a/drivers/infiniband/hw/zrdma/zrdma_main.h b/drivers/infiniban=
+d/hw/zrdma/zrdma_main.h
+> new file mode 100644
+> index 0000000000000..d65811735e74e
+> --- /dev/null
+> +++ b/drivers/infiniband/hw/zrdma/zrdma_main.h
+> @@ -0,0 +1,177 @@
+
+[ ... ]
+
+> +	unsigned long *allocated_qps;
+> +	unsigned long *allocated_cqs;
+> +	unsigned long *allocated_mrs;
+> +	unsigned long *allocated_pds;
+> +	unsigned long *allocated_mcgs;
+> +	unsigned long *allocated_ahs;
+> +	unsigned long *allocated_srqs;
+> +	unsigned long *allocated_pris;
+> +	unsigned long *allocated_8k_idx;
+
+[Severity: Low]
+Can these nine resource bitmaps and zxdh_alloc_rsrc()/zxdh_free_rsrc() use
+struct ida or XArray instead of a custom bitmap allocator?  Per-pool IDA
+avoids allocating 128 KiB upfront for allocated_pds (ZXDH_MAX_PD) when few
+PDs are used and removes cross-pool contention on rsrc_lock.
+
+In zxdh_alloc_rsrc(), scoped_guard(spinlock_irqsave, &rf->rsrc_lock) would
+also avoid the bare compound block around guard(), and -ENOSPC or -ENOMEM
+would fit pool exhaustion better than -EOVERFLOW.
+
+[ ... ]
+
+> +static inline int zxdh_alloc_rsrc(struct zxdh_pci_f *rf,
+> +				  unsigned long *rsrc_array, u32 max_rsrc,
+> +				  u32 *req_rsrc_num, u32 *next,
+> +				  const char *rsrc_name)
+> +{
+
+[ ... ]
+
+> +	{
+> +		guard(spinlock_irqsave)(&rf->rsrc_lock);
+> +
+> +		rsrc_num =3D find_next_zero_bit(rsrc_array, max_rsrc, *next);
+> +		if (rsrc_num >=3D max_rsrc)
+> +			rsrc_num =3D find_first_zero_bit(rsrc_array, max_rsrc);
 
 [Severity: Medium]
-Can a request rejected here leave SBCM already reprogrammed?
+Why does the wrap-around call to find_first_zero_bit() scan up to max_rsrc
+instead of *next?  Since rf->rsrc_lock is held across both calls, the range
+[*next, max_rsrc) is still all-ones and is scanned twice.
 
-mlx5e_dcbnl_setbuffer() sets both MLX5E_PORT_BUFFER_PRIO2BUFFER and
-MLX5E_PORT_BUFFER_SIZE in changed when both arrays differ from the
-current config. It then calls mlx5e_port_manual_buffer_config() once.
-In that function the PRIO2BUFFER block runs first:
+For a full PD pool (ZXDH_MAX_PD =3D 0x100000, a 128 KiB bitmap), this scans=
+ up
+to 256 KiB with local IRQs disabled while stalling zxdh_free_rsrc() and all
+other pools sharing rf->rsrc_lock.  Bounding the second scan to
+min(*next, max_rsrc) would avoid the redundant pass.
 
-mlx5e_port_manual_buffer_config() {
-    ...
-	if (change & MLX5E_PORT_BUFFER_PRIO2BUFFER) {
-		...
-		err = update_buffer_lossy(priv->mdev, max_mtu, curr_pfc_en, prio2buffer, xoff,
-					  port_buff_cell_sz, &port_buffer, &update_buffer);
-    ...
-}
+[ ... ]
 
-If the remap flips the lossy bit on any buffer, update_buffer_lossy()
-writes the pool config right away:
+> +	if (ret)
+> +		pr_err("zrdma: %s pool exhausted (capacity %u)\n",
+> +		       rsrc_name, max_rsrc);
 
-update_buffer_lossy() {
-    ...
-	if (changed) {
-		...
-		err = port_update_pool_cfg(mdev, port_buffer);
-    ...
-}
+[Severity: Medium]
+Can userspace flood the kernel log through this unratelimited pr_err()?
+Once a pool is full, repeated allocation requests from /dev/infiniband/uver=
+bs
+will emit an unbounded stream of error messages without device context.
 
-When sbcam_reg is supported, port_update_pool_cfg() writes SBCM for all
-MLX5E_MAX_NETWORK_BUFFER buffers through mlx5e_port_set_sbcm(). It uses
-the new lossy bits and the old sizes.
+Using ibdev_dbg() (as irdma_alloc_rsrc() does) or ibdev_err_ratelimited(),
+or leaving logging to the callers, would prevent log flooding.
 
-Next, the SIZE block passes the coarser spare_buffer_size check. Then
-port_set_buffer()->port_update_shared_buffer() reaches the new condition
-and returns -EINVAL. PBMC is never written, and
-mlx5e_port_manual_buffer_config() returns before it gets here:
+> diff --git a/drivers/infiniband/hw/zrdma/zrdma_type.h b/drivers/infiniban=
+d/hw/zrdma/zrdma_type.h
+> index ded4052453455..c6ad2be17c159 100644
+> --- a/drivers/infiniband/hw/zrdma/zrdma_type.h
+> +++ b/drivers/infiniband/hw/zrdma/zrdma_type.h
+> @@ -21,6 +21,12 @@ enum zxdh_function_type {
+>  	ZXDH_FUNCTION_TYPE_VF,
+>  };
+> =20
+> +/*
+> + * The structures below describe the auxiliary device of the DingHai PF
+> + * driver. Their layout has to match the definition of the PF driver
+> + * exactly, because the probe path reads them through the auxiliary devi=
+ce
+> + * that the PF driver provides.
+> + */
+>  struct zxdh_rdma_core_dev;
 
-	if (update_prio2buffer)
-		err = mlx5e_port_set_priority2buffer(priv->mdev, prio2buffer);
+[Severity: Medium]
+Should struct zxdh_auxiliary_dev and struct zxdh_rdma_core_dev live in a
+shared header under include/linux/ instead of being duplicated here?  Priva=
+te
+copies drop compile-time layout checks across modules, so any PF struct cha=
+nge
+or CONFIG_RANDSTRUCT corrupts memory on container_of() in probe.
 
-The device is then left with SBCM pool bindings for the new
-lossy/lossless layout. PBMC still has the old lossy bits and sizes, and
-PPTB still has the old prio2buffer mapping. Nothing rolls SBCM back,
-and user space only sees -EINVAL.
+This also breaks the rule in include/linux/auxiliary_bus.h that the parent
+wrapper and shared objects live in a shared header, and the in-tree DingHai
+PF driver (drivers/net/ethernet/zte/dinghai/en_pf.c) neither defines these
+structures nor registers an auxiliary device.
 
-This can be reached with mlnx_qos using both --prio2buffer and
---buffer_size, as long as the remap flips a lossy bit and the requested
-headroom passes the PBMC spare check but is larger than the current
-headroom plus both pools.
-
-The missing rollback is older than this patch, since the existing
-spare_buffer_size reject behaves the same way. However, the commit
-message says the request is refused before any register write.
-
-Should the shared buffer admission check move ahead of
-update_buffer_lossy() in mlx5e_port_manual_buffer_config()? If not,
-could the commit message be reworded so it doesn't make that claim?
-
->  		pr_err("Requested port buffer is too large, not enough space left for shared buffer\n");
->  		return -EINVAL;
->  	}
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202131331.3445566-1-tariqt%40nvidia.com
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203124928.4871=
+6-1-zhang.yanze@zte.com.cn?part=3D3
