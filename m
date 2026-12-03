@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304095;
-	b=JJ2YXAEQNRv6qan4HU6HifYabjoE4j7UWnnPWP/h4GiKTbBYOh+LHVTa30HCFbRy4ypz
-	 jJfsUYByMKaJraTq9cpL8X8ezQPfz+gtsWmlrsw1yqehIbfxPMBJiMxzZFA1l2Kx5Swzn
-	 S4iP/r+CxJnIJ8ejk/ehm6ws9OEaL8h7dsCyJVlrVwSQc3eXzgTDUHFUpQeC40i0sMH9g
-	 jAy0Vpipaqc0f1IJGCDvA5vuMI7Y0EFnOTCK+5vcNG2C2/6Bg/15TRIVfOT85XjTyCMrj
-	 Ywo5A4xMMKKNnPmXrOSAjmX9zocFacRAePTlLe4JOH0uxylCgD98s21xLIgtrWDOA3A==
+	t=1796304485;
+	b=oQ0VNcn3cdjibvZgBbxT4We85kfh+rI4x2OVTO+ZRckDGi04smEZBLzGnuWvOZcAGdW/
+	 921k2eqOaQxDaENn3VuzdugV0Oep/YhQBFDwOTOTojL9PvuXlYcxpwquc4c9WTQUwPjkF
+	 zslZNA5PY45y1VaqyANHqxX77ZB1zM4K5geX6nI0wUjniWbUrEnLK27a2BYRn/zFoTTE8
+	 OcGKV0fVVVM/2Ap2NrV7KDRcDybju5hAK+Uz4P34Yi4RSoKdy+3Ks2MB8tpt9RI07y6tF
+	 Z1UFEeQvJI9qO1ZLj0ZFFLoiXIgpiujxj/6toUEVmRPXYZauvS2LKs054qfp3rccKyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304485;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=x8E+aCnFO9m5WQFk87lk3Xc4Y0gNMgwjuOVhvI/t5pM=;
-	b=N1xMXjdYyDvGm/DCivpO47pbfrp6Q9gOVEUziUfA7fnd25QSy+v/dAuX9yA1TePuMU+y
-	 +IDKc9qJwo+2eJAqpwxx0fZ1foSbvE0e/GMeQ+5ojEHbPiQ7OseNjYSqdbzebMSg6W0dp
-	 jjeMhyU4PMpSH42uIV1MAkNoGAgGOkcEdGb7HayOzOBpRG4seQtIzyddiTNqhdAqWJKxs
-	 R4I4iZ67jxy+sUgDnX5wGAh0W8JwpTRdtiOS7tp1cwhxJJCgLM6/fTBTVEniEZv3H52Pa
-	 USwdGX3lxti+tTpBz187mkpmUCWqC+gZAoqTKkOVl2Y3RAhAJ+3gucIE8Suju+bQh0A==
+	bh=ljiTG/GkQ1k5NW52Q82fPe0DbYCTNT5LK/ps+mF+HYc=;
+	b=A1qO0r+UAEZOelC5lAYtL/KM1EEI31LIWz05tXbNAiMz1o07qzpP8A0RVjkLrrQbE0Sx
+	 ATrGJAtJSrRwjPYAqeSN9GzKXRNWht6EaZjuoJDRP8TlEvdjxWuIvuQmzdf0sqr3z7BoY
+	 mrnPIuhyUY5TE4YIsumIyw/HvROC8/OTYkIl/t6UJ3qHMIkVzhQMrM7kdb0ozVeZ5EQkO
+	 fgJ09W9xoDsndRP9H0x3EfINnWpGebCQtcWJFs4dKQDAeTlGe/5STB+9WMrkAlwwZUg++
+	 2GnxiKqfViFF4YmN1T+58g/HnfUmqPgZt81DNXVRvdsWrIZqfO8bfXNfEZbslalhqcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fODzUx+B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JC+QIIOd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949C0606A322
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 13:21:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD18606A322
+	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 13:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fODzUx+B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E26461F00893;
-	Thu,  3 Dec 2026 13:21:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JC+QIIOd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2562F1F00893;
+	Thu,  3 Dec 2026 13:28:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796304095;
-	bh=x8E+aCnFO9m5WQFk87lk3Xc4Y0gNMgwjuOVhvI/t5pM=;
+	s=k20260515; t=1796304485;
+	bh=ljiTG/GkQ1k5NW52Q82fPe0DbYCTNT5LK/ps+mF+HYc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fODzUx+BpqsantvEaxVJSPXKExs6Ke++hkrS8wv4MgnSublj5VMzVwPZyTHcJsiIP
-	 Y+tS6HAhmPJEcjrps87npCe+aI+X6ePOYVOtDiyQIu71aEDZd84TvAPesqNPT5LUmF
-	 v0RWA37cV5DL9L207zpYs+/TcIkAkmRu/+Z8CwhwZkLBDcY3P8qdUXSIJvYZmNjyzo
-	 hH66GkSn0YWQ6eyysRc2JhF/4y4jdhq2yc/sZ6EFenuXJ8Boe86HeDNeZvDsm7sWw/
-	 tlvWHj683cu17ApsjkYuJopGWJSYoSZ334XV7Sxvqq5fUiKYC3VvUWUrQCTVHUbR7X
-	 123O2oXFQOMcQ==
-Message-ID: <sashiko-outbox-247849@kernel.org>
+	b=JC+QIIOdoBedF9Yx/euUQm8E4kC2Xl+v2abNTEt/nBi4D2roCfuDXvv6h2l8Rcui6
+	 srW9dgHxqnj4lgMnZFUMe0rFkqeNlHoBa0h1nZffdHWl4EodmZE2nEQ2bBpLnIvQoa
+	 j5ptLDJTZuPGjOzvKqUBTXpeoIUXXDIKIpmBqw1W+Z0MNoQiAkST7jLweGkZ+6vgiQ
+	 Z6iFGTse8c/jkeyCVMOVzQ4zb58Yn2t4diNx7z5xj9WeVlXSfCOj9Wn03sJGNNp9uo
+	 roi23dEBqM+ba485LT/TEzINP9emw0f2caHjeZW45k9uK2JU9+Pl6aWuRSqhyoVVZN
+	 ChkG+khblwTiw==
+Message-ID: <sashiko-outbox-247858@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma v10 2/7] RDMA/zrdma: Add core data structures and
- ABI definitions
+Subject: Re: [PATCH rdma v10 6/7] RDMA/zrdma: Add device probe and remove
+ logic
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yanze Zhang" <zhang.yanze@zte.com.cn>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261203124928.48716-3-zhang.yanze@zte.com.cn>
+In-Reply-To: <20261203124928.48716-7-zhang.yanze@zte.com.cn>
 References: <20261203124928.48716-1-zhang.yanze@zte.com.cn>
- <20261203124928.48716-3-zhang.yanze@zte.com.cn>
+ <20261203124928.48716-7-zhang.yanze@zte.com.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:21:33 +0000
+Date: Thu, 03 Dec 2026 13:28:04 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,249 +61,171 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] RDMA/zrdma: UAPI naming, legacy versioning, and comment
-  defects in zrdma_abi.h
-- [Medium] RDMA/zrdma: unimplemented tool flags and physical DB mode in
-  UAPI zrdma_abi.h
-- [Medium] RDMA/zrdma: private untyped auxiliary device contract in
-  zrdma_type.h
-- [Low] RDMA/zrdma: missing linux/types.h in zrdma_ctrl.h and unused
-  header includes
-- [Low] RDMA/zrdma: zrdma_type.h includes disallowed internal header
-  linux/msi.h
-- [Low] RDMA/zrdma: ucontext feature_flags bits omitted from UAPI header
-  zrdma_abi.h
+- [High] RDMA/zrdma: missing NETDEV_UNREGISTER handling and raw netdev
+  dereference
+- [Medium] RDMA/zrdma: private aux ABI structs lack shared header and
+  in-tree producer
+- [Medium] RDMA/zrdma: unconditional IB_EVENT_PORT_ACTIVE in
+  zxdh_ib_register_device()
+- [Low] RDMA/zrdma: comment in zxdh_remove() references external cover
+  letter
+- [Low] RDMA/zrdma: unnecessary external linkage on
+  zxdh_ib_dealloc_device()
 --
 
-commit 4a62fdca8db6526c72b37236b1beb85ab11eb48b
+commit ad31754b639afef102a3dab9f8f998599b93d10f
 Author: Yanze Zhang <zhang.yanze@zte.com.cn>
 
-RDMA/zrdma: Add core data structures and ABI definitions
+RDMA/zrdma: Add device probe and remove logic
 
-This commit adds the initial internal data structure headers and the
-user-space ABI header for the ZTE DingHai RDMA driver.
+This commit implements the auxiliary bus probe and remove callbacks for
+zrdma, initializing hardware resources, binding the netdev, and
+registering the IB device with its dealloc_driver hook.
 
-> diff --git a/drivers/infiniband/hw/zrdma/zrdma_ctrl.h b/drivers/infiniban=
-d/hw/zrdma/zrdma_ctrl.h
-> new file mode 100644
-> index 0000000000000..935b4cbd3e4a9
-> --- /dev/null
-> +++ b/drivers/infiniband/hw/zrdma/zrdma_ctrl.h
-> @@ -0,0 +1,20 @@
-[ ... ]
-> +struct zxdh_hw {
-> +	struct device *device;
-> +};
-> +
-> +struct zxdh_sc_dev {
-> +	u32 max_ceqs;
-> +	u8 ep_id;
-> +	u8 driver_load;
-> +};
-> diff --git a/drivers/infiniband/hw/zrdma/zrdma_defs.h b/drivers/infiniban=
-d/hw/zrdma/zrdma_defs.h
-> new file mode 100644
-> index 0000000000000..208f1f60bbaee
-> --- /dev/null
-> +++ b/drivers/infiniband/hw/zrdma/zrdma_defs.h
-> @@ -0,0 +1,19 @@
-[ ... ]
-> +#include <linux/bitfield.h>
-> +#include <rdma/ib_verbs.h>
-
-[Severity: Low]
-Can zrdma_ctrl.h fail to compile when included standalone?  struct
-zxdh_sc_dev uses u32 and u8 without including linux/types.h, and struct
-zxdh_hw references struct device * without forward-declaring struct
-device.
-
-Also, zrdma_defs.h includes linux/bitfield.h and rdma/ib_verbs.h even
-though neither header is used anywhere in the file.  Adding linux/types.h
-and a struct device forward declaration to zrdma_ctrl.h and dropping the
-unused includes from zrdma_defs.h would keep both headers self-contained.
-
-> diff --git a/drivers/infiniband/hw/zrdma/zrdma_type.h b/drivers/infiniban=
-d/hw/zrdma/zrdma_type.h
-> new file mode 100644
-> index 0000000000000..ded4052453455
-> --- /dev/null
-> +++ b/drivers/infiniband/hw/zrdma/zrdma_type.h
-> @@ -0,0 +1,86 @@
-[ ... ]
-> +#include <linux/auxiliary_bus.h>
-> +#include <linux/msi.h>
-
-[Severity: Low]
-Should zrdma_type.h include linux/msi.h?  include/linux/msi.h is
-restricted to interrupt, PCI/MSI, and IOMMU core code and explicitly
-states that regular device drivers have no business including it
-(driver-facing MSI APIs live in linux/msi_api.h).
-
-The only MSI-related type here is struct msix_entry *, which belongs to
-linux/pci.h, and both struct pci_dev and struct msix_entry are only
-referenced by pointer.  Removing linux/msi.h and using forward
-declarations or linux/pci.h (alongside linux/bits.h and linux/types.h)
-would avoid the core-internal header.
+> diff --git a/drivers/infiniband/hw/zrdma/zrdma_main.c b/drivers/infiniban=
+d/hw/zrdma/zrdma_main.c
+> index da42494a43c69..fe4187cef68f5 100644
+> --- a/drivers/infiniband/hw/zrdma/zrdma_main.c
+> +++ b/drivers/infiniband/hw/zrdma/zrdma_main.c
 
 [ ... ]
 
-> +struct zxdh_rdma_core_ops {
-> +	int (*request_reset)(struct zxdh_rdma_core_dev *cdev,
-> +			     enum zxdh_rdma_reset_type reset_type);
-> +	int (*zxdh_common_func)(void *in_param, void *out_param, u32 opcode);
-> +};
+> @@ -26,14 +111,95 @@ MODULE_DEVICE_TABLE(auxiliary, zxdh_auxiliary_id_tab=
+le);
+>  static int zxdh_probe(struct auxiliary_device *aux_dev,
+>  		      const struct auxiliary_device_id *id)
+>  {
+> -	/* Placeholder: Real probe logic will be added in subsequent patches */
+> -	dev_info(&aux_dev->dev, "ZTE DingHai RDMA device detected (stub)\n");
+> +	struct zxdh_auxiliary_dev *zxdh_adev =3D
+> +		container_of(aux_dev, struct zxdh_auxiliary_dev, adev);
+> +	struct zxdh_device *zdev;
+> +	struct zxdh_pci_f *rf;
+> +	struct net_device *netdev;
+> +	int err;
 > +
-> +struct zxdh_rdma_ver_info {
-> +	u16 major;
-> +	u16 minor;
-> +	u64 support; /* 0~7:net_major,8~15:net_minor,16~23:rdma_minor,24~63:rsc=
-v */
-> +};
-[ ... ]
-> +struct zxdh_rdma_core_dev {
-> +	struct pci_dev *pdev;
-> +	struct auxiliary_device *adev;
-> +	u8 __iomem *hw_addr;
-> +	int zdev_info_id;
-> +	struct zxdh_rdma_ver_info ver;
-> +	void *auxiliary_priv;
-> +	enum zxdh_function_type ftype;
-> +	u16 vport_id;
-> +	u16 slot_id;
-> +	enum zxdh_rdma_protocol rdma_protocol;
+> +	if (!zxdh_adev->rdma_ops || !zxdh_adev->rdma_ops->get_rdma_netdev) {
+> +		pr_err("zrdma: rdma_ops or get_rdma_netdev is NULL\n");
+> +		return -EINVAL;
+> +	}
 > +
-> +	struct zxdh_qos_params qos_info;
-> +	struct msix_entry *msix_entries;
-> +	u16 msix_count;
-> +	const struct zxdh_rdma_core_ops *ops;
-> +	void *dh_dev;
-> +};
+> +	if (!zxdh_adev->zxdh_info) {
+> +		pr_err("zrdma: zxdh_info is NULL\n");
+> +		return -EINVAL;
+> +	}
 > +
-> +struct zxdh_rdma_if {
-> +	void *(*get_rdma_netdev)(void *dh_dev);
-> +};
+> +	/* The pci device is the DMA capable device of the IB device and
+> +	 * the source of the vendor id, so it has to be there.
+> +	 */
+> +	if (!zxdh_adev->zxdh_info->pdev) {
+> +		pr_err("zrdma: pci device is NULL\n");
+> +		return -EINVAL;
+> +	}
 > +
-> +struct zxdh_auxiliary_dev {
-> +	struct auxiliary_device adev;
-> +	struct zxdh_rdma_core_dev *zxdh_info;
-> +	struct zxdh_rdma_if *rdma_ops;
-> +	void *ops;
-> +	void *parent;
-> +	s32 aux_id;
-> +	void *auxiliary_ops[18];
-> +};
+> +	netdev =3D zxdh_adev->rdma_ops->get_rdma_netdev(zxdh_adev->parent);
 
 [Severity: Medium]
-Should struct zxdh_auxiliary_dev and the shared PF-to-RDMA interface
-structures live in a shared header under include/linux/ rather than
-privately in zrdma_type.h?
+Should struct zxdh_auxiliary_dev and its ops live in a shared header
+under include/linux/ rather than privately in zrdma_type.h?
 
-As documented in include/linux/auxiliary_bus.h, the parent object
-embedding struct auxiliary_device and the shared objects it points to
-must be defined in a shared header included by both drivers.  Keeping
-private copies here bypasses compile-time layout and signature checking,
-so any divergence from the PF driver causes silent type confusion or
-memory corruption when zxdh_probe() casts the auxiliary device with
-container_of().
+The in-tree DINGHAI_PF driver (zxdh_pf_probe() in
+drivers/net/ethernet/zte/dinghai/en_pf.c) never creates a net_device or
+registers dinghai10e.rdma_aux, so zxdh_probe() is unreachable in-tree.
 
-These definitions also carry untyped void * fields (such as
-auxiliary_ops[18], get_rdma_netdev() returning void *, and the
-zxdh_common_func() opcode multiplexer), internal kernel-to-kernel ABI
-versioning in struct zxdh_rdma_ver_info, and legacy struct msix_entry *.
-In addition, the in-tree dinghai10e PF driver under
-drivers/net/ethernet/zte/dinghai/ defines none of these structures and
-registers no auxiliary device, leaving this driver unable to bind
-in-tree.
+Keeping the auxiliary struct layout and untyped void * callbacks private
+to the RDMA driver also removes compile-time type checking across the
+PF/RDMA boundary, risking memory corruption or bad indirect calls if the
+two sides diverge.
 
-> diff --git a/include/uapi/rdma/zrdma_abi.h b/include/uapi/rdma/zrdma_abi.h
-> new file mode 100644
-> index 0000000000000..53f15591f894e
-> --- /dev/null
-> +++ b/include/uapi/rdma/zrdma_abi.h
-> @@ -0,0 +1,114 @@
 [ ... ]
-> +#define ZXDH_ABI_VER 5
-> +
-> +/* The versions of the context that the user space can ask for with
-> + * struct zxdh_alloc_ucontext_req.userspace_ver. A version tells the
-> + * driver which features of the user space are available.
+
+> +	/* No 'get' on the ib_device, so the _and_put variant would
+> +	 * underflow ib_device.refcount; see cover letter.
+> +	 */
+> +	ib_unregister_device(&zdev->ibdev);
+
+[Severity: Low]
+This isn't a bug, but the "see cover letter" reference will be dangling
+once committed since cover letters are not stored in git.  The first
+clause already explains why ib_unregister_device() is used, so that
+trailing reference can be dropped.
+
+> diff --git a/drivers/infiniband/hw/zrdma/zrdma_verbs.c b/drivers/infiniba=
+nd/hw/zrdma/zrdma_verbs.c
+> index b5322a8e129bb..a410ef4521ad5 100644
+> --- a/drivers/infiniband/hw/zrdma/zrdma_verbs.c
+> +++ b/drivers/infiniband/hw/zrdma/zrdma_verbs.c
+> @@ -11,6 +11,31 @@
+>  #include <linux/etherdevice.h>
+>  #include <linux/rtnetlink.h>
+> =20
+> +/* Release everything the probe path may have allocated. The hook is
+> + * called from ib_dealloc_device(), so it must tolerate a partially
+> + * initialised device.
 > + */
-> +#define ZXDH_CONTEXT_VER_V1 5
-> +#define ZXDH_CONTEXT_VER_V2 6
-> +#define ZXDH_CONTEXT_VER_V3 7
+> +void zxdh_ib_dealloc_device(struct ib_device *ibdev)
 
-[Severity: Medium]
-Should this UAPI header follow the <driver>-abi.h naming convention and
-drop legacy out-of-tree ABI versioning before it becomes permanent UAPI?
-
-All existing RDMA provider headers in include/uapi/rdma/ use a hyphen
-(such as irdma-abi.h and mlx5-abi.h), so zrdma_abi.h introduces a
-permanent naming inconsistency once merged.  For a brand-new upstream
-driver, starting ZXDH_ABI_VER at 5 with three legacy context versions
-(ZXDH_CONTEXT_VER_V1..V3), carrying an unused leading rsvd32 field in
-struct zxdh_alloc_ucontext_req, omitting comp_mask, and ending struct
-zxdh_alloc_ucontext_resp with 12 trailing reserved bytes (__u16 rsv[6])
-hinders future udata->outlen-based UAPI extension.
-
-The struct comments also reference non-existent commands
-(INFINIBAND_UVERBS_CMD_ALLOC_CONTEXT and INFINIBAND_UVERBS_CMD_ALLOC_PD
-instead of IB_USER_VERBS_CMD_GET_CONTEXT and IB_USER_VERBS_CMD_ALLOC_PD),
-and describe the rdma_tool_flags bitmask as "one of the enum
-zxdh_rdma_tool_flags".
-
-> +enum zxdh_rdma_tool_flags {
-> +	ZXDH_QP_EXTEND_OP =3D 1 << 0,
-> +	ZXDH_CAPTURE =3D 1 << 1,
-> +	ZXDH_GET_HW_DATA =3D 1 << 2,
-> +	ZXDH_GET_HW_OBJECT_DATA =3D 1 << 3,
-> +	ZXDH_CHECK_HW_HEALTH =3D 1 << 4,
-> +	ZXDH_RDMA_TOOL_CFG_DEV_PARAM =3D 1 << 5,
-> +	ZXDH_RDMA_TOOL_READ_RAM =3D 1 << 6,
-> +	ZXDH_RDMA_TOOL_DEVX_MODIFY_CQ =3D 1 << 7,
-> +	ZXDH_RDMA_SET_CREDIT_CAP =3D 1 << 8,
-> +	ZXDH_RDMA_SWITCH =3D 1 << 9,
-> +	ZXDH_RDMA_TOOL_DEVX_EXT_MEM =3D 1 << 10,
-> +	ZXDH_RDMA_TOOL_PRIV_EXT =3D 1 << 11,
-> +	ZXDH_RDMA_TOOL_IOVA_CAP =3D 1 << 12,
-> +};
-> +
-> +enum zxdh_db_addr_type {
-> +	ZXDH_DB_ADDR_PHY =3D 0,
-> +	ZXDH_DB_ADDR_BAR =3D 1,
-> +};
-
-[Severity: Medium]
-Should unimplemented vendor tool flags and a physical-address doorbell
-mode be exposed in a permanent UAPI header?
-
-None of the 13 flags in enum zxdh_rdma_tool_flags have any backing
-implementation in the driver, yet zxdh_alloc_ucontext() later in the
-series unconditionally advertises all 13 bits to userspace.  Exposing
-proprietary RAM reads, packet capture, hardware parameter configuration,
-and private extensions through ucontext flags bypasses standard
-interfaces (devlink, rdma netlink, fwctl, debugfs) and locks unreviewed
-vendor tooling into UAPI.
-
-Similarly, ZXDH_DB_ADDR_PHY in enum zxdh_db_addr_type is never used and
-conflicts with kernel-userspace isolation and the rdma_user_mmap_entry
-BAR-mapping model.
+[Severity: Low]
+Can zxdh_ib_dealloc_device() be marked static and its prototype removed
+from zrdma_verbs.h?  Its only caller is zxdh_dev_ops.dealloc_driver in
+this file.
 
 [ ... ]
 
-> +	/* The features that the driver supports. */
-> +	__aligned_u64 feature_flags;
+> @@ -325,13 +361,32 @@ int zxdh_ib_register_device(struct zxdh_device *zde=
+v)
+>  	if (ret)
+>  		return ret;
+> =20
+> +	ret =3D ib_device_set_netdev(&zdev->ibdev, zdev->netdev, 1);
+> +	if (ret)
+> +		goto error;
 
-[Severity: Low]
-Should the feature_flags bit constants be defined in zrdma_abi.h?
+[Severity: High]
+Does binding zdev->netdev without a netdevice_notifier hang netdev
+teardown on NETDEV_UNREGISTER?
 
-The driver populates uresp.feature_flags using ZXDH_FEATURE_RTS_AE,
-ZXDH_FEATURE_CQ_RESIZE, and ZXDH_FEATURE_64_BYTE_CQE from the private
-kernel header drivers/infiniband/hw/zrdma/zrdma_defs.h.  Leaving them out
-of the installed UAPI header forces userspace providers to duplicate
-private magic bit values and risks silent ABI divergence.
+ib_device_set_netdev() takes a netdev reference and requires detaching
+with NULL or unregistering the ib_device on NETDEV_UNREGISTER.  Because
+zxdh_get_drvinfo() supports a bond master, deleting the bond with "ip
+link del" leaves unregister_netdevice() hung in netdev_wait_allrefs_any().
+
+Also, zxdh_get_drvinfo(), zxdh_query_device(), and zxdh_query_port()
+dereference raw zdev->netdev instead of using ib_device_get_netdev().
+If the PF tears down the aux device asynchronously, zxdh_get_drvinfo()
+can call ethtool_ops->get_drvinfo() on an unregistered netdev.
+
+> +	zdev->rf->hw.device =3D &zdev->rf->pcidev->dev;
+> +	dma_set_max_seg_size(zdev->rf->hw.device, SZ_1G);
+> +
+> +	/* Publish the link state before the device becomes visible to
+> +	 * userspace, so a racing ULP never observes a stale status.
+> +	 */
+> +	zdev->ibdev_status =3D 1;
+> +
+>  	ret =3D ib_register_device(&zdev->ibdev, "zrdma%d", zdev->rf->hw.device=
+);
+>  	if (ret)
+>  		goto error;
+> =20
+> +	zxdh_port_ibevent(zdev);
+
+[Severity: Medium]
+Should zdev->ibdev_status reflect the actual netdev link state instead
+of unconditionally reporting IB_EVENT_PORT_ACTIVE?
+
+When zxdh_probe() runs while zdev->netdev is down or lacks carrier,
+zxdh_port_ibevent() still queues IB_EVENT_PORT_ACTIVE, while
+zxdh_query_port() checks netif_carrier_ok() and netif_running() and
+populates the port cache with IB_PORT_DOWN.
+
+The comment above zdev->ibdev_status is also inaccurate since nothing
+outside zxdh_port_ibevent() reads it.  Deriving it from
+netif_running(zdev->netdev) && netif_carrier_ok(zdev->netdev) would keep
+the initial event consistent with zxdh_query_port().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203124928.4871=
-6-1-zhang.yanze@zte.com.cn?part=3D2
+6-1-zhang.yanze@zte.com.cn?part=3D6
