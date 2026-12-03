@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291189;
-	b=BWeLDEFyKrucLhHToJccWhEEJOwFbIdQa2hgLxCiWepLLNaoMgBuvTKWULtRSrBt9dN6
-	 +Sq9zRlaiT8NeD+/OdsptFur5gNYsUeAcveG5rduK03PBI+clNFIAigRDj7FmW1AdxFo9
-	 qsC+5LqvzmF/NmbPMDwE2c76e0rLKInqO0b3k2WwiCkgEvsu0P1/sj/5XejIij/77hl/D
-	 Pjm+NRH8/Pl9Pxpf2JU7tTwpYtgk4kJpx5o6gRf/eySKNZAr3TbUn4HD5iBxnM/PKPLzf
-	 w8cDbvEIhlJOszAfDLkMx7iAO69xkRuuMbyh6FCAjkxC+7Z+6zvyIAjLy9RkDdPw7lQ==
+	t=1796291407;
+	b=FdfpOq314HuIiVPIJPzV5MvR7lv6RA5fm7AW+ZP5FsrrSAOoZoXzmrNMn/Sp3jYPssGk
+	 ciMJsZje2+2SxgdFwgJbl6SiCxBVvqw0lTcXnIYgwp0kmWKgUi/W9NJS8+xwElfQySeln
+	 pgpsBgdBWuKCUI4RwcNWK2wRsPkNTlkGIRHWORBKyUYTOBgu5I7tosCYYhZHlay9MkVKB
+	 0btOAsydt/LeOOT9zt3eNhCgk1EtGYp780LFFIkHebyOFLXSSbsCcF+oEtsFHvypm7wyQ
+	 yq0W6Yqh4slc53wwCn8kTw9LUKZ9PsExyYIX2RwNRt29aBgtjx6r2gXNmRQXqknZhXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291189;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=eUHmfkIT89PkmIITGRlKVRiELiaBMW2Virn9DA9xOTU=;
-	b=I9ynVJ/MdpT0RaSWcVQc1x02VfY3qRs2O1eAUDD0scR9O7Qw8gSx1POb5+truJEJdXj8
-	 vV4Reo6ffv7Qsx15Wos1OaGBqVh5YoGVqi1dKXkFafup8PX74Bz5MenJ76KXA6u6OjSan
-	 3Q04GbtPSPp6Bo/rKFVdA5Bgf1w1AIdGQzbAFZkDSw57KpLRgzBRHEzrzJ1zgxLQnKQif
-	 iza3W32/oTpR9xlrcl8O+C1p+5ohg3utyStdmyEkxjdOcZTMmrDmBQcu0KLrZtLhLmjzN
-	 q6QqVzMPUz4j2DpatUlquDQQv+WZpDyy5na4hqdwLS9WR6RDIFS5HwQPJRXUpVLugjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291407;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=kmKsdzJBG+pOaVUlUeVirrVl+8lkIS3xDC4jl4Xt8UM=;
+	b=gmpwc/tehh4hoQxqhnGld3OwiAhlZvjKrRSVuXgYh4PMjKIZEGlzcJ/qDZIjYE4kz2O4
+	 ZtQ5yUpxme6J3AW0jUUhaDQG8XY1wv496PQtsWf1KIYAMFR00O/6LhZVDCFFAjZ2QINmT
+	 TJiKuQWeJrRb8zFQ2M7Lfbg1dPayv8SaRltgfQoQPgenHiLE3xw4h/8GaID6B9nh8GaJl
+	 UBylSf3M8APIAthkc6k1z7EwWwiC2DR+b0XSB8dn9tVU9J8hSnT6qJjZKaie+GT+jQHAf
+	 97Mg6Jx5D4fnsSQkYl1+LV7wbwec5F31UUBInQ8RIIBH3+YFpy85ONaPkF6mw2ZGJHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyVBY4Uw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK0jfkz+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAE9606A32D
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 09:46:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19769606A333;
+	Thu,  3 Dec 2026 09:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyVBY4Uw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F9391F00896;
-	Thu,  3 Dec 2026 09:46:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK0jfkz+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76D21F000C1;
+	Thu,  3 Dec 2026 09:50:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291189;
-	bh=eUHmfkIT89PkmIITGRlKVRiELiaBMW2Virn9DA9xOTU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lyVBY4UwQ5twQEXjb1Ga2Xvu+leQS89xbjGDwYSHikHUVv2PBYTVGxg2R5KoyUdJp
-	 LZsW2xFiM/PP1Gk+GZ+qixZ+dXaQ2fv6/RTk5krTLtUef3AHYzYg3w4RPshTHOIRiJ
-	 f6X0JU9z18DGJx4DRqsSMdlsVwrmdoSnATW5rcgD2N6L1P1Y/WyxEX3o2rdO+jwbXQ
-	 ScIROthbKWjfYnkqnKtRS3ObATGiF0Qt1rXbjxDqzGbz85koqjZFbo3plJ08z62aMd
-	 DaPea2ulho356IhnQFNaMJcx1WT1fTYNXblo/KX3Or7gEzVm6PtVtxg5sayv/RjWSw
-	 hHZuObqN+lMgg==
-Message-ID: <sashiko-outbox-247496@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] RDMA/cxgb4: program the upper 32 bits of the fast-reg
- MR length
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Showrya M N" <showrya@chelsio.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261203185637.27223-1-showrya@chelsio.com>
-References: <20261203185637.27223-1-showrya@chelsio.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:46:28 +0000
+	s=k20260515; t=1796291406;
+	bh=kmKsdzJBG+pOaVUlUeVirrVl+8lkIS3xDC4jl4Xt8UM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=DK0jfkz+liCLBWWc3gHnWbOXBsLPK/U4e587vk/nM23U+BsqOUHpjTfI+FFo00V4F
+	 pbbegP6fdSLac3XQshrUb+CFxV1WoIEMcPyt1XJJOCr4+lO5AXhMjfYy9dSsCWdsq5
+	 YVwkWwWGNuVNhyxbssyGEc9UfojsHRiljAJAObk26i7/tc9EjxufXlcSPnIFVdEnF8
+	 E5+m37Y8Syev2lMHhgS79/PZ6MNI6NVyxl2FlokHf8HewpFMXNOSTysjk9AU4WvSki
+	 LximQpS4UtR7d/jIL7VWmkbmCD12wb1b2IAwG7uS/kWMXlRBvgLVrIJUv3N5XhZNCV
+	 o424g/ncO62+g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE9093808236;
+	Thu,  3 Dec 2026 09:50:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,43 +52,47 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net/mlx5e: psp: Fix stack info leak in PSP device
+ stats
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179629140550.2490293.10096028379445531147.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 09:50:05 +0000
+References: <20261126211115.767481-1-tariqt@nvidia.com>
+In-Reply-To: <20261126211115.767481-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, aleksandr.loktionov@intel.com, borisp@nvidia.com,
+ cratiu@nvidia.com, daniel.zahka@gmail.com, dtatulea@nvidia.com,
+ gal@nvidia.com, leon@kernel.org, linux-rdma@vger.kernel.org,
+ mbloch@nvidia.com, raeds@nvidia.com, rrameshbabu@nvidia.com,
+ saeedm@nvidia.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] RDMA/cxgb4: Fixes trailer cites wrong commit for 64-bit MR
-  length
---
+Hello:
 
-commit d38571d9c9d44d2d2a2f8dbb7f241c256d88b11c
-Author: Potnuri Bharat Teja <bharat@chelsio.com>
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-> RDMA/cxgb4: program the upper 32 bits of the fast-reg MR length
->
-> ib_mr.length is a u64 and cxgb4 advertises max_mr_size as ~0ULL, but
-> build_memreg() and build_tpte_memreg() always program len_hi as 0 and
-> truncate the length into len_lo. A kernel fast-reg MR of 4GB or more,
-> e.g. one mapped with a large page size, is therefore registered in HW
-> with a truncated length.
->
-> Program len_hi/len_lo from the upper and lower 32 bits of the MR length,
-> as write_tpt_entry() already does for regular MRs.
->
-> Fixes: 8376b86de7d3 ("iw_cxgb4: Support the new memory registration API")
-> Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
-> Signed-off-by: Showrya M N <showrya@chelsio.com>
+On Thu, 26 Nov 2026 23:11:15 +0200 you wrote:
+> mlx5e_psp_get_stats() reads the PSP flow counters into an uninitialized
+> on-stack struct. mlx5e_accel_psp_fs_get_stats_fill() ignores the
+> mlx5_fc_query() return value, and a failed query, e.g. -ENOLINK when the
+> device is in internal error state, leaves the counter fields unset. The
+> uninitialized stack values are then reported to user space through the
+> PSP get-stats netlink command.
+> 
+> [...]
 
-[Severity: Low]
-Should the Fixes: tag cite edd31551148c ("IB: Correct MR length field to
-be 64-bit") instead?
+Here is the summary with links:
+  - [net] net/mlx5e: psp: Fix stack info leak in PSP device stats
+    https://git.kernel.org/netdev/net-next/c/f996d0d8ae18
 
-At 8376b86de7d3 ("iw_cxgb4: Support the new memory registration API"),
-ib_mr.length was still a u32 and build_tpte_memreg() did not exist yet
-(it was added in 49b53a93a64a ("iw_cxgb4: add fast-path for small REG_MR
-operations")).
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Truncation in both functions started when edd31551148c ("IB: Correct MR
-length field to be 64-bit") widened ib_mr.length to u64.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203185637.2722=
-3-1-showrya@chelsio.com?part=3D1
