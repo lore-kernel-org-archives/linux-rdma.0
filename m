@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303642;
-	b=K9xB7NnoJy1kY0sJ7bHaKBR/sfjqIIuDUxXCWsQqStbsa4J4AuPfnMs0zDdyDB10rbtB
-	 vfMV6Cw11QTFvLHj7/fWYvrw9uvLc8IS6hkQjhQSXVaU4ClqVS/is3rS6v+HaZVs5cRd6
-	 qMOaGCaqgB/e0VAydDXCnh+bprIi8Wse1mcPmxkmZs0xEir/qzVNzLGy1gWskE28/DWlN
-	 azTZNO6XTJCPudI/1S4RDiKPm6qqzPjIIZoi3OSkwaQBQRMnw5rjhJzgJXg+hqRHGRqqB
-	 GOA0L1uB8tu2YwMuYnERLuWmV0Irefmxg6DNpZDnx+PWFSxd7bvZTNyavS08hE336mg==
+	t=1796303780;
+	b=0EQKXjJL2pOyOLXTixmfgJHNTvEH76LewYQ9MocTxRK4HX7bYJeUIim+WT+RrEUZQL5H
+	 kSszSdFE5zZgZo8OM1QzwzLgNT3/E0ZZRuaXjbdnA3cwXOjEKaRezLKHeabmyQcJN1nUc
+	 5rH6rcd+Fpu03vHUVIlEXO7x3UwUXg6zRhGALAiJFD5jJptcB5b4wIPyVwsl9zvHGL47+
+	 G7IFr8av55qWgDQKR6dgGeSEAhNmL7IQBUCLPiMOl2vbpxXTwlUp8/JrFqxm0ze+SSXQ0
+	 +bC+ZWUzWQ5gvAtGB+BHAj68k4CYRgsGkKSIFmqDAF/zlpL0BbNLEj749lb6amjMmAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303642;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=59uyQ2J63q/KNPRHY2TjuUzlxSNi3WVmdpMtRHGcA54=;
-	b=nXy+MhkL3TRxEzvNSLvDweEqKHKPSC5KCh3gWJE0cRh+c938uNJpTAgwrgjihXFuKta+
-	 kTbMcImBMsHL2Gi81g4l/YcDToeTg/w0D1w22iZ0y/x1TYK93s9tYTrQmXG+k/48JU7Vh
-	 0mQo9uHEHZ2fMEjtar6onSMu02VQIxWN7M3N4qlxqKH/d0zMweAskSuIZt/4eYaoRVhFw
-	 wAnXK9gnd8wr/iWKnEbS9fsO4vtLJ3VldOnJjbbg0xTgIVLX2SSvjo8I3KIM2dsOw5O2x
-	 BEVTaQcq06ovAolCQJunF+PWXkIkY8iy4AL2eYafgM6gx+52RUCafs750P+bXDnPr3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303780;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zdYVyHKJmls37aGvHovEi3YjicQCnZ6+BzfR9vF/s5w=;
+	b=OXz5iVUyue+WCI3VyaeWza+ZQY4ToJoT0TKhBwEi5bSK/y+ljtE4rCDA3JYkckE1Wn6d
+	 XYkI5CejlTxJMHZ5MiQHYEiHJtDeUIOreKiKx0QhFKkZ2/ESXmy/KQuXYalBzz2/kkUJM
+	 SVaPzqLUxT0cNMnquWC38wLDX8U9LGf7Bg45EUMY1E/ElDq6MN6j+RI33wgzxpAIyMO4I
+	 4M+IQn55ruNZHICaWtUPkxoGtjB9OBondRABZo9TN48m2sBwV2RCpkQ7TVMhHDHdq1c5i
+	 0JmEeA8sXkLyCYJXSz0XmERFJrY+6gaNsZpCoKs9maw4+CQdCmNbpDErDPbjOdTPv6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECIgd6dX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLPBajyH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FA3606A322
-	for <linux-rdma@vger.kernel.org>; Thu,  3 Dec 2026 13:14:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587C3606A322;
+	Thu,  3 Dec 2026 13:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECIgd6dX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C841F00896;
-	Thu,  3 Dec 2026 13:14:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLPBajyH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10F3C1F000C1;
+	Thu,  3 Dec 2026 13:16:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796303641;
-	bh=59uyQ2J63q/KNPRHY2TjuUzlxSNi3WVmdpMtRHGcA54=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=ECIgd6dXB6Ou7ixf4/Gsoa8M+ugHkEYdP+bsw0zCZMz5EBil4wZvrVw2iJosHJ2TJ
-	 Obfpo4mlv6NFqaVvAsxABnzAwTIUYJOdnzcZ4dGkyiWhJVnwNT1Tn0ZeTYQIRyK7Ys
-	 pDBOSlXLnaUKyEGFM7rRI2R3f8qJPo6ksswXxPQjd6K2r5GVNYix2eehiDJ2xAONqg
-	 z4B0O/awW1SBZ2MTn3pj//7DDMS7wdzDSf4okS7q85KnJkVFD07Vn2olIPCbAqgvmW
-	 czIwqyVm4UhCzylH0EGFo+iUN1CRKEXBDhuUxzQ9bmghcywAbO+P+lJM1qx9z2j3V/
-	 xb99q9rFVl54g==
-Message-ID: <sashiko-outbox-247834@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] RDMA/cxgb4: fix the length of large fast-reg MRs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Showrya M N" <showrya@chelsio.com>, linux-rdma@vger.kernel.org
-In-Reply-To: <20261203222608.12907-1-showrya@chelsio.com>
-References: <20261203185637.27223-1-showrya@chelsio.com>
- <20261203222608.12907-1-showrya@chelsio.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:14:01 +0000
+	s=k20260515; t=1796303780;
+	bh=zdYVyHKJmls37aGvHovEi3YjicQCnZ6+BzfR9vF/s5w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=aLPBajyHNeXoyrDAJ9XQFiCfS7u1jqeRTAQGwT450RiuuYMe4HobK+6Z+JZ23QdUP
+	 +nrlIM/glhWK8A3I+d1WcjyREMKZs2wKEXnRz33kML+U2U+7r1konaa7Fpv/Rhn8uH
+	 ZQO7daIj5txScc6Z6qTF6BNKQdi2j7aGpLuOqiXcGfuGVgirHZ4wjHtKL7qCV9iCZT
+	 8T6QtH+YSJpO8aP/9KHHMTzS9m1yQnqkPJBFILP/Fb64OwCpfh/q7YFS0Oe3dHniY4
+	 yLIc0VKRbHpJoRufhi/nzfVjUx4XXnAVhQaPc1NSo3PEF/acwXvi1BQCtPT96EQME0
+	 +AKHj5Hlo7Fgg==
+Subject: Re: [PATCH net] net/mlx5e: Fix shared buffer size underflow
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, alazar@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com,
+ leon@kernel.org, linux-rdma@vger.kernel.org, msanalla@nvidia.com,
+ mbloch@nvidia.com, moshe@nvidia.com, saeedm@nvidia.com
+Date: Thu, 03 Dec 2026 13:16:18 +0000
+Message-ID: <179630377858.3146.2768042714544546840@kernel.org>
+In-Reply-To: <20261202131331.3445566-1-tariqt@nvidia.com>
+References: <20261202131331.3445566-1-tariqt@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,52 +63,109 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
 Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] RDMA/cxgb4: inaccurate Fixes tag 2550a88d956f for fast-reg 8GB
-  limit
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message says the request is refused "before any
+  register write".
+
 --
 
-commit aee0ad15cad4c821862d1e5049a62a4e608edfbc
-Author: Potnuri Bharat Teja <bharat@chelsio.com>
+net/mlx5e: Fix shared buffer size underflow
 
-> RDMA/cxgb4: fix the length of large fast-reg MRs
->
-> ib_mr.length is a u64 and cxgb4 advertises max_mr_size as ~0ULL, but
-> build_memreg() and build_tpte_memreg() always program len_hi as 0 and
-> truncate the length into len_lo. A kernel fast-reg MR of 4GB or more,
-> e.g. one mapped with a large page size, is therefore registered in HW
-> with a truncated length.
->
-> Program len_hi/len_lo from the upper and lower 32 bits of the MR length,
-> as write_tpt_entry() already does for regular MRs.
->
-> Also, T4 and T5 can't handle MRs of 8GB or more. c4iw_reg_user_mr()
-> already rejects such MRs via mr_exceeds_hw_limits(), but fast-reg MRs
-> get their length only in c4iw_map_mr_sg() and are never checked. With
-> DSGL, a fast-reg MR holds up to 128 pages of up to 128MB, so it can
-> reach 16GB. Apply the same limit in c4iw_map_mr_sg() and fail the
-> mapping with -EINVAL.
->
-> Fixes: edd31551148c ("IB: Correct MR length field to be 64-bit")
-> Fixes: 2550a88d956f ("RDMA/cxgb4: Limit MRs to < 8GB for T4/T5 devices")
-> Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
-> Signed-off-by: Showrya M N <showrya@chelsio.com>
+This commit adds a check to port_update_shared_buffer() that rejects a
+request when the new headroom is larger than the current headroom plus
+the lossy egress and lossless ingress pools. Without the check, the u32
+shared_buffer_size wraps and the wrapped split is written to SBPR.
 
-[Severity: Low]
-Does the second Fixes tag accurately identify the introducing commit?
+> Refuse such a request before any register write.
 
-At 2550a88d956f ("RDMA/cxgb4: Limit MRs to < 8GB for T4/T5 devices"),
-c4iw_map_mr_sg() did not exist yet (added in 8376b86de7d3 ("iw_cxgb4:
-Support the new memory registration API")), and wr.fast_reg.length was a
-u32, so fast-reg MRs could never reach 8GB.
+Does this hold when one DCB_ATTR_DCB_BUFFER request changes both the
+prio-to-buffer mapping and the buffer sizes? More detail is inline
+below.
 
-Fast-reg MRs could only reach 4GB or 8GB once ib_mr.length became u64 in
-edd31551148c ("IB: Correct MR length field to be 64-bit"), which is already
-cited by the first Fixes tag.  Dropping the second Fixes tag avoids
-misleading automated stable backporting.
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+> index 4720523813b97..622ea8d9b12a5 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+> @@ -264,7 +264,7 @@ static int port_update_shared_buffer(struct mlx5_core_dev *mdev,
+>  			    lossless_ipool.size;
+>  	shared_buffer_size = total_buffer_size - new_headroom_size;
+>  
+> -	if (shared_buffer_size < 4) {
+> +	if (new_headroom_size > total_buffer_size || shared_buffer_size < 4) {
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203222608.1290=
-7-1-showrya@chelsio.com?part=3D1
+[Severity: Medium]
+Can a request rejected here leave SBCM already reprogrammed?
+
+mlx5e_dcbnl_setbuffer() sets both MLX5E_PORT_BUFFER_PRIO2BUFFER and
+MLX5E_PORT_BUFFER_SIZE in changed when both arrays differ from the
+current config. It then calls mlx5e_port_manual_buffer_config() once.
+In that function the PRIO2BUFFER block runs first:
+
+mlx5e_port_manual_buffer_config() {
+    ...
+	if (change & MLX5E_PORT_BUFFER_PRIO2BUFFER) {
+		...
+		err = update_buffer_lossy(priv->mdev, max_mtu, curr_pfc_en, prio2buffer, xoff,
+					  port_buff_cell_sz, &port_buffer, &update_buffer);
+    ...
+}
+
+If the remap flips the lossy bit on any buffer, update_buffer_lossy()
+writes the pool config right away:
+
+update_buffer_lossy() {
+    ...
+	if (changed) {
+		...
+		err = port_update_pool_cfg(mdev, port_buffer);
+    ...
+}
+
+When sbcam_reg is supported, port_update_pool_cfg() writes SBCM for all
+MLX5E_MAX_NETWORK_BUFFER buffers through mlx5e_port_set_sbcm(). It uses
+the new lossy bits and the old sizes.
+
+Next, the SIZE block passes the coarser spare_buffer_size check. Then
+port_set_buffer()->port_update_shared_buffer() reaches the new condition
+and returns -EINVAL. PBMC is never written, and
+mlx5e_port_manual_buffer_config() returns before it gets here:
+
+	if (update_prio2buffer)
+		err = mlx5e_port_set_priority2buffer(priv->mdev, prio2buffer);
+
+The device is then left with SBCM pool bindings for the new
+lossy/lossless layout. PBMC still has the old lossy bits and sizes, and
+PPTB still has the old prio2buffer mapping. Nothing rolls SBCM back,
+and user space only sees -EINVAL.
+
+This can be reached with mlnx_qos using both --prio2buffer and
+--buffer_size, as long as the remap flips a lossy bit and the requested
+headroom passes the PBMC spare check but is larger than the current
+headroom plus both pools.
+
+The missing rollback is older than this patch, since the existing
+spare_buffer_size reject behaves the same way. However, the commit
+message says the request is refused before any register write.
+
+Should the shared buffer admission check move ahead of
+update_buffer_lossy() in mlx5e_port_manual_buffer_config()? If not,
+could the commit message be reworded so it doesn't make that claim?
+
+>  		pr_err("Requested port buffer is too large, not enough space left for shared buffer\n");
+>  		return -EINVAL;
+>  	}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202131331.3445566-1-tariqt%40nvidia.com
