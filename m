@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300229;
-	b=k5awfig8oW13yvfO0f/HTcsgXCuIrxvmKqSkAbGE3Dew8HbXuqRNSDMLw0wLXwAKyj1X
-	 wVXqeGrhv1O/SWNW63c4BgJJ7QRW8eQKnd4tb9qS2wJBUPRBYyxeD8ebEk4SmePM8wq7m
-	 eWozHquyhJmhdv5oJNcpGhxv5WY4Rt4HZBI708/C8ORhqUnDBMDmFACXizte7CDnmYTjD
-	 SUofxLvK+g0SDa9/Mq39+57hDXmV8vElNgeQcsNO2bmvV4k6MP37Fa3cN36gqTpwblleq
-	 mYochADHhY6cUvIW33WhaHybm2jmBtSYEKDkzTV4BTfqt3q7B5KeiMuFN9ZuZZaG49g==
+	t=1796300396;
+	b=M7A/QCn5j2ZTMkwUEjLq/VACUm6/JrkrZJrvxW/ynqOEW2vJ2pRkH5OZYkbTzrMOEm40
+	 rOD5IT39ZF8IXIHXxWqLOjJEdoeXfrVQxzz6mTM1G8Yq6ChM7XZloOqsqmWUFBUS8F1+G
+	 yIG6QyezqNzWObHCWAj44SZwJR1vzU+fNs4k58LuS6MYk2W0GaUmxnOvqep/r/h6bQGNE
+	 0wiM1nGn37WPuIg4cSEAeKVQb4iqVjosYeDWpqwHPk00ezkfCel0t3H9sWIHU9oh9v/1Z
+	 vP2kUDFo1WafoRYIhC8EGCMtLdU62jdEFtWPeJbZB2ucW9x9fDuK72MMGtDYoQ6MzYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300229;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=x8IMyr1BQRdOyi/NQme8NgeyIj4qFnfsmDqDa3DFA/I=;
-	b=A9wlJw9F4RAj6NSYjVn5qdxzodg8/2XTjOjG0PItcaVD4Gt3LxrYo6SH8HjjOPZHrL6G
-	 c3DuU7ONELs/m3y1Jp/8WLZZzpXQYVEkQiumQRd/q7SYuaDGG8Y86hcraja5/OhJYyMz1
-	 35M6D9ZuIUWVUG6FslLsvmGIWILL8EW16sS/gCcYSUDuLL5I2W43IvuO5DtTS92HqgHW9
-	 5thOS3U6I1+Qdaw+352+gCcem2NaXm1VhMVSj2/3rhrEAIzWhZU3STCVYJsIws6Twpbqe
-	 Qd0mVUBrKwzBUgngUic6/7MxwnBBGblXTKCegVu9zg57Gfzhm6oJbw3YExNay/qazdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300396;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=udFDwbOaVsMi4lxdonu9V5Rkx6JnMAFTAVkKVAv2rqI=;
+	b=bZ05cXXCY+t3QyEDc5kWmcHvAn1ICkm+WRVQQKQD6sEhlpsVxPGSKuW03T/UZBba815N
+	 tMlCrIPgcSsZco/TOLQmnoRAvpC3+PKffwDQ0sFDY00Jw8Fc8+PY0zwufi9cBHfqpt6a3
+	 ybIqNvwcDAu8UkznRp36K+kCd4qPMI+ZZ6UttJQhb9ZvvMmaLRD77yq/8U+gzNpWUOq9m
+	 06WXLYDk8eK4xUmwstf5SzlxnfHYUgCnhcfMzleagf0tDKh2yVm/0AV2LG/YlSlMY3xiP
+	 oQHrG2uwu0kaRtcbKQCaZf8gijWjtyWydaC3EKgRwXNgK5AAZBjr64kc+nIc84rPd0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWRTq4TE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwZcrds3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A76606A332;
-	Thu,  3 Dec 2026 12:17:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FEE606A32D;
+	Thu,  3 Dec 2026 12:19:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWRTq4TE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E33B1F00896;
-	Thu,  3 Dec 2026 12:17:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwZcrds3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 805DF1F0089B;
+	Thu,  3 Dec 2026 12:19:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300229;
-	bh=x8IMyr1BQRdOyi/NQme8NgeyIj4qFnfsmDqDa3DFA/I=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BWRTq4TEMw7RXakxNQdS9a00KxvKHFfd4M7cyr5T2YZCs6ldfelI5sfGDKnDTkqol
-	 RoxvOobzBR0zEVILPBWfUd/D/xh3+MPTvD4yFvvI3BHWiDoIF0QhB/QO2YKPWhQzYo
-	 1sbu5BuG5r7ikFFwFREyu1H+IGqP1Iu54x5enwuutMMwrQWWJd2uOnCaLEnsFNxdDV
-	 UpJYY3E3rqPmy2W5f5L3p/vMb52sMfhMk6Pi7C4tgPv06KOZQdnz01MGOD46HBOZt2
-	 OQh4MxyWhE1jwQwgWErRsaojtcBLDgk48yssG+soa+m5GuJsdskYT40w8S99okBRoV
-	 yfmYoP+dHFUGw==
-Subject:
- Re: [PATCH net] net/mlx5e: Fix the missing WQE count of large striding RQs
-From: netdev-bot+sashiko@kernel.org
-To: tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, mbloch@nvidia.com, saeedm@mellanox.com,
- saeedm@nvidia.com, tariqt@mellanox.com
-Date: Thu, 03 Dec 2026 12:17:07 +0000
-Message-ID: <179630022795.3146.4180735893350917415@kernel.org>
-In-Reply-To: <20261202121422.3422569-1-tariqt@nvidia.com>
-References: <20261202121422.3422569-1-tariqt@nvidia.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796300396;
+	bh=udFDwbOaVsMi4lxdonu9V5Rkx6JnMAFTAVkKVAv2rqI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DwZcrds3vhRTgDu1tH5q4JipV58sSP+OuKSV7EuwwK5/nHlCogS0NfUXYnWkpgvhT
+	 08UFAV58QhkYPrLA5rBFg3do527wMXw8K/phj9e4Q6ppp04r9KXPYYdK0SNNKN1xEq
+	 sxOlupJo4CLQIItG0guY/ZkAzUYujP65YDG+p8FgD7KgH3il/5qhGsE38Fx9MY3tl1
+	 Vq04NbZ1veDx+52A+3GqJE9oSL7WNuBX2XRu5YrLAUGvVjwUc19Nuu5dKyfq3HHECT
+	 fm2F2pWsEpYmSUAceHwlPJ9eQsodbYgFbSBZ/sym+VLy5iPvhJlCM8Hjlf56F1VNOb
+	 qOwKNeA6GSsvA==
+Date: Thu, 3 Dec 2026 14:19:52 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: tmenninger@everpuredata.com
+Cc: dsahern@kernel.org, idosch@nvidia.com, jgg@ziepe.ca,
+	linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
+	rpatil@everpuredata.com, slingappa@everpuredata.com
+Subject: Re: [PATCH] RDMA/core: Use the CM source port in IP route lookups
+Message-ID: <20261203121952.GR31440@unreal>
+References: <20261202111828.GL31440@unreal>
+ <20261202144342.840594-1-tmenninger@everpuredata.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,107 +59,52 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202144342.840594-1-tmenninger@everpuredata.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 02, 2026 at 02:43:42PM +0000, tmenninger@everpuredata.com wrote:
+> > I asked AI to see if it breaks something and it claims that the commit broke
+> > IPv6 RoCE address resolution on ECMP nexthop groups by selecting an outgoing
+> > interface while using another interface’s source address. Chelsio is also 
+> > broken with this change.
+> > 
+> > Thanks
+> 
+> Hi Leon,
+> 
+> Thanks, I reproduced the IPv6 case. For a nexthop group, the source address
+> comes from the group's first member, not the selected path. That already
+> fails on v7.4-rc3 when the port-0 hash picks another member, and this patch
+> exposes it per connection. Would it be acceptable to fix that first in
+> addr6_resolve()? For a wildcard source only, when the chosen address isn't
+> on the egress device, it would pick one there with ipv6_dev_get_saddr().
+> That made every ID resolve in my testing.
+> 
+> I can also drop the fl6_sport change in v2, keeping this patch IPv4-only, and
+> send the IPv6 fix separately. IPv4 picks the source after the nexthop, so it
+> isn't affected.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+It would be good for the IPv4 and IPv6 paths to behave consistently. Please
+send all fixes together.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> 
+> For Chelsio, could you share a reproducer, including the address family
+> and whether the source address was bound? c4iw_connect() does its own
+> route lookup on the TCP 4-tuple, but rdma_cm's lookup still picks the
+> device, so I may be missing a case. I don't have Chelsio hardware to test.
 
-- [Medium] The commit message says "The ICOSQ is already sized for the
-  UMR WQEs of the whole RQ, so posting them in one refill fits." That…
+I don't have either.
+---- from AI :
+Chelsio IPv6 iWARP has a separate connect-time failure path. With two separate adapters,
+CM can select one adapter using the source port. cxgb_find_route6() repeats the lookup
+with port zero and rejects an egress belonging to the other adapter. c4iw_connect()
+then returns -EHOSTUNREACH. I reproduced the routing mismatch in a network namespace
+and verified the error path in source. A hardware connect test remains outstanding
+-----------
 
---
-
-net/mlx5e: Fix the missing WQE count of large striding RQs
-
-This commit widens the missing WQE count and loop counter in
-mlx5e_post_rx_mpwqes(), and the umr_in_progress, umr_last_bulk and
-umr_completed fields of struct mlx5e_rq, from u8 to u16. Before this, the
-u8 truncation limited each striding RQ to 255 posted WQEs even when the
-ring was configured larger.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> index 1586cb2404c01..63ac293bfceb4 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-
-[ ... ]
-
-> @@ -933,11 +933,11 @@ static void mlx5e_reclaim_mpwqe_pages(struct mlx5e_rq *rq, int head,
->  INDIRECT_CALLABLE_SCOPE bool mlx5e_post_rx_mpwqes(struct mlx5e_rq *rq)
->  {
->  	struct mlx5_wq_ll *wq = &rq->mpwqe.wq;
-> -	u8  umr_completed = rq->mpwqe.umr_completed;
-> +	u16 umr_completed = rq->mpwqe.umr_completed;
->  	struct mlx5e_icosq *sq = rq->icosq;
->  	bool reclaimed = false;
->  	int alloc_err = 0;
-> -	u8  missing, i;
-> +	u16 missing, i;
-
-[Severity: Medium]
-The commit message says:
-
-  The ICOSQ is already sized for the UMR WQEs of the whole RQ, so posting
-  them in one refill fits.
-
-Now that missing and i are u16, mlx5e_post_rx_mpwqes() can post up to
-RQ size - 1 UMRs in a single refill. Before, the u8 capped that at 255.
-Is the ICOSQ sizing really enough to cover this?
-
-In mlx5e_build_icosq_log_wq_sz() in en/params.c, the comment asks for
-(PAGE_SIZE - (max WQE size - MLX5_SEND_WQE_BB)) useful bytes per page.
-The code does this instead:
-
-	useful_space = PAGE_SIZE - mlx5e_get_max_sq_wqebbs(mdev) + MLX5_SEND_WQE_BB;
-
-mlx5e_get_max_sq_wqebbs() returns a count of WQEBBs (up to 16), not
-bytes. With 4K pages that makes useful_space 4144, which is larger than
-PAGE_SIZE.
-
-So the estimate reserves no room for the page-edge NOPs that
-mlx5e_icosq_get_next_pi() inserts. For 10-WQEBB UMRs that is 4 NOPs per
-64-WQEBB page, about 6.7% overhead. This calculation dates back to commit
-0b9c86c78586c2. The 255 in-flight cap has been hiding it until now.
-
-Neither mlx5e_alloc_rx_mpwqe() nor mlx5e_xsk_alloc_rx_mpwqe() checks for
-room in the ICOSQ. Both just advance sq->pc and write sq->db.wqe_info[pi].
-
-c->rq and c->xskrq share c->icosq, and both can be refilled from empty in
-the same NAPI poll. Two paths lead there:
-
-  mlx5e_xsk_disable_locked()
-    mlx5e_activate_rq(&c->rq);   /* while the XSK RQ is still active */
-
-  mlx5e_rx_reporter_err_icosq_cqe_recover()
-    re-activates both RQs
-
-I could not find a valid configuration that actually overflows.
-Power-of-two rounding and mlx5e_mpwrq_validate_xsk() seem to keep the
-footprint within the ICOSQ. The margins are thin, though. For example,
-with non-ECPF, 4K pages, umr_wqebbs = 10 and an XSK RQ twice the size of
-the regular RQ, the worst case is about 4081 of 4096 WQEBBs.
-
-What if some device capability combination does go over? Then pc - cc
-would exceed the ICOSQ size, and in-flight UMR WQEs and wqe_info[]
-entries would be overwritten. mlx5e_poll_ico_cq() could also credit
-umr_completed to the wrong RQ, and this could underflow the u16:
-
-	rq->mpwqe.umr_in_progress -= umr_completed;
-
-Would it make sense to fix the useful_space calculation, so that the max
-WQE size is in bytes, before full-ring refills rely on it? Or should the
-commit message be reworded so it does not depend on that sizing?
-
->  	u16 head;
->  
->  	if (unlikely(!test_bit(MLX5E_RQ_STATE_ENABLED, &rq->state)))
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202121422.3422569-1-tariqt%40nvidia.com
+> 
+> Thanks,
+> Tim
+> 
