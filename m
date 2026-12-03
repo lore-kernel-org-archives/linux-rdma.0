@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326585;
-	b=mxKlL0YQwTN6K5TrU9MStzhOUZ0cbphRK4lbrPDJFFNhIs92cDHuaBYF9YfSQ11k7w61
-	 UJ6RhYCi1PUtQ+IDApyHzVxYZHWYPrl8Xf5TmeeyUPdee9XEhoenGvj2setY6Axwc+4Nk
-	 uDCe/WHZEi8NHjx/oSreni0CHd2Zz5pjgmdLAqjkor3s3qvGMB1156+JCjIbYaCZ/RBQx
-	 XM4qc9YGFvQa1jKSn1Yi9JtvVBNAkOswIQ+UJG22gEt5XGUJGfh56kZSaUWkeSi4jimtj
-	 X3TP+myw1w6QMBXsxqA9LCjTZXQ6SO9un7c04NkrrH0JHUaCoFqqKWWioMLzexvSnlQ==
+	t=1796327007;
+	b=HRwQomAfbJwouzdEBiKlmmWK1YNqFh4XGYNTEjAGrqymaXtDeo6y3+x9lUln6D9HXmuX
+	 0XkJKDJ6mgNkJGLcOQYdl/JS0qfEoYUTIY9aQIxN8j3o98fpRlNUinQtmtR8cFeJgBzi3
+	 7NX1O53pXB39T5hNgErvkcb6XftAs9s7nu6Ie98zQlkzgEbdwB6T68Sh79yrN0wfpyJSb
+	 rv1mJDoHHaFnSEB7gWzy0vo9WKxe2gZht/eH6S44w8h+gbtukA+iuSZwOXX7O/7w2mq36
+	 jfrH6XaWAjYq510qk0azWD7r3t/FWuu46rqib0UCqK85jIjEX2eOmC5i7dAHP16XsCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327007;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PB6aHKMfWa8c7Btt6qEalZhp/kG3vG2WAgQVY10C6t0=;
-	b=jXM4djs1ZdVzNyvpvWfj+fKFKpLZeq2DhPofNOWrGKf4gOBxw/B6xCWDlGEFix8sr6Cw
-	 ml3tc7lhbjahF0OAQ6PjM0Sq6uL9HH5jlsLh9QnmLA2B37hrK/0iaw3isRgA5LCGVLEhx
-	 2GHpahv4gr4HBwKmAmZgMtUXH0DpiOXpg8dXUU+1FarTUaCBFgvcAFOYrQgGgIGeqX6Mj
-	 An5HKTSzLyHmz9/U553eqa9mios++rXQTIXqG3J8Zc0rBuB13ngiiI3F2a94SMcwHOV+z
-	 AVpu/Vd42MKJifR5TABNf9PRZEsKSDB3kFIYPpZ1NcpxNswUG43zaTkZ4aiirk/7bSw==
+	bh=2gUN3NTIGdEcyitdOAqjbJ6q0gDdy1mk0YlfQXAypTk=;
+	b=uXjOCojdv7onw1f0sjtyU9kodSBPdWmN1pOF3/TGlDrk6vA9rJA59PgQB5zDl2MwOFmD
+	 Oq95+s9FKaubKQgPxYC4O+iC8OQdbKDny+W9k++DtnPCKkJNfYbiufsc7k1RycJJOys/N
+	 lEinvTfjmBfEn2LP3FI0Y96JM3EBB+2LrLVbJSVvUz1Svguh6CgeeUidnDDrN1wqu2fno
+	 n9/jd61MAabIZIiaZvkEwb1G+iXHfiHjTAxPF0IfJZl1uUcz06XWOd2K3nlTBDEvf6Hi3
+	 LqHEypbGSN8pemJMMmSYr8FsvX4xwA7k2uR+LBuB4r6aRNR7QlPmBGV93BBRjVsyDWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrztBQGc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvrKW6kV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4DD606A32F;
-	Thu,  3 Dec 2026 19:36:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A1E60A3808;
+	Thu,  3 Dec 2026 19:43:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrztBQGc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B13FA1F000C2;
-	Thu,  3 Dec 2026 19:36:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvrKW6kV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 660191F000C2;
+	Thu,  3 Dec 2026 19:43:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326585;
-	bh=PB6aHKMfWa8c7Btt6qEalZhp/kG3vG2WAgQVY10C6t0=;
+	s=k20260515; t=1796327007;
+	bh=2gUN3NTIGdEcyitdOAqjbJ6q0gDdy1mk0YlfQXAypTk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VrztBQGcBHJsvErp+pVO5IOUI2c/I6jg23Pv4GvXdh1xKDbrKZDHs92nu1kYzdINL
-	 j1anGrpkrC7Bl7II3LV4BL1BO+rIbkr8Uk0jeioJob644GIzMS9NAR883HidulEPJX
-	 1nir9XrcdLjxUry5h1aDQE1uHQP2yX0Ys3p1LHDyHrwVQ4hRQCesmnoRwxDtgdfctb
-	 bSzIvRvyBrvjefleXJtFJ0hziDpYabp4IUHmy0Qwqgl1gV7COlLOVCg7ZJuXwZqAOZ
-	 PRmfBHbwp6IBRPadiAbNnwc3fQLLd/Tg7OnngC/5GrJjLEXC0WSjnakBCOzxZashP9
-	 bevs1xQN//6Gg==
-Date: Thu, 3 Dec 2026 21:36:22 +0200
+	b=TvrKW6kVO3MRjmcKVXpyKEiizs9VZWMWAsd6qjPhv6FD1M5oVrdwuFmS+Nhe70zL1
+	 SkthLMRfkgmaU3wwZ2DybfFER63Lcjz8g24phKk72ydLwYjQZRoAdy8in0PjRsdi/3
+	 HGL9stfSCwijkWb3P3HZZbgNdQ8AqEfAeqLnbLN1PNaSjf1VGRcYJ6zPzD+hZDfIvB
+	 EAKBvEd2Dv7a4tvCN2NAgO8zDmNRQEjDGvJgDjrjXoV5n0i9Y4JIpBeJ4fIfIJr664
+	 +W/P5yRhDK3KkFGnlcu0UDppHqeDHCdkn9TZKsYwnVBEe2J02i7tGncqiUEKmPZb82
+	 DNvH4wNiAzWmA==
+Date: Thu, 3 Dec 2026 21:43:23 +0200
 From: Leon Romanovsky <leon@kernel.org>
 To: Zhiyue Qiu <zhiyueqiu@microsoft.com>
-Cc: Konstantin Taranov <kotaranov@linux.microsoft.com>,
-	Konstantin Taranov <kotaranov@microsoft.com>,
-	"jgg@ziepe.ca" <jgg@ziepe.ca>,
-	"longli@microsoft.com" <longli@microsoft.com>,
+Cc: Konstantin Taranov <kotaranov@microsoft.com>,
 	Snehal Sanghvi <snsanghvi@microsoft.com>,
+	"longli@microsoft.com" <longli@microsoft.com>,
+	"jgg@ziepe.ca" <jgg@ziepe.ca>,
 	"linux-rdma@vger.kernel.org" <linux-rdma@vger.kernel.org>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH rdma-next v2] RDMA/mana_ib: Enable RDMA devices on the
+Subject: Re: [PATCH rdma-next v3] RDMA/mana_ib: Enable RDMA devices on the
  CDX bus
-Message-ID: <20261203193622.GX31440@unreal>
-References: <20261117182043.149267-1-kotaranov@linux.microsoft.com>
- <20261122121623.GC14811@unreal>
- <PH0PR21MB5918F6C9227A2E6AB0A98833BE4B2@PH0PR21MB5918.namprd21.prod.outlook.com>
+Message-ID: <20261203194323.GY31440@unreal>
+References: <PH0PR21MB5918CB654FDD560F4CDD96EFBE4B2@PH0PR21MB5918.namprd21.prod.outlook.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -66,52 +63,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <PH0PR21MB5918F6C9227A2E6AB0A98833BE4B2@PH0PR21MB5918.namprd21.prod.outlook.com>
+In-Reply-To: <PH0PR21MB5918CB654FDD560F4CDD96EFBE4B2@PH0PR21MB5918.namprd21.prod.outlook.com>
 
-On Thu, Dec 03, 2026 at 06:31:33AM +0000, Zhiyue Qiu wrote:
-> Hi Leon,
+On Thu, Dec 03, 2026 at 06:34:37AM +0000, Zhiyue Qiu wrote:
+> Enable MANA RDMA on CDX by depending on the shared GDMA core and matching
+> the CDX auxiliary devices.
 > 
-> > The commit message merely lists the code changes in the patch. It should
-> > explain why you are using pgprot_device() and why you report Microsoft
-> > vendor ID directly.
+> On arm64, ioremap() maps the CDX doorbell pages in BAR0 as Device-nGnRE,
+> but pgprot_writecombine() maps them as Normal-NC in userspace. Using
+> pgprot_device() to match the kernel mapping fixes the observed CDX
+> lockup. PCI write-combining is unchanged.
 > 
-> Thanks for pointing this out. The revised commit message now says:
+> mana_ib_query_device() reads the vendor ID through to_pci_dev(), but the
+> GDMA device on CDX is not a pci_dev. Both MANA transport ID tables match
+> only Microsoft's vendor ID (0x1414). Report PCI_VENDOR_ID_MICROSOFT
+> directly so userspace gets the same ID on either bus without a PCI cast.
 > 
->     On arm64, ioremap() maps the CDX doorbell pages in BAR0 as Device-nGnRE,
->     but pgprot_writecombine() maps them as Normal-NC in userspace. Using
->     pgprot_device() to match the kernel mapping fixes the observed CDX
->     lockup. PCI write-combining is unchanged.
+> Allocate missing DMA parameters before GDMA setup using managed memory.
+> Register a cleanup action to clear the device pointer before the memory
+> is freed. Set the 32-bit DMA mask and segment limits in CDX probe before
+> GDMA sets up interrupts or queues. These are device-wide constraints,
+> not properties of the HWC IRQs.
 > 
->     mana_ib_query_device() reads the vendor ID through to_pci_dev(), but the
->     GDMA device on CDX is not a pci_dev. Both MANA transport ID tables match
->     only Microsoft's vendor ID (0x1414). Report PCI_VENDOR_ID_MICROSOFT
->     directly so userspace gets the same ID on either bus without a PCI cast.
+> Signed-off-by: Zhiyue Qiu <zhiyueqiu@microsoft.com>
+> Co-developed-by: Konstantin Taranov <kotaranov@microsoft.com>
+> Signed-off-by: Konstantin Taranov <kotaranov@microsoft.com>
+> ---
+> Changes in v3:
+> - Explain the CDX doorbell memory type and the source of the RDMA vendor ID.
+> - Leave the Kconfig help text unchanged.
+> - Move CDX DMA mask and segment setup from HWC IRQ setup to probe.
 > 
-> > Instead, you rewrote the entire text. The original text was not limited to
-> > PCI, so all of the changes above are unnecessary.
+> Changes in v2:
+> - Allocate missing CDX DMA parameters before GDMA setup.
 > 
-> I have updated the comment
-> 
-> > PCI code declares almost same code in probe function and not in
-> > mana_XXX_setup_hwc_irqs().
-> 
-> Moving the dma_param setup code to probe function
-> 
-> > Will you reuse dev after the device has been released?
-> >
-> > Why do you need devm_XXX interfaces if device can't be accessed after it
-> > is released?
-> 
-> The same CDX device can remain registered across driver unbind and
-> rebind, so we clear dev->dma_parms on unbind to avoid leaving a stale
-> pointer.
+>  drivers/infiniband/hw/mana/Kconfig            |  2 +-
+>  drivers/infiniband/hw/mana/device.c           |  2 +
+>  drivers/infiniband/hw/mana/main.c             |  9 ++-
+>  .../net/ethernet/microsoft/mana/gdma_cdx.c    | 70 ++++++++++++-------
+>  4 files changed, 54 insertions(+), 29 deletions(-)
 
-All devices in the kernel outlive their drivers. That is how the driver model
-works. You are expected to overwrite that pointer when the driver binds, as
-you would any other field. The Linux kernel has no concept of a stale pointer
-for a device.
+<...>
+
+> +static void mana_cdx_clear_dma_parms(void *data)
+> +{
+> +	struct device *dev = data;
+> +
+> +	dev->dma_parms = NULL;
+
+Like I said, this is not needed.
+
+> +}
+> +
+>  static int mana_cdx_gd_probe(struct cdx_device *cdx_dev)
+>  {
+>  	struct gdma_context *gc;
+> @@ -241,6 +224,43 @@ static int mana_cdx_gd_probe(struct cdx_device *cdx_dev)
+>  	gc->bar0_va = bar0_va;
+>  	gc->dev = &cdx_dev->dev;
+>  	gc->bus_ops = &mana_cdx_bus_ops;
+> +	if (!gc->dev->dma_parms) {
+> +		gc->dev->dma_parms = devm_kzalloc(gc->dev,
+> +						  sizeof(*gc->dev->dma_parms),
+> +						  GFP_KERNEL);
+
+I generally avoid devm_* interfaces when the allocation and cleanup paths are explicit.
 
 Thanks
-
-> 
-> Thanks
