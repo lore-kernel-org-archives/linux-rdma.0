@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401767;
-	b=mVFxm4avBkMNqiS3kTn69QaZFsXal84okNrsqgZQwFWXTuSATRujTRkEwkv1g8UbUHRp
-	 vpOq76tsrBGi74rNHunuZmz0aM+QFiRT59Ghf/ruAFYkif9REo9VuKuKOuCVpZ3pcaytt
-	 nm7JBeNZUcfqKjQ6d6k0Oio/UMII6n3yYlhWErVkmUQaOHbMgxCNerW5eLc/6kqF19RKn
-	 AIu/JdU9sFRKujabfxUKlokUzU0uuZtjmnBiXa/RX32iC3WImkFb1Dd246qUwOUEYyWje
-	 ORFvgg0GFQDtD1GBC8nwUAkNhjW0iQyT7CtDep8GRwwEzzzS8e0OqiFhys40se8IYuw==
+	t=1796401776;
+	b=PeCV5UQhRhTvweCwQrELPrnYS6dt10iLTGzHgRx4uMXs2dGn1NEnXz/4SKqN/cNMOVy1
+	 NaXLzcPThFLFI8OWX43SL6ZhIv6f7vGHD8sNvBel45ll1FChdwh0Zk2E7So2d3uEai2oB
+	 D+qNSVvmyZqD1iu8TupHYU+zsewqMpcmG3tSpgLCR9s9b1Hm/ZAf6JiLXsqUCJWawP3ka
+	 yswKFZyXz/usN+cdmKLb3EhVHccef/+YuUv1bcH+TvNNsaYecEKhL52udDnlF2x1r+ria
+	 WQK0dD10JN9XFcD3P+etp77VbLQEi476XcIaLH93lU6y3aV6XnGzm04PuYDpCIt5xLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401776;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=iG9kiobqq6148Oudx1rHuHsAEjQ47lWHibQd84biVh0=;
-	b=c45Mujn5Wm/fohqk+3D8ImXOUPJYNdW9+hNHG34st4djA8uQyRNfKPhJk4LMT8zfmqZJ
-	 C3Fw11PkeXH4mDpPCRBj2IvBfexAGRtPgETzcgcT57hcw0QLt3Q14ilZqP8y/6QCDwBAQ
-	 bOZDdSvLiGfEbqjDeHqnI73pZ3kkmtlXxB+QYR6by8NYoaPa+Cjovy067oH/sd9EATCg8
-	 0EfekXuj4alMu/KgskKdPgNig/eZMSNb/kjWtUFg6zyYo+j0gze8Lkm/7O/BnEq3BGv3l
-	 SRyMctSOyDKdc7X1EyYVbYkweUROXuEYSbkanKjWAx21oR3XD1HbeezkzO+ojJAv/0Q==
+	bh=jMyhD6XxBo1ogEwgTn0DWzUGivIVUcMkMKcpymF79Co=;
+	b=2tpF1H+RYB+cXqt7USbhSEInICY1gGPExrV+69orEvXDARJToNjsuF5kSGCn/9MDeIya
+	 6D0k8+zoZeFUdGKkbTQpOEQGRyhw9GyRKTNaZCdkDjcuiEwqrEcy5eq0kiD8XgV8CJYC0
+	 cAaNDa4tOUgyoWsinTpt3yTxSHEDUG5SKZjmBUvUkgm85H+y/b58Gns6ler7dT09eMIYx
+	 0SiTlfsannrQb1oG2nhrpAkYd+sT/KCUYtOkP9g777GHfAtRg6fGNdTf/uD19AIccwp+i
+	 ua5+/2i4sZQonVMk255lkGKQL6vRUh0gxIoTOh8x1Y5kAFRxpe11MY8+Qlkd+TDyRBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PSBgC/C7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGMMNljG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D796B606A32D;
-	Fri,  4 Dec 2026 16:29:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5CEB606A322;
+	Fri,  4 Dec 2026 16:29:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSBgC/C7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B3DC1F00931;
-	Fri,  4 Dec 2026 16:29:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGMMNljG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9F9E1F000CE;
+	Fri,  4 Dec 2026 16:29:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401767;
-	bh=iG9kiobqq6148Oudx1rHuHsAEjQ47lWHibQd84biVh0=;
+	s=k20260515; t=1796401776;
+	bh=jMyhD6XxBo1ogEwgTn0DWzUGivIVUcMkMKcpymF79Co=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PSBgC/C7pmBi9xCqFlj13iowjyaw2DQgzPR/M+85NTWaF3mM3t3JOVfULTxtSuioC
-	 Sg8kkkDPLuA50mVsjDp5ysGcWW5mkVZuOXppP3dtTdtEpoh8bkGHJdr37pfzzvJE3M
-	 A3Pz3xN6nlsxKWMj6Wo/T3wRKCXHm6hhR0AFX6hF8EGR5cuBstEg6DSgqc/03KXiZi
-	 YX+Ab+k35mAKFePMKZOsZ92d/YMFw7b4F5iEBIXZRSW4Y1tGxTJbi/SAe/7KSRuUya
-	 QL35HvEVTkwy+3f8HhDtKPxS8AWc+bC1CI8Vdedg93LMTxu5+5MMvP1ZyTDnnpQkSU
-	 wLO+w326g+UQA==
+	b=RGMMNljGLbLTvhqh8A81+8ZtfXykIcWTkqSmNwC2XZTVvvbX2Ga7Zv5DOfBSXvk2H
+	 sQo/sO84B7YCRImRrI3rY0/RFNZEXQP+Kky6uhcpDsWyRayFL39+GFfq5NjEWCRHqU
+	 MpJhVcp6049uboJBtZrZxrDRHS6PQLOwhLikUeixAzrJLTtU7d0q/Gbkyj0N0PK8DH
+	 4wFQiDQLy/Jq2OspkEDkXbgiyX6XQhXLcESc1NT3u00mk0UU/8mYfDh0YNosKspukU
+	 oY/rWke119PfYZ+s6ZyqmGs5zPCjbsNZZtBmbV8adDX9fgu1ACD8sk8T+2pGQe1Kho
+	 trnohXGf4GXIA==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -87,9 +87,9 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org
-Subject: [PATCH net-next v2 12/15] net/mlx5e: Release XDP-only pages earlier
-Date: Fri,  4 Dec 2026 17:27:17 +0100
-Message-ID: <20261204162723.755897-13-bjorn@kernel.org>
+Subject: [PATCH net-next v2 13/15] net/mlx5e: Test for XDP-only pages per RQ
+Date: Fri,  4 Dec 2026 17:27:18 +0100
+Message-ID: <20261204162723.755897-14-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204162723.755897-1-bjorn@kernel.org>
 References: <20261204162723.755897-1-bjorn@kernel.org>
@@ -105,92 +105,164 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this patch, a striding RQ released pages only when reposting
-their WQE, so a provider page returned its chunk late, on an extra
-empty descriptor. The chunks come back without this patch; it only
-saves that descriptor.
+Before this patch, the linear striding RQ handler tested every page
+for a net_iov, to skip the prefetches of XDP-only pages and to release
+them after their last stride. RQs of system pages never get a net_iov,
+yet the test, and the values it keeps live across the program call,
+cost native XDP 7 instructions per packet on every RQ.
 
-On the linear path, release a provider page once XDP took the buffer
-in its last stride, and let the WQE skip it, also at close. The chunk
-then comes back on the packet's descriptor, as the socket drops its
-references last. The device writes nothing to a page after its last
-stride, so this cannot race with DMA.
+An RQ gets an XDP-only provider only through a queue restart, which
+allocates new RQs, so whether an RQ receives into net_iovs is fixed
+when its page pool is created. Make the choice once per RQ. Build the
+linear handler in two variants and give an RQ the XDP-only one when
+its pool has such a provider. RQs of system pages then run the code
+they ran before XDP-only providers existed, and provider RQs skip the
+test as well.
 
-Also skip the head and xdp_frame prefetches of XDP-only pages. Only
-the program reads them, and after the early release each packet lands
-in an untouched page, where a prefetch may cost a page walk.
-
-On ConnectX-7, one core, 66-byte frames offered at 61 Mpps, a program
-that parses headers and an application that reads the payload, this
-and the batched reference drops took a 4 KiB-chunk queue from
-12.40-12.66 to 15.65-15.92 Mpps.
+Binding or unbinding a provider restarts the queue and so picks the
+handler again. Swapping the program keeps the RQs, and a provider
+needs a program throughout.
 
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
 
 Notes (v2changes):
     Changes in v2:
-    - New in v2, from "eth: mlx5e: Let go of XDP-only pages after their
-      last stride" and "eth: mlx5e: Skip head prefetches for XDP-only
-      buffers" of the v1 full series. A striding RQ let go of a page only
-      when it reposted its WQE, so its chunk came back on an extra empty
-      descriptor, and the head prefetch of a page that the CPU had not
-      touched cost a page walk. The message has the numbers.
+    - New in v2.
 
- .../net/ethernet/mellanox/mlx5/core/en_rx.c   | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en.h  |  1 +
+ .../net/ethernet/mellanox/mlx5/core/en_main.c |  2 +
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   | 54 ++++++++++++++++---
+ 3 files changed, 50 insertions(+), 7 deletions(-)
 
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
+index 657a7d59c845..05d2216ab981 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
+@@ -618,6 +618,7 @@ typedef void (*mlx5e_fp_dealloc_wqe)(struct mlx5e_rq*, u16);
+ typedef void (*mlx5e_fp_shampo_dealloc_hd)(struct mlx5e_rq*, u16, u16, bool);
+ 
+ int mlx5e_rq_set_handlers(struct mlx5e_rq *rq, struct mlx5e_params *params, bool xsk);
++void mlx5e_rq_set_xdp_only(struct mlx5e_rq *rq);
+ void mlx5e_rq_set_trap_handlers(struct mlx5e_rq *rq, struct mlx5e_params *params);
+ 
+ enum mlx5e_rq_flag {
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index 74a2ae37a587..8fdd78f74f38 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -1050,6 +1050,8 @@ static int mlx5e_alloc_rq(struct mlx5e_params *params,
+ 							 MEM_TYPE_PAGE_POOL, rq->page_pool);
+ 			if (err)
+ 				goto err_destroy_page_pool;
++			if (rq->xdp_rxq.xdp_only_area)
++				mlx5e_rq_set_xdp_only(rq);
+ 		}
+ 	}
+ 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-index 43a382fcd3ad..a93eefa581c0 100644
+index a93eefa581c0..3845c71c5680 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-@@ -2107,6 +2107,7 @@ mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
+@@ -70,6 +70,11 @@ static struct sk_buff *
+ mlx5e_skb_from_cqe_mpwrq_nonlinear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
+ 				   struct mlx5_cqe64 *cqe, u16 cqe_bcnt, u32 head_offset,
+ 				   u32 page_idx);
++static struct sk_buff *
++mlx5e_skb_from_cqe_mpwrq_linear_xo(struct mlx5e_rq *rq,
++				   struct mlx5e_mpw_info *wi,
++				   struct mlx5_cqe64 *cqe, u16 cqe_bcnt,
++				   u32 head_offset, u32 page_idx);
+ static void mlx5e_handle_rx_cqe(struct mlx5e_rq *rq, struct mlx5_cqe64 *cqe);
+ static void mlx5e_handle_rx_cqe_mpwrq(struct mlx5e_rq *rq, struct mlx5_cqe64 *cqe);
+ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cqe64 *cqe);
+@@ -2094,10 +2099,17 @@ mlx5e_skb_from_cqe_mpwrq_nonlinear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *w
+ 	return skb;
+ }
+ 
+-static struct sk_buff *
+-mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
+-				struct mlx5_cqe64 *cqe, u16 cqe_bcnt, u32 head_offset,
+-				u32 page_idx)
++/* An RQ of an XDP-only memory provider has only its net_iovs, see
++ * mlx5e_rq_set_xdp_only(). A constant @xdp_only keeps the test out of RQs
++ * of system pages.
++ */
++/* Inlined into each handler below, so xdp_only is a compile-time constant */
++static __always_inline struct sk_buff *
++__mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *rq,
++				  struct mlx5e_mpw_info *wi,
++				  struct mlx5_cqe64 *cqe, u16 cqe_bcnt,
++				  u32 head_offset, u32 page_idx,
++				  const bool xdp_only)
+ {
+ 	struct mlx5e_frag_page *frag_page = &wi->alloc_units.frag_pages[page_idx];
+ 	u16 rx_headroom = rq->buff.headroom;
+@@ -2107,7 +2119,6 @@ mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
  	void *va, *data;
  	dma_addr_t addr;
  	u32 frag_size;
-+	bool xdp_only;
+-	bool xdp_only;
  
  	/* Check packet size. Note LRO doesn't use linear SKB */
  	if (unlikely(cqe_bcnt > rq->hw_mtu)) {
-@@ -2121,18 +2122,36 @@ mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
- 	addr = page_pool_get_dma_addr_netmem(frag_page->netmem);
- 	dma_sync_single_range_for_cpu(rq->pdev, addr, head_offset,
- 				      frag_size, rq->buff.map_dir);
--	net_prefetch(data);
-+	/* The kernel reads an XDP-only head only if the program does, and a
-+	 * prefetch may cost a page walk
-+	 */
-+	xdp_only = netmem_is_net_iov(frag_page->netmem);
-+	if (!xdp_only)
-+		net_prefetch(data);
+@@ -2125,7 +2136,6 @@ mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
+ 	/* The kernel reads an XDP-only head only if the program does, and a
+ 	 * prefetch may cost a page walk
+ 	 */
+-	xdp_only = netmem_is_net_iov(frag_page->netmem);
+ 	if (!xdp_only)
+ 		net_prefetch(data);
  
- 	prog = rcu_dereference(rq->xdp_prog);
- 	if (prog) {
- 		struct mlx5e_xdp_buff *mxbuf = &rq->mxbuf;
+@@ -2171,6 +2181,35 @@ mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
+ 	return skb;
+ }
  
--		net_prefetchw(va); /* xdp_frame data area */
-+		if (!xdp_only)
-+			net_prefetchw(va); /* xdp_frame data area */
- 		mlx5e_fill_mxbuf(rq, cqe, va, rx_headroom, rq->buff.frame0_sz,
- 				 cqe_bcnt, mxbuf);
- 		if (mlx5e_xdp_handle(rq, prog, mxbuf)) {
- 			if (__test_and_clear_bit(MLX5E_RQ_FLAG_XDP_XMIT, rq->flags))
- 				frag_page->frags++;
-+			/* The device is done with a provider page after its
-+			 * last stride. Letting go of it now, before the socket
-+			 * drops its references, gives the chunk back on the
-+			 * packet's descriptor rather than an empty one.
-+			 */
-+			if (xdp_only &&
-+			    head_offset + BIT(rq->mpwqe.log_stride_sz) >=
-+			    BIT(rq->mpwqe.page_shift)) {
-+				mlx5e_page_release_fragmented(rq->page_pool,
-+							      frag_page);
-+				__set_bit(page_idx, wi->skip_release_bitmap);
-+			}
- 			return NULL; /* page/packet was consumed by XDP */
- 		}
++static struct sk_buff *
++mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
++				struct mlx5_cqe64 *cqe, u16 cqe_bcnt,
++				u32 head_offset, u32 page_idx)
++{
++	return __mlx5e_skb_from_cqe_mpwrq_linear(rq, wi, cqe, cqe_bcnt,
++						 head_offset, page_idx, false);
++}
++
++static struct sk_buff *
++mlx5e_skb_from_cqe_mpwrq_linear_xo(struct mlx5e_rq *rq,
++				   struct mlx5e_mpw_info *wi,
++				   struct mlx5_cqe64 *cqe, u16 cqe_bcnt,
++				   u32 head_offset, u32 page_idx)
++{
++	return __mlx5e_skb_from_cqe_mpwrq_linear(rq, wi, cqe, cqe_bcnt,
++						 head_offset, page_idx, true);
++}
++
++/* An XDP-only memory provider backs the page pool of @rq, which then
++ * receives into its net_iovs only
++ */
++void mlx5e_rq_set_xdp_only(struct mlx5e_rq *rq)
++{
++	if (rq->mpwqe.skb_from_cqe_mpwrq == mlx5e_skb_from_cqe_mpwrq_linear)
++		rq->mpwqe.skb_from_cqe_mpwrq =
++			mlx5e_skb_from_cqe_mpwrq_linear_xo;
++}
++
+ static struct sk_buff *
+ mlx5e_skb_from_cqe_shampo(struct mlx5e_rq *rq, struct mlx5e_mpw_info *wi,
+ 			  struct mlx5_cqe64 *cqe, u16 header_index)
+@@ -2398,10 +2437,11 @@ static void mlx5e_handle_rx_cqe_mpwrq(struct mlx5e_rq *rq, struct mlx5_cqe64 *cq
  
+ 	cqe_bcnt = mpwrq_get_cqe_byte_cnt(cqe);
+ 
+-	skb = INDIRECT_CALL_3(rq->mpwqe.skb_from_cqe_mpwrq,
++	skb = INDIRECT_CALL_4(rq->mpwqe.skb_from_cqe_mpwrq,
+ 			      mlx5e_skb_from_cqe_mpwrq_linear,
+ 			      mlx5e_skb_from_cqe_mpwrq_nonlinear,
+ 			      mlx5e_xsk_skb_from_cqe_mpwrq_linear,
++			      mlx5e_skb_from_cqe_mpwrq_linear_xo,
+ 			      rq, wi, cqe, cqe_bcnt, head_offset,
+ 			      page_idx);
+ 	if (!skb)
 -- 
 2.56.1
 
