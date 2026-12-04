@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400111;
-	b=WknHaE9xkmPyJP3qxLn6wSDB3He2tzqtuvouyjogtZLGd1Zof0gXP9jw2zSpZR4vk4SP
-	 cte6cH+SQKeiMkbk2V4EHqg8UpgFg2lOK58nj7thqOqeR+9ZxLjE3c1dSHo7WQdqP4BNY
-	 eNN0ZYUkEAsMRBZGz4U/KPH0PQuAXEqwB4tJlulXRphI/yE2nYouVOaeowE0a5f1+T6FF
-	 FUe8whR7XS0ysi8IJQP2GQGUb7RpAfb4Re9btHYfXJoEo/VlYzIbYqLCr5kTAkNKofgvx
-	 RaSGy55I7p8jnJFA27dbp9zG2vjycKuDCRuIKdKi3EjxeYlrEtfsDd+UQjAR2sPtXNQ==
+	t=1796400117;
+	b=hfeC1SUjXmrVUjUkc9XtHYaiMrRD59Bv1axXfhxWS6ae+6fvCm7GD2bEPLS0W3qNgUxv
+	 dndM1JufoNmwhQCHlqQjeqPfMz+YLb/bszxd8msenmL+cwmCy+3fBvr/FGcgUbnZqO3LI
+	 p0juA7a0lfMOeROQqLZayrOfPeU+oq7s0cU6U7DMdO6gyDesZdQc4EBFPGtCLCyQW3rtH
+	 ivhDws721hPTob/rGpLdOY8PwNXmRzmAKr4YNZymYcvoqiov9uSFjvlRyDNzzVTco30ku
+	 KudiLqVhPn8dOFea4axKsEhiymWft65LtbxF2cdc/zHHzyQPqkneHTMdyNWf3H3LBZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400117;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=kyjIKlXer1nRgrCV6t6y2RpBH9zjA7uVIvCDkMBU744=;
-	b=20G1AhF8nJ/PklHbpuDhZlwoBLmLlw7zcVqmw4WIHeR8emANkFrd1dBQu6RxyCeJ8mAv
-	 Y2rIUeiG9nUgSzWruZY6uxEYuOffeJZKHLLqSiapD4vPj3YoXXn/u2ZRfPfx0j4D/3B4r
-	 uQn1WOa0BvoOoh4CXZ8sJD4y1aLeh4llGoScPZ9tjKTs6e41LqWe2FMCsQgfuJD/oUCne
-	 LC9sg9aW9MOfMKCWUnYkOP1ww/p2j/AviV4P86ZrN/x6esaKrILFzp9z75Sa2zYRswzIL
-	 RCGUK2Penh/V1fnMJhLWz/r+aM9ej+eHCan/TvQRcos8+iyy4LzpDlLE891LN4cndgw==
+	bh=ZPdDgMXDoYBYLtj9HlOYLFt9tgA6+OXInWjS1OIL/ic=;
+	b=Q/Qyc/CVjKzPBi724dgRPy72MbIu8agkEdokccZ9cE0mzcz9uXlMUDfIRdccX9slPrUp
+	 mhYRUPi1SYWVTh1YgsRKM++zN/MMpmIHFzsGhK82vvJqBnqsldyeU0pnp+tbuwAxjqNnl
+	 1Lco8vtKbUlPLkn9vVaMpkdRJxilkPxAI4+NcSQh1HRdh0zI1rYELJUKqKGHEHTza3XHH
+	 Q7jqfb0BvSPE9kB9vxHgnS+I5NkhaE1x5vbzcFVyTGXSNntzi4TnZPoziN98/y/RxuJaD
+	 mP7sFVlXgaeRYlhRlZO+NBCFauSdghegn2a+4b7MsQoWR2/aFyAiJ9LRZ96c7yPwjtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=auCyTh1u;
-	arc=none smtp.remote-ip=209.85.222.225
-Received: from mail-qk1-f225.google.com (mail-qk1-f225.google.com [209.85.222.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=OlslgPE6;
+	arc=none smtp.remote-ip=74.125.82.228
+Received: from mail-dy1-f228.google.com (mail-dy1-f228.google.com [74.125.82.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15137606A32F
-	for <linux-rdma@vger.kernel.org>; Fri,  4 Dec 2026 16:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15137606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80EA7606A32F
+	for <linux-rdma@vger.kernel.org>; Fri,  4 Dec 2026 16:01:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80EA7606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=auCyTh1u
-Received: by mail-qk1-f225.google.com with SMTP id af79cd13be357-9497a167a6aso237425085a.1
-        for <linux-rdma@vger.kernel.org>; Fri, 04 Dec 2026 08:01:50 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=OlslgPE6
+Received: by mail-dy1-f228.google.com with SMTP id 5a478bee46e88-3874cf36e63so1485438eec.0
+        for <linux-rdma@vger.kernel.org>; Fri, 04 Dec 2026 08:01:56 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400110; x=1797004910;
+        d=1e100.net; s=20260707; t=1796400116; x=1797004916;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kyjIKlXer1nRgrCV6t6y2RpBH9zjA7uVIvCDkMBU744=;
-        b=bTviny5Yja48mDuAd/HSg4KyJE98YhM8EK7LwsqiQl2LDwnkp7V9lSP+CT7J0CwWby
-         mDbbVbsWVqogh2XPqICvrLAjWde5Hkkcn6OjGWyBRpPLEyQWbViJeHCvBIPEnnKRGyAn
-         PAnB6w4wCKLAENmRLeWbgATvQhGKqUwK5X2kwXxYWNsEt08crydu7TP3od9G77BTIyAv
-         vped8k72XxVFV+jUv3fy0c1t5DuQwDkVpIzyaBxcGCE+aPnS0WW2YIE6YZIyCH+tqkYG
-         q+c7+Wm+ar99RScH9ynnhrldSMXngLwmUOKNoHZVpu2P++A8tGeFHFKk6vsZO/VmS+9e
-         7UQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEf+Z/QZRzEcdabQ7DM6u/fGujU0xTESSBL3f5/m9QSatblTcwGj87aKT+948xmR2zvltuhfHbWXeHJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ZvURw7YXZO6GeEXuWBj44zPDDFniI7jEoieBi78GccMYp3FhS
-	+ixC1jt5CVwlM4hfQvevYkG/ZI39aH6OMIxrUkPCdqfq4OGOkbyamnKZVhd27vQiNEBY4fsGgz6
-	p+roMm5WmE1Ixv3+x5u3FQC+lShe7kwoPPw3kQG0CUUWY7f0rPN1ro8gTf7qeO9l9C1GKPBkdvQ
-	M3iJXSZcGieNaAwV3b3/5Xe0yFQfh/v2lyl1XvLXmXXJhhAli6tMchK8bvjAeO/1L3w8oYqtbiv
-	zXqKuCJUQHOAlLobQ==
-X-Gm-Gg: AZFdTZfPJ+LYGJ03PDI5ByGeb3RrDlxPZt4aUeHxnOpGURLG7SrTbl6cIHv5AnaoTF7
-	dyXJCjV+qgIjV+qzkTdHwp0itlSYDKPIiTP7aRWBXANPuD3K4Dbc/AUSXaJWulmn7W+UdYiFU0D
-	5RJFNzjNstcH92tZElKjO+hjks7UNiZOdl+CmQplrKGXqONr/htm1OoO0odifx5UeS+lgt1jq22
-	XOUyjvuHARBupNRNekK1eaf0sQlbs5dgeJwHOblHJg50pYt71ebNcgYeVV81k1fOsfD0KHvDIeM
-	abjwzASU4mHzZasWcF4h2XgWaEflmgo/aF98vbZs4BYNDmL/s5d31JHOeqNd1UD2ULziELbRB4f
-	sU7GWFBBGqudmK6k3NMj0mTdyfT51tmhY+mZMQhoEJS17WilQcOVwE0hCz5l6f2sOxfPd71I1Fw
-	VkVbqlwFE1Q1hmKrmfLUDLel/CzjV2+ZU1Rg==
-X-Received: by 2002:a05:620a:1721:b0:949:6f45:8244 with SMTP id af79cd13be357-94a72353fbbmr918347885a.40.1796400109895;
-        Fri, 04 Dec 2026 08:01:49 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-94a7e73bb71sm23713085a.5.2026.12.04.08.01.48
+        bh=ZPdDgMXDoYBYLtj9HlOYLFt9tgA6+OXInWjS1OIL/ic=;
+        b=xtg+m1j5Ohrf6x8RqWai9NmQZ8d1umSPEr5SmZ17897mom+a1VmZxQxgKBxrySHQwU
+         YZSKSjz52TM96lXPwMvIHJdlj98vtgd/ZpKx7RUIvh9FkhNfGkZmpZ1w5Kbv/w7GaMzv
+         Hv1bxKXZIt+Y7Gf7RS/LjYCMV8n4bgX6SL7yhnZOnPX7m6GBdXtI0ATe8J3/GoWLWp/v
+         Ojz1FKmD3Rcfa0gtBrTQUg2FsGzmi+AxOGPhR64oth4Bl7+YXXTS3gsUaRuV/Hg1hZ4b
+         HEjjEawc4l9xH3E1pJ1v2y8tnbH99EVoE7L71JqCRVI6vh0exWYcNdCjbSc7vcsYT1XR
+         iVGA==
+X-Forwarded-Encrypted: i=1; AL+hErGAcaS63+wO8pGTATEMxHTIYbLxie/g5/aueaCdiCFMcD6BeDast7ZGGo0zoO8wK8fROyNFstxuSx8X@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwPMwBcWHOWuYwH/xJEyJhAhSyorpQG7Cy8cSslJrsUnMKrwDs
+	C7GoKqMMf6yIYmx8b1+QR+oeh6z0vZYdfxM5ieW74lqaOlMVdJ7eUIqYqG6tFhd0Xf1U5W72PJh
+	+oFmRwtPuGj/oL25DcB2Xx2rIC8Uean51a9Q6/4ZRI32xaWdfwybvUArxkcdtqdxJpZW/rx7SJX
+	XUv32GCGEmyOZS1ecZd21PIITi9xaZcZqFmcFCrVIDH4+hvzGpLyG28dWM/+q6T/Rl3pqeOfpOv
+	HFLIQBjQsu8SZhYZQ==
+X-Gm-Gg: AZFdTZeBYrmAVecmT6I6GMvHhnWY57k3ovN3mtT346zxEQKPDVC8isCiJS0w94s9WP3
+	Cm83+v9XJJlpszMRbwsiig2endRqHhpfZxedF5JfuA8DKpEpO68CaeilX60LTnKNa80HhyFEPB/
+	1lTu2h0YIdFDFpXHk2qXeBkhs/VgrgMXIm5IcDcLiVkcyYa+DGgFXFSrSuZdoRUjCa3/1xr1dRI
+	j1iEHyIYN4bY1cLcWnrWF50Lu1LEwt449tr3fAjfT9g8DQRPUYeea/V/vljSs6oc1BOukmazk7R
+	WbsK8GulcfZJjaYh1HI4BF6+xFMMRqj7rmhHqdskYU7LKr/0I66PZCHzXjv6+Km1pfGoOCsgYUg
+	m999y7EBm2eF8fm6xw8otyCXAq1y8pPpOxBktghF8Ag/RkT02DozNXXKHh+OdL606xC3sGA45Sb
+	AV6ciSzGACeAUS7K/9BxNiji04fMelaMNBdS1S
+X-Received: by 2002:a05:693c:65d5:b0:387:44b0:947c with SMTP id 5a478bee46e88-387521d138amr2450206eec.42.1796400115198;
+        Fri, 04 Dec 2026 08:01:55 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-3875220a322sm372047eec.26.2026.12.04.08.01.54
         for <linux-rdma@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 08:01:49 -0800 (PST)
+        Fri, 04 Dec 2026 08:01:55 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921161ab1a2so18647686d6.0
-        for <linux-rdma@vger.kernel.org>; Fri, 04 Dec 2026 08:01:48 -0800 (PST)
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4d9d2e261so16594147b3.0
+        for <linux-rdma@vger.kernel.org>; Fri, 04 Dec 2026 08:01:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796400108; x=1797004908; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796400114; x=1797004914; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kyjIKlXer1nRgrCV6t6y2RpBH9zjA7uVIvCDkMBU744=;
-        b=auCyTh1uO1QY2RP6qgrUiVBuBLCTsZwPq1rvgc4SD0leF4QD20fNVJ7ir7cKP8KIFt
-         D1IrbbHeKVIZ0L/+KJbuCpEfmpG8F1OUnB+2g8sflv8ImpBZhrn7PZSiBxaPZGwjuUOg
-         +tDmhSoKM9VmCpuQDG7mzVuE7kdzA8OwXb00s=
-X-Forwarded-Encrypted: i=1; AL+hErGsAz3w5qloF051hd8tmnlcjWzqDrvnkD+qd+JF5uzKeaBl7xZzISpEYLOIr3iUbIKHu3O0UHLS7Cal@vger.kernel.org
-X-Received: by 2002:ad4:4ea9:0:b0:921:37ed:5c6 with SMTP id 6a1803df08f44-921e268a0d5mr36084546d6.22.1796400107844;
-        Fri, 04 Dec 2026 08:01:47 -0800 (PST)
-X-Received: by 2002:ad4:4ea9:0:b0:921:37ed:5c6 with SMTP id 6a1803df08f44-921e268a0d5mr36083566d6.22.1796400107014;
-        Fri, 04 Dec 2026 08:01:47 -0800 (PST)
+        bh=ZPdDgMXDoYBYLtj9HlOYLFt9tgA6+OXInWjS1OIL/ic=;
+        b=OlslgPE6ejL7jy5GcN5hy4Y3cMkuB5IHLJ6/xcjwBG/Uhv/QUWHQN6ycZ/wQmzVMoR
+         HR4CSCbB13Mc3devFB9SRWF9STg4PrWi5BcprJIaVHiQc1gsVHf/jfjqklrPXwat4A9R
+         tqhZHdeBI2URY7rcS4dlWH8lvgBGzi12nvFho=
+X-Forwarded-Encrypted: i=1; AL+hErGh1v0iA2Q9fhobX+EL3gbrPaKVcIf2LNTo9wkhCrhwup3lGzX1XWuVZjU+e4f5jcSHz5dJ5/X4XJ0L@vger.kernel.org
+X-Received: by 2002:a05:690c:79c:b0:8b4:d9b0:d732 with SMTP id 00721157ae682-8b660651cabmr10071467b3.29.1796400112500;
+        Fri, 04 Dec 2026 08:01:52 -0800 (PST)
+X-Received: by 2002:a05:690c:79c:b0:8b4:d9b0:d732 with SMTP id 00721157ae682-8b660651cabmr10070847b3.29.1796400111505;
+        Fri, 04 Dec 2026 08:01:51 -0800 (PST)
 Received: from mgmt5.dhcp.broadcom.net ([192.19.222.250])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05633dfsm25686976d6.11.2026.12.04.08.01.44
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05633dfsm25686976d6.11.2026.12.04.08.01.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:01:46 -0800 (PST)
+        Fri, 04 Dec 2026 08:01:50 -0800 (PST)
 From: Siva Reddy Kallam <siva.kallam@broadcom.com>
 To: leonro@nvidia.com,
 	jgg@nvidia.com,
@@ -109,11 +109,10 @@ Cc: netdev@vger.kernel.org,
 	ajit.khaparde@broadcom.com,
 	dharmender.garg@broadcom.com,
 	sachin.holla@broadcom.com,
-	Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>,
 	Siva Reddy Kallam <siva.kallam@broadcom.com>
-Subject: [RDMA v2 07/13] RDMA/bng_re: Add MR verbs
-Date: Fri,  4 Dec 2026 07:47:59 -0800
-Message-ID: <20261204155249.1002019-8-siva.kallam@broadcom.com>
+Subject: [RDMA v2 08/13] RDMA/bng_re: Add CQ verbs
+Date: Fri,  4 Dec 2026 07:48:00 -0800
+Message-ID: <20261204155249.1002019-9-siva.kallam@broadcom.com>
 X-Mailer: git-send-email 2.43.5
 In-Reply-To: <20261204155249.1002019-1-siva.kallam@broadcom.com>
 References: <20261204155249.1002019-1-siva.kallam@broadcom.com>
@@ -129,1014 +128,1512 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>
-
 This patch adds below verbs.
-- bng_re_get_dma_mr
-- bng_re_alloc_mr
-- bng_re_map_mr_sg
-- bng_re_reg_user_mr
-- bng_re_reg_user_mr_dmabuf
-- bng_re_dereg_mr
+- bng_re_create_cq
+- bng_re_create_user_cq
+- bng_re_resize_cq
+- bng_re_req_notify_cq
+- bng_re_destroy_cq
 
-Signed-off-by: Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>
 Signed-off-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
 ---
- drivers/infiniband/hw/bng_re/bng_dev.c   |   8 +
- drivers/infiniband/hw/bng_re/bng_fw.c    |   8 +-
- drivers/infiniband/hw/bng_re/bng_res.c   | 122 +++++---
- drivers/infiniband/hw/bng_re/bng_res.h   |  19 +-
- drivers/infiniband/hw/bng_re/bng_sp.c    | 205 ++++++++++++++
- drivers/infiniband/hw/bng_re/bng_sp.h    |  41 +++
- drivers/infiniband/hw/bng_re/bng_verbs.c | 345 +++++++++++++++++++++++
- drivers/infiniband/hw/bng_re/bng_verbs.h |  27 ++
- 8 files changed, 732 insertions(+), 43 deletions(-)
+ drivers/infiniband/hw/bng_re/Makefile    |   1 +
+ drivers/infiniband/hw/bng_re/bng_dev.c   |  33 ++
+ drivers/infiniband/hw/bng_re/bng_fp.c    | 310 +++++++++++++++
+ drivers/infiniband/hw/bng_re/bng_fp.h    |  14 +
+ drivers/infiniband/hw/bng_re/bng_fw.h    |  19 +
+ drivers/infiniband/hw/bng_re/bng_re.h    |  13 +-
+ drivers/infiniband/hw/bng_re/bng_res.h   |  99 ++++-
+ drivers/infiniband/hw/bng_re/bng_sp.c    | 209 +++++++++-
+ drivers/infiniband/hw/bng_re/bng_sp.h    |  26 ++
+ drivers/infiniband/hw/bng_re/bng_verbs.c | 480 +++++++++++++++++++++++
+ drivers/infiniband/hw/bng_re/bng_verbs.h |  32 ++
+ include/uapi/rdma/bng_re-abi.h           |  18 +
+ 12 files changed, 1232 insertions(+), 22 deletions(-)
+ create mode 100644 drivers/infiniband/hw/bng_re/bng_fp.c
+ create mode 100644 drivers/infiniband/hw/bng_re/bng_fp.h
 
+diff --git a/drivers/infiniband/hw/bng_re/Makefile b/drivers/infiniband/hw/bng_re/Makefile
+index 1b954a35993b..5e650a35b185 100644
+--- a/drivers/infiniband/hw/bng_re/Makefile
++++ b/drivers/infiniband/hw/bng_re/Makefile
+@@ -13,4 +13,5 @@ bng_re-y := \
+ 	bng_fw.o \
+ 	bng_dev.o \
+ 	bng_sp.o \
++	bng_fp.o \
+ 	bng_verbs.o
 diff --git a/drivers/infiniband/hw/bng_re/bng_dev.c b/drivers/infiniband/hw/bng_re/bng_dev.c
-index cec881c28640..a301fc8e590e 100644
+index a301fc8e590e..43bd58d88430 100644
 --- a/drivers/infiniband/hw/bng_re/bng_dev.c
 +++ b/drivers/infiniband/hw/bng_re/bng_dev.c
-@@ -44,6 +44,12 @@ static const struct ib_device_ops bng_re_dev_ops = {
- 	.del_gid		= bng_re_del_gid,
- 	.alloc_pd		= bng_re_alloc_pd,
- 	.dealloc_pd		= bng_re_dealloc_pd,
-+	.get_dma_mr		= bng_re_get_dma_mr,
-+	.alloc_mr		= bng_re_alloc_mr,
-+	.map_mr_sg		= bng_re_map_mr_sg,
-+	.reg_user_mr		= bng_re_reg_user_mr,
-+	.reg_user_mr_dmabuf	= bng_re_reg_user_mr_dmabuf,
-+	.dereg_mr		= bng_re_dereg_mr,
+@@ -19,6 +19,7 @@
+ #include "bng_re_mpc_roce.h"
+ #include "bng_xid.h"
+ #include "bng_verbs.h"
++#include "bng_fp.h"
+ 
+ MODULE_AUTHOR("Siva Reddy Kallam <siva.kallam@broadcom.com>");
+ MODULE_DESCRIPTION(BNG_RE_DESC);
+@@ -50,6 +51,14 @@ static const struct ib_device_ops bng_re_dev_ops = {
+ 	.reg_user_mr		= bng_re_reg_user_mr,
+ 	.reg_user_mr_dmabuf	= bng_re_reg_user_mr_dmabuf,
+ 	.dereg_mr		= bng_re_dereg_mr,
++	.create_cq		= bng_re_create_cq,
++	.create_user_cq		= bng_re_create_user_cq,
++	.resize_user_cq		= bng_re_resize_cq,
++	.req_notify_cq		= bng_re_req_notify_cq,
++	.pre_destroy_cq		= bng_re_pre_destroy_cq,
++	.destroy_cq		= bng_re_destroy_cq,
++	.poll_cq		= bng_re_poll_cq,
++	INIT_RDMA_OBJ_SIZE(ib_cq, bng_re_cq, ib_cq),
  	INIT_RDMA_OBJ_SIZE(ib_pd, bng_re_pd, ib_pd),
  	INIT_RDMA_OBJ_SIZE(ib_ucontext, bng_re_ucontext, ib_uctx),
  };
-@@ -92,6 +98,7 @@ static void bng_re_destroy_chip_ctx(struct bng_re_dev *rdev)
- 	chip_ctx = rdev->chip_ctx;
- 	rdev->chip_ctx = NULL;
- 	rdev->rcfw.res = NULL;
-+	rdev->bng_res.rcfw = NULL;
- 	rdev->bng_res.cctx = NULL;
- 	rdev->bng_res.pdev = NULL;
- 	kfree(chip_ctx);
-@@ -118,6 +125,7 @@ static int bng_re_setup_chip_ctx(struct bng_re_dev *rdev)
- 	aux_dev = rdev->aux_dev;
- 	rdev->bng_res.pdev = aux_dev->pdev;
- 	rdev->rcfw.res = &rdev->bng_res;
-+	rdev->bng_res.rcfw = &rdev->rcfw;
- 	chip_ctx = kzalloc_obj(*chip_ctx);
- 	if (!chip_ctx)
- 		return -ENOMEM;
-diff --git a/drivers/infiniband/hw/bng_re/bng_fw.c b/drivers/infiniband/hw/bng_re/bng_fw.c
-index a69221368ba8..4004c5a76899 100644
---- a/drivers/infiniband/hw/bng_re/bng_fw.c
-+++ b/drivers/infiniband/hw/bng_re/bng_fw.c
-@@ -24,7 +24,9 @@
-  * In this state, it is not safe to return success for opcodes related to
-  * destroying rdma resources (like destroy qp, destroy cq etc.).
-  *
-- * Scope of this helper function is only for case #1.
-+ * Scope of this helper function is only for firmware initiated error
-+ * recovery and for an offline PCI channel, where the device is gone and
-+ * nothing can be in use by hardware.
-  *
-  * Returns:
-  * 0 to communicate success to caller.
-@@ -277,6 +279,10 @@ static int __send_message_basic_sanity(struct bng_re_rcfw *rcfw,
+@@ -357,10 +366,15 @@ static void bng_re_dev_uninit(struct bng_re_dev *rdev)
+ 	/* Remove debugfs first: its handlers dereference MPC/XID state freed below */
+ 	bng_re_debugfs_rem_pdev(rdev);
  
- 	cmdq = &rcfw->cmdq;
- 
-+	/* The device is gone, nothing can be posted to firmware */
-+	if (pci_channel_offline(rcfw->pdev))
-+		return -ENXIO;
++	if (rdev->bng_res.dpi_tbl.max)
++		bng_re_dealloc_dpi(&rdev->bng_res,
++				   &rdev->dpi_privileged);
 +
- 	if (test_bit(FIRMWARE_STALL_DETECTED, &cmdq->flags))
- 		return -ETIMEDOUT;
+ 	bng_deinit_mpc(rdev);
+ 	bng_re_free_xid_tables(&rdev->bng_res);
+ 	bng_sp_cleanup_sgid_tbl(&rdev->bng_res.sgid_tbl);
  
-diff --git a/drivers/infiniband/hw/bng_re/bng_res.c b/drivers/infiniband/hw/bng_re/bng_res.c
-index 471f3bfb71f7..47cea41150ba 100644
---- a/drivers/infiniband/hw/bng_re/bng_res.c
-+++ b/drivers/infiniband/hw/bng_re/bng_res.c
-@@ -4,6 +4,7 @@
- #include <linux/pci.h>
- #include <linux/vmalloc.h>
- #include <rdma/ib_umem.h>
-+#include <rdma/iter.h>
++	bng_fp_free_nq_res(rdev);
+ 	if (test_and_clear_bit(BNG_RE_FLAG_TBLS_ALLOC_INITED, &rdev->flags))
+ 		bng_res_free_tbls(&rdev->bng_res);
  
- #include <linux/bnge/hsi.h>
- #include "bng_res.h"
-@@ -37,22 +38,28 @@ int bng_re_alloc_stats_ctx_mem(struct pci_dev *pdev,
- 	return 0;
- }
- 
--static void bng_free_pbl(struct bng_re_res  *res, struct bng_re_pbl *pbl)
-+static void bng_free_pbl(struct bng_re_res  *res, struct bng_re_pbl *pbl,
-+			 bool is_umem)
- {
- 	struct pci_dev *pdev = res->pdev;
- 	int i;
- 
--	for (i = 0; i < pbl->pg_count; i++) {
--		if (pbl->pg_arr[i])
--			dma_free_coherent(&pdev->dev, pbl->pg_size,
--					  (void *)((unsigned long)
--					     pbl->pg_arr[i] &
--						PAGE_MASK),
--					  pbl->pg_map_arr[i]);
--		else
--			dev_warn(&pdev->dev,
--				 "PBL free pg_arr[%d] empty?!\n", i);
--		pbl->pg_arr[i] = NULL;
-+	/* User-memory leaf pages belong to the umem, only coherent pages
-+	 * allocated here are freed.
-+	 */
-+	if (!is_umem) {
-+		for (i = 0; i < pbl->pg_count; i++) {
-+			if (pbl->pg_arr[i])
-+				dma_free_coherent(&pdev->dev, pbl->pg_size,
-+						  (void *)((unsigned long)
-+							pbl->pg_arr[i] &
-+							PAGE_MASK),
-+						  pbl->pg_map_arr[i]);
-+			else
-+				dev_warn(&pdev->dev,
-+					 "PBL free pg_arr[%d] empty?!\n", i);
-+			pbl->pg_arr[i] = NULL;
-+		}
+@@ -512,6 +526,19 @@ static int bng_re_dev_init(struct bng_re_dev *rdev)
  	}
+ 	set_bit(BNG_RE_FLAG_TBLS_ALLOC_INITED, &rdev->flags);
  
- 	vfree(pbl->pg_arr);
-@@ -63,22 +70,46 @@ static void bng_free_pbl(struct bng_re_res  *res, struct bng_re_pbl *pbl)
- 	pbl->pg_size = 0;
- }
- 
-+/* Use the DMA address of each pinned user block as a leaf page */
-+static void bng_fill_user_dma_pages(struct bng_re_pbl *pbl,
-+				    struct bng_re_sg_info *sginfo)
-+{
-+	struct ib_block_iter biter;
-+	int i = 0;
-+
-+	rdma_umem_for_each_dma_block(sginfo->umem, &biter, sginfo->pgsize) {
-+		pbl->pg_map_arr[i] = rdma_block_iter_dma_address(&biter);
-+		pbl->pg_count++;
-+		i++;
++	/* Allocate FP NQ resources */
++	rc = bng_fp_alloc_nq_res(rdev);
++	if (rc) {
++		ibdev_err(&rdev->ibdev, "Failed to allocate NQ resources");
++		goto fp_nq_alloc_fail;
 +	}
++
++	rc = bng_re_alloc_dpi(&rdev->bng_res,
++			      &rdev->dpi_privileged,
++			      rdev, BNG_RE_DPI_TYPE_KERNEL);
++	if (rc)
++		goto alloc_dpi_fail;
++
+ 	rc = bng_alloc_init_mpc(rdev);
+ 	if (rc) {
+ 		ibdev_err(&rdev->ibdev,
+@@ -521,9 +548,15 @@ static int bng_re_dev_init(struct bng_re_dev *rdev)
+ 	bng_re_debugfs_add_mpc(rdev);
+ 	bng_re_debugfs_add_mpctune(rdev);
+ 	return 0;
++
+ deinit_mpc:
++	bng_re_dealloc_dpi(&rdev->bng_res,
++			   &rdev->dpi_privileged);
+ 	bng_re_debugfs_rem_pdev(rdev);
+ 	bng_deinit_mpc(rdev);
++alloc_dpi_fail:
++	bng_fp_free_nq_res(rdev);
++fp_nq_alloc_fail:
+ 	if (test_and_clear_bit(BNG_RE_FLAG_TBLS_ALLOC_INITED, &rdev->flags))
+ 		bng_res_free_tbls(&rdev->bng_res);
+ deinit_fw:
+diff --git a/drivers/infiniband/hw/bng_re/bng_fp.c b/drivers/infiniband/hw/bng_re/bng_fp.c
+new file mode 100644
+index 000000000000..73b3595940dc
+--- /dev/null
++++ b/drivers/infiniband/hw/bng_re/bng_fp.c
+@@ -0,0 +1,310 @@
++// SPDX-License-Identifier: GPL-2.0
++// Copyright (c) 2026 Broadcom.
++//
++#include <linux/interrupt.h>
++#include <linux/types.h>
++#include <linux/io.h>
++#include <rdma/bng_re-abi.h>
++
++#include "bng_res.h"
++#include "bng_sp.h"
++#include "bng_fp.h"
++#include "bng_re.h"
++#include "bng_verbs.h"
++
++void bng_fp_req_notify_cq(struct bng_sp_cq *cq, u32 arm_type)
++{
++	cq->dbinfo.toggle = cq->toggle;
++
++	if (arm_type)
++		bng_re_ring_db(&cq->dbinfo, arm_type);
 +}
 +
- static int bng_alloc_pbl(struct bng_re_res  *res,
- 			 struct bng_re_pbl *pbl,
- 			 struct bng_re_sg_info *sginfo)
- {
- 	struct pci_dev *pdev = res->pdev;
-+	bool is_umem = false;
- 	u32 pages;
- 	int i;
- 
- 	if (sginfo->nopte)
- 		return 0;
--	pages = sginfo->npages;
-+	if (sginfo->umem)
-+		pages = ib_umem_num_dma_blocks(sginfo->umem, sginfo->pgsize);
-+	else
-+		pages = sginfo->npages;
- 
--	/* page ptr arrays */
--	pbl->pg_arr = vmalloc_array(pages, sizeof(void *));
--	if (!pbl->pg_arr)
--		return -ENOMEM;
-+	/* Page ptr arrays. A user-memory leaf has no CPU page pointers, the
-+	 * pages belong to the umem, so only the DMA address array is needed.
++/*
++ * Called with nq->hwq.lock held. The NQE handle indexes nq->cq_xa, so an
++ * NQE for an untracked CQ is dropped.
++ */
++static void bng_fp_process_cqn(struct bng_re_nq *nq, struct nq_cn *nqcne)
++{
++	struct bng_sp_cq *sp_cq;
++	struct bng_re_cq *cq;
++	unsigned long flags;
++	u64 q_handle;
++
++	q_handle = le32_to_cpu(nqcne->cq_handle_low);
++	q_handle |= (u64)le32_to_cpu(nqcne->cq_handle_high) << 32;
++	sp_cq = xa_load(&nq->cq_xa, q_handle);
++	if (!sp_cq)
++		return;
++	cq = container_of(sp_cq, struct bng_re_cq, sp_cq);
++
++	/*
++	 * HW disables arming after it posts a CQ notification. Re-enable it
++	 * with the new toggle, which the next ARM doorbell must carry. Hold
++	 * cq_lock, which serializes dbinfo with req_notify_cq() and with a
++	 * resize switching the CQ ring; drop it before comp_handler(), which
++	 * may re-arm the CQ.
 +	 */
-+	if (!sginfo->umem) {
-+		pbl->pg_arr = vzalloc(array_size(pages, sizeof(void *)));
-+		if (!pbl->pg_arr)
-+			return -ENOMEM;
-+	} else {
-+		pbl->pg_arr = NULL;
-+	}
- 
- 	pbl->pg_map_arr = vmalloc_array(pages, sizeof(dma_addr_t));
- 	if (!pbl->pg_map_arr) {
-@@ -89,19 +120,24 @@ static int bng_alloc_pbl(struct bng_re_res  *res,
- 	pbl->pg_count = 0;
- 	pbl->pg_size = sginfo->pgsize;
- 
--	for (i = 0; i < pages; i++) {
--		pbl->pg_arr[i] = dma_alloc_coherent(&pdev->dev,
--						    pbl->pg_size,
--						    &pbl->pg_map_arr[i],
--						    GFP_KERNEL);
--		if (!pbl->pg_arr[i])
--			goto fail;
--		pbl->pg_count++;
-+	if (!sginfo->umem) {
-+		for (i = 0; i < pages; i++) {
-+			pbl->pg_arr[i] = dma_alloc_coherent(&pdev->dev,
-+							    pbl->pg_size,
-+							    &pbl->pg_map_arr[i],
-+							    GFP_KERNEL);
-+			if (!pbl->pg_arr[i])
-+				goto fail;
-+			pbl->pg_count++;
++	spin_lock_irqsave(&cq->cq_lock, flags);
++	sp_cq->toggle = (le16_to_cpu(nqcne->type) & NQ_CN_TOGGLE_MASK) >>
++			NQ_CN_TOGGLE_SFT;
++	sp_cq->dbinfo.toggle = sp_cq->toggle;
++	bng_re_armen_db(&sp_cq->dbinfo, DBC_DBC_TYPE_CQ_ARMENA);
++	spin_unlock_irqrestore(&cq->cq_lock, flags);
++
++	if (!cq->ib_cq.comp_handler)
++		return;
++
++	/* Call the ULP unlocked; nq_users makes untrack wait for it */
++	atomic_inc(&sp_cq->nq_users);
++	spin_unlock_bh(&nq->hwq.lock);
++	cq->ib_cq.comp_handler(&cq->ib_cq, cq->ib_cq.cq_context);
++	if (atomic_dec_and_test(&sp_cq->nq_users))
++		wake_up_var(&sp_cq->nq_users);
++	spin_lock_bh(&nq->hwq.lock);
++}
++
++/* Runs in softirq context, from system_bh_wq */
++static void bng_fp_service_nq(struct work_struct *work)
++{
++	struct bng_re_nq *nq = container_of(work, struct bng_re_nq, nq_work);
++	struct bng_re_hwq *hwq = &nq->hwq;
++	int budget = nq->budget;
++	struct nq_base *nqe;
++	u16 type;
++
++	spin_lock_bh(&hwq->lock);
++	while (budget) {
++		nqe = bng_re_get_qe(hwq, hwq->cons, NULL);
++		if (!NQE_CMP_VALID(nqe, nq->nq_db.dbinfo.flags))
++			break;
++
++		/*
++		 * The valid test of the entry must be done first before
++		 * reading any further.
++		 */
++		dma_rmb();
++
++		type = le16_to_cpu(nqe->info10_type) & NQ_BASE_TYPE_MASK;
++		switch (type) {
++		case NQ_BASE_TYPE_CQ_NOTIFICATION:
++			bng_fp_process_cqn(nq, (struct nq_cn *)nqe);
++			break;
++		default:
++			dev_dbg(&nq->pdev->dev,
++				"FP: unhandled NQE type %#x\n", type);
++			break;
 +		}
-+	} else {
-+		is_umem = true;
-+		bng_fill_user_dma_pages(pbl, sginfo);
- 	}
- 
- 	return 0;
- fail:
--	bng_free_pbl(res, pbl);
-+	bng_free_pbl(res, pbl, is_umem);
- 	return -ENOMEM;
- }
- 
-@@ -115,8 +151,11 @@ void bng_re_free_hwq(struct bng_re_res *res,
- 	if (hwq->level >= BNG_PBL_LVL_MAX)
- 		return;
- 
--	for (i = 0; i < hwq->level + 1; i++)
--		bng_free_pbl(res, &hwq->pbl[i]);
-+	for (i = 0; i < hwq->level + 1; i++) {
-+		/* Only the leaf level can hold user memory */
-+		bng_free_pbl(res, &hwq->pbl[i],
-+			     i == hwq->level && hwq->is_user);
++		bng_re_hwq_incr_cons(hwq->max_elements, &hwq->cons, 1,
++				     &nq->nq_db.dbinfo.flags);
++		budget--;
 +	}
- 
- 	hwq->level = BNG_PBL_LVL_MAX;
- 	hwq->max_elements = 0;
-@@ -145,12 +184,20 @@ int bng_re_alloc_init_hwq(struct bng_re_hwq *hwq,
- 	depth = roundup_pow_of_two(hwq_attr->depth);
- 	stride = roundup_pow_of_two(hwq_attr->stride);
- 
--	npages = (depth * stride) / pg_size;
--	if ((depth * stride) % pg_size)
--		npages++;
--	if (!npages)
--		return -EINVAL;
--	hwq_attr->sginfo->npages = npages;
-+	if (!hwq_attr->sginfo->umem) {
-+		hwq->is_user = false;
-+		npages = (depth * stride) / pg_size;
-+		if ((depth * stride) % pg_size)
-+			npages++;
-+		if (!npages)
-+			return -EINVAL;
-+		hwq_attr->sginfo->npages = npages;
++
++	if (!nq->requested) {
++		/* Stopping: update the consumer index, keep the NQ unarmed */
++		bng_re_ring_nq_db(&nq->nq_db.dbinfo, nq->res->cctx, false);
++	} else if (!budget) {
++		/* Budget exhausted: update the consumer index, poll again */
++		bng_re_ring_nq_db(&nq->nq_db.dbinfo, nq->res->cctx, false);
++		queue_work(system_bh_wq, &nq->nq_work);
 +	} else {
-+		/* The page count is dictated by the pinned user memory */
-+		npages = ib_umem_num_dma_blocks(hwq_attr->sginfo->umem,
-+						hwq_attr->sginfo->pgsize);
-+		hwq->is_user = true;
++		bng_re_ring_nq_db(&nq->nq_db.dbinfo, nq->res->cctx, true);
 +	}
++	spin_unlock_bh(&hwq->lock);
++}
++
++static irqreturn_t bng_fp_nq_irq(int irq, void *dev_instance)
++{
++	struct bng_re_nq *nq = dev_instance;
++
++	queue_work(system_bh_wq, &nq->nq_work);
++	return IRQ_HANDLED;
++}
++
++static void bng_fp_map_nq_db(struct bng_re_nq *nq, u32 reg_offt)
++{
++	struct bng_re_reg_desc *dbreg = &nq->res->dpi_tbl.ucreg;
++	struct bng_re_nq_db *nq_db = &nq->nq_db;
++
++	nq_db->reg.bar_id = dbreg->bar_id;
++	nq_db->reg.bar_base = dbreg->bar_base;
++	nq_db->reg.bar_reg = dbreg->bar_reg + reg_offt;
++	nq_db->reg.len = sizeof(u64);
++
++	nq_db->dbinfo.db = nq_db->reg.bar_reg;
++	nq_db->dbinfo.hwq = &nq->hwq;
++	nq_db->dbinfo.xid = nq->ring_id;
++	nq_db->dbinfo.seed = nq->ring_id;
++	nq_db->dbinfo.flags = 0;
++	spin_lock_init(&nq_db->dbinfo.lock);
++	nq_db->dbinfo.res = nq->res;
++}
++
++static int bng_fp_start_nq_irq(struct bng_re_nq *nq, int nq_idx,
++			       int msix_vec)
++{
++	int rc;
++
++	nq->name = kasprintf(GFP_KERNEL, "bng_re-nq-%d@pci:%s", nq_idx,
++			     pci_name(nq->pdev));
++	if (!nq->name)
++		return -ENOMEM;
++
++	nq->msix_vec = msix_vec;
++	INIT_WORK(&nq->nq_work, bng_fp_service_nq);
++	rc = request_irq(nq->msix_vec, bng_fp_nq_irq, 0, nq->name, nq);
++	if (rc) {
++		kfree(nq->name);
++		nq->name = NULL;
++		return rc;
++	}
++
++	/* Arm the NQ under hwq.lock, against the NQ work */
++	spin_lock_bh(&nq->hwq.lock);
++	nq->requested = true;
++	bng_re_ring_nq_db(&nq->nq_db.dbinfo, nq->res->cctx, true);
++	spin_unlock_bh(&nq->hwq.lock);
++	return 0;
++}
++
++static void bng_fp_stop_nq_irq(struct bng_re_nq *nq)
++{
++	if (!nq->requested)
++		return;
++
++	/* Under hwq.lock, so the NQ work neither re-arms nor requeues */
++	spin_lock_bh(&nq->hwq.lock);
++	nq->requested = false;
++	bng_re_ring_nq_db(&nq->nq_db.dbinfo, nq->res->cctx, false);
++	spin_unlock_bh(&nq->hwq.lock);
++	synchronize_irq(nq->msix_vec);
++	free_irq(nq->msix_vec, nq);
++	cancel_work_sync(&nq->nq_work);
++	kfree(nq->name);
++	nq->name = NULL;
++}
++
++/* NQ resource management functions */
++static void bng_fp_free_nq(struct bng_re_res *res, struct bng_re_nq *nq)
++{
++	if (!nq)
++		return;
++
++	xa_destroy(&nq->cq_xa);
++	bng_re_free_hwq(res, &nq->hwq);
++	nq->pdev = NULL;
++	nq->res = NULL;
++}
++
++static int bng_fp_alloc_nq(struct bng_re_res *res, struct bng_re_nq *nq)
++{
++	struct bng_re_hwq_attr hwq_attr = {};
++	struct bng_re_sg_info sginfo = {};
++
++	nq->pdev = res->pdev;
++	nq->res = res;
++	/* CQ handles start at 1 */
++	xa_init_flags(&nq->cq_xa, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_BH);
++	if (!nq->hwq.max_elements ||
++	    nq->hwq.max_elements > BNG_NQE_MAX_CNT)
++		nq->hwq.max_elements = BNG_NQE_MAX_CNT;
++
++	sginfo.pgsize = PAGE_SIZE;
++	sginfo.pgshft = PAGE_SHIFT;
++	hwq_attr.res = res;
++	hwq_attr.sginfo = &sginfo;
++	hwq_attr.depth = nq->hwq.max_elements;
++	hwq_attr.stride = sizeof(struct nq_base);
++	hwq_attr.type = BNG_HWQ_TYPE_QUEUE;
++	if (bng_re_alloc_init_hwq(&nq->hwq, &hwq_attr)) {
++		dev_err(&nq->pdev->dev, "FP NQ allocation failed");
++		return -ENOMEM;
++	}
++	nq->budget = BNG_NQ_BUDGET_DEFAULT;
++	return 0;
++}
++
++/* Free the NQ memory only once FW has released the ring */
++static void bng_fp_release_nq(struct bng_re_dev *rdev, struct bng_re_nq *nq)
++{
++	if (bng_re_net_ring_free(rdev, nq->ring_id,
++				 RING_ALLOC_REQ_RING_TYPE_NQ) &&
++	    !pci_channel_offline(rdev->bng_res.pdev)) {
++		ibdev_err(&rdev->ibdev, "Failed to free NQ ring %#x, leaking it",
++			  nq->ring_id);
++		return;
++	}
++	bng_fp_free_nq(&rdev->bng_res, nq);
++}
++
++static void bng_fp_destroy_nq(struct bng_re_dev *rdev, struct bng_re_nq *nq)
++{
++	bng_fp_stop_nq_irq(nq);
++	bng_fp_release_nq(rdev, nq);
++	nq->ring_id = 0xffff;
++}
++
++int bng_fp_alloc_nq_res(struct bng_re_dev *rdev)
++{
++	struct bng_re_ring_attr rattr = {};
++	int num_vec_created = 0;
++	int rc, i;
++	u8 type = RING_ALLOC_REQ_RING_TYPE_NQ;
++
++	for (i = 0; i < rdev->nqr->num_msix - BNG_RE_MAX_RSVD_IRQ; i++) {
++		struct bnge_msix_info *msix;
++		struct bng_re_nq *nq;
++
++		nq = &rdev->nqr->nq[i];
++		msix = &rdev->nqr->msix_entries[i + BNG_RE_MAX_RSVD_IRQ];
++		nq->hwq.max_elements = BNG_NQE_MAX_CNT;
++		rc = bng_fp_alloc_nq(&rdev->bng_res, nq);
++		if (rc) {
++			ibdev_err(&rdev->ibdev, "Alloc Failed NQ%d rc:%#x",
++				  i, rc);
++			goto free_nq;
++		}
++
++		rattr.dma_arr = nq->hwq.pbl[BNG_PBL_LVL_0].pg_map_arr;
++		rattr.pages = nq->hwq.pbl[rdev->nqr->nq[i].hwq.level].pg_count;
++		rattr.type = type;
++		rattr.mode = RING_ALLOC_REQ_INT_MODE_MSIX;
++		rattr.depth = BNG_NQE_MAX_CNT - 1;
++		rattr.lrid = msix->ring_idx;
++		rc = bng_re_net_ring_alloc(rdev, &rattr, &nq->ring_id);
++		if (rc) {
++			ibdev_err(&rdev->ibdev,
++				  "Failed to allocate NQ fw id with rc = 0x%x",
++				  rc);
++			/* On HWRM timeout (-EBUSY) FW may own the ring */
++			if (rc != -EBUSY ||
++			    pci_channel_offline(rdev->bng_res.pdev))
++				bng_fp_free_nq(&rdev->bng_res, nq);
++			goto free_nq;
++		}
++
++		/* Service the NQ so CQ notifications reach comp_handler() */
++		bng_fp_map_nq_db(nq, msix->db_offset);
++		rc = bng_fp_start_nq_irq(nq, i, msix->vector);
++		if (rc) {
++			ibdev_err(&rdev->ibdev,
++				  "Failed to request NQ%d irq rc = %d", i, rc);
++			bng_fp_release_nq(rdev, nq);
++			goto free_nq;
++		}
++		num_vec_created++;
++	}
++	return 0;
++free_nq:
++	for (i = num_vec_created - 1; i >= 0; i--)
++		bng_fp_destroy_nq(rdev, &rdev->nqr->nq[i]);
++	return rc;
++}
++
++void bng_fp_free_nq_res(struct bng_re_dev *rdev)
++{
++	int i;
++
++	for (i = 0; i < rdev->nqr->num_msix - BNG_RE_MAX_RSVD_IRQ; i++)
++		bng_fp_destroy_nq(rdev, &rdev->nqr->nq[i]);
++}
+diff --git a/drivers/infiniband/hw/bng_re/bng_fp.h b/drivers/infiniband/hw/bng_re/bng_fp.h
+new file mode 100644
+index 000000000000..fd5410dc3bdb
+--- /dev/null
++++ b/drivers/infiniband/hw/bng_re/bng_fp.h
+@@ -0,0 +1,14 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* Copyright (c) 2026 Broadcom. */
++
++#ifndef __BNG_FP_H__
++#define __BNG_FP_H__
++
++struct bng_re_dev;
++struct bng_sp_cq;
++
++int bng_fp_alloc_nq_res(struct bng_re_dev *rdev);
++void bng_fp_free_nq_res(struct bng_re_dev *rdev);
++
++void bng_fp_req_notify_cq(struct bng_sp_cq *cq, u32 arm_type);
++#endif /* __BNG_FP_H__ */
+diff --git a/drivers/infiniband/hw/bng_re/bng_fw.h b/drivers/infiniband/hw/bng_re/bng_fw.h
+index f89e4aeb2469..1571bdf61cff 100644
+--- a/drivers/infiniband/hw/bng_re/bng_fw.h
++++ b/drivers/infiniband/hw/bng_re/bng_fw.h
+@@ -4,6 +4,8 @@
+ #ifndef __BNG_FW_H__
+ #define __BNG_FW_H__
  
- 	if (npages == MAX_PBL_LVL_0_PGS && !hwq_attr->sginfo->nopte) {
- 		/* This request is Level 0, map PTE */
-@@ -171,8 +218,11 @@ int bng_re_alloc_init_hwq(struct bng_re_hwq *hwq,
- 			npde = npbl >> MAX_PDL_LVL_SHIFT;
- 			if (npbl % BIT(MAX_PDL_LVL_SHIFT))
- 				npde++;
--			/* Alloc PDE pages */
--			sginfo.pgsize = npde * pg_size;
-+			/* Alloc PDE pages. The PDE and PBL levels always use the
-+			 * system page size, only the leaf pages of a user MR use
-+			 * the (possibly much larger) buffer page size.
-+			 */
-+			sginfo.pgsize = npde * PAGE_SIZE;
- 			sginfo.npages = 1;
- 			rc = bng_alloc_pbl(res, &hwq->pbl[BNG_PBL_LVL_0], &sginfo);
- 			if (rc)
++#include <linux/pci.h>
++
+ #include "bng_tlv.h"
+ #include "bnge.h"
+ #include "bnge_auxr.h"
+@@ -207,6 +209,23 @@ int bng_re_rcfw_start_irq(struct bng_re_rcfw *rcfw, int msix_vector,
+ void bng_re_rcfw_stop_irq(struct bng_re_rcfw *rcfw, bool kill);
+ int bng_re_rcfw_send_message(struct bng_re_rcfw *rcfw,
+ 			     struct bng_re_cmdqmsg *msg);
++
++/* False once commands are rejected unposted (device gone or FW stalled) */
++static inline bool bng_re_rcfw_alive(struct bng_re_rcfw *rcfw)
++{
++	return !pci_channel_offline(rcfw->pdev) &&
++	       !test_bit(FIRMWARE_STALL_DETECTED, &rcfw->cmdq.flags);
++}
++
++/*
++ * After a timeout FW may still run the command, so keep its memory.
++ * Callers check bng_re_rcfw_alive() first, so the command was posted.
++ */
++static inline bool bng_re_fw_may_own(struct bng_re_rcfw *rcfw, int rc)
++{
++	return rc == -ETIMEDOUT && !pci_channel_offline(rcfw->pdev);
++}
++
+ int bng_re_init_rcfw(struct bng_re_rcfw *rcfw,
+ 		     struct bng_re_stats *stats_ctx);
+ int bng_re_deinit_rcfw(struct bng_re_rcfw *rcfw);
+diff --git a/drivers/infiniband/hw/bng_re/bng_re.h b/drivers/infiniband/hw/bng_re/bng_re.h
+index b55658f3ab8e..c290f015c82d 100644
+--- a/drivers/infiniband/hw/bng_re/bng_re.h
++++ b/drivers/infiniband/hw/bng_re/bng_re.h
+@@ -8,6 +8,10 @@
+ #include "bnge_auxr.h"
+ #include "bng_res.h"
+ #include "bng_fw.h"
++#include "bng_sp.h"
++#include <linux/wait_bit.h>
++#include <linux/workqueue.h>
++#include <linux/xarray.h>
+ #include <rdma/ib_verbs.h>
+ 
+ #define BNG_RE_XID_AVOID_REUSE		false
+@@ -224,12 +228,14 @@ struct bng_re_nq {
+ 	u16				ring_id;
+ 	int				msix_vec;
+ 	cpumask_t			mask;
+-	struct tasklet_struct		nq_tasklet;
++	/* Services the NQ in softirq context, on system_bh_wq */
++	struct work_struct		nq_work;
+ 	bool				requested;
+ 	int				budget;
+ 	u32				load;
+-
+-	struct workqueue_struct		*cqn_wq;
++	/* CQ notification handle -> struct bng_sp_cq */
++	struct xarray			cq_xa;
++	u32				cq_xa_next;
+ };
+ 
+ struct bng_re_nq_record {
+@@ -293,6 +299,7 @@ struct bng_re_dev {
+ 	struct bng_re_mpc_roce_creq_info mpc_roce_creq;
+ 	struct bng_mpc_ctx	*mpc;
+ 	struct bng_re_qpc_limit_info	qpc_limit_info;
++	struct bng_re_dpi		dpi_privileged;
+ };
+ 
+ #define to_bng_re_dev(ptr, member)	\
 diff --git a/drivers/infiniband/hw/bng_re/bng_res.h b/drivers/infiniband/hw/bng_re/bng_res.h
-index 0c7b7c286a35..d7643a847204 100644
+index d7643a847204..93df8af08a54 100644
 --- a/drivers/infiniband/hw/bng_re/bng_res.h
 +++ b/drivers/infiniband/hw/bng_re/bng_res.h
-@@ -40,6 +40,8 @@
- 
+@@ -41,6 +41,7 @@
  #define RCFW_DBR_PCI_BAR_REGION		2
  
-+#define BNG_RE_FR_PMR		0x80000000
-+
+ #define BNG_RE_FR_PMR		0x80000000
++#define BNG_NQ_BUDGET_DEFAULT	8
+ 
  struct bng_re_gid {
  	u8 data[16];
- };
-@@ -136,14 +138,16 @@ enum bng_re_pbl_lvl {
- 
- enum bng_re_hwq_type {
- 	BNG_HWQ_TYPE_CTX,
--	BNG_HWQ_TYPE_QUEUE
-+	BNG_HWQ_TYPE_QUEUE,
-+	BNG_HWQ_TYPE_MR
- };
- 
- struct bng_re_sg_info {
--	u32	npages;
--	u32	pgshft;
--	u32	pgsize;
--	bool	nopte;
-+	u32			npages;
-+	u32			pgshft;
-+	u32			pgsize;
-+	bool			nopte;
-+	struct ib_umem		*umem;
+@@ -106,7 +107,6 @@ struct bng_re_drv_modes {
+ 	u8				wqe_mode;
+ 	bool				db_push;
+ 	bool				dbr_pacing;
+-	u32				toggle_bits;
+ 	u8				roce_mirror;
+ 	u8				dbr_primary_pf;
+ 	bool				st_tag_supported;
+@@ -161,25 +161,28 @@ struct bng_re_hwq_attr {
  };
  
- struct bng_re_hwq_attr {
-@@ -168,12 +172,14 @@ struct bng_re_hwq {
- 	/* PBL  dma_addr */
- 	dma_addr_t			*pbl_dma_ptr;
- 	u32				max_elements;
-+	/* Leaf level is backed by pinned user memory */
-+	bool				is_user;
- 	u32				depth;
- 	u16				element_size;
- 	u32				prod;
- 	u32				cons;
- 	/* queue entry per page */
--	u16				qe_ppg;
-+	u32				qe_ppg;
+ struct bng_re_hwq {
+-	struct pci_dev			*pdev;
+ 	/* lock to protect hwq */
+ 	spinlock_t			lock;
+-	struct bng_re_pbl		pbl[BNG_PBL_LVL_MAX + 1];
+-	/* Valid values: 0, 1, 2 */
+-	enum bng_re_pbl_lvl		level;
+-	/* PBL entries */
+-	void				**pbl_ptr;
+-	/* PBL  dma_addr */
+-	dma_addr_t			*pbl_dma_ptr;
+-	u32				max_elements;
+-	/* Leaf level is backed by pinned user memory */
+-	bool				is_user;
+-	u32				depth;
+-	u16				element_size;
+-	u32				prod;
+-	u32				cons;
+-	/* queue entry per page */
+-	u32				qe_ppg;
++	/* The ring itself: everything but the lock, so it can be moved */
++	struct_group(ring,
++		struct pci_dev			*pdev;
++		struct bng_re_pbl		pbl[BNG_PBL_LVL_MAX + 1];
++		/* Valid values: 0, 1, 2 */
++		enum bng_re_pbl_lvl		level;
++		/* PBL entries */
++		void				**pbl_ptr;
++		/* PBL  dma_addr */
++		dma_addr_t			*pbl_dma_ptr;
++		u32				max_elements;
++		/* Leaf level is backed by pinned user memory */
++		bool				is_user;
++		u32				depth;
++		u16				element_size;
++		u32				prod;
++		u32				cons;
++		/* queue entry per page */
++		u32				qe_ppg;
++	);
  };
  
  struct bng_re_stats {
-@@ -229,6 +235,7 @@ struct bng_re_res {
- 	struct bng_re_sgid_tbl		sgid_tbl;
- 	/* PD ids, 0 .. dattr->max_pd - 1 */
- 	struct ida			pd_ida;
-+	struct bng_re_rcfw		*rcfw;
- };
+@@ -257,6 +260,18 @@ static inline void *bng_re_get_qe(struct bng_re_hwq *hwq,
+ 		(type) | BNG_RE_DBR_VALID) << 32) | (indx) |  \
+ 	 (((u32)(toggle)) << (BNG_RE_DBR_TOGGLE_SHIFT)))
  
- #define to_bng_re_res(ptr, member)	container_of(ptr, struct bng_re_res, member)
-diff --git a/drivers/infiniband/hw/bng_re/bng_sp.c b/drivers/infiniband/hw/bng_re/bng_sp.c
-index 786d591a91b3..caa5ff44d99c 100644
---- a/drivers/infiniband/hw/bng_re/bng_sp.c
-+++ b/drivers/infiniband/hw/bng_re/bng_sp.c
-@@ -354,3 +354,208 @@ void bng_sp_dealloc_pd(struct bng_re_res *res, struct bng_sp_pd *pd)
++static inline void bng_re_armen_db(struct bng_re_db_info *info, u32 type)
++{
++	u64 key = 0;
++	u8 toggle = 0;
++
++	if (type == DBC_DBC_TYPE_CQ_ARMENA || type == DBC_DBC_TYPE_SRQ_ARMENA)
++		toggle = info->toggle;
++	/* Index always at 0 */
++	key = BNG_RE_INIT_DBHDR(info->xid, type, 0, toggle);
++	writeq(key, info->priv_db);
++}
++
+ static inline void bng_re_ring_db(struct bng_re_db_info *info,
+ 				  u32 type)
  {
- 	ida_free(&res->pd_ida, pd->id);
+@@ -334,6 +349,54 @@ static inline bool _is_max_srq_ext_supported(u16 dev_cap_ext_flags_2)
+ 	return !!(dev_cap_ext_flags_2 & CREQ_QUERY_FUNC_RESP_SB_MAX_SRQ_EXTENDED);
  }
-+
-+/* MR allocation/de-allocation functions */
-+int bng_sp_alloc_mrw(struct bng_re_res *res, struct bng_re_mrw *mrw)
-+{
-+	struct bng_re_rcfw *rcfw = res->rcfw;
-+	struct creq_allocate_mrw_resp resp = {};
-+	struct bng_re_cmdqmsg msg = {};
-+	struct cmdq_allocate_mrw req = {};
-+	int rc;
-+
-+	bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
-+			     CMDQ_BASE_OPCODE_ALLOCATE_MRW,
-+			     sizeof(req));
-+
-+	req.pd_id = cpu_to_le32(mrw->pd->id);
-+	req.mrw_flags = mrw->type;
-+
-+	if ((mrw->type == CMDQ_ALLOCATE_MRW_MRW_FLAGS_PMR &&
-+	     mrw->access_flags & BNG_RE_FR_PMR) ||
-+	    mrw->type == CMDQ_ALLOCATE_MRW_MRW_FLAGS_MW_TYPE2A ||
-+	    mrw->type == CMDQ_ALLOCATE_MRW_MRW_FLAGS_MW_TYPE2B)
-+		req.access = CMDQ_ALLOCATE_MRW_ACCESS_CONSUMER_OWNED_KEY;
-+	req.mrw_handle = cpu_to_le64((uintptr_t)mrw);
-+
-+	bng_re_fill_cmdqmsg(&msg, &req, &resp, NULL, sizeof(req),
-+			    sizeof(resp), 0);
-+	rc = bng_re_rcfw_send_message(rcfw, &msg);
-+	if (rc)
-+		return rc;
-+
-+	if (mrw->type == CMDQ_ALLOCATE_MRW_MRW_FLAGS_MW_TYPE1 ||
-+	    mrw->type == CMDQ_ALLOCATE_MRW_MRW_FLAGS_MW_TYPE2A ||
-+	    mrw->type == CMDQ_ALLOCATE_MRW_MRW_FLAGS_MW_TYPE2B)
-+		mrw->rkey = le32_to_cpu(resp.xid);
-+	else
-+		mrw->lkey = le32_to_cpu(resp.xid);
-+
-+	return 0;
-+}
-+
-+int bng_sp_alloc_fast_reg_page_list(struct bng_re_res *res,
-+				    struct bng_re_frpl *frpl,
-+				    int max_pg_ptrs)
-+{
-+	struct bng_re_hwq_attr hwq_attr = {};
-+	struct bng_re_sg_info sginfo = {};
-+	struct bng_re_hwq *hwq;
-+	int pg_ptrs, rc;
-+
-+	pg_ptrs = roundup_pow_of_two(max_pg_ptrs);
-+
-+	sginfo.pgsize = PAGE_SIZE;
-+	sginfo.nopte = true;
-+
-+	hwq_attr.res = res;
-+	hwq_attr.depth = pg_ptrs;
-+	hwq_attr.stride = PAGE_SIZE;
-+	hwq_attr.sginfo = &sginfo;
-+	hwq_attr.type = BNG_HWQ_TYPE_CTX;
-+
-+	hwq = &frpl->hwq;
-+	rc = bng_re_alloc_init_hwq(hwq, &hwq_attr);
-+	if (!rc)
-+		frpl->max_pg_ptrs = pg_ptrs;
-+
-+	return rc;
-+}
-+
-+int bng_sp_free_mrw(struct bng_re_res *res,
-+		    struct bng_re_mrw *mrw)
-+{
-+	struct creq_deallocate_key_resp resp = {};
-+	struct cmdq_deallocate_key req = {};
-+	struct bng_re_rcfw *rcfw = res->rcfw;
-+	struct bng_re_cmdqmsg msg = {};
-+	struct bng_re_hwq *hwq;
-+	u32 key;
-+	int rc;
-+
-+	/* Memory windows are keyed by rkey, all other types by lkey */
-+	if (mrw->type == CMDQ_ALLOCATE_MRW_MRW_FLAGS_MW_TYPE1 ||
-+	    mrw->type == CMDQ_ALLOCATE_MRW_MRW_FLAGS_MW_TYPE2A ||
-+	    mrw->type == CMDQ_ALLOCATE_MRW_MRW_FLAGS_MW_TYPE2B)
-+		key = mrw->rkey;
-+	else
-+		key = mrw->lkey;
-+
-+	/* The reserved key is never allocated from firmware. Every caller
-+	 * allocates the key first, so 0 is a valid firmware key here.
-+	 */
-+	if (key == BNG_RE_RSVD_LKEY)
-+		return 0;
-+
-+	bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
-+			     CMDQ_BASE_OPCODE_DEALLOCATE_KEY,
-+			     sizeof(req));
-+
-+	req.mrw_flags = mrw->type;
-+	req.key = cpu_to_le32(key);
-+
-+	bng_re_fill_cmdqmsg(&msg, &req, &resp, NULL, sizeof(req),
-+			    sizeof(resp), 0);
-+	rc = bng_re_rcfw_send_message(rcfw, &msg);
-+	if (rc)
-+		return rc;
-+
-+	hwq = &mrw->hwq;
-+	if (hwq->max_elements)
-+		bng_re_free_hwq(res, hwq);
-+
-+	return 0;
-+}
-+
-+void bng_sp_free_fast_reg_page_list(struct bng_re_res *res,
-+				    struct bng_re_frpl *frpl)
-+{
-+	bng_re_free_hwq(res, &frpl->hwq);
-+}
-+
-+int bng_sp_reg_mr(struct bng_re_res *res, struct bng_re_mrw *mr,
-+		  struct ib_umem *umem, u32 num_pbls, u32 buf_pg_size,
-+		  bool unified_mr)
-+{
-+	struct bng_re_rcfw *rcfw = res->rcfw;
-+	struct bng_re_hwq_attr hwq_attr = {};
-+	struct bng_re_sg_info sginfo = {};
-+	struct creq_register_mr_resp resp = {};
-+	struct bng_re_cmdqmsg msg = {};
-+	struct cmdq_register_mr req = {};
-+	u32 pages;
-+	int rc;
-+	u32 pg_size;
-+	u16 level;
-+
-+	if (num_pbls) {
-+		pages = roundup_pow_of_two(num_pbls);
-+		/* Allocate memory for the non-leaf pages to store buf ptrs.
-+		 * Non-leaf pages always uses system PAGE_SIZE
-+		 */
-+		hwq_attr.res = res;
-+		hwq_attr.depth = pages;
-+		hwq_attr.stride = sizeof(dma_addr_t);
-+		hwq_attr.type = BNG_HWQ_TYPE_MR;
-+		hwq_attr.sginfo = &sginfo;
-+		hwq_attr.sginfo->umem = umem;
-+		hwq_attr.sginfo->pgsize = buf_pg_size;
-+		hwq_attr.sginfo->pgshft = ilog2(buf_pg_size);
-+		rc = bng_re_alloc_init_hwq(&mr->hwq, &hwq_attr);
-+		if (rc) {
-+			dev_err(&res->pdev->dev,
-+				"SP: Reg MR memory allocation failed\n");
-+			return rc;
-+		}
-+	} else {
-+		/* Mark as unallocated when no PBLs are required */
-+		mr->hwq.level = BNG_PBL_LVL_MAX;
-+	}
-+
-+	bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
-+			     CMDQ_BASE_OPCODE_REGISTER_MR,
-+			     sizeof(req));
-+
-+	/* Configure the request */
-+	if (mr->hwq.level == BNG_PBL_LVL_MAX) {
-+		/* No PBL provided, just use system PAGE_SIZE */
-+		level = 0;
-+		req.pbl = 0;
-+	} else {
-+		level = mr->hwq.level;
-+		req.pbl = cpu_to_le64(mr->hwq.pbl[BNG_PBL_LVL_0].pg_map_arr[0]);
-+	}
-+	pg_size = buf_pg_size ? buf_pg_size : PAGE_SIZE;
-+	req.log2_pg_size_lvl = (level << CMDQ_REGISTER_MR_LVL_SFT) |
-+			       ((ilog2(pg_size) <<
-+				 CMDQ_REGISTER_MR_LOG2_PG_SIZE_SFT) &
-+				CMDQ_REGISTER_MR_LOG2_PG_SIZE_MASK);
-+	req.log2_pbl_pg_size = cpu_to_le16(((ilog2(PAGE_SIZE) <<
-+				 CMDQ_REGISTER_MR_LOG2_PBL_PG_SIZE_SFT) &
-+				CMDQ_REGISTER_MR_LOG2_PBL_PG_SIZE_MASK));
-+	req.access = (mr->access_flags & BNG_RE_MR_ACCESS_MASK);
-+	req.va = cpu_to_le64(mr->va);
-+	req.key = cpu_to_le32(mr->lkey);
-+	if (unified_mr)
-+		req.key = cpu_to_le32(mr->pd->id);
-+	req.flags = cpu_to_le16(mr->flags);
-+	req.mr_size = cpu_to_le64(mr->total_size);
-+
-+	bng_re_fill_cmdqmsg(&msg, &req, &resp, NULL, sizeof(req),
-+			    sizeof(resp), 0);
-+	rc = bng_re_rcfw_send_message(rcfw, &msg);
-+	if (rc)
-+		goto free_hwq;
-+
-+	if (unified_mr) {
-+		mr->lkey = le32_to_cpu(resp.xid);
-+		mr->rkey = mr->lkey;
-+	}
-+
-+	return 0;
-+
-+free_hwq:
-+	if (mr->hwq.max_elements)
-+		bng_re_free_hwq(res, &mr->hwq);
-+	return rc;
-+}
-diff --git a/drivers/infiniband/hw/bng_re/bng_sp.h b/drivers/infiniband/hw/bng_re/bng_sp.h
-index e3fa2bcbeae2..688f013eadfd 100644
---- a/drivers/infiniband/hw/bng_re/bng_sp.h
-+++ b/drivers/infiniband/hw/bng_re/bng_sp.h
-@@ -4,6 +4,8 @@
- #ifndef __BNG_SP_H__
- #define __BNG_SP_H__
  
-+#include <rdma/ib_umem.h>
++#define ROCE_PG_SIZE_4K		(4 * 1024)
++#define ROCE_PG_SIZE_8K		(8 * 1024)
++#define ROCE_PG_SIZE_64K	(64 * 1024)
++#define ROCE_PG_SIZE_2M		(2 * 1024 * 1024)
++#define ROCE_PG_SIZE_8M		(8 * 1024 * 1024)
++#define ROCE_PG_SIZE_1G		(1024 * 1024 * 1024)
 +
- #include "bng_fw.h"
- 
- #define BNG_VAR_MAX_WQE		4352
-@@ -56,6 +58,34 @@ struct bng_sp_pd {
- 	u32	id;
- };
- 
-+/* Access flags */
-+#define BNG_RE_ACCESS_LOCAL_WRITE	BIT(0)
-+#define BNG_RE_ACCESS_REMOTE_READ	BIT(1)
-+#define BNG_RE_ACCESS_REMOTE_WRITE	BIT(2)
-+#define BNG_RE_ACCESS_REMOTE_ATOMIC	BIT(3)
-+#define BNG_RE_ACCESS_MW_BIND		BIT(4)
-+#define BNG_RE_ACCESS_ZERO_BASED	BIT(5)
-+#define BNG_RE_ACCESS_ON_DEMAND		BIT(6)
-+
-+struct bng_re_mrw {
-+	struct bng_sp_pd		*pd;
-+	int				type;
-+	u32				access_flags;
-+#define BNG_RE_MR_ACCESS_MASK		0xFF
-+	u32				lkey;
-+	u32				rkey;
-+#define BNG_RE_RSVD_LKEY		0xFFFFFFFF
-+	u64				va;
-+	u64				total_size;
-+	u16				flags;
-+	struct bng_re_hwq		hwq;
++enum bng_re_hwrm_pg_size {
++	BNG_RE_HWRM_PG_SIZE_4K	= 0,
++	BNG_RE_HWRM_PG_SIZE_8K	= 1,
++	BNG_RE_HWRM_PG_SIZE_64K	= 2,
++	BNG_RE_HWRM_PG_SIZE_2M	= 3,
++	BNG_RE_HWRM_PG_SIZE_8M	= 4,
++	BNG_RE_HWRM_PG_SIZE_1G	= 5,
 +};
 +
-+struct bng_re_frpl {
-+	int				max_pg_ptrs;
++static inline u8 bng_re_base_pg_size(struct bng_re_hwq *hwq)
++{
++	u8 pg_size = BNG_RE_HWRM_PG_SIZE_4K;
++	struct bng_re_pbl *pbl;
++
++	pbl = &hwq->pbl[BNG_PBL_LVL_0];
++	switch (pbl->pg_size) {
++	case ROCE_PG_SIZE_4K:
++		pg_size = BNG_RE_HWRM_PG_SIZE_4K;
++		break;
++	case ROCE_PG_SIZE_8K:
++		pg_size = BNG_RE_HWRM_PG_SIZE_8K;
++		break;
++	case ROCE_PG_SIZE_64K:
++		pg_size = BNG_RE_HWRM_PG_SIZE_64K;
++		break;
++	case ROCE_PG_SIZE_2M:
++		pg_size = BNG_RE_HWRM_PG_SIZE_2M;
++		break;
++	case ROCE_PG_SIZE_8M:
++		pg_size = BNG_RE_HWRM_PG_SIZE_8M;
++		break;
++	case ROCE_PG_SIZE_1G:
++		pg_size = BNG_RE_HWRM_PG_SIZE_1G;
++		break;
++	default:
++		break;
++	}
++
++	return pg_size;
++}
++
+ void bng_re_free_hwq(struct bng_re_res *res,
+ 		     struct bng_re_hwq *hwq);
+ 
+diff --git a/drivers/infiniband/hw/bng_re/bng_sp.c b/drivers/infiniband/hw/bng_re/bng_sp.c
+index caa5ff44d99c..a4e6692a48ba 100644
+--- a/drivers/infiniband/hw/bng_re/bng_sp.c
++++ b/drivers/infiniband/hw/bng_re/bng_sp.c
+@@ -92,7 +92,15 @@ int bng_re_get_dev_attr(struct bng_re_rcfw *rcfw)
+ 
+ 	attr->max_qp_sges = min_t(u32, sb->max_sge_var_wqe, BNG_VAR_MAX_SGE);
+ 	attr->max_cq = le32_to_cpu(sb->max_cq);
+-	attr->max_cq_wqes = le32_to_cpu(sb->max_cqe);
++	/*
++	 * Bound by what RESIZE_CQ can encode, less one as the driver sizes
++	 * the ring as cqe + 1.
++	 */
++	attr->max_cq_wqes = min_t(u32, le32_to_cpu(sb->max_cqe),
++				  CMDQ_RESIZE_CQ_NEW_CQ_SIZE_MASK >>
++				  CMDQ_RESIZE_CQ_NEW_CQ_SIZE_SFT);
++	if (attr->max_cq_wqes)
++		attr->max_cq_wqes--;
+ 	attr->max_cq_sges = attr->max_qp_sges;
+ 	attr->max_mr = le32_to_cpu(sb->max_mr);
+ 	attr->max_mw = le32_to_cpu(sb->max_mw);
+@@ -559,3 +567,202 @@ int bng_sp_reg_mr(struct bng_re_res *res, struct bng_re_mrw *mr,
+ 		bng_re_free_hwq(res, &mr->hwq);
+ 	return rc;
+ }
++
++/*
++ * Make the CQ unreachable from the NQ and wait for a running comp_handler().
++ * Must not be called from comp_handler().
++ */
++void bng_sp_cq_untrack(struct bng_sp_cq *cq)
++{
++	if (!cq->cq_handle)
++		return;
++
++	spin_lock_bh(&cq->nq->hwq.lock);
++	xa_erase_bh(&cq->nq->cq_xa, cq->cq_handle);
++	spin_unlock_bh(&cq->nq->hwq.lock);
++	cq->cq_handle = 0;
++	wait_var_event(&cq->nq_users, !atomic_read(&cq->nq_users));
++}
++
++int bng_sp_create_cq(struct bng_re_res *res, struct bng_sp_cq *cq)
++{
++	struct bng_re_rcfw *rcfw = res->rcfw;
++	struct bng_re_hwq_attr hwq_attr = {};
++	struct creq_create_cq_resp resp = {};
++	struct bng_re_cmdqmsg msg = {};
++	struct cmdq_create_cq req = {};
++	struct bng_re_pbl *pbl;
++	u32 pg_sz_lvl, handle;
++	int rc;
++
++	if (!cq->dpi) {
++		dev_err(&rcfw->pdev->dev,
++			"FP: CREATE_CQ failed due to NULL DPI\n");
++		return -EINVAL;
++	}
++
++	if (!bng_re_rcfw_alive(rcfw))
++		return -ENODEV;
++
++	/* Cyclic, so a stale NQE of a destroyed CQ doesn't match a new one */
++	rc = xa_alloc_cyclic_bh(&cq->nq->cq_xa, &handle, cq, xa_limit_32b,
++				&cq->nq->cq_xa_next, GFP_KERNEL);
++	if (rc < 0)
++		return rc;
++	cq->cq_handle = handle;
++
++	cq->dbinfo.flags = 0;
++	hwq_attr.res = res;
++	hwq_attr.depth = cq->max_wqe;
++	hwq_attr.stride = sizeof(struct cq_base);
++	hwq_attr.type = BNG_HWQ_TYPE_QUEUE;
++	hwq_attr.sginfo = &cq->sg_info;
++	rc = bng_re_alloc_init_hwq(&cq->hwq, &hwq_attr);
++	if (rc)
++		goto free_handle;
++
++	bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
++			      CMDQ_BASE_OPCODE_CREATE_CQ,
++			      sizeof(req));
++
++	req.dpi = cpu_to_le32(cq->dpi->dpi);
++	req.cq_handle = cpu_to_le64(cq->cq_handle);
++	req.cq_size = cpu_to_le32(cq->max_wqe);
++
++	pbl = &cq->hwq.pbl[BNG_PBL_LVL_0];
++	pg_sz_lvl = (bng_re_base_pg_size(&cq->hwq) <<
++		     CMDQ_CREATE_CQ_PG_SIZE_SFT);
++	pg_sz_lvl |= (cq->hwq.level & CMDQ_CREATE_CQ_LVL_MASK);
++	req.pg_size_lvl = cpu_to_le32(pg_sz_lvl);
++	req.pbl = cpu_to_le64(pbl->pg_map_arr[0]);
++	req.cq_fco_cnq_id = cpu_to_le32(
++			(cq->cnq_hw_ring_id & CMDQ_CREATE_CQ_CNQ_ID_MASK) <<
++			 CMDQ_CREATE_CQ_CNQ_ID_SFT);
++	bng_re_fill_cmdqmsg(&msg, &req, &resp, NULL, sizeof(req),
++			    sizeof(resp), 0);
++	rc = bng_re_rcfw_send_message(rcfw, &msg);
++	if (rc)
++		goto fail;
++
++	cq->id = le32_to_cpu(resp.xid);
++	cq->period = BNG_QUEUE_START_PERIOD;
++
++	cq->dbinfo.hwq = &cq->hwq;
++	cq->dbinfo.xid = cq->id;
++	cq->dbinfo.db = cq->dpi->dbr;
++	cq->dbinfo.priv_db = res->dpi_tbl.priv_db;
++	cq->dbinfo.flags = 0;
++	cq->dbinfo.toggle = 0;
++	cq->dbinfo.seed = 0;
++	spin_lock_init(&cq->dbinfo.lock);
++	cq->dbinfo.res = res;
++	cq->dbinfo.is_l2 = false;
++
++	bng_re_armen_db(&cq->dbinfo, DBC_DBC_TYPE_CQ_ARMENA);
++
++	return 0;
++
++fail:
++	/* After a timeout FW may still create the CQ on this ring: leak it */
++	if (!bng_re_fw_may_own(rcfw, rc))
++		bng_re_free_hwq(res, &cq->hwq);
++free_handle:
++	bng_sp_cq_untrack(cq);
++	return rc;
++}
++
++/*
++ * Switch to the resized ring; the caller holds cq_lock and frees @old_hwq.
++ * Only the rings move, each hwq keeps its own lock.
++ */
++void bng_sp_resize_cq_complete(struct bng_sp_cq *cq,
++			       struct bng_re_hwq *old_hwq)
++{
++	old_hwq->ring = cq->hwq.ring;
++	cq->hwq.ring = cq->resize_hwq.ring;
++	memset(&cq->resize_hwq.ring, 0, sizeof(cq->resize_hwq.ring));
++	cq->dbinfo.flags &= ~(1UL << BNG_RE_FLAG_EPOCH_CONS_SHIFT);
++}
++
++/*
++ * Resize a user CQ. FW completes RESIZE_CQ only after HW has written the
++ * CUT_OFF CQE to the old ring and switched the CQ context to the new one,
++ * so HW no longer accesses the old ring once this returns successfully.
++ */
++int bng_sp_resize_cq(struct bng_re_res *res, struct bng_sp_cq *cq,
++		     int new_cqes)
++{
++	struct bng_re_hwq_attr hwq_attr = {};
++	struct bng_re_rcfw *rcfw = res->rcfw;
++	struct creq_resize_cq_resp resp = {};
++	struct bng_re_cmdqmsg msg = {};
++	struct cmdq_resize_cq req = {};
++	struct bng_re_pbl *pbl;
++	u32 pg_sz, lvl, new_sz;
++	int rc;
++
++	if (!bng_re_rcfw_alive(rcfw))
++		return -ENODEV;
++
++	bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
++			     CMDQ_BASE_OPCODE_RESIZE_CQ,
++			     sizeof(req));
++	hwq_attr.sginfo = &cq->sg_info;
++	hwq_attr.res = res;
++	hwq_attr.depth = new_cqes;
++	hwq_attr.stride = sizeof(struct cq_base);
++	hwq_attr.type = BNG_HWQ_TYPE_QUEUE;
++	rc = bng_re_alloc_init_hwq(&cq->resize_hwq, &hwq_attr);
++	if (rc)
++		return rc;
++
++	req.cq_cid = cpu_to_le32(cq->id);
++	pbl = &cq->resize_hwq.pbl[BNG_PBL_LVL_0];
++	pg_sz = (bng_re_base_pg_size(&cq->resize_hwq) <<
++		 CMDQ_RESIZE_CQ_PG_SIZE_SFT) & CMDQ_RESIZE_CQ_PG_SIZE_MASK;
++	lvl = (cq->resize_hwq.level << CMDQ_RESIZE_CQ_LVL_SFT) &
++				       CMDQ_RESIZE_CQ_LVL_MASK;
++	new_sz = (new_cqes << CMDQ_RESIZE_CQ_NEW_CQ_SIZE_SFT) &
++		  CMDQ_RESIZE_CQ_NEW_CQ_SIZE_MASK;
++	req.new_cq_size_pg_size_lvl = cpu_to_le32(new_sz | pg_sz | lvl);
++	req.new_pbl = cpu_to_le64(pbl->pg_map_arr[0]);
++
++	bng_re_fill_cmdqmsg(&msg, &req, &resp, NULL, sizeof(req),
++			    sizeof(resp), 0);
++	rc = bng_re_rcfw_send_message(rcfw, &msg);
++	/* After a timeout FW may still switch to the new ring: keep it */
++	if (rc && !bng_re_fw_may_own(rcfw, rc))
++		bng_re_free_hwq(res, &cq->resize_hwq);
++	return rc;
++}
++
++int bng_sp_destroy_cq(struct bng_re_res *res, struct bng_sp_cq *cq)
++{
++	struct bng_re_rcfw *rcfw = res->rcfw;
++	struct creq_destroy_cq_resp resp = {};
++	struct bng_re_cmdqmsg msg = {};
++	struct cmdq_destroy_cq req = {};
++	int rc;
++
++	/* Untrack first, so the NQ work never rings ARMENA for a released xid */
++	bng_sp_cq_untrack(cq);
++
++	bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
++			     CMDQ_BASE_OPCODE_DESTROY_CQ,
++			     sizeof(req));
++
++	req.cq_cid = cpu_to_le32(cq->id);
++	bng_re_fill_cmdqmsg(&msg, &req, &resp, NULL, sizeof(req),
++			    sizeof(resp), 0);
++	rc = bng_re_rcfw_send_message(rcfw, &msg);
++	if (rc) {
++		/* FW may still DMA into the ring: leave it allocated */
++		dev_err(&rcfw->pdev->dev,
++			"SP: Destroy CQ failed! Check FW health");
++		return rc;
++	}
++
++	bng_re_free_hwq(res, &cq->hwq);
++	return 0;
++}
++
+diff --git a/drivers/infiniband/hw/bng_re/bng_sp.h b/drivers/infiniband/hw/bng_re/bng_sp.h
+index 688f013eadfd..26a5178d63a5 100644
+--- a/drivers/infiniband/hw/bng_re/bng_sp.h
++++ b/drivers/infiniband/hw/bng_re/bng_sp.h
+@@ -86,6 +86,25 @@ struct bng_re_frpl {
+ 	struct bng_re_hwq		hwq;
+ };
+ 
++#define BNG_QUEUE_START_PERIOD	0x01
++struct bng_sp_cq {
++	struct bng_re_dpi		*dpi;
++	struct bng_re_db_info		dbinfo;
++	u32				max_wqe;
++	u32				id;
++	u16				period;
 +	struct bng_re_hwq		hwq;
++	struct bng_re_hwq		resize_hwq;
++	u32				cnq_hw_ring_id;
++	struct bng_re_nq		*nq;
++	struct bng_re_sg_info		sg_info;
++	/* Index in nq->cq_xa; 0 once the CQ is untracked */
++	u64				cq_handle;
++	u8				toggle;
++	/* comp_handler() calls in flight, see bng_sp_cq_untrack() */
++	atomic_t			nq_users;
 +};
 +
  int bng_re_get_dev_attr(struct bng_re_rcfw *rcfw);
  
  int bng_sp_alloc_sgid_tbl(struct bng_re_sgid_tbl *sgid_tbl, u16 size);
-@@ -74,4 +104,15 @@ int bng_sp_alloc_pd(struct bng_re_res *res, struct bng_sp_pd *pd);
+@@ -114,5 +133,12 @@ int bng_sp_free_mrw(struct bng_re_res *res, struct bng_re_mrw *mrw);
+ int bng_sp_reg_mr(struct bng_re_res *res, struct bng_re_mrw *mr,
+ 		  struct ib_umem *umem, u32 num_pbls, u32 buf_pg_size,
+ 		  bool unified_mr);
++int bng_sp_create_cq(struct bng_re_res *res, struct bng_sp_cq *cq);
++void bng_sp_resize_cq_complete(struct bng_sp_cq *cq,
++			       struct bng_re_hwq *old_hwq);
++int bng_sp_resize_cq(struct bng_re_res *res, struct bng_sp_cq *cq,
++		     int new_cqes);
++void bng_sp_cq_untrack(struct bng_sp_cq *cq);
++int bng_sp_destroy_cq(struct bng_re_res *res, struct bng_sp_cq *cq);
  
- void bng_sp_dealloc_pd(struct bng_re_res *res, struct bng_sp_pd *pd);
- 
-+int bng_sp_alloc_mrw(struct bng_re_res *res, struct bng_re_mrw *mrw);
-+int bng_sp_alloc_fast_reg_page_list(struct bng_re_res *res,
-+				    struct bng_re_frpl *frpl,
-+				    int max_pg_ptrs);
-+void bng_sp_free_fast_reg_page_list(struct bng_re_res *res,
-+				    struct bng_re_frpl *frpl);
-+int bng_sp_free_mrw(struct bng_re_res *res, struct bng_re_mrw *mrw);
-+int bng_sp_reg_mr(struct bng_re_res *res, struct bng_re_mrw *mr,
-+		  struct ib_umem *umem, u32 num_pbls, u32 buf_pg_size,
-+		  bool unified_mr);
-+
  #endif
 diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.c b/drivers/infiniband/hw/bng_re/bng_verbs.c
-index 95317907d612..4eb69c1bd873 100644
+index 4eb69c1bd873..8ec0a19867b5 100644
 --- a/drivers/infiniband/hw/bng_re/bng_verbs.c
 +++ b/drivers/infiniband/hw/bng_re/bng_verbs.c
-@@ -502,3 +502,348 @@ int bng_re_dealloc_pd(struct ib_pd *ib_pd, struct ib_udata *udata)
- 	bng_sp_dealloc_pd(&rdev->bng_res, &pd->sp_pd);
+@@ -21,6 +21,7 @@
+ #include "bnge_auxr.h"
+ #include "bng_re.h"
+ #include "bng_verbs.h"
++#include "bng_fp.h"
+ 
+ int bng_re_query_device(struct ib_device *ibdev,
+ 			struct ib_device_attr *ib_attr,
+@@ -847,3 +848,482 @@ int bng_re_dereg_mr(struct ib_mr *ib_mr, struct ib_udata *udata)
+ 
  	return 0;
  }
 +
-+/* Helper functions for MR operations */
-+static inline bool _is_relaxed_ordering_supported(u16 dev_cap_ext_flags2)
++/* Returns NULL if the device has no fast path NQ to attach a CQ to. */
++static struct bng_re_nq *bng_re_get_nq(struct bng_re_dev *rdev)
 +{
-+	return dev_cap_ext_flags2 & CREQ_QUERY_FUNC_RESP_SB_MEMORY_REGION_RO_SUPPORTED;
++	int min, indx;
++
++	if (rdev->nqr->num_msix <= BNG_RE_MAX_RSVD_IRQ)
++		return NULL;
++
++	mutex_lock(&rdev->nqr->load_lock);
++	for (indx = 0, min = 0; indx < (rdev->nqr->num_msix - BNG_RE_MAX_RSVD_IRQ);
++	     indx++) {
++		if (rdev->nqr->nq[min].load > rdev->nqr->nq[indx].load)
++			min = indx;
++	}
++	rdev->nqr->nq[min].load++;
++	mutex_unlock(&rdev->nqr->load_lock);
++
++	return &rdev->nqr->nq[min];
 +}
 +
-+static void bng_re_check_and_set_relaxed_ordering(struct bng_re_dev *rdev,
-+						  struct bng_re_mrw *mr)
++static void bng_re_put_nq(struct bng_re_dev *rdev, struct bng_re_nq *nq)
 +{
-+	struct bng_re_dev_attr *dev_attr = rdev->dev_attr;
-+
-+	if (_is_relaxed_ordering_supported(dev_attr->dev_cap_flags2) &&
-+	    pcie_relaxed_ordering_enabled(rdev->aux_dev->pdev))
-+		mr->flags |= CMDQ_REGISTER_MR_FLAGS_ENABLE_RO;
++	mutex_lock(&rdev->nqr->load_lock);
++	nq->load--;
++	mutex_unlock(&rdev->nqr->load_lock);
 +}
 +
-+static int __from_ib_access_flags(int iflags)
++/* Stop NQE delivery and drop the NQ load; only the first call does it */
++static void bng_re_cq_detach_nq(struct bng_re_cq *cq)
 +{
-+	int qflags = 0;
++	if (!cq->sp_cq.cq_handle)
++		return;
 +
-+	if (iflags & IB_ACCESS_LOCAL_WRITE)
-+		qflags |= BNG_RE_ACCESS_LOCAL_WRITE;
-+	if (iflags & IB_ACCESS_REMOTE_READ)
-+		qflags |= BNG_RE_ACCESS_REMOTE_READ;
-+	if (iflags & IB_ACCESS_REMOTE_WRITE)
-+		qflags |= BNG_RE_ACCESS_REMOTE_WRITE;
-+	if (iflags & IB_ACCESS_REMOTE_ATOMIC)
-+		qflags |= BNG_RE_ACCESS_REMOTE_ATOMIC;
-+	if (iflags & IB_ACCESS_MW_BIND)
-+		qflags |= BNG_RE_ACCESS_MW_BIND;
-+	if (iflags & IB_ZERO_BASED)
-+		qflags |= BNG_RE_ACCESS_ZERO_BASED;
-+	if (iflags & IB_ACCESS_ON_DEMAND)
-+		qflags |= BNG_RE_ACCESS_ON_DEMAND;
-+
-+	return qflags;
++	bng_sp_cq_untrack(&cq->sp_cq);
++	bng_re_put_nq(cq->rdev, cq->sp_cq.nq);
 +}
 +
-+static inline bool _is_alloc_mr_unified(struct bng_re_dev_attr *dattr)
++static int bng_re_setup_sginfo(struct bng_re_dev *rdev,
++			       struct ib_umem *umem,
++			       struct bng_re_sg_info *sginfo)
 +{
-+	return dattr->dev_cap_flags &
-+	       CREQ_QUERY_FUNC_RESP_SB_MR_REGISTER_ALLOC;
-+}
++	unsigned long page_size;
 +
-+struct ib_mr *bng_re_get_dma_mr(struct ib_pd *ib_pd, int mr_access_flags)
-+{
-+	struct bng_re_pd *pd = container_of(ib_pd, struct bng_re_pd, ib_pd);
-+	struct bng_re_dev *rdev = pd->rdev;
-+	struct bng_re_mr *mr;
-+	struct bng_re_res *sp_res;
-+	int rc;
++	if (!umem)
++		return -EINVAL;
 +
-+	mr = kzalloc_obj(*mr, GFP_KERNEL);
-+	if (!mr)
-+		return ERR_PTR(-ENOMEM);
++	page_size = ib_umem_find_best_pgsz(umem, SZ_4K, 0);
++	if (!page_size || page_size != SZ_4K)
++		return -EINVAL;
 +
-+	mr->rdev = rdev;
-+	mr->sp_mr.pd = &pd->sp_pd;
-+	mr->sp_mr.access_flags = __from_ib_access_flags(mr_access_flags);
-+	mr->sp_mr.type = CMDQ_ALLOCATE_MRW_MRW_FLAGS_PMR;
-+
-+	if (mr_access_flags & IB_ACCESS_RELAXED_ORDERING)
-+		bng_re_check_and_set_relaxed_ordering(rdev, &mr->sp_mr);
-+
-+	sp_res = &rdev->bng_res;
-+	rc = bng_sp_alloc_mrw(sp_res, &mr->sp_mr);
-+	if (rc) {
-+		ibdev_err(&rdev->ibdev, "Allocate DMA MR failed: %d\n", rc);
-+		goto free_mr;
-+	}
-+
-+	mr->sp_mr.hwq.level = BNG_PBL_LVL_MAX;
-+	/* Infinite length for DMA MR */
-+	mr->sp_mr.total_size = -1;
-+
-+	/* Register the MR */
-+	rc = bng_sp_reg_mr(sp_res, &mr->sp_mr, NULL, 0, PAGE_SIZE, false);
-+	if (rc) {
-+		ibdev_err(&rdev->ibdev, "Register DMA MR failed: %d\n", rc);
-+		goto free_mrw;
-+	}
-+
-+	/* Set the keys */
-+	mr->ib_mr.lkey = mr->sp_mr.lkey;
-+	if (mr_access_flags & (IB_ACCESS_REMOTE_WRITE | IB_ACCESS_REMOTE_READ |
-+			       IB_ACCESS_REMOTE_ATOMIC))
-+		mr->ib_mr.rkey = mr->ib_mr.lkey;
-+
-+	return &mr->ib_mr;
-+
-+free_mrw:
-+	bng_sp_free_mrw(sp_res, &mr->sp_mr);
-+free_mr:
-+	kfree(mr);
-+	return ERR_PTR(rc);
-+}
-+
-+struct ib_mr *bng_re_alloc_mr(struct ib_pd *ib_pd, enum ib_mr_type type,
-+			      u32 max_num_sg)
-+{
-+	struct bng_re_pd *pd = container_of(ib_pd, struct bng_re_pd, ib_pd);
-+	struct bng_re_dev *rdev = pd->rdev;
-+	struct bng_re_res *sp_res;
-+	struct bng_re_mr *mr = NULL;
-+	int rc;
-+
-+	if (type != IB_MR_TYPE_MEM_REG) {
-+		ibdev_dbg(&rdev->ibdev, "MR type 0x%x not supported\n", type);
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	if (!max_num_sg || max_num_sg > MAX_PBL_LVL_1_PGS) {
-+		ibdev_dbg(&rdev->ibdev, "Max SG %u not in range 1..%d\n",
-+			  max_num_sg, MAX_PBL_LVL_1_PGS);
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	mr = kzalloc_obj(*mr, GFP_KERNEL);
-+	if (!mr)
-+		return ERR_PTR(-ENOMEM);
-+
-+	mr->rdev = rdev;
-+	mr->sp_mr.pd = &pd->sp_pd;
-+	mr->sp_mr.access_flags = BNG_RE_FR_PMR;
-+	mr->sp_mr.type = CMDQ_ALLOCATE_MRW_MRW_FLAGS_PMR;
-+
-+	sp_res = &rdev->bng_res;
-+	rc = bng_sp_alloc_mrw(sp_res, &mr->sp_mr);
-+	if (rc) {
-+		ibdev_err(&rdev->ibdev, "Allocate MR failed: %d\n", rc);
-+		goto free_mr;
-+	}
-+
-+	mr->ib_mr.lkey = mr->sp_mr.lkey;
-+	mr->ib_mr.rkey = mr->ib_mr.lkey;
-+
-+	rc = bng_sp_alloc_fast_reg_page_list(sp_res,
-+					     &mr->sp_frpl, max_num_sg);
-+	if (rc) {
-+		ibdev_err(&rdev->ibdev,
-+			  "Failed to allocate HW FR page list: %d\n", rc);
-+		goto free_mrw;
-+	}
-+
-+	mr->pages = kcalloc(mr->sp_frpl.max_pg_ptrs, sizeof(*mr->pages),
-+			    GFP_KERNEL);
-+	if (!mr->pages) {
-+		rc = -ENOMEM;
-+		goto free_frpl;
-+	}
-+
-+	return &mr->ib_mr;
-+
-+free_frpl:
-+	bng_sp_free_fast_reg_page_list(sp_res, &mr->sp_frpl);
-+free_mrw:
-+	bng_sp_free_mrw(sp_res, &mr->sp_mr);
-+free_mr:
-+	kfree(mr);
-+	return ERR_PTR(rc);
-+}
-+
-+static int bng_re_set_page(struct ib_mr *ib_mr, u64 addr)
-+{
-+	struct bng_re_mr *mr = container_of(ib_mr, struct bng_re_mr, ib_mr);
-+
-+	if (unlikely(mr->npages == mr->sp_frpl.max_pg_ptrs))
-+		return -ENOMEM;
-+
-+	mr->pages[mr->npages++] = addr;
++	sginfo->umem = umem;
++	sginfo->npages = ib_umem_num_dma_blocks(umem, page_size);
++	sginfo->pgsize = page_size;
++	sginfo->pgshft = __builtin_ctz(page_size);
 +	return 0;
 +}
 +
-+int bng_re_map_mr_sg(struct ib_mr *ib_mr, struct scatterlist *sg, int sg_nents,
-+		     unsigned int *sg_offset)
++int bng_re_create_user_cq(struct ib_cq *ibcq, const struct ib_cq_init_attr *attr,
++			  struct uverbs_attr_bundle *attrs)
 +{
-+	struct bng_re_mr *mr = container_of(ib_mr, struct bng_re_mr, ib_mr);
++	struct bng_re_cq *cq = container_of(ibcq, struct bng_re_cq, ib_cq);
++	struct bng_re_dev *rdev = to_bng_re_dev(ibcq->device, ibdev);
++	struct ib_udata *udata = &attrs->driver_udata;
++	struct bng_re_ucontext *uctx =
++		rdma_udata_to_drv_context(udata, struct bng_re_ucontext, ib_uctx);
++	struct bng_re_dev_attr *dev_attr = rdev->dev_attr;
++	struct bng_re_cq_resp resp = {};
++	struct bng_re_cq_req req;
++	int rc, entries;
 +
-+	mr->npages = 0;
-+	return ib_sg_to_pages(ib_mr, sg, sg_nents, sg_offset, bng_re_set_page);
-+}
++	if (attr->flags)
++		return -EOPNOTSUPP;
 +
-+static struct ib_mr *__bng_re_user_reg_mr(struct ib_pd *ib_pd, u64 length,
-+					  u64 virt_addr, int mr_access_flags,
-+					  struct ib_umem *umem)
-+{
-+	struct bng_re_pd *pd = container_of(ib_pd, struct bng_re_pd, ib_pd);
-+	struct bng_re_dev *rdev = pd->rdev;
-+	unsigned long page_size;
-+	struct bng_re_mr *mr;
-+	u32 umem_pgs;
-+	int rc;
-+
-+	if (length > BNG_RE_MAX_MR_SIZE) {
-+		ibdev_err(&rdev->ibdev, "MR Size: %llu > Max supported:%llu\n",
-+			  (unsigned long long)length,
-+			  (unsigned long long)BNG_RE_MAX_MR_SIZE);
-+		return ERR_PTR(-EINVAL);
++	/* Check for valid CQ entries */
++	if (attr->cqe > dev_attr->max_cq_wqes) {
++		ibdev_dbg(&rdev->ibdev,
++			  "Failed to create CQ, cqe:%d max_cq_wqes:%d",
++			  attr->cqe, dev_attr->max_cq_wqes);
++		return -EINVAL;
 +	}
 +
-+	page_size = ib_umem_find_best_pgsz(umem, BNG_RE_PAGE_SIZE_SUPPORTED, virt_addr);
-+	if (!page_size) {
-+		ibdev_err(&rdev->ibdev, "umem page size unsupported!\n");
-+		return ERR_PTR(-EINVAL);
-+	}
++	cq->rdev = rdev;
++	spin_lock_init(&cq->cq_lock);
 +
-+	umem_pgs = ib_umem_num_dma_blocks(umem, page_size);
++	entries = bng_re_init_depth(attr->cqe + 1, uctx);
++	/* Power-of-two rounding can exceed the device limit. */
++	if (entries > dev_attr->max_cq_wqes + 1)
++		entries = dev_attr->max_cq_wqes + 1;
 +
-+	mr = kzalloc_obj(*mr, GFP_KERNEL);
-+	if (!mr)
-+		return ERR_PTR(-ENOMEM);
-+
-+	mr->rdev = rdev;
-+	mr->sp_mr.pd = &pd->sp_pd;
-+	mr->sp_mr.access_flags = __from_ib_access_flags(mr_access_flags);
-+	mr->sp_mr.type = CMDQ_ALLOCATE_MRW_MRW_FLAGS_MR;
-+	/* Default to MAX level so zero-length MRs skip PBL dereferencing */
-+	mr->sp_mr.hwq.level = BNG_PBL_LVL_MAX;
-+
-+	if (!_is_alloc_mr_unified(rdev->dev_attr)) {
-+		rc = bng_sp_alloc_mrw(&rdev->bng_res, &mr->sp_mr);
-+		if (rc) {
-+			ibdev_err(&rdev->ibdev, "Failed to allocate MR rc = %d\n", rc);
-+			goto free_mr;
-+		}
-+	} else {
-+		mr->sp_mr.flags = CMDQ_REGISTER_MR_FLAGS_ALLOC_MR;
-+	}
-+	mr->ib_umem = umem;
-+	mr->sp_mr.va = virt_addr;
-+	mr->sp_mr.total_size = length;
-+
-+	if (mr_access_flags & IB_ACCESS_RELAXED_ORDERING)
-+		bng_re_check_and_set_relaxed_ordering(rdev, &mr->sp_mr);
-+
-+	rc = bng_sp_reg_mr(&rdev->bng_res, &mr->sp_mr, umem,
-+			   umem_pgs, page_size,
-+			   _is_alloc_mr_unified(rdev->dev_attr));
-+	if (rc) {
-+		ibdev_err(&rdev->ibdev, "Failed to register user MR - rc = %d\n", rc);
-+		/* Key was only explicitly allocated for non-unified MRs */
-+		if (!_is_alloc_mr_unified(rdev->dev_attr))
-+			bng_sp_free_mrw(&rdev->bng_res, &mr->sp_mr);
-+		goto free_mr;
-+	}
-+
-+	mr->ib_mr.lkey = mr->sp_mr.lkey;
-+	mr->ib_mr.rkey = mr->sp_mr.lkey;
-+
-+	return &mr->ib_mr;
-+
-+free_mr:
-+	kfree(mr);
-+	return ERR_PTR(rc);
-+}
-+
-+struct ib_mr *bng_re_reg_user_mr(struct ib_pd *ib_pd, u64 start, u64 length,
-+				 u64 virt_addr, int mr_access_flags,
-+				 struct ib_dmah *dmah,
-+				 struct ib_udata *udata)
-+{
-+	struct bng_re_pd *pd = container_of(ib_pd, struct bng_re_pd, ib_pd);
-+	struct bng_re_dev *rdev = pd->rdev;
-+	struct ib_umem *umem;
-+	struct ib_mr *ib_mr;
-+	int rc;
-+
-+	rc = ib_is_udata_in_empty(udata);
++	rc = ib_copy_validate_udata_in(udata, req, cq_va);
 +	if (rc)
-+		return ERR_PTR(rc);
++		return rc;
 +
-+	umem = ib_umem_get_va(&rdev->ibdev, start, length, mr_access_flags);
-+	if (IS_ERR(umem))
-+		return ERR_CAST(umem);
++	/* Honors the core CQ buffer attributes (VA/FD/UMEM) and falls back to
++	 * the VA passed in the driver udata.
++	 */
++	cq->umem = ib_umem_get_cq_buf_or_va(&rdev->ibdev, attrs, req.cq_va,
++					    entries * sizeof(struct cq_base),
++					    IB_ACCESS_LOCAL_WRITE);
++	if (IS_ERR(cq->umem))
++		return PTR_ERR(cq->umem);
 +
-+	ib_mr = __bng_re_user_reg_mr(ib_pd, length, virt_addr, mr_access_flags, umem);
-+	if (IS_ERR(ib_mr))
-+		ib_umem_release(umem);
-+	return ib_mr;
-+}
++	rc = bng_re_setup_sginfo(rdev, cq->umem, &cq->sp_cq.sg_info);
++	if (rc)
++		goto free_umem;
 +
-+struct ib_mr *bng_re_reg_user_mr_dmabuf(struct ib_pd *ib_pd, u64 start,
-+					u64 length, u64 virt_addr, int fd,
-+					int mr_access_flags,
-+					struct ib_dmah *dmah,
-+					struct uverbs_attr_bundle *attrs)
-+{
-+	struct bng_re_pd *pd = container_of(ib_pd, struct bng_re_pd, ib_pd);
-+	struct bng_re_dev *rdev = pd->rdev;
-+	struct ib_umem_dmabuf *umem_dmabuf;
-+	struct ib_umem *umem;
-+	struct ib_mr *ib_mr;
-+
-+	ibdev_dbg(&rdev->ibdev, "Register user DMA-BUF MR\n");
-+
-+	umem_dmabuf = ib_umem_dmabuf_get_pinned(&rdev->ibdev, start, length,
-+						fd, mr_access_flags);
-+	if (IS_ERR(umem_dmabuf))
-+		return ERR_CAST(umem_dmabuf);
-+
-+	umem = &umem_dmabuf->umem;
-+
-+	ib_mr = __bng_re_user_reg_mr(ib_pd, length, virt_addr, mr_access_flags, umem);
-+	if (IS_ERR(ib_mr)) {
-+		ib_umem_release(umem);
-+		return ib_mr;
++	cq->sp_cq.dpi = &uctx->dpi;
++	cq->sp_cq.max_wqe = entries;
++	cq->sp_cq.nq = bng_re_get_nq(rdev);
++	if (!cq->sp_cq.nq) {
++		ibdev_err(&rdev->ibdev, "Failed to create CQ, no NQ available");
++		rc = -ENODEV;
++		goto free_umem;
++	}
++	cq->sp_cq.cnq_hw_ring_id = cq->sp_cq.nq->ring_id;
++	rc = bng_sp_create_cq(&rdev->bng_res, &cq->sp_cq);
++	if (rc) {
++		ibdev_err(&rdev->ibdev, "Failed to create HW CQ");
++		bng_re_put_nq(rdev, cq->sp_cq.nq);
++		/* After a timeout FW may still DMA: keep the pages pinned */
++		if (bng_re_fw_may_own(&rdev->rcfw, rc))
++			return rc;
++		goto free_umem;
 +	}
 +
-+	return ib_mr;
++	mutex_init(&cq->resize_lock);
++	cq->ib_cq.cqe = entries;
++
++	/*
++	 * CQ toggle page support (the comp_mask flag in the ABI and the
++	 * matching mmap of the toggle page) will be added in the next patch
++	 * series. Until then resp.comp_mask stays 0, so userspace will not
++	 * request the page.
++	 */
++	resp.cqid = cq->sp_cq.id;
++	resp.tail = cq->sp_cq.hwq.cons;
++	resp.phase = cq->sp_cq.period;
++	resp.rsvd = 0;
++	rc = ib_respond_udata(udata, resp);
++	if (rc) {
++		/* User-triggerable: a bad response buffer */
++		ibdev_dbg(&rdev->ibdev, "Failed to copy CQ udata");
++		goto destroy_cq;
++	}
++
++	return 0;
++
++destroy_cq:
++	mutex_destroy(&cq->resize_lock);
++	bng_re_cq_detach_nq(cq);
++	/* On failure FW may still DMA: keep the pages pinned */
++	if (bng_sp_destroy_cq(&rdev->bng_res, &cq->sp_cq))
++		return rc;
++free_umem:
++	ib_umem_release(cq->umem);
++	return rc;
 +}
 +
-+int bng_re_dereg_mr(struct ib_mr *ib_mr, struct ib_udata *udata)
++int bng_re_create_cq(struct ib_cq *ibcq, const struct ib_cq_init_attr *attr,
++		     struct uverbs_attr_bundle *attrs)
 +{
-+	struct bng_re_mr *mr = container_of(ib_mr, struct bng_re_mr, ib_mr);
-+	struct bng_re_dev *rdev = mr->rdev;
-+	struct bng_re_res *sp_res;
++	struct bng_re_cq *cq = container_of(ibcq, struct bng_re_cq, ib_cq);
++	struct bng_re_dev *rdev = to_bng_re_dev(ibcq->device, ibdev);
++	struct bng_re_dev_attr *dev_attr = rdev->dev_attr;
++	int rc, depth;
++
++	/*
++	 * The ib_wc translation in bng_re_poll_cq() is added in the next
++	 * patch series. Until then a kernel CQ can be created, armed and
++	 * destroyed, but polling it returns no completions. bng_re provides
++	 * no post_send/post_recv yet, so ib-core does not treat it as a
++	 * kernel verbs provider and no in-kernel ULP attaches to it.
++	 */
++	ibdev_warn_ratelimited(&rdev->ibdev,
++			"kernel CQ completions are not supported yet\n");
++
++	if (attr->flags) {
++		rc = -EOPNOTSUPP;
++		goto cq_fail;
++	}
++
++	/* Check for valid CQ entries */
++	if (attr->cqe > dev_attr->max_cq_wqes) {
++		ibdev_err(&rdev->ibdev,
++			  "Failed to create CQ, cqe:%d max_cq_wqes:%d",
++			  attr->cqe, dev_attr->max_cq_wqes);
++		rc = -EINVAL;
++		goto cq_fail;
++	}
++
++	cq->rdev = rdev;
++	spin_lock_init(&cq->cq_lock);
++
++	depth = attr->cqe + 1;
++	cq->sp_cq.sg_info.pgsize = SZ_4K;
++	cq->sp_cq.dpi = &rdev->dpi_privileged;
++	cq->sp_cq.max_wqe = depth;
++	cq->sp_cq.nq = bng_re_get_nq(rdev);
++	if (!cq->sp_cq.nq) {
++		ibdev_err(&rdev->ibdev, "Failed to create CQ, no NQ available");
++		rc = -ENODEV;
++		goto cq_fail;
++	}
++	cq->sp_cq.cnq_hw_ring_id = cq->sp_cq.nq->ring_id;
++
++	rc = bng_sp_create_cq(&rdev->bng_res, &cq->sp_cq);
++	if (rc) {
++		ibdev_err(&rdev->ibdev, "Failed to create HW CQ");
++		goto create_cq_fail;
++	}
++
++	mutex_init(&cq->resize_lock);
++	cq->ib_cq.cqe = depth;
++	return 0;
++
++create_cq_fail:
++	bng_re_put_nq(rdev, cq->sp_cq.nq);
++cq_fail:
++	return rc;
++}
++
++int bng_re_resize_cq(struct ib_cq *ibcq, unsigned int cqe, struct ib_udata *udata)
++{
++	struct bng_re_sg_info sg_info = {};
++	struct bng_re_ucontext *uctx = NULL;
++	struct bng_re_dpi *orig_dpi = NULL;
++	struct bng_re_dev_attr *dev_attr;
++	struct bng_re_resize_cq_req req;
++	struct bng_re_dev *rdev;
++	struct bng_re_cq *cq;
++	int rc, entries;
++
++	cq =  container_of(ibcq, struct bng_re_cq, ib_cq);
++	rdev = cq->rdev;
++	dev_attr = rdev->dev_attr;
++	if (!ibcq->uobject || !udata) {
++		ibdev_dbg(&rdev->ibdev, "Kernel CQ Resize not supported");
++		rc = -EOPNOTSUPP;
++		goto resize_fail;
++	}
++
++	rc = ib_copy_validate_udata_in(udata, req, cq_va);
++	if (rc)
++		goto resize_fail;
++
++	/* There is no driver response data */
++	rc = ib_respond_empty_udata(udata);
++	if (rc)
++		goto resize_fail;
++
++	/* All failures below are user-triggerable: log at debug level only */
++	mutex_lock(&cq->resize_lock);
++	if (cq->resize_umem) {
++		ibdev_dbg(&rdev->ibdev, "Resize CQ %#x failed - Busy",
++			  cq->sp_cq.id);
++		mutex_unlock(&cq->resize_lock);
++		rc = -EBUSY;
++		goto resize_fail;
++	}
++
++	/* Check the requested cq depth out of supported depth */
++	if (cqe < 1 || cqe > dev_attr->max_cq_wqes) {
++		ibdev_dbg(&rdev->ibdev, "Resize CQ %#x failed - out of range cqe %d",
++			  cq->sp_cq.id, cqe);
++		mutex_unlock(&cq->resize_lock);
++		rc = -EINVAL;
++		goto resize_fail;
++	}
++
++	uctx = rdma_udata_to_drv_context(udata, struct bng_re_ucontext, ib_uctx);
++	entries = bng_re_init_depth(cqe + 1, uctx);
++	if (entries > dev_attr->max_cq_wqes + 1)
++		entries = dev_attr->max_cq_wqes + 1;
++
++	/* Check to see if the new requested size can be handled by already
++	 * existing CQ
++	 */
++	if (entries == cq->ib_cq.cqe) {
++		ibdev_dbg(&rdev->ibdev, "CQ is already at size %d", cqe);
++		mutex_unlock(&cq->resize_lock);
++		return 0;
++	}
++
++	cq->resize_umem = ib_umem_get_va(&rdev->ibdev, req.cq_va,
++					 entries * sizeof(struct cq_base),
++					 IB_ACCESS_LOCAL_WRITE);
++	if (IS_ERR(cq->resize_umem)) {
++		rc = PTR_ERR(cq->resize_umem);
++		ibdev_dbg(&rdev->ibdev, "ib_umem_get_va failed! rc = %pe\n",
++			  cq->resize_umem);
++		cq->resize_umem = NULL;
++		goto udata_fail;
++	}
++
++	cq->resize_cqe = entries;
++	memcpy(&sg_info, &cq->sp_cq.sg_info, sizeof(sg_info));
++	orig_dpi = cq->sp_cq.dpi;
++
++	rc = bng_re_setup_sginfo(rdev, cq->resize_umem, &cq->sp_cq.sg_info);
++	if (rc)
++		goto udata_fail;
++	cq->sp_cq.dpi = &uctx->dpi;
++
++	rc = bng_sp_resize_cq(&rdev->bng_res, &cq->sp_cq, entries);
++	if (bng_re_fw_may_own(&rdev->rcfw, rc)) {
++		/*
++		 * FW may still switch rings: keep the new one pending until
++		 * destroy_cq frees it.
++		 */
++		ibdev_err_ratelimited(&rdev->ibdev, "Resize HW CQ %#x timed out",
++				      cq->sp_cq.id);
++		cq->resize_timedout = true;
++		memcpy(&cq->sp_cq.sg_info, &sg_info, sizeof(sg_info));
++		cq->sp_cq.dpi = orig_dpi;
++		mutex_unlock(&cq->resize_lock);
++		return rc;
++	}
++	if (rc) {
++		ibdev_err_ratelimited(&rdev->ibdev, "Resize HW CQ %#x failed!",
++				      cq->sp_cq.id);
++		goto udata_fail;
++	}
++
++	cq->ib_cq.cqe = cq->resize_cqe;
++	mutex_unlock(&cq->resize_lock);
++	return 0;
++
++udata_fail:
++	if (cq->resize_umem) {
++		ib_umem_release(cq->resize_umem);
++		cq->resize_umem = NULL;
++		cq->resize_cqe = 0;
++		memcpy(&cq->sp_cq.sg_info, &sg_info, sizeof(sg_info));
++		cq->sp_cq.dpi = orig_dpi;
++	}
++	mutex_unlock(&cq->resize_lock);
++resize_fail:
++	return rc;
++}
++
++int bng_re_req_notify_cq(struct ib_cq *ib_cq,
++			 enum ib_cq_notify_flags ib_cqn_flags)
++{
++	struct bng_re_cq *cq = container_of(ib_cq, struct bng_re_cq, ib_cq);
++	unsigned long flags;
++	int type = 0;
++
++	/*
++	 * A user CQ is armed by the user library through its own doorbell
++	 * page, with the consumer index only it knows. The kernel has no
++	 * valid cons/epoch for a user ring, so don't ring an ARM doorbell
++	 * on its behalf.
++	 */
++	if (cq->umem)
++		return -EOPNOTSUPP;
++
++	/* Trigger on the very next completion */
++	if (ib_cqn_flags & IB_CQ_NEXT_COMP)
++		type = DBC_DBC_TYPE_CQ_ARMALL;
++	/* Trigger on the next solicited completion */
++	else if (ib_cqn_flags & IB_CQ_SOLICITED)
++		type = DBC_DBC_TYPE_CQ_ARMSE;
++
++	/*
++	 * IB_CQ_REPORT_MISSED_EVENTS is not reported yet: bng_re_poll_cq()
++	 * does not consume kernel CQEs, so a positive return would make
++	 * ib_cq_poll_work() requeue itself forever.
++	 */
++	spin_lock_irqsave(&cq->cq_lock, flags);
++	bng_fp_req_notify_cq(&cq->sp_cq, type);
++	spin_unlock_irqrestore(&cq->cq_lock, flags);
++	return 0;
++}
++
++/* Called by ib_free_cq() before it cancels the CQ poll work */
++int bng_re_pre_destroy_cq(struct ib_cq *ib_cq)
++{
++	bng_re_cq_detach_nq(container_of(ib_cq, struct bng_re_cq, ib_cq));
++	return 0;
++}
++
++int bng_re_destroy_cq(struct ib_cq *ib_cq, struct ib_udata *udata)
++{
++	struct bng_re_dev *rdev;
++	struct bng_re_cq *cq;
 +	int rc;
 +
-+	sp_res = &rdev->bng_res;
++	cq = container_of(ib_cq, struct bng_re_cq, ib_cq);
++	rdev = cq->rdev;
 +
-+	/* If firmware did not confirm the key is gone, the MR may still be
-+	 * live and able to DMA into the pinned pages. Keep the MR, its PBL and
-+	 * the umem intact rather than hand them back for reuse. The core
-+	 * retries only an explicit dereg from userspace, otherwise they stay
-+	 * allocated.
-+	 */
-+	rc = bng_sp_free_mrw(sp_res, &mr->sp_mr);
++	/* destroy_cq takes no driver request data and returns none */
++	rc = ib_no_udata_io(udata);
++	if (rc)
++		return rc;
++
++	/* ib_free_cq() did this in pre_destroy_cq(); other destroy paths didn't */
++	bng_re_cq_detach_nq(cq);
++
++	/* On failure FW may still DMA into the CQ memory: don't free it */
++	rc = bng_sp_destroy_cq(&rdev->bng_res, &cq->sp_cq);
 +	if (rc) {
-+		ibdev_err(&rdev->ibdev, "Dereg MR failed: %d\n", rc);
++		ibdev_err(&rdev->ibdev, "Failed to destroy HW CQ %#x rc %d",
++			  cq->sp_cq.id, rc);
 +		return rc;
 +	}
 +
-+	/* Free page list if it was allocated for fast registration */
-+	if (mr->pages) {
-+		bng_sp_free_fast_reg_page_list(sp_res, &mr->sp_frpl);
-+		kfree(mr->pages);
++	/* HW is done with the CQ now: release what a pending resize left behind */
++	mutex_lock(&cq->resize_lock);
++	if (cq->resize_umem) {
++		/* resize was issued but never completed from poll_cq */
++		bng_re_free_hwq(&rdev->bng_res, &cq->sp_cq.resize_hwq);
++		ib_umem_release(cq->resize_umem);
++		cq->resize_umem = NULL;
 +	}
++	mutex_unlock(&cq->resize_lock);
++	mutex_destroy(&cq->resize_lock);
 +
-+	ib_umem_release(mr->ib_umem);
-+
-+	kfree(mr);
++	if (cq->umem)
++		ib_umem_release(cq->umem);
 +
 +	return 0;
 +}
++
++/* Called with resize_lock held and a resize pending */
++static void bng_re_resize_cq_complete(struct bng_re_cq *cq)
++{
++	struct bng_re_dev *rdev = cq->rdev;
++	struct bng_re_hwq old_hwq = {};
++	unsigned long flags;
++
++	/* cq->hwq and cq->dbinfo are serialized by cq_lock */
++	spin_lock_irqsave(&cq->cq_lock, flags);
++	bng_sp_resize_cq_complete(&cq->sp_cq, &old_hwq);
++	cq->sp_cq.max_wqe = cq->resize_cqe;
++	spin_unlock_irqrestore(&cq->cq_lock, flags);
++
++	bng_re_free_hwq(&rdev->bng_res, &old_hwq);
++	ib_umem_release(cq->umem);
++	cq->umem = cq->resize_umem;
++	cq->resize_umem = NULL;
++	cq->resize_cqe = 0;
++}
++
++int bng_re_poll_cq(struct ib_cq *ibcq, int num_entries, struct ib_wc *wc)
++{
++	struct bng_re_cq *cq =
++		container_of(ibcq, struct bng_re_cq, ib_cq);
++
++	/*
++	 * User CQ: the only processing done here is to complete a pending
++	 * resize, which the user library requests once it has consumed the
++	 * CUT_OFF CQE of the old ring. Freeing the old ring is safe whenever
++	 * this is called: FW completes RESIZE_CQ only after HW has written
++	 * the CUT_OFF CQE and switched the CQ context to the new ring, so HW
++	 * no longer accesses the old ring.
++	 */
++	if (cq->umem) {
++		/*
++		 * Safe to sleep here: this path only runs for user
++		 * (umem-backed) CQs, whose poll_cq always runs in process
++		 * context via ib_uverbs_poll_cq(). A future kernel CQ poll
++		 * path must stay atomic-context safe - don't block there.
++		 */
++		mutex_lock(&cq->resize_lock);
++		if (cq->resize_umem && !cq->resize_timedout)
++			bng_re_resize_cq_complete(cq);
++		mutex_unlock(&cq->resize_lock);
++		return 0;
++	}
++
++	/*
++	 * Kernel CQ completions are not supported yet: ib_wc translation is
++	 * added in the next patch series. Until then neither drain the HW ring
++	 * nor report completions: wc[] is never populated, and a positive
++	 * return would make __ib_process_cq() call wr_cqe->done() on garbage.
++	 */
++	return 0;
++}
 diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.h b/drivers/infiniband/hw/bng_re/bng_verbs.h
-index d73ffb34a56e..eedb01a7aded 100644
+index eedb01a7aded..b11294558e8d 100644
 --- a/drivers/infiniband/hw/bng_re/bng_verbs.h
 +++ b/drivers/infiniband/hw/bng_re/bng_verbs.h
-@@ -34,6 +34,16 @@ struct bng_re_pd {
- 	struct bng_sp_pd	sp_pd;
+@@ -44,6 +44,28 @@ struct bng_re_mr {
+ 	struct bng_re_frpl	sp_frpl;
  };
  
-+struct bng_re_mr {
++struct bng_re_cq {
++	struct ib_cq		ib_cq;
 +	struct bng_re_dev	*rdev;
-+	struct ib_mr		ib_mr;
-+	struct ib_umem		*ib_umem;
-+	struct bng_re_mrw	sp_mr;
-+	u32			npages;
-+	u64			*pages;
-+	struct bng_re_frpl	sp_frpl;
++	/* Protects sp_cq.dbinfo/toggle and the sp_cq.hwq switch */
++	spinlock_t		cq_lock;
++	struct bng_sp_cq	sp_cq;
++	struct ib_umem		*umem;
++	struct ib_umem		*resize_umem;
++	int			resize_cqe;
++	/* RESIZE_CQ timed out: the resize stays pending until destroy */
++	bool			resize_timedout;
++	/* Protects umem and the resize_* fields between resize and poll_cq */
++	struct mutex		resize_lock;
 +};
++
++static inline u32 bng_re_init_depth(u32 ent, struct bng_re_ucontext *uctx)
++{
++	/* @ent must be non-zero: roundup_pow_of_two(0) is undefined */
++	return uctx ? (uctx->cmask & BNG_RE_UCNTX_CMASK_POW2_DISABLED) ?
++				   ent : roundup_pow_of_two(ent) : ent;
++}
 +
  int bng_re_query_device(struct ib_device *ibdev, struct ib_device_attr *ib_attr,
  			struct ib_udata *udata);
  int bng_re_modify_device(struct ib_device *ibdev, int device_modify_mask,
-@@ -55,4 +65,21 @@ int bng_re_add_gid(const struct ib_gid_attr *attr, void **context);
- int bng_re_del_gid(const struct ib_gid_attr *attr, void **context);
- int bng_re_alloc_pd(struct ib_pd *ib_pd, struct ib_udata *udata);
- int bng_re_dealloc_pd(struct ib_pd *ib_pd, struct ib_udata *udata);
-+
-+struct ib_mr *bng_re_alloc_mr(struct ib_pd *ib_pd, enum ib_mr_type type,
-+			      u32 max_num_sg);
-+int bng_re_map_mr_sg(struct ib_mr *ib_mr, struct scatterlist *sg, int sg_nents,
-+		     unsigned int *sg_offset);
-+int bng_re_dereg_mr(struct ib_mr *ib_mr, struct ib_udata *udata);
-+struct ib_mr *bng_re_get_dma_mr(struct ib_pd *ib_pd, int mr_access_flags);
-+struct ib_mr *bng_re_reg_user_mr(struct ib_pd *ib_pd, u64 start, u64 length,
-+				 u64 virt_addr, int mr_access_flags,
-+				 struct ib_dmah *dmah,
-+				 struct ib_udata *udata);
-+struct ib_mr *bng_re_reg_user_mr_dmabuf(struct ib_pd *ib_pd, u64 start,
-+					u64 length, u64 virt_addr,
-+					int fd, int mr_access_flags,
-+					struct ib_dmah *dmah,
-+					struct uverbs_attr_bundle *attrs);
-+
+@@ -81,5 +103,15 @@ struct ib_mr *bng_re_reg_user_mr_dmabuf(struct ib_pd *ib_pd, u64 start,
+ 					int fd, int mr_access_flags,
+ 					struct ib_dmah *dmah,
+ 					struct uverbs_attr_bundle *attrs);
++int bng_re_create_cq(struct ib_cq *ibcq, const struct ib_cq_init_attr *attr,
++		     struct uverbs_attr_bundle *attrs);
++int bng_re_create_user_cq(struct ib_cq *ibcq, const struct ib_cq_init_attr *attr,
++			  struct uverbs_attr_bundle *attrs);
++int bng_re_resize_cq(struct ib_cq *ibcq, unsigned int cqe, struct ib_udata *udata);
++int bng_re_req_notify_cq(struct ib_cq *ib_cq,
++			 enum ib_cq_notify_flags ib_cqn_flags);
++int bng_re_pre_destroy_cq(struct ib_cq *cq);
++int bng_re_destroy_cq(struct ib_cq *cq, struct ib_udata *udata);
++int bng_re_poll_cq(struct ib_cq *ib_cq, int num_entries, struct ib_wc *wc);
+ 
  #endif /* __BNG_RE_VERBS_H__ */
+diff --git a/include/uapi/rdma/bng_re-abi.h b/include/uapi/rdma/bng_re-abi.h
+index 3f571fd35a23..ebf2ff965fc9 100644
+--- a/include/uapi/rdma/bng_re-abi.h
++++ b/include/uapi/rdma/bng_re-abi.h
+@@ -44,4 +44,22 @@ struct bng_re_pd_resp {
+ 	__u32 comp_mask;
+ };
+ 
++struct bng_re_cq_req {
++	__aligned_u64 cq_va;
++	/* Not used yet; will be used in a future series */
++	__aligned_u64 cq_handle;
++};
++
++struct bng_re_cq_resp {
++	__u32 cqid;
++	__u32 tail;
++	__u32 phase;
++	__u32 rsvd;
++	__aligned_u64 comp_mask;
++};
++
++struct bng_re_resize_cq_req {
++	__aligned_u64 cq_va;
++};
++
+ #endif /* __BNG_RE_UVERBS_ABI_H__*/
 -- 
 2.43.5
 
