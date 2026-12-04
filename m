@@ -1,44 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401660;
-	b=u0UL2nzsn/Va+MWXPRD8CG76+UOEVwtFRl3s4JsoPrZ2SZg1VkQlWD6s5YRBr5NOc/j9
-	 UAQTTPnyQGfgkMhgVIc8rvp1855GCTBB7xv1JRBiIC28JpId8HJo4sZTYt8o+bxlgRK6P
-	 BynflMzCDCG9FyFYNTniG7btSvahQDO5U86aE/Z/nSlkhzNZGFcFPnLpp5paLmoOzMhHG
-	 SPVRsGofsF82NuneLQU1U5TxJ6J3FVI6GsrORqlG86+TMB5NgHpPIkgjtIF+YiNECWVxP
-	 E+TSyymIvQiMHoxsWvA5XQHIRL7mUzsRlmHEM49laz9SjHjGeGBMILAJTz3VxcMQlAQ==
+	t=1796401669;
+	b=NDUiebZXwMaS4BaDUKyyVbojguGVIypaIgkNXclYb4s87XTo3R2mAqc2goYo66Ow5gCH
+	 jOoJJqpZZNi3uCfKZXBukjXBlZCx47zF+O5+pec+gbGc/czfF/y9WnVuRVbGrHAK9mTbR
+	 0Mduks25r6+GQYMkaDPSEiM8WUWCzJd+dd1V10OGLZTtOp0oeE+LKhrbePpWng4xE5liM
+	 JUdMsubzdOf7AsK3+6ZYL9IiO9Ql3msScQ9VkMH4xYJFUpMHWkZ1XVao4e+xy1GxZYcst
+	 bpi4v3pKNTC1EAsbb4myE57Jmc4e/Cg2qGCZGlDD72lFSOYhprS1pmA1DSZj1PvlU1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401669;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2LMkYRTeqw34yFVH5rmu3fod1f0Y7ynxU6iL2gWVyCg=;
-	b=x16p3MgdjjwzirBjaUtkaFEikgaQSLhdLtNs+Gvw6QvBtNqFFqM1m2oYITOxO8HcFk+o
-	 PHy22YGU1QEPb/gMD8m74rl6vUYNtSlYXLsDxBsPj7pRjcDnWo0Pm7/qGa3QYIASxnOH/
-	 2hukBrCefHHzOer9apm0jHTPZ6YsT0KqtmKSviGsCxmc306INxnrnH+bbh4lmcbr96mGN
-	 /W418CJ10H6NmbZqQaPZiMle0gJEatAJzes1+g8aYWz054siucM8aw2KxMEr784OIL4AS
-	 YM2AOUVoyGVAwBpX8c36Ps+19Nb/V4j2zOHMBTz/dXb6RX891LMNHIdNbzqocKaH8nA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B90dl92Q6oxlQ8EoAjvaPv119jXUayFy3mIScaSSNko=;
+	b=U6W5zZ47YlprrpZvhygBFe38m/Tpra4kVZrewUUtsQnFGpTq4lUoQkCja7XMs3strWP6
+	 4fviuvLV/yNDXj8fDyOH7++LqAlWCk8JdIp585z/CnWpgtEozzhQ1efmjeAJpPh9C21hv
+	 gPcLoRn7hIpJ/sUEIHGlFBjHgSzWtSLO3dwak5pbBtdos9w4HTHQ933XGUWZsBWvuZUqS
+	 rewKtn5JRoh8sUZ9P/yum/ZF7PCEm/KiQOk0hrSfAmg0Z+1+9Vvx/RKfJPsZTBqYySXbM
+	 uV8vLlqBYTm+in5ES/SEK7Au8pwKHfpCTh3Tq2ilx6Pch+NB43iiCHPqIwV82M7VYAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJD1gK1c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRIQ3tgW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2460606A32D;
-	Fri,  4 Dec 2026 16:27:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2233606A330;
+	Fri,  4 Dec 2026 16:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJD1gK1c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E28DB1F000CE;
-	Fri,  4 Dec 2026 16:27:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRIQ3tgW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3491F0092C;
+	Fri,  4 Dec 2026 16:27:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401660;
-	bh=2LMkYRTeqw34yFVH5rmu3fod1f0Y7ynxU6iL2gWVyCg=;
-	h=From:To:Cc:Subject:Date;
-	b=iJD1gK1cyjVTP99/t65IkSxk8dRhfSko2xbTSAk93edhJOfmQ0jPixsHcEFHXjsn/
-	 IHKZ0O2rtF9LX4TDZ3dpYUaulyQqN4VkstWU0yXCebIOuJN7o9AKplSXJ0VSn1mqKu
-	 1F3S5Y3ryzaxs5iKB0Nty4qvPoEz2leJrPyb5mRBb+uj/pePc6jYjzbQslJe5d7T8c
-	 wcJ5zsJarMWcwPZQpYFVCnZHXlbwmGCb0Ev7QHzWLJH0UbqqWMkbAuTdwSE2Mt2zaf
-	 1stnjpDZUKKZxSetYmYanR9SA3RS44AqtcZSbOe3jiaV0ULICvWs1c5E4VraTDI7lg
-	 qUdQ3v84MCehA==
+	s=k20260515; t=1796401669;
+	bh=B90dl92Q6oxlQ8EoAjvaPv119jXUayFy3mIScaSSNko=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aRIQ3tgWrI1g0qG/6SbsAI7Gnq4RtsoIzGx5ZGcGRF/o8Bhgq/lpfUA1IiJdA21jc
+	 o43NJI49M5VF5A7TC9p/VMVn3POr5mmsPyvcRILOlE5GGe6pkzRav0oF1Y2pkaw5OF
+	 D9MCnrmjPk4NZx6fFG5X25Jk5noTHEFV9qOaW3tcN/pe0+papY3TPElTxuwfgFwKo/
+	 bqXmemq+45gL8bRI/53aFmhJmFbiUGfOlLXcicgaoJHZfSHtmge0Lb2psaYhibAwNz
+	 xDgKInM873Fai6KDdQKfKa44bGZ/mT5ZBTEKfXeqwcmpdVjiAtJ4sEyceUmULTwE27
+	 j8XciwNQhp2RQ==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -86,10 +87,12 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org
-Subject: [PATCH net-next v2 00/15] xsk: Return UMEM chunks explicitly
-Date: Fri,  4 Dec 2026 17:27:05 +0100
-Message-ID: <20261204162723.755897-1-bjorn@kernel.org>
+Subject: [PATCH net-next v2 01/15] xdp: Let memory providers expose net_iovs to XDP
+Date: Fri,  4 Dec 2026 17:27:06 +0100
+Message-ID: <20261204162723.755897-2-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204162723.755897-1-bjorn@kernel.org>
+References: <20261204162723.755897-1-bjorn@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -102,203 +105,165 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, AF_XDP zero copy fills one UMEM chunk per buffer at the
-UMEM headroom, and each RX descriptor gives its chunk back. Drivers
-carry a second RX path for that layout, and cannot use their own
-buffer sizes or pack small packets into a page.
+Currently, the address helpers give NULL for net_iovs, so XDP cannot
+read them. The AF_XDP provider later in this series backs net_iovs
+with UMEM chunks that XDP must read. As for io_uring zcrx, these are
+user pages pinned with GUP, whose struct page fields mm owns, so they
+cannot be page_pool pages.
 
-This series adds explicit chunk return. With XDP_UMEM_EXPLICIT_RETURN,
-the device lays out buffers in chunks as in pages, so a chunk may hold
-several buffers and a packet may span chunks. Each buffer reaches the
-socket as an RX descriptor. A chunk comes back on a descriptor with
-XDP_RX_CHUNK_RETURNED, or without one once the receiving socket is
-gone. The application cannot influence where packets land, how many
-share a chunk, or the headroom.
+Let a net_iov area offer an XDP view, an address per net_iov that XDP
+may read and write. Add xdp_netmem_address() and xdp_frag_address()
+for drivers and the BPF helpers. They give NULL for a net_iov without
+a view.
 
-The design came out of off-list discussions with Magnus, Maciej,
-Stanislav and Jakub, where Jakub proposed letting the device keep its
-own buffer layout.
+The stack still treats every net_iov as unreadable, so other readers
+get NULL and fail closed. Such buffers must never become skb frags or
+xdp_frames.
 
-The chunks back the bound queue's RX page pools through an AF_XDP
-memory provider, so drivers need no AF_XDP code. fbnic and mlx5 add 54
-and 165 lines, to handle buffers as netmem, refuse settings that the
-provider cannot take and, for mlx5, restart queues with a provider
-bound. A native XDP program steers packets to the socket. The kernel
-keeps nothing in the chunks, as userspace may write them at any time.
+Providers still block native XDP and need header split until the next
+patch adds MP_XDP_ONLY.
 
-The provider takes no lock. The driver uses the queue's buffers from
-one context at a time, its NAPI or an operation that runs only while
-that NAPI cannot use the rings. It runs that NAPI once after the queue
-starts, and passes the buffers only to the queue's socket. That
-context writes every return at once, as the RX ring keeps room for
-each chunk the kernel owes, so packets drop a little before the ring
-is full.
+Signed-off-by: Björn Töpel <bjorn@kernel.org>
+---
 
-This posting drops XDP_PASS and XDP_TX of these buffers. Both need a
-copy, which a follow-up adds. Until then, management traffic should
-use other queues. Sockets transmit in copy mode only.
+Notes (v2changes):
+    Changes in v2:
+    - Rename from "xdp: Let memory providers offer XDP a view of their
+      net_iovs".
+    - Name the provider by what it does, AF_XDP with explicit chunk
+      return, and say that MP_XDP_ONLY comes with the next patch.
+    - Bring the comment on unreadable XDP frags up to date, as XDP reads
+      such frags through the view of their provider (Sashiko).
 
-Performance in Mpps with 4 KiB chunks and preferred busy polling, so
-application and NAPI share one CPU. Native XDP drops each packet and
-AF_XDP sockets only return it, untouched. Min-max of 3 runs, 5 for
-mlx5 XDP_DROP below 300 B; * is within 2% of the offered load, ** a
-PCIe limit (Gen4 x4).
+ include/net/netmem.h |  8 ++++++++
+ include/net/xdp.h    | 47 +++++++++++++++++++++++++++++++++++++++++---
+ net/core/filter.c    |  8 ++++----
+ 3 files changed, 56 insertions(+), 7 deletions(-)
 
-MTU 1500:
-
-                 offered  native        explicit      classic
-  frame   NIC             XDP_DROP      return        zero copy
-  66 B    mlx5   61.0     31.38-32.71   18.19-18.25   23.40-23.87
-          fbnic  65.3     37.68-38.15   26.61-26.96   n/a
-  128 B   mlx5   37.0     31.07-31.27** 18.09-18.28   23.22-23.64
-          fbnic  40.5     37.99-38.21   26.81-27.14   n/a
-  300 B   mlx5   19.3     17.70-17.71** 17.72-17.73** 17.72-17.73**
-          fbnic  17.4     17.38-17.43*  17.41-17.52*  n/a
-  1500 B  mlx5   4.10     4.10*         4.10*         4.09*
-          fbnic  4.04     4.03-4.08*    4.03-4.05*    n/a
-
-MTU 5000, where classic zero copy cannot bind on mlx5; fbnic has none:
-
-                 offered  native        explicit      classic
-  frame   NIC             XDP_DROP      return        zero copy
-  300 B   mlx5   19.3     17.78**       17.21-17.48** n/a
-          fbnic  17.4     17.41-17.48*  17.39-17.46*  n/a
-  1500 B  mlx5   4.10     4.10*         4.10*         n/a
-          fbnic  4.04     4.04-4.06*    4.03-4.04*    n/a
-  3000 B  mlx5   2.07     2.07*         2.07*         n/a
-          fbnic  2.02     2.02*         2.02*         n/a
-  5000 B  mlx5   1.24     1.24*         1.24*         n/a
-          fbnic  1.21     1.20-1.21*    1.20-1.21*    n/a
-
-Native XDP (XDP_DROP, XDP_TX and XDP_REDIRECT), classic AF_XDP and the
-kernel UDP and TCP paths run at the rate of the base on mlx5, fbnic
-and bnxt, within the run-to-run spread.
-
-This series transmits in copy mode; the full branch, with bnxt,
-zero-copy TX and the follow-up optimizations, and its numbers are at
-https://github.com/fb-bjorn/linux/tree/xsk-explicit-return-v2.
-
-Dependencies:
- - "xsk: Keep the shared info of zero-copy buffers in kernel memory",
-   https://lore.kernel.org/netdev/20261204142030.626820-1-bjorn@kernel.org/;
- - "eth: fbnic: Support XDP redirect",
-   https://lore.kernel.org/netdev/20261203180924.3862144-1-bjorn@kernel.org/;
- - "net/mlx5e: Report a down device as -ENETDOWN to queue restarts",
-   https://lore.kernel.org/netdev/20261201113925.1245805-1-bjorn@kernel.org/;
- - "ethtool: Allow the channel count that a memory provider needs",
-   https://lore.kernel.org/netdev/20261201115458.1254880-1-bjorn@kernel.org/;
- - "bpf: Use the checked TCP header length in the syncookie helpers",
-   https://lore.kernel.org/netdev/20261201091755.1130605-1-bjorn@kernel.org/.
-
-v1: https://lore.kernel.org/netdev/20261124112707.118678-1-bjorn@kernel.org/
-
-Changes since v1:
- - v1 was "xsk: Receive in the device's buffer layout". The flags are
-   now XDP_UMEM_EXPLICIT_RETURN and XDP_RX_CHUNK_RETURNED, not
-   XDP_UMEM_DRV_LAYOUT and XDP_RX_CHUNK_FREE, after Magnus. xsk_sink
-   is now xsk_mp, and "sink" is "XDP-only" in kernel names;
- - v1 patch 2 became a net series, see Dependencies, which also moves
-   the shared info of classic zero-copy buffers out of the UMEM,
-   after Maciej;
- - v1 patch 9, fbnic XDP_REDIRECT, is a dependency. v1 patch 11
-   is part of patch 2, and v1 patch 12 is split into patches 10 and
-   11. bnxt, v1 patch 13, comes back in a follow-up, after fixes to
-   its queue restarts. Patches 8, 12 and 13 are new;
- - binding also needs CAP_NET_ADMIN, and XDP_ZEROCOPY fails as
-   XDP_COPY did. Classic zero copy may bind next to an XDP-only
-   provider on another queue;
- - an empty head with metadata reaches the socket as a zero-length
-   first descriptor with XDP_PKT_CONTD. v1 dropped such packets;
- - a returned chunk counts against no page pool, so a restart while
-   bound does not starve the new queue;
- - the provider takes no lock, as the driver uses a queue's buffers
-   from one context at a time. Returns go into RX ring room kept for
-   them, and need_wakeup reports only an empty FILL ring;
- - the provider drops the references of a run of buffers at once, and
-   mlx5 lets go of a page after its last stride, so fewer chunks need
-   an extra empty descriptor;
- - the provider goes with the last socket of the queue, not with the
-   receiving socket. Once the receiver is gone, the queue drops what
-   it redirects and the chunks the kernel owes return. The rest
-   return with the last socket, and a program detach right after that
-   may briefly fail with EBUSY;
- - redirects show in the xdp_redirect_map tracepoints, and page-pool
-   dumps carry a new, empty xsk nest, NETDEV_A_PAGE_POOL_XSK;
- - mlx5 takes the provider on striding RQs only. While a queue has
-   one, it refuses to leave them, PTP, HTB offload and growing the
-   RQs of a down device. A channel switch closes the old channels
-   first;
- - xskxceiver's --drv-layout is now --explicit-return, -H checks the
-   headroom, and RX_RING_FULL_RETURNS is new. The test now fits the
-   reworked xsk selftests, and drivers/net/xsk.py runs its rx cases
-   with explicit return on a NIC. The af_xdp.rst section
-   "Device Buffer Layout" is now "Explicit Chunk Return", with a part
-   for drivers;
- - many fixes from a machine review of v1, listed in each patch.
-
-Björn Töpel (15):
-  xdp: Let memory providers expose net_iovs to XDP
-  net: Add memory providers that only feed XDP
-  page_pool: Let memory providers take back net_iovs
-  xdp: Run programs on XDP-only buffers
-  xsk: Back a queue's page pools with UMEM chunks
-  xsk: Deliver packets and return chunks explicitly
-  xsk: Receive with explicit chunk return
-  xsk: Drop references of a run of buffers at once
-  eth: fbnic: Receive into XDP-only memory providers
-  net/mlx5e: Handle restarts with XDP-only providers
-  net/mlx5e: Receive into XDP-only memory providers
-  net/mlx5e: Release XDP-only pages earlier
-  net/mlx5e: Test for XDP-only pages per RQ
-  selftests: net: xsk: Test explicit chunk return
-  Documentation: xsk: Describe explicit chunk return
-
- Documentation/netlink/specs/netdev.yaml       |   8 +
- Documentation/networking/af_xdp.rst           | 244 ++++-
- drivers/net/ethernet/mellanox/mlx5/core/en.h  |   1 +
- .../net/ethernet/mellanox/mlx5/core/en_main.c | 100 +-
- .../net/ethernet/mellanox/mlx5/core/en_rx.c   |  83 +-
- .../net/ethernet/meta/fbnic/fbnic_ethtool.c   |  22 +
- drivers/net/ethernet/meta/fbnic/fbnic_txrx.c  |  41 +-
- drivers/net/ethernet/meta/fbnic/fbnic_txrx.h  |   8 +
- drivers/net/netkit.c                          |   2 +-
- include/linux/netdevice.h                     |   2 +
- include/net/netdev_queues.h                   |   1 +
- include/net/netdev_rx_queue.h                 |   5 +
- include/net/netmem.h                          |  31 +-
- include/net/page_pool/helpers.h               |   4 +-
- include/net/page_pool/memory_provider.h       |  22 +
- include/net/page_pool/types.h                 |  24 +-
- include/net/xdp.h                             | 117 ++-
- include/net/xdp_sock.h                        |   8 +
- include/net/xsk_buff_pool.h                   |   3 +
- include/uapi/linux/if_xdp.h                   |  23 +-
- include/uapi/linux/netdev.h                   |   1 +
- net/core/dev.c                                |  56 +-
- net/core/filter.c                             |  46 +-
- net/core/netdev_rx_queue.c                    |  51 +-
- net/core/page_pool.c                          |  71 +-
- net/core/xdp.c                                |  55 ++
- net/ethtool/rings.c                           |   5 +-
- net/xdp/Kconfig                               |   1 +
- net/xdp/Makefile                              |   2 +-
- net/xdp/xdp_umem.c                            |   5 +
- net/xdp/xsk.c                                 | 110 ++-
- net/xdp/xsk_buff_pool.c                       |  38 +-
- net/xdp/xsk_mp.c                              | 900 ++++++++++++++++++
- net/xdp/xsk_mp.h                              |  21 +
- tools/include/uapi/linux/if_xdp.h             |  23 +-
- tools/include/uapi/linux/netdev.h             |   1 +
- tools/testing/selftests/drivers/net/xsk.py    |  28 +-
- .../testing/selftests/net/lib/xsk/test_xsk.c  | 556 ++++++++++-
- .../testing/selftests/net/lib/xsk/test_xsk.h  |   9 +
- .../selftests/net/lib/xsk/xskxceiver.c        |  57 +-
- 40 files changed, 2659 insertions(+), 126 deletions(-)
- create mode 100644 net/xdp/xsk_mp.c
- create mode 100644 net/xdp/xsk_mp.h
-
-
-base-commit: e5ba10df689a988da8480e4f3e2a6cd88a506f97
+diff --git a/include/net/netmem.h b/include/net/netmem.h
+index fb693bc1702a..4cf4ee1cd55d 100644
+--- a/include/net/netmem.h
++++ b/include/net/netmem.h
+@@ -104,6 +104,14 @@ struct net_iov_area {
+ 	/* Array of net_iovs for this area. */
+ 	struct net_iov *niovs;
+ 	size_t num_niovs;
++	/* XDP view, see xdp_netmem_address(): XDP may read and write net_iov i
++	 * at xdp_vaddr + (i << xdp_shift), xdp_vsize bytes in all. NULL if the
++	 * provider offers none. The core and the stack take every net_iov as
++	 * unreadable either way.
++	 */
++	void *xdp_vaddr;
++	size_t xdp_vsize;
++	unsigned int xdp_shift;
+ };
+ 
+ static inline struct net_iov_area *net_iov_owner(const struct net_iov *niov)
+diff --git a/include/net/xdp.h b/include/net/xdp.h
+index 052402766988..da4bb98fceeb 100644
+--- a/include/net/xdp.h
++++ b/include/net/xdp.h
+@@ -80,9 +80,10 @@ enum xdp_buff_flags {
+ 	XDP_FLAGS_FRAGS_PF_MEMALLOC	= BIT(1), /* xdp paged memory is under
+ 						   * pressure
+ 						   */
+-	/* frags have unreadable mem, this can't be true for real XDP packets,
+-	 * but drivers may use XDP helpers to construct Rx pkt state even when
+-	 * XDP program is not attached.
++	/* frags have memory that the stack cannot read, as every net_iov
++	 * has. XDP reads such frags only through the XDP view of their
++	 * provider, see xdp_netmem_address(). Drivers may use XDP helpers to
++	 * construct Rx pkt state even when XDP program is not attached.
+ 	 */
+ 	XDP_FLAGS_FRAGS_UNREADABLE	= BIT(2),
+ 	/* The shared info lives in &xdp_rxq_info.ext_sinfo, not at the end of
+@@ -175,6 +176,46 @@ xdp_init_buff(struct xdp_buff *xdp, u32 frame_sz, struct xdp_rxq_info *rxq)
+ #endif
+ }
+ 
++/* XDP view of net_iovs: a memory provider may give XDP an address for its
++ * net_iovs, see &net_iov_area.xdp_vaddr. XDP code may read and write a
++ * net_iov only through these helpers, and only if its provider offers a
++ * view; such buffers must not become skb frags or xdp_frames. For the core
++ * and the stack every net_iov stays unreadable: netmem_address() and
++ * skb_frag_address() give NULL for it. A net_iov without a view gives NULL
++ * here too, so a reader that does not use these helpers fails closed.
++ */
++static __always_inline void *xdp_net_iov_address(const struct net_iov *niov)
++{
++	const struct net_iov_area *area = net_iov_owner(niov);
++
++	if (!area->xdp_vaddr)
++		return NULL;
++	return area->xdp_vaddr +
++	       ((unsigned long)net_iov_idx(niov) << area->xdp_shift);
++}
++
++/* Address of @netmem, which a driver uses as the head of an XDP buffer */
++static __always_inline void *xdp_netmem_address(netmem_ref netmem)
++{
++	if (netmem_is_net_iov(netmem))
++		return xdp_net_iov_address(netmem_to_net_iov(netmem));
++	return __netmem_address(netmem);
++}
++
++/* Address of the bytes of @frag of an XDP buffer */
++static __always_inline void *xdp_frag_address(const skb_frag_t *frag)
++{
++	netmem_ref netmem = skb_frag_netmem(frag);
++	void *addr;
++
++	/* Only a net_iov can lack an address */
++	if (!netmem_is_net_iov(netmem))
++		return __netmem_address(netmem) + skb_frag_off(frag);
++
++	addr = xdp_net_iov_address(netmem_to_net_iov(netmem));
++	return addr ? addr + skb_frag_off(frag) : NULL;
++}
++
+ static __always_inline void
+ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+ 		 int headroom, int data_len, const bool meta_valid)
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 1ebc2fab7211..90e4bf78c689 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -4311,7 +4311,7 @@ void bpf_xdp_copy_buf(struct xdp_buff *xdp, unsigned long off,
+ 			break;
+ 
+ 		ptr_off += ptr_len;
+-		ptr_buf = skb_frag_address(next_frag);
++		ptr_buf = xdp_frag_address(next_frag);
+ 		ptr_len = skb_frag_size(next_frag);
+ 		next_frag++;
+ 	}
+@@ -4339,7 +4339,7 @@ void *bpf_xdp_pointer(struct xdp_buff *xdp, u32 offset, u32 len)
+ 		u32 frag_size = skb_frag_size(&sinfo->frags[i]);
+ 
+ 		if  (offset < frag_size) {
+-			addr = skb_frag_address(&sinfo->frags[i]);
++			addr = xdp_frag_address(&sinfo->frags[i]);
+ 			size = frag_size;
+ 			break;
+ 		}
+@@ -4430,7 +4430,7 @@ static int bpf_xdp_frags_increase_tail(struct xdp_buff *xdp, int offset)
+ 	if (unlikely(offset > tailroom))
+ 		return -EINVAL;
+ 
+-	memset(skb_frag_address(frag) + skb_frag_size(frag), 0, offset);
++	memset(xdp_frag_address(frag) + skb_frag_size(frag), 0, offset);
+ 	skb_frag_size_add(frag, offset);
+ 	sinfo->xdp_frags_size += offset;
+ 	if (rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL)
+@@ -12846,7 +12846,7 @@ __bpf_kfunc int bpf_xdp_pull_data(struct xdp_md *x, u32 len)
+ 		skb_frag_t *frag = &sinfo->frags[i];
+ 		u32 shrink = min_t(u32, delta, skb_frag_size(frag));
+ 
+-		memcpy(xdp->data_end, skb_frag_address(frag), shrink);
++		memcpy(xdp->data_end, xdp_frag_address(frag), shrink);
+ 
+ 		xdp->data_end += shrink;
+ 		sinfo->xdp_frags_size -= shrink;
 -- 
 2.56.1
 
