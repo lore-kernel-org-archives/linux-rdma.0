@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392063;
-	b=Jbu77LJC3AUcSt49CKAgQgpJ9CiVigAb0/tSF5oA7F7atqrrUoHHyg6jJZj1fZ0+iR6p
-	 BQOrlQfggUyzahu0qxDOXz86m8Nli3qrd2vOgnK2THW10vMmfQD/O8jNmhkMHlcQysuvg
-	 sS75Pl3jHOpi8YDNf8sR2SA5H9Ruk7CXnropD9bnHi0PvK/rw0zNrwqa1cW412AaO/ESu
-	 2Erypvwdpmzd9hFHXkNw4MFVgm4HJ17KKAoeb7UuXA46AxQeLneIqaeSxJxexyJaC83gS
-	 Kg0tR8iDWMgeOM6xIouNM2NTeEOfgNJxZALFtR16xsr8TwMDl83iDqI4pkJRKdOq2cQ==
+	t=1796398913;
+	b=UXJJMIawrEIlqEsRX8L9Sgh5shUHUjlVHL2vspM95B4z6BI9lYAUeS9TPLfXmWc0ST9j
+	 KotT2Rf8jODHrSQNqeHodQ3F28OIYy1+3mqvhHdjCJDjHhWizv3aB05KtiiJj8cXQheIg
+	 otDrdeKnkNuJ3vfXO276AHEDeIf6GiEuzSzH+C10YfF5mo0msvUWm4InaH+FYTx8b8M/K
+	 JCanDLvKp3NStljVgGHH1MlrvRqW0yNymfvykg+3llz2yRlLCXz37rSlr3LLZVliYB2JC
+	 Pj3u/uCexhieqx1wkAdvWCQdYMgGjynyXaJkIoGHPqGuzKaAFio5ytPnqhRSPLTO9CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392063;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=C2wdLgvXSVZbyEYwXCogn9uEWM8xKWNtm7dcLzWwYAA=;
-	b=GgC/Y2/WjvOYDIHbn24/p53O91p778z/drLfDPvkyS32yuZLiNHnG0M21UTwrNVriq0v
-	 D03mHiMoesa+T38TtYWvJ/64OmwDY3WlBqMIwz7YUi+rcj1EqDv0CK/DoehpClUEb8aI1
-	 Opy8aO6BH474QC34fKgJqoWm07alEWfKBWMj5GFYK9qOo1/xZib5eQFTrXX3HPzzEoJ/v
-	 lXhUOkXbXixR4JvDjVjL9tp1aCI6Ew1P+Vik7F2MH26SFmnlAuylJUOnDg+IYfV02l2ST
-	 KuCpRMozo9UBmaWSraGQlHnU1R309sZncpxciQAMDu0saoT9K4UjQx3rXV/W7UyxSXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398913;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=5ZfYAzI/8NNtNhSmrbh/BTQX1w/4JxeAkhM6+SAyisk=;
+	b=qypeo7xzC6vD7jpc8+lha05h3bucXvUmORYN4vIzd8C9uemOBpCjDGAAvTak9Rrj3wPI
+	 tTBWIDRuMS+LVXWaziLZuA+ENdU2Loo/4BvcgPO38/aoUO9Hhe4b9A3LmuFfJCmMwM4a9
+	 iGwOj57/lqO+Tu8YZe0qiJZ5Ccbr5jwkb+J4G3edfLuAGy9udOi37fG2Urd1K+y7KYM0/
+	 HW94XJ2FPEds2HbGSK5ob5DzjPfyqoY7ip0s5EverWcmCSjXW7CPg5AtovW0HVxHoidW9
+	 2LJz+Ms4j6sz00qEaPJohzeslJHUbrGjdLnp7PKOmO0zwpLDQeJ/1KxCbvRC9S3VG0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eY3hAtVk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKjrz6Vj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A444F606A322;
-	Fri,  4 Dec 2026 13:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E9D7606A322;
+	Fri,  4 Dec 2026 15:41:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eY3hAtVk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B211F000CE;
-	Fri,  4 Dec 2026 13:47:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKjrz6Vj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47161F000C2;
+	Fri,  4 Dec 2026 15:41:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392063;
-	bh=C2wdLgvXSVZbyEYwXCogn9uEWM8xKWNtm7dcLzWwYAA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eY3hAtVkNVhvzXE500pMCTiTyG8PYkHjPZs2fy972OCA4Msgq/j6Pn0Y6oQZaMLTW
-	 3mg4qUB6FrpmzJJAgvWQDUUnzF+E9YUJqGJ18bFeqaEfvvugFi2yY0HYsvun9l5tH/
-	 1sVouU1+4evJAx2GVtO3BiFWEhgVO/a86WwIdpPc+KGJZs77hZBRULpiBo98dDmhDc
-	 WU777hJyDoVGHgiuuKX9GMQ9CTEe1hvd53yaGldTnDiPYdUMHv76GLnkd6P9fk/qVH
-	 XF/PkRDbOWzkCvn5s/KhYK4M9CMJVSHlyMVk+Fl8MYfpRV5c/JotGq+15p/a1N5aN9
-	 3w9iaYEsjq5jQ==
-Date: Fri, 4 Dec 2026 08:47:41 -0500
-From: Hamza Mahfooz <hamza@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: hamzamahfooz@linux.microsoft.com, netdev@vger.kernel.org,
-	haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com,
-	kotaranov@microsoft.com, willemb@google.com, horms@kernel.org,
-	linux-hyperv@vger.kernel.org, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload support
-Message-ID: <axLEffyjtC1WK3H3@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
- <179633972649.3146.6197822221634880833@kernel.org>
+	s=k20260515; t=1796398912;
+	bh=5ZfYAzI/8NNtNhSmrbh/BTQX1w/4JxeAkhM6+SAyisk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PKjrz6Vj9q7drhhaSqtFitTBYR5lBqWjSQfKpXNINwPKYV2BJXm70NmRvQDDTyRSt
+	 1OrxNqdmQFMJ2mj9S7nMTpnSyytLzSgJqBsmaZAO5lNGG4PjBM5YtzuTYxl4qerpae
+	 jiYhzyf9r40dhuELUkgi69qvJJ1NwzggMfr9GZqTqAzIwQdfgI4oMBh+eLMbgQDJFO
+	 I3YmUjRDAzRKzW0GK/SXj7m0LU2gMyPL+M5dYSSHu2hu3Dj+mvkvfSZrGSk33P3lEZ
+	 8K7FPd1bxcjOndVft3wQbeGBrza1mL0WdQ6hXzqB0VbtB/l/Wv1PGUDvAISWg03Y+0
+	 cbLmtu0Y/y4NQ==
+Subject:
+ Re: [PATCH net-next v2 1/4] net/smc: bound the SMC-Rv1 add-link rkey exchange
+From: netdev-bot+sashiko@kernel.org
+To: ermenson.sec@gmail.com
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
+ sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com,
+ guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-s390@vger.kernel.org
+Date: Fri, 04 Dec 2026 15:41:51 +0000
+Message-ID: <179639891135.3146.7633707286604525482@kernel.org>
+In-Reply-To: <20261203153514.1440337-2-ermenson.sec@gmail.com>
+References: <20261203153514.1440337-2-ermenson.sec@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -62,267 +66,154 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179633972649.3146.6197822221634880833@kernel.org>
 
-On Thu, Dec 03, 2026 at 11:15:26PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 3 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] USO is advertised to the stack without checking whether the PF
->   supports it.
-> - [Medium] The GSO branch of __mana_start_xmit() decides IPv4 vs IPv6
->   from skb->protocol alone (mana_en.c:438-441).
-> - [Medium] gso_size is not range-checked for USO skbs.
-> - [Low] UDP GSO skbs are now counted in the per-queue
->   tso_packets/tso_bytes (or tso_inner_*) counters in __mana_start_xmit()…
-> 
-> --
-> 
-> I found four possible regressions in this patch: three questions about the transmit path and feature advertising, plus one naming note about the TSO statistics. They are inline below.
-> 
-> net: mana: add UDP segmentation offload support
-> 
-> This patch advertises NETIF_F_GSO_UDP_L4 on MANA ports. For SKB_GSO_UDP_L4
-> skbs, __mana_start_xmit() now sets comp_udp_csum and seeds the UDP
-> pseudo-header checksum instead of the TCP one. It also adds the
-> driver capability bit GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to
-> GDMA_DRV_CAP_FLAGS1, which is sent to the PF.
-> 
-> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> > index 95bf153c3e1a8..b8c21e26a2aeb 100644
-> > --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> > +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> > @@ -441,6 +441,9 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
-> >  		ipv6 = true;
-> >  
-> >  	if (skb_is_gso(skb)) {
-> > +		bool is_uso = skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4;
-> > +		u8 l4_proto = is_uso ? IPPROTO_UDP : IPPROTO_TCP;
-> > +		__sum16 *l4_check;
-> >  		int num_sge;
-> >  
-> >  		gso_hs = mana_get_gso_hs(skb);
-> 
-> [Severity: Low]
-> This isn't a bug, but UDP GSO skbs now go through the existing stats
-> block just below this in __mana_start_xmit():
-> 
-> 	} else {
-> 		tx_stats->tso_packets++;
-> 		tx_stats->tso_bytes += skb->len - gso_hs;
-> 	}
-> 
-> These counters appear in ethtool -S as tx_N_tso_packets and
-> tx_N_tso_bytes (and the tso_inner_* variants). USO traffic is now counted
-> under TSO-named counters and can't be told apart from TSO.
-> 
-> mlx5 counts SKB_GSO_UDP_L4 under tso_packets too, so this is mostly a
-> naming question. Is this the intended accounting?
-> 
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Yup, this is as intended.
+Low priority / nit picks for your consideration:
 
-> > @@ -465,7 +468,13 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
-> >  		pkg.tx_oob.s_oob.is_outer_ipv6 = ipv6;
-> >  
-> >  		pkg.tx_oob.s_oob.comp_iphdr_csum = 1;
-> > -		pkg.tx_oob.s_oob.comp_tcp_csum = 1;
-> > +		if (is_uso) {
-> > +			pkg.tx_oob.s_oob.comp_udp_csum = 1;
-> > +			l4_check = &udp_hdr(skb)->check;
-> > +		} else {
-> > +			pkg.tx_oob.s_oob.comp_tcp_csum = 1;
-> > +			l4_check = &tcp_hdr(skb)->check;
-> > +		}
-> >  		pkg.tx_oob.s_oob.trans_off = skb_transport_offset(skb);
-> >  
-> >  		pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
-> 
-> [Severity: Medium]
-> Is gso_size range-checked anywhere for USO skbs before it goes into the
-> WQE?
-> 
-> mana_gd_write_client_oob() copies client_data_unit into a 14-bit field:
-> 
-> include/net/mana/gdma.h:struct gdma_wqe {
-> 	...
-> 			u32 client_data_unit	:14;
-> 	...
-> }
-> 
-> A gso_size above 16383 is silently truncated, and 16384 is encoded as
-> an MSS of 0.
-> 
-> Locally generated UDP GSO is limited by the path MTU in udp_send_skb().
-> Forwarded or redirected GSO skbs can carry a gso_size up to 65535. This
-> covers bridge, macvlan, tc redirect, and tap or AF_PACKET with
-> virtio_net_hdr. Before this patch those skbs were segmented in software,
-> which kept the datagram boundaries.
-> 
+- [Low] The commit message says "Neither check rejects a message a
+  conforming peer can send." That holds for the round cap but not for…
+- [Low] The new overall deadline (SMC_LLC_RKEY_EXCHG_TIME) is only
+  checked at the top of each round.
 
-This is actually an existing issue, since TSO has the same problem.
-The hardware treats an MSS of 0 (or > 9k jumbo frame limit), as a
-malformed WQE and stops the SQ. So, I think this should be fixed in it's
-own patch directed at the net tree.
+--
 
-> At the low end, UDP_SEGMENT accepts any value up to USHRT_MAX. An
-> unprivileged user can call setsockopt(UDP_SEGMENT, 1) and send a few
-> bytes, which gives client_data_unit = 1. Until now an unprivileged user
-> could reach the LSO engine only through TCP, where TCP_MIN_SND_MSS applies.
-> 
-> mana_features_check() only looks at nr_frags. It is also only built when
-> MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES:
-> 
-> 	if (skb_shinfo(skb)->nr_frags + 2 > MAX_TX_WQE_SGL_ENTRIES) {
-> 		...
-> 		features &= ~NETIF_F_GSO_MASK;
-> 	}
-> 
-> The driver can't show what the hardware does with a truncated or very
-> small MSS. i40e, ice and idpf clear GSO in ndo_features_check for MSS
-> values their hardware can't handle.
-> 
+net/smc: bound the SMC-Rv1 add-link rkey exchange
 
-The low end is fine actually. Since, MANA has no minimum MSS. I tested
-with gso_size set to 1 and 8 with 128 segments, over IPv4 and IPv6
-and on two hardware generations, and every datagram arrived with the
-right length and a valid checksum. UDP_MAX_SEGMENTS also limits a USO
-skb to 128 segments. TCP with a small MSS already puts far more
-segments than that into one WQE, and an unprivileged user can already
-send 128 small datagrams one at a time.
+This commit limits the SMC-Rv1 ADD_LINK_CONT rkey exchange loops in
+smc_llc_cli_rkey_exchange() and smc_llc_srv_rkey_exchange() to
+SMC_LLC_RKEY_CONT_MSG_MAX (128) rounds. It also adds an overall deadline,
+SMC_LLC_RKEY_EXCHG_TIME. A peer that keeps reporting num_rkeys=255 can no
+longer keep the loop running forever.
 
-> Should mana also fall back to software GSO when gso_size is outside the
-> range the hardware accepts?
-> 
-> > @@ -473,16 +482,14 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
-> >  		if (ipv4) {
-> >  			ip_hdr(skb)->tot_len = 0;
-> >  			ip_hdr(skb)->check = 0;
-> > -			tcp_hdr(skb)->check =
-> > -				~csum_tcpudp_magic(ip_hdr(skb)->saddr,
-> > -						   ip_hdr(skb)->daddr, 0,
-> > -						   IPPROTO_TCP, 0);
-> > +			*l4_check = ~csum_tcpudp_magic(ip_hdr(skb)->saddr,
-> > +						       ip_hdr(skb)->daddr, 0,
-> > +						       l4_proto, 0);
-> >  		} else {
-> >  			ipv6_hdr(skb)->payload_len = 0;
-> > -			tcp_hdr(skb)->check =
-> > -				~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
-> > -						 &ipv6_hdr(skb)->daddr, 0,
-> > -						 IPPROTO_TCP, 0);
-> > +			*l4_check = ~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
-> > +						     &ipv6_hdr(skb)->daddr, 0,
-> > +						     l4_proto, 0);
-> >  		}
-> 
-> [Severity: Medium]
-> What happens here for a UDP GSO skb whose skb->protocol is neither
-> ETH_P_IP nor ETH_P_IPV6?
-> 
-> Earlier in __mana_start_xmit(), ipv4 and ipv6 are set from skb->protocol
-> only:
-> 
-> 	if (skb->protocol == htons(ETH_P_IP))
-> 		ipv4 = true;
-> 	else if (skb->protocol == htons(ETH_P_IPV6))
-> 		ipv6 = true;
-> 
-> NETIF_F_GSO_UDP_L4 also ends up in vlan_features, but
-> NETIF_F_HW_VLAN_STAG_TX isn't advertised. For an 802.1ad VLAN on top of
-> mana, the path looks like:
-> 
->   __netif_skb_features()
->     keeps GSO_UDP_L4 via vlan_features
->     harmonize_features() sees ETH_P_IP via skb_network_protocol()
->   validate_xmit_vlan()
->     vlan_hw_offload_capable(features, ETH_P_8021AD) is false
->     __vlan_hwaccel_push_inside()
->       skb->protocol = ETH_P_8021AD
-> 
-> The unsegmented GSO skb then reaches mana. In-band 802.1Q tagged GSO skbs
-> forwarded through a bridge take a similar path.
-> 
-> Both ipv4 and ipv6 are then false, so is_outer_ipv4 and is_outer_ipv6
-> are 0. This else arm then runs on an IPv4/UDP header:
-> 
-> - payload_len = 0 overwrites the IPv4 ID field.
-> - csum_ipv6_magic() reads saddr and daddr from network offsets 8..39.
->   mana_fix_skb_head() only guarantees gso_hs bytes, which here is
->   network + 20 + 8 = 28. Up to 12 bytes past the headers (tailroom or
->   skb_shared_info in the head) are folded into the UDP checksum seed.
-> 
-> TSO already had this misclassification, but its 40-byte IPv4+TCP header
-> covered the read. Before this patch these UDP GSO skbs were segmented in
-> software.
-> 
-> The non-GSO path handles this case: mana_checksum_info() returns 0 and
-> the code falls back to skb_checksum_help().
-> 
-> Should the GSO path also fall back to software GSO when skb->protocol
-> isn't IPv4 or IPv6, for example from ndo_features_check?
-> 
+> Cap the rounds at that derived limit and give
+> the exchange as a whole a deadline: the round cap on its own would
+> still allow 128 * SMC_LLC_WAIT_TIME of held mutex, and a deadline on
+> its own would still allow an unbounded number of instant rounds under
+> it. Neither check rejects a message a conforming peer can send.
 
-Yup, TSO has the same problem, so this will go in the same
-aforementioned fix.
+[Severity: Low]
+Is the last sentence accurate for the deadline? The round cap comes from
+the protocol. SMC_LLC_RKEY_EXCHG_TIME is a fixed (SMC_LLC_WAIT_TIME * 10),
+which is 20 seconds no matter how many rkeys need to be exchanged.
 
-> [ ... ]
-> 
-> > @@ -4000,6 +4007,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
-> >  	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
-> >  	ndev->hw_features |= NETIF_F_RXCSUM;
-> >  	ndev->hw_features |= NETIF_F_TSO | NETIF_F_TSO6;
-> > +	ndev->hw_features |= NETIF_F_GSO_UDP_L4;
-> >  	ndev->hw_features |= NETIF_F_RXHASH;
-> >  	ndev->features = ndev->hw_features | NETIF_F_HW_VLAN_CTAG_TX |
-> >  			 NETIF_F_HW_VLAN_CTAG_RX;
-> 
-> [Severity: Medium]
-> Should this be gated on the PF reporting USO support?
-> 
-> mana_gd_verify_vf_version() now sends
-> GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to the PF in
-> GDMA_DRV_CAP_FLAGS1. However, mana_probe_port() sets NETIF_F_GSO_UDP_L4
-> for every port whatever the PF replies. No matching PF capability bit is
-> defined, and gc->pf_cap_flags1 isn't checked.
-> 
-> Other optional data path features in this driver check the PF side. DIM
-> does this:
-> 
-> 	if (gc->pf_cap_flags1 & GDMA_PF_CAP_FLAG_1_DYN_INTERRUPT_MODERATION) {
-> 		cq_spec.req_cq_moderation = true;
-> 
-> CQE8 coalescing does this:
-> 
-> 	gc->cqe8_coalescing_sup = !!(resp.pf_cap_flags1 &
-> 				     MANA_PF_FLAG_1_CQE_8_COALESCING_SUPPORTED);
-> 
-> HWC_TIMEOUT_RECONFIG is also only used when the PF echoes the driver bit
-> back.
-> 
-> Take a host or PF that doesn't know bit 35, or doesn't enable UDP LSO for
-> the vPort. The driver would still post SKB_GSO_UDP_L4 WQEs with
-> comp_udp_csum = 1 and client_data_unit = gso_size. USO is on by default,
-> so every UDP_SEGMENT sender would be affected.
-> 
-> Can older hosts handle these WQEs? If not, should NETIF_F_GSO_UDP_L4 only
-> be advertised when the PF reports support?
-> 
+Before this patch, a peer only had to answer each ADD_LINK_CONT within
+SMC_LLC_WAIT_TIME. A full 128 round exchange could therefore legitimately
+take up to about 256 seconds.
 
-Yes, they can (so no gating is needed here).
+Both smc_llc_cli_rkey_exchange() and smc_llc_srv_rkey_exchange() now run
+this check at the top of each round:
 
-Hamza
+	timeo = (long)(expire - jiffies);
+	if (timeo <= 0) {
+		rc = -ETIMEDOUT;
+		...
+	}
 
-> -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130231409.2567518-1-hamzamahfooz%40linux.microsoft.com
+A peer can answer every message within 2 seconds and still be aborted, if
+its replies average more than about 156 ms per round over 128 rounds.
+
+Slow rounds can have several causes:
+
+  - the peer blocks in smc_wr_tx_get_free_slot(), for up to
+    SMC_WR_TX_WAIT_FREE_SLOT_TIME
+  - workqueue latency
+  - a non-Linux SMC-Rv1 implementation
+
+Nothing is logged when this happens. smc_llc_cli_add_link() sets rc = 0
+and goes to out_clear_lnk. smc_llc_srv_add_link() goes to out_err. In both
+cases the link group quietly runs without its second link.
+
+Could the commit message say that the deadline can reject a slow but
+conforming peer? Or could the deadline be derived from the number of
+rounds instead?
+
+> diff --git a/net/smc/smc_llc.c b/net/smc/smc_llc.c
+> index c9ccd8480369c..818dd84e720fc 100644
+> --- a/net/smc/smc_llc.c
+> +++ b/net/smc/smc_llc.c
+
+[ ... ]
+
+> @@ -1359,11 +1384,25 @@ static int smc_llc_srv_rkey_exchange(struct smc_link *link,
+>  	down_write(&lgr->rmbs_lock);
+>  	num_rkeys_send = lgr->conns_num;
+>  	buf_pos = smc_llc_get_first_rmb(lgr, &buf_lst);
+> +	expire = jiffies + SMC_LLC_RKEY_EXCHG_TIME;
+>  	do {
+> +		long timeo;
+> +
+> +		if (rounds++ >= SMC_LLC_RKEY_CONT_MSG_MAX) {
+> +			rc = -EPROTO;
+> +			goto out;
+> +		}
+> +		timeo = (long)(expire - jiffies);
+> +		if (timeo <= 0) {
+> +			rc = -ETIMEDOUT;
+> +			goto out;
+> +		}
+> +		if (timeo > SMC_LLC_WAIT_TIME)
+> +			timeo = SMC_LLC_WAIT_TIME;
+> +
+>  		smc_llc_add_link_cont(link, link_new, &num_rkeys_send,
+>  				      &buf_lst, &buf_pos);
+> -		qentry = smc_llc_wait(lgr, link, SMC_LLC_WAIT_TIME,
+> -				      SMC_LLC_ADD_LINK_CONT);
+> +		qentry = smc_llc_wait(lgr, link, timeo, SMC_LLC_ADD_LINK_CONT);
+
+[Severity: Low]
+Can the exchange run past SMC_LLC_RKEY_EXCHG_TIME here? timeo is
+computed and capped before smc_llc_add_link_cont(), then passed unchanged
+to smc_llc_wait().
+
+smc_llc_add_link_cont() can sleep:
+
+smc_llc_add_link_cont()
+  smc_llc_add_pending_send()
+    smc_wr_tx_get_free_slot()
+      wait_event_interruptible_timeout(link->wr_tx_wait, ...,
+                                       SMC_WR_TX_WAIT_FREE_SLOT_TIME);
+
+SMC_WR_TX_WAIT_FREE_SLOT_TIME is 10 * HZ. This wait can happen when all TX
+slots are busy, for example when the peer delays completions.
+
+Say a round starts with R jiffies left. It can block for up to 10 seconds
+in the send, then still wait up to min(R, SMC_LLC_WAIT_TIME) for the
+reply. The exchange can therefore end about 10 seconds past the deadline.
+That is also how much longer rmbs_lock, llc_conf_mutex and
+smc_server_lgr_pending can stay held.
+
+The later patch in this series, "net/smc: check the ADD_LINK_CONT send
+result in the server rkey exchange", only adds a return value check after
+the send. It does not recompute timeo, so the overrun is still there at
+the end of the series.
+
+The client loop has a similar but smaller overrun. In
+smc_llc_cli_rkey_exchange(), the send is the last step of a round, after
+the deadline-checked wait:
+
+		smc_llc_flow_qentry_del(&lgr->llc_flow_lcl);
+		rc = smc_llc_add_link_cont(link, link_new, &num_rkeys_send,
+					   &buf_lst, &buf_pos);
+		if (rc)
+			break;
+	} while (num_rkeys_send || num_rkeys_recv);
+
+A send that blocks after the last wait can also run up to 10 seconds past
+the deadline.
+
+Would it work to compute timeo after smc_llc_add_link_cont() returns,
+just before smc_llc_wait(), and abort if it is <= 0? Otherwise, the
+comment on SMC_LLC_RKEY_EXCHG_TIME and the commit message could call the
+deadline approximate.
+
+>  		if (!qentry) {
+>  			rc = -ETIMEDOUT;
+>  			goto out;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203153514.1440337-1-ermenson.sec%40gmail.com
