@@ -1,71 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375668;
-	b=CIZkhHqkqk6pIE01ZnQy06EXjwdTMeFFWv076qA1DYGrwMl9/dSMv/rxhpPacg42d2ID
-	 vLURHoARXI+w4Oernwj2tbyrht4vKBuPJeH6KPmY63PQZOvYZMAsurJGboJuXXDNANGoL
-	 +Efo94pdk2++OVHyY9xqJr28fidFH7BFuxnF+DzSYcrwMiu2TVtHAOAx0WEp06qUcPL3O
-	 wycjfIi76i4jLS0qm8m+8Sjk6y3xOhdvqWvYMDFryOk5IbfSb5P9d4gp3kn418BVNKJCV
-	 w8So4AAyiw+6cOAIxBY4QNqXzy4z31GKbW11gXuaTRXLelwYdgNHHlBZ7ROAhtuYnzg==
+	t=1796375720;
+	b=MxysoJKxRqa4BDHk34KHedBWzQlPhnY1fNfsiCmdnSHlzmXoAI8NfiA78dyNgZLbP837
+	 Zc8RZmlYbFBbPOVMTSenc0CX94b0PLXa2JWDnCYFvzL6OeoJuwP2mhQ7/OLCu++vWSmOM
+	 lvDaXb5VsOUVW94vUwhyD/G1RIRHPszMDMTm2pHZ0V6lVXW+CH32wrsVrd7KMipxexEGA
+	 2/HZViBhFn/XpbsfXOrRucpvTRu2rmovC1zNcUBwPvHgmunBQJLnvjcbYgENbDOsnGKCW
+	 C9oucXxFRzeD7xu9pMqyoCmlEt8qJnyTxwIkq7W/eHko6Na5a3pGjaXBXIYSmc/Z6Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375668;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=m5HN83YvKdm/4vns5YYVJrxvzUJXsXwwA8VZTRoiufY=;
-	b=3XlkyoGUpeWyOwNxv5mPEyyia5cp6TrtlCHmVWaqwPdnKTYls98+yr3F0kLB6Byr2+oR
-	 iL/9HCkN8lfQFnYKLKCPCUCfqkHI72p3KsvGlNfFvhc23dm2/qa3a2PjvNXi0+lfv8ZZl
-	 DyChmwv0r2d4w+5/nA/Qr8bvu6FaUPRO1czLOZAxaHQ7TtnUi7yHQs5WF3ERgO4maufhC
-	 MvOTvKDKBfCvDjdtIgQ+iWf6ksVEG86rtv4mio0oLsD2w1fudAhB0B+S6LXVh29158k3u
-	 W+QrrmjoVXTkgS14TkSsHBQVT3bCmjfpqlfBGGrO98lZ74SMzHO+aEdyGWZtiIrB4Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375720;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8MQOLoH8csQtr83v5rlKG1EQmag5hQm6MAZQFk0npHg=;
+	b=hlrvVJvzNST7vhoqG+GCDk33OIcRqIaZ8mo6bagDCxBUsQySbJZcSrAwcQvNpt9yj0ve
+	 NGb5tuz5k+/s4Z72ZGE+/9nsvyrGJPRil0LXqSxowr0LZlMa9SW6dF6nn+AfZytmvZSy4
+	 byoxHXL+UTSh+nlbD8wdJlajtVo2MgpwMiPw8NrnUxUmPUDW6FN6QjBeUYQO5lSE0Jw0j
+	 vSV5AwBoXv/R2fYURmMXhT73mrT/srYArCASGNYba6iSF4cO8jGXroeKchIzU4eBEKEbP
+	 CY6LoikbDM8jgKgjfz1vsG2UxrtE0yYRx5m0FCY+DEIUWfY0BtZ8Qk+9wfeDuR8rtfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gZB/oprU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A4E606A32D;
-	Fri,  4 Dec 2026 09:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A4E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 1DE2B68C7B; Fri,  4 Dec 2026 10:14:20 +0100 (CET)
-Date: Fri, 4 Dec 2026 10:14:19 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Alistair Popple <apopple@nvidia.com>,
-	Dave Airlie <airlied@gmail.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Dongwon Kim <dongwon.kim@intel.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Baolu Lu <baolu.lu@linux.intel.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-	linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
-	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	linux-nvme@lists.infradead.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
-	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
-	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
-	Leon Romanovsky <leon@kernel.org>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <20261204091419.GA21065@lst.de>
-References: <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com> <aw6MunWRlt-_MIke@nvdebian.thelocal> <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com> <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com> <20261202013043.GC351887@ziepe.ca> <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com> <aw-FM7FiJvl3R0El@nvdebian.thelocal> <20261202132810.GE351887@ziepe.ca> <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com> <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2308E606A322;
+	Fri,  4 Dec 2026 09:15:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZB/oprU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58AEA1F000C2;
+	Fri,  4 Dec 2026 09:15:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796375720;
+	bh=8MQOLoH8csQtr83v5rlKG1EQmag5hQm6MAZQFk0npHg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gZB/oprUfKEm9Hh8bG9THetiVTiRiJDXC22LEZCRdyQ4l2dfrSKn/A6xlClO6UiMJ
+	 f6IBGbHERrb6zQdQteliVA6z2H+HnmYs7tBOKpmgf5u0Qaflt1DSVv/5OsuwjldqEx
+	 w5gc2BYP22q2639hLT1M7K5QzkJIAjzqglAKNltLkBGrf+lGAEaCE83M52IjbIUyU1
+	 yF7oEK041NyvwvFXZRb1uExkIQ9IqM8K0cQXOc6px1ahtWhGWGDoCWpZob7nQAVjS9
+	 LSAdVhyU/xNTPGrgWDZO5kJiVYhUDXP0A90BM8IxRqv/HvSEnFVlcP0bKUY2eKVXGB
+	 hjXHH6wZ6idiA==
+Subject: Re: [PATCH] net/mlx5e: preallocate child PKEY channel_stats at init
+From: netdev-bot+sashiko@kernel.org
+To: eaujames@ddn.com
+Cc: tariqt@nvidia.com, saeedm@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
+ mbloch@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ feliu@nvidia.com, davem@davemloft.net, guillaume.courrier@cea.fr,
+ jean-francois.lassignardie@bull.com, kuba@kernel.org
+Date: Fri, 04 Dec 2026 09:15:18 +0000
+Message-ID: <179637571890.3146.9204848053420820294@kernel.org>
+In-Reply-To: <axEqaGn--mwLclsc@eaujamesFR0130>
+References: <axEqaGn--mwLclsc@eaujamesFR0130>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -75,34 +63,151 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Fri, Dec 04, 2026 at 01:09:58AM -0800, Matthew Brost wrote:
-> Yes, but that isn't how it works when exporting hands off a physical
-> address. For example, this is how scale-up fabrics operate unless you
-> want translation on fabric ingress, a TLB miss, and network
-> backpressure, none of which is desirable.
-> 
-> In the case of a physical address, the exporter literally cannot revoke
-> it unless the importer behaves according to our cross-driver contract.
-> 
-> Given that, I'm really unsure what this entire thread has devolved
-> into - I don't have solution but I will say: 
-> 
-> The repeated "I'll nack this" responses, are beyond disappointing and,
-> in my opinion, not how a reasonable maintainer should behave.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-FYI, the way we solved that for pNFS scsi/block layouts is that the
-exporter-equivalent gets a big hammer to fence the importer-equivalent.
-In the PCIe P2P case this would be using PCIe FLRs or similar
-reset mechanisms to cut the importer off.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-I've kinda been out of these, by the whole idea of trying to export
-anything but physical addresses seems pretty bonkers to me.  That
-is literally the only universally understood description of memory
-ranges.  Everything else depends on the access method and can vary
-wildly.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [High] net/mlx5e: mlx5i_pkey_dev_init() breaks default RTNL IPoIB child
+  creation
+- [Low] The commit message describes the bug only as a startup race: the
+  child QPN is attached by mlx5_fs_add_rx_underlay_qpn() in…
+
+--
+
+net/mlx5e: preallocate child PKEY channel_stats at init
+
+This commit preallocates the child PKEY interface's channel_stats[]
+entries in mlx5i_pkey_dev_init(), sized to the parent's channel count,
+before the child's QPN is added to the hash table. It also replaces the
+num_rx_queues check with a check that the child's max_nch is not lower
+than the parent's params.num_channels.
+
+> mlx5i_complete_rx_cqe() uses the parent's rq->ix to index the child PKEY
+> priv's channel_stats[]. The child's entries are allocated lazily in
+> mlx5e_open_channels(), called from mlx5i_pkey_open(). Once the QPN is
+> attached by mlx5_fs_add_rx_underlay_qpn(), the parent's NAPI can receive
+> packets for the child before its channel_stats entries exist, and
+> dereferences a NULL pointer.
+
+[Severity: Low]
+This isn't a bug, but does the commit message describe only part of what
+the patch fixes? It explains a startup race. There also seems to be a
+second case that is deterministic.
+
+In drivers/net/ethernet/mellanox/mlx5/core/en_main.c,
+mlx5e_build_nic_params() sets the child's channel count once:
+
+	params->num_channels = min_t(unsigned int, MLX5E_MAX_NUM_CHANNELS / 2,
+				     priv->max_nch);
+
+mlx5i_pkey_ethtool_ops has no .set_channels, so the child never goes
+above 128 channels.
+
+The parent can still be raised above 128 with ethtool -L, through
+mlx5i_set_channels()->mlx5e_ethtool_set_channels(). This is allowed
+while it has no sub-interfaces, on hosts with more than 128 completion
+vectors.
+
+A child created after that only allocates channel_stats[0..127], through
+mlx5e_open_channel()->mlx5e_channel_stats_alloc(). The child QPN is
+steered through the parent's RSS, so mlx5i_complete_rx_cqe() in en_rx.c
+would run:
+
+	stats = &priv->channel_stats[rq->ix]->rq;
+
+For any parent rq->ix >= 128 that entry is NULL. The dereference happens
+on every such packet, not only during startup.
+
+The old check, dev->num_rx_queues < parent_dev->real_num_rx_queues, did
+not catch this. The child's num_rx_queues is the device maximum from
+mlx5e_get_max_num_channels(), not its real channel count.
+
+The new mlx5e_channel_stats_prealloc(priv, nch) call in
+mlx5i_pkey_dev_init() uses the parent's params.num_channels, so it fixes
+this case too.
+
+Could the commit message also describe this case, so that it can be
+matched against crash reports and assessed for stable backports?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+> @@ -172,15 +174,22 @@ static int mlx5i_pkey_dev_init(struct net_device *dev)
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (dev->num_rx_queues < parent_dev->real_num_rx_queues) {
+> +	parent_priv = mlx5i_epriv(parent_dev);
+> +	nch = parent_priv->channels.params.num_channels;
+> +	if (priv->max_nch < nch) {
+>  		mlx5_core_warn(priv->mdev,
+> -			       "failed to create child device with rx queues [%d] less than parent's [%d]\n",
+> -			       dev->num_rx_queues,
+> -			       parent_dev->real_num_rx_queues);
+> +			       "failed to create child device with max channel count [%d] less than parent's [%d]\n",
+> +			       priv->max_nch, nch);
+>  		mlx5i_parent_put(dev);
+>  		return -EINVAL;
+>  	}
+>  
+> +	err = mlx5e_channel_stats_prealloc(priv, nch);
+> +	if (err) {
+> +		mlx5i_parent_put(dev);
+> +		return err;
+> +	}
+> +
+>  	/* Get QPN to netdevice hash table from parent */
+>  	parent_ipriv = netdev_priv(parent_dev);
+>  	ipriv->qpn_htbl = parent_ipriv->qpn_htbl;
+
+[Severity: High]
+Does this new check reject child creation through the default netlink
+path on common ConnectX parts?
+
+For ip link add ... type ipoib pkey ..., rtnl_create_link() sizes the
+child through ipoib_link_ops. ipoib_get_max_num_queues() returns
+min(num_possible_cpus(), 128) for both num_tx_queues and
+num_rx_queues, so the child gets no extra tx queue headroom.
+
+The parent is allocated through mlx5_rdma_rn_get_params() with
+txqs = nch * MLX5_MAX_NUM_TC, so its tx queue count does not trim its
+max_nch. mlx5e_build_nic_params() then gives it
+num_channels = min(128, max_nch). When the host has at least as many
+completion vectors as CPUs, that equals the child's queue count.
+
+For the child, mlx5e_calc_max_nch() starts from netdev->num_tx_queues.
+It subtracts mlx5e_qos_max_leaf_nodes() when mlx5_qos_is_supported()
+is true, and profile->max_tc when ts_cqe_to_dest_cqn is set.
+
+Unlike mlx5e_get_max_num_txqs(), it does not check
+mlx5e_profile_feature_cap(profile, QOS_HTB) or PTP_TX.
+mlx5i_pkey_nic_profile sets no features at all. On an HCA that
+advertises ts_cqe_to_dest_cqn, the child's priv->max_nch therefore
+ends up at least one below the parent's params.num_channels.
+
+The old num_rx_queues < real_num_rx_queues comparison passed in that
+configuration. With the new priv->max_nch < nch test,
+mlx5i_pkey_dev_init() returns -EINVAL and the child cannot be created.
+
+channel_stats[] really is sized by max_nch, so the check itself looks
+right. The miscount seems to be in mlx5e_calc_max_nch(). Should that
+function gate the QoS and PTP subtractions on the profile features, as
+mlx5e_get_max_num_txqs() does, as part of this fix? It may also want a
+guard against the unsigned tmp underflowing when the leaf node count
+exceeds num_tx_queues.
+
+Was this tested with ip link add, using default queue counts, on a
+ConnectX-5 or later?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/axEqaGn--mwLclsc%40eaujamesFR0130
