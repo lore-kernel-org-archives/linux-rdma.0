@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388008;
-	b=KxmNYkazUbQjxMiYkXsGHbPEBosdWDYae4/sZrfVdNLxbr1uwOcLPVhJtyNxRQ51W/p5
-	 sIr6itXCN5PJolMN41len751TnA4cyTSQFKPcq4iWQqSsooLk7V6GBdFs69GqhaFppT7g
-	 4FDj/9V6GzfASrXC2+UFzhug02/ghK4lUQveHMiWWhSOhhGT5Ce6+xge2gPSX4dBBHYNY
-	 8NZ46n1wT4Y2pXWD2GQqRwf/9DisD9c2fBSBQQz7NNkDHeBBBs0ysMXb4/9bMRnITozRb
-	 McotEBSlpzm1CMeldPEVzDsWZbaxOwMUua7HgrQbVM7yyQWXccwAi+uscVXoL2VmDeg==
+	t=1796388802;
+	b=cLjJkL8GvbQrrUbcbdFqLK4WOzITmNfTt7wYZDU0ETMjjIfsv4vkianca6gp4n7Nd/10
+	 bQ1a9Gj6E732LeUDTW3i56kokK66Halz1a1SV77iuyd+Y0vgNUBsBT67/CYnlpgGCwn7p
+	 jFwb/MkRvS8S8jNy6qdNonuk1gxRDJy1sTkYR38KzLZcaDNIgyOCt6sAwQqU14levvWao
+	 xCMEevT5da6BJEeS/R3p+D+YERmUd7msmMlm910ij36dvyK7j5cDPZLB52P9vOKbzzQgf
+	 dol0UtFsILjsoLiSB+wxDQG5VMuf25oG3ZH6HQkCyV8St+6bKDRQHhbkLx5KvJ+jIgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388008;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=0cVxiHY2GRxjeLq0s8b7T7NbVIA0EIvbsWoYMuf9Nws=;
-	b=BphihxiAuZ8ghsDpdUj8qoJhfK8fN0FdeZ8W1k/negSNl57Iq1BcMU30sQcrjRTq5Wyp
-	 hYcJTRldyUra4lEhb0VcuNgg4PG417ewKTG8ypFRXiGX5eTaXzRkG16g8MYn44FycYuNN
-	 ZSdcNHn5CmFUVe1olltns77P4Qal+pUDkte0ff0IBmDFKATGS0h+0GCXvhXm92E32gJuD
-	 3RCl5OARriUzvA8Dr6NORCVCZ4NQmUyYDcNXDVCrLbOHR36Weh10G9rS+LKq/GwP6FBXw
-	 aNavrx5ZjGrxx3KNfTZ88alkLlmBje82bGLHiU6TLyUZ7KkQ1x+gsXgWsQMBxDFB4qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388802;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=5Xuy5vUCNuZ6PM1hXGmYLheGYbQEZc12YtX8+Q9k7ps=;
+	b=Mo+KB6eY1EG3Cm/MIIePgEBiyRCjZKU3YPEc4uUlimEddBWAZJsMMkfafDz0ZsrMiOcF
+	 pn/7OG+IQInPllc4uCnYj5mVCiLmFh1aFCHt1HXQI1RDJEtdL9XoQYBKRkKPUtKKg/Onb
+	 lc5wpVbfBSz/HFxcBNysWkcVvvi9D+HhdLa/AUQ3d/wGcGli4jdfLXHLW5zq963CH8I3Y
+	 J4yo7oS6DbaExHrV067tu1L69cMut4nnh17sZlRuDQoZluyshWl/NHRVYOP9zyqzWtakz
+	 aCwtG4aNYgZfoR79WQOT/xCxvKnfSTqiRbIjkt4ZyOxsuClqbeXlqOIYJWWbt3ezd2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOUpbAGt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBbBYwjV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FF4606A32C;
-	Fri,  4 Dec 2026 12:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75A8606A330;
+	Fri,  4 Dec 2026 12:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOUpbAGt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD71D1F00931;
-	Fri,  4 Dec 2026 12:40:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBbBYwjV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876CB1F00897;
+	Fri,  4 Dec 2026 12:53:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388007;
-	bh=0cVxiHY2GRxjeLq0s8b7T7NbVIA0EIvbsWoYMuf9Nws=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=AOUpbAGtkIqoXTDbinq9h7TbyxlVXMZhmPf8VdlWMZhcvrIn98FrIm/lzznauf2uF
-	 +MAHRY7e+GOZkperqr4c2vkLpmnqyevF9HB9Zsq1fFvQrQecugfcH8Nwbs5+s25BPi
-	 mDR+w/4j2E95bG1/vWqJt8fKcMBbirO+ze3E+bWFEEvL+ONT4kO1WLEKnKEpaFJv0a
-	 ckHMPQjMBDckbTgqMyFBfc6h1HIU9v3M6LYWN3KCb0Ulbwu28pP3U/vFSh728MEP1w
-	 JqFTPGw0TjdQTWgQOC0U50Jf+NHSMUk/TvmwBBi/8M8L9aQ88/kPjvqWIMkNwiIVwb
-	 H4OyJudu2WsdQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3CF23808236;
-	Fri,  4 Dec 2026 12:40:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796388801;
+	bh=5Xuy5vUCNuZ6PM1hXGmYLheGYbQEZc12YtX8+Q9k7ps=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KBbBYwjVkuNFrJQxOd902zfymicRW3diXevtX799mvPcuPOfWnIC1VLur0AGVJnbe
+	 uL1SEh8M4Nn+l47zzmNjyVQ8IJlxiVsiW2oUK58P84ODQKYimyFlI4I3D/wGM7JtIT
+	 drpTZgseDUD5LdLvQ1PtXcvke/98WoP08iYkl+ArcH5/6SYrbGXICgEjgH3RmMok/W
+	 eUcsmnMpsM61f1+8GyTaRK5fdC0BIEgJw1DpNOiYcxiYxIkcTwjmI1WrPtAYFiCDoT
+	 HW7YQUDDmMGHbVcIkDcegaRuhrHT3h5iKkBzl/1RlpRwTGt+vSgZQMhENg1qTWTT4P
+	 AicQMjxgUnaiQ==
+Message-ID: <sashiko-outbox-249835@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net/smc: unmap the sg table when a DMA map
+ coalesces entries
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mahanta Jambigi" <mjambigi@linux.ibm.com>
+Cc: linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
+References: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 12:53:21 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -52,68 +61,61 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 00/10] net/mlx5e: Fix IPsec SA races and neighbour
- handling
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179638800665.1099524.17683944843443521914.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 12:40:06 +0000
-References: <20261126215614.792598-1-tariqt@nvidia.com>
-In-Reply-To: <20261126215614.792598-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, parri.andrea@gmail.com, borisp@nvidia.com,
- cratiu@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com, jmassar@nvidia.com,
- jianbol@nvidia.com, kuniyu@google.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, mbloch@nvidia.com, phaddad@nvidia.com,
- raeds@nvidia.com, saeedm@nvidia.com, horms@kernel.org,
- sridhar.samudrala@intel.com, steffen.klassert@secunet.com
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] net/smc: smcr_buf_map_link() unmaps sg table on DMA mapping
+  failure
+- [Medium] net/smc: unused free_table label in smcr_buf_map_link()
+  breaks build
+--
 
-This series was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+commit 9210b3d201b780d3ddbcb843ac69fe3f41a1f09e
+Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
-On Thu, 26 Nov 2026 23:56:04 +0200 you wrote:
-> Hi,
-> 
-> This series by Jianbo fixes a number of bugs related to IPsec, neighbour
-> handling and hardware event work.
-> 
-> These bugs were found by Sashiko, code inspection, code development and
-> a field report, and tested on ConnectX-7 with a reproducer where the
-> bug can be triggered.
-> 
-> [...]
+net/smc: unmap the sg table when a DMA map coalesces entries
 
-Here is the summary with links:
-  - [net,01/10] net/mlx5e: Initialize IPsec XArrays with XA_FLAGS_LOCK_BH
-    https://git.kernel.org/netdev/net/c/d06c5e6489ec
-  - [net,02/10] net/mlx5e: Stop counting packets dropped by IPsec RX SA rules
-    https://git.kernel.org/netdev/net/c/e0fc6ed75003
-  - [net,03/10] net/mlx5e: Fix IPsec SA modify/stats update race
-    https://git.kernel.org/netdev/net/c/c850df54aa7e
-  - [net,04/10] net/mlx5e: Drain pending hardware event work before freeing IPsec SA
-    https://git.kernel.org/netdev/net/c/c9852b827150
-  - [net,05/10] net/mlx5e: Drop IPsec tunnel traffic if the neigh cannot be created
-    https://git.kernel.org/netdev/net/c/a4ccafbcbdd6
-  - [net,06/10] net/mlx5e: Fix IPv6 neighbour fallback for IPsec tunnels
-    https://git.kernel.org/netdev/net/c/f4cc60667387
-  - [net,07/10] net/mlx5e: Copy back only replay_esn after an IPsec ESN update
-    https://git.kernel.org/netdev/net/c/3af1d1597021
-  - [net,08/10] net/mlx5e: Validate neighbour events before updating IPsec SAs
-    https://git.kernel.org/netdev/net/c/a8625425d1ae
-  - [net,09/10] net/mlx5e: Serialize IPsec netevent MAC snapshots
-    https://git.kernel.org/netdev/net/c/1a36bca2c826
-  - [net,10/10] net/mlx5e: Create IPsec flow counters once per SA
-    https://git.kernel.org/netdev/net/c/570fa491b109
+This commit changes the rc !=3D nents error path in smcr_buf_map_link() to
+jump to buf_unmap instead of free_table so that coalesced sg mappings
+are unmapped before freeing the sg table.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index a3164201c1420..0561ef81102d9 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -2226,7 +2226,7 @@ static int smcr_buf_map_link(struct smc_buf_desc *b=
+uf_desc, bool is_rmb,
+>  	/* SMC protocol depends on mapping to one DMA address only */
+>  	if (rc !=3D nents) {
+>  		rc =3D -EAGAIN;
+> -		goto free_table;
+> +		goto buf_unmap;
+>  	}
+> =20
+>  	buf_desc->is_dma_need_sync |=3D
 
+[Severity: High]
+Does this call smc_ib_buf_unmap_sg() on an unmapped scatterlist when
+ib_dma_map_sg() fails?
 
+smc_ib_buf_map_sg() returns -ENOMEM when ib_dma_map_sg() fails, which
+also takes the rc !=3D nents branch.  smc_ib_buf_unmap_sg() only skips
+unmapping when sgl->dma_address is 0, but iommu_dma_map_sg() and
+dma_direct_map_sg() leave DMA_MAPPING_ERROR or rolled-back addresses.
+
+Calling ib_dma_unmap_sg() on that scatterlist violates the DMA API,
+triggering CONFIG_DMA_API_DEBUG errors and double-unmapping SWIOTLB
+slots or IOVAs.  Jumping to free_table when rc < 0 and only to buf_unmap
+when rc > 0 avoids unmapping a failed mapping.
+
+[Severity: Medium]
+Will removing the only jump to free_table leave an unused label in
+smcr_buf_map_link()?
+
+With -Wall enabled in kernel builds, this triggers a -Wunused-label
+warning and fails compilation under CONFIG_WERROR=3Dy.  Keeping the
+free_table target for the rc < 0 path above resolves this as well.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203125008.2061=
+833-1-mjambigi@linux.ibm.com?part=3D1
