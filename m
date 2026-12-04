@@ -1,47 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408266;
-	b=5BMThOq8hNAINIzY4+NNvPe6/WCdpElT6CzTOfdYajVHXdJGfaYAYpqRKzQ8n1wDViwI
-	 zwin1oggeBFfH7HBBD3V+cYi4puP/uxjse5KRxUGLPxcnzbFnX/AwPVoX6ZZ7/c2134nj
-	 I9k2M564HR0AZvpfQ+e8Pvl/EfWgs24UiS6lwhDk2Xv0C0ZHwW1MuBLWQt5CMZOgq45EA
-	 Wb1FvxgHtuvDa5NiwOD+QJd9xJzOTuEQ/GmR0ImArJpTcagbUrXoT/XytSLf1QTIIq7Yy
-	 GwwZjcFJ8xoh+iZFopMSm7eb071e8VbwaSoqBV/be0e3fvvevTRA2sNh9FUnppTTtew==
+	t=1796410399;
+	b=Hx34reM91Mefn63NzZFNS5h0v2/8ZsKRcjWKgZoha08P9dCpGKi/Vhb6BS07VrcKkrWI
+	 21J80H5wINhWKSVoylkmyHAJiNQP0z4i35zAboZUefxjFHyF8HUPTli/hJM9oJ3Wgd9RC
+	 UJyfykfcyaVAIPXItoWlSJBUoTrndAwaHtg5P+2DcE8zh2R9M/Vklg+UrkJNIV9wrnHN5
+	 +SOEI/oRSG1HT0i3WZcju6p30kelykCyP9AI47uKU3FVQABBKoLFFQwWRPEZiTJ4zYd1P
+	 LZGUoY81aaWN1sy2tfuP/SK2vfubp/OTJVILIHIbqJYOH9cZS+/IZL+RgRINe8wutmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408266;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=HPhdr+M/Px3JCpCYdjnjgXTn0CegVFlPrVxoRrrmWss=;
-	b=5TDQCvOycsUs5lqZPKCn+UOxClsV0SKZiAKTHjtmTnE1XDOIOPSI1nKuR8RJnUKlKhtm
-	 5ox1FAlEG2ah8psbhsGas3U3hTuYA4bZ00cT1V0qvyS29/Eugtrj7lu9HEiVGhrnKsM4r
-	 xTTBBeKMOHs8AMt88DVBTX9w2rYsXkfSF/YeqwtTLL5zNy4ksmTcIjo3nj9sflmvaNh0F
-	 t4b0DlyLl4piePGzwH4bca9sGyxcvpSXkgMttfMOexedPDS4JF8TlHHDmbNs9fxkfGDtR
-	 H9+3FQ/1f53ZKjsZJBzmGEXzBF7aSzTQ6dVzHggrRfWv58Q0vCCWI+wjenRmT4tRJPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410399;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Sqi+ajOOgB/eik33inC6A7IJ2WNsXV1FvgA01ooCrkM=;
+	b=mjfyBhXKYKo40tEhcK42Duo//jss2mhBQQpyQyoO3CXBQyTMfntIlXtS0inw4cKTlB9F
+	 laX0V/uz/UZQn+SfBbZ7sONpj+nJD+gE+wK9gvq0q9z1pjQwx/CGVFNpyEr30qceaDj1R
+	 0im6nqDaN95RKa1Pxx354W2TCQK66Td5HqJ6N8KTA7vkdMAiOvK3F5sWh8xroRff/B2NB
+	 yPS/4BIwvaDHXKh9SGqX7IRZ+mK/KpOehC4rMVOjboPXpoMW7fqfeOHBrvLIZt8HVwvo8
+	 MmQiF0KbQSkZcieb/TnjZmjBu22ggpqpv14flNIQS+0oWAFReBt7T2B85EP9yUIuc1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y87l8VaH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dAB538MR;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257DF606A322;
-	Fri,  4 Dec 2026 18:17:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E78606A32C
+	for <linux-rdma@vger.kernel.org>; Fri,  4 Dec 2026 18:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E78606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y87l8VaH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639971F00A10;
-	Fri,  4 Dec 2026 18:17:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408265;
-	bh=HPhdr+M/Px3JCpCYdjnjgXTn0CegVFlPrVxoRrrmWss=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Y87l8VaH+65x0/0KfldlrQigHeh00x+u3Nncx4lWHfyLSImcVE8ZepZrW1W7XgT2/
-	 iW9onScYTeKUvm8XX0ndsvqHsT4HSuZIeSBHEJ2sTyC5IdCQMVoa6tzjcDlQ2gSsjU
-	 0HYpNTsEqVI6Gg4MXBP0EJ3LjCjU/7QdeaLK17K3LjXZ2zF7o6B0VOXJ75vSvtOwib
-	 bQ9Lc13XPpxw+HVPTYr3vfnxgf8scyNmiBbR67foksu4EUBZLhrV5d6gRP17v0YZHV
-	 QpWVFCyAlVp1CldZbGFXHw+tmlaYfj7iDGwB7MkTJjppA5qWEPMsKX0Rf9Z0TBlVHA
-	 POCE9aLe5NcIg==
-Message-ID: <3f3aa6ef-60da-4320-ac05-305311fd6dd4@kernel.org>
-Date: Fri, 4 Dec 2026 19:17:31 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dAB538MR
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so1077715f8f.3
+        for <linux-rdma@vger.kernel.org>; Fri, 04 Dec 2026 10:53:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796410397; x=1797015197; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Sqi+ajOOgB/eik33inC6A7IJ2WNsXV1FvgA01ooCrkM=;
+        b=dAB538MRbE4BAGEZYYD8kHUN7g5J9wIgnf5Eb/yg5oUFe+HbYq0ZGyE1e7kxDFvP/5
+         LNE45m/2MadjKxrPoYYXBVhe4vn1g234iLHA1TjbBtFJlnRQrDev9EMYo7qJOfaubxll
+         qBoVTc9BHVzSIP6zWKTGERbEcTVlJLgp/e0a1QqmmJKBKQOUg28Z1Q7SSEGANFGNikqG
+         PQFQp87jxb/mIUNDVfcZRCKlOCq7uDoSwXY0X0XVSwdK7BWAUcm8qBfCHOrkOfb38LJf
+         dZiOTdMzbm4prPFIWsbjAVtoXUQxMKy+lbj9nSzzIOlKAbZ06VFnzSNhbLCWpy+KEdzQ
+         lSAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796410397; x=1797015197;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Sqi+ajOOgB/eik33inC6A7IJ2WNsXV1FvgA01ooCrkM=;
+        b=O19P1rRfrZnPzmm1CzGNb0JcQDFcVI6S+os9dMH4purXa9aRE6R5qeiD1PhpnD8wjD
+         bfvanfKGVFpsT2KL6i81UHs5tkNgmjLh2SwxFRnY+ZaanwONPB9bXlpGQc88bPgOjYVr
+         gIS97TW6pqGmRNlpW5hrk/nxeg47/kVRwsJZfOzdL9oN+ix5EgaHGYBv8HeVpAWz4/H6
+         pmNrFqLIA7rYIQwi17k8nrQ8l9GswUtiawa9Kut0q+EE/LZC3Nj2gXv56f/iblk2hqUg
+         Fq4MiVvUOKPhM6746kY5Ai+oVyWRTltD1gNARKcMWE4VqQ/2laN6XG/Ro2Evr9Ir7288
+         WrGg==
+X-Forwarded-Encrypted: i=1; AL+hErEn0EUZAbA8MPri5klAdnQkp1mE2weU1XBfVPSv55l3C0TVK92dKYfE8x4Z4of+w56h++okwHX8I3++@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FtF35D7LEKQoJ4uyrPE7KywAXWvAv1pc19CEbTFeiMX7xqGOF
+	ghA2H4VpvNRKK2koYQzdU0UrF2JT65cjyHYxFVOM6QjU6G/QjESuQCWp
+X-Gm-Gg: AZFdTZeJlx0+h+EjJ7slDlbcg6hq1zRFkgpgD8wUD+8MJ7tKh3kZYgv6z8dBUPlHSem
+	pJXpfxHSX5PU3N/RJQZaik/KWwZ7f2UzDYcg4ckL+/k+bIB42ttXXSqZnr/yHblYHfYGd7tErMY
+	z6XfPHh62vWdDaRiPsRMPONzKb/5VmoRxZmz9F7y6LRqnGPGAeYeQizei3HBWqwdQ51kSsWfi2e
+	0fiwxo60JdvbILG5luYQ9q1NjUsYYt935CL+J4m/ZbDQUIKrHjeG+A4vquL7DvvFqoa6SJFXCO8
+	wQWeIWKT7+Uw2WGodmqhPcRuqhJCzQI2i4UzthxdwQp0crfRzx/5nggElOScI5Z7FgZpcYKtTqf
+	btTr8yd1De68vV61PNSUffMdZtQ7UFoXeQLVwstK1MXFgQ8NJZWVpYWTSi6D4wA/lv4KIIxIHz4
+	0bQhyNxF8irwoA9SlUZ4jjkxYkihnlJW8xD5d53XhnaMlHTGX+p0R0kNv6gwuCrLeXsmLcuGvFL
+	V9zkLSdZ3A4BjFMS+n+F8DM2ln6u78aVIMdRE6Bpcdo+ddqGRy3YJqh1ukkbPTSGCO/hrlQ9YBH
+	7cXyEetXRkRW7c9bONDy0pONxbplcWIPhqS0YYlYEH1Ip0A2+NyHMRFSecwKqfFexz0GqW/OPR4
+	2XoRYalRjBKYndKfTAcMQKfIW3gG7GGkhLvpOZZlh70WiJMKFwxiuRw==
+X-Received: by 2002:a05:600c:4514:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bbeb8bf3a0mr58964565e9.27.1796410397185;
+        Fri, 04 Dec 2026 10:53:17 -0800 (PST)
+Received: from varodek-gpd-pocket-4.tailae96b8.ts.net (mob-194-230-144-43.cgn.sunrise.net. [194.230.144.43])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cd84sm70336315e9.3.2026.12.04.10.53.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:53:16 -0800 (PST)
+From: Vaibhav Gupta <vaibhavgupta40@gmail.com>
+To: Bjorn Helgaas <helgaas@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Bjorn Helgaas <bjorn@helgaas.com>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Vaibhav Gupta <vaibhavgupta40@gmail.com>,
+	Carolina Jubran <cjubran@nvidia.com>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] net/mlx5: Use generic power management
+Date: Fri,  4 Dec 2026 19:52:52 +0100
+Message-ID: <20261204185308.6819-1-vaibhavgupta40@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <dbcb3cfa-25e0-40c8-a3fa-e381a8db5445@nvidia.com>
+References: <dbcb3cfa-25e0-40c8-a3fa-e381a8db5445@nvidia.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -51,114 +112,63 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
-Content-Language: fr
-To: Alexandre Cassen <acassen@corp.free.fr>
-Cc: Todd Bert Freed <toddfreed@meta.com>, netdev@vger.kernel.org,
- "David S. Miller" <davem@davemloft.net>, Andrew Lunn
- <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
- <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
- Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Wei Wang <weiwan@google.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Qingfang Deng <qingfang.deng@linux.dev>,
- =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
- Hangbin Liu <hangbin.liu@linux.dev>
-References: <20261124221758.3230929-1-toddfreed@meta.com>
- <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
- <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
- <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
- <5a9668b2-2405-4215-a6b3-057b4cd7f9e2@corp.free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <5a9668b2-2405-4215-a6b3-057b4cd7f9e2@corp.free.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Alexandre,
+Switch to the generic power management and remove the usage of legacy
+(pci_driver) hooks.
 
-On 03/12/2026 20:46, Alexandre Cassen wrote:
-> I propose to prioritize Todd series over mine, so I will wait.
+Signed-off-by: Vaibhav Gupta <vaibhavgupta40@gmail.com>
+---
+v2: The patch itself is no different than v1. v2 because it has been
+resigned and compile tested after rebasing it over linux-next-20261204
+and torvalds-linux at commit 8dac6df92a2e.
+---
+ drivers/net/ethernet/mellanox/mlx5/core/main.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Thank you!
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+index 0439fcfb9ce5..faa6f16fad9b 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+@@ -2209,8 +2209,9 @@ static void shutdown(struct pci_dev *pdev)
+ 	mlx5_pci_disable_device(dev);
+ }
+ 
+-static int mlx5_suspend(struct pci_dev *pdev, pm_message_t state)
++static int mlx5_suspend(struct device *device)
+ {
++	struct pci_dev *pdev = to_pci_dev(device);
+ 	struct mlx5_core_dev *dev = pci_get_drvdata(pdev);
+ 
+ 	mlx5_unload_one(dev, true);
+@@ -2218,13 +2219,16 @@ static int mlx5_suspend(struct pci_dev *pdev, pm_message_t state)
+ 	return 0;
+ }
+ 
+-static int mlx5_resume(struct pci_dev *pdev)
++static int mlx5_resume(struct device *device)
+ {
++	struct pci_dev *pdev = to_pci_dev(device);
+ 	struct mlx5_core_dev *dev = pci_get_drvdata(pdev);
+ 
+ 	return mlx5_load_one(dev, false);
+ }
+ 
++static DEFINE_SIMPLE_DEV_PM_OPS(mlx5_pm_ops, mlx5_suspend, mlx5_resume);
++
+ static const struct pci_device_id mlx5_core_pci_table[] = {
+ 	{ PCI_VDEVICE(MELLANOX, PCI_DEVICE_ID_MELLANOX_CONNECTIB) },
+ 	{ PCI_VDEVICE(MELLANOX, 0x1012),
+@@ -2286,8 +2290,7 @@ static struct pci_driver mlx5_core_driver = {
+ 	.id_table       = mlx5_core_pci_table,
+ 	.probe          = probe_one,
+ 	.remove         = remove_one,
+-	.suspend        = mlx5_suspend,
+-	.resume         = mlx5_resume,
++	.driver.pm      = pm_sleep_ptr(&mlx5_pm_ops),
+ 	.shutdown	= shutdown,
+ 	.err_handler	= &mlx5_err_handler,
+ 	.sriov_configure   = mlx5_core_sriov_configure,
+-- 
+2.56.1
 
-I just re-applied Todd's iproute2 patches.
-
-> Todd: push yours and ping me when I can send a new version of mine.
-
-And me as well, so I can update iproute2 in time.
-
-> Matthieu: Does the history on my patchset will be preserved ? (I am
-> terribly scared about Sashiko boy :)). Will I be able to just sent a v4
-> and the rest will reference it ?
-
-Sorry, I'm not sure to understand the question. The mailing list will
-still contain your patches, and the links will be preserved if that's
-what you are worried about.
-
-For Sashiko, I see that you are replying "same as on vX": don't hesitate
-to add something in the body of the commit message (e.g. it's OK to do X
-because Y) if that can be helpful to other devs/reviewers, or in the
-note section (under '---') and addressed to Sashiko.
-
-Cheers,
-Matt
