@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377775;
-	b=KYnFnRr4VwAO37kG3AwUWqkcBwdVccUuwqvdjkuOIhncRyHWGvRf3SHIVrEMMLdzbVTt
-	 7Ab8Y0ZvDJNGge5zfulF2bpk4GIxBL2zp09moaiv4O+rYWhdBzRe7TjWMSA+lDuu3GS6u
-	 kRIOWJdekxk9rcqAiCNQpsN1JivnkLxfvHeIe1kBoWtSL4LyRqz52AhkmROMRXpy4ZwqY
-	 qku3/KTKfteW0dNPb55n2SmVc3jA6tdbn7S//hokde5Uekv/nrn83i+c1uU/hIjb11Ar6
-	 4tm8wNULmC9O7PV7MFgvDo6mhnZpPS7eeWZci5emXXP0BdcJNA1XZCce+OIKo5M5/nw==
+	t=1796377773;
+	b=maPc6pfvs7xDi83TSAPrwMYYLzFS/FP7BYwGu6H8bTmnQArT8w1zJtyfCjzhDLMH59Tj
+	 MUvGvHT4SwSVfEZ4JHZ469ileyFeLdmopmZtGKJCpQ7xGpJWuq36kfK/irOkMCb4j0HnB
+	 mvswfBbWqbn7dFUgPW+eFz0SoQO9U9iae2Qhma1Uk5Zxkg+5jQsct0ToxFrh7eOB00W0F
+	 ZgvNir+LwABTOmlFZPEJ5Ij38U4ulYPvhSM65Hfnug0wcnRTPYv13jA5wmkaaX7YsKttt
+	 JpHO1M4fG0H4Ndpekke6/5B040tsfkhls/Mg39I1BxFqAR11hTYpwhJZm576t42gV3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377773;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XYYvzfX7DQ+bCepMwTMy2CBFNA/+XCvpTPybZgRdZMo=;
-	b=Ak9MEZ2GECWzRJJf0wVV56gAXU06VfPYsO2OknMlR49p1oqPqhqKIQwSwH/BVR3Vfj45
-	 K5owKwDiWPPJmyeoLSzZ8kRNYVUhohmaG3tsvL1PsuDSP3RiUrxTUxLgfrWETrq2AoLTO
-	 35hIlE6y+DuSQK0D6ehB5sje/M+U6IG1g1DL/vuKBcZ6Df1aGXwuoHcb7iHTXvhkP27n+
-	 EoEr+vczWsMjxQCIvbSLGySiQRJCcGtNsK1C46AR2a7oyCKWwoJMFUXLz3qVnPZqiw1aQ
-	 PxfZOzXUiuRvHQqU05NqqppAU+W3Ecb1/XZBSec639Zc584m1QyEoVBk+akOSvCHPuA==
+	bh=wo2RTDmEDPAh7dQVkRKRiqfhV6ioHdB3GvHT/uMnOvE=;
+	b=I7GkDOu9LLl8Owm9D/XwzhlOoXfEDf2Nss3rEVEAMMUYF0Te9LDLjHXUdQ7hMVCT/A+z
+	 5u/weCQDK7jwtAjQKWxn1ihedcBbygcMFAdhk+Qpn4OoH6mZLgvu9mwHIUADARrXEECn1
+	 ah5cuuzOFby85ryYGkfibuGpI4v3FXNungMPmUh+6BnQP6lb/gezXV7iGN5F4b3PWO28F
+	 CKHa1vMBFbQ7lJ4AmEgIdEoeBEaPe9G50Bri/7atuy6MrRJ8n0dWQB4jJy4DlxHNsEIHY
+	 4CnbuR+N8j9WKp3hvphRi6w7QMYTpuoY8mxkijXSKocLhrQPM8+9cuNFyAgfWJlhZEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLllmhFl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GueSlw23;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2096606A33A;
-	Fri,  4 Dec 2026 09:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02C0606A33F;
+	Fri,  4 Dec 2026 09:49:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLllmhFl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65AEE1F000CE;
-	Fri,  4 Dec 2026 09:49:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GueSlw23
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F71D1F00934;
+	Fri,  4 Dec 2026 09:49:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796377774;
-	bh=XYYvzfX7DQ+bCepMwTMy2CBFNA/+XCvpTPybZgRdZMo=;
+	s=k20260515; t=1796377772;
+	bh=wo2RTDmEDPAh7dQVkRKRiqfhV6ioHdB3GvHT/uMnOvE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fLllmhFlSFhOzKPDrymvDk0ULekQlNHNzIuC5GYE7rvn46YlzuZGnoW5lK/AoeyJP
-	 oZEPg44jzpyFjwwuMIu6kUbCNjjIjILXtgtPv4Ilvntn4khgkJnLY51evetixEwhRk
-	 yOUU1cycRaY1w7vLZnZiSPPnjdY9QQpwHZUmyQrsA7UoO0oCkxhILN4A9mm2TAdmtB
-	 PgLeG5cqd4v2SgpT/fjXgF/8y2rD7Esw8NqXv2W15wmdIbeRXK+IFntsbs4U+l/mx3
-	 KFTd/eAUtP6M4Wf4iMXfm0xkC+9nT5hzlc4VR0FbY7cr1T0l+myLEt2rnGFXkkzJ9h
-	 rpDgthFN8uOxQ==
-Subject: Re: [PATCH net v3 7/7] net/smc: skip the urgent byte when it is the
- next unread byte
+	b=GueSlw23s8/Lyyh66e5yPD7VCbU1K4wPeL7FAnz31JX2QdY6XBebLvIKMzW5aP9mH
+	 PdtuSRaILnfj2ApkQTMQQ5YGprizzxAcBxSoVEs89vewhZc8m5fuNyA2p+ULCaSXlO
+	 YkDH/G4cAIxIx5Wv8f9oHYuQgwORPnNu8tg0N3tujM66x76eBJClujnmPLjCthyk3u
+	 rXuZ2zrA0Qf1AS0Bb59fhwPVLsaVGljKDeSa4k4KVfckdN0nbDUuR+IVqcR6lg/Arz
+	 Ci1PK/+anlg+MfY7+R+2+U2pN1sA/7+cwhZpEt16zlVCwHmOVHTzGrjJ3FvWF0K1Lh
+	 99ySelFNL0znA==
+Subject: Re: [PATCH net v3 6/7] net/smc: update the urgent state under the
+ socket spinlock
 From: netdev-bot+sashiko@kernel.org
 To: hexlabsecurity@proton.me
 Cc: edumazet@kernel.org, pabeni@redhat.com, davem@davemloft.net,
@@ -52,10 +52,10 @@ Cc: edumazet@kernel.org, pabeni@redhat.com, davem@davemloft.net,
  linux-s390@vger.kernel.org, hidayath@linux.ibm.com, horms@kernel.org,
  wenjia@linux.ibm.com, linux-kernel@vger.kernel.org, raspl@linux.ibm.com,
  netdev@vger.kernel.org
-Date: Fri, 04 Dec 2026 09:49:32 +0000
-Message-ID: <179637777294.3146.2610356583355852527@kernel.org>
-In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-7-6834ff90c5d0@proton.me>
-References: <20261203-b4-disp-ba1ad55e-v3-7-6834ff90c5d0@proton.me>
+Date: Fri, 04 Dec 2026 09:49:31 +0000
+Message-ID: <179637777112.3146.15137668627665027393@kernel.org>
+In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-6-6834ff90c5d0@proton.me>
+References: <20261203-b4-disp-ba1ad55e-v3-6-6834ff90c5d0@proton.me>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -75,92 +75,93 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The stable backport prerequisites are not stated.
-- [Low] The patch changes what urg_rx_skip_pend means but leaves its
-  definition comment alone.
+- [Low] net/smc: unmarked lockless conn->urg_state access in
+  smc_rx_update_consumer()
 
 --
 
-net/smc: skip the urgent byte when it is the next unread byte
-
-With this patch, smc_rx_recv_urg() sets urg_rx_skip_pend whenever the
-reader has not yet passed the urgent byte. Before, it was set only when
-regular data was in front of that byte. The patch also calls
-smc_rx_update_consumer() for a zero-length recv(MSG_OOB), so the urgent
-byte is skipped and the sender does not stall.
-
-> Fixes: de8474eb9d50 ("net/smc: urgent data support")
-> Suggested-by: Sidraya Jayagond <sidraya@linux.ibm.com>
-> Cc: stable@vger.kernel.org
-
-[Severity: Low]
-Should this stable tag name the patches this one depends on?
-
-The hunk in smc_rx_recv_urg() only applies on top of two earlier patches
-in this series:
-
-  "net/smc: update the urgent state under the socket spinlock" adds the
-  valid and byte locals, the bh_lock_sock() block and the if (len > 0)
-  layout that this patch rewrites.
-
-  "net/smc: order the urgent mark across the cursor wrap rollover" adds
-  the smc_curs_sdiff(...) > 1 test that this patch changes to > 0.
-
-At the baseline, smc_curs_sdiff() does not exist anywhere in net/smc/.
-
-The cursor wrap patch already marks its own dependencies with
-"Cc: stable@vger.kernel.org # depends on 2/7 and 4/7". Could this patch
-carry a similar note? Without one, anyone who backports it alone based on
-the Fixes: tag will hit a context conflict and won't know which patches
-to take first.
-
 > diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index 2680b91e882b9..579ee008900ce 100644
 > --- a/net/smc/smc_rx.c
 > +++ b/net/smc/smc_rx.c
-> @@ -342,12 +342,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
->  	valid = conn->urg_state == SMC_URG_VALID;
->  	if (valid) {
->  		byte = conn->urg_rx_byte;
-> -		if (len > 0) {
-> -			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> -			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> -					   &conn->urg_curs) > 1)
-> -				conn->urg_rx_skip_pend = true;
-> -		}
-> +		/* The reader has not passed the urgent byte: have
-> +		 * smc_rx_update_consumer() skip it once it is the next
-> +		 * unread byte.
-> +		 */
-> +		smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> +		if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +				   &conn->urg_curs) > 0)
-> +			conn->urg_rx_skip_pend = true;
+> @@ -67,26 +67,38 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
+>  
+>  	smc_curs_add(conn->rmb_desc->len, &cons, len);
+>  
+> -	/* did we process urgent data? */
+> +	/* did we process urgent data? smc_cdc_msg_recv_action() sets a new
+> +	 * mark under the socket spinlock, even while we own the socket:
+> +	 * test again under it. A mark set after the first test is left to
+> +	 * the next call, like one set after the unlock.
+> +	 */
+>  	if (conn->urg_state == SMC_URG_VALID || conn->urg_rx_skip_pend) {
+> -		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> -				      &conn->urg_curs);
+> -		if (sock_flag(sk, SOCK_URGINLINE)) {
+> -			if (diff == 0) {
+> -				force = true;
+> -				rc = 1;
+> -				conn->urg_state = SMC_URG_READ;
+> +		local_bh_disable();
+> +		bh_lock_sock(sk);
+> +		if (conn->urg_state == SMC_URG_VALID ||
+> +		    conn->urg_rx_skip_pend) {
+> +			diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> +					      &conn->urg_curs);
+> +			if (sock_flag(sk, SOCK_URGINLINE)) {
+> +				if (diff == 0) {
+> +					force = true;
+> +					rc = 1;
+> +					conn->urg_state = SMC_URG_READ;
+> +				}
+> +			} else {
+> +				if (diff == 1) {
+> +					/* skip urgent byte */
+> +					force = true;
+> +					smc_curs_add(conn->rmb_desc->len,
+> +						     &cons, 1);
+> +					conn->urg_rx_skip_pend = false;
+> +				} else if (diff < -1)
+> +					/* we read past urgent byte */
+> +					conn->urg_state = SMC_URG_READ;
+>  			}
+> -		} else {
+> -			if (diff == 1) {
+> -				/* skip urgent byte */
+> -				force = true;
+> -				smc_curs_add(conn->rmb_desc->len, &cons, 1);
+> -				conn->urg_rx_skip_pend = false;
+> -			} else if (diff < -1)
+> -				/* we read past urgent byte */
+> -				conn->urg_state = SMC_URG_READ;
+>  		}
+> +		bh_unlock_sock(sk);
+> +		local_bh_enable();
+>  	}
+>  
+>  	smc_curs_copy(&conn->local_tx_ctrl.cons, &cons, conn);
 
 [Severity: Low]
-This isn't a bug, but should the comment on urg_rx_skip_pend in struct
-smc_connection in net/smc/smc.h be updated as well? It still reads:
+With this patch the outer test becomes an intentional lockless fast
+path. It is still a plain load of conn->urg_state and
+conn->urg_rx_skip_pend. Meanwhile smc_cdc_handle_urg_data_arrival()
+and smc_cdc_msg_recv_action() store to conn->urg_state from
+softirq/tasklet context while holding only bh_lock_sock().
 
-	bool			urg_rx_skip_pend;
-					/* indicate urgent oob data
-					 * read, but previous regular
-					 * data still pending
-					 */
+Nothing breaks functionally. The re-check under the spinlock decides
+what actually happens, and a mark missed by the outer test is picked
+up on the next call, as your comment says. But KCSAN will report this
+as a data race, and the compiler is free to fuse or reload the
+unmarked access.
 
-With the old > 1 test, the flag meant at least one regular byte was in
-front of the urgent byte, which matched that comment.
+Since the patch deliberately turns this into a double-checked
+pattern, could the outer test use READ_ONCE() for both fields? The
+writers would then need matching WRITE_ONCE(): the cdc paths, plus
+the stores in smc_rx_update_consumer() and smc_rx_recv_urg().
 
-With the new > 0 test, which no longer depends on len, the flag is also
-set when sdiff == 1. In that case the urgent byte is itself the next
-unread byte and no regular data is pending, for example after
-recv(MSG_OOB|MSG_PEEK) at the mark.
-
-The SIOCATMARK handling in af_smc.c checks urg_rx_skip_pend together with
-sdiff == 1, and smc_rx_update_consumer() is gated on the flag. From the
-smc.h text, someone could conclude that this combination cannot occur,
-but after this patch it happens routinely.
-
-[ ... ]
+The other lockless readers of urg_state already have the same issue:
+smc_rx_recvmsg_data_available(), smc_rx_recvmsg() and smc_poll(). If
+you would rather keep this fix minimal for stable, a follow-up that
+annotates all of them would be fine too.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0%40proton.me
