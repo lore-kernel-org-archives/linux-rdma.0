@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796375720;
-	b=4+1Mit/k1EEgBtp5pqrCVvFGOQkFNLiZGMV5kx+/26vJxOzE5H/quqoZ63nkriw+z7ms
-	 5XMf4zZC3PFupcTM+bn+6hcWDb5dGT1Ix2FAHNVkv+b8X1RnlQ3n7ZYomT+UIS19MUJ+3
-	 EMlr1x/LezlxCY+vjh3cSvDpTCfNlHP/z0pXETJjAzSAE7EmSxQxFpvjtSc+hwkMu+qC7
-	 o1gLCkpoe8Zy8nqbWW7sW1Pk2t2ymVWdgpsEv0KUxLmcWHaktA/aECFa6ifd5J1wTQxGS
-	 z7xCdjl1ETvsAdZ2F6osOeOiY7i2I4OyL32HVsILew7NIDf1Mz6E3nUs29CoKQ6ZNnA==
+	b=nmU/JjN4GbQaO3gskCmgahUrxNGdWWjE5vG0kpKHwpMmwDK+kGefsLLWhXHoaTrTzp6O
+	 YJo4MLSPNAcR9L9OrJKclxgGFnqYmajpQhtnzpWPhdy+lVKvFtAlLINirZHT6WevFqN/G
+	 T6SUMfAqkdPNIzsgLvgOzb10M5HumIjxkyDkBaeZbvN1JzA7Hw/tRyJrrcSt8EXnZIwAL
+	 LbHxYTHBAJ+Ikgp2Fmo1mM6bIHLMn02ESzGEycDets9AXCW+hVuAv6M5Dr7THKbiHcf1K
+	 k8K4BGbFi8/HgvJ+i3TvtC0dom+rCFIpLTwxeGyhGK78J7YhHh8syWlYb8jiSav0LfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796375720;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vOCePhcFBzxFRQa7fpjT/27XLCwgez9PefGX7IgSn3s=;
-	b=yQ13ZFXV+Pyvfh0rkpLramfxnWyUpN3YumR94ujuupYz9ncIPmMMFRV9s/P1OuU/x702
-	 qD/NP9V99P+Q6p5+sdAM3gU/mZa2vVCCZwcSXXkDFbfU07VZhmMxLEwxWDb1jIPQz/1SQ
-	 ff37I3wCRl+sUznoXU9SaUwcEE9EgfIKgbM0EBXk3dAnlArwSp8TUSt5C+Ygny/Zt7xox
-	 bG3Fr1dTXM8yPRjRGjIJ926u3eCn/7uAXEgK9qqGw7D82U0FUJ8PHc4VZebQmgQCgxf9W
-	 NdL+7KcoM8XH2mMMNLM0rm7T3wQErujVgJ6S6XKD5QBHKu56RjCRGharc0dDtaRk88g==
+	bh=qfEhDU0jNPu5NQacuG4Pdax5ZstijcA98MntD/xuGCk=;
+	b=pbc6et1EL47atJKSCS9bS2MgfwSuh6c9siMML3ZJIZW6XYMac5FADf9emDjEeAFyXW0v
+	 iaRej/yG/6Eup5u35ts/ll4NJFJ8iI9QCjBEYcMNNH1MgPXRChBloxQsEGs/av6ltfCL5
+	 UUBn9sjflz8yOF+sHb6UHgyWN6VP01wVzv0h7F77iJeYGR42ucSmdfu8XtplDhi+pnpCi
+	 qTzskvJaHCUaypuY6MuXJ05BcPG6KmI9BARQgLSDDdTWaLG2tC742U1PmqfDnWMtx81JD
+	 9/gmtP3fApTDJVuygayP2DrKUvikYYsVBvyD+Mb/7f7Jbek01CXhlgxaaP4Ysu2nU+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K5kB3pfF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqGAoHCA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F57C606A32C;
-	Fri,  4 Dec 2026 09:15:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E42606A337;
+	Fri,  4 Dec 2026 09:15:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K5kB3pfF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0371B1F000CE;
-	Fri,  4 Dec 2026 09:15:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqGAoHCA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 271AA1F00931;
+	Fri,  4 Dec 2026 09:15:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796375719;
-	bh=vOCePhcFBzxFRQa7fpjT/27XLCwgez9PefGX7IgSn3s=;
+	s=k20260515; t=1796375720;
+	bh=qfEhDU0jNPu5NQacuG4Pdax5ZstijcA98MntD/xuGCk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K5kB3pfFJnl6zT84ldFOd/L59HxWebma0bT/LKX7PLGbZZO0uTf+XuwvNzhVRyOnL
-	 dDJ2sry1xeN2qBteyKh8bVU5qC+DxS6KOxD85VA4M4azfDItc0SkLXBZKE5Wyc8Is9
-	 gUXA1YGZwjm4XdLeWOj/8wIE3wvpoyr5n3fc3pERErzF6V/O88UzBBDpwvBYun72kc
-	 6zHTjHaMpDwpAwSDX61oD95OS1cGs09w/z8E32wdUlg/BFV5WOQTQ3vyV0LZNFZX4j
-	 +2TFTx0XQwIXqO6Ye8lqnQSg9mH4Zxv+SlaCQ14OYxqTUFcsf2AJl6TUKIvKfTFCmL
-	 9ZK/priIMlDoA==
-Message-ID: <sashiko-outbox-249474@kernel.org>
+	b=fqGAoHCAwTLvc6sKUWj6Ux41sN+CznTP+mWsR/Cu3Hf2Lb1rXuouc/QHRXD/bEv33
+	 04uyujQJZTKY8xQZZ73NqVHCtqYLK+ER75jskRP0hza8AQ3HueQYFcYhpr6l1mZTK1
+	 fZdJvGsqenbwshT8b6adHSXFQCQ237//0beMSt0Vzle/qWk1LtlFckk0HNOZebCeGc
+	 8IlYlv4WENTHc7ZXXVFEAEMwMcS+c+ij5pBHVW7x8EeSBjom6/KRQbOwwNLLN3kyxR
+	 QEu49t3PfGgKpXUnE7oe0yAwTCMuGQMzqjUo6f9QE1WoYmjqE1PJqsoxl/p19mhH9J
+	 RVqvFUy2d2vBw==
+Message-ID: <sashiko-outbox-249475@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 2/7] net/smc: do not credit stale CDC completions
- after a link switch
+Subject: Re: [PATCH net v3 3/7] net/smc: store each cursor once in
+ smc_switch_cursor()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Bryam Vargas" <hexlabsecurity@proton.me>
 Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-2-6834ff90c5d0@proton.me>
+In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-3-6834ff90c5d0@proton.me>
 References: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
- <20261203-b4-disp-ba1ad55e-v3-2-6834ff90c5d0@proton.me>
+ <20261203-b4-disp-ba1ad55e-v3-3-6834ff90c5d0@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:15:17 +0000
+Date: Fri, 04 Dec 2026 09:15:19 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,74 +65,116 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Critical] net/smc: stale CDC completion wraparound overflows
-  sndbuf_space
+- [Medium] net/smc: smc_switch_cursor() credits sndbuf_space before
+  tx_curs_sent
 --
 
-commit 9ac2c46d0b76eff999e2445956bc66d5ca01126d
+commit 540f0a930275621fedaa9a30d8ce826c2015e9b6
 Author: Bryam Vargas <hexlabsecurity@proton.me>
 
-net/smc: do not credit stale CDC completions after a link switch
+net/smc: store each cursor once in smc_switch_cursor()
 
-This commit adds a tx_switch_gen counter to struct smc_connection that
-smc_switch_cursor() increments, and checks both the generation and a signed
-cursor difference in smc_cdc_tx_handler() before crediting sndbuf_space.
+This commit updates smc_switch_cursor() to compute the new tx_curs_sent,
+tx_curs_fin, local_tx_ctrl.prod, and local_tx_ctrl_fin cursor values on
+local copies and store each connection cursor once with smc_curs_copy().
 
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df3214..d1f346376c08c 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-> @@ -36,7 +36,15 @@ static void smc_cdc_tx_handler(struct smc_wr_tx_pend_p=
-riv *pnd_snd,
->  	sndbuf_desc =3D conn->sndbuf_desc;
->  	smc =3D container_of(conn, struct smc_sock, conn);
->  	bh_lock_sock(&smc->sk);
-> -	if (!wc_status && sndbuf_desc) {
-> +	/* A CDC posted before a link switch rewound the cursors: its bytes
-> +	 * are resent on the new link or credited by the switch's catch-up.
-> +	 * A cursor behind tx_curs_fin (completions on two links in any
-> +	 * order) was credited already.
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index fb9f6a4eb6835..4ee9e6f0d659c 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -1054,36 +1054,37 @@ static int smc_switch_cursor(struct smc_sock *smc=
+, struct smc_cdc_tx_pend *pend,
+>  			     struct smc_wr_buf *wr_buf)
+>  {
+>  	struct smc_connection *conn =3D &smc->conn;
+> -	union smc_host_cursor cons, fin;
+> +	union smc_host_cursor cons, prod, sent;
+>  	int rc =3D 0;
+>  	int diff;
+> =20
+>  	conn->tx_switch_gen++;	/* completions of earlier sends: no credit */
+> -	smc_curs_copy(&conn->tx_curs_sent, &conn->tx_curs_fin, conn);
+> -	smc_curs_copy(&fin, &conn->local_tx_ctrl_fin, conn);
+> -	/* set prod cursor to old state, enforce tx_rdma_writes() */
+> -	smc_curs_copy(&conn->local_tx_ctrl.prod, &fin, conn);
+> +	/* The cursors of the connection have readers outside send_lock and
+> +	 * the socket spinlock: work on copies and store each cursor once.
 > +	 */
-> +	if (!wc_status && sndbuf_desc &&
-> +	    cdcpend->switch_gen =3D=3D conn->tx_switch_gen &&
-> +	    smc_curs_sdiff(sndbuf_desc->len, &conn->tx_curs_fin,
-> +			   &cdcpend->cursor) >=3D 0) {
->  		diff =3D smc_curs_diff(sndbuf_desc->len,
->  				     &cdcpend->conn->tx_curs_fin,
->  				     &cdcpend->cursor);
+> +	smc_curs_copy(&sent, &conn->tx_curs_fin, conn);
+> +	smc_curs_copy(&prod, &conn->local_tx_ctrl_fin, conn);
+>  	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
+> =20
+> -	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
+> -		/* cons cursor advanced more than fin, and prod was set
+> -		 * fin above, so now prod is smaller than cons. Fix that.
+> +	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &prod) < 0) {
+> +		/* cons cursor advanced more than fin: the peer has read
+> +		 * that far, so resend from there and count it as confirmed.
+>  		 */
+> -		diff =3D smc_curs_diff(conn->peer_rmbe_size, &fin, &cons);
+> -		smc_curs_add(conn->sndbuf_desc->len,
+> -			     &conn->tx_curs_sent, diff);
+> -		smc_curs_add(conn->sndbuf_desc->len,
+> -			     &conn->tx_curs_fin, diff);
+> +		diff =3D smc_curs_diff(conn->peer_rmbe_size, &prod, &cons);
+> +		smc_curs_add(conn->sndbuf_desc->len, &sent, diff);
+> +		smc_curs_add(conn->peer_rmbe_size, &prod, diff);
+> +		smc_curs_copy(&conn->tx_curs_fin, &sent, conn);
+> +		smc_curs_copy(&conn->local_tx_ctrl_fin, &prod, conn);
+> =20
+>  		smp_mb__before_atomic();
+>  		atomic_add(diff, &conn->sndbuf_space);
+>  		smp_mb__after_atomic();
+> -
+> -		smc_curs_add(conn->peer_rmbe_size,
+> -			     &conn->local_tx_ctrl.prod, diff);
+> -		smc_curs_add(conn->peer_rmbe_size,
+> -			     &conn->local_tx_ctrl_fin, diff);
+>  	}
+> +	/* set the sent and prod cursors to the resend's start, enforce
+> +	 * tx_rdma_writes()
+> +	 */
+> +	smc_curs_copy(&conn->tx_curs_sent, &sent, conn);
+> +	smc_curs_copy(&conn->local_tx_ctrl.prod, &prod, conn);
 
-[Severity: Critical]
-Can a stale completion on the old link still wrap smc_curs_sdiff() and
-overflow conn->sndbuf_space for an SMC_APPCLOSEWAIT1 socket?
+[Severity: Medium]
+Can crediting conn->sndbuf_space before updating conn->tx_curs_sent let
+smc_tx_sendmsg() push conn->tx_curs_prep more than one buffer length ahead
+of the old conn->tx_curs_sent?
 
-In smc_switch_conns(), an SMC_APPCLOSEWAIT1 socket is moved to the new link
-without calling smc_switch_cursor(), so conn->tx_switch_gen is not bumped.
-Unlike the other closing states, smc_sendmsg() still permits unlimited local
-sends in SMC_APPCLOSEWAIT1.
+smc_switch_conns() calls smc_switch_cursor() under bh_lock_sock() and
+conn->send_lock, which do not serialize against smc_tx_sendmsg() or
+smc_ioctl() holding lock_sock().
 
-A remote peer can half-close its write side, withhold receive WQEs on the
-old link (where SMC-R QPs use infinite RNR retries while link deletion waits
-in smc_wr_tx_wait_no_pending_sends()), and trigger a link switch. Once 32768
-send-buffer rings complete on the new link (512 MiB for a 16 KiB buffer),
-tx_curs_fin.wrap is 32768 ahead of the stale cdcpend->cursor.wrap.
+When sent advances past the previous conn->tx_curs_sent (for example on a
+second link failover while userspace holds the socket lock), a concurrent
+sender can consume the newly added sndbuf_space before tx_curs_sent updates:
 
-When that stale completion arrives, switch_gen still matches and the s16
-cast in smc_curs_sdiff() flips the wrap difference to positive, passing >=
-=3D 0
-with no upper bound. smc_curs_diff() then adds up to 2 * sndbuf_desc->len -=
- 1
-bytes to conn->sndbuf_space and rewinds tx_curs_fin.
+CPU0                            CPU1
+smc_switch_conns()
+  bh_lock_sock(&smc->sk)
+  spin_lock(&conn->send_lock)
+  smc_switch_cursor()
+    atomic_add(diff,
+               &conn->sndbuf_space)
+                                smc_tx_sendmsg()  /* holds lock_sock() */
+                                  atomic_read(&conn->sndbuf_space)
+                                  smc_curs_copy(&conn->tx_curs_prep, ...)
+                                  ...
+                                    smc_tx_prepared_sends()
+                                      smc_curs_diff(...)  <-- stale sent
+    smc_curs_copy(&conn->tx_curs_sent,
+                  &sent, conn)
 
-On the next smc_tx_sendmsg(), writespace exceeds sndbuf_desc->len, so the
-second chunk's memcpy_from_msg() writes past the end of
-sndbuf_desc->cpu_addr and causes a kernel out-of-bounds write, while
-smc_curs_add() leaves tx_curs_prep.count >=3D sndbuf_desc->len.
+With tx_curs_prep more than sndbuf_desc->len ahead of tx_curs_sent,
+smc_curs_diff() breaks its single-ring assumption: SIOCOUTQNSD in
+smc_ioctl() can return a count larger than sndbuf_desc->len or under-report
+by a full buffer length, and smc_should_autocork() can spuriously autocork.
 
-An upper bound check on smc_curs_sdiff() alone would still be bypassed after
-65536 rings when the u16 wrap counter aliases back to 0; bumping
-tx_switch_gen (or rejecting completions from the old link) for
-SMC_APPCLOSEWAIT1 switches would invalidate prior-link completions.
+Storing conn->tx_curs_sent and conn->local_tx_ctrl.prod before
+smp_mb__before_atomic() and atomic_add(diff, &conn->sndbuf_space) would
+keep the single-store guarantee while preserving the cursor ordering.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-b4-disp-ba=
-1ad55e-v3-0-6834ff90c5d0@proton.me?part=3D2
+1ad55e-v3-0-6834ff90c5d0@proton.me?part=3D3
