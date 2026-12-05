@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431053;
-	b=oZgdqWuJGOFl5ZvM/muapsWUOzWXZ0+8ZxltOxuiI6FVScKKCDc2/xALhj0VR4i7hakk
-	 xpuKV07CSYalcaDFrUxVovLtJOxf14VV1dRd4tzrjQmrW5j0q7fxTa1mM3X554wHgps+Y
-	 jdusdkdo2K4nketcUh5tOMs+oVKKo4ZLQ7c3vb5bEM3fdJnQoFLgZZ9hdoxqm7RkoWROa
-	 MaEUAcaRkPPOYe/+6GWD0rhNwIXYTgZaWNzy0IKT8QcXqFQ+UDIqackNrQNArbuEUGQX2
-	 jIG/946yIVtoLPFlZ/pm1gXb3i1Et4J7BhYYwjdHr55OKWbzlsG76Po9x67ysuZu1lg==
+	t=1796433236;
+	b=tn4E97I9e6GPwy9+XW4V201y0/13lVsvmK3bnuvAuRhzJVdnuVP9aQJlrROr9Fj+BNvy
+	 VWdVAiXwyn7fsmGiKTHP/tZWSr+nmYV46YvmyhswS0NK0vs9yuNUJ1LUJTe5bygbg3qxJ
+	 iCukng1HAMnPZFF9zEB1mycBRczh7zBWXjuHKjtESFc2iDQIj7jp75kA4SdtU4dGzSE09
+	 T7BlyoksEdekchsbxU8wVaaMJPPWGmXUYtao2sIrPypfBVnDtG+y/vtJsHa+PTsq6xfqd
+	 r7/pE+XgpFawqaKVEGs6wZ3hkONmv1koP4FWv3i7LiiBnkJa9ShbSgajT9loOUl2ZYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431053;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1Y4bf2GMqWHxCIzHCRcW/5JWxhLy2vgrBZdyGGpr6AA=;
-	b=QOYNc2xEFHpgaUmWFIqXQ+ABmgo7eJLyvzOwAXNg9isypAJU4CRl+MKjGBKF+yRbnJKb
-	 EBAerp1MMMiLwj4MALvNEGAALUgkb83DwWEc08U8GiVljNqMwuFk9uhFDoxZBQK2NBhSe
-	 +0Uemen1wcwi6Sbf6EeqdQLbefpvEiqeGwxnbnGzjFZUuiXIxJUO4jFcRnoC2xG7sw2qR
-	 9kDO47UGlghzoLT9J+OI2hqfafD4XILEro+c6Jn2IVxYG6iVX75EBhST/EwdJQVTpUI0B
-	 /M8C//sUK2qYFJiSdlVPPGe15VL7zM2X7VF4c/Oy1HCLSq0wFdwlGOB+yQiqB51KB1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433236;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=n//aIbxuR73bP8ChFElkGb/QWieobXYEpP6ei3PwUWI=;
+	b=sCJP6kEBD/FecFHsztwicdvQd5be/7edg7nBltFThjuB39dMgyfcR/3axHziaTfASLBN
+	 +fCvORMl+5V+pEvpdfMqqspFnQZSpUceFigLStIcVwFZR/QPuCeY69Yjktj379IWikrE6
+	 xxgY5v440FqJL+e+XgoCmGRd84hzjzlz4tiewasvDM0/sSvTjxQVMAUGc97tfqoBMkpts
+	 j/70S4nhwLi7o0LDNv+s4BPG2ApsndSW9WbK7WRUnWyUOEI3S8BHAnNC3C4/wJTOlOLtv
+	 zdrXyf/ghBBrFEATFKN+okML98Amyb86DXVB9LbUC45u2NG2isI441eRZfLbrBOO5qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjNTex0e;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m8m5bJ4G;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3153D606A682;
-	Sat,  5 Dec 2026 00:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB08B606A322;
+	Sat,  5 Dec 2026 01:13:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB08B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjNTex0e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A21181F00A17;
-	Sat,  5 Dec 2026 00:37:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796431052;
-	bh=1Y4bf2GMqWHxCIzHCRcW/5JWxhLy2vgrBZdyGGpr6AA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BjNTex0e2R+prXV5a8eTAqkqIt4yjLRuP29qAGDXqoGJ43aUSRATRia6loYeE6J8R
-	 FZi1UurL5TK/a5gYF0cmpY0kr2Th8foE89JsAl/OIVH1DKrZUtCdP31Ud6AugpJukh
-	 olasgEMYyNqHIJcJwV8IbYDge+qtY0/0JpqMhgaevoMvR8nD4X9BH/b1qHlV9RqbsF
-	 eMXT6tYe2XAiTr0Y9XVDhBYMsBXPYKesOU3l94QHIOX1pgQ2XYMSqeZq++dgG9aIFH
-	 Bga+FxgP0BSXbNeJ6vwFFjTKkt2KbWz7rtjdG5uGTc+Z8qOxbeKxuTDWOmbaFgQ0WD
-	 jqB66FGMz8Kng==
-Subject:
- Re: [PATCH v2 3/3] RDMA/core: Use the CM source port in IP route lookups
-From: netdev-bot+sashiko@kernel.org
-To: tmenninger@everpuredata.com
-Cc: leon@kernel.org, jgg@ziepe.ca, bharat@chelsio.com, dsahern@kernel.org,
- idosch@nvidia.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
- slingappa@everpuredata.com, rpatil@everpuredata.com,
- linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 00:37:31 +0000
-Message-ID: <179643105116.3146.11951961371618442363@kernel.org>
-In-Reply-To: <20261203234720.2428689-4-tmenninger@everpuredata.com>
-References: <20261203234720.2428689-4-tmenninger@everpuredata.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m8m5bJ4G
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796433227; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=n//aIbxuR73bP8ChFElkGb/QWieobXYEpP6ei3PwUWI=;
+	b=m8m5bJ4GXVIPFccZl61iJa9Cmvv1+TssevnR2l76NCaUXxDGF/t2cN7XimypwhXTNbOHMD9iFlTJ5uDB5icFqsGXLDNOrbytxWu8v3np6hR5+nXCJqCzUNdYH0G7K3aawUsllSM0pWsCOP59NNIKJY6eLfXUkQspFo6K/Kcm/5Y=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R301e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XGIMcHM_1796433225;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGIMcHM_1796433225 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 05 Dec 2026 09:13:46 +0800
+Date: Sat, 5 Dec 2026 09:13:45 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, alibuda@linux.alibaba.com, sidraya@linux.ibm.com
+Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+	tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+	netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+	linux-rdma@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] net/smc: unmap the sg table when a DMA map
+ coalesces entries
+Message-ID: <axNlSYZz7g_O8eo_@linux.alibaba.com>
+Reply-To: dust.li@linux.alibaba.com
+References: <20261204055639.228261-1-mjambigi@linux.ibm.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -66,126 +65,24 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204055639.228261-1-mjambigi@linux.ibm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On 2026-12-04 06:56:39, Mahanta Jambigi wrote:
+>When a device coalesces the entries of a virtually contiguous buffer,
+>ib_dma_map_sg() maps fewer entries than requested. smcr_buf_map_link()
+>fails the link with -EAGAIN but only frees the sg table, leaving the DMA
+>mapping behind.
+>
+>Unmap the partial mapping in smc_ib_buf_map_sg() and return 0 or an
+>error, so the caller only has to free the table on failure.
+>
+>Fixes: b8d199451c99 ("net/smc: Allow virtually contiguous sndbufs or RMBs for SMC-R")
+>Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Best regards,
+Dust
 
-- [Medium] This patch makes rdma_cm's nexthop choice depend on the
-  connection.
-
---
-
-RDMA/core: Use the CM source port in IP route lookups
-
-This patch fills in fl4_sport and fl6_sport in addr4_resolve() and
-addr6_resolve() from the source port that rdma_cm assigned. With an
-L4-aware fib_multipath_hash_policy, rdma_cm connections to the same
-destination then spread across the ECMP nexthops.
-
-> diff --git a/drivers/infiniband/core/addr.c b/drivers/infiniband/core/addr.c
-> index bdaa3eb83bccd..6b80cc2c84c88 100644
-> --- a/drivers/infiniband/core/addr.c
-> +++ b/drivers/infiniband/core/addr.c
-> @@ -382,6 +382,7 @@ static int addr4_resolve(struct sockaddr *src_sock,
->  	memset(&fl4, 0, sizeof(fl4));
->  	fl4.daddr = dst_ip;
->  	fl4.saddr = src_ip;
-> +	fl4.fl4_sport = src_in->sin_port;
->  	fl4.flowi4_oif = addr->bound_dev_if;
->  	rt = ip_route_output_key(addr->net, &fl4);
->  	ret = PTR_ERR_OR_ZERO(rt);
-> @@ -411,6 +412,7 @@ static int addr6_resolve(struct sockaddr *src_sock,
->  	memset(&fl6, 0, sizeof fl6);
->  	fl6.daddr = dst_in->sin6_addr;
->  	fl6.saddr = src_in->sin6_addr;
-> +	fl6.fl6_sport = src_in->sin6_port;
->  	fl6.flowi6_oif = addr->bound_dev_if;
->  
->  	dst = ip6_dst_lookup_flow(addr->net, NULL, &fl6, NULL);
-
-[Severity: Medium]
-Can this lead the iWARP drivers to resolve the destination MAC of a
-different nexthop than the one rdma_cm picked?
-
-With this change, the nexthop chosen in addr4_resolve() and addr6_resolve()
-depends on the CM port. That choice decides the egress netdev, the
-src_dev_addr, the ib_device the cm_id binds to and the resolved source
-address.
-
-irdma and qedr then do their own route and neighbour lookup for the same
-connection. They key it only on (saddr, daddr), with no ports and no oif:
-
-drivers/infiniband/hw/irdma/cm.c:irdma_addr_resolve_neigh() {
-    ...
-	rt = ip_route_output(&init_net, dst_ipaddr, src_ipaddr, 0, 0,
-			     RT_SCOPE_UNIVERSE);
-    ...
-}
-
-drivers/infiniband/hw/irdma/cm.c:irdma_get_dst_ipv6() {
-    ...
-		dst = ip6_route_output(&init_net, NULL, &fl6);
-    ...
-}
-
-qedr_addr4_resolve() and qedr_addr6_resolve() in qedr_iw_cm.c do the
-same thing.
-
-The neigh->ha from that second lookup is then written into the context of
-the device that rdma_cm selected:
-
-  - irdma_add_arp() stores it, and irdma_make_cm_node() copies it into
-    cm_node->rem_mac.
-  - qedr_iw_connect() resolves it into in_params.remote_mac_addr.
-
-The CM now hashes on (saddr, daddr, sport), while the drivers hash on
-(saddr, daddr, 0).
-
-For IPv4 legacy multipath, fib_select_multipath() prefers the nexthop
-whose nh_saddr matches fl4->saddr. So the driver lookup should still end
-up on the CM's nexthop.
-
-IPv4 nexthop-object groups skip that preference and select on the hash
-alone:
-
-net/ipv4/fib_semantics.c:fib_select_multipath() {
-	...
-	if (unlikely(res->fi->nh)) {
-		nexthop_path_fib_result(res, hash);
-		return;
-	}
-	...
-}
-
-IPv6 has no such preference either. fib6_select_path() selects only on
-the value from rt6_multipath_hash().
-
-In those cases, with hash policy 1 (or 3 with the source port field
-selected), could the driver pick up the other path's gateway MAC? Or a
-neighbour that hasn't been resolved, so irdma returns an error and qedr
-programs a zero MAC? The QP would still transmit on the CM-selected port.
-
-Before this patch both lookups were fixed per destination, so a
-destination either always worked or always failed. Now a destination
-that used to work might fail intermittently, depending on the CM port.
-
-cxgb4 doesn't seem to be affected. cxgb_find_route() already hashes on
-sport, dport and IPPROTO_TCP, and it checks cxgb_our_interface().
-
-The commit message says:
-
-    The normal RoCE CM route setup retains the selected interface and
-    destination MAC.
-
-Should it also cover the iWARP drivers that do their own L2 resolution?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203234720.2428689-1-tmenninger%40everpuredata.com
