@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796510738;
-	b=wPVGW2f/eC0LYYrwqPf9CMGs1R9JiXJLWj9G+POknjZ65QviBYCrhcZpeKXyhzX+/TsT
-	 Tt+jFWy5mOGWDjtse33qUpJL+NuHOjpwFb3zfZsxkT+pJQJhSA4QyU2r8xqTqEh4zGBc0
-	 ASOOa5/PlznmDXPZXbq5YEA6pvm6upl4tGxClvPgJtcnLw+VLcEjZ/NdWmIPjHzFi90pR
-	 wZmm8MEXQp92VZMOlz24emAgzC6EpDmC6RidMnyqeXrEwWoOh7aRY8SOyYeTWEfnRcMHf
-	 OGcvuLeQblZM93l5QWJvCPciwPQ+nmX4wQIIKXxfuA1/XG0C9XRl4Eib/3UhFHoNj5A==
+	t=1796510737;
+	b=3TkEg7SQxQi6nstx099veGPy689FPUh/vVzYZxNiR6clras09KtjEmNZtoFATUvOO6aP
+	 SCuU9+yhmnyiSrR3zjX165k9kIgLcOjfDXIU8l7+are+kbIwo3eYxjqBwjWSHpV2jvuhY
+	 /14G9nFWxXRVm3xG/iuM1tn3pX71M63HxU5sOOIZB6Oveet1PU8jBs6ZmwfvtYje6Sye5
+	 THoVy2H1e5L0pSNi2NS5OuFhTpUtD31fFZ1ym83iEaWT8pAus09bFcZnCC2DnLSfKw+4w
+	 cSM4JTD8Olnqkcey5XzqxH0QyRv/TaDQ3WqHCz8SoI+B/FQqGezvPDW/pu+PRR2pdog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796510737;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YjbXzzfgGv+x7rGCAgl+oMCLWQAO2ilpCaoKza0/h2M=;
-	b=MOC9O4b5c8lR4H2gIyl+84viK3jjiZKUAOcRt4G04dcFMWzEh9De8KtAUxj+pBelE/uN
-	 UR3slrTptmxHhOQMoJlWLcGAnAwKVHE+CSbcTQKVEic5BfML5bDE8pAC8ch9x+yDkqSqK
-	 WkgjmoWAB56eUT7irDCe5IFxHbYDHG+LYeNqLMF1tyn4hUd4pAi+VpQa1Gb3vOJM8M+E2
-	 uhi0fZvu5XFgY0PjwrIrnFEfi+4cJx0lMFDYT3FSFjqXsTRJvNqjkUdKjD+zqbDnMVSlU
-	 nCb3nMqtnYwOr+zxzU1V8g1A1/+W0YgT9J+ci+DAP1qQPIg2/wAR9gh/QNpFovPR+LA==
+	bh=L4iskmTY4n29kPM8jVf6Do1WpbkBGOmv/9UhkfFL2v0=;
+	b=oVqEYhiJeDFAO6iphH9FL4bFdWk02hu9G9Mmxjg4q7AKHx3oNnDPB2v4W86yaq8/WT3Y
+	 /td0hPQsPFwN36O/+WLWWI9R+hzv4ZeUT0dyZSK1pxHMF6ao8u6wEJ+Pd9kT4AKyCCFKr
+	 XsUgVy98II29wXI4+yIwVLGjHc67/+PQR22PpGSsTUkNSfRV1Kyrz7PMsFL5rb7vNr8IX
+	 jhpqJZFM0hXTZNMkFCNo5luOVH5RI1SwmCyWOLGIlw0u8Rzvmuy9XwIEUVC6yIM79bIMp
+	 ca8aYPJ32gpP9XSed45iortMY4z0CuQZNZCxajo/2Pj1iqOEfFYv6rS711v7H58R1Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzYlCu0q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=da8V9qDI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21C17606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D44606A322;
 	Sat,  5 Dec 2026 22:45:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzYlCu0q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3601F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=da8V9qDI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17F161F0092B;
 	Sat,  5 Dec 2026 22:45:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796510737;
-	bh=YjbXzzfgGv+x7rGCAgl+oMCLWQAO2ilpCaoKza0/h2M=;
+	bh=L4iskmTY4n29kPM8jVf6Do1WpbkBGOmv/9UhkfFL2v0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GzYlCu0qhsQRQvbpTdwLKvFCnx+HNbn8UrtdN6b5SFwlMZx48K+LhnlkiNtWQpRSB
-	 Lnz+MkUwGVAUSZ1H4d0yTKdIx8hkk3Wjs0wB52quQOLW4EVF236XTY2waEQviWMvvO
-	 Ho0WBqF9kCopxq68v3B/rsNlWoAbLyNOO+cY3TMEpeZlymGkPR+fRQgIjcdcN4i000
-	 N1LEcc8H+yrqtIwVnaYc+otoaD1hWu/ieRN00cfxVIhNllsta8xgotxRiOdadZqe49
-	 JMfv5re4FTmTtsKjpIaKhIZxIAvSqCJOpQ/FJ8WlpdUFg6CSWRGKRqIsPz89p7RcHf
-	 g8HRvkGO4L3/Q==
-Message-ID: <sashiko-outbox-251970@kernel.org>
+	b=da8V9qDIAi0AtQx9u2E/E+PXy10QEVWdJ3vPs1+t7/GeFX4AV6yHRm18qfqWlUyNw
+	 fadI8VmierCO7dllbL2b6obclvhoi9yqVH4CbK1dH9l+rfyZoGuFuwkCv4MLnKS2Jv
+	 WWdaRmBKKNIN3IL6zivcFuSvWa504+V+CFq5oHPsJFl62RCRzIl8TttU0uQW5WadT6
+	 XJb6U6gnwtjtqfZXUOK0uJR65jeg9VzU843/s5U+mHJyjDZmTi77ElJ7CS32Or2aXj
+	 a1uZZKdGIBpezNDyEa9qt2Oz2IlRUjZNmsLhQ0KTeLmltUOL7DTsUSQ9zqj+0msqQB
+	 xu1GWgFIWy5NA==
+Message-ID: <sashiko-outbox-251969@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 2/2] selftests: net: check TCP IP IDs across
- tunnels after GRO and GSO
+Subject: Re: [PATCH net-next v5 1/2] net: keep the TCP fixed-ID flags on the
+ header they describe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Julius Bairaktaris" <julius@bairaktaris.de>
 Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <6580073c5293d9335859765d104213f255c64222.1796423663.git.julius@bairaktaris.de>
+In-Reply-To: <1b35c02798f3e7c08bf0dda52cc2078161fa85e4.1796423663.git.julius@bairaktaris.de>
 References: <cover.1796423662.git.julius@bairaktaris.de>
- <6580073c5293d9335859765d104213f255c64222.1796423663.git.julius@bairaktaris.de>
+ <1b35c02798f3e7c08bf0dda52cc2078161fa85e4.1796423663.git.julius@bairaktaris.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 22:45:37 +0000
+Date: Sat, 05 Dec 2026 22:45:36 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,100 +61,87 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests: net: tcp_fixedid.sh log_test_skip() calls omit skip
-  reasons
-- [Low] selftests: net: tcp_fixedid main() misorders AF_PACKET ETH_P_ALL
-  bind()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] xfrm: missing skb_header_unclone() before gso_type write in
+  xfrm_output()
 --
 
-commit 21a7a0a4ebf6a70ecb61c1ce948c930ffa3b36d6
+commit 7dbada5cb7d60d1b2e2e417d84df7662ed0b13cc
 Author: Julius Bairaktaris <julius@bairaktaris.de>
 
-selftests: net: check TCP IP IDs across tunnels after GRO and GSO
+net: keep the TCP fixed-ID flags on the header they describe
 
-This commit adds a networking selftest (tcp_fixedid.c and tcp_fixedid.sh)
-that sends TCP segments with fixed or incrementing IPv4 IDs through GRO
-and software GSO across IPIP, GRE, VXLAN, 6in4, and netdevsim-offloaded
-ESP tunnels and verifies the resulting inner and outer IPv4 IDs.
-
-> diff --git a/tools/testing/selftests/net/tcp_fixedid.c b/tools/testing/se=
-lftests/net/tcp_fixedid.c
-> new file mode 100644
-> index 0000000000000..6013d4606de7b
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/tcp_fixedid.c
+This commit reassigns SKB_GSO_TCP_FIXEDID to the innermost IPv4 header
+and replaces SKB_GSO_TCP_FIXEDID_INNER with SKB_GSO_TCP_FIXEDID_OUTER
+for the outermost header of encapsulated packets.  It updates GRO, GSO,
+tunnel, BPF, xfrm, and driver paths to set, propagate, or clear the
+outer flag accordingly.
 
 [ ... ]
 
-> +	fd =3D socket(AF_PACKET, SOCK_RAW, htons(tx ? 0 : ETH_P_ALL));
-> +	if (fd < 0)
-> +		error(1, errno, "socket");
-> +	sll.sll_family =3D AF_PACKET;
-> +	sll.sll_protocol =3D htons(ETH_P_ALL);
-> +	sll.sll_ifindex =3D if_nametoindex(ifname);
-> +	if (!sll.sll_ifindex)
-> +		error(1, errno, "%s", ifname);
-> +	if (rx)
-> +		rx_setup(fd);
-> +	if (bind(fd, (struct sockaddr *)&sll, sizeof(sll)))
-> +		error(1, errno, "bind");
-
-[Severity: Low]
-Does setting sll.sll_protocol to htons(ETH_P_ALL) and calling bind()
-unconditionally defeat passing protocol 0 to socket() in TX mode?
-
-In packet_do_bind(), the non-zero sll_protocol registers an ETH_P_ALL
-receive hook on ifname for TX sockets as well, queuing unrelated ingress
-frames into the unread receive queue until close() and invoking
-dev_queue_xmit_nit() on every sent frame.
-
-In RX mode, passing ETH_P_ALL to socket() before rx_setup() and bind()
-also opens a brief wildcard receive window across all interfaces before
-PACKET_IGNORE_OUTGOING and bind() restrict the socket.  Because
-packet_set_ring() re-registers that active wildcard hook and tp_drops is
-not cleared on bind(), an oversized frame or drop on another interface
-during setup can cause a spurious failure in do_rx().
-
-Opening the socket with protocol 0 in both modes, running rx_setup(), and
-calling bind() with htons(ETH_P_ALL) only in RX mode avoids both issues.
-
-> diff --git a/tools/testing/selftests/net/tcp_fixedid.sh b/tools/testing/s=
-elftests/net/tcp_fixedid.sh
-> new file mode 100755
-> index 0000000000000..3d30459747196
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/tcp_fixedid.sh
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index 60ffe9549c094..00a1f69cf9cc0 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
 
 [ ... ]
 
-> +run_encap() {
-> +	local type=3D$1 family=3D$2 want=3D$3
-> +	local r0mac t0 laddr=3D10.2.0.1 raddr=3D10.2.0.2
-> +	local f=3D""
-> +
-> +	setup || { log_test_skip "encap $type IPv$family"; return; }
-> +	if [ "$family" =3D 6 ]; then
-> +		laddr=3Dfd02::1
-> +		raddr=3Dfd02::2
-> +	fi
-> +	if ! tunnel "$NRTR" tun0 "$type" "$family" "$laddr" "$raddr"; then
-> +		log_test_skip "encap $type IPv$family"
+> @@ -807,7 +808,26 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>  		sp->xvec[sp->len++] =3D x;
+>  		xfrm_state_hold(x);
+> =20
+> +		/*
+> +		 * inner_protocol is only valid on an encapsulated skb: a tunnel
+> +		 * that decapsulated the packet leaves it set, and so does
+> +		 * iptunnel_handle_offloads() on a packet without offloads.
+> +		 * Clear it, so that the mode output records this packet's
+> +		 * inner headers.
+> +		 */
+> +		if (!encap)
+> +			skb->inner_protocol =3D 0;
+>  		xfrm_get_inner_ipproto(skb, x);
+> +		/*
+> +		 * Transport and BEET mode keep the IPv4 header and its ID, so
+> +		 * the header that SKB_GSO_TCP_FIXEDID describes is the outer
+> +		 * one as well.
+> +		 */
+> +		if (!encap &&
+> +		    (x->props.mode =3D=3D XFRM_MODE_TRANSPORT ||
+> +		     x->props.mode =3D=3D XFRM_MODE_BEET) &&
+> +		    (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID))
+> +			skb_shinfo(skb)->gso_type |=3D SKB_GSO_TCP_FIXEDID_OUTER;
+>  		skb->encapsulation =3D 1;
+> =20
+>  		if (skb_is_gso(skb)) {
 
-[Severity: Low]
-Should these log_test_skip() calls include the reason for skipping (such
-as setup or tunnel creation failure), as the later skips in run_esp() do?
+[Severity: Medium]
+Can this mutate skb_shinfo(skb)->gso_type on a header-cloned skb without
+calling skb_header_unclone() first?
 
-log_test_skip() in lib.sh clears retmsg and prints only its arguments, so
-a skipped subtest gives no indication of which prerequisite was missing.
-The same applies to the setup and link creation skips in run_decap(),
-run_encap_decap(), run_6in4(), and run_esp().
+An xfrmi device advertises NETIF_F_GSO_SOFTWARE, so a TCPv4 GRO packet
+with SKB_GSO_TCP_FIXEDID reaches xmit_one() unsegmented.  If an
+AF_PACKET tap is attached, dev_queue_xmit_nit() clones it before
+xfrmi_xmit() -> xfrm_output(), leaving both skbs sharing skb_shared_info.
 
-In addition, run_encap(), run_decap(), and run_6in4() omit their variant
-($want, $fixed, and $outer) from these skip labels, producing identical
-skip lines for distinct subtests.
+CPU0                                  CPU1
+xmit_one()
+  dev_queue_xmit_nit()
+    skb_clone() -> packet_rcv()
+  xfrmi_xmit() -> ...
+    xfrm_output()                     packet_recvmsg()
+      skb_shinfo(skb)->gso_type |=3D      virtio_net_hdr_from_skb()
+        SKB_GSO_TCP_FIXEDID_OUTER         reads skb_shinfo(skb2)->gso_type
+                                          <-- data race
+
+Modifying gso_type in place causes a data race with concurrent readers
+on the clone and leaks the flag into sibling clones sharing
+skb_shared_info.
+
+Calling skb_header_unclone(skb, GFP_ATOMIC) before updating gso_type
+(as iptunnel_handle_offloads() does) avoids this for both
+SKB_GSO_TCP_FIXEDID_OUTER and the SKB_GSO_ESP write just below.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796423662.gi=
-t.julius@bairaktaris.de?part=3D2
+t.julius@bairaktaris.de?part=3D1
