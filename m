@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796487011;
-	b=GJWL/Zzxdmtw/uE1qKBXVyY6zhTRkpP4FR23CN5PAvFEprrtixsQMlzC9QXtfiosERTu
-	 KD03hRFmjCTifj0WOkEwTJNq38Z8x2Q2C90iByD23n1sXDCvaS9oa/uH6rr+fdccAtfVw
-	 PeEUMJsxIkK4TG0FxNC2nNusiK80jgF/8kD53fwUPztCHABCne5vEkXs0YC7mdgP5RZkn
-	 /Nv6nX4163eh4u/pViYS1EQdIMRrKsJJsgyxYhjIvJwuvCvyS8GS6EiHVe4gzq3nLAYHv
-	 efCDguvijFRlr2ZK+Zl80XbCk+gqpBYimfFm8WoskEdBQLkUqhI+uawmW17WtQ2xl8g==
+	b=WTfwZV74McC0usgNn/WNTUmjBWtnwa98uC2W37lnz22wnmUBs/kYm2sfjepKaN+iQNZ5
+	 jFOTR9ZH4SUUIPkx/w07tCbe9al0OueL+3LAbFR3Xu3eGW/b1fmr1vuLM1PNe+HOZ72cd
+	 eogHzsAR297kYz2DgwGJyZt+9QuvfdDp2xs0lg0DsFxbtIulxH1XeM1lb2xWO2Mo7v30T
+	 4pOx4sU3tyfPh4aO2cVtqJjcWC3aqJ/N8YWzqaLR7OKXohca6hHFrrqYp4Ih9ild4AgZS
+	 iZdLAe6hwVo54kBX4IkTyvNEI+BOQPPX+l07SMOziVrEd4kGfHo5PC2bpcCekOFRAbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796487011;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lXcVc8HQAnR5UEPupabsDLl2D9pT30ujenJaFmWg4nA=;
-	b=4W7bbM1kltW8RxaEgA8j5h9OfoNNJ96r1X6M72cnzjq2JK3SOgh3itE+sNyb081jrSRg
-	 0MTZX2emXXjmInzpoAabbBVMcst98MCniOVkwnWXFwpETZjBwY25a0iEZ497mAohIglqB
-	 e9/BK+Qa/C+PasfS0mhfxewrz549M0fmeMPHvvirQbfnWpgxet/zhXaA3PjJE7K8Fg2Lk
-	 QS8X1FTxqL0KNljCmzCDWMFMeEdDdJoHcYn1g5jo7jjFIciJYKXp9GBFhZs4XeVzAp/cj
-	 v19iau+dy2N1hbA7yips3rW8xQQJ7XK5adLKqm77kHSQMxjelv/ty7uCuPQT4xkUvJg==
+	bh=8mUvOvSpFxnn+z6Gp8iIeRUDW4smgFVnZX0F/XlaCis=;
+	b=xqZfatCb5rojB/9SanCgf7rJUe+3jizhWB6q3OvN2KnY9skdQMQjenHmkWOLU9SBwDUY
+	 8uO/TayC2xWD6/7LkZXp67kb8n41XESdBgl8JmD+YZ1tCKqGsyTmXcHJXKlkWWXfYs701
+	 4XOUPawVAnEtB+BnpuXxffzVAhM+K5Jhc7tsbvpRoKtpHYMGuO0h77GibMRqSB1K/GeRI
+	 kWJIOO1vmFSU0dGK0+6caaAfpvQ79gKlxJGz0Q0DtArkj1Ms6aucGvLtjFmdLvkxOhPqj
+	 p9gSKDppGzJF0PuPtxq0BtPM9QkaBjnbTAYuJhA9omb699TtgEslQtPIh/EUfHtV18w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5R+jTfH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmKXuh+p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B80606A337
-	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 16:10:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA42D606A32F
+	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 16:10:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5R+jTfH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EA0A1F00A12;
-	Sat,  5 Dec 2026 16:10:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmKXuh+p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404691F00A12;
+	Sat,  5 Dec 2026 16:10:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796487010;
-	bh=lXcVc8HQAnR5UEPupabsDLl2D9pT30ujenJaFmWg4nA=;
+	s=k20260515; t=1796487011;
+	bh=8mUvOvSpFxnn+z6Gp8iIeRUDW4smgFVnZX0F/XlaCis=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T5R+jTfHafvrHvU7tBMfkP8YOCFpAmaguoN3X1aSn+vHwfY5R8DFiL4wiTaVB/bR0
-	 NBTJy46mTIW9pgIjw1qrfpzPFLfW0wcWkucgnHuMjazzr2NiLUcozNwGiHr71pPz7r
-	 EtEfveQipv8NR8XPIfXlAvN8t2ry0y4NXrVggOlS1H4KzR+j47pfe8lCu1mIGzYyMJ
-	 8EkKL5AhM87VQA0vgVGWhFeutF8O80l9awVjmXP4qKGxpX5wZh5lm8qQn/iKKt1IWy
-	 xdoWgw8e/JoHPruYprZW/UzPU0p3hJ/YoYQ9hw42QzwYEx5LwhUKACBoEi3ORHpmoj
-	 1h+CUqx7nWeHQ==
-Message-ID: <sashiko-outbox-251732@kernel.org>
+	b=EmKXuh+pwq2PGZNiQA5bHc1W3ailpolDpFh/ooCVlM1qB1HUl4b9LNXgC8KVhe0xP
+	 OyA++eSIlQZJbm/4vMp0SK2CmkdZnfVqGTh6S1bdvrqHvcRmfZmYkEPVm+ckaoQDfC
+	 ouD6PkzE1hQesyB+G76bw8F2ToUG5gSLcOzSsfRSXwlKJHV0H4KBROI44BhjTx5jxq
+	 UIr0WUFcY6p3QYWoXoYLCOUmMWwChz2/BMU81OkPnaX+lw7hOpfjdQ+wDXbVzgcW35
+	 iZHYYGdSLXJ/HTZZFLOBYKzAoETzkNLSSzvvGuG7xODJEncYriEwPuoQkVs5rY3zlR
+	 /erVArtRP5JxA==
+Message-ID: <sashiko-outbox-251733@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RDMA v2 08/13] RDMA/bng_re: Add CQ verbs
+Subject: Re: [RDMA v2 09/13] RDMA/bng_re: Add SRQ verbs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Siva Reddy Kallam" <siva.kallam@broadcom.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261204155249.1002019-9-siva.kallam@broadcom.com>
+In-Reply-To: <20261204155249.1002019-10-siva.kallam@broadcom.com>
 References: <20261204155249.1002019-1-siva.kallam@broadcom.com>
- <20261204155249.1002019-9-siva.kallam@broadcom.com>
+ <20261204155249.1002019-10-siva.kallam@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Sat, 05 Dec 2026 16:10:10 +0000
@@ -60,410 +60,331 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [Critical] RDMA/bng_re: bng_re_base_pg_size() misprograms CQ page size
-  for DMA
-- [High] RDMA/bng_re: NQ page size mismatch in bng_fp_alloc_nq() on 16KB
-  kernels
-- [High] RDMA/bng_re: premature CQ publication and arming in
-  bng_sp_create_cq()
-- [High] RDMA/bng_re: unbounded user CQ umem length in
-  bng_re_create_user_cq()
-- [Medium] RDMA/bng_re: unconditional wake_up_var() in
-  bng_fp_process_cqn()
-- [Medium] RDMA/bng_re: cross-CPU false sharing between adjacent struct
-  bng_re_nq
-- [Medium] RDMA/bng_re: TOCTOU on bng_re_fw_may_own() leaks CQ HWQ on
-  timeout
-- [Medium] RDMA/bng_re: unused req.cq_handle not checked for zero in
-  bng_re_create_user_cq()
-- [Medium] RDMA/bng_re: bng_re_destroy_cq() permanently detaches NQ
-  before DESTROY_CQ
-- [Low] RDMA/bng_re: incomplete commit message omits poll_cq, NQ, and
-  DPI changes
-- [Low] RDMA/bng_re: unlocked data race on cq->umem in poll_cq and
-  req_notify_cq
-- [Low] RDMA/bng_re: signed %d format used for unsigned cqe and
-  max_cq_wqes
-- [Low] RDMA/bng_re: bng_re_resize_cq() maps CQ umem DMA_BIDIRECTIONAL
+- [High] RDMA/bng_re: DMA UAF freeing SRQ memory on create timeout or
+  rollback failure
+- [High] RDMA/bng_re: coherent DMA leak in bng_sp_query_srq() when
+  stalled or offline
+- [High] RDMA/bng_re: SRQ page-size and PBL misprogramming on 16K/64K
+  and large rings
+- [Medium] RDMA/bng_re: bng_re_create_srq() reads unallocated
+  nq[0].ring_id
+- [Medium] RDMA/bng_re: missing RDMA udata validation helpers and log
+  flood in SRQ verbs
+- [Medium] RDMA/bng_re: bng_re_modify_srq() ignores unknown
+  srq_attr_mask bits
+- [Medium] RDMA/bng_re: max_srq_wqes underflow and missing cap break
+  bng_re_create_srq()
+- [Medium] RDMA/bng_re: unratelimited ibdev_err() on user SRQ input in
+  bng_verbs.c
+- [Low] RDMA/bng_re: raw kernel pointer passed as srq_handle in
+  bng_sp_create_srq()
 --
 
-commit 6d7c1df66e446f6918ce1708b4653963d65c8476
-Author: Siva Reddy Kallam <siva.kallam@broadcom.com>
+commit a05e7c474826ef7b2affd05f8ea03f32c5588d09
+Author: Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>
 
-> RDMA/bng_re: Add CQ verbs
->
-> This patch adds below verbs.
-> - bng_re_create_cq
-> - bng_re_create_user_cq
-> - bng_re_resize_cq
-> - bng_re_req_notify_cq
-> - bng_re_destroy_cq
->
-> Signed-off-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
+RDMA/bng_re: Add SRQ verbs
 
-[Severity: Low]
-This isn't a bug, but the commit message omits several major additions in
-this patch: bng_re_pre_destroy_cq and bng_re_poll_cq (including that kernel
-CQE polling is deferred), the fast-path NQ allocation and IRQ servicing in
-bng_fp.c/bng_fp.h, privileged DPI allocation in bng_re_dev_init() and
-bng_re_dev_uninit(), and the max_cq_wqes clamping in bng_re_get_dev_attr().
-
-[ ... ]
-
-> diff --git a/drivers/infiniband/hw/bng_re/bng_fp.c b/drivers/infiniband/h=
-w/bng_re/bng_fp.c
-> new file mode 100644
-> index 0000000000000..73b3595940dce
-> --- /dev/null
-> +++ b/drivers/infiniband/hw/bng_re/bng_fp.c
-
-[ ... ]
-
-> +	/* Call the ULP unlocked; nq_users makes untrack wait for it */
-> +	atomic_inc(&sp_cq->nq_users);
-> +	spin_unlock_bh(&nq->hwq.lock);
-> +	cq->ib_cq.comp_handler(&cq->ib_cq, cq->ib_cq.cq_context);
-> +	if (atomic_dec_and_test(&sp_cq->nq_users))
-> +		wake_up_var(&sp_cq->nq_users);
-> +	spin_lock_bh(&nq->hwq.lock);
-> +}
-
-[Severity: Medium]
-Does this invoke wake_up_var() on every CQ completion notification?
-
-sp_cq->nq_users starts at 0 and has no 1-bias while the CQ is tracked, so
-atomic_dec_and_test() transitions 1 -> 0 and calls wake_up_var() on every
-notification, hashing into the global bit_wait_table and touching a shared
-cacheline (and bucket spinlock on collisions).  Initializing nq_users to 1
-when tracking the CQ and dropping that bias once in bng_sp_cq_untrack()
-after xa_erase_bh() keeps wake_up_var() off the hot path.
-
-[ ... ]
-
-> +	sginfo.pgsize =3D PAGE_SIZE;
-> +	sginfo.pgshft =3D PAGE_SHIFT;
-> +	hwq_attr.res =3D res;
-> +	hwq_attr.sginfo =3D &sginfo;
-> +	hwq_attr.depth =3D nq->hwq.max_elements;
-> +	hwq_attr.stride =3D sizeof(struct nq_base);
-> +	hwq_attr.type =3D BNG_HWQ_TYPE_QUEUE;
-> +	if (bng_re_alloc_init_hwq(&nq->hwq, &hwq_attr)) {
-
-[Severity: High]
-Can this mismatch the NQ page size programmed into firmware on 16KB
-PAGE_SIZE kernels?
-
-bng_fp_alloc_nq_res() registers the ring with bng_re_net_ring_alloc(), which
-programs req.page_size =3D BNGE_PAGE_SHIFT.  On 16KB kernels (PAGE_SHIFT =
-=3D=3D
-14), drivers/net/ethernet/broadcom/bnge/bnge_rmem.h defines BNGE_PAGE_SHIFT
-as 13 (8KB):
-
-drivers/net/ethernet/broadcom/bnge/bnge_rmem.h:
-    #elif (PAGE_SHIFT < 16)
-    #define BNGE_PAGE_SHIFT	13
-
-For a 128K-entry NQ, bng_re_alloc_init_hwq() allocates 128 16KB pages
-(qe_ppg =3D 1024), while hardware expects 256 8KB pages (512 NQEs per page).
-CQ notifications stall after 512 NQEs, and once hardware advances past
-65,536 NQEs it walks unpopulated zeroed PBL entries.
-
-[ ... ]
-
-> diff --git a/drivers/infiniband/hw/bng_re/bng_re.h b/drivers/infiniband/h=
-w/bng_re/bng_re.h
-> index b55658f3ab8ea..c290f015c82d5 100644
-> --- a/drivers/infiniband/hw/bng_re/bng_re.h
-> +++ b/drivers/infiniband/hw/bng_re/bng_re.h
-
-[ ... ]
-
-> @@ -224,12 +228,14 @@ struct bng_re_nq {
->  	u16				ring_id;
->  	int				msix_vec;
->  	cpumask_t			mask;
-> -	struct tasklet_struct		nq_tasklet;
-> +	/* Services the NQ in softirq context, on system_bh_wq */
-> +	struct work_struct		nq_work;
->  	bool				requested;
->  	int				budget;
->  	u32				load;
-> -
-> -	struct workqueue_struct		*cqn_wq;
-> +	/* CQ notification handle -> struct bng_sp_cq */
-> +	struct xarray			cq_xa;
-> +	u32				cq_xa_next;
->  };
-
-[Severity: Medium]
-Can adjacent elements of rdev->nqr->nq[] suffer cross-CPU false sharing?
-
-struct bng_re_nq is embedded back-to-back in struct bng_re_nq_record::nq[]
-without ____cacheline_aligned_in_smp.  With hwq.lock now at the start of
-struct bng_re_hwq (offset 24 in struct bng_re_nq), common CONFIG_NR_CPUS
-values make sizeof(struct bng_re_nq) a non-multiple of the cacheline size,
-putting nq[i].nq_work and nq[i].cq_xa on the same cacheline as
-nq[i + 1].hwq.lock and causing cacheline ping-pong when adjacent NQs are
-serviced concurrently.
-
-[ ... ]
-
-> diff --git a/drivers/infiniband/hw/bng_re/bng_res.h b/drivers/infiniband/=
-hw/bng_re/bng_res.h
-> index d7643a8472040..93df8af08a54f 100644
-> --- a/drivers/infiniband/hw/bng_re/bng_res.h
-> +++ b/drivers/infiniband/hw/bng_re/bng_res.h
-
-[ ... ]
-
-> +static inline u8 bng_re_base_pg_size(struct bng_re_hwq *hwq)
-> +{
-> +	u8 pg_size =3D BNG_RE_HWRM_PG_SIZE_4K;
-> +	struct bng_re_pbl *pbl;
-> +
-> +	pbl =3D &hwq->pbl[BNG_PBL_LVL_0];
-> +	switch (pbl->pg_size) {
-
-[Severity: Critical]
-Does bng_re_base_pg_size() program the wrong CQ leaf page size into
-firmware, allowing out-of-bounds DMA past 4KB CQ buffers?
-
-Both bng_re_setup_sginfo() and bng_re_create_cq() allocate 4KB leaf pages
-(SZ_4K), so for any CQ with more than one 4KB leaf page (cqe >=3D 128),
-bng_re_alloc_init_hwq() sets hwq->pbl[BNG_PBL_LVL_0].pg_size to PAGE_SIZE
-(for 1-level) or npde * PAGE_SIZE (for 2-level) while the leaf level
-hwq->pbl[hwq->level] stays 4KB.  Reading BNG_PBL_LVL_0 instead of
-hwq->level causes bng_sp_create_cq() and bng_sp_resize_cq() to program
-BNG_RE_HWRM_PG_SIZE_64K on 64KB PAGE_SIZE hosts (or BNG_RE_HWRM_PG_SIZE_8K
-on 4KB hosts if a user passes a > 1 GiB CQ umem so npde =3D=3D 2), letting =
-the
-NIC DMA past each 4KB leaf page into adjacent physical memory.
-
-Neither bng_sp_create_cq() nor bng_sp_resize_cq() sets req.pbl_pg_size or
-the PBL_PG_SIZE_VALID flag either, which breaks 2-level PBL traversal on
-16KB and 64KB hosts where PBL pages are PAGE_SIZE.
-
-[ ... ]
+This commit implements the create, modify, query, and destroy SRQ verbs
+along with their slow-path firmware commands and UAPI request/response
+structures for the bng_re driver.
 
 > diff --git a/drivers/infiniband/hw/bng_re/bng_sp.c b/drivers/infiniband/h=
 w/bng_re/bng_sp.c
-> index caa5ff44d99c6..a4e6692a48baa 100644
+> index a4e6692a48baa..40fe509db724c 100644
 > --- a/drivers/infiniband/hw/bng_re/bng_sp.c
 > +++ b/drivers/infiniband/hw/bng_re/bng_sp.c
+> @@ -112,7 +112,10 @@ int bng_re_get_dev_attr(struct bng_re_rcfw *rcfw)
+> =20
+>  	attr->max_srq =3D le16_to_cpu(sb->max_srq);
+>  	attr->max_srq_wqes =3D le32_to_cpu(sb->max_srq_wr) - 1;
+> -	attr->max_srq_sges =3D sb->max_srq_sge;
+> +	/* The CREATE_SRQ SGE field is only 4 bits wide */
+> +	attr->max_srq_sges =3D min_t(u32, sb->max_srq_sge,
+> +				   CMDQ_CREATE_SRQ_SRQ_SGE_MASK >>
+> +				   CMDQ_CREATE_SRQ_SRQ_SGE_SFT);
+
+[Severity: Medium]
+Can attr->max_srq_wqes underflow to U32_MAX if firmware reports
+sb->max_srq_wr =3D=3D 0?
+
+In bng_re_create_srq(), that lets userspace pass max_wr =3D=3D U32_MAX,
+wrapping max_wr + 1 to 0 and triggering undefined behavior in
+roundup_pow_of_two(0) (or creating a zero-sized SRQ with
+BNG_RE_UCNTX_CMASK_POW2_DISABLED).  entries is also declared as a signed
+int rather than u32, and attr->max_srq_wqes is not clamped to
+BNG_SP_SRQ_SIZE_MAX, unlike attr->max_cq_wqes just above.
 
 [ ... ]
 
-> +	/* Cyclic, so a stale NQE of a destroyed CQ doesn't match a new one */
-> +	rc =3D xa_alloc_cyclic_bh(&cq->nq->cq_xa, &handle, cq, xa_limit_32b,
-> +				&cq->nq->cq_xa_next, GFP_KERNEL);
-> +	if (rc < 0)
-> +		return rc;
-> +	cq->cq_handle =3D handle;
-> +
-> +	cq->dbinfo.flags =3D 0;
+> @@ -766,3 +769,149 @@ int bng_sp_destroy_cq(struct bng_re_res *res, struc=
+t bng_sp_cq *cq)
+>  	return 0;
+>  }
+> =20
+> +int bng_sp_create_srq(struct bng_re_res *res, struct bng_sp_srq *srq)
+> +{
 
 [ ... ]
 
-> +	cq->dbinfo.priv_db =3D res->dpi_tbl.priv_db;
-> +	cq->dbinfo.flags =3D 0;
-> +	cq->dbinfo.toggle =3D 0;
-> +	cq->dbinfo.seed =3D 0;
-> +	spin_lock_init(&cq->dbinfo.lock);
-> +	cq->dbinfo.res =3D res;
-> +	cq->dbinfo.is_l2 =3D false;
+> +	/* Configure the request */
+> +	req.dpi =3D cpu_to_le32(srq->dpi->dpi);
+> +	req.srq_handle =3D cpu_to_le64((uintptr_t)srq);
+
+[Severity: Low]
+Should req.srq_handle use an opaque handle instead of a raw kernel heap
+pointer?
+
+Passing (uintptr_t)srq exposes a kernel virtual address across the DMA
+boundary to firmware and sets up a raw-pointer-from-DMA pattern for future
+NQ SRQ event handling.  bng_sp_create_cq() in the same file uses a cyclic
+32-bit XArray handle from cq->nq->cq_xa, and passing an XArray ID (or 0
+while NQ_BASE_TYPE_SRQ_EVENT is unhandled) avoids leaking the pointer.
+
+[ ... ]
+
+> +int bng_sp_query_srq(struct bng_re_res *res, struct bng_sp_srq *srq)
+> +{
+
+[ ... ]
+
+> +	/* Configure the request */
+> +	sbuf.size =3D ALIGN(sizeof(*sb), BNG_FW_CMDQE_UNITS);
+> +	sbuf.sb =3D dma_alloc_coherent(&rcfw->pdev->dev, sbuf.size,
+> +				     &sbuf.dma_addr, GFP_KERNEL);
+> +	if (!sbuf.sb)
+> +		return -ENOMEM;
+> +	req.resp_size =3D sbuf.size / BNG_FW_CMDQE_UNITS;
+> +	req.srq_cid =3D cpu_to_le32(srq->id);
+> +	sb =3D sbuf.sb;
 > +
-> +	bng_re_armen_db(&cq->dbinfo, DBC_DBC_TYPE_CQ_ARMENA);
+> +	bng_re_fill_cmdqmsg(&msg, &req, &resp, &sbuf, sizeof(req),
+> +			    sizeof(resp), 0);
+> +	rc =3D bng_re_rcfw_send_message(rcfw, &msg);
+> +	if (!rc)
+> +		srq->threshold =3D le16_to_cpu(sb->srq_limit) |
+> +				 ((u32)sb->srq_limit_hi << 16);
+> +
+> +	/* After a timeout the command is only abandoned, firmware may still
+> +	 * write the response. Leave the small buffer allocated in that case.
+> +	 */
+> +	if (rc !=3D -ETIMEDOUT)
+> +		dma_free_coherent(&rcfw->pdev->dev, sbuf.size,
+> +				  sbuf.sb, sbuf.dma_addr);
+> +
+> +	return rc;
+> +}
 
 [Severity: High]
-Can publishing cq in nq->cq_xa before cq->dbinfo is initialized cause a
-softirq NULL pointer dereference in bng_re_armen_db()?
+Does bng_sp_query_srq() leak sbuf.sb on every call once firmware stalls or
+the PCI channel goes offline?
 
-Because the NQ IRQ and system_bh_wq worker are already active, an NQE
-carrying handle can reach bng_fp_process_cqn() before cq->dbinfo.priv_db is
-assigned:
-
-CPU0                                  CPU1 (softirq)
-bng_sp_create_cq()
-  xa_alloc_cyclic_bh(..., cq, ...)
-  ...                                 bng_fp_process_cqn()
-                                        sp_cq =3D xa_load(&nq->cq_xa, ...)
-                                        bng_re_armen_db(&sp_cq->dbinfo, ...)
-                                          writeq(key, NULL) <-- NULL deref
-  cq->dbinfo.priv_db =3D ...
-
-In addition, cq->dbinfo and toggle are initialized and CQ_ARMENA is rung
-without cq->cq_lock while bng_fp_process_cqn() updates them under
-cq->cq_lock.  For user CQs, arming before ib_respond_udata() also allows an
-NQE to queue an event in ib_uverbs_comp_handler() before a user-triggerable
--EFAULT aborts UVERBS_METHOD_CQ_CREATE without calling
-ib_uverbs_release_ucq(), leaving a use-after-free on struct ib_ucq_object
-in ib_uverbs_event_read().
-
-Reserving the handle with NULL (XA_ZERO_ENTRY) and storing cq via
-xa_store_bh() plus ringing CQ_ARMENA only after CREATE_CQ, dbinfo setup,
-and ib_respond_udata() succeed avoids these races.
+When FIRMWARE_STALL_DETECTED is set or pci_channel_offline(rcfw->pdev) is
+true, __send_message_basic_sanity() rejects the command without posting it
+and bng_re_rcfw_send_message() still returns -ETIMEDOUT.  Because cleanup
+only checks rc !=3D -ETIMEDOUT, an unprivileged user calling query_srq in a
+loop can exhaust coherent DMA memory at syscall rate.  Checking
+bng_re_rcfw_alive() before allocation and freeing when
+!bng_re_fw_may_own(rcfw, rc) avoids the leak.
 
 [ ... ]
 
 > diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.c b/drivers/infiniban=
 d/hw/bng_re/bng_verbs.c
-> index 4eb69c1bd8737..8ec0a19867b5f 100644
+> index 8ec0a19867b5f..0f71740a254fa 100644
 > --- a/drivers/infiniband/hw/bng_re/bng_verbs.c
 > +++ b/drivers/infiniband/hw/bng_re/bng_verbs.c
+> @@ -1327,3 +1327,244 @@ int bng_re_poll_cq(struct ib_cq *ibcq, int num_en=
+tries, struct ib_wc *wc)
+>  	 */
+>  	return 0;
+>  }
+> +
+> +/* SRQ helper function */
+> +static int bng_re_init_user_srq(struct bng_re_dev *rdev,
+> +				struct bng_re_srq *srq,
+> +				struct ib_udata *udata)
+> +{
 
 [ ... ]
 
-> +	/* Check for valid CQ entries */
-> +	if (attr->cqe > dev_attr->max_cq_wqes) {
-> +		ibdev_dbg(&rdev->ibdev,
-> +			  "Failed to create CQ, cqe:%d max_cq_wqes:%d",
-> +			  attr->cqe, dev_attr->max_cq_wqes);
-> +		return -EINVAL;
-> +	}
-
-[Severity: Low]
-Should these format specifiers be %u instead of %d since attr->cqe and
-dev_attr->max_cq_wqes are unsigned?  The same %d mismatch appears in
-bng_re_create_cq() and bng_re_resize_cq().
-
-[ ... ]
-
-> +	/* Honors the core CQ buffer attributes (VA/FD/UMEM) and falls back to
-> +	 * the VA passed in the driver udata.
+> +	/* srqva is mandatory, a shorter request cannot describe the ring.
+> +	 * Fields past inlen (from an older library) stay zero.
 > +	 */
-> +	cq->umem =3D ib_umem_get_cq_buf_or_va(&rdev->ibdev, attrs, req.cq_va,
-> +					    entries * sizeof(struct cq_base),
-> +					    IB_ACCESS_LOCAL_WRITE);
+> +	if (udata->inlen < offsetofend(struct bng_re_srq_req, srqva))
+> +		return -EINVAL;
+> +
+> +	if (ib_copy_from_udata(&ureq, udata, min(udata->inlen, sizeof(ureq))))
+> +		return -EFAULT;
+
+[Severity: Medium]
+Should the SRQ verbs use the standard RDMA udata validation helpers to
+preserve forward and backward UAPI compatibility?
+
+Using raw ib_copy_from_udata() here silently ignores non-zero trailing
+bytes past sizeof(ureq) instead of returning -EOPNOTSUPP via
+ib_copy_validate_udata_in().  Similarly, bng_re_create_srq() uses
+ib_copy_to_udata() instead of ib_respond_udata() (leaving trailing response
+bytes unzeroed when udata->outlen > sizeof(resp)), and bng_re_modify_srq()
+and bng_re_destroy_srq() both omit ib_no_udata_io(udata).
+
+In addition, struct bng_re_srq_req adds an unused, unvalidated srq_handle
+field without documenting it as reserved.
+
+> +	/* The ring may start inside a page, firmware takes the offset in 4K
+> +	 * units, so a finer alignment cannot be described.
+> +	 */
+> +	if (!IS_ALIGNED(ureq.srqva, BIT(BNG_SP_FWO_4K_SHIFT)))
+> +		return -EINVAL;
+> +
+> +	/* Bound the ring size before pinning any user memory */
+> +	if (sp_srq->max_wqe > BNG_SP_SRQ_SIZE_MAX ||
+> +	    check_mul_overflow((size_t)sp_srq->max_wqe,
+> +			       (size_t)sp_srq->wqe_size, &bytes))
+> +		return -EINVAL;
+> +
+> +	bytes =3D PAGE_ALIGN(bytes);
+> +	umem =3D ib_umem_get_va(&rdev->ibdev, ureq.srqva, bytes,
+> +			      IB_ACCESS_LOCAL_WRITE);
+> +	if (IS_ERR(umem))
+> +		return PTR_ERR(umem);
+> +
+> +	srq->umem =3D umem;
+> +	sp_srq->sginfo.umem =3D umem;
+> +	sp_srq->sginfo.pgsize =3D PAGE_SIZE;
+> +	sp_srq->sginfo.pgshft =3D PAGE_SHIFT;
+> +	sp_srq->fwo_offset =3D ureq.srqva & ~PAGE_MASK;
 
 [Severity: High]
-Can an unprivileged user pass an oversized attribute-supplied CQ buffer
-here and trigger a vmalloc out-of-bounds write in bng_fill_user_dma_pages()?
+Can hardcoding PAGE_SIZE and PAGE_ALIGN(bytes) misprogram the SRQ page size
+and PBL hierarchy, causing out-of-bounds NIC DMA?
 
-ib_umem_get_cq_buf_or_va() only checks umem->length >=3D min_size with no
-upper bound.  bng_re_setup_sginfo() forces SZ_4K, and both
-bng_re_alloc_init_hwq() and bng_alloc_pbl() truncate
-ib_umem_num_dma_blocks(umem, SZ_4K) to u32 before allocating pg_map_arr
-with vmalloc_array(), whereas bng_fill_user_dma_pages() iterates over all
-size_t blocks returned by rdma_umem_for_each_dma_block() using int i,
-overflowing pg_map_arr for a >=3D 16 TiB umem or dmabuf.
+On 16KB-page kernels, bng_re_base_pg_size() in bng_sp_create_srq() has no
+16KB case and silently falls through to BNG_RE_HWRM_PG_SIZE_4K while the
+PBL holds 16KB blocks.
 
-Even for a > 1 GiB umem, bng_re_alloc_init_hwq() allocates PBLs for the
-entire umem with npde >=3D 2 (breaking bng_re_base_pg_size()) and places
-PTU_PTE_LAST at the end of the umem rather than the CQ ring.  Validating
-the umem size against the expected CQ ring size and avoiding u32/int
-truncation of the DMA block count would prevent this.
+Three other cases also break:
+- On PAGE_SIZE > 4K kernels, a 4KB-aligned srqva near the end of a page has
+  its length expanded by PAGE_ALIGN(bytes) into the next (possibly unmapped)
+  page, causing spurious -EFAULT or over-pinning.
+- On 4KB-page kernels with large rings (npages > 262,144),
+  bng_re_alloc_init_hwq() sets pbl[BNG_PBL_LVL_0].pg_size to npde *
+  PAGE_SIZE (8KB for npde =3D=3D 2), which bng_re_base_pg_size() encodes as
+  PG_8K even though the leaf pages are 4KB.
+- On 64KB-page kernels with npages > 512, bng_re_alloc_init_hwq() allocates
+  2-level PBLs using the 4KB shift MAX_PBL_LVL_1_PGS_SHIFT while indexing
+  with PAGE_SIZE-based PTR_PG/PTR_IDX, and bng_sp_create_srq() never sets
+  req.pbl_pg_size or CMDQ_CREATE_SRQ_FLAGS_PBL_PG_SIZE_VALID.
 
-[ ... ]
-
-> +	cq->resize_umem =3D ib_umem_get_va(&rdev->ibdev, req.cq_va,
-> +					 entries * sizeof(struct cq_base),
-> +					 IB_ACCESS_LOCAL_WRITE);
-
-[Severity: Low]
-Should bng_re_resize_cq() use ib_umem_get_cq_buf_or_va(&rdev->ibdev, NULL,
-...) instead of ib_umem_get_va()?  ib_umem_get_va() maps the resized CQ
-umem DMA_BIDIRECTIONAL, whereas bng_re_create_user_cq() maps the CQ buffer
-DMA_FROM_DEVICE.
+Using bng_re_setup_sginfo() (as in bng_re_create_user_cq()) and bounding
+npages to single-PDE capacity avoids these mismatches.
 
 [ ... ]
 
-> +	rc =3D bng_sp_resize_cq(&rdev->bng_res, &cq->sp_cq, entries);
-> +	if (bng_re_fw_may_own(&rdev->rcfw, rc)) {
-> +		/*
-> +		 * FW may still switch rings: keep the new one pending until
-> +		 * destroy_cq frees it.
-> +		 */
-> +		ibdev_err_ratelimited(&rdev->ibdev, "Resize HW CQ %#x timed out",
-> +				      cq->sp_cq.id);
-> +		cq->resize_timedout =3D true;
-
-[Severity: Medium]
-Can evaluating bng_re_fw_may_own() separately in bng_sp_resize_cq() and
-bng_re_resize_cq() leak cq->sp_cq.resize_hwq?
-
-If pci_channel_offline() flips from false to true between the check in
-bng_sp_resize_cq() and the check here after -ETIMEDOUT, bng_sp_resize_cq()
-keeps cq->sp_cq.resize_hwq allocated while bng_re_resize_cq() jumps to
-udata_fail and clears cq->resize_umem without freeing resize_hwq.  Because
-bng_re_destroy_cq() only frees resize_hwq when cq->resize_umem is non-NULL,
-the HWQ PBL memory is permanently leaked.  The same double-check between
-bng_sp_create_cq() and bng_re_create_user_cq() can leak cq->sp_cq.hwq.
-
-[ ... ]
-
-> +	/* ib_free_cq() did this in pre_destroy_cq(); other destroy paths didn'=
-t */
-> +	bng_re_cq_detach_nq(cq);
+> +	if (srq_init_attr->attr.max_wr > dev_attr->max_srq_wqes) {
+> +		ibdev_err(&rdev->ibdev, "Create SRQ failed - max exceeded\n");
+> +		rc =3D -EINVAL;
+> +		goto exit;
+> +	}
 > +
-> +	/* On failure FW may still DMA into the CQ memory: don't free it */
-> +	rc =3D bng_sp_destroy_cq(&rdev->bng_res, &cq->sp_cq);
-> +	if (rc) {
-> +		ibdev_err(&rdev->ibdev, "Failed to destroy HW CQ %#x rc %d",
-> +			  cq->sp_cq.id, rc);
-> +		return rc;
+> +	if (srq_init_attr->attr.max_sge > dev_attr->max_srq_sges) {
+> +		ibdev_err(&rdev->ibdev,
+> +			  "Create SRQ failed - max_sge %u exceeds supported %u\n",
+> +			  srq_init_attr->attr.max_sge, dev_attr->max_srq_sges);
+> +		rc =3D -EINVAL;
+> +		goto exit;
 > +	}
 
 [Severity: Medium]
-If bng_sp_destroy_cq() fails transiently on a user CQ, does calling
-bng_re_cq_detach_nq() beforehand permanently break completion notifications
-for the surviving CQ?
+Can an unprivileged user flood kernel logs by passing invalid SRQ
+parameters?
 
-bng_re_rcfw_send_message() can return -EAGAIN when CMDQ is full (or -EIO on
-firmware error), in which case uverbs_destroy_uobject() aborts destruction
-and leaves the user CQ alive.  Because bng_re_cq_detach_nq() has already
-erased cq_handle from nq->cq_xa and decremented nq->load, all subsequent
-NQEs for that CQ are dropped in bng_fp_process_cqn() and nq->load stays
-undercounted.
+These ibdev_err() calls, along with the ones on ib_copy_to_udata() failure
+in bng_re_create_srq() and unsupported srq_attr_mask in
+bng_re_modify_srq(), are unratelimited and directly reachable from uverbs.
+Using ibdev_dbg() as in bng_re_create_user_cq() avoids log spam.
 
 [ ... ]
 
-> +	if (cq->umem) {
-> +		/*
-> +		 * Safe to sleep here: this path only runs for user
-> +		 * (umem-backed) CQs, whose poll_cq always runs in process
-> +		 * context via ib_uverbs_poll_cq(). A future kernel CQ poll
-> +		 * path must stay atomic-context safe - don't block there.
-> +		 */
-> +		mutex_lock(&cq->resize_lock);
-
-[Severity: Low]
-Is this unlocked read of cq->umem a data race with
-bng_re_resize_cq_complete()?
-
-Multiple userspace threads can enter ib_uverbs_poll_cq() and
-ib_uverbs_req_notify_cq() concurrently (both take UVERBS_LOOKUP_READ), so
-one thread can read cq->umem here or in bng_re_req_notify_cq() while
-another updates cq->umem =3D cq->resize_umem under cq->resize_lock.  Testing
-the immutable ibcq->uobject instead of cq->umem avoids the race.
-
-[ ... ]
-
-> diff --git a/include/uapi/rdma/bng_re-abi.h b/include/uapi/rdma/bng_re-ab=
-i.h
-> index 3f571fd35a23d..ebf2ff965fc93 100644
-> --- a/include/uapi/rdma/bng_re-abi.h
-> +++ b/include/uapi/rdma/bng_re-abi.h
-
-[ ... ]
-
-> +struct bng_re_cq_req {
-> +	__aligned_u64 cq_va;
-> +	/* Not used yet; will be used in a future series */
-> +	__aligned_u64 cq_handle;
-> +};
+> +	srq->sp_srq.eventq_hw_ring_id =3D rdev->nqr->nq[0].ring_id;
 
 [Severity: Medium]
-Should bng_re_create_user_cq() reject a non-zero req.cq_handle (or omit
-cq_handle from struct bng_re_cq_req until it is used)?
+Can rdev->nqr->nq[0] be unallocated here when the device has only
+BNG_RE_MIN_MSIX (2) MSI-X vectors?
 
-ib_copy_validate_udata_in(udata, req, cq_va) copies all 16 bytes of
-struct bng_re_cq_req and only checks trailing bytes beyond sizeof(req) for
-zero, so non-zero values in the unused cq_handle field are currently
-silently accepted, which can break forward compatibility when cq_handle is
-given meaning later.
+bng_re_dev_init() allows probe to succeed with 2 vectors, which equals
+BNG_RE_MAX_RSVD_IRQ, so bng_fp_alloc_nq_res() allocates zero fast-path NQs
+and leaves nq[0].ring_id as 0.  Using bng_re_get_nq() as CQ creation does
+rejects that case with -ENODEV and load-balances across NQs when multiple
+exist.
+
+[ ... ]
+
+> +	rc =3D bng_sp_create_srq(&rdev->bng_res, &srq->sp_srq);
+> +	if (rc) {
+> +		ibdev_err(&rdev->ibdev, "Create HW SRQ failed!\n");
+> +		goto fail;
+> +	}
+> +
+> +	resp.srqid =3D srq->sp_srq.id;
+> +	rc =3D ib_copy_to_udata(udata, &resp, min(sizeof(resp), udata->outlen));
+> +	if (rc) {
+> +		ibdev_err(&rdev->ibdev, "SRQ copy to udata failed!\n");
+> +		if (bng_sp_destroy_srq(&rdev->bng_res, &srq->sp_srq)) {
+> +			/* Create fails, so the core drops the SRQ and nothing
+> +			 * can retry the destroy. Release the queue memory
+> +			 * instead of leaking it.
+> +			 */
+> +			ibdev_err(&rdev->ibdev, "Rollback of SRQ %u failed\n",
+> +				  srq->sp_srq.id);
+> +			bng_re_free_hwq(&rdev->bng_res, &srq->sp_srq.hwq);
+> +		}
+> +		goto fail;
+> +	}
+> +
+> +	return 0;
+> +
+> +fail:
+> +	ib_umem_release(srq->umem);
+
+[Severity: High]
+Can both error paths here cause a DMA use-after-free of the SRQ PBL and
+user ring pages?
+
+If CREATE_SRQ times out while the PCI channel is still online, firmware may
+still process the abandoned command and DMA to the queue, yet
+bng_sp_create_srq() unconditionally calls bng_re_free_hwq() and
+bng_re_create_srq() releases srq->umem.
+
+Likewise, if an unprivileged caller triggers ib_copy_to_udata() failure on
+an already-created SRQ and rollback bng_sp_destroy_srq() fails, firmware
+still owns the live SRQ, so freeing srq->sp_srq.hwq and releasing
+srq->umem unmaps memory under active hardware DMA.  Checking
+bng_re_rcfw_alive() before creation and keeping HWQ and umem pinned when
+bng_re_fw_may_own() is true or rollback destroy fails matches
+bng_re_create_user_cq() and bng_re_destroy_srq().
+
+[ ... ]
+
+> +	if (srq_attr_mask & IB_SRQ_MAX_WR) {
+> +		/* SRQ resize is not supported */
+> +		ibdev_dbg(&rdev->ibdev, "SRQ resize is not supported\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (srq_attr_mask & IB_SRQ_LIMIT) {
+
+[Severity: Medium]
+Does bng_re_modify_srq() silently ignore unsupported bits in srq_attr_mask
+when IB_SRQ_LIMIT is also set?
+
+ib_uverbs_modify_srq() forwards cmd.attr_mask directly from userspace
+without masking unknown bits, so checking srq_attr_mask !=3D IB_SRQ_LIMIT
+(or rejecting srq_attr_mask & ~IB_SRQ_LIMIT) is needed to avoid accepting
+unknown attributes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204155249.1002=
-019-1-siva.kallam@broadcom.com?part=3D8
+019-1-siva.kallam@broadcom.com?part=3D9
