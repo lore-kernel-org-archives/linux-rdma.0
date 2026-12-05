@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431051;
-	b=Wiq2/01/MYLyutYX4XhjTNxKrFmL6JA9lAy+zgVcKyddCJ82m0H+QX3Y9xuofiJokYMT
-	 QquBCFuvr9B9phiJYQU+zul0f4E8lKFO4WTWw/gBxhPq4ub8BL6bKwbuFK4Qopo+sfJAz
-	 6C6ehjDh7YIyXJqXaxaQ/Nbfh1AvJgYRBlFk1YNmf/dxNSlz16s7EPESDFFdvTXf7Zg1g
-	 v+tBz7b6HQ8SkKOxmSYzI6jh3TBovNT0IvqnGsMsW7XbzQ5PJ+pWKHehoPdGcLDFXboLx
-	 iUSCUmQmt9GK58b9tzIjcP/ciXBrZOtl/056ydMjPQdfi0FQlrihwo1iXJhLRwuqZuQ==
+	t=1796431053;
+	b=oZgdqWuJGOFl5ZvM/muapsWUOzWXZ0+8ZxltOxuiI6FVScKKCDc2/xALhj0VR4i7hakk
+	 xpuKV07CSYalcaDFrUxVovLtJOxf14VV1dRd4tzrjQmrW5j0q7fxTa1mM3X554wHgps+Y
+	 jdusdkdo2K4nketcUh5tOMs+oVKKo4ZLQ7c3vb5bEM3fdJnQoFLgZZ9hdoxqm7RkoWROa
+	 MaEUAcaRkPPOYe/+6GWD0rhNwIXYTgZaWNzy0IKT8QcXqFQ+UDIqackNrQNArbuEUGQX2
+	 jIG/946yIVtoLPFlZ/pm1gXb3i1Et4J7BhYYwjdHr55OKWbzlsG76Po9x67ysuZu1lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431053;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XH738RGoK1kajsCX1Y08MeiJOGulbcCHMpc3AnUfs6A=;
-	b=w9UodaIc3PRrDPk0Wz6KkneTXlyfAVEL4BSkpwPNIQ8G8mBdGNfgin13Aw4zko7Va73l
-	 wAr2kChQK2GskB5Bogn8fpCfP7q7SF/SfFPTc74LjnBEepG/G4YPW48G4qjv6IUUwCUSG
-	 9OtZaNZesA3ecyK+RKhIZR1Y3OElO5R3D8b/g0e58reRhvR5nVWpvewvrPDjeHpyVQlJL
-	 eMJk9/ugpWpZA/7ZHOUzmbbWD567awnRL9wCVw7QINvLc1AcPSA7fmgSH3w4PKJxwQ3tB
-	 GYezmUXV4iIjKoMiOPWKmK5b4hWyN8ixbthuyxp2xhyezvz1k39/YdlwxQ5lvi0iLaQ==
+	bh=1Y4bf2GMqWHxCIzHCRcW/5JWxhLy2vgrBZdyGGpr6AA=;
+	b=QOYNc2xEFHpgaUmWFIqXQ+ABmgo7eJLyvzOwAXNg9isypAJU4CRl+MKjGBKF+yRbnJKb
+	 EBAerp1MMMiLwj4MALvNEGAALUgkb83DwWEc08U8GiVljNqMwuFk9uhFDoxZBQK2NBhSe
+	 +0Uemen1wcwi6Sbf6EeqdQLbefpvEiqeGwxnbnGzjFZUuiXIxJUO4jFcRnoC2xG7sw2qR
+	 9kDO47UGlghzoLT9J+OI2hqfafD4XILEro+c6Jn2IVxYG6iVX75EBhST/EwdJQVTpUI0B
+	 /M8C//sUK2qYFJiSdlVPPGe15VL7zM2X7VF4c/Oy1HCLSq0wFdwlGOB+yQiqB51KB1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idNOqXtA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjNTex0e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F97606A686;
-	Sat,  5 Dec 2026 00:37:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3153D606A682;
+	Sat,  5 Dec 2026 00:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idNOqXtA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08A0C1F0092B;
-	Sat,  5 Dec 2026 00:37:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjNTex0e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A21181F00A17;
+	Sat,  5 Dec 2026 00:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796431051;
-	bh=XH738RGoK1kajsCX1Y08MeiJOGulbcCHMpc3AnUfs6A=;
+	s=k20260515; t=1796431052;
+	bh=1Y4bf2GMqWHxCIzHCRcW/5JWxhLy2vgrBZdyGGpr6AA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=idNOqXtAE8LzHHsfyrE7pK7yAdj12m3rmwE24aojsLMYb7zsjM4Y/y3LOzfDmPkei
-	 ZpH6IqWrABadL/cwg19ufYzXS5uSFQ/jE82Xx3TdftT/Uij/OMrkW5J7K9mjRvHSji
-	 Hm4WOzWP/NZ5yzYksrzC64CASwQpgeVYJlcKBIZMK4/PskloJuiLqBBjS95RMWZdca
-	 4S4WiSL/5/Wa4rNHtQSVvbB+AoH/z4FrMie29Gc33874pVXpjlRk209C5n0X4VtWmS
-	 e862SNzsMsEsgLggPlIKJuKYUV5zH7ON9XU339PEYizCs32uZ9Z09evk/wBoGawYaB
-	 l/znuaRHGg6YQ==
-Subject: Re: [PATCH v2 2/3] selftests: fib_nexthops: Check the IPv6 multipath
- source address
+	b=BjNTex0e2R+prXV5a8eTAqkqIt4yjLRuP29qAGDXqoGJ43aUSRATRia6loYeE6J8R
+	 FZi1UurL5TK/a5gYF0cmpY0kr2Th8foE89JsAl/OIVH1DKrZUtCdP31Ud6AugpJukh
+	 olasgEMYyNqHIJcJwV8IbYDge+qtY0/0JpqMhgaevoMvR8nD4X9BH/b1qHlV9RqbsF
+	 eMXT6tYe2XAiTr0Y9XVDhBYMsBXPYKesOU3l94QHIOX1pgQ2XYMSqeZq++dgG9aIFH
+	 Bga+FxgP0BSXbNeJ6vwFFjTKkt2KbWz7rtjdG5uGTc+Z8qOxbeKxuTDWOmbaFgQ0WD
+	 jqB66FGMz8Kng==
+Subject:
+ Re: [PATCH v2 3/3] RDMA/core: Use the CM source port in IP route lookups
 From: netdev-bot+sashiko@kernel.org
 To: tmenninger@everpuredata.com
 Cc: leon@kernel.org, jgg@ziepe.ca, bharat@chelsio.com, dsahern@kernel.org,
@@ -50,11 +50,11 @@ Cc: leon@kernel.org, jgg@ziepe.ca, bharat@chelsio.com, dsahern@kernel.org,
  slingappa@everpuredata.com, rpatil@everpuredata.com,
  linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 00:37:29 +0000
-Message-ID: <179643104959.3146.13111926631613838779@kernel.org>
-In-Reply-To: <20261203234720.2428689-3-tmenninger@everpuredata.com>
-References: <20261203234720.2428689-3-tmenninger@everpuredata.com>
-X-sashiko-severity: Low
+Date: Sat, 05 Dec 2026 00:37:31 +0000
+Message-ID: <179643105116.3146.11951961371618442363@kernel.org>
+In-Reply-To: <20261203234720.2428689-4-tmenninger@everpuredata.com>
+References: <20261203234720.2428689-4-tmenninger@everpuredata.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -67,83 +67,125 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] In ipv6_mpath_select()
-  (tools/testing/selftests/net/fib_nexthops.sh), the new "Source address…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch makes rdma_cm's nexthop choice depend on the
+  connection.
 
 --
 
-selftests: fib_nexthops: Check the IPv6 multipath source address
+RDMA/core: Use the CM source port in IP route lookups
 
-This commit extends ipv6_mpath_select() in fib_nexthops.sh. For a
-destination hashed to each member of a multipath nexthop group, the test
-now checks that the reported source address belongs to the device of the
-selected nexthop.
+This patch fills in fl4_sport and fl6_sport in addr4_resolve() and
+addr6_resolve() from the source port that rdma_cm assigned. With an
+L4-aware fib_multipath_hash_policy, rdma_cm connections to the same
+destination then spread across the ECMP nexthops.
 
-> diff --git a/tools/testing/selftests/net/fib_nexthops.sh b/tools/testing/selftests/net/fib_nexthops.sh
-> index adbec51917eb8..cdc8d53d87acf 100755
-> --- a/tools/testing/selftests/net/fib_nexthops.sh
-> +++ b/tools/testing/selftests/net/fib_nexthops.sh
-
-[ ... ]
-
-> @@ -867,6 +877,31 @@ ipv6_mpath_select()
->  	done
->  	log_test $rc 0 "Use valid neighbor during multipath selection"
+> diff --git a/drivers/infiniband/core/addr.c b/drivers/infiniband/core/addr.c
+> index bdaa3eb83bccd..6b80cc2c84c88 100644
+> --- a/drivers/infiniband/core/addr.c
+> +++ b/drivers/infiniband/core/addr.c
+> @@ -382,6 +382,7 @@ static int addr4_resolve(struct sockaddr *src_sock,
+>  	memset(&fl4, 0, sizeof(fl4));
+>  	fl4.daddr = dst_ip;
+>  	fl4.saddr = src_ip;
+> +	fl4.fl4_sport = src_in->sin_port;
+>  	fl4.flowi4_oif = addr->bound_dev_if;
+>  	rt = ip_route_output_key(addr->net, &fl4);
+>  	ret = PTR_ERR_OR_ZERO(rt);
+> @@ -411,6 +412,7 @@ static int addr6_resolve(struct sockaddr *src_sock,
+>  	memset(&fl6, 0, sizeof fl6);
+>  	fl6.daddr = dst_in->sin6_addr;
+>  	fl6.saddr = src_in->sin6_addr;
+> +	fl6.fl6_sport = src_in->sin6_port;
+>  	fl6.flowi6_oif = addr->bound_dev_if;
 >  
-> +	# The source address must belong to the selected nexthop's device,
-> +	# not the device of the group's first nexthop.
-> +	local -A srcs
-> +	srcs=([veth1]=2001:db8:91::1 [veth3]=2001:db8:92::1)
-> +	rc=0
-> +	for dev in veth1 veth3; do
+>  	dst = ip6_dst_lookup_flow(addr->net, NULL, &fl6, NULL);
 
-[ ... ]
+[Severity: Medium]
+Can this lead the iWARP drivers to resolve the destination MAC of a
+different nexthop than the one rdma_cm picked?
 
-> +		if ! check_output "$(get_route_prefsrc "$addr")" "${srcs[$dev]}"; then
-> +			rc=1
-> +			break
-> +		fi
-> +	done
-> +	log_test $rc 0 "Source address of selected multipath nexthop"
-> +
->  	run_cmd "$IP neigh add 2001:db8:91::2 dev veth1 nud incomplete"
->  	run_cmd "$IP neigh add 2001:db8:92::2 dev veth3 nud incomplete"
->  	run_cmd "$IP route get 2001:db8:101::1"
+With this change, the nexthop chosen in addr4_resolve() and addr6_resolve()
+depends on the CM port. That choice decides the egress netdev, the
+src_dev_addr, the ib_device the cm_id binds to and the resolved source
+address.
 
-[Severity: Low]
-When the new prefsrc check fails, does the failure also show up under the
-"Multipath selection with no valid neighbor" test?
+irdma and qedr then do their own route and neighbour lookup for the same
+connection. They key it only on (saddr, daddr), with no ports and no oif:
 
-The sub-test that follows in ipv6_mpath_select() never resets or
-recomputes rc. It throws away the exit status of its run_cmd calls and
-then reports whatever rc already holds:
+drivers/infiniband/hw/irdma/cm.c:irdma_addr_resolve_neigh() {
+    ...
+	rt = ip_route_output(&init_net, dst_ipaddr, src_ipaddr, 0, 0,
+			     RT_SCOPE_UNIVERSE);
+    ...
+}
 
-	run_cmd "$IP route get 2001:db8:101::1"
-	# if we did not crash, success
-	log_test $rc 0 "Multipath selection with no valid neighbor"
+drivers/infiniband/hw/irdma/cm.c:irdma_get_dst_ipv6() {
+    ...
+		dst = ip6_route_output(&init_net, NULL, &fl6);
+    ...
+}
 
-So if check_output() fails for either veth1 or veth3, rc=1 is still set
-when this log_test runs. That gives a second FAIL line and another nfail
-increment, and the failure is reported against the crash-only test.
+qedr_addr4_resolve() and qedr_addr6_resolve() in qedr_iw_cm.c do the
+same thing.
 
-The commit message says the new check is expected to fail on kernels
-without "ipv6: Use the selected nexthop for source address selection".
-That makes this case likely, for example when only the selftest is
-backported.
+The neigh->ha from that second lookup is then written into the context of
+the device that rdma_cm selected:
 
-This stale rc reuse existed before this patch, since the first sub-test's
-rc used to carry into the last one. This patch changes which result
-carries over, and that result can now be an expected failure.
+  - irdma_add_arp() stores it, and irdma_make_cm_node() copies it into
+    cm_node->rem_mac.
+  - qedr_iw_connect() resolves it into in_params.remote_mac_addr.
 
-Would it make sense to reset rc=0 before the "no valid neighbor" sub-test,
-or to set rc from the exit status of the run_cmd "$IP route get
-2001:db8:101::1" call?
+The CM now hashes on (saddr, daddr, sport), while the drivers hash on
+(saddr, daddr, 0).
+
+For IPv4 legacy multipath, fib_select_multipath() prefers the nexthop
+whose nh_saddr matches fl4->saddr. So the driver lookup should still end
+up on the CM's nexthop.
+
+IPv4 nexthop-object groups skip that preference and select on the hash
+alone:
+
+net/ipv4/fib_semantics.c:fib_select_multipath() {
+	...
+	if (unlikely(res->fi->nh)) {
+		nexthop_path_fib_result(res, hash);
+		return;
+	}
+	...
+}
+
+IPv6 has no such preference either. fib6_select_path() selects only on
+the value from rt6_multipath_hash().
+
+In those cases, with hash policy 1 (or 3 with the source port field
+selected), could the driver pick up the other path's gateway MAC? Or a
+neighbour that hasn't been resolved, so irdma returns an error and qedr
+programs a zero MAC? The QP would still transmit on the CM-selected port.
+
+Before this patch both lookups were fixed per destination, so a
+destination either always worked or always failed. Now a destination
+that used to work might fail intermittently, depending on the CM port.
+
+cxgb4 doesn't seem to be affected. cxgb_find_route() already hashes on
+sport, dport and IPPROTO_TCP, and it checks cxgb_our_interface().
+
+The commit message says:
+
+    The normal RoCE CM route setup retains the selected interface and
+    destination MAC.
+
+Should it also cover the iWARP drivers that do their own L2 resolution?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203234720.2428689-1-tmenninger%40everpuredata.com
