@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796487012;
-	b=Pzv+7sWJvemdSW2G9quJ4F3akaJOY+W226M4Up+quNaDv18oFEW0VYNPuvQseZizRKNq
-	 H54ZD4GmgwOMYiHgA5egjFe6szabi2Vcj/ux5mlgqlE/cu3OzG/Pw9wsRT1m21zL7xPr3
-	 RZoaPSprI/q+EdNyItfJyY6dOD1l5DpiFYaQ4UPUFoY5RTuVsLBj7Wguo3yXoJPMn+E+E
-	 4+DJg0GQGZPVLYUit+J+13sx9b1vHdQZESM61TRP3vFEx9vD6iL8Gcy3etsndpi6yr2Jo
-	 WUiyJbZhrSpX7E1xEnt1UuVbz1TnVI7n1LZO+fh+zgWiL1lbtFBAa0Pu907doOnxanQ==
+	t=1796487013;
+	b=3Qg5PAoD7h9x5X9sQxaARzaZmU412eS0hxP1PoQvkAyW1TJNXXna6UE4YGa2fmZUaTpu
+	 gGk+mPog3CTv+/+pAD/cjvwEf+WM4M2q/U8ix4bmg0UXGUQE9BJUCtyqXxErwPdAoP5Tv
+	 WxuBYKi84IvO+Ac2IUqbuabXKdJryMQkiaacQB8pGUYFjlFFXXotTAvAn0DSkBcgcatKd
+	 cZkFDlaL5uqium/Q8qgmpIU5cNhZe9kHweIXUP2hrri5ffS8dFM6Uds50BqATiiv7E6Uq
+	 uD8Pt/wjayrGteoBHAYJZkxrT4cfXH14BmFyMpSmkFZR1xA6C+ElG5sJ2RXAzR5hh3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796487012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796487013;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=tcdVF+jUpwOSu8xvPGWrwgfo/Moyj0q3aY5trpLq7kg=;
-	b=30lw0DQyqo+qfUvZhzOTTsKx7fH+g+OCTOxs7VHM6Y65lZ5u6Psyl5DvtlhfQvBDeaiT
-	 RUpByuJzyRlaFtFaSAu19o3OOV8qOQDzdK3G2j3rNUesEcHF/3qe6UbuEV4P2t5SyLZza
-	 EMUNjRgUA/SXr5JlJVio2fcP/8yKmlqfRhT2lyuIUJpWtYTM2jbOGFYvYPTtZccC+ekXs
-	 c4HYVzwNItVO1sgPywvLnwMezTbLmcDMRsewfP04p9OLLQU6zzqAfdkPtzaUIkVG3A//2
-	 LIVU7RTCY0nfaOI1bCuk5CbRHeGKkrKrDhOUcVuYFndDme6+livSJeuz0gPJ2FJjQgg==
+	bh=0KFEUN1kdI6geHOCybiGcvIoi97MqvCRh9hT6kclfG8=;
+	b=nCbJyEotEKqacA+O/9RhLx/ToUC3sUp8q7IS5M2ZlpBqw/kAR3oMvNk3mgDmAgB86WRe
+	 2ebyg6fVFjYy01gv5JGCH8/z8FDN6TVVQnHVxbYlTMhg0Ta54AEKNayd1S8w93RX3bVF2
+	 C9ymGH0gvZBvV7rQaR6Qz4rlzu3fAoVWhwUVQ/kl9LqJ4rfKPzvJJsltcqPfZ7MbDiyPJ
+	 9L2f3P0uLupdfRW9lF/Ieoa3qLG9jII5oqpID6KBhwohgv3iWCDjampZK1nNsEVi/Iofh
+	 gGkYZBorQMs9TrtSL1TgEoEFz9aHAKXPyawT/GVpzuJjU5m59gpPfayfTkEZnXez47w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4OoO4BQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e/x1xZLq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E268606A338
-	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 16:10:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB44E606A332
+	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 16:10:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4OoO4BQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDD641F00A12;
-	Sat,  5 Dec 2026 16:10:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e/x1xZLq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 747C71F00A13;
+	Sat,  5 Dec 2026 16:10:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796487011;
-	bh=tcdVF+jUpwOSu8xvPGWrwgfo/Moyj0q3aY5trpLq7kg=;
+	s=k20260515; t=1796487013;
+	bh=0KFEUN1kdI6geHOCybiGcvIoi97MqvCRh9hT6kclfG8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G4OoO4BQ+rzCddwE1rmpCO3RT5yleogd0+EYjdF8BRABIY+hrlhx8T7HYYJLoKZuO
-	 p7JvIGxmO4fZ/v1fLywTG6Rl/lQU9qNp9xQhj054E2uf8yjvg6rtZb3WkGNkG60mvG
-	 OouPi3eGYk8lrNyu8EfND0dPAgsjwiVXB3oPi6sIFVDERLEkKBIDAw1tGLhmF8RJpm
-	 Gh4c+N6KSVW7+6c0QBQrbIUb2R+HcW3hp2KrsIdsQVE/9BqvPiLeup6HPaYuyufNYi
-	 +jT5Qt8fs2hDQ0yulGtpfTuQwP9/6h816n6DxK1KwTn7fHREE6BzoL9aLYF0xl7/Iv
-	 lK9s1O4Uq47dA==
-Message-ID: <sashiko-outbox-251734@kernel.org>
+	b=e/x1xZLq1v0y6BoVjD3FK2OKaIldTYixxWk3ii0v5Vrgo943z+MOqvzoK0Hnmjn+B
+	 AOM2rraKzvUiVovk04fLTw6/NKDV3xEHwVTEAUlGXKd0jikAYY6lYC2m60X7SLu1X4
+	 BkJhkLkcG9wWoSN2qUCPSrOOq/YfilUbarpzirohNtfKEwqluXPOcK1ss+zmmnaZx+
+	 3x0wSUf7IqrEHGmRt9zsC2566g7fOzl/fYIIjwwU3iI7+4+YyjL3PloXRCE6nhlUpz
+	 EIfpF8t6GlgkOvBCHJyEs9xYo2G0fnPHbfwptZqiBoAcdbZljUJBy9C5shmP5dq9Yo
+	 lQYYbk7uo54MQ==
+Message-ID: <sashiko-outbox-251735@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RDMA v2 10/13] RDMA/bng_re: Add Stats verbs
+Subject: Re: [RDMA v2 11/13] RDMA/bng_re: Add AH verbs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Siva Reddy Kallam" <siva.kallam@broadcom.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261204155249.1002019-11-siva.kallam@broadcom.com>
+In-Reply-To: <20261204155249.1002019-12-siva.kallam@broadcom.com>
 References: <20261204155249.1002019-1-siva.kallam@broadcom.com>
- <20261204155249.1002019-11-siva.kallam@broadcom.com>
+ <20261204155249.1002019-12-siva.kallam@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 16:10:11 +0000
+Date: Sat, 05 Dec 2026 16:10:12 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,167 +60,183 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] RDMA/bng_re: bng_re_ib_get_hw_stats() ignores firmware query
-  errors
-- [Medium] RDMA/bng_re: bng_sp_query_srq() leaks DMA sbuf on unposted
-  timeouts
-- [Low] RDMA/bng_re: commit message omits RCFW msg->posted and sbuf
-  timeout changes
-- [Low] RDMA/bng_re: bng_re_alloc_hw_port_stats() exposes unsupported
-  ext counters
+- [High] RDMA/bng_re: u8 sgid_index in struct bng_sp_ah truncates 16-bit
+  HW GID ID
+- [Medium] RDMA/bng_re: dest_ah_wq lacks WQ_MEM_RECLAIM for flush in
+  bng_re_dealloc_pd()
+- [Medium] RDMA/bng_re: bng_re_create_ah() omits udata validation and
+  response zero-pad
+- [Medium] RDMA/bng_re: TOCTOU and slot-reuse race on sgid_tbl.hw_id in
+  bng_re_create_ah()
+- [Medium] RDMA/bng_re: un-ratelimited error logs on user AH create
+  failures
+- [Low] RDMA/bng_re: missing static qualifier for
+  bng_re_posted_destroy_ah()
 --
 
-commit db6ba711153b68d8a6509d08bb7e50da99843672
-Author: Usman Ansari <usman.ansari@broadcom.com>
+commit 4aa82821c41dc952a28686bc8dc4fa9145fbfc1c
+Author: Mohammed Faraaz <mohammed.faraaz@broadcom.com>
 
-> RDMA/bng_re: Add Stats verbs
->
-> This patch adds below verbs.
-> - bng_re_alloc_hw_port_stats
-> - bng_re_ib_get_hw_stats
->
-> Signed-off-by: Usman Ansari <usman.ansari@broadcom.com>
-> Signed-off-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
+RDMA/bng_re: Add AH verbs
 
-[Severity: Low]
-Should the commit message also describe the shared RCFW and side-buffer
-changes?
+This commit adds the create, destroy, and query AH verbs for bng_re, along
+with the MPC AH modify command path, a workqueue for deferred non-sleepable
+AH destroys, and the uverbs response structure.
 
-In addition to the stats verbs, this patch adds posted tracking to struct
-bng_re_cmdqmsg and bng_re_rcfw_send_message(), adds oos_prev and
-init_oos_stats to struct bng_re_rcfw, and introduces bng_re_free_sbuf() to
-keep DMA side buffers allocated when a posted command times out.
+> diff --git a/drivers/infiniband/hw/bng_re/bng_dev.c b/drivers/infiniband/=
+hw/bng_re/bng_dev.c
+> index 33556edaf37cd..2b6a4694a37e9 100644
+> --- a/drivers/infiniband/hw/bng_re/bng_dev.c
+> +++ b/drivers/infiniband/hw/bng_re/bng_dev.c
 
 [ ... ]
 
-> diff --git a/drivers/infiniband/hw/bng_re/bng_hw_counters.c b/drivers/inf=
-iniband/hw/bng_re/bng_hw_counters.c
-> new file mode 100644
-> index 0000000000000..be32c59cc59eb
-> --- /dev/null
-> +++ b/drivers/infiniband/hw/bng_re/bng_hw_counters.c
-
-[ ... ]
-
-> +struct rdma_hw_stats *bng_re_alloc_hw_port_stats(struct ib_device *ibdev=
-, u32 port_num)
-> +{
-> +	int num_counters =3D 0;
+> @@ -555,6 +570,12 @@ static int bng_re_dev_init(struct bng_re_dev *rdev)
+>  	}
+>  	bng_re_debugfs_add_mpc(rdev);
+>  	bng_re_debugfs_add_mpctune(rdev);
 > +
-> +	num_counters =3D BNG_RE_NUM_EXT_COUNTERS;
-> +
-> +	return rdma_alloc_hw_stats_struct(bng_re_stat_descs, num_counters,
-> +					  RDMA_HW_STATS_DEFAULT_LIFESPAN);
-> +}
-
-[Severity: Low]
-Does bng_re_alloc_hw_port_stats() expose unsupported extended counters on
-firmware without CREQ_QUERY_FUNC_RESP_SB_EXT_STATS?
-
-bng_re_ib_get_hw_stats() only queries extended stats when
-bng_ext_stats_supported() is true, but bng_re_alloc_hw_port_stats()
-unconditionally allocates BNG_RE_NUM_EXT_COUNTERS, leaving 20 extended
-counters permanently at 0 in sysfs and netlink when unsupported.  In
-enum bng_re_hw_enum_stats, BNG_RE_REQ_CQE_ERROR, BNG_RE_RESP_CQE_ERROR,
-and BNG_RE_RESP_REMOTE_ACCESS_ERRS are also placed after the extended
-counters; moving them before the extended range would let
-bng_re_alloc_hw_port_stats() and bng_re_ib_get_hw_stats() expose only the
-supported prefix.
-
-[ ... ]
-
-> +	err_s =3D &rdev->stats.rstat.errs;
-> +	if (test_bit(BNG_RE_FLAG_ISSUE_ROCE_STATS, &rdev->flags)) {
-> +		rc =3D bng_re_get_roce_stats(&rdev->rcfw, err_s);
-> +		if (rc)
-> +			goto done;
-> +		bng_re_copy_err_stats(rdev, stats, err_s);
-> +		if (bng_ext_stats_supported(rdev->chip_ctx, rdev->dev_attr->dev_cap_fl=
-ags)) {
-> +			rc =3D bng_re_get_ext_stat(rdev, stats);
-> +			if (rc)
-> +				goto done;
-> +		}
+> +	rdev->dest_ah_wq =3D alloc_ordered_workqueue("bng_re_dest_ah", 0);
+> +	if (!rdev->dest_ah_wq) {
+> +		rc =3D -ENOMEM;
+> +		goto deinit_mpc;
 > +	}
-> +
-> +done:
-> +	return BNG_RE_NUM_EXT_COUNTERS;
-> +}
+>  	return 0;
 
 [Severity: Medium]
-Should bng_re_ib_get_hw_stats() return rc on failure instead of
-BNG_RE_NUM_EXT_COUNTERS?
+Should dest_ah_wq be allocated with WQ_MEM_RECLAIM?
 
-When bng_re_get_roce_stats() or bng_re_get_ext_stat() fails, jumping to
-done discards rc and reports all counters as updated.  RDMA core
-(update_hw_stats() and stat_get_doit_default_counter()) requires a
-negative return value to detect failure; returning BNG_RE_NUM_EXT_COUNTERS
-advances stats->timestamp and serves stale, zeroed, or torn snapshots
-(such as fresh error counters paired with stale extended counters).
-
-In addition, BNG_RE_FLAG_ISSUE_ROCE_STATS is never cleared on persistent
-firmware -EIO rejections, which do not set FIRMWARE_STALL_DETECTED, so
-every subsequent stats read retries the failing command, allocates and
-frees a coherent DMA buffer, and logs dev_err().
+bng_re_dealloc_pd() calls flush_workqueue(rdev->dest_ah_wq), and storage
+RDMA ULPs such as NVMe-oF/RDMA call ib_dealloc_pd() from WQ_MEM_RECLAIM
+workqueues (for example nvme_reset_wq via nvme_rdma_error_recovery_work()
+-> ... -> nvme_rdma_free_dev() -> ib_dealloc_pd()).  Flushing a
+!WQ_MEM_RECLAIM workqueue from a WQ_MEM_RECLAIM worker triggers WARN_ONCE
+in check_flush_dependency() and risks a reclaim deadlock under memory
+pressure because bng_re_dest_ah has no rescuer thread.
 
 [ ... ]
 
-> diff --git a/drivers/infiniband/hw/bng_re/bng_sp.c b/drivers/infiniband/h=
-w/bng_re/bng_sp.c
-> index 40fe509db724c..f2b3c0234b90b 100644
-> --- a/drivers/infiniband/hw/bng_re/bng_sp.c
-> +++ b/drivers/infiniband/hw/bng_re/bng_sp.c
-> @@ -915,3 +915,162 @@ int bng_sp_destroy_srq(struct bng_re_res *res, stru=
-ct bng_sp_srq *srq)
+> diff --git a/drivers/infiniband/hw/bng_re/bng_sp.h b/drivers/infiniband/h=
+w/bng_re/bng_sp.h
+> index 74375615146b1..838566c0a4aa0 100644
+> --- a/drivers/infiniband/hw/bng_re/bng_sp.h
+> +++ b/drivers/infiniband/hw/bng_re/bng_sp.h
+> @@ -207,6 +207,22 @@ struct bng_re_hw_stats {
+>  	struct bng_re_rstat            rstat;
+>  };
+> =20
+> +struct bng_sp_ah {
+> +	struct bng_re_gid			dgid;
+> +	struct bng_sp_pd			*pd;
+> +	u32				id;
+> +	u8				sgid_index;
+
+[Severity: High]
+Won't declaring sgid_index as u8 truncate 16-bit firmware HW GID IDs?
+
+sgid_tbl.hw_id is a u16 array and struct ah_modify_data expects __le16
+sgid_index, so any firmware-assigned ID >=3D 256 has its upper byte dropped
+when bng_re_create_ah() assigns sgid_tbl.hw_id[ctx->idx] into
+ah->sp_ah.sgid_index.  bng_sp_fill_mpc_ah_modify_parms() then zero-extends
+the truncated value, programming the wrong source GID index into the HW AH.
+Changing sgid_index to u16 fixes this.
+
+[ ... ]
+
+> diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.c b/drivers/infiniban=
+d/hw/bng_re/bng_verbs.c
+> index 0f71740a254fa..a54ab2b9b96fe 100644
+> --- a/drivers/infiniband/hw/bng_re/bng_verbs.c
+> +++ b/drivers/infiniband/hw/bng_re/bng_verbs.c
+
+[ ... ]
+
+> @@ -1568,3 +1575,185 @@ int bng_re_destroy_srq(struct ib_srq *ib_srq, str=
+uct ib_udata *udata)
 > =20
 >  	return 0;
 >  }
 > +
-> +/*
-> + * Free a response side buffer after a query.
-> + *
-> + * Firmware DMAs the response straight into the side buffer. If a posted
-> + * command times out, the driver only abandons it, firmware may still
-> + * write the response later. Freeing the buffer then would let firmware
-> + * write into memory that has been reused, so leave this small buffer
-> + * allocated in that case.
-> + *
-> + * A timeout reported before the command was posted, such as after a
-> + * firmware stall was already detected, never exposed the buffer to
-> + * firmware, so it is freed as usual to avoid leaking one on every call.
-> + */
-> +static void bng_re_free_sbuf(struct bng_re_rcfw *rcfw, struct bng_re_rcf=
-w_sbuf *sbuf,
-> +			     struct bng_re_cmdqmsg *msg, int rc)
-> +{
-> +	if (rc =3D=3D -ETIMEDOUT && msg->posted)
-> +		return;
-> +
-> +	dma_free_coherent(&rcfw->pdev->dev, sbuf->size, sbuf->sb, sbuf->dma_add=
-r);
-> +}
+> +void bng_re_posted_destroy_ah(struct work_struct *work)
+
+[Severity: Low]
+bng_re_posted_destroy_ah() is only referenced in bng_re_destroy_ah() in this
+file, so it can be static and its prototype removed from bng_verbs.h.
+
+[ ... ]
+
+> +	if (ctx->idx >=3D rdev->bng_res.sgid_tbl.max ||
+> +	    rdev->bng_res.sgid_tbl.hw_id[ctx->idx] =3D=3D 0xFFFF) {
+> +		ibdev_err(&rdev->ibdev, "GID index %u has no HW id", ctx->idx);
+> +		return -EINVAL;
+> +	}
+> +	ah->sp_ah.sgid_index =3D rdev->bng_res.sgid_tbl.hw_id[ctx->idx];
 
 [Severity: Medium]
-Should bng_sp_query_srq() in this same file also be updated to use
-bng_re_free_sbuf()?
+Can concurrent GID deletion and addition race with this hw_id lookup?
 
-bng_sp_query_srq() allocates a DMA side buffer with the same pattern, but
-still skips freeing it on every -ETIMEDOUT:
+rdma_create_ah() holds only a kref on sgid_attr, and del_gid() in
+drivers/infiniband/core/cache.c calls ops.del_gid() immediately without
+waiting for that kref to drop.  Because sgid_tbl has no lock shared with
+bng_re_create_ah(), the double read of hw_id[ctx->idx] can observe 0xFFFF
+after the check passes:
 
-drivers/infiniband/hw/bng_re/bng_sp.c:bng_sp_query_srq() {
-	...
-	if (rc !=3D -ETIMEDOUT)
-		dma_free_coherent(&rcfw->pdev->dev, sbuf.size,
-				  sbuf.sb, sbuf.dma_addr);
-}
+CPU0                                 CPU1
+bng_re_create_ah()                   del_gid()
+  ctx =3D rdma_read_gid_hw_context()     bng_re_del_gid()
+  check hw_id[ctx->idx] !=3D 0xFFFF        bng_sp_del_sgid()
+                                           sgid_tbl->hw_id[idx] =3D 0xFFFF
+  sgid_index =3D hw_id[ctx->idx]  <-- reads 0xFFFF
 
-Once FIRMWARE_STALL_DETECTED is set or pci_channel_offline() is true,
-__send_message_basic_sanity() makes bng_re_rcfw_send_message() return
--ETIMEDOUT immediately before posting, so every subsequent query_srq call
-(such as via IB_USER_VERBS_CMD_QUERY_SRQ) leaks a coherent DMA buffer.
+In addition, bng_sp_del_sgid() zeroes sgid_tbl->tbl[index].gid immediately,
+so a concurrent bng_sp_add_sgid() can reuse ctx->idx for a different GID or
+VLAN and bng_re_create_ah() will program that unrelated hw_id into the AH.
+
+[ ... ]
+
+> +	rc =3D bng_sp_fill_and_send_mpc_ah_modify(&rdev->bng_res,
+> +						ahs, 1, false, block);
+> +	if (rc) {
+> +		ibdev_err(&rdev->ibdev, "Failed to create HW AH");
+> +		return rc;
+> +	}
+> +
+> +	if (udata) {
+> +		struct bng_re_ah_resp resp =3D {};
+> +
+> +		resp.ah_id =3D ah->sp_ah.id;
+> +		rc =3D ib_copy_to_udata(udata, &resp,
+> +				      min(udata->outlen, sizeof(resp)));
+
+[Severity: Medium]
+Should bng_re_create_ah() validate empty input udata with
+ib_is_udata_in_empty(udata) and return the response via
+ib_respond_udata(udata, resp), as bng_re_alloc_pd() does?
+
+Without ib_is_udata_in_empty(), non-zero driver input from newer userspace
+is silently ignored instead of returning -EOPNOTSUPP.  Using raw
+ib_copy_to_udata() also skips zero-filling trailing bytes when
+udata->outlen exceeds sizeof(resp).
+
+> +		if (rc) {
+> +			ibdev_err(&rdev->ibdev, "Failed to copy AH response");
+> +			goto fail_destroy;
+> +		}
+
+[Severity: Medium]
+Can an unprivileged uverbs user flood the kernel log through these error
+paths?
+
+Calling IB_USER_VERBS_CMD_CREATE_AH with an unmapped or read-only response
+buffer triggers this un-ratelimited ibdev_err() on every syscall.  Once the
+AH XID pool is exhausted, every subsequent user create_ah call also emits
+two un-ratelimited errors: dev_err() in bng_sp_fill_and_send_mpc_ah_modify()
+and ibdev_err() on "Failed to create HW AH" above.  Using ibdev_dbg() or
+ratelimited logging (as in bng_re_create_user_cq() and bng_re_destroy_ah())
+avoids user-triggerable log flooding.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204155249.1002=
-019-1-siva.kallam@broadcom.com?part=3D10
+019-1-siva.kallam@broadcom.com?part=3D11
