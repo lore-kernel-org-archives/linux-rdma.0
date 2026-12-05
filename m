@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796487011;
-	b=WTfwZV74McC0usgNn/WNTUmjBWtnwa98uC2W37lnz22wnmUBs/kYm2sfjepKaN+iQNZ5
-	 jFOTR9ZH4SUUIPkx/w07tCbe9al0OueL+3LAbFR3Xu3eGW/b1fmr1vuLM1PNe+HOZ72cd
-	 eogHzsAR297kYz2DgwGJyZt+9QuvfdDp2xs0lg0DsFxbtIulxH1XeM1lb2xWO2Mo7v30T
-	 4pOx4sU3tyfPh4aO2cVtqJjcWC3aqJ/N8YWzqaLR7OKXohca6hHFrrqYp4Ih9ild4AgZS
-	 iZdLAe6hwVo54kBX4IkTyvNEI+BOQPPX+l07SMOziVrEd4kGfHo5PC2bpcCekOFRAbg==
+	t=1796487012;
+	b=Pzv+7sWJvemdSW2G9quJ4F3akaJOY+W226M4Up+quNaDv18oFEW0VYNPuvQseZizRKNq
+	 H54ZD4GmgwOMYiHgA5egjFe6szabi2Vcj/ux5mlgqlE/cu3OzG/Pw9wsRT1m21zL7xPr3
+	 RZoaPSprI/q+EdNyItfJyY6dOD1l5DpiFYaQ4UPUFoY5RTuVsLBj7Wguo3yXoJPMn+E+E
+	 4+DJg0GQGZPVLYUit+J+13sx9b1vHdQZESM61TRP3vFEx9vD6iL8Gcy3etsndpi6yr2Jo
+	 WUiyJbZhrSpX7E1xEnt1UuVbz1TnVI7n1LZO+fh+zgWiL1lbtFBAa0Pu907doOnxanQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796487011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796487012;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8mUvOvSpFxnn+z6Gp8iIeRUDW4smgFVnZX0F/XlaCis=;
-	b=xqZfatCb5rojB/9SanCgf7rJUe+3jizhWB6q3OvN2KnY9skdQMQjenHmkWOLU9SBwDUY
-	 8uO/TayC2xWD6/7LkZXp67kb8n41XESdBgl8JmD+YZ1tCKqGsyTmXcHJXKlkWWXfYs701
-	 4XOUPawVAnEtB+BnpuXxffzVAhM+K5Jhc7tsbvpRoKtpHYMGuO0h77GibMRqSB1K/GeRI
-	 kWJIOO1vmFSU0dGK0+6caaAfpvQ79gKlxJGz0Q0DtArkj1Ms6aucGvLtjFmdLvkxOhPqj
-	 p9gSKDppGzJF0PuPtxq0BtPM9QkaBjnbTAYuJhA9omb699TtgEslQtPIh/EUfHtV18w==
+	bh=tcdVF+jUpwOSu8xvPGWrwgfo/Moyj0q3aY5trpLq7kg=;
+	b=30lw0DQyqo+qfUvZhzOTTsKx7fH+g+OCTOxs7VHM6Y65lZ5u6Psyl5DvtlhfQvBDeaiT
+	 RUpByuJzyRlaFtFaSAu19o3OOV8qOQDzdK3G2j3rNUesEcHF/3qe6UbuEV4P2t5SyLZza
+	 EMUNjRgUA/SXr5JlJVio2fcP/8yKmlqfRhT2lyuIUJpWtYTM2jbOGFYvYPTtZccC+ekXs
+	 c4HYVzwNItVO1sgPywvLnwMezTbLmcDMRsewfP04p9OLLQU6zzqAfdkPtzaUIkVG3A//2
+	 LIVU7RTCY0nfaOI1bCuk5CbRHeGKkrKrDhOUcVuYFndDme6+livSJeuz0gPJ2FJjQgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmKXuh+p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4OoO4BQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA42D606A32F
-	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 16:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E268606A338
+	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 16:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmKXuh+p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404691F00A12;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4OoO4BQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDD641F00A12;
 	Sat,  5 Dec 2026 16:10:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796487011;
-	bh=8mUvOvSpFxnn+z6Gp8iIeRUDW4smgFVnZX0F/XlaCis=;
+	bh=tcdVF+jUpwOSu8xvPGWrwgfo/Moyj0q3aY5trpLq7kg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EmKXuh+pwq2PGZNiQA5bHc1W3ailpolDpFh/ooCVlM1qB1HUl4b9LNXgC8KVhe0xP
-	 OyA++eSIlQZJbm/4vMp0SK2CmkdZnfVqGTh6S1bdvrqHvcRmfZmYkEPVm+ckaoQDfC
-	 ouD6PkzE1hQesyB+G76bw8F2ToUG5gSLcOzSsfRSXwlKJHV0H4KBROI44BhjTx5jxq
-	 UIr0WUFcY6p3QYWoXoYLCOUmMWwChz2/BMU81OkPnaX+lw7hOpfjdQ+wDXbVzgcW35
-	 iZHYYGdSLXJ/HTZZFLOBYKzAoETzkNLSSzvvGuG7xODJEncYriEwPuoQkVs5rY3zlR
-	 /erVArtRP5JxA==
-Message-ID: <sashiko-outbox-251733@kernel.org>
+	b=G4OoO4BQ+rzCddwE1rmpCO3RT5yleogd0+EYjdF8BRABIY+hrlhx8T7HYYJLoKZuO
+	 p7JvIGxmO4fZ/v1fLywTG6Rl/lQU9qNp9xQhj054E2uf8yjvg6rtZb3WkGNkG60mvG
+	 OouPi3eGYk8lrNyu8EfND0dPAgsjwiVXB3oPi6sIFVDERLEkKBIDAw1tGLhmF8RJpm
+	 Gh4c+N6KSVW7+6c0QBQrbIUb2R+HcW3hp2KrsIdsQVE/9BqvPiLeup6HPaYuyufNYi
+	 +jT5Qt8fs2hDQ0yulGtpfTuQwP9/6h816n6DxK1KwTn7fHREE6BzoL9aLYF0xl7/Iv
+	 lK9s1O4Uq47dA==
+Message-ID: <sashiko-outbox-251734@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RDMA v2 09/13] RDMA/bng_re: Add SRQ verbs
+Subject: Re: [RDMA v2 10/13] RDMA/bng_re: Add Stats verbs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Siva Reddy Kallam" <siva.kallam@broadcom.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261204155249.1002019-10-siva.kallam@broadcom.com>
+In-Reply-To: <20261204155249.1002019-11-siva.kallam@broadcom.com>
 References: <20261204155249.1002019-1-siva.kallam@broadcom.com>
- <20261204155249.1002019-10-siva.kallam@broadcom.com>
+ <20261204155249.1002019-11-siva.kallam@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 16:10:10 +0000
+Date: Sat, 05 Dec 2026 16:10:11 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,331 +60,167 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] RDMA/bng_re: DMA UAF freeing SRQ memory on create timeout or
-  rollback failure
-- [High] RDMA/bng_re: coherent DMA leak in bng_sp_query_srq() when
-  stalled or offline
-- [High] RDMA/bng_re: SRQ page-size and PBL misprogramming on 16K/64K
-  and large rings
-- [Medium] RDMA/bng_re: bng_re_create_srq() reads unallocated
-  nq[0].ring_id
-- [Medium] RDMA/bng_re: missing RDMA udata validation helpers and log
-  flood in SRQ verbs
-- [Medium] RDMA/bng_re: bng_re_modify_srq() ignores unknown
-  srq_attr_mask bits
-- [Medium] RDMA/bng_re: max_srq_wqes underflow and missing cap break
-  bng_re_create_srq()
-- [Medium] RDMA/bng_re: unratelimited ibdev_err() on user SRQ input in
-  bng_verbs.c
-- [Low] RDMA/bng_re: raw kernel pointer passed as srq_handle in
-  bng_sp_create_srq()
+- [Medium] RDMA/bng_re: bng_re_ib_get_hw_stats() ignores firmware query
+  errors
+- [Medium] RDMA/bng_re: bng_sp_query_srq() leaks DMA sbuf on unposted
+  timeouts
+- [Low] RDMA/bng_re: commit message omits RCFW msg->posted and sbuf
+  timeout changes
+- [Low] RDMA/bng_re: bng_re_alloc_hw_port_stats() exposes unsupported
+  ext counters
 --
 
-commit a05e7c474826ef7b2affd05f8ea03f32c5588d09
-Author: Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>
+commit db6ba711153b68d8a6509d08bb7e50da99843672
+Author: Usman Ansari <usman.ansari@broadcom.com>
 
-RDMA/bng_re: Add SRQ verbs
+> RDMA/bng_re: Add Stats verbs
+>
+> This patch adds below verbs.
+> - bng_re_alloc_hw_port_stats
+> - bng_re_ib_get_hw_stats
+>
+> Signed-off-by: Usman Ansari <usman.ansari@broadcom.com>
+> Signed-off-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
 
-This commit implements the create, modify, query, and destroy SRQ verbs
-along with their slow-path firmware commands and UAPI request/response
-structures for the bng_re driver.
+[Severity: Low]
+Should the commit message also describe the shared RCFW and side-buffer
+changes?
+
+In addition to the stats verbs, this patch adds posted tracking to struct
+bng_re_cmdqmsg and bng_re_rcfw_send_message(), adds oos_prev and
+init_oos_stats to struct bng_re_rcfw, and introduces bng_re_free_sbuf() to
+keep DMA side buffers allocated when a posted command times out.
+
+[ ... ]
+
+> diff --git a/drivers/infiniband/hw/bng_re/bng_hw_counters.c b/drivers/inf=
+iniband/hw/bng_re/bng_hw_counters.c
+> new file mode 100644
+> index 0000000000000..be32c59cc59eb
+> --- /dev/null
+> +++ b/drivers/infiniband/hw/bng_re/bng_hw_counters.c
+
+[ ... ]
+
+> +struct rdma_hw_stats *bng_re_alloc_hw_port_stats(struct ib_device *ibdev=
+, u32 port_num)
+> +{
+> +	int num_counters =3D 0;
+> +
+> +	num_counters =3D BNG_RE_NUM_EXT_COUNTERS;
+> +
+> +	return rdma_alloc_hw_stats_struct(bng_re_stat_descs, num_counters,
+> +					  RDMA_HW_STATS_DEFAULT_LIFESPAN);
+> +}
+
+[Severity: Low]
+Does bng_re_alloc_hw_port_stats() expose unsupported extended counters on
+firmware without CREQ_QUERY_FUNC_RESP_SB_EXT_STATS?
+
+bng_re_ib_get_hw_stats() only queries extended stats when
+bng_ext_stats_supported() is true, but bng_re_alloc_hw_port_stats()
+unconditionally allocates BNG_RE_NUM_EXT_COUNTERS, leaving 20 extended
+counters permanently at 0 in sysfs and netlink when unsupported.  In
+enum bng_re_hw_enum_stats, BNG_RE_REQ_CQE_ERROR, BNG_RE_RESP_CQE_ERROR,
+and BNG_RE_RESP_REMOTE_ACCESS_ERRS are also placed after the extended
+counters; moving them before the extended range would let
+bng_re_alloc_hw_port_stats() and bng_re_ib_get_hw_stats() expose only the
+supported prefix.
+
+[ ... ]
+
+> +	err_s =3D &rdev->stats.rstat.errs;
+> +	if (test_bit(BNG_RE_FLAG_ISSUE_ROCE_STATS, &rdev->flags)) {
+> +		rc =3D bng_re_get_roce_stats(&rdev->rcfw, err_s);
+> +		if (rc)
+> +			goto done;
+> +		bng_re_copy_err_stats(rdev, stats, err_s);
+> +		if (bng_ext_stats_supported(rdev->chip_ctx, rdev->dev_attr->dev_cap_fl=
+ags)) {
+> +			rc =3D bng_re_get_ext_stat(rdev, stats);
+> +			if (rc)
+> +				goto done;
+> +		}
+> +	}
+> +
+> +done:
+> +	return BNG_RE_NUM_EXT_COUNTERS;
+> +}
+
+[Severity: Medium]
+Should bng_re_ib_get_hw_stats() return rc on failure instead of
+BNG_RE_NUM_EXT_COUNTERS?
+
+When bng_re_get_roce_stats() or bng_re_get_ext_stat() fails, jumping to
+done discards rc and reports all counters as updated.  RDMA core
+(update_hw_stats() and stat_get_doit_default_counter()) requires a
+negative return value to detect failure; returning BNG_RE_NUM_EXT_COUNTERS
+advances stats->timestamp and serves stale, zeroed, or torn snapshots
+(such as fresh error counters paired with stale extended counters).
+
+In addition, BNG_RE_FLAG_ISSUE_ROCE_STATS is never cleared on persistent
+firmware -EIO rejections, which do not set FIRMWARE_STALL_DETECTED, so
+every subsequent stats read retries the failing command, allocates and
+frees a coherent DMA buffer, and logs dev_err().
+
+[ ... ]
 
 > diff --git a/drivers/infiniband/hw/bng_re/bng_sp.c b/drivers/infiniband/h=
 w/bng_re/bng_sp.c
-> index a4e6692a48baa..40fe509db724c 100644
+> index 40fe509db724c..f2b3c0234b90b 100644
 > --- a/drivers/infiniband/hw/bng_re/bng_sp.c
 > +++ b/drivers/infiniband/hw/bng_re/bng_sp.c
-> @@ -112,7 +112,10 @@ int bng_re_get_dev_attr(struct bng_re_rcfw *rcfw)
+> @@ -915,3 +915,162 @@ int bng_sp_destroy_srq(struct bng_re_res *res, stru=
+ct bng_sp_srq *srq)
 > =20
->  	attr->max_srq =3D le16_to_cpu(sb->max_srq);
->  	attr->max_srq_wqes =3D le32_to_cpu(sb->max_srq_wr) - 1;
-> -	attr->max_srq_sges =3D sb->max_srq_sge;
-> +	/* The CREATE_SRQ SGE field is only 4 bits wide */
-> +	attr->max_srq_sges =3D min_t(u32, sb->max_srq_sge,
-> +				   CMDQ_CREATE_SRQ_SRQ_SGE_MASK >>
-> +				   CMDQ_CREATE_SRQ_SRQ_SGE_SFT);
-
-[Severity: Medium]
-Can attr->max_srq_wqes underflow to U32_MAX if firmware reports
-sb->max_srq_wr =3D=3D 0?
-
-In bng_re_create_srq(), that lets userspace pass max_wr =3D=3D U32_MAX,
-wrapping max_wr + 1 to 0 and triggering undefined behavior in
-roundup_pow_of_two(0) (or creating a zero-sized SRQ with
-BNG_RE_UCNTX_CMASK_POW2_DISABLED).  entries is also declared as a signed
-int rather than u32, and attr->max_srq_wqes is not clamped to
-BNG_SP_SRQ_SIZE_MAX, unlike attr->max_cq_wqes just above.
-
-[ ... ]
-
-> @@ -766,3 +769,149 @@ int bng_sp_destroy_cq(struct bng_re_res *res, struc=
-t bng_sp_cq *cq)
 >  	return 0;
 >  }
-> =20
-> +int bng_sp_create_srq(struct bng_re_res *res, struct bng_sp_srq *srq)
+> +
+> +/*
+> + * Free a response side buffer after a query.
+> + *
+> + * Firmware DMAs the response straight into the side buffer. If a posted
+> + * command times out, the driver only abandons it, firmware may still
+> + * write the response later. Freeing the buffer then would let firmware
+> + * write into memory that has been reused, so leave this small buffer
+> + * allocated in that case.
+> + *
+> + * A timeout reported before the command was posted, such as after a
+> + * firmware stall was already detected, never exposed the buffer to
+> + * firmware, so it is freed as usual to avoid leaking one on every call.
+> + */
+> +static void bng_re_free_sbuf(struct bng_re_rcfw *rcfw, struct bng_re_rcf=
+w_sbuf *sbuf,
+> +			     struct bng_re_cmdqmsg *msg, int rc)
 > +{
-
-[ ... ]
-
-> +	/* Configure the request */
-> +	req.dpi =3D cpu_to_le32(srq->dpi->dpi);
-> +	req.srq_handle =3D cpu_to_le64((uintptr_t)srq);
-
-[Severity: Low]
-Should req.srq_handle use an opaque handle instead of a raw kernel heap
-pointer?
-
-Passing (uintptr_t)srq exposes a kernel virtual address across the DMA
-boundary to firmware and sets up a raw-pointer-from-DMA pattern for future
-NQ SRQ event handling.  bng_sp_create_cq() in the same file uses a cyclic
-32-bit XArray handle from cq->nq->cq_xa, and passing an XArray ID (or 0
-while NQ_BASE_TYPE_SRQ_EVENT is unhandled) avoids leaking the pointer.
-
-[ ... ]
-
-> +int bng_sp_query_srq(struct bng_re_res *res, struct bng_sp_srq *srq)
-> +{
-
-[ ... ]
-
-> +	/* Configure the request */
-> +	sbuf.size =3D ALIGN(sizeof(*sb), BNG_FW_CMDQE_UNITS);
-> +	sbuf.sb =3D dma_alloc_coherent(&rcfw->pdev->dev, sbuf.size,
-> +				     &sbuf.dma_addr, GFP_KERNEL);
-> +	if (!sbuf.sb)
-> +		return -ENOMEM;
-> +	req.resp_size =3D sbuf.size / BNG_FW_CMDQE_UNITS;
-> +	req.srq_cid =3D cpu_to_le32(srq->id);
-> +	sb =3D sbuf.sb;
+> +	if (rc =3D=3D -ETIMEDOUT && msg->posted)
+> +		return;
 > +
-> +	bng_re_fill_cmdqmsg(&msg, &req, &resp, &sbuf, sizeof(req),
-> +			    sizeof(resp), 0);
-> +	rc =3D bng_re_rcfw_send_message(rcfw, &msg);
-> +	if (!rc)
-> +		srq->threshold =3D le16_to_cpu(sb->srq_limit) |
-> +				 ((u32)sb->srq_limit_hi << 16);
-> +
-> +	/* After a timeout the command is only abandoned, firmware may still
-> +	 * write the response. Leave the small buffer allocated in that case.
-> +	 */
-> +	if (rc !=3D -ETIMEDOUT)
-> +		dma_free_coherent(&rcfw->pdev->dev, sbuf.size,
-> +				  sbuf.sb, sbuf.dma_addr);
-> +
-> +	return rc;
+> +	dma_free_coherent(&rcfw->pdev->dev, sbuf->size, sbuf->sb, sbuf->dma_add=
+r);
 > +}
 
-[Severity: High]
-Does bng_sp_query_srq() leak sbuf.sb on every call once firmware stalls or
-the PCI channel goes offline?
-
-When FIRMWARE_STALL_DETECTED is set or pci_channel_offline(rcfw->pdev) is
-true, __send_message_basic_sanity() rejects the command without posting it
-and bng_re_rcfw_send_message() still returns -ETIMEDOUT.  Because cleanup
-only checks rc !=3D -ETIMEDOUT, an unprivileged user calling query_srq in a
-loop can exhaust coherent DMA memory at syscall rate.  Checking
-bng_re_rcfw_alive() before allocation and freeing when
-!bng_re_fw_may_own(rcfw, rc) avoids the leak.
-
-[ ... ]
-
-> diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.c b/drivers/infiniban=
-d/hw/bng_re/bng_verbs.c
-> index 8ec0a19867b5f..0f71740a254fa 100644
-> --- a/drivers/infiniband/hw/bng_re/bng_verbs.c
-> +++ b/drivers/infiniband/hw/bng_re/bng_verbs.c
-> @@ -1327,3 +1327,244 @@ int bng_re_poll_cq(struct ib_cq *ibcq, int num_en=
-tries, struct ib_wc *wc)
->  	 */
->  	return 0;
->  }
-> +
-> +/* SRQ helper function */
-> +static int bng_re_init_user_srq(struct bng_re_dev *rdev,
-> +				struct bng_re_srq *srq,
-> +				struct ib_udata *udata)
-> +{
-
-[ ... ]
-
-> +	/* srqva is mandatory, a shorter request cannot describe the ring.
-> +	 * Fields past inlen (from an older library) stay zero.
-> +	 */
-> +	if (udata->inlen < offsetofend(struct bng_re_srq_req, srqva))
-> +		return -EINVAL;
-> +
-> +	if (ib_copy_from_udata(&ureq, udata, min(udata->inlen, sizeof(ureq))))
-> +		return -EFAULT;
-
 [Severity: Medium]
-Should the SRQ verbs use the standard RDMA udata validation helpers to
-preserve forward and backward UAPI compatibility?
+Should bng_sp_query_srq() in this same file also be updated to use
+bng_re_free_sbuf()?
 
-Using raw ib_copy_from_udata() here silently ignores non-zero trailing
-bytes past sizeof(ureq) instead of returning -EOPNOTSUPP via
-ib_copy_validate_udata_in().  Similarly, bng_re_create_srq() uses
-ib_copy_to_udata() instead of ib_respond_udata() (leaving trailing response
-bytes unzeroed when udata->outlen > sizeof(resp)), and bng_re_modify_srq()
-and bng_re_destroy_srq() both omit ib_no_udata_io(udata).
+bng_sp_query_srq() allocates a DMA side buffer with the same pattern, but
+still skips freeing it on every -ETIMEDOUT:
 
-In addition, struct bng_re_srq_req adds an unused, unvalidated srq_handle
-field without documenting it as reserved.
+drivers/infiniband/hw/bng_re/bng_sp.c:bng_sp_query_srq() {
+	...
+	if (rc !=3D -ETIMEDOUT)
+		dma_free_coherent(&rcfw->pdev->dev, sbuf.size,
+				  sbuf.sb, sbuf.dma_addr);
+}
 
-> +	/* The ring may start inside a page, firmware takes the offset in 4K
-> +	 * units, so a finer alignment cannot be described.
-> +	 */
-> +	if (!IS_ALIGNED(ureq.srqva, BIT(BNG_SP_FWO_4K_SHIFT)))
-> +		return -EINVAL;
-> +
-> +	/* Bound the ring size before pinning any user memory */
-> +	if (sp_srq->max_wqe > BNG_SP_SRQ_SIZE_MAX ||
-> +	    check_mul_overflow((size_t)sp_srq->max_wqe,
-> +			       (size_t)sp_srq->wqe_size, &bytes))
-> +		return -EINVAL;
-> +
-> +	bytes =3D PAGE_ALIGN(bytes);
-> +	umem =3D ib_umem_get_va(&rdev->ibdev, ureq.srqva, bytes,
-> +			      IB_ACCESS_LOCAL_WRITE);
-> +	if (IS_ERR(umem))
-> +		return PTR_ERR(umem);
-> +
-> +	srq->umem =3D umem;
-> +	sp_srq->sginfo.umem =3D umem;
-> +	sp_srq->sginfo.pgsize =3D PAGE_SIZE;
-> +	sp_srq->sginfo.pgshft =3D PAGE_SHIFT;
-> +	sp_srq->fwo_offset =3D ureq.srqva & ~PAGE_MASK;
-
-[Severity: High]
-Can hardcoding PAGE_SIZE and PAGE_ALIGN(bytes) misprogram the SRQ page size
-and PBL hierarchy, causing out-of-bounds NIC DMA?
-
-On 16KB-page kernels, bng_re_base_pg_size() in bng_sp_create_srq() has no
-16KB case and silently falls through to BNG_RE_HWRM_PG_SIZE_4K while the
-PBL holds 16KB blocks.
-
-Three other cases also break:
-- On PAGE_SIZE > 4K kernels, a 4KB-aligned srqva near the end of a page has
-  its length expanded by PAGE_ALIGN(bytes) into the next (possibly unmapped)
-  page, causing spurious -EFAULT or over-pinning.
-- On 4KB-page kernels with large rings (npages > 262,144),
-  bng_re_alloc_init_hwq() sets pbl[BNG_PBL_LVL_0].pg_size to npde *
-  PAGE_SIZE (8KB for npde =3D=3D 2), which bng_re_base_pg_size() encodes as
-  PG_8K even though the leaf pages are 4KB.
-- On 64KB-page kernels with npages > 512, bng_re_alloc_init_hwq() allocates
-  2-level PBLs using the 4KB shift MAX_PBL_LVL_1_PGS_SHIFT while indexing
-  with PAGE_SIZE-based PTR_PG/PTR_IDX, and bng_sp_create_srq() never sets
-  req.pbl_pg_size or CMDQ_CREATE_SRQ_FLAGS_PBL_PG_SIZE_VALID.
-
-Using bng_re_setup_sginfo() (as in bng_re_create_user_cq()) and bounding
-npages to single-PDE capacity avoids these mismatches.
-
-[ ... ]
-
-> +	if (srq_init_attr->attr.max_wr > dev_attr->max_srq_wqes) {
-> +		ibdev_err(&rdev->ibdev, "Create SRQ failed - max exceeded\n");
-> +		rc =3D -EINVAL;
-> +		goto exit;
-> +	}
-> +
-> +	if (srq_init_attr->attr.max_sge > dev_attr->max_srq_sges) {
-> +		ibdev_err(&rdev->ibdev,
-> +			  "Create SRQ failed - max_sge %u exceeds supported %u\n",
-> +			  srq_init_attr->attr.max_sge, dev_attr->max_srq_sges);
-> +		rc =3D -EINVAL;
-> +		goto exit;
-> +	}
-
-[Severity: Medium]
-Can an unprivileged user flood kernel logs by passing invalid SRQ
-parameters?
-
-These ibdev_err() calls, along with the ones on ib_copy_to_udata() failure
-in bng_re_create_srq() and unsupported srq_attr_mask in
-bng_re_modify_srq(), are unratelimited and directly reachable from uverbs.
-Using ibdev_dbg() as in bng_re_create_user_cq() avoids log spam.
-
-[ ... ]
-
-> +	srq->sp_srq.eventq_hw_ring_id =3D rdev->nqr->nq[0].ring_id;
-
-[Severity: Medium]
-Can rdev->nqr->nq[0] be unallocated here when the device has only
-BNG_RE_MIN_MSIX (2) MSI-X vectors?
-
-bng_re_dev_init() allows probe to succeed with 2 vectors, which equals
-BNG_RE_MAX_RSVD_IRQ, so bng_fp_alloc_nq_res() allocates zero fast-path NQs
-and leaves nq[0].ring_id as 0.  Using bng_re_get_nq() as CQ creation does
-rejects that case with -ENODEV and load-balances across NQs when multiple
-exist.
-
-[ ... ]
-
-> +	rc =3D bng_sp_create_srq(&rdev->bng_res, &srq->sp_srq);
-> +	if (rc) {
-> +		ibdev_err(&rdev->ibdev, "Create HW SRQ failed!\n");
-> +		goto fail;
-> +	}
-> +
-> +	resp.srqid =3D srq->sp_srq.id;
-> +	rc =3D ib_copy_to_udata(udata, &resp, min(sizeof(resp), udata->outlen));
-> +	if (rc) {
-> +		ibdev_err(&rdev->ibdev, "SRQ copy to udata failed!\n");
-> +		if (bng_sp_destroy_srq(&rdev->bng_res, &srq->sp_srq)) {
-> +			/* Create fails, so the core drops the SRQ and nothing
-> +			 * can retry the destroy. Release the queue memory
-> +			 * instead of leaking it.
-> +			 */
-> +			ibdev_err(&rdev->ibdev, "Rollback of SRQ %u failed\n",
-> +				  srq->sp_srq.id);
-> +			bng_re_free_hwq(&rdev->bng_res, &srq->sp_srq.hwq);
-> +		}
-> +		goto fail;
-> +	}
-> +
-> +	return 0;
-> +
-> +fail:
-> +	ib_umem_release(srq->umem);
-
-[Severity: High]
-Can both error paths here cause a DMA use-after-free of the SRQ PBL and
-user ring pages?
-
-If CREATE_SRQ times out while the PCI channel is still online, firmware may
-still process the abandoned command and DMA to the queue, yet
-bng_sp_create_srq() unconditionally calls bng_re_free_hwq() and
-bng_re_create_srq() releases srq->umem.
-
-Likewise, if an unprivileged caller triggers ib_copy_to_udata() failure on
-an already-created SRQ and rollback bng_sp_destroy_srq() fails, firmware
-still owns the live SRQ, so freeing srq->sp_srq.hwq and releasing
-srq->umem unmaps memory under active hardware DMA.  Checking
-bng_re_rcfw_alive() before creation and keeping HWQ and umem pinned when
-bng_re_fw_may_own() is true or rollback destroy fails matches
-bng_re_create_user_cq() and bng_re_destroy_srq().
-
-[ ... ]
-
-> +	if (srq_attr_mask & IB_SRQ_MAX_WR) {
-> +		/* SRQ resize is not supported */
-> +		ibdev_dbg(&rdev->ibdev, "SRQ resize is not supported\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	if (srq_attr_mask & IB_SRQ_LIMIT) {
-
-[Severity: Medium]
-Does bng_re_modify_srq() silently ignore unsupported bits in srq_attr_mask
-when IB_SRQ_LIMIT is also set?
-
-ib_uverbs_modify_srq() forwards cmd.attr_mask directly from userspace
-without masking unknown bits, so checking srq_attr_mask !=3D IB_SRQ_LIMIT
-(or rejecting srq_attr_mask & ~IB_SRQ_LIMIT) is needed to avoid accepting
-unknown attributes.
+Once FIRMWARE_STALL_DETECTED is set or pci_channel_offline() is true,
+__send_message_basic_sanity() makes bng_re_rcfw_send_message() return
+-ETIMEDOUT immediately before posting, so every subsequent query_srq call
+(such as via IB_USER_VERBS_CMD_QUERY_SRQ) leaks a coherent DMA buffer.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204155249.1002=
-019-1-siva.kallam@broadcom.com?part=3D9
+019-1-siva.kallam@broadcom.com?part=3D10
