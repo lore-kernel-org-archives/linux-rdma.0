@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481694;
-	b=vosWRIxq1Y+cEGA0IRLESJJ9K5cGC6H4Ww4pXY/nDTlepm3ykG79waK16EN2hy1chtfW
-	 gEDJK+tzEAtXMNb27Jx8flJuOC4qTMolanYWZL1KhV63UjeV19KhJ98QekO5IApJbSg48
-	 av91ZrZSMff14VvbWUPSJSo2KkCCWhUe+gB8udWoQTzrkCsfZAXDYg1CG2/ySnvFKPUna
-	 mpsHn4+W71MOgHlZiATXlKfu1uSxBrGm2xU7hM+k6iWY9jvtm6Ykg8mwi9LYVUlKpxKV8
-	 mrknvICkg8ofR1ICg1l6kdR+A3TJEqFlqSbx6d1HQN1jltLDunZZ/006NPZiPBretvw==
+	t=1796481691;
+	b=A8Ri52xvVerYdm5GkP0AAx7p9WzXE00KVJycUREwJtJLY6Bw2rMBQNYzcoaJexDKRPzH
+	 JgqGjDe5M3FTvlQrSB0ONAlLiQeVwHr9r5Uu9P+qOFDMGkBinKyQnVhE9q2CmD2t8PmJ0
+	 5R0YqYig2iN6LDUer2K44onXG04zNS8m0/d+2VmmVslx8Ckmw6wOfXJdHqKVx+1xy4flg
+	 J6c3KDk5A4ULIc35e4soKSmdGDEn3pth5FzmUjz0DzV6fnMRM+ycMJpuFcb7MB8qVS7wu
+	 baY0X/gsJ8X/ZGDIIM+Lo9xKFiY0fyNAioTAAmmPg6MObMKJxZf8QSmwcIKHw0RholQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481691;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3YaQQwgPDR4LYF3xJUZQlzYRwF+jZ03d34yK4FW4rsI=;
-	b=cSQhjT9yk1fCDDX/K8MqRxqJzE3DVnmoue5dvlqXSY9OqAwTiJbSD8S07qQR4NYcW10W
-	 8A4cwxQrIVlRjibls0m3IAL/bnwlRNHEfwutTqSIEz2lehWoEjhJ+FWKm4gDs5KXHVpeL
-	 /AyG/i5+WN012HLXJIpM+fHzEUnkZ+2RUeVero5CIKmENDX5e97scdluRuMYC5uV7bPI9
-	 0QA5xKjfDeosJl4jJCCx766JKLl7cKa3yVZQY/naQjGA0tIP8XhTW2nx7jv9Jt6Jpjs5x
-	 Tpckks5kmwI1t/slCwlDE60FmvruczfhVeZi+Wp0NeCRkmwoCcNmVzxOdhwuYFBrWsA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hIZpl7Ldbt7D42xPp/QAtsvAMVFj+ukUhRPPlTSeBAI=;
+	b=QpPRWYCq7n7uYBgDSa1SdOukhYTq7od0aYpZkz8wEqJJrqsP2pWy9ZqmzYLL8udCpGIy
+	 tdSRZSqP2YX67hM+2+y1//zVeyw/xN8iY15XeA7M/fCXM5nHQnWU/opE99sBW2rcYfCLf
+	 uXN2w10No0XsMT4oroO+K/dVa0vRJUsOp7dxenyMps+O/ocfMUOhoBMEXyuXOBpnuUxLN
+	 SjcAK5ZavPuMkuHtsLaXxTEPxj7znvCjZLHxDBR6nFqZ23nH1yoZu5hxufJ2Oj2T8bIyI
+	 hTC686Jml5nGyDtOykebNzg/kMtqnw2ferHjl+rsMsDzGLoDexJOzer2MbBnfEcjo+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GWOk/RZ7";
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zIkMN/BP";
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C88A606A688
-	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 14:41:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C88A606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4BF606A32F
+	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 14:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF4BF606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GWOk/RZ7
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so2689031eec.1
-        for <linux-rdma@vger.kernel.org>; Sat, 05 Dec 2026 06:41:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIkMN/BP
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386bd881d39so3404481eec.1
+        for <linux-rdma@vger.kernel.org>; Sat, 05 Dec 2026 06:41:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796481693; x=1797086493; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3YaQQwgPDR4LYF3xJUZQlzYRwF+jZ03d34yK4FW4rsI=;
-        b=GWOk/RZ7MlSGmlzhfHCwZ38xMWl0mnsXSrb/3zEwFkwEbm+WK7YbVknKGXzoGbIVZD
-         42A8TFGUi7K+I6yFDWY0PJkPjKthb7XpxEP8vsXlhY3+RZORm+v+r7k0B84S41UvdBbY
-         pUjQKIK28jpRLQSJq11eT+5AC4x4qCsf8ii98i0zCg8v1AQkRThSkd8xa59S21NAyulo
-         GEGF7P7I0vryZJhQSgBtzomdaP+CS+FpOMPL3OMctPlQKj0vHzzc5/9Utxe5EYEoV3aJ
-         czhbfYBzVhQhe2L0/2WJ7FyZT/keY/53a9X3S1MkDpMeu9D3tmOYOILUd6JfVdQAi60q
-         D0/w==
+        d=gmail.com; s=20260707; t=1796481690; x=1797086490; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hIZpl7Ldbt7D42xPp/QAtsvAMVFj+ukUhRPPlTSeBAI=;
+        b=zIkMN/BPQuy7a5p+rukRbajJK5jeCeliPuHHQCptrH1R0PurYNgnZiSZ9ZN93HIBc2
+         GQ6zT/ejSM2ZknVyq1K+4/dGUaNLNPnCQ7bD4H1fuHldFhkSG82FU93Ily7AHmiQGVDW
+         QRubZV49UcyZcBl5jrfQWNHGv9ODy1DR4y7qZIQdCczMD5KeP0lJ4LGFQbEPSMa23Syp
+         zXcjqeEcWSAenttqzyyuhkU5ricOcyyxuwoks/2kekdQm5xx5qfj9M6Wvt9ySE+TBgr8
+         FsUkR0X6OV/8v6vN52wiOjl+hLp7QSujY86p5LZTe6a/g87EBduKFT63nQpmBPE8u+/s
+         BZyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796481693; x=1797086493;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3YaQQwgPDR4LYF3xJUZQlzYRwF+jZ03d34yK4FW4rsI=;
-        b=0XV4dXAT0yT3L/sFqH3BZ/6Vko7qNKy1/x2t0xfLPE0WFml6da1XtPg767d//7vICy
-         C3/U9GYrGHtMeFMouh+5MUQTOQnzOypIvN2Tk9ja6bXzvh5Kzr+2XugD1xEjFmVDqVpA
-         dG5R0XLFBx7gvSZGYKdwzyqmvgX76Cb8JLAOx2HWnmQ46BeBw+Z3WIC8Fqgjz8Udi8FS
-         jQU9P+AyqDUy8fxBnW0Bzgwa2eSj3fcLCHNqdYzXjDy1hr+ZvuOmkPNhKtPWiHMFgTG7
-         ZmG3P0vACfSTs3YNS0YZ7oGIAbBL5mBQuKlwkCePPnNiVgTUmMDiRwF+JEKyN2T3dlDE
-         3C8w==
-X-Forwarded-Encrypted: i=1; AL+hErEEaM1Z0/GjeNF9M1gJekEZXwoXVcS8vHM0mTbGR0iltm+D4wRhAP92QQmpKKwhyVmVKn8aDMVKMQWT@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbNPfGUVFfwJrZ5RReLyPq89OivnKRBxjrCv7r3MwV3G3mgIKx
-	L6DPbVTDVXuh7QSUAmTaDz8bP0Q+y95AVRIH+49pw8ZYvVEDrJztvGzHfXC60ZyYX9Dv73LX
-X-Gm-Gg: AZFdTZeuZ4KMMqcamiw1Hi0ozJtlfFzirgZs/QQF80Jv/+4PINYu7mDUwxUkJACYNls
-	3qy1bSkpBInct5qv805Z08LPYJpCfnde8CxcBGyTtVCLk0vvepsVSSc+L70RVJgKaHWeiJHUtR5
-	r8XyAkGCMq0QAQe2nOgCenxgpF9AjAiYKayOpqs+LEdtcvqrgj+c163uwTjsWBOuM/KERYIrXeU
-	ZtsIJQv+CwycyGh31ukKI3PQlaXpvJ/15D2pNhYhQPtNJCQKSh8z74MPFux8hDJoKNZwjCV1aI2
-	6RnzmkG8Me2eSxoi8hF7yPvIlq7mfO93y/3bAwnuWhUTR7tTUNl2duf19BK1+q2YIpm9mxirzab
-	GbfD7bBzDx/O0dcO9xzFzKEWu8/SrJ+wHS1OBNPGoKgpKL07iX2FpQtc+cn4smjmIe+CEycYOIR
-	ZNuxDdcoutABnegmOyHFV/acGGM+AB3r7+J3LA4uTHuGhk9D7BDBFPTK8p56pAItdxd1AaJtzNK
-	mcjUZdk/OsOF5Q1+0kXne0XJiEcQS544eitbQEdOhqzEFgAjP9DC1Cfg8SFYP2A+PRaARt8pT7b
-	BpGwr2mSfap2mxrxGYs9oBxlC7HMovi6exy1n6a0NKruX+fEcjQA8PbQPmoiFVWXg4N9rjfK1JP
-	i9im7oEWUdhWVFX2Cl9Vq97Vot7xl2E4rKsmayeH3w32kgYEbahVzFWzpUJCKlySi+0xV2lBLj7
-	353XH8Kqf0gmgn09oGOv+kfbAi4498BAYKpMqs6moVw+rUCicwLC7g8BZmW8cxhEzpZOYGpkJVS
-	qxJ9FZLBsIgZF7fsQFjmCLfFr69UEELkyhkPvhG2r7nwTGoq84tuAw=
-X-Received: by 2002:a05:693c:41d3:20b0:387:2e08:8085 with SMTP id 5a478bee46e88-387521f255bmr5713633eec.31.1796481693009;
-        Sat, 05 Dec 2026 06:41:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796481690; x=1797086490;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hIZpl7Ldbt7D42xPp/QAtsvAMVFj+ukUhRPPlTSeBAI=;
+        b=uAdcWOdLzCaaypUG7kJKOkDccoq+c+Uwp///mwfgBdb6rmLWIQAd0S0Isxkib9sF0X
+         lckoGkOprR5r+mRQrUdi2P4i57/jjwjvpIW78+AVI5F5Z3Vd/y86dIaXdM4uXk016BNy
+         TDGiCZU6c7fkAH/AXPxpZylBaDd9ZYhARbjinavjsJy1u2O/GjPJ/jW2BF86vTWK7+0N
+         XY21SLt2xcLm/dA7BDtNgdZCKKUs39EqXzib03h9FTaG3cH7tzpLvUlyyiFtWJVkm4lL
+         ycr7Q/pXnvkJZxwCcU4avnVC76kZGKGxpEDwj2xqtpMI3piutvSPff8JSLaG7AvhYjNX
+         kBow==
+X-Forwarded-Encrypted: i=1; AL+hErEQU/xTfJ07LItmaaZ3DRuzYABXSskH7Ns9FaHY8yeaZ8GyH7CcpELC6RgUKxWkYkgjarQT6erSl8y2@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkSclppB09Af+Z1E/myMMWGcHRicOuoFWf4b5XZnne2+dgJlPY
+	5yF2EFKLsEv6p5QiAlTpJ4IQhy6e+h1X7oLpm57EKySsBs4nSe7buGfq
+X-Gm-Gg: AZFdTZeFwtvCHo5WmejToZuvTSgRQb3t7vzWdIlCKq31SNQLl7YFvSKYMyYzcFf91Kr
+	7sEWStF3oEo1UFRyXxVuz3Sxo+x/Gs+xmiI6mcdIXoATutVe8Sw6cEmozd41KcDFpSCnkJGsqqR
+	yxpuHyeS9gHKK/Pwl2TNF3KN2d0RAB/GRckLsfngpY+JVeUX87AW4Igj2vPTNLhFS2wt3AcUKHq
+	TcOmmftNv1Nh+VmUrDQOaxe7pl442xZjY1nXMzIuxO5j7cpXH2xITtLEohOdF02E0meYsbmpMw3
+	aqPMM4LYiPJNs/aIyQ8fqXRSOiDHMfHOtoSN/s/5kHvHsupdxiLg5k3PPj0kh/KD6/cJKIm2HXe
+	BpfY7YE8TCCdovg5+DlcORSk85pnKwB0nOqW9efs4sSYCQILIoeH6x7QgWDfPJW3fDaSkvgGBQp
+	3LJNups4TuYLerOldUQ+sCPb4IPpBmOAExHacytEJTMtxnURC+8vw66eQWye2T0kXoxw/vNfD/w
+	qZFnr+zhJaEaXMgf9U4m+vEncR2QV4iC8ZcV5nnQZQzBmgiLthsWFUtnaDGVQU1SldD+9KTtHcv
+	//tLy/gYhOyU4pSQz+fRVQvOGRZe7rTndg9O64b5obPJSyOSw+zNhpjHffpN2PLHMvOPTJGiavD
+	BaFheuI/EuYjGU3m0SbQdRhCWgVzbfAFPGj2uv3QEk8M696P+gDLdaGKyxuAczpKmHSnYQlWa8b
+	UGVMLWvR8y5dUR/t0f4C5/X1csmfm2s5RNhIkSk8XR5uXnV8RcO5UJ2x7WEyoy20m9ytmPtLVrP
+	M5n+bdjcyINM+2x7pjIWvXWVF4jexo4qErh2l8XY1UBlQ6OEb0j2xg=
+X-Received: by 2002:a05:693c:638e:10b0:378:314:4042 with SMTP id 5a478bee46e88-387520d0588mr5381494eec.14.1796481689683;
+        Sat, 05 Dec 2026 06:41:29 -0800 (PST)
 Received: from localhost.localdomain (14-201-175-51.tpgi.com.au. [14.201.175.51])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm20149926eec.20.2026.12.05.06.41.30
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm20149926eec.20.2026.12.05.06.41.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:41:32 -0800 (PST)
+        Sat, 05 Dec 2026 06:41:29 -0800 (PST)
 From: Daniel Wade <danjwade95@gmail.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>
@@ -88,12 +87,10 @@ Cc: Jeffin Philip <jeffinphilip14@gmail.com>,
 	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
 	linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] RDMA/iwpm: reject a port-mapper reply meant for another request type
-Date: Sun,  6 Dec 2026 01:11:11 +1030
-Message-Id: <20261205144111.8366-2-danjwade95@gmail.com>
+Subject: [PATCH 1/2] RDMA/iwpm: fix use-after-free of the netlink request object
+Date: Sun,  6 Dec 2026 01:11:10 +1030
+Message-Id: <20261205144111.8366-1-danjwade95@gmail.com>
 X-Mailer: git-send-email 2.39.0.windows.2
-In-Reply-To: <20261205144111.8366-1-danjwade95@gmail.com>
-References: <20261205144111.8366-1-danjwade95@gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -105,145 +102,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Requests are looked up by sequence number only, and req_buffer is a
-void * that the two producers point at different types: a 48-byte
-struct iwpm_dev_data from iwpm_register_pid(), a 516-byte struct
-iwpm_sa_data from iwpm_add_mapping().
+iwpm_get_nlmsg_request() takes two references but only one is ever
+dropped, so the request is never freed. It stays on iwpm_nlmsg_req_list
+with req_buffer still pointing at iw_cm_map()'s stack frame.
 
-So an ADD_MAPPING reply to a REG_PID request copies 128 bytes to offset
-128 of the 48-byte object, over another local of iw_cm_map(). The copy
-only happens if the sockaddr family matches first. That family is read
-from dev_name[]. So it takes a device whose name begins with those two
-bytes, which needs CAP_NET_ADMIN to create.
+The three producer error paths get rid of it by calling
+iwpm_free_nlmsg_request() directly. That frees the object while a
+netlink callback is still holding it, and the callback then calls up()
+on the semaphore inside it.
 
-Record the op each request expects and refuse a reply that does not
-match.
+A reply can quote the sequence number of a listen that has already
+returned. That finds the stale request and reads through req_buffer
+into another function's frame:
 
+  BUG: KASAN: stack-out-of-bounds in iwpm_compare_sockaddr+0x1d5/0x1f0
+  Read of size 2 at addr ffff888008227678 by task init/1
+  CPU: 1 UID: 0 PID: 1 Comm: init Not tainted 7.4.0-rc3 #1 PREEMPT(lazy)
+  Call Trace:
+   <TASK>
+   iwpm_compare_sockaddr+0x1d5/0x1f0
+   iwpm_add_and_query_mapping_cb+0x1fb/0x680
+   netlink_dump+0x48f/0x11a0
+   __netlink_dump_start+0x652/0x8c0
+   rdma_nl_rcv_msg+0x3ee/0x4e0
+   rdma_nl_rcv_skb.constprop.0.isra.0+0x21d/0x370
+   netlink_unicast+0x68f/0x940
+   netlink_sendmsg+0x810/0xf20
+   __sys_sendto+0x337/0x390
+   __x64_sys_sendto+0xdb/0x1b0
+   do_syscall_64+0xdf/0x4c0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+  This frame has 1 object:
+   [32, 88) 'nltb'
+
+Take one reference. Look the request up with kref_get_unless_zero() and
+release it with kref_put() on every path. Wake the waiter before the
+callback drops its reference.
+
+Reported-by: Shuangpeng Bai <shuangpeng.kernel@gmail.com>
+Closes: https://lore.kernel.org/all/20261105233640.1667884-1-shuangpeng.kernel@gmail.com/
 Fixes: 30dc5e63d6a5 ("RDMA/core: Add support for iWARP Port Mapper user space service")
+Cc: stable@vger.kernel.org
 Signed-off-by: Daniel Wade <danjwade95@gmail.com>
 ---
 
 Notes:
-    Reproduced on the same kernel: an ADD_MAPPING reply to a REG_PID request is
-    refused with "Request does not expect this reply" and the request then times
-    out normally. The 1/2 test is unchanged by this patch.
+    Reproduced on v7.4-rc3 with CONFIG_RDMA_SIW and KASAN, on an unmodified kernel
+    with no inserted delay and no error injection. Before the patch four completed
+    requests were still findable and the stale lookup tripped KASAN; after it all
+    twelve probes report no matching request and KASAN is silent.
 
- drivers/infiniband/core/iwpm_msg.c  | 24 ++++++++++++++++++++++--
- drivers/infiniband/core/iwpm_util.c |  4 +++-
- drivers/infiniband/core/iwpm_util.h |  4 +++-
- 3 files changed, 28 insertions(+), 4 deletions(-)
+ drivers/infiniband/core/iwpm_msg.c  | 22 +++++++++++-----------
+ drivers/infiniband/core/iwpm_util.c |  5 ++---
+ 2 files changed, 13 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/infiniband/core/iwpm_msg.c b/drivers/infiniband/core/iwpm_msg.c
-index d050aa0db30fb..1d77349db51e5 100644
+index 1b10f2973ad9d..d050aa0db30fb 100644
 --- a/drivers/infiniband/core/iwpm_msg.c
 +++ b/drivers/infiniband/core/iwpm_msg.c
-@@ -78,7 +78,9 @@ int iwpm_register_pid(struct iwpm_dev_data *pm_msg, u8 nl_client)
- 		goto pid_query_error;
- 	}
- 	nlh->nlmsg_seq = iwpm_get_nlmsg_seq();
--	nlmsg_request = iwpm_get_nlmsg_request(nlh->nlmsg_seq, nl_client, GFP_KERNEL);
-+	nlmsg_request = iwpm_get_nlmsg_request(nlh->nlmsg_seq,
-+					       RDMA_NL_IWPM_REG_PID,
-+					       nl_client, GFP_KERNEL);
- 	if (!nlmsg_request) {
- 		err_str = "Unable to allocate netlink request";
- 		goto pid_query_error;
-@@ -161,7 +163,9 @@ int iwpm_add_mapping(struct iwpm_sa_data *pm_msg, u8 nl_client)
- 		goto add_mapping_error;
- 	}
- 	nlh->nlmsg_seq = iwpm_get_nlmsg_seq();
--	nlmsg_request = iwpm_get_nlmsg_request(nlh->nlmsg_seq, nl_client, GFP_KERNEL);
-+	nlmsg_request = iwpm_get_nlmsg_request(nlh->nlmsg_seq,
-+					       RDMA_NL_IWPM_ADD_MAPPING,
-+					       nl_client, GFP_KERNEL);
- 	if (!nlmsg_request) {
- 		err_str = "Unable to allocate netlink request";
- 		goto add_mapping_error;
-@@ -246,6 +250,7 @@ int iwpm_add_and_query_mapping(struct iwpm_sa_data *pm_msg, u8 nl_client)
- 	}
- 	nlh->nlmsg_seq = iwpm_get_nlmsg_seq();
- 	nlmsg_request = iwpm_get_nlmsg_request(nlh->nlmsg_seq,
-+				RDMA_NL_IWPM_QUERY_MAPPING,
- 				nl_client, GFP_KERNEL);
- 	if (!nlmsg_request) {
- 		err_str = "Unable to allocate netlink request";
-@@ -404,6 +409,11 @@ int iwpm_register_pid_cb(struct sk_buff *skb, struct netlink_callback *cb)
- 				 __func__, msg_seq);
- 		return -EINVAL;
- 	}
-+	if (nlmsg_request->nl_op != RDMA_NL_IWPM_REG_PID) {
-+		pr_info("%s: Request does not expect this reply\n", __func__);
+@@ -122,7 +122,7 @@ int iwpm_register_pid(struct iwpm_dev_data *pm_msg, u8 nl_client)
+ 	pr_info("%s: %s (client = %u)\n", __func__, err_str, nl_client);
+ 	dev_kfree_skb(skb);
+ 	if (nlmsg_request)
+-		iwpm_free_nlmsg_request(&nlmsg_request->kref);
 +		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
-+		return -EINVAL;
-+	}
- 	pm_msg = nlmsg_request->req_buffer;
- 	nl_client = nlmsg_request->nl_client;
- 	dev_name = (char *)nla_data(nltb[IWPM_NLA_RREG_IBDEV_NAME]);
-@@ -478,6 +488,11 @@ int iwpm_add_mapping_cb(struct sk_buff *skb, struct netlink_callback *cb)
- 				 __func__, msg_seq);
- 		return -EINVAL;
- 	}
-+	if (nlmsg_request->nl_op != RDMA_NL_IWPM_ADD_MAPPING) {
-+		pr_info("%s: Request does not expect this reply\n", __func__);
-+		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
-+		return -EINVAL;
-+	}
- 	pm_msg = nlmsg_request->req_buffer;
- 	local_sockaddr = (struct sockaddr_storage *)
- 			nla_data(nltb[IWPM_NLA_RMANAGE_ADDR]);
-@@ -557,6 +572,11 @@ int iwpm_add_and_query_mapping_cb(struct sk_buff *skb,
- 				 __func__, msg_seq);
- 		return -EINVAL;
- 	}
-+	if (nlmsg_request->nl_op != RDMA_NL_IWPM_QUERY_MAPPING) {
-+		pr_info("%s: Request does not expect this reply\n", __func__);
-+		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
-+		return -EINVAL;
-+	}
- 	pm_msg = nlmsg_request->req_buffer;
- 	local_sockaddr = (struct sockaddr_storage *)
- 			nla_data(nltb[IWPM_NLA_RQUERY_LOCAL_ADDR]);
-diff --git a/drivers/infiniband/core/iwpm_util.c b/drivers/infiniband/core/iwpm_util.c
-index 639ea80373ea6..2b336e1781b33 100644
---- a/drivers/infiniband/core/iwpm_util.c
-+++ b/drivers/infiniband/core/iwpm_util.c
-@@ -305,7 +305,8 @@ int iwpm_get_remote_info(struct sockaddr_storage *mapped_loc_addr,
+ 	return ret;
  }
  
- struct iwpm_nlmsg_request *iwpm_get_nlmsg_request(__u32 nlmsg_seq,
--					u8 nl_client, gfp_t gfp)
-+					u16 nl_op, u8 nl_client,
-+					gfp_t gfp)
- {
- 	struct iwpm_nlmsg_request *nlmsg_request;
- 	unsigned long flags;
-@@ -316,6 +317,7 @@ struct iwpm_nlmsg_request *iwpm_get_nlmsg_request(__u32 nlmsg_seq,
+@@ -207,7 +207,7 @@ int iwpm_add_mapping(struct iwpm_sa_data *pm_msg, u8 nl_client)
+ add_mapping_error_nowarn:
+ 	dev_kfree_skb(skb);
+ 	if (nlmsg_request)
+-		iwpm_free_nlmsg_request(&nlmsg_request->kref);
++		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
+ 	return ret;
+ }
+ 
+@@ -296,7 +296,7 @@ int iwpm_add_and_query_mapping(struct iwpm_sa_data *pm_msg, u8 nl_client)
+ query_mapping_error_nowarn:
+ 	dev_kfree_skb(skb);
+ 	if (nlmsg_request)
+-		iwpm_free_nlmsg_request(&nlmsg_request->kref);
++		kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
+ 	return ret;
+ }
+ 
+@@ -431,10 +431,10 @@ int iwpm_register_pid_cb(struct sk_buff *skb, struct netlink_callback *cb)
+ 	iwpm_set_registration(nl_client, IWPM_REG_VALID);
+ register_pid_response_exit:
+ 	nlmsg_request->request_done = 1;
+-	/* always for found nlmsg_request */
+-	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
+ 	barrier();
+ 	up(&nlmsg_request->sem);
++	/* always for found nlmsg_request */
++	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
+ 	return 0;
+ }
+ 
+@@ -503,10 +503,10 @@ int iwpm_add_mapping_cb(struct sk_buff *skb, struct netlink_callback *cb)
+ 
+ add_mapping_response_exit:
+ 	nlmsg_request->request_done = 1;
+-	/* always for found request */
+-	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
+ 	barrier();
+ 	up(&nlmsg_request->sem);
++	/* always for found request */
++	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
+ 	return 0;
+ }
+ 
+@@ -601,10 +601,10 @@ int iwpm_add_and_query_mapping_cb(struct sk_buff *skb,
+ 			"query_mapping: Mapped remote sockaddr:");
+ query_mapping_response_exit:
+ 	nlmsg_request->request_done = 1;
+-	/* always for found request */
+-	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
+ 	barrier();
+ 	up(&nlmsg_request->sem);
++	/* always for found request */
++	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
+ 	return 0;
+ }
+ 
+@@ -800,10 +800,10 @@ int iwpm_mapping_error_cb(struct sk_buff *skb, struct netlink_callback *cb)
+ 	atomic_set(&echo_nlmsg_seq, cb->nlh->nlmsg_seq);
+ 	nlmsg_request->err_code = err_code;
+ 	nlmsg_request->request_done = 1;
+-	/* always for found request */
+-	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
+ 	barrier();
+ 	up(&nlmsg_request->sem);
++	/* always for found request */
++	kref_put(&nlmsg_request->kref, iwpm_free_nlmsg_request);
+ 	return 0;
+ }
+ 
+diff --git a/drivers/infiniband/core/iwpm_util.c b/drivers/infiniband/core/iwpm_util.c
+index 51af8c1c49f9e..639ea80373ea6 100644
+--- a/drivers/infiniband/core/iwpm_util.c
++++ b/drivers/infiniband/core/iwpm_util.c
+@@ -315,7 +315,6 @@ struct iwpm_nlmsg_request *iwpm_get_nlmsg_request(__u32 nlmsg_seq,
+ 		return NULL;
  
  	kref_init(&nlmsg_request->kref);
+-	kref_get(&nlmsg_request->kref);
  	nlmsg_request->nlmsg_seq = nlmsg_seq;
-+	nlmsg_request->nl_op = nl_op;
  	nlmsg_request->nl_client = nl_client;
  	nlmsg_request->request_done = 0;
- 	nlmsg_request->err_code = 0;
-diff --git a/drivers/infiniband/core/iwpm_util.h b/drivers/infiniband/core/iwpm_util.h
-index d6fc8402158a3..d612d0fc2c173 100644
---- a/drivers/infiniband/core/iwpm_util.h
-+++ b/drivers/infiniband/core/iwpm_util.h
-@@ -65,6 +65,7 @@ struct iwpm_nlmsg_request {
- 	struct list_head    inprocess_list;
- 	__u32               nlmsg_seq;
- 	void                *req_buffer;
-+	u16                 nl_op;
- 	u8	            nl_client;
- 	u8                  request_done;
- 	u16                 err_code;
-@@ -103,7 +104,8 @@ struct iwpm_admin_data {
-  * otherwise returns NULL
-  */
- struct iwpm_nlmsg_request *iwpm_get_nlmsg_request(__u32 nlmsg_seq,
--						u8 nl_client, gfp_t gfp);
-+						u16 nl_op, u8 nl_client,
-+						gfp_t gfp);
- 
- /**
-  * iwpm_free_nlmsg_request - Deallocate netlink message request
+@@ -357,8 +356,8 @@ struct iwpm_nlmsg_request *iwpm_find_nlmsg_request(__u32 echo_seq)
+ 	list_for_each_entry(nlmsg_request, &iwpm_nlmsg_req_list,
+ 			    inprocess_list) {
+ 		if (nlmsg_request->nlmsg_seq == echo_seq) {
+-			found_request = nlmsg_request;
+-			kref_get(&nlmsg_request->kref);
++			if (kref_get_unless_zero(&nlmsg_request->kref))
++				found_request = nlmsg_request;
+ 			break;
+ 		}
+ 	}
