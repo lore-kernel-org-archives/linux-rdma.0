@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796445402;
-	b=tPjxO3Z45xVxoC2HxJAJSwt1lO4JfDVmKY06N5OcI52CCdw5DvyeZC6vrWdYVryTG4nO
-	 Qtyxu9PzA0fymDjCrCpsBYJWmJLfZhn8ycRFQK9BbrS6hjKZ5UKugyEi7a8kevqAwgHs8
-	 sWWF15m8lnY2UyCKZycGR0PPo8lxFfFES1lkalwHgu1My3fwjaJSWeIz920c8O089ai8a
-	 mfdbnvR3NYx9PTJZZOQyQGrM054ve0v3COG8/xusb7qg2iijE80tu4VUdvdOCYH9AsQL2
-	 P8NwqvmoZWIE+9ik6VV4DH1k3AoJzjnrlxkRO9d1wBLvr/IGoO09XmiVSJ2sUsIPTlw==
+	t=1796445404;
+	b=YGHQ66yVeu6rDb/WT4jvSa7wEcsRFzv1SEOMNjUxBAcSNwGVEw1LeA2gG3bntyI2ICx7
+	 OCTBbxWkG1IZctqHkpxwQ30HA5EQq1NxcqSHUby+yflePeCwdWzJNbmGFFjb3QY22vHQa
+	 4NUOT9/Hy3AFjMuEpZoKDF4imCHFnwwNH4zYAOLJ+l3r2EFJ+2kkeebEluZdp3urxMZcI
+	 VeazQQowwX4jil6m4mW2pGUkmngcKqYqxcg4xvEGGJQZOQs0TmX+xYUwJAir0tbXwahkr
+	 qEoXuAvXa7wuLQRMx/OlaGOmh5Vh40b1x1ZC4ua3wZj1ktt8ljyum8KOMzkJTC3RTOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796445402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796445404;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=mVTpMgdO4TW/dNNcpptlRXq1PaI+OvFIx1B2eeVLtXo=;
-	b=5Myzs/P4l/hIyLQmX2tYLQqe47aiETECo0uwnuucF9vr0VsIelXGvtj9JmXKZ5w7l8T/
-	 uosiWA8wLXMGoVAgt5NPGkhcEwpeWa3E/+oqs0nprJhOpJ2AI3lEjH1j+PweGA7NiKlME
-	 pmzzDe+1JHFbuMqGlBM568LpfudTlz9NaaKrbgqUhEkl9n3SXJgQwu733GfoLn4ISz4vB
-	 YUxgAoRT5AGGSOgDTmNe4La52sDW+6OYdYCXNY6bdEZm93p2qm7miVr1yf23J7V+JPoBF
-	 FmxO8valdG3+FujJJ7EmntQbZEvhlir8KPyuGu0DZHXRvPf4XyfthcdG94rXXcbhY7g==
+	bh=GtWUNkFCbfWv2PvHL/M1EcDldQFdCRKWNuPyQaHkCDQ=;
+	b=32JXsKhE1DGf9EWJQbkacXy551SSlO87/HanE29la4xVRTYr3BmFuA0Ql2UoW/FZ/NO4
+	 IQvCHRt4lAgiAOqkR/sxTrbTgXirZIa9jXY7uCCPVAhvW2f6e+ZtFzbZCGWT2giXMfV3t
+	 /8Buuh9wwtMoaMT0LeifTZ3dj05+WdjXxRyNcO7gWUBmiyO8QSb8QpLEM83a19TON1b5K
+	 ik8qh9g4YhnSREylBbYbMD66i8feBDyblIuFgw1jlgzezBCkkSvCTVTUM7/srDyHG484u
+	 WnSj41BMvrwLaHaoJ7gvCV/S5ybr2TsWtSCxE9Tir8HFWig9GGFCmBWprYqwO5N2Ftg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GU4SuIWK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0Te2cxf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0303606A322;
-	Sat,  5 Dec 2026 04:36:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A4F606A681;
+	Sat,  5 Dec 2026 04:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GU4SuIWK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AC071F0092B;
-	Sat,  5 Dec 2026 04:36:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0Te2cxf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26C3C1F00A11;
+	Sat,  5 Dec 2026 04:36:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796445402;
-	bh=mVTpMgdO4TW/dNNcpptlRXq1PaI+OvFIx1B2eeVLtXo=;
+	s=k20260515; t=1796445404;
+	bh=GtWUNkFCbfWv2PvHL/M1EcDldQFdCRKWNuPyQaHkCDQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GU4SuIWKcW5UKXXqKGfosU1FAawRW35sFvzV4sH993kpQnTiRhrFBywgtQjaiFrEJ
-	 dCL2ODEMmHj8IXB/PN+S0VltIuLiB0KtMNCzTUIM/WBt6ngFMsS7FCnt0PgGsqP1j3
-	 VlyIvL5YBAjDNPK7e+3YAXvl9AF+C642SwhuDB+bu6P1D14hOgybA0YktxQd+T0nb4
-	 grMMEJrMiRzlYr8ZQZ5F3/+m+8EDjPIfqjN5zsbJ8eL94rZrPBggZeGTGB2Zc3PpJL
-	 44G3HQdUC5IFRsZB84RRlQx4puFdm60dFnKRSFHIlNXa0lVN8V+0xHDyRbRhKN/bbr
-	 g5nSANPNyWE+A==
-Subject: Re: [PATCH net-next v13 2/5] net: mana: keep HWC queues until the PF
- acknowledges teardown
+	b=N0Te2cxfWd6MFaeBo3nVPHRjz5hAWBuMRXGoy3MPdfFuocJER88NAevhotyMPJqYK
+	 EtSlmVIB+V/+iM1uFzXMwJdNgSplb6Yk1QFMbrsLDJ2YaJqaM6B72zgjYVgz3a6HVN
+	 tKcBJpI/rSAT9hmzKoCGaBsR5HMckKfRBcI3M8K58dUqnDjN87j45D95XrKPxLDu9D
+	 FWIX4xbx/+ynbnaP+G60f9zVA9MPIyu5R4FUIvTJ98qH8q8s+C+sd9LmPzt+dN5QTE
+	 wCvLW3eCIs/U7gyEjWyPuvnZ+XKxPeQc9Skk5wWcuCNVXmHADsk5Zf6vuG7eMmyqCa
+	 gvirGmmRUTOfQ==
+Subject:
+ Re: [PATCH net-next v13 4/5] net: mana: support concurrent HWC requests
 From: netdev-bot+sashiko@kernel.org
 To: weh@linux.microsoft.com
 Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
@@ -53,11 +53,11 @@ Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
  linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
  gargaditya@linux.microsoft.com, kees+treewide@kernel.org, kees@kernel.org,
  mawasthi@linux.microsoft.com, weh@microsoft.com, edumazet@kernel.org
-Date: Sat, 05 Dec 2026 04:36:40 +0000
-Message-ID: <179644540052.3146.227950481764856725@kernel.org>
-In-Reply-To: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.2@linux.microsoft.com>
-References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.2@linux.microsoft.com>
-X-sashiko-severity: Medium
+Date: Sat, 05 Dec 2026 04:36:42 +0000
+Message-ID: <179644540271.3146.18279457892801319193@kernel.org>
+In-Reply-To: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.4@linux.microsoft.com>
+References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.4@linux.microsoft.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -70,10 +70,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 2
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,338 +81,210 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] A DESTROY_HWC failure now leaves the channel retained, and
-  nothing retries DESTROY automatically.
-- [Medium] The patch rests on the premise that the PF may keep DMAing
-  into the HWC rings and message buffers until it acknowledges…
-- [Medium] Every DESTROY_HWC failure is treated as 'the PF may still
-  DMA'.
-- [Low] This Fixes:-tagged patch also makes behaviour changes in the PCI
-  service handling that the commit message does not describe: -…
-- [Low] mana_serv_reset() in
-  drivers/net/ethernet/microsoft/mana/gdma_pci.c now declares…
+- [High] Teardown commands now report success with no PF acknowledgment.
+- [Low] mana_hwc_submit_request() still rejects with -ENODEV when
+  `!hwc->hwc_timeout`.
+- [Low] mana_hwc_send_request()
+  (drivers/net/ethernet/microsoft/mana/hw_channel.c) mixes goto-based…
 
 --
 
-net: mana: keep HWC queues until the PF acknowledges teardown
+net: mana: support concurrent HWC requests
 
-If the PF does not acknowledge DESTROY_HWC, this patch keeps the HWC rings
-and message buffers instead of freeing them. It retries the DESTROY before a
-new channel is established on the same binding. It also reworks how cq_table
-is published for EQ dispatch, serializes the shared-memory transactions, and
-changes probe/resume/service recovery so that a retained channel turns off
-the probe-time rescan.
-
-Link: https://lore.kernel.org/r/179527856753.3135.1812581824985082274@kernel.org
-
-> diff --git a/drivers/net/ethernet/microsoft/mana/gdma_pci.c b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-> index 208dadbcf977c..1cfeb69973727 100644
-> --- a/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-> +++ b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-
-[ ... ]
-
-> @@ -32,49 +31,49 @@ static struct mana_dev_recovery_work {
-
-[ ... ]
-
-> -static void mana_serv_rescan(struct pci_dev *pdev)
-> +enum mana_rescan_reason {
-> +	MANA_RESCAN_PROBE,
-> +	MANA_RESCAN_RESET,
-> +	MANA_RESCAN_FPGA,
-> +};
-> +
-> +static void mana_serv_rescan(struct pci_dev *pdev,
-> +			     enum mana_rescan_reason reason)
->  {
-> +	struct pci_dev *target = pdev;
->  	struct pci_bus *parent;
-> +	bool rescan;
->  
-
-[ ... ]
-
-> +	/* Filter stale work. A separate bind can still race PCI removal. */
-> +	device_lock(&pdev->dev);
-> +	if (reason == MANA_RESCAN_PROBE)
-> +		rescan = !pdev->dev.driver;
-> +	else
-> +		rescan = pdev->driver == &mana_driver;
-> +	device_unlock(&pdev->dev);
-> +	if (!rescan)
-> +		return;
->  
->  	pci_lock_rescan_remove();
-
-[ ... ]
-
-> -	parent = bus->parent;
-> -	if (!parent) {
-> +	if (reason == MANA_RESCAN_FPGA)
-> +		target = pci_upstream_bridge(pdev);
-> +	if (!target || !target->bus) {
->  		dev_err(&pdev->dev, "MANA service: no parent bus\n");
->  		goto out;
->  	}
->  
-> -	pci_stop_and_remove_bus_device(bus->self);
-> +	parent = target->bus;
-> +	pci_stop_and_remove_bus_device(target);
-
-[Severity: Low]
-The commit message does not seem to describe several behaviour changes in
-this patch. Because of the Fixes: tag, a stable backport would pull them in
-without any explanation:
-
-- mana_serv_fpga() is folded into mana_serv_rescan(). FPGA reconfig
-  recovery used to run unconditionally. It now runs only when
-  pdev->driver == &mana_driver.
-
-- The bridge to remove now comes from pci_upstream_bridge(pdev), which goes
-  through pci_physfn(), instead of bus->self with bus->parent as the rescan
-  target.
-
-- mana_serv_reset() now holds the device lock across suspend, the 10 second
-  msleep(), and resume.
-
-- mana_gd_destroy_eq() in gdma_main.c becomes idempotent for every EQ, not
-  only the HWC one:
-
-	if (queue->eq.msix_index == INVALID_PCI_MSIX_INDEX)
-		return;
-	...
-	mana_gd_deregister_irq(queue);
-	queue->eq.msix_index = INVALID_PCI_MSIX_INDEX;
-
-Could these changes be split out, or at least described in the commit
-message?
-
-> @@ -82,19 +81,18 @@ static void mana_serv_fpga(struct pci_dev *pdev)
-
-[ ... ]
-
-> -static void mana_serv_reset(struct pci_dev *pdev)
-> +/* Return true if recovery needs to escalate to PCI re-enumeration. */
-> +static bool mana_serv_reset(struct pci_dev *pdev)
->  {
-
-[ ... ]
-
-> +	guard(device)(&pdev->dev);
-> +	if (pdev->driver != &mana_driver)
-> +		return false;
->  
-> +	gc = pci_get_drvdata(pdev);
->  	hwc = gc->hwc.driver_data;
->  	if (!hwc) {
->  		dev_err(&pdev->dev, "MANA service: no HWC\n");
-
-[ ... ]
-
-> @@ -125,17 +122,19 @@ static void mana_serv_reset(struct pci_dev *pdev)
->  
->  out:
->  	clear_bit(GC_IN_SERVICE, &gc->flags);
-> +	return false;
->  }
-
-[Severity: Low]
-mana_serv_reset() now uses guard(device)(&pdev->dev) together with the
-existing "goto out" and its clear_bit() label. include/linux/cleanup.h says
-goto and the scope-based cleanup helpers should not be mixed in the same
-function.
-
-The function behaves correctly today, because the goto stays inside the
-guard's scope. Could the "no HWC" path call clear_bit() and return false
-directly instead, or use scoped_guard()?
-
-> @@ -632,8 +631,16 @@ static int mana_gd_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->  	xa_destroy(&gc->irq_contexts);
->  	pci_iounmap(pdev, bar0_va);
->  free_gc:
-> +	/* No binding remains to retry DESTROY. Do not start another probe
-> +	 * which could abandon another set of coherent allocations.
-> +	 */
-> +	if (gc->hwc.driver_data) {
-> +		dev_err(&pdev->dev,
-> +			"HWC teardown failed, disabling probe recovery\n");
-> +		err = -ENOTRECOVERABLE;
-> +	}
->  	pci_set_drvdata(pdev, NULL);
-> -	vfree(gc);
-> +	mana_gd_free_context(gc);
-
-[ ... ]
-
-> @@ -714,7 +720,7 @@ static int mana_gd_resume(struct pci_dev *pdev)
->  
->  	err = mana_gd_setup(gc);
->  	if (err)
-> -		return err;
-> +		goto check_hwc;
-
-[ ... ]
-
-> @@ -728,6 +734,10 @@ static int mana_gd_resume(struct pci_dev *pdev)
->  
->  cleanup_gd:
->  	mana_gd_cleanup(gc);
-> +check_hwc:
-> +	/* Keep the binding and DMA handles for a later DESTROY retry. */
-> +	if (gc->hwc.driver_data)
-> +		return -ENOTRECOVERABLE;
->  	return err;
->  }
-
-[Severity: Medium]
-After DESTROY_HWC fails, does anything ever retry it automatically?
-
-This is the reset-service path:
-
-mana_serv_reset()
-  mana_gd_suspend()
-    mana_gd_cleanup()
-      mana_hwc_destroy_channel()
-        mana_smc_teardown_hwc() fails, channel is retained
-  msleep(MANA_SERVICE_PERIOD * 1000)
-  mana_gd_resume()
-    mana_gd_setup()
-      mana_hwc_create_channel()
-        mana_hwc_destroy_channel() fails again, returns -ETIMEDOUT
-    check_hwc: returns -ENOTRECOVERABLE
-
-mana_serv_reset() only escalates on these two codes:
-
-	ret = mana_gd_resume(pdev);
-	if (ret == -ETIMEDOUT || ret == -EPROTO) {
-
-So it logs a message and stops. By then the error path in mana_gd_setup()
-has already removed the IRQs and the service workqueue, so no further
-RESET_REQUEST can arrive. Does that leave the VF bound with a dead NIC
-until someone unbinds and rebinds it by hand?
-
-The probe path ends the same way. The free_gc block above rewrites err to
--ENOTRECOVERABLE, so the delayed recovery rescan further down is never
-queued. Its comment says it exists for exactly this case: "Hardware could be
-in recovery mode and the HWC returns TIMEDOUT or EPROTO".
-
-The channel can also stay retained when the PF mappings are probably gone:
-
-- mana_smc_setup_hwc_locked() sets *submitted = true before the MMIO
-  writes. It never clears it, even when the PF sends a well-formed NAK
-  (hdr.status != 0, which gives -EPROTO).
-
-- mana_smc_teardown_hwc_locked() polls with
-  mana_smc_poll_register(sc->base, false). A device that is in reset or has
-  been removed reads all-ones, which looks like PF ownership, so the poll
-  times out after about 20-40 seconds.
-
-- Only a DESTROY response with status 0 clears setup_active. Recovery
-  therefore depends on the PF acknowledging DESTROY_HWC for an HWC it has
-  already destroyed or never installed.
-
-The commit message does describe part of this trade-off ("If resume cannot
-tear down its retained channel, leave it bound rather than escalating to
-PCI removal"). Could the code tell a definitive NAK or an all-ones aperture
-apart from a PF that is just slow, or schedule a later DESTROY retry?
-Currently it treats all of these as "the PF may still DMA".
+This commit replaces the semaphore-based HWC request serialization with
+concurrent requests. Message slots are kept until both the sender and
+the response are done, SQ posts are serialized under the inflight lock,
+and senders are drained before teardown. It also adds per-command
+deadlines, an HWC_TIMED_OUT state that stops posting, and a new
+mana_gd_send_teardown_request() that treats a timeout as a successful
+local teardown for DESTROY_PD, DESTROY_MR and DESTROY_DM.
 
 > diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-> index 130b249318f20..39a0ed32e43c7 100644
+> index a98e58b83f9c7..5c2385c4e1620 100644
 > --- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
 > +++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
 
 [ ... ]
 
-> @@ -827,25 +918,45 @@ int mana_hwc_create_channel(struct gdma_context *gc)
+> @@ -1039,11 +1115,129 @@ void mana_hwc_free_retained_channel(struct gdma_context *gc)
 
 [ ... ]
 
->  void mana_hwc_destroy_channel(struct gdma_context *gc)
+> +static int mana_hwc_submit_request(struct hw_channel_context *hwc,
+> +				   struct hwc_caller_ctx *ctx,
+> +				   struct hwc_work_request *tx_wr)
+> +{
+> +	struct gdma_resource *r = &hwc->inflight_msg_res;
+> +	ktime_t start;
+> +	int err;
+> +
+> +	guard(spinlock_irqsave)(&r->lock);
+> +	if (hwc->state == HWC_STOPPED || !hwc->hwc_timeout)
+> +		return -ENODEV;
+
+[Severity: Low]
+
+This isn't a bug, but can the !hwc->hwc_timeout check still fire?
+
+This patch removes every writer that stored 0: mana_serv_reset(),
+mana_hwc_destroy_channel(), and the old reduce-to-1ms path. The writers
+that remain only store non-zero values:
+
+  - mana_hwc_create_channel() stores HW_CHANNEL_WAIT_RESOURCE_TIMEOUT_MS.
+  - The HWC_DATA_CFG_HWC_TIMEOUT handler writes only if (val).
+  - mana_gd_query_hwc_timeout() writes only if
+    (hwc->timeout_query && resp.timeout_ms).
+
+Leaving the check in implies that a zero timeout still means the channel
+is stopped, and that is no longer true.
+
+> +
+> +	/* Check pending timers before ringing another doorbell, even if
+> +	 * their senders haven't been scheduled since the deadlines passed.
+> +	 */
+> +	mana_hwc_check_timeouts(hwc, ktime_get());
+> +	if (hwc->state == HWC_TIMED_OUT)
+> +		return HWC_DMA_RETIRED;
+> +
+> +	start = ktime_get();
+> +	err = mana_hwc_post_tx_wqe(hwc->txq, tx_wr, hwc->dest_vrq_id,
+> +				   hwc->dest_vrcq_id, false);
+> +	if (err)
+> +		return err;
+> +
+> +	ctx->timeout_ms = hwc->hwc_timeout;
+> +	ctx->earliest_expiry = ktime_add_ms(start, ctx->timeout_ms);
+> +	ctx->posted_at = ktime_get();
+
+[ ... ]
+
+> @@ -1058,108 +1252,87 @@ static int mana_hwc_response_status(struct hw_channel_context *hwc,
+
+[ ... ]
+
+> +	if (err == -ETIMEDOUT) {
+> +		dev_err(hwc->dev, "Command 0x%x timed out: %u ms\n",
+> +			command, ctx->timeout_ms);
+> +		/* A posted destroy's own target predates its timeout, even
+> +		 * when an overlapping post precludes retiring the whole HWC.
+> +		 */
+> +		return HWC_DMA_RETIRED;
+> +	}
+> +	return mana_hwc_response_result(hwc, command, err, status);
+>  }
+
+[Severity: High]
+
+Can a destroy be reported as successful here while the device still has
+the object programmed?
+
+Every per-command -ETIMEDOUT becomes HWC_DMA_RETIRED. That includes the
+case where mana_hwc_expire() leaves the channel in HWC_READY because a
+later post crossed the deadline.
+
+After the channel moves to HWC_TIMED_OUT, mana_hwc_try_get_msg_index()
+and mana_hwc_submit_request() also return HWC_DMA_RETIRED without
+posting anything. mana_hwc_send_request() then turns this into 0 for
+teardown callers.
+
+This patch moves DESTROY_PD, DESTROY_MR and DESTROY_DM onto
+mana_gd_send_teardown_request(). mana_ib_dealloc_mw() also reaches
+mana_ib_gd_destroy_mr(). In mana_ib_dereg_mr():
+
+	err = mana_ib_gd_destroy_mr(dev, mr->mr_handle);
+	if (err)
+		return err;
+
+	if (mr->umem)
+		ib_umem_release(mr->umem);
+
+	kfree(mr);
+
+With the new 0 return, the user pages are unpinned and given back to the
+allocator. The MR may still be reachable through its rkey at that point.
+
+Before this patch the timeout returned -ETIMEDOUT and the umem stayed
+pinned. That leaked the pages, but it was DMA safe.
+
+The new behaviour is only safe if the PF retires client DMA and revokes
+MRs once the normal response interval has passed. That contract is not
+referenced, negotiated or gated on a capability. A few places look like
+they could let the VF deadline expire before any PF-side interval does:
+
+  - mana_hwc_submit_request() takes posted_at and earliest_expiry with
+    ktime_get() around a posted doorbell write that has no read-back.
+    An interval measured from when the device receives the WQE would
+    end after the VF's deadline.
+
+  - ctx->timeout_ms is sampled at post time. A later
+    HWC_DATA_CFG_HWC_TIMEOUT that raises the interval does not extend
+    commands already in flight.
+
+  - Without GDMA_DRV_CAP_FLAG_1_HWC_TIMEOUT_RECONFIG the deadline is
+    HW_CHANNEL_WAIT_RESOURCE_TIMEOUT_MS (30000 ms). Nothing ties this
+    value to a PF retirement interval.
+
+  - mana_hwc_handle_resp() calls mana_hwc_check_timeouts() in IRQ
+    context before it accepts a reply the device has already written.
+    Interrupt or vCPU latency alone could then discard a timely reply
+    and move the HWC to HWC_TIMED_OUT. For a create command, the device
+    would hold a live object that the VF never learns about.
+
+Would it be safer to keep failing these teardowns on timeout, or to
+return 0 only when the PF has advertised the retirement semantics?
+
+>  int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
+> -			  const void *req, u32 resp_len, void *resp)
+> +			  const void *req, u32 resp_len, void *resp,
+> +			  bool teardown)
 >  {
 
 [ ... ]
 
-> +	err = mana_smc_teardown_hwc(&gc->shm_channel, false,
-> +				    &hwc->setup_active);
-> +	if (err) {
-> +		dev_err(hwc->dev,
-> +			"HWC teardown failed: %d, retaining PF-visible resources\n",
-> +			err);
-> +		mana_hwc_fence_channel(gc, hwc);
-> +		return;
+> +	wait_event(hwc->admission_waitq,
+> +		   (err = mana_hwc_try_get_msg_index(hwc, resp, resp_len,
+> +						    &ctx)) != -EBUSY);
+>  	if (err)
+> -		return err;
+> -
+> -	tx_wr = &txq->msg_buf->reqs[msg_id];
+> -	ctx = hwc->caller_ctx + msg_id;
+> +		goto out;
+
+[ ... ]
+
+> +	err = mana_hwc_submit_request(hwc, ctx, tx_wr);
+> +	if (!err)
+> +		err = mana_hwc_wait_for_response(hwc, ctx, command);
+> +put:
+> +	scoped_guard(spinlock_irqsave, &r->lock) {
+>  		ctx->output_buf = NULL;
+
+[ ... ]
+
+> +		ctx->sender = false;
+> +		mana_hwc_put_slot(hwc, ctx);
 >  	}
 
-[Severity: Medium]
-What happens on the shutdown/kexec path when this branch is taken?
-
-mana_gd_shutdown()
-  mana_rdma_remove()
-  mana_remove(&gc->mana, true)
-  mana_gd_cleanup()
-    mana_hwc_destroy_channel()
-      mana_smc_teardown_hwc() fails
-      mana_hwc_fence_channel(); return;
-  pci_disable_device()
-
-The next kernel then treats the HWC rings and message buffers as free
-memory. This patch assumes the PF may keep using them until it acknowledges
-DESTROY_HWC. By that reasoning, couldn't the PF write into memory the
-kexec'd kernel has already reused?
-
-The commit message covers final PCI or CDX detach and resume, but not
-shutdown. Does this path need an FLR through the existing bus_ops dev_reset,
-or a DESTROY with reset_vf set, before memory is handed over?
-
-> @@ -871,9 +979,44 @@ void mana_hwc_destroy_channel(struct gdma_context *gc)
-
 [ ... ]
 
-> +/* Final disposal after IRQ and service-work teardown, not a retry path.
-> + * Free only software state: unacknowledged HWC DMA allocations stay live.
-> + */
-> +void mana_hwc_free_retained_channel(struct gdma_context *gc)
-> +{
+> +out:
+> +	if (err == HWC_DMA_RETIRED)
+> +		return teardown ? 0 : -ETIMEDOUT;
+> +	return err;
+>  }
 
-[ ... ]
+[Severity: Low]
 
-> +	if (hwc->cq) {
-> +		kfree(hwc->cq->gdma_eq);
-> +		kfree(hwc->cq->gdma_cq);
-> +		kfree(hwc->cq->comp_buf);
-> +		kfree(hwc->cq);
-> +	}
-> +
-> +	mana_hwc_free_retained_wq(hwc->txq);
-> +	mana_hwc_free_retained_wq(hwc->rxq);
+This isn't a bug, but mana_hwc_send_request() now mixes the goto put and
+goto out labels with a scoped_guard() block. include/linux/cleanup.h
+expects goto-based and scope-based cleanup not to be mixed in the same
+routine.
 
-[Severity: Medium]
-Does this leak the coherent DMA memory for the HWC EQ, CQ, RQ and SQ rings
-and for both message buffers? Only the software structs are kfree()d.
-mana_gd_free_memory() and mana_hwc_dealloc_dma_buf() are never called, so
-the DMA allocations become unreachable.
-
-mana_hwc_destroy_channel() treats every teardown error as "the PF may still
-DMA", even when the device is gone. On a surprise removal or VF revocation,
-MMIO reads return 0xFFFFFFFF, and mana_smc_poll_register(sc->base, false)
-times out:
-
-mana_gd_remove()
-  mana_gd_cleanup()
-    mana_hwc_destroy_channel()
-      mana_smc_teardown_hwc() times out polling
-      fences and returns
-  mana_gd_free_context()
-    mana_hwc_free_retained_channel() frees only software state
-
-A removed device cannot DMA. Nothing checks pci_dev_is_disconnected(),
-pci_channel_offline() or an all-ones read before the channel is retained.
-Each hot-remove cycle leaks another bundle, and so does each failed probe
-whose DESTROY fails. Before this patch, mana_hwc_destroy_channel() always
-freed the DMA memory, whatever the teardown result.
-
-Could the disconnected case be detected so this memory is freed normally?
+The forward gotos don't jump into or out of the scoped_guard() statement,
+so the locking is correct today. Could the slot release move into a
+helper, or the gotos be dropped, so the function uses a single cleanup
+style?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.0%40linux.microsoft.com
