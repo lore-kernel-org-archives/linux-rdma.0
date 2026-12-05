@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796482376;
-	b=orxi3+NQ5WfRB7ZlDncRFT6FB4S2EAMPS6BQCEanwvs1fzYyCWxIDUCyjc9/nlpGQ5kS
-	 xNhhwhsLMYRl9cpD8g/oF2udCK6zG3HumYsBuCFCU3FwC5Jp5uuSxK1L/3yBao5ujvTkX
-	 Rq4Jt59RphcD84/Sj5G8+9LdRXspYvZu0iXNjmH5KgupJ8v60jbjdfftYXWAhxyjN3EpQ
-	 vD98p8AVRuv3UzFotZB28QPTtnkUynUupAtuhnmxUDCl+XeDPmo2ovK6cx0ivn2mEbHXb
-	 h4dPaMdRmYgAyf9os/jVgZIuAYuoAtTRAyBT9difxvpx7hDAb3xCCGgDKSDHYbUr2vQ==
+	t=1796482531;
+	b=BT+ILmO6RP23YDIO3b6Z/raJd+RA/oEAo3jJvfS2GkqaqQdasNZc7+W2xo+J44kqA9AZ
+	 11Av1DPSH4bu3nOg/H8Gp06IGmODx9hXGDcBFKVTdIYXSp7LK3434YrlZgiMgtRLl/SRr
+	 dHWgEc9AOazg/mZaXt10XllNHJ52IOiHDqezGls3xF1a2dclaoNWGgSPwj/LKtZZRZz/z
+	 JBR48YR/DrytbYkK1fsKAFLYvga2oK01zkJB+dEdjrVj08xF4LV5j7xCMp6V48+7UCGza
+	 yg2cEPVl2nDWA+UJ4MSIU7m/PRukOsmN3aPDTtAaAbMUp8hzc6OUVA9yxF9+FYDSWFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796482376;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=rezMs8Rwa2eGFnKC6aHjt0B4ewi9IUYb3y5/DrtYnhE=;
-	b=bztzlpL/lQ6grfwlfgJ6shibPrB+saZPV1dmcPxy4c08OjXXRMT9YUHV8zmA5HtggXsO
-	 TMMgfY1ilB4hK6MQKgp9640IgfFY++ZMukdvX6LwKsbDdLthDKQEmCyLc9adqdss29EbT
-	 3k+/1/MBDP8KlmXlGUbrNw5EjpzhEn3AJ/GzEHJxHbo3rNgx9RTc0/E05RD8MzT+imDxu
-	 VA6yZxReYXlZCvyFhN/D8+0P7MGhxabJ/nH9CMXPk+0CK0z2CUioFjerq4On9AN9RhR25
-	 P1sgkcNFGrmURgGUYKeiVNMZpobg8gJ3tw1yvX2c0+gJEpHT/u96OpNFvvvv7A+5WUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482531;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=aulx1opy840hXLCj5Y2NpzRywhvja7cEG9+dtUtMoJk=;
+	b=iJt4hOZlOAWF/3vQay3KOJfxwxheOrdd7MgcGQkgYmEJ2U8RJJbR0zpSgtXNRJX1QEzD
+	 IJKP13qh+VLmKbvlSBFcVZcshD1ZQLNAmELCh80RWMdhq2Ehn5xT/QWHPJGdtGORmRBq+
+	 JwFXiBatTBKC9BkQtic9udt9aZNBbHSZ0LC8UiCIAOAoUUdl3cd0Ffwv4OJXa/uoT1R43
+	 GlqPBewH86VSoKqvCiH5MXOkqpyhqHpSfkg4Y5PxeOlS7DdAl7h7Y3cTt/wZOkb4B2P0z
+	 Pcke8o8wNcVJgbE2YoG7Nbfq1JgBmYYSl4duyoeUL6ymMAJNc1TVpvFy1Mt0bZSusyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cO5tx+6b;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1vc1xUu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9047E606A322
-	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 14:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9047E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D632606A322
+	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 14:55:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cO5tx+6b
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f04b676219so13087385ad.0
-        for <linux-rdma@vger.kernel.org>; Sat, 05 Dec 2026 06:52:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796482376; x=1797087176; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rezMs8Rwa2eGFnKC6aHjt0B4ewi9IUYb3y5/DrtYnhE=;
-        b=cO5tx+6bYJzSXl0JYlssjYXkf1ddVMqAEqImTs1EPkuz1+xAZP4jWtOYG8e3qpBxig
-         It0WiuakqVnYiZ9sd5J6i9ALyt+9t0m53ArPJC/Fw7nQzffqSu42F1MffHU9r1XgrtVO
-         YplSh/aN84k2ZKVz4vNL0XuDD18hl4VR+emd2B0z8rgWwZ1QjYuo8i6bUphYvxl9nXOR
-         B0HtZHrVIgf3T+LBeQU7eFRKaHkiQ9fM5jgs17BOG8mNUv4BUefzzaiFUOwuHGyI6cOX
-         5/Lbw2Z8Z1b2g9nkkuu1neqXYvPiU6/Sd4pg1Fa/qqr6D0Sh+uTgw3CO2wtiLU240QVx
-         yXXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796482376; x=1797087176;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rezMs8Rwa2eGFnKC6aHjt0B4ewi9IUYb3y5/DrtYnhE=;
-        b=MxaPdD6n66X5YPhJX4An/bg68TQ1eGsN0gHYYsYlYSzxQ5fPTCMChoKrkP1fBwJG+a
-         2NyoflC0OMXfThay4mJYxXh5wB439+7xt6YMG0vFzzGm0mnIPlPGxOIcCe4vz1gDluST
-         BmJiqpR7C02DX2ciCLGBV45Yv8+HJ9Lbl8c9Wwnh1t6S5NP0/DGdKNCKpXpPblq673EU
-         Wt/GG+0KHHJE2CAm+YiFVcluupmXRzTNOEg3fEJ/5eF+OHREQoGRVsQC7nwaiz1eJh30
-         RoM1y5I0+waCCW+fqhGdsMGueqGcE6pFODmbJW7bUfIAP6J2EZWtNLWO0HFN78RhOK9A
-         0cCA==
-X-Gm-Message-State: AB4q+uFrLk8i9ysHgk4mbICouaqIKmnv1vIwLwpjxACeMzo1qE0BN0R1
-	8V0cdKfUjNyyOe/PmV1YHOA5hDOK3xn+B3TfvMzcDlUbwXoWHAES3HQZPRz0uw==
-X-Gm-Gg: AZFdTZdQkgBs9E4ftiJLDCW2qclUQ4J0NZMhvw8lE2hLHfR8IXb5bm5fRznQJCtn7Wg
-	Ox7ZNH7P3ZakT21Wh0Y2mrw+nLvghhtfkUL7TARCRnc/Mo5FmEhBBTTVZ8Rn26FF/Iejyg+yBk4
-	PSXcXX2GEPiIhbHbgEJOReBW0nNs9mYPPPJ05eNBIzd5fjlMaXIoh6tKKW7HcjXEXDwL/0Hxav9
-	zmabQ/YvAHCw/XHCiQzylLVx6p51bLgajrPj1qhhqY3mzxDobhhGPMwgbdFNtePESvGa9DzY5lc
-	/WhyryJv1E7XBfU5+deeJq4uhoukuDancfRH19X9sWkl4Af38rVKaBH4t62HqVyx92zaCj+BrQ4
-	7RaDsRaxqybLDKLmaXoFxxirZZjpNkPI2dKm9gMseQ1wvDhDlYMct7BuRJDy1kBymkQdKjRBd2y
-	rgkYyYyjk3ETHXAcFMJyyaNY1Z5vddlk2Oc7D12eQ+FXjyNtVijHd6LomMo+Rd5SbWcBIkfLBf7
-	OsuGSnJdjUe1M2YOGpjp//l3lvzwuQU1B30Oq6o5Mhw2ieL51t52ABAtXyju/XtCK4zORPwJh5A
-	BUChAHDrJGgmQfX2mTr2SEwfQGEYwf7kSsKhx6NeYQWiTe5T7dKLiA==
-X-Received: by 2002:a17:902:f543:b0:2e5:4604:c375 with SMTP id d9443c01a7336-2f1ba1c9df0mr45826115ad.48.1796482375797;
-        Sat, 05 Dec 2026 06:52:55 -0800 (PST)
-Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784d7b8sm27154375ad.10.2026.12.05.06.52.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:52:55 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
-Cc: linux-rdma@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] RDMA/irdma: clear push_wqe_mmap_entry on error in irdma_setup_push_mmap_entries()
-Date: Sat,  5 Dec 2026 22:52:47 +0800
-Message-ID: <20261205145247.1712139-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1vc1xUu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28B4E1F0092B;
+	Sat,  5 Dec 2026 14:55:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796482531;
+	bh=aulx1opy840hXLCj5Y2NpzRywhvja7cEG9+dtUtMoJk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U1vc1xUu5Tw1mOZ8caoMDZrvzxqxDyOfSolc7wQn91ui2PfO23INCxjcvofwZaZt1
+	 7jJq1lsDtJJCjRjfCXAnzixBPVJ/m+1JxT5D89W8aM/biu5qZi1kKaf9kSPQfrP7Nu
+	 332I4qIB7B2zEdNwARFJSeu8JFnyxh29EC6gsNPkXRek9DpynYIJ9n4oFvWfWZq3GO
+	 Vhw9c/5sA/omRCUdcw/DaVWARPE1pbXea5tAp7hO2e4KkuqO9Tf2eGkNpV6vOex2rr
+	 FbCwZ7j4N7bktWjeZE2iHkt5Ly6fB26P0CgV9s7iloXE8NCzlCBC/53Xy26jbPAEdO
+	 we6y7B2d6blZg==
+Message-ID: <sashiko-outbox-251664@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] RDMA/iwpm: fix use-after-free of the netlink
+ request object
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Wade" <danjwade95@gmail.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261205144111.8366-1-danjwade95@gmail.com>
+References: <20261205144111.8366-1-danjwade95@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 14:55:30 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -91,60 +59,86 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-In irdma_setup_push_mmap_entries(), iwqp->push_wqe_mmap_entry is stored
-upon the first irdma_user_mmap_entry_insert(). If the second
-irdma_user_mmap_entry_insert() for iwqp->push_db_mmap_entry fails,
-irdma_setup_push_mmap_entries() calls
-rdma_user_mmap_entry_remove(iwqp->push_wqe_mmap_entry) -- dropping the
-sole kref and freeing the entry -- and returns -ENOMEM without resetting
-iwqp->push_wqe_mmap_entry to NULL.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] RDMA/iwpm: stack use-after-return via req_buffer in netlink
+  callbacks
+--
 
-Crucially, both irdma_modify_qp_roce() and irdma_modify_qp() ignore the
-error returned by irdma_setup_push_mmap_entries(). Consequently, either
-an immediate ib_respond_udata() failure or a later _irdma_destroy_qp()
-after an otherwise successful modify_qp calls
-irdma_remove_push_mmap_entries(iwqp) and passes the freed entry to
-rdma_user_mmap_entry_remove() a second time, triggering a use-after-free:
+commit 77177fe8d60c7890fdb4f0b44b159bac9ca369db
+Author: Daniel Wade <danjwade95@gmail.com>
 
-  BUG: KASAN: slab-use-after-free in rdma_user_mmap_entry_remove
-  Call Trace:
-   rdma_user_mmap_entry_remove
-   _irdma_destroy_qp
-   irdma_destroy_qp
+RDMA/iwpm: fix use-after-free of the netlink request object
 
-Clear iwqp->push_wqe_mmap_entry to NULL after removing it in
-irdma_setup_push_mmap_entries() so subsequent cleanup via
-irdma_remove_push_mmap_entries() does not touch the freed entry.
+This commit changes iwpm_nlmsg_request lifetime management to take a single
+initial kref, look up requests with kref_get_unless_zero(), drop references
+with kref_put() on producer error paths, and call up() before kref_put() in
+the netlink callbacks.
 
-Fixes: b48c24c2d710 ("RDMA/irdma: Implement device supported verb APIs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Compiled drivers/infiniband/hw/irdma/verbs.o with W=1 on x86_64
-(0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64 KASAN QEMU
-guest via irdma_modify_qp_roce() failing push_db_mmap_entry insertion
-followed by irdma_destroy_qp(): before this fix, KASAN reports a
-slab-use-after-free in rdma_user_mmap_entry_remove(); after this fix,
-10/10 iterations complete with iwqp->push_wqe_mmap_entry == NULL and 0
-KASAN, BUG, or WARNING diagnostics.
+> diff --git a/drivers/infiniband/core/iwpm_util.c b/drivers/infiniband/cor=
+e/iwpm_util.c
+> index 215f70cfd1132..fff2a2b6bca39 100644
+> --- a/drivers/infiniband/core/iwpm_util.c
+> +++ b/drivers/infiniband/core/iwpm_util.c
 
- drivers/infiniband/hw/irdma/verbs.c | 1 +
- 1 file changed, 1 insertion(+)
+[ ... ]
 
-diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index 9cc1b65ee..a8ced7bd0 100644
---- a/drivers/infiniband/hw/irdma/verbs.c
-+++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -554,6 +554,7 @@ static int irdma_setup_push_mmap_entries(struct irdma_ucontext *ucontext,
- 					push_db_mmap_key);
- 	if (!iwqp->push_db_mmap_entry) {
- 		rdma_user_mmap_entry_remove(iwqp->push_wqe_mmap_entry);
-+		iwqp->push_wqe_mmap_entry = NULL;
- 		return -ENOMEM;
- 	}
- 
--- 
-2.53.0
+> @@ -360,8 +359,8 @@ struct iwpm_nlmsg_request *iwpm_find_nlmsg_request(__=
+u32 echo_seq)
+>  	list_for_each_entry(nlmsg_request, &iwpm_nlmsg_req_list,
+>  			    inprocess_list) {
+>  		if (nlmsg_request->nlmsg_seq =3D=3D echo_seq) {
+> -			found_request =3D nlmsg_request;
+> -			kref_get(&nlmsg_request->kref);
+> +			if (kref_get_unless_zero(&nlmsg_request->kref))
+> +				found_request =3D nlmsg_request;
+>  			break;
+>  		}
+>  	}
+
+[Severity: High]
+Can netlink callbacks still read and write through nlmsg_request->req_buffer
+after iw_cm_map() returns and unwinds its stack frame?
+
+iw_cm_map() allocates pm_reg_msg and pm_msg on its stack and stores their
+addresses in nlmsg_request->req_buffer.  The kref only pins nlmsg_request,
+not the caller's stack frame, and iwpm_wait_complete_req() returns
+immediately after kref_put() without waiting for in-flight callbacks:
+
+CPU0                              CPU1
+iw_cm_map()
+  iwpm_add_mapping(&pm_msg, ...)
+    iwpm_wait_complete_req()
+      down_timeout() /* expires */
+                                  iwpm_add_mapping_cb()
+                                    iwpm_find_nlmsg_request()
+                                      kref_get_unless_zero() /* 1 -> 2 */
+      kref_put() /* 2 -> 1 */
+  return /* pm_msg popped */
+                                    memcpy(&pm_msg->mapped_loc_addr, ...)
+                                      <-- stack use-after-return
+
+Because iwpm_find_nlmsg_request() leaves nlmsg_request linked on
+iwpm_nlmsg_req_list and rdma_nl_rcv_msg() only holds a shared down_read(),
+moving up(&nlmsg_request->sem) ahead of kref_put() in the callbacks also le=
+ts
+the waiter unwind its stack while a second callback can still look up the
+request via kref_get_unless_zero().  The same window exists on the producer
+error paths in iwpm_register_pid(), iwpm_add_mapping(), and
+iwpm_add_and_query_mapping() when kref_put() returns while a racing callback
+holds a reference.
+
+In iwpm_add_mapping_cb() and iwpm_add_and_query_mapping_cb(), this overwrit=
+es
+up to 256 bytes of a dead or reused kernel stack frame via memcpy().
+
+Unlinking nlmsg_request on lookup under iwpm_nlmsg_req_lock and embedding t=
+he
+request/response data inside the kref-managed struct iwpm_nlmsg_request
+(copying it back to the caller only on success) would avoid exposing stack
+pointers to callbacks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205144111.8366=
+-1-danjwade95@gmail.com?part=3D1
