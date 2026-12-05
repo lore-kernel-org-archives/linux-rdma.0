@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796514020;
-	b=JuGJEyC4bWAwKCIsQNiEZVx6jMYjxF3QmI25Owp3/0c77O+VH3ZXo43YsPQynPpc4d72
-	 GMhUetklaWY18sR3tSiKh7sXTYLoOOOEbatlW9cxXXwFfRTB2skkHmisd/DKaBW7ulf6L
-	 C9q41SSfBfwWYd75EWImh6ZtO5Iy2J8UeX+cLvH1FhiKsdcW6s2NrZ1t19wRoVDNUagF2
-	 ks1rx6cCWNaD+RyslqMcwisEGq6euRWwZqrCV3uK6IpRsE24pCu0G3x0LWIcr7tTwDViM
-	 PPJ99Oam388Q7HVTIYWxsAboM5VMbptOSnH26rW7aIQOnD2CbDm0KX840sboIwBbPPg==
+	t=1796514233;
+	b=UtETfzaKYCCqb7VZOXj9F1+ZRKWDAwatZLj/IvdYA1Mpc1i5NA9gc67XWUskn4iLyzZd
+	 BFSZGQIOKB6cmL0ABb8ZXXqPdoIWe39HEHFrr0/Ot5WHBGeQqLSQtPJbpJ4WD4AUnVYRW
+	 ckgKWFJOFebtc0zuA62Os0DihM3UgC0cUStUNef4e25wVljl6NtH+8SPgBxcecKo1+kxN
+	 oFVvcflcCdLPGkDKgNRW3OAd/ClBVO+c4PQGPfNa4GhEdBBhs6/pw7sOBZRJ5DmF6zqmp
+	 wYsY5igNGrli6o1C9pWMenusfewAzcCiclMiEFIIFPVYTDYeEdv0Z7rfQpWUU7CRn/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796514020;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=GiIB7GUgkCrOz1uJUAP0ia4NeOSrjYIWe0mDfIsftck=;
-	b=IWqiVu+bPLs/1OiGcoICI4hvYFWYsQcT2TkSG4uuIxonn6U+VjUqw45fglzqkvAdvdq/
-	 gkCoSHV4+lTLWc0W1lR5THNvv7hvtEggWPw4yyIfYvQcBPD6zls3BDHjlxcrWZZ3Gf2Ri
-	 ZN4VMB77yDx4Mlz/UG8KRNGYx9ZDDyW5mthCickfHqpV4QwlMbe4ZAO7loDfQjbgIUXIU
-	 cZVfzvgv1cTtsYtP+mDeB6O+Mm+DLd7M+lm4qMOsLyjJjx5igCi1cgVJE9+MwuqbvzHbd
-	 Z0z2+ujAt0uiumraO7S7UmXHGlmnNob5Olc20GmpfmkzgmtsxgZ+NqbWbCTX7HFQBhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796514233;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=uq9XEs69OAiPGXGUCjMdFd+zd2b7E3GMj/WrWRr0f+o=;
+	b=ZJpgGKksERlHxBuiEu+xihqhKSVyTZ5D0KbSUbMhwmyzzMQBnwRUHZ2OUdw4a0cUWxJX
+	 skOIlemVnoEohABoY/7cHP3zHCRR9wkEdR0tr9uBbBDAuYVA+2diG7lf2tQaUqjjVtqVb
+	 CsmLJbu3DB44Y8v0uAEAQoS1KahlXNu0UdLx1S4NgL9DtMnVcaHlhkVJi2RKlkI63OTVI
+	 eV+zXPuT7NuHz+CR04300LC2qooxz5TPJwUYx3RPA3lVOnxycoJwN4W6xOXtMEy7W5RRc
+	 KPIFULgkrMTKoAsZtZMSMdgKGAM+Ya5APek6gwTmFVAHdgcv+ZC+Oiye/e0E2k1qabw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=b6YVa2d0;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ev2MwrbB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB4D606A31F;
-	Sat,  5 Dec 2026 23:40:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFB4D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B2FA606A31F
+	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 23:43:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=b6YVa2d0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796514010; bh=mzDd54eyavNwsoIkgbLsJpy6moiGLVVyrTZb0IlqzR0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=b6YVa2d0mZTFw+jbeIZJUTJ+9D+DBVEnEabC6elDCjjX7s9BUpEQvD6Eo7zNWN4Wx
-	 XGFKxayC8dy8jNoM0YwS8QRHDDvWRfsvMbYyZXwUMY1Z+OKOvbUV1iunJv1KAdlmOZ
-	 7OOo37dTxy+0mzEZLfuCeirsLSB9KslcAM9LDEHY8i9DQ1wlZ5XHQ1tJyyifsYuoqH
-	 ELinXsRMr3Necm35/d7jv39QYUmh4bGnvllMJPgz55Bk1xHfLRf1mnLgHGgDR3sg2j
-	 DyG9HtxUXlAC7tgnFoTcRRsy3ZWoy7+YMHFjuhMB8xJquzQnFJsFT6AFW1wJY3uVOg
-	 dN5WugklidBGQ==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 6997544C011A;
-	Sun,  6 Dec 2026 00:40:08 +0100 (CET)
-Message-ID: <fa2825eb-5e1e-4028-8a2d-8e877449d4d4@corp.free.fr>
-Date: Sun, 6 Dec 2026 00:40:07 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ev2MwrbB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6F01F0092B;
+	Sat,  5 Dec 2026 23:43:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796514233;
+	bh=uq9XEs69OAiPGXGUCjMdFd+zd2b7E3GMj/WrWRr0f+o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ev2MwrbBVcUBzSIHNKy44L5JKFIL0Ys8shvTX1YeiYvZqx+Hfm31jDw6sT9PC+uEZ
+	 RKXsv5A7lzUgO8Hm/2xtr/R2GvWxy0jWS34ypWWhXIDPj/KPfyx5+pLgWZtgAyCRF2
+	 Vl1MQOicADTyonLxJ/Rr5cWEiRaN7LLCxLuuBwytQe2zduDtRtX4shnVTuAGngjxr8
+	 cuibAKpsmC4eKJF83kKYdB7BwYaG/09JqJY9bYG5C4VmMLxu7MwG1cwdVa7Tw24DLs
+	 bavkcwghbL1h5QtyRmWr0moQRvVRsY+5DyxdJ+5V4AYJOIiszx8rPp53NglFrJQyVm
+	 fC65HLmhgfizg==
+Message-ID: <sashiko-outbox-251998@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma-next v3] RDMA/siw: Fix overflow in inline SGE
+ length check
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrew Stellman" <bugs@stellman-greene.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261205233234.56335-1-bugs@stellman-greene.com>
+References: <20261205233234.56335-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 23:43:52 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -55,58 +59,36 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next V5 1/7] net/mlx5e: Generalize TC <-> IPsec mutual
- exclusion
-To: Tariq Toukan <tariqt@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>, Sabrina Dubroca <sd@queasysnail.net>,
- Willem de Bruijn <willemb@google.com>
-Cc: Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
- Andrea Parri <parri.andrea@gmail.com>, Boris Pismenny <borisp@nvidia.com>,
- Carolina Jubran <cjubran@nvidia.com>, Changyul Lee <lcy8047@gmail.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
- Doruk Tan Ozturk <doruk@0sec.ai>, Dragos Tatulea <dtatulea@nvidia.com>,
- Gal Pressman <gal@nvidia.com>, Jianbo Liu <jianbol@nvidia.com>,
- Joas Antonio dos Santos <joasantonio108@gmail.com>,
- Leon Romanovsky <leon@kernel.org>, open list <linux-kernel@vger.kernel.org>,
- linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
- Patrisious Haddad <phaddad@nvidia.com>, Ralf Lici <ralf@mandelbit.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>
-References: <20261129120331.1910180-1-tariqt@nvidia.com>
- <20261129120331.1910180-2-tariqt@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <20261129120331.1910180-2-tariqt@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+> From: Andrew Stellman <astellman@stellman-greene.com>
+>=20
+> siw_copy_inline_sgl() adds each u32 SGE length to the int running total
+> 'bytes' before checking the total against SIW_MAX_INLINE, so lengths that
+> add up to 2^32 or more can wrap the total to a small value, and memcpy()
+> then copies the full SGE length into the inline area of the send queue
+> entry. With inline SGE lengths of 16 and 0xfffffff8 from a kernel
+> caller, siw_post_send() returns 0 and KASAN reports:
+>=20
+> [   45.087395] =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> [   45.087402] BUG: KASAN: vmalloc-out-of-bounds in siw_copy_inline_sgl.i=
+sra.0+0xdc/0x1e0
+> [   45.087432] Write of size 4294967288 at addr ffff800080069038 by task =
+insmod/418
+>=20
+> [   45.087439] CPU: 4 UID: 0 PID: 418 Comm: insmod Tainted: G           O=
+        7.4.0-rc5 #1 PREEMPT(full)
+> [   45.087442] Tainted: [O]=3DOOT_MODULE
+> [ ... ]
+> OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
+>=20
+> Fixes: 303ae1cdfdf7 ("rdma/siw: application interface")
+> Suggested-by: Bernard Metzler <bernard.metzler@linux.dev>
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 
+Sashiko has reviewed this patch and found no issues.
 
-On 11/29/26 13:03, Tariq Toukan wrote:
-> This means that TC offload will not be able to coexist with any of
-> the currently implemented accel protocols (IPsec, MACsec, PSP).
-
-This exclusion kills offloaded flower on a device with IPsec packet 
-offload. It forces an IPsecGW to forward every decrypted packet on the 
-CPU while the HW can do the job. (it kills the use-case of IPsecGW with 
-full HW data-path).
-
-Could a skip_sw FDB rule on the uplink representor be accepted next to 
-packet offload SA ?
-
-(1) The order matches software. The FDB runs IPsec RX before TC. With 
-packet offload a software filter on the uplink representor also see the 
-decrypted packet.
-
-(2) skip_sw installs the rule in hardware only (explicit setting)
-
-(3) VF representor and tunnel device rules are already accepted in that 
-FDB once the SA are installed.
-
-I can send patches running here for it.
-
--- Alexandre
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205233234.5633=
+5-1-bugs@stellman-greene.com?part=3D1
