@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796487008;
-	b=Xscx0P59gA8BCCpYQPN0+RLwN5Ek5ms6Dh/JO00m9tXURKEC5THUSBkn9jwvyyTKDeo9
-	 U/KSsrBw6IKV9TSvgLcC7DUm7GL8Yuljip6QJKHCocQCH/vEXHRIVW7M5vpOJdYGbFRCd
-	 wovgwjlqwsW5GU69KZaSAhTxPTPsTNjVJFpd47Umcl+lvSizYQLakn6DWr8KnoGxgEJnN
-	 bWKubdtko6Yth5k8MwYgbB5GdQXfHNpLOiqfwfr+tf7qeYu92ROhGcDtI+cn2mdi7lBzy
-	 tEEw4RdWOE2qYNs7ZXeY22Aksi4m2xvwR3Wh0YObE2917fp9xhgg3RHusl9xlFvAeuA==
+	b=rA5Qp2PkRNX+0XFsrLzw9kmaAHptpl79BwaJrEvx/obpyicbCx7+EiXBnrJ5rVGLv21H
+	 L9Ml35HdUJsK7+YRodq8oAOvOsSXH7soYF1LdGIFKoi1ProXssIITNDRKSRGPd3UKckKd
+	 xfvwCXR78Iriiu2FpFH4dYsPHRQRQWM4PAfn5zDEDe8gttAm/kUvdnqljv1DQ9QLpqWpx
+	 T5nA1OzHzFk2/uZSET4dZAnoXaemh+jvfihjCeg9UcNWIFdqFdymWn4zym+cVnLROpmBX
+	 h5PVkgiaaHeq6PwaueaPaOcZgYEEowyPH6cW2U+NYC8oG8modLc9roL61R68f7clDrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796487008;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6btADdYh5/gaP3I9L9H3bFXWn1SqVJBX0MFd8c3OSE8=;
-	b=htnyjLBld7uc88pkfr0h/f+BUMNuz82zhpoxcMPlmgUVELYzaIA16krgmh6QWr/7/dq2
-	 66cSrgYUfUF+J/BPdIverPAYTYD7iEnnFJ14yzBfJC5UkI6bzeslBOBlyf3BAiS4PAOSW
-	 9+9bq250L6KcTr4tYjYWd12JN2mWehbnQeSvCKju+VmZbLPvOkvdpevK9RBAUGt2Rvb/Z
-	 VAnCpORkl1wUv2hJMcIVSXBjhDSg7P0swULGb80w97ov3xw91GfdADekw/8QXbo7Ec9ai
-	 CLEsDseFQHmc5hYlyU50m0P6XZZCxaa4YACXrAhGROlB6fHbYHVrNFBww26Gw908cLw==
+	bh=tYRV6B9eGDh5+9NjeW+0xaJdf8rJ6rcLqW1BXaUVrRE=;
+	b=UCfTjpVP8BwfLBV9KDTx8WUXK+W7dZ9m7c9k/KiFReiHSZAwXLHdv062yx4ntwI0DJGW
+	 NVmX6lspnL7QAzVvTEzlBcqeO9QoioqB7Tsy588TxqYSzDd3PN61P2pb13otz86PevGPn
+	 aDGHOidlj939twzUYGr9f8gUGTm/cl4AckcOLL/0zxnk/BKe1DVjLotisUWaqVCh91qpt
+	 PWuHJEnWwHl/3YVQ5OIKE9FacszF6yBRX4fCSwcwlsiy4iiIhlSbqmesBq1EgHBYhCkGS
+	 xJAcMN0gbhnUmWjuWW3KTYLuiaT+eC3+zhN6Zz4l3qFNijl3X5rHLOfvAG077MnBeyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ei1W+vNW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PgofCBT8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA11606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB73606A338
 	for <linux-rdma@vger.kernel.org>; Sat,  5 Dec 2026 16:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ei1W+vNW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8C5D1F00A12;
-	Sat,  5 Dec 2026 16:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PgofCBT8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D42E1F00A12;
+	Sat,  5 Dec 2026 16:10:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796487007;
-	bh=6btADdYh5/gaP3I9L9H3bFXWn1SqVJBX0MFd8c3OSE8=;
+	s=k20260515; t=1796487008;
+	bh=tYRV6B9eGDh5+9NjeW+0xaJdf8rJ6rcLqW1BXaUVrRE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ei1W+vNWdFkNIrCuQ/3TnJKkjeiXHp+jQh2lhviFo8atnPUJtR55a7cN4NBvJwCmp
-	 I+YYTXxvvt+HEg0P7sNgeHzVdcZ1bb1PhznfvpLMnN7Ul5bytVaKJjVs+Ry7uNxMY6
-	 hF9Awt3j4qtCqxZif+UPdUHjD2GjDwBCQUbXETCBj5o6S/QWi3oR3snXSHf4/QmF9B
-	 gji/U026GgPXSe7OyRjwXJP6+zUvXpKscmJbDOZTstjFLIFk3cOIghZiLpnUnzz7b9
-	 g78sbxtXPPdTcte9ebIrLTwDUAcDMEFgd5CF7nzR8w+s1nWzlExsUlxiw/rzEkfMOx
-	 tXO5kZC3vL4Jg==
-Message-ID: <sashiko-outbox-251727@kernel.org>
+	b=PgofCBT8vpUM5aRDIB7TvZIdCqaQt0W8ctpqmiH3AuLbuBgkvPGzDqcuBElMi+Xv4
+	 Qpc8ofWG9uoAR66eAK+RAb1qJOsUF1n2e4sYotLtjhvCjZA2eKc8DmSycmoWCeGKZB
+	 RwbvaTSszGROL9pf81xHBcNnkYN8mr2nu2qFeN522qSV5DmBIkp8cWBNZg7Pe+UHIC
+	 BoygngF+LD+GqzlajLw710keKYHCgjXt8aHPSQZYEp4IzVtdfUlboSDmm136cgBoPc
+	 oAtYasLcfKOCeoWo7I/fUP+fDhP/uLgx/N3IenswFdZxqQvHoQeO+H0LnjzJZAurwj
+	 x7jontUSzWeAg==
+Message-ID: <sashiko-outbox-251728@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RDMA v2 03/13] RDMA/bng_re: Add support verbs
+Subject: Re: [RDMA v2 04/13] RDMA/bng_re: Add ucontext/mmap verbs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Siva Reddy Kallam" <siva.kallam@broadcom.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261204155249.1002019-4-siva.kallam@broadcom.com>
+In-Reply-To: <20261204155249.1002019-5-siva.kallam@broadcom.com>
 References: <20261204155249.1002019-1-siva.kallam@broadcom.com>
- <20261204155249.1002019-4-siva.kallam@broadcom.com>
+ <20261204155249.1002019-5-siva.kallam@broadcom.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 16:10:07 +0000
+Date: Sat, 05 Dec 2026 16:10:08 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -62,170 +62,164 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] RDMA/bng_re: bng_re_query_device() ignores udata instead of
-  ib_no_udata_io()
-- [Low] RDMA/bng_re: missing MAINTAINERS entry for
-  include/uapi/rdma/bng_re-abi.h
-- [Low] RDMA/bng_re: commit message lists absent bng_re_process_mad()
-- [Low] RDMA/bng_re: unlocked plain read of netdev->mtu in
-  bng_re_query_port()
-- [Low] RDMA/bng_re: unused static const bng_re_dev_ops breaks W=3D1
-  builds
+- [Medium] RDMA/bng_re: doorbell page size mismatch between DPI math and
+  FW init
+- [Medium] RDMA/bng_re: silently ignores short udata input in
+  bng_re_alloc_ucontext()
+- [Medium] RDMA/bng_re: missing trailing zero-fill on response in
+  bng_re_alloc_ucontext()
+- [Medium] RDMA/bng_re: unratelimited KERN_ERR log flooding in
+  bng_re_alloc_ucontext()
+- [Low] RDMA/bng_re: wrong printk format specifiers in
+  bng_re_dealloc_dpi()
 --
 
-commit 0d67aa9f4a9f7c944ce5b1c43677b8883c5379ce
-Author: Usman Ansari <usman.ansari@broadcom.com>
+commit 511e878f370833248f60a01e5aa8d21ada2aaf78
+Author: Siva Reddy Kallam <siva.kallam@broadcom.com>
 
-> RDMA/bng_re: Add support verbs
->
-> This patch adds below verbs.
-> - bng_re_query_device
-> - bng_re_modify_device
-> - bng_re_query_fw_str
-> - bng_re_query_port
-> - bng_re_get_link_layer
-> - bng_re_get_port_immutable
-> - bng_re_process_mad
-> - bng_re_query_pkey
->
-> Signed-off-by: Usman Ansari <usman.ansari@broadcom.com>
-> Signed-off-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
+RDMA/bng_re: Add ucontext/mmap verbs
+
+This patch adds ucontext allocation, deallocation, disassociation, and
+mmap verbs to the bng_re driver, along with DPI allocation and
+deallocation helpers and the ucontext UAPI definitions.
+
+> diff --git a/drivers/infiniband/hw/bng_re/bng_res.c b/drivers/infiniband/=
+hw/bng_re/bng_res.c
+> index c5f9fff56726d..6fbe88001eba4 100644
+> --- a/drivers/infiniband/hw/bng_re/bng_res.c
+> +++ b/drivers/infiniband/hw/bng_re/bng_res.c
+
+[ ... ]
+
+> +int bng_re_dealloc_dpi(struct bng_re_res *res,
+> +		       struct bng_re_dpi *dpi)
+> +{
+> +	struct bng_re_dpi_tbl *dpit =3D &res->dpi_tbl;
+> +	int rc =3D 0;
+> +
+> +	mutex_lock(&res->dpi_tbl_lock);
+> +	if (dpi->bit >=3D dpit->max) {
+> +		dev_warn(&res->pdev->dev,
+> +			 "Invalid DPI? dpi =3D %d, bit =3D %d\n",
+> +			 dpi->dpi, dpi->bit);
+> +		rc =3D -EINVAL;
+> +		goto release;
+> +	}
+> +
+> +	/* Check ownership first so a repeated free cannot unmap anything */
+> +	if (test_and_set_bit(dpi->bit, dpit->tbl)) {
+> +		dev_warn(&res->pdev->dev,
+> +			 "Freeing an unused DPI? dpi =3D %d, bit =3D %d\n",
+> +			 dpi->dpi, dpi->bit);
+> +		dev_warn(&res->pdev->dev,
+> +			 "umdbr =3D %lld, dbr =3D %p, type =3D %d\n",
+> +			 dpi->umdbr, dpi->dbr, dpi->type);
+> +		dev_warn(&res->pdev->dev,
+> +			 "dpit max =3D %d, priv_db =3D %p\n",
+> +			 dpit->max, dpit->priv_db);
 
 [Severity: Low]
-Does the commit message match what this patch actually changes?
+Should these dev_warn() calls use unsigned format specifiers?  dpi->dpi,
+dpi->bit, and dpit->max are u32 (so a repeated free after setting dpi->bit
+to U32_MAX prints bit =3D -1 with %d instead of %u), and dpi->umdbr is a u64
+BAR address that should use %#llx or %llu rather than %lld.
 
-The list includes bng_re_process_mad, which is neither implemented nor
-wired into bng_re_dev_ops.  The message also omits the new UAPI header
-include/uapi/rdma/bng_re-abi.h, the RDMA_DRIVER_BNG_RE addition in
-include/uapi/rdma/ib_user_ioctl_verbs.h, and the rename of max_qp_wqes
-to max_sq_wqes in bng_sp.c and bng_sp.h.
-
-[ ... ]
-
-> diff --git a/drivers/infiniband/hw/bng_re/bng_dev.c b/drivers/infiniband/=
-hw/bng_re/bng_dev.c
-> index f5b80b1129ad6..bb29c0f0b2bac 100644
-> --- a/drivers/infiniband/hw/bng_re/bng_dev.c
-> +++ b/drivers/infiniband/hw/bng_re/bng_dev.c
+> diff --git a/drivers/infiniband/hw/bng_re/bng_res.h b/drivers/infiniband/=
+hw/bng_re/bng_res.h
+> index cc1872f3ab54d..b43827ee1b184 100644
+> --- a/drivers/infiniband/hw/bng_re/bng_res.h
+> +++ b/drivers/infiniband/hw/bng_re/bng_res.h
 
 [ ... ]
 
-> @@ -17,11 +18,25 @@
->  #include "bng_debugfs.h"
->  #include "bng_re_mpc_roce.h"
->  #include "bng_xid.h"
-> +#include "bng_verbs.h"
-> =20
->  MODULE_AUTHOR("Siva Reddy Kallam <siva.kallam@broadcom.com>");
->  MODULE_DESCRIPTION(BNG_RE_DESC);
->  MODULE_LICENSE("Dual BSD/GPL");
-> =20
-> +static const struct ib_device_ops bng_re_dev_ops =3D {
-> +	.owner			=3D THIS_MODULE,
-> +	.driver_id              =3D RDMA_DRIVER_BNG_RE,
-> +	.uverbs_abi_ver         =3D BNG_RE_ABI_VERSION,
-> +	.query_device		=3D bng_re_query_device,
-> +	.modify_device		=3D bng_re_modify_device,
-> +	.get_dev_fw_str		=3D bng_re_query_fw_str,
-> +	.query_port		=3D bng_re_query_port,
-> +	.get_link_layer		=3D bng_re_get_link_layer,
-> +	.get_port_immutable	=3D bng_re_get_port_immutable,
-> +	.query_pkey		=3D bng_re_query_pkey,
-> +};
+> +/*
+> + * HW doorbell page size. bnge does not program db_page_size through
+> + * HWRM_FUNC_CFG, so firmware uses its 4KB default. DPI numbers are in
+> + * units of this size, independent of the CPU PAGE_SIZE; each DPI handed
+> + * to user space still owns a full CPU page so mappings never overlap.
+> + */
+> +#define BNG_RE_DB_PAGE_SIZE	SZ_4K
 
-[Severity: Low]
-Will this unused static const bng_re_dev_ops break W=3D1 builds with
-CONFIG_WERROR=3Dy?
+[Severity: Medium]
+Does hardcoding BNG_RE_DB_PAGE_SIZE to SZ_4K conflict with the doorbell
+page size programmed into RoCE firmware?
 
-Nothing in bng_dev.c references bng_re_dev_ops until commit "RDMA/bng_re:
-Register with ib-core" passes it to ib_set_device_ops(), so W=3D1 builds
-emit -Wunused-const-variable across intermediate patches in the series.
-Deferring the definition to that commit, or marking it __maybe_unused
-until then, keeps every patch bisect-clean.
+bng_re_init_rcfw() configures firmware to use host PAGE_SIZE instead of
+the 4KB default:
 
-[ ... ]
+drivers/infiniband/hw/bng_re/bng_fw.c:bng_re_init_rcfw() {
+	...
+	req.log2_dbr_pg_size =3D cpu_to_le16(PAGE_SHIFT -
+					   BNG_FW_DBR_BASE_PAGE_SHIFT);
+	...
+}
+
+On hosts where PAGE_SIZE > 4KB (such as 64KB arm64), DPI numbers computed
+in bng_res_alloc_dpi_tbl() and bng_re_alloc_dpi() in 4KB units disagree
+with firmware's doorbell page size by PAGE_SIZE / SZ_4K, so user DPIs
+passed to firmware are mis-indexed or rejected.
 
 > diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.c b/drivers/infiniban=
 d/hw/bng_re/bng_verbs.c
-> new file mode 100644
-> index 0000000000000..6750dfa4a1680
-> --- /dev/null
+> index 6750dfa4a1680..45ade397342aa 100644
+> --- a/drivers/infiniband/hw/bng_re/bng_verbs.c
 > +++ b/drivers/infiniband/hw/bng_re/bng_verbs.c
 
 [ ... ]
 
-> +int bng_re_query_device(struct ib_device *ibdev,
-> +			struct ib_device_attr *ib_attr,
-> +			struct ib_udata *udata)
-> +{
-> +	struct bng_re_dev *rdev =3D to_bng_re_dev(ibdev, ibdev);
-> +	struct bng_re_dev_attr *dev_attr =3D rdev->dev_attr;
+> +	if (udata->inlen >=3D sizeof(ureq)) {
+> +		rc =3D ib_copy_from_udata(&ureq, udata, sizeof(ureq));
+> +		if (rc)
+> +			return rc;
+> +		if (udata->inlen > sizeof(ureq) &&
+> +		    !ib_is_udata_cleared(udata, sizeof(ureq),
+> +					 udata->inlen - sizeof(ureq)))
+> +			return -EOPNOTSUPP;
+> +		if (ureq.comp_mask & ~BNG_RE_COMP_MASK_REQ_UCNTX_SUPPORTED)
+> +			return -EOPNOTSUPP;
+> +	}
 
 [Severity: Medium]
-Should bng_re_query_device() call ib_no_udata_io(udata) instead of ignoring
-udata?
+Can a truncated non-empty udata buffer bypass input validation here?
 
-ib_uverbs_ex_query_device() passes user-supplied driver_udata directly to
-query_device().  Without ib_no_udata_io(udata), non-zero provider input is
-silently accepted instead of returning -EOPNOTSUPP, and any provider output
-buffer is left unzeroed, locking broken udata semantics into ABI version 1.
+When 0 < udata->inlen < sizeof(ureq) (such as a 4-byte payload via uverbs
+write()), this block is skipped and the call succeeds instead of returning
+-EINVAL.
 
-Once all udata-taking ops follow the udata helpers, bng_re_dev_ops should
-also set .uverbs_robust_udata =3D true per commit 613713f251c8 ("RDMA: Add
-IB_UVERBS_CORE_SUPPORT_ROBUST_UDATA").
+Using if (udata->inlen) with ib_copy_validate_udata_in_cm() rejects short
+inputs while keeping the trailing-zero and comp_mask checks.
 
 [ ... ]
 
-> +int bng_re_query_port(struct ib_device *ibdev, u32 port_num,
-> +		      struct ib_port_attr *port_attr)
-> +{
-> +	struct bng_re_dev *rdev =3D to_bng_re_dev(ibdev, ibdev);
-> +	struct bng_re_dev_attr *dev_attr =3D rdev->dev_attr;
-> +	int rc;
+> +	rc =3D ib_copy_to_udata(udata, &resp, min(udata->outlen, sizeof(resp)));
 
-[ ... ]
+[Severity: Medium]
+Does this leave trailing userspace response bytes unzeroed when
+udata->outlen > sizeof(resp)?
 
-> +	port_attr->max_mtu =3D IB_MTU_4096;
-> +	port_attr->active_mtu =3D iboe_get_mtu(rdev->netdev->mtu);
+The RDMA udata ABI contract requires zero-filling any response bytes beyond
+sizeof(resp) so newer userspace expecting an extended bng_re_uctx_resp does
+not read uninitialized bytes from its output buffer.  Switching to
+ib_respond_udata(udata, resp) handles the copy and trailing clear_user().
 
-[Severity: Low]
-Can this plain read of rdev->netdev->mtu race with concurrent MTU updates?
+> +	if (rc) {
+> +		ibdev_err(ibdev, "Failed to copy user context");
+> +		rc =3D -EFAULT;
+> +		goto copy_udata_fail;
+> +	}
 
-bng_re_query_port() runs without rtnl_lock(), while __netif_set_mtu()
-updates dev->mtu via WRITE_ONCE() and expects lockless readers to pair
-with READ_ONCE().  Using READ_ONCE(rdev->netdev->mtu) avoids a KCSAN data
-race and potential load tearing.
+[Severity: Medium]
+Can an unprivileged user flood the kernel log with this unratelimited
+ibdev_err()?
 
-[ ... ]
+Supplying an unwritable outbuf fails GET_CONTEXT without installing
+ufile->ucontext, so a single open uverbs fd can repeat the call in a tight
+loop and emit a KERN_ERR line every time.  The unratelimited dev_err() in
+bng_re_get_user_dpi() has the same issue once DPIs are exhausted.
 
-> diff --git a/include/uapi/rdma/bng_re-abi.h b/include/uapi/rdma/bng_re-ab=
-i.h
-> new file mode 100644
-> index 0000000000000..cea056dc8610d
-> --- /dev/null
-> +++ b/include/uapi/rdma/bng_re-abi.h
-> @@ -0,0 +1,12 @@
-> +/* SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-2-=
-Clause) */
-> +/* Copyright (c) 2025 Broadcom */
-> +
-> +#ifndef __BNG_RE_UVERBS_ABI_H__
-> +#define __BNG_RE_UVERBS_ABI_H__
-> +
-> +#include <linux/types.h>
-> +#include <rdma/ib_user_ioctl_cmds.h>
-> +
-> +#define BNG_RE_ABI_VERSION	1
-> +
-> +#endif /* __BNG_RE_UVERBS_ABI_H__*/
-
-[Severity: Low]
-Should this new UAPI header also be added to MAINTAINERS?
-
-The BROADCOM 800 GIGABIT ROCE DRIVER section in MAINTAINERS only lists
-drivers/infiniband/hw/bng_re/, so scripts/get_maintainer.pl will not map
-patches touching include/uapi/rdma/bng_re-abi.h to the driver maintainer.
+Switching to ib_respond_udata() (which logs EFAULT with ibdev_dbg()) and
+downgrading or ratelimiting the bng_re_get_user_dpi() message avoids both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204155249.1002=
-019-1-siva.kallam@broadcom.com?part=3D3
+019-1-siva.kallam@broadcom.com?part=3D4
