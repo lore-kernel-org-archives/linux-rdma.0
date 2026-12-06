@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796556563;
-	b=TlfM0GYdW7H/Ojf7ntWMpP2OZC0d38H1CAhbF/BNpBhjmBQA1NkVWw2vJ9caTG6HdZN4
-	 WnaMj4hQYvKAo/pPgsvENoiyBSkCNmk54NDY+IuhEhJYwZNTU9zsurlf47LVaBRg+Jl42
-	 hIKvq+zdB8x3n5+dNQsYBICt4vCVO10wpZtri7by7dEoHKKdtFVcd+u65qRzekxR4uqvU
-	 yvKSA7YOeUmdIPVKkmFGqlfcEhYAXNTMfx+LAFr8Y7avHppJ97nKzEj237uUiO9YnDuPZ
-	 lyJyud3P0rfHvZBZhvKwBWYSpFvSJ4kiBuxCwui9M8dD7Ate0tvnY4UM6FmpOW/e9Bg==
+	t=1796559944;
+	b=Jed5+87zgo8Fc0G+/HRMQCkyUsMwDyv6t2fuwRvRetf9+QzV/D53PFdfkOvMmPXy6BKm
+	 IHWEEj5hZDSyr/EmigqH0YY6Z+ZSBKETZwhUCFoPmJtwgYln4ISYPPQMeCLVq1WV40dMQ
+	 aALIy5EarTMm51VPG32RtJPJM+hw6Ls8s07ltuFGnLapyXyg8+x7FFdJZfJps2L3KmGso
+	 0xYynirwGq4r6qKWLIcy0Fn9xB3Ei9r5eKFtgAufFg8so78mHbtDOCN5+7tfm34EwT34A
+	 EveOWDOvPLZkepEGMCPTIWhBEBvwjHbvxxg5ygf5LqcIK+vjOJLmGb+ACy29hQgqhQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796556563;
-	h=DMARC-Filter:DKIM-Signature:Cc:From:Subject:Mime-Version:References:
-	 Date:User-Agent:Received:To:X-Lms-Return-Path:X-Original-From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:Message-Id;
-	bh=HVULrFscDtIybfhCaephQxubixaLD8a6XHODR49TiZw=;
-	b=ELiFBHJoVIWZ6fH4T1mBAZDZ4Z7+ptG+dJTH+FcDYKbCb/wtAFJpC0dW/utzxrg53QDq
-	 02qBuXBeTmYWDDYqS5gTLAT9uHjlMxFO7MX0vZvmLiTLY8KwBMzc3hYEqLZo7Ry4pqmYv
-	 EvwasqA4HQw6nviBc+xV8XTPthn789Y5ZalONsWA6k5vId2H23rBiPXBFDs4ConxG++Y7
-	 5zOI7GKxhiaP0MR863kAPfmJsnPpKqK0Tzf9sp06ogNoz4fzrjJyyHMNIO2ZuatblplrB
-	 g6AmdnQCxWeyzwWaNe07V5G1ZmRrsDCPAVZgUqo7GYkDRfouwl411553/Sd0vLFqj6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796559944;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MaisRExKvEbZrUrFUK0PQFwy6kGZY9P13J7i6LXJT3U=;
+	b=wBKau6GIp4+iEnbA0aCUoh4hBctgBXZO8XkSrKnNQytIznKjCtfTy2tZfIuE0e6A1vzU
+	 AR7NafZzKPnMpYuRdn315K1XuDpYQ/jnQQ1xIm6dvhjJiIhMFge5LM7NtBm2zrsIG5Arh
+	 vu2sQexAi1I9EIZ0q2Un0xTyhjaNa9tczSBlnLZ3fBvlD6PgElPLCUgA/pCF74GONHP1L
+	 FHFxrvEyCnPs5F1F9m5nx4JU3+MHkHCs4LsIIomQrwIUowVNPhn1LiafRlybFB0fDHCrG
+	 pKPfVX3zAXeWgfBk1xaaXZL2Pny0fxMMPWMvGBPGU7Ojdhp9TvjMO+TlOTM6G6yYmYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=HxK+YQ6V;
-	arc=none smtp.remote-ip=209.127.231.38
-Received: from va-2-38.ptr.blmpb.com (va-2-38.ptr.blmpb.com [209.127.231.38])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tuDATWVs;
+	arc=none smtp.remote-ip=95.215.58.56
+Received: from mta1.migadu.com (out-56.mta1.migadu.com [95.215.58.56])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9793A606A322
-	for <linux-rdma@vger.kernel.org>; Sun,  6 Dec 2026 11:29:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9793A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D355606A31F
+	for <linux-rdma@vger.kernel.org>; Sun,  6 Dec 2026 12:25:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D355606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=HxK+YQ6V
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1796556556; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=HVULrFscDtIybfhCaephQxubixaLD8a6XHODR49TiZw=;
- b=HxK+YQ6VoHmN5+PcYTfwnmbaH2bCa3F1qSfzTBIeeNFdSOvUTdMGb/bpLK9Y/ONCkwfdZX
- y5nXPXPYfdPwhOBkhHpvxtMFb9jvwM72YJmDGUM2JMWiED/trZ7Psqhi8EF/lbZiLIUe/X
- lHOVdwct8OC8f3n3kAMmoqa/4UrYlnXhCcjJpSTyXm3OLpSd4Nb0KW0cTxc3iV8HIgLdWd
- 5+Svbd/iJJf/norY5EYPGFdpVbhzuKpAAGdENAwKohpMbfEG1GOAtRm7d9TdXym6rcn1kk
- mx8FjTarduebqgZO9GxofPx3HrT6mTXZ/d8hmnisdNvIJ8rtrvsulYxeSz5NBA==
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
-	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
-	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
-From: "Xin Tian" <tianx@yunsilicon.com>
-Subject: Re: [PATCH v2 11/11] net/xsc: add the receive path
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tuDATWVs
+X-Envelope-To: linux-rdma@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ai0kmiSskTUteG7ISphhc5QGY9Y7u60xsosbeO+lyAo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796559941; v=1; x=1797164741;
+ b=tuDATWVs1Da7GYszIt58eZMT10hSOuNmxWYcInunEfk3KveB9+MgQZ9gX5Ee2j2lh8i3XJVi
+ S1tuMEctYRnoClGqM6U+BZFCvGjmR/14EhrxKwuf3lsbMspAzfu8ikGWiP+SJ4v3WftD5uePkmA
+ choU9Pj+p9lcTiYiyrksrvgQ=
+X-Envelope-To: linux-rdma@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1addb9ae797e6a76;
+	Sun, 06 Dec 2026 12:25:30 +0000
+X-Mizu-Trace-ID: 1addb9ae797e6a76
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <eace10c4-764c-4d06-965c-c66d5322c925@linux.dev>
+Date: Sun, 6 Dec 2026 13:25:27 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,556 +57,145 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261126145742.70868-12-tianx@yunsilicon.com> <179579508593.3135.4625762216890263591@kernel.org>
-Date: Sun, 6 Dec 2026 19:29:04 +0800
+MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 19:29:13 +0800
-To: <netdev-bot+sashiko@kernel.org>
-X-Lms-Return-Path: <lba+26b15470a+4e8538+vger.kernel.org+tianx@yunsilicon.com>
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
-In-Reply-To: <179579508593.3135.4625762216890263591@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <24b5943d-125c-465a-ab74-d5b1bb1f2519@yunsilicon.com>
+Subject: Re: [PATCH rdma-next v3] RDMA/siw: Fix overflow in inline SGE length
+ check
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261205233234.56335-1-bugs@stellman-greene.com>
+From: Bernard Metzler <bernard.metzler@linux.dev>
+In-Reply-To: <20261205233234.56335-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 11/27/2026 11:58 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 12 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 2 =C2=B7 Medium: 6 =C2=B7 Low: 4
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] xsc_skb_from_cqe() builds each RX skb with napi_build_skb(va,
->    XSC_SKB_FRAG_SZ(cqe_bcnt)), where cqe_bcnt is the packet length=E2=80=
-=A6
-> - [High] In xsc_eth_alloc_rq(), if kvzalloc_node() for prq->wqe.di fails,
->    the code does goto err_destroy_wq while ret still holds 0 from the=E2=
-=80=A6
-> - [Medium] xsc_eth_napi_poll() calls xsc_eth_post_rx_wqes(rq) on every
->    poll, including polls with budget =3D=3D 0.
-> - [Medium] When xsc_alloc_rx_wqes() fails, xsc_eth_post_rx_wqes() returns
->    true from inside its do/while loop.
-> - [Medium] xsc_eth_build_queue_param() clamps the SQ depth to its CQ:
->    sq_size =3D min(BIT(log_max_qp_depth), XSC_SQCQ_ELE_NUM).
-> - [Medium] In xsc_eth_open_cq(), the CQ becomes reachable from the EQ IRQ
->    path before its NAPI context exists.
-> - [Medium] xsc_eth_open_channels() calls
->    napi_enable(&adapter->channel.napi) before=E2=80=A6
-> - [Medium] net/xsc: unconditional TX CQ doorbell MMIO write in
->    xsc_poll_tx_cq()
-> - [Low] The commit message only mentions the RX path and a shared NAPI
->    poll.
-> - [Low] In xsc_skb_from_cqe(), net_prefetch(va +
->    SKB_DATA_ALIGN(sizeof(struct skb_shared_info))) does not match this=E2=
-=80=A6
-> - [Low] xsc_dump_error_rqcqe() prints u32 values (rq->cq.xcq.cqn,
->    xsc_cqwq_get_ci(), rq->rqn) with %d and the QP id with %lu.
-> - [Low] In xsc_eth_deactivate_channel(), XSC_ETH_RQ_STATE_ENABLED is
->    cleared, then synchronize_net() runs, then napi_disable().
->
-> --
->
-> net/xsc: add the receive path
->
-> This patch adds the RX path for the xsc driver. It builds linear skbs
-> from page pool pages on RQ completions. A single NAPI context per
-> channel polls both the TX and RX completion queues, and the CQ completion
-> callback is wired to schedule it.
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/main.c b/drivers/ne=
-t/ethernet/yunsilicon/xsc/net/main.c
->> index 8eda3c8b12f25..e7b0871c1ccb7 100644
->> --- a/drivers/net/ethernet/yunsilicon/xsc/net/main.c
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/main.c
->> @@ -106,6 +106,13 @@ static void xsc_eth_cq_error_event(struct xsc_core_=
-cq *xcq,
->>   		   "Eth catch CQ ERROR: %x, cqn: %d\n", event, xcq->cqn);
->>   }
->>  =20
->> +static void xsc_eth_comp(struct xsc_core_cq *xcq)
->> +{
->> +	struct xsc_cq *cq =3D container_of(xcq, struct xsc_cq, xcq);
->> +
->> +	napi_schedule(cq->napi);
->> +}
->> +
-> [ ... ]
->
->> @@ -204,6 +212,7 @@ static int xsc_eth_open_cq(struct xsc_channel *c,
->>  =20
->>   	xsc_arm_cq(pcq->xdev, pcq->xcq.cqn, pcq->wq.cc, 0);
->>  =20
->> +	pcq->napi =3D &c->napi;
->>   	pcq->channel =3D c;
->>  =20
->>   	return 0;
-> [Severity: Medium]
-> Can xsc_eth_comp() run before cq->napi is valid? This is the order of
-> operations:
->
->    xsc_eth_alloc_cq()
->      core_cq->comp =3D xsc_eth_comp;
->    xsc_eth_set_cq()
->      CQ inserted into cq_table
->    xsc_arm_cq()
->      CQ armed
->    pcq->napi =3D &c->napi;   (no barrier)
->    ...
->    xsc_eth_open_channel()
->      netif_napi_add(adapter->netdev, &c->napi, xsc_eth_napi_poll);
->
-> A COMP or INTERNAL_ERROR EQE for this CQN can arrive before pcq->napi is
-> assigned. In that case xsc_eth_comp() calls napi_schedule(NULL) from
-> hardirq context.
->
-> A second window exists after the pointer is set but before
-> netif_napi_add() runs. Then napi_schedule_prep() succeeds on the zeroed
-> state and queues a napi with a NULL ->poll. The later netif_napi_add()
-> then reinitializes a poll_list that is still linked.
->
-> The normal open sequence does not post work to these CQs this early, so
-> a stale or spurious EQE would be needed. Would it be safer to set
-> cq->napi and call netif_napi_add() before the CQs are created and armed?
+On 06.12.2026 00:32, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> siw_copy_inline_sgl() adds each u32 SGE length to the int running total
+> 'bytes' before checking the total against SIW_MAX_INLINE, so lengths that
+> add up to 2^32 or more can wrap the total to a small value, and memcpy()
+> then copies the full SGE length into the inline area of the send queue
+> entry. With inline SGE lengths of 16 and 0xfffffff8 from a kernel
+> caller, siw_post_send() returns 0 and KASAN reports:
+> 
+> [   45.087395] ==================================================================
+> [   45.087402] BUG: KASAN: vmalloc-out-of-bounds in siw_copy_inline_sgl.isra.0+0xdc/0x1e0
+> [   45.087432] Write of size 4294967288 at addr ffff800080069038 by task insmod/418
+> 
+> [   45.087439] CPU: 4 UID: 0 PID: 418 Comm: insmod Tainted: G           O        7.4.0-rc5 #1 PREEMPT(full)
+> [   45.087442] Tainted: [O]=OOT_MODULE
+> [   45.087443] Hardware name: linux,dummy-virt (DT)
+> [   45.087445] Call trace:
+> [   45.087449]  show_stack+0x18/0x24 (C)
+> [   45.087458]  dump_stack_lvl+0x60/0x80
+> [   45.087461]  print_report+0x17c/0x4d8
+> [   45.087464]  kasan_report+0xbc/0x124
+> [   45.087473]  kasan_check_range+0x100/0x1a8
+> [   45.087475]  __asan_memcpy+0x54/0xa0
+> [   45.087477]  siw_copy_inline_sgl.isra.0+0xdc/0x1e0
+> [   45.087480]  siw_post_send+0x8cc/0x1900
+> [   45.087483]  siw050_init+0x2a0/0x1000 [siw050_kclient]
+> [   45.087487]  do_one_initcall+0xd0/0x320
+> [   45.087490]  do_init_module+0x22c/0x6d0
+> [   45.087495]  load_module+0x3ac4/0x4dec
+> [   45.087496]  init_module_from_file+0x164/0x180
+> [   45.087498]  __arm64_sys_finit_module+0x334/0x740
+> [   45.087500]  invoke_syscall+0x74/0x2c0
+> [   45.087505]  el0_svc_common.constprop.0+0xac/0x230
+> [   45.087507]  do_el0_svc+0x40/0x58
+> [   45.087509]  el0_svc+0x38/0xa0
+> [   45.087522]  el0t_64_sync_handler+0xa0/0xe4
+> [   45.087524]  el0t_64_sync+0x198/0x19c
+> 
+> [   45.087527] The buggy address belongs to a 1-page vmalloc region starting at 0xffff800080069000 allocated at vcalloc_noprof+0x20/0x40
+> [   45.087539] The buggy address belongs to the physical page:
+> [   45.087541] page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1270e8
+> [   45.087545] flags: 0xbfffe0000000000(node=0|zone=2|lastcpupid=0x1ffff)
+> [   45.087549] raw: 0bfffe0000000000 0000000000000000 dead000000000122 0000000000000000
+> [   45.087550] raw: 0000000000000000 0000000000000000 00000001ffffffff 0000000000000000
+> [   45.087551] page dumped because: kasan: bad access detected
+> 
+> [   45.087552] Memory state around the buggy address:
+> [   45.087553]  ffff800080069280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+> [   45.087554]  ffff800080069300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+> [   45.087555] >ffff800080069380: 00 00 00 00 00 00 00 00 f8 f8 f8 f8 f8 f8 f8 f8
+> [   45.087555]                                            ^
+> [   45.087556]  ffff800080069400: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+> [   45.087559]  ffff800080069480: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+> [   45.087560] ==================================================================
+> 
+> Make the running total a u64 so it can't wrap; such a work request now
+> fails with -EINVAL instead of being posted.
+> 
+> The issue was found by Claude Opus 5.5 running Quality Playbook, an
+> LLM-driven code review tool:
+> https://github.com/andrewstellman/quality-playbook
+> The fix was drafted with OpenAI GPT-6 (Codex), this changelog with
+> OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
+> 
+> Fixes: 303ae1cdfdf7 ("rdma/siw: application interface")
+> Suggested-by: Bernard Metzler <bernard.metzler@linux.dev>
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> v3: Cast the return value to int, as Bernard Metzler suggested. No
+> functional change; the test results below are from v2.
+> v2: Make 'bytes' a u64 instead of checking before the addition, as
+> Bernard Metzler suggested.
+> https://lore.kernel.org/r/20261205150402.97273-1-bugs@stellman-greene.com
+> v1: https://lore.kernel.org/r/20261202165018.50109-1-bugs@stellman-greene.com
+> 
+> Tested on mainline 19cc08c1a6a6 (7.4.0-rc5) in arm64 QEMU with KASAN
+> and CONFIG_RDMA_SIW=y, using an out-of-tree module that posts an inline
+> IB_WR_SEND: SGE lengths 16 and 0xfffffff8 got -EINVAL with bad_wr set
+> and no KASAN report, and a 16 + 8 byte inline send returned 0.
+> 
+> A reproducer is available on request.
+> 
+>   drivers/infiniband/sw/siw/siw_verbs.c | 13 ++++++-------
+>   1 file changed, 6 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/infiniband/sw/siw/siw_verbs.c b/drivers/infiniband/sw/siw/siw_verbs.c
+> index 80ef4cb95f..95896b6f5e 100644
+> --- a/drivers/infiniband/sw/siw/siw_verbs.c
+> +++ b/drivers/infiniband/sw/siw/siw_verbs.c
+> @@ -657,7 +657,8 @@ static int siw_copy_inline_sgl(const struct ib_send_wr *core_wr,
+>   {
+>   	struct ib_sge *core_sge = core_wr->sg_list;
+>   	void *kbuf = &sqe->sge[1];
+> -	int num_sge = core_wr->num_sge, bytes = 0;
+> +	int num_sge = core_wr->num_sge;
+> +	u64 bytes = 0;
+>   
+>   	sqe->sge[0].laddr = (uintptr_t)kbuf;
+>   	sqe->sge[0].lkey = 0;
+> @@ -668,20 +669,18 @@ static int siw_copy_inline_sgl(const struct ib_send_wr *core_wr,
+>   			continue;
+>   		}
+>   		bytes += core_sge->length;
+> -		if (bytes > SIW_MAX_INLINE) {
+> -			bytes = -EINVAL;
+> -			break;
+> -		}
+> +		if (bytes > SIW_MAX_INLINE)
+> +			return -EINVAL;
+>   		memcpy(kbuf, ib_virt_dma_to_ptr(core_sge->addr),
+>   		       core_sge->length);
+>   
+>   		kbuf += core_sge->length;
+>   		core_sge++;
+>   	}
+> -	sqe->sge[0].length = max(bytes, 0);
+> +	sqe->sge[0].length = bytes;
+>   	sqe->num_sge = bytes > 0 ? 1 : 0;
+>   
+> -	return bytes;
+> +	return (int)bytes;
+>   }
+>   
+>   /* Complete SQ WR's without processing */
 
-I don't think this is reachable: no CQE can be produced until
-modify_qps_channel() puts the RQ/SQ into RTS, which happens after
-netif_napi_add(). A stale EQE from a previous state can land in that
-window, but the poll path treats it as a no-op.
-> [ ... ]
->
->> @@ -465,6 +476,8 @@ static int xsc_eth_modify_qps_channel(struct xsc_ada=
-pter *adapter,
->>   {
->>   	int ret;
->>  =20
->> +	xsc_eth_post_rx_wqes(&c->qp.rq);
->> +
-> [Severity: High]
-> What happens here if xsc_eth_alloc_rq() failed to allocate the di array?
-> That error path was added earlier in the series by "net/xsc: add the
-> single TX/RX channel":
->
-> xsc_eth_alloc_rq() {
->      ...
-> 	prq->wqe.di =3D kvzalloc_node(array_size(wq_sz, sizeof(*prq->wqe.di)),
-> 				    GFP_KERNEL, cpu_to_node(c->cpu));
-> 	if (!prq->wqe.di)
-> 		goto err_destroy_wq;
->      ...
-> }
->
-> On that path ret is still 0 from xsc_eth_wq_cyc_create(). The cleanup
-> calls xsc_eth_wq_destroy()->xsc_core_frag_buf_free(), which frees the WQ
-> pages and kfree()s buf->frags, and the function then returns success.
-> After that, xsc_eth_open_qp_rq()->xsc_core_fill_page_frag_array() reads
-> the freed buf->frags[] and passes the freed DMA addresses to firmware in
-> CREATE_QP.
->
-> With this patch, the RQ then reaches xsc_eth_post_rx_wqes() with
-> rq->wqe.wqe_bulk still 0:
->
-> 	do {
-> 		head =3D xsc_wq_cyc_get_head(wq);
-> 		alloc =3D min_t(int, rq->wqe.wqe_bulk, xsc_wq_cyc_missing(wq));
-> 		...
-> 		xsc_wq_cyc_push_n(wq, alloc);
-> 	} while (xsc_wq_cyc_missing(wq) >=3D rq->wqe.wqe_bulk);
->
-> alloc is 0, nothing gets pushed, and the condition is always true. Does
-> this loop forever in ndo_open with rtnl held? If it were ever escaped,
-> xsc_eth_close_qp_rq()->xsc_eth_dealloc_rx_wqe() would dereference the
-> NULL di.
->
-> Should ret be set to -ENOMEM before the goto in xsc_eth_alloc_rq()?
+Thanks Andrew.
 
-Same as the P08 High, fixed there: ret =3D -ENOMEM before the goto.
->>   	ret =3D xsc_core_eth_modify_qp_status(adapter->xdev, c->qp.rq.rqn,
->>   					    XSC_CMD_OP_RTR2RTS_QP);
-> [ ... ]
->
->> @@ -662,6 +684,9 @@ static int xsc_eth_open_channels(struct xsc_adapter =
-*adapter)
->>   		goto err_close_channel;
->>   	free_rq =3D true;
->>  =20
->> +	napi_enable(&adapter->channel.napi);
->> +	napi_enabled =3D true;
->> +
->>   	ret =3D xsc_eth_modify_qps_channel(adapter, &adapter->channel);
->>   	if (ret)
->>   		goto err_close_channel;
-> [Severity: Medium]
-> NAPI is enabled here before xsc_eth_modify_qps_channel() fills the RX
-> ring from process context:
->
->    xsc_eth_modify_qps_channel()
->      xsc_eth_post_rx_wqes()
->        xsc_alloc_rx_wqes()
->          page_pool_dev_alloc_pages()
->        xsc_wq_cyc_push_n()
->        xsc_rq_notify_hw()
->
-> Once NAPI is enabled, any completion scheduled through xsc_eth_comp()
-> runs xsc_eth_napi_poll(). That poll calls xsc_eth_post_rx_wqes(rq)
-> unconditionally, because only xsc_poll_rx_cq() checks
-> XSC_ETH_RQ_STATE_ENABLED.
->
-> Nothing serializes the two callers. They could race on wq->wqe_ctr,
-> wq->cur_sz, the di[] slots, the RX doorbell value, and the page pool's
-> lockless alloc cache. That cache expects to be used only from the owning
-> NAPI.
->
-> In the normal open sequence this would need a spurious or stale EQE.
-> Could the ring be filled before napi_enable(), or filled only from NAPI
-> by calling napi_schedule() after enabling it?
-
-Fixed: moved after modify_qps_channel(), so it no longer races the ring
-fill.
-> [ ... ]
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_rx.c b/driv=
-ers/net/ethernet/yunsilicon/xsc/net/xsc_eth_rx.c
->> new file mode 100644
->> index 0000000000000..2c07f80928ea2
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_rx.c
->> @@ -0,0 +1,210 @@
-> [ ... ]
->
->> +static struct sk_buff *xsc_skb_from_cqe(struct xsc_rq *rq,
->> +					struct xsc_dma_info *di,
->> +					u32 cqe_bcnt)
->> +{
->> +	struct sk_buff *skb;
->> +	void *va;
->> +	u32 frag_size;
->> +
->> +	va =3D page_address(di->page);
->> +	frag_size =3D XSC_SKB_FRAG_SZ(cqe_bcnt);
->> +
->> +	dma_sync_single_range_for_cpu(rq->cq.xdev->device, di->addr,
->> +				      0, frag_size, DMA_FROM_DEVICE);
->> +	net_prefetch(va + SKB_DATA_ALIGN(sizeof(struct skb_shared_info)));
-> [Severity: Low]
-> Is this prefetch offset intended? The WQE is posted with the raw page DMA
-> address (wqe->data[0].va =3D cpu_to_le64(di->addr)), and napi_build_skb()
-> is called without skb_reserve(). So the Ethernet header is at va + 0 and
-> shinfo is at va + SKB_DATA_ALIGN(cqe_bcnt).
->
-> This prefetch lands about 320 bytes into the payload, or past the end of
-> small frames.
->
-> The skb also ends up with zero headroom, even though xsc_eth_common.h
-> defines XSC_ETH_RX_MAX_HEAD_ROOM and XSC_SW2HW_RX_PKT_LEN accounts for
-> it. Was headroom meant to be reserved here?
-
-Fixed the prefetch: it's net_prefetch(va) now, the linear data starts at
-va+0 on this layout. Headroom stays zero for now, that's an XDP concern.
->> +
->> +	skb =3D napi_build_skb(va, frag_size);
-> [Severity: High]
-> Does this undercount skb->truesize? frag_size is derived from the packet
-> length reported by the device, but each WQE owns a whole order-0 page:
->
-> xsc_eth_alloc_rq() {
->      ...
-> 	prq->wqe.wqe_bulk =3D PAGE_SIZE /
-> 		roundup_pow_of_two(xsc_rx_get_linear_frag_sz(c->adapter->nic_param.mtu)=
-);
->
-> 	pagepool_params.order =3D XSC_RX_FRAG_SZ_ORDER;
->      ...
-> }
->
-> xsc_alloc_rx_wqes() allocates one page_pool page per WQE and never
-> shares a page between WQEs. The frags-per-page formula above is only
-> used as a batch count.
->
-> __finalize_skb_around() sets truesize to
-> SKB_TRUESIZE(SKB_DATA_ALIGN(cqe_bcnt)). A 60-byte frame is charged
-> roughly 640 bytes while it pins 4 KiB. On 64 KiB page systems the gap is
-> close to 100x.
->
-> Socket rcvbuf, TCP rmem and OOO pruning, ipfrag_high_thresh and GRO
-> merged truesize all rely on this value. A remote sender of small frames
-> or fragments could therefore pin much more memory than the limits allow.
->
-> Should the skb be built with the real buffer size, so truesize reflects
-> the page being pinned?
-
-Agreed. Each WQE owns a full order-0 page, so the skb is now built over
-the whole page: napi_build_skb(va, PAGE_SIZE). The DMA sync stays at
-cqe_bcnt.
->> +	if (unlikely(!skb))
->> +		return NULL;
-> [ ... ]
->
->> +static void xsc_dump_error_rqcqe(struct xsc_rq *rq, struct xsc_cqe *cqe=
-)
->> +{
->> +	struct xsc_channel *c =3D rq->cq.channel;
->> +	u32 data0 =3D le32_to_cpu(cqe->data0);
->> +
->> +	net_err_ratelimited("Error cqe on dev=3D%s, cqn=3D%d, ci=3D%d, rqn=3D%=
-d, qpn=3D%lu, error_code=3D0x%lx\n",
->> +			    c->netdev->name, rq->cq.xcq.cqn,
->> +			    xsc_cqwq_get_ci(&rq->cq.wq), rq->rqn,
->> +			    FIELD_GET(XSC_CQE_DATA0_QP_ID_MASK, data0),
->> +			    FIELD_GET(XSC_CQE_DATA0_ERR_CODE_MASK, data0));
->> +}
-> [Severity: Low]
-> This isn't a bug, but cqn, ci and rqn are u32 values printed with %d, and
-> the QP id is printed with %lu.
->
-> The TX counterpart added in this patch, xsc_dump_error_sqcqe(), prints
-> the same CQE fields in hex. It also uses a different order (err_code
-> before qpid). Could the two dumps use the same format?
-
-Fixed: aligned the RX dump with the TX one, cqn/ci/rqn as 0x%x, QP id via
-FIELD_GET as 0x%lx.
-> [ ... ]
->
->> +bool xsc_eth_post_rx_wqes(struct xsc_rq *rq)
->> +{
->> +	struct xsc_wq_cyc *wq =3D &rq->wqe.wq;
->> +	int alloc;
->> +	u16 head;
->> +
->> +	if (xsc_wq_cyc_missing(wq) < rq->wqe.wqe_bulk)
->> +		return false;
->> +
->> +	do {
->> +		head =3D xsc_wq_cyc_get_head(wq);
->> +		alloc =3D min_t(int, rq->wqe.wqe_bulk, xsc_wq_cyc_missing(wq));
->> +
->> +		if (xsc_alloc_rx_wqes(rq, head, alloc))
->> +			return true;
-> [Severity: Medium]
-> Are the WQEs from earlier iterations lost to the device here? Those bulks
-> have already advanced wq->wqe_ctr and wq->cur_sz through
-> xsc_wq_cyc_push_n(). This early return skips dma_wmb() and
-> xsc_rq_notify_hw(), so the hardware is never told about them.
->
-> At open time this matters more. xsc_eth_modify_qps_channel() ignores the
-> return value and moves the RQ to RTS anyway. xsc_eth_activate_channel()
-> only sets XSC_ETH_RQ_STATE_ENABLED and never schedules NAPI.
->
-> If the initial fill fails (page_pool_dev_alloc_pages() is GFP_ATOMIC for
-> up to wq_sz pages), the hardware RQ has no buffers. No RX CQE or RX
-> interrupt can then occur. The refill would only be retried if a TX
-> completion happens to schedule the shared NAPI.
->
-> Should the doorbell be rung for what was already pushed? Should open
-> either fail or schedule NAPI when the initial fill comes up short?
-
-Fixed: on alloc failure it rings the doorbell for the WQEs already pushed
-before returning.
->> +
->> +		xsc_wq_cyc_push_n(wq, alloc);
->> +	} while (xsc_wq_cyc_missing(wq) >=3D rq->wqe.wqe_bulk);
-> [Severity: Medium]
-> This loop keeps the RQ nearly full. Is the RQ depth guaranteed to fit in
-> the RQ CQ? The SQ depth is clamped to XSC_SQCQ_ELE_NUM in
-> xsc_eth_build_queue_param(), but the RQ depth is not:
->
-> xsc_eth_build_queue_param() {
->      ...
-> 	if (adapter->nic_param.rq_size =3D=3D 0)
-> 		adapter->nic_param.rq_size =3D BIT(xdev->caps.log_max_qp_depth);
->      ...
-> }
->
-> The RQ CQ is min(XSC_RQCQ_ELE_NUM, caps.max_cqes). Firmware could report
-> log_max_qp_depth > 11, or max_cqes < rq_size. Then the device can have
-> more outstanding receives than the CQ has entries.
->
-> xsc_eth_handle_rx_cqe() derives the WQE index from rq->cq.wq.cc. A CQ
-> overrun would therefore pair CQEs with the wrong buffers.
->
-> Separately, the RX doorbell PID field is only 13 bits:
->
-> #define XSC_RX_DB_DATA0_NEXT_PID_MASK	GENMASK(12, 0)
->
-> xsc_eth_open_qp_rq() creates the QP with
-> log_rq_sz =3D ilog2(recv_ds_num) + q_log_size, and nothing checks the two
-> against each other.
->
-> Should rq_size be clamped the same way the SQ is, and checked against
-> the doorbell width?
-
-Fixed: rq_size is capped at XSC_RQCQ_ELE_NUM (2048) so the RX PID stays
-within the 13-bit doorbell field.
->> +
->> +	dma_wmb();
->> +
->> +	/* ensure wqes are visible to device before updating doorbell record *=
-/
->> +	xsc_rq_notify_hw(rq);
->> +
->> +	return false;
->> +}
->> +
->> +int xsc_eth_napi_poll(struct napi_struct *napi, int budget)
->> +{
->> +	struct xsc_channel *c =3D container_of(napi, struct xsc_channel, napi)=
-;
->> +	struct xsc_rq *rq =3D &c->qp.rq;
->> +	bool busy;
->> +	int work_done;
->> +
->> +	busy =3D xsc_poll_tx_cq(&c->qp.sq.cq, xsc_cqwq_get_size(&c->qp.sq.cq.w=
-q));
->> +
->> +	work_done =3D xsc_poll_rx_cq(&rq->cq, budget);
->> +	busy |=3D work_done =3D=3D budget;
->> +
->> +	if (xsc_eth_post_rx_wqes(rq))
->> +		busy =3D true;
-> [Severity: Medium]
-> This patch makes xsc_eth_napi_poll() the only caller of
-> xsc_poll_tx_cq(), so the TX CQ is now reaped on every NAPI poll,
-> including polls driven purely by RX. xsc_poll_tx_cq() still ends with
-> an unconditional doorbell write:
->
->    xsc_update_cq_ci(cq->xdev, cq->xcq.cqn, cq->wq.cc);
->
-> That write happens even when i =3D=3D 0 and cq->wq.cc did not move. It
-> costs a wmb() and a writel() to DB_CQ_CID_DIRECT_MEM_ADDR and achieves
-> nothing.
->
-> When the poll then completes, xsc_cq_notify_hw_rearm() writes the SQ
-> CQ doorbell again through xsc_arm_cq(). An idle TX side therefore adds
-> two full barriers and two MMIO writes to every RX interrupt.
->
-> xsc_poll_rx_cq() already guards xsc_cq_notify_hw() with
-> if (work_done). Could xsc_poll_tx_cq() do the same, for example by
-> calling xsc_cq_notify_hw() only when i is non-zero?
->
-> There are two related points in the same path.
->
-> The TX budget passed in is xsc_cqwq_get_size(), the whole SQ CQ. One
-> poll can spend up to a full ring of unmaps and frees before RX is
-> looked at.
->
-> Completed skbs are released with dev_kfree_skb_any(). That skips the
-> NAPI bulk free cache, and it also reports successfully transmitted
-> skbs as drops.
->
-> Now that this only runs from NAPI, would napi_consume_skb(skb, budget)
-> be a better fit? It would need the real NAPI budget passed down
-> instead of the ring size. That way the netpoll case with budget =3D=3D 0
-> still falls back to dev_consume_skb_any().
-
-Also fixed in the stop/wake rework (as in the transmit patch): zero reaps
-skip the doorbell, the TX poll budget is capped at sq_size >> 2 so one
-poll can't monopolize NAPI, and skbs go through napi_consume_skb() (see
-the P10 reply).
-> [Severity: Medium]
-> Is the refill safe when budget is 0? netpoll calls the poll function
-> with a zero budget, usually with IRQs disabled:
->
->    netpoll_send_skb()
->      netpoll_poll_dev()
->        poll_napi()
->          poll_one_napi()
->            napi->poll(napi, 0)
->
-> xsc_poll_rx_cq() does nothing in that case, but xsc_eth_post_rx_wqes()
-> still runs. It calls page_pool_dev_alloc_pages(), and on failure its
-> unwind calls page_pool_recycle_direct().
->
-> Documentation/networking/napi.rst says "Rx specific APIs like page pool
-> or XDP cannot be used at all when budget is 0" and "if the argument is 0
-> driver cannot call any XDP (or page pool) APIs".
->
-> With hardirqs disabled, the lockdep_assert_no_hardirq() in
-> __page_pool_put_page() would fire. The pool's lockless alloc cache could
-> also be touched while this CPU's NAPI was interrupted mid-recycle.
->
-> Should the RX refill be skipped when budget is 0?
-
-Fixed: refill is skipped when budget =3D=3D 0 (netpoll).
->> +
->> +	if (busy)
->> +		return budget;
->> +
->> +	if (unlikely(!napi_complete_done(napi, work_done)))
->> +		return work_done;
->> +
->> +	xsc_cq_notify_hw_rearm(&c->qp.sq.cq);
->> +	xsc_cq_notify_hw_rearm(&rq->cq);
-> [Severity: Low]
-> Can this re-arm loop without progress during ifdown?
-> xsc_eth_deactivate_channel() does this:
->
-> 	clear_bit(XSC_ETH_RQ_STATE_ENABLED, &c->qp.rq.state);
-> 	clear_bit(XSC_ETH_SQ_STATE_ENABLED, &c->qp.sq.state);
->
-> 	synchronize_net();
->
-> 	/* last doorbell out */
-> 	napi_disable(&c->napi);
->
-> The RQ stays in RTS with RSS active for that whole window, because
-> xsc_eth_disable_nic_hca() only runs after xsc_eth_sw_deinit() in
-> xsc_eth_close().
->
-> Packets arriving in this window generate RX CQEs. xsc_poll_rx_cq()
-> returns 0 because the bit is cleared, NAPI completes, and the RQ CQ is
-> re-armed with a consumer index behind the hardware producer.
->
-> If the hardware raises an event whenever a CQ with pending CQEs is
-> armed, this would cycle interrupt -> NAPI -> re-arm until napi_disable().
-> Should the RQ CQ re-arm be skipped once the RQ is disabled?
-
-Deliberate. The RQ state bit is already cleared so xsc_poll_rx_cq()
-returns 0 immediately, and napi_disable() ends the loop, it can't spin.
-Clear-then-synchronize-then-disable keeps new work out of the poll before
-NAPI is disabled; reordering would trade it for the opposite race.
->> +
->> +	return work_done;
->> +}
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_txrx.c b/dr=
-ivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_txrx.c
->> index ee6554ed80040..b3c926506a5e8 100644
->> --- a/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_txrx.c
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_txrx.c
-> [ ... ]
->
->> @@ -43,6 +65,9 @@ int xsc_poll_tx_cq(struct xsc_cq *cq, int budget)
->>   		/* ensure cqe content is read after cqe ownership bit */
->>   		dma_rmb();
->>  =20
->> +		if (unlikely(le32_to_cpu(cqe->data0) & XSC_CQE_DATA0_IS_ERR))
->> +			xsc_dump_error_sqcqe(sq, cqe);
->> +
->>   		xsc_cqwq_pop(&cq->wq);
-> [Severity: Low]
-> This isn't a bug, but the commit message only talks about the receive
-> path:
->
->    Receive linear skbs from the completion queue with a page pool and
->    handle both queue completions from a single NAPI poll.
->
-> The patch also changes TX behaviour. It adds xsc_dump_error_sqcqe() and
-> this error check. It is also the first patch to set
-> core_cq->comp =3D xsc_eth_comp, which is what makes xsc_poll_tx_cq()
-> actually run.
->
-> In the previous commit, "net/xsc: add the transmit path", xsc_poll_tx_cq(=
-)
-> had no caller, even though that commit's message says it reaps
-> completions. Could the TX changes be mentioned here, or moved into the TX
-> patch?
-
-Updated the commit message to mention the TX completion path.
-Thanks,
-Xin
+Acked-by: Bernard Metzler <bernard.metzler@linux.dev>
