@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796541702;
-	b=IVM1vConchFcNxOaiiq+Vhmk77hlWehfVbcEMwnvsgwC/9eKfbBUnPvR+PQaWqCr+dRx
-	 BUmYaWgWEam0o0F/npbEOGYBvWrKAZ27U8V5nt1iqAUoZD4wAXz/VLpD8nlwSqQeg5N8y
-	 /822eRANKMasZ5Nemvb/PLO6FN1glV28CdIRJ57cQVep7aILJ3PIhxGOhrusjFd5BywjY
-	 WAtnRF+XSAIDjLBvwxwvk8ACHK9qQdYoTkPKKaT9brTzzVNljvziyCOZfNGK8fPDn07IQ
-	 wslCHw6FIWDjeKLbeq72//PybCRj7OdUwFX4xci9fGvL4yEVO8m/QlPD1qVjuWx3mmg==
+	b=VO49JOMi3U+EXMWX0bfacnck4n2Z+rF+z7UYnbZ2o055vh4ruM3bvchtiWSDWEHue+L4
+	 EF6eSBtSRt1qqP1nqPWFAPBB35X6yccaSp+0yjd5RRpFuKtPmhxWYd2KaIpID6k7zybkm
+	 ypIIlO70VGvvzr3YFxuCKhes3CPEwAntMD9RQMlUczDy+jfN4mYbhJPKmvGfrAXARGyzn
+	 5BbTMhfeXHKufK4DTs0kbB8UoDQ4/gK2RSb6CjHSQnFRUvq770PICW5hlDBinyFsZuZSC
+	 hGMyHea1AgqOpt+84yZgDuxftp+Wtb+WcZj9YSdbbDMi1FSK4VeMJKdV3crNAWIYMKA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796541702;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=+YD6IaS91QiTnuxw9CVeCV8CDbjc4PIGCMPDcjqAPRE=;
-	b=BL3ESg2zFDwtF8av1eTqQwCI7tVju3i6/Dld7bXESRYtqeSJ4KFPPVqUzZ606O9Dbnjk
-	 cLCvnR+oyAwNpThtmafIJafg4u5Vszb0oRcaS3ywmOjmOOf1VVp0uPLL3BNG1Q3b4yX9s
-	 eW6Vh7Hbt5Hr1U0QQcDbxz4uwtjrXwakdD/28FQr3XpxYegYunxrtwfhGAum0TXJJPGhp
-	 OHWauIlN6kJbQd/snDVa4TvhP5bHn7Fj/TRF7oEe6tDBmAw9iVOFBN1iCmTsfuYUomWFp
-	 lXWR0scmeUL0npHG1Xf3Zjr4SwSkEpWmVgI4JD5jLK/ED5RoAtL2ORqZa7jqwbDxiyA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=l3QlvZ5iZSlTu/kPKGZRAhr7Wr/Kee/pRVemaC9CK8s=;
+	b=htQqaKVcGTIN05mCa0nGkRPd0+AMyxkH1mh9NaDd+3eg+zraSdu4eTKVwELARTPzIU9z
+	 3Z/Wo5ZUTgu1nrpXFMjPj3NrqbmYqkwXfvdastWld150mGAiFXYcwzljwTnb03VGPM7YX
+	 v8MonBH1R6oX+MUDSP2Htu61M5W4zobfNDg61e+PLny8TCcDnX3M9tXAe6a4e6W6O1zwo
+	 SujmRcGam9QwJIDE95ISrK0H3ZwHh/AJI65+Db1HyedsBC6IBl5W569jB/s2XGeAI3Fa8
+	 VsynHgDmOyek+1X++8YidFhPVFGp38W0YhM6DRKkMVFFfoScplnvyPaVI5hf8tU+iXg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4lYCpkW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzVJK9BU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FFC606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F1B606A33B;
 	Sun,  6 Dec 2026 07:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4lYCpkW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzVJK9BU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796541702;
-	b=hCCQKo8OBX+jQIVR5FYrWLNKNzKk8knAbjQwc49QSaZ9o/2rz86tidTkLwdQcPpaT84D
-	 t4DE7GMXcUkBtL2k5hVV4WZRFB+trUmUp57x1j4/aZuJKrVJ9CykkVTJkB9qvvwKbS9Jb
-	 PkFTsw5p62ID8lbAjfJyI6Q4Mbqcx3eAaPjXKiLNAV1noQ7BzG2nAi6p9XByJwq9Qs4F9
-	 hR9xMCmd26+kbKG8+ssiX3saJYeEhQKBDQY0TJcqOUlYPah/0/75hIV66As0eMoP//5bi
-	 hESiBM8X3DD71mkNx4gqBXEgpF1BKk31LscbD6ju9KYdLKf7aP9tp8tsarZ5a4CpJRw==
+	b=LX1TcSr0HUIKVITM9ankDhg6nTcxQ3G7xYpO+ioxbuUk1+RsxRYzSrqTZ5ES1BWDSU7X
+	 G8iQWWSRlh3In2um2nZb22xac4rxBeTwx6VYB8CA0Y9vEIzMqDxCn9TaTfo0RoYldttEk
+	 kJgW8ZarxeQ2dgfUx8Zscyt3x6t7mYDgJVaTt6l0j6pxEnLzYhQBPTxXRNjb8hjgo/kDh
+	 zQQ7XL9QaxZ5O0EZLRhUu9/oYjc02kUjslmgs3fJlq7UhuNRUMCc6jwIgrMkGu60P/weZ
+	 +xnbRVlwRvYOVUWkacPny07ZJ6nbZRDXo7QCMqAi2eRgyHYagcDmgwdI8KYILtCmUiA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796541702;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=+YD6IaS91QiTnuxw9CVeCV8CDbjc4PIGCMPDcjqAPRE=;
-	b=QXFTg4ACrC/E2EyU94JfZky8ChQpcyHfYyzFwUNV4bfZHEMsisfx8yLSceE65U6tO9jq
-	 R0RYfjlaDwWMi9ALsu4MYCu95+e5WHdviWSdVe1hiKCj2Rqr+VaV/UsPqaGhp4CvJCJ1E
-	 4Q3oC75cXACIWFBgoCiQIErsy/FKvsR3s92tk2r7ndczJCq7YgYhY+8B/vkRR+hR8+kdD
-	 voQaGlB/dc76vP/WdyKPgCj5zB8X/lq4AKQyp5NyhtVeknRstsx9tLpLLXUUlEhSqUndL
-	 uoizZu2DtYg+xeB9nGfpwcYlLzPasMRdEEkckREbDyBp+8J36wTYK22u4TLQuiLsmUA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=l3QlvZ5iZSlTu/kPKGZRAhr7Wr/Kee/pRVemaC9CK8s=;
+	b=3j+iyhMCbAc0ej8jHqwSmCPvez5UJwGlT8lp4RIqSxePLMRFGvYxHSJiiuHq8widv0Xb
+	 fUVC0QZMS/Jdhr68jHz0yarZ8mhlK5X1shW7LAL/RRSh723UELv/kLDfLFHs+iEBp7fvD
+	 cmLlG4+Hk76k2TviOCUNv5x+tkNmospmyleIyB/aZVl3KJcgI9u2bWxBEApwenLpRY6TK
+	 WQBb3ROikoEQJ70XnXqcvwnEwxzE0lehKCzS8S1cs8T0S1Q8/fVN1BXQFE4qnkz2bsCA9
+	 H7RPOAPI6UsUw7QTQdGVK3rnmlBZw/31Ix1tGNLaBttMVPfvn4KObKrEFL6AZ2TsZnQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AFC511F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id DE0911F00A10;
 	Sun,  6 Dec 2026 07:21:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796541702;
-	bh=+YD6IaS91QiTnuxw9CVeCV8CDbjc4PIGCMPDcjqAPRE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=l4lYCpkW4KKoYV1OYQdnuwDTxJs+kUQAXmrygXXscBqeWY26YFT5rSdVWaCEDrgCA
-	 NWs+W8O1huxyMEJbczEp660Oag0uGl3JeQDcQ60Jqp/YHwzlyuH8MAmoQZJCwrtSqY
-	 jpQWieqt4YH3PYBwX+89iQixU60mGIhov04LKb95kJVvAJWdsfiOEPwZwRwqVVyMZ/
-	 eaSopEd+RdhRQzqFT2VZExagiL1kCdZA9Afskl16gJGg5sM9/U04rSdRhGQkHnAeQY
-	 EHiOhM05XpSxo3ifeInpiGBmNgoPZWNL1AKPjtH9HpxLXHfQ7PyOx7/G3P9CT13KZ5
-	 sFxi2Fufh0J9A==
+	bh=l3QlvZ5iZSlTu/kPKGZRAhr7Wr/Kee/pRVemaC9CK8s=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=YzVJK9BUNOOPlX5z5kMpRUzVLkJ0z4OrhNmRaC+YrHbk+oYLsK4ZjsTcr6zzd2RIR
+	 2EE/slBa3exCjsTmfnqX/7q0H2y8MREiKS5ILYuSqMPC12KJPBMCGqJ/8yCdwkBC2y
+	 7/mMGciS3iggdfFV4YYD3T7v5gDUraofjaoQPbin8si/Hvq6BhiNVLbVrJUQIz65qJ
+	 0/vDk92iuY5Euz74JBTZ5aYw+hSfeH0kxpfIUR9SCCt173J8+gpfxWG5Hyk7tn7gPd
+	 /sx8eQaoBLzsO+MCLBlVN3rapcyCTmpLcql2SAAi+502j4Y68QqUaTOKgeicP9Mvgr
+	 EeJr2iUYscSgQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0AD5C50679;
+	by lkml.kernel.org (Postfix) with ESMTP id 6675550689;
 	Sun,  6 Dec 2026 07:21:40 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Subject: [PATCH net v4 0/8] net/smc: fix the failover cursor switch and
- wrap rollover
-Date: Sun, 06 Dec 2026 02:21:38 -0500
-Message-Id: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
+Date: Sun, 06 Dec 2026 02:21:40 -0500
+Subject: [PATCH net v4 2/8] net/smc: do not credit stale CDC completions
+ after a link switch
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMyw6CMBAAf4Xs2U3KForxVwyHPhZcD5V0gZgQ/
- t2qx5lk5gDlIqxwaw4ovIvKK1foLg3Eh88zo6TKQIZcS8Zh6DCJLjh4f7UhOiRvTRsmSoPtoWZ
- L4Unev+UdMq8w/qVu4clx/c7gPD/cC0jTeQAAAA==
-X-Change-ID: 20261206-b4-disp-7aa83bc6-2a301bf2d735
+Message-Id: <20261206-b4-disp-7aa83bc6-v4-2-90de285008a0@proton.me>
+References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
+In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
 To: "D. Wythe" <alibuda@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>, 
  "David S. Miller" <davem@davemloft.net>, 
  Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>, 
@@ -105,222 +102,132 @@ Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
  Wenjia Zhang <wenjia@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, 
  linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541699; l=11754;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541699; l=4584;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=pAFaB7F8XQDXynzJgQIGYogBdk4Siog+oc2pIsRRAq4=;
- b=oPe3/Fs1/pk9h3xRAgcOkff17l7cdqrSD88BUWa6xgcy+wZVBdJN3zA8sFY0HBKwu1dz6zyJZ
- DPfE9m98SotD+lIyjuAXimhsN7Y9SrxP5Be3ica/7bIAApbHBMiPt58
+ bh=7K+mdvHeSN2nWPxE2IiEOx3w563vb23gqyijKQa/WXs=;
+ b=1+w5iDSc8opZpJUnPbFV9wG0Y+vUnf1Qn4uH6hqkFRlqU979Yb9GGf73AKss+/q8Ww3VY/DOC
+ USnbUNJo7EbBvyC+SF/6Skmcy1KujyX3V0VSWncdt/5od7vErEoP4Al
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
  auth_id=893
 X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-smc_switch_cursor() runs at SMC-R link failover under send_lock only,
-while smc_cdc_tx_handler() and the CDC receive handler update the same
-cursors under the socket spinlock. The switch's catch-up orders the
-peer's consumer cursor against local_tx_ctrl_fin with smc_curs_comp(),
-which misorders two cursors across the u16 wrap rollover. A successful
-old-link completion still credits bytes that are being resent if it is
-handled after the switch. The urgent mark has the same rollover problem,
-in recv() and in SIOCATMARK. recv() also tests and sets the urgent state
-under the socket lock only, while the CDC receive handler sets it under
-the socket spinlock. recv(MSG_OOB) does not skip an urgent byte that is
-the next unread byte, and the sender then stalls. A connection in
-SMC_APPCLOSEWAIT1, where data can still be sent, is moved to the new
-link without a resend and without a failover validation message.
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-1/8 takes the socket spinlock around the switch. 2/8 tags each CDC pend
-with a switch generation. It credits a completion only if the completion
-is from the current generation and its cursor is not behind tx_curs_fin;
-both checks rely on 1/8's lock. 3/8 makes the switch work on copies of
-the cursors and store each one once. 4/8 computes the catch-up from the
-signed cursor distance, bounds it by tx_curs_prep and advances the RMB
-cursors across wraps. 5/8 uses the signed distance for the urgent mark,
-in SIOCATMARK too, and makes SIOCATMARK test the urgent state. 6/8 takes
-the socket spinlock around the reader's two test-and-set sequences on
-the urgent state and around SIOCATMARK. 7/8 lets recv(MSG_OOB) skip the
-urgent byte when it is the next unread byte. 8/8 switches a connection
-in SMC_APPCLOSEWAIT1 like one in SMC_ACTIVE. From 2/8 to 7/8, each patch
-needs the ones before it; 8/8 needs 2/8.
+When a successful completion on the old link is handled after
+smc_switch_cursor(), it credits bytes that were rewound for resend, so
+the application can overwrite send buffer data before it is resent. A
+connection in a closing state is moved to the new link without a
+rewind. When completions on the two links are then handled out of
+order, one whose cursor is behind tx_curs_fin moves tx_curs_fin back.
+The same bytes are then credited again, which can take sndbuf_space
+past the send buffer size.
 
-For SMC_APPCLOSEWAIT1, 8/8 answers Sidraya's question on v2 [2]. The
-AI review of v3 [3] showed what goes wrong in that state with 2/8 alone:
-a late old-link completion is credited once tx_curs_fin is more than
-32768 wraps ahead of its cursor. As with SMC_ACTIVE, the switch can now
-wait for a free slot after it drops conns_lock, and fails if none is
-free in time. While the link group is listed, a close() that meanwhile
-frees the connection waits in smcr_buf_unuse(). It waits there for the
-LLC flow that the switch runs in, if any, and for llc_conf_mutex. Every
-caller of smc_switch_conns() holds llc_conf_mutex.
+Tag each CDC pend with a switch generation that smc_switch_cursor()
+bumps, and credit a completion only if it is from the current
+generation and its cursor is not behind tx_curs_fin.
 
-Tested like v3 [4], on the same v7.4-rc5 KASAN kernel: x86 KVM guest,
-net/smc from the base below built as a module, soft-RoCE on veth
-between two network namespaces. No KASAN report or WARN in any run
-below with v4.
-
-New in v4:
-
-- 8/8, data in flight: the server in SMC_APPCLOSEWAIT1 (the client
-  has called shutdown(SHUT_WR) and keeps reading), 8192 bytes of its
-  writes flushed with an error on the failing link, then the rest of
-  its stream. On net, with v3 and with v4 without 8/8, the stream the
-  client reads breaks at the first flushed byte. With v4 it arrives
-  intact and a validation message is sent. With both sides in
-  SMC_ACTIVE, it arrives intact on v3 and v4.
-- 8/8, the case in [3]: the same state with a 16 KiB send buffer and
-  RMB, one old-link completion held at the failover, then 32770 send
-  buffers' worth of data sent and read on the new link, then the held
-  completion handed back with success, then one send() of as many bytes
-  as sndbuf_space says. On net, with v3 and with v4 without 8/8, the
-  completion is credited, sndbuf_space reads 32768, and that send()
-  copies past the end of the send buffer: with vmalloc'ed buffers, the
-  copy stops at the guard page and the send() continues. With v4
-  nothing is credited and the stream arrives intact. With 32768 in place
-  of 32770, v3 and v4 credit nothing, while net does.
-- 8/8, the whole send buffer in flight on the failing link, its
-  completions held and handed back with success: the stream completes
-  on v3, on v4 and on v4 without 8/8.
-- 8/8, close() during the switch: the server in SMC_APPCLOSEWAIT1 after
-  the client's close(), the switch held for 2 s right after it drops
-  conns_lock, and the server's close() called during the hold. The
-  close() returns only after the hold ends, the switch moves the
-  connection before it is freed, and each link's conn_cnt matches its
-  connections. With a test build whose smc_conn_free() skips
-  smc_buf_unuse(), the connection is freed first and the switch then
-  counts it on the new link.
-- 3/8: two failovers, the first one's resend held, the peer reading in
-  between, a pause right after the credit to sndbuf_space in
-  smc_switch_cursor() and a send() during it. With v3's order,
-  tx_curs_prep gets 69536 bytes ahead of tx_curs_sent with a 64 KiB send
-  buffer; with v4's, 65536 at most.
-- 4/8: local_tx_ctrl_fin.count set to 2^32 - 4096 just before the
-  switch, with a 128 KiB peer RMB and the peer's consumer cursor 8192
-  bytes past it. With v3, the wrap after the switch is wrong; with v4,
-  it matches the 64-bit result.
-- 6/8, SIOCATMARK: the reader on the last byte of wrap 65535 with no
-  urgent data so far, a pause between SIOCATMARK's copy of urg_curs and
-  its test of urg_state, and the peer's urgent byte, 100 bytes further
-  on, received during the pause. v3, and v4 without the new lock,
-  return 1; v4 returns 0 because the receive handler waits for the
-  lock. With no urgent byte sent, all three return 0.
-- 6/8, two stress tests with 20000 urgent bytes, each after 32 bytes of
-  data: in one, a thread calls SIOCATMARK in a loop while another reads;
-  in the other, the reader runs alone, one byte per recv(). No
-  SIOCATMARK call fails. With the reader alone, the data arrives in
-  order, without the urgent bytes. With the SIOCATMARK thread, the data
-  arrives the same way when the reader waits in poll(). That reader ran
-  only on the KCSAN build below. With the SIOCATMARK thread and a reader
-  that waits in recv(), both runs stalled on the lone urgent byte
-  described under "Not fixed here".
-
-Run again with v4: 40 tests from v2 and v3, with the same results as
-v3 had (as v2 had, for the tests without a v3 result).
-
-On a PROVE_LOCKING build of the same kernel, there is no lockdep report
-with v4 in these tests: the failover test, the SMC_APPCLOSEWAIT1 tests
-with data in flight and with a held completion, the SIOCATMARK pause
-test, the SIOCATMARK test with a skip pending, 6/8's test with a second
-urgent byte arriving during recv(MSG_OOB), and 8/8's close() test.
-Without the BH disable in SIOCATMARK, lockdep reports an inconsistent
-lock state.
-
-On a KCSAN build of the same kernel, with a reader that waits in poll()
-instead of in recv(), 6/8's two stress tests give no KCSAN report on
-urg_state with v4. Without 6/8's READ_ONCE() and WRITE_ONCE(), both do.
-
-The series is on net and does not depend on the CDC cursor bounds
-series [1], which is marked "changes requested". 1/8, 2/8 and
-5/8 to 8/8 apply on top of [1] as they are. 3/8 and 4/8 rewrite the
-block of smc_switch_cursor() that [1] 6/6 changes. They replace that
-change and keep its bound, tx_curs_prep.
-
-Not fixed here:
-
-- A peer whose consumer cursor is past tx_curs_prep, IOW past every
-  byte queued for it. The catch-up stops at tx_curs_prep and leaves the
-  producer cursor behind the consumer cursor, so peer_rmbe_space is
-  wrong. The peer's reader then gets wrong data, as on net. See v3 [4].
-- A conforming peer that keeps reading between the switch and the
-  resend. Its consumer cursor passes the rewound producer cursor, as on
-  net. If it crosses the end of the RMB, the resend's write ends past
-  the RMB and is refused, and the link group is terminated ([1] 5/6
-  keeps that write inside the RMB).
-- The other closing states: SMC_PEERCLOSEWAIT1/2, SMC_APPCLOSEWAIT2,
-  SMC_APPFINCLOSEWAIT and SMC_PEERFINCLOSEWAIT. smc_sendmsg() takes no
-  data there, but the close waits only until the last writes are posted,
-  so they and the close CDC can still be in flight when the link fails.
-  They are not sent again. Tested with the server's last 8192 bytes and
-  its shutdown(SHUT_WR) flushed on the failing link, in
-  SMC_PEERCLOSEWAIT1, SMC_PEERCLOSEWAIT2 and SMC_APPCLOSEWAIT2: on net,
-  with v3 and with v4, the client gets the bytes before them and then
-  times out without EOF. The same test without a failover ends with all
-  bytes and EOF.
-- SIOCATMARK once the reader has read up to the urgent byte: 0 on net
-  and with the series, 1 on TCP. See v3 [4].
-- SO_OOBINLINE switched on between recv(MSG_OOB) and the read that
-  reaches the urgent byte: the byte is never skipped and the sender's
-  next send() times out, on net and with the series.
-- A reader can sleep through a lone urgent byte: smc_rx_recvmsg()
-  skips an urgent byte with no data after it only before the wait, and
-  the wait does not count a valid mark. A byte wakes nobody if it
-  arrives between the skip and the wait; the byte is not skipped and
-  both sides wait until their timeouts. Seen in some runs of the stress
-  tests above, on net and with the series; other runs complete.
-
-Test patch and logs on request.
-
-v4:
- - 8/8: new [2], [3].
- - 2/8: the comments above smc_curs_sdiff() and in smc_cdc_tx_handler()
-   reworded.
- - 3/8: the credit to sndbuf_space comes after the stores of
-   tx_curs_sent and local_tx_ctrl.prod [3].
- - 4/8: smc_curs_advance() adds in 64 bits [3].
- - 5/8: the stable note names the two patches it needs; one sentence
-   about SIOCATMARK made exact.
- - 6/8: SIOCATMARK reads the mark and its state under the socket
-   spinlock [3]. READ_ONCE() for the reads of urg_state outside the
-   spinlock, WRITE_ONCE() for the writes they can race with [3].
- - Commit messages of 2/8, 4/8, 5/8 and 6/8 reworded.
- - Reviewed-by dropped from 3/8, 4/8 and 6/8, whose code changed; kept
-   on 1/8. Reported-by lines for the AI review dropped; its Closes:
-   links stay.
- - On net c1c39137dcc3, like v3.
-v3: https://lore.kernel.org/all/20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me/
-v2: https://lore.kernel.org/all/20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me/
-v1: https://lore.kernel.org/all/20261113-b4-disp-1a9ab9b0-v1-0-4a7c8d85d849@proton.me/
-
-[1] https://lore.kernel.org/all/20261112-b4-disp-0287c16e-v9-0-e5e8fa688177@proton.me/
-[2] https://lore.kernel.org/all/9814c137-6b38-40c0-839b-107877f4ef66@linux.ibm.com/
-[3] https://lore.kernel.org/all/sashiko-outbox-249480@kernel.org/
-[4] https://lore.kernel.org/all/20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me/
-
+Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-Bryam Vargas (8):
-      net/smc: take the socket spinlock across the failover cursor switch
-      net/smc: do not credit stale CDC completions after a link switch
-      net/smc: store each cursor once in smc_switch_cursor()
-      net/smc: fix the failover catch-up across the cursor wrap rollover
-      net/smc: order the urgent mark across the cursor wrap rollover
-      net/smc: update the urgent state under the socket spinlock
-      net/smc: skip the urgent byte when it is the next unread byte
-      net/smc: switch the cursors of a connection in SMC_APPCLOSEWAIT1
+ net/smc/smc.h      |  3 +++
+ net/smc/smc_cdc.c  | 11 ++++++++++-
+ net/smc/smc_cdc.h  | 13 +++++++++++++
+ net/smc/smc_core.c |  1 +
+ 4 files changed, 27 insertions(+), 1 deletion(-)
 
- net/smc/af_smc.c   |  16 +++++--
- net/smc/smc.h      |   3 ++
- net/smc/smc_cdc.c  |  15 +++++--
- net/smc/smc_cdc.h  |  30 +++++++++----
- net/smc/smc_core.c |  70 +++++++++++++++++++----------
- net/smc/smc_rx.c   | 126 ++++++++++++++++++++++++++++++++---------------------
- 6 files changed, 172 insertions(+), 88 deletions(-)
----
-base-commit: c1c39137dcc3134010566ff29a81c93124efa539
-change-id: 20261206-b4-disp-7aa83bc6-2a301bf2d735
+diff --git a/net/smc/smc.h b/net/smc/smc.h
+index 36b243b34a9a..96f017938b9c 100644
+--- a/net/smc/smc.h
++++ b/net/smc/smc.h
+@@ -233,6 +233,9 @@ struct smc_connection {
+ 	atomic_t		sndbuf_space;	/* remaining space in sndbuf */
+ 	u16			tx_cdc_seq;	/* sequence # for CDC send */
+ 	u16			tx_cdc_seq_fin;	/* sequence # - tx completed */
++	u16			tx_switch_gen;	/* bumped when a link switch
++						 * rewinds the tx cursors
++						 */
+ 	spinlock_t		send_lock;	/* protect wr_sends */
+ 	atomic_t		cdc_pend_tx_wr; /* number of pending tx CDC wqe
+ 						 * - inc when post wqe,
+diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+index 32d6d03df321..91e1636021b7 100644
+--- a/net/smc/smc_cdc.c
++++ b/net/smc/smc_cdc.c
+@@ -36,7 +36,15 @@ static void smc_cdc_tx_handler(struct smc_wr_tx_pend_priv *pnd_snd,
+ 	sndbuf_desc = conn->sndbuf_desc;
+ 	smc = container_of(conn, struct smc_sock, conn);
+ 	bh_lock_sock(&smc->sk);
+-	if (!wc_status && sndbuf_desc) {
++	/* If a link switch rewound the cursors after this CDC was posted,
++	 * its bytes are resent on the new link or credited by the switch's
++	 * catch-up. A cursor behind tx_curs_fin (completions on two links
++	 * in any order) was credited already.
++	 */
++	if (!wc_status && sndbuf_desc &&
++	    cdcpend->switch_gen == conn->tx_switch_gen &&
++	    smc_curs_sdiff(sndbuf_desc->len, &conn->tx_curs_fin,
++			   &cdcpend->cursor) >= 0) {
+ 		diff = smc_curs_diff(sndbuf_desc->len,
+ 				     &cdcpend->conn->tx_curs_fin,
+ 				     &cdcpend->cursor);
+@@ -107,6 +115,7 @@ static inline void smc_cdc_add_pending_send(struct smc_connection *conn,
+ 	pend->cursor = conn->tx_curs_sent;
+ 	pend->p_cursor = conn->local_tx_ctrl.prod;
+ 	pend->ctrl_seq = conn->tx_cdc_seq;
++	pend->switch_gen = conn->tx_switch_gen;
+ }
+ 
+ int smc_cdc_msg_send(struct smc_connection *conn,
+diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
+index 696cc11f2303..74e675407410 100644
+--- a/net/smc/smc_cdc.h
++++ b/net/smc/smc_cdc.h
+@@ -170,6 +170,18 @@ static inline int smc_curs_comp(unsigned int size,
+ 	return smc_curs_diff(size, old, new);
+ }
+ 
++/* signed distance from old to new; the wrap difference is taken as s16,
++ * so the result is correct across the u16 wrap rollover as long as the
++ * wraps of the two cursors are less than 32768 apart
++ */
++static inline s64 smc_curs_sdiff(unsigned int size,
++				 union smc_host_cursor *old,
++				 union smc_host_cursor *new)
++{
++	return (s64)(s16)(new->wrap - old->wrap) * size +
++	       (s64)new->count - old->count;
++}
++
+ /* calculate cursor difference between old and new, where old <= new and
+  * difference may exceed size
+  */
+@@ -284,6 +296,7 @@ struct smc_cdc_tx_pend {
+ 	union smc_host_cursor	cursor;		/* tx sndbuf cursor sent */
+ 	union smc_host_cursor	p_cursor;	/* rx RMBE cursor produced */
+ 	u16			ctrl_seq;	/* conn. tx sequence # */
++	u16			switch_gen;	/* tx_switch_gen at send */
+ };
+ 
+ int smc_cdc_get_free_slot(struct smc_connection *conn,
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index 73e86100e6db..fb9f6a4eb683 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -1058,6 +1058,7 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
+ 	int rc = 0;
+ 	int diff;
+ 
++	conn->tx_switch_gen++;	/* completions of earlier sends: no credit */
+ 	smc_curs_copy(&conn->tx_curs_sent, &conn->tx_curs_fin, conn);
+ 	smc_curs_copy(&fin, &conn->local_tx_ctrl_fin, conn);
+ 	/* set prod cursor to old state, enforce tx_rdma_writes() */
 
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
+-- 
+2.56.1
 
 
