@@ -1,77 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796527381;
-	b=UgybdusAXLziCvFqfQ+jpft0OUcCvytaF52SU7nHl6wscBrdQdGJDkJXWHBu/Y+BX0fe
-	 2yMa39NmJS11lgipNzTsF9/5Ko4SFjIIBRsbohavYw06eMgbnLt0m0UU0MelaoOvAKnmD
-	 9hGylPNTZ/95mtT4P8QKrSwDnWCdYMWVakQ6gwFpkScSLehx7T6ls2n2k+BwXQ3yBVRDh
-	 LKk8caKNCttr6HHIb7Xl5N0TJ04GBbqDwgIt7W8RKRZZ3zAcpqWJK0tqJLlrTUtCarleE
-	 5pBccmxg1qh8Fs379YKLWkD8IGwo2n9dRbYsMag5Hc32r08X3wCkwre6HHJ8gy6FOfQ==
+	t=1796530516;
+	b=GSDLZ9Wrg036u+SvZtap/Wm7bi47hk3nYykA/GUYu44+U4F3oFy6uipavYVIJ5Ldpzfu
+	 +mdIXSrOf2ZWetqdTtChnbTJshyICSagXLp2d8Rx2tmtRq02/rOER9tORfallxlpif1BU
+	 7Kbbc2Vs6eshUvcPKkyRXQkJSTXR/Wo+2zqbDDlwp81YNhHQl1gHdJDNmcGOJvsSXm4D4
+	 VOm1kQwJ9qYMisborM8vMQVO7RcBCrjIK60ZgPne+3cGIc/t3DNp1bLBTUP0TCqof8AtH
+	 AWHrrUU5UcF9Rq+k77NuKS7B4vRrjelWTYuQPhL1VzMJaguWHdbaLaT7ZMq+iiHDv3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796527381;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=MqbFG8sLDN6vrvHcFzXyHm5mRrxfbmlRvmfp7IE1Qe0=;
-	b=sIadd8qXJKWFi1F6OJxIr4FbsYj2Jpb0qB63TVZlkPT4BrhArk3vcp1bL7MT4AP0YoJ1
-	 salv46sjM1Z7dmU/KdfJUYeBLSMRrYHv+0a8STDj7njqot+qQuiSCIMCkKbaA4rDNAHo/
-	 Pp+OnzGb+BoTKXOxvHj4pDSsjhKfFqGfYPPGH4ZEixSm/obmVlP8HoVXcrIbxSe+o0nkQ
-	 DAYoVr5f54YOw5qJydMSTp6BvKPNRwmlU2rpptJhkBsvjNjIlXjnJKjvvQmSKzTJfdmqU
-	 +buZUMLE3KsH/sdZvcOu7dMJijjVUbaNIxX9fOCsn+COwDjlCH1FzB6y88ISntL0elg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796530516;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=lLYk2bwllfug78ZwZCf0K42EVBj3aco5INKSY6XLWuk=;
+	b=n8P51rOWYPF99J/HzD1ibgQxVVXn8TlqFhSMwGKTP/DzY8/hb7EoE1PmoKkAZsNP4FLS
+	 fJpwvXBLs/izPMiWo2jN1gk94m1q8MsMWtfRu5/zZCNDce54TaqNmBTgqsql4hKtJy23s
+	 3Ll2zdDsdawD5X2PWyWc2VWBH7zYR2fXMkIBZqMAxrwPqmdEAYkGdISn+kIqcR0yuTP1H
+	 1euDxpyUUsMrXetaqfG8Kxdc4EkMjO3PU16B3K9LgjSiPYf7A/HGdQnrcAr8XBagsjiv/
+	 JjsTJYBeq0jKzuiFEpClYMG4UNvmLL1b9Tcb/3cknj4fKj5N01Pus70t1a2BT4pn6xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="HtpxR5j/";
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzOC2zDy;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E30606A31F
-	for <linux-rdma@vger.kernel.org>; Sun,  6 Dec 2026 03:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07E30606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED93606A33C
+	for <linux-rdma@vger.kernel.org>; Sun,  6 Dec 2026 04:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED93606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HtpxR5j/
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzOC2zDy
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-92101559a2bso46268766d6.3
+        for <linux-rdma@vger.kernel.org>; Sat, 05 Dec 2026 20:15:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796527380; x=1828063380;
-  h=date:from:to:cc:subject:message-id;
-  bh=MqbFG8sLDN6vrvHcFzXyHm5mRrxfbmlRvmfp7IE1Qe0=;
-  b=HtpxR5j/cDs6WR89qcCN4zRcBxQkurp/5BW0M4ThJbOVwt8Zv0FcifNS
-   uNr6AQLRamwLYP2IIRhbwAXY/X9K/h6r3iAQGDlvW+gstMnt7sV4iKN3W
-   yeLjUSYQF9iiZfRR/7DLdwyPP/xGBGTchuujSuvTYi4CdyNpMS2oIe4h8
-   LKQ94dKN0/FLl43oB1psWEakKwRIX86a+b1t7CS8depZysdvAeK9H315U
-   YESQAmMvO7oL+LuO9/8HQmTc7pOwKVKoYrCmtbShQKzFwjwmU1xrkBeSj
-   g+rd+wQaA1KpactbJs0bDkHd8jXBDMLXlDvmTd8/9fRCtb/BMQBq6j2kC
-   A==;
-X-CSE-ConnectionGUID: NLJc7kFPSaKDsgYEJTWW0w==
-X-CSE-MsgGUID: UGVe6M3QQCKef6fLmGuM9Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5440529"
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5440529"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 19:22:59 -0800
-X-CSE-ConnectionGUID: XNJLVJIASoSb6aAL0SWa0A==
-X-CSE-MsgGUID: G5UdNHiIR+iqxJmlupPP7Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14500543"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 05 Dec 2026 19:22:58 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xa2pz-00000001nN3-0tAL;
-	Sun, 06 Dec 2026 03:22:55 +0000
-Date: Sun, 06 Dec 2026 11:22:40 +0800
-From: kernel test robot <lkp@intel.com>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Doug Ledford <dledford@redhat.com>,
- Jason Gunthorpe <jgg+lists@ziepe.ca>, linux-rdma@vger.kernel.org
-Subject: [rdma:wip:leon-for-next] BUILD SUCCESS
- 1d51d64fd95d2ae784474bb524241395dfa9935f
-Message-ID: <20261206112240.tUD4j8dB-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=google.com; s=20260707; t=1796530515; x=1797135315; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lLYk2bwllfug78ZwZCf0K42EVBj3aco5INKSY6XLWuk=;
+        b=ZzOC2zDyPuXZ6PRklDesTuZg6MPZnZ/L6V5M3wZ58q79L0q0qE5q6FGfbeSmk10shU
+         uCSkE349Rj0VwcIvnbvn8M+Wjx8Lc4mx3Q/mAX5yiQ00hFg+9ifOLTQoTRx96uUJXtmm
+         LsTaa173prfirSpGYAUTb/ONO24vRBi5dZhm9NXGNVHC4AY9HSJ8yRa82PxMQN7KT9gb
+         Au8Hd0MrFi9nTfvgRhVcuLS5biS36isXrPh0r5EyAkfhKwoIv4bc/gyh1elWUwJlCNXU
+         bREdqD3Pix7r4iKWuQqr7m5FQHfcL7IhcpAs3qIAlaZuai7x67W0S5Ocp8RYJLw2/b50
+         QkoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796530515; x=1797135315;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lLYk2bwllfug78ZwZCf0K42EVBj3aco5INKSY6XLWuk=;
+        b=aXEyKrgD5gUQJe7q2verWDFQbuiyAYO+gNEJBydFcaYUM+DVH4oO8nx+Q8i2+j0QYw
+         y9w0REjMxt4huybeCTsyIQ4DWUPgwmhkoxCJBwrdWpNR29OIMVmNUd63lgiPTgpWWhux
+         82KFK2GpXsap0N4A9xtCs5EQKG0JCW5kA6qyfc9/17eu/ypqV/hgBB+aY5DCd12hPXLg
+         XmWReBWK7739yxlHTR92hVXxKmiiEv1uc+k1EWOAIKnYqA4y7/wQiRh/rrCiSzgLPkg0
+         9vNltBLYWr3eC/r4oMSp0Ye3tPPF1hdp8P8EoVUX4OFy0suMPtt08+czVzirFYrkEAOy
+         QlJw==
+X-Forwarded-Encrypted: i=1; AL+hErENCqAipy3u2JifredJAfKreBE78fA4zsjxZEDP9XTSrIG8v/SH6BCxH61VPMWyExX3GLwL6fzYizF6@vger.kernel.org
+X-Gm-Message-State: AB4q+uFosW4ok0KcDfHNUSQtCVm4EDmOeu4wbTGCNyPwCDaVsty7+ekN
+	pO3i9r06ZFeMJTey0muq/7bHsVR/fPHSTWY+OxTBt0v+DDWCjCyEgg/8yi5ZyRMxSkvhtE1jhwJ
+	/YTiT7rufCA==
+X-Received: from qvbfh15.prod.google.com ([2002:a05:6214:1a0f:b0:921:2fdd:5df4])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:124c:b0:921:7e70:1374
+ with SMTP id 6a1803df08f44-921e245f6c2mr110554586d6.23.1796530515161; Sat, 05
+ Dec 2026 20:15:15 -0800 (PST)
+Date: Sat, 05 Dec 2026 23:15:14 -0500
+In-Reply-To: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -80,161 +77,117 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+References: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
+Message-ID: <willemb.20dafa87a13d7@google.com>
+Subject: Re: [PATCH net] rds: free zerocopy cookies when the socket is destroyed
+From: willemb@google.com
+To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>, Allison Henderson <achender@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Santosh Shilimkar <santosh.shilimkar@oracle.com>, 
+	Sowmini Varadhan <sowmini.varadhan@oracle.com>, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git wip/leon-for-next
-branch HEAD: 1d51d64fd95d2ae784474bb524241395dfa9935f  RDMA/irdma: do not acquire zero-reference listeners
+Nguyen Ngoc Thang wrote:
+> rds_release() frees the zerocopy completion cookies still queued on the
+> socket, but more can be queued after that. A cookie is only queued when
+> the last reference to its message is dropped, and rds_send_drop_to()
+> does not wait for references held elsewhere:
 
-elapsed time: 2923m
+>   - over loopback, the receiver's queue holds the message itself, so it
+>     outlives the sender if the sender closes first;
 
-configs tested: 141
-configs skipped: 2
+Does this mean that rds zerocopy packets can be queued indefinitely if
+a receiver does not read its queue?
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
+That is generally disallowed for MSG_ZEROCOPY. Packets get a deep copy
+on loop into __netif_receive_skb_core with skb_orphan_frags_rx.
 
-tested configs:
-alpha        randconfig-2000-20261204    gcc-8.5.0
-alpha        randconfig-2001-20261204    gcc-8.5.0
-alpha        randconfig-2200-20261204    gcc-8.5.0  smatch
-alpha       randconfig-r2107-20261204    gcc-8.5.0  cocci
-arc          randconfig-2000-20261204    gcc-15.3.0
-arc          randconfig-2001-20261204    gcc-8.5.0
-arc          randconfig-2002-20261204    gcc-15.3.0
-arc          randconfig-2003-20261204    gcc-9.5.0
-arc          randconfig-2004-20261204    gcc-8.5.0
-arc          randconfig-2005-20261204    gcc-9.5.0
-arc          randconfig-2200-20261204    gcc-8.5.0  smatch
-arm          randconfig-2000-20261204    gcc-13.5.0
-arm          randconfig-2001-20261204    gcc-15.3.0
-arm          randconfig-2002-20261204    gcc-8.5.0
-arm          randconfig-2200-20261204    gcc-8.5.0  smatch
-arm         randconfig-r2300-20261204    clang-20   sparse
-arm64        randconfig-2000-20261204    clang-24
-arm64        randconfig-2001-20261204    clang-24
-arm64        randconfig-2002-20261204    clang-20
-arm64        randconfig-2200-20261204    gcc-14.4.0 smatch
-csky         randconfig-2000-20261204    gcc-11.5.0
-csky         randconfig-2001-20261204    gcc-9.5.0
-csky         randconfig-2200-20261204    gcc-16.2.0 smatch
-csky        randconfig-r2302-20261204    gcc-16.2.0 sparse
-csky        randconfig-r2304-20261204    gcc-12.5.0 sparse
-hexagon      randconfig-2000-20261204    clang-24
-hexagon      randconfig-2001-20261204    clang-24
-hexagon      randconfig-2200-20261203    clang-17   smatch
-i386         randconfig-2000-20261204    gcc-14
-i386         randconfig-2001-20261204    gcc-14
-i386         randconfig-2002-20261204    clang-22
-i386         randconfig-2003-20261204    gcc-14
-i386         randconfig-2004-20261204    gcc-14
-i386         randconfig-2005-20261204    gcc-13
-i386         randconfig-2100-20261204    clang-22   cocci
-i386         randconfig-2101-20261204    gcc-14     cocci
-i386         randconfig-2102-20261204    gcc-14     cocci
-i386         randconfig-2103-20261204    gcc-14     cocci
-i386         randconfig-2104-20261204    clang-22   cocci
-i386         randconfig-2105-20261204    gcc-12     cocci
-i386         randconfig-2200-20261204    gcc-14     smatch
-i386         randconfig-2300-20261204    gcc-14     sparse
-i386         randconfig-2301-20261204    clang-22   sparse
-i386         randconfig-2302-20261204    gcc-14     sparse
-i386        randconfig-r2105-20261204    clang-22   cocci
-i386        randconfig-r2308-20261204    clang-22   sparse
-loongarch    randconfig-2000-20261204    clang-24
-loongarch    randconfig-2001-20261204    clang-24
-loongarch    randconfig-2200-20261204    clang-18   smatch
-loongarch   randconfig-r2110-20261204    gcc-16.2.0 cocci
-m68k         randconfig-2000-20261204    gcc-8.5.0
-m68k         randconfig-2001-20261204    gcc-8.5.0
-m68k         randconfig-2200-20261204    gcc-16.2.0 smatch
-microblaze   randconfig-2000-20261204    gcc-15.3.0
-microblaze   randconfig-2001-20261204    gcc-8.5.0
-microblaze   randconfig-2200-20261204    gcc-13.5.0 smatch
-microblaze  randconfig-r2111-20261204    gcc-10.5.0 cocci
-mips         randconfig-2000-20261204    clang-20
-mips         randconfig-2001-20261204    gcc-11.5.0
-mips         randconfig-2002-20261204    gcc-13.5.0
-mips         randconfig-2200-20261204    gcc-11.5.0 smatch
-nios2        randconfig-2000-20261204    gcc-11.5.0
-nios2        randconfig-2001-20261204    gcc-9.5.0
-nios2        randconfig-2200-20261204    gcc-8.5.0  smatch
-openrisc     randconfig-2000-20261204    gcc-15.3.0
-openrisc     randconfig-2001-20261204    gcc-13.5.0
-openrisc     randconfig-2002-20261204    gcc-16.2.0
-openrisc     randconfig-2200-20261204    gcc-9.5.0  smatch
-parisc       randconfig-2000-20261204    gcc-9.5.0
-parisc       randconfig-2001-20261204    gcc-8.5.0
-parisc       randconfig-2200-20261204    gcc-11.5.0 smatch
-powerpc      randconfig-2000-20261204    gcc-14.4.0
-powerpc      randconfig-2001-20261204    clang-17
-powerpc      randconfig-2002-20261204    clang-18
-powerpc     randconfig-r2100-20261204    clang-21   cocci
-powerpc64    randconfig-2000-20261204    clang-17
-powerpc64    randconfig-2001-20261204    gcc-8.5.0
-powerpc64    randconfig-2002-20261204    gcc-12.5.0
-powerpc64    randconfig-2200-20261204    gcc-10.5.0 smatch
-powerpc64   randconfig-r2101-20261204    clang-24   cocci
-riscv        randconfig-2000-20261204    clang-24
-riscv        randconfig-2001-20261204    gcc-8.5.0
-riscv        randconfig-2002-20261204    clang-24
-riscv        randconfig-2003-20261204    gcc-8.5.0
-riscv        randconfig-2004-20261204    clang-17
-riscv        randconfig-2005-20261204    clang-24
-riscv        randconfig-2200-20261204    gcc-8.5.0  smatch
-s390         randconfig-2000-20261204    clang-24
-s390         randconfig-2001-20261204    gcc-16.2.0
-s390         randconfig-2002-20261204    gcc-8.5.0
-s390         randconfig-2003-20261204    gcc-8.5.0
-s390         randconfig-2004-20261204    gcc-10.5.0
-s390         randconfig-2005-20261204    clang-24
-s390         randconfig-2200-20261204    gcc-8.5.0  smatch
-s390        randconfig-r2104-20261204    gcc-8.5.0  cocci
-sh           randconfig-2000-20261204    gcc-11.5.0
-sh           randconfig-2001-20261204    gcc-16.2.0
-sh           randconfig-2002-20261204    gcc-16.2.0
-sh           randconfig-2003-20261204    gcc-13.5.0
-sh           randconfig-2004-20261204    gcc-11.5.0
-sh           randconfig-2005-20261204    gcc-9.5.0
-sh           randconfig-2200-20261204    gcc-9.5.0  smatch
-sh          randconfig-r2102-20261204    gcc-15.3.0 cocci
-sh          randconfig-r2106-20261204    gcc-15.3.0 cocci
-sh          randconfig-r2109-20261204    gcc-9.5.0  cocci
-sh          randconfig-r2301-20261204    gcc-16.2.0 sparse
-sh          randconfig-r2307-20261204    gcc-16.2.0 sparse
-sh          randconfig-r2309-20261204    gcc-15.3.0 sparse
-sparc        randconfig-2000-20261203    gcc-12.5.0
-sparc        randconfig-2001-20261203    gcc-8.5.0
-sparc        randconfig-2200-20261204    gcc-16.2.0 smatch
-sparc64      randconfig-2000-20261203    clang-20
-sparc64      randconfig-2001-20261203    gcc-11.5.0
-sparc64      randconfig-2200-20261204    gcc-8.5.0  smatch
-sparc64     randconfig-r2103-20261204    gcc-12.5.0 cocci
-um           randconfig-2000-20261203    gcc-14
-um           randconfig-2001-20261203    clang-24
-um           randconfig-2200-20261204    clang-21   smatch
-um          randconfig-r2108-20261204    gcc-14     cocci
-x86_64       randconfig-2000-20261204    clang-22
-x86_64       randconfig-2001-20261204    clang-22
-x86_64       randconfig-2002-20261204    gcc-14
-x86_64       randconfig-2003-20261204    clang-22
-x86_64       randconfig-2004-20261204    gcc-14
-x86_64       randconfig-2005-20261204    gcc-14
-x86_64       randconfig-2100-20261204    gcc-14     cocci
-x86_64       randconfig-2101-20261204    gcc-14     cocci
-x86_64       randconfig-2102-20261204    clang-22   cocci
-x86_64       randconfig-2103-20261204    clang-22   cocci
-x86_64       randconfig-2104-20261204    clang-22   cocci
-x86_64       randconfig-2105-20261204    gcc-14     cocci
-x86_64       randconfig-2200-20261204    clang-22   smatch
-x86_64       randconfig-2300-20261204    gcc-14     sparse
-x86_64       randconfig-2301-20261204    gcc-14     sparse
-x86_64       randconfig-2302-20261204    gcc-14     sparse
-x86_64      randconfig-r2306-20261204    clang-22   sparse
-x86_64      randconfig-r2310-20261204    clang-22   sparse
-xtensa       randconfig-2000-20261204    gcc-8.5.0
-xtensa       randconfig-2001-20261204    gcc-8.5.0
-xtensa       randconfig-2200-20261204    gcc-11.5.0 smatch
-xtensa      randconfig-r2303-20261204    gcc-16.2.0 sparse
+If RDS avoids that, that probably needs to be addressed.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+That said, even without that this race is probably reachable. Packets
+can be temporarily queued in the egress path as well. Will apply.
+
+>   - rds_send_xmit() holds a reference to the message it is sending, and
+>     may be running in a worker or in another socket's sendmsg().
+
+> rds_message_purge() then adds the cookie to the closed socket and drops
+> the message's socket reference. Nothing empties the queue again before
+> the socket is freed, so the cookie is leaked:
+
+>    unreferenced object 0xffff88812a3e1880 (size 64):
+>      backtrace:
+>        __kmalloc_cache_noprof
+>        rds_message_copy_from_user
+>        rds_sendmsg
+
+> Free the cookies in rds_sock_destruct() instead. Each queued message
+> holds a socket reference until its cookie has been queued, so none can
+> be added after that. The purge doesn't sleep, so it is safe in the RCU
+> callback that destroys bound sockets.
+
+> Fixes: 401910db4cd4 ("rds: deliver zerocopy completion notification with  
+> data")
+> Reported-by: syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=b3f058b8e3b0d80d5bfb
+> Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+> ---
+> Testing (QEMU, 4 vCPUs, kmemleak and PROVE_LOCKING, on net e2fb9368a416):
+
+> I used my own test program rather than the syzbot reproducer. It sends to
+> a local, non-127/8 address, so the sockets use TCP but the connection
+> uses the loopback transport.
+
+>   - Sender closes before the receiver reads, 51 messages. This needs no
+>     race. Leaked cookies: 51 before, 0 after.
+>   - 8 threads that each open a socket, send to it and close it: one run
+>     of 400 sends, then three of 40000. Total leaked cookies, including
+>     the 51 above: 2243 before, 0 after, in each of three boots.
+>   - Cookies are still delivered to an open sender: 100 of 100, both
+>     before and after the 40000-send runs.
+
+> Lockdep reported nothing up to and including the 400-send run. The
+> 40000-send runs then hit "MAX_LOCKDEP_KEYS too low!", with and without
+> this patch, which turns lockdep off. The trace points at workqueues that
+> __rds_conn_create() allocates and destroys, so it is a separate issue.
+
+> This does not apply directly to linux-next, where net-next adds code next
+> to the line removed from rds_release(), but a 3-way merge is clean.
+
+>   net/rds/af_rds.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
+
+> diff --git a/net/rds/af_rds.c b/net/rds/af_rds.c
+> index fb6b8ddb2d111..2e4d7888c9851 100644
+> --- a/net/rds/af_rds.c
+> +++ b/net/rds/af_rds.c
+> @@ -78,7 +78,6 @@ static int rds_release(struct socket *sock)
+>   	rds_send_drop_to(rs, NULL);
+>   	rds_rdma_drop_keys(rs);
+>   	rds_notify_queue_get(rs, NULL);
+> -	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+
+>   	spin_lock_bh(&rds_sock_lock);
+>   	list_del_init(&rs->rs_item);
+> @@ -672,6 +671,9 @@ static void rds_sock_destruct(struct sock *sk)
+
+>   	WARN_ON((&rs->rs_item != rs->rs_item.next ||
+>   		 &rs->rs_item != rs->rs_item.prev));
+> +
+> +	/* Messages hold a sock ref until they have queued their cookie. */
+> +	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+>   }
+
+>   static int __rds_create(struct socket *sock, struct sock *sk, int  
+> protocol)
+
+> base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+> --
+> 2.43.0
+
+
+
