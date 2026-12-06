@@ -1,65 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525820;
-	b=WCcLaDWrTEZ9h4dUVoJr3qpPZD6SqP9UU4HFD/xvU8DEfBSpe3Mkacpp2bcrlMjX5ATy
-	 2STw14Onn5TZIEoICY5BP7vpD3BR2X+kxAuLlhX6LroYjit+yruLctf4RCORgvylDy9HF
-	 4l7M+at+9bZ7qZqCXZB1/ej8cBar8zfkwLfEYNxRkOcZokcyQ0TNSX16KDPznq+qMy6g5
-	 NU1ItuFsRyqb6nmTFTglJbrMB16UBUHuTHoYPClYzrQe+NNAm/LeI7SnbEgYHsf5wx1S4
-	 EYSIHfM7guPqEzzhgn1fCaTiWf3xhs3kE6qiGyoEEl4KCOxRyPzl4f6s0trgEBUS5Dg==
+	t=1796526601;
+	b=ddDi1Nce19eD5nf+qP3tcYCzFVO/UQxp5fJViMIh3llSC4tqPXOlTtVM1JCwEhrncv3s
+	 ttDsa7udwcZXc8GqalIlEzJ9pn4Aa7IEjLALTeuSImzKOVUsgw0/Cr4U+gqeA6zHYM+1H
+	 9qO3MlwvydLuFAin9iSfOPPGmGdE1okWTuV5MhsenRnyHB3A81QgJe2XeWzt/+WJfFYis
+	 llYEIXGUaEOl9DuF2Oic0T/Te+M3Rf8bEA/hCcHNyDbcO2yUp3FxFs8/iI4/o7FonleOi
+	 JGEc4TlMwr7gZBBhFbKtNrLt+/E9H3tyUR42UiFfOCi3caMnL/ZaqF6ZEnckgbtJ5qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525820;
-	h=DMARC-Filter:DKIM-Signature:From:Received:Content-Transfer-Encoding:
-	 In-Reply-To:Date:Message-Id:User-Agent:X-Lms-Return-Path:Content-Type:
-	 References:To:Cc:Subject:Mime-Version:X-Original-From;
-	bh=Z9UtwOAbHqR9lXZmGStv7SaHwrC57997udWurmBVP7s=;
-	b=OSa7ihYjexxqjCnT9Y74gHFAhUVtkOPMqtclu0HyPwIBkkQ3SbZ47u5oP81vS2MP9N7g
-	 p1CH1/IiVtC/plBRIbXy18ImQblqPFuYUdz9qdD0ax50Wcvidhe8icSavFQpM0gCngCVY
-	 l1dsgewp4AQEu7dL9RU+zE+tqx5lkt4wnllTQTK+Ps5pIfr9AcIISYv/eLf9nICjud12j
-	 jg9Vcdt+CgEFsNnCddehWO7lDDQZ3p1f9K63b9u/ri9IipVi7N/wtbNAtUN7gAVEOLx25
-	 2Hh5QPAOwNn40yDyYTKr7N14wE0Qd37dlx7naye9e6Xb2QpzQCf/BBKMgfP6ftFEDhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526601;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yF2mEqziKt73qNFJnf+8QVj+J1zQpHhHnhiC1E9JcSw=;
+	b=ead0tl5HByZ0Q/X8uiSkHhBROgW+1xNFmELz2cKa5FKndLG9rWh4DVqhJ2hJOFoZ0f0h
+	 e9rUVuZbc7vWVlC5x2+yKHmNScFwJxt2+ZPFyLziUDTz53Y8PObOhYnvV8pa1qwcjbDMM
+	 rD4dCeSxyzYDQ4qVVGS64uMV6XC+Ofwi+qX/IhKTvALUzPXMq/kRHU7v8cGRZ4raMAnz3
+	 td14cIZEPrNemn+nyhPO70TkGgFLA0PmKuGMi+vxkWA1ftZ00EP2DC5oU1IpDbQB8JlNr
+	 xw47x7j2+wMMYPl+oWydf+ORb+y44xksddAZ+XENGovN1Z9nZSk7D2fOnAFUGVV/mRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=OlVpCA0W;
-	arc=none smtp.remote-ip=209.127.231.35
-Received: from va-2-35.ptr.blmpb.com (va-2-35.ptr.blmpb.com [209.127.231.35])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CztBbdBh;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB28606A31F
-	for <linux-rdma@vger.kernel.org>; Sun,  6 Dec 2026 02:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB28606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F96D606A31F
+	for <linux-rdma@vger.kernel.org>; Sun,  6 Dec 2026 03:10:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F96D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=OlVpCA0W
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1796525810; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Z9UtwOAbHqR9lXZmGStv7SaHwrC57997udWurmBVP7s=;
- b=OlVpCA0WFUlrbwKVIopHdS3R6Qoow6d5ELhwYQobPfsZCGJCc1wXJEql01vHOk7WbDyh64
- F7K9vHT1jbRv6zBs5HaLy3nkmq8dg3JvM1kkoduiiwQz//c70ljQ6B3l0tDWyT5DQJnivF
- ipKKraWuTOWywsUoHLmlypZcvG0BHxXlC7MYslyuPiXhbr4cDGnRNSx4LlETWq00Pnb2FA
- BJh2wllOkA9ksEcirrXabuHLT/XndcPhm+Jd5Ccqk9/lOrNzjaoAZJk0yYJI+tQt7c/Ldc
- IEIRswm73CPEfKSUL4oqy02XwNWoLKSPam1HwV/QRok9cOK1sx7p54mXE0gNdA==
-From: "Xin Tian" <tianx@yunsilicon.com>
-Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 10:56:47 +0800
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <179579506923.3135.15582286060392761620@kernel.org>
-Date: Sun, 6 Dec 2026 10:56:41 +0800
-Message-Id: <df750d7d-f51f-423e-8ad8-e08023dfc75f@yunsilicon.com>
-User-Agent: Mozilla Thunderbird
-X-Lms-Return-Path: <lba+26b14cef0+1ca0ed+vger.kernel.org+tianx@yunsilicon.com>
-Content-Type: text/plain; charset=UTF-8
-References: <20261126145711.70868-2-tianx@yunsilicon.com> <179579506923.3135.15582286060392761620@kernel.org>
-To: <netdev-bot+sashiko@kernel.org>
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
-	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
-	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
-Subject: Re: [PATCH v2 01/11] net/xsc: add Yunsilicon XSC ethernet PCI driver
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CztBbdBh
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921db6a9009so36284026d6.3
+        for <linux-rdma@vger.kernel.org>; Sat, 05 Dec 2026 19:10:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796526600; x=1797131400; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yF2mEqziKt73qNFJnf+8QVj+J1zQpHhHnhiC1E9JcSw=;
+        b=CztBbdBhQJJJwDrSMPf2pNNwYbkXqLhoTI1EURQzv1iaP+lrDUhuFRKariC5x5vpEz
+         GDsxdg68YEdNl4lRl1KuYSvGRq1DiF6/eZ0rDbkJOiRdGWmJ/1o6tp2XyV8gAyejHj0n
+         imTBsv7qOFBPImOyEC1xDLHBztS1KXkSmmZ0dOgSx9z7MfQx9XtuHOnArRW1QrBQWOYN
+         /kcetmmbjJnKj6al9Rg08l4BxNNm9y18xj8R9y36zaCgdnkaXF92cg/39QoodETrVAPx
+         cfvxaB62PsDy/X8pInPTgVf7PtWR5yuTB1/J+yd7/LH3s9OZnErgS1ALQFjekBjKN4p7
+         J6Og==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796526600; x=1797131400;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yF2mEqziKt73qNFJnf+8QVj+J1zQpHhHnhiC1E9JcSw=;
+        b=ITuoefxyiCb5Gor3sIxwamnYhGZMM+Zns6yZrWkAa0Q8EAk6tHYNRsD3J1PUkXTmTh
+         BsKL662Mp+2fDYWzaKFJQOBBZHXvC03fWNOks5b8llywTRLN1ZeFo2CSM61E+tIjD9Cf
+         9DJj79xm24DuzDTrjqBRrFJKV2rTmycODwVFlyKGKyqoo8pHZLpQiSQLvnstb8tbzuzw
+         szgMfd5u6P6TZFVisyNsUYNiF1raDnzvkyMAJwFeQ1ZHC6v4/lAg0RvBxGSDn+JuhmOr
+         uRG1OBvx7t+GPX7vm2diWtTKunnpgHYpyaw3NIIl+SCK6Pvig5MSnQP9cIDap8nH7SaR
+         JkYQ==
+X-Forwarded-Encrypted: i=1; AL+hErHExEhhuD6Ewj6OEu8kE0hiMIcy2uJOtAdleLacO+u5Ay6JD+eddJUvb5GRoDdcqwA65dXPwEp7Debg@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5u29lCQRbwMThKo2X0xBvwl68X02lgEx5FBiDUsEUDCcj0kTx
+	4MQESd4nI4J6qgnEZLr9S6gXj5OQpegz1cWK9gOhiKNPrfaGLzt2/OfUYMRkXtar94Jsc0Y3ZsO
+	D4U9vaJ3Kgw==
+X-Received: from qtzz16-n2.prod.google.com ([2002:a05:622a:ab10:20b0:53b:fb6b:5bc0])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:8884:b0:535:1d90:ebcd
+ with SMTP id d75a77b69052e-55e38974749mr105361651cf.27.1796526599948; Sat, 05
+ Dec 2026 19:09:59 -0800 (PST)
+Date: Sat, 05 Dec 2026 22:09:59 -0500
+In-Reply-To: <willemb.2289dc378a528@google.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -69,216 +80,90 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
+References: <20261130031453.15554-1-mdshahid03@gmail.com> <179609503866.3146.730672463716113079@kernel.org>
+ <willemb.2289dc378a528@google.com>
+Message-ID: <willemb.11a26608d0051@google.com>
+Subject: Re: [PATCH net] net/mlx4: fix missing error code in SR-IOV validation
+From: willemb@google.com
+To: willemb@google.com, netdev-bot+sashiko@kernel.org, mdshahid03@gmail.com
+Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, matanb@mellanox.com, 
+	ogerlitz@mellanox.com, jackm@dev.mellanox.co.il, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
 
-On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 3
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] In xsc_pci_init(), BAR0 is mapped with pci_ioremap_bar(),
->    which is a plain ioremap() of pdev->resource[0], but it is unmapped=E2=
-=80=A6
-> - [Low] The subject line is cut short.
-> - [Low] The new MAINTAINERS entry 'YUNSILICON XSC DRIVERS' has only 'F:
->    drivers/net/ethernet/yunsilicon/xsc'.
-> - [Low] xsc_pci_driver.name is "xsc-pci".
->
-> --
->
-> net/xsc: add Yunsilicon XSC ethernet PCI driver
->
-> This commit adds the Yunsilicon vendor Kconfig/Makefile glue and a
-> skeleton PCI driver for XSC ethernet devices. The PCI core enables the
-> device, requests and maps BAR0, and sets the DMA masks. The doorbell,
-> command queue and netdev layers come in later patches.
->
->> net/xsc: add Yunsilicon XSC ethernet PCI driver
->>
->> skeleton
-> [Severity: Low]
-> This isn't a bug, but the subject line seems to have been split. The word
-> "skeleton" is now the first line of the body.
->
-> As a result the shortlog reads "net/xsc: add Yunsilicon XSC ethernet PCI
-> driver". The commit only adds a PCI skeleton with no netdev. Could
-> "skeleton" go back into the subject line?
-
-The subject is a single line in git, our SMTP relay folded it on the way
-out. Fixed on that side.
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index bde216003f428..1cd2a0a6477c7 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -30909,6 +30909,13 @@ S:	Maintained
->>   F:	Documentation/input/devices/yealink.rst
->>   F:	drivers/input/misc/yealink.*
->>  =20
->> +YUNSILICON XSC DRIVERS
->> +M:	Honggang Wei <weihg@yunsilicon.com>
->> +M:	Xin Tian <tianx@yunsilicon.com>
->> +L:	netdev@vger.kernel.org
->> +S:	Maintained
->> +F:	drivers/net/ethernet/yunsilicon/xsc
-> [Severity: Low]
-> This isn't a bug, but should this F: entry be
-> drivers/net/ethernet/yunsilicon/ with a trailing slash?
->
-> As written it does not cover the vendor-level files this patch adds,
-> drivers/net/ethernet/yunsilicon/Kconfig and
-> drivers/net/ethernet/yunsilicon/Makefile. Changes to those files would no=
-t
-> be sent to the listed maintainers.
->
-> The new line in drivers/net/ethernet/Makefile is also out of order:
->
-> obj-$(CONFIG_NET_VENDOR_XILINX) +=3D xilinx/
-> obj-$(CONFIG_NET_VENDOR_YUNSILICON) +=3D yunsilicon/
-> obj-$(CONFIG_NET_VENDOR_XIRCOM) +=3D xircom/
->
-> In drivers/net/ethernet/Kconfig the matching source line comes after
-> xircom. Both issues are still present at the end of the series.
->
->> +
->>   ZD1211RW WIRELESS DRIVER
->>   L:	linux-wireless@vger.kernel.org
->>   S:	Orphan
-
-Fixed both. F: now points at drivers/net/ethernet/yunsilicon/ so the
-vendor Kconfig/Makefile are covered, and the obj- line moved to match the
-Kconfig order.
-> [ ... ]
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/ne=
-t/ethernet/yunsilicon/xsc/pci/main.c
->> new file mode 100644
->> index 0000000000000..c926507a74b04
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
-> [ ... ]
->
->> +	bar_base =3D pci_ioremap_bar(pdev, bar_num);
->> +	if (!bar_base) {
->> +		pci_err(pdev, "failed to ioremap %s bar%d\n", KBUILD_MODNAME,
->> +			bar_num);
->> +		err =3D -ENOMEM;
->> +		goto err_clr_master;
->> +	}
->> +
->> +	err =3D pci_save_state(pdev);
->> +	if (err) {
->> +		pci_err(pdev, "pci_save_state failed: err=3D%d\n", err);
->> +		goto err_io_unmap;
->> +	}
->> +
->> +	xdev->bar_num =3D bar_num;
->> +	xdev->bar =3D bar_base;
->> +
->> +	return 0;
->> +
->> +err_io_unmap:
->> +	pci_iounmap(pdev, bar_base);
-> [Severity: Medium]
-> Is pci_iounmap() the right call to undo pci_ioremap_bar()? It pairs with
-> pci_iomap(), while pci_ioremap_bar() is a plain ioremap(). xsc_pci_fini()
-> uses the same pairing on remove.
->
-> On s390 zPCI without MIO, the two calls are not symmetric.
-> zpci_map_resources() stores a cookie from pci_iomap_range_fh() in
-> resource[0].start, and that call takes the only reference.
-> pci_ioremap_bar() returns that cookie without taking a reference:
->
-> arch/s390/pci/pci.c:ioremap_prot() {
->      ...
-> 	if (!static_branch_unlikely(&have_mio))
-> 		return (void __iomem *)phys_addr;
->      ...
-> }
->
-> pci_iounmap() then calls pci_iounmap_fh(), which drops the reference that
-> zpci_map_resources() holds:
->
-> arch/s390/pci/pci.c:pci_iounmap_fh() {
->      ...
-> 	WARN_ON(!zpci_iomap_start[idx].count);
-> 	if (!--zpci_iomap_start[idx].count) {
-> 		zpci_iomap_start[idx].fh =3D 0;
-> 		zpci_iomap_start[idx].bar =3D 0;
-> 	}
->      ...
-> }
->
-> After one unbind, or one probe failure that reaches err_io_unmap, would
-> the next probe get a cookie whose fh is 0? Then every BAR0 readl()/writel=
-()
-> would go to the wrong function handle.
->
-> When the device is finally removed, zpci_unmap_resources() calls
-> pci_iounmap_fh() again. That would trigger WARN_ON(!count) and underflow
-> the counter.
->
-> Later patches in the series add more ways to reach err_io_unmap, such as
-> xsc_cmd_init() failing.
->
-> Could this pair pci_ioremap_bar() with iounmap() instead? Another option =
-is
-> to use pci_iomap()/pci_iounmap() or pcim_iomap_region().
->
->> +err_clr_master:
->> +	pci_clear_master(pdev);
->> +	pci_release_region(pdev, bar_num);
->> +err_disable:
->> +	pci_disable_device(pdev);
->> +err_out:
->> +	return err;
->> +}
->> +
->> +static void xsc_pci_fini(struct xsc_core_device *xdev)
->> +{
->> +	struct pci_dev *pdev =3D xdev->pdev;
->> +
->> +	pci_iounmap(pdev, xdev->bar);
->> +	pci_clear_master(pdev);
->> +	pci_release_region(pdev, xdev->bar_num);
->> +	pci_disable_device(pdev);
->> +}
-
-Fixed, wrong pairing. Both the init error path and fini now use iounmap()
-to match the pci_ioremap_bar().
-> [ ... ]
->
->> +static struct pci_driver xsc_pci_driver =3D {
->> +	.name		=3D "xsc-pci",
-> [Severity: Low]
-> This isn't a bug, but the driver name here is "xsc-pci". The module is
-> called xsc_pci per the Kconfig help and the Makefile, and
-> pci_request_region() in xsc_pci_init() claims BAR0 under KBUILD_MODNAME
-> ("xsc_pci").
->
-> So /sys/bus/pci/drivers/xsc-pci and the owner shown in /proc/iomem would
-> have different names. Later in the series xsc_core.h defines
-> XSC_PCI_DRV_NAME as "xsc_pci", but .name still uses the hyphenated string=
-.
->
-> Would .name =3D KBUILD_MODNAME be more consistent?
->
->> +	.id_table	=3D xsc_pci_id_table,
->> +	.probe		=3D xsc_pci_probe,
->> +	.remove		=3D xsc_pci_remove,
->> +};
-
-Changed to KBUILD_MODNAME so the driver name, module name and the
-request_region owner all match. Auxiliary matching is unaffected: the
-device name comes from the auxiliary_device_add() macro, which builds it
-from the module name (KBUILD_MODNAME, fixed by the Makefile object name)
-plus the adev name ("eth"); struct pci_driver.name is never consulted.
-pw-bot: cr
+d2lsbGVtYkAgd3JvdGU6DQo+IG5ldGRldi1ib3Qrc2FzaGlrb0Agd3JvdGU6DQo+ID4gVGhhbmsg
+eW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMiBwb3Rl
+bnRpYWwNCj4gPiBpc3N1ZShzKSB0byBjb25zaWRlci4NCg0KPiA+IENyaXRpY2FsOiAwIMK3IEhp
+Z2g6IDEgwrcgTWVkaXVtOiAwIMK3IExvdzogMQ0KDQo+ID4gSWYgeW91IGJlbGlldmUgbm9uZSBv
+ZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRlLCBwbGVhc2UgcmVwbHkgdG8gZWFjaA0KPiA+IGlz
+c3VlIG9mIE1lZGl1bSBzZXZlcml0eSBvciBoaWdoZXIgYW5kIGV4cGxhaW4gd2h5IHRoZSBBSSBp
+cyB3cm9uZy4NCj4gPiBJZiBhbnkgb2YgdGhlbSBhcmUgbGVnaXRpbWF0ZSBhbmQgeW91IHBsYW4g
+dG8gcmVzcGluLCBwbGVhc2UgbGV0ICANCj4gcGF0Y2h3b3JrDQo+ID4ga25vdyBieSBpbmNsdWRp
+bmcgInB3LWJvdDogY3IiIGFzIGEgc2VwYXJhdGUgbGluZSBhdCB0aGUgZW5kIG9mIHlvdXIgIA0K
+PiByZXBseQ0KPiA+IChvbmUgc3VjaCByZXBseSBwZXIgc2VyaWVzIGlzIGVub3VnaCkuDQoNCj4g
+PiAtIFtIaWdoXSBUaGUgZml4IGlzIGluY29tcGxldGUuDQo+ID4gLSBbTG93XSBUaGUgY29tbWl0
+IG1lc3NhZ2UgdW5kZXJzdGF0ZXMgdGhlIGltcGFjdCBhbmQgbGVhdmVzIG91dCB3aGVuICANCj4g
+dGhlDQo+ID4gICAgYnVnIHRyaWdnZXJzLg0KDQo+ID4gLS0NCg0KPiA+IG5ldC9tbHg0OiBmaXgg
+bWlzc2luZyBlcnJvciBjb2RlIGluIFNSLUlPViB2YWxpZGF0aW9uDQoNCj4gPiBUaGUgcGF0Y2gg
+c2V0cyBlcnIgdG8gLUVJTlZBTCB3aGVuIFNSSU9WX1ZBTElEX1NUQVRFKCkgZmFpbHMgaW4gdGhl
+DQo+ID4gbm9uLVNZU19FUVMgYnJhbmNoIG9mIG1seDRfbG9hZF9vbmUoKS4gQmVmb3JlIHRoaXMs
+IHRoZSBmdW5jdGlvbiBqdW1wZWQNCj4gPiB0byBlcnJfc3Jpb3Ygd2l0aCBlcnIgc3RpbGwgMCBh
+bmQgcmVwb3J0ZWQgc3VjY2Vzcy4NCg0KPiA+ID4gT3RoZXJ3aXNlLCBtbHg0X2xvYWRfb25lKCkg
+bWF5IHJldHVybiBzdWNjZXNzIGV2ZW4gdGhvdWdoDQo+ID4gPiBTUi1JT1YgaW5pdGlhbGl6YXRp
+b24gZmFpbGVkLg0KDQo+ID4gW1NldmVyaXR5OiBMb3ddDQo+ID4gVGhpcyBpc24ndCBhIGJ1Zywg
+YnV0IGNvdWxkIHRoZSBjb21taXQgbWVzc2FnZSBkZXNjcmliZSB0aGUgaW1wYWN0IG1vcmUNCj4g
+PiBwcmVjaXNlbHk/DQoNCj4gPiBXaGVuIG1seDRfbG9hZF9vbmUoKSByZXR1cm5zIDAgaGVyZSwg
+dGhlIGVycl9zcmlvdi0+ZXJyX2FkZXYgdW53aW5kIGhhcw0KPiA+IGFscmVhZHkgZG9uZSBhbGwg
+b2YgdGhpczoNCg0KPiA+ICAgIC0gZGlzYWJsZWQgU1ItSU9WDQo+ID4gICAgLSBkZWNyZW1lbnRl
+ZCBwZl9sb2FkaW5nDQo+ID4gICAgLSBmcmVlZCBkZXZfdmZzDQo+ID4gICAgLSByZWxlYXNlZCBI
+Q0Egb3duZXJzaGlwDQo+ID4gICAgLSBmcmVlZCBkZXZfY2FwDQo+ID4gICAgLSBjbGVhbmVkIHVw
+IHRoZSBhZGV2IHN0YXRlDQoNCj4gPiBQcm9iZSBvciBhIHJlbG9hZCB0aGVuIHJlcG9ydHMgc3Vj
+Y2VzcyBmb3IgYSBkZXZpY2UgdGhhdCBoYXMgYWxyZWFkeQ0KPiA+IGJlZW4gdG9ybiBkb3duLg0K
+DQo+ID4gSXQgY291bGQgYWxzbyBzYXkgd2hlbiBTUklPVl9WQUxJRF9TVEFURSgpIGNhbiBmYWls
+LiBBcyBmYXIgYXMgSSBjYW4NCj4gPiB0ZWxsLCB0aGUgb25seSB3YXkgaXMgdGhyb3VnaCB0aGUg
+ZmFpbHVyZSBleGl0cyBvZiBtbHg0X2VuYWJsZV9zcmlvdigpLA0KPiA+IHdoZW4gZGV2LT5mbGFn
+cyBhbHJlYWR5IGhhcyBNTFg0X0ZMQUdfU1JJT1Ygc2V0IChleGlzdGluZ192ZnMgIT0gMCk6DQoN
+Cj4gPiBkcml2ZXJzL25ldC9ldGhlcm5ldC9tZWxsYW5veC9tbHg0L21haW4uYzptbHg0X2VuYWJs
+ZV9zcmlvdigpIHsNCj4gPiAgICAgIC4uLg0KPiA+IGRpc2FibGVfc3Jpb3Y6DQo+ID4gCWF0b21p
+Y19kZWMoJnBmX2xvYWRpbmcpOw0KPiA+IGZyZWVfbWVtOg0KPiA+IAlkZXYtPnBlcnNpc3QtPm51
+bV92ZnMgPSAwOw0KPiA+IAlrZnJlZShkZXYtPmRldl92ZnMpOw0KPiA+IAlkZXYtPmRldl92ZnMg
+PSBOVUxMOw0KPiA+IAlyZXR1cm4gZGV2X2ZsYWdzICYgfk1MWDRfRkxBR19NQVNURVI7DQo+ID4g
+fQ0KDQo+ID4gSWYgdGhlIGRldl92ZnMgYWxsb2NhdGlvbiBmYWlscywgZm9yIGV4YW1wbGUsIHRo
+aXMgbGVhdmVzICANCj4gTUxYNF9GTEFHX1NSSU9WDQo+ID4gc2V0IHdpdGhvdXQgTUxYNF9GTEFH
+X01BU1RFUi4NCg0KPiA+IFRoZSBGaXhlczogdGFyZ2V0IDdhZTBlNDAwY2Q5MyBnb2VzIGJhY2sg
+dG8gMjAxNC4gU2hvdWxkIHRoaXMgYWxzbyBjYXJyeQ0KPiA+IENjOiBzdGFibGVAdmdlci5rZXJu
+ZWwub3JnPyBEb2N1bWVudGF0aW9uL3Byb2Nlc3MvbWFpbnRhaW5lci1uZXRkZXYucnN0DQo+ID4g
+bm93IGFza3MgbmV0ZGV2IHBhdGNoZXMgdG8gZm9sbG93IHRoZSBzdGFuZGFyZCBzdGFibGUgcnVs
+ZXMuDQoNCj4gPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9tZWxsYW5veC9t
+bHg0L21haW4uYw0KPiA+IGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvbWVsbGFub3gvbWx4NC9tYWlu
+LmMNCj4gPiA+IGluZGV4IDAzNjEzNWRmMjNiZjEuLmMzNjYxYTM0NmMxOWUgMTAwNjQ0DQo+ID4g
+PiAtLS0gYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9tZWxsYW5veC9tbHg0L21haW4uYw0KPiA+ID4g
+KysrIGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvbWVsbGFub3gvbWx4NC9tYWluLmMNCj4gPiA+IEBA
+IC0zNTE5LDYgKzM1MTksNyBAQCBzdGF0aWMgaW50IG1seDRfbG9hZF9vbmUoc3RydWN0IHBjaV9k
+ZXYgKnBkZXYsDQo+ID4gaW50IHBjaV9kZXZfZGF0YSwNCj4gPiA+ICAJCQkJZGV2LT5mbGFncyA9
+IGRldl9mbGFnczsNCj4gPiA+ICAJCQkJaWYgKCFTUklPVl9WQUxJRF9TVEFURShkZXYtPmZsYWdz
+KSkgew0KPiA+ID4gIAkJCQkJbWx4NF9lcnIoZGV2LCAiSW52YWxpZCBTUklPViBzdGF0ZVxuIik7
+DQo+ID4gPiArCQkJCQllcnIgPSAtRUlOVkFMOw0KPiA+ID4gIAkJCQkJZ290byBlcnJfc3Jpb3Y7
+DQo+ID4gPiAgCQkJCX0NCj4gPiA+ICAJCQkJZXJyID0gbWx4NF9yZXNldChkZXYpOw0KDQo+ID4g
+W1NldmVyaXR5OiBIaWdoXQ0KPiA+IEFyZSB0aGVyZSB0d28gbW9yZSBTUi1JT1YgdmFsaWRhdGlv
+biBzaXRlcyBpbiBtbHg0X2xvYWRfb25lKCkgd2l0aCB0aGUNCj4gPiBzYW1lIHByb2JsZW0/IEJv
+dGgganVtcCB0byBlcnJfZncgd2hpbGUgZXJyIGlzIHN0aWxsIDAgZnJvbSB0aGUNCj4gPiBzdWNj
+ZXNzZnVsIG1seDRfUVVFUllfREVWX0NBUCgpIGp1c3QgYmVmb3JlOg0KDQo+ID4gZHJpdmVycy9u
+ZXQvZXRoZXJuZXQvbWVsbGFub3gvbWx4NC9tYWluLmM6bWx4NF9sb2FkX29uZSgpIHsNCj4gPiAg
+ICAgIC4uLg0KPiA+IAkJCWVyciA9IG1seDRfUVVFUllfREVWX0NBUChkZXYsIGRldl9jYXApOw0K
+PiA+IAkJCWlmIChlcnIpIHsNCj4gPiAJCQkJbWx4NF9lcnIoZGV2LCAiUVVFUllfREVWX0NBUCBj
+b21tYW5kIGZhaWxlZCwgYWJvcnRpbmcuXG4iKTsNCj4gPiAJCQkJZ290byBlcnJfZnc7DQo+ID4g
+CQkJfQ0KDQo+ID4gCQkJaWYgKG1seDRfY2hlY2tfZGV2X2NhcChkZXYsIGRldl9jYXAsIG52ZnMp
+KQ0KPiA+IAkJCQlnb3RvIGVycl9mdzsNCj4gPiAgICAgIC4uLg0KPiA+IH0NCg0KPiBJZiB0aGVy
+ZSBhcmUgbW9yZSBzdWNoIGNhc2VzLCBwbGVhc2UgZml4IHRoZW0gYWxsIGluIG9uZSBnby4NCg0K
+QWN0dWFsbHkNCg0KUGxlYXNlIGNvbWJpbmUgdGhpcyBwYXRjaCB3aXRoIHlvdXIgc2VwYXJhdGUg
+bWx4NF9sb2FkX29uZSgpIHBhdGNoIChib3RoICANCnJlc29sdmUgdGhlIHNpYmxpbmcgc2l0ZXMg
+ZmxhZ2dlZCBieSBTYXNoaWtvIG9uIGVhY2ggb3RoZXIpIGFuZCBpbmNsdWRlIHRoZSAgDQpkaXNj
+b3ZlcnkgYW5kIHRlc3RpbmcgaW5mb3JtYXRpb24gcmVxdWVzdGVkIGJ5IG5ldGRldi1ib3Qrc2lu
+Zm8uIElmIHRoZXNlICANCmxlZ2FjeSBTUi1JT1YgZXJyb3IgcGF0aHMgYXJlIHVudGVzdGVkLCBw
+bGVhc2UgdGFyZ2V0IFtQQVRDSCBuZXQtbmV4dF0gKG5vdyAgDQpvcGVuKSB3aXRoIENjOiBzdGFi
+bGUrbm9hdXRvc2VsQGtlcm5lbC5vcmcgIyB1bnRlc3RlZCBmaXggdG8gdW5saWtlbHkgIA0KZHJp
+dmVyIGVycm9yIHBhdGggd2hpbGUga2VlcGluZyB0aGUgRml4ZXMgYW5kIFJldmlld2VkLWJ5IHRh
+Z3MuDQoNCj4gcHctYm90OiBjcg0KDQoNCg==
