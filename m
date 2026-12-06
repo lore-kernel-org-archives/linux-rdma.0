@@ -1,63 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796526875;
-	b=uXG7loBkuDbHIhEdEMocPHWus0LyVatC0WzTBQlnCUOY2zFQJu3sa0Wu2Vs6Wh60LJUc
-	 SHop/2k6BvCXmaCv3sYUeWCA2xnEDZofx1oVje6UxmzLpQ5d2ZMMAA3da/6mMbYnaG2Gv
-	 2wbvpKQtoI+g2uJiGR6sfqNkDtkyXo76BJqcePaXZt2JQaG/O0xe6qvwdjAZuec0r7Y5M
-	 utU0Wgcjqvti3AMvs5p6+oqyYXoR+iM6xE4OYvJFN5kHRinnw9tmIlAAqnBDU2pOqIKEt
-	 9bf2w3QbdpXtT974w2BcF5zfZ8/WAzRvduxAyhaqvMSwmZCR4qgCLY5Mbo7LBjFqozg==
+	t=1796527381;
+	b=UgybdusAXLziCvFqfQ+jpft0OUcCvytaF52SU7nHl6wscBrdQdGJDkJXWHBu/Y+BX0fe
+	 2yMa39NmJS11lgipNzTsF9/5Ko4SFjIIBRsbohavYw06eMgbnLt0m0UU0MelaoOvAKnmD
+	 9hGylPNTZ/95mtT4P8QKrSwDnWCdYMWVakQ6gwFpkScSLehx7T6ls2n2k+BwXQ3yBVRDh
+	 LKk8caKNCttr6HHIb7Xl5N0TJ04GBbqDwgIt7W8RKRZZ3zAcpqWJK0tqJLlrTUtCarleE
+	 5pBccmxg1qh8Fs379YKLWkD8IGwo2n9dRbYsMag5Hc32r08X3wCkwre6HHJ8gy6FOfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526875;
-	h=DMARC-Filter:DKIM-Signature:From:References:Content-Type:User-Agent:
-	 Cc:Message-Id:X-Lms-Return-Path:X-Original-From:To:Subject:Date:
-	 Mime-Version:Received:In-Reply-To:Content-Transfer-Encoding;
-	bh=oWHOD+HCU/lwQA6R9hIWYh1UbX7XJj9JdOM5NXanD9o=;
-	b=AU9LpG0K3HS6Hm/GW+F38iMjzqX5MPF/fG6jE1Ar7dzBWDSFKrbncnP8Dmhq4N9U+5Up
-	 MrabxGDqMzJNmwMXp2S97OHsDmH9I9vgouq/46dtA7IUcDdG+LAtVbKFz1NQpkXEhwgQo
-	 Wj2+Ebx1ENqq55Z2ZuWiO9CiBjIy2XMPDljnUy5GNE4Am7+Bj9CxnpyJNJsWDoBmvz5k5
-	 rdMrkHFzh9E4B/IHPEPI0CpUpI+wV/tgwqvoimacfPpH2ll69pQufBFU/1nHvf0YKzX1M
-	 CO+MDt89O/0HlvprI+r3hcm3X8ZKzMEFPyg4IlB9hVy7cdq9siWGHuvarnzoNa8gHeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796527381;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=MqbFG8sLDN6vrvHcFzXyHm5mRrxfbmlRvmfp7IE1Qe0=;
+	b=sIadd8qXJKWFi1F6OJxIr4FbsYj2Jpb0qB63TVZlkPT4BrhArk3vcp1bL7MT4AP0YoJ1
+	 salv46sjM1Z7dmU/KdfJUYeBLSMRrYHv+0a8STDj7njqot+qQuiSCIMCkKbaA4rDNAHo/
+	 Pp+OnzGb+BoTKXOxvHj4pDSsjhKfFqGfYPPGH4ZEixSm/obmVlP8HoVXcrIbxSe+o0nkQ
+	 DAYoVr5f54YOw5qJydMSTp6BvKPNRwmlU2rpptJhkBsvjNjIlXjnJKjvvQmSKzTJfdmqU
+	 +buZUMLE3KsH/sdZvcOu7dMJijjVUbaNIxX9fOCsn+COwDjlCH1FzB6y88ISntL0elg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=kBv1naQ3;
-	arc=none smtp.remote-ip=209.127.231.26
-Received: from va-2-26.ptr.blmpb.com (va-2-26.ptr.blmpb.com [209.127.231.26])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="HtpxR5j/";
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D795606A330
-	for <linux-rdma@vger.kernel.org>; Sun,  6 Dec 2026 03:14:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D795606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E30606A31F
+	for <linux-rdma@vger.kernel.org>; Sun,  6 Dec 2026 03:22:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07E30606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=kBv1naQ3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1796526868; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=oWHOD+HCU/lwQA6R9hIWYh1UbX7XJj9JdOM5NXanD9o=;
- b=kBv1naQ321Kx00prN1RBn0TDAfsdXXhtIyZIefJbiipB9wNDgmQe0PAFbfORT0P2HoaQsr
- lY5v3YXFOBjnCoYchS1P1eiGdrOW0jO6WcbIJXJ7ZJWzD3Cs8ERQyJO7ICxsyAz3mqx2KF
- vFQ/cqd5fbre8uEjaElliYkyvcOJTzuL3ANVvXxxtG037CUTtv6Rjv6AJmS+h4tvK7p/2/
- 0ikTJuV/Xn6IsN00JWfgCeEIqwvU26kltRtmH/kEtUImIVS219jggOgvv2F0kwYbgMvNyQ
- 0HA3Lm+QDZDpBX+SFVFe5fH9EVXmB3ogirG2eOCF0zf1BIzN9Qm/5eg0kXhqfg==
-From: "Xin Tian" <tianx@yunsilicon.com>
-References: <20261126145715.70868-3-tianx@yunsilicon.com> <179579507051.3135.14726043842081189942@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-User-Agent: Mozilla Thunderbird
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
-	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
-	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
-Message-Id: <79203797-ecb6-41e9-918b-01ad3d44a770@yunsilicon.com>
-X-Lms-Return-Path: <lba+26b14d312+dde9c5+vger.kernel.org+tianx@yunsilicon.com>
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
-To: <netdev-bot+sashiko@kernel.org>
-Subject: Re: [PATCH v2 02/11] net/xsc: add doorbell and cmdq MMIO accessors
-Date: Sun, 6 Dec 2026 11:14:20 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HtpxR5j/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796527380; x=1828063380;
+  h=date:from:to:cc:subject:message-id;
+  bh=MqbFG8sLDN6vrvHcFzXyHm5mRrxfbmlRvmfp7IE1Qe0=;
+  b=HtpxR5j/cDs6WR89qcCN4zRcBxQkurp/5BW0M4ThJbOVwt8Zv0FcifNS
+   uNr6AQLRamwLYP2IIRhbwAXY/X9K/h6r3iAQGDlvW+gstMnt7sV4iKN3W
+   yeLjUSYQF9iiZfRR/7DLdwyPP/xGBGTchuujSuvTYi4CdyNpMS2oIe4h8
+   LKQ94dKN0/FLl43oB1psWEakKwRIX86a+b1t7CS8depZysdvAeK9H315U
+   YESQAmMvO7oL+LuO9/8HQmTc7pOwKVKoYrCmtbShQKzFwjwmU1xrkBeSj
+   g+rd+wQaA1KpactbJs0bDkHd8jXBDMLXlDvmTd8/9fRCtb/BMQBq6j2kC
+   A==;
+X-CSE-ConnectionGUID: NLJc7kFPSaKDsgYEJTWW0w==
+X-CSE-MsgGUID: UGVe6M3QQCKef6fLmGuM9Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5440529"
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="5440529"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 19:22:59 -0800
+X-CSE-ConnectionGUID: XNJLVJIASoSb6aAL0SWa0A==
+X-CSE-MsgGUID: G5UdNHiIR+iqxJmlupPP7Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="14500543"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 05 Dec 2026 19:22:58 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xa2pz-00000001nN3-0tAL;
+	Sun, 06 Dec 2026 03:22:55 +0000
+Date: Sun, 06 Dec 2026 11:22:40 +0800
+From: kernel test robot <lkp@intel.com>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Doug Ledford <dledford@redhat.com>,
+ Jason Gunthorpe <jgg+lists@ziepe.ca>, linux-rdma@vger.kernel.org
+Subject: [rdma:wip:leon-for-next] BUILD SUCCESS
+ 1d51d64fd95d2ae784474bb524241395dfa9935f
+Message-ID: <20261206112240.tUD4j8dB-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -66,164 +80,161 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 11:14:25 +0800
-In-Reply-To: <179579507051.3135.14726043842081189942@kernel.org>
-Content-Transfer-Encoding: quoted-printable
 
-On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] xsc_arm_cq(xdev, cqn, next_cid, u8 solicited) in
->    drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c (lines 62-74) puts=
-=E2=80=A6
-> - [Low] All five doorbell writers in
->    drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c call a full wmb()=
-=E2=80=A6
-> - [Low] The new file drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c
->    calls EXPORT_SYMBOL_GPL() four times (xsc_update_tx_db,=E2=80=A6
->
-> --
->
-> net/xsc: add doorbell and cmdq MMIO accessors
->
-> This commit adds doorbell writers for TX/RX queues, CQs and EQs, along
-> with cmdq register accessors. They all operate on fixed offsets in the
-> device BAR. The helpers are declared in xsc_core.h, and the TX, RX and
-> CQ helpers are exported for use by other modules.
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c b/driver=
-s/net/ethernet/yunsilicon/xsc/pci/doorbell.c
->> new file mode 100644
->> index 0000000000000..5bd64be671646
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c
->> @@ -0,0 +1,148 @@
->> +// SPDX-License-Identifier: GPL-2.0
->> +/* Copyright (C) 2024 - 2026, Shanghai Yunsilicon Technology Co., Ltd.
->> + * All rights reserved.
->> + */
->> +
->> +#include <linux/kernel.h>
->> +#include <linux/pci.h>
->> +
->> +#include "common/xsc_core.h"
->> +#include "common/xsc_reg.h"
-> [Severity: Low]
-> This isn't a bug, but should this file include <linux/export.h> directly?
->
-> It uses EXPORT_SYMBOL_GPL() for xsc_update_tx_db(), xsc_update_rx_db(),
-> xsc_arm_cq() and xsc_update_cq_ci(). With W=3D2, the
-> check_missing_include_linux_export_h check in scripts/misc-check reports
-> this for the file:
->
->    EXPORT_SYMBOL() is used, but #include <linux/export.h> is missing
->
-> The file builds today only because export.h is pulled in indirectly.
->
-> [ ... ]
-Added the export.h include here and to the other files in the series that
-export symbols.
->> +void xsc_update_tx_db(struct xsc_core_device *xdev, u32 sqn, u32 next_p=
-id)
->> +{
->> +	u32 db =3D FIELD_PREP(XSC_TX_DB_DATA0_NEXT_PID_MASK, next_pid) |
->> +		 FIELD_PREP(XSC_TX_DB_DATA0_QP_ID_MASK, sqn);
->> +
->> +	/* Make sure that descriptors are written before
->> +	 * updating doorbell record and ringing the doorbell
->> +	 */
->> +	wmb();
->> +
->> +	writel(db, xdev->bar + TX_DB_FUNC_MEM_ADDR);
->> +}
-> [Severity: Low]
-> Is the explicit wmb() needed before writel() here? writel() already
-> orders earlier stores to normal and coherent DMA memory before the MMIO
-> store:
->
-> include/asm-generic/io.h:writel() {
-> 	...
-> 	__io_bw();
-> 	__raw_writel((u32 __force)__cpu_to_le32(value), addr);
-> 	__io_aw();
-> 	...
-> }
->
-> On arm64, __io_bw() is dma_wmb(), so the extra wmb() adds a dsb st to
-> every TX doorbell.
->
-> xsc_update_rx_db(), xsc_arm_cq(), xsc_update_cq_ci() and
-> xsc_update_eq_ci() use the same wmb() plus writel() pattern. Once the
-> later "net/xsc: add the transmit path" and "net/xsc: add the receive
-> path" patches call these helpers, they are on the hot path.
-> xsc_update_cmdq_req_pid() uses a plain writel(), so the barrier usage in
-> this file is also inconsistent. The code is unchanged at the end of the
-> series.
->
-> The comments don't seem to match the code either:
->
-> - The TX/RX comments mention "updating doorbell record".
-> - xsc_arm_cq() mentions "the doorbell record in host memory".
-> - Only a single MMIO word is written, and there is no doorbell record
->    in host memory.
-> - xsc_update_cq_ci() and xsc_update_eq_ci() say "make sure val write to
->    memory done", but there is no val variable.
->
-> For the CQ/EQ consumer index updates, the intent may be that the
-> CQE/EQE loads finish before the device can reuse the entry. wmb() only
-> orders stores, so would a different barrier be needed there?
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git wip/leon-for-next
+branch HEAD: 1d51d64fd95d2ae784474bb524241395dfa9935f  RDMA/irdma: do not acquire zero-reference listeners
 
-Dropped all five. writel() already orders prior writes, same as idpf.
-The stale doorbell-record / "val" comments go with them, and with no wmb
-left in the file.
-For the CQ/EQ CI doorbells the wmb() ordered nothing: it can't order the
-CQE reads, and there are no stores to order. The read side is handled by
-the dma_rmb() after the ownership check in the poll loops.
-> [ ... ]
->
->> +void xsc_arm_cq(struct xsc_core_device *xdev, u32 cqn, u32 next_cid,
->> +		u8 solicited)
->> +{
->> +	u32 db =3D FIELD_PREP(XSC_CQ_DB_DATA0_NEXT_CID_MASK, next_cid) |
->> +		 FIELD_PREP(XSC_CQ_DB_DATA0_CQ_ID_MASK, cqn) |
->> +		 FIELD_PREP(XSC_CQ_DB_DATA0_ARM, !!solicited);
-> [Severity: Medium]
-> Is the solicited argument meant to set the bit named
-> XSC_CQ_DB_DATA0_ARM?
->
-> The peer helper xsc_update_eq_ci() sets XSC_EQ_DB_DATA0_ARM from an arm
-> argument. Its callers in eq.c pass 1 to arm the EQ at the end of
-> xsc_eq_int() and at EQ creation, and 0 for intermediate CI updates.
->
-> Later in the series, every caller of xsc_arm_cq() passes 0. The re-arm
-> after NAPI completion does this:
->
-> xsc_cq_notify_hw_rearm()
->      xsc_arm_cq(cq->xdev, cq->xcq.cqn, cq->wq.cc, 0);
->
-> So does the initial arm at CQ creation in net/main.c:
->
->      xsc_arm_cq(pcq->xdev, pcq->xcq.cqn, pcq->wq.cc, 0);
->
-> If BIT(31) is the arm enable bit, as the macro name suggests, do the
-> CQs ever get armed? Completion interrupts would then stop after the
-> first napi_complete_done(), and the RX/TX datapath would stall.
->
-> Another reading is that any write to DB_CQ_FUNC_MEM_ADDR arms the CQ,
-> and BIT(31) only selects solicited-only notification. In that case,
-> should the macro be renamed so the exported prototype, the
-> implementation and the EQ helper agree on what this bit means?
-The write always arms the CQ, the bit only picks arm-next vs
-arm-solicited, so behavior is fine. Added a comment to make that clear.
+elapsed time: 2923m
+
+configs tested: 141
+configs skipped: 2
+
+The following configs have been built successfully.
+More configs may be tested in the coming days.
+
+tested configs:
+alpha        randconfig-2000-20261204    gcc-8.5.0
+alpha        randconfig-2001-20261204    gcc-8.5.0
+alpha        randconfig-2200-20261204    gcc-8.5.0  smatch
+alpha       randconfig-r2107-20261204    gcc-8.5.0  cocci
+arc          randconfig-2000-20261204    gcc-15.3.0
+arc          randconfig-2001-20261204    gcc-8.5.0
+arc          randconfig-2002-20261204    gcc-15.3.0
+arc          randconfig-2003-20261204    gcc-9.5.0
+arc          randconfig-2004-20261204    gcc-8.5.0
+arc          randconfig-2005-20261204    gcc-9.5.0
+arc          randconfig-2200-20261204    gcc-8.5.0  smatch
+arm          randconfig-2000-20261204    gcc-13.5.0
+arm          randconfig-2001-20261204    gcc-15.3.0
+arm          randconfig-2002-20261204    gcc-8.5.0
+arm          randconfig-2200-20261204    gcc-8.5.0  smatch
+arm         randconfig-r2300-20261204    clang-20   sparse
+arm64        randconfig-2000-20261204    clang-24
+arm64        randconfig-2001-20261204    clang-24
+arm64        randconfig-2002-20261204    clang-20
+arm64        randconfig-2200-20261204    gcc-14.4.0 smatch
+csky         randconfig-2000-20261204    gcc-11.5.0
+csky         randconfig-2001-20261204    gcc-9.5.0
+csky         randconfig-2200-20261204    gcc-16.2.0 smatch
+csky        randconfig-r2302-20261204    gcc-16.2.0 sparse
+csky        randconfig-r2304-20261204    gcc-12.5.0 sparse
+hexagon      randconfig-2000-20261204    clang-24
+hexagon      randconfig-2001-20261204    clang-24
+hexagon      randconfig-2200-20261203    clang-17   smatch
+i386         randconfig-2000-20261204    gcc-14
+i386         randconfig-2001-20261204    gcc-14
+i386         randconfig-2002-20261204    clang-22
+i386         randconfig-2003-20261204    gcc-14
+i386         randconfig-2004-20261204    gcc-14
+i386         randconfig-2005-20261204    gcc-13
+i386         randconfig-2100-20261204    clang-22   cocci
+i386         randconfig-2101-20261204    gcc-14     cocci
+i386         randconfig-2102-20261204    gcc-14     cocci
+i386         randconfig-2103-20261204    gcc-14     cocci
+i386         randconfig-2104-20261204    clang-22   cocci
+i386         randconfig-2105-20261204    gcc-12     cocci
+i386         randconfig-2200-20261204    gcc-14     smatch
+i386         randconfig-2300-20261204    gcc-14     sparse
+i386         randconfig-2301-20261204    clang-22   sparse
+i386         randconfig-2302-20261204    gcc-14     sparse
+i386        randconfig-r2105-20261204    clang-22   cocci
+i386        randconfig-r2308-20261204    clang-22   sparse
+loongarch    randconfig-2000-20261204    clang-24
+loongarch    randconfig-2001-20261204    clang-24
+loongarch    randconfig-2200-20261204    clang-18   smatch
+loongarch   randconfig-r2110-20261204    gcc-16.2.0 cocci
+m68k         randconfig-2000-20261204    gcc-8.5.0
+m68k         randconfig-2001-20261204    gcc-8.5.0
+m68k         randconfig-2200-20261204    gcc-16.2.0 smatch
+microblaze   randconfig-2000-20261204    gcc-15.3.0
+microblaze   randconfig-2001-20261204    gcc-8.5.0
+microblaze   randconfig-2200-20261204    gcc-13.5.0 smatch
+microblaze  randconfig-r2111-20261204    gcc-10.5.0 cocci
+mips         randconfig-2000-20261204    clang-20
+mips         randconfig-2001-20261204    gcc-11.5.0
+mips         randconfig-2002-20261204    gcc-13.5.0
+mips         randconfig-2200-20261204    gcc-11.5.0 smatch
+nios2        randconfig-2000-20261204    gcc-11.5.0
+nios2        randconfig-2001-20261204    gcc-9.5.0
+nios2        randconfig-2200-20261204    gcc-8.5.0  smatch
+openrisc     randconfig-2000-20261204    gcc-15.3.0
+openrisc     randconfig-2001-20261204    gcc-13.5.0
+openrisc     randconfig-2002-20261204    gcc-16.2.0
+openrisc     randconfig-2200-20261204    gcc-9.5.0  smatch
+parisc       randconfig-2000-20261204    gcc-9.5.0
+parisc       randconfig-2001-20261204    gcc-8.5.0
+parisc       randconfig-2200-20261204    gcc-11.5.0 smatch
+powerpc      randconfig-2000-20261204    gcc-14.4.0
+powerpc      randconfig-2001-20261204    clang-17
+powerpc      randconfig-2002-20261204    clang-18
+powerpc     randconfig-r2100-20261204    clang-21   cocci
+powerpc64    randconfig-2000-20261204    clang-17
+powerpc64    randconfig-2001-20261204    gcc-8.5.0
+powerpc64    randconfig-2002-20261204    gcc-12.5.0
+powerpc64    randconfig-2200-20261204    gcc-10.5.0 smatch
+powerpc64   randconfig-r2101-20261204    clang-24   cocci
+riscv        randconfig-2000-20261204    clang-24
+riscv        randconfig-2001-20261204    gcc-8.5.0
+riscv        randconfig-2002-20261204    clang-24
+riscv        randconfig-2003-20261204    gcc-8.5.0
+riscv        randconfig-2004-20261204    clang-17
+riscv        randconfig-2005-20261204    clang-24
+riscv        randconfig-2200-20261204    gcc-8.5.0  smatch
+s390         randconfig-2000-20261204    clang-24
+s390         randconfig-2001-20261204    gcc-16.2.0
+s390         randconfig-2002-20261204    gcc-8.5.0
+s390         randconfig-2003-20261204    gcc-8.5.0
+s390         randconfig-2004-20261204    gcc-10.5.0
+s390         randconfig-2005-20261204    clang-24
+s390         randconfig-2200-20261204    gcc-8.5.0  smatch
+s390        randconfig-r2104-20261204    gcc-8.5.0  cocci
+sh           randconfig-2000-20261204    gcc-11.5.0
+sh           randconfig-2001-20261204    gcc-16.2.0
+sh           randconfig-2002-20261204    gcc-16.2.0
+sh           randconfig-2003-20261204    gcc-13.5.0
+sh           randconfig-2004-20261204    gcc-11.5.0
+sh           randconfig-2005-20261204    gcc-9.5.0
+sh           randconfig-2200-20261204    gcc-9.5.0  smatch
+sh          randconfig-r2102-20261204    gcc-15.3.0 cocci
+sh          randconfig-r2106-20261204    gcc-15.3.0 cocci
+sh          randconfig-r2109-20261204    gcc-9.5.0  cocci
+sh          randconfig-r2301-20261204    gcc-16.2.0 sparse
+sh          randconfig-r2307-20261204    gcc-16.2.0 sparse
+sh          randconfig-r2309-20261204    gcc-15.3.0 sparse
+sparc        randconfig-2000-20261203    gcc-12.5.0
+sparc        randconfig-2001-20261203    gcc-8.5.0
+sparc        randconfig-2200-20261204    gcc-16.2.0 smatch
+sparc64      randconfig-2000-20261203    clang-20
+sparc64      randconfig-2001-20261203    gcc-11.5.0
+sparc64      randconfig-2200-20261204    gcc-8.5.0  smatch
+sparc64     randconfig-r2103-20261204    gcc-12.5.0 cocci
+um           randconfig-2000-20261203    gcc-14
+um           randconfig-2001-20261203    clang-24
+um           randconfig-2200-20261204    clang-21   smatch
+um          randconfig-r2108-20261204    gcc-14     cocci
+x86_64       randconfig-2000-20261204    clang-22
+x86_64       randconfig-2001-20261204    clang-22
+x86_64       randconfig-2002-20261204    gcc-14
+x86_64       randconfig-2003-20261204    clang-22
+x86_64       randconfig-2004-20261204    gcc-14
+x86_64       randconfig-2005-20261204    gcc-14
+x86_64       randconfig-2100-20261204    gcc-14     cocci
+x86_64       randconfig-2101-20261204    gcc-14     cocci
+x86_64       randconfig-2102-20261204    clang-22   cocci
+x86_64       randconfig-2103-20261204    clang-22   cocci
+x86_64       randconfig-2104-20261204    clang-22   cocci
+x86_64       randconfig-2105-20261204    gcc-14     cocci
+x86_64       randconfig-2200-20261204    clang-22   smatch
+x86_64       randconfig-2300-20261204    gcc-14     sparse
+x86_64       randconfig-2301-20261204    gcc-14     sparse
+x86_64       randconfig-2302-20261204    gcc-14     sparse
+x86_64      randconfig-r2306-20261204    clang-22   sparse
+x86_64      randconfig-r2310-20261204    clang-22   sparse
+xtensa       randconfig-2000-20261204    gcc-8.5.0
+xtensa       randconfig-2001-20261204    gcc-8.5.0
+xtensa       randconfig-2200-20261204    gcc-11.5.0 smatch
+xtensa      randconfig-r2303-20261204    gcc-16.2.0 sparse
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
