@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525378;
-	b=LTCduGAlxKKyT0nts5jf05TKXoseZjbdDajR+1ysVOvP4jZgQHvNwy+oVN1q6jpTbY+D
-	 Wsze3E83/ndYLI0rAhoIzA20HnC9aDM9PFhavblH4Nkq8DEeaYN/G74gQ1p5AKHV5vrBG
-	 qeivKO9zYbgei8t5X6VThjawq3Uh/7Vp+exat+L4YpsYphznxbhVxJqKHLgIQhgVaF5CJ
-	 3sSl/PTDtOwFYrebhIm37n5APPpZk0RzkgOSpx4129adSe5hRpkD1Xkv7DZoy/0Etl74z
-	 q1GgQtAuEMJ3DAsoZlS7S0zBIMA4/qLBjGz2JZCJI22do9xULxi32ZN0WqlacNppj0Q==
+	t=1796525820;
+	b=WCcLaDWrTEZ9h4dUVoJr3qpPZD6SqP9UU4HFD/xvU8DEfBSpe3Mkacpp2bcrlMjX5ATy
+	 2STw14Onn5TZIEoICY5BP7vpD3BR2X+kxAuLlhX6LroYjit+yruLctf4RCORgvylDy9HF
+	 4l7M+at+9bZ7qZqCXZB1/ej8cBar8zfkwLfEYNxRkOcZokcyQ0TNSX16KDPznq+qMy6g5
+	 NU1ItuFsRyqb6nmTFTglJbrMB16UBUHuTHoYPClYzrQe+NNAm/LeI7SnbEgYHsf5wx1S4
+	 EYSIHfM7guPqEzzhgn1fCaTiWf3xhs3kE6qiGyoEEl4KCOxRyPzl4f6s0trgEBUS5Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525378;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=4MXhyi9PciQPqO76n7Vs/Wn8gI31CR8IWetitXdXBjw=;
-	b=zOQCqgFi7CzDd7gl4a031MazvaSfpYEZ4cdMBDiEXudTgDlaV4s1SbyHfrJCM5Z/vcGl
-	 sO4afcgyRSTXQYsN+ToYewcJYbDf+f4cOPs/cNtzMUk18cAI6qrJuIRbCVadI8gLibhDy
-	 XROA7u2+BcpVY4fdccpgB34ab/YDct0imNAQRpVGc/mqpnadHHoyeDRfVPUBW7QzQH1nm
-	 9W3743u/1tR5OpmHm9i4K69jBykIe3arp8cVCbZjb9TMkvE5a3Bo3kliMFm+01J4pCBAv
-	 vRKyLgm84zh0ODcJBAITxXMYwb5hLDk0coKF36kvy8CRX1h+pvi1/hCDVB23tax8fgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525820;
+	h=DMARC-Filter:DKIM-Signature:From:Received:Content-Transfer-Encoding:
+	 In-Reply-To:Date:Message-Id:User-Agent:X-Lms-Return-Path:Content-Type:
+	 References:To:Cc:Subject:Mime-Version:X-Original-From;
+	bh=Z9UtwOAbHqR9lXZmGStv7SaHwrC57997udWurmBVP7s=;
+	b=OSa7ihYjexxqjCnT9Y74gHFAhUVtkOPMqtclu0HyPwIBkkQ3SbZ47u5oP81vS2MP9N7g
+	 p1CH1/IiVtC/plBRIbXy18ImQblqPFuYUdz9qdD0ax50Wcvidhe8icSavFQpM0gCngCVY
+	 l1dsgewp4AQEu7dL9RU+zE+tqx5lkt4wnllTQTK+Ps5pIfr9AcIISYv/eLf9nICjud12j
+	 jg9Vcdt+CgEFsNnCddehWO7lDDQZ3p1f9K63b9u/ri9IipVi7N/wtbNAtUN7gAVEOLx25
+	 2Hh5QPAOwNn40yDyYTKr7N14wE0Qd37dlx7naye9e6Xb2QpzQCf/BBKMgfP6ftFEDhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	dmarc=none header.from=yunsilicon.com;
+	spf=pass smtp.mailfrom=yunsilicon.com;
+	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=OlVpCA0W;
+	arc=none smtp.remote-ip=209.127.231.35
+Received: from va-2-35.ptr.blmpb.com (va-2-35.ptr.blmpb.com [209.127.231.35])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B59606A321
-	for <linux-rdma@vger.kernel.org>; Sun,  6 Dec 2026 02:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B59606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-574f8578e48so1973816b6e.2
-        for <linux-rdma@vger.kernel.org>; Sat, 05 Dec 2026 18:49:38 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796525377; x=1797130177;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4MXhyi9PciQPqO76n7Vs/Wn8gI31CR8IWetitXdXBjw=;
-        b=gDD/K4HUrlWsuWnaU1ikEc6I7Rp3rblLpQ/RH2/YNPdjgmaAL0/MaldpO7sxqvNFIM
-         eucabSliz0OqUvp2/RgdgjbDieNZSRcvZYkZ62I7UxXN80hxgLMFU5Hr5hxV9qpMsqw+
-         uUxS4iQ9INGnWgkLeUGt+ptpbbcsfoP+8hl5adjKNmNUW0pW4ohu8Os+0f5T9Sb/Kh14
-         VVSvwqifPy83IDdpOhKQuh7AmTXxn2ELfgEFE2rUtABRIf1GCVxtjqie51fHnxJ9+5iX
-         7sUxYZS/jQ2xuNOUgytaoNPkTRK43OrCvdnwwMKyjz1VhezIYNMtb54frDLqxiYcAcsC
-         242g==
-X-Forwarded-Encrypted: i=1; AL+hErGVNrnkYLW8vcOVqzXqk7Se3tu6T9sehQ1w3w6Xg3dCrqInaXfg2FulvZK7+/sA7A6PS+VvrgUXAykV@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OT0zYduBLTVSdQXRUM4C+Jw8nKxIMxpPVG9/V8W2TkYYR8etr
-	n8feYrZX+lG2NJ6esRlm97ohCjXDEoS525PxJU+iKjUJ88enJw9UF2uhtmSjpA9NP5ztXoagAvE
-	5HisbXRJEZiCkmA11Jc1QcGY/UBruCdU8n6aAPxTCJse7sC+zwtw94mMrQ5M=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB28606A31F
+	for <linux-rdma@vger.kernel.org>; Sun,  6 Dec 2026 02:56:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB28606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=OlVpCA0W
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2403070942; d=yunsilicon.com; t=1796525810; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Z9UtwOAbHqR9lXZmGStv7SaHwrC57997udWurmBVP7s=;
+ b=OlVpCA0WFUlrbwKVIopHdS3R6Qoow6d5ELhwYQobPfsZCGJCc1wXJEql01vHOk7WbDyh64
+ F7K9vHT1jbRv6zBs5HaLy3nkmq8dg3JvM1kkoduiiwQz//c70ljQ6B3l0tDWyT5DQJnivF
+ ipKKraWuTOWywsUoHLmlypZcvG0BHxXlC7MYslyuPiXhbr4cDGnRNSx4LlETWq00Pnb2FA
+ BJh2wllOkA9ksEcirrXabuHLT/XndcPhm+Jd5Ccqk9/lOrNzjaoAZJk0yYJI+tQt7c/Ldc
+ IEIRswm73CPEfKSUL4oqy02XwNWoLKSPam1HwV/QRok9cOK1sx7p54mXE0gNdA==
+From: "Xin Tian" <tianx@yunsilicon.com>
+Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 10:56:47 +0800
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <179579506923.3135.15582286060392761620@kernel.org>
+Date: Sun, 6 Dec 2026 10:56:41 +0800
+Message-Id: <df750d7d-f51f-423e-8ad8-e08023dfc75f@yunsilicon.com>
+User-Agent: Mozilla Thunderbird
+X-Lms-Return-Path: <lba+26b14cef0+1ca0ed+vger.kernel.org+tianx@yunsilicon.com>
+Content-Type: text/plain; charset=UTF-8
+References: <20261126145711.70868-2-tianx@yunsilicon.com> <179579506923.3135.15582286060392761620@kernel.org>
+To: <netdev-bot+sashiko@kernel.org>
+Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
+	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
+	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
+	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
+Subject: Re: [PATCH v2 01/11] net/xsc: add Yunsilicon XSC ethernet PCI driver
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -57,175 +68,217 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:251a:b0:4af:5d69:1cb4 with SMTP id
- 5614622812f47-57f2075206cmr6927237b6e.15.1796525377248; Sat, 05 Dec 2026
- 18:49:37 -0800 (PST)
-Date: Sat, 05 Dec 2026 18:49:37 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b14cd41.7375a9b9.1d867b.10ff.GAE@google.com>
-Subject: [syzbot] [rdma?] general protection fault in cma_process_remove
-From: syzbot <syzbot+9a9d0804227064a915d3@syzkaller.appspotmail.com>
-To: ammrat13@gmail.com, jgg@nvidia.com, jgg@ziepe.ca, leon@kernel.org, 
-	leonro@nvidia.com, linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org, 
-	metze@samba.org, shayd@nvidia.com, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+X-Original-From: Xin Tian <tianx@yunsilicon.com>
 
-Hello,
+On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 3
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] In xsc_pci_init(), BAR0 is mapped with pci_ioremap_bar(),
+>    which is a plain ioremap() of pdev->resource[0], but it is unmapped=E2=
+=80=A6
+> - [Low] The subject line is cut short.
+> - [Low] The new MAINTAINERS entry 'YUNSILICON XSC DRIVERS' has only 'F:
+>    drivers/net/ethernet/yunsilicon/xsc'.
+> - [Low] xsc_pci_driver.name is "xsc-pci".
+>
+> --
+>
+> net/xsc: add Yunsilicon XSC ethernet PCI driver
+>
+> This commit adds the Yunsilicon vendor Kconfig/Makefile glue and a
+> skeleton PCI driver for XSC ethernet devices. The PCI core enables the
+> device, requests and maps BAR0, and sets the DMA masks. The doorbell,
+> command queue and netdev layers come in later patches.
+>
+>> net/xsc: add Yunsilicon XSC ethernet PCI driver
+>>
+>> skeleton
+> [Severity: Low]
+> This isn't a bug, but the subject line seems to have been split. The word
+> "skeleton" is now the first line of the body.
+>
+> As a result the shortlog reads "net/xsc: add Yunsilicon XSC ethernet PCI
+> driver". The commit only adds a PCI skeleton with no netdev. Could
+> "skeleton" go back into the subject line?
 
-syzbot found the following issue on:
+The subject is a single line in git, our SMTP relay folded it on the way
+out. Fixed on that side.
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index bde216003f428..1cd2a0a6477c7 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -30909,6 +30909,13 @@ S:	Maintained
+>>   F:	Documentation/input/devices/yealink.rst
+>>   F:	drivers/input/misc/yealink.*
+>>  =20
+>> +YUNSILICON XSC DRIVERS
+>> +M:	Honggang Wei <weihg@yunsilicon.com>
+>> +M:	Xin Tian <tianx@yunsilicon.com>
+>> +L:	netdev@vger.kernel.org
+>> +S:	Maintained
+>> +F:	drivers/net/ethernet/yunsilicon/xsc
+> [Severity: Low]
+> This isn't a bug, but should this F: entry be
+> drivers/net/ethernet/yunsilicon/ with a trailing slash?
+>
+> As written it does not cover the vendor-level files this patch adds,
+> drivers/net/ethernet/yunsilicon/Kconfig and
+> drivers/net/ethernet/yunsilicon/Makefile. Changes to those files would no=
+t
+> be sent to the listed maintainers.
+>
+> The new line in drivers/net/ethernet/Makefile is also out of order:
+>
+> obj-$(CONFIG_NET_VENDOR_XILINX) +=3D xilinx/
+> obj-$(CONFIG_NET_VENDOR_YUNSILICON) +=3D yunsilicon/
+> obj-$(CONFIG_NET_VENDOR_XIRCOM) +=3D xircom/
+>
+> In drivers/net/ethernet/Kconfig the matching source line comes after
+> xircom. Both issues are still present at the end of the series.
+>
+>> +
+>>   ZD1211RW WIRELESS DRIVER
+>>   L:	linux-wireless@vger.kernel.org
+>>   S:	Orphan
 
-HEAD commit:    d5cf954cebe4 net: pktgen: hold if_lock across pktgen_find_..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/davem/net-next.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=161e5fbd580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e9d235254b80f741
-dashboard link: https://syzkaller.appspot.com/bug?extid=9a9d0804227064a915d3
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1417aeb5580000
+Fixed both. F: now points at drivers/net/ethernet/yunsilicon/ so the
+vendor Kconfig/Makefile are covered, and the obj- line moved to match the
+Kconfig order.
+> [ ... ]
+>
+>> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/ne=
+t/ethernet/yunsilicon/xsc/pci/main.c
+>> new file mode 100644
+>> index 0000000000000..c926507a74b04
+>> --- /dev/null
+>> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
+> [ ... ]
+>
+>> +	bar_base =3D pci_ioremap_bar(pdev, bar_num);
+>> +	if (!bar_base) {
+>> +		pci_err(pdev, "failed to ioremap %s bar%d\n", KBUILD_MODNAME,
+>> +			bar_num);
+>> +		err =3D -ENOMEM;
+>> +		goto err_clr_master;
+>> +	}
+>> +
+>> +	err =3D pci_save_state(pdev);
+>> +	if (err) {
+>> +		pci_err(pdev, "pci_save_state failed: err=3D%d\n", err);
+>> +		goto err_io_unmap;
+>> +	}
+>> +
+>> +	xdev->bar_num =3D bar_num;
+>> +	xdev->bar =3D bar_base;
+>> +
+>> +	return 0;
+>> +
+>> +err_io_unmap:
+>> +	pci_iounmap(pdev, bar_base);
+> [Severity: Medium]
+> Is pci_iounmap() the right call to undo pci_ioremap_bar()? It pairs with
+> pci_iomap(), while pci_ioremap_bar() is a plain ioremap(). xsc_pci_fini()
+> uses the same pairing on remove.
+>
+> On s390 zPCI without MIO, the two calls are not symmetric.
+> zpci_map_resources() stores a cookie from pci_iomap_range_fh() in
+> resource[0].start, and that call takes the only reference.
+> pci_ioremap_bar() returns that cookie without taking a reference:
+>
+> arch/s390/pci/pci.c:ioremap_prot() {
+>      ...
+> 	if (!static_branch_unlikely(&have_mio))
+> 		return (void __iomem *)phys_addr;
+>      ...
+> }
+>
+> pci_iounmap() then calls pci_iounmap_fh(), which drops the reference that
+> zpci_map_resources() holds:
+>
+> arch/s390/pci/pci.c:pci_iounmap_fh() {
+>      ...
+> 	WARN_ON(!zpci_iomap_start[idx].count);
+> 	if (!--zpci_iomap_start[idx].count) {
+> 		zpci_iomap_start[idx].fh =3D 0;
+> 		zpci_iomap_start[idx].bar =3D 0;
+> 	}
+>      ...
+> }
+>
+> After one unbind, or one probe failure that reaches err_io_unmap, would
+> the next probe get a cookie whose fh is 0? Then every BAR0 readl()/writel=
+()
+> would go to the wrong function handle.
+>
+> When the device is finally removed, zpci_unmap_resources() calls
+> pci_iounmap_fh() again. That would trigger WARN_ON(!count) and underflow
+> the counter.
+>
+> Later patches in the series add more ways to reach err_io_unmap, such as
+> xsc_cmd_init() failing.
+>
+> Could this pair pci_ioremap_bar() with iounmap() instead? Another option =
+is
+> to use pci_iomap()/pci_iounmap() or pcim_iomap_region().
+>
+>> +err_clr_master:
+>> +	pci_clear_master(pdev);
+>> +	pci_release_region(pdev, bar_num);
+>> +err_disable:
+>> +	pci_disable_device(pdev);
+>> +err_out:
+>> +	return err;
+>> +}
+>> +
+>> +static void xsc_pci_fini(struct xsc_core_device *xdev)
+>> +{
+>> +	struct pci_dev *pdev =3D xdev->pdev;
+>> +
+>> +	pci_iounmap(pdev, xdev->bar);
+>> +	pci_clear_master(pdev);
+>> +	pci_release_region(pdev, xdev->bar_num);
+>> +	pci_disable_device(pdev);
+>> +}
 
-The issue was bisected by AI to:
+Fixed, wrong pairing. Both the init error path and fini now use iounmap()
+to match the pci_ioremap_bar().
+> [ ... ]
+>
+>> +static struct pci_driver xsc_pci_driver =3D {
+>> +	.name		=3D "xsc-pci",
+> [Severity: Low]
+> This isn't a bug, but the driver name here is "xsc-pci". The module is
+> called xsc_pci per the Kconfig help and the Makefile, and
+> pci_request_region() in xsc_pci_init() claims BAR0 under KBUILD_MODNAME
+> ("xsc_pci").
+>
+> So /sys/bus/pci/drivers/xsc-pci and the owner shown in /proc/iomem would
+> have different names. Later in the series xsc_core.h defines
+> XSC_PCI_DRV_NAME as "xsc_pci", but .name still uses the hyphenated string=
+.
+>
+> Would .name =3D KBUILD_MODNAME be more consistent?
+>
+>> +	.id_table	=3D xsc_pci_id_table,
+>> +	.probe		=3D xsc_pci_probe,
+>> +	.remove		=3D xsc_pci_remove,
+>> +};
 
-commit 889d916b6f8a48b8c9489fffcad3b78eedd01a51
-Author: Shay Drory <shayd@nvidia.com>
-Date:   Tue May 11 05:48:28 2021 +0000
-
-    RDMA/core: Don't access cm_id after its destruction
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=a6f460af-a0a1-4736-a033-bfca6e4ba01b
-
-AI-generated root cause summary:
-In drivers/infiniband/core/cma.c, cma_send_device_removal_put() releases
-id_priv->handler_mutex after delivering RDMA_CM_EVENT_DEVICE_REMOVAL and before
-calling cma_cancel_operation(id_priv, state). If the event handler returns 0
-(e.g., ucma_event_handler() queuing ucma_close_id()), a concurrent
-rdma_destroy_id() can acquire handler_mutex, transition id_priv->state from
-RDMA_CM_DEVICE_REMOVAL to RDMA_CM_DESTROYING, and invoke _destroy_id() ->
-cma_release_dev(), which sets id_priv->id.device = NULL. When
-cma_send_device_removal_put() subsequently calls cma_cancel_operation() with the
-previously saved RDMA_CM_ROUTE_QUERY state, cma_cancel_route() passes the NULL
-id_priv->id.device to rdma_cap_ib_sa(), dereferencing offset 0x798 (struct
-ib_device::port_data) and triggering a NULL-pointer dereference.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=9a9d0804227064a915d3
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+9a9d0804227064a915d3@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 889d916b6f8a ("RDMA/core: Don't access cm_id after its destruction")
-
-smc: removing ib device rxe_rep1
-Oops: general protection fault, probably for non-canonical address 0xdffffc00000000f3: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x0000000000000798-0x000000000000079f]
-CPU: 0 UID: 0 PID: 6149 Comm: syz-executor360 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-RIP: 0010:rdma_cap_ib_sa include/rdma/ib_verbs.h:3563 [inline]
-RIP: 0010:cma_cancel_route drivers/infiniband/core/cma.c:1924 [inline]
-RIP: 0010:cma_cancel_operation drivers/infiniband/core/cma.c:1979 [inline]
-RIP: 0010:cma_send_device_removal_put drivers/infiniband/core/cma.c:5356 [inline]
-RIP: 0010:cma_process_remove+0x6ae/0xc50 drivers/infiniband/core/cma.c:5372
-Code: 4d 8d 74 24 98 4c 89 f0 48 c1 e8 03 42 0f b6 04 28 84 c0 0f 85 a2 03 00 00 45 8b 36 48 81 c3 98 07 00 00 48 89 d8 48 c1 e8 03 <42> 80 3c 28 00 74 08 48 89 df e8 63 97 40 f9 48 8b 03 49 69 ce a0
-RSP: 0018:ffffc900042df0a0 EFLAGS: 00010206
-RAX: 00000000000000f3 RBX: 0000000000000798 RCX: 0000000000000005
-RDX: ffffffff890103a5 RSI: ffffffff9140e690 RDI: 0000000000000003
-RBP: ffffc900042df1e0 R08: ffff888036815dc0 R09: 0000000000000003
-R10: 0000000000000008 R11: 0000000000000000 R12: ffff8880798b4240
-R13: dffffc0000000000 R14: 0000000000000001 R15: ffff8880798b4000
-FS:  00007f9d9fd6a6c0(0000) GS:ffff8881233e3000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00005601a3745950 CR3: 0000000074b34000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- cma_remove_one+0x18a/0x340 drivers/infiniband/core/cma.c:5479
- remove_client_context+0xb9/0x1e0 drivers/infiniband/core/device.c:810
- disable_device+0x137/0x330 drivers/infiniband/core/device.c:1325
- __ib_unregister_device+0x2c9/0x400 drivers/infiniband/core/device.c:1571
- ib_unregister_device_and_put+0xb8/0xf0 drivers/infiniband/core/device.c:1636
- nldev_dellink+0x3a4/0x440 drivers/infiniband/core/nldev.c:1906
- rdma_nl_rcv_msg drivers/infiniband/core/netlink.c:-1 [inline]
- rdma_nl_rcv_skb drivers/infiniband/core/netlink.c:239 [inline]
- rdma_nl_rcv+0x6ef/0xa40 drivers/infiniband/core/netlink.c:259
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec+0x14e/0x190 net/socket.c:800
- __sock_sendmsg net/socket.c:818 [inline]
- __sys_sendto+0x408/0x5a0 net/socket.c:2283
- __do_sys_sendto net/socket.c:2290 [inline]
- __se_sys_sendto net/socket.c:2286 [inline]
- __x64_sys_sendto+0xde/0x100 net/socket.c:2286
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f9d9fdd021e
-Code: 08 0f 85 f5 e2 ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 90 41 57 41 56 4d 89 c6 41 55 4d 89 cd 41 54 55 53 48 83 ec 08
-RSP: 002b:00007f9d9fd69ff8 EFLAGS: 00000246 ORIG_RAX: 000000000000002c
-RAX: ffffffffffffffda RBX: 00007f9d9fd6a6c0 RCX: 00007f9d9fdd021e
-RDX: 0000000000000018 RSI: 00007f9d9fd6a060 RDI: 0000000000000004
-RBP: 0000000000000004 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: ffffffffffffffd0
-R13: 0000000000000000 R14: 00007ffe20087db0 R15: 00007ffe20087e98
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:rdma_cap_ib_sa include/rdma/ib_verbs.h:3563 [inline]
-RIP: 0010:cma_cancel_route drivers/infiniband/core/cma.c:1924 [inline]
-RIP: 0010:cma_cancel_operation drivers/infiniband/core/cma.c:1979 [inline]
-RIP: 0010:cma_send_device_removal_put drivers/infiniband/core/cma.c:5356 [inline]
-RIP: 0010:cma_process_remove+0x6ae/0xc50 drivers/infiniband/core/cma.c:5372
-Code: 4d 8d 74 24 98 4c 89 f0 48 c1 e8 03 42 0f b6 04 28 84 c0 0f 85 a2 03 00 00 45 8b 36 48 81 c3 98 07 00 00 48 89 d8 48 c1 e8 03 <42> 80 3c 28 00 74 08 48 89 df e8 63 97 40 f9 48 8b 03 49 69 ce a0
-RSP: 0018:ffffc900042df0a0 EFLAGS: 00010206
-RAX: 00000000000000f3 RBX: 0000000000000798 RCX: 0000000000000005
-RDX: ffffffff890103a5 RSI: ffffffff9140e690 RDI: 0000000000000003
-RBP: ffffc900042df1e0 R08: ffff888036815dc0 R09: 0000000000000003
-R10: 0000000000000008 R11: 0000000000000000 R12: ffff8880798b4240
-R13: dffffc0000000000 R14: 0000000000000001 R15: ffff8880798b4000
-FS:  00007f9d9fd6a6c0(0000) GS:ffff8881233e3000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00005601a3745950 CR3: 0000000074b34000 CR4: 00000000003526f0
-----------------
-Code disassembly (best guess):
-   0:	4d 8d 74 24 98       	lea    -0x68(%r12),%r14
-   5:	4c 89 f0             	mov    %r14,%rax
-   8:	48 c1 e8 03          	shr    $0x3,%rax
-   c:	42 0f b6 04 28       	movzbl (%rax,%r13,1),%eax
-  11:	84 c0                	test   %al,%al
-  13:	0f 85 a2 03 00 00    	jne    0x3bb
-  19:	45 8b 36             	mov    (%r14),%r14d
-  1c:	48 81 c3 98 07 00 00 	add    $0x798,%rbx
-  23:	48 89 d8             	mov    %rbx,%rax
-  26:	48 c1 e8 03          	shr    $0x3,%rax
-* 2a:	42 80 3c 28 00       	cmpb   $0x0,(%rax,%r13,1) <-- trapping instruction
-  2f:	74 08                	je     0x39
-  31:	48 89 df             	mov    %rbx,%rdi
-  34:	e8 63 97 40 f9       	call   0xf940979c
-  39:	48 8b 03             	mov    (%rbx),%rax
-  3c:	49                   	rex.WB
-  3d:	69                   	.byte 0x69
-  3e:	ce                   	(bad)
-  3f:	a0                   	.byte 0xa0
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Changed to KBUILD_MODNAME so the driver name, module name and the
+request_region owner all match. Auxiliary matching is unaffected: the
+device name comes from the auxiliary_device_add() macro, which builds it
+from the module name (KBUILD_MODNAME, fixed by the Makefile object name)
+plus the adev name ("eth"); struct pci_driver.name is never consulted.
+pw-bot: cr
