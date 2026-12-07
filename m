@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683681;
-	b=vUSwYh+unmPSnu8R3GHgshdAWu1pUlYlICbJ68W82RQqAJ/Ud4ZuUqDUnXaabKGQ7eXI
-	 96uP7tULeWCE+MAz1ktERROQv0SAU3Li+Qe/20b2rDiEjAUCClP5XFt5sqmTwpXBEZsP+
-	 3rPE1k0FrdvnNfjN6X88xK+s54ZUItGE1uIhDag3Ji7epgm5iXyp84YIgWnhWVuMIeOJU
-	 qXomQAVC/kwQm1iYBmt0TeAHpcIkgDGVMYVnvlnIeL1lDTybMicIEGZWajbtwk6rKEG94
-	 YIPgyR/UJ+C3XasygOCek+x/zFdsbk64TzrmWhGgLq9T4kZpTKBZP6r28gRNZaHlopw==
+	t=1796683686;
+	b=PmNrbZSUkwLjmdGAS+nn8wEVJ2Ihe2wcRqfdShTr7+atzbppsSDpzSlfG8q6VlnlXWJs
+	 qTKwkfNCgZEQbtrxyWrff96qfyse+5K46U0Oi90+l4BoZcsmF6PYTSqLi7IZMFHd6/bH8
+	 VqocWoR70FH98b8L4qT73kLUfWkMaryBcFdcuKDnAK7MiDGaV1I6ObpT0qHzOnxNQ2JUg
+	 O3372h2vp1woMosF/0XLvrtnOs5KzuM/wAT2aj6jcc15hh2vVihNVTNwVyNAHIHLoSuO5
+	 t6QNrEd76CrWfQFeGwk2SifHJAkKL6REnbucyN+VrBaNFX+ItPoAUkBc6B2B+gxmYsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683686;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=T2Yj896R8MJXX0KUtVfE2948svDoePghYspdTQ1Lae8=;
-	b=NLUl9Sl4F29iEK4To/WLVLps0WOg0pdDP3uW0xzpPnfJMMBQk4eP23ac0LgrrwDTChox
-	 5V9YIOzyM//HVFR7SjR1waSYH7s1nf0u8m6xMDrpvqEfaPPlBhlQOHK3FL/jn+cTBKUx+
-	 LR+lu3gf1ngM2FFAV1zSs0esBz3tnqLqv1gsMq73LLovrRD21YmA3cjIkD3ggZ2r3IbLh
-	 ZGM47en0bP7oY7EvnwTzWUM2j3bIRHDU6MCrz2214X22Y69Q7jRAOpkG23D4F9VvjcSLo
-	 CDsPaWxmn9dmX4jWYpzEcHmobzfH/4G+bjdwnvCOF7J4azrVGPMHB/KbyWMEa4xwJ7w==
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=bZ66GDKkyteL/IzVc27nM4vI4htg99aSznpejF+Dt/c=;
+	b=qaLThbBLYoEkngIG4LkuEYCFbEbJKi1+XHUL6dAutRKpVEuyyNaCIuC9/eoYGGCVE8/p
+	 YvgyzbrreeWIOjV8nJuJsvTwWq/mWbllT7toghrF4f0dsSAFhFRy+It1dAGYtKpmdGwlY
+	 YSSEXhxUPaxKfpHIVY9fHPxshyIVX23Y5qHsKahlLR4czq522/4KO9HqbzvIyngbsBURD
+	 v/a9145WOckJIUnAAXw74OwwGf9u2nzD672PlifGfxLei/khDvSL8IEMMPL42VeX6r2F6
+	 vlBoYs+IuFCF8dI11II3sRN8e/uVrftO87ohq/k+xTsyILlN6KfbcaV9bUdhbCxaA6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=V497lZNl;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=P4VS33Xk;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C1A606A684;
-	Mon,  7 Dec 2026 22:48:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C1A606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE0660A2608;
+	Mon,  7 Dec 2026 22:48:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE0660A2608
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=V497lZNl
-Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JWHTV817129;
-	Mon, 7 Dec 2026 14:47:59 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=P4VS33Xk
+Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JWUkH2375755;
+	Mon, 7 Dec 2026 14:48:05 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=T2Yj896R8MJXX0KUtVfE2948svDoePghYspdT
-	Q1Lae8=; b=V497lZNlO4pMQoldPwGqeeSR2EerlVUzlGRiYKtr85EtBFCP5rgib
-	Qm7S/fQSs13RmugtMByFTaRNEL6JL7kip1Yg9ysIY/WOcas+crrk94sCYLJcJvXB
-	GOHtX0ab7B3B7bQd5rV+r4JQsz3yu+8qLqfmjv8WZ/hWYkb+FV02dCs8Qa6gE7Mf
-	iLh1jg6mCEG659w6PeBd65tyxHxIB+Mr3TAcExro8RLc4m+IVWZLyR09gH6AB5pl
-	IaRDGLN2hPuXa/BtfRlm37i8/T0LWIVrcHUgVjPoFynwVkTdryIyrLRAToR/5KNV
-	5lfLoKcKpUzeSfeT7wD1FYcdIcr/IeVVg==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4je00vbg43-1
+	pps82601-s2048-2026-q3; bh=bZ66GDKkyteL/IzVc27nM4vI4htg99aSznpej
+	F+Dt/c=; b=P4VS33Xk7U0DB0ZMOJIQoFWlL6NbNCj+8DNNE1RMm/Qzcl2aVht73
+	bS1+N+uqh2oUgNULKnUdYPqAPP866nK/BDvh7EVTt8VaQqEKDw7r7xq2JkaqYh2E
+	Zqt4O/kmz+JC7vKVxQsEK2mzoAwIQySXqyFpahbCcGhGliUCh4wO0e4j5cBiZGI3
+	ffCKO2S0wMnFiyhpTRQhYnJwCYIy7SGKogymDIslEKI4gcL2s0owcA8EhdXxJzlC
+	qQteJl2mxVHt3V6mQDybLniab/6zrY0aHvW5ozfLIdiWh5MG/Y7ZRAJU48RpZ2u3
+	4BfdNyUou55KRJyAfhHUc5bRAJUlKNwAQ==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jcjskve5t-2
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 07 Dec 2026 14:47:59 -0800 (PST)
-Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+	Mon, 07 Dec 2026 14:48:04 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:fe::f072) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 7 Dec
- 2026 22:47:57 +0000
+ 2026 22:48:02 +0000
 From: Todd Freed <toddfreed@meta.com>
 To: <netdev@vger.kernel.org>
 CC: "David S. Miller" <davem@davemloft.net>,
@@ -121,9 +121,9 @@ CC: "David S. Miller" <davem@davemloft.net>,
  Fastabend <john.fastabend@gmail.com>,
         Stanislav Fomichev <sdf@fomichev.me>,
         Alexandre Cassen <acassen@corp.free.fr>
-Subject: [PATCH net-next v4 04/13] psp: add support for socket-less psp associations
-Date: Mon, 7 Dec 2026 14:47:17 -0800
-Message-ID: <20261207224731.1740952-5-toddfreed@meta.com>
+Subject: [PATCH net-next v4 09/13] selftests: drv-net: psp: test socket-less associations and the tc psp action
+Date: Mon, 7 Dec 2026 14:47:22 -0800
+Message-ID: <20261207224731.1740952-10-toddfreed@meta.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
 References: <20261207224731.1740952-1-toddfreed@meta.com>
@@ -138,819 +138,761 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX/Jeebw5rt45i
- rY763soOKJwDaSzpe3ACodq3GwW1FzGLaDKjjKJPNim3SHa9Hb54UUwyqoqFw5ts0inJRXN3b0i
- udbdjZgdaLnVzB5wkTt7uOjnVbfHjGztBKB3zylFUMqOEkpCmoMiBNMMtYt/ogIAH7OtQ8tCTas
- yXdS4lwWPpRXf5AN9Ks6M4JHK7IkbEWcuQumJeusQqsQbR3XrzCtCGwIKUmonwTXfKStlyO3XQ4
- BK0a8Fc6tSjLihQC+upU095JJrEWx/A2sbaltERFpNub6LtbQaYe9pAfTSdNdHuul4dtpc4dzKo
- Ai1zuzf67iVy6y8mFkhYrETMxxaXRgclLN+3ppbOb3oa3qTtMO2964l/dYv8mpkGYNjSrTIG6ZT
- WluuOIv2IWYA+TW67Qpp1/eowtvVsuY5ddmHYANXvqTZHRzc7FYOFbN7evZ7QbATJ+Fjiv4LB77
- DZBldO+UziF5jlGBPzg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfXzPf2wLzwD7D5
- HhSBq6pCC9QwdprPD8hGe32UkZqHGRgEKnjHIPGN/OwR/YUmbeAoScrYio1D8gp0y9mMyzyNLq3
- G+Rq0qGkH76+7oNDPUkfQ/wPs34cMrQ=
-X-Authority-Analysis: v=2.4 cv=ILuXmQvG c=1 sm=1 tr=0 ts=6b17379f cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+X-Authority-Analysis: v=2.4 cv=HqPjiETS c=1 sm=1 tr=0 ts=6b1737a4 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=xtH7KyWI9dI7BmFOsl-x:22 a=VabnemYjAAAA:8 a=sKsbMWHWLt6S3Jh_swgA:9
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: 67VGUzDF0yaOBr1L2-FYvl7Ldd-Tykny
-X-Proofpoint-ORIG-GUID: 67VGUzDF0yaOBr1L2-FYvl7Ldd-Tykny
+ a=crHB47gyY4rKiduisYu9:22 a=VabnemYjAAAA:8 a=pLbneLCu8oBC1G42ds8A:9
+ a=O8hF6Hzn-FEA:10 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX44gt3CS+olS1
+ 3eGb249tX17BlH3DH8GyVC5xk5O2FL65ZaSNm8vlNCaD7pbopeqBGSDYgAdvdxInl0XDfbA6YvY
+ r8ti/5m6KBkiCvoet1hAgl/LzQO6jRk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX+zTXy9GGtT6/
+ HDJkEd3Pk/Agd3dUbPiJwnvjt2J16gTUvfzhsfDVP7kU8GNztziVmnfeadm6nAlgtdF2Q0anU3o
+ BzBoKuvaTM56xMyzm9JfVPkmZUQ+us0kWTLXI9SyC9LP05sApA5m1yOPskTcR9aC77Ix0OLWcqD
+ cuKDUsYh8r6OufEni3T9r6rklIbj+/KeBiy0kOz5lTpxFbDy35cIMtgUWc6nidrlD6BmvwH4LLF
+ yVgA/Xs6ej0ngsWG7p2pSxPMyYI7oOCVaaDgC0khYCgLeX1S5fZZ8np66J8uudU0Cz53BRu7GwE
+ khicaXrTavd/H2aLMwg0RsLmWLC+d30K3lXfdcWmn96EC4M3FfXSe5Wu2aUai9WtUWs0EeBx+n7
+ AmTItekmrL6lrfWWpr3h3AHfs3WAtzzVc/n9KgimOV77/opiUnQzzeg4mucU1lVEFNLn+/RRlhh
+ SpronDznVZ3B7x56hUQ==
+X-Proofpoint-GUID: 4E-bG9jtMWtrdoE89h5AXOQ3EsL2-r2V
+X-Proofpoint-ORIG-GUID: 4E-bG9jtMWtrdoE89h5AXOQ3EsL2-r2V
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 
-Currently, a PSP association is bound to a TCP socket when it is
-created, and can hold both an Rx and a Tx key.
+Cover the socket-less PSP commands and the tc psp action.
 
-Add Tx associations which are not bound to a socket, and are referenced
-by an ID, so that other parts of the stack can attach them to packets.
-See the subsequent patches, where the tc psp action does just this.
+The data path tests connect a plain local TCP socket to a PSP socket of
+the responder, and give the local side PSP with tc and socket-less PSP:
+on ingress, flower psp_spi, psp_ver and psp_dev match what was decrypted
+with the local Rx SPI, and psp decap removes its PSP state; on egress,
+psp encap attaches the Tx association to the socket's packets, which
+the device encrypts.
 
-Socket-less Rx does not need an association, and the kernel does not
-keep anything for this case. For Rx, userspace calls the rx-spi-alloc
-operation, and then uses tc filters that match the corresponding SPI,
-version, and PSP device. The flower matches for these fields are added
-in a subsequent patch.
+Test cases:
 
-Add the following new netlink commands. They are admin-only, and
-restricted to the netns of the PSP device.
+  assoc_sockless_basic     rx-spi-alloc, and assoc-add / get / dump / del
+                           of a Tx association, only the SPI is ever
+                           reported
+  assoc_sockless_rotations rx-spi-alloc reports the key rotations, Tx
+                           associations are unaffected by them
+  assoc_sockless_bad       bad device, key size, missing key
+  assoc_sockless_tc        encap rejects an unknown association and
+                           takes a Tx association, decap is accepted
+                           without one
+  data_tc_basic_send       data to the responder and its ACKs back, for
+                           each PSP version and IP version
+  data_tc_no_decap         decrypted packets don't reach a plain socket
+  data_tc_assoc_del        the Tx association deleted while encap uses
+                           it, which holds it
+  data_tc_decap_match      decap only takes the packets of the filter's
+                           SPI, version and device
+  data_tc_encap_wrong_dev  packets redirected to another device drop
+  data_tc_encap_short_hdr  an IPv4 packet shorter than its header
+                           length is dropped by encap
+  data_tc_encap_too_big    packets which won't fit the MTU once
+                           encapsulated are dropped, with and without GSO
+  data_tc_encap_psp_sock   packets of a PSP socket, which are marked
+                           decrypted, are dropped by the psp encap action
+  data_tc_encap_to_ingress_mirred
+  data_tc_encap_to_ingress_tunnel_key
+  data_tc_encap_to_ingress_bpf
+                           packets sent from egress to ingress after
+                           encap, by mirred (also after tunnel_key unset
+                           drops their dst) or by bpf_redirect() (from a
+                           new tc program in net/lib), are dropped
+  removal_device_tc        PSP device removed while tc holds its Tx
+                           association
 
-  rx-spi-alloc  allocate an Rx SPI and derived key, without a socket.
-                The key is delivered to the peer out of band. Also
-                returns the number of key rotations of the PSP device
-                so far (key-rotations)
-  assoc-add     create a Tx association and install the peer's key,
-                returns its ID
-  assoc-del     delete a Tx association
-  assoc-get     get / dump Tx associations; only the SPI is reported
-
-Socket associations are not addressed by these commands, so for example
-assoc-get does not list them.
-
-The kernel doesn't enforce key rotation for socket-less Rx the way it
-does for socket associations. A tc filter which matches a SPI of one
-generation will also match that SPI if subsequently re-used in another
-generation. It is up to userspace to deal with this eventuality by
-removing such rules in time. Userspace may subscribe to rotation
-notifications for this purpose.
-
-Tx associations hold the peer's key, which device key rotation doesn't
-affect. They are on a device list of their own, which key rotation
-doesn't walk, and are deleted when their PSP device is unregistered.
-
-The Rx key is returned once, by rx-spi-alloc, and not stored. The Tx
-key is passed in by assoc-add and never reported back: assoc-get only
-reports the SPI, and users reference Tx associations by ID.
+Note that the tc tests require a newer tc, which has support for the psp
+action and the flower psp matches. If tc is missing that support, the tc
+tests skip.
 
 Signed-off-by: Todd Freed <toddfreed@meta.com>
 ---
- Documentation/netlink/specs/psp.yaml |  91 ++++++++++
- include/net/psp/functions.h          |   1 +
- include/net/psp/types.h              |   4 +
- include/uapi/linux/psp.h             |   6 +
- net/psp/Makefile                     |   2 +-
- net/psp/psp-nl-gen.c                 |  60 +++++++
- net/psp/psp-nl-gen.h                 |   8 +
- net/psp/psp.h                        |   4 +
- net/psp/psp_assoc.c                  | 122 ++++++++++++++
- net/psp/psp_main.c                   |   4 +
- net/psp/psp_nl.c                     | 244 +++++++++++++++++++++++++++
- net/psp/psp_sock.c                   |   1 +
- 12 files changed, 546 insertions(+), 1 deletion(-)
- create mode 100644 net/psp/psp_assoc.c
+ tools/testing/selftests/drivers/net/config    |   6 +
+ tools/testing/selftests/drivers/net/psp.py    | 595 +++++++++++++++++-
+ .../net/lib/tc_redirect_ingress.bpf.c         |  13 +
+ 3 files changed, 608 insertions(+), 6 deletions(-)
+ create mode 100644 tools/testing/selftests/net/lib/tc_redirect_ingress.bpf.c
 
-diff --git a/Documentation/netlink/specs/psp.yaml b/Documentation/netlink/specs/psp.yaml
-index f6af1a510d17..95af0ada4046 100644
---- a/Documentation/netlink/specs/psp.yaml
-+++ b/Documentation/netlink/specs/psp.yaml
-@@ -103,6 +103,21 @@ attribute-sets:
-         name: sock-fd
-         doc: Sockets which should be bound to the association immediately.
-         type: u32
-+      -
-+        name: id
-+        doc: |
-+          ID of a Tx association which is not bound to a socket.
-+          Such associations can be attached to packets with the tc psp action.
-+        type: u32
-+        checks:
-+          min: 1
-+      -
-+        name: key-rotations
-+        doc: |
-+          Number of key rotations of the device (key-rotations in get-stats)
-+          when an Rx SPI was allocated. The device decrypts the SPI until its
-+          key has been rotated twice more.
-+        type: uint
-   -
-     name: keys
-     attributes:
-@@ -354,6 +369,82 @@ operations:
-           attributes: []
-         pre: psp-device-get-locked
-         post: psp-device-unlock
-+    -
-+      name: rx-spi-alloc
-+      doc: |
-+        Allocate a new Rx key + SPI pair without binding it to a socket.
-+        The key is derived by the device and must be passed to the peer
-+        out of band, to be installed there with assoc-add. The kernel
-+        keeps no state for it: a tc rule takes the packets the device
-+        decrypted with the SPI with the flower psp_spi, psp_ver and
-+        psp_dev keys. The SPI is decrypted until the device key has been
-+        rotated twice more, after which the device can allocate it again:
-+        user space must remove rules matching it by then.
-+      attribute-set: assoc
-+      flags: [admin-perm]
-+      do:
-+        request:
-+          attributes:
-+            - dev-id
-+            - version
-+        reply:
-+          attributes:
-+            - dev-id
-+            - rx-key
-+            - key-rotations
-+        pre: psp-assoc-device-get-locked-admin
-+        post: psp-device-unlock
-+    -
-+      name: assoc-add
-+      doc: |
-+        Add a PSP Tx association which is not bound to a socket.
-+        Returns the ID of the new association.
-+      attribute-set: assoc
-+      flags: [admin-perm]
-+      do:
-+        request:
-+          attributes:
-+            - dev-id
-+            - version
-+            - tx-key
-+        reply:
-+          attributes:
-+            - id
-+            - dev-id
-+        pre: psp-assoc-device-get-locked-admin
-+        post: psp-device-unlock
-+    -
-+      name: assoc-del
-+      doc: |
-+        Delete a PSP Tx association which is not bound to a socket.
-+        Packets and tc actions which still reference it keep it alive.
-+      attribute-set: assoc
-+      flags: [admin-perm]
-+      do:
-+        request:
-+          attributes:
-+            - id
-+        reply:
-+          attributes: []
-+    -
-+      name: assoc-get
-+      doc: |
-+        Get / dump Tx associations which are not bound to a socket.
-+        Key material is never reported: tx-key carries the SPI only.
-+      attribute-set: assoc
-+      flags: [admin-perm]
-+      do:
-+        request:
-+          attributes:
-+            - id
-+        reply: &assoc-all
-+          attributes:
-+            - id
-+            - dev-id
-+            - version
-+            - tx-key
-+      dump:
-+        reply: *assoc-all
+diff --git a/tools/testing/selftests/drivers/net/config b/tools/testing/selftests/drivers/net/config
+index 98762922b1ae..f93e1b4b1bfe 100644
+--- a/tools/testing/selftests/drivers/net/config
++++ b/tools/testing/selftests/drivers/net/config
+@@ -2,11 +2,17 @@ CONFIG_BPF_SYSCALL=y
+ CONFIG_CONFIGFS_FS=y
+ CONFIG_DEBUG_INFO_BTF=y
+ CONFIG_DEBUG_INFO_BTF_MODULES=n
++CONFIG_DUMMY=m
+ CONFIG_HUGETLBFS=y
+ CONFIG_INET_PSP=y
+ CONFIG_IPV6=y
+ CONFIG_MACSEC=m
++CONFIG_NET_ACT_BPF=m
++CONFIG_NET_ACT_GACT=m
++CONFIG_NET_ACT_MIRRED=m
++CONFIG_NET_ACT_PSP=m
+ CONFIG_NET_ACT_SKBEDIT=m
++CONFIG_NET_ACT_TUNNEL_KEY=m
+ CONFIG_NET_CLS_ACT=y
+ CONFIG_NET_CLS_BPF=y
+ CONFIG_NET_CLS_FLOWER=m
+diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
+index 67577f722b3b..82f6c77c49ce 100755
+--- a/tools/testing/selftests/drivers/net/psp.py
++++ b/tools/testing/selftests/drivers/net/psp.py
+@@ -15,17 +15,19 @@ from contextlib import contextmanager
  
- mcast-groups:
-   list:
-diff --git a/include/net/psp/functions.h b/include/net/psp/functions.h
-index 9d7e10994f17..9de7ecabd59e 100644
---- a/include/net/psp/functions.h
-+++ b/include/net/psp/functions.h
-@@ -23,6 +23,7 @@ int psp_dev_rcv(struct sk_buff *skb, u16 dev_id, u8 generation, bool strip_icv);
+ from lib.py import defer
+ from lib.py import ksft_run, ksft_exit, ksft_pr
+-from lib.py import ksft_true, ksft_eq, ksft_ne, ksft_gt, ksft_raises
++from lib.py import ksft_true, ksft_eq, ksft_ne, ksft_gt, ksft_ge
++from lib.py import ksft_raises
+ from lib.py import ksft_not_none
+ from lib.py import ksft_variants, KsftNamedVariant
+-from lib.py import KsftSkipEx, KsftFailEx
++from lib.py import KsftSkipEx, KsftFailEx, CmdExitFailure
+ from lib.py import NetDrvEpEnv, NetDrvContEnv
+ from lib.py import Netlink, NlError, PSPFamily, RtnlFamily
+ from lib.py import NetNSEnter
+ from lib.py import bkg, rand_port, wait_port_listen
+-from lib.py import ip
++from lib.py import cmd, ip, tc
  
- /* Kernel-facing API */
- void psp_assoc_put(struct psp_assoc *pas);
-+struct psp_assoc *psp_assoc_get_by_id(struct net *net, u32 id);
+ TCP_ULP = 31
++UDP_SEGMENT = 103
  
- #if IS_ENABLED(CONFIG_INET_PSP)
- unsigned int psp_key_size(u32 version);
-diff --git a/include/net/psp/types.h b/include/net/psp/types.h
-index f3e1fe97224e..881e10050977 100644
---- a/include/net/psp/types.h
-+++ b/include/net/psp/types.h
-@@ -82,6 +82,8 @@ struct psp_assoc_dev {
-  *			device key
-  * @stale_assocs:	associations which use a rotated out key, or were
-  *			superseded by a rekey
-+ * @sockless_assocs:	socket-less Tx associations, which key rotation
-+ *			doesn't move
-  * @tx_del:		deferred TX key deletion state
-  * @tx_del.active:	TX keys to be deleted after the current grace period
-  * @tx_del.next:	TX keys queued for deletion during current grace period
-@@ -115,6 +117,7 @@ struct psp_dev {
- 	struct list_head active_assocs;
- 	struct list_head prev_assocs;
- 	struct list_head stale_assocs;
-+	struct list_head sockless_assocs;
  
- 	struct {
- 		struct list_head active;
-@@ -183,6 +186,7 @@ enum psp_assoc_flags {
+ _PSP_MAX_KEY_LEN = 32
+@@ -171,9 +173,9 @@ def _req_echo(cfg, s):
+     ksft_eq(_recv_careful(s, 5), b'echo\0')
  
- struct psp_assoc {
- 	struct psp_dev *psd;
-+	u32 id;
  
- 	u16 dev_id;
- 	u8 generation;
-diff --git a/include/uapi/linux/psp.h b/include/uapi/linux/psp.h
-index 1c8899cd4da5..e62462a9542b 100644
---- a/include/uapi/linux/psp.h
-+++ b/include/uapi/linux/psp.h
-@@ -44,6 +44,8 @@ enum {
- 	PSP_A_ASSOC_RX_KEY,
- 	PSP_A_ASSOC_TX_KEY,
- 	PSP_A_ASSOC_SOCK_FD,
-+	PSP_A_ASSOC_ID,
-+	PSP_A_ASSOC_KEY_ROTATIONS,
+-def _check_data_outq(s, exp_len, force_wait=False):
++def _check_data_outq(s, exp_len, force_wait=False, tries=10):
+     outq = 0
+-    for _ in range(10):
++    for _ in range(tries):
+         outq = _get_outq(s)
+         if not force_wait and outq == exp_len:
+             break
+@@ -938,6 +940,586 @@ def data_mss_adjust(cfg, ipver):
+     _data_mss_adjust(cfg, ipver)
  
- 	__PSP_A_ASSOC_MAX,
- 	PSP_A_ASSOC_MAX = (__PSP_A_ASSOC_MAX - 1)
-@@ -87,6 +89,10 @@ enum {
- 	PSP_CMD_GET_STATS,
- 	PSP_CMD_DEV_ASSOC,
- 	PSP_CMD_DEV_DISASSOC,
-+	PSP_CMD_RX_SPI_ALLOC,
-+	PSP_CMD_ASSOC_ADD,
-+	PSP_CMD_ASSOC_DEL,
-+	PSP_CMD_ASSOC_GET,
  
- 	__PSP_CMD_MAX,
- 	PSP_CMD_MAX = (__PSP_CMD_MAX - 1)
-diff --git a/net/psp/Makefile b/net/psp/Makefile
-index 40decd8fe050..b06f1732b5f8 100644
---- a/net/psp/Makefile
-+++ b/net/psp/Makefile
-@@ -2,4 +2,4 @@
- 
- obj-$(CONFIG_INET_PSP) += psp.o
- 
--psp-y := psp_main.o psp_nl.o psp_sock.o psp_deferred_del.o psp-nl-gen.o
-+psp-y := psp_main.o psp_nl.o psp_sock.o psp_assoc.o psp_deferred_del.o psp-nl-gen.o
-diff --git a/net/psp/psp-nl-gen.c b/net/psp/psp-nl-gen.c
-index 0e426ffac398..dbdbe79b569e 100644
---- a/net/psp/psp-nl-gen.c
-+++ b/net/psp/psp-nl-gen.c
-@@ -67,6 +67,29 @@ static const struct nla_policy psp_dev_disassoc_nl_policy[PSP_A_DEV_NSID + 1] =
- 	[PSP_A_DEV_NSID] = { .type = NLA_S32, },
- };
- 
-+/* PSP_CMD_RX_SPI_ALLOC - do */
-+static const struct nla_policy psp_rx_spi_alloc_nl_policy[PSP_A_ASSOC_VERSION + 1] = {
-+	[PSP_A_ASSOC_DEV_ID] = NLA_POLICY_MIN(NLA_U32, 1),
-+	[PSP_A_ASSOC_VERSION] = NLA_POLICY_MAX(NLA_U32, 3),
-+};
++#
++# Socket-less associations and the tc psp action
++#
 +
-+/* PSP_CMD_ASSOC_ADD - do */
-+static const struct nla_policy psp_assoc_add_nl_policy[PSP_A_ASSOC_TX_KEY + 1] = {
-+	[PSP_A_ASSOC_DEV_ID] = NLA_POLICY_MIN(NLA_U32, 1),
-+	[PSP_A_ASSOC_VERSION] = NLA_POLICY_MAX(NLA_U32, 3),
-+	[PSP_A_ASSOC_TX_KEY] = NLA_POLICY_NESTED(psp_keys_nl_policy),
-+};
++def _assoc_del(cfg, assoc_id):
++    """ Delete a socket-less assoc, unless the test already did """
++    try:
++        cfg.pspnl.assoc_del({"id": assoc_id})
++    except NlError as e:
++        if e.nl_msg.error != -errno.ENOENT:
++            raise
 +
-+/* PSP_CMD_ASSOC_DEL - do */
-+static const struct nla_policy psp_assoc_del_nl_policy[PSP_A_ASSOC_ID + 1] = {
-+	[PSP_A_ASSOC_ID] = NLA_POLICY_MIN(NLA_U32, 1),
-+};
 +
-+/* PSP_CMD_ASSOC_GET - do */
-+static const struct nla_policy psp_assoc_get_nl_policy[PSP_A_ASSOC_ID + 1] = {
-+	[PSP_A_ASSOC_ID] = NLA_POLICY_MIN(NLA_U32, 1),
-+};
++def _sockless_assocs(cfg, version=0):
++    """ Allocate an Rx SPI and add a Tx assoc with its key """
++    rx = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
++                                 "version": version})
++    tx = cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id,
++                              "version": version,
++                              "tx-key": rx['rx-key']})
++    defer(_assoc_del, cfg, tx['id'])
++    return rx, tx
 +
- /* Ops table for psp */
- static const struct genl_split_ops psp_nl_ops[] = {
- 	{
-@@ -151,6 +174,43 @@ static const struct genl_split_ops psp_nl_ops[] = {
- 		.maxattr	= PSP_A_DEV_NSID,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-+	{
-+		.cmd		= PSP_CMD_RX_SPI_ALLOC,
-+		.pre_doit	= psp_assoc_device_get_locked_admin,
-+		.doit		= psp_nl_rx_spi_alloc_doit,
-+		.post_doit	= psp_device_unlock,
-+		.policy		= psp_rx_spi_alloc_nl_policy,
-+		.maxattr	= PSP_A_ASSOC_VERSION,
-+		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
-+	},
-+	{
-+		.cmd		= PSP_CMD_ASSOC_ADD,
-+		.pre_doit	= psp_assoc_device_get_locked_admin,
-+		.doit		= psp_nl_assoc_add_doit,
-+		.post_doit	= psp_device_unlock,
-+		.policy		= psp_assoc_add_nl_policy,
-+		.maxattr	= PSP_A_ASSOC_TX_KEY,
-+		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
-+	},
-+	{
-+		.cmd		= PSP_CMD_ASSOC_DEL,
-+		.doit		= psp_nl_assoc_del_doit,
-+		.policy		= psp_assoc_del_nl_policy,
-+		.maxattr	= PSP_A_ASSOC_ID,
-+		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
-+	},
-+	{
-+		.cmd		= PSP_CMD_ASSOC_GET,
-+		.doit		= psp_nl_assoc_get_doit,
-+		.policy		= psp_assoc_get_nl_policy,
-+		.maxattr	= PSP_A_ASSOC_ID,
-+		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
-+	},
-+	{
-+		.cmd	= PSP_CMD_ASSOC_GET,
-+		.dumpit	= psp_nl_assoc_get_dumpit,
-+		.flags	= GENL_ADMIN_PERM | GENL_CMD_CAP_DUMP,
-+	},
- };
++
++def _require_tc_psp(cfg):
++    if not hasattr(cfg, 'tc_psp'):
++        # tc exits with an error either way, look at what it says. The
++        # tests need both the psp action and the flower psp keys.
++        try:
++            act = cmd("tc action add action psp help", fail=False)
++            flt = cmd("tc filter add dev lo ingress flower help",
++                      fail=False)
++        except FileNotFoundError:
++            cfg.tc_psp = False
++        else:
++            cfg.tc_psp = ("psp encap" in act.stdout + act.stderr and
++                          "psp_spi" in flt.stdout + flt.stderr)
++    if not cfg.tc_psp:
++        raise KsftSkipEx("tc does not support the psp action and matches")
++
++
++def _tc_proto(ipver):
++    return "ip" if ipver == "4" else "ipv6"
++
++
++def _tc_clsact(ifname, host=None):
++    """ Add clsact to @ifname, unless it has one already: the env or the
++    host may use it too, so only remove it if it was added here
++    """
++    qdiscs = tc(f"qdisc show dev {ifname}", json=True, host=host)
++    if any(q['kind'] == 'clsact' for q in qdiscs):
++        return
++    tc(f"qdisc add dev {ifname} clsact", host=host)
++    defer(tc, f"qdisc del dev {ifname} clsact", host=host)
++
++
++def _make_tc_conn(cfg, version, ipver):
++    """ Connect a plain socket to a PSP socket of the responder """
++    _send_with_ack(cfg, b'conn psp\0' + struct.pack('BB', version, version))
++    family = socket.AF_INET if ipver == "4" else socket.AF_INET6
++    s = socket.socket(family, socket.SOCK_STREAM)
++    # The stack doesn't know tc will add PSP headers (40 bytes), leave room
++    # for them. TCP takes its options off the MSS.
++    mtu = ip(f"link show dev {cfg.ifname}", json=True)[0]['mtu']
++    iph = 20 if ipver == "4" else 40
++    s.setsockopt(socket.IPPROTO_TCP, socket.TCP_MAXSEG,
++                 mtu - 40 - iph - 20)
++    s.connect((cfg.remote_addr_v[ipver], cfg.comm_port))
++    defer(_tc_conn_close, cfg, s)
++    return s
++
++
++def _tc_conn_close(cfg, s):
++    """ Close a test's connection, unless the test got to do it """
++    if s.fileno() != -1:
++        _close_psp_conn(cfg, s)
++
++
++def _tc_psp_conn(cfg, version, ipver, decap=True):
++    """
++    Connect a plain socket to a PSP socket of the responder, and give that
++    flow PSP encap using socket-less assocs and tc: decap what was decrypted
++    with its Rx SPI, version and device on ingress, encap its packets on
++    egress, which the device encrypts. Returns the socket and the assocs.
++    """
++    proto = _tc_proto(ipver)
++
++    # The Rx SPI and the decap rule first: once connected, the responder
++    # waits for our key, and an error in between would leave the comm
++    # channel out of step
++    rx = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
++                                 "version": version})
++
++    _tc_clsact(cfg.ifname)
++    # The responder starts sending with our SPI as soon as it has our key
++    if decap:
++        tc(f"filter add dev {cfg.ifname} ingress pref 10 handle 1 "
++           f"protocol {proto} flower psp_spi {rx['rx-key']['spi']:#x} "
++           f"psp_ver {version} psp_dev {cfg.psp_dev_id} action psp decap")
++        defer(tc, f"filter del dev {cfg.ifname} ingress pref 10 handle 1 "
++              f"protocol {proto} flower")
++
++    s = _make_tc_conn(cfg, version, ipver)
++    tx_key = _spi_xchg(s, rx['rx-key'])
++    tx = cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id,
++                              "version": version,
++                              "tx-key": tx_key})
++    defer(_assoc_del, cfg, tx['id'])
++
++    # Make sure the SPI exchange got through in clear text
++    _check_data_outq(s, 0)
++
++    # The comm socket goes to the same port, match on ours
++    sport = s.getsockname()[1]
++    tc(f"filter add dev {cfg.ifname} egress pref 10 handle 1 "
++       f"protocol {proto} flower ip_proto tcp src_port {sport} "
++       f"action psp encap assoc {tx['id']}")
++    defer(tc, f"filter del dev {cfg.ifname} egress pref 10 handle 1 "
++          f"protocol {proto} flower")
++
++    return s, rx, tx
++
++
++def _tc_action_stats(cfg, direction):
++    """ Stats of the psp action of the pref 10 filter """
++    filters = tc(f"-s filter show dev {cfg.ifname} {direction} pref 10",
++                 json=True)
++    for flt in filters:
++        for act in flt.get("options", {}).get("actions", []):
++            if act["kind"] == "psp":
++                return act["stats"]
++    raise KsftFailEx(f"no psp action on {direction}")
++
++
++def assoc_sockless_basic(cfg):
++    """ Test socket-less Rx SPIs and Tx associations """
++    _init_psp_dev(cfg)
++
++    rx, tx = _sockless_assocs(cfg)
++    ksft_eq(rx['dev-id'], cfg.psp_dev_id)
++    ksft_gt(rx['rx-key']['spi'], 0)
++    ksft_eq(len(rx['rx-key']['key']), 16)
++    ksft_eq(rx['key-rotations'], _get_stat(cfg, 'key-rotations'))
++    # The kernel keeps no state for an Rx SPI
++    ksft_true('id' not in rx)
++    ksft_eq(tx['dev-id'], cfg.psp_dev_id)
++
++    # Only the SPI is ever reported, never the key
++    version = cfg.pspnl.consts["version"].entries_by_val[0].name
++    assoc = cfg.pspnl.assoc_get({"id": tx['id']})
++    ksft_eq(assoc['dev-id'], cfg.psp_dev_id)
++    ksft_eq(assoc['version'], version)
++    ksft_eq(assoc['tx-key'], {'spi': rx['rx-key']['spi']})
++    ksft_true('rx-key' not in assoc)
++
++    ids = [x['id'] for x in cfg.pspnl.assoc_get({}, dump=True)]
++    ksft_true(tx['id'] in ids)
++
++    cfg.pspnl.assoc_del({"id": tx['id']})
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_get({"id": tx['id']})
++    ksft_eq(cm.exception.nl_msg.error, -errno.ENOENT)
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_del({"id": tx['id']})
++    ksft_eq(cm.exception.nl_msg.error, -errno.ENOENT)
++
++
++def assoc_sockless_rotations(cfg):
++    """ Test rx-spi-alloc reports the key rotations, Tx assocs survive them """
++    _init_psp_dev(cfg)
++
++    # Make the associations left by earlier tests (e.g. of time-wait
++    # sockets) stale, so that stale-events only counts ours below
++    for i in range(2):
++        cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
++
++    rx, tx = _sockless_assocs(cfg)
++    rotations = _get_stat(cfg, 'key-rotations')
++    stales = _get_stat(cfg, 'stale-events')
++    ksft_eq(rx['key-rotations'], rotations)
++    for i in range(2):
++        cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
++        new = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
++                                      "version": 0})
++        ksft_eq(new['key-rotations'], rotations + i + 1)
++    # A Tx assoc holds the peer's key, which the device key rotation
++    # doesn't affect: it doesn't become stale
++    ksft_eq(_get_stat(cfg, 'stale-events'), stales)
++    assoc = cfg.pspnl.assoc_get({"id": tx['id']})
++    ksft_eq(assoc['tx-key'], {'spi': rx['rx-key']['spi']})
++
++
++def assoc_sockless_bad(cfg):
++    """ Test socket-less associations with bad arguments """
++    _init_psp_dev(cfg)
++
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id + 1234567,
++                                "version": 0})
++    ksft_eq(cm.exception.nl_msg.error, -errno.ENODEV)
++
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id + 1234567,
++                             "version": 0,
++                             "tx-key": {"spi": 1, "key": b'\0' * 16}})
++    ksft_eq(cm.exception.nl_msg.error, -errno.ENODEV)
++
++    # Key of the wrong size for the version
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id,
++                             "version": 0,
++                             "tx-key": {"spi": 1, "key": b'\0' * 32}})
++    ksft_eq(cm.exception.nl_msg.error, -errno.EINVAL)
++
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id, "version": 0})
++    ksft_eq(cm.exception.nl_msg.error, -errno.EINVAL)
++
++
++def assoc_sockless_tc(cfg):
++    """ Test the tc psp action takes the right assoc """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    _, tx = _sockless_assocs(cfg)
++    unknown = max(x['id'] for x in cfg.pspnl.assoc_get({}, dump=True)) + 1
++
++    # encap takes an existing Tx assoc. tc itself refuses decap with an
++    # assoc, so the kernel's check of that can't be tested with tc.
++    defer(cmd, "tc action del action psp index 101", fail=False)
++    ret = cmd(f"tc action add action psp encap assoc {unknown} index 101",
++              fail=False)
++    ksft_ne(ret.ret, 0)
++    ksft_true("PSP association not found" in ret.stderr, comment=ret.stderr)
++
++    defer(cmd, "tc action del action psp index 100", fail=False)
++    for act in (f"encap assoc {tx['id']}", "decap"):
++        tc(f"action add action psp {act} index 100")
++        tc("action del action psp index 100")
++
++
++@ksft_variants(_get_psp_ver_ip_variants())
++def data_tc_basic_send(cfg, version, ipver):
++    """ Test data send with socket-less assocs and the tc psp action """
++    cfg.require_ipver(ipver)
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++    if version:
++        _require_version(cfg, version)
++
++    rx_pkts = _get_stat(cfg, 'rx-packets')
++    tx_pkts = _get_stat(cfg, 'tx-packets')
++
++    s, _, _ = _tc_psp_conn(cfg, version, ipver)
++
++    data_len = _send_careful(cfg, s, 100)
++    _check_data_rx(cfg, data_len)
++    # ... and the ACKs got through decap
++    _check_data_outq(s, 0)
++
++    ksft_gt(_get_stat(cfg, 'rx-packets'), rx_pkts)
++    ksft_gt(_get_stat(cfg, 'tx-packets'), tx_pkts)
++    ksft_gt(_tc_action_stats(cfg, "ingress")["packets"], 0)
++    ksft_gt(_tc_action_stats(cfg, "egress")["packets"], 0)
++    _close_psp_conn(cfg, s)
++
++
++def data_tc_no_decap(cfg):
++    """ Test decrypted packets don't reach a plain socket without decap """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    s, _, _ = _tc_psp_conn(cfg, 0, cfg.addr_ipver, decap=False)
++
++    # Without ACKs we can't send more than the initial window
++    data_len = _send_careful(cfg, s, 1)
++    _check_data_rx(cfg, data_len)
++    # The responder's ACKs come encrypted, and get dropped
++    _check_data_outq(s, data_len, force_wait=True)
++    _close_psp_conn(cfg, s)
++
++
++def data_tc_assoc_del(cfg):
++    """ Test deleting the Tx assoc while encap uses it: encap holds it """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    s, _, tx = _tc_psp_conn(cfg, 0, cfg.addr_ipver)
++
++    data_len = _send_careful(cfg, s, 10)
++    _check_data_rx(cfg, data_len)
++
++    cfg.pspnl.assoc_del({"id": tx['id']})
++
++    data_len += _send_careful(cfg, s, 10)
++    _check_data_rx(cfg, data_len)
++    _check_data_outq(s, 0)
++    _close_psp_conn(cfg, s)
++
++
++def data_tc_decap_match(cfg):
++    """ Test decap only takes what the filter's PSP matches allow """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    ipver = cfg.addr_ipver
++    s, rx, _ = _tc_psp_conn(cfg, 0, ipver)
++    spi, dev = rx['rx-key']['spi'], cfg.psp_dev_id
++
++    def match(m_spi, m_ver, m_dev):
++        return f"psp_spi {m_spi:#x} psp_ver {m_ver} psp_dev {m_dev}"
++
++    data_len = _send_careful(cfg, s, 10)
++    _check_data_rx(cfg, data_len)
++    _check_data_outq(s, 0)
++
++    # flower can only replace a filter with one matching the same keys
++    def decap_filter(keys):
++        tc(f"filter replace dev {cfg.ifname} ingress pref 10 handle 1 "
++           f"protocol {_tc_proto(ipver)} flower {keys} action psp decap")
++
++    for keys in (match(spi ^ 1, 0, dev), match(spi, 1, dev),
++                 match(spi, 0, dev + 1)):
++        # The responder's ACKs don't match, and the socket drops them
++        decap_filter(keys)
++        n = _send_careful(cfg, s, 1)
++        data_len += n
++        _check_data_rx(cfg, data_len)
++        _check_data_outq(s, n, force_wait=True)
++
++        # Once they match again, the retransmits get through
++        decap_filter(match(spi, 0, dev))
++        _check_data_outq(s, 0, tries=500)
++    _close_psp_conn(cfg, s)
++
++
++def data_tc_encap_wrong_dev(cfg):
++    """ Test packets with an assoc sent to another device are dropped """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    ip("link add psp-dummy0 type dummy")
++    defer(ip, "link del psp-dummy0")
++    ip("link set psp-dummy0 up")
++
++    ipver = cfg.addr_ipver
++    s, _, tx = _tc_psp_conn(cfg, 0, ipver)
++
++    sport = s.getsockname()[1]
++    tc(f"filter replace dev {cfg.ifname} egress pref 10 handle 1 "
++       f"protocol {_tc_proto(ipver)} flower ip_proto tcp src_port {sport} "
++       f"action psp encap assoc {tx['id']} pipe "
++       f"action mirred egress redirect dev psp-dummy0")
++
++    def dummy_drops():
++        dev = ip("-s link show dev psp-dummy0", json=True)[0]
++        return dev['stats64']['tx']['dropped']
++
++    drops = dummy_drops()
++    data_len = _send_careful(cfg, s, 10)
++    _check_data_outq(s, data_len, force_wait=True)
++    _check_data_rx(cfg, 0)
++    ksft_gt(dummy_drops(), drops)
++    _close_psp_conn(cfg, s)
++
++
++def _tc_encap_to_ingress(cfg, redirect, skip_on_fail=False):
++    """
++    Encap the packets of a connection on egress, then send them to ingress
++    with the actions @redirect. They must be dropped: on ingress they would
++    keep skb->decrypted, and read as decrypted by the device. With
++    @skip_on_fail, skip the test if tc can't add the actions.
++    """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    ipver = cfg.addr_ipver
++    proto = _tc_proto(ipver)
++    s, _, tx = _tc_psp_conn(cfg, 0, ipver)
++
++    # Count what reaches ingress, and stop it there
++    sport = s.getsockname()[1]
++    tc(f"filter add dev {cfg.ifname} ingress pref 20 handle 1 "
++       f"protocol {proto} flower ip_proto tcp src_port {sport} action drop")
++    defer(tc, f"filter del dev {cfg.ifname} ingress pref 20 handle 1 "
++          f"protocol {proto} flower")
++    try:
++        tc(f"filter replace dev {cfg.ifname} egress pref 10 handle 1 "
++           f"protocol {proto} flower ip_proto tcp src_port {sport} "
++           f"action psp encap assoc {tx['id']} pipe {redirect}")
++    except CmdExitFailure as e:
++        _close_psp_conn(cfg, s)
++        if not skip_on_fail:
++            raise
++        raise KsftSkipEx(f"redirect not supported: {e.cmd.stderr.strip()}")
++
++    data_len = _send_careful(cfg, s, 10)
++    _check_data_outq(s, data_len, force_wait=True)
++    _check_data_rx(cfg, 0)
++    ksft_gt(_tc_action_stats(cfg, "egress")["packets"], 0)
++    ksft_eq(_tc_act_pkts(cfg.ifname, 20), 0)
++    _close_psp_conn(cfg, s)
++
++
++def data_tc_encap_to_ingress_mirred(cfg):
++    """ Test mirred drops packets with an assoc redirected to ingress """
++    _tc_encap_to_ingress(cfg,
++                         f"action mirred ingress redirect dev {cfg.ifname}")
++
++
++def data_tc_encap_to_ingress_tunnel_key(cfg):
++    """ Test mirred drops packets which lost their assoc on the way """
++    _tc_encap_to_ingress(cfg, "action tunnel_key unset pipe "
++                         f"action mirred ingress redirect dev {cfg.ifname}")
++
++
++def data_tc_encap_to_ingress_bpf(cfg):
++    """ Test bpf drops packets with an assoc redirected to ingress """
++    prog = cfg.net_lib_dir / "tc_redirect_ingress.bpf.o"
++    if not prog.exists():
++        raise KsftSkipEx(f"{prog} not built")
++    # tc may be built without libbpf
++    _tc_encap_to_ingress(cfg, f"action bpf obj {prog} sec tc",
++                         skip_on_fail=True)
++
++
++def data_tc_encap_short_hdr(cfg):
++    """ Test encap drops an IPv4 packet shorter than its header length """
++    cfg.require_ipver("4")
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    _, tx = _sockless_assocs(cfg)
++    loc, rem = cfg.addr_v["4"], cfg.remote_addr_v["4"]
++    _tc_clsact(cfg.ifname)
++    # An IP protocol nothing else sends, so the filter only takes the
++    # test's frame
++    tc(f"filter add dev {cfg.ifname} egress pref 10 handle 1 protocol ip "
++       f"flower ip_proto 0xfd dst_ip {rem} "
++       f"action psp encap assoc {tx['id']}")
++    defer(tc, f"filter del dev {cfg.ifname} egress pref 10 handle 1 "
++          f"protocol ip flower")
++
++    # A 20 byte IPv4 header which claims 60 (ihl 15), and nothing after
++    # it. Encap must not take the 40 missing bytes for header. (Its total
++    # length check would drop it too: this covers the IPv4 length checks
++    # together.)
++    iph = struct.pack("!BBHHHBBH4s4s", 0x4f, 0, 60, 0, 0, 64, 253, 0,
++                      socket.inet_aton(loc), socket.inet_aton(rem))
++    eth = (b"\xff" * 6 + bytes.fromhex(cfg.dev["address"].replace(":", "")) +
++           struct.pack("!H", 0x0800))
++
++    drops = _tc_action_stats(cfg, "egress")["drops"]
++    with socket.socket(socket.AF_PACKET, socket.SOCK_RAW) as ps:
++        ps.bind((cfg.ifname, 0x0800))
++        try:
++            ps.send(eth + iph)
++        except OSError as e:
++            # The drop on egress is reported to the sender
++            if e.errno != errno.ENOBUFS:
++                raise
++    ksft_eq(_tc_action_stats(cfg, "egress")["drops"], drops + 1,
++            comment="short IPv4 header dropped by encap")
++
++
++def data_tc_encap_too_big(cfg):
++    """ Test packets too big for the MTU once encapsulated are dropped """
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    ipver = cfg.addr_ipver
++    _, tx = _sockless_assocs(cfg)
++    port = rand_port(socket.SOCK_DGRAM)
++    _tc_clsact(cfg.ifname)
++    tc(f"filter add dev {cfg.ifname} egress pref 10 handle 1 "
++       f"protocol {_tc_proto(ipver)} flower ip_proto udp dst_port {port} "
++       f"action psp encap assoc {tx['id']}")
++    defer(tc, f"filter del dev {cfg.ifname} egress pref 10 handle 1 "
++          f"protocol {_tc_proto(ipver)} flower")
++
++    # The UDP payload which fits the MTU once the device adds UDP, the PSP
++    # header and the ICV (40 bytes)
++    mtu = ip(f"link show dev {cfg.ifname}", json=True)[0]['mtu']
++    room = mtu - 40 - (20 if ipver == "4" else 40) - 8
++
++    family = socket.AF_INET if ipver == "4" else socket.AF_INET6
++    dst = (cfg.remote_addr_v[ipver], port)
++    with socket.socket(family, socket.SOCK_DGRAM) as s:
++        s.sendto(b'x' * room, dst)
++        with ksft_raises(OSError) as cm:
++            s.sendto(b'x' * (room + 1), dst)
++        ksft_eq(cm.exception.errno, errno.EMSGSIZE)
++
++        # GSO (UDP_SEGMENT): each segment must fit
++        s.setsockopt(socket.IPPROTO_UDP, UDP_SEGMENT, room)
++        s.sendto(b'x' * room * 2, dst)
++        s.setsockopt(socket.IPPROTO_UDP, UDP_SEGMENT, room + 1)
++        with ksft_raises(OSError) as cm:
++            s.sendto(b'x' * (room + 1) * 2, dst)
++        ksft_eq(cm.exception.errno, errno.EMSGSIZE)
++    ksft_ge(_tc_action_stats(cfg, "egress")["packets"], 4)
++
++
++def data_tc_encap_psp_sock(cfg):
++    """
++    Test psp encap drops packets of a PSP socket, which already have a crypto
++    offload
++    """
++
++    _init_psp_dev(cfg)
++    _require_tc_psp(cfg)
++
++    s = _establish_psp_conn(cfg, 0)
++    defer(_tc_conn_close, cfg, s)
++    data_len = _send_careful(cfg, s, 10)
++    _check_data_rx(cfg, data_len)
++
++    _, sl_tx = _sockless_assocs(cfg)
++    _tc_clsact(cfg.ifname)
++    sport = s.getsockname()[1]
++    tc(f"filter add dev {cfg.ifname} egress pref 10 handle 1 "
++       f"protocol {_tc_proto(cfg.addr_ipver)} flower ip_proto tcp "
++       f"src_port {sport} action psp encap assoc {sl_tx['id']}")
++    flt = defer(tc, f"filter del dev {cfg.ifname} egress pref 10 handle 1 "
++                f"protocol {_tc_proto(cfg.addr_ipver)} flower")
++
++    n = _send_careful(cfg, s, 1)
++    _check_data_outq(s, n, force_wait=True)
++    _check_data_rx(cfg, data_len)
++    ksft_gt(_tc_action_stats(cfg, "egress")["drops"], 0)
++
++    # Without the rule, the retransmits get through
++    flt.exec()
++    _check_data_outq(s, 0, tries=500)
++    _check_data_rx(cfg, data_len + n)
++    _close_psp_conn(cfg, s)
++
++
++def _tc_act_stats(dev, pref, host=None):
++    """ Stats of the first action of the ingress filter @pref of @dev """
++    filters = tc(f"-s filter show dev {dev} ingress pref {pref}",
++                 json=True, host=host)
++    for flt in filters:
++        for act in flt.get("options", {}).get("actions", []):
++            return act["stats"]
++    raise KsftFailEx(f"no action on the {dev} pref {pref} filter")
++
++
++def _tc_act_pkts(dev, pref, host=None):
++    """ Packets of the first action of the ingress filter @pref of @dev """
++    return _tc_act_stats(dev, pref, host)["packets"]
++
++
++def removal_device_tc(cfg):
++    """ Test removing a PSD with tc actions holding its assocs """
++    cfg.require_nsim()
++    _require_tc_psp(cfg)
++    # Only look the device up: enabling PSP would register an undo for the
++    # device which the test removes
++    if not hasattr(cfg, 'psp_dev_id'):
++        for dev in cfg.pspnl.dev_get({}, dump=True):
++            if dev['ifindex'] == cfg.ifindex:
++                cfg.psp_info = dev
++                cfg.psp_dev_id = dev['id']
++                break
++        else:
++            raise KsftSkipEx("No PSP devices found")
++
++    _, tx = _sockless_assocs(cfg)
++    tc(f"action add action psp encap assoc {tx['id']} index 100")
++    defer(tc, "action del action psp index 100")
++
++    __nsim_psp_rereg(cfg)
++
++    # The Tx assoc of the removed device can no longer be looked up
++    with ksft_raises(NlError) as cm:
++        cfg.pspnl.assoc_get({"id": tx['id']})
++    ksft_eq(cm.exception.nl_msg.error, -errno.ENOENT)
++
++
+ def _check_assoc_list(cfg, psp_dev_id, ifindex, nsid=None):
+     """Verify assoc-list contains device with given ifindex, no duplicates."""
+     dev_info = cfg.pspnl.dev_get({'id': psp_dev_id})
+@@ -1436,7 +2018,8 @@ def main() -> None:
+                                                          timeout=1)
  
- static const struct genl_multicast_group psp_nl_mcgrps[] = {
-diff --git a/net/psp/psp-nl-gen.h b/net/psp/psp-nl-gen.h
-index 24d51bff997f..27474f1ce112 100644
---- a/net/psp/psp-nl-gen.h
-+++ b/net/psp/psp-nl-gen.h
-@@ -24,6 +24,9 @@ int psp_assoc_device_get_locked(const struct genl_split_ops *ops,
- int psp_device_get_locked_dev_assoc(const struct genl_split_ops *ops,
- 				    struct sk_buff *skb,
- 				    struct genl_info *info);
-+int psp_assoc_device_get_locked_admin(const struct genl_split_ops *ops,
-+				      struct sk_buff *skb,
-+				      struct genl_info *info);
- void
- psp_device_unlock(const struct genl_split_ops *ops, struct sk_buff *skb,
- 		  struct genl_info *info);
-@@ -38,6 +41,11 @@ int psp_nl_get_stats_doit(struct sk_buff *skb, struct genl_info *info);
- int psp_nl_get_stats_dumpit(struct sk_buff *skb, struct netlink_callback *cb);
- int psp_nl_dev_assoc_doit(struct sk_buff *skb, struct genl_info *info);
- int psp_nl_dev_disassoc_doit(struct sk_buff *skb, struct genl_info *info);
-+int psp_nl_rx_spi_alloc_doit(struct sk_buff *skb, struct genl_info *info);
-+int psp_nl_assoc_add_doit(struct sk_buff *skb, struct genl_info *info);
-+int psp_nl_assoc_del_doit(struct sk_buff *skb, struct genl_info *info);
-+int psp_nl_assoc_get_doit(struct sk_buff *skb, struct genl_info *info);
-+int psp_nl_assoc_get_dumpit(struct sk_buff *skb, struct netlink_callback *cb);
+                 cases = [data_basic_send, data_mss_adjust,
+-                         rekey_rx_basic, rekey_tx_basic, rekey_both_sides]
++                         rekey_rx_basic, rekey_tx_basic, rekey_both_sides,
++                         data_tc_basic_send]
  
- enum {
- 	PSP_NLGRP_MGMT,
-diff --git a/net/psp/psp.h b/net/psp/psp.h
-index 687bedde5ea9..09b24fa3a4e0 100644
---- a/net/psp/psp.h
-+++ b/net/psp/psp.h
-@@ -40,6 +40,10 @@ int psp_sock_assoc_set_tx(struct sock *sk, struct psp_dev *psd,
- 			  struct netlink_ext_ack *extack);
- void psp_assocs_key_rotated(struct psp_dev *psd);
- 
-+int psp_assoc_publish(struct psp_assoc *pas);
-+void psp_assoc_unpublish(struct psp_assoc *pas);
-+struct psp_assoc *psp_assoc_get_next(struct net *net, unsigned long *index);
-+
- static inline void psp_dev_get(struct psp_dev *psd)
- {
- 	refcount_inc(&psd->refcnt);
-diff --git a/net/psp/psp_assoc.c b/net/psp/psp_assoc.c
+                 if has_cont:
+                     cases += [
+diff --git a/tools/testing/selftests/net/lib/tc_redirect_ingress.bpf.c b/tools/testing/selftests/net/lib/tc_redirect_ingress.bpf.c
 new file mode 100644
-index 000000000000..257f7885116d
+index 000000000000..1efdc745133d
 --- /dev/null
-+++ b/net/psp/psp_assoc.c
-@@ -0,0 +1,122 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* PSP Tx associations which are not bound to a socket.
-+ *
-+ * They are created and deleted over netlink, and referenced by ID by other
-+ * kernel users, e.g. the tc psp action. The registry holds one reference
-+ * on each published association.
-+ *
-+ * There is no corresponding socket-less PSP Rx association.
-+ */
++++ b/tools/testing/selftests/net/lib/tc_redirect_ingress.bpf.c
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: GPL-2.0
 +
-+#include <linux/xarray.h>
-+#include <net/psp.h>
++#include <linux/bpf.h>
++#include <bpf/bpf_helpers.h>
 +
-+#include "psp.h"
-+
-+static DEFINE_XARRAY_ALLOC1(psp_assocs);
-+static u32 psp_assoc_next_id;
-+
-+/**
-+ * psp_assoc_publish() - add an association to the ID registry
-+ * @pas: Tx association with its key installed
-+ *
-+ * On success @pas->id is set and the registry holds its own reference.
-+ *
-+ * Return: 0 on success, negative errno otherwise.
-+ */
-+int psp_assoc_publish(struct psp_assoc *pas)
++/* Redirect the packet to the ingress of the device it is on */
++SEC("tc")
++int tc_redirect_ingress(struct __sk_buff *skb)
 +{
-+	int err;
-+
-+	refcount_inc(&pas->refcnt);
-+	err = xa_alloc_cyclic(&psp_assocs, &pas->id, pas, xa_limit_31b,
-+			      &psp_assoc_next_id, GFP_KERNEL);
-+	if (err < 0) {
-+		pas->id = 0;
-+		refcount_dec(&pas->refcnt);
-+		return err;
-+	}
-+
-+	return 0;
++	return bpf_redirect(skb->ifindex, BPF_F_INGRESS);
 +}
 +
-+/**
-+ * psp_assoc_unpublish() - remove an association from the ID registry
-+ * @pas: association
-+ *
-+ * Drops the registry's reference, unless a concurrent caller already did.
-+ */
-+void psp_assoc_unpublish(struct psp_assoc *pas)
-+{
-+	if (xa_cmpxchg(&psp_assocs, pas->id, pas, NULL, 0) == pas)
-+		psp_assoc_put(pas);
-+}
-+
-+static int psp_assoc_check_access(struct psp_assoc *pas, struct net *net)
-+{
-+	struct psp_dev *psd = pas->psd;
-+	int err;
-+
-+	mutex_lock(&psd->lock);
-+	if (psp_dev_is_registered(psd))
-+		err = psp_dev_check_access(psd, net, true);
-+	else
-+		err = -ENODEV;
-+	mutex_unlock(&psd->lock);
-+
-+	return err;
-+}
-+
-+/**
-+ * psp_assoc_get_by_id() - look up a published association
-+ * @net: netns of the caller, must be the netns of the PSP device
-+ * @id:  association ID
-+ *
-+ * Return: association with a reference taken, or NULL.
-+ */
-+struct psp_assoc *psp_assoc_get_by_id(struct net *net, u32 id)
-+{
-+	struct psp_assoc *pas;
-+
-+	rcu_read_lock();
-+	pas = xa_load(&psp_assocs, id);
-+	if (pas && !refcount_inc_not_zero(&pas->refcnt))
-+		pas = NULL;
-+	rcu_read_unlock();
-+
-+	if (pas && psp_assoc_check_access(pas, net)) {
-+		psp_assoc_put(pas);
-+		pas = NULL;
-+	}
-+
-+	return pas;
-+}
-+EXPORT_SYMBOL_GPL(psp_assoc_get_by_id);
-+
-+/**
-+ * psp_assoc_get_next() - iterate over published associations
-+ * @net:   netns of the caller
-+ * @index: in: first ID to consider, out: ID of the returned association
-+ *
-+ * Return: association with a reference taken, or NULL when done.
-+ */
-+struct psp_assoc *psp_assoc_get_next(struct net *net, unsigned long *index)
-+{
-+	struct psp_assoc *pas;
-+
-+	for (;; (*index)++) {
-+		rcu_read_lock();
-+		pas = xa_find(&psp_assocs, index, ULONG_MAX, XA_PRESENT);
-+		if (pas && !refcount_inc_not_zero(&pas->refcnt)) {
-+			rcu_read_unlock();
-+			continue;
-+		}
-+		rcu_read_unlock();
-+
-+		if (!pas)
-+			return NULL;
-+		if (!psp_assoc_check_access(pas, net))
-+			return pas;
-+		psp_assoc_put(pas);
-+	}
-+}
-diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
-index 438390f3d342..2a281be8fbc5 100644
---- a/net/psp/psp_main.c
-+++ b/net/psp/psp_main.c
-@@ -95,6 +95,7 @@ psp_dev_create(struct net_device *netdev,
- 	INIT_LIST_HEAD(&psd->active_assocs);
- 	INIT_LIST_HEAD(&psd->prev_assocs);
- 	INIT_LIST_HEAD(&psd->stale_assocs);
-+	INIT_LIST_HEAD(&psd->sockless_assocs);
- 	refcount_set(&psd->refcnt, 1);
- 
- 	err = psp_deferred_del_init(psd);
-@@ -172,10 +173,13 @@ void psp_dev_unregister(struct psp_dev *psd)
- 
- 	list_splice_init(&psd->active_assocs, &psd->prev_assocs);
- 	list_splice_init(&psd->prev_assocs, &psd->stale_assocs);
-+	list_splice_init(&psd->sockless_assocs, &psd->stale_assocs);
- 	list_for_each_entry_safe(pas, next, &psd->stale_assocs, assocs_list) {
- 		if (psp_assoc_needs_tx_key_del(pas))
- 			psp_dev_tx_key_del(psd, pas);
- 		list_del(&pas->assocs_list);
-+		if (pas->id)
-+			psp_assoc_unpublish(pas);
- 	}
- 
- 	list_for_each_entry_safe(entry, entry_tmp, &psd->assoc_dev_list,
-diff --git a/net/psp/psp_nl.c b/net/psp/psp_nl.c
-index cdfc2d72fb39..ad22ba7ca85d 100644
---- a/net/psp/psp_nl.c
-+++ b/net/psp/psp_nl.c
-@@ -743,6 +743,20 @@ int psp_assoc_device_get_locked(const struct genl_split_ops *ops,
- 	return err;
- }
- 
-+int psp_assoc_device_get_locked_admin(const struct genl_split_ops *ops,
-+				      struct sk_buff *skb,
-+				      struct genl_info *info)
-+{
-+	struct nlattr *dev_id = info->attrs[PSP_A_ASSOC_DEV_ID];
-+
-+	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_DEV_ID))
-+		return -EINVAL;
-+
-+	info->user_ptr[0] = psp_device_get_and_lock(genl_info_net(info),
-+						    dev_id, true);
-+	return PTR_ERR_OR_ZERO(info->user_ptr[0]);
-+}
-+
- static int
- psp_nl_parse_key(struct genl_info *info, u32 attr, struct psp_key_parsed *key,
- 		 unsigned int key_sz)
-@@ -900,6 +914,236 @@ int psp_nl_tx_assoc_doit(struct sk_buff *skb, struct genl_info *info)
- 	return err;
- }
- 
-+int psp_nl_rx_spi_alloc_doit(struct sk_buff *skb, struct genl_info *info)
-+{
-+	struct psp_dev *psd = info->user_ptr[0];
-+	struct psp_key_parsed key;
-+	struct sk_buff *rsp;
-+	u32 version;
-+	int err;
-+
-+	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_VERSION))
-+		return -EINVAL;
-+
-+	version = nla_get_u32(info->attrs[PSP_A_ASSOC_VERSION]);
-+	if (!(psd->caps->versions & (1 << version))) {
-+		NL_SET_BAD_ATTR(info->extack, info->attrs[PSP_A_ASSOC_VERSION]);
-+		return -EOPNOTSUPP;
-+	}
-+
-+	rsp = psp_nl_reply_new(info);
-+	if (!rsp)
-+		return -ENOMEM;
-+
-+	err = psd->ops->rx_spi_alloc(psd, version, &key, info->extack);
-+	if (err)
-+		goto err_free_rsp;
-+
-+	/* Nothing to keep: the SPI is only matched by value (flower) */
-+	if (nla_put_u32(rsp, PSP_A_ASSOC_DEV_ID, psd->id) ||
-+	    psp_nl_put_key(rsp, PSP_A_ASSOC_RX_KEY, version, &key) ||
-+	    nla_put_uint(rsp, PSP_A_ASSOC_KEY_ROTATIONS,
-+			 psd->stats.rotations)) {
-+		err = -EMSGSIZE;
-+		goto err_free_rsp;
-+	}
-+
-+	memzero_explicit(&key, sizeof(key));
-+
-+	return psp_nl_reply_send(rsp, info);
-+
-+err_free_rsp:
-+	memzero_explicit(&key, sizeof(key));
-+	nlmsg_free(rsp);
-+	return err;
-+}
-+
-+int psp_nl_assoc_add_doit(struct sk_buff *skb, struct genl_info *info)
-+{
-+	struct psp_dev *psd = info->user_ptr[0];
-+	struct psp_key_parsed key;
-+	struct psp_assoc *pas;
-+	struct sk_buff *rsp;
-+	unsigned int key_sz;
-+	u32 version;
-+	int err;
-+
-+	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_VERSION) ||
-+	    GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_TX_KEY))
-+		return -EINVAL;
-+
-+	version = nla_get_u32(info->attrs[PSP_A_ASSOC_VERSION]);
-+	if (!(psd->caps->versions & (1 << version))) {
-+		NL_SET_BAD_ATTR(info->extack, info->attrs[PSP_A_ASSOC_VERSION]);
-+		return -EOPNOTSUPP;
-+	}
-+
-+	key_sz = psp_key_size(version);
-+	if (!key_sz)
-+		return -EINVAL;
-+
-+	err = psp_nl_parse_key(info, PSP_A_ASSOC_TX_KEY, &key, key_sz);
-+	if (err < 0)
-+		return err;
-+
-+	rsp = psp_nl_reply_new(info);
-+	if (!rsp) {
-+		err = -ENOMEM;
-+		goto err_clear_key;
-+	}
-+
-+	pas = psp_assoc_create(psd);
-+	if (!pas) {
-+		err = -ENOMEM;
-+		goto err_free_rsp;
-+	}
-+	pas->version = version;
-+
-+	err = psp_assoc_set_tx(psd, pas, &key, info->extack);
-+	if (err)
-+		goto err_put_pas;
-+	/* Off the lists of socket associations, which key rotation walks:
-+	 * the peer's key isn't affected by the rotation of the device key
-+	 */
-+	list_move_tail(&pas->assocs_list, &psd->sockless_assocs);
-+
-+	err = psp_assoc_publish(pas);
-+	if (err)
-+		goto err_put_pas;
-+
-+	if (nla_put_u32(rsp, PSP_A_ASSOC_ID, pas->id) ||
-+	    nla_put_u32(rsp, PSP_A_ASSOC_DEV_ID, psd->id)) {
-+		psp_assoc_unpublish(pas);
-+		err = -EMSGSIZE;
-+		goto err_put_pas;
-+	}
-+
-+	psp_assoc_put(pas);
-+	memzero_explicit(&key, sizeof(key));
-+
-+	return psp_nl_reply_send(rsp, info);
-+
-+err_put_pas:
-+	psp_assoc_put(pas);
-+err_free_rsp:
-+	nlmsg_free(rsp);
-+err_clear_key:
-+	memzero_explicit(&key, sizeof(key));
-+	return err;
-+}
-+
-+int psp_nl_assoc_del_doit(struct sk_buff *skb, struct genl_info *info)
-+{
-+	struct psp_assoc *pas;
-+	struct sk_buff *rsp;
-+
-+	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_ID))
-+		return -EINVAL;
-+
-+	pas = psp_assoc_get_by_id(genl_info_net(info),
-+				  nla_get_u32(info->attrs[PSP_A_ASSOC_ID]));
-+	if (!pas) {
-+		NL_SET_BAD_ATTR(info->extack, info->attrs[PSP_A_ASSOC_ID]);
-+		return -ENOENT;
-+	}
-+
-+	rsp = psp_nl_reply_new(info);
-+	if (!rsp) {
-+		psp_assoc_put(pas);
-+		return -ENOMEM;
-+	}
-+
-+	psp_assoc_unpublish(pas);
-+	psp_assoc_put(pas);
-+
-+	return psp_nl_reply_send(rsp, info);
-+}
-+
-+static int
-+psp_nl_assoc_fill(struct psp_assoc *pas, struct sk_buff *rsp,
-+		  const struct genl_info *info)
-+{
-+	struct nlattr *nest;
-+	void *hdr;
-+
-+	hdr = genlmsg_iput(rsp, info);
-+	if (!hdr)
-+		return -EMSGSIZE;
-+
-+	if (nla_put_u32(rsp, PSP_A_ASSOC_ID, pas->id) ||
-+	    nla_put_u32(rsp, PSP_A_ASSOC_DEV_ID, pas->dev_id) ||
-+	    nla_put_u32(rsp, PSP_A_ASSOC_VERSION, pas->version))
-+		goto err_cancel_msg;
-+
-+	/* Report the SPI only, never the key */
-+	nest = nla_nest_start(rsp, PSP_A_ASSOC_TX_KEY);
-+	if (!nest ||
-+	    nla_put_u32(rsp, PSP_A_KEYS_SPI, be32_to_cpu(pas->tx.spi)))
-+		goto err_cancel_msg;
-+	nla_nest_end(rsp, nest);
-+
-+	genlmsg_end(rsp, hdr);
-+	return 0;
-+
-+err_cancel_msg:
-+	genlmsg_cancel(rsp, hdr);
-+	return -EMSGSIZE;
-+}
-+
-+int psp_nl_assoc_get_doit(struct sk_buff *skb, struct genl_info *info)
-+{
-+	struct psp_assoc *pas;
-+	struct sk_buff *rsp;
-+	int err;
-+
-+	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_ID))
-+		return -EINVAL;
-+
-+	pas = psp_assoc_get_by_id(genl_info_net(info),
-+				  nla_get_u32(info->attrs[PSP_A_ASSOC_ID]));
-+	if (!pas) {
-+		NL_SET_BAD_ATTR(info->extack, info->attrs[PSP_A_ASSOC_ID]);
-+		return -ENOENT;
-+	}
-+
-+	rsp = genlmsg_new(GENLMSG_DEFAULT_SIZE, GFP_KERNEL);
-+	if (!rsp) {
-+		err = -ENOMEM;
-+		goto err_put_pas;
-+	}
-+
-+	err = psp_nl_assoc_fill(pas, rsp, info);
-+	if (err)
-+		goto err_free_msg;
-+
-+	psp_assoc_put(pas);
-+	return genlmsg_reply(rsp, info);
-+
-+err_free_msg:
-+	nlmsg_free(rsp);
-+err_put_pas:
-+	psp_assoc_put(pas);
-+	return err;
-+}
-+
-+int psp_nl_assoc_get_dumpit(struct sk_buff *rsp, struct netlink_callback *cb)
-+{
-+	unsigned long index = cb->args[0];
-+	struct psp_assoc *pas;
-+	int err = 0;
-+
-+	while ((pas = psp_assoc_get_next(sock_net(rsp->sk), &index))) {
-+		err = psp_nl_assoc_fill(pas, rsp, genl_info_dump(cb));
-+		psp_assoc_put(pas);
-+		if (err)
-+			break;
-+		index++;
-+	}
-+	cb->args[0] = index;
-+
-+	return err;
-+}
-+
- static int
- psp_nl_stats_fill(struct psp_dev *psd, struct sk_buff *rsp,
- 		  const struct genl_info *info)
-diff --git a/net/psp/psp_sock.c b/net/psp/psp_sock.c
-index 89d97e5ff37c..604be916661a 100644
---- a/net/psp/psp_sock.c
-+++ b/net/psp/psp_sock.c
-@@ -155,6 +155,7 @@ void psp_assoc_put(struct psp_assoc *pas)
- 	if (pas && refcount_dec_and_test(&pas->refcnt))
- 		call_rcu(&pas->rcu, psp_assoc_free_queue);
- }
-+EXPORT_SYMBOL_GPL(psp_assoc_put);
- 
- void psp_sk_assoc_free(struct sock *sk)
- {
++char _license[] SEC("license") = "GPL";
 -- 
 2.53.1-Meta
 
