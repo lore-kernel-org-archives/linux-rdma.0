@@ -1,106 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796681586;
-	b=eBNHzZsQyKV3hmX+Ib/CQ2Oi1Md/bTDQJQAvYDiAbTh/s7VyJ510d3JeIErXqd0y151A
-	 aduZE9lRoMkUW8N+OUz5Lu1K69O6JNSZvFsqNdUOp58uEJCSEd6uAHGMcZ2JHFIqrYLns
-	 z1P6ZizAJcWjK/cICJs7iE0NQr4f3K9n2AwXXZqfqe8MOY/4eAiRIkHyfgxmLgIfmq32R
-	 vQPu22tvamJWossFtx7rmYRzOkjJuwThtw7bWrKgbLzz/BxcTbiLc/Jt6xHym2FLSyRms
-	 rRQzHt6ABrQG1z7Y6GUf4aP9bwmTuZiz36Ig295Hqj4x1U8M2dUgPBmzqIKMfO9XVnQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681586;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796683674;
+	b=MvHzN4jwu9P6I/MosWp3zTv079GT8LiEYAUyPNEAo5oJnmhiYnVwS0EnnjktCwAoa6kk
+	 vw7uS7TqioaFye2pMdq3GZpvKmL5+Ag6FCZhJr2CPMbe09ze/Jf/0+pJZSAVRNYwAEPSp
+	 fK7VPG8powILHhwcJfhAwBytFhfi54qf9QFgQMsn0GV/LU9WvMcrKp0XxAnZPOym+hxKh
+	 qvV1AMlD6f/nlBRX382SuuxZeOVc1FnhG1Df5Z2+lSqgW7lnXS7ObQBosLk7QiQrNTH25
+	 xfpcTXoQnaFeFrBR3z94o2xZ08otmGj6/mykoTQrQIYP5214KJE68ySOxRm2HtuOErw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683674;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version;
-	bh=t8wXqYYCDcHVTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=;
-	b=SbPPhgTruFd3tpuJ0PsDI4wY195JiLXOmOt5S0nesQ/ocBxe+EW37BvRpnuzbhk8pS64
-	 ROAQpqTUUv5WjISx+70iY8e5JGFqHwzfRf2L3F2gEQEGO7UoIn83hQ8syLUncwK8FW59b
-	 dmj2vuBHT4EFXKXGVI0fezALoh2IZSwZGNAE5H/FKcD2Z9zb2zSHR88jlUSiEmi8O6f3L
-	 OM+2qP52usRuc/Nicg05MW6sT0euRK63JSz8FsTQsNoS+GnqrMQRq8n4o9zD9pSbPhIDe
-	 pCdt/mCGUJGi+gNExOe+GSeNeiaaisourQT+m6nuVDeRvxERryMwDALFSJ1LgIkC5Vw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	bh=GULN2dVOHCAKq9Ay+gMdVwn1+udeGMUc3bXu0W2JsPo=;
+	b=4m7D5mMZ4P0nfQORtM2sLfRwCHDSMkJ47y7bfoBdbm8biONKqDRRB1OZiTjUu6WNt41q
+	 v5u94O6u76UPEv+t+NK4HOPJchaNFMZsEHQ97C7SfzJnDyVR/iCeeh9DnJHO57dkEpiif
+	 k/PPQS2fKrL2GICnKKp6hZ1Vtz3EqmosK2hrltq+m+OLF23/JxqCzWEuIa9YecD9JwGTe
+	 /Tt4o9gOchYH9mlR+K3LqMFeIfHY0bpWpdRAhP+HyOZAt3R0kbksYkqIDa9Rv/hNFTKUw
+	 DB6qLqQJkjFEQXOUR3VFyWhS4uNPJvzmaxwv8gojl0w6pwU5npZyEI9PT7hi6+fOKng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=GH47OoMo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FtC7oGqa;
+	arc=none smtp.remote-ip=67.231.145.42
 Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C577606A32D
-	for <linux-rdma@vger.kernel.org>; Mon,  7 Dec 2026 22:13:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C577606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1874606A33A;
+	Mon,  7 Dec 2026 22:47:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1874606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=GH47OoMo
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JWE1q1637318
-	for <linux-rdma@vger.kernel.org>; Mon, 7 Dec 2026 14:13:05 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FtC7oGqa
+Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVmww1295132;
+	Mon, 7 Dec 2026 14:47:52 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=t8wXqYYCDcH
-	VTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=; b=GH47OoMoth+o9imKuBvRvo8LiDo
-	+s5iby9ddhilKzYbVLtBcpkrWmxSUgBUBnUJM5E5fRrR2mqkznxur0DyhrwixkEf
-	crwcD8a+cvpXHkWgMsfxcAvBzbLHRcUyLdCVks7v7ygiWuOOa7rTt2aPxlhVn3JO
-	QtdU1iTD4peBRwSaY5ZNijW8hlAe/yHnP619ggufAMltT2aM6Hn+McVqRchjsig+
-	glGq7eIbai8lLt8rl2PP4dUS5zDTnyZeSyBJ7BkxSfuAYHcaxpZnQHAg4kcoAfjZ
-	3lZXC+sco7mByzHkK5loRfDCVbLtq9D73CPLO7SdxLeeQ+uq2B31CZ2/F3Q==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jch61vg3u-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-rdma@vger.kernel.org>; Mon, 07 Dec 2026 14:13:05 -0800 (PST)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e1b177df04so1087775b3a.0
-        for <linux-rdma@vger.kernel.org>; Mon, 07 Dec 2026 14:13:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796681585; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k0eCAq86Fqp6+HFSvEqUVweW2poZfgECkO54O53nQBmFl0AaaQkNuaf6JLCEwfgttv
-         iqECYoi81j3I8NUZJpK6mlP3AVE+NpE1Z80EdbNiBX+hX6inH1obJEWWd9H5LrVOWMc4
-         DwGLLZcM7uUUV4axfuEL+9Y6Okqgj6/cM0CsqDtzdgx+PlxnxW5d+4Kh5FGKcAPHA5yz
-         PetYXHcoKr9BO2G+WPy439mTgT6W+zb+06FGaIuiye8m7wg0VseBsrqVQi7XNmpZOjZE
-         a5yKpY6CHrjdXFFGkUHt1h6heh8fch9jVF8OLiNAne0Q3mr7DK3LJ60pvg5HhJbotSaA
-         gERg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version;
-        bh=t8wXqYYCDcHVTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=;
-        fh=hVpOB/H+Wo6OlonK1GGSrvbmkRe5Zng6w+TlY8mnbsQ=;
-        b=XzYpIW47NjcKk56VhZoMBcQHqi69pPJuRff79/b7L8wQ1NA7J9bIY2+GGLoeTphCTk
-         YFODCkQJhaxwShnSF3QmJ3gCGkL/yn9ZvAOFu9r3xgZzGhdri1eM3nAUiiczIftGWmos
-         F55qRqUKQywWPzLNDhr0TcIyr7cvdxKUDpYm8xSTbeUgf7SbiW7lXL4e6YpTpQ2EWKij
-         5esMYNpTCcN4DChDfG7oQRvNiQtW8uqGrRpaSIDMb0hBTJ6of5m+7YhYGJ104QrMcFD4
-         1V0M0ZClXqi6WttcpxuDVeOvPd1JISwhuSNTxsDR2gJOqOHN6LP3MLyCZeiNDsyxAkEB
-         Ccpw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681585; x=1797286385;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=t8wXqYYCDcHVTgXXS8Plac7x2NI4aMysNKLzrqLeI9I=;
-        b=SZ4I0KrZjilWj/eCY7XdHh0wONpbnL9dA5sOyaLLve1YrmFQ3w+LTu/aZLb6Qoz1G5
-         92ow+hd400qltXFRhyP6DNzqe9qgPN6MUSwskZItSNgTCicICQZjdBI8x954mYwlw7ng
-         tSu8ZMS4h+xyGG2d8Y8c8qLVLgrAHcGgd95QrdEREzRdEShMoHipOdhnwFFwquSXiTVX
-         SvusL1cnv/t0YaPm+Xb8wO9D0XtldXZKzBIbi1S8aIcSkz6I7cTJa0T3JhlFc9SOcb5j
-         q/tGxzdG9g6/IUPp9wRomXDsr4bnHQ2adF+tXMOtEgwurSLCcLxeNheskVaj39Lr8McN
-         DMvg==
-X-Gm-Message-State: APuU4Z+BFBHvZkT1DumhUPSRTkmsQaulICCkgEQM0AW4ODlvR7T0W9gs
-	bpaKak5Xm/iYMfIf96f9cNUOsp3o8dvxMYVVlN/LMx+3BIoJkBw2J/ldLireuDexRAI4s362Upo
-	P1iGHEnnICt6QnFNemWIdN8K6ezxNXtaGW7dn4AO40oReEvBz2Xm+p0cB27XiV6aCHjVI4SBhOf
-	vu8YklhEzdZKCDk/HN9YuYRHfpJxlXPltNdS/bBLldrcja
-X-Gm-Gg: AZFdTZcoq0wtxIgx16zuf3YTDdCtntoYBP5vakZoqFRXncQygWEKd7IXy6E9BnjFyk0
-	huogvQAc8zder1vnXe9olNiv83dBD3Uu2mDOKFBOG8M0m6tFtzwZqgDbYRg1CMIdhQLWSpM5b3L
-	e2enAuEfLq6L5P9Zz3ItIkIbSdzpc6bJFEcVbOW+07vvCGn5ClMzfRKU9TlgRF+luLHpSPchgqH
-	MU0OOYFxSLCEvwEeWS4wyQ61v9Mha5yY6sjSSnEduxAzt3b+kI=
-X-Received: by 2002:a05:6a00:448a:b0:874:705d:f659 with SMTP id d2e1a72fcca58-8de2dd004e9mr10755776b3a.39.1796681584932;
-        Mon, 07 Dec 2026 14:13:04 -0800 (PST)
-X-Received: by 2002:a05:6a00:448a:b0:874:705d:f659 with SMTP id
- d2e1a72fcca58-8de2dd004e9mr10755753b3a.39.1796681584453; Mon, 07 Dec 2026
- 14:13:04 -0800 (PST)
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=GULN2dVOHCAKq9Ay+gMdVwn1+udeGMUc3bXu0
+	W2JsPo=; b=FtC7oGqab2OYmas6k3xabHAZ1WGD+DyH5NU5UMo/kSPEiTbJpEAu9
+	F4wr7dOfxBYaOZ8SGGekzO01KENACP02T6BaJIcbwQ4V6hC5guYpwLaIArzZBzh3
+	ax1RGWfGDi6btK5Icr9I9MXVjjtktjsLGLjrV7DlQ3NAWRQmvLPv1KBCa/dY3K5M
+	XFcBbfrESGGJpL42YFGOwgB/Q0VXv3jB9AM0GZMqjWSkzq2WkcWZqIuzyuKWOYEp
+	Mgf/Fa0M4f07aDv7VDxxD6TesyP6r4xmGfBloF1BbH/c/ginRdHHOWtRpa3dawXw
+	CVoN9NElEmsFlXLqgAk4fHFPrN2D7LtDg==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jdt2uwfvd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 07 Dec 2026 14:47:52 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 7 Dec
+ 2026 22:47:51 +0000
+From: Todd Freed <toddfreed@meta.com>
+To: <netdev@vger.kernel.org>
+CC: "David S. Miller" <davem@davemloft.net>,
+        Andrew Lunn
+	<andrew+netdev@lunn.ch>,
+        =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?=
+	<bjorn@kernel.org>,
+        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu
+	<cratiu@nvidia.com>,
+        Daniel Zahka <daniel.zahka@gmail.com>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Dragos Tatulea <dtatulea@nvidia.com>,
+        Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Jamal Hadi Salim
+	<jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+        Leon Romanovsky
+	<leon@kernel.org>, <linux-doc@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>,
+        Paolo Abeni
+	<pabeni@redhat.com>,
+        Pedro Tammela <pctammela@mojatatu.com>,
+        Saeed Mahameed
+	<saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
+        Tariq Toukan
+	<tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
+        Willem de Bruijn
+	<willemdebruijn.kernel@gmail.com>,
+        Kuniyuki Iwashima <kuniyu@google.com>, <bpf@vger.kernel.org>,
+        =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?=
+	<ast@fiberby.net>,
+        Qingfang Deng <qingfang.deng@linux.dev>,
+        =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan
+	<skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Matthieu
+ Baerts <matttbe@kernel.org>,
+        David Ahern <dsahern@kernel.org>,
+        =?UTF-8?q?Jonas=20K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+        Hangbin Liu
+	<hangbin.liu@linux.dev>,
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann
+	<daniel@iogearbox.net>,
+        Andrii Nakryiko <andrii@kernel.org>,
+        Eduard Zingerman
+	<eddyz87@gmail.com>,
+        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+        Martin KaFai
+ Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+        Yonghong Song
+	<yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+        Emil Tsalapatis
+	<emil@etsalapatis.com>,
+        Ihor Solodrai <ihor.solodrai@linux.dev>,
+        John
+ Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        Alexandre Cassen <acassen@corp.free.fr>
+Subject: [PATCH net-next v4 01/13] psp: get netns from net_device instead of sock
+Date: Mon, 7 Dec 2026 14:47:14 -0800
+Message-ID: <20261207224731.1740952-2-toddfreed@meta.com>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
+References: <20261207224731.1740952-1-toddfreed@meta.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -110,59 +136,86 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-6-toddfreed@meta.com>
- <sashiko-outbox-234240@kernel.org>
-In-Reply-To: <sashiko-outbox-234240@kernel.org>
-From: Todd Bert Freed <toddfreed@meta.com>
-Date: Mon, 7 Dec 2026 14:12:52 -0800
-X-Gm-Features: Aa3M54ry1x8atUJQlTXfNppHfh1QbIVh2pnKqaHczfdFn2hN8KIK7DzFuSBjK9w
-Message-ID: <CADh2yMwB8XMWA9eEPHC5azH715uYVrs755ZrM5t4=44r8sehNw@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 05/12] net: add METADATA_PSP dst to carry a
- psp association on an skb
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3OCBTYWx0ZWRfX2mfgXnopoDlN
- Uj5hNgPpdlndlkpC1jgA/mBPai238MBdavBec+YceAnuW2zkuwCZVyrzndV1kukaPdJuIuiQhRw
- DQKy2j4aF4WzsuTjEa1z2GteBWG8tTy0nZ4UKHB/TJMe7AfopJ1CqI1REa5sNGeUgzE9+8wR0sh
- Gq3JcnPl2NjtCeojdeJKDOyBXg3cQzxjMWJU7161HlBhKrekeFE+9aActv10lqSxuYnfxQmEf8y
- lMp0XOTpESAaEh0pG7RwLTYhbojF++Z+puBwsI8vOLjOEQRQgTF1Qay1VZUjmq7ZQzsX3dLBmTA
- dEPH48YDZsnkfZvO29Vz1w2jprBdRYFg5KzzhFdEwF+t43TXHpCQWDkPqoiRlZNvi9IovnBiR0J
- XXTLrZSu0SuMU5zp9qqv+cp0JXSgjdR2ljaGQRoNy1dWvFWjLSzA2sksQ4lxlzZW/haaeO6Kew1
- ARJ6MUcroHShkFA99Lw==
-X-Proofpoint-ORIG-GUID: _Kcln_EHtTOanAmlybmzhSkSEgpYauce
-X-Authority-Analysis: v=2.4 cv=aoQnmiZV c=1 sm=1 tr=0 ts=6b172f71 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22
- a=vqANru5fHli3wIeMlGMA:9 a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3OCBTYWx0ZWRfXwM8aEAIVzH2a
- HnnYuJozXYitFO3SH/wPYAsO2ciwq3oeffpQKyrvOS46NWKFjlWHQkgLrtk85tbrrTdRHGVAbyx
- 0kkua02q2WJqIOhI66pYSd60VhBEx8g=
-X-Proofpoint-GUID: _Kcln_EHtTOanAmlybmzhSkSEgpYauce
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Authority-Analysis: v=2.4 cv=LoUHWXdc c=1 sm=1 tr=0 ts=6b173798 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=tpM8CJlwf7uhpglF1g9U:22 a=VabnemYjAAAA:8 a=aANAhI6xw8lVU80_FSQA:9
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX77wZEOfLT9Ii
+ KdrLeqGRrP8ZQD/hvQ1mhm3UhApscR6CAcbHSSuRCsqFXb7SYwe3ARrNxLeVBeYvTMoZQhiG4/K
+ y4fAdNkLzUvFHX384H8c4xz3lm/o6oF8d7oLuWBuvDe8KqRDJllZyHFPaCHFs7R4o7fL4Kd23Ae
+ xIGdu5XuGay9ZgJVQisDSqFcEkqEY2400qFVDvLU4seWrfiiVWkeQgwJTbMcVEpUttwenxg+4c6
+ KGEm1mx5QW7ijtMLl60PCXX3+7Uf1T7hat8SfMWBDRem5UfB5nUcroP0lxSNLV7AHw+9p7rVgZJ
+ CsafGkHC8l7ZWnGICDBfs+e2lW0c9pSoohc/sHbUUpeGtW+NarrqKnJqnlutFN737mjSBNub6LJ
+ WIZZOK7esQkVqFcpnuFsb5twcOmmfFcEXYeC9Ai4oQGWQEKU4V1hasZIuOlBK5+ts/fcA104HCU
+ kfpmzjdkenx1f6I9JiQ==
+X-Proofpoint-ORIG-GUID: baCZL8hyZgwdbptexP_I6Iadm04NFkYd
+X-Proofpoint-GUID: baCZL8hyZgwdbptexP_I6Iadm04NFkYd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX5N3EzJ/A3OLM
+ jz1aO4rif1OrEQGtX2kkxkwcm+UqPB8UK3QDx1wVKsW10xUkKiFwexiF4RSQV/DcJIrZt1ABpAH
+ WMiz58CCrtw//2Ene4yM7DOqAH1BL3g=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 
-> [Severity: Medium]
-> Can a packet carrying a METADATA_PSP dst bypass sk_validate_xmit_skb() if
-> it is requeued onto q->gso_skb after initial validation?
->
-> If psp_dev_unregister() runs while the skb is parked in q->gso_skb (or
-> skb->sk gains its own encryption offload), the subsequent
-> sch_direct_xmit() call skips validate_xmit_skb_list() and hands the skb
-> directly to ndo_start_xmit(), where the driver (such as
-> mlx5e_psp_set_state()) retrieves pas via psp_skb_get_assoc_rcu() and reads
-> a destroyed hardware encryption key ID from pas->drv_data.
+Every PSP skb is related to a socket today, but that will no longer be
+true once a PSP association can be attached to the skb by other means,
+such as the tc psp action added later in the series.
 
-I agree that this looks possible. It isn't specific to socket-less PSP though.
-The packets of PSP and kTLS sockets take this path, too. This series doesn't
-try to address it.
+Get the netns from the transmitting device instead.
 
-Also, I was unable to reproduce this on mlx5 (what I am testing with), and I
-think it's impossible there. mlx5 unregisters the PSP device in
-mlx5e_nic_disable(), after mlx5e_close_locked() has stopped TX queues, and
-dev_deactivate(true) resets the qdisc and purges q->gso_skb.
+For the outer source port range, psp_write_headers() now explicitly uses
+sock_net(sk) in the socket case specifically, to maintain the existing
+behavior.
 
-I have not tried to repro with other drivers.
+Signed-off-by: Todd Freed <toddfreed@meta.com>
+---
+ drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c | 2 +-
+ drivers/net/netdevsim/psp.c                                 | 2 +-
+ net/psp/psp_main.c                                          | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
--Todd
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+index 348fd7a96261..8b474f75dd61 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+@@ -165,7 +165,7 @@ bool mlx5e_psp_handle_tx_skb(struct net_device *netdev,
+ 			     struct mlx5e_accel_tx_psp_state *psp_st)
+ {
+ 	struct mlx5e_priv *priv = netdev_priv(netdev);
+-	struct net *net = sock_net(skb->sk);
++	struct net *net = dev_net(netdev);
+ 
+ 	if (!mlx5e_psp_set_state(priv, skb, psp_st))
+ 		return true;
+diff --git a/drivers/net/netdevsim/psp.c b/drivers/net/netdevsim/psp.c
+index b7452c49b581..0701f38aee6d 100644
+--- a/drivers/net/netdevsim/psp.c
++++ b/drivers/net/netdevsim/psp.c
+@@ -36,7 +36,7 @@ nsim_do_psp(struct sk_buff *skb, struct netdevsim *ns,
+ 		goto out_unlock;
+ 	}
+ 
+-	net = sock_net(skb->sk);
++	net = dev_net(ns->netdev);
+ 	if (!psp_dev_encapsulate(net, skb, pas->tx.spi, pas->version, 0)) {
+ 		rc = SKB_DROP_REASON_PSP_OUTPUT;
+ 		goto out_unlock;
+diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
+index 789315dae237..964749a865b1 100644
+--- a/net/psp/psp_main.c
++++ b/net/psp/psp_main.c
+@@ -246,7 +246,7 @@ static void psp_write_headers(struct net *net, struct sk_buff *skb, __be32 spi,
+ 		/* These operations are cheap, no need to cache the result
+ 		 * in another socket field.
+ 		 */
+-		inet_get_local_port_range(net, &min, &max);
++		inet_get_local_port_range(sock_net(sk), &min, &max);
+ 		/* Since this is being sent on the wire obfuscate hash a bit
+ 		 * to minimize possibility that any useful information to an
+ 		 * attacker is leaked. Only upper 16 bits are relevant in the
+-- 
+2.53.1-Meta
+
