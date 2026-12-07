@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=40.93.194.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796675852;
-	b=pSsi12cPHv/0so+4mVyu2Id8UuE+D39rudW7myaukjYORebMOlbMDoiEN8XSm86GtPev
-	 OFcbmLchLMV8Ev9uDOg++1HOH7BhSO8j5IkvJ7mdR6xMkWHEzgCjALuXK3MRvTQ5Pok8N
-	 0F2HXZrzbmxn3U5WKajNCmFKJ5Q5pb6JbHT0o2q7NWHe1ZgHrGmA5kULPSLKejm5hZjOx
-	 H+mK06OsUgU8/lnyZ5TM8R9Y/WCtgQ6PfNwJd8paCNATmvcaUJVmQMMoCb9u7mbHhjON8
-	 Fp+zQPPUwJYHahNudETIfdJ2US/6Nvx3QtpCDJ+AKnmwNwshFQTC1EHemZddy7Ksj2A==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.64
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796675858;
+	b=NhVR6hYOnr82JPrceWgv7V2x41f279yyoF93hDdu5xco1g58zMI2c5/hnILeYmeklgRH
+	 s9PqTG730nJRqxeL9ve3XgEDMKgEEXHao4oa3mQtpv3U/qWlZHNEZUmbAy4Bt6wGxEeKK
+	 DbBO1BNpkE1gA0FVyDWB7iXiUYFZyT1uMCKAlAlG735LJz4eTwNOtVuZ3M7fk0YMtYbr7
+	 C7ZN+sH5543vCdvjRBzNqoiU6rXuFbUOkMN7q+8FQPLZDsNFwaOw9jVxzuflhMGbLVdvA
+	 9PWnZm11mXyuUPojC8TxDxsqMjF4H3D02fxlDZ09dlpxdHkHlIsBYjGDkSvHmXqI1uw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675858;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5dlxgUBtjwzwTpbyS4ZXTSzkxHv5RAAzqx0NUz7KlvE=;
-	b=PLq7i4qfPhvkX7OB6TWygV9rd66lTRtxMMXkRJohszYYJ1a5gebbSuy4G2H7/yVuQHSW
-	 mDX8eU7qKwti/W5p3QpukAscOjesKKL4Z9ntiIC4ykAMrXC4J5S1awNtLBlxNKHLrQMYr
-	 ZU2FWThLO+a3fdu2ieGd2hvHNx+G+AwJjJBEJ4qTbx2AFyERm16B4p3jwUNf5tQwOkMIT
-	 KRMVKGK0ur0S56HUdPp+IYJLd/8lshO8CjStl6bAHJj2FMjHRF8utTNmTAocgkDU4v0ac
-	 vF1Em6QOeFlDcWbc22yE441RzYjvoucCMmzPFK+iNqfxoNqxdNWMfLHT6gMiMeAF/Wg==
+	bh=hAB4KVzrRu+svdH7lGFQonrfAeT7JZcKOPV3lPlsrtQ=;
+	b=bNo09yJNfnR7vHR/F1t74Ml0EOKDjs9WaBDQxfDUnM93MUgXAiMVMLi4ByOebcNul6g6
+	 ER5VZEcQMSflgpQzVkqv68giuDHeHH8l9Ur5Ta5Hs0/u7P558ITBPOiNHs09aM2Mp2xRd
+	 XnT1LqMksXu+aCww/J8Tfz5mhluGtGfatPCFBftWs4mKlNj9BZqoYKRJeLd4xweguFNFe
+	 kAdzxYq+YX1hQGgCcVh2yjs8bA2H0ZGWItO06Tp/4jNKcGK76yZgCLZ1cm6MVTXCUxkhX
+	 sAOhOYHUsygtEK40tKe0jdf8HjH1BSTrwdx//DHfkvvneVJ+FonzpZv4PQvjg5BgZ6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IRTFw5N8;
-	arc=fail smtp.remote-ip=40.93.194.5
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011005.outbound.protection.outlook.com [40.93.194.5])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LrKsVXEQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.64
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012064.outbound.protection.outlook.com [52.101.43.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D05606A335;
-	Mon,  7 Dec 2026 20:37:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74D05606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975D3606A33C;
+	Mon,  7 Dec 2026 20:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975D3606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IRTFw5N8
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LrKsVXEQ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=D/hBuq8VnVa+WgSnqQysd2AkOPZLCeq7oO8EbTyh6zv4SESllZjuts4VZqdO6KTorkCEacqtde10wyeRZZhF+98p/ALAtkIrj8CBi167z+5wyGaxUpL8tXUorxnH0E33DZawtKHqXugv8FYeofK+8oxsZG0+uc353Jc5iffwZp3ilewLEbig69dvjb0xSZIbAhI/5NIg7oP6TZxF2LNgUN6+njzaL4+xubtBlLLGc7cXOf86BIbBwexKiWeMS6H3n3LfPNjjgtMHvj/GB9Z2r09CETgJZWaBDFN2Mzi6u+PBi2O+K0JDf1RUsDlA/rs2s5ZfP5eHKo1r0pII3lI1Iw==
+ b=u5f5oDk+FMrHuJ6ia8b87pWHNQTFjNHDajbHnOLmZDtxP8x3hcoys4X9YkVjVGmU1gbBptRGSNCS/VJuirOuSBBBf52RwC+MVoYrvOcI4mY+Di3vs1bKcw10XwB6zJuDR3ucp3T/87zanIGD940YfhfgjsE7lD0tWl7hNEL0hqU6AKAxvTUN2ewL5VQw7d24vQlNyH+ej6JnYNnZTQGaar4usvpawZJ/mZuwf+Ue1X4fQDC9fNxO/oOMOkpZsWymu722QIglO7tKh6rAJX8Fm28KVTv8cF7N4Rf4eEo1J1h1iVc86Us86jxQdUCV+ffB2AsZXLCDWp5C69l9K0EJDA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5dlxgUBtjwzwTpbyS4ZXTSzkxHv5RAAzqx0NUz7KlvE=;
- b=tbH1fEBca5nJQNfDTQ7IVGiWJW6YETw9gjhKWAlsip4AHmJ8udvz/W7Rdk3qPxnw6UGI0EHFXP35DADZzynbpWsIe/ZVOjvAVts1h98rSKbd8+elVFCZRkYCzvtCgyP12PN6EqtJNv/5FBRLBj2i83SoEb0olp50MIx58nJhh3/SUCC8922RB095/P82K9FHhistV1XrdT1BTHUihnRVs2/p3dVOkk4fj4vF2ZPWIx3EBIEVsSGxQ7OzNL/nusZQxFiM09gl3X+chyO4n7DTOvfU11OfY/DK6obWIY1JfTkX56dPv6xQ/bEw7J1sgsDZVRu+J3KCVMNL22T6MKex9Q==
+ bh=hAB4KVzrRu+svdH7lGFQonrfAeT7JZcKOPV3lPlsrtQ=;
+ b=xHzB4pu8fJPG1WaVtBNBlms2K+KkNsZdf+P9XZE/+k5KyjuiKRlk2pvGYXmpurl43ptI1nqx2HHM/vaeOGe1k6iVB4TpcUEp4RTXCXK7wyGtw44J3vv+jgzGsGwzv5s3zM8qJAEAlOPQ0ydjkr/inTng2QHwry36pp2KqFk3F6IwndPZZv1ZzVts2WCE1A2K2ZjuZmK+OUL9WBsUntsfCxf8PSRTFliAdZuZjyp4ao1Y82YYhNl1pWl0/iC+PaBEfS3c9gTZMuHv3v4pO/gMMsr5YZGepLWZ70PYQ1sE+hPf5vH3BuMm2nzJA/zMRl0hX+2ux5gmbUEMkj3Bm40z/A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.118.232) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5dlxgUBtjwzwTpbyS4ZXTSzkxHv5RAAzqx0NUz7KlvE=;
- b=IRTFw5N839wohV0sbFcdeVVBX9i81wdaxh0ULUs4MD8//JAQ8mlyPv1MU1pKH2GRDabqknv9Zl4huuhMHMf3L+zZYtLiXW6rHAZExk/9295qJhn/YrJF/8ZaNCU6+5sBhQaBBX8Yuth8IYA7iXfF+Tc7hVOKRveUSg/mEuKEPlQhvy+sMakALMYtKT1tSbjVW+neVnORJsv0kI0CsKlBLVxTYpvaVdIaOaY5XVrAClvow1qiEJdZKOFDmSCldBWPpg/1Z5dRp40rsYoFyXpGYhA2fJmRwg8AgyLYoHCQFsDk7lWf1s34nBh2uP00c0bUVyEUSaVRRb7TkU3K4ZprlQ==
-Received: from CH5P221CA0024.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:1f2::18)
- by BL4PR12MB9723.namprd12.prod.outlook.com (2603:10b6:208:4ed::16) with
+ bh=hAB4KVzrRu+svdH7lGFQonrfAeT7JZcKOPV3lPlsrtQ=;
+ b=LrKsVXEQCqI7fZ6wQadfCaOCRPrlSMedvWQX/9dZ/S91kQt2kjmVIvhkm4vXDQKHYQLOKjKz7Us3/pWdO4B4oe0Ux3h2XISescz61R9MSzhJQ1v10emAG1w69slhtvC+xjK+A03XNkTyW+nhwU96cypLu8iU0CCCMCsDDU0KcZgLzVVPXBNTJT+5PDnhJmbzXM6Ps6HjtZqbQF8Tv69bJWBp8ZiQx9WGTcTi89MFo7Y/gX82nw5oStEUYHaB6BvHWnCcczMMAbaF3nfDmW9i4MAoZ3+rD4ebTbhXTHfKuOh1En/jpyJE7350QeGfKvoRuckvJMIiHHKsmlOARbeOag==
+Received: from CH2PR17CA0001.namprd17.prod.outlook.com (2603:10b6:610:53::11)
+ by IA0PR12MB7651.namprd12.prod.outlook.com (2603:10b6:208:435::9) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 20:37:26 +0000
-Received: from CH01EPF000BE943.namprd02.prod.outlook.com
- (2603:10b6:610:1f2:cafe::2) by CH5P221CA0024.outlook.office365.com
- (2603:10b6:610:1f2::18) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 20:37:21 +0000
+Received: from CH01EPF000BE947.namprd02.prod.outlook.com
+ (2603:10b6:610:53:cafe::85) by CH2PR17CA0001.outlook.office365.com
+ (2603:10b6:610:53::11) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 20:37:26 +0000
+ Dec 2026 20:37:21 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.118.232) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,20 +81,20 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.118.232 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.118.232; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.118.232) by
- CH01EPF000BE943.mail.protection.outlook.com (10.167.244.135) with Microsoft
+ CH01EPF000BE947.mail.protection.outlook.com (10.167.244.139) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 20:37:25 +0000
-Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 20:37:20 +0000
+Received: from drhqmail202.nvidia.com (10.126.190.181) by mail.nvidia.com
  (10.127.129.5) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 12:37:01 -0800
+ 2026 12:36:53 -0800
 Received: from drhqmail202.nvidia.com (10.126.190.181) by
- drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
+ drhqmail202.nvidia.com (10.126.190.181) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 12:37:00 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 12:36:53 -0800
 Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com
  (10.126.190.181) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 12:36:53 -0800
+ Transport; Mon, 7 Dec 2026 12:36:46 -0800
 From: Tariq Toukan <tariqt@nvidia.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -113,9 +113,9 @@ CC: Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Alexei Lazar
 	<skhan@linuxfoundation.org>, Simon Horman <horms@kernel.org>, "Stanislav
  Fomichev" <sdf.kernel@gmail.com>, Tariq Toukan <tariqt@nvidia.com>, "Willem
  de Bruijn" <willemdebruijn.kernel@gmail.com>, William Tu <witu@nvidia.com>
-Subject: [PATCH net-next V5 2/7] net/mlx5e: psp: Handle HW-decapsulated RX PSP packets
-Date: Mon, 7 Dec 2026 22:36:09 +0200
-Message-ID: <20261207203614.1309090-3-tariqt@nvidia.com>
+Subject: [PATCH net-next V5 1/7] net/mlx5e: SHAMPO: Check the decrypted state for all protocols
+Date: Mon, 7 Dec 2026 22:36:08 +0200
+Message-ID: <20261207203614.1309090-2-tariqt@nvidia.com>
 X-Mailer: git-send-email 2.44.0
 In-Reply-To: <20261207203614.1309090-1-tariqt@nvidia.com>
 References: <20261207203614.1309090-1-tariqt@nvidia.com>
@@ -133,192 +133,123 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE943:EE_|BL4PR12MB9723:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0efafed9-338e-4b7e-e194-08df54a1e764
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE947:EE_|IA0PR12MB7651:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7c314f29-8094-4b62-bcb9-08df54a1e495
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|7416014|376014|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|376014|7416014|23010399003|18002099003|22082099003|10067099003|261102123227099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261021123027099003|261021121427099003|261009223027099003|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	cIdq3rOt0njJD+CFNmc16BDgR8huEEQMuT7zrR0VtZjFdp3LLZ+WRJPSPUSHoF3wRQJ3mDDi70qL70pTDKjjWKpyEtveMSKzFvyBHR5NQk8IpviZgtyZLeVflqHglZRH4YqM/37HFAfd8x8L6hpI1cOD9Tr6y5HK7VMMFFpnP6dzFQtn+G9AizYfsuU/t37xTv01P9HDaSjEXs7Ec24HIGhJf9KSA1e+F87/V0rxNp3wCoHeC79jpAMqRdvFmpvQs8R/yHi/8WbWyoZ4mRSaVPtbLOvODmzUM+5nfaHFKZ3rf3pTbZUPkZB/5H8pdtJ9nkjpzm8Bna66s8NM/WDSPQDELTCzREm2rxq/GcozTVMu6HHLgXRgesl5d3wSzUrAbctPj449TuYpN4/OpoQl8fADfJTTK+iRA/khuZPWNpxeQiDkDupGKceo+qe5bG9yDfmazM5BTQF5Qjj1rfRWLSFYcmjfYG+867uzNgieHqCJva9kyRbomfJphTRRhShb4TFOel3YqVbTEoYhcJ1GPK1VYylM/WF/gD/20+j1PuYtd9tYk3IsdNSvtcV3aFM5OE/ADEIbNKAvVcSecH9hO/T1WcNNSsbf/0d55aehF1MknCz0e1CuqU0cjV+48ipYbTsEOTiwy6f6nZq2d5UgH8NzzhiQnEZLZoty4vVJLpsKER89CZhKrjM82cnW1vT5IwFSwKKy4IOlSD7anw989g==
+	iMhXDn7qdpc3pwDAKdE82580LlfYIHkrt65g40dk+C68KFTQ3tOUQwBYXtnHGSH2V8GOvj91/da+9XMW4b1i5s4uVR8wo/8zUlHYDyT4TeYZR0/fVpj/M31bniWVujs4achAqlRIBMSyvQ9zfbcN935KtEXnv2co3/urhx/uTxk26ylnlguaPprDwVd7uoMSu0fJ/cMLcBXszCrfIEr1cbPFwIPeFB5XIHRvBTsj3vsrJbbgbgVULzQXVJMkQFRVXLtv7CXQ/cPkqybTTTDaEu4Eb+GaTiRlCpKNzuNIeJFMpdjVXPZiAfLId/3JN5Tiz5CuCzxruhKGkrDa1/Fk9KaGCFMjJ4+earSs8fLSUr9+zTQpKMegOp90EKeKUPJV00wxsI+zVrNSZWkwCIe/t3g0lsUKVmWZvnpteWPIyeO2VbFiH7cWzroTI8mogVBR0kJ/ADAJotcyd2XGIIqIZCcrQ55N5zMW2kXHeHf7bTpirx2phdS1aK6tTMr10LmVKKTvCGoKOdaZeWgKy0Z41oJkqML6TmOvssTsrI36jGq/5bvImZKbGXygjLuPJmS8I7hvtm/6qX/1vXbk4r4TVQWQMRHnQ071QjoNnvhgSYJFSs3wAMRCH1Fg3mIkhFQOyoAdunVek1z9jOhK2awVzCO7qRBvsmUdaNpgunGNonCrx4lywqyPAu94N+Wn03ZGwvSKd3YpC1VXh77YHZyX1g==
 X-Forefront-Antispam-Report:
-	CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(7416014)(376014)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(376014)(7416014)(23010399003)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261021121427099003)(261009223027099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	nuWsQgBL7nDzx+3o/cHH+8qwy8swdmtzUnHWmAI4yId/CynoJNwc0P3dz92f0jzc+1yprnbj5/xU5vQunVwpwzQcMFuEcMCe1JmO+hKvLAJFoQ8ToxtWFi9FIJftFDKcWENICfNrLPVvviLKuTd3hAadyA9efZGz/v8P0TfT5pM6v6u0NlcPVDksDARzEJfDfgY9XX70kxUlNgCZ8x0PAC3HLaUIyAAm8UEPwSXP2DB9LIJwdyMLFCzN/f3tZmlJm7kotor2ifP4FqnuAe+d29U2p/yC43pL7txL6dVSPkpGQIdSrxKW9eTywntG7hfmZ1/PVlijENAJASp9qH0xoQsnNBHTc5tzq79WCI8W5u/CHUkLW7JwzIUVjTN1+zb9cXpk7iLXyApYNdN4Pn0RYJx9txUXfbcGkpMpcd8lTvdgpulEL8Va4j8/SLSPQ+ls
+	WJreAeSqKrZ2u5+7rWbfqqtwwYxQFa7jAk6jJwggwyj1qOUgfj7ovtz1k4EGJo0m5GDtlyeW9bjJUdIvt9kjWoVaSMpR7T8sZsdzltdBJHlOGHVkGT2LYYgjJjrjYdrFOK8XYPYF+eJ4CDf2CVcC+JHCA3mT3Q93luHqrB63bboGDTtl47Dyv9ofkvjD+39MNRLsZmR2yWll63/g+a+HnjvPbk4ZPhi5FoI/PSzR/McYCR1FRZOIhJCIwwb5f3cpdDTWBK4sgGuBDON9q03XFvZhBAqRNZrvy/lNiuaU1UaSCFH5pikT+9lB4hmxr1Hz8v2zBzkx5C0UumweKzwBxRYiTuF5SBNAZmpiXsNGJo9z6gp7UElG+OFsEHjehiXF+3ZrTz7/Dscx8jfSq2rJaHas8HMYrXD9x4x/GArMZ3qeBwgUHGcKbv5vAXRE4IZc
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 20:37:25.7032
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 20:37:20.9851
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0efafed9-338e-4b7e-e194-08df54a1e764
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7c314f29-8094-4b62-bcb9-08df54a1e495
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.232];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH01EPF000BE943.namprd02.prod.outlook.com
+	CH01EPF000BE947.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR12MB9723
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7651
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+skb->decrypted is shared by the protocols that decrypt in HW, and
+tcp_gro_receive() flushes on skb_cmp_decrypted() whatever the protocol.
+The HW-GRO merge check compares it with the kTLS state of the CQE only,
+so a session decrypted by another protocol would never merge.
 
-mlx5e_psp_offload_handle_rx_skb() handles RX PSP packets.
+Compare skb->decrypted of the session with the decrypted indication of
+the CQE for all protocols, and leave to each protocol only its own
+merge constraints. A protocol that sets skb->decrypted adds its CQE
+indication to mlx5e_accel_rx_is_decrypted().
 
-Add an additional flow tag marker and helpers for decapsulated PSP
-packets and extend the handler to construct the PSP skb extension from
-the CQE fields (SPI in ft_metadata and PSP version in flow_tag).
+No functional change: PSP, the only other protocol that sets
+skb->decrypted, does not merge its packets yet.
 
-Non-decapsulated packets go through SW decap, like before.
-
-HW recomputes the checksum after decapsulation, so decapsulated PSP
-packets can use CHECKSUM_COMPLETE like regular traffic. Leave the
-special case with CHECKSUM_UNNECESSARY to non-decapsulated packets.
-
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 ---
- .../mellanox/mlx5/core/en_accel/flow_tag.h    |  8 +++--
- .../mellanox/mlx5/core/en_accel/psp_rxtx.c    | 22 ++++++++++--
- .../mellanox/mlx5/core/en_accel/psp_rxtx.h    | 36 ++++++++++++++++++-
- .../net/ethernet/mellanox/mlx5/core/en_rx.c   |  6 ++--
- 4 files changed, 63 insertions(+), 9 deletions(-)
+ .../mellanox/mlx5/core/en_accel/en_accel.h    | 11 ++++++--
+ .../mellanox/mlx5/core/en_accel/ktls_txrx.h   | 28 ++++++++++---------
+ 2 files changed, 24 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
-index 1b6b0b3de738..cd10a74e2b27 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
-@@ -17,18 +17,22 @@
-  *              1 = IPsec
-  *              2 = MACsec
-  *              3 = PSP (HW decrypted, PSP header present)
-- *              4-7 = reserved
-- *   [20:16] = reserved
-+ *              4 = PSP decap (HW decrypted & decapsulated)
-+ *              5-7 = reserved
-+ *   [20:17] = PSP version (4 bits, valid when proto == PSP decap)
-+ *   16      = reserved
-  *   [15:0]  = used by other subsystems (e.g. TC).
-  */
- #define MLX5E_ACCEL_FLOW_TAG_MASK		GENMASK(23, 0)
- #define MLX5E_ACCEL_FLOW_TAG_PROTO_MASK		GENMASK(23, 21)
-+#define MLX5E_ACCEL_FLOW_TAG_PSP_VER_MASK	GENMASK(20, 17)
- 
- enum {
- 	MLX5E_ACCEL_FLOW_TAG_PROTO_NONE		= 0,
- 	MLX5E_ACCEL_FLOW_TAG_PROTO_IPSEC	= 1,
- 	MLX5E_ACCEL_FLOW_TAG_PROTO_MACSEC	= 2,
- 	MLX5E_ACCEL_FLOW_TAG_PROTO_PSP		= 3,
-+	MLX5E_ACCEL_FLOW_TAG_PROTO_PSP_DECAP	= 4,
- };
- 
- static inline u32 mlx5e_accel_flow_tag(struct mlx5_cqe64 *cqe)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-index 348fd7a96261..58143f1c4862 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-@@ -118,12 +118,28 @@ bool mlx5e_psp_offload_handle_rx_skb(struct net_device *netdev, struct sk_buff *
- {
- 	struct mlx5e_priv *priv = netdev_priv(netdev);
- 	u16 dev_id = priv->psp->psd->id;
--	bool strip_icv = true;
--	u8 generation = 0;
-+	struct psp_skb_ext *pse;
-+
-+	if (likely(mlx5e_psp_is_decap(cqe))) {
-+		/* UDP + PSP headers and PSP trailer were removed by HW.
-+		 * Construct the PSP extension from CQE metadata.
-+		 */
-+		pse = skb_ext_add(skb, SKB_EXT_PSP);
-+		if (unlikely(!pse))
-+			goto drop;
-+
-+		pse->spi = mlx5e_psp_get_spi(cqe);
-+		pse->version = mlx5e_psp_get_version(cqe);
-+		pse->dev_id = dev_id;
-+		pse->generation = 0;
-+		goto success;
-+	}
- 
--	if (psp_dev_rcv(skb, dev_id, generation, strip_icv))
-+	/* HW couldn't decap, do it in SW. */
-+	if (psp_dev_rcv(skb, dev_id, 0, true))
- 		goto drop;
- 
-+success:
- 	skb->decrypted = 1;
- 	return false;
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-index f8eaf80653e5..c974cd73644f 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-@@ -81,7 +81,26 @@ static inline bool mlx5e_psp_is_rx_flow(struct mlx5_cqe64 *cqe)
- {
- 	u32 proto = mlx5e_accel_flow_tag_proto(cqe);
- 
--	return proto == MLX5E_ACCEL_FLOW_TAG_PROTO_PSP;
-+	return proto == MLX5E_ACCEL_FLOW_TAG_PROTO_PSP ||
-+		proto == MLX5E_ACCEL_FLOW_TAG_PROTO_PSP_DECAP;
-+}
-+
-+static inline bool mlx5e_psp_is_decap(struct mlx5_cqe64 *cqe)
-+{
-+	u32 proto = mlx5e_accel_flow_tag_proto(cqe);
-+
-+	return proto == MLX5E_ACCEL_FLOW_TAG_PROTO_PSP_DECAP;
-+}
-+
-+static inline u8 mlx5e_psp_get_version(struct mlx5_cqe64 *cqe)
-+{
-+	return FIELD_GET(MLX5E_ACCEL_FLOW_TAG_PSP_VER_MASK,
-+			 mlx5e_accel_flow_tag(cqe));
-+}
-+
-+static inline __be32 mlx5e_psp_get_spi(struct mlx5_cqe64 *cqe)
-+{
-+	return cqe->ft_metadata;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+index 799e67d746a3..009a258714e3 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+@@ -218,11 +218,18 @@ static inline void mlx5e_accel_tx_finish(struct mlx5e_txqsq *sq,
+ #endif
  }
  
++/* Whether the RX handlers set skb->decrypted for the packet of this CQE */
++static inline bool mlx5e_accel_rx_is_decrypted(struct mlx5_cqe64 *cqe)
++{
++	return mlx5e_ktls_rx_is_decrypted(cqe) || mlx5e_psp_is_rx_flow(cqe);
++}
++
  static inline bool
-@@ -116,6 +135,21 @@ static inline bool mlx5e_psp_is_rx_flow(struct mlx5_cqe64 *cqe)
- 	return false;
+ mlx5e_accel_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
+ {
+-	return mlx5e_psp_shampo_can_merge(skb, cqe) &&
+-	       mlx5e_ktls_shampo_can_merge(skb, cqe);
++	return mlx5e_accel_rx_is_decrypted(cqe) == skb_is_decrypted(skb) &&
++	       mlx5e_psp_shampo_can_merge(skb, cqe) &&
++	       mlx5e_ktls_shampo_can_merge(cqe);
  }
  
-+static inline bool mlx5e_psp_is_decap(struct mlx5_cqe64 *cqe)
+ static inline int mlx5e_accel_block_tc_offload(struct mlx5_core_dev *mdev)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
+index 20e5dc6a718e..9cd7a1168c1b 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
+@@ -61,19 +61,17 @@ mlx5e_ktls_handle_tx_wqe(struct mlx5_wqe_ctrl_seg *cseg,
+ 	cseg->tis_tir_num = cpu_to_be32(state->tls_tisn << 8);
+ }
+ 
+-/* The first CQE of a HW-GRO session sets skb->decrypted. A resync request or
+- * a TLS error is handled on the first CQE only, so it starts a new session.
+- */
+-static inline bool
+-mlx5e_ktls_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
++static inline bool mlx5e_ktls_rx_is_decrypted(struct mlx5_cqe64 *cqe)
+ {
+-	u8 tls_offload = get_cqe_tls_offload(cqe);
+-
+-	if (unlikely(tls_offload > CQE_TLS_OFFLOAD_DECRYPTED))
+-		return false;
++	return get_cqe_tls_offload(cqe) == CQE_TLS_OFFLOAD_DECRYPTED;
++}
+ 
+-	return (tls_offload == CQE_TLS_OFFLOAD_DECRYPTED) ==
+-	       skb_is_decrypted(skb);
++/* A resync request or a TLS error is handled on the first CQE of a HW-GRO
++ * session only, so it starts a new session.
++ */
++static inline bool mlx5e_ktls_shampo_can_merge(struct mlx5_cqe64 *cqe)
++{
++	return get_cqe_tls_offload(cqe) <= CQE_TLS_OFFLOAD_DECRYPTED;
+ }
+ #else
+ static inline bool
+@@ -109,8 +107,12 @@ static inline void mlx5e_ktls_handle_rx_skb(struct mlx5e_rq *rq,
+ {
+ }
+ 
+-static inline bool
+-mlx5e_ktls_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
++static inline bool mlx5e_ktls_rx_is_decrypted(struct mlx5_cqe64 *cqe)
 +{
 +	return false;
 +}
 +
-+static inline u8 mlx5e_psp_get_version(struct mlx5_cqe64 *cqe)
-+{
-+	return 0;
-+}
-+
-+static inline __be32 mlx5e_psp_get_spi(struct mlx5_cqe64 *cqe)
-+{
-+	return 0;
-+}
-+
- static inline bool
- mlx5e_psp_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
++static inline bool mlx5e_ktls_shampo_can_merge(struct mlx5_cqe64 *cqe)
  {
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-index 1586cb2404c0..6362a4e35223 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-@@ -1405,10 +1405,10 @@ static inline void mlx5e_handle_csum(struct net_device *netdev,
- 		skb->ip_summed = CHECKSUM_COMPLETE;
- 		skb->csum = csum_unfold((__force __sum16)cqe->check_sum);
- 
--		if (unlikely(mlx5e_psp_is_rx_flow(cqe))) {
--			/* TBD: PSP csum complete corrections for now chose csum_unnecessary path */
-+		/* PSP headers stripped in SW so CQE csum no longer applies. */
-+		if (unlikely(mlx5e_psp_is_rx_flow(cqe) &&
-+			     !mlx5e_psp_is_decap(cqe)))
- 			goto csum_unnecessary;
--		}
- 
- 		if (test_bit(MLX5E_RQ_STATE_CSUM_FULL, &rq->state))
- 			return; /* CQE csum covers all received bytes */
+ 	return true;
+ }
 -- 
 2.44.0
 
