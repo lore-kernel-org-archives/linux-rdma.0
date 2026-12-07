@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628111;
-	b=z1m8fjZ8zqUMW0y7ljp6wDfNkpHpy4e1ChfGYoU9B0O/aNQB8NqrgVbpNao5tozJdBev
-	 /dEG5nnwO8LVVSxliV6VU1EKN4xB/onU94n1jKf6vNpJIECUULgPAAAI+5WiWhZsCIbjD
-	 sXgMubvyx8mh7Xoqlo1C6NpvoLc3mUyFV6emqdMJ2hq9McOpPwYt/NQcMcYjIpBEFrmR3
-	 gx8JDDaHTIs+6fFpG79jHq6QRa6WXAgNz9E5llYYzqMgemDKJ5rIxzakWOO9Enl902L6L
-	 wMInCjY1Pgvy8W66UE3ioDiKj8RNbEPVAuyicgGTOGGHlOpRXkdIrplAyhH6NezAKDQ==
+	t=1796628112;
+	b=qF5XnA7TdpuOtQGuGZr6eFDCau5UO+OwxwmuZYxqBdg0I1ICutSJLuyAjtWWjzh9MCHU
+	 PojmOLwRWpbEnarMG/OAIblm04peh2mx+R/Y79XXPDYgRifPeCXRAycoFa5Xu96hIW3eU
+	 viQV+a+DS7KOnPiZM1EbcJPNIceZuIdb+EToGq6IRGXLWHbRN5xXMT6i7TA4F7RMBSeRx
+	 M7bPsvwSZz98lDH6R2xBwqPg5mKSxjkgV+OUjnQAHeELsDobvnbES8dJ1Be20JO18+s5w
+	 XCPjAvrmTMmdMASBZYxYotWnY9z5/TPHSEpeTp0ibSyF4eaUS0Seq5oZP/Y+FW3bguw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628112;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=wOM9tuNLPenTOP2V/XeTngsscywiLpeC8xRRs93jTa0=;
-	b=1jo0HoeG66iaaROCp2B1PpClCFH+dDVgqfc1x3YvuoASdd6pcgSLLyN5HKX98AH7PKvG
-	 PbL9Ikae96vWY7OWrXdwCMJFkNqcWa9MuaSJ3peKzenYI2ZY4t+zrDUE12g48PZvCq1GG
-	 n2L8fTAkF4+nhUdqLOYeN3MWyqnLTs1kZFjV/l8ply7Ts2JygvGAT096ZW1lq+JMB4hNa
-	 Y6hcNbzO6aBAfmIeRw0262cczlNR9frVO4H+9sOIhW63cYjqDpiY2yXowjR86D1kw4QRh
-	 Lax+JUv9eaAQXBc+wyS+WfDSNPG3E3GPGoL6TyMS9HLd3X0fjRx59y8Ape9iraqKXFw==
+	bh=dSuNaq+LsWOyAjO7Pydya4SBpiw7/iau/rQ9r+mdeH8=;
+	b=YlbPlszXpYQlVzp2RaHV+RRNphPmBkwHPvCutxCrKjXNBKup17tfgPZFXsXOi48A1aOH
+	 Ms3rmd7jSki8R2QGr3RaFXpAvnn4KqtaplMCdqhsIlSa30B+epc6kp1XDf5tiP8WOa7l3
+	 UPXGJbJ6y/0BGzGT3rq58E2tM2XYzAxpIxwP/T86Xr+NpXZbnAJZhmokv8/OHNPbEBuJ5
+	 VqCWGF1+Y0IAMqY09tCGSoiTuCsQfAu9twmJLrn9OfkAxuwIv4YhHggpjmGg+NYeu/FKC
+	 gpsbsRNQbKslzMxiPari4YSNajC/XMxkttNW4JeSDJTX7z8KOqFF3x3fUF5XPETCC4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AR1Sbk9y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfhFUoWt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9667B606A32F;
-	Mon,  7 Dec 2026 07:21:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2FE606A336;
+	Mon,  7 Dec 2026 07:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AR1Sbk9y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3CE01F00A11;
-	Mon,  7 Dec 2026 07:21:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfhFUoWt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A179D1F00A07;
+	Mon,  7 Dec 2026 07:21:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796628111;
-	bh=wOM9tuNLPenTOP2V/XeTngsscywiLpeC8xRRs93jTa0=;
+	bh=dSuNaq+LsWOyAjO7Pydya4SBpiw7/iau/rQ9r+mdeH8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AR1Sbk9yqfBepbL5BLwdR9H6Y2RKqcrc269tG54sylOHWgQ1Kw4ZuAsoT0rAFJq20
-	 3r1MN0ecM7G1kvzlt4bfCTHxcHtZiHUMXuIMii+9+TRfwa47g3xBILjQFp8nF+GABR
-	 kiin/QETuaJo2vbih4FVVDjnYG54KpPLmwbbyvBpFOeCrTrMWxOfha2GeoTOShGTdX
-	 wVA9zTKoz3DS02AdUiEbutm/OP++WSLw8YaFR2Vs7t1wyx4PGeq30TsI7EoFTdK/pv
-	 SQ7xx734aU2mEdPnP45l8nCefhjimyk645D0FBqff00U3CnzxkFq3RqtNsHBxQrYA+
-	 lE1XnlOyLXusw==
-Message-ID: <sashiko-outbox-253481@kernel.org>
+	b=PfhFUoWt7KaRbTWejjevU6hn65P13oqt9Ktp+SnXB6M0q1tWzW7cnpeteClIWZuVK
+	 ZSb262/E4kXo1K9eHoJgU5aAWd5xLMxRyZeAOcZoFEafACfPYbfjLwEqlxZG1hnRNp
+	 QtTvK5NiERTHG6T/52Lx5resTigl+KeGqFecV343HxCAtpGt1UzpF6eyZrMWU6X3N2
+	 1CVsGhXI8mrFmuE0XzP+I+LF1NSnAwC6bIVpiWaYVUCHBm+ZT/b2Ye5/Dd+FPF5uu9
+	 saMHgEGDyJMtgxS8Pt9P64AHx+0yYDzqvZHPKw3/ihqs2bqKNhG4El5YQu2v27uds4
+	 Y8nxvEH6s8RXA==
+Message-ID: <sashiko-outbox-253482@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v4 7/8] net/smc: skip the urgent byte when it is the
- next unread byte
+Subject: Re: [PATCH net v4 8/8] net/smc: switch the cursors of a connection
+ in SMC_APPCLOSEWAIT1
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Bryam Vargas" <hexlabsecurity@proton.me>
 Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-7-90de285008a0@proton.me>
+In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-8-90de285008a0@proton.me>
 References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
- <20261206-b4-disp-7aa83bc6-v4-7-90de285008a0@proton.me>
+ <20261206-b4-disp-7aa83bc6-v4-8-90de285008a0@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:21:50 +0000
+Date: Mon, 07 Dec 2026 07:21:51 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -63,135 +63,157 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] net/smc: smc_rx_recv_urg() sets urg_rx_skip_pend on MSG_PEEK;
-  never cleared
-- [Medium] net/smc: race in smc_rx_recv_urg() skips newly arrived urgent
-  byte
+- [High] net/smc: race between smc_switch_conns() and smc_conn_free()
+  corrupts refcnt
+- [High] net/smc: UAF of conn->sndbuf_desc in smc_switch_cursor() on
+  close()
+- [Medium] net/smc: smc_switch_cursor() re-queues tx_work during
+  smc_close_active()
 --
 
-commit 284addc3bb120592d96f491605cf715866207e75
+commit 0b4e7060c3e20dd37d448a297a862c8f271a5c75
 Author: Bryam Vargas <hexlabsecurity@proton.me>
 
-net/smc: skip the urgent byte when it is the next unread byte
+net/smc: switch the cursors of a connection in SMC_APPCLOSEWAIT1
 
-This commit sets conn->urg_rx_skip_pend in smc_rx_recv_urg() whenever the
-consumer has not passed conn->urg_curs (including when the urgent byte is
-next) and calls smc_rx_update_consumer() regardless of the receive buffer
-length.
+This commit removes SMC_APPCLOSEWAIT1 from the list of closing states in
+smc_switch_conns() that skip smc_switch_cursor(), so connections in that
+state perform full cursor switching and failover validation during a link
+switch.
 
-> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index fd58d4cb65943..0b68f1031ac28 100644
-> --- a/net/smc/smc_rx.c
-> +++ b/net/smc/smc_rx.c
-> @@ -345,12 +345,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, st=
-ruct msghdr *msg, int len,
->  	valid =3D conn->urg_state =3D=3D SMC_URG_VALID;
->  	if (valid) {
->  		byte =3D conn->urg_rx_byte;
-> -		if (len > 0) {
-> -			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> -			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> -					   &conn->urg_curs) > 1)
-> -				conn->urg_rx_skip_pend =3D true;
-> -		}
-> +		/* The reader has not passed the urgent byte: have
-> +		 * smc_rx_update_consumer() skip it once it is the next
-> +		 * unread byte.
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index a32f676b19f81..a4783d73bd375 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -1165,11 +1165,13 @@ struct smc_link *smc_switch_conns(struct smc_link=
+_group *lgr,
+>  		/* conn->lnk not yet set in SMC_INIT state */
+>  		if (smc->sk.sk_state =3D=3D SMC_INIT)
+>  			continue;
+> +		/* not SMC_APPCLOSEWAIT1: data can still be sent there,
+> +		 * see smc_tx_sendmsg() and smc_tx_sndbuf_nonempty()
 > +		 */
-> +		smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> +		if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +				   &conn->urg_curs) > 0)
-> +			conn->urg_rx_skip_pend =3D true;
->  		if (!(flags & MSG_PEEK))
->  			WRITE_ONCE(conn->urg_state, SMC_URG_READ);
->  	}
+>  		if (smc->sk.sk_state =3D=3D SMC_CLOSED ||
+>  		    smc->sk.sk_state =3D=3D SMC_PEERCLOSEWAIT1 ||
+>  		    smc->sk.sk_state =3D=3D SMC_PEERCLOSEWAIT2 ||
+>  		    smc->sk.sk_state =3D=3D SMC_APPFINCLOSEWAIT ||
+> -		    smc->sk.sk_state =3D=3D SMC_APPCLOSEWAIT1 ||
+>  		    smc->sk.sk_state =3D=3D SMC_APPCLOSEWAIT2 ||
+>  		    smc->sk.sk_state =3D=3D SMC_PEERFINCLOSEWAIT ||
+>  		    smc->sk.sk_state =3D=3D SMC_PEERABORTWAIT ||
+
+[Severity: High]
+Can removing SMC_APPCLOSEWAIT1 from this check allow smc_switch_conns() to
+double-put from_lnk and leak a reference to to_lnk when close() races with
+the link switch?
+
+With SMC_APPCLOSEWAIT1 routed through the slow path, smc_switch_conns()
+drops lgr->conns_lock, sleeps in smc_cdc_get_free_slot(), and then calls
+smc_switch_link_and_count() without rechecking conn->freed or
+smc_conn_lgr_valid(conn).  When the peer has already closed, a local close()
+transitions directly to SMC_CLOSED and calls smc_conn_free().
+
+The commit message notes that smcr_buf_unuse() waits on the LLC flow and
+lgr->llc_conf_mutex, but smcr_buf_unuse() skips llc_conf_mutex if
+smc_llc_flow_initiate() returns -ETIMEDOUT (or if smc_lgr_claim() delists
+lgr->list concurrently, or smc_conn_abort_work() already unregistered conn):
+
+CPU0                              CPU1
+smc_switch_conns()
+  read_unlock_bh(&lgr->conns_lock)
+  smc_cdc_get_free_slot()
+    (sleeps waiting for slot)     smc_release() -> smc_close_active()
+                                    sk->sk_state =3D SMC_CLOSED
+                                  smc_conn_free()
+                                    conn->freed =3D 1
+                                    smcr_buf_unuse()
+                                      smc_llc_flow_initiate() -> -ETIMEDOUT
+                                      (skips llc_conf_mutex)
+                                    smc_lgr_unregister_conn(conn)
+                                      atomic_dec(&from_lnk->conn_cnt)
+                                    smcr_link_put(from_lnk)
+  smc_switch_link_and_count(conn, to_lnk)
+    atomic_dec(&from_lnk->conn_cnt)  <-- double decrement
+    smcr_link_put(from_lnk)          <-- double put
+    smcr_link_hold(to_lnk)           <-- leaked reference
+
+The double smcr_link_put(from_lnk) can drop from_lnk->refcnt to zero and
+invoke __smcr_link_clear() while the link is still active, causing a
+use-after-free on its WR buffers, while the unmatched smcr_link_hold(to_lnk)
+permanently leaks to_lnk and blocks link group teardown.
+
+[Severity: High]
+Does smc_switch_cursor() suffer a use-after-free on conn->sndbuf_desc even
+when the link group stays listed and smcr_buf_unuse() blocks on
+llc_conf_mutex?
+
+smc_buf_unuse() handles conn->sndbuf_desc before conn->rmb_desc, and for a
+vmalloc send buffer it calls smcr_buf_unuse(conn->sndbuf_desc, false, lgr)
+without clearing conn->sndbuf_desc.  Because is_rmb is false,
+smcr_buf_unuse() bypasses both the LLC flow and llc_conf_mutex; if
+is_reg_err was set by an earlier failed smcr_link_reg_buf(), it immediately
+frees conn->sndbuf_desc before reaching conn->rmb_desc.
+
+CPU0                              CPU1
+smc_switch_conns()
+  read_unlock_bh(&lgr->conns_lock)
+  smc_cdc_get_free_slot()
+                                  smc_release() -> smc_conn_free()
+                                    smc_buf_unuse()
+                                      smcr_buf_unuse(sndbuf_desc, false, lg=
+r)
+                                        (is_rmb is false, skips mutex)
+                                        smc_buf_free(lgr, false, sndbuf_des=
+c)
+                                          kfree(sndbuf_desc)
+                                      smcr_buf_unuse(rmb_desc, true, lgr)
+                                        (blocks on llc_conf_mutex)
+  bh_lock_sock(&smc->sk)
+  smc_switch_cursor()
+    conn->sndbuf_desc->len  <-- use-after-free
+
+Because bh_lock_sock() does not exclude lock_sock() held by close(),
+smc_switch_cursor() can dereference the freed conn->sndbuf_desc->len before
+checking smc->sk.sk_state !=3D SMC_CLOSED, causing a slab use-after-free.
 
 [Severity: Medium]
-Can setting conn->urg_rx_skip_pend on MSG_PEEK leave the flag permanently
-stuck true?
+Could smc_switch_cursor() re-queue conn->tx_work after smc_close_active()
+has already canceled it and sent peer_conn_closed?
 
-smc_rx_recv_urg() now sets conn->urg_rx_skip_pend for any diff > 0 and any
-length even when MSG_PEEK is set and smc_rx_update_consumer() is skipped.
-smc_rx_update_consumer() only clears conn->urg_rx_skip_pend in the
-non-inline diff =3D=3D 1 branch, never when SOCK_URGINLINE is set or diff <=
-=3D 0.
+In smc_close_active(), sk->sk_state remains SMC_APPCLOSEWAIT1 across
+cancel_delayed_work_sync(&conn->tx_work) and smc_close_final(conn) while
+only lock_sock(sk) is held.  Since smc_switch_conns() uses bh_lock_sock(),
+smc_switch_cursor() can run in that window, rewind tx_curs_sent, and
+re-queue conn->tx_work.
 
-If a receiver enables SO_OOBINLINE, receives a 1-byte urgent send,
-disables SO_OOBINLINE, calls recv(MSG_OOB | MSG_PEEK), and then consumes
-the byte with a normal recv(), diff advances past 1 without ever hitting
-the diff =3D=3D 1 clear path.
+CPU0                              CPU1
+smc_close_active()
+  cancel_delayed_work_sync(&conn->tx_work)
+  lock_sock(sk)
+  smc_close_final(conn)
+    (sends peer_conn_closed)      smc_switch_conns()
+                                    bh_lock_sock(&smc->sk)
+                                    smc_switch_cursor()
+                                      (sk_state =3D=3D SMC_APPCLOSEWAIT1)
+                                      queue_delayed_work(..., &conn->tx_wor=
+k)
+  sk->sk_state =3D SMC_CLOSED
+__smc_release()
+  release_sock(sk)
+  smc_clcsock_release()           smc_tx_work()
+                                    lock_sock(sk)
+                                    smc_tx_pending()
+                                      smc_tx_sndbuf_nonempty()
+                                        <-- RDMA write after close
 
-Once stuck true, every smc_rx_recvmsg() disables bottom halves and takes
-bh_lock_sock(sk) in smc_rx_update_consumer(), contending with
-smc_cdc_msg_recv().  After 65536 cursor wraps, diff =3D=3D 1 matches again =
-and
-silently skips a normal byte without decrementing bytes_to_rcv.
-
-Moving the smc_curs_copy() and urg_rx_skip_pend update under
-if (!(flags & MSG_PEEK)), and clearing urg_rx_skip_pend in
-smc_rx_update_consumer() whenever diff <=3D 0, would prevent this.
-
-> @@ -365,14 +367,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, st=
-ruct msghdr *msg, int len,
->  		if (!(flags & MSG_TRUNC))
->  			rc =3D memcpy_to_msg(msg, &byte, 1);
->  		len =3D 1;
-> -		/* Urgent Byte was already accounted for, but trigger
-> -		 * skipping the urgent byte in non-inline case
-> -		 */
-> -		if (!(flags & MSG_PEEK))
-> -			smc_rx_update_consumer(smc, cons, 0);
->  	} else {
->  		msg->msg_flags |=3D MSG_TRUNC;
->  	}
-> +	/* Urgent Byte was already accounted for, but trigger
-> +	 * skipping the urgent byte in non-inline case
-> +	 */
-> +	if (!(flags & MSG_PEEK))
-> +		smc_rx_update_consumer(smc, cons, 0);
-
-[Severity: Medium]
-Can calling smc_rx_update_consumer() unconditionally after
-bh_unlock_sock(sk) race with smc_cdc_msg_recv() and skip a newly arrived
-urgent byte?
-
-Suppose urgent byte A was already skipped by a normal recv() (cons =3D=3D 1=
-1,
-urg_curs =3D=3D 11, urg_state =3D=3D SMC_URG_VALID), confirming cons to the=
- peer
-and letting it send urgent byte B.  Because smc_cdc_msg_recv() only takes
-bh_lock_sock(sk), it can install B once smc_rx_recv_urg() unlocks:
-
-CPU0                                 CPU1
-smc_rx_recv_urg()
-  bh_lock_sock(sk)
-  cons =3D 11 (sdiff =3D=3D 0)
-  urg_state =3D SMC_URG_READ
-  bh_unlock_sock(sk)
-                                     smc_cdc_msg_recv()
-                                       bh_lock_sock(sk)
-                                       urg_curs =3D 12, urg_rx_byte =3D B
-                                       urg_state =3D SMC_URG_VALID
-                                       bh_unlock_sock(sk)
-  smc_rx_update_consumer(smc, 11, 0)
-    bh_lock_sock(sk)
-    diff =3D=3D 1 -> cons =3D 12           <-- skips byte B prematurely
-    smc_tx_consumer_update(..., true)
-
-smc_rx_update_consumer() then sees urg_state =3D=3D SMC_URG_VALID and diff =
-=3D=3D 1
-for B, advances cons to 12, and confirms it to the sender.  SIOCATMARK then
-returns 0 instead of 1 for B, and the sender clears urg_tx_pend early so a
-third urgent send can overwrite urg_rx_byte and lose B.
-
-This race already existed for len > 0 and is now exposed to len =3D=3D 0 as
-well.  Advancing cons inside the bh_lock_sock(sk) critical section only
-when sdiff =3D=3D 1, and calling smc_tx_consumer_update(conn, true) only th=
-en,
-would close the race.
+When __smc_release() drops lock_sock(sk) around smc_clcsock_release(),
+conn->freed is still zero and smc_tx_pending() does not check sk_state or
+peer_conn_closed.  The resulting post-close RDMA write can target a peer
+RMBE that has already been reused or revoked, risking data corruption or a
+remote access error that tears down the alternate link.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-b4-disp-7a=
-a83bc6-v4-0-90de285008a0@proton.me?part=3D7
+a83bc6-v4-0-90de285008a0@proton.me?part=3D8
