@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644371;
-	b=uwu5Qu3+KNBaO4tuIGCqkzulUgLJiK+dW7rt9izth0RyyPvBoMeNRLZ6kBd2CyhsLTqS
-	 oLNaAqh3U4DB4vdjt6JFK/pOmiWsVoY7gAgmKvwB6YD3N49Hn1E9bKvH/nfoZRoir4DJS
-	 xs/mPzcfj6Hucale6wHKk3feVqtULyFTVrt53itxVkEk55SIJ68iLEug7jsMudGK803BF
-	 GM9TCU40H+eeqmHHHAgy0bU0rebf50I8DZ1TJsPalCFjOXPOiZw6uEk35Kun12xH3lZPJ
-	 LqEZYMPnoyoPeMAI4xeGKuHFCWZa5W98pzLSmEhADtkXpsXytzmim5dL/gPiZMlZkSQ==
+	t=1796644378;
+	b=npp0TdDokzrBPO6BkaRmoS7Vp6zd5di0wdzFNMquNSUuZGglssa5xZlfswRoS/2sRwOv
+	 zaBGtfUiTjyuVxb5AHsC3YhfBjcuuztwEPqKk18s0jWGawER4kqWMutqW+XOg/nMnqA/N
+	 KIrnVc/QV4bU5bBSKhz/zuVY8OSZVZzaeTQlWoN3BT20u+zc17P53ccnT2zs1r/j8dZVp
+	 vKDhKeyXji4hZSCY2p3fsCOPi5noWusFcBVkUbstZzPAchVeZSBuAgHt6TOx4DtEBGPZ7
+	 NLMVPwOadAOm9Eg0gRlcTBhRf5Zq5SLLJsLOC+fDZV0DuBld9/jPv/aD7OElcik6u/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644378;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OIlS5gnH0b8/xqQwrnrUhnEaJ7OIOyy1VGKI0o/rtZM=;
-	b=Y5J6ee/FyO0dR9SUZlQdx8fSEylJNNry+plmsh3XrKa2EgeRAkri4OJyjeB1pNOXgX1D
-	 Rwr030t8AgoktrgSpfmYqVjQ60lNA/5Ye82S8CGRm0WId6We/Up9jGMDgzGu56jDnJOdv
-	 zOkN249IOkqTX5Rs4KUw3eziHzU6YsV0aEB2hiA4BfQflIuAI5mGvL5Zg6Mi/0bYSvgzb
-	 4pheRrxtmtRTBV1XjuphE1CESaSFs3laC48fkoZuoF5CmlYbYVnUeoVpZqaluT2X+0kV3
-	 Gg8BUZfyOi2m86JheMTc7l+dE7XeIZEdmyQXZRywJb3ZhLKyVskHC/u3i5QS86k06fQ==
+	bh=zctYJaGbD27SKhNsmZG7QHzzAIdK8Ou7kscsUawA0CA=;
+	b=w/wpbd9L+/ZzBUZL2T7TVIZMPi+AadGmTQt1ygkw9Q6egMrwubDzvFMe8nduQP5wcE1R
+	 BcGRIoSu8r3JrJpJ/mde4hJ993Ag20lefuIA2fnCko1rZRhaG8UZEqLL0shrE0u53xhxT
+	 rHVuEvqPMv50WKtVDBXEm7TQPbFjrMn3i3v8Nqxr1E8atMAX4HccI5cIcNwWmxTMXsYez
+	 TQ0358NC3fZUXDEXPp61ahR5ho2ZeJNdTBRkQ7KpfncDWEwQrjg6CJ3PLJJgWHUE/3/1Z
+	 pGXoI+jQmoOQmZvjgT5WL0IpGxZcF/MFYch6L6pS5UZn6HikVpIV3lGORl1ldB46Iig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZDSWFCd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FoAc2/wb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186EF606A31F;
-	Mon,  7 Dec 2026 11:52:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F351B606A32F;
+	Mon,  7 Dec 2026 11:52:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZDSWFCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 714AC1F0093B;
-	Mon,  7 Dec 2026 11:52:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoAc2/wb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29C11F00A13;
+	Mon,  7 Dec 2026 11:52:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796644371;
-	bh=OIlS5gnH0b8/xqQwrnrUhnEaJ7OIOyy1VGKI0o/rtZM=;
+	s=k20260515; t=1796644377;
+	bh=zctYJaGbD27SKhNsmZG7QHzzAIdK8Ou7kscsUawA0CA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AZDSWFCdvIwfPyHCqzy/R+/zxSw4OMkFOaH8lThO0/wOUfRUtRbKWCtnTJeC7p9Cp
-	 tHn4PAcApLU8YsKfMDw4nwubzlUlW9oyozzJJtuzNTCVptPSlYnqGBemY3oxE7LS8j
-	 tws7uYRePxZ6F4fEJcvO5R/RB8/slWr+u/REpQhZ8migw2vtZuBw6GUrpO96t81wNH
-	 2tkaLe7mcE3++5cawVkxDURQF3oQb7qKn3Fmjzm3/qnP2aO3iwVPRCogP/kPx6V5wh
-	 qFo3o+l+bxcass4Acz1QYFgHthFjMEI1IQFjyzVKYvWwcyklbiwnarUHtmrAxQCjD3
-	 fT6IHb1NhFICA==
+	b=FoAc2/wb/jIUkN6Bd5HfPtAoFz5Rw45jeaLb2tW9Gt5Xtif6hgxjJ+ox7TMrTBn/2
+	 S5IeImBl4hP0+C3g4iPlQc3AsLc6CufR+t8TzkhD6x5tW5M7vv5M+oZiYfLAa9yUxo
+	 EypZZXwa/4cZ89mmi0PPsDJBIkD4ZZ8WwjJ/A7T9R9TWSLwkEb1NhJ8aeUrQPwbiDr
+	 ugC1Ms2nE2fMzIFoXmD53anvkwBaxBEVHii42OoGabZulTUOn0+KzBWnD4BTs8pSQ+
+	 quJ6rh2Z1bgSPdycW8Y+EUkKX6RtTL6vEARIIOTOj++6c9+pjqWKL7n5K8ukBc45g1
+	 DO8kp0bMgo30A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Michal Kalderon <mkalderon@marvell.com>,
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>,
-	Doug Ledford <dledford@redhat.com>,
-	"Amrani, Ram" <Ram.Amrani@cavium.com>,
+	Shiraz Saleem <shiraz.saleem@intel.com>,
+	Sindhu Devale <sindhu.devale@intel.com>,
 	linux-rdma@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 08/10] RDMA/qedr: Preserve error code in qedr_create_user_qp()
-Date: Mon,  7 Dec 2026 11:51:06 +0000
-Message-ID: <20261207115153.2995616-9-lee@kernel.org>
+Subject: [PATCH 09/10] RDMA/irdma: Clear pbl_allocated after freeing PBLE on registration error
+Date: Mon,  7 Dec 2026 11:51:07 +0000
+Message-ID: <20261207115153.2995616-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207115153.2995616-1-lee@kernel.org>
 References: <20261207115153.2995616-1-lee@kernel.org>
@@ -66,48 +67,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When qedr_create_user_qp() fails after creating the hardware QP, the err
-label overwrites rc with the return value of rdma_destroy_qp().  When
-teardown succeeds, rc becomes 0 and qedr_create_user_qp() returns
-success after cleaning up the QP, leaving a destroyed QP registered with
-the IB core and causing a use-after-free.
+When irdma_reg_user_mr_type_mem() fails in irdma_hwreg_mr() during
+memory region re-registration, the error path frees the newly allocated
+PBLEs without clearing iwpbl->pbl_allocated.  Because the existing MR
+remains alive on re-registration failure, subsequent deregistration or
+re-registration frees the same PBLEs a second time.
 
-Store the return value of rdma_destroy_qp() in a separate variable so
-the original error code in rc is returned to the caller.
+Reset iwpbl->pbl_allocated to false after freeing the PBLEs.
 
-Fixes: df15856132bc ("RDMA/qedr: restructure functions that create/destroy QPs")
-Closes: https://sashiko.dev/#/bug/linux-9b8b2192-0681-4623-9a3c-9db246d3dc73
+Fixes: 5ac388db27c4 ("RDMA/irdma: Add support to re-register a memory region")
+Closes: https://sashiko.dev/#/bug/linux-45c9c298-b6b6-4d24-ab21-0b8045feb2b1
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/infiniband/hw/qedr/verbs.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/infiniband/hw/irdma/verbs.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/hw/qedr/verbs.c b/drivers/infiniband/hw/qedr/verbs.c
-index d6077605741e..0a793cc3e611 100644
---- a/drivers/infiniband/hw/qedr/verbs.c
-+++ b/drivers/infiniband/hw/qedr/verbs.c
-@@ -1816,6 +1816,7 @@ static int qedr_create_user_qp(struct qedr_dev *dev,
- 	int alloc_and_init = rdma_protocol_roce(&dev->ibdev, 1);
- 	struct qedr_ucontext *ctx = NULL;
- 	struct qedr_pd *pd = NULL;
-+	int destroy_rc;
- 	int rc = 0;
+diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
+index 3eb0d4c77c87..09acd9e5134a 100644
+--- a/drivers/infiniband/hw/irdma/verbs.c
++++ b/drivers/infiniband/hw/irdma/verbs.c
+@@ -3779,8 +3779,10 @@ static int irdma_reg_user_mr_type_mem(struct irdma_mr *iwmr, int access,
+ 		irdma_free_stag(iwdev, stag);
  
- 	qp->create_type = QEDR_QP_CREATE_USER;
-@@ -1947,9 +1948,9 @@ static int qedr_create_user_qp(struct qedr_dev *dev,
- 	qedr_qp_user_print(dev, qp);
- 	return rc;
- err:
--	rc = dev->ops->rdma_destroy_qp(dev->rdma_ctx, qp->qed_qp);
--	if (rc)
--		DP_ERR(dev, "create qp: fatal fault. rc=%d", rc);
-+	destroy_rc = dev->ops->rdma_destroy_qp(dev->rdma_ctx, qp->qed_qp);
-+	if (destroy_rc)
-+		DP_ERR(dev, "create qp: fatal fault. rc=%d", destroy_rc);
+ free_pble:
+-	if (iwpbl->pble_alloc.level != PBLE_LEVEL_0 && iwpbl->pbl_allocated)
++	if (iwpbl->pble_alloc.level != PBLE_LEVEL_0 && iwpbl->pbl_allocated) {
+ 		irdma_free_pble(iwdev->rf->pble_rsrc, &iwpbl->pble_alloc);
++		iwpbl->pbl_allocated = false;
++	}
  
- err1:
- 	qedr_cleanup_user(dev, ctx, qp);
+ 	return err;
+ }
 -- 
 2.56.1.915.g69d5ec7298-goog
 
