@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644378;
-	b=npp0TdDokzrBPO6BkaRmoS7Vp6zd5di0wdzFNMquNSUuZGglssa5xZlfswRoS/2sRwOv
-	 zaBGtfUiTjyuVxb5AHsC3YhfBjcuuztwEPqKk18s0jWGawER4kqWMutqW+XOg/nMnqA/N
-	 KIrnVc/QV4bU5bBSKhz/zuVY8OSZVZzaeTQlWoN3BT20u+zc17P53ccnT2zs1r/j8dZVp
-	 vKDhKeyXji4hZSCY2p3fsCOPi5noWusFcBVkUbstZzPAchVeZSBuAgHt6TOx4DtEBGPZ7
-	 NLMVPwOadAOm9Eg0gRlcTBhRf5Zq5SLLJsLOC+fDZV0DuBld9/jPv/aD7OElcik6u/A==
+	t=1796644384;
+	b=2e+n8riSqARaZoc7YZV3dtYCVzy7OmK2fFa4Ks2fA6uRdW3Dt2VMw3j4ewFZL4FZ/6Dc
+	 rogg5OevG0spaqaBlf947LOLHlK9F546mOBX6fQxcbk5OFkn8qEW+6CBje5FWRe4ue0ba
+	 zkaS0oju3NxZ2rpdXhdzjxFmfQyYgTtpmcMUVqCGC4G4291bxbfEn9SqEXObD2nWDMQ/q
+	 MLLOqViP3adZYMhsBbUVhPdTH8IgW4uQFmA4cUghO++GGlA3mo+VmZ2l4qZUJbkwc7q9N
+	 AQui2Ca0YG9vlhYZPkBWp/yUl3Vg09H8BU/4gP4Acz73MCy/BGm2O/ixxUWTHPaVNJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644384;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zctYJaGbD27SKhNsmZG7QHzzAIdK8Ou7kscsUawA0CA=;
-	b=w/wpbd9L+/ZzBUZL2T7TVIZMPi+AadGmTQt1ygkw9Q6egMrwubDzvFMe8nduQP5wcE1R
-	 BcGRIoSu8r3JrJpJ/mde4hJ993Ag20lefuIA2fnCko1rZRhaG8UZEqLL0shrE0u53xhxT
-	 rHVuEvqPMv50WKtVDBXEm7TQPbFjrMn3i3v8Nqxr1E8atMAX4HccI5cIcNwWmxTMXsYez
-	 TQ0358NC3fZUXDEXPp61ahR5ho2ZeJNdTBRkQ7KpfncDWEwQrjg6CJ3PLJJgWHUE/3/1Z
-	 pGXoI+jQmoOQmZvjgT5WL0IpGxZcF/MFYch6L6pS5UZn6HikVpIV3lGORl1ldB46Iig==
+	bh=AGlaIMgxf+qeTBrCl6nY4AXOHbUbZPBQCpeMteLHoVk=;
+	b=yRzzKARIxIeHvYl+ByJsky57xAh1EgH5EhoJfhvbFgZudTifETQQX7VQZiQcOxsXILFS
+	 25HEtgDu8gggYHNc5XFtiU5njPtZMxAuogtpgvmB5HhABvELvf4ZUpY/wkK5Zv2xgZd6n
+	 8iLiw0NmDQUgHHjJvavIjP2QZ8flDgZ3AcQ9mgKHcg14mnBtvgBu1CPGTznf2TY/o/lV+
+	 8CfsSrcBGX1JogLV/HHnheNoxRDv0xJ1zo59foh/HPZM2FANS4X+lghzVNZkPGzY7I0MA
+	 /XZTYrzwRUWqh4GVsS5UeZbFVROMUjlJ259vmbtY8q86QtQRapFMZZAn9PeucBXk4Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FoAc2/wb";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cx+saCHt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F351B606A32F;
-	Mon,  7 Dec 2026 11:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB6B606A330;
+	Mon,  7 Dec 2026 11:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoAc2/wb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29C11F00A13;
-	Mon,  7 Dec 2026 11:52:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cx+saCHt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B2EF1F0093B;
+	Mon,  7 Dec 2026 11:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796644377;
-	bh=zctYJaGbD27SKhNsmZG7QHzzAIdK8Ou7kscsUawA0CA=;
+	s=k20260515; t=1796644384;
+	bh=AGlaIMgxf+qeTBrCl6nY4AXOHbUbZPBQCpeMteLHoVk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FoAc2/wb/jIUkN6Bd5HfPtAoFz5Rw45jeaLb2tW9Gt5Xtif6hgxjJ+ox7TMrTBn/2
-	 S5IeImBl4hP0+C3g4iPlQc3AsLc6CufR+t8TzkhD6x5tW5M7vv5M+oZiYfLAa9yUxo
-	 EypZZXwa/4cZ89mmi0PPsDJBIkD4ZZ8WwjJ/A7T9R9TWSLwkEb1NhJ8aeUrQPwbiDr
-	 ugC1Ms2nE2fMzIFoXmD53anvkwBaxBEVHii42OoGabZulTUOn0+KzBWnD4BTs8pSQ+
-	 quJ6rh2Z1bgSPdycW8Y+EUkKX6RtTL6vEARIIOTOj++6c9+pjqWKL7n5K8ukBc45g1
-	 DO8kp0bMgo30A==
+	b=Cx+saCHteeisUitr5KD+7UVwbCkzeJtFmZPq+I31e19KTWSi+qwcZI78DY06z3CDy
+	 IozYhrPwKGr3qkopsgmzF8dz4KDJ6d92p2GM7+84QdcSfLHxYNZwnLaoRlUeF+SO1X
+	 RqnCgTJtAOqh+P8bP/qGtQaoEBvi+umf3CbXZHYO94bMH2qDB9EEW6VlweQVOlRI1W
+	 sEH8W79cD2jc5mwmL2RzMPiBnVRhDAK7R/LcMqbTw2I9oIrZunSYKh3TBAJv7oB6Nn
+	 9XENo7WeY2EpwRC1ChhNJUvoKsSLdMzIsEYp33rr60R8VMdp6NY7Wl8k8CAMw96WX4
+	 zOM+bU/+YcEYQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
@@ -46,13 +46,14 @@ To: lee@kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>,
 	Shiraz Saleem <shiraz.saleem@intel.com>,
-	Sindhu Devale <sindhu.devale@intel.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Mustafa Ismail <mustafa.ismail@intel.com>,
 	linux-rdma@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 09/10] RDMA/irdma: Clear pbl_allocated after freeing PBLE on registration error
-Date: Mon,  7 Dec 2026 11:51:07 +0000
-Message-ID: <20261207115153.2995616-10-lee@kernel.org>
+Subject: [PATCH 10/10] RDMA/irdma: Do not set affinity hint when request_irq() fails
+Date: Mon,  7 Dec 2026 11:51:08 +0000
+Message-ID: <20261207115153.2995616-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207115153.2995616-1-lee@kernel.org>
 References: <20261207115153.2995616-1-lee@kernel.org>
@@ -67,38 +68,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When irdma_reg_user_mr_type_mem() fails in irdma_hwreg_mr() during
-memory region re-registration, the error path frees the newly allocated
-PBLEs without clearing iwpbl->pbl_allocated.  Because the existing MR
-remains alive on re-registration failure, subsequent deregistration or
-re-registration frees the same PBLEs a second time.
+irdma_cfg_ceq_vector() registers &msix_vec->mask as the IRQ affinity
+hint before checking whether request_irq() succeeded.  When
+request_irq() fails, the error unwind frees rf->iw_msixtbl without
+clearing the failed vector's affinity hint, leaving a dangling pointer
+in the IRQ descriptor.
 
-Reset iwpbl->pbl_allocated to false after freeing the PBLEs.
+Check status and return early before calling irq_update_affinity_hint().
 
-Fixes: 5ac388db27c4 ("RDMA/irdma: Add support to re-register a memory region")
-Closes: https://sashiko.dev/#/bug/linux-45c9c298-b6b6-4d24-ab21-0b8045feb2b1
+Fixes: 44d9e52977a1 ("RDMA/irdma: Implement device initialization definitions")
+Closes: https://sashiko.dev/#/bug/linux-5272c2f0-f917-4039-b3c1-86363dd949f6
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/infiniband/hw/irdma/verbs.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/infiniband/hw/irdma/hw.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index 3eb0d4c77c87..09acd9e5134a 100644
---- a/drivers/infiniband/hw/irdma/verbs.c
-+++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -3779,8 +3779,10 @@ static int irdma_reg_user_mr_type_mem(struct irdma_mr *iwmr, int access,
- 		irdma_free_stag(iwdev, stag);
- 
- free_pble:
--	if (iwpbl->pble_alloc.level != PBLE_LEVEL_0 && iwpbl->pbl_allocated)
-+	if (iwpbl->pble_alloc.level != PBLE_LEVEL_0 && iwpbl->pbl_allocated) {
- 		irdma_free_pble(iwdev->rf->pble_rsrc, &iwpbl->pble_alloc);
-+		iwpbl->pbl_allocated = false;
+diff --git a/drivers/infiniband/hw/irdma/hw.c b/drivers/infiniband/hw/irdma/hw.c
+index e71089fd5f56..bee116e763cb 100644
+--- a/drivers/infiniband/hw/irdma/hw.c
++++ b/drivers/infiniband/hw/irdma/hw.c
+@@ -1272,13 +1272,13 @@ static int irdma_cfg_ceq_vector(struct irdma_pci_f *rf, struct irdma_ceq *iwceq,
+ 		status = request_irq(msix_vec->irq, irdma_ceq_handler, 0,
+ 				     msix_vec->name, iwceq);
+ 	}
++	if (status) {
++		ibdev_dbg(&rf->iwdev->ibdev, "ERR: ceq irq config fail\n");
++		return status;
 +	}
+ 	cpumask_clear(&msix_vec->mask);
+ 	cpumask_set_cpu(msix_vec->cpu_affinity, &msix_vec->mask);
+ 	irq_update_affinity_hint(msix_vec->irq, &msix_vec->mask);
+-	if (status) {
+-		ibdev_dbg(&rf->iwdev->ibdev, "ERR: ceq irq config fail\n");
+-		return status;
+-	}
  
- 	return err;
- }
+ 	msix_vec->ceq_id = ceq_id;
+ 	if (rf->sc_dev.privileged) {
 -- 
 2.56.1.915.g69d5ec7298-goog
 
