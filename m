@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653133;
-	b=NZupComno2SfMb+5OMtmmMKRU0fc4Eq4cBsbhuUJxMPb27232zYgSfu/kQQ9nq3bR1aR
-	 HJNwlfvR048XhY9uLgfUpIQTVDwE1vUTVNbypYdrs2r7LV7ut/xQYKGRZxQbRvyInoupK
-	 LqZQcjlT03nPzvGBKXZo2fmGuB5sT/Q92OkxmPKSBFQvdIvMjqjzdmWf1qqqfNRcMiMUB
-	 0S3HGE8dpOlA9aiKjIRc0er0xq0/Fpac0aqr2tqvyfActYGxA7dcksr2V0T/XEhsDmtoZ
-	 ow/aaqn6nY/9r16nJYX1ejmCHmyDyBfP38W+HRPdW3vuZJfKsUg96j/I0w+g7wjeQmg==
+	t=1796653742;
+	b=mpUu/cYxt2Xp+Z0mpDOCKghKrn1sQaIetTpdF8FuiqoIto4jjuLGcDjULJiq6ozG7JZv
+	 y4+Mvb1FjDw72i5XYmpo3c0x1DmFdhioDjv5A0ZREcrk75avJGJZ1RtQ/skxlkXe9Qx3z
+	 TX9g1qqB58lTodY/DsCiDqKiXfRH1LjHsbP7B6HkmieIz7TgDscAUxZuAU3a12cvtxav/
+	 pv9asHHAV6nUXENJX8YdxjNH4ieAuHv6ouWlQbkC0/1i7yCrGTOyQj9uF5H3ZiZo0XZak
+	 3sr4OSdke7hiYO7NH9EXXfA7WjbzawJqMpJmXOYiyYZEpeU5GS5HR6CXHebDbC6iEwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653742;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=I9w7sGs7C3PPgUlxZNUsUWcHp6F9A1Eys55k+baiDPE=;
-	b=3tMqaphaTta1PF4CQBdvyJxGnqdIqttHEAOMf9E+Gks/O3F5zenTLj20URvEJiH8VE2I
-	 mO+rICQUf7TWHwJ1BSTH2E43zEEqrydl5Gyt+61593wQOQN3/ifDbQLHF9ZUXoBBlm198
-	 wJkK3E2HL8qv64NFQrGQJWlRsPLSevGoYjLMXrfntMp9TVW+SjbGB8TCKUIuMX+9XbE8x
-	 ICryACmiQ07icgOVqmAPZv/60xEG4uZDoTBqMRcwQ+ZdVGMmIHO3onnvO+VZX0+DHLHGd
-	 3rMPhs+JlAF4cq42Krbj/59gPh9C1FLrlUPdkbyDmKgFa7HVusOifSnjcrht43lK3ZA==
+	bh=kkVDRxg6qOGUqxiR1yFHYHfMsTyFr19Jgj/+ZuC65oc=;
+	b=Fk9JQ7xJTv0WHBdzcRfjwic1OBT9HeK5quRhAK84jPH/q3SII9sxQR0oeX4F+g3KOB57
+	 iadYYAyVe0BhTxeDX3/Vu7E2S1XL463RxExJuIBGTNa8y9nG0cKAFxkbNrEW6qMe+eNgs
+	 HzxMDl7uXHRHrnSiaFRPyWnCFaFInTWAjQVdhSlT5Dsd/FWHo7dfRzA5z8gzBf/U0UdwD
+	 YaM80DCvhV8yRUVM5yk/kHIDPTN+ff4/lQnJEbGwqYabys/zmbVy4qraDefqI9uc4z34L
+	 oWc12J2IgwgHKkFskIyjPlNwO4HLETZ+F+NozOzrxF6EwoP85rTQPTsv2Z1b3TGIMFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVGbdyc1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDb53DkP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E964C606A31D;
-	Mon,  7 Dec 2026 14:18:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C09E606A31D;
+	Mon,  7 Dec 2026 14:29:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVGbdyc1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C7F1F0093B;
-	Mon,  7 Dec 2026 14:18:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDb53DkP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C461F00A13;
+	Mon,  7 Dec 2026 14:29:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653132;
-	bh=I9w7sGs7C3PPgUlxZNUsUWcHp6F9A1Eys55k+baiDPE=;
+	s=k20260515; t=1796653742;
+	bh=kkVDRxg6qOGUqxiR1yFHYHfMsTyFr19Jgj/+ZuC65oc=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=AVGbdyc1t7q47t5gqwJzirE/pPY3h24XbexF6iaVhN/29ke/SOt58eeF1nnD4eUwU
-	 eSmCh0TqAgrL9GkIR29r289fg+j3FakdPbzhF8K5ScB/SaJkB2kXJXn8eBumR3BzJX
-	 RgP8TRwEGdyeIp9UVHkIi1Z239BJWH7KJtKdq6DnbVuN7PPhf9tDpq3jnQzmEO188N
-	 JO6lrrZUvP1Y6XFYzaB+igXbLUCyVmyzv+UjHmWv9UmdVsUDm04vxPe0omexlBNBxa
-	 TEilGrO3TmWp+majKVG7nF49GSsF0YQyjTV7x3qISUgD1Jq9RYNOt9B2G0Bi+peuRz
-	 NFXSbN2z1/JDA==
+	b=EDb53DkPGdOifSi2Xb5R2y4rG0NeZCBNQzaASqdrc6Wb1U/7x6pH81+hmoyFZK00x
+	 oyOr5Lv/x/fduqlbslqNhBHWibEOPoQi+C810BzXemgfoX7S7sMfpmpTW+jO807ILo
+	 D1RN0r7+j/6Gnk+imlUS9i9GkHdvtGYpzvnZJSlPom0ZT8K6Ov2hA2UpPaVGOLjeFN
+	 xdiI0gqyeJeFxIDvP6rjh5UO3N92CLG+CnQT+DKx2mBEJBTrNcHQxZ8QH4T4OBisrB
+	 8PXmKl9SXT5c3HM6tN/Bu/bpLE0jdSZOB7BPLJdD4XXN5Fm5RNKgpWM6JX0OvGmO1Z
+	 qjCZhssItpwQw==
 From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
 To: Magnus Karlsson <magnus.karlsson@gmail.com>
 Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
@@ -66,14 +66,14 @@ Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
  (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
  linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
  Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 05/15] xsk: Back a queue's page pools with
- UMEM chunks
-In-Reply-To: <CAJ8uoz2-DN_O1pX8ANmf=Rjpvi3e_s6WdDexeqynPxAxbpsGZQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v2 06/15] xsk: Deliver packets and return
+ chunks explicitly
+In-Reply-To: <CAJ8uoz3V+yzr9yGPmMc_g2zABnWzoRsb0bk2L-_b0n0Z41+8XQ@mail.gmail.com>
 References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-6-bjorn@kernel.org>
- <CAJ8uoz2-DN_O1pX8ANmf=Rjpvi3e_s6WdDexeqynPxAxbpsGZQ@mail.gmail.com>
-Date: Mon, 07 Dec 2026 15:18:49 +0100
-Message-ID: <87o6axxjg6.fsf@all.your.base.are.belong.to.us>
+ <20261204162723.755897-7-bjorn@kernel.org>
+ <CAJ8uoz3V+yzr9yGPmMc_g2zABnWzoRsb0bk2L-_b0n0Z41+8XQ@mail.gmail.com>
+Date: Mon, 07 Dec 2026 15:28:58 +0100
+Message-ID: <878q21xiz9.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -88,37 +88,91 @@ Content-Transfer-Encoding: quoted-printable
 
 Magnus Karlsson <magnus.karlsson@gmail.com> writes:
 
-> On Fri, 4 Dec 2026 at 17:29, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wro=
+> On Fri, 4 Dec 2026 at 17:30, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wro=
 te:
->> diff --git a/net/xdp/Makefile b/net/xdp/Makefile
->> index 30cdc4315f42..add6c7a7dec4 100644
->> --- a/net/xdp/Makefile
->> +++ b/net/xdp/Makefile
->> @@ -189,6 +193,12 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
->>         if (force_zc && force_copy)
->>                 return -EINVAL;
+
+>> diff --git a/include/uapi/linux/if_xdp.h b/include/uapi/linux/if_xdp.h
+>> index 60f01759a1d4..a319e8d83a97 100644
+>> --- a/include/uapi/linux/if_xdp.h
+>> +++ b/include/uapi/linux/if_xdp.h
+>> @@ -182,12 +185,20 @@ struct xdp_desc {
 >>
->> +       /* Explicit return lets the kernel place the packets, which is
->> +        * neither of the classic modes
->> +        */
->> +       if (umem_flags & XDP_UMEM_EXPLICIT_RETURN && (force_zc || force_=
-copy))
->> +               return -EOPNOTSUPP;
+>>  /* Flag indicating that the packet continues with the buffer pointed ou=
+t by the
+>>   * next frame in the ring. The end of the packet is signalled by settin=
+g this
+>> - * bit to zero. For single buffer packets, every descriptor has 'option=
+s' set
+>> - * to 0 and this maintains backward compatibility.
+>> + * bit to zero. Single buffer packets never set it, and this maintains
+>> + * backward compatibility.
+>>   */
+>>  #define XDP_PKT_CONTD (1 << 0)
+>>
+>>  /* TX packet carries valid metadata. */
+>>  #define XDP_TX_METADATA (1 << 1)
+>>
+>> +/* Flag on an RX descriptor of an XDP_UMEM_EXPLICIT_RETURN UMEM: the
+>> + * kernel is done with the UMEM chunk of the descriptor, and puts nothi=
+ng
+>> + * more in it. The chunk is userspace's again. An empty descriptor at t=
+he
+>> + * chunk carries only this flag, when the device let go of the chunk af=
+ter
+>> + * its last buffer.
+>> + */
+>> +#define XDP_RX_CHUNK_RETURNED (1 << 2)
 >
-> Just some food for thought and not something to address for this patch
-> set: would it make sense to have an "emulated" copy mode for your new
-> mode at some point in time, or could we just defer any copy use-case
-> to the legacy mode that exists today? Is there a use case for it
-> except "nice to have the exactly the same programming model for both
-> modes"? We do not want to add pointless code. The complexity seems to
-> be significant, but I have not looked into this at all.
+> I like the names here now. Much clearer.
+>
+> One nit here is that I do not think we need to mention driver specific
+> stuff in this file. It is fine to just say "An empty descriptor can
+> carry only this flag", "It is possible to get a descriptor back
+> without a packet (len =3D=3D 0) but with this flag set", or something like
+> that. The reason why is not important to the user.
 
-Looking back, copy mode was mostly introduced because implementing full
-XSK zero-copy support in drivers was so much work. Since ER already
-reduces that driver effort to a minimum, a copy mode for it feels
-redundant. It would essentially just be reinventing AF_PACKET. It could
-theoretically be added later if a strong use case emerges, but we'd need
-to think it through carefully, and definitely not now.
+Good point! I'll fix that.
+
+[...]
+
+>> diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
+>> index 0e33fd4d9fd5..f7db0d6f788a 100644
+>> --- a/net/xdp/xsk_mp.c
+>> +++ b/net/xdp/xsk_mp.c
+
+>> @@ -39,9 +64,11 @@
+>>  /* Chunks a refill tops up to with released ones */
+>>  #define XSK_MP_RESERVE 32
+>>
+>> -/* &net_iov.mp_state: whether userspace or the kernel has the chunk */
+>> +/* &net_iov.mp_state */
+>>  enum {
+>> +       /* Userspace has the chunk */
+>>         XSK_MP_USER,
+>> +       /* The kernel has it */
+>>         XSK_MP_LENT,
+>>  };
+>
+> I think it would be much clearer with XSK_MP_KERNEL instead of LENT.
+> What do you think?
+
+Indeed!
+
+> A nit is that the comments could go into the patch that introduces
+> this enum, patch 5 I believe.
+
+ACK, will fix!
+
+>> @@ -182,6 +221,104 @@ static u32 xsk_mp_take_released(struct xsk_mp *mp,=
+ struct page_pool *pp,
+>>         return n;
+>>  }
+>
+> Really nice that you managed to get rid of the locking. Just cross my
+> fingers that it will survive Sashiko :-).
+
+Magnus, don't jinx it!!!
 
 
+Thanks for taking a look!
 Bj=C3=B6rn
