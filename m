@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663729;
-	b=FKm7RY69khZkx+UYvGpMmB2dMBSyv7HxDDwYI1TulFoqxUc3+AwPt1ycJNCHO2U0zNGa
-	 fWIVhkrTFwrwZQYaNERQ7lqYn8C4YYH+X8/cNddM0xSmoBB0wCt0sPyKuorkV2mL5OEB+
-	 P0vRbhls5MiOr2q8M+c+PrmDYogKBETDjJkrmqY4D73Ao9Jq/+9E195aH96WPq5mXnzef
-	 y03FQAOgL4jqBWyU5QE+UdFVmWvxGG2QCxpBwSKq3YgVPiPMNDooDaG2zVi9XW5LbPi2y
-	 5AsHhc1tWNb3QgSWc6XuIBtxSfzW1zL1u0Bs69wdMoztG5vv/24eHASL/8juhgY9IKQ==
+	t=1796663730;
+	b=sC9xW6t6wZ8g6K22/n4BT5hr+3dpfeur7xAXV5noRVA54WK3TQcIcbAPO+i3rBYYDNUY
+	 kGglNUdM6D/KYGICNiO6K43RH/wM+WzXFDtqlSEj2gGPHncbusX7iA66sB/DWJNZhc8xY
+	 K3Wm6aWWtPoM8yxux+6+bREluj2rYcqHDhXNdXYaP6zBzMsTFQejksu6vgEXpcCmQ2N+D
+	 0bJTyZJyKrTiEM4ExNFGC8y08JpivX6QDGzI4asFHp2v8gauXvBRmEsi5sbZgOCPqt9F0
+	 lrDFEZXo371+jrBu3430k83d/ousdtQN7AX99pmU2bNL7q9FZHLMdwGfJ3sNDDlFRIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663730;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OyW3Zk967e3YFr6uD/Sq4WGA0LHu/KSwF73mnAk7rjw=;
-	b=Bnc/U+pZNvK4PJZo3GbXHRFXX9zMQLI0y5wykZfknSUR+Te+zY71Kzb5sZB4C5wpOCR+
-	 YHW0VUvMH8QIc4LhF1UoQFrlqcU1nSyxbwPNdTveQpjj3DQTxZPNz+WD4Yx3jYHiMXnsg
-	 IRIvoBc7mj84/rKGQOVicXuZohKrmH+fgFXVj3JAausw2L8ww/yYR/ORVkinjp/uBG1wb
-	 sHPt+G/+L86LBKTNA2hmMP+UJEFutqLoC0ubzbQp66RhBLFqq8B1Xz7Z0+cUE8/WYeAvu
-	 xogli767jXHyOX6P/K0otvnpvahVPROYSUlaDkwSOUXJqNRrt4/1ZAWXUh36vV8wZ1Q==
+	bh=ganPMhtx+sxkLnH0HQPuF7IdRORFOxiZ33xdMFVOnOo=;
+	b=I79X4opnDw1qW1Tv+WL9bIGRdLqGBa4vpVCrcMrAJuSS+0NW/81IxFIGqVMYV3+DryBH
+	 FnARrgGcUN0iUyg0gOS0ZLI+Ga3vn57rvIocwdF1xVXqFEBQFZOyUaEiWc2xGx+/Vamiv
+	 F13OOWn6pBw92FG3lrM7Eee1VosUZu9Rav0GPAof15idyV5jbPkCZPIWLBP0WFIgl6Bqu
+	 FGlsB6EWL4utte2xjNMyTlS//AVp5UC9hXnwIG9mRbOibXhvMiE3kbkoaZNa5oSKBRLth
+	 h2T+CJnIW0yrX99Bth3dEUnHlPNLa/j8yq6SHE1DiEbjJP7yY/ypOk1rbCtnNAM7rgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1I9wxml;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IF9D2lCU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B314606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F421606A330;
 	Mon,  7 Dec 2026 17:15:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1I9wxml
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFE851F0093B;
-	Mon,  7 Dec 2026 17:15:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IF9D2lCU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D5EB1F00936;
+	Mon,  7 Dec 2026 17:15:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796663729;
-	bh=OyW3Zk967e3YFr6uD/Sq4WGA0LHu/KSwF73mnAk7rjw=;
+	bh=ganPMhtx+sxkLnH0HQPuF7IdRORFOxiZ33xdMFVOnOo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D1I9wxmlWRKmg8BxqBcaZbkXYqMjhHHGrBP5CmA/zrQJy6ttp4tjjwMaB4r73dOsT
-	 t+iBA0VXUAvrgKWOSCKMAwmj2Hg2GDWPp5CjQVFz9hy2MTfBEgRPWm1XhWp1W8NqHF
-	 w4JzzaIpTCL6u0FIgGz1nw27YsMUXIKfkWFTVuFUN2fe/NyZnrkX+AKH7p47w3DF4U
-	 Be+k2x96pf1FckQSvp2oI/SeeRfaL7LvoUQRW9Vd/Q6Yp8CRv2Yv549CuFO2Uv2AZo
-	 1hW7n7cB1TXMdDbKLGHyYW26rcUTXC5f9qjJqwEIGDDKVPjDT8grca0droMANowocr
-	 Rsay7D3GiNxdg==
-Message-ID: <sashiko-outbox-254568@kernel.org>
+	b=IF9D2lCUl+QsqDN8i76TvXc2S7D639rsVle4wViXIDbrgnxuCD3DPL4equnKrTDp/
+	 z6mswBFiWJ24EhBV15trRmXbivZmNEN/bOuvdC3wuR0lMXGPWfdRIE9iVCI8to6iLo
+	 f9WqKFrss6AscNRj5WtossXJqIjjzjv+6EpMYCKYqAF3wIp7LjOLEyvew3TkTZCN8d
+	 ovWbHkFaFHd2iKcoFR9wAxBpWnKOVgEX+N7eGeTP3m/snRK9cu5gjgispKQkO65bYl
+	 vbwdXEhZ9ehCTuvYj06grmjLR3v4f7T+CK7yM+RhEh937gyAhnBvZCgzWSNjoB0ah9
+	 AMKLZ4YFiRycw==
+Message-ID: <sashiko-outbox-254570@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v6 1/3] xfrm: unclone the header before the
- offload path sets SKB_GSO_ESP
+Subject: Re: [PATCH net-next v6 3/3] selftests: net: check TCP IP IDs across
+ tunnels after GRO and GSO
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Julius Bairaktaris" <julius@bairaktaris.de>
 Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261206165742.2696132-2-julius@bairaktaris.de>
+In-Reply-To: <20261206165742.2696132-4-julius@bairaktaris.de>
 References: <20261206165742.2696132-1-julius@bairaktaris.de>
- <20261206165742.2696132-2-julius@bairaktaris.de>
+ <20261206165742.2696132-4-julius@bairaktaris.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:15:28 +0000
+Date: Mon, 07 Dec 2026 17:15:29 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,69 +61,118 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] xfrm: premature skb_header_unclone() before xfrm_output_gso()
-  fallback
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] selftests: net: unaligned 32-bit accesses in tcp_fixedid.c
+- [Low] selftests: net: race on RESULT after async kill in capture()
 --
 
-commit bbc3815ae59ce422611dee6744bbcd78f1aad6d7
+commit 9cb1d41edbaf44d93ca942151c1ee4b6d34eb85e
 Author: Julius Bairaktaris <julius@bairaktaris.de>
 
-xfrm: unclone the header before the offload path sets SKB_GSO_ESP
+selftests: net: check TCP IP IDs across tunnels after GRO and GSO
 
-This commit calls skb_header_unclone() on GSO packets in the ESP offload
-branch of xfrm_output() before SKB_GSO_ESP is ORed into
-skb_shinfo(skb)->gso_type.
+This commit adds the tcp_fixedid selftest to verify that IPv4 IDs of
+GRO-merged and software-segmented TCP streams are preserved across IPIP,
+GRE, VXLAN, 6in4, and netdevsim-offloaded ESP tunnels.
 
-> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index 60ffe9549c094..f4419ff8dda03 100644
-> --- a/net/xfrm/xfrm_output.c
-> +++ b/net/xfrm/xfrm_output.c
-> @@ -796,6 +796,13 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->  	if (xfrm_dev_offload_ok(skb, x)) {
->  		struct sec_path *sp;
-> =20
-> +		/* SKB_GSO_ESP goes into the shared info */
-> +		if (skb_is_gso(skb)) {
-> +			err =3D skb_header_unclone(skb, GFP_ATOMIC);
-> +			if (err)
-> +				goto error;
-> +		}
+> diff --git a/tools/testing/selftests/net/tcp_fixedid.c b/tools/testing/se=
+lftests/net/tcp_fixedid.c
+> new file mode 100644
+> index 0000000000000..65ad0e1dbe9cc
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/tcp_fixedid.c
+
+[ ... ]
+
+> +static int do_tx(int fd, struct sockaddr_ll *sll)
+> +{
+> +	unsigned char buf[ETH_FRAME_LEN + 128];
+> +	struct iphdr *oiph =3D (struct iphdr *)(buf + sizeof(struct ethhdr));
+> +	int b, s, i =3D 0, n;
 > +
->  		sp =3D secpath_set(skb);
->  		if (!sp) {
->  			XFRM_INC_STATS(net, LINUX_MIB_XFRMOUTERROR);
+> +	for (b =3D 0; b < bursts; b++) {
+> +		for (s =3D 0; s < segs; s++, i++) {
+> +			uint16_t id =3D fixed_id ? FIXED_ID : INCR_ID + i;
+> +			uint16_t oid =3D fixed_outer ? FIXED_ID : OUTER_ID + i;
+> +
+> +			build_eth(buf, dmac);
+> +			if (vxlan) {
+> +				struct udphdr *uh =3D (struct udphdr *)(oiph + 1);
+> +				uint32_t *vx =3D (uint32_t *)(uh + 1);
+> +				unsigned char *ieth =3D (unsigned char *)(vx + 2);
+> +
+> +				build_eth(ieth, inner_dmac);
+> +				n =3D sizeof(struct ethhdr) +
+> +				    build_tcp(ieth + sizeof(struct ethhdr), i,
+> +					      id);
+> +				memset(uh, 0, sizeof(*uh));
+> +				uh->source =3D htons(VXLAN_PORT + 1);
+> +				uh->dest =3D htons(VXLAN_PORT);
+> +				uh->len =3D htons(sizeof(*uh) + 8 + n);
+> +				vx[0] =3D htonl(0x08000000);
+> +				vx[1] =3D htonl(42 << 8);
+
+[Severity: Medium]
+Can these pointer casts cause unaligned 32-bit accesses on strict-alignment
+architectures?
+
+Adding sizeof(struct ethhdr) (14 bytes) to buf places oiph at 2 mod 4 when
+buf is 4-byte aligned, so 32-bit writes in build_ip(), build_th(),
+build_tcp6(), and vx[0..1] hit unaligned addresses.  On architectures such
+as sparc64 this causes SIGBUS crashes, and fails under UBSan.
+
+The same issue occurs on the receive path for VXLAN frames: find_tcp()
+advances the 4-byte-aligned outer l4 pointer by 30 bytes (UDP, VXLAN, and
+inner Ethernet headers), leaving do_rx() reading th->seq from a
+2-byte-aligned struct tcphdr pointer.
+
+Aligning oiph to 4 bytes in buf and using memcpy() for unaligned 32-bit
+fields such as vx and th->seq would avoid this.
+
+> diff --git a/tools/testing/selftests/net/tcp_fixedid.sh b/tools/testing/s=
+elftests/net/tcp_fixedid.sh
+> new file mode 100755
+> index 0000000000000..f161ec9aa2119
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/tcp_fixedid.sh
+
+[ ... ]
+
+> +capture() {
+> +	local f=3D"" o=3D""
+> +
+> +	[ "$3" =3D fixed ] && f=3D-f
+> +	[ "$4" =3D fixed ] && o=3D-F
+> +	[ "$4" =3D incr ] && o=3D-O
+> +	: > "$RESULT"
+> +	ip netns exec "$1" "$TX" -R -i "$2" -c "$TOTAL" -w 3000 $f $o \
+> +		> "$RESULT" &
+> +	CAP_PID=3D$!
+> +	if ! slowwait 10 grep -q ready "$RESULT"; then
+> +		kill "$CAP_PID" 2>/dev/null
+> +		echo "not bound within 10 s" > "$RESULT"
+> +	fi
+> +}
 
 [Severity: Low]
-Does calling skb_header_unclone() here unnecessarily expand the head of
-encapsulated GSO packets that fall back to xfrm_output_gso()?
+Can the background receiver overwrite the timeout message in RESULT?
 
-Further down in xfrm_output(), encapsulated tunnel-mode GSO packets
-return early without modifying gso_type:
+capture()                         tcp_fixedid -R
+slowwait 10 times out
+kill "$CAP_PID"
+echo "not bound..." > "$RESULT"
+                                  printf("ready\n")  <-- writes at offset 0
+                                  (terminated by SIGTERM)
 
-net/xfrm/xfrm_output.c:xfrm_output() {
-	...
-	if (skb_is_gso(skb)) {
-		if (skb->inner_protocol && x->props.mode =3D=3D XFRM_MODE_TUNNEL)
-			return xfrm_output_gso(net, sk, skb);
+Because the receiver's stdout is redirected with > "$RESULT" (without
+append), it holds an open descriptor at offset 0.  If it prints "ready"
+after echo truncates RESULT and before SIGTERM terminates it, the first
+6 bytes are overwritten, turning the diagnostic into "bound within 10 s".
 
-		skb_shinfo(skb)->gso_type |=3D SKB_GSO_ESP;
-		goto out;
-	}
-	...
-}
-
-When a header-cloned encapsulated GSO packet hits a tunnel-mode offload
-SA, xfrm_output_gso() segments it and immediately frees the skb via
-kfree_skb(), wasting the pskb_expand_head() allocation and adding an
-extra -ENOMEM drop path.
-
-Moving skb_header_unclone() into the existing skb_is_gso(skb) block
-right after the xfrm_output_gso() return would avoid both the wasted
-allocation and the duplicate skb_is_gso() check, as the error label's
-kfree_skb() already cleans up sec_path and the xfrm_state reference.
+Waiting for CAP_PID to exit before writing to RESULT (for example using
+kill_process from lib.sh) would avoid this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206165742.2696=
-132-1-julius@bairaktaris.de?part=3D1
+132-1-julius@bairaktaris.de?part=3D3
