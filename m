@@ -1,80 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796610548;
-	b=Fib7frCdRHLLUCqpAgOi8byrl8Z/oeq4+52nKD0uCSs5CEGd4QLLkrz+HzfTt3MrPtU6
-	 L2l5TcgcTJ9mYMfay5t2o7F4qGLSXrE6meA1/pvk65zFlE1+3tepip0YCLGz2N0uEl5Jj
-	 4WWqjJMhRIId6Qs2GKs/5xmM5uegR4bFmhVgpAdkXiqb6KiuMz1dhK0DyOm7uYC6G4XrI
-	 vUBVD/A9QGwctOaSUdltNyL5HngkgRCtpU/lOPtidZiliZGTadCTewWHaFt6XnjBG7s0U
-	 mpVhPmfdpB9thy4T6T6QWNtDXKulMjXpX3sEh96MIdnTpfNYLhVQAL8wKoZfQpFFoxA==
+	t=1796622526;
+	b=qMBAAPOkfWWw+1Lb8Qrs2AZ+emPZwMxFDYKYWmNCSaDqkCMDvwS9YfiQbcey2c+tJJce
+	 GAjr3FBzGxJw+2J8fWMQXrjjWVIclaJXNQPAS8ZcwO4Mo8TS72/z+WSDmuFfvxGxrgNCD
+	 DO8pm7eHBy5c2OOueDO1HTPcdnlz1hbNKAG7zFd/1wCEqXPB0jj/cwimyQxOBL4vnPO0w
+	 iYjJ6NfAkZbiqLlQV9SVlJMFtLlQDdTKVZb+H/6jz8JHz5ud4FSrMRYTkhn4BjDdqoV1v
+	 BTpQhLuS7dr619d0b1NkMQUv5KzoJzntFKU7lBoOWngaVIKT2xOwka+Wo6KU/dlkttA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610548;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=Vc7cLtzCIbzeT1TC+URkGxuh2dvvnxgseJdP060YGrs=;
-	b=1kPTV++JxzHkdUnzHxNDbbpgMIeJmYNrGcdPHZZ7GfLRyXA1/0PP3VyYlmT64RHraA5c
-	 PUaAhU41IueCNl81v1b+D46ozRph+/R38Wi7Uc/tUMEpPqI5FcrOvGJO73KXXSkA5Ee5U
-	 a2PjSgC2hoaWmqZVY4ebHbxBOwe/UjVBLJgAmkY/FPSR+MhMNs0dZInLzXsqK8fRpQYxO
-	 mFBS0ZUDj1Q3MJsNaPEmi2isCYKCadZhoeC7yTDZaHENbI9201kXKfBWH6oJS+zANFUeA
-	 L7BqhNp486vgCDVUDcwHldCYS0t4y1t4tVUDu73rR5N2bL7H30Sasr5EPnw+2gSzt7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622526;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=j0+TwDGWTb3ywMo6/MhLYCkQ9kum9qYK3XXXlHz49GA=;
+	b=C9+BA9SPPkK7a+WhREeROnnTde53psRj80rqYBOd+c2PEmP4odDuSGEoDc0RU5m0+wkg
+	 zwSw3xBUzTG+3ao3TnQOFMc73Kpc8w7BtNhxJuEGdXNhsXTPscx6DD66mVKldUzGsU+bU
+	 ka0GP65ZUjjcNFP0CXrhxbqY1uICWR7f+MQ3tudbbUqpE4NlHx4xn3szUsatO4STkxb3H
+	 sde5KYmctoTe1bUUp6ojVeHz6ORo+Py7CrWgpT+2EYKfUwTsgLIDcpEgwOdMnhY2QC5YX
+	 PqB7IF5sPxYMJtjXtGb4dRI+yuvaKcQZXxLC4MjK5xjamo0Xo+lrFVK7pCjdkODMKcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="W7BO/Rjz";
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=m0ivYsdg;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DEB7606A69D;
-	Mon,  7 Dec 2026 02:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DEB7606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A634606A31D;
+	Mon,  7 Dec 2026 05:48:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A634606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=W7BO/Rjz
-Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 397BE20B7185;
-	Sun,  6 Dec 2026 18:29:05 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 397BE20B7185
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=m0ivYsdg
+Received: from kali.mshome.net (unknown [4.213.232.16])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 27CD320B7179;
+	Sun,  6 Dec 2026 21:48:38 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 27CD320B7179
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796610546;
-	bh=Vc7cLtzCIbzeT1TC+URkGxuh2dvvnxgseJdP060YGrs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=W7BO/RjzSSOknpZD47Ajxknwuwp/77AQBwIE3NzMkCxQTi6JsFcCJxmO/oD3U9LoF
-	 BJzw4f2aHp7NrRS9JjgvD7goZsYMT+0O6IMVXJqGFA6p4pguzVYA89CQ3cX7SEmggJ
-	 GmploknMyb31iTVzukPdxGR2XOJcEW77ix+ZVrJU=
-From: Wei Hu <weh@linux.microsoft.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: longli@kernel.org,
-	kotaranov@microsoft.com,
-	kuba@kernel.org,
-	davem@davemloft.net,
-	pabeni@redhat.com,
-	edumazet@google.com,
-	andrew+netdev@lunn.ch,
-	jgg@ziepe.ca,
-	leon@kernel.org,
-	haiyangz@microsoft.com,
+	s=default; t=1796622523;
+	bh=j0+TwDGWTb3ywMo6/MhLYCkQ9kum9qYK3XXXlHz49GA=;
+	h=From:To:Subject:Date:From;
+	b=m0ivYsdg6NLpTNXJkTtONw8Sl0DDqalzX0YbBbsttPpJ3kRZAz/NCXow7nhNch2yB
+	 6OX4Sua1xpQc6C4tvcUtC4xGMSVo0PtsB9+BpFmqkXmEQ6HLKYeeBD/WPpIWiQwQKS
+	 MuUfw5QXzHqvXxyzArh2ptvdlssFQTCMTeBsQ2R8=
+From: Sahil Chandna <sahilchandna@linux.microsoft.com>
+To: haiyangz@microsoft.com,
 	wei.liu@kernel.org,
 	decui@microsoft.com,
-	shradhagupta@linux.microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	kotaranov@microsoft.com,
 	horms@kernel.org,
 	ernis@linux.microsoft.com,
-	stephen@networkplumber.org,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
 	gargaditya@linux.microsoft.com,
-	kees+treewide@kernel.org,
-	kees@kernel.org,
 	mawasthi@linux.microsoft.com,
-	weh@microsoft.com,
-	edumazet@kernel.org
-Subject: Re: [PATCH net-next v13 5/5] net: mana: use the reported HWC queue depth
-Date: Mon,  7 Dec 2026 02:29:01 +0000
-Message-ID: <20261207014110.hwc-v13-sashiko-p5.weh@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179644540466.3146.14682429380154028120@kernel.org>
-References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.5@linux.microsoft.com> <179644540466.3146.14682429380154028120@kernel.org>
+	leitao@debian.org,
+	linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rdma@vger.kernel.org
+Subject: [PATCH net-next v2] net: mana: Add CQE polling as first level TX timeout recovery
+Date: Sun,  6 Dec 2026 23:48:20 -0600
+Message-ID: <20261207054831.3262209-1-sahilchandna@linux.microsoft.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -86,28 +75,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 5, 2026, netdev-bot+sashiko@kernel.org wrote:
-> Does this now fail the whole probe on the depth-one bootstrap
-> channel?
+The current mana_tx_timeout() handler unconditionally schedules a full
+port queue reset (detach/attach) whenever the TX watchdog fires. This is
+unnecessary for transient stall scenarios where the TX completions are
+already in the TX CQ and only the notification for that CQ did not reach
+the driver, for example, because the CQ was not re-armed.
 
-Yes. In v13 a missing or zero initial depth or message size returns
--EPROTO before the driver even tests the bootstrap channel. Upstream
-does not require those reports to try depth one. I've fixed this in
-the v14 respin.
+Implement a graduated recovery approach: on a queue's first TX timeout
+(or when its previous timeout was more than 2 * watchdog_timeo ago, 30
+seconds for MANA), schedule NAPI on the stalled queue's TX CQ. This
+triggers mana_poll_tx_cq() through the normal NAPI path, processing any
+pending completions and recovering the queue without a queue reset.
+This polling drains TX CQ once, but does not recover lost MSI-X
+on parent EQ.
 
-An incomplete initial report now skips the depth upgrade and tests the
-existing channel. A missing size uses the allocated bootstrap buffer
-size in that direction only. For example, if MAX_REQUEST is absent but
-MAX_RESPONSE is 1024, the VF can receive up to its 4 KiB buffer size,
-but it still cannot send more than 1024 bytes. If the bootstrap test
-fails, its error is returned and the channel is not published. Checks
-on a rebuilt channel are unchanged.
+If any subsequent TX timeout fires on the queue within 2 * watchdog_timeo
+of the previous one, or in case multiple queues are stalled, escalate to
+existing port-level detach/attach reset as the CQE poll did not recover
+the queue.
 
-The host regression reproduced the rejection on the submitted v13 and
-passed on v14, including the asymmetric case above and an injected
-bootstrap test failure. This was not a hardware test.
+Add a tx_timeout_cqe_poll ethtool counter for the number of CQ polls.
 
-Thanks,
-Wei
+Co-developed-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
+Signed-off-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
+Signed-off-by: Sahil Chandna <sahilchandna@linux.microsoft.com>
+---
+Changes in v2:
+- Track last_tx_timeout per queue and use 2 * watchdog_timeo instead of
+  2 minutes.
+- Escalate to port reset when multiple TX queues are stalled.
+- Clarify commit message on per-CQ notification vs lost EQ MSI-X.
 
-pw-bot: cr
+v1: https://lore.kernel.org/all/20261112105752.978446-1-sahilchandna@linux.microsoft.com/
+
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 60 +++++++++++++++++--
+ .../ethernet/microsoft/mana/mana_ethtool.c    |  2 +
+ include/net/mana/mana.h                       |  2 +
+ 3 files changed, 60 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3e1a..7c08a49ae9f4 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -959,11 +959,37 @@ static int mana_change_mtu(struct net_device *ndev, int new_mtu)
+ 	return err;
+ }
+
++static bool mana_tx_multi_queue_stalled(struct net_device *netdev)
++{
++	struct mana_port_context *apc = netdev_priv(netdev);
++	bool queue_stalled = false;
++	struct netdev_queue *nq;
++	unsigned int i;
++
++	for (i = 0; i < apc->num_queues; i++) {
++		nq = netdev_get_tx_queue(netdev, i);
++
++		if (!netif_xmit_stopped(nq) ||
++		    !time_after(jiffies, READ_ONCE(nq->trans_start) +
++					 netdev->watchdog_timeo))
++			continue;
++
++		if (queue_stalled)
++			return true;
++
++		queue_stalled = true;
++	}
++
++	return false;
++}
++
+ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+ {
+ 	struct mana_port_context *apc = netdev_priv(netdev);
+ 	struct mana_context *ac = apc->ac;
+ 	struct gdma_context *gc = ac->gdma_dev->gdma_context;
++	struct mana_tx_qp *tx_qp;
++	unsigned long last;
+
+ 	/* Debug knob for bringup/qualification: when set, log the timeout and
+ 	 * skip the reset so the failing state is preserved for telemetry.
+@@ -980,11 +1006,37 @@ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+ 	if (test_bit(GC_IN_SERVICE, &gc->flags))
+ 		return;
+
+-	/* Note: If there are pending queue reset work for this port(apc),
+-	 * subsequent request queued up from here are ignored. This is because
+-	 * we are using the same work instance per port(apc).
++	if (!apc->port_is_up)
++		return;
++
++	tx_qp = apc->tx_qp[txqueue];
++	last = READ_ONCE(tx_qp->txq.last_tx_timeout);
++	WRITE_ONCE(tx_qp->txq.last_tx_timeout, jiffies);
++
++	/* If more than one queue is stalled or if particular queue has been
++	 * stalled again in less than 2 * timeout, progress to port level
++	 * reset recovery.
++	 */
++	if (mana_tx_multi_queue_stalled(netdev) ||
++	    (last && time_before_eq(jiffies, last +
++	     2 * netdev->watchdog_timeo))) {
++		/* Note: If there are pending queue reset work for this
++		 * port(apc), subsequent request queued up from here are
++		 * ignored. This is because we are using the same work
++		 * instance per port(apc).
++		 */
++		queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
++		return;
++	}
++
++	/* First time timeout, or the previous one was 2 * timeout ago: try
++	 * to recover by polling the TX CQ for completions before escalating to
++	 * a port level reset.
+ 	 */
+-	queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
++	apc->eth_stats.tx_timeout_cqe_poll++;
++	netdev_info(netdev,
++		    "TX timeout on queue %u: polling TX CQ\n", txqueue);
++	napi_schedule(&tx_qp->tx_cq.napi);
+ }
+
+ static int mana_shaper_set(struct net_shaper_binding *binding,
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_ethtool.c b/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
+index 96aabf7a8f08..5de2f2ae3969 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
+@@ -22,6 +22,8 @@ static const struct mana_stats_desc mana_eth_stats[] = {
+ 				       tx_linear_pkt_cnt)},
+ 	{"rx_cqe_unknown_type", offsetof(struct mana_ethtool_stats,
+ 					rx_cqe_unknown_type)},
++	{"tx_timeout_cqe_poll", offsetof(struct mana_ethtool_stats,
++					tx_timeout_cqe_poll)},
+ };
+
+ static const struct mana_stats_desc mana_hc_stats[] = {
+diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+index 84afc4199e87..2e72cfc3ff8a 100644
+--- a/include/net/mana/mana.h
++++ b/include/net/mana/mana.h
+@@ -148,6 +148,7 @@ struct mana_txq {
+ 	bool napi_initialized;
+
+ 	struct mana_stats_tx stats;
++	unsigned long last_tx_timeout;
+ };
+
+ /* skb data and frags dma mappings */
+@@ -452,6 +453,7 @@ struct mana_tx_qp {
+ struct mana_ethtool_stats {
+ 	u64 stop_queue;
+ 	u64 wake_queue;
++	u64 tx_timeout_cqe_poll;
+ 	u64 tx_cqe_err;
+ 	u64 tx_cqe_unknown_type;
+ 	u64 tx_linear_pkt_cnt;
+--
+2.53.0
+
