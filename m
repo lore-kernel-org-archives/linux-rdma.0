@@ -1,50 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796695236;
-	b=ZkKt6XCdT/ULZBwrag2LmFtPQ0ugJ4BCCFMvg2Lx9xb/fszu6C72R/ZywIW70oe6mSXs
-	 kWt4DMBJUNNAPg0X++yapdriFvONuofZYAGn2G0MSOu10K9jWjpyv0JTgwOel37KM4j9L
-	 zPKicuHzKUxD8AwUnkc3ITBxUuZW/+yYW4LpId5e/jhy5HbJyT0jsPZhyt8Ri6+SBwsq5
-	 02aKJl/0vbFs23iau+6pxeg5zJW/4OwvtQE+/nenFszal2qRSagZyfenwdtPUvQWPOAJM
-	 S4PETEex7/aiTAkS1vXlJhQff5bULcwYHzC4uy9G6fvYeyw8RXcLB+2N+xWAtxj4/mA==
+	t=1796696099;
+	b=39qYPjBkAXdkiYGcfZ9M4+tyClWtcYjrqPwpkkiPsB5oh9Runly3UKUKGaDAVZRJF7Lw
+	 E/iwraf13Fbop84uj0RjHogfWBmY0Iag1G2ilxdP456NDf+h2P+xecsu5c3DtnttYqmKF
+	 h9z54KCyzuQgO/UO+hct6FeZcVrnh8KA1gOLGPmaltXS7WHshv8wEiGc2tZacEdMEJxkL
+	 WpFe+V3NholGYJctq9jtb4SfADcstFD6mGVrmHtOEa/q0a+gFjmtTRwYAiwRCK0AU8w7W
+	 QbA8ySY5cUN/+K40k4GHguib2VGR8xT7ssfcXNYWeNqho1NwBBvYaFO+IYT+jlAkUiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695236;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pLfCDFHIed1/E2GuAJY0jH0qi8W00yP3k76QuK/wAVY=;
-	b=BoVD/MGpj2wf2RsjsSN/U3v5PR89s+bXDRsAxE7uFh0JWXbIfKZMbJvbnGuypVLvJnL2
-	 abPFht04F2UatLrXCOVspO3ZpS02N3XAJ8uPI0m70TrKiAOPVA+Mq/K1lBGiPTeQtz2iW
-	 wIb5jrMQLCZ2dmScRV9W59K/gLkzJpkWCcxleonsC060nIzY0MerK6e4KwfmDhcPd8QgO
-	 tDPmCpIlpMwlGDl4izKCp7xC2NXtsWOt05+tDkT/HixUjL9fOKpc1dld1KJcQFKEquJXZ
-	 hpcNvPXy74uYFw04w4WwmpC2iYtN4o5gYUu00RxW1jr7St7aMKNnX4i3ncEhyf3GC6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696099;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Naas4GDjKp5uEKyb6QCCkQ4kSEF9zKjQLa+Bow1XDIw=;
+	b=ey88zkOo8I9BS02SjyfGn0UbqMJTsozaA9KP3bF+3IZ5wrR6QJDQLG3II75HG8aosW5a
+	 Xs0uCxYTx6+vE+7cNZFVwJDTdHjoWJeELJx78N+Byyh1+/bWVoCKqscZ+MPzGeLvofbl1
+	 Q9Peq/HO7V0rOEicLcVML7x4SarvUhlId6oIkT50W58ak9/Fs4r4uxAEUw5zlFCtbIQgC
+	 HAbm4zG7OPMU5i3C1HqOLL+UAuQvIUJHplD0EZKW50nPnxAKZ02qPWFzWPU9c6HwTK+hV
+	 M5R/QlVkb0RsTLxlWIkFivfFL6Dar++MMaemzoPl9tqyXMa2zBfSBBGj0Vi5ItZCeLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uSt4MeJV;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPGq+OPO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA895606A686;
-	Tue,  8 Dec 2026 02:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA895606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6829606A31D
+	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 02:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uSt4MeJV
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796695230; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=pLfCDFHIed1/E2GuAJY0jH0qi8W00yP3k76QuK/wAVY=;
-	b=uSt4MeJVfon5TYTyvMMUTo87DiYII+y22OtjGBCEFRYtqB+JGWwuMCiu8cfaw0r5ieSDbzd+JS1WdQ3KZkXEyn3MKUtt4WfiVz9+VzurDU+kykIYoUUUfOmJMmq+e7Mk7bSZ7Q/4YHl+HqUw2N4TpIgZ1RaokiH6X2dSzJNktmM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=chengyou@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGeGArv_1796695228;
-Received: from 30.221.120.113(mailfrom:chengyou@linux.alibaba.com fp:SMTPD_---0XGeGArv_1796695228 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 10:00:29 +0800
-Message-ID: <bae054c2-a940-f394-175a-2027dec37b83@linux.alibaba.com>
-Date: Tue, 8 Dec 2026 10:00:28 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPGq+OPO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FE0B1F00A10;
+	Tue,  8 Dec 2026 02:14:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796696099;
+	bh=Naas4GDjKp5uEKyb6QCCkQ4kSEF9zKjQLa+Bow1XDIw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nPGq+OPOqVuIcJJ95z4/twrGxkfK7M0+tj1fqff5PDGd12FAxABRgvJI1+wi2RxhS
+	 zAjTOhiUl9CAs084hiBAkmfXjGx6Wq4YvLzHId6F3Pxj8R3EAPL+0D5XpbLFFNFTGq
+	 gQ9w24FwqK2Pz/JG/vgBtQzs2mZBlX5XT1JDhDd5lP2LQKSjZlJx9RTWugc6TLinSj
+	 l3GQlEx18/AP4BZ0GT4A2CPtlI40S6R7PsXutZTwozGR+U2ZKtyvKLCyvarN/ZiHoj
+	 ifRycLJiJISp1I/r0OirIzI+BqdoSEXhVDtSirfZmb6JA/rCu2vVpVAngTmhbt3aMJ
+	 FthnqnsyGnHaQ==
+Message-ID: <sashiko-outbox-255599@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma-next 2/2] RDMA/irdma: Generate
+ IB_EVENT_QP_LAST_WQE_REACHED on error transition
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jacob Moroni" <jmoroni@google.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261208015538.1050656-2-jmoroni@google.com>
+References: <20261208015538.1050656-1-jmoroni@google.com>
+ <20261208015538.1050656-2-jmoroni@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -54,114 +61,114 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:102.0)
- Gecko/20100101 Thunderbird/102.15.1
-Subject: Re: [PATCH] RDMA/erdma: free common IRQ before destroying CMDQ and
- AEQ
-To: Ziheng Wei <zihengw03@163.com>, Kai Shen <kaishen@linux.alibaba.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261206084019.4331-1-zihengw03@163.com>
-Content-Language: en-US
-From: Cheng Xu <chengyou@linux.alibaba.com>
-In-Reply-To: <20261206084019.4331-1-zihengw03@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 02:14:58 +0000
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] RDMA/irdma: bitfield data race clobbers destroy_pending
+  during QP flush
+- [Medium] RDMA/irdma: LAST_WQE_REACHED precedes QP error in
+  irdma_cm_disconn_true()
+- [Medium] RDMA/irdma: LAST_WQE_REACHED emitted despite ignored flush
+  failure
+--
 
+commit ae7727c08a31f32fdf7b9841b2d3ce67129378c3
+Author: Kang Pu <kpu@google.com>
 
-On 12/6/26 4:40 PM, Ziheng Wei wrote:
-> erdma_remove_dev() and the error unwind path of erdma_probe_dev() call
-> erdma_cmdq_destroy() and erdma_eq_destroy(dev, &dev->aeq) before
-> erdma_comm_irq_uninit().  Because erdma_hw_reset() does not wait for an
-> already in-flight erdma_comm_irq_handler() to finish, freeing the CMDQ
-> and AEQ DMA rings before free_irq() can cause a use-after-free in
-> erdma_cmdq_completion_handler() or erdma_aeq_event_handler().
-> 
-> Similarly, erdma_probe_dev() requests the common IRQ before initializing
-> the AEQ and CMDQ.
-> 
-> Request the common IRQ after initializing the AEQ and CMDQ, and call
-> erdma_comm_irq_uninit() before destroying the CMDQ and AEQ in both
-> erdma_probe_dev() error unwind and erdma_remove_dev().
-> 
-> Found by LLM-assisted static analysis. Compile-tested on x86_64.
-> 
-> Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
-> ---
->  drivers/infiniband/hw/erdma/erdma_main.c | 20 ++++++++++----------
->  1 file changed, 10 insertions(+), 10 deletions(-)
-> 
+RDMA/irdma: Generate IB_EVENT_QP_LAST_WQE_REACHED on error transition
 
-Thanks,
+This commit adds IRDMA_QP_EVENT_LAST_WQE_REACHED and emits
+IB_EVENT_QP_LAST_WQE_REACHED after flushing WQEs when an SRQ-attached
+RoCE QP transitions to IB_QPS_ERR.
 
-Reviewed-by: Cheng Xu <chengyou@linux.alibaba.com>
-
-> diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
-> index 62dc22388..49dd79e7f 100644
-> --- a/drivers/infiniband/hw/erdma/erdma_main.c
-> +++ b/drivers/infiniband/hw/erdma/erdma_main.c
-> @@ -295,22 +295,22 @@ static int erdma_probe_dev(struct pci_dev *pdev)
->  	if (err)
->  		goto err_uninit_device;
->  
-> -	err = erdma_comm_irq_init(dev);
-> -	if (err)
-> -		goto err_free_vectors;
-> -
->  	err = erdma_aeq_init(dev);
->  	if (err)
-> -		goto err_uninit_comm_irq;
-> +		goto err_free_vectors;
->  
->  	err = erdma_cmdq_init(dev);
->  	if (err)
->  		goto err_uninit_aeq;
->  
-> -	err = erdma_wait_hw_init_done(dev);
-> +	err = erdma_comm_irq_init(dev);
->  	if (err)
->  		goto err_uninit_cmdq;
->  
-> +	err = erdma_wait_hw_init_done(dev);
-> +	if (err)
-> +		goto err_uninit_comm_irq;
+> diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/=
+irdma/verbs.c
+> index 9266dfc278dd7..858f8d80b9f75 100644
+> --- a/drivers/infiniband/hw/irdma/verbs.c
+> +++ b/drivers/infiniband/hw/irdma/verbs.c
+> @@ -1727,11 +1727,18 @@ int irdma_modify_qp_roce(struct ib_qp *ibqp, stru=
+ct ib_qp_attr *attr,
+>  			}
+>  			if (iwqp->ibqp_state > IB_QPS_SQD &&
+>  			    !iwqp->flush_issued) {
+> +				bool last_wqe_event;
 > +
->  	err = erdma_ceqs_init(dev);
->  	if (err)
->  		goto err_reset_hw;
-> @@ -322,15 +322,15 @@ static int erdma_probe_dev(struct pci_dev *pdev)
->  err_reset_hw:
->  	erdma_hw_reset(dev);
->  
-> +err_uninit_comm_irq:
-> +	erdma_comm_irq_uninit(dev);
-> +
->  err_uninit_cmdq:
->  	erdma_cmdq_destroy(dev);
->  
->  err_uninit_aeq:
->  	erdma_eq_destroy(dev, &dev->aeq);
->  
-> -err_uninit_comm_irq:
-> -	erdma_comm_irq_uninit(dev);
-> -
->  err_free_vectors:
->  	pci_free_irq_vectors(dev->pdev);
->  
-> @@ -358,9 +358,9 @@ static void erdma_remove_dev(struct pci_dev *pdev)
->  
->  	erdma_ceqs_uninit(dev);
->  	erdma_hw_reset(dev);
-> +	erdma_comm_irq_uninit(dev);
->  	erdma_cmdq_destroy(dev);
->  	erdma_eq_destroy(dev, &dev->aeq);
-> -	erdma_comm_irq_uninit(dev);
->  	pci_free_irq_vectors(dev->pdev);
->  	erdma_device_uninit(dev);
->  
-> 
-> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+> +				iwqp->flush_issued =3D 1;
+> +				last_wqe_event =3D iwqp->ibqp_state =3D=3D IB_QPS_ERR;
+>  				spin_unlock_irqrestore(&iwqp->lock, flags);
+>  				irdma_flush_wqes(iwqp, IRDMA_FLUSH_SQ |
+>  						       IRDMA_FLUSH_RQ |
+>  						       IRDMA_FLUSH_WAIT);
+> -				iwqp->flush_issued =3D 1;
+> +				if (last_wqe_event && iwqp->ibqp.srq &&
+> +				    !iwqp->sc_qp.qp_uk.destroy_pending)
+> +					irdma_ib_qp_event(iwqp,
+> +							  IRDMA_QP_EVENT_LAST_WQE_REACHED);
+
+[Severity: Medium]
+Can concurrent writes to sibling bitfields in struct irdma_qp_uk clobber
+destroy_pending back to false during irdma_flush_wqes()?
+
+In struct irdma_qp_uk, destroy_pending shares a bitfield byte with
+sq_flush_complete and rq_flush_complete.  _irdma_destroy_qp() sets
+destroy_pending without holding any lock, while irdma_hw_flush_wqes()
+updates sq_flush_complete and rq_flush_complete without locking:
+
+CPU0                              CPU1
+irdma_disconnect_worker()         _irdma_destroy_qp()
+  ...
+  irdma_hw_flush_wqes()
+    load bitfield byte (0)
+                                    destroy_pending =3D true
+    rq_flush_complete =3D true
+    store stale byte              <-- clobbers destroy_pending to false
+  if (!...destroy_pending)
+    irdma_ib_qp_event(...)        <-- spurious LAST_WQE_REACHED
+
+This defeats the new destroy_pending check and delivers
+IB_EVENT_QP_LAST_WQE_REACHED for a QP already being destroyed (and
+irdma_uk_cq_poll_cmpl() also sees destroy_pending as false).  The
+unlocked read of destroy_pending here also races directly with
+_irdma_destroy_qp() in the window before irdma_ib_qp_event().  Making
+destroy_pending its own field (or lock-protected) would avoid the
+shared-byte race.
+
+[Severity: Medium]
+Does emitting IB_EVENT_QP_LAST_WQE_REACHED inside irdma_modify_qp_roce()
+invert event ordering on AEQ-triggered QP errors?
+
+On an abnormal RoCE AEQ error, irdma_process_aeq() records qp->event_type
+and schedules irdma_cm_disconn_true(), which moves the QP to IB_QPS_ERR
+before dispatching the error event:
+
+drivers/infiniband/hw/irdma/cm.c:irdma_cm_disconn_true() {
+	...
+	attr.qp_state =3D IB_QPS_ERR;
+	irdma_modify_qp_roce(&iwqp->ibqp, &attr, IB_QP_STATE, NULL);
+	irdma_ib_qp_event(iwqp, qp->event_type);
+	return;
+}
+
+As a result, IB_EVENT_QP_LAST_WQE_REACHED is delivered before
+IB_EVENT_QP_FATAL / IB_EVENT_QP_ACCESS_ERR / IB_EVENT_QP_REQ_ERR.
+Consumers that react to a QP error event by waiting for
+IB_EVENT_QP_LAST_WQE_REACHED will miss the event and hang, while
+consumers that treat IB_EVENT_QP_LAST_WQE_REACHED as terminal (such as
+__ib_drain_srq()) still receive a trailing QP error event afterward.
+
+[Severity: Medium]
+Should IB_EVENT_QP_LAST_WQE_REACHED be suppressed when the hardware WQE
+flush fails to submit or complete?
+
+irdma_flush_wqes() returns void and discards the status of
+irdma_hw_flush_wqes(), which can fail with -ENOMEM if
+irdma_alloc_and_get_cqp_request() cannot allocate a CQP request or if
+the CQP SQ ring is full in irdma_sc_qp_flush_wqes().  In those cases
+hardware never executes the flush, and software dwork_flush cannot flush
+SRQ WQEs, yet IB_EVENT_QP_LAST_WQE_REACHED is still delivered and tells
+consumers such as __ib_drain_srq() that all SRQ WQEs have been flushed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208015538.1050=
+656-1-jmoroni@google.com?part=3D2
