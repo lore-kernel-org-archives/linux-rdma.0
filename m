@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753466;
-	b=31v2AHGHcTHaKzJZcQNsFjJbe1N3KR5lPkPB2rp/ghBH+srK0K/iW4+sazTvCeFohGjK
-	 OFfUBpjF1hek2tGqhVJGO5rxLeqBcovMq49+HfPloVZ5HZBLaWf+pV11kRtrwiGEgbNoD
-	 SS1UZ6wdYh9YVk2UvjjFFfNEFxrHIopkGtbYr6ZKv7gggyKVpswGIDmCJWz5/yNSXtL6Q
-	 jXW2R4xVucYFkNDMJHK9txiB+3o+8ETeBC6oGWB3ZbE9pUoTESZiU1oWQoSTgsw+gqAJp
-	 3+aTzksNfH+t2p1z/qD6LhmKErfU5TvsjPKrfNiIFxojabqUhZzgb8zvssgFT3k/NXw==
+	t=1796755260;
+	b=RE11EsGiWw02CobQ6oxZsceO7+yHa48SaLhDpy4vVtyPvKfep3HsMaqzDSI70j1aNaZI
+	 FBAPUxw5VkoIYT3KXqQZpY8wJkbcvxUB7oiOEPHv4y+vSnMeixgaoFoPIz3xG731uvAwQ
+	 0Rr35plNWncgKQciBiLbFw4VMstCRRi0Ayu+PO1Z9+paYhOuHnyFu6mSLafUeSH6wKq42
+	 4u6OmQ5N8LlFP3e5y2WEQjByvafuBXXm5txJ8afkNRuXbdVACHO3mH//eEKgeBEdz4N0e
+	 1HPTozqV/1GMf6i0Fv0aNJhwsMiX07504UpEC4dIPQ0ecGTo3OB4R8O1hiIgtdrlwJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753466;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RFq5lFQz/kQk4TAMffCICyXGfCoOLqi09i99U1d2Zrs=;
-	b=CJ+MoV2V3QAPo9z1c7DrDZL4l6XZeo9kSGa6taP3q1XnnUWG60jJAjsEnvJe4CBgafmL
-	 upg6XFnEdYGXZlWvbDaIEZw0xeE8fP4OJB7XsdYN0BFbkSblUrwDYrh2jRp341XRIQDkv
-	 Wd8NGfqlS2RHb+JVsB+JKzz4794VtUQIQaEZHT3zGILkWbKysKjOThfzrvbvgKqFm+9Po
-	 4m5KeochCEO1H+Ckm51rZIXajrvVLgasw6w8cRAYq4t1TZv/r6Yj65Bo1O3UzB1O/RmrM
-	 GyU0rCwHVntKMnVwFzo35SruZdl9EWNbBb+cygeVPq7Bc0efNsc9XsRe2Hpfhus+LdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755260;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=emp8SN9EuD2mraHqE+td4GWGMKssrwOmByCti4fSZPM=;
+	b=ekhfLedUGLtNRvedxY8WuNx7YK1RRVMweTXxYtlzxCE3/kSZynx8lK4ljaqrGYgBS4fs
+	 TmjCcJMKEbM0tvoHt0odLYAJMUh+SrjpPVcOUBsg8Mgrm51BahjzjWSyjGyF0sf9JQ8WJ
+	 VKD2MP9wFhs/3++C8jCBjJOpFl1YZbVgEE5Jk7DHO0kbfPuq9P5WP55+J9k7waj2G2/1f
+	 dEPkRg619sNszz6V6AjFGkOC37nDVphSPg3zJcN7fKlOLsb1jarAEEoUj8ue00QtoEsvn
+	 4a3BteLst5/CTzZ6WFFe8+OdiuZzW24Hfju8+4hyyPjCH9ZrCMV7C38zQVMLeY9x5Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lC1RXmZa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QeZZ4lan;
+	arc=none smtp.remote-ip=91.218.175.187
+Received: from mta0.migadu.com (out-187.mta0.migadu.com [91.218.175.187])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41AF606A31D
-	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 18:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00858606A330
+	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 18:40:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00858606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lC1RXmZa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99C911F00A04;
-	Tue,  8 Dec 2026 18:11:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753466;
-	bh=RFq5lFQz/kQk4TAMffCICyXGfCoOLqi09i99U1d2Zrs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lC1RXmZaU/2j3TnS7ZlMIb+WVSrXNoquenju5lF+9aVoGE4EIPWI1JcqpAykCetL9
-	 08osi0SxZ8JjhEWWg7mFtVlqFWonRRLJcIqANuO45Bbw1PkJ207rFttFWzw05peO/0
-	 FOj/kzC5BEpb+Wcq72vH2C/zZWmG4hz6lVC6lcdYHUV+TkhDQuDkRP4Y239/r4xB0W
-	 yhNy+yzteHEAwFMgO0gAUIrAs/xQvVqGjrZVsAK6vkC2SSItaV2mXC7esJTn38dGcK
-	 I9s1H1u/lmAbJbHqo0r2VStVoMtKWzs7zPN3szOciCFxXaWt/KTuqaOGfi8IREp81x
-	 /SvVYMrMgBxpg==
-Message-ID: <sashiko-outbox-257231@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next] RDMA/mlx5: Expose the default Q counter set
- ID in query port
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Edward Srouji" <edwards@nvidia.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261208-mlx5-default-q-counter-v1-1-88c73ad81690@nvidia.com>
-References: <20261208-mlx5-default-q-counter-v1-1-88c73ad81690@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QeZZ4lan
+X-Envelope-To: linux-rdma@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Z+utLCnH3ovl2EgYtTsDoi968SYkkzQm/QCdKX19NAk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796755258; v=1; x=1797360058;
+ b=QeZZ4lanXzMCz/LH+1G8fTSE9mJEp3c0lhsZ174duFGCLTEJci8ONtF3ZaOiWNeu2AzyvbmA
+ 789adKoEyMHE2Vi2XdgChoJa+adS+9rhR05nIQIGAjn83d/+yZ4EQAVqSTdFJYuzuCwZUBlE7rh
+ fiqRJKey9Wykgg8gIH5Gu8mA=
+X-Envelope-To: linux-rdma@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a99d761d282be3c9;
+	Tue, 08 Dec 2026 18:40:58 +0000
+X-Mizu-Trace-ID: a99d761d282be3c9
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e2f17ab2-9c8c-4bd7-a3a7-fa8e4869b482@linux.dev>
+Date: Tue, 8 Dec 2026 10:40:55 -0800
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,126 +58,190 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:11:06 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] RDMA/rxe: Fix lost send task wakeup when throttling on
+ in-flight skbs
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>, Zhu Yanjun
+ <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>,
+ "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>, linux-rdma@vger.kernel.org
+References: <20261208053802.1580462-1-zhangjiayi1014@gmail.com>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261208053802.1580462-1-zhangjiayi1014@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] RDMA/mlx5: fill_q_counter_info() returns unqueried set ID in
-  switchdev
-- [Low] RDMA/mlx5: unlocked esw->mode TOCTOU in QUERY_PORT and
-  get_counters()
---
 
-commit 9857b712cd99e6f611f9be701da675c06afd3c28
-Author: Maher Sanalla <msanalla@nvidia.com>
+在 2026/12/7 21:38, Jiayi Zhang 写道:
+> When more than RXE_INFLIGHT_SKBS_PER_QP_HIGH skbs of a QP are in flight,
+> rxe_requester() sets qp->need_req_skb and stops. rxe_skb_tx_dtor()
+> schedules the send task again once the count drops below
+> RXE_INFLIGHT_SKBS_PER_QP_LOW, but only if it sees need_req_skb set.
+>
+> The requester reads skb_out before it sets the flag. If every in-flight
+> skb is freed between the two, each destructor sees need_req_skb == 0
+> and does not schedule the send task. The requester then sets the flag
+> and stops, and no skb is left whose destructor could wake it:
+>
+>    rxe_requester()                  rxe_skb_tx_dtor(), for each skb
+>    atomic_read(&qp->skb_out) == 65
+>                                     atomic_dec_return(&qp->skb_out)
+>                                     need_req_skb == 0: no wakeup
+>    qp->need_req_skb = 1
+>    goto exit
+>
+> The send queue then waits for something else to run the send task. On
+> RC that is the next ACK or response from the peer, an ACK this QP sends
+> for an incoming request, or the retransmit timer if the QP has a timeout
+> set. On UD and UC it is only the next post_send or a move of the QP to
+> the error or SQD state, so a consumer that waits for send completions
+> before it posts more work waits forever.
+>
+> Commit 9cc6290991e6 ("RDMA/rxe: Get rid of pkt resend on err") removed
+> a resend path that waited on need_req_skb in the same way, and noted
+> that "the skb may be sent to the destructor before the requester can
+> set the need_req_skb flag". The throttle in rxe_requester() has the
+> same race.
+>
+> Set the flag, issue a full barrier and read skb_out again. If it is
+> still at or above the low mark, the destructor that takes it below sees
+> the flag: the smp_mb() after the store pairs with the full ordering of
+> atomic_dec_return() before the destructor reads need_req_skb, so either
+> the requester sees the lower count or the destructor sees the flag.
+> Otherwise the requester keeps sending. need_req_skb becomes an atomic_t
+> so that every access to it is marked.
+>
+> Fixes: 8700e3e7c485 ("Soft RoCE driver")
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+> ---
+> Found by KCSAN while running SMC-R between two network namespaces over
+> a veth pair, with an rxe device on each end, on 292ac9b693fa: "data-race
+> in rxe_requester / rxe_skb_tx_dtor", the write of need_req_skb in
+> update_state() against the read in rxe_skb_tx_dtor(). That pair alone is
+> harmless, since the requester clears the flag only after it has sent a
+> packet and will run again. The lost wakeup is in the skb_out check and
+> flag set at the throttle in rxe_requester().
+>
+> Tested in QEMU on 292ac9b693fa with syzbot's upstream config (KASAN,
+> lockdep), with a test-only mdelay(20) between the skb_out check and the
+> flag update and a print when the requester stops while none of the QP's
+> skbs is in flight. Without this patch, three of four 150-second runs
+> reached the throttle and the print came up 2, 1 and 2 times. With the
+> patch the requester never stopped with nothing in flight (0 prints in
+> the three of four runs that reached the throttle). Traffic kept going in
+> both cases; on RC the next ACK or the retransmit timer restarts the send
+> task. The lost wakeup was seen only with the delay; with udelay(300) a
+> 150-second run showed none. Two more runs with only this patch gave no
+> lockdep, KASAN, WARNING or hung task reports. With syzbot's KCSAN config
+> the KCSAN report above came up 11 times in a 150-second run without the
+> patch and 0 times in a 150-second run with it. The UD and UC case, where
+> only the next post_send or a move to the error or SQD state restarts
+> the send task, was not tested.
+>
+> need_req_skb is only set and read after this patch. If int with
+> READ_ONCE()/WRITE_ONCE() and smp_store_mb() is preferred over atomic_t,
+> that can go into a v2.
+>
+> AI tools assisted with the analysis, the code and the changelog.
+>
+>   drivers/infiniband/sw/rxe/rxe_net.c   |    4 ++--
+>   drivers/infiniband/sw/rxe/rxe_qp.c    |    1 +
+>   drivers/infiniband/sw/rxe/rxe_req.c   |   11 ++++++++---
+>   drivers/infiniband/sw/rxe/rxe_verbs.h |    2 +-
+>   4 files changed, 12 insertions(+), 6 deletions(-)
+>
+> diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
+> index c572cda..9265e9b 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_net.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_net.c
+> @@ -458,8 +458,8 @@ static void rxe_skb_tx_dtor(struct sk_buff *skb)
+>   	int skb_out;
+>   
+>   	skb_out = atomic_dec_return(&qp->skb_out);
+> -	if (unlikely(qp->need_req_skb &&
+> -		skb_out < RXE_INFLIGHT_SKBS_PER_QP_LOW))
+> +	if (unlikely(atomic_read(&qp->need_req_skb) &&
+> +		     skb_out < RXE_INFLIGHT_SKBS_PER_QP_LOW))
+>   		rxe_sched_task(&qp->send_task);
+>   
+>   	rxe_put(qp);
+> diff --git a/drivers/infiniband/sw/rxe/rxe_qp.c b/drivers/infiniband/sw/rxe/rxe_qp.c
+> index fea55bc..db60907 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_qp.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_qp.c
+> @@ -230,6 +230,7 @@ static void rxe_qp_init_misc(struct rxe_dev *rxe, struct rxe_qp *qp,
+>   
+>   	atomic_set(&qp->ssn, 0);
+>   	atomic_set(&qp->skb_out, 0);
+> +	atomic_set(&qp->need_req_skb, 0);
+>   }
+>   
+>   static int rxe_init_sq(struct rxe_qp *qp, struct ib_qp_init_attr *init,
+> diff --git a/drivers/infiniband/sw/rxe/rxe_req.c b/drivers/infiniband/sw/rxe/rxe_req.c
+> index 4f353ab..c17b94d 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_req.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_req.c
+> @@ -593,7 +593,7 @@ static void update_state(struct rxe_qp *qp, struct rxe_pkt_info *pkt)
+>   		qp->req.wqe_index = queue_next_index(qp->sq.queue,
+>   						     qp->req.wqe_index);
+>   
+> -	qp->need_req_skb = 0;
+> +	atomic_set(&qp->need_req_skb, 0);
+>   
+>   	if (qp->qp_timeout_jiffies && !timer_pending(&qp->retrans_timer))
+>   		mod_timer(&qp->retrans_timer,
+> @@ -746,8 +746,13 @@ int rxe_requester(struct rxe_qp *qp)
+>   	/* Limit the number of inflight SKBs per QP */
+>   	if (unlikely(atomic_read(&qp->skb_out) >
+>   		     RXE_INFLIGHT_SKBS_PER_QP_HIGH)) {
+> -		qp->need_req_skb = 1;
+> -		goto exit;
+> +		atomic_set(&qp->need_req_skb, 1);
+> +		/* Ensure need_req_skb is visible before re-checking skb_out */
+> +		smp_mb();
+The key part of this fix is the smp_mb() after setting need_req_skb and 
+before re-checking skb_out, pairing with the full ordering of 
+atomic_dec_return(&qp->skb_out) in rxe_skb_tx_dtor() so the store-load 
+ordering prevents the lost wakeup. This function is needed on the 
+architecture x86_64 and ARM/64.
 
-RDMA/mlx5: Expose the default Q counter set ID in query port
+Switching need_req_skb to atomic_t looks fine to me as well (and 
+READ_ONCE()/WRITE_ONCE() with smp_store_mb() would also work if you 
+prefer that).
 
-This commit reports the per-port default Q counter set ID through
-MLX5_IB_METHOD_QUERY_PORT by reusing the reserved rsvd0 field in
-struct mlx5_ib_uapi_query_port and adding the
-MLX5_IB_UAPI_QUERY_PORT_DEFAULT_Q_COUNTER_SET_ID flag.
+Since this block is already inside an unlikely() branch, the inner 
+likely() isn't really needed, though keeping it is fine too—no need to 
+respin just for that.
 
-> diff --git a/drivers/infiniband/hw/mlx5/std_types.c b/drivers/infiniband/=
-hw/mlx5/std_types.c
-> index 40048a64f2a08..0986027531ce8 100644
-> --- a/drivers/infiniband/hw/mlx5/std_types.c
-> +++ b/drivers/infiniband/hw/mlx5/std_types.c
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
 
-[ ... ]
+Zhu Yanjun
 
-> @@ -109,6 +110,19 @@ static int fill_multiport_info(struct mlx5_ib_dev *d=
-ev, u32 port_num,
->  	return 0;
->  }
-> =20
-> +static void fill_q_counter_info(struct mlx5_ib_dev *dev, u32 port_num,
-> +				struct mlx5_ib_uapi_query_port *info)
-> +{
-> +	u16 set_id;
-> +
-> +	set_id =3D mlx5_ib_get_counters_id(dev, port_num - 1);
-> +	if (!set_id)
-> +		return;
-> +
-> +	info->default_q_counter_set_id =3D set_id;
-> +	info->flags |=3D MLX5_IB_UAPI_QUERY_PORT_DEFAULT_Q_COUNTER_SET_ID;
-> +}
-> +
->  static int fill_switchdev_info(struct mlx5_ib_dev *dev, u32 port_num,
->  			       struct mlx5_ib_uapi_query_port *info)
->  {
+> +		if (likely(atomic_read(&qp->skb_out) >=
+> +			   RXE_INFLIGHT_SKBS_PER_QP_LOW))
+> +			goto exit;
+> +		atomic_set(&qp->need_req_skb, 0);
+>   	}
+>   
+>   	opcode = next_opcode(qp, wqe, wqe->wr.opcode);
+> diff --git a/drivers/infiniband/sw/rxe/rxe_verbs.h b/drivers/infiniband/sw/rxe/rxe_verbs.h
+> index 80df376..6b93de3 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_verbs.h
+> +++ b/drivers/infiniband/sw/rxe/rxe_verbs.h
+> @@ -275,7 +275,7 @@ struct rxe_qp {
+>   
+>   	atomic_t		ssn;
+>   	atomic_t		skb_out;
+> -	int			need_req_skb;
+> +	atomic_t		need_req_skb;
+>   
+>   	/* Timer for retranmitting packet when ACKs have been lost. RC
+>   	 * only. The requester sets it when it is not already
 
-[Severity: Medium]
-Can fill_q_counter_info() return an unqueried default_q_counter_set_id in
-switchdev mode?
+-- 
+Best Regards,
+Yanjun.Zhu
 
-mlx5_ib_get_counters_id(dev, port_num - 1) passes port_num (always non-zero)
-to get_counters():
-
-drivers/infiniband/hw/mlx5/counters.c:get_counters() {
-	if ((is_mdev_switchdev_mode(dev->mdev) &&
-	     !vport_qcounters_supported(dev)) || !port_num)
-		return &dev->port[0].cnts;
-
-	return is_mdev_switchdev_mode(dev->mdev) ?
-	       &dev->port[1].cnts : &dev->port[port_num - 1].cnts;
-}
-
-When vport_qcounters_supported(dev) is true in switchdev mode, this returns
-dev->port[1].cnts.set_id instead of dev->port[0].cnts.set_id.
-
-In do_get_hw_stats(), device-level hw_counters only query
-dev->port[0].cnts.set_id, while switchdev representor port stats call
-mlx5_ib_query_q_counters_vport() and never read dev->port[1].cnts.set_id.
-DEVX QPs attached to the reported ID will not show up in hw_counters.
-
-In addition, on VF/SF representor ports this reports a PF counter set ID ev=
-en
-though fill_switchdev_info() returns attributes for the remote representor
-vport whose per-port hw_counters aggregate that remote vport.
-
-[ ... ]
-
-> @@ -183,6 +197,8 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_QUERY_PORT)(
->  			return ret;
->  	}
-> =20
-> +	fill_q_counter_info(dev, port_num, &info);
-> +
->  	return uverbs_copy_to_struct_or_zero(attrs, MLX5_IB_ATTR_QUERY_PORT, &i=
-nfo,
->  					     sizeof(info));
->  }
-
-[Severity: Low]
-Can fill_q_counter_info() return a counter set ID from a different port than
-fill_multiport_info() during an eswitch mode change?
-
-CPU0                                CPU1
-MLX5_IB_METHOD_QUERY_PORT()
-  mlx5_eswitch_mode(mdev)
-    -> MLX5_ESWITCH_LEGACY
-  fill_multiport_info(dev, port_num, ...)
-                                    mlx5_devlink_eswitch_mode_set()
-                                      ...
-                                      esw_mode_change()
-                                        esw->mode =3D MLX5_ESWITCH_OFFLOADS
-  fill_q_counter_info(dev, port_num, ...)
-    mlx5_ib_get_counters_id(...)
-      get_counters(dev, port_num)   <-- sees switchdev, returns port[0/1]
-
-On a multi-port VHCA device (mlx5_core_mp_enabled(mdev) true),
-esw_mode_change() updates esw->mode live without removing the IB auxiliary
-device, and neither mlx5_eswitch_mode() nor get_counters() serializes again=
-st
-it.
-
-Because get_counters() re-reads is_mdev_switchdev_mode(dev->mdev) without
-checking dev->is_rep, it can return dev->port[0].cnts or dev->port[1].cnts
-instead of dev->port[port_num - 1].cnts, producing a reply whose
-vport_vhca_id and default_q_counter_set_id belong to different ports.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-mlx5-defau=
-lt-q-counter-v1-1-88c73ad81690@nvidia.com?part=3D1
