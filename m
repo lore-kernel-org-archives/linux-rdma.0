@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747087;
-	b=1XG6hzWE2p3C41ze6y8XdyhbsSkaS/thUbpHVeeXA6OI52STJctshYtaYQeS8pq/k+LA
-	 2iLonESS+CpxNyUYaPfP/+ryPkQTUJnZY08dswbCzLGf5GyP3hSqTBZQxGIPmhMPJ4DU5
-	 4WUzTnQGT46rfe6524DZT8y/3m9Ov0n0mp50xRcNjUsFehkMaikXr5/IjILeQVj9RWNjd
-	 nv+G5HxNG7WTwN59k0RUHdyhKzQpFPxrCB+nBBqQyTU+E7g0z6z+Qh0LBusnsyczI7jVH
-	 mOtQgiFRu/jWN6udWYEg66DUOw2Dm2O9ZbyYDDWDfeg+6cQIUznOSYy48q9WU7rQCHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747087;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796747705;
+	b=3eLYuou8AxbssZAK4nLmAm6yoiCSK4mZuNwTeV47DEPZNNHEJhFk3Q2PsdsUlYYU8Ntw
+	 IgLrUSS6NLTNgGwD2qvOxwRMjIzqF4ojTUVF2edxR35uCi5sPhUc7tGXo/Yb3nOZw2AYj
+	 Xr0Z37w4/fBTMzTJIHLdWViYSBB90TVbDbVJTfAeAB6yDOxMQEaKG2zqbNxrshbogld9e
+	 e18lFo+rTdIL+KS04/vK9+aDB/guJb6bZirH5DyPibod2NK4YdvjlmFmegBYELf/Emp5C
+	 UDT5yACSoXB7sfK6zqnrKz/9OMvx4vZE0s4lEnFRPNClCafs+5K+yOTnpAVrT8n+ZBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747705;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dX0LpRu+m9Nhm1id0cvfXRr/f91f/+V/C7xKe5blzVI=;
-	b=eeBgoVCi/nvRAnUR3VK9+JLVpoQgbR8HHhfhpoK5RAGWx5Oqor6/UiKhs8Cy9cf5UeTT
-	 mXwIvWmSC8GtiNwUYv44TgnBZRrifAOGF/Z1tFvKgeJJGdAtgIK/a9jV7RCD5MvdR5Af6
-	 FncYpdtxefoSURdz7zKkLzGfQIzc1TBj6MD+cpdZ13rKmmSj6zCORoyj1FHVu9z66q9m2
-	 SiJBX/p4bxAL3sICUZHyWYVVQGE9PE6o2CgtL1eo8dkQrSoL49qRT2r/pAwXL0xxuE0+i
-	 qIWCkNCIj7SXBWP4Yh2SRhncAHlMifSZtDyIKEz8Dnm9GbJ5BQQK4FUCkqfGYTcuKRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BAr9Q535h0N1sZTlYowJgIBVwIzS+KLBRxIdyoLAKoQ=;
+	b=CJDuZlveBsPpZ3uUuSIlD3l7Eh+PBfmIyKEgyCkRMIIAdWtt8TG6WGJcdNbScmpvMfiM
+	 3UwJkpgXZcjGeLTs8PvSEJ2T95VZNYv2No+2UYgd+SaXswNMa/C8u+jrkGs3AtEFXkoBX
+	 675xY/zGES9092KQU6VhK6ENB5QuUeWCHZXnMJFxGCiW3K1VUyc1+SmSl5D47RKSPOpXf
+	 41C9ZYwiCREopAKRjqJQ26QTQ+vzA90vrf3W3JN4aWV6P6k3K7PySiOpjuBgihUI/dbPX
+	 PuRUElI26XdCWYQinnZ+G4Xz+crgHHwItcgPR2G+s6DcGG/2AiM7P26dR7ek4uEpwTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iiitd.ac.in;
 	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=jGFOBZDz;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=e78hPfmD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC74A606A33E
-	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 16:24:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC74A606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBFA606A32D
+	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 16:35:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBFA606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=jGFOBZDz
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-15ea896ddc8so6174082c88.0
-        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 08:24:45 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=e78hPfmD
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso1979897a12.0
+        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 08:35:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796747704; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bQp8rkxXpGL2ZhC9DlD+2N6Q7C+DgWCrVCx9px1yieWCfkIIomOr9HBWSNuEPR6ape
+         0/Tky8HZKVPtQ+krNXFAJLOZllCTgFRgcoxzjC9MULv4jjheyiJJRnM+/ORV/hbbvWoe
+         XW9SeHADTx1r6O53egVNou33BYaq+f4tIpLzZKUKMxcR7erwMIGq5fYYqh8VGryisTq7
+         lv3mwo/RD4N6ErPxdXWv6FZQo1rOQ/up+H/Af3mfsI0JU8M9HeeAYSRc2kODN1bqCpUN
+         4Jga8ggpjYWbvYwuejJJNKXnuhos4EpxUQeawjslz4Pn484WwWjplbGvsC7siE6K88IO
+         DZHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BAr9Q535h0N1sZTlYowJgIBVwIzS+KLBRxIdyoLAKoQ=;
+        fh=Je+XfjZZELYMeUFG782y9M4oZFPTVtwBgMoamcbwTg0=;
+        b=MXc9wgdZFsI8y6gBuIfeuuzjE6MAi2cNRp0Nqp6O8CKwl/qny6N4xCnIpk2vEJhI+N
+         kdyGSUTDycFE9qohrBnLovksiKgG/nJqW/9C7puPeotkP2hdwQ/xDsboPXQXbLaEnSsf
+         Th93i3pJ7cJjm2ySoqJD2vA0XG5WtMAN1HBQlntn65WSlN6FoC5WzqngLU8OopUu7rYe
+         LnLPjlyGkXjujDQgRldavDw8gQzsZNEqRNs/XS8yX3d8ROjS6jF9OfkgY7W5B9+pPeqR
+         mRjvO9Doz9t4j7xqnI1x8+6UoaawuslkWQEnukaFW3A8XRHfPJF2hAJi5yKG1bFQO7T9
+         bOiw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796747085; x=1797351885; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dX0LpRu+m9Nhm1id0cvfXRr/f91f/+V/C7xKe5blzVI=;
-        b=jGFOBZDzSBq4eCCefI5t53Qq8CdAtzFMGNb2XcLIJu5HZFJGSobSJX+WADEWueuMBg
-         JfX78rL11JbKyWX7fiTte/nB86z8HHzuoaWRWA0KzLksA8MzW1tv6jO8E3kn2wCBhwOg
-         E9TTrSQgiedkcgCNdcOMOr5iQb64Wduam1Yt4=
+        d=iiitd.ac.in; s=google; t=1796747704; x=1797352504; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BAr9Q535h0N1sZTlYowJgIBVwIzS+KLBRxIdyoLAKoQ=;
+        b=e78hPfmDGbFwEablHU21A/dgDIPuM32ursK12N6kOGVbTvX2QStS4KZV4YfH+2ijZE
+         FCOma/E+oaEDhVGQeteJoi9sOprrjhaqCv/ywKsrr6ckDhCfGM35SrkYMNcwxb/rPbkm
+         s0fqoozfsdqZrgZJtLAjNqHnQ3RDOi+9DoDQY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747085; x=1797351885;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dX0LpRu+m9Nhm1id0cvfXRr/f91f/+V/C7xKe5blzVI=;
-        b=ABs97dNAQupTIO3uB3O4JhucpL2YDe76A6A3a+nCTEH81OIJA5iZ44zXhyn1xfFPI1
-         bnyVJQPCW6u8pmk4mNuygFQWV2k1LO9sNqwUAwOTBF3YPy6okR27cfGYp1jI8QPerC33
-         PH1iQ1aEljKh0g8vK/sSf5Sr63tyluXQ0gjhEtyyCTWPd4Fk57lJWcvjNE/JbwDtmGn1
-         NSw8KN47umUTjs/paKy8W/ixv/kLNv4eIJwUr5ibHw+qssy2jIJUaKIlyoczNSvGlreU
-         aaVt5X0NVqYaFJM/HOwj3oVpmMdhBqkvzzAWxavbE3wT6gmU5zk5iStcLj6M9kOM3bcR
-         uaXg==
-X-Forwarded-Encrypted: i=1; AL+hErE21lMg8xtfOwlDJoypc60TV1G6DiKJ82eSWcNX4iWo3RFX5VkxjxRJaf3n+Q41t3N1vxLqXfcY9q3t@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjHvMIFfmkFPiPdO0Ub7Fyhp+h795ck+SUc9Y/uNMZ92kzZ+OE
-	+G0zUATsPAW7YYY0YAFNCj6XL2zmXhK3byC+NJVuPamU9yCoEBPfxfDot/Qe0qOOm9U=
-X-Gm-Gg: AZFdTZeyeqXM01GFnr4/sil0dxxzFSlE+iMir1U4a6BZ2IOncCuUcNG8wniKGL6VkZv
-	9aQOaU1q1RBdOcZsrTrGqCN8mm2TUkM+VV76oWX7ZlnT/0QQfy9XgFIOUzrDXe6ldp0r32qQOCx
-	jIQWgtsk/zVWDcMU8Oi+D+51GphtvyMpOwdscz8dTNLRKAIh4TqSCVNjkzG76MfS94GHW3axK6B
-	Oi5o/kwHK8cppLBhQqX/x8h7FuPkAJERNumVAnJaAsPvZ/e3fWb74MPWhQ050RfVjNVdeWqdP11
-	CGStWXFMIzxGdvRc4ClST8q0faIQ+bs41p7dVZcUup4AnkvAqUvnkVYoipNXk3VuKwYppsBxXni
-	m1LfCWXyK9THhptQQbuFFBEgcKDwvgfyaDT6T8FHqp1HbpnezuSzA9PF9DPhDaf3ql16jmtVlcE
-	6GvokmyHsMZKpWd3vz2BXBXImPA4u9NAyhb1MsVa9m3DMukZI7ARMx2eLyXZBhYImOTm8408UmG
-	Ssuau2CPWl8/uZltRbvOzuMsry+p99dqQT0VgQGj72hZ6tywlm8vk/A2pzOxT4IwGCBn+Bww3Pg
-	QeOzsoTw0SORx3InZCwkR1Qqr4Gipde4ylZLTQFDcCBFx6P5ohaCRA/IcMeD6NWjtwKHkPwqPq8
-	8+kMVcp0NBCXR1+od7O2qg94ZmOcUFN0XIvkmhDeDc5y2y9HO1/iujga5q0a/wRLIOXs7T1AKrB
-	4U++h0u4BdPpM=
-X-Received: by 2002:a05:693c:65c3:b0:387:4b14:5d43 with SMTP id 5a478bee46e88-389bc550c14mr10659eec.10.1796747084821;
-        Tue, 08 Dec 2026 08:24:44 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm56864757eec.4.2026.12.08.08.24.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:24:44 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	Allison Henderson <achender@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-rdma@vger.kernel.org,
-	netdev@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>,
-	rds-devel@oss.oracle.com,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Avinash Repaka <avinash.repaka@oracle.com>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH net v4] net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
-Date: Tue,  8 Dec 2026 21:54:36 +0530
-Message-Id: <20261208162436.291968-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1796747704; x=1797352504;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BAr9Q535h0N1sZTlYowJgIBVwIzS+KLBRxIdyoLAKoQ=;
+        b=UmNRllMs3ZDjMKivWyfvZZo/1HWEqdHgf0CjD9vBzCvhrxl4UqcbzqLdNlAJKUhEXu
+         g3Aik5GK1nCsa2IqhCvz8q+zChH1Wf5RttqDo8VnxaLeK9MSr1XTk1B96Ozk4L0IvRko
+         yw6uefla1R523k8JiiYR+kAMEUFooRCH/AGmoQhQVdSDjVw3aO/Xk79MOKS5a+3iNp2F
+         UhYk73CjX1w88G8Aummp7ZJML6jQnTf6JSJ02IZZr8VYE1ST4QAdlNj/d3dJ2OxPNojm
+         /Lk6j6O3q4vvXFflD6s22buSUfSvOHsj35HJ/RkrXh4FXAq99bOzNH0jUy/eJWK1WnN1
+         aw1A==
+X-Gm-Message-State: AB4q+uGacw3VzKvaTFB6mM1pIUHx8Fe8ZJOByihRH5V0db/4yiCIiOly
+	qJ3VG3bJ8VOoH59AlHzEVyS9kBA0b9q/f77iYh/fyQuuKHJHqpbst9wPgoth05jbumby+pTspPL
+	u2A3S3aHHN05ENpxcKkEri+bLwuD9hT24LQnFJqDtWeOyhCcgY8zTYjssZCRL
+X-Gm-Gg: AZFdTZe3VnioaYvOgA9ZXTDT3TU0JM1m4GSgH2Gj4Sh4tWpNTMXe5/Anw7nP0sYgth7
+	gKH7n2gVC2BX+4F4b4hkd6LzgZCwCF/TZ6bD3ANiViPj6YMCvxA51ML77zAl2AyRZHHEHxohcSV
+	yfB/USP8B764PQM1sKyH0CTjZPsv91pWua1d2xfUZ+XNWjD1ev4vTOfvtbbCANvaQSkTejnwqmP
+	QL24TvdYK2EwfW/sdW2vXu+g4xg8SkJdqgJ2Qu/9fYcIGOZFEKuCX1MYVzDPCQhfw5vfbfhPPKc
+	GKlkDA75IQlMbSB3bCuecQIATp9NuU8KZXKzfxYjTDWuChAoL5XCMkRiutvbXLtVz/ENmlUKdoS
+	OIlnIAUL8i7IA62xYu9TU4WPJMufEafFfjaO/D4fYKgz7mSJYPMSsAXheeUVIXZ/mDXV9eSR13u
+	YpEbeE4y3T+9tijm2kYrWV/yKFRmidv8OwhYjzki/n+zaP//PVUhxwR4Y=
+X-Received: by 2002:a05:6402:c9ec:b0:6b7:fc6b:a041 with SMTP id
+ 4fb4d7f45d1cf-6bd6971e5c7mr2443676a12.0.1796747703641; Tue, 08 Dec 2026
+ 08:35:03 -0800 (PST)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -106,275 +101,132 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207121006.2416725-1-piyus@iiitd.ac.in> <sashiko-outbox-256411@kernel.org>
+In-Reply-To: <sashiko-outbox-256411@kernel.org>
+From: Piyus Kedia <piyus@iiitd.ac.in>
+Date: Tue, 8 Dec 2026 22:04:51 +0530
+X-Gm-Features: Aa3M54oOM6s9YJBwl9haOe_TY2t0QJ_Nb0UHtmGzIUr3D0nnB2nUPtDgcWPzGQI
+Message-ID: <CADq=QSx4WqgQQdRfGXoayCuFRjHK4ndxFKnNUNse+0D9x+_oZA@mail.gmail.com>
+Subject: Re: [PATCH net v3] net/rds: do not leave ic->i_cm_id pointing at a
+ freed cm_id
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rdma@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-rds_ib_conn_path_shutdown() frees the connection's rdma_cm_id and clears
-ic->i_cm_id only afterwards, so in between the field points at freed
-memory.  rds_ib_get_mr(), rds_ib_post_reg_frmr() and rds_ib_post_inv()
-read it with nothing that excludes the teardown, and rds_ib_post_inv()'s
-NULL test does not catch a dangling pointer:
+Yes, the double problem is real. We sent another version in which we
+exported a new routine rdma_destroy_id_and_clear, that clears i_cm_id
+under a lock, which prevents the race mentioned in the review.
 
-  BUG: KASAN: slab-use-after-free in rds_ib_unreg_frmr+0x119/0x860
-  Read of size 8 at addr ffff888022d67010
-   rds_ib_flush_mr_pool+0x685/0x9f0
-   rds_ib_flush_mrs+0x57/0xc0
-   rds_release+0xc9/0x220
+https://lore.kernel.org/all/20261208162436.291968-1-piyus@iiitd.ac.in/
 
-Clearing it before the free is not enough on its own: the CM event
-handler tells rdma_cm whether to destroy the id by comparing it with
-ic->i_cm_id, so a handler running during the teardown would see it
-cleared and have rdma_cm destroy the id the teardown destroys too.  Add
-rdma_destroy_id_and_clear(), which clears the caller's pointer under the
-id's handler_mutex, in the same hold that stops further callbacks, and use
-it wherever RDS destroys ic->i_cm_id.  The FRMR readers take one
-READ_ONCE() snapshot, rds_ib_post_reg_frmr() gets the NULL test and
-returns -ENODEV like rds_ib_get_mr(), and a new cm_id is published only
-after its IS_ERR() test.
+Thanks,
+Piyus
 
-This does not serialise the two sides: a reader that has already loaded a
-non-NULL pointer can still be preempted before using it.  Closing that
-would mean giving the registration path the exclusion the other users of
-ic->i_cm_id have, which is a larger change than this one.
-
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
-
-Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registration mode")
-Cc: stable@vger.kernel.org
-Suggested-by: Allison Henderson <achender@kernel.org>
-Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-v4: the Sashiko review of v3 - a CM handler running during the teardown
-could see ic->i_cm_id cleared and have rdma_cm destroy the id twice.  It
-is now cleared by a new rdma_destroy_id_and_clear(), under the id's
-handler_mutex.  One patch for now; I can split out the rdma_cm part.
-v3: https://lore.kernel.org/r/20261207121006.2416725-1-piyus@iiitd.ac.in/
-Tested with KASAN and lockdep on rxe: with debug-only delays forcing the
-review's sequence, v3 hit KASAN in _destroy_id() in 2 of 2 runs and v4 in
-0 of 2; v4 also ran the v1 reproducer's 600 s connection-drop loop clean.
-
- drivers/infiniband/core/cma.c | 11 ++++++++++
- include/rdma/rdma_cm.h        | 14 +++++++++++++
- net/rds/ib_cm.c               | 39 ++++++++++++++++++++++-------------
- net/rds/ib_frmr.c             | 20 ++++++++++++++++--
- net/rds/ib_rdma.c             |  7 ++++++-
- 5 files changed, 74 insertions(+), 17 deletions(-)
-
-diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
-index 337a49d1acf7..d3ced8c4e823 100644
---- a/drivers/infiniband/core/cma.c
-+++ b/drivers/infiniband/core/cma.c
-@@ -2126,6 +2126,17 @@ void rdma_destroy_id(struct rdma_cm_id *id)
- }
- EXPORT_SYMBOL(rdma_destroy_id);
- 
-+void rdma_destroy_id_and_clear(struct rdma_cm_id **idp)
-+{
-+	struct rdma_id_private *id_priv =
-+		container_of(*idp, struct rdma_id_private, id);
-+
-+	mutex_lock(&id_priv->handler_mutex);
-+	WRITE_ONCE(*idp, NULL);
-+	destroy_id_handler_unlock(id_priv);
-+}
-+EXPORT_SYMBOL(rdma_destroy_id_and_clear);
-+
- static int cma_rep_recv(struct rdma_id_private *id_priv)
- {
- 	int ret;
-diff --git a/include/rdma/rdma_cm.h b/include/rdma/rdma_cm.h
-index d639ff889e64..346c7b9b86fc 100644
---- a/include/rdma/rdma_cm.h
-+++ b/include/rdma/rdma_cm.h
-@@ -168,6 +168,20 @@ struct rdma_cm_id *rdma_create_user_id(rdma_cm_event_handler event_handler,
-   */
- void rdma_destroy_id(struct rdma_cm_id *id);
- 
-+/**
-+ * rdma_destroy_id_and_clear - Destroys an RDMA identifier and clears the
-+ *   caller's pointer to it.
-+ *
-+ * @idp: Where the caller keeps the identifier.
-+ *
-+ * *idp is set to NULL under the identifier's handler lock, in the same
-+ * critical section that stops further event callbacks: an event handler for
-+ * the identifier has either returned before the pointer is cleared or is
-+ * not called again.  Code that reads *idp without a lock sees NULL from then
-+ * on rather than a pointer to freed memory.
-+ */
-+void rdma_destroy_id_and_clear(struct rdma_cm_id **idp);
-+
- /**
-  * rdma_restrict_node_type - Restrict an RDMA identifier to specific
-  *   RDMA device node type.
-diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-index 16bfeaaf3b97..8ed802aaa463 100644
---- a/net/rds/ib_cm.c
-+++ b/net/rds/ib_cm.c
-@@ -901,7 +901,7 @@ int rds_ib_cm_handle_connect(struct rdma_cm_id *cm_id,
- 	BUG_ON(cm_id->context);
- 	BUG_ON(ic->i_cm_id);
- 
--	ic->i_cm_id = cm_id;
-+	WRITE_ONCE(ic->i_cm_id, cm_id);
- 	cm_id->context = conn;
- 
- 	/* We got halfway through setting up the ib_connection, if we
-@@ -978,6 +978,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
- 	struct sockaddr_storage src, dest;
- 	rdma_cm_event_handler handler;
- 	struct rds_ib_connection *ic;
-+	struct rdma_cm_id *cm_id;
- 	int ret;
- 
- 	ic = conn->c_transport_data;
-@@ -990,24 +991,27 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
- 	else
- #endif
- 		handler = rds_rdma_cm_event_handler;
--	ic->i_cm_id = rdma_create_id(&init_net, handler, conn,
--				     RDMA_PS_TCP, IB_QPT_RC);
--	if (IS_ERR(ic->i_cm_id)) {
--		ret = PTR_ERR(ic->i_cm_id);
--		ic->i_cm_id = NULL;
-+	cm_id = rdma_create_id(&init_net, handler, conn,
-+			       RDMA_PS_TCP, IB_QPT_RC);
-+	if (IS_ERR(cm_id)) {
-+		ret = PTR_ERR(cm_id);
- 		rdsdebug("rdma_create_id() failed: %d\n", ret);
- 		goto out;
- 	}
-+	/* Publish only a valid cm_id: the FRMR paths in ib_rdma.c and
-+	 * ib_frmr.c read ic->i_cm_id without a lock and test it for NULL
-+	 * only, so they must never see an error pointer.
-+	 */
-+	WRITE_ONCE(ic->i_cm_id, cm_id);
- 
- 	/* rds_ib_laddr_check() only vouched for the local address being
- 	 * on an IB device; the address resolution below picks the device
- 	 * on its own, so restrict it to the same kind.
- 	 */
--	ret = rdma_restrict_node_type(ic->i_cm_id, RDMA_NODE_IB_CA);
-+	ret = rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
- 	if (ret) {
- 		rdsdebug("rdma_restrict_node_type() failed: %d\n", ret);
--		rdma_destroy_id(ic->i_cm_id);
--		ic->i_cm_id = NULL;
-+		rdma_destroy_id_and_clear(&ic->i_cm_id);
- 		goto out;
- 	}
- 
-@@ -1045,10 +1049,9 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
- 				(struct sockaddr *)&dest,
- 				RDS_RDMA_RESOLVE_TIMEOUT_MS);
- 	if (ret) {
--		rdsdebug("addr resolve failed for cm id %p: %d\n", ic->i_cm_id,
-+		rdsdebug("addr resolve failed for cm id %p: %d\n", cm_id,
- 			 ret);
--		rdma_destroy_id(ic->i_cm_id);
--		ic->i_cm_id = NULL;
-+		rdma_destroy_id_and_clear(&ic->i_cm_id);
- 	}
- 
- out:
-@@ -1178,7 +1181,16 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
- 		if (ic->i_recvs)
- 			rds_ib_recv_clear_ring(ic);
- 
--		rdma_destroy_id(ic->i_cm_id);
-+		/* Clear the pointer before freeing what it points at, so a
-+		 * reader that loads it from here on sees NULL instead of a
-+		 * dangling pointer.  rds_ib_get_mr(), rds_ib_post_reg_frmr()
-+		 * and rds_ib_post_inv() read ic->i_cm_id without holding
-+		 * anything that excludes this teardown, so a reader that
-+		 * loaded it just before can still use it after the free.
-+		 * The CM event handler sees no change: for this id it runs
-+		 * entirely before the clear or not at all.
-+		 */
-+		rdma_destroy_id_and_clear(&ic->i_cm_id);
- 
- 		/*
- 		 * Move connection back to the nodev list.
-@@ -1186,7 +1198,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
- 		if (ic->rds_ibdev)
- 			rds_ib_remove_conn(ic->rds_ibdev, conn);
- 
--		ic->i_cm_id = NULL;
- 		ic->i_pd = NULL;
- 		ic->i_send_cq = NULL;
- 		ic->i_recv_cq = NULL;
-diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-index 8397aa4a17ac..358916c07c9c 100644
---- a/net/rds/ib_frmr.c
-+++ b/net/rds/ib_frmr.c
-@@ -123,6 +123,7 @@ static void rds_ib_free_frmr(struct rds_ib_mr *ibmr, bool drop)
- static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
- {
- 	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
-+	struct rdma_cm_id *i_cm_id;
- 	struct ib_reg_wr reg_wr;
- 	int ret, off = 0;
- 
-@@ -164,7 +165,22 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
- 			IB_ACCESS_REMOTE_WRITE;
- 	reg_wr.wr.send_flags = IB_SEND_SIGNALED;
- 
--	ret = ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
-+	/* Test it the way rds_ib_post_inv() does.  This catches a teardown
-+	 * that has already cleared ic->i_cm_id; it does not exclude one in
-+	 * progress, which can still destroy the QP or the cm_id under this
-+	 * post.  -ENODEV is what rds_ib_get_mr() reports for the same
-+	 * condition, and __rds_rdma_map() turns that into
-+	 * rds_conn_connect_if_down() and rds_sendmsg() into -EAGAIN, so the
-+	 * caller retries once the connection is back.
-+	 */
-+	i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
-+	if (!i_cm_id || !i_cm_id->qp) {
-+		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-+		ret = -ENODEV;
-+		goto out_inc;
-+	}
-+
-+	ret = ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
- 	if (unlikely(ret)) {
- 		/* Failure here can be because of -ENOMEM as well */
- 		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-@@ -270,7 +286,7 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
- {
- 	struct ib_send_wr *s_wr;
- 	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
--	struct rdma_cm_id *i_cm_id = ibmr->ic->i_cm_id;
-+	struct rdma_cm_id *i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
- 	int ret = -EINVAL;
- 
- 	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-diff --git a/net/rds/ib_rdma.c b/net/rds/ib_rdma.c
-index db7e92e7bd29..b85486734a4b 100644
---- a/net/rds/ib_rdma.c
-+++ b/net/rds/ib_rdma.c
-@@ -549,6 +549,7 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigned long nents,
- 	struct rds_ib_device *rds_ibdev;
- 	struct rds_ib_mr *ibmr = NULL;
- 	struct rds_ib_connection *ic = NULL;
-+	struct rdma_cm_id *i_cm_id;
- 	int ret;
- 
- 	rds_ibdev = rds_ib_get_device(rs->rs_bound_addr.s6_addr32[3]);
-@@ -604,7 +605,11 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigned long nents,
- 
- 	if (conn) {
- 		ic = conn->c_transport_data;
--		if (!ic || !ic->i_cm_id || !ic->i_cm_id->qp) {
-+		/* One snapshot: the teardown can clear ic->i_cm_id between
-+		 * two loads of it.
-+		 */
-+		i_cm_id = ic ? READ_ONCE(ic->i_cm_id) : NULL;
-+		if (!i_cm_id || !i_cm_id->qp) {
- 			ret = -ENODEV;
- 			goto out;
- 		}
--- 
-2.34.1
-
+On Tue, Dec 8, 2026 at 5:41=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] net/rds: clearing i_cm_id before rdma_destroy_id() can
+>   double-destroy cm_id
+> --
+>
+> commit 2e28b8f4506924eb0b169e18052c9c407ebf81c2
+> Author: Piyus Kedia <piyus@iiitd.ac.in>
+>
+> net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
+>
+> This commit clears ic->i_cm_id with WRITE_ONCE() before calling
+> rdma_destroy_id() in rds_ib_conn_path_shutdown() and on failure paths in
+> rds_ib_conn_path_connect(), and updates the FRMR paths to read ic->i_cm_i=
+d
+> once with READ_ONCE() and check for NULL.
+>
+> > diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> > index 16bfeaaf3b974..7a79fc1b87aaa 100644
+> > --- a/net/rds/ib_cm.c
+> > +++ b/net/rds/ib_cm.c
+>
+> [ ... ]
+>
+> > @@ -1178,7 +1187,16 @@ void rds_ib_conn_path_shutdown(struct rds_conn_p=
+ath *cp)
+> >               if (ic->i_recvs)
+> >                       rds_ib_recv_clear_ring(ic);
+> >
+> > -             rdma_destroy_id(ic->i_cm_id);
+> > +             /* Clear the pointer before freeing what it points at, so=
+ a
+> > +              * reader that loads it from here on sees NULL instead of=
+ a
+> > +              * dangling pointer.  rds_ib_get_mr(), rds_ib_post_reg_fr=
+mr()
+> > +              * and rds_ib_post_inv() read ic->i_cm_id without holding
+> > +              * anything that excludes this teardown, so a reader that
+> > +              * loaded it just before can still use it after the free.
+> > +              */
+> > +             cm_id =3D ic->i_cm_id;
+> > +             WRITE_ONCE(ic->i_cm_id, NULL);
+> > +             rdma_destroy_id(cm_id);
+>
+> [Severity: Medium]
+> Can clearing ic->i_cm_id before rdma_destroy_id() cause a double destroy =
+of
+> cm_id or a NULL pointer dereference in an in-flight RDMA CM event callbac=
+k?
+>
+> rds_conn_shutdown() drops cp->cp_cm_lock after setting cp->cp_state to
+> RDS_CONN_DISCONNECTING.  During module unload, rds_ib_exit() ->
+> rds_ib_destroy_nodev_conns() -> rds_conn_path_drop() overwrites cp->cp_st=
+ate
+> to RDS_CONN_ERROR without holding cp->cp_cm_lock.
+>
+> Because rds_rdma_cm_event_handler_cmn() only bails out on
+> RDS_CONN_DISCONNECTING, a pending RDMA_CM_EVENT_ROUTE_RESOLVED callback c=
+an
+> still enter rds_ib_cm_initiate_connect() while rds_ib_conn_path_shutdown(=
+)
+> is running.
+>
+> rds_ib_cm_initiate_connect() relies on ic->i_cm_id =3D=3D cm_id to force =
+its
+> return value to 0 so that rdma_cm does not destroy a cm_id owned by RDS.
+> Clearing ic->i_cm_id before rdma_destroy_id() acquires handler_mutex brea=
+ks
+> that check:
+>
+> CPU0                                    CPU1
+> rds_ib_conn_path_shutdown()             cma_work_handler()
+>   ...                                     mutex_lock(&id_priv->handler_mu=
+tex)
+>                                           rds_rdma_cm_event_handler_cmn()
+>                                             ibic->i_cm_id =3D=3D cm_id
+>                                             rds_ib_cm_initiate_connect()
+>                                               rds_ib_setup_qp() -> -EOPNO=
+TSUPP
+>   WRITE_ONCE(ic->i_cm_id, NULL)
+>   rdma_destroy_id(cm_id)
+>     mutex_lock(&id_priv->handler_mutex)
+>     (blocks)
+>                                               ic->i_cm_id =3D=3D cm_id is=
+ false
+>                                               return -EOPNOTSUPP
+>                                           destroy_id_handler_unlock(id_pr=
+iv)
+>                                             kfree(id_priv)
+>     destroy_id_handler_unlock(id_priv)  <-- use-after-free / double free
+>
+> Because rds_ib_cm_initiate_connect() now returns non-zero, cma_work_handl=
+er()
+> destroys and frees id_priv and releases handler_mutex, unblocking
+> rdma_destroy_id() on CPU0 to destroy the freed id_priv a second time.
+>
+> If WRITE_ONCE(ic->i_cm_id, NULL) runs before rds_ib_setup_qp() reads
+> ic->i_cm_id->device, rds_ib_setup_qp() hits a NULL pointer dereference.  =
+On
+> the same RDS_CONN_ERROR race, an RDMA_CM_EVENT_ESTABLISHED callback in
+> rds_ib_cm_connect_complete() also dereferences a NULL ic->i_cm_id.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207121006.24=
+16725-1-piyus@iiitd.ac.in?part=3D1
