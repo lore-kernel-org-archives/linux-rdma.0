@@ -1,84 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756178;
-	b=CkyiCebnHHaBguVil3D5JQKgSscrDvVdyaqlTCI6l9UN1Yer5yBn157eKpZ1B9b0mzP1
-	 n00uYCdSxz27yWR78Gzoys8JDNRl6kB65i+Zxzk7Ltfp01iWV3ZRcflre7nPXGnzBGHVH
-	 yf561MZY8ZPYKIqaX+IAmT+RsaW75XTkYL9Q+WkRNZ0G2Ga/1IbFgeTeYUVQMzZHNshwF
-	 Am7pe/T4vxSvieU3gTNClGaQ1HtLnu7DsjjSN5TZZHBDn4W6sqGNC3jlDuVojhZa6ANNj
-	 r152TEqPNlrzTbBLCIcdBHCKRjUuolhaSpsstPiDbbhk2GARvxcE212mlqJzepZlStg==
+	t=1796758079;
+	b=JV4wcEriMTkD7TIt4HZFjiuzXFeNEsh9cctM9KHtLsd5H02Z7cufVoKiWfSrYQiP4pkL
+	 GpR0/upbjj6nbJkyh/3HHzseP7WaGzWVNDipjvYe7KCh6PLPe6MRN6nexBPCs3biw2mql
+	 YbMS81UF2z+oHWbDwzTMHZUoynhTKeWWVUwmLwhrk9ifBUnCz8o3XVsuW2kmCjAocm6nc
+	 cKGybiEO7NXvmMFbtCrH5c9wcRdNwbIHh3AiKDIG0A2hh4Q0RzWELIp+Je8UG2LyqtVqC
+	 HxyXNAcNOX2Z927HK9pKYgJQ14IDwTte3t8DlXnB6d5/6d8SOqP9fYUn74qoKn2qMZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758079;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=lA1sv+8FQCNbXKad7lLCsJrNWakvLft3VeItkFeTMjg=;
-	b=yDrl/BWrsbv1y8CLap0lw82qmFeyj8CPoDR6LoEmAUMseUKfl2T4fb8vhhhMGef8/PpB
-	 ia76lVZQz3hRgmATB1tnMGsU8XJrTE1bW7WHRIHVFNgXQK1CAa1rAfvdFkZ7MY94zjIJO
-	 vNERz8vrqzwVv5GMmJ1OY+0npWgqHuFR9W8PiZtCya53wxoZIAl7P++Gv70I6DRVymdyO
-	 FdtaGzB3Z+hMzTLNWcNSX7u50D8XIYYkyNIJzbWDv/y9Q4tKR9NMLSHfLJK7SFQPQ/aAO
-	 OJjs6cTM4cPkLmWU25pWS8hN9l/q9KGzyzqUweX4M/PnBAYfTvB2tUJAdg6nmvI37qg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
+	b=WkwT+3RTI/5mgZTQWKAZoJpy995VBsVza6wZpXSe8XFOsTQhgMFpV/F9oWRo8UrX+ZwI
+	 xBxIy4m5LaL+lR75YUC5Ehta4leh9Va1O9zToUU4NqfatuSp6e5zv+q3YxxufkGM8xpMc
+	 g/e9QteJ28xhU8hZo708X106rL6hOmN7C219YLJxPNPfiGyo7xcvjTn07cnKBxUiCuIVv
+	 3fH/vUU1etGBRhHcN+W8vUH2dhff6r0OnWOJNW1yPViPx8Bksw85szPr7s1kJrbKyMTVe
+	 9JrsujWXpO3/q8IP7MKuUwfL6jP6f+582HtK3CovhGJncagxhImLiyhH3wOxvrX7rbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tu3pqibw;
-	arc=none smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="k1G+d1/M";
+	arc=none smtp.remote-ip=209.85.160.199
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E872A606A680
-	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 18:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E872A606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A599C606A330
+	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 19:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A599C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tu3pqibw
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-921e7e4b493so2087916d6.1
-        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 10:56:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k1G+d1/M
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d846fd50aso3448811cf.0
+        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 11:27:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796756177; x=1797360977; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=lA1sv+8FQCNbXKad7lLCsJrNWakvLft3VeItkFeTMjg=;
-        b=tu3pqibwGXgBJTfPx9RnsRyBxzWTF5LTgzeHXusxzX/6KqpGjHpqI2OG+1RwbQa0cB
-         wBKXyP87jD9fbxTkJV1D1MHEPK4mz6GbTHchmZwbyDzDQx2oZAd8M26yAwWRd/JQ3imj
-         K5wZna+6nT7PKm/SvcUAogFAdevbOv0h+72JXjKBhNd5AbRpK/TnIkHgrzwXxGXTwQsg
-         3neGdXeI+ibn1T3HBG38Raub5DMfMSVbJddYWWyadmITo4MpgMCIcAbTDIruE/ZILS++
-         /N2kBENGXSpe4gQCOfktRVXOVjVHk27Kp+vn5l/UOlymMsGsE98E06Gd+LjLZiOXjSzu
-         J1yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796756177; x=1797360977;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796758078; x=1797362878; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lA1sv+8FQCNbXKad7lLCsJrNWakvLft3VeItkFeTMjg=;
-        b=R3QU0N7VWkqksL71yMWq+ApSCKEx4eVLbbLtQ3J8SxGy7FR7kKiacW8TBp8DbqmZ/l
-         y64nVMmOjbF5eZZk1Daf1TdWLv+y8NKEtQLl1jD7dRENNS5QXdY4Qcz93zY+dymneTTj
-         uvGBdIW6y+LrNV9W02Ckvi+8k0tWLamHHWZeCwMPK4bIByiJAlnmw5SDne4dJPMokrwO
-         hQZRcSHrTfrrbK7Znrk9ky3HpJ82m+tTC742+GoANaYFUfmb+zb+7MIo+f/UbH6VpRra
-         9fFLCNzkIvJ2xHHnEM9YiDMJXrvxZxc4heYXFYMENWXLfNGEZfV/uGfLtth6zZUccDUK
-         1w6g==
-X-Forwarded-Encrypted: i=1; AL+hErFtsNZb3pZHBEgvF0xgruc0iFVEgu7NqFv+inOB2CYleOop9D7KBL32bkUUbYes3oFK8XaH13sJ1Feo@vger.kernel.org
-X-Gm-Message-State: AB4q+uH918MTN31xljnu08prBF0Cvz/7dl/yaC/iBmQOXM/bPnILz1Sf
-	gbV45GFNGr3EeLpEzBAkw8HXw4UKcBLKWKBgzo7gCZ6+DfLSkYph78U4
-X-Gm-Gg: AZFdTZfV+Irzui0kZ+Hb1k00ptnxQbMbkWsnt0ZwW92gghJlL4GbQmvSZa5tpE+mT6V
-	yx7l4hKMXASbKR6pqsUPV0ba9v/9al5Be9rTKXtFwdVHwsFo/y0EdJJ6goaVpccJfNFKdLtmDXB
-	ejTQoM3GTLPDjDoX72L9WOEIvTyc5BfNWNIuVb734czA/H2J+G56YnqzzkwY2Wj6gyz+3xLtz0I
-	EAnvrKmRs4GcR+QB09DrhuXSeSI3cb959r9uZw9HC/0CEblyPKF7o+zr3ag7o+U6lRw3SxM+/IJ
-	Q1IjVrIgWjPfmZrYPDjI2vvOA7kmwB/92SSmyX5B/rhRXR6dqXWnrvNyilCx4f8i3FSN2epCLNI
-	vCp3sJcUHf2jbSY+IkTuOGWcM4EwJ5CEbiBuHudYwGqMl9Jg6Mz+WuG1mPFrHWxsW3HGJftVZSs
-	r+5/V/wIc6r6FIrNk8xtxG9CbaOH8wA6d7s5eIoCWuXMOVRahLTshVunopck1F5OigaZiEi2W5x
-	VZnjslig/MJZe3jbllNVogAnHesTEIiLrFJosq+7K4OFYHgT2jUcqjNiSwRmgbolIM98RO8QNYI
-	myiGGjkqowzEfDaHyw==
-X-Received: by 2002:a05:6214:3102:b0:921:23fa:2c05 with SMTP id 6a1803df08f44-923c3710a57mr143256d6.46.1796756176681;
-        Tue, 08 Dec 2026 10:56:16 -0800 (PST)
-Received: from localhost ([2620:10d:c091:500::5:a36a])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318bc62sm1451936d6.40.2026.12.08.10.56.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 10:56:16 -0800 (PST)
+        bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
+        b=k1G+d1/MkBAKiNdQRECVeJxZX571DUZmRTGCMAF3LA4QU70VQ+Ptln6iaEBk3i5UyM
+         MhA1apF/dJF/HtNTwwP9YCkDn5/c/bhmMVyYNuHobALZFILyTI3Rc/DMazf+j+liAjel
+         HJ30ZPeKRFbmJXzN0jRz1gvGOu4vmolaHn1oXYntgmNvNjdOzHdQPuRudEYG7lXT8dXw
+         SYZDjqUk4MW+2ZEGUlIvtwS/L0fI9HYBtYR9n9bWQtDQ6JvRL2N9a2Oj4HJ79b3qg7nE
+         aGO/yQEN4lGgdC5LMt9f9ryKs8NWMt4L/YOf/KRmpwJS6C8XrF0HqmrOrs23mTH6xeAm
+         VpWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796758078; x=1797362878;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
+        b=jfn63JZ9d1dgFKjE0edxFjsDTEvgogF9Lf+LXKwGVBThtw/VZoPgaFw0Nf94hcqffA
+         kHcKUuCGZZNyKaO6X2XyHB9majc/vqbYpNnOac9ngo9LOnleh0v48ct2PmhuP2t8nIQX
+         pb19APhLFZjRpSOURmbaRZg+rryM8lxubRs8ofOgBwR2RKYw3KdDRpTyivGxbREZ9efJ
+         PqBslG3dUY8wkgefdJ8cU+U5TpX1Js2XqmGQtNwVMsZ9X+JhCG7hqitOmEWCJzsU8qf/
+         b6VlijPWiiZGbTPbXzkpHxKX+Z01bVANpwOYf6dMP8uRaj23W+9Nsor8p/XVabU5PXqo
+         I0fQ==
+X-Forwarded-Encrypted: i=1; AL+hErH7g3wh2eiqO038whiAYxfeQnGlAyZIecxFhnIqdxTnqbsyZ2x098QZHmmgKNE9AkoFaLJmYPRM+ZZA@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QN+7QwNh/Xe5Y/o61CPnnXLrKss+8MFfeWk2giF3tHAAzOKsw
+	vxgjJmy2B4GZL9MesGM+AowWOfu3qkH6rgOtU3jJYT+m9vsMs1upSavD3K7j5Txdvu3QuFrI5n1
+	TIDakk43hIQ==
+X-Received: from qtbl1-n1.prod.google.com ([2002:a05:622b:81:10b0:53c:eb57:5678])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:114f:b0:535:a5f7:d588
+ with SMTP id d75a77b69052e-55e7da918eemr735601cf.66.1796758077446; Tue, 08
+ Dec 2026 11:27:57 -0800 (PST)
+Date: Tue, 08 Dec 2026 14:27:56 -0500
+In-Reply-To: <20261208151932.2667279-1-tmenninger@everpuredata.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -88,64 +78,29 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 13:56:15 -0500
-Message-Id: <DNFKWNVUALC1.3EI4SK8S4ODWK@gmail.com>
-Cc: <patchwork-bot+netdevbpf@kernel.org>, <netdev@vger.kernel.org>,
- <davem@davemloft.net>, <andrew+netdev@lunn.ch>, <bjorn@kernel.org>,
- <borisp@nvidia.com>, <cratiu@nvidia.com>, <dsahern@kernel.org>,
- <dtatulea@nvidia.com>, <edumazet@kernel.org>, <idosch@nvidia.com>,
- <kuba@kernel.org>, <john.fastabend@gmail.com>, <leon@kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-rdma@vger.kernel.org>, <mbloch@nvidia.com>, <pabeni@redhat.com>,
- <raeds@nvidia.com>, <rrameshbabu@nvidia.com>, <sd@queasysnail.net>,
- <saeedm@nvidia.com>, <shuah@kernel.org>, <horms@kernel.org>,
- <tariqt@nvidia.com>, <weiwan@google.com>, <willemdebruijn.kernel@gmail.com>
-Subject: Re: [PATCH net v7 0/9] psp, tls: don't send offloaded contents in
- cleartext
-From: "Daniel Zahka" <daniel.zahka@gmail.com>
-To: "Todd Bert Freed" <toddfreed@meta.com>, "Daniel Zahka"
- <daniel.zahka@gmail.com>
-X-Mailer: aerc 0.21.0-threadmapfix
-References: <20261124010601.3995693-1-toddfreed@meta.com>
- <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
- <DNFEMH96QA20.K1JGIG413420@gmail.com>
- <CADh2yMwgZwed8FCHKJJyf-w=zpu-JYbXkvUtD+gu=Damh1t0kQ@mail.gmail.com>
-In-Reply-To: <CADh2yMwgZwed8FCHKJJyf-w=zpu-JYbXkvUtD+gu=Damh1t0kQ@mail.gmail.com>
+References: <20261208144734.GA1087364@shredder> <20261208151932.2667279-1-tmenninger@everpuredata.com>
+Message-ID: <willemb.22d3f02dc0ed1@google.com>
+Subject: Re: [PATCH v2 1/3] ipv6: Use the selected nexthop for source address selection
+From: Willem de Bruijn <willemb@google.com>
+To: Tim Menninger <tmenninger@everpuredata.com>, idosch@nvidia.com
+Cc: leon@kernel.org, jgg@ziepe.ca, bharat@chelsio.com, dsahern@kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	horms@kernel.org, shuah@kernel.org, slingappa@everpuredata.com, 
+	rpatil@everpuredata.com, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On Tue Dec 8, 2026 at 12:32 PM EST, Todd Bert Freed wrote:
->> I fell behind on keeping up with later revisions of this series. How did
->> we end up with ip6 extension headers should be dropped at the sender for
->> all transport mode traffic?
->>
->> The commit message says that psp_dev_encapsulate() doesn't correctly
->> walk the header chain, but says nothing about whether or not these
->> headers would make sense on the wire or with the rest of the protocol
->> implementation.
->
-> ip6 packets with extension headers don't work with transport mode psp
-> sockets was already the behavior. In other words, nothing that was
-> working before stops working. It's just that such packets are dropped at
-> the sender instead of being transmitted malformed / unencrypted.
->
-> Initially, I thought to fix the cleartext leak by making extension header=
-s
-> actually work. v2 and v3 went that route. But it quickly became clear tha=
-t
-> this would require a bunch more work, probably not suited for a net Fix.
->
-> We had some discussion about it on v3,
-> https://lore.kernel.org/netdev/CADh2yMyGdz8XR263w9PbMf+pM1MvNh015CUX69NdY=
-CMfjFnv1Q@mail.gmail.com
->
-> The drop isn't intended as uAPI. ip6 extension headers support can
+Tim Menninger wrote:
+> Hi Ido,
+> 
+> > I have a patchset that solves related problems with nexthop objects and
+> > it can solve this problem as a follow-up. My preference would be for you
+> > to send the RDMA patch to the RDMA tree - unless the RDMA maintainers
+> > prefer to wait - while I solve these problems in net-next (these aren't
+> > regressions, always broken).
+> 
+> That sounds good. I'll drop this patch and the selftest, and send v3
+> with only the RDMA patch, pointing at this message for the IPv6 part.
+> The selftest in 2/3 is yours to take if it's useful for the follow-up.
 
-My interpretation of the selftest patch is that it is asserting this as
-part of the uapi now.
-
-> still be added in net-next. The selftest(s) would be changed to check
-> sent-encrypted instead of not-sent.
->
-> -Todd
-
+And please clearly include the target tree on that series
