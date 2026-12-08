@@ -1,99 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796699920;
-	b=2adfQvtCpmyrDpQ5xnblfq7EEOwHxGtDm0SKS2VTVssneXu1jLNByy6TD3lvC0RQKno8
-	 ZyMsTv+ubU8XCpIXlNMOI78pGjQYcraZG7p9rk5MOVfksFYM3Y6ypJqpIMsHHCBvfozZf
-	 69Lm0Fq+j0Rx7mFwGDdztmOjJ2zuwxl7ktI3OyQn+hkbegcrSxh0Kdh0vovOb/vCAU78p
-	 QElW1kDRmHXzOPr/H0g9BhiGmOvfYM86rxfbGTbnKJdaenrpy+NgcARrMtYnVus4M7kob
-	 PNserhQbMkD9k0mJFL6H8WvkCJX9Vw7IlMLVODrqDv/h7O2V/lptQaYLvIHzPRJsmbQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796699920;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796700168;
+	b=ug45QzfKtZUg0DYanRz/auIZKIX98PrgbnGh81fm10R5kHVJYM8H9PBqHq5LLOqmWTI9
+	 gTLkYkcMLysHP7iCiEwCjII2weOQfFhhH5sUgT3Bv4FrRFsiLwkbV0DUDGEEq/W9GKs0f
+	 Tr4RT2Fx/BF3pFNRfJiXNK2ok7LduskZW24asagW/zAYZlquNFNgdyTum5yRoNfNIeUOf
+	 yu7Bocd6O4qs17A/Hk+dpa59JM7BfnkEf4sNcyOJ7S0/kuNey6tDmfX7CHcqBpoPL9Cy8
+	 mRJsc1/toZsRKaWe5ou08YufJwdEsArS4Lk+0Um5Wr6/CfCt36sjJYdf9q+IDbw0gLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700168;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=wJjle+/gTiZvdmUwGfvN7u8leOI9oJkHAHaB5hdDFM8=;
-	b=CBpss2KFGlR1JQkNCu8+szmIJJjYN/sPyZfP1MQO87xhooeoGxXMWWbp+CUk30J0jW3G
-	 NaQ51ae+LRISk4zY5x1w3Fh8yL8W+EFkOFH3Wi+fq6EFIAJlYUWHMkYEob0CYn1EUn61Y
-	 Yyqjbw5LdGuDqQ18DHVAhvptdIWxtM8n5HcIYhSB5+TQhllGP2I+0WlbloJCZCW2X531l
-	 dXwD3tdDBJJ6xmK5oZYK/d/jyPTgzX5yvTPHPbvCOjV6+hySnHzeBkNXlBMx6rfGS0qB2
-	 FA6fJ7wAzmlu1pihFDN5XXEAKOQJBcaugibOz7ecjNtG791eoz5otie5Uso9nI1+YLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9ikA82o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.45
-Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=7cpYTn0F2OUe7zOqO8/Dwv+vJCrqn0kGB1xRs0Mb5TQ=;
+	b=NLl9KCyRYwNOO2NP7kHUeIjY0HC4kfSwGHqBqMDX6Hn+Y8qxFJPWHiDWnGhZBHQOBUEy
+	 Pf8SkhE3jCL0zJBDRpMRrVCaf8tp5QPo6nY82JmMQ1Cdic3DrM1RQysr6av7XlM8SuCGP
+	 RDDHiSHkt/o/jQVlBHF6aUPGSWFfpZoZpRhBoxwpwPmY8ozZlR95DppVyAjopMzZ60SI8
+	 N9dWfQ8ZkHmD8aboUVfECMf8OB+qgm/7VKRFC4QYDHldXwNJHJG2wFjk1prP0rIctbQzA
+	 gxzZQfDH3L8D1iGpznoyJOQgl+jJY8b1FEbYTpEhv/atjqct9BICwyxUq4bgYYWwOVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoveWfsM;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F5C606A330
-	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 03:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58F5C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12537606A682
+	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 03:22:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12537606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9ikA82o
-Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-499f20c7054so1947383fac.0
-        for <linux-rdma@vger.kernel.org>; Mon, 07 Dec 2026 19:18:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796699919; cv=none;
-        d=google.com; s=arc-20260327;
-        b=b/esJYanF6CBqQ1ACzj6yd0DdzNGriWX8cwtEWZdgKD/SrTIpDgWZrfFVHhSnZy3mx
-         5EutiVn/yoGEIC8t8bpB66FqUR3JLBZjOrVBqukFp0DAMBOaTOnOTnxLF47MbZNU59X0
-         65ORoaGqOOTpS3QJVGVSGyZMejeucNypGHwj4rUnCNSi0PMQpUevl6qP6/em5Ux/TCrx
-         z87DdL4fejNVFN1Dm2ONV+ASbwsfFHdGgVveypqxjw1N/dEt3Lljaz/PRD2vaVJU1Za1
-         wPrm8cR50fwFpnaGiFPcJa54BriskYBJQN+6svvHspjbWPKMz/RajQsfpGbFXshKj4mJ
-         ucCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=wJjle+/gTiZvdmUwGfvN7u8leOI9oJkHAHaB5hdDFM8=;
-        fh=Je+XfjZZELYMeUFG782y9M4oZFPTVtwBgMoamcbwTg0=;
-        b=W2yzkJBDrsy2AEyI5JzKvENIdjL7j6xNN2yAUbmnXpnTIWxEpDctoLSwKWNN7UW4VK
-         zIsn7TVgtCRw4Vn5d70DMar0X3ajBTZmv4SqV06p8Sj4B14t8lcsJIzApEry2vPabS+D
-         7/VgwXBxoI0RamAQwtakCQYC0nBfwwPQd2wYhBBXpzaqohfSdEexFFi83nX0CV0MBKyc
-         lQWY5lqmS515d0TFX2TZbJEbdCBs27XzqdCx+Bzw8FilBBDNhP145M+jMG63zLgAl0Js
-         NtjHpD2vNjoM2+/xcKxOQ51O2PfE5oZ2bxcSWmbCP+R7ZZDU79lJSDJKSTX+135UR1UQ
-         YE9A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoveWfsM
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3869f03af6aso643530eec.1
+        for <linux-rdma@vger.kernel.org>; Mon, 07 Dec 2026 19:22:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796699919; x=1797304719; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wJjle+/gTiZvdmUwGfvN7u8leOI9oJkHAHaB5hdDFM8=;
-        b=W9ikA82o7bOsVhCCBoMQ+Ko/Uk1DLjGgGnVQeItOXQiVI4iyAXADHUDJszL+WuCfGV
-         tn4N8ukHC/TRuUN1OoWTniPiCk9uPDZbf9KJlz414CzQiqPHmMg62E2j6uLFJEM8ujJ6
-         kPCrqZGJhQIpdo33mndCIrzdonc5poMx9BPU3cxUkALK7OSBvLAy7XaXZD9FKla9jeC4
-         H9TLDdHgKvkTKWO+AyDgt22Ii3SMkQ5nVSk52GT9CpTl9H2sH5DMIc0bNad7Ckrb4uGN
-         3fi9sc4KNY6Rxdv3DCF9OfPc00S084Rl1anD5XTNZQko1m9uodVtAsf3/agQu5chWQDh
-         qwUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796699919; x=1797304719;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=gmail.com; s=20260707; t=1796700167; x=1797304967; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=wJjle+/gTiZvdmUwGfvN7u8leOI9oJkHAHaB5hdDFM8=;
-        b=NWMSkUMpgInB8Yfmz+oyw5bUIcpogJr1xIToQUnvs+q/cL2aPeyd6+cBrFXHD18Mcm
-         DY27rsjY4ugFEaiXPXRK71ApGZsqqihK9j4ntATaeMVIxYvjwV4dGWiJY60BhIxn+4wX
-         +TZ7VtyZWYrhCzciHUY9qq270J4CIyuvj0kIfJFIfzIvfKJCRXPQA64OLY35VyNMIJyW
-         FMliNUbReU5f3FO/tS2xu3SbBOit1qXgu+XhZW7nPVjvNznqP2cR7tdnIzGle+HmSpDy
-         KJRfW9OZ0Sy6cpyGz+Q68Q6zRnjvW9byC6IjbOskh2rlb2PaXKV3JJaOfY+BzTQxvdTZ
-         1lIw==
-X-Gm-Message-State: APuU4Z99PK6M/vKWAAzyU/R67OfuSkQxxjoeBn+geFiIWKmWW/sixW0l
-	dJt3/LmEAfcR2we3aOgnFsHc2RNa6JjhU2kUQc9d6lI4c77qR4PQZR9DuU6azE0Js9pjm+CB+Rq
-	u3f8paqsjNlqZfr6qr2/NzWM75QWWx/DJ+dF9hkn/
-X-Gm-Gg: AZFdTZcmU8WmwMpsDbDg6GK+NTWlzCchQblQXAUMbqjwQ2faTEm1hFR6uURKbK938Nt
-	yCY+/2t46nVS2ruC4pYEoVPtoUpfWfEOp9DtJJUXtfzMuCMWA5g6E01oQW7yxs/z0fxOPhjXlYh
-	i+FJ5TepIMu0Xt9NoZNS/OOz33v7f8D8IZUotaQlUu7VYlnt3L03Fa2c3334bMjBlZjqeVPe2gG
-	OguP1FE9tPdF3goJXnng+QrzS1cI9ch5fN2v0Hr+3GWgEPg+eKMK1ITvJJinMHi+bq8GBECNfiG
-	SkTXBhQWkfJe5//8DbwhxBL8TnnQo6t7zPzvChkFKk88JwVsPauWaLgtQGg0KNNUrwZq087oSc4
-	AxraLqWPNkGvgFxgXH3mCTJvuU/+71ueyar0pvMp2p1/9SyS6iSxxiCU+9jC2bCLlbYYTIEWVCY
-	Fir55vMlCRpaEkcPCLNdvMq+5R+yk=
-X-Received: by 2002:a05:6871:6989:b0:4bd:2ba9:81cb with SMTP id
- 586e51a60fabf-4e3d11203c9mr10588878fac.6.1796699918829; Mon, 07 Dec 2026
- 19:18:38 -0800 (PST)
+        bh=7cpYTn0F2OUe7zOqO8/Dwv+vJCrqn0kGB1xRs0Mb5TQ=;
+        b=UoveWfsMuFFeC9HB3W7i0KcLi1e8RvTQNt5MAvSsGLGOQKsGxEDxRtKM01eK4Ktoys
+         Rv/Q3ENsxGn54f55zJccxeD/aONIMnD7XsBbkU6P1KmK0bV6Eid9+f9Dxc2bVCzt7VOG
+         Agfvbd5WC3ZHG++taUoua1mNpqH7qTXNpHICxXis6H94ZyOTGfRAdIYhsNz05r2rfwg1
+         SsYqV0s90oSCQuzi4XII+VIbhluSum1OKmI4Z9FQbsPa7BoUHBND/ixsE1fe9Awnhsl5
+         6JNup6zIyTD4OKurgHSHOjzIWz0v1WxBUZe5rSdMEanaREtj49ozI6OJw90pL8C7CoR8
+         f8HA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796700167; x=1797304967;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7cpYTn0F2OUe7zOqO8/Dwv+vJCrqn0kGB1xRs0Mb5TQ=;
+        b=dzwaRXW+tLmy7n1nmzHQGbr5zm1T/lWDJ6xSV17sE3FSlBZiG6rENoM5by5UmLbeaW
+         SkidRosjRgAPuJmNsVGtolfskla6suAtvRHavi/x5y90HWv79TRTswkCtRtGMBdiVAtL
+         aWKsbTWJtrvrmffHbLSZb1npRCZUxf+g111N6kKZHcSQt1inLG5bq3DljARAVP/Y5hxX
+         AIf4seVaK6OZv8mkjMy3btPUaj2WgGhjLU1efbi7gU3MZeKMTfU8vrZoAXnieM5eST9A
+         AW7RzEfZSy0t6yOu090NZ0UF34COf1sf1IrRJQ5zBP9D5AJhv90C2GRnaq+yyllTUzJH
+         2MiQ==
+X-Forwarded-Encrypted: i=1; AL+hErHwbNgZJ1aLAyFXpHWOL/dAQfAO+irQknGOmtZU7aijCtO4g1JQROuPJHJO3tLn7I1GjjY6ZeKUeL9O@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEVfJDmGymLOcFKCosC4J/u99ldSNtt0CVXDfgg6oLXAKUr9ae
+	cES7mU8IgFRYjH2sOYPjFK0xa6DvF4Xbv4nIrm47hcbtjPeiTpazLmzB
+X-Gm-Gg: AZFdTZczHrHAMIkKJZvxrNmfjQCWBmAwurPzzmc0J5d5B8Tsc4A4xgEFaqSCk+qpo2/
+	ysilEmiKRYIXdRcROZDxeDWhjQ9tUKkhX5GpLXKylyVukegLiLVpD72yxwOp5jjMtBWCJgQrX4F
+	c1/+DWXoCuz1+GroL1xK0+25hjb4NYyIv2zeHThASIJaFTlh6peeRR4JzV40qx+u5bJ9rsz+LVp
+	QImwSNlIOalaH2EGsBumIy/R4Y7pEfP6+h/as0CNPfTR3JWTMJgsg1c+5EpXhRvQIKUFfP4tuQ/
+	uo5BVe2ip0ZM6iqjRmmQRt7e8Otb91N9/rqSwxbCjQl9gMyPxfdEBmfvUqZ8E0BuDeEPRHKcaOL
+	GG2TQ0HvJVxiCmSfblIgURIoauYX/P4Ni0CQsmaneSeWGj4nkJAurrAkEmdrho1rcqEu5KSoJa5
+	A9ZD828FLHg4dHobillNfZNOA7HaymVBvwjxLu480bo2f3VqoAssjed+ilKJwTZAVyGGwsZXoXR
+	QBueEb85Kk4Rx07h4PmOXWlEkHBAow1wybf/oYBRoXiUtd8kLdWStm9/ZXeOV/gY0Jg8NrvlHwp
+	0hNERy/eaGH8+nN+A61cr54xaeNaqaTCEy2Snw==
+X-Received: by 2002:a05:693c:414e:10b0:383:9f52:e54d with SMTP id 5a478bee46e88-389abd655b5mr1660246eec.8.1796700166947;
+        Mon, 07 Dec 2026 19:22:46 -0800 (PST)
+Received: from [192.168.29.85] ([2405:201:8026:213e:cfff:1cea:75cb:fc9b])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm51713386eec.14.2026.12.07.19.22.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:22:46 -0800 (PST)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -103,39 +88,154 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208015538.1050656-1-jmoroni@google.com> <sashiko-outbox-255619@kernel.org>
-In-Reply-To: <sashiko-outbox-255619@kernel.org>
-From: Jacob Moroni <jmoroni@google.com>
-Date: Mon, 7 Dec 2026 22:18:27 -0500
-X-Gm-Features: Aa3M54os1S7BsrRlbWgaRjuVvsL2lUnJbTbpps3PbRhd9k7x___BH1DoGiDCfnI
-Message-ID: <CAHYDg1Tet=6Kn1sjyN4a1+kNxHN=WyU9Xt3C5OEMuiCciCtR9Q@mail.gmail.com>
-Subject: Re: [PATCH rdma-next 1/2] RDMA/irdma: Do not flush WQEs when a RoCE
- QP is moved to SQD
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net/mlx4: fix missing error code in SR-IOV
+ validation
+From: mdshahid03@gmail.com
+To: willemb@google.com
+Cc: netdev-bot+sashiko@kernel.org, mdshahid03@gmail.com, tariqt@nvidia.com, 
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+ kuba@kernel.org, pabeni@redhat.com, matanb@mellanox.com, 
+ ogerlitz@mellanox.com, jackm@dev.mellanox.co.il, netdev@vger.kernel.org, 
+ linux-rdma@vger.kernel.org
+In-Reply-To: <willemb.11a26608d0051@google.com>
+References: <20261130031453.15554-1-mdshahid03@gmail.com>
+ <179609503866.3146.730672463716113079@kernel.org>
+ <willemb.2289dc378a528@google.com> <willemb.11a26608d0051@google.com>
+Date: Tue, 08 Dec 2026 08:52:22 +0530
+Message-Id: <179670014294.25670.8244957379947486146.b4-reply@b4>
+X-Mailer: b4 0.16.0
 
-> [Severity: Medium]
-> Can leaving iwqp->hw_iwarp_state stale at IRDMA_QP_STATE_SQD stall kernel
-> RoCE sends after an RTS -> SQD -> RTS transition?
->
-> When a RoCE QP moves to IB_QPS_SQD, irdma_process_aeq() handles
-> IRDMA_AE_QP_SUSPEND_COMPLETE and unconditionally sets iwqp->hw_iwarp_state
-> to info->iwarp_state (IRDMA_QP_STATE_SQD).
+Hi Willem,
 
-I don't think this happens in practice. I just checked with my E830 and the
-suspend complete AE does not report SQD as the QP state. Moving a QP
-from RTS to SQD gives:
+Thanks for review.
 
-      AEQ: ae_id = 0x900 bool qp=1 qp_id = 5 tcp_state=0 iwarp_state=2 ae_src=5
-
-iwarp_state is 2 (IRDMA_QP_STATE_RTS), so hw_iwarp_state stays at
-RTS across the SQD transition and the check in irdma_post_send() still
-passes after the QP is moved back to RTS.
-
-Also, before this patch, the SQD transition set flush_issued, which is
-never cleared, so a kernel QP that returned to RTS has its subsequent
-sends flushed. This patch doesn't make that path worse.
+One clarification regarding your review: should the discovery and testing 
+information requested by netdev-bot+sinfo be included directly in the commit 
+message, or would you prefer it in the cover letter / patch description?
 
 Thanks,
-Jake
+Shahid.
+
+On 2026-12-05 22:09 -0500, willemb@google.com wrote:
+> willemb@ wrote:
+> > netdev-bot+sashiko@ wrote:
+> > > Thank you for your contribution! Sashiko AI review found 2 potential
+> > > issue(s) to consider.
+> 
+> > > Critical: 0 · High: 1 · Medium: 0 · Low: 1
+> 
+> > > If you believe none of the issues are legitimate, please reply to each
+> > > issue of Medium severity or higher and explain why the AI is wrong.
+> > > If any of them are legitimate and you plan to respin, please let  
+> > patchwork
+> > > know by including "pw-bot: cr" as a separate line at the end of your  
+> > reply
+> > > (one such reply per series is enough).
+> 
+> > > - [High] The fix is incomplete.
+> > > - [Low] The commit message understates the impact and leaves out when  
+> > the
+> > >    bug triggers.
+> 
+> > > --
+> 
+> > > net/mlx4: fix missing error code in SR-IOV validation
+> 
+> > > The patch sets err to -EINVAL when SRIOV_VALID_STATE() fails in the
+> > > non-SYS_EQS branch of mlx4_load_one(). Before this, the function jumped
+> > > to err_sriov with err still 0 and reported success.
+> 
+> > > > Otherwise, mlx4_load_one() may return success even though
+> > > > SR-IOV initialization failed.
+> 
+> > > [Severity: Low]
+> > > This isn't a bug, but could the commit message describe the impact more
+> > > precisely?
+> 
+> > > When mlx4_load_one() returns 0 here, the err_sriov->err_adev unwind has
+> > > already done all of this:
+> 
+> > >    - disabled SR-IOV
+> > >    - decremented pf_loading
+> > >    - freed dev_vfs
+> > >    - released HCA ownership
+> > >    - freed dev_cap
+> > >    - cleaned up the adev state
+> 
+> > > Probe or a reload then reports success for a device that has already
+> > > been torn down.
+> 
+> > > It could also say when SRIOV_VALID_STATE() can fail. As far as I can
+> > > tell, the only way is through the failure exits of mlx4_enable_sriov(),
+> > > when dev->flags already has MLX4_FLAG_SRIOV set (existing_vfs != 0):
+> 
+> > > drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_enable_sriov() {
+> > >      ...
+> > > disable_sriov:
+> > > 	atomic_dec(&pf_loading);
+> > > free_mem:
+> > > 	dev->persist->num_vfs = 0;
+> > > 	kfree(dev->dev_vfs);
+> > > 	dev->dev_vfs = NULL;
+> > > 	return dev_flags & ~MLX4_FLAG_MASTER;
+> > > }
+> 
+> > > If the dev_vfs allocation fails, for example, this leaves  
+> > MLX4_FLAG_SRIOV
+> > > set without MLX4_FLAG_MASTER.
+> 
+> > > The Fixes: target 7ae0e400cd93 goes back to 2014. Should this also carry
+> > > Cc: stable@vger.kernel.org? Documentation/process/maintainer-netdev.rst
+> > > now asks netdev patches to follow the standard stable rules.
+> 
+> > > > diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c
+> > > b/drivers/net/ethernet/mellanox/mlx4/main.c
+> > > > index 036135df23bf1..c3661a346c19e 100644
+> > > > --- a/drivers/net/ethernet/mellanox/mlx4/main.c
+> > > > +++ b/drivers/net/ethernet/mellanox/mlx4/main.c
+> > > > @@ -3519,6 +3519,7 @@ static int mlx4_load_one(struct pci_dev *pdev,
+> > > int pci_dev_data,
+> > > >  				dev->flags = dev_flags;
+> > > >  				if (!SRIOV_VALID_STATE(dev->flags)) {
+> > > >  					mlx4_err(dev, "Invalid SRIOV state\n");
+> > > > +					err = -EINVAL;
+> > > >  					goto err_sriov;
+> > > >  				}
+> > > >  				err = mlx4_reset(dev);
+> 
+> > > [Severity: High]
+> > > Are there two more SR-IOV validation sites in mlx4_load_one() with the
+> > > same problem? Both jump to err_fw while err is still 0 from the
+> > > successful mlx4_QUERY_DEV_CAP() just before:
+> 
+> > > drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_load_one() {
+> > >      ...
+> > > 			err = mlx4_QUERY_DEV_CAP(dev, dev_cap);
+> > > 			if (err) {
+> > > 				mlx4_err(dev, "QUERY_DEV_CAP command failed, aborting.\n");
+> > > 				goto err_fw;
+> > > 			}
+> 
+> > > 			if (mlx4_check_dev_cap(dev, dev_cap, nvfs))
+> > > 				goto err_fw;
+> > >      ...
+> > > }
+> 
+> > If there are more such cases, please fix them all in one go.
+> 
+> Actually
+> 
+> Please combine this patch with your separate mlx4_load_one() patch (both  
+> resolve the sibling sites flagged by Sashiko on each other) and include the  
+> discovery and testing information requested by netdev-bot+sinfo. If these  
+> legacy SR-IOV error paths are untested, please target [PATCH net-next] (now  
+> open) with Cc: stable+noautosel@kernel.org # untested fix to unlikely  
+> driver error path while keeping the Fixes and Reviewed-by tags.
+> 
+> > pw-bot: cr
+> 
+> 
+
+
