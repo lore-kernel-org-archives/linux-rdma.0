@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748054;
-	b=w6ga+OxgaqjKVq5J5rigg0NnV5yS5DUZ7MgdrH7egryPCYUDo32/0Ew9yyjJX8cre9+M
-	 3R/6bq9JlpzNbrtmAdBisHXS/nJglOxR1n0XkipoAILiUSHKxDVMHN5Z1s9i9fCxXuvqY
-	 sBn/0BtCNeQW+g2bkAUIitWHG9qI2Id4dkFdHwA1NeijcmiHlCH5z5guyz4EGAzzVsrH5
-	 XFO7vvszw5NbB6zgggnq2siGGZ0ZoYCPpKBRnrQrrDpZ1ifzblVZuHD1E/5B2fq/Mqb2u
-	 6Db+LZXmQA1TeOY7RpM7qEIfBlRoRlwhjpLR9oZ2fKdAzlfctIIOdmFs7RBdnCj8oNg==
+	t=1796748060;
+	b=W/0wjxDMDKZ+avUl7CRA5zSn1yLlyyJSC5UTE8R2MSY3vOrMy3evpIQspTesHQZArcWm
+	 PTbIBWjho9mupPlgt77mKmdgyjapjecnnRsB+KIEhlFnjnBQW0Hk9uSR2XQVG/sopAm21
+	 61GlgbERuPK5BObOUIDp4nczoS8BsqbgsLv0UC8rDR1dpcBDNvbd1skqVvwnMvLozF4Lt
+	 xpdQyIquMESBaJxWT1yhWCGgAQpJyPe0hFA7p8dRUTiStqtUFIY1ogwNEjzj9+B/vn1Yl
+	 GmmeSU+diFxYknv3lX81NCfjlKgY49a6qc3Mfvzvr6Xkx+850TEJgtOGIuUKFd3rnYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748060;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=Nrcac6Tk9ScdXhkGb1S+qtiW3To+Pkk/zwOGYcYdIAA=;
-	b=mW0LBlF198xRWsubqUJHm9oqkdELWdMeGI73MDfnR/LY0Z1yH924vsdH0kKVjmdprn3l
-	 mAlTtBsSetg2fQ37qjW7Rv//pEQ7CUtwbr4suY9pwF+WMqMntmypLwLgQ5mljSnOAUaQJ
-	 7ngUCvmqL4U7o+ajbvO2nw707lM5wh3f6zxrXtP4ixE3kz/qz2zqf9GUDW2kM7OHdVi4g
-	 i/Gxc5dTAf2Po8rp4jcIJ7NIx9B7MDc8Xg7OeUkDQ7X9fOgG2RxZeEewabPTqHcCLr4Re
-	 3GW/04QxfI0eqGtcd9uN2YbBdr9bA2+Z2xOxT8iziifss2p0dqg9e2H+TmQV/lzDpDQ==
+	bh=y3jtQLMXWfuNB65i2GbUJTlgSnwltvY9VDMcUMI58dc=;
+	b=yA7fUy2aISSA0fGQkSIO2TUaV5m/KA60nOLacBcsdOeFKVUqCE6IdlPTWbJXLOhmCbyM
+	 HcyrBHe6qvgLHaSVTJsBrSeTSHXgKXgfjmFLOuqknEI6XGTfWz/4r37jonxzy0NGuS0hN
+	 RSF+ktwgPL+a0K885Tt1+QvHV4lYXHsyiHN0jS0Psf4EGn/pbbSB1TCruLJAXfzSwD7FP
+	 +qU/npbn04hRcga/v51yaXLSR03aUctBVJSt9Jz5B/CId2aoO9V/vzibMr79xxxFp7ATb
+	 xkoHCx33/h/TsLOXhjsOZNC6J9cpFo955SFtFlPfnfqG0EXXJFyxNnpSXviw5CeV1xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Kbycb0RN;
-	arc=none smtp.remote-ip=52.42.203.116
-Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Bj2z330p;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172F3606A32D
-	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 16:40:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 172F3606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9342606A31D
+	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 16:40:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9342606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Kbycb0RN
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Bj2z330p
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796748054; x=1828284054;
+  t=1796748059; x=1828284059;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Nrcac6Tk9ScdXhkGb1S+qtiW3To+Pkk/zwOGYcYdIAA=;
-  b=Kbycb0RN7g6n8/O+qz/QjO5jJH+9dUbNxuLtUjRZadrrctaS1d85Htf0
-   Io6evBzVUsr2oBQPVFYvyOpfrKJQe8VjUa63cclw8YA8jPpUw0XSgiCsa
-   8tDQTJEYGQaQQJzlDsZQLZgpAq00L+oNGObOkdQUELYWJ+RG2XHln1Z6M
-   EbrYVBLh/hMMLdgPGt68bELgllJMdVAH8VOtn0dDJhJhMudq+w/vawCE+
-   tnOR5DBsY4Q2qtvYhCu08Jbu9ObPz8nPLo3ENRKiS5M4V4FUHs4nCzuw8
-   yqRlxPd9OKifqmyGFwolxEkAPeRzZ4GYe2vGT6dB27FQ4SnkzLcynNl1R
-   w==;
-X-CSE-ConnectionGUID: mD0gzXAbR8SDFM+CSBxylQ==
-X-CSE-MsgGUID: 9T64mcebTkCmXzvb7c1fKQ==
+  bh=y3jtQLMXWfuNB65i2GbUJTlgSnwltvY9VDMcUMI58dc=;
+  b=Bj2z330pINgIAJQxzqUFEyT3f/FxTV4DoFYDTBJ2yRpu6kWkxBE7vpOy
+   TiW/O6F3iWecV5yk+uA+awnjUWH1VVItBnIhpqQe8wZ0eRRUYUse+k7UM
+   ufvrhqzeGptRP2/R5IlkxBCbHwdc3m98yB0BAKwC79FbJJmq5QC7bk0tf
+   LXB+H87aPYbEZODoBru2UOAxjzraGqksqV9mx5TCRaWKKWO+tmNw08ALA
+   yEckowFoMxBlyH+sRQZ/Nu5tzZfLQfOi8QCTusRMDEOaRhbuxNzDqhkYW
+   Y7EzN+OSA89InaTVxqrHFxxLn3E56U6BjFtypwM5Tl6leLgD91u2Aj97L
+   A==;
+X-CSE-ConnectionGUID: 757BAUYSQ0+HcA6OlCkyRw==
+X-CSE-MsgGUID: p39cqAXFTsmzJ8FT9GbUMw==
 X-IronPort-AV: E=Sophos;i="6.29,85,1794873600"; 
-   d="scan'208";a="36357516"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 16:40:50 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:8430]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
- id 5d1b3b9b-f333-45b6-aa1e-386a50cf8329; Tue, 8 Dec 2026 16:40:50 +0000 (UTC)
-X-Farcaster-Flow-ID: 5d1b3b9b-f333-45b6-aa1e-386a50cf8329
+   d="scan'208";a="36311853"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 16:40:54 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:3714]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
+ id d7e86de1-aa93-4d99-bd81-4c28bbd7bd97; Tue, 8 Dec 2026 16:40:54 +0000 (UTC)
+X-Farcaster-Flow-ID: d7e86de1-aa93-4d99-bd81-4c28bbd7bd97
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 8 Dec 2026 16:40:50 +0000
+ Tue, 8 Dec 2026 16:40:53 +0000
 Received: from dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com
  (10.253.103.172) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Tue, 8 Dec 2026
- 16:40:48 +0000
+ 16:40:51 +0000
 From: Michael Margolin <mrgolin@amazon.com>
 To: <jgg@nvidia.com>, <leon@kernel.org>, <linux-rdma@vger.kernel.org>
 CC: <sleybo@amazon.com>, <matua@amazon.com>, <gal.pressman@linux.dev>, "Ilia
  Kolominsky" <ikolomin@amazon.com>, Yonatan Nachum <ynachum@amazon.com>
-Subject: [PATCH for-next 5/7] RDMA/efa: Update device interface
-Date: Tue, 8 Dec 2026 16:38:16 +0000
-Message-ID: <20261208163818.18476-6-mrgolin@amazon.com>
+Subject: [PATCH for-next 7/7] RDMA/efa: Add memory Completion Actions support
+Date: Tue, 8 Dec 2026 16:38:18 +0000
+Message-ID: <20261208163818.18476-8-mrgolin@amazon.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208163818.18476-1-mrgolin@amazon.com>
 References: <20261208163818.18476-1-mrgolin@amazon.com>
@@ -92,254 +92,660 @@ X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
 
 From: Ilia Kolominsky <ikolomin@amazon.com>
 
-Align device interface definitions.
+Implement memory completion actions and work request triggering. A
+memory completion action pins its target buffer, which must be
+physically contiguous. Enabling work request triggering creates the
+action on the device within the given protection domain, and the device
+returns the trigger id that work requests carry and an action handle,
+which the driver keeps for the destroy command. The core allocates every
+completion action with a single driver object size, so keep the work
+request trigger state common to all action types and the counter and
+memory action state in a union, and destroy an action according to its
+type.
 
-Reviewed-by: Michael Margolin <mrgolin@amazon.com>
+Report work request trigger support, the maximum number of actions and
+the work request types that can trigger them through the capabilities
+query. QP creation accepts a WQE feature block configuration - an
+enablement bitmap and the offset of the action descriptor within the
+WQE - determined by the user space provider, which owns the WQE layout,
+and passed through to the device.
+
 Reviewed-by: Yonatan Nachum <ynachum@amazon.com>
 Signed-off-by: Ilia Kolominsky <ikolomin@amazon.com>
+Signed-off-by: Michael Margolin <mrgolin@amazon.com>
 ---
- .../infiniband/hw/efa/efa_admin_cmds_defs.h   | 111 +++++++++++++++++-
- drivers/infiniband/hw/efa/efa_io_defs.h       |  26 +++-
- 2 files changed, 132 insertions(+), 5 deletions(-)
+ drivers/infiniband/hw/efa/efa.h         |  24 ++-
+ drivers/infiniband/hw/efa/efa_com.c     |   8 +
+ drivers/infiniband/hw/efa/efa_com_cmd.c |  73 ++++++++
+ drivers/infiniband/hw/efa/efa_com_cmd.h |  31 ++++
+ drivers/infiniband/hw/efa/efa_main.c    |   2 +
+ drivers/infiniband/hw/efa/efa_verbs.c   | 232 ++++++++++++++++++++----
+ include/uapi/rdma/efa-abi.h             |  11 +-
+ 7 files changed, 346 insertions(+), 35 deletions(-)
 
-diff --git a/drivers/infiniband/hw/efa/efa_admin_cmds_defs.h b/drivers/infiniband/hw/efa/efa_admin_cmds_defs.h
-index 30a38e633bfd..b28ae294a1aa 100644
---- a/drivers/infiniband/hw/efa/efa_admin_cmds_defs.h
-+++ b/drivers/infiniband/hw/efa/efa_admin_cmds_defs.h
-@@ -29,6 +29,8 @@ enum efa_admin_aq_opcode {
- 	EFA_ADMIN_DESTROY_EQ                        = 19,
- 	EFA_ADMIN_ALLOC_MR                          = 20,
- 	EFA_ADMIN_SERVICE                           = 21,
-+	EFA_ADMIN_CREATE_ACTION                     = 22,
-+	EFA_ADMIN_DESTROY_ACTION                    = 23,
- 	EFA_ADMIN_CREATE_EVENT_COUNTER              = 25,
- 	EFA_ADMIN_DESTROY_EVENT_COUNTER             = 26,
- 	EFA_ADMIN_ATTACH_EVENT_COUNTER              = 27,
-@@ -162,8 +164,20 @@ struct efa_admin_create_qp_cmd {
- 	/* MBZ */
- 	u8 reserved;
- 
-+	/*
-+	 * Enablement bitmap for WQE configurable feature blocks
-+	 * 0 : action_with_data - If set, action with data
-+	 *    block is used - offset in the WQE is provided by
-+	 *    action_with_data_wqe_offset
-+	 * 15:1 : reserved - MBZ
-+	 */
-+	u16 wqe_blocks_enablement;
-+
-+	/* Offset in SQ WQE to action w/ data descriptor */
-+	u8 action_with_data_wqe_offset;
-+
- 	/* MBZ */
--	u32 reserved2;
-+	u8 reserved2;
- } __packed;
- 
- struct efa_admin_create_qp_resp {
-@@ -701,7 +715,8 @@ struct efa_admin_feature_device_attr_desc {
- 	 * 9:6 : reserved1 - MBZ
- 	 * 10 : sq_64_bit_req_id - If set, SQ can use 64-bit
- 	 *    work request ids
--	 * 31:11 : reserved2 - MBZ
-+	 * 11 : actions - If set, actions are supported
-+	 * 31:12 : reserved2 - MBZ
- 	 */
- 	u32 device_caps;
- 
-@@ -792,7 +807,10 @@ struct efa_admin_feature_queue_attr_desc_2 {
- 	u16 inline_buf_size_ex;
- 
- 	/* MBZ */
--	u8 reserved[6];
-+	u8 reserved[2];
-+
-+	/* Maximum number of actions supported per device */
-+	u32 max_actions;
- 
- 	/*
- 	 * Supported counter QP events
-@@ -818,6 +836,27 @@ struct efa_admin_feature_queue_attr_desc_2 {
- 	 * this value
- 	 */
- 	u64 event_counter_max_val;
-+
-+	/*
-+	 * Bitmask indicating which completion events can trigger actions
-+	 * 0 : action_send_comp - Send completion
-+	 * 1 : action_recv_comp - Receive completion
-+	 * 2 : action_read_comp - RDMA read initiator
-+	 *    completion
-+	 * 3 : action_remote_read_comp - RDMA read target
-+	 *    (responder) completion
-+	 * 4 : action_write_comp - RDMA write initiator
-+	 *    completion (w/ or w/o immediate)
-+	 * 5 : action_remote_write_comp - RDMA write target
-+	 *    completion
-+	 * 6 : action_remote_write_imm_comp - RDMA write with
-+	 *    immediate target completion
-+	 * 31:7 : reserved - MBZ
-+	 */
-+	u32 supported_action_events;
-+
-+	/* MBZ */
-+	u32 reserved2;
+diff --git a/drivers/infiniband/hw/efa/efa.h b/drivers/infiniband/hw/efa/efa.h
+index 808c40dce3d1..aba17d025071 100644
+--- a/drivers/infiniband/hw/efa/efa.h
++++ b/drivers/infiniband/hw/efa/efa.h
+@@ -110,14 +110,29 @@ struct efa_cq {
+ 	struct ib_umem *umem;
  };
  
- struct efa_admin_event_queue_attr_desc {
-@@ -1086,6 +1125,62 @@ struct efa_admin_service_resp {
- 	u8 buffer[56];
+-struct efa_comp_action {
+-	struct ib_comp_action ibca;
++struct efa_comp_cntr {
+ 	struct ib_umem *comp_umem;
+ 	struct ib_umem *err_umem;
+ 	u32 comp_handle;
+ 	u32 err_handle;
  };
  
-+enum efa_admin_action_type {
-+	/* Memset action - write a value to a target memory location */
-+	EFA_ADMIN_ACTION_TYPE_MEMSET                = 0,
++struct efa_comp_mem_action {
++	struct ib_umem *umem;
++	u32 modify_size;
 +};
 +
-+/* Memset action attributes */
-+struct efa_admin_action_memset_attr {
-+	/* Target physical address. */
-+	u64 paddr;
-+
-+	/* Size of the memory range in bytes. */
-+	u32 length;
-+
-+	/* Size of memset in bytes. Only 1, 2 or 4 are accepted */
-+	u8 write_size;
-+
-+	/* MBZ */
-+	u8 flags;
-+
-+	/* MBZ */
-+	u16 reserved;
-+};
-+
-+/* Create Action command parameters. */
-+struct efa_admin_create_action_cmd {
-+	/* Action type, defined in enum efa_admin_action_type */
-+	u16 type;
-+
-+	/* Protection Domain associated with this action */
-+	u16 pd;
-+
-+	union {
-+		struct efa_admin_action_memset_attr memset;
-+	} action_data;
-+} __packed;
-+
-+struct efa_admin_create_action_resp {
-+	/* Common Admin Queue completion descriptor */
-+	struct efa_admin_acq_common_desc acq_common_desc;
-+
-+	/* Opaque handle to be used for consequent admin operation */
++struct efa_comp_action {
++	struct ib_comp_action ibca;
++	/* Valid once work request triggering is enabled */
 +	u32 action_handle;
++	bool wr_trigger_enabled;
++	union {
++		struct efa_comp_cntr cntr;
++		struct efa_comp_mem_action mem;
++	};
++};
 +
-+	/* Action id to be used in work requests */
+ struct efa_qp {
+ 	struct ib_qp ibqp;
+ 	dma_addr_t rq_dma_addr;
+@@ -179,6 +194,11 @@ int efa_create_comp_cntr(struct ib_comp_action *ibca,
+ 			 struct uverbs_attr_bundle *attrs);
+ int efa_modify_comp_cntr(struct ib_comp_action *ibca, enum ib_comp_cntr_entry entry,
+ 			 enum ib_comp_cntr_modify_op op, u64 value);
++int efa_create_comp_mem_action(struct ib_comp_action *ibca,
++			       const struct ib_comp_mem_action_attr *attr,
++			       struct uverbs_attr_bundle *attrs);
++int efa_comp_action_wr_trigger_enable(struct ib_comp_action *ibca, struct ib_pd *ibpd,
++				      struct uverbs_attr_bundle *attrs);
+ int efa_destroy_comp_action(struct ib_comp_action *ibca);
+ int efa_qp_attach_comp_action(struct ib_qp *ibqp, struct ib_comp_action *ibca,
+ 			      struct ib_qp_attach_comp_action_attr *attr);
+diff --git a/drivers/infiniband/hw/efa/efa_com.c b/drivers/infiniband/hw/efa/efa_com.c
+index e8045b43fc1d..6491932e7642 100644
+--- a/drivers/infiniband/hw/efa/efa_com.c
++++ b/drivers/infiniband/hw/efa/efa_com.c
+@@ -77,6 +77,14 @@ static const char *efa_com_cmd_str(u8 cmd)
+ 	EFA_CMD_STR_CASE(DEALLOC_UAR);
+ 	EFA_CMD_STR_CASE(CREATE_EQ);
+ 	EFA_CMD_STR_CASE(DESTROY_EQ);
++	EFA_CMD_STR_CASE(SERVICE);
++	EFA_CMD_STR_CASE(CREATE_ACTION);
++	EFA_CMD_STR_CASE(DESTROY_ACTION);
++	EFA_CMD_STR_CASE(CREATE_EVENT_COUNTER);
++	EFA_CMD_STR_CASE(DESTROY_EVENT_COUNTER);
++	EFA_CMD_STR_CASE(ATTACH_EVENT_COUNTER);
++	EFA_CMD_STR_CASE(MODIFY_EVENT_COUNTER);
++	EFA_CMD_STR_CASE(DETACH_EVENT_COUNTER);
+ 	default: return "unknown command opcode";
+ 	}
+ #undef EFA_CMD_STR_CASE
+diff --git a/drivers/infiniband/hw/efa/efa_com_cmd.c b/drivers/infiniband/hw/efa/efa_com_cmd.c
+index 07bfcb093df8..a613cdc6315c 100644
+--- a/drivers/infiniband/hw/efa/efa_com_cmd.c
++++ b/drivers/infiniband/hw/efa/efa_com_cmd.c
+@@ -39,6 +39,13 @@ int efa_com_create_qp(struct efa_com_dev *edev,
+ 	if (params->sq_64_bit_req_id)
+ 		EFA_SET(&create_qp_cmd.flags, EFA_ADMIN_CREATE_QP_CMD_SQ_64_BIT_REQ_ID, 1);
+ 
++	if (params->wqe_blocks_en.action_with_data) {
++		EFA_SET(&create_qp_cmd.wqe_blocks_enablement,
++			EFA_ADMIN_CREATE_QP_CMD_ACTION_WITH_DATA, 1);
++		create_qp_cmd.action_with_data_wqe_offset =
++			params->wqe_blocks_offsets.action_with_data;
++	}
++
+ 	err = efa_com_cmd_exec(aq, EFA_ADMIN_CREATE_QP, 0,
+ 			       &create_qp_cmd, sizeof(create_qp_cmd),
+ 			       (struct efa_admin_acq_entry *)&cmd_completion,
+@@ -542,6 +549,8 @@ int efa_com_get_device_attr(struct efa_com_dev *edev,
+ 		result->event_counter_max_val = resp.u.queue_attr_2.event_counter_max_val;
+ 		result->supported_event_counter_qp_events =
+ 			resp.u.queue_attr_2.supported_event_counter_qp_events;
++		result->max_actions = resp.u.queue_attr_2.max_actions;
++		result->supported_action_events = resp.u.queue_attr_2.supported_action_events;
+ 	} else {
+ 		result->inline_buf_size_ex = result->inline_buf_size;
+ 	}
+@@ -983,3 +992,67 @@ int efa_com_modify_event_counter(struct efa_com_dev *edev,
+ 
+ 	return 0;
+ }
++
++int efa_com_create_action(struct efa_com_dev *edev,
++			  struct efa_com_create_action_params *params,
++			  struct efa_com_create_action_result *result)
++{
++	struct efa_admin_create_action_cmd cmd = {};
++	struct efa_com_admin_queue *aq = &edev->aq;
++	struct efa_admin_create_action_resp resp;
++	int err;
++
++	/*
++	 * The command carries the length of the target buffer in 32 bits and
++	 * the write size in a byte
++	 */
++	if (params->length > U32_MAX || params->write_size > U8_MAX) {
++		ibdev_dbg(edev->efa_dev,
++			  "Action length[%llu] or write size[%u] out of range\n",
++			  params->length, params->write_size);
++		return -EINVAL;
++	}
++
++	cmd.type = EFA_ADMIN_ACTION_TYPE_MEMSET;
++	cmd.pd = params->pdn;
++	cmd.action_data.memset.paddr = params->dma_addr;
++	cmd.action_data.memset.length = params->length;
++	cmd.action_data.memset.write_size = params->write_size;
++
++	err = efa_com_cmd_exec(aq, EFA_ADMIN_CREATE_ACTION, 0,
++			       &cmd, sizeof(cmd),
++			       (struct efa_admin_acq_entry *)&resp,
++			       sizeof(resp));
++	if (err) {
++		ibdev_err_ratelimited(edev->efa_dev,
++				      "Failed to create action [%d]\n", err);
++		return err;
++	}
++
++	result->action_handle = resp.action_handle;
++	result->action_id = resp.action_id;
++	return 0;
++}
++
++int efa_com_destroy_action(struct efa_com_dev *edev,
++			   struct efa_com_destroy_action_params *params)
++{
++	struct efa_admin_destroy_action_cmd cmd = {};
++	struct efa_com_admin_queue *aq = &edev->aq;
++	struct efa_admin_destroy_action_resp resp;
++	int err;
++
++	cmd.action_handle = params->action_handle;
++
++	err = efa_com_cmd_exec(aq, EFA_ADMIN_DESTROY_ACTION, 0,
++			       &cmd, sizeof(cmd),
++			       (struct efa_admin_acq_entry *)&resp,
++			       sizeof(resp));
++	if (err) {
++		ibdev_err_ratelimited(edev->efa_dev,
++				      "Failed to destroy action [%d]\n", err);
++		return err;
++	}
++
++	return 0;
++}
+diff --git a/drivers/infiniband/hw/efa/efa_com_cmd.h b/drivers/infiniband/hw/efa/efa_com_cmd.h
+index 524407f36d43..a75ffeb37315 100644
+--- a/drivers/infiniband/hw/efa/efa_com_cmd.h
++++ b/drivers/infiniband/hw/efa/efa_com_cmd.h
+@@ -30,6 +30,14 @@ struct efa_com_create_qp_params {
+ 	u8 sl;
+ 	u8 unsolicited_write_recv : 1;
+ 	u8 sq_64_bit_req_id : 1;
++	/* Enablement of WQE feature blocks */
++	struct {
++		u8 action_with_data:1;
++	} wqe_blocks_en;
++	/* Offsets in SQ WQE of the enabled WQE feature blocks */
++	struct {
++		u8 action_with_data;
++	} wqe_blocks_offsets;
+ };
+ 
+ struct efa_com_create_qp_result {
+@@ -151,6 +159,8 @@ struct efa_com_get_device_attr_result {
+ 	u32 max_event_counters;
+ 	u64 event_counter_max_val;
+ 	u32 supported_event_counter_qp_events;
++	u32 max_actions;
++	u32 supported_action_events;
+ };
+ 
+ struct efa_com_get_hw_hints_result {
+@@ -341,6 +351,22 @@ struct efa_com_modify_event_counter_params {
+ 	u64 value;
+ };
+ 
++struct efa_com_create_action_params {
++	dma_addr_t dma_addr;
++	u64 length;
++	u32 write_size;
++	u16 pdn;
++};
++
++struct efa_com_create_action_result {
++	u32 action_handle;
 +	u32 action_id;
 +};
 +
-+struct efa_admin_destroy_action_cmd {
++struct efa_com_destroy_action_params {
 +	u32 action_handle;
-+} __packed;
-+
-+struct efa_admin_destroy_action_resp {
-+	/* Common Admin Queue completion descriptor */
-+	struct efa_admin_acq_common_desc acq_common_desc;
 +};
 +
- /* Create Counter command */
- struct efa_admin_create_event_counter_cmd {
- 	/* UAR number */
-@@ -1191,8 +1286,8 @@ struct efa_admin_modify_event_counter_resp {
- #define EFA_ADMIN_CREATE_QP_CMD_SQ_VIRT_MASK                BIT(0)
- #define EFA_ADMIN_CREATE_QP_CMD_RQ_VIRT_MASK                BIT(1)
- #define EFA_ADMIN_CREATE_QP_CMD_UNSOLICITED_WRITE_RECV_MASK BIT(2)
--#define EFA_ADMIN_CREATE_QP_CMD_SQ_64_BIT_REQ_ID_SHIFT      3
- #define EFA_ADMIN_CREATE_QP_CMD_SQ_64_BIT_REQ_ID_MASK       BIT(3)
-+#define EFA_ADMIN_CREATE_QP_CMD_ACTION_WITH_DATA_MASK       BIT(0)
+ int efa_com_create_qp(struct efa_com_dev *edev,
+ 		      struct efa_com_create_qp_params *params,
+ 		      struct efa_com_create_qp_result *res);
+@@ -402,5 +428,10 @@ int efa_com_detach_event_counter(struct efa_com_dev *edev,
+ 				 struct efa_com_detach_event_counter_params *params);
+ int efa_com_modify_event_counter(struct efa_com_dev *edev,
+ 				 struct efa_com_modify_event_counter_params *params);
++int efa_com_create_action(struct efa_com_dev *edev,
++			  struct efa_com_create_action_params *params,
++			  struct efa_com_create_action_result *result);
++int efa_com_destroy_action(struct efa_com_dev *edev,
++			   struct efa_com_destroy_action_params *params);
  
- /* modify_qp_cmd */
- #define EFA_ADMIN_MODIFY_QP_CMD_QP_STATE_MASK               BIT(0)
-@@ -1234,6 +1329,7 @@ struct efa_admin_modify_event_counter_resp {
- #define EFA_ADMIN_FEATURE_DEVICE_ATTR_DESC_UNSOLICITED_WRITE_RECV_MASK BIT(4)
- #define EFA_ADMIN_FEATURE_DEVICE_ATTR_DESC_EVENT_COUNTERS_MASK BIT(5)
- #define EFA_ADMIN_FEATURE_DEVICE_ATTR_DESC_SQ_64_BIT_REQ_ID_MASK BIT(10)
-+#define EFA_ADMIN_FEATURE_DEVICE_ATTR_DESC_ACTIONS_MASK     BIT(11)
+ #endif /* _EFA_COM_CMD_H_ */
+diff --git a/drivers/infiniband/hw/efa/efa_main.c b/drivers/infiniband/hw/efa/efa_main.c
+index 39078820f91c..f42a7357baf1 100644
+--- a/drivers/infiniband/hw/efa/efa_main.c
++++ b/drivers/infiniband/hw/efa/efa_main.c
+@@ -375,8 +375,10 @@ static const struct ib_device_ops efa_dev_ops = {
+ 	.alloc_hw_device_stats = efa_alloc_hw_device_stats,
+ 	.alloc_pd = efa_alloc_pd,
+ 	.alloc_ucontext = efa_alloc_ucontext,
++	.comp_action_wr_trigger_enable = efa_comp_action_wr_trigger_enable,
+ 	.create_user_cq = efa_create_user_cq,
+ 	.create_comp_cntr = efa_create_comp_cntr,
++	.create_comp_mem_action = efa_create_comp_mem_action,
+ 	.create_qp = efa_create_qp,
+ 	.create_user_ah = efa_create_ah,
+ 	.dealloc_pd = efa_dealloc_pd,
+diff --git a/drivers/infiniband/hw/efa/efa_verbs.c b/drivers/infiniband/hw/efa/efa_verbs.c
+index cb05550ddbae..96e492409a35 100644
+--- a/drivers/infiniband/hw/efa/efa_verbs.c
++++ b/drivers/infiniband/hw/efa/efa_verbs.c
+@@ -692,6 +692,30 @@ static int efa_qp_validate_attr(struct efa_dev *dev,
+ 	return 0;
+ }
  
- /* feature_queue_attr_desc_2 */
- #define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_SEND_COMP_MASK  BIT(0)
-@@ -1246,6 +1342,13 @@ struct efa_admin_modify_event_counter_resp {
- #define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_WRITE_COMP_ERR_MASK BIT(7)
- #define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_REMOTE_READ_COMP_MASK BIT(8)
- #define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_REMOTE_WRITE_COMP_MASK BIT(9)
-+#define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_SEND_COMP_MASK BIT(0)
-+#define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_RECV_COMP_MASK BIT(1)
-+#define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_READ_COMP_MASK BIT(2)
-+#define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_REMOTE_READ_COMP_MASK BIT(3)
-+#define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_WRITE_COMP_MASK BIT(4)
-+#define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_REMOTE_WRITE_COMP_MASK BIT(5)
-+#define EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_REMOTE_WRITE_IMM_COMP_MASK BIT(6)
++static int efa_qp_validate_wqe_blocks(struct efa_dev *dev,
++				      struct efa_ibv_create_qp *cmd)
++{
++	u32 supported_wqe_blocks = 0;
++
++	if (EFA_DEV_CAP(dev, ACTIONS))
++		supported_wqe_blocks |= EFA_CREATE_QP_WQE_BLOCK_ACTION_WITH_DATA;
++
++	if (cmd->wqe_blocks_enablement & ~supported_wqe_blocks) {
++		ibdev_dbg(&dev->ibdev, "Unsupported WQE blocks[%#x], supported[%#x]\n",
++			  cmd->wqe_blocks_enablement, supported_wqe_blocks);
++		return -EOPNOTSUPP;
++	}
++
++	if ((cmd->wqe_blocks_enablement & EFA_CREATE_QP_WQE_BLOCK_ACTION_WITH_DATA) &&
++	    cmd->action_with_data_wqe_offset > U8_MAX) {
++		ibdev_dbg(&dev->ibdev, "Invalid action with data WQE offset[%u]\n",
++			  cmd->action_with_data_wqe_offset);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
+ int efa_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *init_attr,
+ 		  struct ib_udata *udata)
+ {
+@@ -712,7 +736,8 @@ int efa_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *init_attr,
+ 	if (err)
+ 		goto err_out;
  
- /* create_eq_cmd */
- #define EFA_ADMIN_CREATE_EQ_CMD_ENTRY_SIZE_WORDS_MASK       GENMASK(4, 0)
-diff --git a/drivers/infiniband/hw/efa/efa_io_defs.h b/drivers/infiniband/hw/efa/efa_io_defs.h
-index 1444552de2de..fb2afe7aaf7e 100644
---- a/drivers/infiniband/hw/efa/efa_io_defs.h
-+++ b/drivers/infiniband/hw/efa/efa_io_defs.h
-@@ -65,6 +65,10 @@ enum efa_io_comp_status {
- 	EFA_IO_COMP_STATUS_REMOTE_ERROR_UNKNOWN_PEER = 14,
- 	/* Unreachable remote - never received a response */
- 	EFA_IO_COMP_STATUS_LOCAL_ERROR_UNREACH_REMOTE = 15,
-+	/* Local action not valid */
-+	EFA_IO_COMP_STATUS_LOCAL_ERROR_INVALID_ACTION = 16,
-+	/* No valid action at remote side */
-+	EFA_IO_COMP_STATUS_REMOTE_ERROR_INVALID_ACTION = 17,
- 	/* Remote feature mismatch */
- 	EFA_IO_COMP_STATUS_REMOTE_ERROR_FEATURE_MISMATCH = 18,
+-	if (!is_reserved_cleared(cmd.reserved_98)) {
++	if (!is_reserved_cleared(cmd.reserved_98) ||
++	    !is_reserved_cleared(cmd.reserved_d0)) {
+ 		ibdev_dbg(&dev->ibdev,
+ 			  "Incompatible ABI params, unknown fields in udata\n");
+ 		err = -EINVAL;
+@@ -732,6 +757,10 @@ int efa_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *init_attr,
+ 		goto err_out;
+ 	}
+ 
++	err = efa_qp_validate_wqe_blocks(dev, &cmd);
++	if (err)
++		goto err_out;
++
+ 	err = efa_qp_validate_cap(dev, init_attr, cmd.sq_ring_size);
+ 	if (err)
+ 		goto err_out;
+@@ -787,6 +816,12 @@ int efa_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *init_attr,
+ 	if (cmd.flags & EFA_CREATE_QP_WITH_SQ_64_BIT_REQ_ID)
+ 		create_qp_params.sq_64_bit_req_id = true;
+ 
++	if (cmd.wqe_blocks_enablement & EFA_CREATE_QP_WQE_BLOCK_ACTION_WITH_DATA) {
++		create_qp_params.wqe_blocks_en.action_with_data = true;
++		create_qp_params.wqe_blocks_offsets.action_with_data =
++			cmd.action_with_data_wqe_offset;
++	}
++
+ 	err = efa_com_create_qp(&dev->edev, &create_qp_params,
+ 				&create_qp_resp);
+ 	if (err)
+@@ -2286,33 +2321,73 @@ enum rdma_link_layer efa_port_link_layer(struct ib_device *ibdev,
+ 	return IB_LINK_LAYER_UNSPECIFIED;
+ }
+ 
+-int efa_query_comp_action_caps(struct ib_device *ibdev,
+-			       struct ib_comp_action_caps *caps,
+-			       struct uverbs_attr_bundle *attrs)
++static u32 efa_comp_cntr_qp_attach_ops(u32 dev_ops)
+ {
+-	struct efa_dev *dev = to_edev(ibdev);
+-	u32 dev_ops = dev->dev_attr.supported_event_counter_qp_events;
+-
+-	caps->max_cntr_actions = dev->dev_attr.max_event_counters / 2;
+-	caps->cntr_max_value = dev->dev_attr.event_counter_max_val;
++	u32 ops = 0;
+ 
+-	caps->cntr_supported_qp_attach_ops = 0;
+ 	if (EFA_GET(&dev_ops, EFA_ADMIN_EVENT_COUNTER_ATTACH_QP_EVENTS_SEND_COMP) &&
+ 	    EFA_GET(&dev_ops, EFA_ADMIN_EVENT_COUNTER_ATTACH_QP_EVENTS_SEND_COMP_ERR))
+-		caps->cntr_supported_qp_attach_ops |= IB_QP_ATTACH_COMP_ACTION_OP_SEND;
++		ops |= IB_QP_ATTACH_COMP_ACTION_OP_SEND;
+ 	if (EFA_GET(&dev_ops, EFA_ADMIN_EVENT_COUNTER_ATTACH_QP_EVENTS_RECV_COMP) &&
+ 	    EFA_GET(&dev_ops, EFA_ADMIN_EVENT_COUNTER_ATTACH_QP_EVENTS_RECV_COMP_ERR))
+-		caps->cntr_supported_qp_attach_ops |= IB_QP_ATTACH_COMP_ACTION_OP_RECV;
++		ops |= IB_QP_ATTACH_COMP_ACTION_OP_RECV;
+ 	if (EFA_GET(&dev_ops, EFA_ADMIN_EVENT_COUNTER_ATTACH_QP_EVENTS_READ_COMP) &&
+ 	    EFA_GET(&dev_ops, EFA_ADMIN_EVENT_COUNTER_ATTACH_QP_EVENTS_READ_COMP_ERR))
+-		caps->cntr_supported_qp_attach_ops |= IB_QP_ATTACH_COMP_ACTION_OP_RDMA_READ;
++		ops |= IB_QP_ATTACH_COMP_ACTION_OP_RDMA_READ;
+ 	if (EFA_GET(&dev_ops, EFA_ADMIN_EVENT_COUNTER_ATTACH_QP_EVENTS_WRITE_COMP) &&
+ 	    EFA_GET(&dev_ops, EFA_ADMIN_EVENT_COUNTER_ATTACH_QP_EVENTS_WRITE_COMP_ERR))
+-		caps->cntr_supported_qp_attach_ops |= IB_QP_ATTACH_COMP_ACTION_OP_RDMA_WRITE;
++		ops |= IB_QP_ATTACH_COMP_ACTION_OP_RDMA_WRITE;
+ 	if (EFA_GET(&dev_ops, EFA_ADMIN_EVENT_COUNTER_ATTACH_QP_EVENTS_REMOTE_READ_COMP))
+-		caps->cntr_supported_qp_attach_ops |= IB_QP_ATTACH_COMP_ACTION_OP_REMOTE_RDMA_READ;
++		ops |= IB_QP_ATTACH_COMP_ACTION_OP_REMOTE_RDMA_READ;
+ 	if (EFA_GET(&dev_ops, EFA_ADMIN_EVENT_COUNTER_ATTACH_QP_EVENTS_REMOTE_WRITE_COMP))
+-		caps->cntr_supported_qp_attach_ops |= IB_QP_ATTACH_COMP_ACTION_OP_REMOTE_RDMA_WRITE;
++		ops |= IB_QP_ATTACH_COMP_ACTION_OP_REMOTE_RDMA_WRITE;
++
++	return ops;
++}
++
++static u32 efa_comp_action_wr_trigger_ops(u32 action_events)
++{
++	u32 ops = 0;
++
++	if (EFA_GET(&action_events, EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_SEND_COMP))
++		ops |= IB_COMP_ACTION_WR_TRIGGER_OP_SEND;
++	if (EFA_GET(&action_events, EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_RECV_COMP))
++		ops |= IB_COMP_ACTION_WR_TRIGGER_OP_RECV;
++	if (EFA_GET(&action_events, EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_READ_COMP))
++		ops |= IB_COMP_ACTION_WR_TRIGGER_OP_RDMA_READ;
++	if (EFA_GET(&action_events, EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_REMOTE_READ_COMP))
++		ops |= IB_COMP_ACTION_WR_TRIGGER_OP_REMOTE_RDMA_READ;
++	if (EFA_GET(&action_events, EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_WRITE_COMP))
++		ops |= IB_COMP_ACTION_WR_TRIGGER_OP_RDMA_WRITE;
++	if (EFA_GET(&action_events, EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_REMOTE_WRITE_COMP))
++		ops |= IB_COMP_ACTION_WR_TRIGGER_OP_REMOTE_RDMA_WRITE;
++	if (EFA_GET(&action_events,
++		    EFA_ADMIN_FEATURE_QUEUE_ATTR_DESC_2_ACTION_REMOTE_WRITE_IMM_COMP))
++		ops |= IB_COMP_ACTION_WR_TRIGGER_OP_REMOTE_RDMA_WRITE_IMM;
++
++	return ops;
++}
++
++int efa_query_comp_action_caps(struct ib_device *ibdev,
++			       struct ib_comp_action_caps *caps,
++			       struct uverbs_attr_bundle *attrs)
++{
++	struct efa_dev *dev = to_edev(ibdev);
++	u32 dev_ops = dev->dev_attr.supported_event_counter_qp_events;
++
++	caps->max_cntr_actions = dev->dev_attr.max_event_counters / 2;
++	caps->cntr_max_value = dev->dev_attr.event_counter_max_val;
++
++	caps->cntr_supported_qp_attach_ops = efa_comp_cntr_qp_attach_ops(dev_ops);
++
++	if (EFA_DEV_CAP(dev, ACTIONS)) {
++		caps->cap_flags = IB_COMP_ACTION_CAP_WR_TRIGGER |
++				  IB_COMP_ACTION_CAP_WR_TRIGGER_WITH_DATA;
++		caps->max_trigger_ids = dev->dev_attr.max_actions;
++		caps->max_mem_actions = dev->dev_attr.max_actions;
++		caps->mem_supported_wr_trigger_ops =
++			efa_comp_action_wr_trigger_ops(dev->dev_attr.supported_action_events);
++	}
+ 
+ 	return 0;
+ }
+@@ -2345,8 +2420,8 @@ static int efa_destroy_event_counter(struct efa_dev *dev, u32 handle)
+ 
+ int efa_create_comp_cntr(struct ib_comp_action *ibca, struct uverbs_attr_bundle *attrs)
+ {
++	struct efa_comp_cntr *cc = &to_eca(ibca)->cntr;
+ 	struct efa_dev *dev = to_edev(ibca->device);
+-	struct efa_comp_action *ca = to_eca(ibca);
+ 	struct efa_ucontext *ucontext;
+ 	struct ib_umem *comp_umem;
+ 	struct ib_umem *err_umem;
+@@ -2378,25 +2453,25 @@ int efa_create_comp_cntr(struct ib_comp_action *ibca, struct uverbs_attr_bundle
+ 		goto err_err_umem;
+ 	}
+ 
+-	err = efa_create_event_counter(dev, ucontext->uarn, comp_addr, &ca->comp_handle);
++	err = efa_create_event_counter(dev, ucontext->uarn, comp_addr, &cc->comp_handle);
+ 	if (err) {
+ 		ibdev_dbg(&dev->ibdev, "Failed to create comp event counter [%d]\n", err);
+ 		goto err_err_umem;
+ 	}
+ 
+-	err = efa_create_event_counter(dev, ucontext->uarn, err_addr, &ca->err_handle);
++	err = efa_create_event_counter(dev, ucontext->uarn, err_addr, &cc->err_handle);
+ 	if (err) {
+ 		ibdev_dbg(&dev->ibdev, "Failed to create err event counter [%d]\n", err);
+ 		goto err_destroy_comp_event_cntr;
+ 	}
+ 
+-	ca->comp_umem = comp_umem;
+-	ca->err_umem = err_umem;
++	cc->comp_umem = comp_umem;
++	cc->err_umem = err_umem;
+ 
+ 	return 0;
+ 
+ err_destroy_comp_event_cntr:
+-	efa_destroy_event_counter(dev, ca->comp_handle);
++	efa_destroy_event_counter(dev, cc->comp_handle);
+ err_err_umem:
+ 	ib_umem_release(err_umem);
+ err_comp_umem:
+@@ -2404,16 +2479,106 @@ int efa_create_comp_cntr(struct ib_comp_action *ibca, struct uverbs_attr_bundle
+ 	return err;
+ }
+ 
++static void efa_destroy_comp_cntr(struct efa_dev *dev, struct efa_comp_cntr *cc)
++{
++	efa_destroy_event_counter(dev, cc->comp_handle);
++	efa_destroy_event_counter(dev, cc->err_handle);
++
++	ib_umem_release(cc->comp_umem);
++	ib_umem_release(cc->err_umem);
++}
++
++static void efa_destroy_comp_mem_action(struct efa_comp_mem_action *ma)
++{
++	ib_umem_release(ma->umem);
++}
++
+ int efa_destroy_comp_action(struct ib_comp_action *ibca)
+ {
++	struct efa_com_destroy_action_params params = {};
+ 	struct efa_dev *dev = to_edev(ibca->device);
+ 	struct efa_comp_action *ca = to_eca(ibca);
++	int err;
+ 
+-	efa_destroy_event_counter(dev, ca->comp_handle);
+-	efa_destroy_event_counter(dev, ca->err_handle);
++	if (ca->wr_trigger_enabled) {
++		params.action_handle = ca->action_handle;
++		err = efa_com_destroy_action(&dev->edev, &params);
++		if (err)
++			return err;
++	}
++
++	switch (ibca->type) {
++	case IB_COMP_ACTION_TYPE_CNTR:
++		efa_destroy_comp_cntr(dev, &ca->cntr);
++		break;
++	case IB_COMP_ACTION_TYPE_MEM:
++		efa_destroy_comp_mem_action(&ca->mem);
++		break;
++	}
++
++	return 0;
++}
++
++int efa_create_comp_mem_action(struct ib_comp_action *ibca,
++			       const struct ib_comp_mem_action_attr *attr,
++			       struct uverbs_attr_bundle *attrs)
++{
++	struct efa_comp_mem_action *ma = &to_eca(ibca)->mem;
++	struct efa_dev *dev = to_edev(ibca->device);
++	struct ib_umem *umem;
++
++	if (!EFA_DEV_CAP(dev, ACTIONS))
++		return -EOPNOTSUPP;
++
++	if (attr->modify_type != IB_COMP_MEM_ACTION_MODIFY_SET_INITIATOR_OFF_VAL)
++		return -EOPNOTSUPP;
++
++	if (!uverbs_attr_is_valid(attrs, UVERBS_ATTR_COMP_MEM_ACTION_CREATE_BUF_UMEM))
++		return -EINVAL;
++
++	umem = ib_umem_get_attr(ibca->device, attrs, UVERBS_ATTR_COMP_MEM_ACTION_CREATE_BUF_UMEM,
++				attr->modify_size, IB_ACCESS_LOCAL_WRITE | IB_ACCESS_REMOTE_WRITE);
++	if (IS_ERR(umem))
++		return PTR_ERR(umem);
++
++	if (!ib_umem_is_contiguous(umem)) {
++		ibdev_dbg(&dev->ibdev, "Non contiguous action memory unsupported\n");
++		ib_umem_release(umem);
++		return -EINVAL;
++	}
++
++	ma->umem = umem;
++	ma->modify_size = attr->modify_size;
++	return 0;
++}
++
++int efa_comp_action_wr_trigger_enable(struct ib_comp_action *ibca, struct ib_pd *ibpd,
++				      struct uverbs_attr_bundle *attrs)
++{
++	struct efa_com_create_action_params params = {};
++	struct efa_dev *dev = to_edev(ibca->device);
++	struct efa_com_create_action_result result;
++	struct efa_comp_action *ca = to_eca(ibca);
++	struct efa_comp_mem_action *ma = &ca->mem;
++	int err;
++
++	if (ibca->type != IB_COMP_ACTION_TYPE_MEM)
++		return -EOPNOTSUPP;
++
++	params.pdn = to_epd(ibpd)->pdn;
++	params.dma_addr = ib_umem_start_dma_addr(ma->umem);
++	params.length = ma->umem->length;
++	params.write_size = ma->modify_size;
++
++	err = efa_com_create_action(&dev->edev, &params, &result);
++	if (err)
++		return err;
++
++	/* Work requests carry the trigger id; the handle is kept for the destroy command */
++	ca->action_handle = result.action_handle;
++	ca->wr_trigger_enabled = true;
++	ibca->trigger_id = result.action_id;
+ 
+-	ib_umem_release(ca->comp_umem);
+-	ib_umem_release(ca->err_umem);
+ 	return 0;
+ }
+ 
+@@ -2421,9 +2586,9 @@ int efa_modify_comp_cntr(struct ib_comp_action *ibca, enum ib_comp_cntr_entry en
+ 			 enum ib_comp_cntr_modify_op op, u64 value)
+ {
+ 	struct efa_com_modify_event_counter_params params = {};
+-	struct efa_comp_action *ca = to_eca(ibca);
++	struct efa_comp_cntr *cc = &to_eca(ibca)->cntr;
+ 
+-	params.cntr_handle = entry == IB_COMP_CNTR_ENTRY_ERR ? ca->err_handle : ca->comp_handle;
++	params.cntr_handle = entry == IB_COMP_CNTR_ENTRY_ERR ? cc->err_handle : cc->comp_handle;
+ 	params.operation = op == IB_COMP_CNTR_MODIFY_OP_SET ?
+ 			   EFA_ADMIN_EVENT_COUNTER_MODIFY_SET : EFA_ADMIN_EVENT_COUNTER_MODIFY_ADD;
+ 	params.value = value;
+@@ -2472,12 +2637,15 @@ int efa_qp_attach_comp_action(struct ib_qp *ibqp, struct ib_comp_action *ibca,
+ {
+ 	struct efa_com_detach_event_counter_params detach_params = {};
+ 	struct efa_com_attach_event_counter_params params = {};
++	struct efa_comp_cntr *cc = &to_eca(ibca)->cntr;
+ 	struct efa_dev *dev = to_edev(ibqp->device);
+-	struct efa_comp_action *ca = to_eca(ibca);
+ 	struct efa_qp *qp = to_eqp(ibqp);
+ 	int err;
+ 
+-	params.cntr_handle = ca->comp_handle;
++	if (ibca->type != IB_COMP_ACTION_TYPE_CNTR)
++		return -EOPNOTSUPP;
++
++	params.cntr_handle = cc->comp_handle;
+ 	params.qp_handle = qp->qp_handle;
+ 	params.events = efa_comp_action_op_to_comp_events(attr->op_mask);
+ 
+@@ -2485,12 +2653,12 @@ int efa_qp_attach_comp_action(struct ib_qp *ibqp, struct ib_comp_action *ibca,
+ 	if (err)
+ 		return err;
+ 
+-	params.cntr_handle = ca->err_handle;
++	params.cntr_handle = cc->err_handle;
+ 	params.events = efa_comp_action_op_to_err_events(attr->op_mask);
+ 
+ 	err = efa_com_attach_event_counter(&dev->edev, &params);
+ 	if (err) {
+-		detach_params.cntr_handle = ca->comp_handle;
++		detach_params.cntr_handle = cc->comp_handle;
+ 		detach_params.qp_handle = qp->qp_handle;
+ 		detach_params.events = efa_comp_action_op_to_comp_events(attr->op_mask);
+ 		efa_com_detach_event_counter(&dev->edev, &detach_params);
+diff --git a/include/uapi/rdma/efa-abi.h b/include/uapi/rdma/efa-abi.h
+index ff927e1945f2..758d6dff1fca 100644
+--- a/include/uapi/rdma/efa-abi.h
++++ b/include/uapi/rdma/efa-abi.h
+@@ -92,6 +92,10 @@ enum {
+ 	EFA_CREATE_QP_WITH_SQ_64_BIT_REQ_ID = 1 << 1,
  };
-@@ -83,6 +87,20 @@ struct efa_io_req_id_ex {
- 	u16 w[3];
- };
  
-+/*
-+ * Action descriptor, placed in WQE inline space. Holds local and remote
-+ * action handles and data. One entry per local and remote action.
-+ */
-+struct efa_io_action_with_data_block {
-+	u32 local_action_handle;
-+
-+	u32 remote_action_handle;
-+
-+	u64 local_action_data;
-+
-+	u64 remote_action_data;
++enum {
++	EFA_CREATE_QP_WQE_BLOCK_ACTION_WITH_DATA = 1 << 0,
 +};
 +
- struct efa_io_tx_meta_desc {
- 	/* Verbs-generated Request ID */
- 	u16 req_id;
-@@ -112,7 +130,11 @@ struct efa_io_tx_meta_desc {
- 	 * 4 : comp_req - Indicates whether completion should
- 	 *    be posted, after packet is transmitted. Valid only
- 	 *    for the first descriptor
--	 * 7:5 : reserved29 - MBZ
-+	 * 5 : reserved29 - MBZ
-+	 * 6 : local_action_req - Indicates local action
-+	 *    should be triggered post local WR completion.
-+	 * 7 : remote_action_req - Indicates remote action
-+	 *    should be triggered post remote completion.
- 	 */
- 	u8 ctrl2;
+ struct efa_ibv_create_qp {
+ 	__u32 comp_mask;
+ 	__u32 rq_ring_size; /* bytes */
+@@ -99,7 +103,12 @@ struct efa_ibv_create_qp {
+ 	__u32 driver_qp_type;
+ 	__u16 flags;
+ 	__u8 sl;
+-	__u8 reserved_98[5];
++	__u8 reserved_98[1];
++	/* enablement bitmap for WQE configurable feature blocks */
++	__u32 wqe_blocks_enablement;
++	/* offset in SQ WQE to the action with data descriptor */
++	__u16 action_with_data_wqe_offset;
++	__u8 reserved_d0[6];
+ };
  
-@@ -388,6 +410,8 @@ struct efa_io_rx_cdesc_ex {
- #define EFA_IO_TX_META_DESC_FIRST_MASK                      BIT(2)
- #define EFA_IO_TX_META_DESC_LAST_MASK                       BIT(3)
- #define EFA_IO_TX_META_DESC_COMP_REQ_MASK                   BIT(4)
-+#define EFA_IO_TX_META_DESC_LOCAL_ACTION_REQ_MASK           BIT(6)
-+#define EFA_IO_TX_META_DESC_REMOTE_ACTION_REQ_MASK          BIT(7)
- #define EFA_IO_TX_META_DESC_PROCESSING_HINTS_MASK           GENMASK(1, 0)
- 
- /* tx_buf_desc */
+ struct efa_ibv_create_qp_resp {
 -- 
 2.47.3
 
