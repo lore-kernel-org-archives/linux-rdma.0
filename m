@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694937;
-	b=eC2twgA75VRcrUCajPtdOeN4oFOI1U5vrY4XVHaCLVvjEywCtq5828/a5V26mJa7jALL
-	 X5puFF0eHyxv2PLZpugAVDDE4wNMCl/zE5yoBnbVOI3IPiXrArzNcrUE4Uo8bkPQPY+F1
-	 dNNzL6qVOPXYpmLio7K/V2FN3cpiBEkcR889q2+utP9EH6LJNm7MZsrBO2PpLSkoxbRsk
-	 DfZae2IDg+7X9ZDGQYZRGmHW01w4Z1YcWN6F1k/IpIQwPxIwhgdIWV9MjkRP5E6K00tJE
-	 yuZa5JETgbuq5P1dEF5E7AlPIT1FReXfxBOIIZmYcRAPHY0uGKF1jNZHai/BNmWxSVA==
+	t=1796695008;
+	b=vLU9FKovyebXkzRjWW54mW8mVNj4boTiqLOUxjY+3Hc8w3fzu1N24m5vi8608sPxLnG8
+	 aehhI6O5v/eoMVlCDKIHPGOlrrjZbtTzP4DxcGIqIlYN3xOVqFowo6Q8XDFq3bvSQo7RQ
+	 r+prss7U4/sRXcvmP/JNO1QT1JIvQetC+E5GlwTWbsmf2qU/6HXyP8En4cA3b6O3S79Ue
+	 iBSdjfGzp0UQIB/ekQHjaUdid4TAUgNSPn72ziR/zp4QIK9RqnYh5dZPLQLi1Kb6hrtY0
+	 sVnmiVfdFPkZ9k4ZdFMY0ci2rvraJxHQOBX9qHsOEgyMC7CF8oxSTqrQ2v3/N/ITSRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695008;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=GD5bPw1hpWJ0mMJFrtInislvHn5RUDjA2Qlwmoo7p1w=;
-	b=g7SfoAXjeqBqN3snjo15sW7P/gZWXdMe/neporXdedXmPCo3RaR9T1cO79Ui8t5Xw8V3
-	 RvOr6b35+Pj0Cnzv1KWLBxOpzegmd0WhkAHK0LyoVVufPQGr5f+NUsu5Lp8sRZS2wpxrd
-	 z1v1PRYIhfcs45i/PKGqlLi+DPbBmUWgPEg/vCxx21kfN5ycp/84J30Fg7ZleKVzkWsQl
-	 xREyLGkyAa+6lFZhvl6r13Qh5lgAnJfWi0jGBuPAUel7Im7U6SyqlssvpZ9KcA7e3YEWx
-	 E3Fwz6RKVM9gEg6bQDr/f9hs31ZKOdKvExBdo/umFYWhPbCI9EI/YLUu2flGAA6UGrg==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=v4iy7PlNCFIETRV4nQiJwnZLKNFdgeSkHUQSFsptxx8=;
+	b=hoYgeBQ7cJ5myE0v+8GHhyNzHDko6hTlsuLqSKEW9aO9TSrG1D/oofk4EO1pqmpOqpAu
+	 Oe2BnZO6J3hM/4h43LgrjRWFZJn7+ACs2uJYB0ERoYbMwqAuaX1udUeQQTpHYlvzr2foK
+	 vQfCOA2L3jRxSYpKoc7KtCSi7bUgmBE24hSY8fdNZpvT27zhwkRoHNrlK6u3hEVPACEfK
+	 lUYfxoC1Di6E8Cdizx/ZNMKNQ3gR+l49F/1dO0wmaKOlENqraKSbDFOUJ7V+Gc5oKoQ9n
+	 ToESMtqrhidotkknpHTYBd7KLyTjkIXdr3yFRl69PR3BJX23nidO8EB+jQB5ZjEt74w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXEFIiRm;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kjtv6+bM;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913D2606A31D
-	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 01:55:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 913D2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E807606A31D
+	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 01:56:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E807606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXEFIiRm
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b439e37813so2705838a91.3
-        for <linux-rdma@vger.kernel.org>; Mon, 07 Dec 2026 17:55:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kjtv6+bM
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9210bbc04abso87468116d6.2
+        for <linux-rdma@vger.kernel.org>; Mon, 07 Dec 2026 17:56:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796694937; x=1797299737; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GD5bPw1hpWJ0mMJFrtInislvHn5RUDjA2Qlwmoo7p1w=;
-        b=qXEFIiRmOJ/GFTok2YdoFmaNAxZBXYiIAFVlxXUuPj+85Rb/RpkszPaulIe8o1CKNf
-         1CoWEg9kh1gK36/sCkQ4OKxMM1nEyPpFSYygDx8LEu0zKTugUry3Ouaz5kgNiqZhz2rS
-         bMYSOhkVEty67TRqjeW/QI9H8+LdSWp3TSIiZ9rilOTlQnjiQwsfFH5Y4RkNoTgsMhPf
-         IMVlMP4IEUiA11nRjSkcaGPJN5Etoiz+YWHcff2Buk/4Nx0f/FXKLYvVebCe21Qsz6WM
-         5t4G6r94CVRU+wxCXBQ7upljQTLZjyeWEJUQyIHHwzUQRLqe8MXm4ZaNatEAUA3Rq8c8
-         Xj+A==
+        d=google.com; s=20260707; t=1796695007; x=1797299807; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v4iy7PlNCFIETRV4nQiJwnZLKNFdgeSkHUQSFsptxx8=;
+        b=Kjtv6+bMq+Wh595mSyKAZQnBXD660gjFWEHlSPIdxPRkbE/ZrV2FoA4lzDpqHr6m1H
+         uYDw5ExLiSeMom57MF8PzYeF7N82BoWMl3GE9Na7j2jG26E1N6ao509GezfQS7tftQNj
+         vwcUdVERLOvaYQ2J4PiN8dgBhSfFizD5qfOMbK2udlpT6P/dO1+7rMzI83k4rafox30k
+         pKYtAst3bROj00RYKiCvLIr2GRbgIZT91Uy+smeHm1yXRDwC2XD69NaZy4iVbfrG3hYE
+         v6MwmLfGPgO3deWFU2wITEtaQ9AwS9+160qxYriImHGE7VCTMTBgvk/mvc1r7sG1t3+J
+         xdAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796694937; x=1797299737;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796695007; x=1797299807;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GD5bPw1hpWJ0mMJFrtInislvHn5RUDjA2Qlwmoo7p1w=;
-        b=cdDQbMn35hIq0+YtAB/9WpY+sG8MlSWZN9ZgGyJt1E1osyUvA/86vZwJH6AEFlpHK9
-         NA7oDcj+BjGVx2vgdRkWDgjGTvexJGjRLM3b0l38nFpzpZDU4XV3J2Z5HVeS1hB6H4o0
-         v1tUM+0LbSOzItpIElLyKdYoKZE4CS6IsB9DpQXJdUyORDiy5RF2B+FQ0nikQb0IStf0
-         k7ltETLVUl6kZvKoWU4lC4dtHdj9Fz8p2uVGN8kSa3EDdRvp3i5NKwuvkDEa9eJoHatL
-         liIu1lQoBPcQ9xqmQ+RCKdRFoMr6YLHu7n7LBNatUCtEeiZT8Lr9jicNoYsVOXlVRT/N
-         EWEw==
-X-Forwarded-Encrypted: i=1; AL+hErH4DOxD8LPWW6BgqVlbRYCEj9BffM7QbdS+fJyWfvU4zSOUeHvWB3EZtvVYUohzCcReGlrFkJq3p0SQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnuDjzuyR8kxZnXTMXaxiUbNcuJPVrVeV2Mku3e5VOb578K2u4
-	nO8dtumwKREiYmUlEgVK1scKMDp9Fd0iZNNsdtnOc55LUjIsOJRF4Fj/
-X-Gm-Gg: AZFdTZdPrXB2hnkq7FIGI/U+3LCmo8VPYcrTdG+GpZbeRiPtR3GxGG3LtM/myA1WTIH
-	HYJB6AWP5YJ3oIXqC2W3Y2uTBomReaj9Crr1LWrr83HOb0COCBlz+Jqp668l+YJZQbFp+4maKTl
-	SKPd6Fwtc1ijDojeIs3tkshIBwFvvp+tmyXWz0pLoVWp67bN9/eV22SpVtSvxyDlfnOHYW9xe9A
-	ywiKCXkJbeWr250SCpac1X9Kngl2iZ/ylNTzT4f3QgIzV2EO/o0cQDZRzGVwnNy94371gnRWvhe
-	i6SPih9RluMs+C7zyfTlSRCkOvHmh1RaSYf0nJzW4opd04HFqk0rOuqv+gO6X0JSBytTGBHm7Q3
-	fWnGL2ciyTElDLeFcRhUkvxLAuoKHT15FQLFPuRZwsaZiPnVxzOiR+Lc9lkhULNMI0ekqWIncJp
-	DyOweiWedP+9lOz6YHrW8fMU0cl5MwmL7T7WNILHLHBvVyWnDG9qlyt7uclJJYQm7R6UsUhwuBI
-	svx4YMdaDPs0quzKY533jCBm4W9Dx00GmY/bGh3oM6eaCvlKWHE/348nTc//WhnoU4k4Z2Q4I3G
-	/s1RqpSryq9vSZL8qpTMXQJLTgBdmWy6JZzi1YwH+Cab
-X-Received: by 2002:a17:90b:274b:b0:3b4:d22:85fa with SMTP id 98e67ed59e1d1-3b5e0600e4dmr10017866a91.14.1796694936804;
-        Mon, 07 Dec 2026 17:55:36 -0800 (PST)
-Received: from 1.0.0.127.in-addr.arpa ([2001:df6:11c0:e720::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd1d740sm1573387a91.6.2026.12.07.17.55.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 17:55:36 -0800 (PST)
-From: Qican Ma <goonsomeway@gmail.com>
-To: sashiko-bot@kernel.org
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, mjambigi@linux.ibm.com, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net v5] net/smc: serialize clcsock release against CDC
- receive path
-Date: Tue, 08 Dec 2026 09:55:27 +0800
-Message-ID: <179669492767.12253.11078795235027202189@gmail.com>
-In-Reply-To: <sashiko-outbox-254375@kernel.org>
-References: <179657019280.87140.86612621177254460@gmail.com>
- <sashiko-outbox-254375@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        bh=v4iy7PlNCFIETRV4nQiJwnZLKNFdgeSkHUQSFsptxx8=;
+        b=FyQjdzfcaKD/yU31wkD7T2ad5pA2DdEKoWBF38R5CEfLZOPb2kmqYp2DFAuaIO/9Qu
+         TuGrBudedIaR821puq6+doczaBw2XM3bJpVX22mUwpJJLZj/w9D5on4fYnrVARtyQJ2E
+         6NiQDcWrq9LSagB4AR47ytDbJ17uoIB/4QveMFfFgvQnK/U6MzCxX8vP7tR5wcJs9+1G
+         VPIxJ0qGToBDuwY1gAh7gjdPQpD87aA7Wf2gzVVNKVDPFFP0B+dbCi4DjHG6kgE/x2fK
+         tRai9zMEbzQ0Muo7MoWDgelsolIH8NP8q7+KsDoJxT1XJBtl41fQx31aNM1PzVKd+Ye7
+         Dl8Q==
+X-Gm-Message-State: AB4q+uFnnrY7pSH7CPw8s9yr8joUmfbYz7cPbvvG6ZGn5F5oqbXnea0i
+	PieSQ4+7nxLkyQ+xHccBnJNTZPhbuOKXuC1/Ru8uVIdQtxVkgFOpaYCNhGb1E2iTYGAUI38WI6a
+	CDVUp7KK2jQ==
+X-Received: from qvvv25.prod.google.com ([2002:a05:6214:8099:b0:91e:c1e3:bd2f])
+ (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:458f:b0:921:231f:b614
+ with SMTP id 6a1803df08f44-921e247cdecmr166374896d6.39.1796695007144; Mon, 07
+ Dec 2026 17:56:47 -0800 (PST)
+Date: Tue,  8 Dec 2026 01:55:36 +0000
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -103,21 +74,53 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208015538.1050656-1-jmoroni@google.com>
+Subject: [PATCH rdma-next 1/2] RDMA/irdma: Do not flush WQEs when a RoCE QP is
+ moved to SQD
+From: Jacob Moroni <jmoroni@google.com>
+To: tatyana.e.nikolova@intel.com, jgg@ziepe.ca, leon@kernel.org
+Cc: linux-rdma@vger.kernel.org, Jacob Moroni <jmoroni@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+irdma_modify_qp_roce() flushes the SQ+RQ and sets flush_issued
+for every state above RTS, including SQD. However, for SQD, the
+SQ should just be drained and suspended (not flushed) and the
+receive side should keep working.
 
-Correct, and thank you - this was a v5 regression. abort_work is
-initialized only in smc_conn_create(), so closing a socket that never
-connected (socket(AF_SMC, ...) + close(), which reaches SMC_CLOSED with
-use_fallback false) would run cancel_work_sync() on a zeroed
-work_struct and hit WARN_ON(!work->func).
+However, the current behavior results in all posted receives being
+completed with a flush error upon entering SQD, and no WQEs being
+flushed when the QP finally does transition into error because
+flush_issued is meant to be one-shot and never cleared.
 
-I have sent v6 moving the initialization to smc_sk_init() alongside
-conn.tx_work and the other per-socket work items, so the work is always
-initialized regardless of whether a connection is ever created. This
-also matches the file's existing convention. conn_create() no longer
-re-initializes it; the work cannot be pending before a connection
-exists, so the move is behavior-preserving for connected sockets.
+Fix this by only triggering a flush for states above SQD.
 
-pw-bot: cr
+Tested on an E830 by:
+- Posting receives and then transitioning the QP to SQD to ensure
+  they were not flushed.
+- Posting additional RQ WQEs on the QP while in SQD and then
+  transitioning it into error to ensure they were flushed.
+
+Fixes: b48c24c2d710 ("RDMA/irdma: Implement device supported verb APIs")
+Signed-off-by: Jacob Moroni <jmoroni@google.com>
+---
+ drivers/infiniband/hw/irdma/verbs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
+index 3eb0d4c77c87..9266dfc278dd 100644
+--- a/drivers/infiniband/hw/irdma/verbs.c
++++ b/drivers/infiniband/hw/irdma/verbs.c
+@@ -1725,7 +1725,7 @@ int irdma_modify_qp_roce(struct ib_qp *ibqp, struct ib_qp_attr *attr,
+ 				iwqp->iwarp_state = info.next_iwarp_state;
+ 				iwqp->ibqp_state = attr->qp_state;
+ 			}
+-			if (iwqp->ibqp_state > IB_QPS_RTS &&
++			if (iwqp->ibqp_state > IB_QPS_SQD &&
+ 			    !iwqp->flush_issued) {
+ 				spin_unlock_irqrestore(&iwqp->lock, flags);
+ 				irdma_flush_wqes(iwqp, IRDMA_FLUSH_SQ |
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
