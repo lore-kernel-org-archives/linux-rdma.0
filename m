@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758079;
-	b=JV4wcEriMTkD7TIt4HZFjiuzXFeNEsh9cctM9KHtLsd5H02Z7cufVoKiWfSrYQiP4pkL
-	 GpR0/upbjj6nbJkyh/3HHzseP7WaGzWVNDipjvYe7KCh6PLPe6MRN6nexBPCs3biw2mql
-	 YbMS81UF2z+oHWbDwzTMHZUoynhTKeWWVUwmLwhrk9ifBUnCz8o3XVsuW2kmCjAocm6nc
-	 cKGybiEO7NXvmMFbtCrH5c9wcRdNwbIHh3AiKDIG0A2hh4Q0RzWELIp+Je8UG2LyqtVqC
-	 HxyXNAcNOX2Z927HK9pKYgJQ14IDwTte3t8DlXnB6d5/6d8SOqP9fYUn74qoKn2qMZA==
+	t=1796762320;
+	b=XMossf8radyvCtX57y+u82KhxN3pI0HH9QBd3Q9HV2PvJJWYFM46aAsIzYNrlkP9WnAx
+	 5YbnUqWPTFEIDOZYtg/BjDMSwXGn1i7iWBQXK/4HHFSXACk9AQCyRQpBc0m/VRKrHRnO/
+	 f6LVbvkqEImEZf/DT2n6Te7kgiYr34KlyNncMD/rNRPMeXNj7rdTyOkScbt6RTGOIeYjw
+	 7quySpRYHVFd2Hs4iXR4Am5xD/7J9sXMmaxcSnXIljcc20SO9YbK5bG62macLz8JoLSSc
+	 h8gNRAl8+rNtGNqsOI0GRKjrPDlfUbVEZ/krifN/K1Z/Tk4B3Am7+EuFnzSt0yJkBfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758079;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
-	b=WkwT+3RTI/5mgZTQWKAZoJpy995VBsVza6wZpXSe8XFOsTQhgMFpV/F9oWRo8UrX+ZwI
-	 xBxIy4m5LaL+lR75YUC5Ehta4leh9Va1O9zToUU4NqfatuSp6e5zv+q3YxxufkGM8xpMc
-	 g/e9QteJ28xhU8hZo708X106rL6hOmN7C219YLJxPNPfiGyo7xcvjTn07cnKBxUiCuIVv
-	 3fH/vUU1etGBRhHcN+W8vUH2dhff6r0OnWOJNW1yPViPx8Bksw85szPr7s1kJrbKyMTVe
-	 9JrsujWXpO3/q8IP7MKuUwfL6jP6f+582HtK3CovhGJncagxhImLiyhH3wOxvrX7rbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762320;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ZpfYP3cRXwxkAayAI5i+PmJHUXLi49IzVkiK/LsYw5M=;
+	b=sOorx1Zf+D80yBVF4OW81UZT/A0Fm0iuEckCEGdqzWDhEHnzL7C1NQWv5w79H7MhCvyr
+	 T4zUe9ZWeHY5y3KgfihJ63Ush6vyCLwemMYJieboKjqheIDgSO7TgaPmJNoTKlNs0KGVI
+	 Cj2ZGPo+AOmwLYIr1JjltPHrR4nUlLaesjdgxucnufghbnCZuourGn1DbjUtbQaadQ3FS
+	 7gJtVsQRfgBZuo6dv30npgpaiSyBOgize4/vdOcqvmCGeyyAaYzDk1rZ8H+h3AW4NlgTJ
+	 Qs7NfTbqeqwQyZkHMcVHbdroUXuvNDHg62W48qm5g1NS4nhVph0zOJCNOfswuyQj8bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="k1G+d1/M";
-	arc=none smtp.remote-ip=209.85.160.199
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3m2ZDn6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A599C606A330
-	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 19:27:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A599C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C697E606A334
+	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 20:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k1G+d1/M
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d846fd50aso3448811cf.0
-        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 11:27:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796758078; x=1797362878; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
-        b=k1G+d1/MkBAKiNdQRECVeJxZX571DUZmRTGCMAF3LA4QU70VQ+Ptln6iaEBk3i5UyM
-         MhA1apF/dJF/HtNTwwP9YCkDn5/c/bhmMVyYNuHobALZFILyTI3Rc/DMazf+j+liAjel
-         HJ30ZPeKRFbmJXzN0jRz1gvGOu4vmolaHn1oXYntgmNvNjdOzHdQPuRudEYG7lXT8dXw
-         SYZDjqUk4MW+2ZEGUlIvtwS/L0fI9HYBtYR9n9bWQtDQ6JvRL2N9a2Oj4HJ79b3qg7nE
-         aGO/yQEN4lGgdC5LMt9f9ryKs8NWMt4L/YOf/KRmpwJS6C8XrF0HqmrOrs23mTH6xeAm
-         VpWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758078; x=1797362878;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
-        b=jfn63JZ9d1dgFKjE0edxFjsDTEvgogF9Lf+LXKwGVBThtw/VZoPgaFw0Nf94hcqffA
-         kHcKUuCGZZNyKaO6X2XyHB9majc/vqbYpNnOac9ngo9LOnleh0v48ct2PmhuP2t8nIQX
-         pb19APhLFZjRpSOURmbaRZg+rryM8lxubRs8ofOgBwR2RKYw3KdDRpTyivGxbREZ9efJ
-         PqBslG3dUY8wkgefdJ8cU+U5TpX1Js2XqmGQtNwVMsZ9X+JhCG7hqitOmEWCJzsU8qf/
-         b6VlijPWiiZGbTPbXzkpHxKX+Z01bVANpwOYf6dMP8uRaj23W+9Nsor8p/XVabU5PXqo
-         I0fQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7g3wh2eiqO038whiAYxfeQnGlAyZIecxFhnIqdxTnqbsyZ2x098QZHmmgKNE9AkoFaLJmYPRM+ZZA@vger.kernel.org
-X-Gm-Message-State: APuU4Z/QN+7QwNh/Xe5Y/o61CPnnXLrKss+8MFfeWk2giF3tHAAzOKsw
-	vxgjJmy2B4GZL9MesGM+AowWOfu3qkH6rgOtU3jJYT+m9vsMs1upSavD3K7j5Txdvu3QuFrI5n1
-	TIDakk43hIQ==
-X-Received: from qtbl1-n1.prod.google.com ([2002:a05:622b:81:10b0:53c:eb57:5678])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:114f:b0:535:a5f7:d588
- with SMTP id d75a77b69052e-55e7da918eemr735601cf.66.1796758077446; Tue, 08
- Dec 2026 11:27:57 -0800 (PST)
-Date: Tue, 08 Dec 2026 14:27:56 -0500
-In-Reply-To: <20261208151932.2667279-1-tmenninger@everpuredata.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3m2ZDn6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FFBC1F00A11;
+	Tue,  8 Dec 2026 20:38:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796762320;
+	bh=ZpfYP3cRXwxkAayAI5i+PmJHUXLi49IzVkiK/LsYw5M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U3m2ZDn6ipNzCZxG6WU3AS3/idLGNsgh4XuvVsytsTH5X0qw/RTH+DT22wHOAbiHN
+	 mKpsZTt2IeHGpSLQMtGZWJFPDJHZ6re0RQ5jci/LvljUn8p70VaRB0NcNCzc604dfq
+	 kMXlukN4K6H0JsWBNEZ0TVhL9Hbnu1x8Vg727mssSW3glFxR5294EGInghMVoqkTD7
+	 uWZ7IIww1L1lRzEnO3UTeR1nfLyhXN71uW71bNjxg9xIAwLgiYiWSm2uOVjmGTlyhp
+	 t8UBLoqoemzQHrpsnFaNubm34EDI5wpcVyVM4kyT6S9uFcVxAaac36LvLaDGh9SOR/
+	 Qk0G9grnb+g1w==
+Message-ID: <sashiko-outbox-257434@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next V5 3/7] net/mlx5e: SHAMPO: Flush session on PSP
+ mismatch
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tariq Toukan" <tariqt@nvidia.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261207203614.1309090-4-tariqt@nvidia.com>
+References: <20261207203614.1309090-1-tariqt@nvidia.com>
+ <20261207203614.1309090-4-tariqt@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -77,30 +60,87 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208144734.GA1087364@shredder> <20261208151932.2667279-1-tmenninger@everpuredata.com>
-Message-ID: <willemb.22d3f02dc0ed1@google.com>
-Subject: Re: [PATCH v2 1/3] ipv6: Use the selected nexthop for source address selection
-From: Willem de Bruijn <willemb@google.com>
-To: Tim Menninger <tmenninger@everpuredata.com>, idosch@nvidia.com
-Cc: leon@kernel.org, jgg@ziepe.ca, bharat@chelsio.com, dsahern@kernel.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	horms@kernel.org, shuah@kernel.org, slingappa@everpuredata.com, 
-	rpatil@everpuredata.com, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Date: Tue, 08 Dec 2026 20:38:40 +0000
 
-Tim Menninger wrote:
-> Hi Ido,
-> 
-> > I have a patchset that solves related problems with nexthop objects and
-> > it can solve this problem as a follow-up. My preference would be for you
-> > to send the RDMA patch to the RDMA tree - unless the RDMA maintainers
-> > prefer to wait - while I solve these problems in net-next (these aren't
-> > regressions, always broken).
-> 
-> That sounds good. I'll drop this patch and the selftest, and send v3
-> with only the RDMA patch, pointing at this message for the IPv6 part.
-> The selftest in 2/3 is yours to take if it's useful for the follow-up.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Critical] net/mlx5e: SHAMPO can merge HW-decapped PSP packet into
+  SW-decapped skb
+--
 
-And please clearly include the target tree on that series
+commit 1206bfd6fa8f96b043c37d85736acf8a2dbd45d4
+Author: Cosmin Ratiu <cratiu@nvidia.com>
+
+net/mlx5e: SHAMPO: Flush session on PSP mismatch
+
+This commit updates mlx5e_psp_shampo_can_merge() to allow SHAMPO merging
+for HW-decapsulated PSP packets that share the same SPI and version, while
+flushing on PSP status changes, parameter mismatches, or non-decapsulated
+PSP packets.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h =
+b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> index c974cd73644f3..a49655d4dae77 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> @@ -106,8 +106,23 @@ static inline __be32 mlx5e_psp_get_spi(struct mlx5_c=
+qe64 *cqe)
+>  static inline bool
+>  mlx5e_psp_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
+>  {
+> -	/* PSP packets cannot be merged. */
+> -	return !skb_ext_exist(skb, SKB_EXT_PSP) && !mlx5e_psp_is_rx_flow(cqe);
+> +	struct psp_skb_ext *pse =3D skb_ext_find(skb, SKB_EXT_PSP);
+> +	bool is_psp =3D mlx5e_psp_is_rx_flow(cqe);
+> +
+> +	if (likely(!is_psp && !pse))
+> +		return true;
+> +
+> +	/* No match on PSP status change (no crypto -> crypto or vice-versa). */
+> +	if (unlikely(is_psp !=3D !!pse))
+> +		return false;
+> +
+> +	/* Non-decapsulated packets can't be merged, force a flush. */
+> +	if (unlikely(!mlx5e_psp_is_decap(cqe)))
+> +		return false;
+> +
+> +	/* No match on security parameters change. */
+> +	return pse->spi =3D=3D mlx5e_psp_get_spi(cqe) &&
+> +		pse->version =3D=3D mlx5e_psp_get_version(cqe);
+>  }
+> =20
+>  bool mlx5e_psp_offload_handle_rx_skb(struct net_device *netdev, struct s=
+k_buff *skb,
+
+[Severity: Critical]
+Can a HW-decapsulated PSP packet still merge into an open SHAMPO session
+started by a SW-decapsulated PSP packet?
+
+mlx5e_psp_shampo_can_merge() only checks mlx5e_psp_is_decap(cqe) on the
+incoming CQE, and mlx5e_handle_rx_cqe_mpwrq_shampo() does not force a
+flush when a non-decapsulated PSP packet opens a new session.
+
+When a non-decapsulated PSP packet (for example, with header extensions)
+opens a session with cqe->shampo.flush cleared, psp_dev_rcv() decapsulates
+it in software, attaches SKB_EXT_PSP just like HW decap, and leaves the
+inner L4 header in frags[0] with skb_headlen(skb) equal to l3_hlen.
+
+If the next packet is a HW-decapsulated PSP packet with the same SPI and
+version whose inner UDP 5-tuple matches the first packet's outer UDP
+5-tuple, mlx5e_psp_shampo_can_merge() sees matching SKB_EXT_PSP metadata
+and mlx5e_psp_is_decap(cqe) =3D=3D true, and allows the merge.
+
+On flush, mlx5e_shampo_update_hdr() writes the L4 header at
+skb->data + fk.control.thoff assuming linear data, which writes past
+skb->tail into struct skb_shared_info (or adjacent slab memory with IPv6
+extension headers), while gso_size retains the pre-SW-decap length.
+
+Forcing flush for non-decapsulated PSP packets in
+mlx5e_handle_rx_cqe_mpwrq_shampo(), or tracking non-decap state in
+rq->hw_gro_data for mlx5e_psp_shampo_can_merge(), would prevent merging
+onto a SW-decapsulated skb.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207203614.1309=
+090-1-tariqt@nvidia.com?part=3D3
