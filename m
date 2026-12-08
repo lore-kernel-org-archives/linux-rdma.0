@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691806;
-	b=gZHCyuKrlih7hbmflwK3LYgOtUJoA0ckYg4poGQZ6FleFOUw4uFGxQlPps4qxpEGy5Qd
-	 RL1ZskF1nplPv8ejytXeSZHlaArZWPspILnHej2YPzcqDvBg/WW4F0l6IfBbK9vY7HiV6
-	 xzJrus29z+3VWvgXdkvcI2tzsNGat3OZnG4rW4dbqsZ9cwcLJzRfbjCyqk4fyeLVHuW1A
-	 GPR4T+EBZxXjM95KWcMXSuXrjWaKcFprZTCeiJ/emKGzjhKc8WxNEalEGPzW8NYD0fyrl
-	 YrdTa0oLrKjmzyw+/rxncZ8IAVDqWMlVtkNcHk2C2kAGzJA8+47EuM7zqRyJC0bdbUA==
+	t=1796693407;
+	b=sNJUsogzGEwVRbCZaAC/lLnfe3VhyCFIfhpAW/aozzg1oK+AONGAPpckhVG4OJ/2Ilcd
+	 JnCOptL8zW/tBvZIDUSM+Aq5Ni+t3m85a6sy3o7riV9DajTvTwSHEwo6cZNDv/k0YIOEc
+	 cNWOUY8f5DNapwrjFpQDb3w7sxfFfx80qO2j8Jt1iXyYjlyoGQthVhVztO646ArabWZyT
+	 t2fe48CVAghc+vUr9gTOTHeSXCJKGtcGsNULA6soTRIL3cRVGiRgjGFYiKW4pUbWByD1i
+	 BMwWlCKAbJDujC26g/vO+UeqC2sTLmtDaOcd2GnXfMaCJ3pG4KX2GSlHMdGReghs8gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691806;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0TNZWy+ilgorp3N4AMJ6E2w2a96XPE0Tn43xoCbYxHQ=;
-	b=qX7C31Mo5U888Cd1VsFmYN+G7BVn2mJZK6tcnqV8BnY8pwlg84Cq2ZY6miOeRP15BXka
-	 nMQlEQSZXb3PZj6bUvagm6Wu/uD5nQSw1eX7dawcBuXjjdX7OUpwM0V4cR3yYcR0MASqH
-	 HVkepdS41J5rY/X9JLPZNHn2exT+lmd9Wc5Z2sPb0bfK9Q9hmD8I5Z/eHR9dGn38IySjY
-	 5gRVjL+gJDavWxno6aWLSr2kAU7Fm2PbrmiOQHGBvSBY61CiAZOU+aNtPQ++yB4TZevWV
-	 HHjN3Lju7JEg+AEYzKX93EUB8ZherWTstgf6cE72JQPd4HObxGd26KauS7d+6fFOPmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693407;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=mGyQt3EKY83IjlVUkhvXSAg7H85bBh3aDsPCuJvk/hc=;
+	b=k0IWAxEuWeqNNoY+HaRaNkG+YKAn4WyWrLmgWc8nF7OXk86cF7KumTFSlDCqMSkw2Eel
+	 2S8s9NBeQ0np08H2xx8yocN4RGG8qrpynUviLs4z/0uBs+rFtlnSlG0Iz7Eat2bhB1Zb8
+	 LHR5rQesKtHfc54HN2SlTIRQXJRLkFhFKjm8UT2dHSfEw8gweS6yf7GgeEhcnJaLats4Z
+	 NYtRfAgQZiGlWcFxhmLHJ6tZENVnlbtZDRz11ejLmMZ6htKoRV6eBE1BntQA5nAiSUcOt
+	 kMHM7FdA5EyBmExQ425al6Z6NkTPUrSal0RYfskH9uAHWBbBh30L2Zqsj1zfwCzUqfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCHNmbXV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIavE8NR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D23606A31D
-	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 01:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D35606A336;
+	Tue,  8 Dec 2026 01:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCHNmbXV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382CC1F00A06;
-	Tue,  8 Dec 2026 01:03:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIavE8NR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3301F00936;
+	Tue,  8 Dec 2026 01:30:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796691806;
-	bh=0TNZWy+ilgorp3N4AMJ6E2w2a96XPE0Tn43xoCbYxHQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CCHNmbXVr4bXXWUYjXkpiZlkkCzeT07RYZXjbG9KaF34CNQGugBo5V1iPlZeZyfKE
-	 /v0ThM8e6kAm0qDkpTgmzCUdPLRRGoabVlBjavpuDPvKXMsMOSc98J6KkbwYnycOQt
-	 8s05oPrfUG+Wc49dsW2Kv8DvmL9cblyav1u/1dUuYCITTQ+QeLJkQQOu1sx2yO2Iib
-	 emr3kADreakUx3AgDo3oPSbBT7bSMNQcGiv8pAfeGYfUz1n//c5SpN7uF4X6D0bIAv
-	 sLh4kGh0YsMdgXF5p7h1c3zfTGvYaikAXalr5BSf1YULzqMqceA4QX7DwqCjmGVvtM
-	 qUWqHr96dDinQ==
-Message-ID: <sashiko-outbox-255507@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next v4] RDMA/mana_ib: Enable RDMA devices on the
- CDX bus
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhiyue Qiu" <zhiyueqiu@microsoft.com>
-Cc: =?utf-8?b?bGludXgtcmRtYUB2Z2VyLmtlcm5lbC5vcmc=?= <linux-rdma@vger.kernel.org>
-In-Reply-To: <DS4PR21MB5909177EA9D30209A0043DA3BE562@DS4PR21MB5909.namprd21.prod.outlook.com>
-References: <DS4PR21MB5909177EA9D30209A0043DA3BE562@DS4PR21MB5909.namprd21.prod.outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 01:03:25 +0000
+	s=k20260515; t=1796693406;
+	bh=mGyQt3EKY83IjlVUkhvXSAg7H85bBh3aDsPCuJvk/hc=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=lIavE8NRZItWpsPhXb614O1TUkPzwJ4mVPlTCj3dkaInXIl57DadaxoAZmVIpH/sG
+	 MC0QE66/EKUN9pgEfVXY/avFkHa5bW5h5QbsOUZIeulDBdZ5GqvHiiYKj/MkpiNs9v
+	 IK66+i16h6R0EY0qvNxcM7ydLHuFomhTPPnfkjjz2XOcI1LYFcwwMxwiWtmgyNyK9+
+	 SQD9KosJdAt7Onef8q9urJUlmYZx0G/SqUsyUrxQwGZX0o+X4IjAU0u1PSoub9Ax/J
+	 dujsJ0Ob62ZBZU3Q6LsShUPgEYGknnyjtuYm/0xUgG5FAdx4hXvec+ygVUE7C0+ptA
+	 rHWuPbKG3FSrg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3FD93800466;
+	Tue,  8 Dec 2026 01:30:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,32 +52,52 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 0/2] net/mlx5e: Fix channel stall on affinity change
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179669340565.393359.2235257865075213636.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 01:30:05 +0000
+References: <20261202110207.3387859-1-tariqt@nvidia.com>
+In-Reply-To: <20261202110207.3387859-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, ayal@mellanox.com, dtatulea@nvidia.com, gal@nvidia.com,
+ jiri@resnulli.us, corbet@lwn.net, josef@toxicpanda.com, leon@kernel.org,
+ linux-doc@vger.kernel.org, linux-rdma@vger.kernel.org, mbloch@nvidia.com,
+ rdunlap@infradead.org, saeedm@mellanox.com, saeedm@nvidia.com,
+ skhan@linuxfoundation.org, horms@kernel.org, tariqt@mellanox.com
 
-> Enable MANA RDMA on CDX by depending on the shared GDMA core and matching
-> the CDX auxiliary devices.
->=20
-> On arm64, ioremap() maps the CDX doorbell pages in BAR0 as Device-nGnRE,
-> but pgprot_writecombine() maps them as Normal-NC in userspace. Using
-> pgprot_device() to match the kernel mapping fixes the observed CDX
-> lockup. PCI write-combining is unchanged.
->=20
-> mana_ib_query_device() reads the vendor ID through to_pci_dev(), but the
-> GDMA device on CDX is not a pci_dev. Both MANA transport ID tables match
-> only Microsoft's vendor ID (0x1414). Report PCI_VENDOR_ID_MICROSOFT
-> directly so userspace gets the same ID on either bus without a PCI cast.
->=20
-> The CDX bus does not attach DMA parameters to its devices, so
-> ib_register_device() warns and user memory registration falls back to
-> 64 KiB DMA segments. Allocate DMA parameters when the driver binds and
-> free them on unbind, and set the 32-bit DMA mask and segment limits in
-> probe, before GDMA sets up interrupts or queues.
->=20
-> Co-developed-by: Konstantin Taranov <kotaranov@microsoft.com>
-> Signed-off-by: Konstantin Taranov <kotaranov@microsoft.com>
-> Signed-off-by: Zhiyue Qiu <zhiyueqiu@microsoft.com>
+Hello:
 
-Sashiko has reviewed this patch and found no issues.
+This series was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/DS4PR21MB5909177EA9=
-D30209A0043DA3BE562@DS4PR21MB5909.namprd21.prod.outlook.com?part=3D1
+On Wed, 2 Dec 2026 13:02:05 +0200 you wrote:
+> Hi,
+> 
+> This series fixes a channel stall in mlx5e_napi_poll(), reported by
+> Josef Bacik with threaded NAPI [1].
+> 
+> When the poll has more work but runs on a CPU outside the IRQ's
+> affinity mask, it completes NAPI and re-arms the CQs, counting on the
+> arm to raise an event that reschedules NAPI on the right CPU. The
+> device raises no event when all the unconsumed CQEs were already
+> reported, and the channel stalls.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,1/2] net/mlx5e: RX, Drop ICOSQ padding NOPs on UMR allocation failure
+    https://git.kernel.org/netdev/net/c/8e1a31aac17e
+  - [net,2/2] net/mlx5e: Fix channel stall after NAPI moves to another CPU
+    https://git.kernel.org/netdev/net/c/ba743a69106a
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
