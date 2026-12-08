@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762321;
-	b=TKN1gk5MLqW0fODxupz0+Q/BlS1EKZh1JguNXj6CfHfvb+vCSCMKrCmpDw4afAOy5bvK
-	 GpZJysV9ODQ46u5TsR2X6dTxQ0pQOuVT0XrqYMntYSEReKX3ie0NHGE6PG7NUd24hYeCb
-	 pEx5+CvUPe5iAMZTXkntorg5HioOyck+ZJLTq+4RKNccswTpFevq3uk19hB2SEMLjEZZl
-	 n4vm6hzQ+ph2JpYrIMML2RWTrKDxl6soejCdqBAfCVqPnC5mZERbb/8aQkTMqfX7VHj5D
-	 RdK1PiMlhPdQTonH3KtsrgcaqJ7fyBYqheP822tMEsA3q9Nt49s7bIOpoIkxwMwlJTA==
+	t=1796762322;
+	b=AUXdQ8zPe7xfx5rMlkpoiUfAHJd3fEktSIuHnaV8y8X0SKPHPaCBaEBUV9j+SmTW+eL4
+	 HUIRVF4mLT2kIwZHEAdrA+UbGB5/xDqce/RnrR5gESXi6EdbbfeiLYMee37lh8YY0BIOO
+	 35Wv5k82bgNAwlykQpea+CT6gU9tvho8l9FoJ+LPE+Nwrds1xyR5v51ZxUyc4DwYYfmR+
+	 9J73HfV5JgGvffHl4T+18sRr8JQTFSu5villumw7AFhZiio4xy4Xk44EIzb2sZMWQR5jd
+	 gcAzBfxCtTRQ7KoYPvJhSSmwv3rl3+/JSsWONRGaGJIJY1wYX0VxPTWSjVfrfbCz+OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762322;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MLHmi86Y4TQzybH0JjVbt+0PBlpHGwBZm2Ln/d5GjlE=;
-	b=WJONBE1LSUOngLHoj3BRgD/pRAKvqV4uj9/NqaYF3583XNBIrJWdycJe1PYgDJSvQSwD
-	 KcUVA2RayYUD9+gEOKnJLgPAdZrJbAcEjkjCCyFu+ErrP8oNTW0nkcrgmy/Ul5iEXJrK3
-	 /YwLDBgp8gjfLitrnrt4Ds/RSF/8h8FiyLRdELHXE6HMrP4JcJHpWYS7Iy+O8Pmap6FX0
-	 DdFzAuP6WWaNmMWvBz8S/Lx8+bFD3FrTrVtLOASE6zxKKGjUBt2GK7BRCU2R+L2vp7TFD
-	 fJ2dF56N8/PxgnWHqBfmtx8Gz+RGF5MIHYuur6Wg5rYRrH6OldEjEDUZgZbvE8+AqAg==
+	bh=CGncVnK/ePoxA+MM59zHbDV5IuWlhVEX8Bv4tqSSYXQ=;
+	b=D2x70l+nlA2u7u4wCKaaMPexPDOIE6iSyUKyC3FbOqheQRUrfao/fjdE6dqqzoCniADT
+	 Ok5oNRZxPFM90gJttdCVHitMejlFa/DjdoCkpXlQMj7awnN+g1pAHl3ixQy6BCod0BHvI
+	 FWmNLMo3vIjCZ9gI0siqtUs4nbOPB3rkpwWmjw+iFT/SbhhZfb8gWfFZYdFTkvAOeJ6P2
+	 WTmvo6omoNC6aVuSnh36a4kr7L6fLQrPmJlUeyqjY2+v8K8PAhsQzFbP/N/x6nPhv0dYA
+	 9Pp5Vmpf1RqNoWjk8WKEWDGH+ZMXnTEv4gkda9V98sOMP150+QdBq9rokIuEdLT/nWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtotLK19;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmoFNSt9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F0A3606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0BD606A689
 	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 20:38:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtotLK19
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 200FC1F00A11;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmoFNSt9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A800B1F00A07;
 	Tue,  8 Dec 2026 20:38:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796762321;
-	bh=MLHmi86Y4TQzybH0JjVbt+0PBlpHGwBZm2Ln/d5GjlE=;
+	bh=CGncVnK/ePoxA+MM59zHbDV5IuWlhVEX8Bv4tqSSYXQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LtotLK19cd00uGql75C7IGVOqSAMAf9B8AC0Ts4F6AqApGHuRGdsqb2IMvffjg4BA
-	 qmOKQEa1kL1Jq4XrNy8PCdUQZgIBG/QRrAf/3cZz1WiPzswmgyH0h5Uat7ObhvQGHD
-	 6WAFAYYnQ8aGinDOqwqZI3+p5Jfg4eInvnbBMCb9yRjcZTLmfTogRkL6Itasq9shIX
-	 RzUF3zmvgdW7c+y4SPaEnZRIb4tdV2xuTp1V2S3g+0lJCNykCJacf8Om4HD+YSg4St
-	 u7z/o5XvoSGBP8+RHihXvlFNkw8CzSJtVPq9PDQg4dJPgEcBRJRijyuKkQof+w/1yf
-	 05haX59aYSIwg==
-Message-ID: <sashiko-outbox-257435@kernel.org>
+	b=fmoFNSt9fnxE5xn3RtT2jADPhFHzcIaMmm+58CZTy/V47GKwfgmUjX0BLwyw8SLNX
+	 Tz6llbkd7cZJgmccKzyLJG+TkdtokO5CUj2HBtGvsrJo+sw5kpJ4oYpBqjVHmMF2lp
+	 dYo39hFQypPKUfy3I8FQLll/xKlu2miTUaMSxrEjqDLIEfGKFENcTqTzH9NDKFsnTm
+	 uuZVK5lUk/HOdy2QMvuLVM9N5V1O3It+lMz5PlrSwcQpH9vFZcMLgWgn4C4BeQhiQh
+	 a1mOErQS4faIQNNqC1Q0pcwZLZZfYvBPWWiHM+d8JvpxUynj16Etkq3ru8OXhIZGHX
+	 kFNC1jwgvklJQ==
+Message-ID: <sashiko-outbox-257436@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next V5 4/7] net/mlx5e: psp: Decapsulate RX PSP
- packets in HW
+Subject: Re: [PATCH net-next V5 5/7] selftests: drv-net: psp: Extract shared
+ helpers into psp_lib.py
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tariq Toukan" <tariqt@nvidia.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261207203614.1309090-5-tariqt@nvidia.com>
+In-Reply-To: <20261207203614.1309090-6-tariqt@nvidia.com>
 References: <20261207203614.1309090-1-tariqt@nvidia.com>
- <20261207203614.1309090-5-tariqt@nvidia.com>
+ <20261207203614.1309090-6-tariqt@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -61,68 +61,116 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 20:38:40 +0000
+Date: Tue, 08 Dec 2026 20:38:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] net/mlx5e: accel_psp_fs_rx_decap_ft_create() omits autogroup
-  max_num_groups
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] selftests: drv-net: psp: unupdated calls to removed helpers
+  cause NameError
+- [Low] selftests: drv-net: psp: unused require_version() import and
+  duplicate check
 --
 
-commit 65e67a724e9187157695435b5a977ff27c0afe5b
+commit a7105562f55354894be5a9bdd129aa81c5d03701
 Author: Cosmin Ratiu <cratiu@nvidia.com>
 
-net/mlx5e: psp: Decapsulate RX PSP packets in HW
+selftests: drv-net: psp: Extract shared helpers into psp_lib.py
 
-This commit adds a hardware RX decapsulation flow steering table for PSP
-packets without header extensions and makes LRO mutually exclusive with
-PSP when hardware decap is supported.
+This commit extracts init_psp_dev(), make_lo_conn(), and require_version()
+into a new psp_lib.py helper module and updates psp.py to import them.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c b/dri=
-vers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-> index 0999755b3d92c..01cbffc46550a 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
+> diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/s=
+elftests/drivers/net/psp.py
+> index 67577f722b3b8..da0e697e08cb5 100755
+> --- a/tools/testing/selftests/drivers/net/psp.py
+> +++ b/tools/testing/selftests/drivers/net/psp.py
+> @@ -11,7 +11,7 @@ import struct
+>  import termios
+>  import time
+> =20
+> -from contextlib import contextmanager
+> +from psp_lib import init_psp_dev, make_lo_conn, require_version
+> =20
+>  from lib.py import defer
+>  from lib.py import ksft_run, ksft_exit, ksft_pr
+
+[Severity: Low]
+Is require_version unused in psp.py?
+
+_establish_psp_conn() still contains the inline copy of the version check
+instead of calling require_version(cfg, version).  psp.py also retains its
+own _require_version() helper and another inline version check in
+_data_basic_send_netkit_psp_assoc().
 
 [ ... ]
 
-> +static
-> +int accel_psp_fs_rx_decap_ft_create(struct mlx5e_psp_fs *fs,
-> +				    struct mlx5e_psp_rx_decap_table *decap)
-> +{
-> +	struct mlx5_pkt_reformat_params reformat_params =3D {};
-> +	struct mlx5_flow_table_attr ft_attr =3D {};
-> +	struct mlx5_flow_destination dest =3D {};
-> +	struct mlx5_core_dev *mdev =3D fs->mdev;
-> +	struct mlx5_pkt_reformat *reformat;
-> +	struct mlx5_flow_handle *rule;
-> +	struct mlx5_flow_spec *spec;
-> +	int i, err =3D 0;
-> +
-> +	spec =3D kvzalloc_obj(*spec);
-> +	if (!spec)
-> +		return -ENOMEM;
-> +
-> +	/* Create FT */
-> +	ft_attr.max_fte =3D 1 + 2 * MLX5E_PSP_NUM_SUPPORTED_VERSIONS;
-> +	ft_attr.level =3D MLX5E_ACCEL_FS_PSP_DECAP_FT_LEVEL;
-> +	ft_attr.prio =3D MLX5E_NIC_PRIO;
-> +	ft_attr.flags =3D MLX5_FLOW_TABLE_TUNNEL_EN_REFORMAT;
-> +	ft_attr.autogroup.num_reserved_entries =3D 1;
-> +	err =3D accel_psp_fs_create_ft(fs, &ft_attr, &decap->ft);
+> @@ -64,17 +64,6 @@ def _make_psp_conn(cfg, version=3D0, ipver=3DNone):
+>      return s
+> =20
+> =20
+> -@contextmanager
+> -def _make_lo_conn():
+> -    # After tx-assoc, the client's egress is dropped, since lo has no
+> -    # psp_dev, so its FIN never reaches the server. Closing the server
+> -    # resets the unaccepted child, and the client accepts the cleartext
+> -    # RST because it hasn't received any PSP traffic yet.
+> -    with socket.create_server(("localhost", 0)) as srv, \
+> -         socket.create_connection(srv.getsockname()[:2]) as s:
+> -        yield s
+> -
+> -
+>  def _close_conn(cfg, s):
+>      _send_with_ack(cfg, b'data close\0')
+>      s.close()
 
-[Severity: Low]
-Should ft_attr.autogroup.max_num_groups be set to 2 here?
+[ ... ]
 
-Leaving it at 0 leaves ft->autogroup.required_groups at 0 in
-mlx5_create_auto_grouped_flow_table(), so alloc_auto_flow_group() falls back
-to group_size =3D 1.
+> @@ -203,34 +192,13 @@ def _get_stat(cfg, key):
+>  # Test case boiler plate
+>  #
+> =20
+> -def _init_psp_dev(cfg, use_psp_ifindex=3DFalse):
+> -    if not hasattr(cfg, 'psp_dev_id'):
+> -        # Figure out which local device we are testing against
+> -        # For NetDrvContEnv: use psp_ifindex instead of ifindex
+> -        target_ifindex =3D cfg.psp_ifindex if use_psp_ifindex else cfg.i=
+findex
+> -        for dev in cfg.pspnl.dev_get({}, dump=3DTrue):
+> -            if dev['ifindex'] =3D=3D target_ifindex:
+> -                cfg.psp_info =3D dev
+> -                cfg.psp_dev_id =3D cfg.psp_info['id']
+> -                break
+> -        else:
+> -            raise KsftSkipEx("No PSP devices found")
+> -
+> -    # Enable PSP if necessary
+> -    cap =3D cfg.psp_info['psp-versions-cap']
+> -    ena =3D cfg.psp_info['psp-versions-ena']
+> -    if cap !=3D ena:
+> -        cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap=
+})
+> -        defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id,
+> -                                  'psp-versions-ena': ena })
+> -
+>  #
+>  # Test cases
+>  #
 
-As a result, each rule creates a separate 1-entry flow group with duplicate
-match criteria instead of sharing two groups (decap and no-decap).  This
-adds extra firmware commands and extra flow-group lookups on the RX path
-(for example, two lookups instead of one for AES-GCM-256 decapped packets).
+[Severity: Medium]
+Do several test functions in psp.py still call the removed _init_psp_dev()
+and _make_lo_conn() helpers?
+
+_data_basic_send(), rekey_rx_incomplete(), rekey_tx_incomplete(),
+rekey_rx_version_mismatch(), rekey_tx_version_mismatch(),
+rekey_rx_basic(), rekey_tx_basic(), and rekey_both_sides() still call
+_init_psp_dev(cfg).
+
+rekey_rx_incomplete() and rekey_tx_incomplete() also still call
+_make_lo_conn().  Running psp.py fails these tests with NameError.
+
+The docstring of _establish_psp_conn() also still references
+_init_psp_dev().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207203614.1309=
-090-1-tariqt@nvidia.com?part=3D4
+090-1-tariqt@nvidia.com?part=3D5
