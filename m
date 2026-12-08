@@ -1,84 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700168;
-	b=ug45QzfKtZUg0DYanRz/auIZKIX98PrgbnGh81fm10R5kHVJYM8H9PBqHq5LLOqmWTI9
-	 gTLkYkcMLysHP7iCiEwCjII2weOQfFhhH5sUgT3Bv4FrRFsiLwkbV0DUDGEEq/W9GKs0f
-	 Tr4RT2Fx/BF3pFNRfJiXNK2ok7LduskZW24asagW/zAYZlquNFNgdyTum5yRoNfNIeUOf
-	 yu7Bocd6O4qs17A/Hk+dpa59JM7BfnkEf4sNcyOJ7S0/kuNey6tDmfX7CHcqBpoPL9Cy8
-	 mRJsc1/toZsRKaWe5ou08YufJwdEsArS4Lk+0Um5Wr6/CfCt36sjJYdf9q+IDbw0gLA==
+	t=1796708293;
+	b=vHT3KLRzyakP+ebWhHpSX17Eh27ZSOPt3FRoX9LLZiYPu065fo4UeUJ8NPzkvXlS+OpJ
+	 e0SeTydNtSeWlv0+TT6yc5+quta+4OR8IWMwEHFJfe5Cs1DyzaSxIlW3fp0T9a4hGgmlh
+	 GNjRWb7qe5/RN4ltkV+An/UPihLZkDEkrAyU36YbeN2wCHP/QZ+wyyGSXC91yQ7XPoxea
+	 rMNexGuGK54f9hRp/KrUrk8I/8xTP7P4d5w8x3NGxd9dD6n8wdw2IvZC6y2uorRBwDhSM
+	 JNkdR1ruDESAtY/7RHbwU32W6jSKMJHsVa+knmjknS2k3EcY02uG5bUh8KYf5xJjTkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=7cpYTn0F2OUe7zOqO8/Dwv+vJCrqn0kGB1xRs0Mb5TQ=;
-	b=NLl9KCyRYwNOO2NP7kHUeIjY0HC4kfSwGHqBqMDX6Hn+Y8qxFJPWHiDWnGhZBHQOBUEy
-	 Pf8SkhE3jCL0zJBDRpMRrVCaf8tp5QPo6nY82JmMQ1Cdic3DrM1RQysr6av7XlM8SuCGP
-	 RDDHiSHkt/o/jQVlBHF6aUPGSWFfpZoZpRhBoxwpwPmY8ozZlR95DppVyAjopMzZ60SI8
-	 N9dWfQ8ZkHmD8aboUVfECMf8OB+qgm/7VKRFC4QYDHldXwNJHJG2wFjk1prP0rIctbQzA
-	 gxzZQfDH3L8D1iGpznoyJOQgl+jJY8b1FEbYTpEhv/atjqct9BICwyxUq4bgYYWwOVQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=a6U4ZNHAN3dGrcB2eBzv36pvHR4MpEIemhEeUe0ZGlQ=;
+	b=jOEllGABGsUVQ4+YwlruoOzaSynIRdWFyA48RRnxtdecg9UVu8dWDT6xA4aFQ8drQV+w
+	 hjr6HKG/Top65LYmR0v2LTrkXQsQeW3IPqds9s8kx/0QeNv6Rb8ax2YHjYd3yvJoyOImP
+	 WZTfFYrat9N1MCfnLbB5NbH85b4NK/QaG6aYvue2KKpZyH65OzCicvjVqIX6hDqXh3+HS
+	 gByWNJ893fjlZkeQljzsSIGb56n7pyi9BVSNgmZoPwRfWBz4Dvf0GIXLuoPJDSqegHycj
+	 RiKvdWQjKS4DC6ceh3rVQSqQQ69hHkQacJGQp79yXrzPPttRTwSbKGpxMykyVpsq3aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoveWfsM;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T2QAPyLm;
+	arc=none smtp.remote-ip=74.125.227.137
+Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12537606A682
-	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 03:22:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12537606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB8E606A31D
+	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 05:38:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB8E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoveWfsM
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3869f03af6aso643530eec.1
-        for <linux-rdma@vger.kernel.org>; Mon, 07 Dec 2026 19:22:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T2QAPyLm
+Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f1ae9cd0a2so33341255ad.1
+        for <linux-rdma@vger.kernel.org>; Mon, 07 Dec 2026 21:38:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796700167; x=1797304967; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7cpYTn0F2OUe7zOqO8/Dwv+vJCrqn0kGB1xRs0Mb5TQ=;
-        b=UoveWfsMuFFeC9HB3W7i0KcLi1e8RvTQNt5MAvSsGLGOQKsGxEDxRtKM01eK4Ktoys
-         Rv/Q3ENsxGn54f55zJccxeD/aONIMnD7XsBbkU6P1KmK0bV6Eid9+f9Dxc2bVCzt7VOG
-         Agfvbd5WC3ZHG++taUoua1mNpqH7qTXNpHICxXis6H94ZyOTGfRAdIYhsNz05r2rfwg1
-         SsYqV0s90oSCQuzi4XII+VIbhluSum1OKmI4Z9FQbsPa7BoUHBND/ixsE1fe9Awnhsl5
-         6JNup6zIyTD4OKurgHSHOjzIWz0v1WxBUZe5rSdMEanaREtj49ozI6OJw90pL8C7CoR8
-         f8HA==
+        d=gmail.com; s=20260707; t=1796708293; x=1797313093; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=a6U4ZNHAN3dGrcB2eBzv36pvHR4MpEIemhEeUe0ZGlQ=;
+        b=T2QAPyLm6QpcAKA3c3crwB4Ht8jRYAA8Ld9rrtWqq5tCzO3eqLS2MpUwhYy43jldZa
+         N2UqLeUZOv5Q2m8pd1EU1K9l0Yrqx0WXQ6S4Q2UnHjP8k4AWTxLZioLYkay8x1azDivQ
+         Y/DXR63zbclzRBuOd0EF3BWjc8XKbKOQZReks5fuWJ/XK5ppmcGxb3SZOBVsjw043N4+
+         Jf56maCiHeez0MbwiSi1kfcCJ5OgeIKTu2LWu1JvivT6EbPPtZ7P8r717uxdY+n7Ki9T
+         ziQ/hTvTuVJ7k2c9V6puOwfNX+2potBvGowyJp+72d/cRZxPCSoN94Ny7DzN9yeN6bEv
+         EoUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796700167; x=1797304967;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7cpYTn0F2OUe7zOqO8/Dwv+vJCrqn0kGB1xRs0Mb5TQ=;
-        b=dzwaRXW+tLmy7n1nmzHQGbr5zm1T/lWDJ6xSV17sE3FSlBZiG6rENoM5by5UmLbeaW
-         SkidRosjRgAPuJmNsVGtolfskla6suAtvRHavi/x5y90HWv79TRTswkCtRtGMBdiVAtL
-         aWKsbTWJtrvrmffHbLSZb1npRCZUxf+g111N6kKZHcSQt1inLG5bq3DljARAVP/Y5hxX
-         AIf4seVaK6OZv8mkjMy3btPUaj2WgGhjLU1efbi7gU3MZeKMTfU8vrZoAXnieM5eST9A
-         AW7RzEfZSy0t6yOu090NZ0UF34COf1sf1IrRJQ5zBP9D5AJhv90C2GRnaq+yyllTUzJH
-         2MiQ==
-X-Forwarded-Encrypted: i=1; AL+hErHwbNgZJ1aLAyFXpHWOL/dAQfAO+irQknGOmtZU7aijCtO4g1JQROuPJHJO3tLn7I1GjjY6ZeKUeL9O@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEVfJDmGymLOcFKCosC4J/u99ldSNtt0CVXDfgg6oLXAKUr9ae
-	cES7mU8IgFRYjH2sOYPjFK0xa6DvF4Xbv4nIrm47hcbtjPeiTpazLmzB
-X-Gm-Gg: AZFdTZczHrHAMIkKJZvxrNmfjQCWBmAwurPzzmc0J5d5B8Tsc4A4xgEFaqSCk+qpo2/
-	ysilEmiKRYIXdRcROZDxeDWhjQ9tUKkhX5GpLXKylyVukegLiLVpD72yxwOp5jjMtBWCJgQrX4F
-	c1/+DWXoCuz1+GroL1xK0+25hjb4NYyIv2zeHThASIJaFTlh6peeRR4JzV40qx+u5bJ9rsz+LVp
-	QImwSNlIOalaH2EGsBumIy/R4Y7pEfP6+h/as0CNPfTR3JWTMJgsg1c+5EpXhRvQIKUFfP4tuQ/
-	uo5BVe2ip0ZM6iqjRmmQRt7e8Otb91N9/rqSwxbCjQl9gMyPxfdEBmfvUqZ8E0BuDeEPRHKcaOL
-	GG2TQ0HvJVxiCmSfblIgURIoauYX/P4Ni0CQsmaneSeWGj4nkJAurrAkEmdrho1rcqEu5KSoJa5
-	A9ZD828FLHg4dHobillNfZNOA7HaymVBvwjxLu480bo2f3VqoAssjed+ilKJwTZAVyGGwsZXoXR
-	QBueEb85Kk4Rx07h4PmOXWlEkHBAow1wybf/oYBRoXiUtd8kLdWStm9/ZXeOV/gY0Jg8NrvlHwp
-	0hNERy/eaGH8+nN+A61cr54xaeNaqaTCEy2Snw==
-X-Received: by 2002:a05:693c:414e:10b0:383:9f52:e54d with SMTP id 5a478bee46e88-389abd655b5mr1660246eec.8.1796700166947;
-        Mon, 07 Dec 2026 19:22:46 -0800 (PST)
-Received: from [192.168.29.85] ([2405:201:8026:213e:cfff:1cea:75cb:fc9b])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm51713386eec.14.2026.12.07.19.22.39
+        d=1e100.net; s=20260707; t=1796708293; x=1797313093;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a6U4ZNHAN3dGrcB2eBzv36pvHR4MpEIemhEeUe0ZGlQ=;
+        b=ZbqDqWJ0qw4pcuhhHHJf1DqO5gjwCAtML9X+G8jg+aqT4Z5Wr7qNHUGVBF1pv9HWAS
+         5Ej8lD0xXPrzPaWnzcmwFNW/VPZxtHWixJ3NNLXAs3OOPf+Pfil4OfhBnMdRmwYWTMj9
+         ndYaiOYrrPQM7G1ouz8QJiXyO9xkkgIjlLFZCViHWvDWq251Ias2vMxNQv8TXrhJNEb7
+         K+kKSW31C5SdDXkfdHpgsyAVi1MkhoVIb7EGAkZifarCWkkjRsYl3CKHG9EE6E8x0UX7
+         7/OIw3TsnfmcVUalkBuovdDnDXi7jSKMNrVPJHqb1eF2GsrywqGuuDDaWKwURhBP4uN3
+         PQiQ==
+X-Forwarded-Encrypted: i=1; AL+hErHuPkCXG/33bKmuSW4BYK8/OGI5hv9eb+SPtglGc1yhjjwPUPfAB+y579NMwC+nIaI+C99cFv5XbnYo@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbUNHvCfTL7Q4FQoZIzDZWGIpPcDcGLExaKP6tNuX8ATsJlcWy
+	HCVPzXzdnF4SW8NZZyTEZivtkuM7X2gRxxsEkUePjmGvRhYFbw3ChIwv
+X-Gm-Gg: AZFdTZeIDLLkfrZx/k2LEVBsGKla3BdlTgY0+qlYUBSFMXcqHNCLzdtqY/CTT55Aurw
+	QKycHOvQvY8wz1mAIoDJsp63f1sOb90NObOYPwyf/9SFTY9U95F1NIDtaDc4sz0/SxT64QzqUJ3
+	rPrrkoD48YLo7jRy14hbkMu953iOrDyXGNPMAt+Kg/0c+CIiGmhddsiBVbYC0/LH60w4stCmS6t
+	/CkWE8GbCg5q5LlChmAUdDXnKBdjKcH7oXZ0aSZwiSZAywxg1NHalak54Awuy4/ThKgobZfpt9A
+	9/14ond0SgeajqQXYZR43HgK9N0OOGRI0Mlj1yxBQyRJsIhnV+QKNN64wTd0nA3ufPNNDs8CZmo
+	dfhWw3xy94Qg7Nmh6FREwbpcMelKuEhiHgacxyi+CCpYvUMJEIAEc/6QE7jyO3yZRxVYLAreAG1
+	8/xiLteCn0qE7inTV6zV+cS+bIXjPZwA5vgOAE/BazhJNz2zjD+IgOASp8R1h646h7l9eF8aP//
+	yZ04zNgI3fu3DBkjvvE6gImJsN8D60P3xQvPAxuyfuluGpyec1rcqLCSlcGwp13YkgSUwWGsZ9S
+	PW/H/tQmKoOOxVzs6aqAqJsrCIvvsroQDBIwhyjxvxoE9liOYW9qJxJi
+X-Received: by 2002:a17:903:22c3:b0:2ef:f656:2dc2 with SMTP id d9443c01a7336-2f1ba173447mr136813195ad.31.1796708292591;
+        Mon, 07 Dec 2026 21:38:12 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784d7b8sm60012965ad.10.2026.12.07.21.38.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:22:46 -0800 (PST)
+        Mon, 07 Dec 2026 21:38:12 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Zhu Yanjun <zyjzyj2000@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	linux-rdma@vger.kernel.org
+Subject: [PATCH] RDMA/rxe: Fix lost send task wakeup when throttling on in-flight skbs
+Date: Tue,  8 Dec 2026 05:38:01 +0000
+Message-ID: <20261208053802.1580462-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -88,154 +96,156 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx4: fix missing error code in SR-IOV
- validation
-From: mdshahid03@gmail.com
-To: willemb@google.com
-Cc: netdev-bot+sashiko@kernel.org, mdshahid03@gmail.com, tariqt@nvidia.com, 
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
- kuba@kernel.org, pabeni@redhat.com, matanb@mellanox.com, 
- ogerlitz@mellanox.com, jackm@dev.mellanox.co.il, netdev@vger.kernel.org, 
- linux-rdma@vger.kernel.org
-In-Reply-To: <willemb.11a26608d0051@google.com>
-References: <20261130031453.15554-1-mdshahid03@gmail.com>
- <179609503866.3146.730672463716113079@kernel.org>
- <willemb.2289dc378a528@google.com> <willemb.11a26608d0051@google.com>
-Date: Tue, 08 Dec 2026 08:52:22 +0530
-Message-Id: <179670014294.25670.8244957379947486146.b4-reply@b4>
-X-Mailer: b4 0.16.0
 
-Hi Willem,
+When more than RXE_INFLIGHT_SKBS_PER_QP_HIGH skbs of a QP are in flight,
+rxe_requester() sets qp->need_req_skb and stops. rxe_skb_tx_dtor()
+schedules the send task again once the count drops below
+RXE_INFLIGHT_SKBS_PER_QP_LOW, but only if it sees need_req_skb set.
 
-Thanks for review.
+The requester reads skb_out before it sets the flag. If every in-flight
+skb is freed between the two, each destructor sees need_req_skb == 0
+and does not schedule the send task. The requester then sets the flag
+and stops, and no skb is left whose destructor could wake it:
 
-One clarification regarding your review: should the discovery and testing 
-information requested by netdev-bot+sinfo be included directly in the commit 
-message, or would you prefer it in the cover letter / patch description?
+  rxe_requester()                  rxe_skb_tx_dtor(), for each skb
+  atomic_read(&qp->skb_out) == 65
+                                   atomic_dec_return(&qp->skb_out)
+                                   need_req_skb == 0: no wakeup
+  qp->need_req_skb = 1
+  goto exit
 
-Thanks,
-Shahid.
+The send queue then waits for something else to run the send task. On
+RC that is the next ACK or response from the peer, an ACK this QP sends
+for an incoming request, or the retransmit timer if the QP has a timeout
+set. On UD and UC it is only the next post_send or a move of the QP to
+the error or SQD state, so a consumer that waits for send completions
+before it posts more work waits forever.
 
-On 2026-12-05 22:09 -0500, willemb@google.com wrote:
-> willemb@ wrote:
-> > netdev-bot+sashiko@ wrote:
-> > > Thank you for your contribution! Sashiko AI review found 2 potential
-> > > issue(s) to consider.
-> 
-> > > Critical: 0 · High: 1 · Medium: 0 · Low: 1
-> 
-> > > If you believe none of the issues are legitimate, please reply to each
-> > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > If any of them are legitimate and you plan to respin, please let  
-> > patchwork
-> > > know by including "pw-bot: cr" as a separate line at the end of your  
-> > reply
-> > > (one such reply per series is enough).
-> 
-> > > - [High] The fix is incomplete.
-> > > - [Low] The commit message understates the impact and leaves out when  
-> > the
-> > >    bug triggers.
-> 
-> > > --
-> 
-> > > net/mlx4: fix missing error code in SR-IOV validation
-> 
-> > > The patch sets err to -EINVAL when SRIOV_VALID_STATE() fails in the
-> > > non-SYS_EQS branch of mlx4_load_one(). Before this, the function jumped
-> > > to err_sriov with err still 0 and reported success.
-> 
-> > > > Otherwise, mlx4_load_one() may return success even though
-> > > > SR-IOV initialization failed.
-> 
-> > > [Severity: Low]
-> > > This isn't a bug, but could the commit message describe the impact more
-> > > precisely?
-> 
-> > > When mlx4_load_one() returns 0 here, the err_sriov->err_adev unwind has
-> > > already done all of this:
-> 
-> > >    - disabled SR-IOV
-> > >    - decremented pf_loading
-> > >    - freed dev_vfs
-> > >    - released HCA ownership
-> > >    - freed dev_cap
-> > >    - cleaned up the adev state
-> 
-> > > Probe or a reload then reports success for a device that has already
-> > > been torn down.
-> 
-> > > It could also say when SRIOV_VALID_STATE() can fail. As far as I can
-> > > tell, the only way is through the failure exits of mlx4_enable_sriov(),
-> > > when dev->flags already has MLX4_FLAG_SRIOV set (existing_vfs != 0):
-> 
-> > > drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_enable_sriov() {
-> > >      ...
-> > > disable_sriov:
-> > > 	atomic_dec(&pf_loading);
-> > > free_mem:
-> > > 	dev->persist->num_vfs = 0;
-> > > 	kfree(dev->dev_vfs);
-> > > 	dev->dev_vfs = NULL;
-> > > 	return dev_flags & ~MLX4_FLAG_MASTER;
-> > > }
-> 
-> > > If the dev_vfs allocation fails, for example, this leaves  
-> > MLX4_FLAG_SRIOV
-> > > set without MLX4_FLAG_MASTER.
-> 
-> > > The Fixes: target 7ae0e400cd93 goes back to 2014. Should this also carry
-> > > Cc: stable@vger.kernel.org? Documentation/process/maintainer-netdev.rst
-> > > now asks netdev patches to follow the standard stable rules.
-> 
-> > > > diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c
-> > > b/drivers/net/ethernet/mellanox/mlx4/main.c
-> > > > index 036135df23bf1..c3661a346c19e 100644
-> > > > --- a/drivers/net/ethernet/mellanox/mlx4/main.c
-> > > > +++ b/drivers/net/ethernet/mellanox/mlx4/main.c
-> > > > @@ -3519,6 +3519,7 @@ static int mlx4_load_one(struct pci_dev *pdev,
-> > > int pci_dev_data,
-> > > >  				dev->flags = dev_flags;
-> > > >  				if (!SRIOV_VALID_STATE(dev->flags)) {
-> > > >  					mlx4_err(dev, "Invalid SRIOV state\n");
-> > > > +					err = -EINVAL;
-> > > >  					goto err_sriov;
-> > > >  				}
-> > > >  				err = mlx4_reset(dev);
-> 
-> > > [Severity: High]
-> > > Are there two more SR-IOV validation sites in mlx4_load_one() with the
-> > > same problem? Both jump to err_fw while err is still 0 from the
-> > > successful mlx4_QUERY_DEV_CAP() just before:
-> 
-> > > drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_load_one() {
-> > >      ...
-> > > 			err = mlx4_QUERY_DEV_CAP(dev, dev_cap);
-> > > 			if (err) {
-> > > 				mlx4_err(dev, "QUERY_DEV_CAP command failed, aborting.\n");
-> > > 				goto err_fw;
-> > > 			}
-> 
-> > > 			if (mlx4_check_dev_cap(dev, dev_cap, nvfs))
-> > > 				goto err_fw;
-> > >      ...
-> > > }
-> 
-> > If there are more such cases, please fix them all in one go.
-> 
-> Actually
-> 
-> Please combine this patch with your separate mlx4_load_one() patch (both  
-> resolve the sibling sites flagged by Sashiko on each other) and include the  
-> discovery and testing information requested by netdev-bot+sinfo. If these  
-> legacy SR-IOV error paths are untested, please target [PATCH net-next] (now  
-> open) with Cc: stable+noautosel@kernel.org # untested fix to unlikely  
-> driver error path while keeping the Fixes and Reviewed-by tags.
-> 
-> > pw-bot: cr
-> 
-> 
+Commit 9cc6290991e6 ("RDMA/rxe: Get rid of pkt resend on err") removed
+a resend path that waited on need_req_skb in the same way, and noted
+that "the skb may be sent to the destructor before the requester can
+set the need_req_skb flag". The throttle in rxe_requester() has the
+same race.
 
+Set the flag, issue a full barrier and read skb_out again. If it is
+still at or above the low mark, the destructor that takes it below sees
+the flag: the smp_mb() after the store pairs with the full ordering of
+atomic_dec_return() before the destructor reads need_req_skb, so either
+the requester sees the lower count or the destructor sees the flag.
+Otherwise the requester keeps sending. need_req_skb becomes an atomic_t
+so that every access to it is marked.
+
+Fixes: 8700e3e7c485 ("Soft RoCE driver")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+Found by KCSAN while running SMC-R between two network namespaces over
+a veth pair, with an rxe device on each end, on 292ac9b693fa: "data-race
+in rxe_requester / rxe_skb_tx_dtor", the write of need_req_skb in
+update_state() against the read in rxe_skb_tx_dtor(). That pair alone is
+harmless, since the requester clears the flag only after it has sent a
+packet and will run again. The lost wakeup is in the skb_out check and
+flag set at the throttle in rxe_requester().
+
+Tested in QEMU on 292ac9b693fa with syzbot's upstream config (KASAN,
+lockdep), with a test-only mdelay(20) between the skb_out check and the
+flag update and a print when the requester stops while none of the QP's
+skbs is in flight. Without this patch, three of four 150-second runs
+reached the throttle and the print came up 2, 1 and 2 times. With the
+patch the requester never stopped with nothing in flight (0 prints in
+the three of four runs that reached the throttle). Traffic kept going in
+both cases; on RC the next ACK or the retransmit timer restarts the send
+task. The lost wakeup was seen only with the delay; with udelay(300) a
+150-second run showed none. Two more runs with only this patch gave no
+lockdep, KASAN, WARNING or hung task reports. With syzbot's KCSAN config
+the KCSAN report above came up 11 times in a 150-second run without the
+patch and 0 times in a 150-second run with it. The UD and UC case, where
+only the next post_send or a move to the error or SQD state restarts
+the send task, was not tested.
+
+need_req_skb is only set and read after this patch. If int with
+READ_ONCE()/WRITE_ONCE() and smp_store_mb() is preferred over atomic_t,
+that can go into a v2.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ drivers/infiniband/sw/rxe/rxe_net.c   |    4 ++--
+ drivers/infiniband/sw/rxe/rxe_qp.c    |    1 +
+ drivers/infiniband/sw/rxe/rxe_req.c   |   11 ++++++++---
+ drivers/infiniband/sw/rxe/rxe_verbs.h |    2 +-
+ 4 files changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
+index c572cda..9265e9b 100644
+--- a/drivers/infiniband/sw/rxe/rxe_net.c
++++ b/drivers/infiniband/sw/rxe/rxe_net.c
+@@ -458,8 +458,8 @@ static void rxe_skb_tx_dtor(struct sk_buff *skb)
+ 	int skb_out;
+ 
+ 	skb_out = atomic_dec_return(&qp->skb_out);
+-	if (unlikely(qp->need_req_skb &&
+-		skb_out < RXE_INFLIGHT_SKBS_PER_QP_LOW))
++	if (unlikely(atomic_read(&qp->need_req_skb) &&
++		     skb_out < RXE_INFLIGHT_SKBS_PER_QP_LOW))
+ 		rxe_sched_task(&qp->send_task);
+ 
+ 	rxe_put(qp);
+diff --git a/drivers/infiniband/sw/rxe/rxe_qp.c b/drivers/infiniband/sw/rxe/rxe_qp.c
+index fea55bc..db60907 100644
+--- a/drivers/infiniband/sw/rxe/rxe_qp.c
++++ b/drivers/infiniband/sw/rxe/rxe_qp.c
+@@ -230,6 +230,7 @@ static void rxe_qp_init_misc(struct rxe_dev *rxe, struct rxe_qp *qp,
+ 
+ 	atomic_set(&qp->ssn, 0);
+ 	atomic_set(&qp->skb_out, 0);
++	atomic_set(&qp->need_req_skb, 0);
+ }
+ 
+ static int rxe_init_sq(struct rxe_qp *qp, struct ib_qp_init_attr *init,
+diff --git a/drivers/infiniband/sw/rxe/rxe_req.c b/drivers/infiniband/sw/rxe/rxe_req.c
+index 4f353ab..c17b94d 100644
+--- a/drivers/infiniband/sw/rxe/rxe_req.c
++++ b/drivers/infiniband/sw/rxe/rxe_req.c
+@@ -593,7 +593,7 @@ static void update_state(struct rxe_qp *qp, struct rxe_pkt_info *pkt)
+ 		qp->req.wqe_index = queue_next_index(qp->sq.queue,
+ 						     qp->req.wqe_index);
+ 
+-	qp->need_req_skb = 0;
++	atomic_set(&qp->need_req_skb, 0);
+ 
+ 	if (qp->qp_timeout_jiffies && !timer_pending(&qp->retrans_timer))
+ 		mod_timer(&qp->retrans_timer,
+@@ -746,8 +746,13 @@ int rxe_requester(struct rxe_qp *qp)
+ 	/* Limit the number of inflight SKBs per QP */
+ 	if (unlikely(atomic_read(&qp->skb_out) >
+ 		     RXE_INFLIGHT_SKBS_PER_QP_HIGH)) {
+-		qp->need_req_skb = 1;
+-		goto exit;
++		atomic_set(&qp->need_req_skb, 1);
++		/* Ensure need_req_skb is visible before re-checking skb_out */
++		smp_mb();
++		if (likely(atomic_read(&qp->skb_out) >=
++			   RXE_INFLIGHT_SKBS_PER_QP_LOW))
++			goto exit;
++		atomic_set(&qp->need_req_skb, 0);
+ 	}
+ 
+ 	opcode = next_opcode(qp, wqe, wqe->wr.opcode);
+diff --git a/drivers/infiniband/sw/rxe/rxe_verbs.h b/drivers/infiniband/sw/rxe/rxe_verbs.h
+index 80df376..6b93de3 100644
+--- a/drivers/infiniband/sw/rxe/rxe_verbs.h
++++ b/drivers/infiniband/sw/rxe/rxe_verbs.h
+@@ -275,7 +275,7 @@ struct rxe_qp {
+ 
+ 	atomic_t		ssn;
+ 	atomic_t		skb_out;
+-	int			need_req_skb;
++	atomic_t		need_req_skb;
+ 
+ 	/* Timer for retranmitting packet when ACKs have been lost. RC
+ 	 * only. The requester sets it when it is not already
+-- 
+2.53.0
 
