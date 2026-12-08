@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765200;
-	b=Tc/zRCof1wEFygrJhiWgxyM4/sJrZwiPIPFm/AvjXOwaDL58KOhcCB36fHxgJf69pBIF
-	 pl9y9yPuXT89lCEfywGz/41WqdiGSWroN0x+5YXpqjzIxTCSr99zFDnflThd4q022+zXu
-	 E8zbxlKNtA+3go3bCdhrYj1WYEoy0LbQNEJekJOxJN1hMyekxYmjJJPbBAKzUkbdRDq6u
-	 iUaslIXSR/QFUf6DI5lhc3k+a++n7NhcOG6iDJwUAIIC+tclaAtCi6u0eo6i644PkWSMu
-	 fVe3sUo60b0pznYQYeQlRtIEAaIZT2TyVYdMlQIttbz/XyWh61/LRtBnq+jfoe4RgfQ==
+	t=1796770161;
+	b=a58xZD/xDrGW7rA06iCWkSTCL3XbuJMU1wfEXjMN+ANCzeWGOk44QqVQTW0QsggAib95
+	 LwQkRnC4IVEUSOWF+NtWtEkO+nmtElqhGqlha5CkXUWXvTeF1o/CZp3qj/l/oIvrX6Cei
+	 0hb1HzLJ/lrhHkNs9JnJXv2yXlJga2+p46AQEEZLMwiQgz9Lf1EUu+F+U2I3KS1I/lP/L
+	 UrmuPLjwpM8h+Yq0Vs4/LuFHDMS7m2ob56D7UKIw5XrgiEtZL/6tZl1D9BUrSTt4zFCP2
+	 UXmwCpcKJ2ktLejmTr23HKjhS4c/iTKOltfwKGSaRiKb4yWcNHzfFy7YrUc/jw+d9eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765200;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HDnd0XFKPqJt8WVm/+GpOqzKrYnNm4n6u+3Wf1GxoDA=;
-	b=TysfUUAXsKv24+91/95r/pTedP+LzCLOJ/vcdOImgQXkmki11IYU7ZV2YPdTNZixwk9K
-	 NQPsmd8gdaDUWoVdaohDJoZacnoMRzazgcxNzHI5vNpWz5/RB4u8euj9tqV0/Yx+AjWwO
-	 oAAWB/zscdtdl1+k9UbCqcbQbmJ0x7f+Cg/Hu7zVkU9DT6Ml5/nQzNiEU2GYonmsL6yS4
-	 2oXLaXNmZnUe6We+MR+8iaAzngHyFKCfiqbtju7N8YrWzN8zLfAsnizR8Q/uY9aF39gdJ
-	 jUpgHdz4JVr+mOXB/eOG8PFzDt2MArsPxgleNhhYz1v9TRnCtuib9R+2kugvoZQvuDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770161;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kBZJHuYfhLSmxEXcVOkeT0gyNjQgT7VloWYKcmp0gpM=;
+	b=WVaTY8EuaIkjFuTTo/23741Ab8EqV9dJ1kq+rag6aaAEasLfwcdB9WBgnxzAjftqV381
+	 h8plA1VrvU7ltFsfrhI+Lt9mJLhZUiFuVuKUj+SLdIDpPdpjkV+aufZZWWZQk7j/gRXZ4
+	 bAwI8FEhrgQfyEEs6/kS6Q+EzfPaEPrW6aVJEE5khkGCksPkeMg+e/Rg6+pUCkSj1qc7y
+	 ldny32TD88XXQzLSKSXHniqmlNz5wbtVFiHnfEUt26kHYlC9qMaI2xAYhUA8AalQy6JXz
+	 qzokKezMYQguDH65TxCg+OM2b1JfGezg5rvTn+qwvQhpRRARRJyn+NcZsrfGE13RNhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="e6j/3Tby";
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8joBQaH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6E2606A334;
-	Tue,  8 Dec 2026 21:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC6E2606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474AD606A335;
+	Tue,  8 Dec 2026 22:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e6j/3Tby
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796765200; x=1828301200;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=pCxlytogc0TKDz8EaVmVOTmOYiQ5jVfkVDXjBsg/7zI=;
-  b=e6j/3TbyecWS/4YGekJga23ZcPoCes5YcwC6qQe6HcjpS04gv+KXtPv7
-   BFYnLrLRmnUgC9/xCugAulaOUFZsHXxKM1Dm4QTvl2uoMMnCieienUVli
-   b+tHvroUAjHboCFVG255/aC2oE1OedN5QUpOpAzkAKDQt9DYc3laI7zEg
-   t9RnnbsiYBASJ4M5hUKT6GxOAoqQnkRQVGhdysiKA5TZMyG5Eh7kNR1lJ
-   FNUR/9KE5bfNUF3SCHvv/U376RyzCOfijDanc3e4CYAZN565LJDJG5FSN
-   FS986LQYp2XpNhZO8Frf4U7SmorsS/TFZj5e7WvqteIfdQH23RAGr80AZ
-   A==;
-X-CSE-ConnectionGUID: fkHnBBkOTWahWx1DOZ4ynw==
-X-CSE-MsgGUID: 0yjaBE62Q9iSNuwwhVHmKA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="70056"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="70056"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:26:39 -0800
-X-CSE-ConnectionGUID: nFyHrdQtQpqiHOimwSzWEA==
-X-CSE-MsgGUID: uYgtVOM5QreqjZhsBSUwfg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15227068"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa009.fm.intel.com with ESMTP; 08 Dec 2026 13:26:32 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xb2hh-000000001Dj-09EX;
-	Tue, 08 Dec 2026 21:26:29 +0000
-Date: Wed, 9 Dec 2026 05:25:56 +0800
-From: kernel test robot <lkp@intel.com>
-To: Todd Freed <toddfreed@meta.com>, netdev@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>,
-	Boris Pismenny <borisp@nvidia.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Pedro Tammela <pctammela@mojatatu.com>,
-	Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
-	=?iso-8859-1?Q?Asbj=F8rn_Sloth_T=F8nnesen?= <ast@fiberby.net>,
-	Qingfang Deng <qingfang.deng@linux.dev>,
-	Toke =?iso-8859-1?Q?H=F8iland-J=F8rgensen?= <toke@redhat.com>
-Subject: Re: [PATCH net-next v4 06/13] net/sched: add act_psp for psp
- transport mode
-Message-ID: <20261209051914.2Wv6LeFY-lkp@intel.com>
-References: <20261207224731.1740952-7-toddfreed@meta.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8joBQaH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C06351F00936;
+	Tue,  8 Dec 2026 22:49:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796770160;
+	bh=kBZJHuYfhLSmxEXcVOkeT0gyNjQgT7VloWYKcmp0gpM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=O8joBQaHu4u//6B1uJlYkc2emmuCCvMrRUxi4X7CeDKE2SNPkiNcXaN+sLS0s61TF
+	 D+GM/nUB05qJetiIRvyVNvKh7T548iYZnclQh/oh0ISqHjgrRAgK5ad+10pATNyyEQ
+	 Xxc3SNSTTFm+z0mVfInqU+U5BcNsztGbgYGkp3Deljt4gaVZHdUm8GUtTovq1SzMUg
+	 FuSxa5P0AE8o2s00bu7N3s1SjE4FjeH6tMuRwCjEPnMvp/E3WQRSpH/GE0RaMejNmR
+	 SmUUgMRsMsrUat/XiCZfzDpBgjfp3zDgZIJRiFuhP7QtJPcBIYN/dqj2FmTMYFI137
+	 l5ZjeDnw2f3cw==
+Message-ID: <sashiko-outbox-257635@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v4 04/13] psp: add support for socket-less psp
+ associations
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Todd Freed" <toddfreed@meta.com>
+Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
+In-Reply-To: <20261207224731.1740952-5-toddfreed@meta.com>
+References: <20261207224731.1740952-1-toddfreed@meta.com>
+ <20261207224731.1740952-5-toddfreed@meta.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -103,117 +61,182 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207224731.1740952-7-toddfreed@meta.com>
+Date: Tue, 08 Dec 2026 22:49:20 +0000
 
-Hi Todd,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] psp: adding id to struct psp_assoc shifts rx.spi out of
+  cacheline 0
+- [Low] psp: concurrent assoc-del can return success instead of -ENOENT
+- [Low] psp: psp_assoc_get_by_id() lacks locking context and put docs
+- [Low] psp: failed psp_nl_assoc_add_doit() leaves assoc on
+  psd->active_assocs
+--
 
-kernel test robot noticed the following build warnings:
+commit 7e2c81dd3d32247fc70d0475b6df6d1fae0b376f
+Author: Todd Freed <toddfreed@meta.com>
 
-[auto build test WARNING on d61ae230f2f0abf745283676f206950e8e545bf8]
+psp: add support for socket-less psp associations
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Todd-Freed/psp-get-netns-from-net_device-instead-of-sock/20261207-144714
-base:   d61ae230f2f0abf745283676f206950e8e545bf8
-patch link:    https://lore.kernel.org/r/20261207224731.1740952-7-toddfreed%40meta.com
-patch subject: [PATCH net-next v4 06/13] net/sched: add act_psp for psp transport mode
-config: i386-allyesconfig (https://download.01.org/0day-ci/archive/20261209/20261209051914.2Wv6LeFY-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209051914.2Wv6LeFY-lkp@intel.com/reproduce)
+This commit adds socket-less PSP Tx associations managed by ID over netlink
+(rx-spi-alloc, assoc-add, assoc-del, and assoc-get) so kernel users such as
+tc can attach Tx associations to packets without a bound TCP socket.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209051914.2Wv6LeFY-lkp@intel.com/
+> diff --git a/include/net/psp/types.h b/include/net/psp/types.h
+> index f3e1fe97224e2..881e100509776 100644
+> --- a/include/net/psp/types.h
+> +++ b/include/net/psp/types.h
 
-All warnings (new ones prefixed by >>):
+[ ... ]
 
-   net/sched/act_psp.c: In function 'tcf_psp_md_create':
-   net/sched/act_psp.c:218:24: error: return from pointer to non-enclosed address space
-     218 |                 return ERR_PTR(-ENOENT);
-         |                        ^~~~~~~~~~~~~~~~
-   net/sched/act_psp.c:218:24: note: expected 'struct metadata_dst * __seg_fs*' but pointer is of type 'void *'
-   net/sched/act_psp.c:240:16: error: return from pointer to non-enclosed address space
-     240 |         return ERR_PTR(-ENOMEM);
-         |                ^~~~~~~~~~~~~~~~
-   net/sched/act_psp.c:240:16: note: expected 'struct metadata_dst * __seg_fs*' but pointer is of type 'void *'
-   net/sched/act_psp.c: In function 'tcf_psp_init':
-   net/sched/act_psp.c:299:28: error: passing argument 1 of 'IS_ERR' from pointer to non-enclosed address space
-     299 |                 if (IS_ERR(md)) {
-         |                            ^~
-   In file included from include/linux/cleanup.h:6,
-                    from include/linux/jump_label.h:78,
-                    from include/linux/dynamic_debug.h:6,
-                    from include/linux/printk.h:620,
-                    from include/asm-generic/bug.h:31,
-                    from arch/x86/include/asm/bug.h:195,
-                    from arch/x86/include/asm/alternative.h:9,
-                    from arch/x86/include/asm/barrier.h:5,
-                    from include/asm-generic/bitops/generic-non-atomic.h:7,
-                    from include/linux/bitops.h:28,
-                    from include/linux/kernel.h:23,
-                    from include/linux/skbuff.h:13,
-                    from include/linux/ip.h:16,
-                    from net/sched/act_psp.c:14:
-   include/linux/err.h:76:69: note: expected 'const void *' but argument is of type 'struct metadata_dst * __seg_fs*'
-      76 | static __always_inline bool __must_check IS_ERR(__force const void *ptr)
-         |                                                         ~~~~~~~~~~~~^~~
-   net/sched/act_psp.c:300:39: error: passing argument 1 of 'PTR_ERR' from pointer to non-enclosed address space
-     300 |                         ret = PTR_ERR(md);
-         |                                       ^~
-   include/linux/err.h:63:70: note: expected 'const void *' but argument is of type 'struct metadata_dst * __seg_fs*'
-      63 | static __always_inline long __must_check PTR_ERR(__force const void *ptr)
-         |                                                          ~~~~~~~~~~~~^~~
-   net/sched/act_psp.c: In function 'tcf_psp_md_create':
->> net/sched/act_psp.c:241:1: warning: control reaches end of non-void function [-Wreturn-type]
-     241 | }
-         | ^
+> @@ -183,6 +186,7 @@ enum psp_assoc_flags {
+> =20
+>  struct psp_assoc {
+>  	struct psp_dev *psd;
+> +	u32 id;
+> =20
+>  	u16 dev_id;
+>  	u8 generation;
 
+[Severity: Medium]
+Does placing the slow-path id field here push rx.spi out of the first
+cacheline on 64-bit systems?
 
-vim +241 net/sched/act_psp.c
+Previously rx.spi sat at offset 60 (end of cacheline 0), and inserting u32 =
+id
+at offset 8 shifts it to offset 64 (cacheline 1).  On every received PSP TCP
+segment, psp_pse_matches_pas() reads version, dev_id, generation, and rx.sp=
+i,
+so this splits the RX hot path across two cachelines and puts rx.spi on the
+same cacheline as the mutable refcnt.
 
-   202	
-   203	/* One dst per CPU: the CPUs encapsulating with the action don't share the
-   204	 * dst's refcount
-   205	 */
-   206	static struct metadata_dst * __percpu *
-   207	tcf_psp_md_create(struct net *net, struct nlattr *id_attr,
-   208			  struct netlink_ext_ack *extack)
-   209	{
-   210		struct metadata_dst * __percpu *md;
-   211		struct psp_assoc *pas;
-   212		int cpu;
-   213	
-   214		pas = psp_assoc_get_by_id(net, nla_get_u32(id_attr));
-   215		if (!pas) {
-   216			NL_SET_ERR_MSG_ATTR(extack, id_attr,
-   217					    "PSP association not found");
-   218			return ERR_PTR(-ENOENT);
-   219		}
-   220	
-   221		md = alloc_percpu(struct metadata_dst *);
-   222		if (!md)
-   223			goto err;
-   224		for_each_possible_cpu(cpu) {
-   225			struct metadata_dst *md_cpu = psp_md_alloc(pas);
-   226	
-   227			if (!md_cpu) {
-   228				tcf_psp_md_free(md);
-   229				goto err;
-   230			}
-   231			*per_cpu_ptr(md, cpu) = md_cpu;
-   232		}
-   233		/* the dsts hold their own references on the association */
-   234		psp_assoc_put(pas);
-   235	
-   236		return md;
-   237	
-   238	err:
-   239		psp_assoc_put(pas);
-   240		return ERR_PTR(-ENOMEM);
- > 241	}
-   242	
+Moving u32 id into the existing 4-byte hole after refcnt keeps
+sizeof(struct psp_assoc) unchanged while keeping rx.spi in cacheline 0.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> diff --git a/net/psp/psp_assoc.c b/net/psp/psp_assoc.c
+> new file mode 100644
+> index 0000000000000..257f7885116dc
+> --- /dev/null
+> +++ b/net/psp/psp_assoc.c
+
+[ ... ]
+
+> +/**
+> + * psp_assoc_get_by_id() - look up a published association
+> + * @net: netns of the caller, must be the netns of the PSP device
+> + * @id:  association ID
+> + *
+> + * Return: association with a reference taken, or NULL.
+> + */
+> +struct psp_assoc *psp_assoc_get_by_id(struct net *net, u32 id)
+> +{
+> +	struct psp_assoc *pas;
+> +
+> +	rcu_read_lock();
+> +	pas =3D xa_load(&psp_assocs, id);
+> +	if (pas && !refcount_inc_not_zero(&pas->refcnt))
+> +		pas =3D NULL;
+> +	rcu_read_unlock();
+> +
+> +	if (pas && psp_assoc_check_access(pas, net)) {
+> +		psp_assoc_put(pas);
+> +		pas =3D NULL;
+> +	}
+> +
+> +	return pas;
+> +}
+> +EXPORT_SYMBOL_GPL(psp_assoc_get_by_id);
+
+[Severity: Low]
+Should the kernel-doc for psp_assoc_get_by_id() document its locking context
+and matching release helper?
+
+Because psp_assoc_check_access() acquires psd->lock, this exported function
+may sleep and cannot be called from atomic/RCU context or while holding
+psd->lock or netdev->lock.  Noting those constraints in a Context: section
+and naming psp_assoc_put() for releasing the returned reference would help
+future callers.
+
+> diff --git a/net/psp/psp_nl.c b/net/psp/psp_nl.c
+> index cdfc2d72fb390..ad22ba7ca85d0 100644
+> --- a/net/psp/psp_nl.c
+> +++ b/net/psp/psp_nl.c
+
+[ ... ]
+
+> +	pas =3D psp_assoc_create(psd);
+> +	if (!pas) {
+> +		err =3D -ENOMEM;
+> +		goto err_free_rsp;
+> +	}
+> +	pas->version =3D version;
+> +
+> +	err =3D psp_assoc_set_tx(psd, pas, &key, info->extack);
+> +	if (err)
+> +		goto err_put_pas;
+> +	/* Off the lists of socket associations, which key rotation walks:
+> +	 * the peer's key isn't affected by the rotation of the device key
+> +	 */
+> +	list_move_tail(&pas->assocs_list, &psd->sockless_assocs);
+
+[Severity: Low]
+If psp_assoc_set_tx() fails here, does the failed socket-less association
+remain on psd->active_assocs until asynchronous cleanup runs?
+
+psp_assoc_create() links pas onto psd->active_assocs, and err_put_pas drops
+the last reference via call_rcu() and a workqueue after psd->lock is
+released.  If two key rotations run before psp_assoc_free() unlinks pas,
+psp_assocs_key_rotated() will move it through prev_assocs and spuriously
+increment psd->stats.stales.
+
+Moving list_move_tail(&pas->assocs_list, &psd->sockless_assocs) right after
+psp_assoc_create() keeps failed socket-less associations off the key-rotati=
+on
+lists.
+
+[ ... ]
+
+> +int psp_nl_assoc_del_doit(struct sk_buff *skb, struct genl_info *info)
+> +{
+> +	struct psp_assoc *pas;
+> +	struct sk_buff *rsp;
+> +
+> +	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_ID))
+> +		return -EINVAL;
+> +
+> +	pas =3D psp_assoc_get_by_id(genl_info_net(info),
+> +				  nla_get_u32(info->attrs[PSP_A_ASSOC_ID]));
+> +	if (!pas) {
+> +		NL_SET_BAD_ATTR(info->extack, info->attrs[PSP_A_ASSOC_ID]);
+> +		return -ENOENT;
+> +	}
+> +
+> +	rsp =3D psp_nl_reply_new(info);
+> +	if (!rsp) {
+> +		psp_assoc_put(pas);
+> +		return -ENOMEM;
+> +	}
+> +
+> +	psp_assoc_unpublish(pas);
+> +	psp_assoc_put(pas);
+> +
+> +	return psp_nl_reply_send(rsp, info);
+> +}
+
+[Severity: Low]
+Can a losing concurrent assoc-del return success instead of -ENOENT here?
+
+Because psp_nl_family has parallel_ops enabled and PSP_CMD_ASSOC_DEL has no
+pre_doit serialization, two concurrent assoc-del requests for the same ID
+(or an assoc-del racing with psp_dev_unregister()) can both resolve the same
+pas via psp_assoc_get_by_id().  Only one wins the xa_cmpxchg() in
+psp_assoc_unpublish(), but since psp_assoc_unpublish() returns void, the
+loser still calls psp_nl_reply_send() and reports success to userspace.
+
+Having psp_assoc_unpublish() return a bool would let psp_nl_assoc_del_doit()
+free rsp, set NL_SET_BAD_ATTR(), and return -ENOENT when the association was
+already unpublished.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207224731.1740=
+952-1-toddfreed@meta.com?part=3D4
