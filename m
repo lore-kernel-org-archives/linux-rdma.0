@@ -1,54 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755260;
-	b=RE11EsGiWw02CobQ6oxZsceO7+yHa48SaLhDpy4vVtyPvKfep3HsMaqzDSI70j1aNaZI
-	 FBAPUxw5VkoIYT3KXqQZpY8wJkbcvxUB7oiOEPHv4y+vSnMeixgaoFoPIz3xG731uvAwQ
-	 0Rr35plNWncgKQciBiLbFw4VMstCRRi0Ayu+PO1Z9+paYhOuHnyFu6mSLafUeSH6wKq42
-	 4u6OmQ5N8LlFP3e5y2WEQjByvafuBXXm5txJ8afkNRuXbdVACHO3mH//eEKgeBEdz4N0e
-	 1HPTozqV/1GMf6i0Fv0aNJhwsMiX07504UpEC4dIPQ0ecGTo3OB4R8O1hiIgtdrlwJw==
+	t=1796756178;
+	b=CkyiCebnHHaBguVil3D5JQKgSscrDvVdyaqlTCI6l9UN1Yer5yBn157eKpZ1B9b0mzP1
+	 n00uYCdSxz27yWR78Gzoys8JDNRl6kB65i+Zxzk7Ltfp01iWV3ZRcflre7nPXGnzBGHVH
+	 yf561MZY8ZPYKIqaX+IAmT+RsaW75XTkYL9Q+WkRNZ0G2Ga/1IbFgeTeYUVQMzZHNshwF
+	 Am7pe/T4vxSvieU3gTNClGaQ1HtLnu7DsjjSN5TZZHBDn4W6sqGNC3jlDuVojhZa6ANNj
+	 r152TEqPNlrzTbBLCIcdBHCKRjUuolhaSpsstPiDbbhk2GARvxcE212mlqJzepZlStg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755260;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=emp8SN9EuD2mraHqE+td4GWGMKssrwOmByCti4fSZPM=;
-	b=ekhfLedUGLtNRvedxY8WuNx7YK1RRVMweTXxYtlzxCE3/kSZynx8lK4ljaqrGYgBS4fs
-	 TmjCcJMKEbM0tvoHt0odLYAJMUh+SrjpPVcOUBsg8Mgrm51BahjzjWSyjGyF0sf9JQ8WJ
-	 VKD2MP9wFhs/3++C8jCBjJOpFl1YZbVgEE5Jk7DHO0kbfPuq9P5WP55+J9k7waj2G2/1f
-	 dEPkRg619sNszz6V6AjFGkOC37nDVphSPg3zJcN7fKlOLsb1jarAEEoUj8ue00QtoEsvn
-	 4a3BteLst5/CTzZ6WFFe8+OdiuZzW24Hfju8+4hyyPjCH9ZrCMV7C38zQVMLeY9x5Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756178;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=lA1sv+8FQCNbXKad7lLCsJrNWakvLft3VeItkFeTMjg=;
+	b=yDrl/BWrsbv1y8CLap0lw82qmFeyj8CPoDR6LoEmAUMseUKfl2T4fb8vhhhMGef8/PpB
+	 ia76lVZQz3hRgmATB1tnMGsU8XJrTE1bW7WHRIHVFNgXQK1CAa1rAfvdFkZ7MY94zjIJO
+	 vNERz8vrqzwVv5GMmJ1OY+0npWgqHuFR9W8PiZtCya53wxoZIAl7P++Gv70I6DRVymdyO
+	 FdtaGzB3Z+hMzTLNWcNSX7u50D8XIYYkyNIJzbWDv/y9Q4tKR9NMLSHfLJK7SFQPQ/aAO
+	 OJjs6cTM4cPkLmWU25pWS8hN9l/q9KGzyzqUweX4M/PnBAYfTvB2tUJAdg6nmvI37qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QeZZ4lan;
-	arc=none smtp.remote-ip=91.218.175.187
-Received: from mta0.migadu.com (out-187.mta0.migadu.com [91.218.175.187])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tu3pqibw;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00858606A330
-	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 18:40:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00858606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E872A606A680
+	for <linux-rdma@vger.kernel.org>; Tue,  8 Dec 2026 18:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E872A606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QeZZ4lan
-X-Envelope-To: linux-rdma@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Z+utLCnH3ovl2EgYtTsDoi968SYkkzQm/QCdKX19NAk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796755258; v=1; x=1797360058;
- b=QeZZ4lanXzMCz/LH+1G8fTSE9mJEp3c0lhsZ174duFGCLTEJci8ONtF3ZaOiWNeu2AzyvbmA
- 789adKoEyMHE2Vi2XdgChoJa+adS+9rhR05nIQIGAjn83d/+yZ4EQAVqSTdFJYuzuCwZUBlE7rh
- fiqRJKey9Wykgg8gIH5Gu8mA=
-X-Envelope-To: linux-rdma@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a99d761d282be3c9;
-	Tue, 08 Dec 2026 18:40:58 +0000
-X-Mizu-Trace-ID: a99d761d282be3c9
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e2f17ab2-9c8c-4bd7-a3a7-fa8e4869b482@linux.dev>
-Date: Tue, 8 Dec 2026 10:40:55 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tu3pqibw
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-921e7e4b493so2087916d6.1
+        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 10:56:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796756177; x=1797360977; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=lA1sv+8FQCNbXKad7lLCsJrNWakvLft3VeItkFeTMjg=;
+        b=tu3pqibwGXgBJTfPx9RnsRyBxzWTF5LTgzeHXusxzX/6KqpGjHpqI2OG+1RwbQa0cB
+         wBKXyP87jD9fbxTkJV1D1MHEPK4mz6GbTHchmZwbyDzDQx2oZAd8M26yAwWRd/JQ3imj
+         K5wZna+6nT7PKm/SvcUAogFAdevbOv0h+72JXjKBhNd5AbRpK/TnIkHgrzwXxGXTwQsg
+         3neGdXeI+ibn1T3HBG38Raub5DMfMSVbJddYWWyadmITo4MpgMCIcAbTDIruE/ZILS++
+         /N2kBENGXSpe4gQCOfktRVXOVjVHk27Kp+vn5l/UOlymMsGsE98E06Gd+LjLZiOXjSzu
+         J1yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796756177; x=1797360977;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lA1sv+8FQCNbXKad7lLCsJrNWakvLft3VeItkFeTMjg=;
+        b=R3QU0N7VWkqksL71yMWq+ApSCKEx4eVLbbLtQ3J8SxGy7FR7kKiacW8TBp8DbqmZ/l
+         y64nVMmOjbF5eZZk1Daf1TdWLv+y8NKEtQLl1jD7dRENNS5QXdY4Qcz93zY+dymneTTj
+         uvGBdIW6y+LrNV9W02Ckvi+8k0tWLamHHWZeCwMPK4bIByiJAlnmw5SDne4dJPMokrwO
+         hQZRcSHrTfrrbK7Znrk9ky3HpJ82m+tTC742+GoANaYFUfmb+zb+7MIo+f/UbH6VpRra
+         9fFLCNzkIvJ2xHHnEM9YiDMJXrvxZxc4heYXFYMENWXLfNGEZfV/uGfLtth6zZUccDUK
+         1w6g==
+X-Forwarded-Encrypted: i=1; AL+hErFtsNZb3pZHBEgvF0xgruc0iFVEgu7NqFv+inOB2CYleOop9D7KBL32bkUUbYes3oFK8XaH13sJ1Feo@vger.kernel.org
+X-Gm-Message-State: AB4q+uH918MTN31xljnu08prBF0Cvz/7dl/yaC/iBmQOXM/bPnILz1Sf
+	gbV45GFNGr3EeLpEzBAkw8HXw4UKcBLKWKBgzo7gCZ6+DfLSkYph78U4
+X-Gm-Gg: AZFdTZfV+Irzui0kZ+Hb1k00ptnxQbMbkWsnt0ZwW92gghJlL4GbQmvSZa5tpE+mT6V
+	yx7l4hKMXASbKR6pqsUPV0ba9v/9al5Be9rTKXtFwdVHwsFo/y0EdJJ6goaVpccJfNFKdLtmDXB
+	ejTQoM3GTLPDjDoX72L9WOEIvTyc5BfNWNIuVb734czA/H2J+G56YnqzzkwY2Wj6gyz+3xLtz0I
+	EAnvrKmRs4GcR+QB09DrhuXSeSI3cb959r9uZw9HC/0CEblyPKF7o+zr3ag7o+U6lRw3SxM+/IJ
+	Q1IjVrIgWjPfmZrYPDjI2vvOA7kmwB/92SSmyX5B/rhRXR6dqXWnrvNyilCx4f8i3FSN2epCLNI
+	vCp3sJcUHf2jbSY+IkTuOGWcM4EwJ5CEbiBuHudYwGqMl9Jg6Mz+WuG1mPFrHWxsW3HGJftVZSs
+	r+5/V/wIc6r6FIrNk8xtxG9CbaOH8wA6d7s5eIoCWuXMOVRahLTshVunopck1F5OigaZiEi2W5x
+	VZnjslig/MJZe3jbllNVogAnHesTEIiLrFJosq+7K4OFYHgT2jUcqjNiSwRmgbolIM98RO8QNYI
+	myiGGjkqowzEfDaHyw==
+X-Received: by 2002:a05:6214:3102:b0:921:23fa:2c05 with SMTP id 6a1803df08f44-923c3710a57mr143256d6.46.1796756176681;
+        Tue, 08 Dec 2026 10:56:16 -0800 (PST)
+Received: from localhost ([2620:10d:c091:500::5:a36a])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318bc62sm1451936d6.40.2026.12.08.10.56.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 10:56:16 -0800 (PST)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -57,191 +87,65 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] RDMA/rxe: Fix lost send task wakeup when throttling on
- in-flight skbs
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>, Zhu Yanjun
- <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>, linux-rdma@vger.kernel.org
-References: <20261208053802.1580462-1-zhangjiayi1014@gmail.com>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261208053802.1580462-1-zhangjiayi1014@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 13:56:15 -0500
+Message-Id: <DNFKWNVUALC1.3EI4SK8S4ODWK@gmail.com>
+Cc: <patchwork-bot+netdevbpf@kernel.org>, <netdev@vger.kernel.org>,
+ <davem@davemloft.net>, <andrew+netdev@lunn.ch>, <bjorn@kernel.org>,
+ <borisp@nvidia.com>, <cratiu@nvidia.com>, <dsahern@kernel.org>,
+ <dtatulea@nvidia.com>, <edumazet@kernel.org>, <idosch@nvidia.com>,
+ <kuba@kernel.org>, <john.fastabend@gmail.com>, <leon@kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-rdma@vger.kernel.org>, <mbloch@nvidia.com>, <pabeni@redhat.com>,
+ <raeds@nvidia.com>, <rrameshbabu@nvidia.com>, <sd@queasysnail.net>,
+ <saeedm@nvidia.com>, <shuah@kernel.org>, <horms@kernel.org>,
+ <tariqt@nvidia.com>, <weiwan@google.com>, <willemdebruijn.kernel@gmail.com>
+Subject: Re: [PATCH net v7 0/9] psp, tls: don't send offloaded contents in
+ cleartext
+From: "Daniel Zahka" <daniel.zahka@gmail.com>
+To: "Todd Bert Freed" <toddfreed@meta.com>, "Daniel Zahka"
+ <daniel.zahka@gmail.com>
+X-Mailer: aerc 0.21.0-threadmapfix
+References: <20261124010601.3995693-1-toddfreed@meta.com>
+ <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
+ <DNFEMH96QA20.K1JGIG413420@gmail.com>
+ <CADh2yMwgZwed8FCHKJJyf-w=zpu-JYbXkvUtD+gu=Damh1t0kQ@mail.gmail.com>
+In-Reply-To: <CADh2yMwgZwed8FCHKJJyf-w=zpu-JYbXkvUtD+gu=Damh1t0kQ@mail.gmail.com>
 
+On Tue Dec 8, 2026 at 12:32 PM EST, Todd Bert Freed wrote:
+>> I fell behind on keeping up with later revisions of this series. How did
+>> we end up with ip6 extension headers should be dropped at the sender for
+>> all transport mode traffic?
+>>
+>> The commit message says that psp_dev_encapsulate() doesn't correctly
+>> walk the header chain, but says nothing about whether or not these
+>> headers would make sense on the wire or with the rest of the protocol
+>> implementation.
+>
+> ip6 packets with extension headers don't work with transport mode psp
+> sockets was already the behavior. In other words, nothing that was
+> working before stops working. It's just that such packets are dropped at
+> the sender instead of being transmitted malformed / unencrypted.
+>
+> Initially, I thought to fix the cleartext leak by making extension header=
+s
+> actually work. v2 and v3 went that route. But it quickly became clear tha=
+t
+> this would require a bunch more work, probably not suited for a net Fix.
+>
+> We had some discussion about it on v3,
+> https://lore.kernel.org/netdev/CADh2yMyGdz8XR263w9PbMf+pM1MvNh015CUX69NdY=
+CMfjFnv1Q@mail.gmail.com
+>
+> The drop isn't intended as uAPI. ip6 extension headers support can
 
-在 2026/12/7 21:38, Jiayi Zhang 写道:
-> When more than RXE_INFLIGHT_SKBS_PER_QP_HIGH skbs of a QP are in flight,
-> rxe_requester() sets qp->need_req_skb and stops. rxe_skb_tx_dtor()
-> schedules the send task again once the count drops below
-> RXE_INFLIGHT_SKBS_PER_QP_LOW, but only if it sees need_req_skb set.
->
-> The requester reads skb_out before it sets the flag. If every in-flight
-> skb is freed between the two, each destructor sees need_req_skb == 0
-> and does not schedule the send task. The requester then sets the flag
-> and stops, and no skb is left whose destructor could wake it:
->
->    rxe_requester()                  rxe_skb_tx_dtor(), for each skb
->    atomic_read(&qp->skb_out) == 65
->                                     atomic_dec_return(&qp->skb_out)
->                                     need_req_skb == 0: no wakeup
->    qp->need_req_skb = 1
->    goto exit
->
-> The send queue then waits for something else to run the send task. On
-> RC that is the next ACK or response from the peer, an ACK this QP sends
-> for an incoming request, or the retransmit timer if the QP has a timeout
-> set. On UD and UC it is only the next post_send or a move of the QP to
-> the error or SQD state, so a consumer that waits for send completions
-> before it posts more work waits forever.
->
-> Commit 9cc6290991e6 ("RDMA/rxe: Get rid of pkt resend on err") removed
-> a resend path that waited on need_req_skb in the same way, and noted
-> that "the skb may be sent to the destructor before the requester can
-> set the need_req_skb flag". The throttle in rxe_requester() has the
-> same race.
->
-> Set the flag, issue a full barrier and read skb_out again. If it is
-> still at or above the low mark, the destructor that takes it below sees
-> the flag: the smp_mb() after the store pairs with the full ordering of
-> atomic_dec_return() before the destructor reads need_req_skb, so either
-> the requester sees the lower count or the destructor sees the flag.
-> Otherwise the requester keeps sending. need_req_skb becomes an atomic_t
-> so that every access to it is marked.
->
-> Fixes: 8700e3e7c485 ("Soft RoCE driver")
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
-> ---
-> Found by KCSAN while running SMC-R between two network namespaces over
-> a veth pair, with an rxe device on each end, on 292ac9b693fa: "data-race
-> in rxe_requester / rxe_skb_tx_dtor", the write of need_req_skb in
-> update_state() against the read in rxe_skb_tx_dtor(). That pair alone is
-> harmless, since the requester clears the flag only after it has sent a
-> packet and will run again. The lost wakeup is in the skb_out check and
-> flag set at the throttle in rxe_requester().
->
-> Tested in QEMU on 292ac9b693fa with syzbot's upstream config (KASAN,
-> lockdep), with a test-only mdelay(20) between the skb_out check and the
-> flag update and a print when the requester stops while none of the QP's
-> skbs is in flight. Without this patch, three of four 150-second runs
-> reached the throttle and the print came up 2, 1 and 2 times. With the
-> patch the requester never stopped with nothing in flight (0 prints in
-> the three of four runs that reached the throttle). Traffic kept going in
-> both cases; on RC the next ACK or the retransmit timer restarts the send
-> task. The lost wakeup was seen only with the delay; with udelay(300) a
-> 150-second run showed none. Two more runs with only this patch gave no
-> lockdep, KASAN, WARNING or hung task reports. With syzbot's KCSAN config
-> the KCSAN report above came up 11 times in a 150-second run without the
-> patch and 0 times in a 150-second run with it. The UD and UC case, where
-> only the next post_send or a move to the error or SQD state restarts
-> the send task, was not tested.
->
-> need_req_skb is only set and read after this patch. If int with
-> READ_ONCE()/WRITE_ONCE() and smp_store_mb() is preferred over atomic_t,
-> that can go into a v2.
->
-> AI tools assisted with the analysis, the code and the changelog.
->
->   drivers/infiniband/sw/rxe/rxe_net.c   |    4 ++--
->   drivers/infiniband/sw/rxe/rxe_qp.c    |    1 +
->   drivers/infiniband/sw/rxe/rxe_req.c   |   11 ++++++++---
->   drivers/infiniband/sw/rxe/rxe_verbs.h |    2 +-
->   4 files changed, 12 insertions(+), 6 deletions(-)
->
-> diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
-> index c572cda..9265e9b 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_net.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_net.c
-> @@ -458,8 +458,8 @@ static void rxe_skb_tx_dtor(struct sk_buff *skb)
->   	int skb_out;
->   
->   	skb_out = atomic_dec_return(&qp->skb_out);
-> -	if (unlikely(qp->need_req_skb &&
-> -		skb_out < RXE_INFLIGHT_SKBS_PER_QP_LOW))
-> +	if (unlikely(atomic_read(&qp->need_req_skb) &&
-> +		     skb_out < RXE_INFLIGHT_SKBS_PER_QP_LOW))
->   		rxe_sched_task(&qp->send_task);
->   
->   	rxe_put(qp);
-> diff --git a/drivers/infiniband/sw/rxe/rxe_qp.c b/drivers/infiniband/sw/rxe/rxe_qp.c
-> index fea55bc..db60907 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_qp.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_qp.c
-> @@ -230,6 +230,7 @@ static void rxe_qp_init_misc(struct rxe_dev *rxe, struct rxe_qp *qp,
->   
->   	atomic_set(&qp->ssn, 0);
->   	atomic_set(&qp->skb_out, 0);
-> +	atomic_set(&qp->need_req_skb, 0);
->   }
->   
->   static int rxe_init_sq(struct rxe_qp *qp, struct ib_qp_init_attr *init,
-> diff --git a/drivers/infiniband/sw/rxe/rxe_req.c b/drivers/infiniband/sw/rxe/rxe_req.c
-> index 4f353ab..c17b94d 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_req.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_req.c
-> @@ -593,7 +593,7 @@ static void update_state(struct rxe_qp *qp, struct rxe_pkt_info *pkt)
->   		qp->req.wqe_index = queue_next_index(qp->sq.queue,
->   						     qp->req.wqe_index);
->   
-> -	qp->need_req_skb = 0;
-> +	atomic_set(&qp->need_req_skb, 0);
->   
->   	if (qp->qp_timeout_jiffies && !timer_pending(&qp->retrans_timer))
->   		mod_timer(&qp->retrans_timer,
-> @@ -746,8 +746,13 @@ int rxe_requester(struct rxe_qp *qp)
->   	/* Limit the number of inflight SKBs per QP */
->   	if (unlikely(atomic_read(&qp->skb_out) >
->   		     RXE_INFLIGHT_SKBS_PER_QP_HIGH)) {
-> -		qp->need_req_skb = 1;
-> -		goto exit;
-> +		atomic_set(&qp->need_req_skb, 1);
-> +		/* Ensure need_req_skb is visible before re-checking skb_out */
-> +		smp_mb();
-The key part of this fix is the smp_mb() after setting need_req_skb and 
-before re-checking skb_out, pairing with the full ordering of 
-atomic_dec_return(&qp->skb_out) in rxe_skb_tx_dtor() so the store-load 
-ordering prevents the lost wakeup. This function is needed on the 
-architecture x86_64 and ARM/64.
+My interpretation of the selftest patch is that it is asserting this as
+part of the uapi now.
 
-Switching need_req_skb to atomic_t looks fine to me as well (and 
-READ_ONCE()/WRITE_ONCE() with smp_store_mb() would also work if you 
-prefer that).
-
-Since this block is already inside an unlikely() branch, the inner 
-likely() isn't really needed, though keeping it is fine too—no need to 
-respin just for that.
-
-Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
-
-Zhu Yanjun
-
-> +		if (likely(atomic_read(&qp->skb_out) >=
-> +			   RXE_INFLIGHT_SKBS_PER_QP_LOW))
-> +			goto exit;
-> +		atomic_set(&qp->need_req_skb, 0);
->   	}
->   
->   	opcode = next_opcode(qp, wqe, wqe->wr.opcode);
-> diff --git a/drivers/infiniband/sw/rxe/rxe_verbs.h b/drivers/infiniband/sw/rxe/rxe_verbs.h
-> index 80df376..6b93de3 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_verbs.h
-> +++ b/drivers/infiniband/sw/rxe/rxe_verbs.h
-> @@ -275,7 +275,7 @@ struct rxe_qp {
->   
->   	atomic_t		ssn;
->   	atomic_t		skb_out;
-> -	int			need_req_skb;
-> +	atomic_t		need_req_skb;
->   
->   	/* Timer for retranmitting packet when ACKs have been lost. RC
->   	 * only. The requester sets it when it is not already
-
--- 
-Best Regards,
-Yanjun.Zhu
+> still be added in net-next. The selftest(s) would be changed to check
+> sent-encrypted instead of not-sent.
+>
+> -Todd
 
