@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693407;
-	b=sNJUsogzGEwVRbCZaAC/lLnfe3VhyCFIfhpAW/aozzg1oK+AONGAPpckhVG4OJ/2Ilcd
-	 JnCOptL8zW/tBvZIDUSM+Aq5Ni+t3m85a6sy3o7riV9DajTvTwSHEwo6cZNDv/k0YIOEc
-	 cNWOUY8f5DNapwrjFpQDb3w7sxfFfx80qO2j8Jt1iXyYjlyoGQthVhVztO646ArabWZyT
-	 t2fe48CVAghc+vUr9gTOTHeSXCJKGtcGsNULA6soTRIL3cRVGiRgjGFYiKW4pUbWByD1i
-	 BMwWlCKAbJDujC26g/vO+UeqC2sTLmtDaOcd2GnXfMaCJ3pG4KX2GSlHMdGReghs8gw==
+	t=1796693931;
+	b=Ea5oGblolXv5E1MVGPf0jQywGfFC4HEKfsFJHOxRw1jUBMzl6hrUWs1RsDdgkGeIvgGx
+	 LP395VpmESk4wKV4lrCIBMxBWmBi0SUxE/kFqDhSNobUrNJwdTXlmPhJ7XGEceoITu4bs
+	 nWVI/Gqd4xZDRTyGGb8cIgROUtuwuaTckJF1U4h66gEkpOaDR6UTk+gZ1aIsw83VjI9uV
+	 6MRO8gkcFLr+ZCrUbpYfxsPoNT+14EPgiXQHPpZVI6Mr1OEMosdX4j+7FwETMKgr13Rxh
+	 cHYBOrkeIWuBui+37TmHCgg3uL6RvIEr9BcitpIFR5oAlXhNIsoSbCTPv/eUCD1Rbfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693407;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=mGyQt3EKY83IjlVUkhvXSAg7H85bBh3aDsPCuJvk/hc=;
-	b=k0IWAxEuWeqNNoY+HaRaNkG+YKAn4WyWrLmgWc8nF7OXk86cF7KumTFSlDCqMSkw2Eel
-	 2S8s9NBeQ0np08H2xx8yocN4RGG8qrpynUviLs4z/0uBs+rFtlnSlG0Iz7Eat2bhB1Zb8
-	 LHR5rQesKtHfc54HN2SlTIRQXJRLkFhFKjm8UT2dHSfEw8gweS6yf7GgeEhcnJaLats4Z
-	 NYtRfAgQZiGlWcFxhmLHJ6tZENVnlbtZDRz11ejLmMZ6htKoRV6eBE1BntQA5nAiSUcOt
-	 kMHM7FdA5EyBmExQ425al6Z6NkTPUrSal0RYfskH9uAHWBbBh30L2Zqsj1zfwCzUqfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693931;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8K7Mbp/BoMVwMSJ6H22kc+dbhxPkUyQDGMh4j9mUM4Y=;
+	b=wcjdiWMmVdAfFkM3UEXoAS/iHBlsgU8cZYuiJBQ0fAdP1jqHqN/toAB++SrD0+kvFpKG
+	 p6bDz+KHJ10HFBO4lX0ydtmIaYBC5lWLB8QIbzyf6XV6e7w70wp9SmGUoJ9TAKEk72dBm
+	 t6rABAutWqrum6MJ0dSYPFS1xhwLJJbSn+MjM/lwo/nclQrHHv0YeDBQQKSRciSEexZ/2
+	 QlMj3DqTerhCFsNCqouOrnlsb7v0xeGRad9YxNB968e5y7qc7sc3yD3kVKr/SwZUFsW6b
+	 zkF9Snwr1cPZxxcow2OOxDHezQLq0vvju5XcCXsmofjQYqNcZpVNfIDOyZVxZTxaD5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIavE8NR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hAHmXcaH;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D35606A336;
-	Tue,  8 Dec 2026 01:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB72606A31D;
+	Tue,  8 Dec 2026 01:38:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB72606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIavE8NR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3301F00936;
-	Tue,  8 Dec 2026 01:30:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693406;
-	bh=mGyQt3EKY83IjlVUkhvXSAg7H85bBh3aDsPCuJvk/hc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=lIavE8NRZItWpsPhXb614O1TUkPzwJ4mVPlTCj3dkaInXIl57DadaxoAZmVIpH/sG
-	 MC0QE66/EKUN9pgEfVXY/avFkHa5bW5h5QbsOUZIeulDBdZ5GqvHiiYKj/MkpiNs9v
-	 IK66+i16h6R0EY0qvNxcM7ydLHuFomhTPPnfkjjz2XOcI1LYFcwwMxwiWtmgyNyK9+
-	 SQD9KosJdAt7Onef8q9urJUlmYZx0G/SqUsyUrxQwGZX0o+X4IjAU0u1PSoub9Ax/J
-	 dujsJ0Ob62ZBZU3Q6LsShUPgEYGknnyjtuYm/0xUgG5FAdx4hXvec+ygVUE7C0+ptA
-	 rHWuPbKG3FSrg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3FD93800466;
-	Tue,  8 Dec 2026 01:30:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hAHmXcaH
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796693926; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=8K7Mbp/BoMVwMSJ6H22kc+dbhxPkUyQDGMh4j9mUM4Y=;
+	b=hAHmXcaHLERamZpfurwqnA8Dvxd2wHH/mBVSQ4GJu1AZqO4LBM/nc8tuvIyPMWNHunonngz7xSzdFciC6zHvRFo2sjn4nxEfRPWrRTnEjVJQ3oVEfGYapvv70oNwj9dVN2olZ5/C5AsMAC4duwF3mITQPbH7CmVW9+Xd8BoqOdg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R681e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGeER6P_1796693925;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGeER6P_1796693925 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 09:38:45 +0800
+Date: Tue, 8 Dec 2026 09:38:45 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: shyckless@gmail.com, alibuda@linux.alibaba.com, sidraya@linux.ibm.com,
+	mjambigi@linux.ibm.com
+Cc: pabeni@redhat.com, linux-s390@vger.kernel.org, tonylu@linux.alibaba.com,
+	kuba@kernel.org, vulab@iscas.ac.cn, willemb@google.com,
+	horms@kernel.org, edumazet@kernel.org, netdev@vger.kernel.org,
+	guwen@linux.alibaba.com, linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] net/smc: deregister the MR when SG mapping fails
+Message-ID: <axdfpWyD42Yokxxp@linux.alibaba.com>
+Reply-To: dust.li@linux.alibaba.com
+References: <20261207-smc-mr-v2-1-84586876eece@gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -53,51 +64,69 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/2] net/mlx5e: Fix channel stall on affinity change
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179669340565.393359.2235257865075213636.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 01:30:05 +0000
-References: <20261202110207.3387859-1-tariqt@nvidia.com>
-In-Reply-To: <20261202110207.3387859-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, ayal@mellanox.com, dtatulea@nvidia.com, gal@nvidia.com,
- jiri@resnulli.us, corbet@lwn.net, josef@toxicpanda.com, leon@kernel.org,
- linux-doc@vger.kernel.org, linux-rdma@vger.kernel.org, mbloch@nvidia.com,
- rdunlap@infradead.org, saeedm@mellanox.com, saeedm@nvidia.com,
- skhan@linuxfoundation.org, horms@kernel.org, tariqt@mellanox.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-smc-mr-v2-1-84586876eece@gmail.com>
 
-Hello:
-
-This series was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Wed, 2 Dec 2026 13:02:05 +0200 you wrote:
-> Hi,
+On 2026-12-07 15:35:27, Suyuan Wang via B4 Relay wrote:
+>From: Wentao Liang <vulab@iscas.ac.cn>
+>
+>When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
+>smc_ib_get_memory_region() returns -EINVAL with the memory region
+>still allocated and its pointer left in buf_slot->mr[link_idx].
+>The caller only undoes the DMA mapping and frees the SG table, and
+>because buf_desc->is_map_ib[] is set only after this function
+>succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
+>MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
+>
+>The stale pointer is also harmful: a retry takes the "already done"
+>shortcut and treats a memory region that was never mapped as valid.
+>
+>Deregister the memory region and clear the slot before returning.
+>
+>Found by code inspection. It has not been seen triggered.
+>
+>Fixes: 897e1c245773 ("net/smc: use separate memory regions for RMBs")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+>Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+>Reviewed-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+>Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+>---
+>v2 is Wentao's patch from November, resent with the review comments
+>addressed, since no new version came:
+>- Add the "net" tree to the subject prefix (Mahanta).
+>- Drop the malformed Assisted-by line (Dust, Mahanta).
+>- Say how the issue was found (netdev bot).
+>- Add the Reviewed-by tags given on v1.
+>
+>I found the same leak independently and checked the fix. Compile
+>tested on x86_64 (W=1, no new warnings).
+>
+>v1: https://lore.kernel.org/netdev/20261104022812.1484233-1-vulab@iscas.ac.cn/
+>---
+> net/smc/smc_ib.c | 5 ++++-
+> 1 file changed, 4 insertions(+), 1 deletion(-)
+>
+>diff --git a/net/smc/smc_ib.c b/net/smc/smc_ib.c
+>index daaa8a72da90..fa21d269196e 100644
+>--- a/net/smc/smc_ib.c
+>+++ b/net/smc/smc_ib.c
+>@@ -735,8 +735,11 @@ int smc_ib_get_memory_region(struct ib_pd *pd, int access_flags,
+> 	}
 > 
-> This series fixes a channel stall in mlx5e_napi_poll(), reported by
-> Josef Bacik with threaded NAPI [1].
-> 
-> When the poll has more work but runs on a CPU outside the IRQ's
-> affinity mask, it completes NAPI and re-arms the CQs, counting on the
-> arm to raise an event that reschedules NAPI on the right CPU. The
-> device raises no event when all the unconsumed CQEs were already
-> reported, and the channel stalls.
-> 
-> [...]
+> 	if (smc_ib_map_mr_sg(buf_slot, link_idx) !=
+>-			     buf_slot->sgt[link_idx].orig_nents)
+>+			     buf_slot->sgt[link_idx].orig_nents) {
+>+		smc_ib_put_memory_region(buf_slot->mr[link_idx]);
+>+		buf_slot->mr[link_idx] = NULL;
 
-Here is the summary with links:
-  - [net,1/2] net/mlx5e: RX, Drop ICOSQ padding NOPs on UMR allocation failure
-    https://git.kernel.org/netdev/net/c/8e1a31aac17e
-  - [net,2/2] net/mlx5e: Fix channel stall after NAPI moves to another CPU
-    https://git.kernel.org/netdev/net/c/ba743a69106a
+I took another look at this. Since SMC requires full mapping rather
+than partial mapping, I think smc_ib_map_mr_sg() should clean up /
+unmap on partial success, similar to smc_ib_buf_map_sg() [1].
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+[1] https://lore.kernel.org/netdev/20261204055639.228261-1-mjambigi@linux.ibm.com
 
+Best regards,
+Dust
 
