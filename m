@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832570;
-	b=g6c8ejsba8yWNPbv7kp41I9Rvz1tSHGjXvcjpo04hpvoDYGOxaekYqrynHAR/RqedGJ9
-	 c+fp0FzxjWPt27XhZ2GeDa2v0W6safn4X9oU45xxANM7wqt+6DNvZbCuDdu0T8hv4Syzr
-	 XrpRYm0bgIQNSo1eE/xwN941qbevG/Zgn3SR4hol13PWE7keVjcKS+D5OXYL0Dnp+pWy9
-	 PRh/xPxuujxmddi2nCw0l2RIqkJumctxx98iYIcPLmk/TTRy+1jHZmxhfD8hfrgb8ObbW
-	 OIk43fGUa9BY7W8uAG77B9cHZSt0Jq763hreP75tV1ToiY/fSM4oduqRTg98LNTVrOA==
+	t=1796832571;
+	b=3sBbPNy9mwuIUSBNzPGpJ9rBlec8fHcUaokkWFdYkO4NA2kSbqHb+kzwT42131f7xDYg
+	 vbG59cOSRd0KjDTGiAL/xHl66tnI4+QcftyJohYpFUHP6V13vmHfLoxYmhnezwPvb3k+H
+	 WN+DdOeaNJxNuKJ7Q6M7LbQnEdspvxQ7ZEeVUrgH6c04maBo0FabwIwF986/ySYLgP+b2
+	 5SRw5DOgQhIeeRvfwLFSsJfKFbRa1X5prRxgzTmHH45PpOU6edbhK5vAYJpnROWItwILR
+	 Fufx8qXoSFJmX1rjXZW8afhORDOa/4IUfw7N34A4bzw3Dy26OH13acsdEakHJ21EW3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832571;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=b/2FeiUjvO1UIkMfO/ocnmlYoE1R7uM5SpVL/ytTxHw=;
-	b=N+o2V3ire/Z6YIpTMDeRRCVqjgLFCe9VfF1s3OH1jL5N3iO/VjxoYF0hXrs3133zgRbY
-	 Z/G2Ht8WBCZY/tl/gsyV+WT9fg6cVfiuGab1achk9h17dwdUCpFi1ocQnqsvnmFeNT9Hw
-	 k2MDXCyxbKoHNCsT/+LRDyy+KDu4ySijtp8yIENeolv4bzPEHW+HqzI/+CS0E9q3uhzfQ
-	 m1Py0/TyI3p5eCtFg1P0QWGhL3UeOPRAwNpik+aCw+tG9qKOfAwJJ5NtHA4wM8A0RkS7Z
-	 ScPImDKjr6Fppw/zNT+jB8GWl7ptPShV0keUDlnWzP00izK1iOWs2NnYbfRrRiClayg==
+	bh=O83WSpoMbuc9ANPt/lKaWTTfUkkHGMkxEVdQPMxan70=;
+	b=OOuMfGlUQY4+lnEbncoS76h0lhgOLj/2hHh+1rZhg0MqJxD93Xxm6XPQqkl4aO3v8rhD
+	 KhX6e76/8LFWhhOLZp7/kkAHeBl+q1syh9JRzuYCN0l3Paoz2S8TaEt08f8P3XCllEMnC
+	 wrJstJaPTUXpvFx6H51dgSdIWhE+0tc27FuSHtlbj/xOnfE6QVKPjdslPg34+Cf2AmZBg
+	 ZIkWPVmh8RAmiN4cLJvmEioNTbobFSKCvbczd9qL9Xt4m60UOn1tQfoQRuJ+0KGL2wJdf
+	 N6bSsgId3FeNGrw6gs35HifttP/I2mWPBoRksw5OsBmGceJRY+sPjPxdJzJkgUSkDfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=HugpXywo;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MNzeLWwi;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5901606A334;
-	Wed,  9 Dec 2026 16:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5901606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA7E606A68F;
+	Wed,  9 Dec 2026 16:09:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA7E606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=HugpXywo
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MNzeLWwi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796832568; bh=bBLn9YamEl+ZnNTWvNJzcBffbzcvIfFmG5KWh0XTp7c=;
+	t=1796832569; bh=XdoL08BYedpKukVaojZiQBEAS27ym3CBIS5kRl6M63Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=HugpXywovUgUFMMT9liPZ/o4H9YcysMiGMZn6Bu2Ge2JRNGN78WqbYN/pCk64+Azz
-	 rACn2at6oDmzc2ZjIzEg+C6hpbvhLVlVQ/rQKi+u9GRu11gfAnV/e2YDkv6g9Wgi+c
-	 Kx4BoC9rFq8+N5ftVJtpaNk/wGPl+yn/QFYBmRfaFGKWtlQ/mvVbIG9+amZbYSLeR3
-	 Mr4rxByEtKWLeQdTIKLUZPhgN+FBUzik8mRCJkRlGZHb47OCxQtFKK38Z25jVp+pOg
-	 5lq2T1L1nJXDDxPDuudmmo1xqkIMVbkkM1EFTbAL7pFd8dfg36/t7tIE02JGWui5Js
-	 KkcnXBlRCsXDA==
+	b=MNzeLWwiWQkCpCetzB3Jaa88FXyzb4pPrEuvgXpgMyh/jK7S8cHznUw0ZuTEozIZP
+	 bNq967ZeYUrGaKd1vANvEc8I8oVzQxzgffDZQRzaqA46w5bQ9d7UpM65dJG5WHwVCw
+	 dpi/FEnO247kG9I6K+nL7WeQ/pK6bjs3i1cx/XOBGOhls4UUFVxmGGZoBE0brmNhGE
+	 rCwpKQxkt8gfYxVMx2EUMSVsqS3gmHDpYuW5FwDJW0ahFMJU5bqhAg5b1dX66WMmth
+	 6JUr3tOvE2YklILDavwGdleNOqtS1jR1zhVHtfZXcaOVBO+rGqvgfhQTYnpxjOpikF
+	 cPPKqRe5VaYIQ==
 Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 0406A44C0081;
+	by rcs.proxad.net (Postfix) with ESMTPSA id EFA1944C00DD;
 	Wed,  9 Dec 2026 17:09:28 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Saeed Mahameed <saeedm@nvidia.com>,
@@ -71,9 +71,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v4 2/6] net: flow_dissector: add a GTP-U TEID key
-Date: Wed,  9 Dec 2026 17:09:15 +0100
-Message-ID: <20261209160921.274900-3-acassen@corp.free.fr>
+Subject: [PATCH net-next v4 4/6] selftests: forwarding: tc_flower: test the GTP-U TEID key
+Date: Wed,  9 Dec 2026 17:09:17 +0100
+Message-ID: <20261209160921.274900-5-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209160921.274900-1-acassen@corp.free.fr>
 References: <20261209160921.274900-1-acassen@corp.free.fr>
@@ -88,147 +88,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GTP-U tunnels carry the user traffic of a mobile network. The TEID names
-the session, and the outer headers barely vary between two endpoints.
-Add a dissector key for the TEID. A classifier can then match it.
+A filter on a block of TEIDs must match a TEID inside the block and no
+TEID outside it. A second filter proves that the frame outside the block
+reaches the device. A TEID without UDP destination port 2152 must be
+refused.
 
-The key reads the GTP-U header after UDP destination port 2152. 3GPP
-assigns this port to GTP-U. Like the L2TPv3 and IPsec keys, it is only
-read when a dissector uses it. Also add the match helper for drivers.
+A probe filter must dump the key first. An old tc refuses the key and an
+old kernel drops it. The test then only logs this. The test only needs the
+software match and does not run in the skip_sw pass.
 
 Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
- include/net/flow_dissector.h |  9 +++++++++
- include/net/flow_offload.h   |  6 ++++++
- net/core/flow_dissector.c    | 31 +++++++++++++++++++++++++++++++
- net/core/flow_offload.c      |  7 +++++++
- 4 files changed, 53 insertions(+)
+ .../selftests/net/forwarding/tc_flower.sh     | 58 +++++++++++++++++++
+ 1 file changed, 58 insertions(+)
 
-diff --git a/include/net/flow_dissector.h b/include/net/flow_dissector.h
-index ced79dc8e856..8e5ec30e204d 100644
---- a/include/net/flow_dissector.h
-+++ b/include/net/flow_dissector.h
-@@ -322,6 +322,14 @@ struct flow_dissector_key_ipsec {
- 	__be32 spi;
- };
+diff --git a/tools/testing/selftests/net/forwarding/tc_flower.sh b/tools/testing/selftests/net/forwarding/tc_flower.sh
+index b58909a93112..9fbfb8b29deb 100755
+--- a/tools/testing/selftests/net/forwarding/tc_flower.sh
++++ b/tools/testing/selftests/net/forwarding/tc_flower.sh
+@@ -3,6 +3,7 @@
  
-+/**
-+ * struct flow_dissector_key_gtpu - GTP-U header key
-+ * @teid: tunnel endpoint identifier of a GTP-U packet
-+ */
-+struct flow_dissector_key_gtpu {
-+	__be32 teid;
-+};
-+
- /**
-  * struct flow_dissector_key_cfm
-  * @mdl_ver: maintenance domain level (mdl) and cfm protocol version
-@@ -376,6 +384,7 @@ enum flow_dissector_key_id {
- 	FLOW_DISSECTOR_KEY_L2TPV3, /* struct flow_dissector_key_l2tpv3 */
- 	FLOW_DISSECTOR_KEY_CFM, /* struct flow_dissector_key_cfm */
- 	FLOW_DISSECTOR_KEY_IPSEC, /* struct flow_dissector_key_ipsec */
-+	FLOW_DISSECTOR_KEY_GTPU, /* struct flow_dissector_key_gtpu */
- 
- 	FLOW_DISSECTOR_KEY_MAX,
- };
-diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
-index 70a02ee14308..1d213232a3ff 100644
---- a/include/net/flow_offload.h
-+++ b/include/net/flow_offload.h
-@@ -92,6 +92,10 @@ struct flow_match_l2tpv3 {
- 	struct flow_dissector_key_l2tpv3 *key, *mask;
- };
- 
-+struct flow_match_gtpu {
-+	struct flow_dissector_key_gtpu *key, *mask;
-+};
-+
- struct flow_rule;
- 
- void flow_rule_match_meta(const struct flow_rule *rule,
-@@ -146,6 +150,8 @@ void flow_rule_match_pppoe(const struct flow_rule *rule,
- 			   struct flow_match_pppoe *out);
- void flow_rule_match_l2tpv3(const struct flow_rule *rule,
- 			    struct flow_match_l2tpv3 *out);
-+void flow_rule_match_gtpu(const struct flow_rule *rule,
-+			  struct flow_match_gtpu *out);
- 
- enum flow_action_id {
- 	FLOW_ACTION_ACCEPT		= 0,
-diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
-index 1be6c739e3c7..f6233524865a 100644
---- a/net/core/flow_dissector.c
-+++ b/net/core/flow_dissector.c
-@@ -11,6 +11,7 @@
- #include <net/ip.h>
- #include <net/ipv6.h>
- #include <net/gre.h>
-+#include <net/gtp.h>
- #include <net/pptp.h>
- #include <net/tipc.h>
- #include <linux/igmp.h>
-@@ -273,6 +274,31 @@ static void __skb_flow_dissect_l2tpv3(const struct sk_buff *skb,
- 	key_l2tpv3->session_id = hdr->session_id;
+ ALL_TESTS="match_dst_mac_test match_src_mac_test match_dst_ip_test \
+ 	match_src_ip_test match_ip_flags_test match_pcp_test match_vlan_test \
++	match_gtpu_teid_test \
+ 	match_ip_tos_test match_indev_test match_ip_ttl_test
+ 	match_mpls_label_test \
+ 	match_mpls_tc_test match_mpls_bos_test match_mpls_ttl_test \
+@@ -280,6 +281,63 @@ match_vlan_test()
+ 	log_test "VLAN match ($tcflags)"
  }
  
-+static void __skb_flow_dissect_gtpu(const struct sk_buff *skb,
-+				    struct flow_dissector *flow_dissector,
-+				    void *target_container, const void *data,
-+				    int nhoff, int hlen)
++match_gtpu_teid_test()
 +{
-+	struct flow_dissector_key_gtpu *key_gtpu;
-+	struct {
-+		struct udphdr udp;
-+		struct gtp1_header gtp;
-+	} *hdr, _hdr;
++	local ret
 +
-+	if (!dissector_uses_key(flow_dissector, FLOW_DISSECTOR_KEY_GTPU))
-+		return;
++	RET=0
 +
-+	hdr = __skb_header_pointer(skb, nhoff, sizeof(_hdr), data, hlen, &_hdr);
-+	if (!hdr || hdr->udp.dest != htons(GTP1U_PORT))
-+		return;
++	# The test only needs the software match
++	if [[ $tcflags == "skip_sw" ]]; then
++		return 0
++	fi
 +
-+	key_gtpu = skb_flow_dissector_target(flow_dissector,
-+					     FLOW_DISSECTOR_KEY_GTPU,
-+					     target_container);
++	# An old tc refuses the key and an old kernel drops it
++	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
++		$tcflags ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 \
++		action drop 2> /dev/null
++	tc filter show dev $h2 ingress pref 1 | grep -q "gtpu_teid 256/0xf00"
++	ret=$?
++	tc filter del dev $h2 ingress protocol ip pref 1 handle 101 flower \
++		2> /dev/null
++	if [[ $ret -ne 0 ]]; then
++		echo "SKIP: tc or the kernel lacks the GTP-U TEID key"
++		return 0
++	fi
 +
-+	key_gtpu->teid = hdr->gtp.tid;
++	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
++		$tcflags ip_proto udp gtpu_teid 300 action drop 2> /dev/null
++	check_fail $? "Accepted a TEID without UDP destination port 2152"
++
++	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
++		$tcflags ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 \
++		action drop
++	tc filter add dev $h2 ingress protocol ip pref 2 handle 102 flower \
++		$tcflags ip_proto udp dst_port 2152 gtpu_teid 600 action drop
++
++	# G-PDU header with TEID 300
++	$MZ $h1 -c 1 -a $h1mac -b $h2mac -A 192.0.2.1 -B 192.0.2.2 \
++		-t udp "sp=2152,dp=2152,p=30:ff:00:00:00:00:01:2c" -q
++
++	tc_check_packets "dev $h2 ingress" 101 1
++	check_err $? "Did not match a TEID inside the mask"
++
++	# G-PDU header with TEID 600
++	$MZ $h1 -c 1 -a $h1mac -b $h2mac -A 192.0.2.1 -B 192.0.2.2 \
++		-t udp "sp=2152,dp=2152,p=30:ff:00:00:00:00:02:58" -q
++
++	tc_check_packets "dev $h2 ingress" 102 1
++	check_err $? "Did not receive the TEID outside the mask"
++
++	tc_check_packets "dev $h2 ingress" 101 1
++	check_err $? "Matched a TEID outside the mask"
++
++	tc filter del dev $h2 ingress protocol ip pref 2 handle 102 flower
++	tc filter del dev $h2 ingress protocol ip pref 1 handle 101 flower
++
++	log_test "GTP-U TEID match ($tcflags)"
 +}
 +
- void skb_flow_dissect_meta(const struct sk_buff *skb,
- 			   struct flow_dissector *flow_dissector,
- 			   void *target_container)
-@@ -1648,6 +1674,11 @@ bool __skb_flow_dissect(const struct net *net,
- 				       data, nhoff, hlen);
- 		break;
- 
-+	case IPPROTO_UDP:
-+		__skb_flow_dissect_gtpu(skb, flow_dissector, target_container,
-+					data, nhoff, hlen);
-+		break;
-+
- 	case IPPROTO_ICMP:
- 	case IPPROTO_ICMPV6:
- 		__skb_flow_dissect_icmp(skb, flow_dissector, target_container,
-diff --git a/net/core/flow_offload.c b/net/core/flow_offload.c
-index 5071d7fe6ce2..0cd500da0117 100644
---- a/net/core/flow_offload.c
-+++ b/net/core/flow_offload.c
-@@ -256,6 +256,13 @@ void flow_rule_match_l2tpv3(const struct flow_rule *rule,
- }
- EXPORT_SYMBOL(flow_rule_match_l2tpv3);
- 
-+void flow_rule_match_gtpu(const struct flow_rule *rule,
-+			  struct flow_match_gtpu *out)
-+{
-+	FLOW_DISSECTOR_MATCH(rule, FLOW_DISSECTOR_KEY_GTPU, out);
-+}
-+EXPORT_SYMBOL(flow_rule_match_gtpu);
-+
- struct flow_block_cb *flow_block_cb_alloc(flow_setup_cb_t *cb,
- 					  void *cb_ident, void *cb_priv,
- 					  void (*release)(void *cb_priv))
+ match_ip_tos_test()
+ {
+ 	RET=0
 -- 
 2.43.0
 
