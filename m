@@ -1,57 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786718;
-	b=1A2koZvxIU2hBtotBwrNYAYCQ1u9C8OEYzoTSc9BX4camqMGLQdGxu2hW5SmkQx8RjZo
-	 CRDg7bbXn7BLbWnb27hKbhLSZzAkPSHhpxIK3hDoEiLCYnkPGtYWmAa9bIk484XAV7aqP
-	 UtIF9ratlAL2ySwF/Qp+yVhO/7XT/opR1BLOFs8QcCV/G/sx8elphBj9/TAS6i99Bf7io
-	 25ADZ82F9YHmnKuU8vjf5ccn1hfyJgYmW3jWtgTmrw2IqMeq/9X3svv6JraPydKbZjVPt
-	 LVhVBUUB5uuGqetmsEo6NgqyGLW8JaAGksBVgrbUGncw55aFIY4McgRQOMhDtC40odw==
+	t=1796788789;
+	b=AY0SvUNyX8p3nxV0tR3rtPHx+u04BVnyHpLc9BiIKcAC1iV2gkwWWOnMpuXgc/PEzk8w
+	 AYTG+Z+KxtIS+nUgRoRHLyG89xy0NvpnFyabAM3PWJSwD22isS6lmRUAn1ezXe5L/OQO+
+	 6kmoOW5BOY9jrTzLS96j1ua7ahsRt8/e6ExdHoivZ8hBLlrY8jaAC13YjmQdWKvHDFeV3
+	 r3YeyktUykgvbA4jdUlEgnkbDeFv3JChz+ysA8ZUIqQLYcYo4YcRSmn+n7Kr6/hM0Mwph
+	 D1x9mdkrnYJsM6Z8llxk3t55Z1fWracxox/2wK7xYOx2wNP8RBe80XDjrl4gZu79JdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786718;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=N4Wce69IcF8fa2qiZfCuHs9dE4aNhb4EbdrYA19BaRY=;
-	b=wxiiT/USjILLiKURrREoh9ivXlVlrQLNBgFXltrYtQV+Qb34CAWNipwSwCkbJcdeA4/M
-	 DoGkz8l44FDyEdQyx8rdyYHtkcoobeHM2xsI8QvcAE0FdPcpgv0+6B8ENEbtt/yQ2fVUI
-	 r3epKdUBuvDiVVy2OEEWPsh9BQVB9/E0mfYWV9uDqJiFrNOuqD+Vci0IYS69KT4RHYzV+
-	 tSMq4pUyMAtkKvB0rT9b3R5zSEOPAqx9Alm8ESZEhJiwv7Dx4JqZgqRMqYnA7flzCCQ+d
-	 f3LQkBKvToFqTPjwW9Z/kOONNf/tLj1u5GyrLyxq3TPn/DYVljrIzXcNhTf9BXPHP8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ajbury5b3NwQKPnAF4VciRyo6vtffJAmJtTMI/YKzZI=;
+	b=yIMkc/fqunsCRKFsgsT23DO1QplP1gzVqb8jK+dssQks90GJHX8aZ87ZVWzGGdSA3qeR
+	 xDrWIJs0IgKClWZmQ5b/FKuJI2Ak4xbaS3TAbpiLobYSU2TYuI5P40aKOdnkW8WyV6ilA
+	 +4QHeKHxys+bm6M6kjtsy17KcwfDkZumfmxQFbULfYDQ6FwSsIuSbVZzQ55Ihl7zGWgNW
+	 H9UgvS65dcR2FWjM+20vwpl1P7LAiHXODonRCqK1OtRzUZEGHgn+TuSGTVkh2c/cKyG6I
+	 vhmpgloiZ7yawtUsvTIAKEV7aXRJXviEltmifqgx5po4W/RxQiMZTODu6+8i7fdnSAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KR0ilUCf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Al/gMHcu";
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53430606A31D;
-	Wed,  9 Dec 2026 03:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F45606A687
+	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 03:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F45606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KR0ilUCf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE20E1F00936;
-	Wed,  9 Dec 2026 03:25:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796786717;
-	bh=N4Wce69IcF8fa2qiZfCuHs9dE4aNhb4EbdrYA19BaRY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KR0ilUCfuCax6SlTO2+0GWH31Hg1/fXFqTzDfcWC3m5coeTk+AQwGqwmfZWt6sq8f
-	 aESxcX3oIaCEAyzT9EPIVGlgu3dyYaP9McXB5cwxdvgpSD8IOliNeu/TljsNb9+sHL
-	 1aT6DJLF9slMiSi2ZUC5ZFxbhYLNh97xgCsPIQRfLmhLVuJPkqgFL7zGf9VJ7kHzS8
-	 Ft5OMD4Dc/mBkhzT5adOMHEXMKTXKbjyZ10Qaein8lvuRNw5Zwx9768/pkO5wMebe3
-	 9nPfLqyvygLEDw9NU8iZtsX0Uqjzz932Lpv7ap/O5iqk5QCMgS6rDVFoyr9QvW0Y5z
-	 bzdB7HJ4PpOMA==
-Message-ID: <sashiko-outbox-257971@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] scsi: target: iscsi: only continue a Text
- command that is waiting for it
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VG9tw6FzIFBlcmVzdHJlbG8=?= <tomas@solveintelligence.com>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, linux-rdma@vger.kernel.org
-In-Reply-To: <20261209025542.89773-2-tomas@solveintelligence.com>
-References: <20261209025542.89773-1-tomas@solveintelligence.com>
- <20261209025542.89773-2-tomas@solveintelligence.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Al/gMHcu
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f2005ce21so109945485a.3
+        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 19:59:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796788788; x=1797393588; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ajbury5b3NwQKPnAF4VciRyo6vtffJAmJtTMI/YKzZI=;
+        b=Al/gMHcuSOoNTKOqlOU8alIBkCeGSOkND0dILSR4q3lBYpkCqBHl1Iw3e4DLF7YAO9
+         yAYI6la7XCGuixYRfqqfMZUJfsMfACE+2i0TGo5wF6pDqivYeJ+hQ9L5q/uIn/za3zTv
+         WNRAPJi9CmUNmts1m35OBIOZCCPWlFJxzhzIL9grj7XnfkVq1YMWfSWrbjpnDLMKCYan
+         q0Drr8VzapeCE6xjf9m4WbrfhxKXtjcDPf6WXeN81d8+uVJHuGh/cj2Q4ow5YVyeGaM5
+         REEDj6sfi1MAhmviVyh03vhN08i3p2r0VDmAzl5PiZaevN28VZOQ5g4RqvZi8ba0i2rT
+         SafA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796788788; x=1797393588;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ajbury5b3NwQKPnAF4VciRyo6vtffJAmJtTMI/YKzZI=;
+        b=kNCpYfH1jsRT8YeUDzqkGdyfXl5RuXASAGy7+IjtiV9yWN3KfbxmMJJbDsYPrksJLT
+         Pt06DB+Z6FoQCa8DO4cB+J3wGhSiBWKnTC30FsFyyVfqQO2LHcb3RsXvkPwRCEGdZBG2
+         5bcH8D/NgIvAFhYFH3oRN8OnP7n2P7JCI67ItI7FqdLv/u0Wn6Jn3OAoEMS6MyCkjMnI
+         GUlWsmViOi1vsCJy+l2vk34VuK5yiy2n9NhuWg2gwQFcg5x4CJb58VKTCQ3jTHOcbYMN
+         Ulx1HzavTLF5H+DdrvBe0hGAmetn26vmbcw1BNn8xI5W0akt51s1EZs/tRPmsG4gai+Z
+         WswQ==
+X-Forwarded-Encrypted: i=1; AL+hErE5/oE/kQm4t16gC05k1tTAXO7w7Wy0TBkDN4P/I1k5Zcz2LJQK222BEi09j9QDUjSBSz/foB6q2UwH@vger.kernel.org
+X-Gm-Message-State: APuU4Z9risT6yiHt0qiineiIoEJcIhi1NtWVK5jRC7RhGr8FqBfvHjt4
+	aLw4yyTc0k/6MW5N5ny7ZcWXm9jI7NehAviDhTgomEeQF2IhstOOtSkA0ctUqJwsjEJ/7KuEPT0
+	NeWAE4NmQiA==
+X-Received: from qkkp5.prod.google.com ([2002:a05:620a:1125:b0:94a:746c:2766])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:6f0e:b0:94a:934:6e87
+ with SMTP id af79cd13be357-94ac2f85daamr251916785a.50.1796788787724; Tue, 08
+ Dec 2026 19:59:47 -0800 (PST)
+Date: Tue, 08 Dec 2026 22:59:46 -0500
+In-Reply-To: <179632710033.3146.5432425460925812356@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,185 +79,126 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 03:25:17 +0000
+Mime-Version: 1.0
+References: <20261202194338.3593396-1-tariqt@nvidia.com> <179632710033.3146.5432425460925812356@kernel.org>
+Message-ID: <willemb.e1bd7d63aeaa@google.com>
+Subject: Re: [PATCH net] net/mlx5: Serialize command interface flush
+From: Willem de Bruijn <willemb@google.com>
+To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
+	willemb@google.com, gal@nvidia.com, leon@kernel.org, 
+	linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com, 
+	saeedm@nvidia.com, shayd@nvidia.com, udar@nvidia.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] RDMA/isert: isert_wait_text_part() misses smp_load_acquire()
-  pairing
-- [High] scsi: target: iscsi: premature ICF_TEXT_CONT_READY in
-  iscsit_build_text_rsp()
-- [Low] RDMA/isert: unlocked i_state and cmd_flags races on Text
-  continuations
---
+netdev-bot+sashiko@ wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [High] The patch only partly closes the permit-splitting deadlock it
+>   targets.
+>=20
+> --
+>=20
+> net/mlx5: Serialize command interface flush
+>=20
+> This commit adds a mutex, cmd->flush_lock, around mlx5_cmd_flush(). Two
+> concurrent flushes can split the cmd->vars.sem permits and spin forever,
+> and the mutex prevents that. The scenario given is the fatal health work
+> calling enter_error_state() without intf_state_mutex while the PCI error
+> handler enters error state.
+>=20
+> > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/cmd.c b/drivers/ne=
+t/ethernet/mellanox/mlx5/core/cmd.c
+> > index 84583dc5eb1c0..4874c81b642a8 100644
+> > --- a/drivers/net/ethernet/mellanox/mlx5/core/cmd.c
+> > +++ b/drivers/net/ethernet/mellanox/mlx5/core/cmd.c
+> > @@ -1876,6 +1876,7 @@ void mlx5_cmd_flush(struct mlx5_core_dev *dev)
+> >  	struct mlx5_cmd *cmd =3D &dev->cmd;
+> >  	int i;
+> > =20
+> > +	mutex_lock(&cmd->flush_lock);
+> >  	for (i =3D 0; i < cmd->vars.max_reg_cmds; i++) {
+> >  		while (down_trylock(&cmd->vars.sem)) {
+> >  			mlx5_cmd_trigger_completions(dev);
+>=20
+> [Severity: High]
+> Does this cover every function that collects all the permits?
+>=20
+> Two other functions in cmd.c also take every cmd->vars.sem permit one at =
+a
+> time, and they do not take flush_lock:
+>=20
+> drivers/net/ethernet/mellanox/mlx5/core/cmd.c:mlx5_cmd_allowed_opcode() {
+>     ...
+> 	for (i =3D 0; i < cmd->vars.max_reg_cmds; i++)
+> 		down(&cmd->vars.sem);
+> 	down(&cmd->vars.pages_sem);
+>     ...
+> }
+>=20
+> mlx5_cmd_change_mod() has the same loop. It is reached through
+> mlx5_cmd_use_events() and mlx5_cmd_use_polling().
+>=20
+> If one of these runs at the same time as mlx5_cmd_flush(), the two can
+> still split the max_reg_cmds permits. The collector would then sleep in
+> down() forever.
+>=20
+> mlx5_cmd_flush() would spin in its down_trylock() loop. Calling
+> mlx5_cmd_trigger_completions() there would not help. No regular command
+> slot can be allocated while the two collectors hold every permit, so
+> ~bitmask & MLX5_CMD_MASK is 0 and nothing is completed.
+>=20
+> This looks reachable in the scenario from the commit message. The fatal
+> health work drops intf_state_mutex before it flushes:
+>=20
+> mlx5_fw_fatal_reporter_err_work()
+>     mutex_unlock(&dev->intf_state_mutex);
+>     enter_error_state(dev, false);
+>         mlx5_cmd_flush()
+>=20
+> mlx5_pci_err_detected() calls mlx5_unload_one() before
+> mlx5_drain_health_wq():
+>=20
+> mlx5_pci_err_detected()
+>     mlx5_enter_error_state(dev, false);
+>     mlx5_error_sw_reset(dev);
+>     mlx5_unload_one(dev, false);
+>     mlx5_drain_health_wq(dev);
+>=20
+> The unload path reaches both collectors:
+>=20
+> mlx5_unload_one()->mlx5_unload()->mlx5_eq_table_destroy()->destroy_async_=
+eqs()
+>     mlx5_cmd_allowed_opcode(dev, MLX5_CMD_OP_DESTROY_EQ);
+>     mlx5_cmd_use_polling(dev);
+>         mlx5_cmd_change_mod()
+>=20
+> create_async_eqs() on the load path calls mlx5_cmd_allowed_opcode() and
+> mlx5_cmd_use_events() in the same way.
+>=20
+> If this happens, the PCI error handler or the load/unload thread sleeps
+> forever in an uninterruptible down() while holding devl_lock and
+> intf_state_mutex. The health kworker keeps spinning in mlx5_cmd_flush().
+>=20
+> Should mlx5_cmd_allowed_opcode() and mlx5_cmd_change_mod() take the same
+> mutex? If so, a more general name than flush_lock would fit better. The
+> comment in struct mlx5_cmd in include/linux/mlx5/driver.h ("serialize
+> command interface flush") would need updating as well.
+>=20
+> >  			cond_resched();
+>=20
 
-commit 6e47d7e96734c0d26d9b4094ec7f867e22169cc2
-Author: Tom=C3=A1s Perestrelo <tomas@solveintelligence.com>
-
-scsi: target: iscsi: only continue a Text command that is waiting for it
-
-This commit adds iscsit_find_text_cmd_from_itt() and the ICF_TEXT_CONT_READY
-and ICF_TEXT_CONT_CLAIMED flags so that continuation Text Requests only mat=
-ch
-a Text command awaiting continuation and claim it once.  It also adds
-text_in_flight synchronization in ib_isert so the next part or removal waits
-for the previous asynchronous send to complete.
-
-Link: https://lore.kernel.org/r/20261203-iscsi-text-double-listadd-v3-1-75d=
-d3ef9ce30@jamessawyer.co.uk [1]
-Link: https://lore.kernel.org/r/sashiko-outbox-247965@kernel.org [2]
-Link: https://lore.kernel.org/r/sashiko-outbox-246280@kernel.org [3]
-Link: https://lore.kernel.org/r/sashiko-outbox-250522@kernel.org [4]
-
-> diff --git a/drivers/infiniband/ulp/isert/ib_isert.c b/drivers/infiniband=
-/ulp/isert/ib_isert.c
-> index efa8d7b7844c9..222cf0cef0dbb 100644
-> --- a/drivers/infiniband/ulp/isert/ib_isert.c
-> +++ b/drivers/infiniband/ulp/isert/ib_isert.c
-
-[ ... ]
-
-> @@ -1688,6 +1688,27 @@ isert_rdma_read_done(struct ib_cq *cq, struct ib_w=
-c *wc)
->  		target_execute_cmd(se_cmd);
->  }
-> =20
-> +/*
-> + * While a Text Response part that is not the last one is in flight, a T=
-ext
-> + * Request may claim the command and change its i_state.  The completion=
- of
-> + * that part still owns the command: it is handled as a Text Response, a=
-nd
-> + * nothing may build the next part or free the command before it is done.
-> + */
-> +static enum cmd_i_state_table
-> +isert_ctrl_state(struct isert_cmd *isert_cmd)
-> +{
-> +	if (READ_ONCE(isert_cmd->text_in_flight))
-> +		return ISTATE_SEND_TEXTRSP;
-> +	return isert_cmd->iscsit_cmd->i_state;
-> +}
-> +
-> +static int
-> +isert_wait_text_part(struct isert_cmd *isert_cmd)
-> +{
-> +	return wait_var_event_interruptible(&isert_cmd->text_in_flight,
-> +			!READ_ONCE(isert_cmd->text_in_flight));
-> +}
-
-[Severity: High]
-Should isert_wait_text_part() use smp_load_acquire(&isert_cmd->text_in_flig=
-ht)
-instead of READ_ONCE()?
-
-isert_do_control_comp() and the error path of isert_send_done() publish the
-DMA unmap in isert_completion_put() with store_release_wake_up(), which uses
-smp_store_release().  On its fast path, wait_var_event_interruptible() retu=
-rns
-immediately without a lock or barrier once the condition holds.
-
-On weakly-ordered architectures such as arm64, subsequent accesses to
-isert_cmd->tx_desc or cmd->buf_ptr in isert_put_text_rsp() and
-isert_immediate_queue() can be reordered ahead of observing
-text_in_flight =3D=3D false, racing with isert_completion_put().
-
-[ ... ]
-
-> @@ -1754,16 +1791,22 @@ isert_send_done(struct ib_cq *cq, struct ib_wc *w=
-c)
-
-[ ... ]
-
->  	isert_dbg("Cmd %p\n", isert_cmd);
-> =20
-> -	switch (isert_cmd->iscsit_cmd->i_state) {
-> +	switch (isert_ctrl_state(isert_cmd)) {
->  	case ISTATE_SEND_TASKMGTRSP:
->  	case ISTATE_SEND_LOGOUTRSP:
->  	case ISTATE_SEND_REJECT:
-
-[Severity: Low]
-Can isert_send_done() reuse the state returned by isert_ctrl_state() when
-setting isert_cmd->ctrl_counted?
-
-Right below this switch, isert_send_done() still reads
-isert_cmd->iscsit_cmd->i_state directly to compare against
-ISTATE_SEND_LOGOUTRSP, which races with RX updates to cmd->i_state while
-text_in_flight is true.
-
-Separately, iscsit_handle_ooo_cmdsn() sets ICF_OOO_CMDSN in cmd->cmd_flags
-without holding cmd->istate_lock, which races with the new locked checks of
-cmd->cmd_flags in iscsit_response_queue() and isert_do_control_comp().
-
-[ ... ]
-
-> diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/i=
-scsi_target.c
-> index 124ff269b8e75..f03eb46f3f171 100644
-> --- a/drivers/target/iscsi/iscsi_target.c
-> +++ b/drivers/target/iscsi/iscsi_target.c
-> @@ -3500,12 +3500,22 @@ iscsit_build_text_rsp(struct iscsit_cmd *cmd, str=
-uct iscsit_conn *conn,
-> =20
->  	if (completed) {
->  		hdr->flags =3D ISCSI_FLAG_CMD_FINAL;
-> +		/* The exchange is over, no Text Request may continue it. */
-> +		cmd->targ_xfer_tag =3D 0xFFFFFFFF;
->  	} else {
->  		hdr->flags =3D ISCSI_FLAG_TEXT_CONTINUE;
->  		cmd->read_data_done +=3D text_length;
->  		if (cmd->targ_xfer_tag =3D=3D 0xFFFFFFFF)
->  			cmd->targ_xfer_tag =3D session_get_next_ttt(conn->sess);
->  	}
-> +
-> +	/* Answer any claim; a part that is not the last may be continued. */
-> +	spin_lock_bh(&cmd->istate_lock);
-> +	cmd->cmd_flags &=3D ~ICF_TEXT_CONT_CLAIMED;
-> +	if (!completed)
-> +		cmd->cmd_flags |=3D ICF_TEXT_CONT_READY;
-> +	spin_unlock_bh(&cmd->istate_lock);
-> +
->  	hdr->opcode =3D ISCSI_OP_TEXT_RSP;
->  	padding =3D ((-text_length) & 3);
->  	hton24(hdr->dlength, text_length);
-
-[Severity: High]
-Isn't ICF_TEXT_CONT_READY published too early here, before the outgoing Text
-Response header and transmit setup are finished?
-
-On a multi-part SendTargets exchange of three or more parts, the initiator
-already knows the ITT and TTT from the first part and can pipeline the next
-continuation Text Request:
-
-CPU0 (TX)                              CPU1 (RX)
-iscsit_build_text_rsp()
-  cmd->cmd_flags |=3D ICF_TEXT_CONT_READY
-  spin_unlock_bh(&cmd->istate_lock)
-                                       iscsit_find_text_cmd_from_itt()
-                                         claims cmd
-                                       iscsit_setup_text_cmd()
-                                         cmd->immediate_cmd =3D ...
-                                         cmd->targ_xfer_tag =3D 0xFFFFFFFF
-  hdr->ttt =3D cpu_to_be32(
-      cmd->targ_xfer_tag)              <-- sends 0xFFFFFFFF with C=3D1
-  iscsit_increment_maxcmdsn()          <-- reads overwritten immediate_cmd
-
-This can put the reserved 0xFFFFFFFF TTT into a non-final Text Response or
-corrupt sess->max_cmd_sn accounting.  In isert_put_text_rsp(),
-text_in_flight has not been set yet either.
-
-If the pipelined request is also out of order and hits an allocation failure
-in iscsit_handle_ooo_cmdsn(), iscsit_add_reject_from_cmd() overwrites
-cmd->buf_ptr with a 48-byte buffer (or frees cmd) while TX is still sending
-or DMA-mapping cmd->buf_ptr.
-
-Publishing ICF_TEXT_CONT_READY only after header construction, MaxCmdSN
-updates, and transport transmit preparation (including setting text_in_flig=
-ht
-in ib_isert) are complete would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209025542.8977=
-3-1-tomas@solveintelligence.com?part=3D1
+Please respond to this report
