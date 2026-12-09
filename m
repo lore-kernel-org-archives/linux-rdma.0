@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778040;
-	b=wGOa1QxmyvTsNdDS8BwuGvlhA8w2Mmoyj1TJufuZ6Eit1DnML4gbEDMqU4yPw6HVOVJ+
-	 srB2qqKjNxve/jwP/I3zV1zDX1GkxVnAUQeelTxiQNWxDpZ6Og02pT6lV4a7H2UZ5z9Iu
-	 4rD534mFbPHmz3BwFVFqzRci8PC9TgmvNCME/MFJfMsaXVTzso/y6aTwc8hoYuB/wpanq
-	 ReFzgILAefU3yO1qRv2zWGbGpDaljmzW5SS04gQxFs9NixPEAgiYKSb5wjQB2bGEd/USv
-	 8XXOP/N5GPFRCOG4gHlhrtUZhFofn1whoL5PgdOxJiDlZLsAMC+erAbZxXw9rn05FfQ==
+	t=1796778037;
+	b=44fOYDAYrCTXh13wB3jU6JAPVgm7jMcv5dMeVrK9ZUljINz7v5n01lnRu1Y9TqNY8AYD
+	 mpuM1w2PGL+aaT4N9jdXO123HrgeINiVMDTaccqc95MAZAVEg4RZPlNcWMLyYyObsmKwZ
+	 mUGj3/h+2LKlhkT5A/+naWsVnx3H3SidwM348D0F5GdRoTjZZC2ocG1wwYmfyAoC0RBD+
+	 8dH9StTm9lJVGBYEBr+5gexNvtJVdzYLqDWZo39eVBAOu1EfcFUgrUNbmVV+WfvYZAC+z
+	 k98c7PCNS57aiLnqexTMA4Sd1ByaIcceZULpAOfVsvDor3vFvp2TPy5mXwUnBqvCA6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778037;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=K2Mlb7YN4W+tg6QHhQJlywMbRM21o7PVeXHWGjtbIew=;
-	b=Nyj8jCbefINq/fvDb7D3z7Kj/7+iFo+78wtBjBstwSbWYoRobd/nnC8TaTgvwZdD8Mw3
-	 LdznWsA9Sp/BhzUaXkqgSLr8W4tF5XPbapLkT7o4LiPnwr1821fU1PPIvpHiK/umPXo5x
-	 HXJPFvxyoE7/F8QfgffuZRDYJfgU1C/hHdT+tlth8F5cOHI2UNnhKa7XFpCqXOEfYsBV1
-	 /kmQTuGtm2XD8fcnTHDJzKTafPkw8kKhCX49HNkxPTnEUtlBf2UBiioZ4BVmNSRnUgFyZ
-	 HRND0IRRH0iXBU5E8tLZVJrNe/qYSk0afSu9/5JM4s5/9Njj8afwpY5vUcUtTWbSO5A==
+	bh=Mifj/xlygWBMBpS1mi5NoDP3fv4JSXKgiHU9uZkJBOs=;
+	b=gecRw0g0wgTsZcQwl+c+9jhWuv1cMgmzzuTQAKL8k8F2AIfn6T/pbK92m4jNQhxe1SGl
+	 2pkWcV3E1FJ2ZP+ezqlxS4GLmaSWwYCked4kf3PEYt40vSySA/dclUkgUOiFiqAzbLbhS
+	 /OGGWHgPbajKlRMSMCKoKGrj46ozt/vcZonULkM4u1Lx7BvpDvTDSlv6JJaw+sX4nvy4F
+	 G6qlcX9dJdQISY/MS4Sq/D9HwS7EH4VEGRL0nHyQFhpyta45j9jAzOBYuoV1gXR6YEqKe
+	 NF4upoZPIQR84fhRZF63QhYLMfYQAAPk+AOLJdD8JiNTs6DfApxi5J+Qkusic2UBtLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Is3Js4mh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4xKysJV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75186606BA03;
-	Wed,  9 Dec 2026 01:00:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Is3Js4mh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3671F00A10;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3208C606A6BA;
 	Wed,  9 Dec 2026 01:00:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4xKysJV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B90D1F00936;
+	Wed,  9 Dec 2026 01:00:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778040;
-	bh=K2Mlb7YN4W+tg6QHhQJlywMbRM21o7PVeXHWGjtbIew=;
+	s=k20260515; t=1796778037;
+	bh=Mifj/xlygWBMBpS1mi5NoDP3fv4JSXKgiHU9uZkJBOs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Is3Js4mhwO1CQS5mE2ZYExdKtOe6JpgQOTcmmOwGHLs9e2Ek3BoagP8/cEQoODOLL
-	 MsKXi8OndRwh3u0yfV3ftImVxKjnJY9IKw4CaqU0TT9eY3Is9hudG/pWIBt9kVJzvM
-	 Y5O0ue8NisiZ1UzDx86IqfubKFcGaSOtB5JYeyjkAJGUhQJSK0InstmP4xjVHU6J8Z
-	 q1BPGMjXEhZIzikncgDljoKcUZGOAtAsSUWFQik9xVE1RNIcv6PiERlDmpstWhKwW5
-	 cjpbelSH/s3jVvJ+QWoAf8BULU21lOyy+NmjFVPsul0UdPw4j8S4qx4Wlm7DWVC46y
-	 NW/ERdZuwhPJg==
-Subject: Re: [PATCH net-next v6 2/3] net: keep the TCP fixed-ID flags on the
- header they describe
+	b=E4xKysJVb0ZZi0oEON5bh2M5hLk2sTRw13EMxhFE7/vsqE1EN8vMy7uHb+mtgOfYc
+	 16G0yGJ+hg/ByeLQM5XHpyDcBO69w+tlyBYH8iTcawulnNnSFfKE6uG2V19s8bezyq
+	 xOH2rTqKklIabjvPiKfLqpfQXfZSo4L7b1Wwp7/A4VU1KRLoKe9NOhJ4V2O+reo0Zb
+	 dJePHhaZ4CHIO142Itee9Qki22bGuPezJx2LhXERyclB48wZocMLrzjSTMxtbxyrR9
+	 kthYQWA1/2xmR4W3FZC9Pg4ij7+bYiK4BqtirUAvYkzV2rfFH4DoYocGtstHFt8GKY
+	 tf6mvPt4u1/8Q==
+Subject: Re: [PATCH net-next v6 1/3] xfrm: unclone the header before the
+ offload path sets SKB_GSO_ESP
 From: netdev-bot+sashiko@kernel.org
 To: julius@bairaktaris.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -60,11 +60,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
  ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 01:00:37 +0000
-Message-ID: <179677803722.3148.10477348176937212711@kernel.org>
-In-Reply-To: <20261206165742.2696132-3-julius@bairaktaris.de>
-References: <20261206165742.2696132-3-julius@bairaktaris.de>
-X-sashiko-severity: Medium
+Date: Wed, 09 Dec 2026 01:00:33 +0000
+Message-ID: <179677803392.3148.17164928468226174562@kernel.org>
+In-Reply-To: <20261206165742.2696132-2-julius@bairaktaris.de>
+References: <20261206165742.2696132-2-julius@bairaktaris.de>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -77,10 +77,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 2
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -88,265 +88,168 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says "Every path that adds or removes a
-  header then has to move the flags, and none does".
-- [Medium] geneve_post_decap_hint() (drivers/net/geneve.c) now sets
-  SKB_GSO_TCP_FIXEDID_OUTER on the nested IPv4 header of every GSO skb…
-- [Medium] bpf_skb_net_shrink() (net/core/filter.c) now clears
-  SKB_GSO_TCP_FIXEDID_OUTER whenever a BPF_F_ADJ_ROOM_DECAP_L4_* or…
-- [Low] The commit fixes behaviour introduced by commit 3271f19bf7b9
-  ("net: gso: restore ids of outer ip headers correctly", Sep 2025) and…
-- [Low] In xfrm_output(), the new comment above `if (!encap)
-  skb->inner_protocol = 0;` says the clear is done "so that the mode…
+- [High] The fix is incomplete.
+- [Low] The commit message names the origin of the bug in prose ("The
+  write goes back to commit d77e38e612a0 (\"xfrm: Add an IPsec hardware…
+- [Low] xfrm: premature skb_header_unclone() before xfrm_output_gso()
+  fallback
 
 --
 
-net: keep the TCP fixed-ID flags on the header they describe
+xfrm: unclone the header before the offload path sets SKB_GSO_ESP
 
-This patch makes SKB_GSO_TCP_FIXEDID describe the innermost IPv4 header
-again and replaces SKB_GSO_TCP_FIXEDID_INNER with SKB_GSO_TCP_FIXEDID_OUTER
-for the outermost header. The outer flag is cleared where headers are added
-or removed, and is set in xfrm_output(), geneve and tcp6_gro_complete().
-It also clears a stale skb->inner_protocol in the xfrm crypto offload path.
+This patch makes xfrm_output() call skb_header_unclone() on GSO packets
+in the ESP crypto offload branch before SKB_GSO_ESP is ORed into the
+shared info. The goal is to keep a header-cloned skb from leaking the ESP
+flag into the clone. One example is a skb that dev_queue_xmit_nit() clones
+for a packet socket on an xfrm interface.
 
-> Commit 3271f19bf7b9 ("net: gso: restore ids of outer ip headers
-> correctly") made SKB_GSO_TCP_FIXEDID describe the outermost IPv4 header
-> and added SKB_GSO_TCP_FIXEDID_INNER for the inner header of an
-> encapsulated packet. Every path that adds or removes a header then has to
-> move the flags, and none does.
-
-[ ... ]
-
-> Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> Unclone the header of a GSO packet first, as iptunnel_handle_offloads()
+> does before it changes gso_type. The write goes back to commit
+> d77e38e612a0 ("xfrm: Add an IPsec hardware offloading API").
 
 [Severity: Low]
-The commit message names 3271f19bf7b9 as the cause of the misbehaviour, but
-the trailer has no Fixes: tag. The v4 notes say the tag was dropped when the
-patch was retargeted to net-next.
+This isn't a bug, but the origin is already named here. Should there also
+be a tag like this?
 
-Documentation/process/maintainer-netdev.rst says:
+Fixes: d77e38e612a0 ("xfrm: Add an IPsec hardware offloading API")
 
-  for fixes the Fixes: tag is required, regardless of the tree
-
-Could a Fixes: 3271f19bf7b9 tag be added? Without it, stable kernels that
-carry 3271f19bf7b9 have no link to this fix.
-
-> diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
-> index 59e22c528b0ed..a2c1c58482e97 100644
-> --- a/drivers/net/geneve.c
-> +++ b/drivers/net/geneve.c
-> @@ -644,6 +644,13 @@ static int geneve_post_decap_hint(const struct sock *sk, struct sk_buff *skb,
->  		/* For IPv4 additionally adjust the nested csum. */
->  		csum_replace2(&iph->check, old_len, iph->tot_len);
->  		ip_send_check(iph);
-> +
-> +		/*
-> +		 * GRO merged only segments with identical nested headers:
-> +		 * the now outermost IPv4 header carries a fixed ID.
-> +		 */
-> +		if (skb_shinfo(skb)->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))
-> +			skb_shinfo(skb)->gso_type |= SKB_GSO_TCP_FIXEDID_OUTER;
-
-[Severity: Medium]
-Can a GSO skb reach this point without going through geneve GRO? The only
-guard earlier in geneve_post_decap_hint() is:
-
-	if (!skb_is_gso(skb))
-		return 0;
-
-The function already validates the hint for SKB_GSO_DODGY input, and the
-geneve socket uses udp_allow_gso(). So it looks like GSO skbs that were not
-built by geneve_gro_receive() are expected here.
-
-The identical-nested-header guarantee only comes from geneve_hdr_match() on
-the GRO path:
-
-	if (!memcmp(nested, nested2, gro_hint->nested_hdr_len))
-		return true;
-
-Take a locally built GSO skb sent through geneve-in-geneve with gro_hint
-enabled, which crosses a veth without GRO. On the sender,
-iptunnel_handle_offloads() cleared SKB_GSO_TCP_FIXEDID_OUTER, so the nested
-header was supposed to get incrementing IDs.
-
-Suppose the receiver forwards that packet after only the outer decap.
-inet_gso_segment() then reads SKB_GSO_TCP_FIXEDID_OUTER at encap_level 0,
-so every segment gets the same nested IP ID.
-
-net_gso_ok() also now requires NETIF_F_TSO_MANGLEID, which forces software
-GSO. Before this patch these IDs incremented.
-
-Should this flag only be set when the skb was actually merged by geneve
-GRO?
-
->  	}
->  
->  	/* Adjust the nested UDP header len and checksum. */
-
-[ ... ]
-
-> diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
-> index 87046ba50d45b..9881fcf57b6c1 100644
-> --- a/include/net/ip_tunnels.h
-> +++ b/include/net/ip_tunnels.h
-> @@ -667,6 +667,7 @@ static inline int iptunnel_pull_offloads(struct sk_buff *skb)
->  			return err;
->  		skb_shinfo(skb)->gso_type &= ~(NETIF_F_GSO_ENCAP_ALL >>
->  					       NETIF_F_GSO_SHIFT);
-> +		skb_shinfo(skb)->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
-
-[Severity: Medium]
-This covers iptunnel_pull_offloads(), but what about decap paths that skip
-this helper? The netfilter flowtable IPIP/IP6IP6 fast path,
-nf_flow_ip_tunnel_pop() in net/netfilter/nf_flow_table_ip.c, removes the
-outer header like this:
-
-	skb_pull(skb, ctx->tun.hdr_size);
-	skb_reset_network_header(skb);
-
-	if (ctx->tun.inner_proto == IPPROTO_IPIP)
-		skb->protocol = htons(ETH_P_IP);
-
-That leaves SKB_GSO_TCP_FIXEDID_OUTER, SKB_GSO_IPXIP4/6 and
-skb->encapsulation on the skb.
-
-Consider a GRO'd IPIP stream with fixed outer IDs and incrementing inner
-IDs. tcp4_gro_complete() sets SKB_GSO_TCP_FIXEDID_OUTER. The flowtable then
-pops the outer header and the packet falls back to software GSO.
-
-inet_gso_segment() now sees the former inner header at encap_level 0 with
-skb->encapsulation still set. It reads SKB_GSO_TCP_FIXEDID_OUTER, which
-described the removed header, and puts the same ID on every segment.
-
-The behaviour is the same before and after this patch. Still, it is the
-decap case the commit message describes ("Every path that adds or removes a
-header then has to move the flags").
-
-The v5 notes defer this to a separate netfilter fix, but they are below the
-cut and won't be in git history. Could the commit message mention this
-path, or could nf_flow_ip_tunnel_pop() be fixed in the same series?
-
->  	}
->  
->  	skb->encapsulation = 0;
-
-[ ... ]
-
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 88b8604133da1..4cd2e15cf4396 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -3863,6 +3863,7 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
->  		/* Clear encapsulation flag only when no tunnel GSO flags remain */
->  		if (flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
->  			     BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK)) {
-> +			shinfo->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
-
-[Severity: Medium]
-Is this the right flag to clear when bpf_skb_adjust_room() runs in
-BPF_ADJ_ROOM_NET mode? The decap flags are accepted in that mode, and the
-offset skips the outer L3 header:
-
-	off = skb_mac_header_len(skb);
-	switch (mode) {
-	case BPF_ADJ_ROOM_NET:
-		off += bpf_skb_net_base_len(skb);
-		break;
-
-So bpf_skb_net_hdr_pop() removes the header after the outer L3 header (for
-IPIP, the inner IPv4 header). The original outer header stays outermost.
-
-tcp4_gro_complete() stored the fixed-ID state of that kept header in
-SKB_GSO_TCP_FIXEDID_OUTER, and it is cleared here. Then
-bpf_skb_clear_encap() clears skb->encapsulation, and inet_gso_segment()
-takes the first branch:
-
-	if (!skb->encapsulation || encap) {
-		udpfrag = !!(skb_shinfo(skb)->gso_type & SKB_GSO_UDP);
-		fixedid = !!(skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID);
-
-This applies SKB_GSO_TCP_FIXEDID, which described the removed inner header,
-to the kept outer header.
-
-Before this patch SKB_GSO_TCP_FIXEDID described the outermost header, so
-NET mode decap kept the right state. Now, if the removed inner header had
-fixed IDs and the kept outer header had incrementing ones, every segment
-gets the same outer ID.
-
-Would NET mode need to move SKB_GSO_TCP_FIXEDID_OUTER into
-SKB_GSO_TCP_FIXEDID instead of clearing it?
-
->  			if (!(shinfo->gso_type & (SKB_GSO_UDP_TUNNEL |
->  						  SKB_GSO_UDP_TUNNEL_CSUM |
->  						  SKB_GSO_GRE |
-
-[ ... ]
+That commit added the SKB_GSO_ESP write to xfrm_output() without an
+unclone. Without the tag, stable and backport tooling won't connect this
+fix to it.
 
 > diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index f4419ff8dda03..783c0a74cfbf1 100644
+> index 60ffe9549c094..f4419ff8dda03 100644
 > --- a/net/xfrm/xfrm_output.c
 > +++ b/net/xfrm/xfrm_output.c
-
-[ ... ]
-
-> @@ -814,7 +815,26 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->  		sp->xvec[sp->len++] = x;
->  		xfrm_state_hold(x);
+> @@ -796,6 +796,13 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>  	if (xfrm_dev_offload_ok(skb, x)) {
+>  		struct sec_path *sp;
 >  
-> +		/*
-> +		 * inner_protocol is only valid on an encapsulated skb: a tunnel
-> +		 * that decapsulated the packet leaves it set, and so does
-> +		 * iptunnel_handle_offloads() on a packet without offloads.
-> +		 * Clear it, so that the mode output records this packet's
-> +		 * inner headers.
-> +		 */
-> +		if (!encap)
-> +			skb->inner_protocol = 0;
->  		xfrm_get_inner_ipproto(skb, x);
-> +		/*
-> +		 * Transport and BEET mode keep the IPv4 header and its ID, so
-> +		 * the header that SKB_GSO_TCP_FIXEDID describes is the outer
-> +		 * one as well.
-> +		 */
-> +		if (!encap &&
-> +		    (x->props.mode == XFRM_MODE_TRANSPORT ||
-> +		     x->props.mode == XFRM_MODE_BEET) &&
-> +		    (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID))
-> +			skb_shinfo(skb)->gso_type |= SKB_GSO_TCP_FIXEDID_OUTER;
+> +		/* SKB_GSO_ESP goes into the shared info */
+> +		if (skb_is_gso(skb)) {
+> +			err = skb_header_unclone(skb, GFP_ATOMIC);
+> +			if (err)
+> +				goto error;
+> +		}
+> +
 
 [Severity: Low]
-Does the "so that the mode output records this packet's inner headers"
-comment hold for BEET? Four functions call skb_set_inner_*_header() under
-!skb->inner_protocol:
+This isn't a correctness problem, but does the unclone happen earlier
+than it needs to?
 
-  xfrm4_transport_output()
-  xfrm6_transport_output()
-  xfrm4_tunnel_encap_add()
-  xfrm6_tunnel_encap_add()
+The only shared info write it protects is the SKB_GSO_ESP OR further
+down. An encapsulated GSO packet (skb->inner_protocol set) on a tunnel
+mode SA never reaches that write. It returns through xfrm_output_gso()
+instead, which calls skb_gso_segment() and then kfree_skb() on the
+original skb right away. skb_gso_segment() handles a cloned skb on its
+own, which is why the non-offload branch passes GSO packets to
+xfrm_output_gso() without any unclone.
 
-xfrm4_beet_encap_add() and xfrm6_beet_encap_add() never record inner
-headers.
+For a header-cloned packet on that path, skb_header_unclone() still
+does a GFP_ATOMIC pskb_expand_head(). That copies the linear header
+and skb_shared_info and takes frag references, and the new head is
+freed a few lines later. It also adds an -ENOMEM drop for a packet
+that would otherwise have been segmented in software.
 
-For BEET crypto offload, the code below still sets skb->encapsulation = 1
-and SKB_GSO_ESP, with whatever inner_transport_header the skb already has.
-qdisc_pkt_len_segs_init() then drops the packet:
+Could the unclone move into the existing skb_is_gso() block, right
+after the xfrm_output_gso() return and before the SKB_GSO_ESP write?
+That would also remove the second skb_is_gso() test. The error label
+already frees the skb, which releases the sec_path and the xfrm_state
+reference taken just above.
 
-	if ((int)hdr_len < 0 ||
-	    !pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
-		return SKB_DROP_REASON_SKB_BAD_GSO;
+A later patch in this series adds a SKB_GSO_TCP_FIXEDID_OUTER write.
+It only fires for non-encapsulated transport or BEET packets, and
+those never take the xfrm_output_gso() return. So that write could
+move next to the SKB_GSO_ESP write as well, under the same unclone.
 
-That drop already happens without this patch. It does mean the new BEET
-case that sets SKB_GSO_TCP_FIXEDID_OUTER only applies to packets that are
-dropped before transmission.
+[Severity: High]
+Is this fix complete? The commit message says xfrmi_xmit2() hands
+xfrm_output() a skb that dev_queue_xmit_nit() has header-cloned. The
+unclone here only covers GSO packets in the offload branch.
 
-Could the comment be limited to tunnel and transport mode? Alternatively,
-the BEET case could be left out until its mode output records inner
-headers.
+For non-GSO packets in transport or BEET mode, the same header-cloned skb
+still seems to get its head rewritten in place:
 
->  		skb->encapsulation = 1;
->  
->  		if (skb_is_gso(skb)) {
+xfrm_output()
+  xfrm_output2()
+    xfrm_output_one()
+      xfrm_skb_check_space()
+      xfrm_outer_mode_output()
+        xfrm4_transport_output() / xfrm6_transport_output()
+
+xfrm_skb_check_space() calls pskb_expand_head() only when headroom or
+tailroom is short. It never checks skb_header_cloned(). After that:
+
+net/xfrm/xfrm_output.c:xfrm4_transport_output() {
+    ...
+	skb_set_network_header(skb, -x->props.header_len);
+    ...
+	__skb_pull(skb, ihl);
+	memmove(skb_network_header(skb), iph, ihl);
+}
+
+With AES-GCM or ChaCha20-Poly1305, the ESP transport header_len is 16,
+which is less than ihl. So the memmove overlaps the IP header that the nit
+clone points at. For IPv6, the 40 byte header always overlaps.
+
+On the offload branch, a non-GSO packet on a device with
+NETIF_F_HW_ESP_TX_CSUM takes the goto out and skips skb_checksum_help().
+esp4_gso_encap() then writes into the shared head as well:
+
+	esph->spi = x->id.spi;
+	esph->seq_no = htonl(XFRM_SKB_CB(skb)->seq.output.low);
+
+netdevsim sets NETIF_F_HW_ESP_TX_CSUM in NSIM_ESP_FEATURES.
+
+On the non-offload path, esp_output_head() does copy the head through
+skb_cow_data(), but only after the memmove has already happened.
+skb_checksum_help() only unclones CHECKSUM_PARTIAL packets.
+
+Two example triggers:
+
+  - An offloaded transport mode SA used through an xfrm interface,
+    carrying non-GSO TCP segments (SYN, pure ACKs, small writes). With
+    MAX_TCP_HEADER headroom, xfrm_skb_check_space() doesn't expand the
+    head.
+
+  - A non-offload transport mode SA with packets that are not
+    CHECKSUM_PARTIAL and have enough headroom. Examples are TCP after
+    "ethtool -K xfrm0 tx off", or forwarded packets.
+
+ICMP or UDP packets built by ip_append_data() with only LL_RESERVED_SPACE
+headroom seem to get uncloned only by chance, when xfrm_skb_check_space()
+expands the head.
+
+packet_rcv() queues the nit clone without copying the head. A recvmsg()
+on a non-ring ETH_P_ALL AF_PACKET socket bound to the xfrm interface would
+then read an IP header overwritten by the moved header and the ESP header.
+
+The other IP tunnel xmit paths call skb_cow_head() before writing, for
+example ip_tunnel_xmit(), ip6_tnl_xmit() and the ipgre xmit functions.
+xfrmi_xmit2() goes straight to dst_output():
+
+net/xfrm/xfrm_interface_core.c:xfrmi_xmit2() {
+    ...
+	skb_dst_set(skb, dst);
+	skb->dev = tdev;
+
+	err = dst_output(xi->net, skb_to_full_sk(skb), skb);
+    ...
+}
+
+Would an unclone or skb_cow_head() in xfrmi_xmit2() fit better here? A
+single unconditional unclone at the top of xfrm_output() would also work.
+Either one would replace this GSO-only unclone rather than add to it.
+
+There is one more effect for GSO packets in transport or BEET mode on the
+offload path. This unclone also keeps the memmove and the ESP header write
+from corrupting the clone's IP header.
+
+Could the commit message mention that too? Right now it only describes the
+SKB_GSO_ESP flag.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206165742.2696132-1-julius%40bairaktaris.de
