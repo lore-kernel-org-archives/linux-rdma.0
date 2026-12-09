@@ -1,91 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796264;
-	b=TL9oQNxjAdLvLRHhwezRvxcACKZX/i1IgqoFzdILGSysLn+XDgs6aNum4ksfDumAXvwA
-	 VqeuHO/ry/zKCT5SrCSTi7w71wArinptkIxteHgQUp3o99TInpeoj2V5ObmTWRo2R6xTI
-	 zhLEWd7FmyT4wKkpNQoKNciubtiic0OpYXhNx4XjJkTvBajZE6Om6lNKBeJkIfXmNW1ku
-	 lYTF7HUX/2x9+tgK963DVw7OQG3dtfG1MPRhKYXuhEQcgad+cM4QuUPC7gMMtUrjgNXVM
-	 PUpJH2hr/REsnCXbrfO0ip4oEDEalm13nTOoHofDd+HXApA0vsfqxWhyHhq0dBfVrbg==
+	t=1796796851;
+	b=gPiECtoEoocr5FjWxtiagrA+GRiWJZcrqntggGIPXL4IqrnxuusI350I3eVHqSkuVp9e
+	 31Vbb3FFwxE5XofLuJ7Ji9co1BBx9k40cWyaTrE7bhv8KGFFNTFBs/08fzOUJecemP8HQ
+	 acLDnJVRs6gm9ViHNirhWIOE14mLp4/SXSoV1TGHun27MxKGNjq+E7Rgyo5c89XarqaFT
+	 r1ZD8WX0qbyuahtZhZkguV3W003eL0GRjPz25YOU6SBjoux9CTsM/P64Y2rH0S6fY0gcd
+	 Voo/9YQMVW0gdsb/pbLyzAw8x70uYQJ9sEIrMou5mFuKJ3ZZhoNXtr0MB5Gc3gMAqbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796264;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 X-DetectorID-Processed:Content-Type;
-	bh=OZ5RRJP/mSWq7+wXog6r8bDtNn69hfI2bmAYxXva5+c=;
-	b=QdOBGVCSHeQWG97oldyY1xXzHI/EbsJGLBBmPe88qaCx820SLz6OdHHjvJoexCWOwur8
-	 EFF/LLs6IiwX1Tyt1aXdy3mv8cCm4VHn5id2Ns5CpqywtXMt359VDjeKy00I1taqsnawQ
-	 3pN7XnL+jhrkpV+YZOg4DYfoj1TDQjMxjDn/3MqJcE/SE79A7UcaDHV1m50/B9YL1MHQZ
-	 QqaQT+R67ZPVoUrPZTS6UPIqC5X/BCLG/5Od0CSmkhL2bnhOoJ6n+juskJyu07XyRGFF7
-	 Y9+v1nMmwI50rmmzQ3/OJWCKj+KYVs2+VVsfMRbbvw5rgRkUa1/NofAA1vLBZ8K91uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796851;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2DdmpGExuDHW+pmUwPI+IwXAL3Zh0BUsCOnglynYhwM=;
+	b=WhGzmZeb7KE5Uy5HftkZWpYeKvcU8ij9xYMqNd1/K1H3tpd5pqj0Cun41/5D5TKTqArn
+	 hnWjM5EqD0l8dYLIxIXN3urDvx/nY/5HXqTAR9QWSbV9vTn/3rOqHQwbL7WicBYNFLkrI
+	 DkMYyGkIYUblpGNTSkxeCcHIJdWcHSpYMTVxuzRIiv4viNa5QlvfTv5cX1QuSt9InRal9
+	 700c1x2oOnW9S+ugLcte71HR5A30zB7LC3RY3oRt4rmFMlpUD/IqF+rg2KsTCPT319Pl4
+	 zMYmMGwktXwF2fK89uzz9RuHcbZZ9UA1jEGfs/h+ngBg5RHZLfjOwW3+Mdci+RpE9gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="CgohlC/V";
-	arc=none smtp.remote-ip=209.85.215.228
-Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GFPDV7d9;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFBA606A330
-	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 06:04:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CFBA606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20FAE606A320;
+	Wed,  9 Dec 2026 06:14:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20FAE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=CgohlC/V
-Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so237968a12.0
-        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 22:04:23 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796796263; x=1797401063;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OZ5RRJP/mSWq7+wXog6r8bDtNn69hfI2bmAYxXva5+c=;
-        b=knT2b7vnM2128AmI/4psDcR7Y1244vK8PGmpzKcWcA9BuTWFGiIXXzz0HFCxkwYcSb
-         L1zulT+hJbB/7VVZlTwcoCY9jmC74DgvGU0wdO1xViaTw0njuijRPxPDjobZwqLW7Bv1
-         /dyM2dIatD8y765Crx4JlPP7K/axlfg+m02ZEgmtL83x8+9j3/JM3EB2C8zADJG9YtRB
-         i6r8TeWagqEsYxL93ZWIzVWeQwe8/cvX2MRaDg8vYN8Oc6Nk2AA5rprWcOv2dcj2Zq+i
-         ff/xGHb6YWFoaNAHkmJXVWrG6rEQn2qqME33VumWj0YoV9keeOC+lcF5xF21YySpCEaY
-         y2qg==
-X-Gm-Message-State: AB4q+uHpiYW+kqxmy1GjESzLableILyinTKnZdHJFrIjag6omZz33GUk
-	Uq9sUD5JEpNvgNeP8e6wLUYqyXkT6rrDtif7xwbbarThBATOoWESAfPlVFdAuhBpNuXPqK3Us4d
-	R7hypgAZJTeUK/o5Bj7K4toFRX33mg5Q9f8DDeZiCbVr2musqaMddpQZRZYKnqpyjpJna6u0PoG
-	05cGsTv+V+LpJycDWD7F6WQpQ7lWJLowwC4EE6cZVPdDD4t3ZNucUvOYh2jclVyRztEZY/KdnYA
-	6/Wuk1AlDttcLU=
-X-Gm-Gg: AZFdTZdNZrwvv20w2D8GS3xUYYlcuprcRDvu3rTSol4t8hhyEQ7go7zIxaPjaWXWMAT
-	0sydZCOwvMJDjxO8LmPL8ecLSSDZqGeMD5DZa6KWu2saRvsvGsZrMociNDdk5+upNNUQFHhoLJr
-	0Z9CIpw93V0NepEAt9KaBRqWuBmD6mYa+GmBu7X5QnfzRS27QSjNMPhfx/eWdU9WZ+7vkcseTg6
-	Pc/cJ1E+I0C4m/UboUpepXSKlgV4c8i6Zq/2aJpAhgUSSD3QSSaCXpZHYw6rgirtvFyR1XYA2NP
-	vMGTxwQOuurtsBViAKUIdjEEnMquk5fQI76hxwycNROE/HfSk8FqsqUYCrg9nYW4dOdMpV//AYE
-	uyJG4ZQZ7fFzZR0sXzw/gcchy75gqLBSOFCqbBMIejakquixJhhmd1ik90Wmw97bJkZ+XTUTFB1
-	0EnHOfaU2Bey58LU5ssbGV+fl6wr1dNWASXw==
-X-Received: by 2002:a17:90b:1802:b0:3b3:b0f4:1bf5 with SMTP id 98e67ed59e1d1-3b86f6bab12mr1924313a91.25.1796796262411;
-        Tue, 08 Dec 2026 22:04:22 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-27.dlp.protect.broadcom.com. [144.49.247.27])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b88427ff02sm200993a91.4.2026.12.08.22.04.21
-        for <linux-rdma@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 08 Dec 2026 22:04:22 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a0f79047so1016766eec.1
-        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 22:04:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796796261; x=1797401061; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OZ5RRJP/mSWq7+wXog6r8bDtNn69hfI2bmAYxXva5+c=;
-        b=CgohlC/V2r3MP+6qLrUEFME4VWPFfiFdhwQal9axOmon0R1H/7moYo3EJ9uiyYpKNy
-         EGj7kyWXOaV3jheOHVY8sNWU6RLY8ILy/s+HanCX+B4QPDtkiUf15as4/63CVjJjO2yy
-         HHJTA3zEGe+q0tFa0XL/AdD+ygV7/QHXj5QhM=
-X-Received: by 2002:a05:7300:a145:b0:383:b90a:3535 with SMTP id 5a478bee46e88-389bc5fd04amr2157388eec.24.1796796260702;
-        Tue, 08 Dec 2026 22:04:20 -0800 (PST)
-X-Received: by 2002:a05:7300:a145:b0:383:b90a:3535 with SMTP id
- 5a478bee46e88-389bc5fd04amr2157334eec.24.1796796259736; Tue, 08 Dec 2026
- 22:04:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GFPDV7d9
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L0SNZ1887415;
+	Wed, 9 Dec 2026 06:14:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=2DdmpG
+	ExuDHW+pmUwPI+IwXAL3Zh0BUsCOnglynYhwM=; b=GFPDV7d9+TY0gmPlh0J7cf
+	X45uSG0lRzt68p7xQTXglG8cpwfZJxBxmdfcCAMjxxvE0Ic0t/IKmYA4XDvS9N8w
+	WOBtJhnY7i7HcFRdz9QYurTJ+Rr/vp+WI/Dt5hTQ4Z876Ktk8sjZYe5UN2cf7jcS
+	0NNXKzsOEul8KgGC9xAESEtoViyfTy1WJnECO73T9TNvBAMje3a2oD7QVwh+LFyq
+	R4lhMGo5/8JQeMxLBwQ5Wt6NRwwzv+hizEOd6faidbeMmHe54FP9Mso0fkmb4uLd
+	2WnYWavXvI4cS6Jaac6FSZYFawIgK1zwVq203ULSwO/A2+vq7Xlla0iCYOMxwMgg
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qens5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 06:13:59 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B92Ynvc393268;
+	Wed, 9 Dec 2026 06:13:58 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjkpsh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 06:13:58 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B96Dvpm21168670
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 06:13:57 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 30DD158068;
+	Wed,  9 Dec 2026 06:13:57 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 07A065805A;
+	Wed,  9 Dec 2026 06:13:49 +0000 (GMT)
+Received: from [9.39.25.42] (unknown [9.39.25.42])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 06:13:48 +0000 (GMT)
+Message-ID: <809df03f-616f-487b-97d6-ac531f5f2c4d@linux.ibm.com>
+Date: Wed, 9 Dec 2026 11:43:47 +0530
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -95,286 +86,175 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204155249.1002019-1-siva.kallam@broadcom.com>
- <20261204155249.1002019-14-siva.kallam@broadcom.com> <sashiko-outbox-251737@kernel.org>
-In-Reply-To: <sashiko-outbox-251737@kernel.org>
-From: Siva Reddy Kallam <siva.kallam@broadcom.com>
-Date: Wed, 9 Dec 2026 11:34:06 +0530
-X-Gm-Features: Aa3M54ogALWlA_Rt-h21u1oAVHmfKaloQigSsQ8wRWvgWwS6puhBRqbHr2MaP7k
-Message-ID: <CAMet4B6jv-jE+kb6odWe=PVmJxNsSBNgrJg7gVGQe7S8gAyaCQ@mail.gmail.com>
-Subject: Re: [RDMA v2 13/13] RDMA/bng_re: Register with ib-core
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000e1a56406622d3ad8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v4 2/8] net/smc: do not credit stale CDC completions
+ after a link switch
+To: hexlabsecurity@proton.me, "D. Wythe" <alibuda@linux.alibaba.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>,
+        Willem de Bruijn <willemb@google.com>,
+        Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
+        netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>,
+        Wen Gu <guwen@linux.alibaba.com>,
+        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
+        Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org,
+        Wenjia Zhang <wenjia@linux.ibm.com>,
+        Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
+ <20261206-b4-disp-7aa83bc6-v4-2-90de285008a0@proton.me>
+Content-Language: en-US
+From: Sidraya Jayagond <sidraya@linux.ibm.com>
+In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-2-90de285008a0@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: 7g2sHU4vWNTYDeq9OGwk-R0FjHS-lP9n
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX9CHfEo6bSwj/
+ IiZkakFP29c5OskZnk/RA8XyM7ObMDNzeDt+fpb28lZTxcc4s6+TQh3swDxYpkmTeexKstjFTBL
+ pt9Y0Go6ZAk3TiPUWBj1ZWnq7iZ+ygOwSq5+++pjWnqLVk99WX8JWO09PjHYcdNgKCHNb5se/Dd
+ wIw4Bvu+PFnlO40sa2e+2oERfauaGrWBBK1nV5a+2wC5KjjBasf41ixcrB5MKYxzmuhRJSkb0Kq
+ z2uglAFL+KrpbdVsuA9hbVB5rPzUBNewnCNpAfMjwORurExaou91WiKFALgkoEQJvZXSc8nKBLY
+ pYHZvnkV8JdmlJl5u6yEMDV9fwUmf7FEm0uNnAgpcDL0SEz5CnYTMnItBv6YMqGJakwfNJ/Vu8q
+ OicGaqDRTu+ckPQHCgDk+ev456Jqz7C5sSuoRlDzSyWY3QXCWpUOe/kDB/f0mAogO0Y/O+hpXmC
+ OJ5QG3Dhj1LQb7pfBjw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfXxw0FmM/y3W3t
+ RllkmBrc3N8WR8dH1GxQBb1EDeHnEgTDlrkYlaqB+MOm8ys30kjr6kgY8XU7SF2Tjt0I3EqsEZ/
+ RuUP6rE0xPVMJ9AC4Lj9OWAVLsseqNc=
+X-Proofpoint-GUID: fF4lsVbDXf3L2ymY6HdvKMit7ICE3B85
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b18f1a7 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=7hW-s7asweDFsGz9hKoA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090020
 
---000000000000e1a56406622d3ad8
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-We will push a new version because Sashiko flagged some valid comments.
 
 
-On Sat, Dec 5, 2026 at 9:40=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [High] RDMA/bng_re: free SRQ/MR HWQ and umem while firmware may still
->   own them
-> - [Medium] RDMA/bng_re: data race and aux init ordering bug on
->   auxr_dev->net
-> - [Medium] RDMA/bng_re: unsynchronized sgid_tbl access between GID and
->   AH/QP verbs
-> - [Low] RDMA/bng_re: commit message omits key MSI-X, probe-defer, and IB
->   changes
-> --
->
-> commit 85d6f95dd199607a39d018f9d7d07e658cf7ebeb
-> Author: Siva Reddy Kallam <siva.kallam@broadcom.com>
->
-> > RDMA/bng_re: Register with ib-core
-> >
-> > This patch registers with ib-core
-> >
-> > Signed-off-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
-> > Signed-off-by: Sachin Holla <sachin.holla@broadcom.com>
->
-> [Severity: Low]
-> Could the commit message explain the other functional changes bundled in =
-this
-> patch beyond registering with ib-core?  Raising BNG_RE_MIN_MSIX from 2 to=
- 3,
-> deferring probe when auxr_dev->net is NULL, calling ib_device_set_netdev(=
-)
-> and dma_set_max_seg_size(..., UINT_MAX), setting BNG_RE_FLAG_ISSUE_ROCE_S=
-TATS,
-> and enabling IB_USER_VERBS_CMD_POLL_CQ are all omitted from the changelog=
-.
->
-> > diff --git a/drivers/infiniband/hw/bng_re/bng_dev.c b/drivers/infiniban=
-d/hw/bng_re/bng_dev.c
-> > index d5175943db80f..7ff5286bb4463 100644
-> > --- a/drivers/infiniband/hw/bng_re/bng_dev.c
-> > +++ b/drivers/infiniband/hw/bng_re/bng_dev.c
->
-> [ ... ]
->
-> > @@ -632,6 +635,55 @@ static int bng_re_dev_init(struct bng_re_dev *rdev=
-)
-> >       return rc;
-> >  }
-> >
-> > +static int bng_re_register_ib(struct bng_re_dev *rdev)
-> > +{
->
-> [ ... ]
->
-> > +     ib_set_device_ops(ibdev, &bng_re_dev_ops);
->
-> [Severity: Medium]
-> Can registering bng_re_dev_ops expose an unsynchronized race on
-> rdev->bng_res.sgid_tbl between GID updates and AH/QP verbs?
->
-> struct bng_re_sgid_tbl has no lock, and ib-core's del_gid() calls
-> bng_re_del_gid() -> bng_sp_del_sgid() while holding only table->lock with=
-out
-> waiting for existing sgid_attr references.  On another CPU, bng_re_create=
-_ah()
-> checks and re-reads sgid_tbl.hw_id[] without any lock:
->
-> CPU0                                    CPU1
-> bng_re_create_ah()
->   if (sgid_tbl.hw_id[idx] =3D=3D 0xFFFF)
->                                         del_gid() -> bng_re_del_gid()
->                                           bng_sp_del_sgid()
->                                             sgid_tbl.hw_id[idx] =3D 0xFFF=
-F;
->   sp_ah.sgid_index =3D
->     sgid_tbl.hw_id[idx];                <-- reads 0xFFFF
->
-> bng_sp_fill_mpc_qp_modify_parms() and bng_sp_query_qp() also read
-> sgid_tbl.hw_id[] and sgid_tbl.tbl[].vlan_id unlocked, so concurrent GID
-> deletion or slot reuse can program an invalid (0xFFFF) or wrong HW SGID
-> index or VLAN ID into hardware.
->
-> [ ... ]
->
-> > +     return ib_register_device(ibdev, "bng_re%d", &rdev->aux_dev->pdev=
-->dev);
-> > +}
->
-> [Severity: High]
-> Can exposing the user SRQ and MR verbs here lead to a DMA use-after-free =
-of
-> HWQ PBL pages and user umem pages while firmware still owns them?
->
-> In bng_re_create_srq(), if ib_copy_to_udata() fails (for example -EFAULT =
-from
-> userspace) and the rollback bng_sp_destroy_srq() fails while the device i=
-s
-> online (such as -EAGAIN on CMDQ exhaustion or -ETIMEDOUT), the error path
-> still calls bng_re_free_hwq() and falls through to ib_umem_release(srq->u=
-mem)
-> even though the SRQ remains live in hardware.  This contrasts with
-> bng_re_create_user_cq() and bng_re_destroy_srq(), which keep DMA memory
-> pinned when destroy fails.
->
-> Similarly, bng_sp_create_srq() and bng_sp_reg_mr() do not check
-> bng_re_fw_may_own() before calling bng_re_free_hwq() on a posted RCFW
-> timeout, and callers bng_re_create_srq(), bng_re_reg_user_mr(), and
-> bng_re_reg_user_mr_dmabuf() unconditionally call ib_umem_release().  Free=
-ing
-> coherent PBL pages or unpinning user pages while firmware can still DMA-r=
-ead
-> them risks memory corruption or IOMMU faults.
->
-> [ ... ]
->
-> > @@ -681,6 +740,14 @@ static int bng_re_probe(struct auxiliary_device *a=
-dev,
-> >       struct bng_re_en_dev_info *en_info;
-> >       int rc;
-> >
-> > +     /*
-> > +      * bnge publishes the netdev only after auxiliary_device_add()
-> > +      * returns, so a synchronous probe can run before it is set.
-> > +      * Defer; the retry is triggered once bnge's PCI probe binds.
-> > +      */
-> > +     if (!aux_priv->auxr_dev->net)
-> > +             return -EPROBE_DEFER;
->
-> [Severity: Medium]
-> Does this check introduce a data race on auxr_dev->net with
-> bnge_rdma_aux_device_add()?
->
-> bnge_rdma_aux_device_add() publishes the auxiliary device via
-> auxiliary_device_add() under device_lock(&pdev->dev) before assigning
-> bd->auxr_dev->net =3D bd->netdev with an unlocked plain store, while
-> bng_re_probe() and bng_re_dev_add() read auxr_dev->net unlocked under
-> device_lock(&aux_dev->dev):
->
-> CPU0                                    CPU1
-> bnge_rdma_aux_device_add()
->   auxiliary_device_add(aux_dev)
->                                         bng_re_probe()
->   bd->auxr_dev->net =3D bd->netdev;         if (!aux_priv->auxr_dev->net)
->                                             <-- data race
->
-> This also forces an unnecessary -EPROBE_DEFER retry whenever bng_re is
-> already loaded before bnge probes.  Since bnge_probe_one() already alloca=
-tes
-> bd->netdev via bnge_netdev_alloc() before calling bnge_rdma_aux_device_ad=
-d(),
-> assigning bd->auxr_dev->net =3D bd->netdev before auxiliary_device_add() =
-would
-> fix the root cause without the data race or deferred probe workaround.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204155249.10=
-02019-1-siva.kallam@broadcom.com?part=3D13
-pw-bot: cr
+On 06/12/26 12:51 pm, Bryam Vargas via B4 Relay wrote:
+> From: Bryam Vargas <hexlabsecurity@proton.me>
+> 
+> When a successful completion on the old link is handled after
+> smc_switch_cursor(), it credits bytes that were rewound for resend, so
+> the application can overwrite send buffer data before it is resent. A
+> connection in a closing state is moved to the new link without a
+> rewind. When completions on the two links are then handled out of
+> order, one whose cursor is behind tx_curs_fin moves tx_curs_fin back.
+> The same bytes are then credited again, which can take sndbuf_space
+> past the send buffer size.
+> 
+> Tag each CDC pend with a switch generation that smc_switch_cursor()
+> bumps, and credit a completion only if it is from the current
+> generation and its cursor is not behind tx_curs_fin.
+> 
+> Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+> ---
+>  net/smc/smc.h      |  3 +++
+>  net/smc/smc_cdc.c  | 11 ++++++++++-
+>  net/smc/smc_cdc.h  | 13 +++++++++++++
+>  net/smc/smc_core.c |  1 +
+>  4 files changed, 27 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/smc/smc.h b/net/smc/smc.h
+> index 36b243b34a9a..96f017938b9c 100644
+> --- a/net/smc/smc.h
+> +++ b/net/smc/smc.h
+> @@ -233,6 +233,9 @@ struct smc_connection {
+>  	atomic_t		sndbuf_space;	/* remaining space in sndbuf */
+>  	u16			tx_cdc_seq;	/* sequence # for CDC send */
+>  	u16			tx_cdc_seq_fin;	/* sequence # - tx completed */
+> +	u16			tx_switch_gen;	/* bumped when a link switch
+> +						 * rewinds the tx cursors
+> +						 */
+>  	spinlock_t		send_lock;	/* protect wr_sends */
+>  	atomic_t		cdc_pend_tx_wr; /* number of pending tx CDC wqe
+>  						 * - inc when post wqe,
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 32d6d03df321..91e1636021b7 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+> @@ -36,7 +36,15 @@ static void smc_cdc_tx_handler(struct smc_wr_tx_pend_priv *pnd_snd,
+>  	sndbuf_desc = conn->sndbuf_desc;
+>  	smc = container_of(conn, struct smc_sock, conn);
+>  	bh_lock_sock(&smc->sk);
+> -	if (!wc_status && sndbuf_desc) {
+> +	/* If a link switch rewound the cursors after this CDC was posted,
+> +	 * its bytes are resent on the new link or credited by the switch's
+> +	 * catch-up. A cursor behind tx_curs_fin (completions on two links
+> +	 * in any order) was credited already.
+> +	 */
+> +	if (!wc_status && sndbuf_desc &&
+> +	    cdcpend->switch_gen == conn->tx_switch_gen &&
+> +	    smc_curs_sdiff(sndbuf_desc->len, &conn->tx_curs_fin,
+> +			   &cdcpend->cursor) >= 0) {
+>  		diff = smc_curs_diff(sndbuf_desc->len,
+>  				     &cdcpend->conn->tx_curs_fin,
+>  				     &cdcpend->cursor);
+> @@ -107,6 +115,7 @@ static inline void smc_cdc_add_pending_send(struct smc_connection *conn,
+>  	pend->cursor = conn->tx_curs_sent;
+>  	pend->p_cursor = conn->local_tx_ctrl.prod;
+>  	pend->ctrl_seq = conn->tx_cdc_seq;
+> +	pend->switch_gen = conn->tx_switch_gen;
+>  }
+>  
+>  int smc_cdc_msg_send(struct smc_connection *conn,
+> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
+> index 696cc11f2303..74e675407410 100644
+> --- a/net/smc/smc_cdc.h
+> +++ b/net/smc/smc_cdc.h
+> @@ -170,6 +170,18 @@ static inline int smc_curs_comp(unsigned int size,
+>  	return smc_curs_diff(size, old, new);
+>  }
+>  
+> +/* signed distance from old to new; the wrap difference is taken as s16,
+> + * so the result is correct across the u16 wrap rollover as long as the
+> + * wraps of the two cursors are less than 32768 apart
+> + */
+> +static inline s64 smc_curs_sdiff(unsigned int size,
+> +				 union smc_host_cursor *old,
+> +				 union smc_host_cursor *new)
+> +{
+> +	return (s64)(s16)(new->wrap - old->wrap) * size +
+> +	       (s64)new->count - old->count;
+> +}
+> +
+>  /* calculate cursor difference between old and new, where old <= new and
+>   * difference may exceed size
+>   */
+> @@ -284,6 +296,7 @@ struct smc_cdc_tx_pend {
+>  	union smc_host_cursor	cursor;		/* tx sndbuf cursor sent */
+>  	union smc_host_cursor	p_cursor;	/* rx RMBE cursor produced */
+>  	u16			ctrl_seq;	/* conn. tx sequence # */
+> +	u16			switch_gen;	/* tx_switch_gen at send */
+>  };
+>  
+>  int smc_cdc_get_free_slot(struct smc_connection *conn,
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index 73e86100e6db..fb9f6a4eb683 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -1058,6 +1058,7 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
+>  	int rc = 0;
+>  	int diff;
+>  
+> +	conn->tx_switch_gen++;	/* completions of earlier sends: no credit */
+>  	smc_curs_copy(&conn->tx_curs_sent, &conn->tx_curs_fin, conn);
+>  	smc_curs_copy(&fin, &conn->local_tx_ctrl_fin, conn);
+>  	/* set prod cursor to old state, enforce tx_rdma_writes() */
+> 
 
---000000000000e1a56406622d3ad8
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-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
-fyIFUZVWSBcxHWtNNVK4Oi0mqSJut0p/SwfLg6IMaVBU9VdXgVmw35CgcX/9B1ITmih041Oz+Qyo
-wTULsXik3lHJuyhYevN9h4259CoDPt+tpaykVaqa4luUmGv8k3F6aC4+fZl83ywHGVun9fBVk/GE
-2hmynyIEon1w6Me72fdjaPht4V1tbZBu/76zGxBiBFc13nAKU0dYrvIGPgKN9j0HDuOVC7UhhdTq
-Gw+wN3sPJk9D2VtNAzNGw0sa/eJF1wQiBy4RVYG9r0MCAwEAAaOCAdwwggHYMA4GA1UdDwEB/wQE
-AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
-L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
-BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
-A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
-BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
-NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIwYD
-VR0RBBwwGoEYc2l2YS5rYWxsYW1AYnJvYWRjb20uY29tMBMGA1UdJQQMMAoGCCsGAQUFBwMEMB8G
-A1UdIwQYMBaAFAApNp5ceroPry1QLdugI4UYsKCSMB0GA1UdDgQWBBTNBMIvX7vsfxNYWor1Hxth
-tmNmHzANBgkqhkiG9w0BAQsFAAOCAgEAJDoTbZO7LdV1ut7GZK90O0jIsqSEJT1CqxcFnoWsIoxV
-i/YuVL61y6Pm+Twv6/qzkLprsYs7SNIf/JfosIRPSFz6S7Yuq9sGXNKpdPyCaALMbWtPQDwdNhT7
-uJgZw5Rq9FQRZgAJNC9+HBtCdnzIW5GUmw040YclUNHFEKDfycJMKjSPez044QcDoN0T2mIzOM8O
-Dt+sJTrC1YJ6+HI6F2H6igZUL79y9qYUz8FNshyITihg/1VBVCiMU9WRK3tNfUlLFzLBuTTr245d
-xMh/e75vypL3qDSF4UG6Mpy++Plsnjfwab70KFFyCvNwB2hT1g/y8MLgslfxJl6fCyGdWqOmUB2J
-QiuiqbSy8mlnucIPuGWQqqt8VBQjxKYIHdjXtkvw0uVvOHUC2QJWfGWDhMncxF5LFoaRPer4tlXJ
-b5zmz9Mn+uQPQQLYUqYzs+EvX1REmGLGUuzlaNwAC20+8CVPY2EkU1mjU78+aW5Zbb2MyjQrLc6J
-5IdkekEtk+xjpM992MC/aNMTpWIWhorGq8NmPXbuoUZf9MSi7WrVCaO69ro68FXPTErr/e13lJ/5
-GAkwcxdTC+YVPVa/xpdHyAFW03/Oow/7fV8qjy6PAWfqEV97D2Tspc2aEFkbeuFS6UkPRy1OKjGc
-/IUTSY4h9roe7Bh1ecqtofP9XL8E88sxggJXMIICUwIBATBiMFIxCzAJBgNVBAYTAkJFMRkwFwYD
-VQQKExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBD
-QSAyMDIzAgxoOshI0IGR+aGCCXkwDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIDQY
-uwM1Btu+ibnvDPMP3NVQJJ51sJ9aTfabMJfsSy4NMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEw
-HAYJKoZIhvcNAQkFMQ8XDTI2MTIwOTA2MDQyMVowXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQME
-ASowCwYJYIZIAWUDBAEWMAsGCWCGSAFlAwQBAjAKBggqhkiG9w0DBzALBgkqhkiG9w0BAQcwCwYJ
-YIZIAWUDBAIBMA0GCSqGSIb3DQEBAQUABIIBAKaLqwnvCr4nwYdZhpaOXsDBSpYrFiBLrV2BYMYp
-6oDgpzo8XBXlJCNNh2GvS+nj3/YOqrYdaqWSLFEh2/vlU7qa7mTZpjXBQFSAhJGzasjeWSpn57jW
-Lxh9668Kzd/EzdN7dFq/ehQiWEiR+TciAxgWDGgbxTKByWW3wYnXY45hmSvTH4rUiypYSVG82cXT
-3Pzy0RCyOlNp/ch/UXRHqOIiKNw2JpnoUvgdCx2c2huetblA/9eqWEhSrdZCZ0ThkUiLv4FGqadY
-S0T1u+KQcdCDrzfk+ftM+D1sv+dBQDQEOJvRml87/JcxJR7CaXuDnBHIT8pXGaO8xebUwzkRzh0=
---000000000000e1a56406622d3ad8--
+Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
