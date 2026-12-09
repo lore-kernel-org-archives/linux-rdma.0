@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838970;
-	b=xm+zcH/VtsFTK+vaO4D343IIEwMF/JNhUGHgx5mNVwg6KiajyV7QDL4FD8gLgavvHQHa
-	 vnaT9XwCzX+oOJX1RZ4kbgPmDQ9lPpVtm4pjxp2Ri9PJ4bnEzYOKP7OolKw2COhBmq2bH
-	 inzaLxjBR1/S2ODGN/oGflmdciQlp0l85sFnT3ztccTM+tDEkWpOCwNriMTFMx5psyyIn
-	 eTJ+l7bnr0GRcNkZiF1QulNWIUZ+ahQGKlCeolBvc//U+VbksNiKeUJfnoxHGBX1Sd7xs
-	 8zzw+QEHRbFS8C6nTYsH5TAGzvoq0jF58XqbN9xDRjSpXJfnNvkZ9ZPPk3Kl18VzoWg==
+	t=1796839062;
+	b=Ot+DFH8KPVFrWDFwGOlUIvI1HI56jK6q5Y5qSLbYMNpSK5l2LPHcqxRGLYAdfG83OWWZ
+	 6nnEDzOKnMhj1NwmZeo+2+92w8Nfo/5580C3eIEYT/8oJ4paZojiaTeUjV0pw1xkpsO/e
+	 K18tNMrIBpv3xhrGHNNoGrKgeOczHmfBI8RmE4stNs+bKnDLzpdKh2Yyq8qKpeUH0fEmF
+	 GcWrP/X2eAZuC3pD9l4Me65quFPUYRL1K10B55u1DvzUQc7jWd+axeKUBcdHn3QNrXy4d
+	 taVJf+kaXZkMv4P3LWUqfNlFHXFjpLPhzSCswtyRrDtOV7iKCJ0JR3650caZRP+OTeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839062;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sB4WAQYXsZfDqIhXIHacmQP61P4+XT3V/pREuwbfCHw=;
-	b=Vhg8LXI4vKP+9UVizc1w9IGIn5mvTxynX7uwdgPElvCmvytReeDay6VuZa5944FbQe0p
-	 m9XElln+W95JkdC6bqxXiYi+bXKdNCkbTXp7ur+UrEkE3Ui0cB/7JZsjmSVu8sNIa8lxE
-	 9/a08w67/637Y7+e5QwZalzsbzQfc2y61rp++2yXx8TYWkPZoAXGn0+eBSQo3dLJqDDvD
-	 cpYGO2vh07W+z5H/tgYSkv6B8ID9piirjwALQKWXnEyFDQx63IYjSjxn234LAy5I695q1
-	 BeS/97tYgdw3NGX5SaF7FU60pclzVBXzyjxtD/tm/z8WQcX32IJ7d/C0v1d8SitjLRA==
+	bh=MxYFM1W0NFaEc/9WI2GFR27beWvHqkLL0jVE9jOfK3I=;
+	b=kfEoTSa/tZa3v6r4GDP9x8tvtMJIjFDAbOIcajDF7wL5b9ByoKJcSWcYIrAQ1mDfOBfn
+	 I/YVylz0Lqf73HN9xWc43FPMJovxDD5z3B8kjqWwwefmOTOWytr0yi/fz4eipJF6PPJfm
+	 YirTEBPkDAidrwpNSoAAHWG7nFiCn1ZFJfibcuXdyxXsMhY2/GUKcftKZVfuyVUau9uey
+	 iWBTcw9JoalC32AJkKxsacnBu/C3YelAcil/9uWd+Yb54bPjkQfoVa2YbEd/D96vqVQUq
+	 /c6sGImq/NQEGgpXtv49b4E1NhQK4xMbU4Ez8puuxG34dk7lhTLHPJRpeGyJq6aTxOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+MfiANV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNXO4yAw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868D2606A31D;
-	Wed,  9 Dec 2026 17:56:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C69F2606A31A;
+	Wed,  9 Dec 2026 17:57:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+MfiANV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 656471F0092B;
-	Wed,  9 Dec 2026 17:56:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNXO4yAw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7C11F0092B;
+	Wed,  9 Dec 2026 17:57:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796838970;
-	bh=sB4WAQYXsZfDqIhXIHacmQP61P4+XT3V/pREuwbfCHw=;
+	s=k20260515; t=1796839062;
+	bh=MxYFM1W0NFaEc/9WI2GFR27beWvHqkLL0jVE9jOfK3I=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=V+MfiANVcqdmRCMhnv/D9h1etxc3H3F79K28PgUlUIu74UrXehI9oDf9+cKaYx+I8
-	 MQQ0VdqAaABy8irlfbQABdEcpffCpEbnRsjBu2z0uFNkv0FvrpakVgrbXaAgJDEM/a
-	 qTdzOxfWk902VKCsUB3BvmPBSGGze/GtJfkbEbMs8ItuLIl1e2bkTCiHzGJYm+RglJ
-	 J1C4UMBaxuy2XW0dIG56gXtW5Mai5xyQTgPGGwXCj3iq+MkmSomL2CmSf5huxHBQjS
-	 bOsXs8NIMmOXPw8TocZVJcs3XWvpmTURdYNld4rzkyiIP/69LzQVvfwPb4ZgKE4zfO
-	 4vxyv9Ah+h/fw==
+	b=lNXO4yAwpy4+xFNPEqoqi1GXNiG3qSSkTP4OR+mLJfbJnLTf5PT3OUiiBUgGeImWw
+	 rjKpJp6yJML4N6XQWV+dOL5i8bELQV5yhjGAmocEorG4VtZ4def191JEAh9NIgj1Qu
+	 nyuAFZTGD1kfXSI7+v8AsDi4yk1MTHTTvcavkp6jQtcTerD0T45kWjGnfFG/0PRPJt
+	 ryfYSThorzKqNlI7riw0UJEmC9NoNiiyJ8HhYjG7c7vHeAj0fgO05udz10E74HUKSt
+	 it8/zRqjFsaP0Bw+5f+8yYzQ/DOpMJw+panNBTnmI5wbdlaGVOdSt+OBop4iWMNj/X
+	 NMuj+cMmw8Fiw==
 From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
 To: Dragos Tatulea <dtatulea@nvidia.com>, "David S. Miller"
  <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -66,14 +66,14 @@ Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
  linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, Shuah Khan
  <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
  linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 12/15] net/mlx5e: Release XDP-only pages
- earlier
-In-Reply-To: <709aed45-9040-465c-9626-e3522038a385@nvidia.com>
+Subject: Re: [PATCH net-next v2 13/15] net/mlx5e: Test for XDP-only pages
+ per RQ
+In-Reply-To: <e930eb81-f215-4ab4-ad3e-8ae1c67a66b2@nvidia.com>
 References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-13-bjorn@kernel.org>
- <709aed45-9040-465c-9626-e3522038a385@nvidia.com>
-Date: Wed, 09 Dec 2026 18:56:07 +0100
-Message-ID: <87mrqewd6w.fsf@all.your.base.are.belong.to.us>
+ <20261204162723.755897-14-bjorn@kernel.org>
+ <e930eb81-f215-4ab4-ad3e-8ae1c67a66b2@nvidia.com>
+Date: Wed, 09 Dec 2026 18:57:39 +0100
+Message-ID: <87fqw6wd4c.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -89,99 +89,55 @@ Content-Transfer-Encoding: quoted-printable
 Dragos Tatulea <dtatulea@nvidia.com> writes:
 
 > On 04.12.26 17:27, Bj=C3=B6rn T=C3=B6pel wrote:
->> Before this patch, a striding RQ released pages only when reposting
->> their WQE, so a provider page returned its chunk late, on an extra
->> empty descriptor. The chunks come back without this patch; it only
->> saves that descriptor.
+>> Before this patch, the linear striding RQ handler tested every page
+>> for a net_iov, to skip the prefetches of XDP-only pages and to release
+>> them after their last stride. RQs of system pages never get a net_iov,
+>> yet the test, and the values it keeps live across the program call,
+>> cost native XDP 7 instructions per packet on every RQ.
 >>=20
->> On the linear path, release a provider page once XDP took the buffer
->> in its last stride, and let the WQE skip it, also at close. The chunk
->> then comes back on the packet's descriptor, as the socket drops its
->> references last. The device writes nothing to a page after its last
->> stride, so this cannot race with DMA.
+>> An RQ gets an XDP-only provider only through a queue restart, which
+>> allocates new RQs, so whether an RQ receives into net_iovs is fixed
+>> when its page pool is created. Make the choice once per RQ. Build the
+>> linear handler in two variants and give an RQ the XDP-only one when
+>> its pool has such a provider. RQs of system pages then run the code
+>> they ran before XDP-only providers existed, and provider RQs skip the
+>> test as well.
 >>=20
->> Also skip the head and xdp_frame prefetches of XDP-only pages. Only
->> the program reads them, and after the early release each packet lands
->> in an untouched page, where a prefetch may cost a page walk.
+>> Binding or unbinding a provider restarts the queue and so picks the
+>> handler again. Swapping the program keeps the RQs, and a provider
+>> needs a program throughout.
 >>=20
-> The prefetch optimization seems to belong in patch 13.
-
-Agreed, it's a separate change. I'll measure it on its own and either
-give it its own patch or drop it.
-
->> On ConnectX-7, one core, 66-byte frames offered at 61 Mpps, a program
->> that parses headers and an application that reads the payload, this
->> and the batched reference drops took a 4 KiB-chunk queue from
->> 12.40-12.66 to 15.65-15.92 Mpps.
->>=20
-> Could you measure the benefit of each please?
-
-Will do! I'll measure the batched reference drops, the early release and
-the prefetch skip, each on its own, with the same setup.
-
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/n=
-et/ethernet/mellanox/mlx5/core/en_rx.c
->> index 43a382fcd3ad..a93eefa581c0 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
->> @@ -2121,18 +2122,36 @@ mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq =
-*rq, struct mlx5e_mpw_info *wi,
->>  	addr =3D page_pool_get_dma_addr_netmem(frag_page->netmem);
->>  	dma_sync_single_range_for_cpu(rq->pdev, addr, head_offset,
->>  				      frag_size, rq->buff.map_dir);
->> -	net_prefetch(data);
->> +	/* The kernel reads an XDP-only head only if the program does, and a
->> +	 * prefetch may cost a page walk
->> +	 */
->> +	xdp_only =3D netmem_is_net_iov(frag_page->netmem);
->> +	if (!xdp_only)
->> +		net_prefetch(data);
+>> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+>> ---
+>> [...]
+>>  static struct sk_buff *
+>>  mlx5e_skb_from_cqe_shampo(struct mlx5e_rq *rq, struct mlx5e_mpw_info *w=
+i,
+>>  			  struct mlx5_cqe64 *cqe, u16 header_index)
+>> @@ -2398,10 +2437,11 @@ static void mlx5e_handle_rx_cqe_mpwrq(struct mlx=
+5e_rq *rq, struct mlx5_cqe64 *cq
 >>=20=20
-> The xdp_only seems to indicate that it is a generic XDP optimization,
-> when it is actually for XSK. In plain XDP it is quite useful to prefetch
-> the header for processing (except for plain XDP_DROP, which I consider
-> the exception).
-
-It only covers net_iovs, and in this path only an XDP-only provider,
-i.e. AF_XDP, gives the RQ those. System pages never are, so plain XDP
-keeps both prefetches. The name says less than it should, and I'll
-rename it.
-
-Programs on provider memory parse headers too, though. So the skip has
-to show a gain on its own, with a program that reads the packet, as
-above.
-
-> Also note this upcoming change:
-> https://lore.kernel.org/all/20261104195241.1883539-1-antonio@mandelbit.co=
-m/
-
-Thanks. If it lands first, I'll rebase on it and measure provider RQs
-with it. Prefetching a few strides ahead may make the skip moot.
-
->>  	prog =3D rcu_dereference(rq->xdp_prog);
->>  	if (prog) {
->>  		struct mlx5e_xdp_buff *mxbuf =3D &rq->mxbuf;
+>>  	cqe_bcnt =3D mpwrq_get_cqe_byte_cnt(cqe);
 >>=20=20
->> -		net_prefetchw(va); /* xdp_frame data area */
->> +		if (!xdp_only)
->> +			net_prefetchw(va); /* xdp_frame data area */
->>  		mlx5e_fill_mxbuf(rq, cqe, va, rx_headroom, rq->buff.frame0_sz,
->>  				 cqe_bcnt, mxbuf);
->>  		if (mlx5e_xdp_handle(rq, prog, mxbuf)) {
->>  			if (__test_and_clear_bit(MLX5E_RQ_FLAG_XDP_XMIT, rq->flags))
->>  				frag_page->frags++;
->> +			/* The device is done with a provider page after its
->> +			 * last stride. Letting go of it now, before the socket
->> +			 * drops its references, gives the chunk back on the
->> +			 * packet's descriptor rather than an empty one.
->> +			 */
->> +			if (xdp_only &&
-> I think this could apply also without xdp_only.
+>> -	skb =3D INDIRECT_CALL_3(rq->mpwqe.skb_from_cqe_mpwrq,
+>> +	skb =3D INDIRECT_CALL_4(rq->mpwqe.skb_from_cqe_mpwrq,
+>>  			      mlx5e_skb_from_cqe_mpwrq_linear,
+>>  			      mlx5e_skb_from_cqe_mpwrq_nonlinear,
+>>  			      mlx5e_xsk_skb_from_cqe_mpwrq_linear,
+>> +			      mlx5e_skb_from_cqe_mpwrq_linear_xo,
+>>  			      rq, wi, cqe, cqe_bcnt, head_offset,
+>>  			      page_idx);
+>>  	if (!skb)
+> Is this really worth it? You are trading code size + retpoline overhead
+> for normal code paths for a small optimization.
+>
+> If you really want the optimization, a helper with static_unlikely
+> would seem better...
 
-It could. For system pages nothing waits for the page, so the gain would
-be fewer pages in flight, and it changes the path every XDP RQ takes.
-I'd rather keep it to provider pages here and look at the general case
-separately, with numbers.
+Yeah, agreed. The core already has a static key for XDP-only providers,
+xdp_only_mp_key. I'll drop this patch and gate the test with that key.
+Hosts without a provider then pay nothing, and with one bound, plain XDP
+RQs pay the net_iov test.
 
 
 Bj=C3=B6rn
