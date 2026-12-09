@@ -1,64 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819015;
-	b=WxQ4W+es+9EEEVI49ZSTTbIICCu2IPEt9M8Hv+h+UDXUfpzF1z1ILA0Y22Nc827A5ICM
-	 4R2QD9/d96vYYYUchYcGv23spJURlkCgtceAULrKNeKj1lZnMMrVrNQv7e55wBbflikxW
-	 TVrxk3uIhMw3gooaBRPsJzZP9CSKJUmf/gmnvX7LTpg3IpD+xbeJ+rZYoQyLJJ4iycHdO
-	 7oCeRpr3zawSqnNIOQg0QSHjnNXqqfkKt+CfsSilo6CwOCLMzdZUKVRvpMK79Uw58cGiY
-	 49EMy/faHBwltYmYtp3RUpuG57jLrg2Z63zCe+5euwA2A1zph3nSm2j54HcTia2NeIA==
+	t=1796821874;
+	b=jQfQtiwdVGk/yLHm9ghg0mjGP7eJpSzdF5b75PR7r1QkGbV1Ly8Dye7zpkgOU56HwCzw
+	 o/1ZkC7EtJvgGHVMgJ88ovmBNqxK2cZDeyG4T5hBQPVfUVI3GK5VPnQ9CKhhAwixjtjL3
+	 Og7uMQ/QJhyx3CPIrYS/jzTSjylZy0IkHtXtyRLOFJVw/Kz816IlChJaBR2I5WZoM6L1F
+	 K359IxeVePbKVU1jrZdlNElECBxU/gPOk86WQ/TB/Yy+VmpcYSFSuXrkXP9EUC9XKNv5G
+	 xyuR0ZYi4koT8rEeGOuk+TCEAJmzURNt5T5jUjW4gzzEoVljtfmRIaHuErbDgRmiqOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819015;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=SKV2g+R6LAV+YVb5Iyr2+6Zg+tx8NwmI4PYjvxe92zQ=;
-	b=qGx5a1ckFVG22NA0KdZmquZBAI2QZQMkL1z7xql2hMOhP49YgPL2apNsU8Xb6SoB3Kkm
-	 0H3+RWKu2WlU4UESjMUBqDurTD42fT9I5dNJkp+bzBDUh9V3soglpseo2JAndcS8Yaa8/
-	 bMHQ3DPn3LLdjSEQpaJylEsb+Bd9QcB+3n6Pehi8ROr2qq+mvzDbyoS48qiNojdMt36Et
-	 NRNCcF3X4q670W1axozPgSGKr82wxZJDM+GHwb9V9IKvaXISHct8F2itCF+Sby+R8Exxl
-	 qJKlbKE0boa+i6aIonrqFLfNGm00NszCmPC1tmTUR1wDKPIIqPooQWO9cza3/mdZinA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821874;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5sTBnEYd2/IT9/V2GNPA/t2VysO1X2th9taI19IoYJM=;
+	b=5Db+eq/thnn5zGFjE7ND3gVKXn0Bs0ee9Y6kHpq3bsf6npGtNoAN26wyIAt7HSxdMXXC
+	 52t0Oca63fZUH/u9xKDv/CBQkq6ewLTJ+6ivBXDKc3oEXKlDJqE9rCTw4JaHATwh/0Vkc
+	 NIjK7m3MWcWISxH7mOCMt6uyztmZP3EcG8Keu6gVuFSbqk6b4mk+l4Z3FHd0zmg471EKm
+	 TW4p4EK/6g3BXLQC7mrY/qmlSDBL9s5C/adIj6oP9G977nGsF+lDPrIyBNI6Vs2PvnOqq
+	 9FbwJ8NHZI5Q/2aQJ47CiJzKATzHYOZMhRH8r57IMaOZTG35PPPyO8HDC13w2NaTr4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Da4KTQiJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qj2sP5Hx;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125B1606A32D;
-	Wed,  9 Dec 2026 12:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6407B606A689
+	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 13:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6407B606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Da4KTQiJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3D151F00936;
-	Wed,  9 Dec 2026 12:23:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819014;
-	bh=SKV2g+R6LAV+YVb5Iyr2+6Zg+tx8NwmI4PYjvxe92zQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Da4KTQiJ99wgFY7Y6UEsJT9m90dXAC31JvcxdPfqQK4tkMOOIeERe8MsR2ibtMGCn
-	 AfIUEhPpHHzMp59HnGQoTLMmVlOi98YGG6a7xrqrwexmHB6D4izPTHalW2klQOorAD
-	 9v0ohff0dHRovkKccXWU6DqCqSoH16/bsb42m6EX//BhxPJt6MsnOO8AUGXX4IPA8l
-	 BL2Fw4US9tHuebInCuYcpRPGVXoetvYPenzGHDK9Lo7IGCImVjeY05l9xYiAaaAQmC
-	 TSJeL8drl+6Im62ESFIcjwJyeg2HTYJOzEAEmHnkxSdjlX0JnPbnhtJLxqogBL7jnK
-	 YphDYhhNHQUIg==
-Subject: Re: [PATCH net v4 7/8] net/smc: skip the urgent byte when it is the
- next unread byte
-From: netdev-bot+sashiko@kernel.org
-To: hexlabsecurity@proton.me
-Cc: alibuda@linux.alibaba.com, pabeni@redhat.com, davem@davemloft.net,
- dust.li@linux.alibaba.com, kuba@kernel.org, sidraya@linux.ibm.com,
- willemb@google.com, mjambigi@linux.ibm.com, edumazet@kernel.org,
- horms@kernel.org, ubraun@linux.ibm.com, netdev@vger.kernel.org,
- raspl@linux.ibm.com, guwen@linux.alibaba.com,
- guangguan.wang@linux.alibaba.com, tonylu@linux.alibaba.com,
- linux-rdma@vger.kernel.org, wenjia@linux.ibm.com, hidayath@linux.ibm.com,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 12:23:33 +0000
-Message-ID: <179681901312.3148.15429016259643239910@kernel.org>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-7-90de285008a0@proton.me>
-References: <20261206-b4-disp-7aa83bc6-v4-7-90de285008a0@proton.me>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qj2sP5Hx
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso7733835e9.3
+        for <linux-rdma@vger.kernel.org>; Wed, 09 Dec 2026 05:11:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796821871; x=1797426671; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5sTBnEYd2/IT9/V2GNPA/t2VysO1X2th9taI19IoYJM=;
+        b=qj2sP5HxoZGLDnJLrRnVD+lIfbrouNE9jFYKOdKXAXKrb7v3374JGCGgZH83oto+DX
+         lrGe30qADyiYsu5Y/jB0eczhzR4weHUI2Vy6UjK2OA6wM6CPlhR02Qf3bV373vsqLS3D
+         A69LvS9SJYXsTO/8T2gZBZ1y8RfwzU56rluKnls0TnGDnYEZ68GybwHAwDINf1vBSWBQ
+         DqkQu/50u7sfTq85NC1btssNtRMVaRx8jYbP8/H3Y1+EY5x+1GFVEb+BbRE3++lzRiu4
+         H5squyVCY+QbWPCVp7HNuBfmSZV31Bs7W2UO48EJqKxh3FjZvQm7LZkE1oo80AWhUFmM
+         DB+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796821871; x=1797426671;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5sTBnEYd2/IT9/V2GNPA/t2VysO1X2th9taI19IoYJM=;
+        b=kYU0q8w0DjcfQSRGirTCZy6Wq+WKdqqKXetht35uJuuJYsax56X1g+gujtTSXxKeM2
+         7jQRzFZtauZITWi7ePgDc4RFbU+376HHmmbN1kVIKqG11YvN6636mv0Eqtc2avIalA98
+         YNNv3CICRJ/2xC2cbiVuDlF62rKkCns0MNkV58qAjgEpPH7FsMap+TZek7RK7TGXhpBY
+         kIdyqVvIPWpmV4f4X8glZj7cx6N/wwHhky7Ea/qDZmZ94Hf6xXt2yyrOhe82bhWiMlVZ
+         34mB36o/ORp97T1/pBz3jhRgL6mq+bVRMhnDCDW53RCFgKrppGa6TgCuVmP3ofqlRSe+
+         eEiw==
+X-Forwarded-Encrypted: i=1; AL+hErHplzS8sZ/KjzCh5oTRU8s44euQVG6eE+jQrZM/JgjQocIUML3C1p1mckEV2k7+hSr1Vyy5qhlgjrV8@vger.kernel.org
+X-Gm-Message-State: APuU4Z+agheCS1RZhOUkRm9vSsn6LLzM7J3ow7R2px3AOuBbSLEIvoZY
+	cSqO9XsJ+6cvLYu3/2Tzux/Ctdg7a7r48upttJYFDpMnPWedCXWDcoYtHqMrWALKJlw=
+X-Gm-Gg: AZFdTZe9fgoolCuUSczcLMPfnmqUCio7osMt8lKOi44fE/Td2Sj/AJQq9RSmgTl4S1s
+	R3pDWpeqMjWINaWh+0sV3qUwuLICUHB7rz3iOdru9kp//nerNipRL/BF9ASF6gFMPVe3+0BMBed
+	Se1UIoPTGnTYbwA2mCg74VKzzruwcVpP+J45j+Ql+/HzpJLGZkp6KbPLRIhYYo59ePXVev00bX9
+	8f/snBr5COAJCy9tcpQwNOnTc/uUDqu3B6deqQ4yGaunzf9LkBDQP6QnHg6GRcWKfN8YeccU8sU
+	MSb3GA10jhGuRrAekLrjJY6QAgLG2T8h58csgbiEgCYMbNBfzIbrpBq9EYwzI8va4eJRgdNRXkD
+	a/Dy73kzf+SLiCbSNblL/asbE/WocYXRMWPw3eeyEd4+BVjRj7pUXLQYRIz9c2/RmWJiCic7p24
+	CfQU1lp6KXgDq4uvhq5XQp0EqRtuqoYh+hM5NTJ3y23VrDXjMA6tdzwFwR3bCCT3njTK0k+0OgE
+	9JA5E0eYpgq4xTQirf439YWKGCyDZ0fA7Kwwbi9hI8oCpqgDkktSddVq6W5ViyqaGMJaywrwrBG
+	mNh/srXr4VHyIFzLECEDoWFLJCU=
+X-Received: by 2002:a05:600c:3f0d:b0:4bb:76f6:d23a with SMTP id 5b1f17b1804b1-4bc0ed3d1b5mr51048105e9.21.1796821870655;
+        Wed, 09 Dec 2026 05:11:10 -0800 (PST)
+Received: from metepc ([46.197.185.3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d90bb9sm29997745e9.5.2026.12.09.05.11.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:11:10 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: Zhu Yanjun <zyjzyj2000@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Moni Shoua <monis@mellanox.com>,
+	Kamal Heib <kamalh@mellanox.com>,
+	Amir Vadai <amirv@mellanox.com>,
+	Doug Ledford <dledford@redhat.com>,
+	Haggai Eran <haggaie@mellanox.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiayuan Chen <mrpre@163.com>,
+	syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com,
+	=?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+Subject: [PATCH v2] RDMA/rxe: hold req_pkts lock in get_req() to fix data race
+Date: Wed,  9 Dec 2026 16:10:07 +0300
+Message-ID: <20261209131052.1265957-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -68,221 +105,60 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+get_req() calls skb_peek() on qp->req_pkts without holding the queue
+lock while rxe_resp_queue_pkt() concurrently calls skb_queue_tail() on
+the same queue. As skb_peek()'s documentation requires, callers must
+hold the appropriate lock. Fix by holding req_pkts.lock around the
+skb_peek() call.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+  BUG: KCSAN: data-race in rxe_receiver / skb_queue_tail
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  write (task 578, cpu 0):
+   skb_queue_tail+0x80/0xa0 net/core/skbuff.c:4128
+   rxe_resp_queue_pkt+0x3e/0x70 drivers/infiniband/sw/rxe/rxe_resp.c:53
 
-- [High] The fix can still be bypassed by a race, and the result is the
-  same sender stall the commit says it removes.
-- [Medium] net/smc: smc_rx_recv_urg() sets urg_rx_skip_pend on MSG_PEEK;
-  never cleared
-- [Low] The header comment for struct smc_connection::urg_rx_skip_pend in
-  net/smc/smc.h (lines 258-262) still says the flag means 'urgent oob…
+  read (task 65, cpu 1):
+   skb_peek include/linux/skbuff.h:2179
+   get_req drivers/infiniband/sw/rxe/rxe_resp.c:62
 
---
+Fixes: 8700e3e7c485 ("Soft RoCE driver")
+Reported-by: syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=96410bbea3c2f06f292f
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+v2: Hold the queue lock in get_req() instead of adding READ_ONCE() to
+    skb_peek()
 
-net/smc: skip the urgent byte when it is the next unread byte
+ drivers/infiniband/sw/rxe/rxe_resp.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-This patch makes smc_rx_recv_urg() set urg_rx_skip_pend whenever the
-reader has not yet passed the urgent byte. That includes the case where
-the urgent byte is the next unread byte, and zero-length reads. It also
-calls smc_rx_update_consumer() for any length, so the skip is applied and
-the sender waiting for its urgent data to be consumed does not stall.
-
-> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index fd58d4cb65943..0b68f1031ac28 100644
-> --- a/net/smc/smc_rx.c
-> +++ b/net/smc/smc_rx.c
-> @@ -345,12 +345,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
->  	valid = conn->urg_state == SMC_URG_VALID;
->  	if (valid) {
->  		byte = conn->urg_rx_byte;
-> -		if (len > 0) {
-> -			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> -			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> -					   &conn->urg_curs) > 1)
-> -				conn->urg_rx_skip_pend = true;
-> -		}
-> +		/* The reader has not passed the urgent byte: have
-> +		 * smc_rx_update_consumer() skip it once it is the next
-> +		 * unread byte.
-> +		 */
-> +		smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> +		if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +				   &conn->urg_curs) > 0)
-> +			conn->urg_rx_skip_pend = true;
-
-[Severity: Medium]
-Can urg_rx_skip_pend now get stuck at true?
-
-With this change the flag is set for any diff > 0 and any len, and it
-is still set when MSG_PEEK is given. In the MSG_PEEK case urg_state
-stays SMC_URG_VALID and smc_rx_update_consumer() is not called, so the
-peek just leaves the flag behind. Before this patch that needed
-len > 0 and diff > 1. Now a zero-length peek, or a peek where the
-urgent byte is the next unread byte, also sets it.
-
-The only place that clears the flag is the non-inline diff == 1
-branch in smc_rx_update_consumer(). It is not cleared in the
-SOCK_URGINLINE branch, at diff == 0, or in the diff < -1 branch that
-moves urg_state to SMC_URG_READ. So if the reader gets past urg_curs
-without hitting diff == 1 in the non-inline path, the flag stays set
-for the life of the connection.
-
-A possible sequence with a Linux peer:
-
-1. The receiver sets SO_OOBINLINE. The peer does a one-byte
-   send(MSG_OOB). Because the socket is inline, bytes_to_rcv still
-   counts the byte.
-
-2. The receiver clears SO_OOBINLINE and calls
-   recv(MSG_OOB | MSG_PEEK). diff is 1, so urg_rx_skip_pend is set,
-   but smc_rx_update_consumer() is not called.
-
-3. A normal recv() of one byte moves cons to urg_curs. diff is now 0,
-   and nothing clears the flag. The sender sees its RMB space come
-   back, clears urg_tx_pend and keeps sending.
-
-4. Later reads see diff < -1 and set urg_state to SMC_URG_READ, with
-   urg_rx_skip_pend still true.
-
-A non-Linux peer that sends regular data right after the urgent byte
-looks like it can get there too. After a recv(MSG_OOB | MSG_PEEK), a
-normal read can go from diff > 1 straight to diff < -1.
-
-Once the flag is stuck, every smc_rx_update_consumer() call from
-smc_rx_recvmsg() and smc_rx_pipe_buf_release() takes
-local_bh_disable() and bh_lock_sock(). On the hot receive path it
-then contends with smc_cdc_msg_recv() on sk_lock.slock.
-
-smc_curs_sdiff() also only looks at the wrap difference as an s16.
-Once cons has wrapped the RMB 65536 more times than the stale
-urg_curs, the difference can be 1 again. With a 16 KiB RMB that is
-about 1 GiB of data. smc_rx_update_consumer() would then skip a
-regular data byte without adjusting bytes_to_rcv, and SIOCATMARK in
-smc_ioctl() would report a mark that is not there.
-
-Should the flag only be set when MSG_PEEK is not given, like the
-urg_state update right below it? And should smc_rx_update_consumer()
-also clear it once cons reaches or passes urg_curs, in both the inline
-and non-inline paths?
-
-[Severity: Low]
-This isn't a bug, but the comment for urg_rx_skip_pend in struct
-smc_connection in net/smc/smc.h still gives the old meaning:
-
-net/smc/smc.h:
-	bool			urg_rx_skip_pend;
-						/* indicate urgent oob data
-						 * read, but previous regular
-						 * data still pending
-						 */
-
-The condition is now > 0 instead of > 1, and the len > 0 gate is gone. So
-the flag is also set when no regular data sits in front of the urgent
-byte, and for zero-length reads. As before, it is also set under
-MSG_PEEK.
-
-Should that comment be updated to match the new comment here?
-
->  		if (!(flags & MSG_PEEK))
->  			WRITE_ONCE(conn->urg_state, SMC_URG_READ);
->  	}
-
-[Severity: High]
-Can the stall from the commit message still happen if urg_state moves
-from SMC_URG_VALID to SMC_URG_NOTYET before recv(MSG_OOB) runs?
-
-The new urg_rx_skip_pend setter only runs inside if (valid). In
-smc_cdc_msg_recv_action(), a CDC with no new data but with
-urg_data_pending set overwrites the state. It does not check whether the
-previous urgent byte has been skipped yet:
-
-net/smc/smc_cdc.c:smc_cdc_msg_recv_action() {
-    ...
-	} else {
-		if (conn->local_rx_ctrl.prod_flags.write_blocked)
-			smc->sk.sk_data_ready(&smc->sk);
-		if (conn->local_rx_ctrl.prod_flags.urg_data_pending)
-			WRITE_ONCE(conn->urg_state, SMC_URG_NOTYET);
-	}
-    ...
-}
-
-On the sending side, smc_tx_sendmsg() sets the flag before it waits on
-urg_tx_pend. Nothing clears it when a MSG_DONTWAIT send returns -EAGAIN:
-
-net/smc/smc_tx.c:smc_tx_sendmsg() {
-    ...
-		if (msg->msg_flags & MSG_OOB)
-			conn->local_tx_ctrl.prod_flags.urg_data_pending = 1;
-
-		if (!atomic_read(&conn->sndbuf_space) || conn->urg_tx_pend) {
-			if (send_done)
-				return send_done;
-			rc = smc_tx_wait(smc, msg->msg_flags);
-    ...
-}
-
-Every later CDC from that side carries the flag, because
-smc_host_msg_to_cdc() and smcd_cdc_msg_send() copy
-local_tx_ctrl.prod_flags. One example is the consumer cursor update that
-smc_tx_consumer_update() sends when the sender reads data coming the
-other way.
-
-A possible sequence:
-
-1. The peer does a one-byte send(MSG_OOB). The receiver moves to
-   SMC_URG_VALID, and bytes_to_rcv does not count the byte.
-
-2. The peer calls send(MSG_OOB) again. urg_data_pending is set, and the
-   send blocks on urg_tx_pend or returns -EAGAIN.
-
-3. The peer reads our data and sends a consumer update CDC with an
-   unchanged prod cursor.
-
-4. smc_cdc_msg_recv_action() replaces SMC_URG_VALID with SMC_URG_NOTYET.
-
-5. Our recv(MSG_OOB) sees that urg_state is not SMC_URG_VALID in
-   smc_rx_recv_urg() and returns -EINVAL, so urg_rx_skip_pend is never
-   set.
-
-6. A normal recv() does not skip the byte either.
-   smc_rx_recvmsg_data_available() only skips when urg_state is
-   SMC_URG_VALID. smc_rx_update_consumer() only skips when urg_state is
-   SMC_URG_VALID or urg_rx_skip_pend is set.
-
-The urgent byte would then stay in front of local_tx_ctrl.cons for good.
-The peer's peer_rmbe_space never gets back to peer_rmbe_size, so this
-check in smc_cdc_msg_recv_action() never clears urg_tx_pend:
-
-	if (diff_cons && conn->urg_tx_pend &&
-	    atomic_read(&conn->peer_rmbe_space) == conn->peer_rmbe_size) {
-		/* urg data confirmed by peer, indicate we're ready for more */
-		conn->urg_tx_pend = false;
-
-The sender then stays in smc_tx_wait(), or keeps getting -EAGAIN.
-
-The same thing looks possible if regular data still sits in front of the
-urgent byte when the overwrite happens. The reader reads up to the byte
-and then stops.
-
-TCP handles a similar case in tcp_check_urg() by incrementing copied_seq
-past the old urgent byte when a new urgent pointer arrives.
-
-Would something similar be needed here? For example, the skip could be
-recorded when SMC_URG_VALID is replaced by SMC_URG_NOTYET, so that the
-stall this patch targets cannot come back through this path.
-
-[ ... ]
-
+diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw/rxe/rxe_resp.c
+index 02b16e2b49b8..776b46bf4aa1 100644
+--- a/drivers/infiniband/sw/rxe/rxe_resp.c
++++ b/drivers/infiniband/sw/rxe/rxe_resp.c
+@@ -58,13 +58,17 @@ static inline enum resp_states get_req(struct rxe_qp *qp,
+ 				       struct rxe_pkt_info **pkt_p)
+ {
+ 	struct sk_buff *skb;
++	unsigned long flags;
+ 
++	spin_lock_irqsave(&qp->req_pkts.lock, flags);
+ 	skb = skb_peek(&qp->req_pkts);
++	if (skb)
++		*pkt_p = SKB_TO_PKT(skb);
++	spin_unlock_irqrestore(&qp->req_pkts.lock, flags);
++
+ 	if (!skb)
+ 		return RESPST_EXIT;
+ 
+-	*pkt_p = SKB_TO_PKT(skb);
+-
+ 	return (qp->resp.res) ? RESPST_READ_REPLY : RESPST_CHK_PSN;
+ }
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206-b4-disp-7aa83bc6-v4-0-90de285008a0%40proton.me
+2.56.1
+
