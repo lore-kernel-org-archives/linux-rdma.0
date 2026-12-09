@@ -1,83 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832571;
-	b=vB81TUAl1a2fZsdDCchkYi+dL77eiOp2YyMLBQHo1qsvaK+qdfSx0+KjhEj+eWB/yoSV
-	 dZXZ7kVzam9G85us5lvjaaVBmLYn+Grf+6k1QDfwFhii9qONe0evJTBHX7oCzdCIu0y8c
-	 m3m27UQeRVGKJ9EmsqlL1BHLGpVuJPJ0CeW7N/cI0swE5coqM8/O/SFGcx9HKca1Ek4KT
-	 0Q8o/QSIoWwWPqx6q7/9rduyywERG9jXveze7+y7Y4OR9zaKh9zl+a071lMVBR+BFwGdn
-	 Fa1bZrouU4KYtEn3eaE7b9vOrbqMNEhFgymREYRqKVYvJY8zKqhiINrgWYzqGNXtPsw==
+	t=1796833497;
+	b=szmXE1Pcc1JRwLoUp+wa7QrejgShjJAdGa/nL0tFcGtNKJtY/83/oa8/vleW9Z2apWJn
+	 /jnWHc3H9hwvLvmRG0hI/UxAcs6hU/FQIHD+fcJS0ksQwK1Wj0JnDWO8nrTIzfj2uZAaH
+	 zdey36r4P7jB1uPoG/QwAxLgEe+15WIoRCMPEVCQ0gyyVBfZoHbkNFXSDbz7/ASd/FAL5
+	 IG6WXrMOdIVkFX4+8gRJzHlVinLP55//NxmatbGy/qrragcoCRnuoe8kaOBQJ5SAk5tke
+	 Fe7lSp8YEPTicrRMeMi6g/2hEqb8pNFiaXI6IkIPAihDaPYlSVMDygrjTzMFXUGWAZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832571;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TOEu2ePIzkDGkn30GAaY+Vocm+rjiyYBAG4fhZu99R0=;
-	b=FKV3cW+wMG9m1c4isQRmQdPkgJdXoY50VMG57BsmDmUxpfHhCwaSAbyGFDdB6YHz6LgV
-	 60OSWW/RhptfflRsrMur+34TGBDwRxCA86OF9cYvl1zu2NKhgKqdq7OhCh0rvoKGXhvFk
-	 KWD0hEhrWS7Rq3Ce0MEXcRS/UCQ+q7/Hj8W/M3e9N4oNcsWib3Tx1/kTodRtrs0DHMfK/
-	 WwLwItWjs/LCsZ0LqQcgO2QywYF9Wg55enVXsnXtnB5WhlLnh3ecJ5sR8A5MGIYgz6nPx
-	 AEhnNxuMi6PLrOpgp4BFDFaaDCm83NkmYrKT8YYZB3K+TZPDfAf3pW9Zj506GNsSz8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833497;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VEZ1D31qcLx1A8o+ySfXmZIcYL3X10LXMrsj/oEaE0g=;
+	b=ASeJjia+cxadz3mKWlPpeweHhc6lZy6jNNrtaFuSSr1E/0uKkpWreDaB8ksHyJpPIcv/
+	 YGnHDE+pksmAYPHKULlLJc/jOe+yAhJ6ZIsKl2Bj8VFbRh9z01HUEuMzyCrtrm0f/mE06
+	 FXgGowUKPgvZ/GmC1p/o85jlVf6omAOwwZVOau/9BGHwxnWWZNSLXJ6CSJnOOvVhrBjD4
+	 Ae8RaSwXClZ8JMHNwOvLgVDEXOlZxmpdnM/B790JBZ43BoZxgm4F/F4a2FOsMVjz246oR
+	 nwAvPpFNLv56zDpjn3O/70iIViXOLm5srLVw1IqHWW6P/jZdBK/tD88vA00rHlrN9lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=K+1weqbi;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnz84RBA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77961606A685;
-	Wed,  9 Dec 2026 16:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77961606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C133606A31D
+	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 16:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=K+1weqbi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796832568; bh=tzwFBGSTr1kQbWDpEToeOMjb0IopW9BJK2mTB9mcO/A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=K+1weqbiYT+LSpOBmdIjw79GYttOA3rcx40SOFFSDx/JFdZ/PdpSJ/N3Ev7hzpjvv
-	 a3hYzWlS2Sj/V2m05YmiieQYS+cTTPIzCxLi0I0O3PCT3BGpD52Jmg885x9cd14Rdm
-	 c97IRJwsdnTQRoMISRRswuqN3C3gcoLsD9yz8Zsjcx5gzeod/S+SgoSiSTUdwdPXlu
-	 NZzPqzsDzQME3DkZLaSJh1I3BcshH9F0/9rfEWliR1U7SxFgRcb9Bfkex1vqJUDJlC
-	 AzbJ39Lmzt9Q3Gc9u6uWGagAIwEDWkVLByE5Qo4ItX8XO3NmcXw7DFTmRQ34M3f8bG
-	 D7S+/9VyQtanQ==
-Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 7478B44C00D4;
-	Wed,  9 Dec 2026 17:09:28 +0100 (CET)
-From: Alexandre Cassen <acassen@corp.free.fr>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	=?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>
-Subject: [PATCH net-next v4 3/6] net/sched: cls_flower: match the GTP-U TEID
-Date: Wed,  9 Dec 2026 17:09:16 +0100
-Message-ID: <20261209160921.274900-4-acassen@corp.free.fr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209160921.274900-1-acassen@corp.free.fr>
-References: <20261209160921.274900-1-acassen@corp.free.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnz84RBA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAE0A1F0092B;
+	Wed,  9 Dec 2026 16:24:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796833496;
+	bh=VEZ1D31qcLx1A8o+ySfXmZIcYL3X10LXMrsj/oEaE0g=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=jnz84RBA29/YAptg1XHSjzw0B7tKlBamDNdE2DPvbmVgliVPVRpnY1rGV8/0Kub+4
+	 Ul1jYSWEtP54BRrSEizjY3kNuHT5ly72NiHU4UXHsYSeRrwfdQJz/8Xso87c5Rlnwn
+	 e6iICHIl9EH9fXMlF2gHqDTt8QWsHsh7O6R9Dt12FzdPx/4QzaiUpI9RsPoMklpDNd
+	 SH8ND6TmHDCFpwgA6Hp1Tvm5U552WSVc4qnw26izhMTZLBGJJsFveLcHpbMiRjxfut
+	 Dc4vmjaNlL7gxow7wNDvFLxB4HOWFsAxNHmpTlTdSSC/FnvE9Dov70cYnRyPsB93CK
+	 1e2a2hO277ANA==
+Message-ID: <sashiko-outbox-259160@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v4] net/rds: do not leave ic->i_cm_id pointing at a
+ freed cm_id
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Piyus Kedia" <piyus@iiitd.ac.in>, linux-rdma@vger.kernel.org
+In-Reply-To: <20261208162436.291968-1-piyus@iiitd.ac.in>
+References: <20261208162436.291968-1-piyus@iiitd.ac.in>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -87,142 +59,117 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 16:24:56 +0000
 
-RSS can't spread GTP-U traffic between a few endpoints. The outer headers
-barely vary. One flower rule per TEID does not scale either. Add a key for
-the GTP-U TEID with an optional mask. One rule then matches a block of
-TEIDs:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] RDMA/cma: rdma_destroy_id_and_clear() advertises unsound
+  lockless reader API
+- [Low] RDMA/cma: rdma_destroy_id_and_clear() omits free/locking
+  contract in doc
+--
 
-  tc filter add dev <dev> ingress protocol ip flower \
-      ip_proto udp dst_port 2152 gtpu_teid <teid>/<mask> action ...
+commit 1f94e02ea43e65e617b7060692dc2f542bf5b6b6
+Author: Piyus Kedia <piyus@iiitd.ac.in>
 
-enc_key_id is the key of a decapsulated tunnel. This key reads the GTP-U
-header of the packet as received, and software matches it too. It
-requires UDP destination port 2152, as spi requires ESP or AH. Any other
-packet reads a TEID of zero and would match a block holding zero.
+net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
 
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
----
- Documentation/netlink/specs/tc.yaml |  8 +++++++
- include/uapi/linux/pkt_cls.h        |  3 +++
- net/sched/cls_flower.c              | 35 +++++++++++++++++++++++++++++
- 3 files changed, 46 insertions(+)
+This commit adds rdma_destroy_id_and_clear() to clear the caller's pointer
+under handler_mutex before destroying the rdma_cm_id, and updates RDS to use
+it along with READ_ONCE()/WRITE_ONCE() on ic->i_cm_id and a NULL check in
+rds_ib_post_reg_frmr().
 
-diff --git a/Documentation/netlink/specs/tc.yaml b/Documentation/netlink/specs/tc.yaml
-index b6ccc645b0e3..c902699cc691 100644
---- a/Documentation/netlink/specs/tc.yaml
-+++ b/Documentation/netlink/specs/tc.yaml
-@@ -2908,6 +2908,14 @@ attribute-sets:
-         byte-order: big-endian
-         enum: flower-key-ctrl-flags
-         enum-as-flags: true
-+      -
-+        name: key-gtpu-teid
-+        type: u32
-+        byte-order: big-endian
-+      -
-+        name: key-gtpu-teid-mask
-+        type: u32
-+        byte-order: big-endian
-   -
-     name: flower-key-enc-opts-attrs
-     name-prefix: tca-flower-key-enc-opts-
-diff --git a/include/uapi/linux/pkt_cls.h b/include/uapi/linux/pkt_cls.h
-index 28d94b11d1aa..3e2094ba87d2 100644
---- a/include/uapi/linux/pkt_cls.h
-+++ b/include/uapi/linux/pkt_cls.h
-@@ -560,6 +560,9 @@ enum {
- 	TCA_FLOWER_KEY_ENC_FLAGS,	/* be32 */
- 	TCA_FLOWER_KEY_ENC_FLAGS_MASK,	/* be32 */
- 
-+	TCA_FLOWER_KEY_GTPU_TEID,	/* be32 */
-+	TCA_FLOWER_KEY_GTPU_TEID_MASK,	/* be32 */
-+
- 	__TCA_FLOWER_MAX,
- };
- 
-diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
-index 23eba4a00a94..e2cc4d624f74 100644
---- a/net/sched/cls_flower.c
-+++ b/net/sched/cls_flower.c
-@@ -80,6 +80,7 @@ struct fl_flow_key {
- 	struct flow_dissector_key_pppoe pppoe;
- 	struct flow_dissector_key_l2tpv3 l2tpv3;
- 	struct flow_dissector_key_ipsec ipsec;
-+	struct flow_dissector_key_gtpu gtpu;
- 	struct flow_dissector_key_cfm cfm;
- } __aligned(BITS_PER_LONG / 8); /* Ensure that we can do comparisons as longs. */
- 
-@@ -750,6 +751,8 @@ static const struct nla_policy fl_policy[TCA_FLOWER_MAX + 1] = {
- 							  TCA_FLOWER_KEY_ENC_FLAGS_POLICY_MASK),
- 	[TCA_FLOWER_KEY_ENC_FLAGS_MASK]	= NLA_POLICY_MASK(NLA_BE32,
- 							  TCA_FLOWER_KEY_ENC_FLAGS_POLICY_MASK),
-+	[TCA_FLOWER_KEY_GTPU_TEID]	= { .type = NLA_U32 },
-+	[TCA_FLOWER_KEY_GTPU_TEID_MASK]	= { .type = NLA_U32 },
- };
- 
- static const struct nla_policy
-@@ -843,6 +846,25 @@ static int fl_set_key_spi(struct nlattr **tb, struct fl_flow_key *key,
- 	return 0;
- }
- 
-+static int fl_set_key_gtpu(struct nlattr **tb, struct fl_flow_key *key,
-+			   struct fl_flow_key *mask,
-+			   struct netlink_ext_ack *extack)
-+{
-+	/* Any other packet reads a TEID of zero */
-+	if (key->basic.ip_proto != IPPROTO_UDP ||
-+	    key->tp.dst != htons(GTP1U_PORT) ||
-+	    mask->tp.dst != htons(U16_MAX)) {
-+		NL_SET_ERR_MSG(extack,
-+			       "GTP-U TEID requires UDP destination port 2152");
-+		return -EINVAL;
-+	}
-+
-+	fl_set_key_val(tb, &key->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID,
-+		       &mask->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID_MASK,
-+		       sizeof(key->gtpu.teid));
-+	return 0;
-+}
-+
- static int fl_set_key_port_range(struct nlattr **tb, struct fl_flow_key *key,
- 				 struct fl_flow_key *mask,
- 				 struct netlink_ext_ack *extack)
-@@ -2077,6 +2099,12 @@ static int fl_set_key(struct net *net, struct nlattr *tca_opts,
- 			return ret;
- 	}
- 
-+	if (tb[TCA_FLOWER_KEY_GTPU_TEID]) {
-+		ret = fl_set_key_gtpu(tb, key, mask, extack);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (tb[TCA_FLOWER_KEY_ENC_IPV4_SRC] ||
- 	    tb[TCA_FLOWER_KEY_ENC_IPV4_DST]) {
- 		key->enc_control.addr_type = FLOW_DISSECTOR_KEY_IPV4_ADDRS;
-@@ -2261,6 +2289,8 @@ static void fl_init_dissector(struct flow_dissector *dissector,
- 			     FLOW_DISSECTOR_KEY_L2TPV3, l2tpv3);
- 	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
- 			     FLOW_DISSECTOR_KEY_IPSEC, ipsec);
-+	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
-+			     FLOW_DISSECTOR_KEY_GTPU, gtpu);
- 	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
- 			     FLOW_DISSECTOR_KEY_CFM, cfm);
- 
-@@ -3651,6 +3681,11 @@ static int fl_dump_key(struct sk_buff *skb, struct net *net,
- 			    sizeof(key->ipsec.spi)))
- 		goto nla_put_failure;
- 
-+	if (fl_dump_key_val(skb, &key->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID,
-+			    &mask->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID_MASK,
-+			    sizeof(key->gtpu.teid)))
-+		goto nla_put_failure;
-+
- 	if ((key->basic.ip_proto == IPPROTO_TCP ||
- 	     key->basic.ip_proto == IPPROTO_UDP ||
- 	     key->basic.ip_proto == IPPROTO_SCTP) &&
--- 
-2.43.0
+> diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
+> index 337a49d1acf72..d3ced8c4e8236 100644
+> --- a/drivers/infiniband/core/cma.c
+> +++ b/drivers/infiniband/core/cma.c
+> @@ -2126,6 +2126,17 @@ void rdma_destroy_id(struct rdma_cm_id *id)
+>  }
+>  EXPORT_SYMBOL(rdma_destroy_id);
+> =20
+> +void rdma_destroy_id_and_clear(struct rdma_cm_id **idp)
+> +{
+> +	struct rdma_id_private *id_priv =3D
+> +		container_of(*idp, struct rdma_id_private, id);
+> +
+> +	mutex_lock(&id_priv->handler_mutex);
+> +	WRITE_ONCE(*idp, NULL);
+> +	destroy_id_handler_unlock(id_priv);
+> +}
+> +EXPORT_SYMBOL(rdma_destroy_id_and_clear);
+> +
+>  static int cma_rep_recv(struct rdma_id_private *id_priv)
+>  {
+>  	int ret;
 
+[Severity: Medium]
+Should RDMA core export rdma_destroy_id_and_clear() when it cannot make
+lockless reads of *idp safe against use-after-free?
+
+destroy_id_handler_unlock() calls _destroy_id(), which frees id_priv
+synchronously via kfree(id_priv) with no RCU grace period, refcount, or
+reader exclusion.  Any lockless reader that loads *idp before
+WRITE_ONCE(*idp, NULL) can still dereference freed memory:
+
+CPU0                                CPU1
+rds_ib_post_reg_frmr()              rds_ib_conn_path_shutdown()
+  i_cm_id =3D READ_ONCE(ic->i_cm_id)    rdma_destroy_id_and_clear(...)
+                                        mutex_lock(&id_priv->handler_mutex)
+                                        WRITE_ONCE(*idp, NULL)
+                                        destroy_id_handler_unlock(id_priv)
+                                          _destroy_id() -> kfree(id_priv)
+  ib_post_send(i_cm_id->qp, ...)  <-- use-after-free
+
+Exporting this helper bakes an unsound lockless-reader pattern into a
+permanent RDMA core API, and it breaks rdma_cm's convention of passing
+struct rdma_cm_id * by value by mutating caller-owned memory under CMA's
+internal handler_mutex.  Synchronizing RDS's FRMR paths against
+rds_ib_conn_path_shutdown() would close the use-after-free without adding
+this helper to RDMA core.
+
+> diff --git a/include/rdma/rdma_cm.h b/include/rdma/rdma_cm.h
+> index d639ff889e649..346c7b9b86fc1 100644
+> --- a/include/rdma/rdma_cm.h
+> +++ b/include/rdma/rdma_cm.h
+> @@ -168,6 +168,20 @@ struct rdma_cm_id *rdma_create_user_id(rdma_cm_event=
+_handler event_handler,
+>    */
+>  void rdma_destroy_id(struct rdma_cm_id *id);
+> =20
+> +/**
+> + * rdma_destroy_id_and_clear - Destroys an RDMA identifier and clears the
+> + *   caller's pointer to it.
+> + *
+> + * @idp: Where the caller keeps the identifier.
+> + *
+> + * *idp is set to NULL under the identifier's handler lock, in the same
+> + * critical section that stops further event callbacks: an event handler=
+ for
+> + * the identifier has either returned before the pointer is cleared or is
+> + * not called again.  Code that reads *idp without a lock sees NULL from=
+ then
+> + * on rather than a pointer to freed memory.
+> + */
+> +void rdma_destroy_id_and_clear(struct rdma_cm_id **idp);
+> +
+>  /**
+>   * rdma_restrict_node_type - Restrict an RDMA identifier to specific
+>   *   RDMA device node type.
+
+[Severity: Low]
+Does this kernel-doc omit the lifetime and locking preconditions of
+rdma_destroy_id_and_clear()?
+
+The comment advertises that lockless readers of *idp see NULL rather than a
+pointer to freed memory, without warning that _destroy_id() frees id_priv
+synchronously with no RCU grace period, so readers that loaded *idp before
+the clear still hit a use-after-free unless externally synchronized.
+
+It also leaves caller preconditions undocumented: *idp must be non-NULL and
+serialized against concurrent writers or destroyers (container_of(*idp, ...)
+runs before locking handler_mutex), and the function cannot be called from
+within the identifier's event handler callback.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208162436.2919=
+68-1-piyus@iiitd.ac.in?part=3D1
