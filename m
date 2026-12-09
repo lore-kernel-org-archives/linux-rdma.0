@@ -1,81 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796893;
-	b=Pt28znaklOLdFI0RUMCmq8v+nf+12SozZnbP2s2237W3srw932ppndUkZTQJvt2+W1Cv
-	 kbDSJl0e5kWSBHKS0Eec5/fsDfRsGKMHkV2UNcoTKdEQrHSpU9+JAD2zrl6amPIlXmUhe
-	 HiMRZNgjOYlVaH7mt0bM4ip0pwol/tTB38RrN+epYn9cqeETfczIFIhjawerQQ6XhDrmM
-	 MGrdFDgafmT2tQg52E8PJWfVsiUNxJY9Ug1mCS3F4akucRPoCoDZCTbyNfoxOdQVqlMPI
-	 my0/Fmt/zmmN6loIo+Z6MNNIsXYVlzzAFaUPrVQkWlyQiXPdPBOAw3XYK875oIA/pVg==
+	t=1796796911;
+	b=nTtmCHNWhUvj8/L1xuULd4y7zHMIPX3FHQ9HA+fvc0AUjtD8+9uPMnbUHELSwr2TBvzf
+	 ls9mbsMfDvTvu+Mqojy2reCVRQe8wB4KlwyqX8J3dzG18KPKqs98f9PavLI5y5WX6zHtL
+	 dqfdJEssVOeXa+MhfHK341MjMsRNbTEn74OTl0YiWUmXtUMYVo21diWHsLYkeMmRtB+l4
+	 gHW9YEn0WpwvMU86cWAzsgbqybRm1wddVc6OEPYG0/xrIJ2w3GJITXMwYMxbuL6sJ6e7K
+	 MBD0pdQh8BayGZRK4Al3CMy5YDGH9mkZ1T+eb4gdyXDLiEjyRZLvP4oyTz5NZqtfElA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796911;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=1lCOguxswMThdpild23o6hBh2Z9BWiRVXHiL+PpZU/0=;
-	b=3v1oRhvrpnOqo22Z6AOQTBeY2dAmWpHytuI/X3ixYWlN65fCkTHuDgI6o+Qo6gTkAkw6
-	 pp3pfx7v/Fjd5FMP2j4V1BmU4qAAV2hQ7ORfHFFv4x43VGY5Bp/hGgZpMraIOIWwcf48a
-	 hFIM0vNGr7qcePKd3FETnPFuvCyPw1F/hCnPDCHsGCO5qayMf7VGNkmMGtDaL19p/Tupo
-	 drLDChHY+jhlcA9ja6LXsIl4ynA3pyQf3Tokd53uKrF6g0jGNaQrpRA4BEZpGmwlGSCAU
-	 YUXmzEZg1a6k7OPLDms/fAayOneS2xDQSOTpyUH6Cvqn1AJ7WzkaHl4RJKkNHOXBOvw==
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=LmG4zYOz7bLUCMdu8GjMCUsbTTWzMk69neU+hUplFng=;
+	b=qEKfid2KfyifMLns7i5cURfvtzH7zBsUUP0blG1MfBTILFI7L+u6KASSvA0N3rZq5VMo
+	 vap7fvgON4rr7kREdCg5W/23Q4R3lYpwCJSUi2wKseuLYCzbwSmPROryCyKinFSmVXuRn
+	 nMV9xTedA7d/vZB6TV+dxPbp1GIVdSRkwA/Xi5Bh7NqT0KMoXbRVw2TTC41YCDc+zmUoD
+	 EzQWW3TtLsJhTkkKUQISfiqcjkkJ84pFYkIQLRu1PQDkKRbdmvXXx2Y+NU6X3m1SCLbrk
+	 54cCdGeMiPfG4ORJ5wtbEvB3tfoMQdEzdJm5vgwtYjaCWZocKxtsw5OHuJQ5/POVbkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VgVILWEc;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O77JY+1N;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFD0606A31D;
-	Wed,  9 Dec 2026 06:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFD0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B27606A320;
+	Wed,  9 Dec 2026 06:15:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B27606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VgVILWEc
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L06FD2046678;
-	Wed, 9 Dec 2026 06:14:32 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O77JY+1N
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L0Ab81906330;
+	Wed, 9 Dec 2026 06:15:04 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=1lCOgu
-	xswMThdpild23o6hBh2Z9BWiRVXHiL+PpZU/0=; b=VgVILWEcF9qKNIrcbMu4vu
-	uTx6f9su08UMPYcGSEC3O5w5/idyCKvk3sf31XyIhxaTQF0MO4LGD5OYNzDeQe9t
-	8CP5vMV6ttygBgjCR47AiOOPwJ0N4a/ZfO48UwxlEu4fmTZUOERDd/ix9nLtn4UL
-	2Jl4bB7j5Vto4IQnGf244HxBGuszrCNoj2/hlvMh8dRfzq8JMdCcWu2lBZJGVI6Y
-	XXDi+lInjymrfaG+CIJKisCrb0iara05udZ+pDl5Sz0Wn9aqZZ2RlTIvaIHd+02B
-	ZVtATbIeV44LBBiVMJ/hxVbK6XYlU4D6fwP8iIo2BXSUhYCzBIceCnBc8IzEWf2w
+	:message-id:mime-version:references:subject:to; s=pp1; bh=LmG4zY
+	Oz7bLUCMdu8GjMCUsbTTWzMk69neU+hUplFng=; b=O77JY+1NCIYBeIfMjxyDH0
+	OicCa9m2U8RkgRj7voRsvYC2yOlvZBluNMToM6tsIgCYvuOCg45qB9CEc1Vbxfgr
+	RgDeR2b6Sqnp/lggLVDv76Fut65mVoP0WeeLfS4b74airpCSKc8sMib2XiQxmeju
+	bSjPoIRR35jJRTBG2rv+2Q07z137oN1cTeRZ6zbxMTMfznmnp/wTlpyqZXd8cnLj
+	AE/31jDA353KZowiOaOp/4VjpP1Gcv0MoU+vOj+/rXK5Uxf2L0ph7udg+hXd3LXQ
+	atH3nc8eM/TaZKFymbTJYhiAE0OSB9ya7XPZ5yr/BB/gKCiY2tj4y33fYnqRoMlQ
 	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43a8ea-1
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4262u-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 06:14:31 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B92Thpq523722;
-	Wed, 9 Dec 2026 06:14:31 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6kksx-1
+	Wed, 09 Dec 2026 06:15:03 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B92V2tW3568503;
+	Wed, 9 Dec 2026 06:15:02 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84hf6r-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 06:14:31 +0000 (GMT)
+	Wed, 09 Dec 2026 06:15:02 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B96DZMq29229816
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B96F0WX62587188
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 06:13:35 GMT
+	Wed, 9 Dec 2026 06:15:00 GMT
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 50A4458061;
-	Wed,  9 Dec 2026 06:14:28 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id D31B158061;
+	Wed,  9 Dec 2026 06:14:59 +0000 (GMT)
 Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 066F95803F;
-	Wed,  9 Dec 2026 06:14:20 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id D601C58063;
+	Wed,  9 Dec 2026 06:14:51 +0000 (GMT)
 Received: from [9.39.25.42] (unknown [9.39.25.42])
 	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 06:14:19 +0000 (GMT)
-Message-ID: <489a91b3-c6b1-45b0-917f-7b6a78a102d1@linux.ibm.com>
-Date: Wed, 9 Dec 2026 11:44:18 +0530
+	Wed,  9 Dec 2026 06:14:51 +0000 (GMT)
+Message-ID: <6f51c486-e7c3-4d9e-aaa8-ce239ace5df4@linux.ibm.com>
+Date: Wed, 9 Dec 2026 11:44:50 +0530
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -86,8 +87,8 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4 3/8] net/smc: store each cursor once in
- smc_switch_cursor()
+Subject: Re: [PATCH net v4 4/8] net/smc: fix the failover catch-up across the
+ cursor wrap rollover
 To: hexlabsecurity@proton.me, "D. Wythe" <alibuda@linux.alibaba.com>,
         Paolo Abeni <pabeni@redhat.com>,
         "David S. Miller" <davem@davemloft.net>,
@@ -104,38 +105,39 @@ Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
         Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org,
         linux-kernel@vger.kernel.org
 References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
- <20261206-b4-disp-7aa83bc6-v4-3-90de285008a0@proton.me>
+ <20261206-b4-disp-7aa83bc6-v4-4-90de285008a0@proton.me>
 Content-Language: en-US
 From: Sidraya Jayagond <sidraya@linux.ibm.com>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-3-90de285008a0@proton.me>
+In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-4-90de285008a0@proton.me>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX9RWCFati7Igp
- qF8Qopd2GOvYyxO5xgccnDsbBYTvAfvmeoBxBHQcgHvwRvYCWjDCk16cuL2ePN/coPdRJy+db3h
- fixPQx0vlCUcOtg5P/kKHPj3OwQZ6l1cXmUzY0mJWfbpgag4wl4kPgIav+AsZL1T5fAYzBwRhKZ
- soPMGKFAzbeFWohFk18Wn7yW59hKHxI2CpYXKlqGHW/WLvVr9AKuHX7Gd+QBxhNv5mde8SLQ+3M
- bjB8iMlDask9HK7yAWD6e57HSx+hriWPbhbjUCo3q70FKtu6yDCLvmhgwmUmisX0kkjANQm/S6c
- 07cMOm55DB3h+n566wOFtgRhLbhoM/sBNjAFqWoB9y9BY/bfTGnaZyPygFleAOmLYqCXLmLe0hz
- +PLqXbXFAciOiNNuOPwmoJ0Yyh8Piq5dqgbZLY8WaTScA+TRAz6n6WjeZg5WtJRkMP/wCAD4rcJ
- UgL8zpL3EoO+7xRFzhA==
-X-Proofpoint-GUID: xE0iTpulvHuPQubFaclSoEy6t9b9J1vH
-X-Proofpoint-ORIG-GUID: RAms4spYDSicn736WQ5ORW1pkaKoSG0u
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b18f1c8 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX2FsJBIbMt8dT
+ 43Rowc5A3Hh32gE2h0pLVp6QH1LWTNWM2KNu2pZJprWKmmEbvMNykRMbfPWEjlUpWYeAoofdq9M
+ xzz1AjSEzcBOQ7WOe38DoWbPRTO0Y2gurS7I+axhO4D9J+LAiq3CWMD6K3ZLmd9JZI7U+1QqLAB
+ 0G10bdtUU1ASwxyPXVnkzmjyXzZ4oQCQ2X1d4Hd6ViwkVN+l7KiocCQ4eB9aM07Vfa+HaXv/WF3
+ BmQ7x25kqea44dIuO4TQ8xPlmaM1a1IHxAO5chDxwRjrovWZhUuGMEBRTrQeRqjjdp+AS7YjURb
+ 1xOGO9ucKOSzXrKYNPsmKmBa6h6rqS4QYm7ZeLXJpMnRr/T/w0kOjbWHteeaAPudOzYjF806SaP
+ 6DQ+Los+QpDyt0HCY2KaWNjsPpsZXgiKrMkfuex5+A9NR3Ii05lXD+a8xw7Dt2mPDUMYnyJEloy
+ 50KLa3LmZ3dQl/AgJJg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX0XFACXUyLCMS
+ lwkk/7vXo4L7ylpoEDmP/NnaUmQFxAjN5qZIUB0suoDj67+yfvX7JbnQPhKMpm0HOFMuf6gZnBE
+ DOcbsRdNRNyWTqegQUjRRt41yoeqvGI=
+X-Proofpoint-GUID: mAxZ9p6wfolANwmde9x_zfoOxT1Er2dJ
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b18f1e7 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=Gbe8TRwyPYOFa5_HTVYA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfXw2DKCc30xO3e
- wn3FPueFqOggNKzz+S4rVbo7Yrx06bCrTFDX3GnbQEWKCf7EFUb2uyWQfOnA1oTcQt5wPIvAOnY
- a95B1ENxr2Ywh0HmesMOFGofgRB/IMY=
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=9R54UkLUAAAA:8
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=0lSy9TE7-mqai0hDyHAA:9 a=QEXdDO2ut3YA:10
+ a=YTcpBFlVQWkNscrzJ_Dz:22
+X-Proofpoint-ORIG-GUID: boU38IGUMNo39F0NfySsmkM3IO3vZNAW
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090020
 
@@ -144,96 +146,102 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
 On 06/12/26 12:51 pm, Bryam Vargas via B4 Relay wrote:
 > From: Bryam Vargas <hexlabsecurity@proton.me>
 > 
-> smc_switch_cursor() rewinds tx_curs_sent and local_tx_ctrl.prod, then
-> advances them and the two fin cursors in place with smc_curs_add(),
-> which updates count and wrap in separate steps. smc_tx_prepared_sends()
-> reads tx_curs_sent without send_lock or the socket spinlock, e.g. from
-> smc_close_stream_wait(): a cursor caught between the wrap increment and
-> the reduction of the count reads as nothing left to send, and close()
-> stops waiting while data is still queued.
+> smc_switch_cursor() orders the peer's consumer cursor against
+> local_tx_ctrl_fin with smc_curs_comp(), which misorders them across the
+> 65535 -> 0 rollover of the u16 wrap. A consumer cursor that is behind
+> reads as ahead: the catch-up can credit sndbuf_space for bytes never
+> sent and tell the peer they are in its RMB, so the next send() can copy
+> past the end of the send buffer. One that is ahead reads as behind and
+> the catch-up is skipped. With a send buffer larger than the peer's RMB,
+> the catch-up can also be short once the peer is more than one RMB past
+> local_tx_ctrl_fin, and the connection then stalls.
 > 
-> Compute the cursors on local copies and store each of them once with
-> smc_curs_copy(), as smc_tx_rdma_writes() does.
-> 
-> Keep the store of tx_curs_sent before the credit to sndbuf_space, as it
-> is now: smc_tx_sendmsg() can take that space while the switch runs, and
-> smc_tx_prepared_sends() needs tx_curs_prep within one send buffer of
-> tx_curs_sent.
+> Use the signed cursor distance, advance the RMB cursors across any
+> number of wraps, and bound the catch-up by tx_curs_prep: a conforming
+> peer has read no further, and, unlike tx_curs_sent, no failover
+> rewinds it. A forged consumer cursor is taken off the wire with no
+> check against what was sent; the bound also caps what it can add to
+> sndbuf_space.
 > 
 > Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
-> Closes: https://lore.kernel.org/all/sashiko-outbox-215218@kernel.org/
+> Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261029-b4-disp-33001ace-v8-0-f9bb96e17827%40proton.me?part=4
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 > ---
->  net/smc/smc_core.c | 46 ++++++++++++++++++++++++++--------------------
->  1 file changed, 26 insertions(+), 20 deletions(-)
+>  net/smc/smc_cdc.h  | 12 ++++++++++++
+>  net/smc/smc_core.c | 16 +++++++++++-----
+>  2 files changed, 23 insertions(+), 5 deletions(-)
 > 
+> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
+> index 74e675407410..27d24a893e87 100644
+> --- a/net/smc/smc_cdc.h
+> +++ b/net/smc/smc_cdc.h
+> @@ -13,6 +13,7 @@
+>  #define SMC_CDC_H
+>  
+>  #include <linux/kernel.h> /* max_t */
+> +#include <linux/math64.h>
+>  #include <linux/atomic.h>
+>  #include <linux/in.h>
+>  #include <linux/compiler.h>
+> @@ -97,6 +98,17 @@ static inline void smc_curs_add(int size, union smc_host_cursor *curs,
+>  	}
+>  }
+>  
+> +/* smc_curs_add() for a value that may exceed size */
+> +static inline void smc_curs_advance(unsigned int size,
+> +				    union smc_host_cursor *curs, u32 value)
+> +{
+> +	u64 count = (u64)curs->count + value;
+> +	u32 rem;
+> +
+> +	curs->wrap += div_u64_rem(count, size, &rem);
+> +	curs->count = rem;
+> +}
+> +
+>  /* Copy cursor src into tgt */
+>  static inline void smc_curs_copy(union smc_host_cursor *tgt,
+>  				 union smc_host_cursor *src,
 > diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-> index fb9f6a4eb683..303c31db3529 100644
+> index 303c31db3529..a32f676b19f8 100644
 > --- a/net/smc/smc_core.c
 > +++ b/net/smc/smc_core.c
-> @@ -1054,35 +1054,41 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
+> @@ -1054,9 +1054,9 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
 >  			     struct smc_wr_buf *wr_buf)
 >  {
 >  	struct smc_connection *conn = &smc->conn;
-> -	union smc_host_cursor cons, fin;
-> +	union smc_host_cursor cons, prod, sent;
+> -	union smc_host_cursor cons, prod, sent;
+> +	union smc_host_cursor cons, prep, prod, sent;
 >  	int rc = 0;
-> -	int diff;
-> +	int diff = 0;
+> -	int diff = 0;
+> +	s64 diff;
 >  
 >  	conn->tx_switch_gen++;	/* completions of earlier sends: no credit */
-> -	smc_curs_copy(&conn->tx_curs_sent, &conn->tx_curs_fin, conn);
-> -	smc_curs_copy(&fin, &conn->local_tx_ctrl_fin, conn);
-> -	/* set prod cursor to old state, enforce tx_rdma_writes() */
-> -	smc_curs_copy(&conn->local_tx_ctrl.prod, &fin, conn);
-> +	/* The cursors of the connection have readers outside send_lock and
-> +	 * the socket spinlock: work on copies and store each cursor once.
-> +	 */
-> +	smc_curs_copy(&sent, &conn->tx_curs_fin, conn);
-> +	smc_curs_copy(&prod, &conn->local_tx_ctrl_fin, conn);
+>  	/* The cursors of the connection have readers outside send_lock and
+> @@ -1065,14 +1065,20 @@ static int smc_switch_cursor(struct smc_sock *smc, struct smc_cdc_tx_pend *pend,
+>  	smc_curs_copy(&sent, &conn->tx_curs_fin, conn);
+>  	smc_curs_copy(&prod, &conn->local_tx_ctrl_fin, conn);
 >  	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
+> +	smc_curs_copy(&prep, &conn->tx_curs_prep, conn);
 >  
-> -	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
-> -		/* cons cursor advanced more than fin, and prod was set
-> -		 * fin above, so now prod is smaller than cons. Fix that.
-> +	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &prod) < 0) {
-> +		/* cons cursor advanced more than fin: the peer has read
-> +		 * that far, so resend from there and count it as confirmed.
-> +		 */
-> +		diff = smc_curs_diff(conn->peer_rmbe_size, &prod, &cons);
-> +		smc_curs_add(conn->sndbuf_desc->len, &sent, diff);
-> +		smc_curs_add(conn->peer_rmbe_size, &prod, diff);
-> +		smc_curs_copy(&conn->tx_curs_fin, &sent, conn);
-> +		smc_curs_copy(&conn->local_tx_ctrl_fin, &prod, conn);
-> +	}
-> +	/* set the sent and prod cursors to the resend's start, enforce
-> +	 * tx_rdma_writes()
+> -	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &prod) < 0) {
+> +	/* cons comes off the wire: go no further than tx_curs_prep, which
+> +	 * a conforming peer has not read past and no failover rewinds. That
+> +	 * also keeps diff within one send buffer for smc_curs_add().
 > +	 */
-> +	smc_curs_copy(&conn->tx_curs_sent, &sent, conn);
-> +	smc_curs_copy(&conn->local_tx_ctrl.prod, &prod, conn);
+> +	diff = min(smc_curs_sdiff(conn->peer_rmbe_size, &prod, &cons),
+> +		   smc_curs_sdiff(conn->sndbuf_desc->len, &sent, &prep));
 > +	if (diff > 0) {
-> +		/* after tx_curs_sent is stored: a sender that takes this
-> +		 * space moves tx_curs_prep, which has to stay within one
-> +		 * send buffer of tx_curs_sent
+>  		/* cons cursor advanced more than fin: the peer has read
+>  		 * that far, so resend from there and count it as confirmed.
 >  		 */
-> -		diff = smc_curs_diff(conn->peer_rmbe_size, &fin, &cons);
-> -		smc_curs_add(conn->sndbuf_desc->len,
-> -			     &conn->tx_curs_sent, diff);
-> -		smc_curs_add(conn->sndbuf_desc->len,
-> -			     &conn->tx_curs_fin, diff);
-> -
->  		smp_mb__before_atomic();
->  		atomic_add(diff, &conn->sndbuf_space);
->  		smp_mb__after_atomic();
-> -
-> -		smc_curs_add(conn->peer_rmbe_size,
-> -			     &conn->local_tx_ctrl.prod, diff);
-> -		smc_curs_add(conn->peer_rmbe_size,
-> -			     &conn->local_tx_ctrl_fin, diff);
+> -		diff = smc_curs_diff(conn->peer_rmbe_size, &prod, &cons);
+>  		smc_curs_add(conn->sndbuf_desc->len, &sent, diff);
+> -		smc_curs_add(conn->peer_rmbe_size, &prod, diff);
+> +		smc_curs_advance(conn->peer_rmbe_size, &prod, diff);
+>  		smc_curs_copy(&conn->tx_curs_fin, &sent, conn);
+>  		smc_curs_copy(&conn->local_tx_ctrl_fin, &prod, conn);
 >  	}
->  	/* recalculate, value is used by tx_rdma_writes() */
->  	atomic_set(&smc->conn.peer_rmbe_space, smc_write_space(conn));
 > 
 
 Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
