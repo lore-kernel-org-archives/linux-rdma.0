@@ -1,76 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782125;
-	b=ujO2C3+Sm8UmyYkIjmf+3iCfli1lwyf2YsJoZeGPLdZrxZpagBqyFOUiAVUaNLqoEQZg
-	 wmdoDwacokSyWpx1nEl2npUw0FE4dt8vZ75QOxXznriIUz1MBgjS9V8CnB4lJRrx2xFX4
-	 UD5R18qDCLbYoz001EL0+38wXY8nyUnAgPMboZ1sPmk76em7NWeF7ShfxfC7bUVdB2JVu
-	 7Q4uxVpv92xDNQH1e40MWyCwQg+0x0TyEvOGizGg2d3pqBCWeOxZCYqLgRtacGFZZc6rO
-	 BqTaAnRr1wbe2hJawcbVo55ABKbiqVagBFreN4rM7mb8pgkJpiRTlSDE/kqVdCYIgLg==
+	t=1796782738;
+	b=mzawzShYPPfOI/ClfDWN4ORhsa2P/Gq7YPAQKxbndqzv1LFy+1NYLYEmNKoVW61c//rT
+	 l8uVVdfX92vNL0CkwLkfNea7yWG4O7UNoRN8euFBX5eSt5ok2RiLBSRWy5E4SmJG8gSyE
+	 GJBdpZwUzJyKx+RZxqvCcfYZeFg0CobUDPpHS4jglcbrFPFH9jvGrt8Jzh73+sslAWcvT
+	 lnEng5N8Jwj26+uVjRWVtwenk3zO4/bQ4LAJtv6h6Z6HhHZF3MLeH8n02oP7IWEeIOGIh
+	 RmqNken6BpukxYQ4I/3+cVS0Y01+eGiJFXMTo4FkkWxL5FZBzo8TELMvqVGfrIE1PsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782738;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zkGn73ZxJdBDNdYxKQAyJe9/FY023ueZz+DI3vPjCac=;
-	b=ip8U5vavHRnF3xnXnmzjsscXo5LkhYVsqMRjk+0M2XZMm/ehK+Pi1Qt0Js7tfwvqqARl
-	 4h7AsU30Wl91isFijMWaV1ZhGZ6WMa0UjB1U86f2hylqLGSbi54JOSpBLR+f+6awKZAMt
-	 GLHJTlcM/x7tUNgDfatlnFSMVyOFJVMV9KtUWYGGNCjlmnSYtQFFzrqr1XfBJqHy1JaCZ
-	 Pj+mozv/J67bddoFLGxu54Knlr0LIbIZL7dZ9qU9qZfaIBu+4ftIx+as9hF71oYUqvHmG
-	 WUSxqfzrKUDuZMK/tn/gtJFJkualAY7RKvJcFNwlmbuUAxh/tU8C9sKIggdBkRMaWMQ==
+	bh=B9GuQMifNnUnh3g5YkWDmm9USYoIV5YcMpLA0VLpuzw=;
+	b=ATLzT6L4GtIeFa076FOpyMPQpC5vOoleX2vXFP7Jt9pXz9QdbS168xj+p6tdszkp3eOp
+	 MZmOe6LH57gzY3soY1wgewWGlxqT62QdT0AF7MsfbwF8m4awJnd1mcMvpdtQlbMy39pjD
+	 5tcsY9b6EFpaNQYKIMUaYJ7qnSEzD++hOcF4X0Z/JWgKbuYpiWQ/Y5fxfK4iTGIKUJImx
+	 p95X+ZUy5HoR4RDQjaLTptgs/aIZQikVZSwzRUo26lzYUEc9eyIDAjGmsgCFr5R2rwMP9
+	 giqXUU3p9rKG1AcrobRy5L6s/ECjmpGPar2XI2G/ScqWSl8YNTK3xK6rl48bLwzXSmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TWB38kYs;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kg0DkDHz;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7EA606A31D
-	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 02:08:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D7EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EC1606A320
+	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 02:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2EC1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TWB38kYs
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f5844e383so93858685a.1
-        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 18:08:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kg0DkDHz
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33fb4680717so934157eec.1
+        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 18:18:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796782124; x=1797386924; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zkGn73ZxJdBDNdYxKQAyJe9/FY023ueZz+DI3vPjCac=;
-        b=TWB38kYs+biRxQYHFoax0+cZf9pqidspDiYiqM/19IYgCUD13RtX8DlpVIBHk0+cN0
-         41Dv0p27hAiM8C/9BFOqeWR8pZXuXdsmQEH8mgp4jwbUMf5GyemAm/uDEIbTgtO66x5h
-         lHnZZHyv1EVZwjnxJ0oHoIY43VzawingIBBuZdVIgAC61KDf7E1UI1qO7+MrzJrmiDcI
-         tcxBTgIhLXi1t8p+dX9QRsZTdzNI56PVpDjeCrL8UfziQKamVRWefiSok3AxGK7SIdUF
-         ZGrqu46Yjz0DxwYq4RjuHpLmon1iXx/rRhFMLMeZi0dEUnvFeXYWx/3aUJ5BiF0iEzba
-         GY9g==
+        d=gmail.com; s=20260707; t=1796782737; x=1797387537; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B9GuQMifNnUnh3g5YkWDmm9USYoIV5YcMpLA0VLpuzw=;
+        b=Kg0DkDHz4MRrgyotKhlpADx3MZxCTbaVFd6ZS0xZ7jSvmu+S9xXHg5mwHK4comUIPa
+         a8Qr0NoeivK9kGJwcCGbGnlEWAaL3yzkETTt/3Gw6qDDIoqGMt155EM0kKsqIpOyQBWB
+         lXzbpBAYSHfv/wy1dF87x5n3gapo5+AIhAjalvSXOK+oT0m8rRTnhOTzXlDuy+/UXLRf
+         BEZe9KVmAwmkGiqARs/kEoyfIaCiiWRt9xxL3WV/pKlHLDMCJ3Bwm/fBCqondCkiOScB
+         Khda9uV1IkQJl7zaXWUSx2cAX2Bifk/lTL8a/kkvArsQDE4lnizndseHVkGy+JG+bksW
+         9u6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796782124; x=1797386924;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zkGn73ZxJdBDNdYxKQAyJe9/FY023ueZz+DI3vPjCac=;
-        b=wGGrstrGjS+ksv9fQW7NYlpkDuxQEXsyQjfdb/YVqIMEj8s0y8NP3q+3a1ED1/r5p6
-         m2VN+tUKBxBDeDRppkOnWLa415CDbvP1obYOMravuW1zpOqsUwCvkgimpR5HkDOWaQkC
-         u0GoaOgIxpquGtKEqYk3skezBm7gZmc0YJ/P8BeEkN22H0lSZM6h5EAxCD9Sz3qtrP+6
-         bcmmnqYgdSHRgZkRbH1JpSj6yO6JfuE3/0V3BB5Emmevqi5xxadM/8BcxRFD55qZsVnT
-         bxg79nEbuqCpODwVsdkMU9DgJwIvgebO7UJfEdSMsugQOJNpRzOPojL/ogr1tzRsveKA
-         jVkw==
-X-Forwarded-Encrypted: i=1; AL+hErGUQ+2YUXVhXaJWGWe9bRlBZJT5prOxLV8cPNl9Tjef4Chf0L16+f7Rv6y/sX/70tzJZUkFZFkXUBEB@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dZlSB8oBhuBOM2IYpEK38Nh5J8Nwp1FcVvHf3YlekE7YEFLX4
-	++SoznYR4bGG2B8CXXrHo+avzp4I6e/khoYPjRFKA3WdLE0O52RHnaU46LFSNfcYGtcm5FxNVsG
-	1LVam85iEpQ==
-X-Received: from qkod9.prod.google.com ([2002:a05:620a:1669:b0:946:7d9:9d53])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:d8e:b0:949:6476:91da
- with SMTP id af79cd13be357-94ac2f68cbdmr258593485a.31.1796782123902; Tue, 08
- Dec 2026 18:08:43 -0800 (PST)
-Date: Tue, 08 Dec 2026 21:08:43 -0500
-In-Reply-To: <179630022795.3146.4180735893350917415@kernel.org>
+        d=1e100.net; s=20260707; t=1796782737; x=1797387537;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B9GuQMifNnUnh3g5YkWDmm9USYoIV5YcMpLA0VLpuzw=;
+        b=Iro7tA6pxwzo2cUEIZwSTeYK5U8arQ30/2xhebUhBcAdZuRc/UxgIt76GFuavaQT32
+         omcjYnysa0zbGRr1SHXW7dBBKgXhH2ij+Rzs+xi1d9i3LqGQ8tYcFdj2g+rFQ2WSHYYa
+         wsGvql83IeXPspJdPeFNC8aLcecOO+YahbFUBVuv35m9nQbM5ghZ0kOrhYusKrhKWt6E
+         O4Ktz36LaUpPH/DHOq/r31l61xsHEM2GeITQQOyrxl8Y86P7VsMB0f1EftassB+ViwPC
+         jJ7t9DlHnyXEOP0RwxkD4pIdN2L1Obh5652ZbA3MZjvLfQF2Ay4UHOhITOw68OFnbYW9
+         B/0Q==
+X-Forwarded-Encrypted: i=1; AL+hErFnRFbCquldeDeMVRpVpPq0TvLYJo59A+35xhGl+tb9XtPOIDnqMp0x6J0kGtK1oHL/G/e2/Zy4WJPT@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqzlpBtVb1MQbKdnIdfF9T4vyrMAhjKqbxGGEQrEy+wKc85/CV
+	QKVqWGCAhYgyXdqGB1Hm27Ocam/IuNoitGDRNapcEY1M6hdRP3+4PrdR
+X-Gm-Gg: AZFdTZe2SXZy8HXuCOeUiU4F1OrN23z3IUvJ1fW2eYHnpYUfb4C+YosvrM8tVCxxXUS
+	/8zQouJCcvtHJQYtNXW3tdUJEIkqiEFlF1+/yT3nk7nXCMaBQkI1JBZ9Z9VJiqqSmlHQaqbc91f
+	WuPGEyUeZ7UI+DHM5n+10L7wp28Z4U5T09UL/RFZKAVsVn8Ni+5veXUG0OyWp93MGPdTMBpX/UD
+	p5sz24yKkj1FyRRKntTHCUeV+nKGJSxuSFiBriPPEggXJQFmc4jmJpw0IsR0PyHg5ZqMElVpNrK
+	Mzz7l+x7WVp1/jovYmm5FMSOq4JyavcExhyY4Vxf8CsGszZwU+vTKXuMB2M6Xp5/y+ZvxfSuleP
+	JXTLfbPSqnBsiNXjIB03qZ8Gd5fePCNmObbk9Pn2Vsbb6nIEhojUJgCxzW9V9wDAsM0OcyQ2HWz
+	t1wYpwACLnWyNfaBND6wqnR2maxmdnFWMJGrR9EhkJj4/48xpY5ftXF/f3mlRk8mcwMOxvN2TQb
+	DJ8iogxPIRjZ0gnt2tiUmKgkKqu8FTB29BOCIoLXpMHt7ylZi1zp4dAKTSe7HA4luT+VJ77NHWV
+	KOYCsFr/C+ULzgCRURn9vsTv4zXf
+X-Received: by 2002:a05:7300:8247:b0:387:307c:faa2 with SMTP id 5a478bee46e88-389bc3b8b01mr1300273eec.38.1796782736942;
+        Tue, 08 Dec 2026 18:18:56 -0800 (PST)
+Received: from ubuntu.. ([2405:201:8026:213e:d3b7:c0af:e2f2:3d92])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befdf9b1sm2923067eec.27.2026.12.08.18.18.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 18:18:56 -0800 (PST)
+From: mdshahid03@gmail.com
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	Mohammad Shahid <mdshahid03@gmail.com>,
+	stable+noautosel@kernel.org
+Subject: [PATCH net-next] net/mlx4: fix error propagation in mlx4_load_one()
+Date: Wed,  9 Dec 2026 07:48:36 +0530
+Message-ID: <20261209021836.8543-1-mdshahid03@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -79,133 +100,100 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202121422.3422569-1-tariqt@nvidia.com> <179630022795.3146.4180735893350917415@kernel.org>
-Message-ID: <willemb.13e7e16e1d0c3@google.com>
-Subject: Re: [PATCH net] net/mlx5e: Fix the missing WQE count of large
- striding RQs
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
-	willemb@google.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org, 
-	linux-rdma@vger.kernel.org, mbloch@nvidia.com, saeedm@mellanox.com, 
-	saeedm@nvidia.com, tariqt@mellanox.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] The commit message says "The ICOSQ is already sized for the
->   UMR WQEs of the whole RQ, so posting them in one refill fits." That=E2=
-=80=A6
->=20
-> --
->=20
-> net/mlx5e: Fix the missing WQE count of large striding RQs
->=20
-> This commit widens the missing WQE count and loop counter in
-> mlx5e_post_rx_mpwqes(), and the umr_in_progress, umr_last_bulk and
-> umr_completed fields of struct mlx5e_rq, from u8 to u16. Before this, the
-> u8 truncation limited each striding RQ to 255 posted WQEs even when the
-> ring was configured larger.
->=20
-> > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/=
-net/ethernet/mellanox/mlx5/core/en_rx.c
-> > index 1586cb2404c01..63ac293bfceb4 100644
-> > --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
->=20
-> [ ... ]
->=20
-> > @@ -933,11 +933,11 @@ static void mlx5e_reclaim_mpwqe_pages(struct mlx5=
-e_rq *rq, int head,
-> >  INDIRECT_CALLABLE_SCOPE bool mlx5e_post_rx_mpwqes(struct mlx5e_rq *rq)
-> >  {
-> >  	struct mlx5_wq_ll *wq =3D &rq->mpwqe.wq;
-> > -	u8  umr_completed =3D rq->mpwqe.umr_completed;
-> > +	u16 umr_completed =3D rq->mpwqe.umr_completed;
-> >  	struct mlx5e_icosq *sq =3D rq->icosq;
-> >  	bool reclaimed =3D false;
-> >  	int alloc_err =3D 0;
-> > -	u8  missing, i;
-> > +	u16 missing, i;
->=20
-> [Severity: Medium]
-> The commit message says:
->=20
->   The ICOSQ is already sized for the UMR WQEs of the whole RQ, so posting
->   them in one refill fits.
->=20
-> Now that missing and i are u16, mlx5e_post_rx_mpwqes() can post up to
-> RQ size - 1 UMRs in a single refill. Before, the u8 capped that at 255.
-> Is the ICOSQ sizing really enough to cover this?
->=20
-> In mlx5e_build_icosq_log_wq_sz() in en/params.c, the comment asks for
-> (PAGE_SIZE - (max WQE size - MLX5_SEND_WQE_BB)) useful bytes per page.
-> The code does this instead:
->=20
-> 	useful_space =3D PAGE_SIZE - mlx5e_get_max_sq_wqebbs(mdev) + MLX5_SEND_W=
-QE_BB;
->=20
-> mlx5e_get_max_sq_wqebbs() returns a count of WQEBBs (up to 16), not
-> bytes. With 4K pages that makes useful_space 4144, which is larger than
-> PAGE_SIZE.
->=20
-> So the estimate reserves no room for the page-edge NOPs that
-> mlx5e_icosq_get_next_pi() inserts. For 10-WQEBB UMRs that is 4 NOPs per
-> 64-WQEBB page, about 6.7% overhead. This calculation dates back to commit
-> 0b9c86c78586c2. The 255 in-flight cap has been hiding it until now.
->=20
-> Neither mlx5e_alloc_rx_mpwqe() nor mlx5e_xsk_alloc_rx_mpwqe() checks for
-> room in the ICOSQ. Both just advance sq->pc and write sq->db.wqe_info[pi]=
-.
->=20
-> c->rq and c->xskrq share c->icosq, and both can be refilled from empty in
-> the same NAPI poll. Two paths lead there:
->=20
->   mlx5e_xsk_disable_locked()
->     mlx5e_activate_rq(&c->rq);   /* while the XSK RQ is still active */
->=20
->   mlx5e_rx_reporter_err_icosq_cqe_recover()
->     re-activates both RQs
->=20
-> I could not find a valid configuration that actually overflows.
-> Power-of-two rounding and mlx5e_mpwrq_validate_xsk() seem to keep the
-> footprint within the ICOSQ. The margins are thin, though. For example,
-> with non-ECPF, 4K pages, umr_wqebbs =3D 10 and an XSK RQ twice the size o=
-f
-> the regular RQ, the worst case is about 4081 of 4096 WQEBBs.
->=20
-> What if some device capability combination does go over? Then pc - cc
-> would exceed the ICOSQ size, and in-flight UMR WQEs and wqe_info[]
-> entries would be overwritten. mlx5e_poll_ico_cq() could also credit
-> umr_completed to the wrong RQ, and this could underflow the u16:
->=20
-> 	rq->mpwqe.umr_in_progress -=3D umr_completed;
->=20
-> Would it make sense to fix the useful_space calculation, so that the max
-> WQE size is in bytes, before full-ring refills rely on it? Or should the
-> commit message be reworded so it does not depend on that sizing?
->=20
-> >  	u16 head;
-> > =20
-> >  	if (unlikely(!test_bit(MLX5E_RQ_STATE_ENABLED, &rq->state)))
->=20
-> --=20
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261202121422.3422569-1-tariqt%40nvidia.com
+From: Mohammad Shahid <mdshahid03@gmail.com>
 
-PTAL at this Sashiko finding
+Several error paths in mlx4_load_one() can jump to cleanup
+labels without setting err to failuare value.
+
+When mlx4_check_dev_cap() rejects a VF configuration, its
+return value is not propagated at two call sites. As a result
+err can remain zero even though device initialization is
+being aborted.
+
+Similarly, When SRIOV_VALID_STATE() fails in the non-SYS_EQS
+path mlx4_load_one() jumps to err_sriov without setting err.
+
+Propagate the return value from mlx4_check_dev_cap() at both
+call and set err to -EINVAL when SR-IOV state validation fails.
+
+Discovery:
+-The original missing error propagation was reported by
+Clang Static Analyzer.
+-Follow-up Sashiko analysis identified
+additional error paths in mlx4_load_one() with the same issue
+
+Testing:
+-Ran Clang static Analyzer on the mlx4 driver. No warning
+directly identified the modified error-propagation sites.
+-mlx4 source compilation with LLVM succeeded.
+
+-Hardware testing of the legacy SR-IOV error paths was
+not performed.
+
+Fixes: de966c592802 ("net/mlx4_core: Support more than 64 VFs")
+Fixes: 7ae0e400cd93 ("net/mlx4_core: Flexible (asymmetric) allocation of EQs and MSI-X vectors for PF/VFs")
+Cc: stable+noautosel@kernel.org # untested fix to unlikely driver error path
+
+Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
+---
+ drivers/net/ethernet/mellanox/mlx4/main.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c b/drivers/net/ethernet/mellanox/mlx4/main.c
+index 036135df23bf..32920f7a72a1 100644
+--- a/drivers/net/ethernet/mellanox/mlx4/main.c
++++ b/drivers/net/ethernet/mellanox/mlx4/main.c
+@@ -3331,10 +3331,6 @@ static u64 mlx4_enable_sriov(struct mlx4_dev *dev, struct pci_dev *pdev,
+ 	return dev_flags & ~MLX4_FLAG_MASTER;
+ }
+ 
+-enum {
+-	MLX4_DEV_CAP_CHECK_NUM_VFS_ABOVE_64 = -1,
+-};
+-
+ static int mlx4_check_dev_cap(struct mlx4_dev *dev, struct mlx4_dev_cap *dev_cap,
+ 			      int *nvfs)
+ {
+@@ -3344,7 +3340,7 @@ static int mlx4_check_dev_cap(struct mlx4_dev *dev, struct mlx4_dev_cap *dev_cap
+ 	    requested_vfs >= 64) {
+ 		mlx4_err(dev, "Requested %d VFs, but FW does not support more than 64\n",
+ 			 requested_vfs);
+-		return MLX4_DEV_CAP_CHECK_NUM_VFS_ABOVE_64;
++		return -EINVAL;
+ 	}
+ 	return 0;
+ }
+@@ -3505,7 +3501,8 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
+ 				goto err_fw;
+ 			}
+ 
+-			if (mlx4_check_dev_cap(dev, dev_cap, nvfs))
++			err = mlx4_check_dev_cap(dev, dev_cap, nvfs);
++			if (err)
+ 				goto err_fw;
+ 
+ 			if (!(dev_cap->flags2 & MLX4_DEV_CAP_FLAG2_SYS_EQS)) {
+@@ -3519,6 +3516,7 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
+ 				dev->flags = dev_flags;
+ 				if (!SRIOV_VALID_STATE(dev->flags)) {
+ 					mlx4_err(dev, "Invalid SRIOV state\n");
++					err = -EINVAL;
+ 					goto err_sriov;
+ 				}
+ 				err = mlx4_reset(dev);
+@@ -3540,7 +3538,8 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
+ 				goto err_fw;
+ 			}
+ 
+-			if (mlx4_check_dev_cap(dev, dev_cap, nvfs))
++			err = mlx4_check_dev_cap(dev, dev_cap, nvfs);
++			if (err)
+ 				goto err_fw;
+ 		}
+ 	}
+-- 
+2.43.0
+
