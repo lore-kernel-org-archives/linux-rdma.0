@@ -1,81 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802605;
-	b=xn2sItuUS26VIEpDjRR0x5uVDpw+cmNkW/RM4A7SYs+eYLv7+T4D8Bm55c0NmUF8tLSW
-	 Ezu5WfDjK9pl76/tCbPq1xgLss4vLY4qQpYj5bBqF7fPUzGKSgl8A4W/4/k7IHAsqdxnC
-	 wFlhm8fpoDqiUr2FcclQ649tKuGtfVcE9mEsPHrUqHlJeQ+6Lsm1nsqLJ2/qge3Yk1xev
-	 dfWqRCvA9e8t0KXDwoErqY3s0f/6c7QEsCJpdlKzWLxmIOAdDwZvy4JKHsfF0lwsM85u+
-	 xOwB81n2YIIitbBl/WJrwc8hAOiVOgv/i+B8JPHIfPelF1HdFjB8zh/Z1ir4Do6wjdQ==
+	t=1796802836;
+	b=dA00DaAqVNYY68BWRD/K8cQBJFYzkr7PYN7uUum8hrky54UhhSrzZS2TY7nhdnaxtjqZ
+	 xPIigBIMyZ1+A2IUeFv2VMMTpcELqPh8SspIR8130WngZK18fncinQ9RqomQBbfQnd7ED
+	 l+1UDpVkySH5BCE+EYjsDq85xJHBIGbRSUO2zUBiIhfl6buRSgLch6ZFaYZ05mWmglnZp
+	 Id4RGmXBrrhcYNcnYYxY32WvAr57tBH0Q25SyEmMK7FsREy7wlyKRswJxH+XTsKE+5mJg
+	 21IBOtMm9k4XFO5DwfW5/MKXXSaDOtf6GgcMFS8r9+BJMLDY66VY5Vu2Nwns4g38gaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802605;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:User-Agent:X-Originating-IP:X-ClientProxiedBy;
-	bh=qvCsarUIIdcpOr4L/EdLDWHyIB6Rlae5UjujbssuxFM=;
-	b=1yp4avx5rO++PfFLrJFzjTIHNasmT2FOILjnL/4fMGLz+LaIOh8iPMG+O5loVB1IK7z5
-	 C2FohJJ/DbF69gBaD+qhCSdUNUnAylnRixDpn8d0wzqdRPn3xWeI7hKIXsDdHGGL9LwgP
-	 ucO/Q40knSNY2KK4dVYFFq4QHNcgz7JiylyH97XoDtWO6FeuQaEJOxXEaEFVcHrW0hCY8
-	 eRgxrFpt/RffU5E27XDk1F4J7r9UWPM3U7jwVQSbSc3mxT2ZRzi6jkE7Z2PhqNExxf2Dg
-	 gToMbyU3Q23s6BqA/4EJDHUUR4JFIgtWU6IvNaI96C9oIMU//52mXCu9/BeTOcKoobQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802836;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
+	 Message-ID:Date:Subject:From:To:Cc:Content-Type;
+	bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
+	b=roz/BESVN8/lbHjNyty2c0YtXB6qiilPnHMkK3RYROktA0+DgBjmoMOqcgRLHknt9mG0
+	 Pe5VwPhl7E/FAQl8E0X74tFNg4Cx30JXTh4MNaVGa4Loc+117m8LBqqjnvFKSs2ah1LjC
+	 jmpDL4ek+ftJOOq9ojpPPN+aOFCvrB6nk4LsHkV2d+ZvER/vaXXPN+loZla1cgEoWTzzU
+	 eXkIbPGT1sJJOt6CszjZk/K0Xe8xqHvFBOsuKHLjt9/jXr4gXPwl6nLb27bhPYaJAn89o
+	 o1wNVQBNUaLeNq6nK9fK7Vmdp2nqIQg+z1HDfk11/Ewqion+x3KMqP9b116nMhIKr3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=hISpWcbt;
-	arc=none smtp.remote-ip=52.35.192.45
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aOz/1UFL";
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6746606A330
-	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 07:50:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6746606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8331E606A32D
+	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 07:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8331E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=hISpWcbt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOz/1UFL
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4ba0e4ca606so262493fac.2
+        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 23:53:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796802604; x=1828338604;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=qvCsarUIIdcpOr4L/EdLDWHyIB6Rlae5UjujbssuxFM=;
-  b=hISpWcbtxhhPmMZfAVozI6TazSmWSEd2Yawbuxet+0MJuNiZA4hdyzam
-   8lk8uVL0Q//JIeG3feMT5+BE3+rpd4nvcEKxWexCE6tJ7WR1Gg/nRdLza
-   Inh/ZWSA3KpptABqxdSV0vlst9JW9a/AyBmfIqEi37eDDsZDHHrZYNZ98
-   xUuEj+A8j3NGaPUydqaIOh11aBSDKPzcmTbrIGSh+YJwJKTo7hHOuIwjE
-   g7j9cQcZ6yifTI+fTOsX+JlVbt/2mpUcHrrHLlBOXRxi4+IdAuJow6n3X
-   nvgHr+4J8uRDsrF5dzBAsn/QHwDs2eiFdhJG5zLyUE2Z86zfWVSJiOyNA
-   w==;
-X-CSE-ConnectionGUID: AyXtJp6GTsuep4Rw2+8ffg==
-X-CSE-MsgGUID: Bc52qGwIQW+SHBNhKmq2Ug==
-X-IronPort-AV: E=Sophos;i="6.29,87,1794873600"; 
-   d="scan'208";a="36121233"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:50:02 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:23619]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id a362e87e-83c1-4398-9647-309eab6d72e0; Wed, 9 Dec 2026 07:50:02 +0000 (UTC)
-X-Farcaster-Flow-ID: a362e87e-83c1-4398-9647-309eab6d72e0
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 9 Dec 2026 07:50:01 +0000
-Received: from dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com
- (10.253.103.172) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Wed, 9 Dec 2026
- 07:50:01 +0000
-Date: Wed, 9 Dec 2026 07:49:58 +0000
-From: Michael Margolin <mrgolin@amazon.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <linux-rdma@vger.kernel.org>
-Subject: Re: [PATCH for-next 2/7] RDMA/core: Allow work requests to trigger
- Completion Actions
-Message-ID: <20261209074958.GB7800@dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com>
-References: <20261208163818.18476-1-mrgolin@amazon.com>
- <20261208163818.18476-3-mrgolin@amazon.com>
- <sashiko-outbox-257113@kernel.org>
+        d=gmail.com; s=20260707; t=1796802835; x=1797407635; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:date:message-id:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
+        b=aOz/1UFL3miNIdDxMSMD/bFXq9g0Ii5r61Zqg53l77hPWTH3KbqQFLOt8nkG/kw9I3
+         U7T4/CVeaMsyjFRsLfZ6rkqT/u4X39vQiQqQ77188VH1DdK7e/s3iNPftz6IM+rGtxRW
+         YGau1Xn95mAUHuaIV2z7tMYg/HvcBs539TTwZwkee/1EnoayIsID6/d6wXnisD3x+m6p
+         V9DoEVNE1LVHWxXYP1vwI0+W2TMTAV6QYPr7GshtoSzTn+XSJqwQzmtOQNLFmXNKTMWp
+         uYUAA4Rv3RG1CwTyvggUehpjO+m9uwiIujvEldGG4wYEmYihTQdM3PgTtq+SWVRTIsGd
+         tXKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796802835; x=1797407635;
+        h=content-type:cc:to:from:subject:date:message-id:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
+        b=d12S+BZawNFQ4DOjcEXq2ClIv+fVIgdmcI1KwinIH+Sjwq2QfkgtFPUGqIn9ncZ6Mi
+         NDsmX5SjmFV7Xfx5tic6vJVu+jzRYJ5az7HC2+f7bFtJmG11xIWBOXMnDt3f3fKADkPp
+         dtbTE7YC54z5mvtzvZzuMQ2nslQMbVFMtf2ncDb2XxaHUh3TXm5+b7ao+z52LM6dE9kZ
+         l3ffCiAJy+2IRzJZbzhOooWFksiclfPEFvqcol0V2Cui9+6ecBwUYUCs6qS+xH/Coc0x
+         Glnv6UBGgamal5VKHCTbJYNnqrtC6rNS/QcP7pN/gE+kRFqKOXd2YPaUwiCxuU71VCdQ
+         E0jA==
+X-Forwarded-Encrypted: i=1; AL+hErE2DTJ+tqBUdTIiU3HOltf663Z88BPOupXEaxQejkI2F/8dbMJ9Ph/IRZTOa3PyplOYwKGD1c5lCwCa@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6A4soH4wvewx0r00aDcIOVIZYneG8B8XOK+6WtidJxJ1RLcbE
+	GjAgT5zSCq3vIWW2di1BRtlrh49kOAWLniyQUBRBdx6BcDAwMBw6fjJ7X/Z3noAqaR7A3rFo5xY
+	6ZeY=
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -85,83 +71,72 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-257113@kernel.org>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-Received: by 2002:a05:6870:b2ea:b0:49e:59ea:71f3 with SMTP id
+ 586e51a60fabf-4f514c65531mr1052991fac.40.1796802835254; Tue, 08 Dec 2026
+ 23:53:55 -0800 (PST)
+Message-ID: <autogen-java-8fd83f72-7f69-4fc7-939c-834f4481f127@google.com>
+Date: Wed, 09 Dec 2026 07:53:55 +0000
+Subject: Re: [PATCH net v6] net/smc: serialize clcsock release against CDC
+ receive path
+From: Qican Ma <goonsomeway@gmail.com>
+To: sashiko-bot@kernel.org
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, 
+	sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com, 
+	guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com, 
+	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-On Tue, Dec 08, 2026 at 04:56:32PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] RDMA/core: COMP_CNTR_CREATE still requires qp_attach_comp_action
-> --
-> 
-> commit 82ad604a81a8feb6863d489c3c5e44dc06dfd324
-> Author: Michael Margolin <mrgolin@amazon.com>
-> 
-> RDMA/core: Allow work requests to trigger Completion Actions
-> 
-> This commit adds the UVERBS_METHOD_COMP_ACTION_WR_TRIGGER_ENABLE method and
-> comp_action_wr_trigger_enable driver op so work requests on QPs of a PD can
-> trigger completion actions, and exposes work-request trigger capabilities
-> through UVERBS_METHOD_QUERY_COMP_ACTION_CAPS.
-> 
-> > diff --git a/drivers/infiniband/core/uverbs_std_types_comp_action.c b/drivers/infiniband/core/uverbs_std_types_comp_action.c
-> > index 1c97e785f533b..26f73845ed61d 100644
-> > --- a/drivers/infiniband/core/uverbs_std_types_comp_action.c
-> > +++ b/drivers/infiniband/core/uverbs_std_types_comp_action.c
-> 
-> [ ... ]
-> 
-> > @@ -121,6 +123,32 @@ static int UVERBS_HANDLER(UVERBS_METHOD_COMP_CNTR_READ)(struct uverbs_attr_bundl
-> >  	return uverbs_copy_to(attrs, UVERBS_ATTR_COMP_CNTR_READ_RESP_VALUE, &value, sizeof(value));
-> >  }
-> >  
-> > +static int UVERBS_HANDLER(UVERBS_METHOD_COMP_ACTION_WR_TRIGGER_ENABLE)(
-> > +	struct uverbs_attr_bundle *attrs)
-> > +{
-> > +	struct ib_comp_action *ca =
-> > +		uverbs_attr_get_obj(attrs, UVERBS_ATTR_COMP_ACTION_WR_TRIGGER_ENABLE_HANDLE);
-> > +	struct ib_pd *pd =
-> > +		uverbs_attr_get_obj(attrs, UVERBS_ATTR_COMP_ACTION_WR_TRIGGER_ENABLE_PD_HANDLE);
-> > +	int ret;
-> > +
-> > +	if (!ca->device->ops.comp_action_wr_trigger_enable)
-> > +		return -EOPNOTSUPP;
-> 
-> [Severity: Low]
-> Should UVERBS_METHOD_COMP_CNTR_CREATE stop unconditionally requiring
-> qp_attach_comp_action now that work requests can trigger completion counters?
-> 
-> Right now it still rejects counter creation whenever qp_attach_comp_action is
-> NULL:
-> 
-> drivers/infiniband/core/uverbs_std_types_comp_action.c:UVERBS_HANDLER(UVERBS_METHOD_COMP_CNTR_CREATE)() {
->     ...
-> 	if (!ib_dev->ops.create_comp_cntr ||
-> 	    !ib_dev->ops.destroy_comp_action ||
-> 	    !ib_dev->ops.qp_attach_comp_action)
-> 		return -EOPNOTSUPP;
->     ...
-> }
-> 
-> A driver that implements create_comp_cntr, destroy_comp_action, and
-> comp_action_wr_trigger_enable without qp_attach_comp_action would fail every
-> counter creation with -EOPNOTSUPP, making work-request-triggered counters
-> unusable.
-> 
-> Both UVERBS_METHOD_QP_ATTACH_COMP_ACTION and
-> UVERBS_METHOD_COMP_ACTION_WR_TRIGGER_ENABLE already check their own op
-> pointers, so requiring at least one of the two (or dropping the trigger op
-> check from creation) would avoid blocking such drivers.
+Hi,
 
-Agree with this point but that's not an issue today and can be changed
-any time. If there is v2, I'll drop this check.
+Thank you for the careful review. The re-queue window you describe is
+real, and the code facts are accurate: smc_cdc_msg_validate() neither
+checks conn->freed nor holds bh_lock_sock(&smc->sk), and
+smc_lgr_unregister_conn() runs after the cancel_work_sync() inside
+smc_conn_free(), so the connection remains discoverable throughout the
+cancel.
 
-Michael
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261208163818.18476-1-mrgolin@amazon.com?part=2
+I would argue, however, that this is exactly the pre-existing deadlock
+pattern the commit message already disclaims, rather than a regression
+introduced by this patch:
+
+" The pre-existing deadlock pattern in the remaining smc_conn_free()
+   callers is unchanged by this patch and deserves its own fix."
+
+In unpatched mainline, every smc_conn_free() caller (smc_close.c:159,
+smc_close.c:171, smc_close.c:454, af_smc.c:1020) runs cancel_work_sync()
+while holding lock_sock(), and a peer can re-queue abort_work through
+the failover validation path at any time while the connection is still
+registered. The resulting lock_sock()-vs-cancel_work_sync() deadlock
+exists identically with or without this patch; nothing in v5/v6 widens
+that window.
+
+The scope of the cancel added in __smc_release() is narrower and
+specific: v4 moved smc_conn_free() ahead of the clcsock release, which
+removed the lock-drop window that previously allowed an *already
+queued* abort_work to make progress and complete before the cancel.
+Canceling first with the lock dropped restores that pre-v4 timing for
+work that was queued before release. It does not claim to close the
+re-queue race, which is a separate, older problem.
+
+It is also worth noting that the suggested partial fixes do not fully
+close the window either: gating smc_cdc_msg_validate() on
+READ_ONCE(conn->freed) still leaves the small race between re-acquiring
+lock_sock() and conn->freed being set at the top of smc_conn_free(),
+during which a re-queued work can start and block on the lock. A
+complete fix requires structural changes - unregistering the connection
+from lgr->conns_all before canceling, and reworking the lookup lifetime
+so that in-flight handlers cannot reference a connection that is being
+torn down. That is precisely the direction of Mahanta Jambigi's
+net-next series ("net/smc: fix clcsock lifetime vs asynchronous
+paths"), and merging a partial version of it into this stable-targeted
+fix would both expand the patch beyond the minimal stable scope and
+collide with that work.
+
+If there is interest, I am happy to follow up with a separate patch
+for the re-queue/unregister ordering once the dust settles on the
+net-next lifetime rework, since that is where the durable fix belongs.
+
+Thanks,
+Qican Ma
