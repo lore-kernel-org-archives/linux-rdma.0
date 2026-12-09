@@ -1,58 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796781314;
-	b=R7aqb3UfRekfuMknqU4XrUczNOE8f9pC03+v4vgeTZYshdBg2WOy22ay+rZh8EWN7I29
-	 Cp77QLZRIVAGmY2sFOF/YfdtlXP2C8nCchJ9cFnUAbBzvTtRJ1i1FMxpSXGPqheBc50at
-	 mJ5DmJpOf6RBLFozYy0OgqULAaKRpjk68PPrOlDbRpRBi//ASlAFVL+JQZlLymyqe5qhE
-	 XzZNtIWmKju80LdmnYStHlZ1TkXguf3h7ueTvNz0qKWlhbt1NgI7UlTYxInHL69cVkgBf
-	 7RFDs2LkyLPganrIniffikDY3nh1XM+2iyy6iB/lScjLAaPryxGJgXXaZI8TOd1FE1Q==
+	t=1796782125;
+	b=ujO2C3+Sm8UmyYkIjmf+3iCfli1lwyf2YsJoZeGPLdZrxZpagBqyFOUiAVUaNLqoEQZg
+	 wmdoDwacokSyWpx1nEl2npUw0FE4dt8vZ75QOxXznriIUz1MBgjS9V8CnB4lJRrx2xFX4
+	 UD5R18qDCLbYoz001EL0+38wXY8nyUnAgPMboZ1sPmk76em7NWeF7ShfxfC7bUVdB2JVu
+	 7Q4uxVpv92xDNQH1e40MWyCwQg+0x0TyEvOGizGg2d3pqBCWeOxZCYqLgRtacGFZZc6rO
+	 BqTaAnRr1wbe2hJawcbVo55ABKbiqVagBFreN4rM7mb8pgkJpiRTlSDE/kqVdCYIgLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781314;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DO5u6cMTVBJ2orWoHOtAx2K3+wv12TuK5Fa+t2Xm6J8=;
-	b=N4UhzbK53e/EtXNZ3mTK9bihZHDr8DLoL9CYKrGuKq2o4LpEu8/1AR17xav/iQwYu8bj
-	 e0xQkGCp1Xj02WNEBd0at7GF0WiElFM1xQXXDsIkgdOMFWrid13XdVDRoldCGWCX3ips8
-	 7F/USEKAMrj07SlIBLCOdCISN/MLvFtMACeokhMqOIRjpcwj4NT5R3ytbmdvjgXxNGNP6
-	 1W/CkP/2vdOhLgUT9cKNmy1fouFVKY/TxdnNiwXWaoWWhllgEL7Bg3F9OmtPZbAzFnie7
-	 Zi0QweCVAvKWNRvuM0QqNtgowM85WYloDDwX3RYUQInOY9au3lIx9Z2pPnEwI9s7dhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782125;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zkGn73ZxJdBDNdYxKQAyJe9/FY023ueZz+DI3vPjCac=;
+	b=ip8U5vavHRnF3xnXnmzjsscXo5LkhYVsqMRjk+0M2XZMm/ehK+Pi1Qt0Js7tfwvqqARl
+	 4h7AsU30Wl91isFijMWaV1ZhGZ6WMa0UjB1U86f2hylqLGSbi54JOSpBLR+f+6awKZAMt
+	 GLHJTlcM/x7tUNgDfatlnFSMVyOFJVMV9KtUWYGGNCjlmnSYtQFFzrqr1XfBJqHy1JaCZ
+	 Pj+mozv/J67bddoFLGxu54Knlr0LIbIZL7dZ9qU9qZfaIBu+4ftIx+as9hF71oYUqvHmG
+	 WUSxqfzrKUDuZMK/tn/gtJFJkualAY7RKvJcFNwlmbuUAxh/tU8C9sKIggdBkRMaWMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQG1c04d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TWB38kYs;
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA68606A31D;
-	Wed,  9 Dec 2026 01:55:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7EA606A31D
+	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 02:08:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D7EA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQG1c04d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C55BD1F0092B;
-	Wed,  9 Dec 2026 01:55:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796781314;
-	bh=DO5u6cMTVBJ2orWoHOtAx2K3+wv12TuK5Fa+t2Xm6J8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KQG1c04dam9I0vY2SLFtihLbsZVDGK8ewsdm/Tof/yVk15YbS2L406SXm87SNXi3Z
-	 uWyVH6NaSHSwL+cpL27YGVLA0B3BjFbXPPnSYAHlRbUbgu+QB0/M/vWlOPJ5uqAxsq
-	 rUIt1YVQ7ojk9AgpsjhyTHDo1rNWP3tRY++WsAEz1u/5Jv4ZoaooZb3H92TbDMXvhG
-	 a+iY0gN8jjgriXSzFgAhjgTh4KEBsg1nr39uOEAz2vhgslNtXzv8ChTJ451Hgdn22b
-	 qODdRD3nCsnxoE22GJp0LoukU4B1X6s5feKxfGRUySJ5skQyyldE5FTZ6cZr8WdUSV
-	 LZw71H9yuCe1g==
-Message-ID: <sashiko-outbox-257817@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v6] net/smc: serialize clcsock release against CDC
- receive path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qican Ma" <goonsomeway@gmail.com>
-Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <179669490097.11644.9133115418925062106@gmail.com>
-References: <179669490097.11644.9133115418925062106@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TWB38kYs
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f5844e383so93858685a.1
+        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 18:08:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796782124; x=1797386924; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zkGn73ZxJdBDNdYxKQAyJe9/FY023ueZz+DI3vPjCac=;
+        b=TWB38kYs+biRxQYHFoax0+cZf9pqidspDiYiqM/19IYgCUD13RtX8DlpVIBHk0+cN0
+         41Dv0p27hAiM8C/9BFOqeWR8pZXuXdsmQEH8mgp4jwbUMf5GyemAm/uDEIbTgtO66x5h
+         lHnZZHyv1EVZwjnxJ0oHoIY43VzawingIBBuZdVIgAC61KDf7E1UI1qO7+MrzJrmiDcI
+         tcxBTgIhLXi1t8p+dX9QRsZTdzNI56PVpDjeCrL8UfziQKamVRWefiSok3AxGK7SIdUF
+         ZGrqu46Yjz0DxwYq4RjuHpLmon1iXx/rRhFMLMeZi0dEUnvFeXYWx/3aUJ5BiF0iEzba
+         GY9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796782124; x=1797386924;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zkGn73ZxJdBDNdYxKQAyJe9/FY023ueZz+DI3vPjCac=;
+        b=wGGrstrGjS+ksv9fQW7NYlpkDuxQEXsyQjfdb/YVqIMEj8s0y8NP3q+3a1ED1/r5p6
+         m2VN+tUKBxBDeDRppkOnWLa415CDbvP1obYOMravuW1zpOqsUwCvkgimpR5HkDOWaQkC
+         u0GoaOgIxpquGtKEqYk3skezBm7gZmc0YJ/P8BeEkN22H0lSZM6h5EAxCD9Sz3qtrP+6
+         bcmmnqYgdSHRgZkRbH1JpSj6yO6JfuE3/0V3BB5Emmevqi5xxadM/8BcxRFD55qZsVnT
+         bxg79nEbuqCpODwVsdkMU9DgJwIvgebO7UJfEdSMsugQOJNpRzOPojL/ogr1tzRsveKA
+         jVkw==
+X-Forwarded-Encrypted: i=1; AL+hErGUQ+2YUXVhXaJWGWe9bRlBZJT5prOxLV8cPNl9Tjef4Chf0L16+f7Rv6y/sX/70tzJZUkFZFkXUBEB@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dZlSB8oBhuBOM2IYpEK38Nh5J8Nwp1FcVvHf3YlekE7YEFLX4
+	++SoznYR4bGG2B8CXXrHo+avzp4I6e/khoYPjRFKA3WdLE0O52RHnaU46LFSNfcYGtcm5FxNVsG
+	1LVam85iEpQ==
+X-Received: from qkod9.prod.google.com ([2002:a05:620a:1669:b0:946:7d9:9d53])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:d8e:b0:949:6476:91da
+ with SMTP id af79cd13be357-94ac2f68cbdmr258593485a.31.1796782123902; Tue, 08
+ Dec 2026 18:08:43 -0800 (PST)
+Date: Tue, 08 Dec 2026 21:08:43 -0500
+In-Reply-To: <179630022795.3146.4180735893350917415@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,92 +79,133 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:55:13 +0000
+Mime-Version: 1.0
+References: <20261202121422.3422569-1-tariqt@nvidia.com> <179630022795.3146.4180735893350917415@kernel.org>
+Message-ID: <willemb.13e7e16e1d0c3@google.com>
+Subject: Re: [PATCH net] net/mlx5e: Fix the missing WQE count of large
+ striding RQs
+From: Willem de Bruijn <willemb@google.com>
+To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
+	willemb@google.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org, 
+	linux-rdma@vger.kernel.org, mbloch@nvidia.com, saeedm@mellanox.com, 
+	saeedm@nvidia.com, tariqt@mellanox.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] net/smc: __smc_release() abort_work cancel still races with
-  smc_conn_free()
---
+netdev-bot+sashiko@ wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [Medium] The commit message says "The ICOSQ is already sized for the
+>   UMR WQEs of the whole RQ, so posting them in one refill fits." That=E2=
+=80=A6
+>=20
+> --
+>=20
+> net/mlx5e: Fix the missing WQE count of large striding RQs
+>=20
+> This commit widens the missing WQE count and loop counter in
+> mlx5e_post_rx_mpwqes(), and the umr_in_progress, umr_last_bulk and
+> umr_completed fields of struct mlx5e_rq, from u8 to u16. Before this, the
+> u8 truncation limited each striding RQ to 255 posted WQEs even when the
+> ring was configured larger.
+>=20
+> > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/=
+net/ethernet/mellanox/mlx5/core/en_rx.c
+> > index 1586cb2404c01..63ac293bfceb4 100644
+> > --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+>=20
+> [ ... ]
+>=20
+> > @@ -933,11 +933,11 @@ static void mlx5e_reclaim_mpwqe_pages(struct mlx5=
+e_rq *rq, int head,
+> >  INDIRECT_CALLABLE_SCOPE bool mlx5e_post_rx_mpwqes(struct mlx5e_rq *rq)
+> >  {
+> >  	struct mlx5_wq_ll *wq =3D &rq->mpwqe.wq;
+> > -	u8  umr_completed =3D rq->mpwqe.umr_completed;
+> > +	u16 umr_completed =3D rq->mpwqe.umr_completed;
+> >  	struct mlx5e_icosq *sq =3D rq->icosq;
+> >  	bool reclaimed =3D false;
+> >  	int alloc_err =3D 0;
+> > -	u8  missing, i;
+> > +	u16 missing, i;
+>=20
+> [Severity: Medium]
+> The commit message says:
+>=20
+>   The ICOSQ is already sized for the UMR WQEs of the whole RQ, so posting
+>   them in one refill fits.
+>=20
+> Now that missing and i are u16, mlx5e_post_rx_mpwqes() can post up to
+> RQ size - 1 UMRs in a single refill. Before, the u8 capped that at 255.
+> Is the ICOSQ sizing really enough to cover this?
+>=20
+> In mlx5e_build_icosq_log_wq_sz() in en/params.c, the comment asks for
+> (PAGE_SIZE - (max WQE size - MLX5_SEND_WQE_BB)) useful bytes per page.
+> The code does this instead:
+>=20
+> 	useful_space =3D PAGE_SIZE - mlx5e_get_max_sq_wqebbs(mdev) + MLX5_SEND_W=
+QE_BB;
+>=20
+> mlx5e_get_max_sq_wqebbs() returns a count of WQEBBs (up to 16), not
+> bytes. With 4K pages that makes useful_space 4144, which is larger than
+> PAGE_SIZE.
+>=20
+> So the estimate reserves no room for the page-edge NOPs that
+> mlx5e_icosq_get_next_pi() inserts. For 10-WQEBB UMRs that is 4 NOPs per
+> 64-WQEBB page, about 6.7% overhead. This calculation dates back to commit
+> 0b9c86c78586c2. The 255 in-flight cap has been hiding it until now.
+>=20
+> Neither mlx5e_alloc_rx_mpwqe() nor mlx5e_xsk_alloc_rx_mpwqe() checks for
+> room in the ICOSQ. Both just advance sq->pc and write sq->db.wqe_info[pi]=
+.
+>=20
+> c->rq and c->xskrq share c->icosq, and both can be refilled from empty in
+> the same NAPI poll. Two paths lead there:
+>=20
+>   mlx5e_xsk_disable_locked()
+>     mlx5e_activate_rq(&c->rq);   /* while the XSK RQ is still active */
+>=20
+>   mlx5e_rx_reporter_err_icosq_cqe_recover()
+>     re-activates both RQs
+>=20
+> I could not find a valid configuration that actually overflows.
+> Power-of-two rounding and mlx5e_mpwrq_validate_xsk() seem to keep the
+> footprint within the ICOSQ. The margins are thin, though. For example,
+> with non-ECPF, 4K pages, umr_wqebbs =3D 10 and an XSK RQ twice the size o=
+f
+> the regular RQ, the worst case is about 4081 of 4096 WQEBBs.
+>=20
+> What if some device capability combination does go over? Then pc - cc
+> would exceed the ICOSQ size, and in-flight UMR WQEs and wqe_info[]
+> entries would be overwritten. mlx5e_poll_ico_cq() could also credit
+> umr_completed to the wrong RQ, and this could underflow the u16:
+>=20
+> 	rq->mpwqe.umr_in_progress -=3D umr_completed;
+>=20
+> Would it make sense to fix the useful_space calculation, so that the max
+> WQE size is in bytes, before full-ring refills rely on it? Or should the
+> commit message be reworded so it does not depend on that sizing?
+>=20
+> >  	u16 head;
+> > =20
+> >  	if (unlikely(!test_bit(MLX5E_RQ_STATE_ENABLED, &rq->state)))
+>=20
+> --=20
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261202121422.3422569-1-tariqt%40nvidia.com
 
-commit 51e4288c5978dabc478260dee6e9376767d0f8a4
-Author: Qican Ma <goonsomeway@gmail.com>
-
-net/smc: serialize clcsock release against CDC receive path
-
-This commit frees the SMC connection before releasing clcsock in
-__smc_release(), guards smc_cdc_msg_recv() and smc_tx_is_corked() on
-conn->freed, and cancels conn->abort_work outside lock_sock() before
-calling smc_conn_free().
-
-> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-> index bfc0c7e71a12b..050add3ef1fb9 100644
-> --- a/net/smc/af_smc.c
-> +++ b/net/smc/af_smc.c
-> @@ -313,13 +313,24 @@ static int __smc_release(struct smc_sock *smc)
->  	sk->sk_prot->unhash(sk);
-> =20
->  	if (sk->sk_state =3D=3D SMC_CLOSED) {
-> +		if (!smc->use_fallback) {
-> +			/* abort_work takes lock_sock() itself; cancel it with
-> +			 * the lock dropped so that the cancel_work_sync() in
-> +			 * smc_conn_free() cannot deadlock against it. The
-> +			 * sock_put() compensates the sock_hold() of the
-> +			 * scheduler when the work never ran.
-> +			 */
-> +			release_sock(sk);
-> +			if (cancel_work_sync(&smc->conn.abort_work))
-> +				sock_put(sk);
-> +			lock_sock(sk);
-> +			smc_conn_free(&smc->conn);
-> +		}
->  		if (smc->clcsock) {
->  			release_sock(sk);
->  			smc_clcsock_release(smc);
->  			lock_sock(sk);
->  		}
-> -		if (!smc->use_fallback)
-> -			smc_conn_free(&smc->conn);
->  	}
-> =20
->  	return rc;
-
-[Severity: High]
-Can conn->abort_work still be re-queued after this cancel_work_sync() and
-deadlock inside smc_conn_free()?
-
-When cancel_work_sync() returns here, conn is still registered in
-lgr->conns_all with conn->freed and conn->out_of_sync both 0.  In
-smc_cdc_rx_handler(), an incoming SMC-R CDC message with failover_validation
-set only checks conn->out_of_sync before calling smc_cdc_msg_validate().
-
-Because neither checks conn->freed nor takes bh_lock_sock(&smc->sk), a
-peer-sent failover_validation CDC message with an out-of-window seqno can
-re-queue conn->abort_work before smc_lgr_unregister_conn() runs, including
-while smc_conn_free() sleeps in smc_cdc_wait_pend_tx_wr():
-
-CPU0                                 CPU1
-__smc_release()
-  release_sock(sk)
-  cancel_work_sync(&conn->abort_work)
-  lock_sock(sk)
-                                     <softirq> smc_cdc_rx_handler()
-                                       smc_cdc_msg_validate()
-                                         queue_work(..., &conn->abort_work)
-  smc_conn_free()
-    smc_cdc_wait_pend_tx_wr()
-                                     kworker: smc_conn_abort_work()
-                                       lock_sock(&smc->sk)  <-- blocks
-    cancel_work_sync(&conn->abort_work)
-      <-- blocks forever
-
-This results in a permanent ABBA deadlock that wedges both the closing task
-and an smc_close_wq worker.  Gating smc_cdc_msg_validate() on
-READ_ONCE(conn->freed) under bh_lock_sock(), or unregistering conn from
-lgr->conns_all before canceling abort_work outside lock_sock(), would close
-this re-queue window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179669490097.11644.=
-9133115418925062106@gmail.com?part=3D1
+PTAL at this Sashiko finding
