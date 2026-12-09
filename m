@@ -1,56 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832200;
-	b=KBwnlVsN8zYxNVZZUdco2nVFP6tfYBTewpy+Qqj/ugOQgMVmcO4+39D2VNt+NZTWdeFc
-	 BrqBbqy1VrWhuOsQ9tt7hF4KFAoIn0+Ynq4CYDv7b4H0lgA/A6B4FBu80IxU4xafKCKNL
-	 bLHGNz7whMPmGayJndU9SM1jfrQrH/3KfuKxchOSD60DTzrhYZ0uUEQl2puUuNDaCPDkL
-	 /A7l3/6TO9z7bo0ORFEtiSja4cTgWnOhflCF77eEHnWkacH61Lsw9s0nx2+i6CtqC7v62
-	 +nYnkphg4cbTr3KpcF1/55kY8R8hRzU/szdpkoZWKoHogXynUjGBGYqsI6+WLrXoMjA==
+	t=1796832386;
+	b=b4aVLgbQDL5T2aU2twxT/Iun+APBN8mpa/u9FJT0ajd+1WEct6VbqSYmQPTiiEcuBlFY
+	 D1OJWQ2C3b3B2ncuUfMCEPUnH3gZE3wV9ed74Ofk0DwY5AWyC7tfQPf/y6QFlHFDV3SIZ
+	 tnC1C6KyvwaC32+FwKd3hQTdUWB26i6WvvsIskJhcpXQUGzul4/Pdt/SrCuFVwLoF+CJf
+	 vBQ61bveQ77s8kfRPAjWY235eFno2pgAde8PpAFLNoCHT9QmYzaurQze/By8rzVUpuC8H
+	 1aHYQzlxrIGieL+C/ywGeMEJBW7H1ygtZquW2/6cC+Ei9tOL6nJ+ePY/Joj0RDYFdQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832200;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VgxF4LJ5dM4XAZtQMPLzonAWCQtRGrM0PvCNS+ZQokE=;
-	b=0LN0OMtDz91rGZ3u8NGM+E7ZT0vqptfW/QeES3pLmFHzOcs+UF55zO3GtaCGgXmH6EWS
-	 7Yu4hkPFZlNKLAaCjcVB+jgrbXqc+7eKga1hbyx1+3thC7mqhMr7cHnG/D4VDXKKu9/Uf
-	 nYAPz96tzp9jJi3IdOBtI+1hULFgbYQVoj9VJw9GmMCi4e7f9NZyoNrAEk/qipiDXocVH
-	 A6KW/9DysrIgmcc3QDQTqjG74dC01qC6j2I/YDw4VfQ5JNoYdZ5v7CXrdtaIC0DE3QvOO
-	 qVdc897RRAhMkgoniOsG14Ja8FTIYAJCo69/QLR3wblE4Fl5qi42bIGAM3BkNx+6scA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832386;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=l09o3TlxqjW4aCwbf5guXM+vOZ1MfYCeR+AXzJzDRoI=;
+	b=gOg0XD2OCLQvSQVLCChtHmgDQTy3QidGK6G5wfz0jYqhn1hscc24hgsrCq+hF84/4OHU
+	 J2sto5WQBiqLwmKzVLQegsxEmcVbmD5rcfnESa5vGkgV2vzjIUU03tnJm+ehomsSsJuLn
+	 a0c6om3lLQnlFl+Cb6AUXhk+U1UW1zkVVllIEsUvBBtiiiOkc1fD+tJt8BOTA68R5SJ+e
+	 HJSWPRLO4kH/1LvzBkQXh90St64UAIQrxjj17wC0MIX6aYoiUrzjZCfyWYidQONUYykgI
+	 fvJhZNUb/lr1RfKcjGfqhpAQIT03Bhs9JKbEB9/qlVYS9RE1ZUhWnJf+lzmvxh2WuRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cU4d53Bq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=LLO4SLXQ;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CCF606A689
-	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 16:03:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D2F606A696;
+	Wed,  9 Dec 2026 16:06:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D2F606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cU4d53Bq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EFF71F0092B;
-	Wed,  9 Dec 2026 16:03:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796832199;
-	bh=VgxF4LJ5dM4XAZtQMPLzonAWCQtRGrM0PvCNS+ZQokE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cU4d53BqPuAy+9xBvNJkmdS+/Ba2ij045Jx5qYE3Wq95b7rfwWd0FtZMdQC37YD7z
-	 cQzRftbpa4oQ8Mb60OZYklvDZtSHNu73NdmXUmCaOibIc9pGiRJ5h4djEyxd2gdYnd
-	 d7sZzORtOLNg9atCD4zfXoyupbpxVEF4E9HJ0jIEnG5M8ObOy2KluKZkx/1bqjQ/Z6
-	 MpoCyE6Rfu2K0fTM2uUo4saCY0y0z74MmSJ015JlWFfVcGmOo49esUYduvrPQX754K
-	 mG8LJn+PVtk9PDUkHjfHqCMo8lzgyOLzsU2F5lc4A/cb9bFVnHSs0IIwtNcg1R+xL/
-	 L6DD07gH/gJUw==
-Message-ID: <sashiko-outbox-259125@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net/mlx5e: TC, reject tunnel keys without a tunnel
- device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Cassen" <acassen@corp.free.fr>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261209154503.252869-1-acassen@corp.free.fr>
-References: <20261209154503.252869-1-acassen@corp.free.fr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=LLO4SLXQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1796832380; bh=l09o3TlxqjW4aCwbf5guXM+vOZ1MfYCeR+AXzJzDRoI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=LLO4SLXQmUr1LYDfBUxPw1buUndTkrMEkpsFGYJLBe/vJG0XTLM2xJrnveXAsNdK/
+	 BgaWxyG4bNObrq80UTsd0D7PIXJCi9u0VI5K/Zi2c7ohUWoQvCg1gOmwgLHGRjlbDf
+	 WIF6qAUx34SyJmdcud9Q5BCS/wmTIUAmPT5yneEg6ZURtKxkDl8V5RZSKv9y0a7RQz
+	 goOvIo6ztXerr2zhgE5ijQSELVxE1haVp3hQ2G1gDIifmwIVwSFua+BOpwz5FuA/ju
+	 hWesKpQH2Qi1Jt2SqnGIqwFLmf+pZioQGPlgKkDWOTDiyGkHPbAIUcQ4z+F/6pcHE8
+	 2uEjBjKtStJjQ==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id CDAE544C4616;
+	Wed,  9 Dec 2026 17:06:17 +0100 (CET)
+Message-ID: <1dec299a-bbce-4a0b-b4a2-a273bc66534d@corp.free.fr>
+Date: Wed, 9 Dec 2026 17:06:17 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,34 +56,50 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:03:19 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
+To: Todd Bert Freed <toddfreed@meta.com>, Matthieu Baerts <matttbe@kernel.org>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
+ <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
+ Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Wei Wang <weiwan@google.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+ Hangbin Liu <hangbin.liu@linux.dev>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+ <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
+ <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
+ <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
+ <5a9668b2-2405-4215-a6b3-057b4cd7f9e2@corp.free.fr>
+ <3f3aa6ef-60da-4320-ac05-305311fd6dd4@kernel.org>
+ <CADh2yMzRhwenKYCZKbV3gowpBj_aoFgFnNc1Dm4QwkSPJ59zCQ@mail.gmail.com>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <CADh2yMzRhwenKYCZKbV3gowpBj_aoFgFnNc1Dm4QwkSPJ59zCQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> The list of supported keys accepts the tunnel ones but only tunnel devices
-> parse them. On any other device these keys are silently dropped from the
-> match. Following rule is offloaded as a match on all IPv4 traffic:
->=20
->   tc filter add dev eth0 ingress protocol ip flower skip_sw \
->       enc_key_id 5 action drop
->=20
-> Commit 075973c7d7bb ("net/mlx5e: Rely on filter_dev instead of dissector
-> keys for tunnels") stopped parsing these keys on other devices. Reject
-> them there, for NIC and eswitch flows.
->=20
-> Triggered during code development while preparing a generalized version of
-> earlier GTP-U work [1]. Reproduced on ConnectX-7 with firmware 28.48.1000
-> without kernel changes in NIC mode and on the uplink representor in
-> switchdev mode. With this patch the rule is refused in both modes and rul=
-es
-> on VXLAN and gretap devices stay offloaded. Not tested against kernel
-> selftests because none offloads tunnel keys on a physical port.
->=20
-> Fixes: 075973c7d7bb ("net/mlx5e: Rely on filter_dev instead of dissector =
-keys for tunnels")
-> Link: https://github.com/acassen/research/tree/main/UPF-flow-steering [1]
-> Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+Hi Matthieu,
 
-Sashiko has reviewed this patch and found no issues.
+On 12/7/26 23:56, Todd Bert Freed wrote:
+> Alexandre, please go ahead.
+As agreed, I am sending v4 of my series and v2 of its iproute2.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209154503.2528=
-69-1-acassen@corp.free.fr?part=3D1
+-- Alexandre
