@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831118;
-	b=3mbir1Q3A7fSuB2jJWbrllsF+r8xioB2gyniW8FkeD/HIxSV2ytquKcoRXxs3p9sxsbf
-	 SiK43PPIRhFQ4DTyfFAzbNjmawbqYFhATy3P7NTWsGwD55G+MceQT7O43Se0Vepuda44/
-	 QOnFseuEhecCQn5h4QIazUbzCPxP+SzvBSOc+g+umWxnwAvkYVeNZViTgXUVEwBSI0HTr
-	 ovxqtCGFHUSihyCyw1reWpIDL/Gbsg7MTR7alzcZ1szpfB8DVpwe+Zzqh8hsknD97c84j
-	 E3tKS0AP9829eMZbJ7pg5WzN+H799r3oBWEtvbRfotqSS7u0zLnV+VlI8Zowp9UKacg==
+	t=1796831212;
+	b=SNHcor5xY/ZPme8IdsOWZNjAqOvDPUagz0f2gPWloB2ZH6fcnoL8sr24ZpOK806vDO4h
+	 cRucQ5qhyXL8KHpEovCv/QdfQgxoLnJOvKsRHq9lGMnVjq4oPhVgTUUlS82Qm3zDPI9op
+	 wBHsYWUShAy/U1oL2WwiGWJ3VdZCxQkjsyFh9MNNA7hKfDQL/WJgUGpn1671VxiGbFSkq
+	 IJIMIxol+n09Ahx8ZQK9RTggGqdv308TgyatP6HWR7HJzng7iv17Endlkjt9tUJ8kTrTX
+	 Jqso7xTHf98JDF9Nt+3rd+uNEZvY3vq4r4o0hFJA6ugva1kftCWrKPu0Q1RLq5+2qWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831212;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=lWEnThWI6yBazD9UfkbXv5HELeHLoOwespsDglPjsN4=;
-	b=RiR0LQ/PVQmBDdEpJ6hiwm3kTl/+Rq50SQ+ZGyEI5rntENIEFYeTniFccajtf3FExblm
-	 udztbX4sPsGo9faRDNo5qDoss4Me1BnHBMMKyo9iqWU72kVldD0ZpzgSS03/1agMzvsvH
-	 P4JWbktBCmhtWDaCxvxLBXG8fd6imcCsR0vB1aAbSjzpOT+EwSJ4akevtijq0x2CMqjOD
-	 1XmAJTBYPC2/9BXeS7JtquaSqT7LboJZ5N8sq/G/B/p3+TsRqvd80Oykztxquu5mrMtxe
-	 PdrhKiGsunVefPw6U15qsrARPCvND0qq4pItPWi6UcDbiscXffieCdN9O53mL/BN17A==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jgcWZFVp75A52yQogRG9W85qlHQ2o9f1qm2G7kT3ovE=;
+	b=Jy6nEP2aYJNpRCge2e2Lu+yGYF2oc6ZBjY2Wqaj6BUzqj97IFjDsq+q5/pm11oV/CwFh
+	 JCnFavgc99gXi7dP9aCPI9YEgs7Qfao/i4ZgWTBQigCK6ls4wMpL8yi8lOx0cFruGsoNs
+	 9NZ4vMXtMYSaLNyYg8FDlrH7+H6brX32sQ8URVkC+V9J+o4FJ5w3uFcuFZjUzLIfLyrVA
+	 KIB50FJUQgYqFRk04vISNTBukyMRRhTw59Uuz/FVkMm1yAMCyz18kYfzYF/eWQTMtXT0n
+	 P8StHes07GhUd3/u0ny4kd9u3HFoe+nGxsK9Q80rSQZt4OhykPb8shHV4DnYZKcKpZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=IflNi3W8;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=naGPGTCZ;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17375606A32F;
-	Wed,  9 Dec 2026 15:45:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17375606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704AD606A330;
+	Wed,  9 Dec 2026 15:46:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 704AD606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=IflNi3W8
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=naGPGTCZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796831108; bh=RAR3X1wr+gyotaCUXqJQB7mwdL6CSJDpWSwmdvng7GY=;
-	h=From:To:Cc:Subject:Date:From;
-	b=IflNi3W8EDGvtcbWKdceVpdbRSImFxYU4fyn/610NtVMO8NooPLcmJ5IHmukAALq9
-	 NpHVcSvpEdvkeGZNC7+Mxt4orj/vZl7PGRqMPIs3hVP2W+LW3hMCz8Yl2CmEIgvV4B
-	 JtRFPRsctsP9goIUmt4qFbrVsMiMSCybNM/zbXQmm/ikPFhLNsloYVPQ/MrG0yXsi+
-	 gHXUgJrZilGg8+RnIwjx6FkAh1YwxBonObEt/1piwPI+DdOBP6iXLCIKNeBa9gotH9
-	 7oD8Ky9btRb7h0iA5b63rJIWxF5Adwx4XxSL3fp+QXtSEVRb9HoEXJKBFLoyOCbiGA
-	 xTTGHN6h1Ig/w==
+	t=1796831209; bh=w3nJkH1KxRfrNpNVTp6guNO2UP/sLby84Hgn9APUBzw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=naGPGTCZLLHhWI9VcwReva0a67Ia7KDSM4MxdDpb70G1mGrWLtZUyPcbrnErbuy3e
+	 sADpDlzJY1Pg91w2p9Ejf2kj9kpq31w/RiCCGkKf7GV3Z95pgstG73xu5QFrqWCy/I
+	 HFtU6dt02RxUinxCOBWQjqwgHpriL1K9jXEvi/99Q1DFqo9P2mR3ik2nk+lw+XUqgt
+	 DeWVwoQuRgQOBS/VvgiD8XXNPoEfilI1K5pwzMGH70Iexx/SyKHY27KX6sQVZelhPb
+	 E1DdhwoTYk0Vw4W/YKBTTjLnqmRvfXWlS54WyeB5t5iD6bNF81lE40QOWn5bTFZg+9
+	 T4ef/f5ncFvzA==
 Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id AACC644C0708;
-	Wed,  9 Dec 2026 16:45:08 +0100 (CET)
+	by rcs.proxad.net (Postfix) with ESMTPSA id B28A544C0204;
+	Wed,  9 Dec 2026 16:46:49 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
-To: Saeed Mahameed <saeedm@nvidia.com>,
+To: Potnuri Bharat Teja <bharat@chelsio.com>,
+	Saeed Mahameed <saeedm@nvidia.com>,
 	Leon Romanovsky <leon@kernel.org>,
 	Tariq Toukan <tariqt@nvidia.com>,
 	Mark Bloch <mbloch@nvidia.com>
@@ -54,15 +56,16 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Vlad Buslov <vladbu@nvidia.com>,
-	Roi Dayan <roid@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
+	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: [PATCH net] net/mlx5e: TC, reject tunnel keys without a tunnel device
-Date: Wed,  9 Dec 2026 16:44:57 +0100
-Message-ID: <20261209154503.252869-1-acassen@corp.free.fr>
+	linux-rdma@vger.kernel.org,
+	oss-drivers@corigine.com
+Subject: [PATCH net-next 1/3] cxgb4: flower: refuse a tunnel key wider than the VNI
+Date: Wed,  9 Dec 2026 16:46:40 +0100
+Message-ID: <20261209154644.254476-2-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209154644.254476-1-acassen@corp.free.fr>
+References: <20261209154644.254476-1-acassen@corp.free.fr>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -74,53 +77,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The list of supported keys accepts the tunnel ones but only tunnel devices
-parse them. On any other device these keys are silently dropped from the
-match. Following rule is offloaded as a match on all IPv4 traffic:
+cxgb4 holds a 24 bit VNI and truncates the key and the mask of enc_key_id.
+A key above bit 23 selects the wrong VNI. Refuse a key that no VNI can
+match.
 
-  tc filter add dev eth0 ingress protocol ip flower skip_sw \
-      enc_key_id 5 action drop
+Found by an AI code review agent while auditing the users of enc_key_id.
+Confirmed by code inspection. The wrong match was not triggered. Build
+tested only.
 
-Commit 075973c7d7bb ("net/mlx5e: Rely on filter_dev instead of dissector
-keys for tunnels") stopped parsing these keys on other devices. Reject
-them there, for NIC and eswitch flows.
-
-Triggered during code development while preparing a generalized version of
-earlier GTP-U work [1]. Reproduced on ConnectX-7 with firmware 28.48.1000
-without kernel changes in NIC mode and on the uplink representor in
-switchdev mode. With this patch the rule is refused in both modes and rules
-on VXLAN and gretap devices stay offloaded. Not tested against kernel
-selftests because none offloads tunnel keys on a physical port.
-
-Fixes: 075973c7d7bb ("net/mlx5e: Rely on filter_dev instead of dissector keys for tunnels")
-Link: https://github.com/acassen/research/tree/main/UPF-flow-steering [1]
+Fixes: 98f3697f8d41 ("cxgb4: add tc flower match support for tunnel VNI")
+Reviewed-by: Potnuri Bharat Teja <bharat@chelsio.com>
 Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 11 +++++++++++
+v3 of the tunnel key partitioning series also refused a mask without VNI
+bits. That check is gone because flower always gives enc_key_id a full
+mask. The key check is the one Potnuri reviewed, his Reviewed-by stays.
+
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.c | 11 +++++++++++
  1 file changed, 11 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 142cccba907e..453e3cc728cc 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -2771,6 +2771,17 @@ static int __parse_cls_flower(struct mlx5e_priv *priv,
- 		err = mlx5e_tc_verify_tunnel_ecn(priv, f, &match_inner_ecn);
- 		if (err)
- 			return err;
-+	} else if (dissector->used_keys &
-+		   (BIT_ULL(FLOW_DISSECTOR_KEY_ENC_KEYID) |
-+		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IPV4_ADDRS) |
-+		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IPV6_ADDRS) |
-+		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_PORTS) |
-+		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_CONTROL) |
-+		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IP) |
-+		    BIT_ULL(FLOW_DISSECTOR_KEY_ENC_OPTS))) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Tunnel keys are only supported on tunnel devices");
-+		return -EOPNOTSUPP;
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.c
+index 3307e5042681..d9a509be5c51 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.c
+@@ -316,6 +316,17 @@ static int cxgb4_validate_flow_match(struct netlink_ext_ack *extack,
+ 		return -EOPNOTSUPP;
  	}
  
- 	err = mlx5e_flower_parse_meta(filter_dev, f);
++	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_ENC_KEYID)) {
++		struct flow_match_enc_keyid match;
++
++		flow_rule_match_enc_keyid(rule, &match);
++		if (be32_to_cpu(match.key->keyid) >> ENCAP_VNI_BITWIDTH) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Tunnel key does not fit the 24 bit VNI");
++			return -EOPNOTSUPP;
++		}
++	}
++
+ 	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_BASIC)) {
+ 		struct flow_match_basic match;
+ 
 -- 
 2.43.0
 
