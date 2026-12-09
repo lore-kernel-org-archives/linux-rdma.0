@@ -1,108 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815274;
-	b=TWF0DyqSX1fMyjxD1efaixAPB0Ih2gKnolIS/d9J5lLtDQAJPQQ4dsDb5zzXF7hnVKNk
-	 K244lwaJPEnBfzwQwcL/dGA9snZqqOKj4lEMUYMZH6lbE72lz7RsPdEuAZiBo0e83HekV
-	 3uwbPrJzgJks17Ey9UuuyJfYRn4Nj5SxhQLaXQySuwgZfzcdczOXq1p58BgOGtuonpiNf
-	 jQFIy5i+431sK8hARaHm7+fI8MqV6xsT/yZVYxbjHIn5yGDqgSC4ddKphQpxWteRJYskm
-	 gtPKwc129Ywgp0IiI/Loc/2R77CJXG8vrQfF0dTBxJFC+qAUoVHT2IM9i84P1JieukQ==
+	t=1796819017;
+	b=abla4iZj9Bac2BdOf+oRrzM93sxRbnsIPQntDR99CCQ2IPjN2Et34xHx36NCVGd9nJtM
+	 i7m5p/+JxPtKGYqJHB3DHaB5l1uRcVmgZdsXMkVTcYqRMCc5BUM3sm24cA2+ZSmvD3AKY
+	 Qv/ITcN3xJWQxqxmktmu4a60vEysk36YqsOHH3rF0vZGsOaS34KM5uQC3dK2ITSH1PY0v
+	 FHYtJ4ZxDzjjDBvWTf0+vQ+5gtUZFbGmFYSFqI4fHYTwi9ZD82OggA5u9ur4o/V8ZeZMZ
+	 zqripjixhnk7Zd2LqCMJqStUvPav/AwJyneGfuYlFbXb9pZpYVGRIIazkxHIr6uZt9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815274;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kl6IBTsWuJTH5VGviLqunvUnqd2wvYVbHwGpT1TnZls=;
-	b=YuTAcwC5MLGj46JJU0vOfyY2A1TC3Ot17STL/Mn4GT5h0RWL95ttR7zNAFHiawpQN3v9
-	 XA4HffwL9GEJgOsXKaDXsk7v/2f7XZwh+86HiOo2SZkCBlC77Kdo2uLR0H8gJQWwIS6Pw
-	 LRjjq3Hhl07PSQotepzwaGNW7mjcPV9m/mmAXILRxICAuy2eSO7nShewkfnrf+eSi5+2O
-	 9raeoKH2ZWm/ZdUqnpbFZaQDQZezohHBD0Yme2a0mDWDQHkRoqy/GspYAUqXrQmg4UQqC
-	 fvs4Z3oXLdjIshD5L53S5G3iQToqH9jWIxHKxayELqV9pZuyHfzJVuZJkQyeIMyO4Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819017;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wCIJR/L+KNlyg6PrdKhDSgdJ/8oj4bwDGAOFgCEfpwk=;
+	b=XDxswkTjdF4KpZWEyJnhO6q4AoTnSwS1b26GCvx4dBblD/jz6qHECTA51/DPnEPE7aRT
+	 f03mcnyWi1mxTfsoGbHyBHa54EqsILQzG51YAvbA+rO+zsA5RYrn7tj4xFuPrYpEN0dE8
+	 tmt6anRQsXA41+gJcLjM2qdEJYDd8NwxAmKGQVyHFLZNA5cruNaiPsJaU1LempBMnyvQO
+	 IuZm/7/hg1OROlpl9RePVBhLuecOXzFU9l7Gx6RlPdGb6P8ENPtn/q8+nIcE8x8zb61EK
+	 Qr2knYk0ztepJxuteieE+5iBMqotBwec4Al6i7fTb3Wvyc5pCnpHLjk9LdRLoU8kAJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="egcz/QE3";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XrghOtx4;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vmvv/mqv";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1953B606A31D
-	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 11:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1953B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207CD606A686;
+	Wed,  9 Dec 2026 12:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=egcz/QE3;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XrghOtx4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796815274;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kl6IBTsWuJTH5VGviLqunvUnqd2wvYVbHwGpT1TnZls=;
-	b=egcz/QE3frTxSHaiLwsFavWPghkdsSep3cWLUfYBGavfPp1G/mQSgHF91WuGx8V4GJr8oK
-	3kUx2wUeMqSF3xWJSaudx2+1RTHWJSRClfaMeQhrn1GTO+i7cZJx9X2j6+XfiWuR541sgP
-	iAdAj8tmuAKOHc/gmpa6TroWAdEdRH4=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-636-PVOmRKyhNPKSVVM7S7gKMA-1; Wed, 9 Dec 2026 11:21:11 +0000
-X-MC-Unique: PVOmRKyhNPKSVVM7S7gKMA-1
-X-Mimecast-MFC-AGG-ID: PVOmRKyhNPKSVVM7S7gKMA_1796815271
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4c42d1a8d38so572451f8f.3
-        for <linux-rdma@vger.kernel.org>; Wed, 09 Dec 2026 03:21:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796815270; x=1797420070; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kl6IBTsWuJTH5VGviLqunvUnqd2wvYVbHwGpT1TnZls=;
-        b=XrghOtx4G3AveaO4P4iajNy3L7hg2CnU08ObHfdfE5Ns1Ic4zg2jRs9wkoBUfS4S3b
-         kQBU8E8qbaJ2Zil7a92Ab01vSb+xSnmTpBfNMJctddbNe5/MutCc51VqTHLwEYb6r1Hu
-         X9jUtzBQr+pPKzboH6EWfyO2eB9WfrfqmBdi3CfsmYVdOcxmXTvTLa8/1yP63216Hy1m
-         JLRFlMqznE/ha6aRZKka7YJPQ5xjFgwoJjEA/CKUQ/XYngSa+/6Mx0ErEFDqdWA1JPnC
-         /otR+1OI4NRceLUGCDE+B3JQ43NIAkC81WqxFAt2cc7hXburx+6fkb2Z+puAuL1ijxh7
-         2sSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815270; x=1797420070;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kl6IBTsWuJTH5VGviLqunvUnqd2wvYVbHwGpT1TnZls=;
-        b=xPo9TGpeAaXB9UQyFbsoYSiEY8k8VWnJ2lzV2nz/vy9yPO/uQQOuu/vCwlxsVwcCnM
-         /qnBhQ2Hxs81Z92gLloARJcsC7v6NUeHX08neTV5GciT1CibioNsiCDkStxqoNCPr5Jy
-         kAL11ZD7+95mTQwlDbwEWdyDp+rOVIQIPk84CLwlzxNzOlmo+5tIwy33jX5sbuG8P2sM
-         K+d/h0gx3+RkxKQn6RYz51790/1egzEYGJszNQV5F74iW5C/Iya6lUULzMmyv98nYhv/
-         Vycc2XJuAQQo6x6aAqYuNwtqVdjDyG1DTrzq5T1vKn4LbrNXxtdTSgFg2PH9ZWC1zzzN
-         NdiA==
-X-Forwarded-Encrypted: i=1; AL+hErFC7Qslz7TXthXbW7uBMNkFK86Ob855ThxXJ1wygrYgJZo1TdbYRdsapv/VYecbrnGnExbuW1KaPu+i@vger.kernel.org
-X-Gm-Message-State: AB4q+uEh4sfkvjpSiwuLbDs4kahkVrG1MuSXxzbLlEfZnpbCFvEXXWBb
-	pQnOY0fQE/+c4YB7DlrVCA2fMomRRCBAyf0caMnI2MLCOZjFhCY25UxlDtEv4CT+kWkI6GoAg0M
-	ox+fqMq0h47A9dTu87SSLzbq9XwWKROUGj7Z0vqL3RomkIhzCO18vNAQghcYomjg=
-X-Gm-Gg: AZFdTZc8xbG7YmiVp7SVESQNOMHonnzluZEErDgvMN1QzD/EwGSbAkyhCs+gLu38/NI
-	xdrp4eQqF7eEUArmj4R1RQGkDVqpyr0YjKGYuG4lyTJD+58tPWgPIICgJTN388a/se+G+V/gYc+
-	37BvFlrr4IAOtoYliOIIa4lJSOz/t6brkVv4UoMzzGQaeVwHzeH6zTGkj+2RTtckUQ2R7fX08Zc
-	F4do2kwkLwSyJxGAOj9o1vsgZvtnyxTnsLSaeU61aDmzavzSD1lO71OzMQgU2upgla3aIAUm7qg
-	gKTnZQT8xTvPSiUTzS4gRxy+ob+slqZvDHGYXxHZWTZ68W6Nue/Jf1hWfz6piEO6Qnk4kwpm3Ez
-	03tHTCEXl+RC9cURtd4ePGlqzK8XZtz6Zbd4yo/15GdC8QqWx01oDlFgAMsBvlOg8uR91wh/3yw
-	YruBgvS3ESwetsIlaPsGO16cyHIjjphlQu9TS4z00kTNE=
-X-Received: by 2002:a5d:594a:0:b0:4ae:43e9:da61 with SMTP id ffacd0b85a97d-4e040bf75bamr2745166f8f.4.1796815270560;
-        Wed, 09 Dec 2026 03:21:10 -0800 (PST)
-X-Received: by 2002:a5d:594a:0:b0:4ae:43e9:da61 with SMTP id ffacd0b85a97d-4e040bf75bamr2745129f8f.4.1796815270001;
-        Wed, 09 Dec 2026 03:21:10 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5b8bsm5740482f8f.9.2026.12.09.03.21.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 03:21:09 -0800 (PST)
-Message-ID: <76fd599d-ba31-4a65-9e25-81ea53fd4e55@redhat.com>
-Date: Wed, 9 Dec 2026 12:21:08 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vmvv/mqv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876601F00A10;
+	Wed,  9 Dec 2026 12:23:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796819016;
+	bh=wCIJR/L+KNlyg6PrdKhDSgdJ/8oj4bwDGAOFgCEfpwk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Vmvv/mqvBWPU37HLNUpFoT9AvDLXRLzbrGNbmytC7Q9bjNjFjGdLS/OK8XqxXcLES
+	 klmAaQZaqbUO5Fn5MFygNlU2/x/pem1vg2XeawE6Cv0pLcATnzCZFB0FbF3bg8jRaV
+	 FIPQiH0lUxeQF8Z8s7V3bRS/H1W9CsocEjAFixzQ4F0jhkOC8YIZ2GweA3s3B3OL8u
+	 lHpddk6XLdMrUR3SiGy1gHM30ydttQP99m3h3nEJ6D7ku3sWriUhcyc1gsHpL6VINE
+	 zFjVms5Ia9soMJZLR/FQdiPF3hNcynT2MbR/MY15B3smIjsfxg8ufwcXjUW71Ud8We
+	 w5FDueuQlLROg==
+Subject: Re: [PATCH net v4 8/8] net/smc: switch the cursors of a connection in
+ SMC_APPCLOSEWAIT1
+From: netdev-bot+sashiko@kernel.org
+To: hexlabsecurity@proton.me
+Cc: alibuda@linux.alibaba.com, pabeni@redhat.com, davem@davemloft.net,
+ dust.li@linux.alibaba.com, kuba@kernel.org, sidraya@linux.ibm.com,
+ willemb@google.com, mjambigi@linux.ibm.com, edumazet@kernel.org,
+ horms@kernel.org, ubraun@linux.ibm.com, netdev@vger.kernel.org,
+ raspl@linux.ibm.com, guwen@linux.alibaba.com,
+ guangguan.wang@linux.alibaba.com, tonylu@linux.alibaba.com,
+ linux-rdma@vger.kernel.org, wenjia@linux.ibm.com, hidayath@linux.ibm.com,
+ linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 12:23:35 +0000
+Message-ID: <179681901510.3148.16651955600453127755@kernel.org>
+In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-8-90de285008a0@proton.me>
+References: <20261206-b4-disp-7aa83bc6-v4-8-90de285008a0@proton.me>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -112,123 +68,228 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/mlx5e: Fix shared buffer size underflow
-To: netdev-bot+sashiko@kernel.org, tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, willemb@google.com,
- alazar@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, msanalla@nvidia.com, mbloch@nvidia.com,
- moshe@nvidia.com, saeedm@nvidia.com
-References: <20261202131331.3445566-1-tariqt@nvidia.com>
- <179630377858.3146.2768042714544546840@kernel.org>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <179630377858.3146.2768042714544546840@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-On 12/3/26 14:16, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The commit message says the request is refused "before any
->    register write".
-> 
-> --
-> 
-> net/mlx5e: Fix shared buffer size underflow
-> 
-> This commit adds a check to port_update_shared_buffer() that rejects a
-> request when the new headroom is larger than the current headroom plus
-> the lossy egress and lossless ingress pools. Without the check, the u32
-> shared_buffer_size wraps and the wrapped split is written to SBPR.
-> 
->> Refuse such a request before any register write.
-> 
-> Does this hold when one DCB_ATTR_DCB_BUFFER request changes both the
-> prio-to-buffer mapping and the buffer sizes? More detail is inline
-> below.
-> 
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
->> index 4720523813b97..622ea8d9b12a5 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
->> @@ -264,7 +264,7 @@ static int port_update_shared_buffer(struct mlx5_core_dev *mdev,
->>   			    lossless_ipool.size;
->>   	shared_buffer_size = total_buffer_size - new_headroom_size;
->>   
->> -	if (shared_buffer_size < 4) {
->> +	if (new_headroom_size > total_buffer_size || shared_buffer_size < 4) {
-> 
-> [Severity: Medium]
-> Can a request rejected here leave SBCM already reprogrammed?
-> 
-> mlx5e_dcbnl_setbuffer() sets both MLX5E_PORT_BUFFER_PRIO2BUFFER and
-> MLX5E_PORT_BUFFER_SIZE in changed when both arrays differ from the
-> current config. It then calls mlx5e_port_manual_buffer_config() once.
-> In that function the PRIO2BUFFER block runs first:
-> 
-> mlx5e_port_manual_buffer_config() {
->      ...
-> 	if (change & MLX5E_PORT_BUFFER_PRIO2BUFFER) {
-> 		...
-> 		err = update_buffer_lossy(priv->mdev, max_mtu, curr_pfc_en, prio2buffer, xoff,
-> 					  port_buff_cell_sz, &port_buffer, &update_buffer);
->      ...
-> }
-> 
-> If the remap flips the lossy bit on any buffer, update_buffer_lossy()
-> writes the pool config right away:
-> 
-> update_buffer_lossy() {
->      ...
-> 	if (changed) {
-> 		...
-> 		err = port_update_pool_cfg(mdev, port_buffer);
->      ...
-> }
-> 
-> When sbcam_reg is supported, port_update_pool_cfg() writes SBCM for all
-> MLX5E_MAX_NETWORK_BUFFER buffers through mlx5e_port_set_sbcm(). It uses
-> the new lossy bits and the old sizes.
-> 
-> Next, the SIZE block passes the coarser spare_buffer_size check. Then
-> port_set_buffer()->port_update_shared_buffer() reaches the new condition
-> and returns -EINVAL. PBMC is never written, and
-> mlx5e_port_manual_buffer_config() returns before it gets here:
-> 
-> 	if (update_prio2buffer)
-> 		err = mlx5e_port_set_priority2buffer(priv->mdev, prio2buffer);
-> 
-> The device is then left with SBCM pool bindings for the new
-> lossy/lossless layout. PBMC still has the old lossy bits and sizes, and
-> PPTB still has the old prio2buffer mapping. Nothing rolls SBCM back,
-> and user space only sees -EINVAL.
-> 
-> This can be reached with mlnx_qos using both --prio2buffer and
-> --buffer_size, as long as the remap flips a lossy bit and the requested
-> headroom passes the PBMC spare check but is larger than the current
-> headroom plus both pools.
-> 
-> The missing rollback is older than this patch, since the existing
-> spare_buffer_size reject behaves the same way. However, the commit
-> message says the request is refused before any register write.
-> 
-> Should the shared buffer admission check move ahead of
-> update_buffer_lossy() in mlx5e_port_manual_buffer_config()? If not,
-> could the commit message be reworded so it doesn't make that claim?
-Tariq, could you please TAL here and confirm this is really net material?
-(i.e. real regression impacting users)
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Thanks,
+Critical: 0 · High: 2 · Medium: 0 · Low: 1
 
-Paolo
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+- [High] Taking SMC_APPCLOSEWAIT1 off the fast-path list sends half-
+  closed connections down the slow path of smc_switch_conns().
+- [Low] Claimed race: smc_switch_cursor() runs after close() has
+  cancelled tx_work but before SMC_CLOSED is set.
+
+--
+
+net/smc: switch the cursors of a connection in SMC_APPCLOSEWAIT1
+
+This commit removes SMC_APPCLOSEWAIT1 from the list of closing states for
+which smc_switch_conns() only moves the link reference. Connections in that
+state now go through smc_switch_cursor(), like SMC_ACTIVE ones. That path
+resends in-flight writes, sends a failover validation CDC and bumps
+tx_switch_gen.
+
+Closes: https://lore.kernel.org/all/sashiko-outbox-249474@kernel.org/
+
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index a32f676b19f81..a4783d73bd375 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -1165,11 +1165,13 @@ struct smc_link *smc_switch_conns(struct smc_link_group *lgr,
+>  		/* conn->lnk not yet set in SMC_INIT state */
+>  		if (smc->sk.sk_state == SMC_INIT)
+>  			continue;
+> +		/* not SMC_APPCLOSEWAIT1: data can still be sent there,
+> +		 * see smc_tx_sendmsg() and smc_tx_sndbuf_nonempty()
+> +		 */
+>  		if (smc->sk.sk_state == SMC_CLOSED ||
+>  		    smc->sk.sk_state == SMC_PEERCLOSEWAIT1 ||
+>  		    smc->sk.sk_state == SMC_PEERCLOSEWAIT2 ||
+>  		    smc->sk.sk_state == SMC_APPFINCLOSEWAIT ||
+
+[Severity: High]
+
+The new comment gives "data can still be sent there" as the reason for
+taking the slow path. Doesn't that also hold for states still on this list?
+That includes SMC_PEERCLOSEWAIT1, SMC_PEERCLOSEWAIT2, SMC_APPFINCLOSEWAIT,
+SMC_APPCLOSEWAIT2 and SMC_PEERFINCLOSEWAIT.
+
+smc_close_stream_wait() only waits for smc_tx_prepared_sends() to reach
+zero. That compares tx_curs_sent with tx_curs_prep, so the writes are posted
+but not necessarily completed. It also returns at once when timeout is 0
+(PF_EXITING), and it stops early on linger expiry, a signal, sk_err or
+conn->killed:
+
+net/smc/smc_close.c:smc_close_stream_wait() {
+	if (!timeout)
+		return;
+
+	if (!smc_tx_prepared_sends(&smc->conn))
+		return;
+    ...
+}
+
+smc_close_active() and smc_close_shutdown_write() then post the close CDC
+on the same link. The socket moves to SMC_PEERCLOSEWAIT1, SMC_APPCLOSEWAIT2
+or SMC_PEERFINCLOSEWAIT:
+
+net/smc/smc_close.c:smc_close_active() {
+    ...
+			rc = smc_close_final(conn);
+			sk->sk_state = SMC_PEERCLOSEWAIT1;
+    ...
+}
+
+smc_tx_sndbuf_nonempty() does not check sk_state. smc_cdc_msg_recv_action()
+calls smc_tx_pending() whenever the peer advances its consumer cursor. So
+queued data keeps going out in these states too.
+
+Suppose the link fails while such writes or the close CDC are posted but
+not completed. The fast path leaves tx_curs_sent and local_tx_ctrl.prod as
+they are. smc_cdc_tx_handler() never credits the flushed completions, and
+nothing rewinds tx_curs_sent. The next CDC on to_lnk would then carry a
+producer cursor that covers bytes whose RDMA writes were flushed on
+from_lnk.
+
+Could the peer then deliver stale RMB contents as stream data? Or could it
+never see the lost close indication, so the connection hangs?
+
+The u16 wrap sndbuf_space overflow does seem limited to SMC_ACTIVE and
+SMC_APPCLOSEWAIT1, since SEND_SHUTDOWN blocks new sendmsg() in the other
+states. smc_switch_cursor() skips the validation message only for SMC_INIT
+and SMC_CLOSED.
+
+Should these states take the slow path too? If not, could the commit
+message explain why they are safe to leave on the fast path?
+
+> -		    smc->sk.sk_state == SMC_APPCLOSEWAIT1 ||
+
+[Severity: High]
+
+With this line removed, SMC_APPCLOSEWAIT1 connections take the slow path
+of smc_switch_conns(). That path drops conns_lock and can sleep in
+smc_cdc_get_free_slot():
+
+net/smc/smc_core.c:smc_switch_conns() {
+    ...
+		sock_hold(&smc->sk);
+		read_unlock_bh(&lgr->conns_lock);
+		/* pre-fetch buffer outside of send_lock, might sleep */
+		rc = smc_cdc_get_free_slot(conn, to_lnk, &wr_buf, NULL, &pend);
+		if (!rc) {
+			...
+			smc_switch_link_and_count(conn, to_lnk);
+			rc = smc_switch_cursor(smc, pend, wr_buf);
+    ...
+}
+
+After the sleep, nothing checks conn->freed or whether the connection is
+still registered.
+
+In SMC_APPCLOSEWAIT1, when the peer has already closed, the application's
+close() frees the connection right away. smc_close_active() sets
+SMC_CLOSED, then __smc_release() calls smc_conn_free().
+
+The commit message says "While the link group is listed, a close() that
+meanwhile frees the connection waits in smcr_buf_unuse()". What happens
+when the link group is not listed? smc_conn_free() then skips
+smc_buf_unuse() entirely:
+
+net/smc/smc_core.c:smc_conn_free() {
+    ...
+	if (!list_empty(&lgr->list))
+		smc_buf_unuse(conn, lgr); /* allow buffer reuse */
+	smc_lgr_unregister_conn(conn);
+    ...
+		smcr_link_put(conn->lnk); /* link_hold in smc_conn_create() */
+    ...
+}
+
+Inside smcr_buf_unuse(), smc_llc_flow_initiate() also returns -ENODEV if
+the lgr is delisted during its wait, so the wait is skipped there too.
+
+A remote peer can delist the lgr while the switch runs.
+smc_llc_process_cli_delete_link() handles SMC_LLC_FLAG_DEL_LINK_ALL by
+calling smc_lgr_terminate_sched(), without taking llc_conf_mutex. At the
+same time, smc_link_down_work() can hold llc_conf_mutex for the switch
+without being inside an LLC flow.
+
+If the switch then gets a slot on to_lnk before lgr->terminating is set,
+smc_switch_link_and_count() runs on a freed connection:
+
+net/smc/smc_core.c:smc_switch_link_and_count() {
+	atomic_dec(&conn->lnk->conn_cnt);
+	/* link_hold in smc_conn_create() */
+	smcr_link_put(conn->lnk);
+	conn->lnk = to_lnk;
+	atomic_inc(&conn->lnk->conn_cnt);
+	/* link_put in smc_conn_free() */
+	smcr_link_hold(conn->lnk);
+}
+
+Does this put from_lnk a second time? That could underflow the refcount or
+trigger an early __smcr_link_clear().
+
+The hold on to_lnk would never be dropped either, because a later
+smc_conn_free() returns early on conn->freed. Could that keep
+smcibdev->lnk_cnt from reaching zero? smc_smcr_terminate_all() would then
+block forever in wait_event(smcibdev->lnks_deleted, ...) on RDMA device
+removal.
+
+There is also an edge case in the listed case. smc_buf_unuse() releases the
+sndbuf before it waits for the RMB. For an is_vm sndbuf with is_reg_err
+set, smcr_buf_unuse() calls smc_buf_free() and leaves conn->sndbuf_desc
+dangling. Can smc_switch_cursor() then read conn->sndbuf_desc->len from the
+freed descriptor?
+
+The same window existed for SMC_ACTIVE through peer-driven frees. The
+difference is that in SMC_APPCLOSEWAIT1 a single local close() frees the
+connection at once.
+
+>  		    smc->sk.sk_state == SMC_APPCLOSEWAIT2 ||
+>  		    smc->sk.sk_state == SMC_PEERFINCLOSEWAIT ||
+>  		    smc->sk.sk_state == SMC_PEERABORTWAIT ||
+
+[Severity: Low]
+
+One more question about the new slow path for SMC_APPCLOSEWAIT1.
+smc_close_active() cancels tx_work once before it sets SMC_CLOSED. Can
+smc_switch_cursor() then queue tx_work again and post a validation CDC
+after that cancel?
+
+net/smc/smc_core.c:smc_switch_cursor() {
+    ...
+	if (smc->sk.sk_state != SMC_INIT &&
+	    smc->sk.sk_state != SMC_CLOSED) {
+		rc = smcr_cdc_msg_send_validation(conn, pend, wr_buf);
+		if (!rc) {
+			sock_hold(&smc->sk);
+			if (!queue_delayed_work(conn->lgr->tx_wq, &conn->tx_work, 0))
+    ...
+}
+
+This looks covered. smc_tx_pending() returns early on conn->freed, which is
+set under the socket lock.
+
+__smc_release() also takes and releases sk_lock.slock between setting
+SMC_CLOSED and calling smc_conn_free(). That orders it against the switch's
+bh_lock_sock() section, so smc_cdc_wait_pend_tx_wr() would cover any
+validation CDC.
+
+The remaining window is in smc_close_passive_work(). It moves
+SMC_PEERFINCLOSEWAIT to SMC_CLOSED and calls smc_conn_free() without taking
+the slock in between. Hitting it would need the switch CPU to stall between
+reading sk_state and the atomic_inc() in smcr_cdc_msg_send_validation().
+
+Is that window a concern here? The same window already existed for
+SMC_ACTIVE.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206-b4-disp-7aa83bc6-v4-0-90de285008a0%40proton.me
