@@ -1,67 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802836;
-	b=dA00DaAqVNYY68BWRD/K8cQBJFYzkr7PYN7uUum8hrky54UhhSrzZS2TY7nhdnaxtjqZ
-	 xPIigBIMyZ1+A2IUeFv2VMMTpcELqPh8SspIR8130WngZK18fncinQ9RqomQBbfQnd7ED
-	 l+1UDpVkySH5BCE+EYjsDq85xJHBIGbRSUO2zUBiIhfl6buRSgLch6ZFaYZ05mWmglnZp
-	 Id4RGmXBrrhcYNcnYYxY32WvAr57tBH0Q25SyEmMK7FsREy7wlyKRswJxH+XTsKE+5mJg
-	 21IBOtMm9k4XFO5DwfW5/MKXXSaDOtf6GgcMFS8r9+BJMLDY66VY5Vu2Nwns4g38gaQ==
+	t=1796803653;
+	b=gSAtkTB7AmKa2tMAu+ilX1Y6HMSQ5B381WzoERpfzbwSscjl+qLHE7YgZyyn0/2rxe0O
+	 mEAUWYcBnH/vbC5xsQqjjCnrS4ugSFu7FPcDPRUbihZVJeZKNQjq73/+jIUkoxyPMS1+G
+	 dJNih9T4lztqN1EspVG2rd5uzee136liGXmTOcuUqd8xsYyhdktcSmEB0/hVIw0PSz4DK
+	 xirek/Tx8G322UMbkMJ3hvYr7IStfLNq2U2ZNZI01SV9wZp3gn9jrZB+/cDug6PpTcLBd
+	 zhdlNTKLak3NqVmeqjPqGjHGrX945vFDEorknQ4BX+vhmNVAy/0akEgO3Vg0LDX/CXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802836;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
-	 Message-ID:Date:Subject:From:To:Cc:Content-Type;
-	bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
-	b=roz/BESVN8/lbHjNyty2c0YtXB6qiilPnHMkK3RYROktA0+DgBjmoMOqcgRLHknt9mG0
-	 Pe5VwPhl7E/FAQl8E0X74tFNg4Cx30JXTh4MNaVGa4Loc+117m8LBqqjnvFKSs2ah1LjC
-	 jmpDL4ek+ftJOOq9ojpPPN+aOFCvrB6nk4LsHkV2d+ZvER/vaXXPN+loZla1cgEoWTzzU
-	 eXkIbPGT1sJJOt6CszjZk/K0Xe8xqHvFBOsuKHLjt9/jXr4gXPwl6nLb27bhPYaJAn89o
-	 o1wNVQBNUaLeNq6nK9fK7Vmdp2nqIQg+z1HDfk11/Ewqion+x3KMqP9b116nMhIKr3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803653;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=5s6ul6sxxZt3/a2Dj3M8kCwYBEJRSRITaFMahn6nQOk=;
+	b=PNmljXHgP564vdo8BZCfHDjNvoQdjX7Te+uzDaisuO5Zf5grJ/p6Zkljtx7XswYBbRsZ
+	 j91ZjLYRszbeLsB8seZ1O9tYRrh6DYHehu9IjB2VYx79m9zzHek59ka7AcnmFYxK45X7X
+	 /WLOe8sdmxCOaowvRl7WBy40kb0B0Ulxh4r3Tjz+JC0bwjFJK/lZk1r1HDiu3qEZVgGlu
+	 CJugefl9nrc3eYa/65uFVTB6rDhgMxnWorMKcMRYrW1DrOm78ureVxzaCa0QbVRzDIveG
+	 5BUWOtl8tGIkwZ38V46l9KHJaMXPYK17/zy6RuAVHx3ytRMZP2KqIG3+4eHUyJORPOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aOz/1UFL";
-	arc=none smtp.remote-ip=209.85.160.71
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=S7pIRN6t;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8331E606A32D
-	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 07:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8331E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C75606A32F;
+	Wed,  9 Dec 2026 08:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C75606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOz/1UFL
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4ba0e4ca606so262493fac.2
-        for <linux-rdma@vger.kernel.org>; Tue, 08 Dec 2026 23:53:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796802835; x=1797407635; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:date:message-id:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
-        b=aOz/1UFL3miNIdDxMSMD/bFXq9g0Ii5r61Zqg53l77hPWTH3KbqQFLOt8nkG/kw9I3
-         U7T4/CVeaMsyjFRsLfZ6rkqT/u4X39vQiQqQ77188VH1DdK7e/s3iNPftz6IM+rGtxRW
-         YGau1Xn95mAUHuaIV2z7tMYg/HvcBs539TTwZwkee/1EnoayIsID6/d6wXnisD3x+m6p
-         V9DoEVNE1LVHWxXYP1vwI0+W2TMTAV6QYPr7GshtoSzTn+XSJqwQzmtOQNLFmXNKTMWp
-         uYUAA4Rv3RG1CwTyvggUehpjO+m9uwiIujvEldGG4wYEmYihTQdM3PgTtq+SWVRTIsGd
-         tXKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796802835; x=1797407635;
-        h=content-type:cc:to:from:subject:date:message-id:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yYMbBD6o9dgI/xKNELtD/+pTftRpmoq3+sasjF7KzK0=;
-        b=d12S+BZawNFQ4DOjcEXq2ClIv+fVIgdmcI1KwinIH+Sjwq2QfkgtFPUGqIn9ncZ6Mi
-         NDsmX5SjmFV7Xfx5tic6vJVu+jzRYJ5az7HC2+f7bFtJmG11xIWBOXMnDt3f3fKADkPp
-         dtbTE7YC54z5mvtzvZzuMQ2nslQMbVFMtf2ncDb2XxaHUh3TXm5+b7ao+z52LM6dE9kZ
-         l3ffCiAJy+2IRzJZbzhOooWFksiclfPEFvqcol0V2Cui9+6ecBwUYUCs6qS+xH/Coc0x
-         Glnv6UBGgamal5VKHCTbJYNnqrtC6rNS/QcP7pN/gE+kRFqKOXd2YPaUwiCxuU71VCdQ
-         E0jA==
-X-Forwarded-Encrypted: i=1; AL+hErE2DTJ+tqBUdTIiU3HOltf663Z88BPOupXEaxQejkI2F/8dbMJ9Ph/IRZTOa3PyplOYwKGD1c5lCwCa@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6A4soH4wvewx0r00aDcIOVIZYneG8B8XOK+6WtidJxJ1RLcbE
-	GjAgT5zSCq3vIWW2di1BRtlrh49kOAWLniyQUBRBdx6BcDAwMBw6fjJ7X/Z3noAqaR7A3rFo5xY
-	6ZeY=
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=S7pIRN6t
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B980CgR1532794;
+	Wed, 9 Dec 2026 08:07:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=
+	content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=5s6ul6
+	sxxZt3/a2Dj3M8kCwYBEJRSRITaFMahn6nQOk=; b=S7pIRN6tFiZjJtEMydd9yX
+	EECtscAHhAzi0UmG0XkOLXUCoKPyWAOJKT856fWiWPswwKJkIMafkeIw1M4vHzZF
+	02UBzl67yCYbOfk27Tn8fKkYzAgEkBcGzyAbETHUVF9/VuWKMu0rMjzc+S5fWI1H
+	Cp0WUN7Bwruuiuqt5RRuVbWy4oCSmWVo127FM9mlyBlhTYUpns6pKm0C0qaHN24N
+	KZLIYvKvIMhyr4O58uQhr9lVbJvrAcmUg0sICL8C31ddALwK5Id9VhuiXPt5U/9g
+	Wxbf2rtgFn8Ywp3eRVkunBWMvL51VmIpQzqbtbhR7PsLEXVh+koOvd07qwc90a4Q
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qtj3e-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 08:07:32 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97Ykas065260;
+	Wed, 9 Dec 2026 08:07:31 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84htav-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 08:07:31 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B987Uqx65667412
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 08:07:30 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7AB8A58056;
+	Wed,  9 Dec 2026 08:07:30 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8D9C158052;
+	Wed,  9 Dec 2026 08:07:29 +0000 (GMT)
+Received: from [9.123.8.233] (unknown [9.123.8.233])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 08:07:29 +0000 (GMT)
+Message-ID: <69924ede-25f6-4f03-97be-d27a9a3d3076@linux.ibm.com>
+Date: Wed, 9 Dec 2026 13:37:28 +0530
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -71,72 +85,131 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6870:b2ea:b0:49e:59ea:71f3 with SMTP id
- 586e51a60fabf-4f514c65531mr1052991fac.40.1796802835254; Tue, 08 Dec 2026
- 23:53:55 -0800 (PST)
-Message-ID: <autogen-java-8fd83f72-7f69-4fc7-939c-834f4481f127@google.com>
-Date: Wed, 09 Dec 2026 07:53:55 +0000
-Subject: Re: [PATCH net v6] net/smc: serialize clcsock release against CDC
- receive path
-From: Qican Ma <goonsomeway@gmail.com>
-To: sashiko-bot@kernel.org
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, 
-	sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com, 
-	guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com, 
-	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
-	netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-next] RDMA/cma: handle a concurrent device removal in
+ rdma_resolve_addr()
+To: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
+References: <20261208100505.2399032-1-mjambigi@linux.ibm.com>
+ <sashiko-outbox-256176@kernel.org>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <sashiko-outbox-256176@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: p4yPWu16tPzv8NVl4Nd2nmR-yBEekYXO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyOCBTYWx0ZWRfX6CpZfyumhoJp
+ Ftfsc3feTPKp74xX02Rz8IKYE2rDNvT3sE08lhZbUKWrofmdMOQe0RhZIKPsMiKhxr0VWuTJndQ
+ GnPosN0AqRrnyYCmW3dfUgVpwtueydYpHjdH2viL5bGTLUrfQTiA2wv9uYFSHNvBtdjkulyN8fM
+ zvuzslDiPoyOzb+xierp0P28vdZqpXugkjqbKSCCXPpll+HbWAhNTooSBWlc+AQZTd5tj+6hKYd
+ cDPi74XrHB4h0d+y/pRcCd209MtaA/UIjMeBDi2xHLbhGFHLVgav8cOkiboLpGJGldD3HySt0Pe
+ unpGFx4EX/40s58ymqc0kufNKFT3pqjjaSL9yRZfAWab9dWQFpNjFAGkrgijbxIebXHsBQAVxye
+ +Nf9f24yiKvtXDLQFV6cNk8O/+6DwzLfNGwgjznqXWMA7be3Ody77hedv6566s2WyTVzFvyIrO+
+ qGRgsHXQbN27kvmYGyw==
+X-Proofpoint-ORIG-GUID: p4yPWu16tPzv8NVl4Nd2nmR-yBEekYXO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyOCBTYWx0ZWRfXxyqU7jmrqd8i
+ lAlVGU4BTeiN9TyhiTAYcPi6Mh1VO3b0HHgtFBUVRzkipFatNcVYR+4OBDmvsgQ45VU/LDE5V5V
+ FGnhOx9pCmKmmt7hWAcE5B5dRxD/BB0=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b190c44 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=iHGTVQYoo_5Z3R3qebUA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090028
 
-Hi,
 
-Thank you for the careful review. The re-queue window you describe is
-real, and the code facts are accurate: smc_cdc_msg_validate() neither
-checks conn->freed nor holds bh_lock_sock(&smc->sk), and
-smc_lgr_unregister_conn() runs after the cancel_work_sync() inside
-smc_conn_free(), so the connection remains discoverable throughout the
-cancel.
 
-I would argue, however, that this is exactly the pre-existing deadlock
-pattern the commit message already disclaims, rather than a regression
-introduced by this patch:
+On 08/12/26 3:52 pm, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] RDMA/cma: resolve_prepare_src() masks UAF by accepting
+>   RDMA_CM_DESTROYING
+> --
+> 
+> commit 132b985dcebb758fb59bba1ffc8263898ecd4b56
+> Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> 
+> RDMA/cma: handle a concurrent device removal in rdma_resolve_addr()
+> 
+> This commit updates resolve_prepare_src() to check for RDMA_CM_DEVICE_REMOVAL
+> and RDMA_CM_DESTROYING when transitioning from RDMA_CM_ADDR_BOUND to
+> RDMA_CM_ADDR_QUERY fails after cma_bind_addr(), returning -ENODEV instead of
+> warning and returning -EINVAL.
+> 
+>> diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
+>> index 337a49d1acf72..341017fb6f94e 100644
+>> --- a/drivers/infiniband/core/cma.c
+>> +++ b/drivers/infiniband/core/cma.c
+>> @@ -4117,9 +4117,23 @@ static int resolve_prepare_src(struct rdma_id_private *id_priv,
+>>  		ret = cma_bind_addr(&id_priv->id, src_addr, dst_addr);
+>>  		if (ret)
+>>  			return ret;
+>> -		if (WARN_ON(!cma_comp_exch(id_priv, RDMA_CM_ADDR_BOUND,
+>> -					   RDMA_CM_ADDR_QUERY)))
+>> +		if (!cma_comp_exch(id_priv, RDMA_CM_ADDR_BOUND,
+>> +				   RDMA_CM_ADDR_QUERY)) {
+>> +			/*
+>> +			 * The device may be removed concurrently while
+>> +			 * cma_bind_addr() attaches this ID to it.
+>> +			 * cma_send_device_removal_put() has then moved the state
+>> +			 * away from RDMA_CM_ADDR_BOUND; report the removal instead
+>> +			 * of warning.
+>> +			 */
+>> +			if (cma_comp_exch(id_priv, RDMA_CM_DEVICE_REMOVAL,
+>> +					  RDMA_CM_DEVICE_REMOVAL) ||
+>> +			    cma_comp_exch(id_priv, RDMA_CM_DESTROYING,
+>> +					  RDMA_CM_DESTROYING))
+>> +				return -ENODEV;
+>> +			WARN_ON_ONCE(1);
+>>  			return -EINVAL;
+>> +		}
+> 
+> [Severity: Medium]
+> Should RDMA_CM_DESTROYING be exempted from WARN_ON_ONCE(1) here?
+> 
+> destroy_id_handler_unlock() is the only place that sets RDMA_CM_DESTROYING,
+> and it immediately calls _destroy_id(), which drops the reference via
+> cma_id_put() and frees id_priv with kfree().  Neither rdma_resolve_addr() nor
+> resolve_prepare_src() holds a cma_id_get() reference or handler_mutex.
+> 
+> CPU0                              CPU1
+> rdma_resolve_addr()
+>   resolve_prepare_src()
+>     cma_bind_addr()
+>                                   destroy_id_handler_unlock()
+>                                     id_priv->state = RDMA_CM_DESTROYING
+>                                     _destroy_id()
+>                                       cma_id_put(id_priv)
+>                                       kfree(id_priv)
+>     cma_comp_exch(id_priv, ...)   <-- use-after-free
+> 
+> Unlike RDMA_CM_DEVICE_REMOVAL, which cma_send_device_removal_put() sets
+> without transitioning to RDMA_CM_DESTROYING, observing RDMA_CM_DESTROYING
+> means id_priv is already being freed.  Silently returning -ENODEV masks that
+> use-after-free and can cause callers that clean up on error to double destroy.
+> 
+> Only RDMA_CM_DEVICE_REMOVAL should be exempted from the warning.
 
-" The pre-existing deadlock pattern in the remaining smc_conn_free()
-   callers is unchanged by this patch and deserves its own fix."
+Yes, this is correct. Observing RDMA_CM_DESTROYING means
+destroy_id_handler_unlock() is already on the path that drops the
+creation reference and frees id_priv, and rdma_resolve_addr() /
+resolve_prepare_src() hold neither a cma_id_get() nor handler_mutex.
+Returning -ENODEV there would only hide a ULP that called
+rdma_destroy_id() concurrently, and the state read itself has no
+lifetime guarantee.
 
-In unpatched mainline, every smc_conn_free() caller (smc_close.c:159,
-smc_close.c:171, smc_close.c:454, af_smc.c:1020) runs cancel_work_sync()
-while holding lock_sock(), and a peer can re-queue abort_work through
-the failover validation path at any time while the connection is still
-registered. The resulting lock_sock()-vs-cancel_work_sync() deadlock
-exists identically with or without this patch; nothing in v5/v6 widens
-that window.
+v2 handles only RDMA_CM_DEVICE_REMOVAL: it returns -ENODEV for that
+state and keeps a one-time warning and -EINVAL for every other state,
+including DESTROYING. The state is read with READ_ONCE() instead of a
+compare-exchange with equal arguments.
 
-The scope of the cancel added in __smc_release() is narrower and
-specific: v4 moved smc_conn_free() ahead of the clcsock release, which
-removed the lock-drop window that previously allowed an *already
-queued* abort_work to make progress and complete before the cancel.
-Canceling first with the lock dropped restores that pre-v4 timing for
-work that was queued before release. It does not claim to close the
-re-queue race, which is a separate, older problem.
-
-It is also worth noting that the suggested partial fixes do not fully
-close the window either: gating smc_cdc_msg_validate() on
-READ_ONCE(conn->freed) still leaves the small race between re-acquiring
-lock_sock() and conn->freed being set at the top of smc_conn_free(),
-during which a re-queued work can start and block on the lock. A
-complete fix requires structural changes - unregistering the connection
-from lgr->conns_all before canceling, and reworking the lookup lifetime
-so that in-flight handlers cannot reference a connection that is being
-torn down. That is precisely the direction of Mahanta Jambigi's
-net-next series ("net/smc: fix clcsock lifetime vs asynchronous
-paths"), and merging a partial version of it into this stable-targeted
-fix would both expand the patch beyond the minimal stable scope and
-collide with that work.
-
-If there is interest, I am happy to follow up with a separate patch
-for the re-queue/unregister ordering once the dust settles on the
-net-next lifetime rework, since that is where the durable fix belongs.
-
-Thanks,
-Qican Ma
+I also re-ran the syzbot C reproducer on v2 with the temporary
+msleep(200) window: it completes without a warning, and a kretprobe on
+rdma_resolve_addr() shows -ENODEV.
