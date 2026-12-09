@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796856476;
-	b=mkrZk+WjEQKp0XhyU6lkkMS1B/jlzAqW2MwGCYgnPW03Qf/sHZdRyyRxGWvbzVO00vlF
-	 46KNLbIXxnj0ODdi2itPtgL2S6mHIoxdAPy/V4SECqoND9av76Uv0L8BidVciSvIJgoBp
-	 qaQS3+3mIYpYjvA/Afji7s/hq1PZrlMHOoGt0VGzTIPzS2eK2QT5J4ZOzB2foUf9ViL4J
-	 jt1QsNsRDwr3HM93tJ3vLyT/tQx9hH/VaBIDUYuHzBs3Pmq+1hQkdQeHORxd8r/iGEZzn
-	 XkjBh8sxLlB2fnENRnuESjKW/8/5+BbLUcyy0iTo82WHYTx9PQgJsoMur1TM+Ec+eGw==
+	t=1796856484;
+	b=RRdLhBIzi+VjRgYvfUEJtFOn3NCXKKHOm+uGaY5cAZQW+DLq67dtz3Jn15584ahHKUIe
+	 tFGuDqg6+bzv/6cMKcyC6sq+DRGM6A4TcprflpebaDP+6g+hRNNhfsTBAMQmZK1grKAQO
+	 6UoOvA7q+3o6i0f4G+V+aOdgMJ79u4CCOtbl1Gw0Gxr41RTNGxW3p7bGxrBWyxj1ZxY2u
+	 C3CNQnzNyHqN/aHdkN6DiEv0dvegtom9z83rTrz5Gazxovz4th41Ql/Uzq2ex51ppH1dD
+	 pVJBZrxzdJuDxkKn+HGAzerVMXedVePIwtAPJ+BVbrPao3+3+NUp16IqBJWFgC54JQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856476;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ikomuTsFbatgzoevlwTZytJwKnKp+co4ME/ML8eUd3o=;
-	b=Mr1GUwaKfPYQwSRfXhPxE6e79mKuWNsNQgV4fvWUVmxk/aWfGis3ibLFti3iM6lE8eIW
-	 iz1b7aJBz3rhhK081asASiu4YfkQOS8Cbx6puv9cHBsdX5ufg9hzfqpVtXMJ0EwjEYBn3
-	 PhWsd9BYvZCh7P/ytSLm0jYDkjxTfK1VhV08ybVp3QBr3mR0jYfS6T/JZWVASrFerpyHG
-	 TnoEf9yyHah/L8rxNaXWqBnABRS57A4S2YB3Ba63ZbvKpcmYxceAfTB1sYZeOrYX344F5
-	 eKEbNki9b2tS40DHuNcfe4Vd6kpoGYmLwVq9nNm3Qop3l2zpo+86AzbeCGvf6AaqKLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856484;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=a7aTkWDBuUisosbDYJ4gl3TVaYuy9wJrLZUL2/zN4EE=;
+	b=BRoz0aRzmw5UcD7WSriFo3umfSO0zzWU0Lsyj7v9chDqqT+89U1915iqIw7kvda3pJuO
+	 ZA17jWqxmWUdORNX/Inn4im05bUhZm/ONonIrNugCn0M7UMYLcyjLL2zZ0oMMoYmlIxL7
+	 eXStigmKCOTaKz7OgP2XJ7Sq3Ao+oe7IsjatLPSM9v/uYlcuYbAQP6I82YmhFw6Unu1PL
+	 BK3xDTqFd3BAk9seU7O0FqC2d5ucTSwN6vkKVBiMp7cRUJSvbbqqtLO4A7uBUY4dTRU02
+	 hbUTgigFjyjLFSG5GK7IRoPyac/42VWfBkFR74KW3vkYmMFy622zrDPnyNei+O5ve+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgnuCQ5V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBqT46en;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754F3606A31A;
-	Wed,  9 Dec 2026 22:47:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C28606A68D;
+	Wed,  9 Dec 2026 22:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgnuCQ5V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A189F1F00936;
-	Wed,  9 Dec 2026 22:47:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBqT46en
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 824C51F00A18;
+	Wed,  9 Dec 2026 22:48:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796856476;
-	bh=ikomuTsFbatgzoevlwTZytJwKnKp+co4ME/ML8eUd3o=;
-	h=From:Subject:Date:To:Cc;
-	b=NgnuCQ5Vzs8KIK2RLPne3cPKzbNkW6lrvZfPvPCg2sjLPWzy9sRQ+xyZW6jrl0jAh
-	 mNWIATh9asF6EyUqt15QbLCBPZMN81ob/irXfuZzMLSRyjTPXElLW27uVH2iThlU7r
-	 Jzl6423ypR3XtOou0X4VslpWFL/c/iQVKAlQMCeoYrPy/KoIWoEOE+IblGyD7SGkmV
-	 vWIWZ7sc0lvi2/1ZwgJNt0E+U8mBqXOLdwJXnvUNqirivUXvoTWMRMWaMPKctB2kL9
-	 YAmqxwWvEIAvYRcaN5auxm8rXs94Qz8TiomNadY/mR+Az21RN3AK2q0/zZ/9r7ScW+
-	 w+zZ5xbEiP+Jw==
+	s=k20260515; t=1796856484;
+	bh=a7aTkWDBuUisosbDYJ4gl3TVaYuy9wJrLZUL2/zN4EE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=KBqT46enTvhZ1g96/Ypt3Y8eV2VEmlucMntnNXBkYil+nHlzk3FFlUDZItUf/lRYH
+	 Rh0l/O3H1iElswzJVkvOfU4iDgVQJeXZygNADShWOxNstVgGZlKAEl6QKZYu5wFlks
+	 DSwVzNezFjzlLOQL7MZGRnx5A+bOywVxaqF2IzyvicpUTCSbMn720YoMBKCNXjS6LT
+	 TrAyoOkX02hMgws+cZZ4W8g3UZGRxYzYWPMeqLSIt/PwdGNF6P2qoQMQXnDsyzKjwo
+	 WvNg1ly70rT9xtMrV4lrM+/hGVwkdS569OieHWhaoD8fjwqo5A4t9BaxBW45M3wh52
+	 PPQ/a0WisC3OA==
 From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH 0/6] net: don't linger when no task waits for the close
-Date: Wed, 09 Dec 2026 23:47:27 +0100
-Message-Id: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
+Date: Wed, 09 Dec 2026 23:47:29 +0100
+Subject: [PATCH 2/6] Bluetooth: don't linger when no task waits for the
+ close
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -55,10 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSQ7CMAxFr1J5jaMmopXKVRCLxBhqQCmyyyBVv
- TsJXb4/vAWMVdjg0Cyg/BaTKRfwuwZojPnKKOfCENrQ+9AO+Jn0jplnfEhpFQe/J+bQU5c6KK+
- n8kW+f+PxtLG90o1prpq6SNEYk8ZMY42q0BWh24Su1rCuP54JZfaaAAAA
-X-Change-ID: 20261209-work-net-linger-914cee26c5b5
+Message-Id: <20261209-work-net-linger-v1-2-d45eef1440b2@kernel.org>
+References: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
+In-Reply-To: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
 To: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
  Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>
 Cc: linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
@@ -70,103 +69,125 @@ Cc: linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>,
  linux-kernel@vger.kernel.org, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4054; i=brauner@kernel.org;
- h=from:subject:message-id; bh=TYSLbV5kaM19vuhHDsCih+TCDir4dP67WLhq6pnQm58=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGdqLFbzVGWHom/UzSTDtxuBwyE11fSaDmP45/
- QCaFsCP92yJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxnaiwAKCRCOsFbVPuyx
- LX6jD/wLyQ7zHsKmScn0A8exsXORmDRf2SeczLGQ81iZX6a9FWnivFYqAN85AdTZ4yyXVPwALZP
- teVqcOKazOswWSLCMPykab0VZvJ+eZ3CqYvb0hCzPuoYFnR1qteISm9Gyeh1GPBmaATD34dF2im
- LO4Muq+8W54eRJWj64TZMRAsHaTJweqcbpOKQRNv0LiJImXpAtd0orFyLj5dWCPp2siRPr6SRwO
- H2Pz+uE5GUvhIENL0c3QPz1UgtusJxV/ukPs8sAxMhWsyUPR8wBBxJICo6H9XKM5eD6GXBeD+q6
- dcMJBnT3un507UZzLH7sUW+rNJ0HKb6+dk/Wa0P7vxIZWLLNdIewiAD8l+FwTnJxLe/xanh+akW
- WNkN0ew7EeOJ71PKBWUyDEhZCwvGlLwfANBgdxcTCo2kx3iQRfIYBDL2W1g2x0sqVoYGbt4AxS5
- wmKEBnH40zOsm7cQJvo4tBNCWoF0Jg0gXpfH6ujMciWQtK29L9yt85oqs2wGFhj5HPC/DarqK9/
- gNapTUwd8kYhXcyIjiGlfZp4vq5kG2xeJXeNUBWAOiEvCYseIJX86d/m+9GqCJ7XOyKl6lAr64j
- pZ9KvjpkrBNvBtm0vMnxllt9nt5Il7oPMOpdkXCzOHqVnRFPAgootOXczSjCdXtW597jlGsfqXL
- JbQNMKRmo8cpV0Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4231; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=WWj5q1yhROMPHbdt1XZBwRNtxKiJO3j1IKgT7nahwZo=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGdqO8pS1O7Jtpc30j9FBWgHPyYIbQHJz00yCP
+ 0zpmpJbXkqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxnajgAKCRCOsFbVPuyx
+ LYP+D/9kkPf/kHwzKHTMxQf3SZMg5k7WcLidUghTJ0YzYyhoy9Q4OFkWtAlljk3VIQLEZL6N0ni
+ mRxDbAwTMQ8lixMHY6MBfNtt/WtvOQuNTI07VhbXvHeqC6b74vY0tidcFAePsp5YuaLWxtQU8gq
+ 4dxeDxprjH1A6/RciPAY4ohmbpzjlB486w7KTtwt+JZIE19msotpLBUGARwUVOjpIYAinSCt7rG
+ vg0Tcwn4q3gnJpiwEuKI+/N9Z5Fa7g4b4kWhli1mdIWUrP2BIxYtkVwVeyoDBJW+A/Irfo1QC+b
+ dk1cDCjTjujT7AWak/NvuEhzYE8GvFWXGuL9X7D20CgZhHW+bt1JKa+yXHkmYpdrD+hSdus0Pja
+ kVmlGEDUe7KIF84G0KzaqsWFoxwFVKQFdRSro6qc4qYru2xyzYLLKulxjun2ypyA8Vnz3sEHw8T
+ nkxgf8++6sOkypUckWiQd0KKUuh96UX6049yyEcjSOVSlcvffsD3adJsRpFO+SmjZuXSCCxR1Ie
+ YDHFKDG25W4wC9xMtl6z8PkILfI8f+MqjCAZBBuD+rckakZ7BskJ6EBUS5oXNxmF6GsV/xul86K
+ GhZDdzrEHRFrZlNheD72clzoTGAFNX+JJFx6qQ5NXhOYvk6kqSi1y1UMvGKc1qBobh1aoYSeJZZ
+ DcKNsvc81duL2EA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-With SO_LINGER a close waits for the peer on behalf of the task that
-closes the socket. The protocols know that nobody waits when the task
-is exiting and don't linger then. But the last reference to a socket
-can also be dropped by a kernel thread. And a kernel thread lingers.
+L2CAP, RFCOMM, SCO and ISO sockets with SO_LINGER wait until the
+connection is closed unless the task is exiting. A socket that was never
+connected waits for the whole linger time.
 
-The worst case is the delayed_fput() work. It releases every file that
-a kernel thread or an interrupt dropped the last reference to. There's
-one such work for the whole system and it releases one file after the
-other. So when the AF_UNIX garbage collector purges a cycle of
-SCM_RIGHTS references that contains a TCP socket with SO_LINGER whose
-peer doesn't read, the work sits in sk_stream_wait_close() for the
-linger time that the user picked and no signal can end that. Meanwhile
-no other deferred fput on the system completes. An unprivileged user
-can set this up and AIO poll gets a socket there just as well. That's a
-DoS.
+The last reference to a socket can also be dropped by a kernel thread,
+e.g., by the delayed_fput() work. Nobody waits for that close either and
+no signal ends the wait there. So the work is held up for the linger
+time that the user picked and can't release any other file meanwhile.
 
-It isn't limited to TCP. Everything that goes through inet_release()
-has it and so do Bluetooth, SMC, vsock and af_iucv.
+Use sock_close_has_waiter() so that a kernel thread doesn't linger
+either. The shutdown paths have the same test and are converted as well.
+So a kernel thread doesn't linger in shutdown anymore either.
 
-The same stall through the kTLS close flush is being fixed in [1]. That
-patch leaves SO_LINGER alone.
+Found by looking for other users of the test that inet_release() had.
+Triggered on an unmodified kernel without a controller: an L2CAP, an
+RFCOMM, a SCO and an ISO socket that was never connected, each with a
+linger time of four seconds and left in a cycle of SCM_RIGHTS references
+for the AF_UNIX garbage collector to purge. The delayed_fput() work sits
+in bt_sock_wait_state() for four seconds per socket. With this patch it
+doesn't. close() and shutdown() from a task wait as before.
 
-So add sock_close_has_waiter() and use it wherever a close lingers. A
-kernel thread and an exiting task don't wait. Such a close behaves as if
-SO_LINGER wasn't set. For TCP, MPTCP and SCTP the data that is queued is
-still sent and a linger time of zero still aborts the connection. A task
-that calls close() lingers as before and so do io_uring workers. The
-last patch adds tests for all of that.
-
-I went through the in-kernel socket users. None of them wants a close
-that blocks. Where they touch SO_LINGER at all they clear it or set a
-linger time of zero.
-
-Everything but af_iucv was triggered and tested on unmodified kernels.
-The patches say how.
-
-A few notes:
-
-- SMC waits two seconds for its send buffer to drain even without
-  SO_LINGER. It skips that for an exiting task and with this series for
-  a kernel thread as well. Whatever is still in the send buffer may be
-  lost then. That's what an exiting task gets today.
-
-- af_iucv lingers for an exiting task, too. With this series it doesn't
-  anymore. It still waits for up to IUCV_DISCONN_TIMEOUT as it does
-  without SO_LINGER. I didn't touch that default as I can't test
-  af_iucv. That patch is only compile tested.
-
-- Some protocols wait in their release for other reasons than SO_LINGER,
-  e.g., L2CAP for acks in ERTM mode, TIPC for a congested connection,
-  CAN isotp and j1939 for a transfer to finish. I left those alone.
-  They hold up the delayed_fput() work as well but that's a different
-  problem. But that also should be fixed.
-
-[1]: https://lore.kernel.org/20261207-ktls-close-v3-v3-1-45861e42ea9f@certik.com
-
+Fixes: 093facf3634d ("Bluetooth: never linger on process exit")
+Fixes: ccf74f2390d6 ("Bluetooth: Add BTPROTO_ISO socket type")
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Christian Brauner (6):
-      net: don't linger when no task waits for the close
-      Bluetooth: don't linger when no task waits for the close
-      net/smc: don't wait when no task waits for the close
-      vsock/virtio: don't linger when no task waits for the close
-      net/iucv: don't linger when no task waits for the close
-      selftests: net: test who waits for a close with SO_LINGER
+ net/bluetooth/iso.c         | 4 ++--
+ net/bluetooth/l2cap_sock.c  | 2 +-
+ net/bluetooth/rfcomm/sock.c | 2 +-
+ net/bluetooth/sco.c         | 4 ++--
+ 4 files changed, 6 insertions(+), 6 deletions(-)
 
- include/net/sock.h                      |  10 +
- net/bluetooth/iso.c                     |   4 +-
- net/bluetooth/l2cap_sock.c              |   2 +-
- net/bluetooth/rfcomm/sock.c             |   2 +-
- net/bluetooth/sco.c                     |   4 +-
- net/ipv4/af_inet.c                      |   7 +-
- net/iucv/af_iucv.c                      |   2 +
- net/smc/smc_close.c                     |   4 +-
- net/vmw_vsock/virtio_transport_common.c |   2 +-
- tools/testing/selftests/net/.gitignore  |   1 +
- tools/testing/selftests/net/Makefile    |   1 +
- tools/testing/selftests/net/so_linger.c | 557 ++++++++++++++++++++++++++++++++
- 12 files changed, 583 insertions(+), 13 deletions(-)
----
-base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
-change-id: 20261209-work-net-linger-914cee26c5b5
+diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
+index 06f1e7ba2cb1..9010d6baa06b 100644
+--- a/net/bluetooth/iso.c
++++ b/net/bluetooth/iso.c
+@@ -2150,7 +2150,7 @@ static int iso_sock_shutdown(struct socket *sock, int how)
+ 	__iso_sock_close(sk);
+ 
+ 	if (sock_flag(sk, SOCK_LINGER) && sk->sk_lingertime &&
+-	    !(current->flags & PF_EXITING))
++	    sock_close_has_waiter())
+ 		err = bt_sock_wait_state(sk, BT_CLOSED, sk->sk_lingertime);
+ 
+ unlock:
+@@ -2173,7 +2173,7 @@ static int iso_sock_release(struct socket *sock)
+ 	iso_sock_close(sk);
+ 
+ 	if (sock_flag(sk, SOCK_LINGER) && READ_ONCE(sk->sk_lingertime) &&
+-	    !(current->flags & PF_EXITING)) {
++	    sock_close_has_waiter()) {
+ 		lock_sock(sk);
+ 		err = bt_sock_wait_state(sk, BT_CLOSED, sk->sk_lingertime);
+ 		release_sock(sk);
+diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
+index 6b65710845dc..f71a068eceda 100644
+--- a/net/bluetooth/l2cap_sock.c
++++ b/net/bluetooth/l2cap_sock.c
+@@ -1496,7 +1496,7 @@ static int l2cap_sock_shutdown(struct socket *sock, int how)
+ 	lock_sock(sk);
+ 
+ 	if (sock_flag(sk, SOCK_LINGER) && sk->sk_lingertime &&
+-	    !(current->flags & PF_EXITING))
++	    sock_close_has_waiter())
+ 		err = bt_sock_wait_state(sk, BT_CLOSED,
+ 					 sk->sk_lingertime);
+ 
+diff --git a/net/bluetooth/rfcomm/sock.c b/net/bluetooth/rfcomm/sock.c
+index 2f43c7535035..1df6d63fedee 100644
+--- a/net/bluetooth/rfcomm/sock.c
++++ b/net/bluetooth/rfcomm/sock.c
+@@ -937,7 +937,7 @@ static int rfcomm_sock_shutdown(struct socket *sock, int how)
+ 		lock_sock(sk);
+ 
+ 		if (sock_flag(sk, SOCK_LINGER) && sk->sk_lingertime &&
+-		    !(current->flags & PF_EXITING))
++		    sock_close_has_waiter())
+ 			err = bt_sock_wait_state(sk, BT_CLOSED, sk->sk_lingertime);
+ 	}
+ 	release_sock(sk);
+diff --git a/net/bluetooth/sco.c b/net/bluetooth/sco.c
+index 8be48ca9f4c5..f6b383cfea89 100644
+--- a/net/bluetooth/sco.c
++++ b/net/bluetooth/sco.c
+@@ -1407,7 +1407,7 @@ static int sco_sock_shutdown(struct socket *sock, int how)
+ 		__sco_sock_close(sk);
+ 
+ 		if (sock_flag(sk, SOCK_LINGER) && sk->sk_lingertime &&
+-		    !(current->flags & PF_EXITING))
++		    sock_close_has_waiter())
+ 			err = bt_sock_wait_state(sk, BT_CLOSED,
+ 						 sk->sk_lingertime);
+ 	}
+@@ -1431,7 +1431,7 @@ static int sco_sock_release(struct socket *sock)
+ 	sco_sock_close(sk);
+ 
+ 	if (sock_flag(sk, SOCK_LINGER) && READ_ONCE(sk->sk_lingertime) &&
+-	    !(current->flags & PF_EXITING)) {
++	    sock_close_has_waiter()) {
+ 		lock_sock(sk);
+ 		err = bt_sock_wait_state(sk, BT_CLOSED, sk->sk_lingertime);
+ 		release_sock(sk);
+
+-- 
+2.53.0
 
