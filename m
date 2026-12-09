@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832572;
-	b=UtQTk6PrqxH/62eUgM60K7wmohsExy8F+8RJxUDQGTZBEv2CbYIHlP/aJxx1xqbr7RF5
-	 GRQdigadp7hNsuLwBqSUa8nsDxDrToFIM3HUd9uLFWCCI9tG8AtS3nSZInoCsN0MlM7y9
-	 G4xkXm9eAVSCuG2zDuE45rhpcjGnZRjlGsAO431wL/EvMJwHreAg9WttolCwe5EgPF+tC
-	 PI4tM7WG5eO4/7SYP8K6aFeKXZ1pKugXJwaJ1P5t6f2WbM898c8zshrxl209cLJJPg4u+
-	 qEqsEdypEjZEEnPN+Mzt4BFLRv0yZkjUK/iq2OeYA4asBOGw+sRyU7FLyjNrTrddbeQ==
+	t=1796832571;
+	b=vB81TUAl1a2fZsdDCchkYi+dL77eiOp2YyMLBQHo1qsvaK+qdfSx0+KjhEj+eWB/yoSV
+	 dZXZ7kVzam9G85us5lvjaaVBmLYn+Grf+6k1QDfwFhii9qONe0evJTBHX7oCzdCIu0y8c
+	 m3m27UQeRVGKJ9EmsqlL1BHLGpVuJPJ0CeW7N/cI0swE5coqM8/O/SFGcx9HKca1Ek4KT
+	 0Q8o/QSIoWwWPqx6q7/9rduyywERG9jXveze7+y7Y4OR9zaKh9zl+a071lMVBR+BFwGdn
+	 Fa1bZrouU4KYtEn3eaE7b9vOrbqMNEhFgymREYRqKVYvJY8zKqhiINrgWYzqGNXtPsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832571;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PyPc7MccWUHH6zH5Wh5NzDPCu3ZZHQnKckR21CN6izU=;
-	b=nilMJ5FyK21GwNY0iPg5wEp2uhqxTmrZxJlyIMG/iqOLa61Sl/Gu/PLoKDPBzJF241zM
-	 dE/Zsnd2VX4k9KWJ9EOq1elWf5x67j1sh/lJWR9t0//U7jh9b5aw7SWXrBQgg2JBDE6BN
-	 ezqu1kkNgI1QEyJChstcddJBQMe0BslEuB55/2mn653l+5jizQnlikJVbENqjygfP+Lki
-	 8GSuLtL+bMBP+mM2qKvvqHWFmbeHNGGtFBkR7wuWQBGdBugGLT+zD45qom0vAOwMx5IKd
-	 UaUyEVbnEefYrdssETM/PCCV7J+Er8Pqd/qWIGJYl9mRyoCQMfOqSeJCNKDSh382fpw==
+	bh=TOEu2ePIzkDGkn30GAaY+Vocm+rjiyYBAG4fhZu99R0=;
+	b=FKV3cW+wMG9m1c4isQRmQdPkgJdXoY50VMG57BsmDmUxpfHhCwaSAbyGFDdB6YHz6LgV
+	 60OSWW/RhptfflRsrMur+34TGBDwRxCA86OF9cYvl1zu2NKhgKqdq7OhCh0rvoKGXhvFk
+	 KWD0hEhrWS7Rq3Ce0MEXcRS/UCQ+q7/Hj8W/M3e9N4oNcsWib3Tx1/kTodRtrs0DHMfK/
+	 WwLwItWjs/LCsZ0LqQcgO2QywYF9Wg55enVXsnXtnB5WhlLnh3ecJ5sR8A5MGIYgz6nPx
+	 AEhnNxuMi6PLrOpgp4BFDFaaDCm83NkmYrKT8YYZB3K+TZPDfAf3pW9Zj506GNsSz8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ktAnFLr+;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=K+1weqbi;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5817606A6A3;
-	Wed,  9 Dec 2026 16:09:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5817606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77961606A685;
+	Wed,  9 Dec 2026 16:09:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77961606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ktAnFLr+
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=K+1weqbi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796832570; bh=3gMDnDVTDT653EiPtixPZVvz7z9iMTaaU3Hm2Iyyg2w=;
+	t=1796832568; bh=tzwFBGSTr1kQbWDpEToeOMjb0IopW9BJK2mTB9mcO/A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ktAnFLr+fPE3XqXtzukz0GRscomwRGTHx3SmpGVutzT4OZD/w3cfaQHln2YAiNID3
-	 O1pO96NGPGN29/EaYp3AH5B+2WAGFWdm7f0QneHHesmnCCgwVwR9wHuSrnTJRxrX+T
-	 1oZhVfhJfkZ5/JmTs79Ow6SgBiGh8FrG64JIugSUWSHHUtwCHYXm/3sKfb0G7A/DDP
-	 p+wJG/Ds3nMZeHUsHuRk3UY6fI76Q1D7BiA0oVUtlEMaCX+ZF/wQb/eI3kocx9uR+a
-	 yBazsGgE81UuaedxXvAwTpKsTG66gkdR4NtrqsrhfKgzB7M7ZiNykwRuIKrfb8rQhu
-	 MyoQIbhgZfeiA==
+	b=K+1weqbiYT+LSpOBmdIjw79GYttOA3rcx40SOFFSDx/JFdZ/PdpSJ/N3Ev7hzpjvv
+	 a3hYzWlS2Sj/V2m05YmiieQYS+cTTPIzCxLi0I0O3PCT3BGpD52Jmg885x9cd14Rdm
+	 c97IRJwsdnTQRoMISRRswuqN3C3gcoLsD9yz8Zsjcx5gzeod/S+SgoSiSTUdwdPXlu
+	 NZzPqzsDzQME3DkZLaSJh1I3BcshH9F0/9rfEWliR1U7SxFgRcb9Bfkex1vqJUDJlC
+	 AzbJ39Lmzt9Q3Gc9u6uWGagAIwEDWkVLByE5Qo4ItX8XO3NmcXw7DFTmRQ34M3f8bG
+	 D7S+/9VyQtanQ==
 Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id DF4D944C011A;
-	Wed,  9 Dec 2026 17:09:29 +0100 (CET)
+	by rcs.proxad.net (Postfix) with ESMTPSA id 7478B44C00D4;
+	Wed,  9 Dec 2026 17:09:28 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Saeed Mahameed <saeedm@nvidia.com>,
 	Leon Romanovsky <leon@kernel.org>,
@@ -70,10 +70,11 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v4 6/6] docs: networking: describe GTP-U TEID partitioning in TC queue filtering
-Date: Wed,  9 Dec 2026 17:09:19 +0100
-Message-ID: <20261209160921.274900-7-acassen@corp.free.fr>
+	linux-kselftest@vger.kernel.org,
+	=?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>
+Subject: [PATCH net-next v4 3/6] net/sched: cls_flower: match the GTP-U TEID
+Date: Wed,  9 Dec 2026 17:09:16 +0100
+Message-ID: <20261209160921.274900-4-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209160921.274900-1-acassen@corp.free.fr>
 References: <20261209160921.274900-1-acassen@corp.free.fr>
@@ -88,40 +89,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GTP-U TEID partitioning steers blocks of sessions to RX queues with a
-mask on gtpu_teid. Document this use and the port the key requires. Also
-document what happens to such a filter when its queue goes away.
+RSS can't spread GTP-U traffic between a few endpoints. The outer headers
+barely vary. One flower rule per TEID does not scale either. Add a key for
+the GTP-U TEID with an optional mask. One rule then matches a block of
+TEIDs:
+
+  tc filter add dev <dev> ingress protocol ip flower \
+      ip_proto udp dst_port 2152 gtpu_teid <teid>/<mask> action ...
+
+enc_key_id is the key of a decapsulated tunnel. This key reads the GTP-U
+header of the packet as received, and software matches it too. It
+requires UDP destination port 2152, as spi requires ESP or AH. Any other
+packet reads a TEID of zero and would match a block holding zero.
 
 Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
- Documentation/networking/tc-queue-filters.rst | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ Documentation/netlink/specs/tc.yaml |  8 +++++++
+ include/uapi/linux/pkt_cls.h        |  3 +++
+ net/sched/cls_flower.c              | 35 +++++++++++++++++++++++++++++
+ 3 files changed, 46 insertions(+)
 
-diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
-index 6b417092276f..c664dda41754 100644
---- a/Documentation/networking/tc-queue-filters.rst
-+++ b/Documentation/networking/tc-queue-filters.rst
-@@ -35,3 +35,20 @@ queues and/or a single queue are supported as below:
-    devices, TC filter directing traffic to a queue have higher
-    priority over flow director filter assigning a queue. The hash
-    filter has lowest priority.
+diff --git a/Documentation/netlink/specs/tc.yaml b/Documentation/netlink/specs/tc.yaml
+index b6ccc645b0e3..c902699cc691 100644
+--- a/Documentation/netlink/specs/tc.yaml
++++ b/Documentation/netlink/specs/tc.yaml
+@@ -2908,6 +2908,14 @@ attribute-sets:
+         byte-order: big-endian
+         enum: flower-key-ctrl-flags
+         enum-as-flags: true
++      -
++        name: key-gtpu-teid
++        type: u32
++        byte-order: big-endian
++      -
++        name: key-gtpu-teid-mask
++        type: u32
++        byte-order: big-endian
+   -
+     name: flower-key-enc-opts-attrs
+     name-prefix: tca-flower-key-enc-opts-
+diff --git a/include/uapi/linux/pkt_cls.h b/include/uapi/linux/pkt_cls.h
+index 28d94b11d1aa..3e2094ba87d2 100644
+--- a/include/uapi/linux/pkt_cls.h
++++ b/include/uapi/linux/pkt_cls.h
+@@ -560,6 +560,9 @@ enum {
+ 	TCA_FLOWER_KEY_ENC_FLAGS,	/* be32 */
+ 	TCA_FLOWER_KEY_ENC_FLAGS_MASK,	/* be32 */
+ 
++	TCA_FLOWER_KEY_GTPU_TEID,	/* be32 */
++	TCA_FLOWER_KEY_GTPU_TEID_MASK,	/* be32 */
 +
-+GTP-U TEID partitioning splits the TEID space into blocks. One filter with
-+a mask on gtpu_teid steers a block to its own queue. This helps with
-+traffic that RSS cannot spread because its hashed fields barely vary, such
-+as GTP-U tunnels between a few endpoints. The user plane of a mobile
-+network can then place a session on a queue by allocating its TEID from
-+the block of that queue::
+ 	__TCA_FLOWER_MAX,
+ };
+ 
+diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+index 23eba4a00a94..e2cc4d624f74 100644
+--- a/net/sched/cls_flower.c
++++ b/net/sched/cls_flower.c
+@@ -80,6 +80,7 @@ struct fl_flow_key {
+ 	struct flow_dissector_key_pppoe pppoe;
+ 	struct flow_dissector_key_l2tpv3 l2tpv3;
+ 	struct flow_dissector_key_ipsec ipsec;
++	struct flow_dissector_key_gtpu gtpu;
+ 	struct flow_dissector_key_cfm cfm;
+ } __aligned(BITS_PER_LONG / 8); /* Ensure that we can do comparisons as longs. */
+ 
+@@ -750,6 +751,8 @@ static const struct nla_policy fl_policy[TCA_FLOWER_MAX + 1] = {
+ 							  TCA_FLOWER_KEY_ENC_FLAGS_POLICY_MASK),
+ 	[TCA_FLOWER_KEY_ENC_FLAGS_MASK]	= NLA_POLICY_MASK(NLA_BE32,
+ 							  TCA_FLOWER_KEY_ENC_FLAGS_POLICY_MASK),
++	[TCA_FLOWER_KEY_GTPU_TEID]	= { .type = NLA_U32 },
++	[TCA_FLOWER_KEY_GTPU_TEID_MASK]	= { .type = NLA_U32 },
+ };
+ 
+ static const struct nla_policy
+@@ -843,6 +846,25 @@ static int fl_set_key_spi(struct nlattr **tb, struct fl_flow_key *key,
+ 	return 0;
+ }
+ 
++static int fl_set_key_gtpu(struct nlattr **tb, struct fl_flow_key *key,
++			   struct fl_flow_key *mask,
++			   struct netlink_ext_ack *extack)
++{
++	/* Any other packet reads a TEID of zero */
++	if (key->basic.ip_proto != IPPROTO_UDP ||
++	    key->tp.dst != htons(GTP1U_PORT) ||
++	    mask->tp.dst != htons(U16_MAX)) {
++		NL_SET_ERR_MSG(extack,
++			       "GTP-U TEID requires UDP destination port 2152");
++		return -EINVAL;
++	}
 +
-+  # GTP-U TEIDs whose two top bits are 01 go to queue 1
-+  tc filter add dev eth0 ingress protocol ip flower skip_sw \
-+      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
-+      action skbedit queue_mapping 1 skip_sw
++	fl_set_key_val(tb, &key->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID,
++		       &mask->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID_MASK,
++		       sizeof(key->gtpu.teid));
++	return 0;
++}
 +
-+The gtpu_teid key requires UDP destination port 2152.
+ static int fl_set_key_port_range(struct nlattr **tb, struct fl_flow_key *key,
+ 				 struct fl_flow_key *mask,
+ 				 struct netlink_ext_ack *extack)
+@@ -2077,6 +2099,12 @@ static int fl_set_key(struct net *net, struct nlattr *tca_opts,
+ 			return ret;
+ 	}
+ 
++	if (tb[TCA_FLOWER_KEY_GTPU_TEID]) {
++		ret = fl_set_key_gtpu(tb, key, mask, extack);
++		if (ret)
++			return ret;
++	}
 +
-+Reducing the number of channels below the queue of a filter drops the
-+traffic of that filter on mlx5 devices until the channel returns.
+ 	if (tb[TCA_FLOWER_KEY_ENC_IPV4_SRC] ||
+ 	    tb[TCA_FLOWER_KEY_ENC_IPV4_DST]) {
+ 		key->enc_control.addr_type = FLOW_DISSECTOR_KEY_IPV4_ADDRS;
+@@ -2261,6 +2289,8 @@ static void fl_init_dissector(struct flow_dissector *dissector,
+ 			     FLOW_DISSECTOR_KEY_L2TPV3, l2tpv3);
+ 	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
+ 			     FLOW_DISSECTOR_KEY_IPSEC, ipsec);
++	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
++			     FLOW_DISSECTOR_KEY_GTPU, gtpu);
+ 	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
+ 			     FLOW_DISSECTOR_KEY_CFM, cfm);
+ 
+@@ -3651,6 +3681,11 @@ static int fl_dump_key(struct sk_buff *skb, struct net *net,
+ 			    sizeof(key->ipsec.spi)))
+ 		goto nla_put_failure;
+ 
++	if (fl_dump_key_val(skb, &key->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID,
++			    &mask->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID_MASK,
++			    sizeof(key->gtpu.teid)))
++		goto nla_put_failure;
++
+ 	if ((key->basic.ip_proto == IPPROTO_TCP ||
+ 	     key->basic.ip_proto == IPPROTO_UDP ||
+ 	     key->basic.ip_proto == IPPROTO_SCTP) &&
 -- 
 2.43.0
 
