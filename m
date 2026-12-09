@@ -1,20 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.69
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.16
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796841154;
-	b=Vp24xVugtFGDrNdtD2nPRqyIv4Vx1Zy8x7RyalcyvUZPuZ7Gqw4xZPQlC+bZnVTObkz4
-	 GcRlwzc1lhsI1G3fQYGymMDoTI6L9Gp5bKjTDDjgNhAzw4bWTQJ9FUWSHlPnmLjViLYsX
-	 xgSpz7jZqFidSdBUKqxN+P/CdYybzeKNfOPMSCXqXYAO0k8iSYsubmZMwcaSlI3YJ0fnL
-	 ibOJ979Qu33/rjpYFoKzwFNgxJRFwNCPtpwofcc4XNsttWPtMUWyjddHD/Vk3ZV5KDACE
-	 lUf7QKrPVqacYuyaZS62iC70lFGIN/1b61uI9dAJ2H7+nplCvFSdgp5BFkfDSKJGoDA==
+	t=1796841324;
+	b=hwf82VQ1DMK7lnrfcofYq8URQUMnL2b1d1KV6irJ8gJo4TL8v0tuRUXd1Ng7b1qhOg00
+	 TAYFGOSpcuPiKS090GA0nB/SOccJw6S4PBSdkHsmUnkVx+l3CgGoyStWDhQk3OQUVw3LY
+	 97ulB5NW5HUdo8FEYsYaU3QW69HWY68CwLPu2DISYp+PyAgoeMVuT1Iu8ksbz4vp/HPwW
+	 97YesN92R2eqPKIncjE/e+t4uqbNeR2u9oZYMN8elF4ZpwRyyxYsHIXUmqVEVwYQppTtY
+	 NB6soX86wE1Fhzep/NovHUK9mOSPV8iw6w7OA39Hx9gnTL53tIn282+C9Co5yyijvww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841154;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841324;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -24,90 +24,76 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LLnZW8WIMQeeQ7LdHvVnAi5mcy18so2CLR95duorRuI=;
-	b=UKOjOu3yAB8obz4RN1eiOCVucVT2CI0GTEpI+y28DQaYy5+sWHbuDJib7afWwGzUrGui
-	 sa06QZD5yXBWqz95aPspCet5bDBGMuuAtWAHy9hZCdkz4iCURaCxpWBCdhFv8rS8tB6Vc
-	 CCTf9myFXh0q7DGP50fAb8nDSgDs1axFeaLSKoZLIVFo6urw7nPkW6GmZXEUhsUsiwsY1
-	 5gwm7J8EsJPC0x9JKtmdrOH70qe8Vsgybtv0vacVIvapWk5UpUtIHHo82OFK1eI5Grk4v
-	 dlB8GNNj7tBcDZuRLcWnp26ktcNLNfBPDaPEd03PJtZhVs+wEbmAEDYz11bDOYjdHbw==
+	bh=PJWC+CSn9kywAjc7rHrVYQv2gr4zqJ11uFy53KOg2H8=;
+	b=28JohkvbTz1V36bTC8EXpkiAj3BTma4QVha+bKbr995uWn2EKBz/sQc2Kn+kvFWAG04y
+	 AkaWP44MJ9H9Ca7mB8IW/3zdZYgR60Arnr+IwxFio9vRskmE7q9wAWstlnNNzpKUGVqF8
+	 3PO67Vm6FIQek/yyfo4M1jK4HMkEep8XZptnasYijuvmWBTiGQ9B6WTQpg8e9CCoy9ney
+	 xy7lhAmK6HsDlxLtrLKf8NG7efTCoOOv4sC5chskEeCjsuhYHiWrQB130nZMOKo/Fm451
+	 5cHpiI5kbMn1YR/uoHB+zKppuKAZZwwbKCYoisHezXJFekEp8HvtspTdt1fXDpE4Dpg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=upFiSC5l;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.69
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012069.outbound.protection.outlook.com [52.101.53.69])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Q8xzsZwu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.16
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010016.outbound.protection.outlook.com [52.101.193.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA43606A31A;
-	Wed,  9 Dec 2026 18:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA43606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0714606A31D;
+	Wed,  9 Dec 2026 18:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0714606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=upFiSC5l
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Q8xzsZwu
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pAbHfgJ8womcvwigUhSXnar4yGOaRY4siF2jYNv5pA3EEE0TcbXcPXk+mQDwaI4SFl6UEe/m2f6iSUOcFD9Wi059j0N2lFZrHcFCkMEfbh0nBBUKmu3YL+YwXqw7Tmht0umiPwXyixhOGvAYtkCO1jKeAvb+7BvOMJxmYg95VC6mJ7VC87eQDBfNsIF1aPK4tS738ZOCEF9625HuhRrMD+Ut9vlNdUShK9Bx5niurJXdp3VwQlK/m3s8qOHaOA/1Uh8M/sez/0LgqGzyzmTjZZUs2SMlv9GJo5xBf0toTGcuxEZM98ZNhn7qMJzYlAJFagdIR8dbW/T4pjfjq9vVbw==
+ b=mS6STJTJNdBPUor0BBMNREr39ClDh0xflyxqJbcWto/H74RqaHF4I0pTabhyMp+otU8nGhwPaIuwEktoomy6azG4mK9H+OY6BI/8TX6btTz5hi2jTNZMgtSKpGA4VtviGb0hzr3Ed8MK3gXM1jd79qiZ85N8+wVB5Ku9eSxPkgdAnuLrILfzfDx4VocW71m4VMJGm8NM1StGBAZnhD6dkFBTwkJ0o/LODSKVrZk73rlbIQCgO4Y2SGFsDkRKy7FI+AC//hUTzXjqZvTxRpMSXHl31nuxYhDIeQ+dS6KZdkXs4gYvMZ5zDoBUH/6zLGXwOpUwZOoYAvklXRkv3tIUbg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LLnZW8WIMQeeQ7LdHvVnAi5mcy18so2CLR95duorRuI=;
- b=ZMh874dkIOw2Qjj9TDCcfHVSCMJMJcOzE3Blw8hM69GcNgzJK7DAFMisHcNghH9OSsa7T7pCyyEQmQ6FecC19HgESB+lHS5bXWqpDJXVPst40qEUSgPhWnwwqVJ0hnHblcjUq0GBrXkFWKBR0ZnTBKsxZPkQj4CfzEKJIO48EaKf7+h5LcG9wWzEGMTfHdsuiB9hr48OKu1nNFeqDMkB/jkBM1O/l5wSpWYc/rtjCw2dmTRjb2e/K6qx8CZeJW0nXXiP2h81BP4qlHsEV2mNrPeu0lYbJ2YPnBYVADiz3r008Es+apnRgeAICBiQOomwsBIyCWpis0fH8yZIkOYy2Q==
+ bh=PJWC+CSn9kywAjc7rHrVYQv2gr4zqJ11uFy53KOg2H8=;
+ b=SwZ+LVAICkWicYWRMbgE9PShsHxJ/Qeq5oGurm5iLYyfIMq8IG/3nU5h84iBYcEemUgTV5nbZqFNJdgX809hT9NRod4dq9PfLQhfSCvaOz9LJh57W0BtWshjnL7qfvLD+avNxgMa5V8WhIr5/mXXkVXea9WxzWwil26q0yXKmAkqHAzHfYsih8QJFl7w2Pc6YwFUtL2WSXUCcI1a3pbepQ0TdCW/vPnGKdTM7IW96mi15TYJ8RplYl/ySRzXhXuypQgvtaqvarNlpcq8mP/e6jZj9M7vjMJS71SI6YElyiHNSn7AJkrAGA56gD8NTjMv9HWGXx16QTQYNwixNRTD6w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LLnZW8WIMQeeQ7LdHvVnAi5mcy18so2CLR95duorRuI=;
- b=upFiSC5l+qNHASmNefi4XsOFtc9nvnn8nRZg1Ksnn2b+sGk5sYEHOA9tpNG08tY/pibF0tBAQikwUxNigv0WCGCjOK4mKxzHYGGC2o22HX98xEC0mr3m4twf1Dk6ZxJSxpV/G4v5e9eJWLu/vUNpCdpu6Q731kFCY+5qabedM+oD14QYX7mKnn3mF4esSrBPdjLq1Q29de0P+9/zxR0teCjZWlkiyV1r3K0CdKhN1kxELv5lXB6NSNF5gFxGUnVW18Nxy2Y1nLV+vb/Hu53hBbMXt1lP+nhxC5EKLU7finiIL1q2XzaY1U63SCzcJtkrtp9bwNVkQczxMtv0p/ap8w==
+ bh=PJWC+CSn9kywAjc7rHrVYQv2gr4zqJ11uFy53KOg2H8=;
+ b=Q8xzsZwuoI8cW5UvgjslWbmGvIAPc77nOl8Rw0NJMCSm/bMU+Py6yGwJjQOvv8zNsX5vdZ+0RT/bGKB+S0VE+uDu29GYGGvWl7UJw9q2/vyjK9PTd7Tzxn9qNNQf2Q35vYOVGaoQuqZbmYW7bWsM0TEjhA5pCe/w9jnwX9qyxZgAqAkyrZwXAwpwQjbr17z32G67NCFFs23l28zBELB45yY8S+ayBJTquwnift2kTGcKRcT2HHkEPJ6YbO5M3EYtRjOHK82RNpxRSyEdzbNJPzBlDuzaCEaAHzqZus9n9GPBEZVHNpgTpUoFtKeKNQo5GHwcCNv5/LQnULR5nnfCDQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by PH8PR12MB7279.namprd12.prod.outlook.com
- (2603:10b6:510:221::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 18:32:28 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 18:32:27 +0000
-Date: Wed, 9 Dec 2026 14:32:26 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Bernard Metzler <bernard.metzler@linux.dev>,
-	Chandramohan Akula <chandramohan.akula@broadcom.com>,
-	Cheng Xu <chengyou@linux.alibaba.com>,
-	Devesh Sharma <devesh.sharma@broadcom.com>,
-	Doug Ledford <dledford@redhat.com>,
-	Eddie Wai <eddie.wai@broadcom.com>,
-	Jacob Moroni <jmoroni@google.com>,
-	Kai Shen <kaishen@linux.alibaba.com>,
-	Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
-	Kashyap Desai <kashyap.desai@broadcom.com>,
-	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
-	Michal Kalderon <mkalderon@marvell.com>,
-	Mustafa Ismail <mustafa.ismail@intel.com>,
-	Rajesh Borundia <rajesh.borundia@cavium.com>,
-	Ram Amrani <Ram.Amrani@cavium.com>,
-	Selvin Xavier <selvin.xavier@broadcom.com>,
-	Shiraz Saleem <shiraz.saleem@intel.com>,
-	Sindhu Devale <sindhu.devale@intel.com>,
-	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
-	Wei Yongjun <weiyongjun1@huawei.com>,
-	Yang Li <yang.lee@linux.alibaba.com>
-Subject: Re: [PATCH 00/10] RDMA: Fix 10 critical bugs across bnxt_re, erdma,
- qedr, and irdma
-Message-ID: <20261209183226.GC1817689@nvidia.com>
-References: <20261207115153.2995616-1-lee@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207115153.2995616-1-lee@kernel.org>
-X-ClientProxiedBy: YT4PR01CA0497.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10c::15) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15) by BL1PR12MB5945.namprd12.prod.outlook.com
+ (2603:10b6:208:398::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 18:35:13 +0000
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
+ 18:35:13 +0000
+Message-ID: <f409565c-0777-473d-91bf-cc2802d51d13@nvidia.com>
+Date: Wed, 9 Dec 2026 20:35:08 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/mlx5e: Fix shared buffer size underflow
+To: Paolo Abeni <pabeni@redhat.com>, netdev-bot+sashiko@kernel.org,
+ tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, willemb@google.com,
+ alazar@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, msanalla@nvidia.com, mbloch@nvidia.com,
+ moshe@nvidia.com, saeedm@nvidia.com
+References: <20261202131331.3445566-1-tariqt@nvidia.com>
+ <179630377858.3146.2768042714544546840@kernel.org>
+ <76fd599d-ba31-4a65-9e25-81ea53fd4e55@redhat.com>
+Content-Language: en-US
+From: Tariq Toukan <tariqt@nvidia.com>
+In-Reply-To: <76fd599d-ba31-4a65-9e25-81ea53fd4e55@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL2P290CA0019.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::14) To IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -118,80 +104,188 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|PH8PR12MB7279:EE_
-X-MS-Office365-Filtering-Correlation-Id: a0abe3e1-2ed1-4116-b6f1-08df5622c6be
+X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|BL1PR12MB5945:EE_
+X-MS-Office365-Filtering-Correlation-Id: e51eafbe-cddb-4383-25ca-08df562329aa
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|7416014|366016|1800799024|10067099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|18002099003|22082099003|11063799006;
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|10067099003|260925021911599003|260925021311599003|260925022911599003|261026121527099003|261102123227099003|261009223027099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|22082099003|18002099003|56012099006|5023799004|11063799006|4143699003;
 X-Microsoft-Antispam-Message-Info:
-	UgPMs0LyG7qTLNUtVkMQKUkPcZ2NcbF3/kTXouMSTxMiFWv59eRXfcSfeyTQCMg+4smUqEh0QjXpfsD4094H7dWIVwViqxsTTn0Ud721stnJlf6XVqhAVi+0fY8/BYMc+WyNdwRArtsXHZj/uOpE4hosudLwaA/zb0tfmS4q9PddZPZxYNC6pDe1CrWbWdnsHCJx8xCAaXepB6IvHYJefVluup6+CiTolHxsv3cDp3uqDrSVhiQFdB6oN3aM9yw1+E9ElXbsPlHsEcEK9ukoajGRWQeMVVFOvJ75lV7u4O0tpcRkXvpdve4NoENb8b4zQLPIibSQmK2KgXKNeUEoJNjz5XORSdCdrNVUDPIS9odMcmCX4nWE4A7bE1ejj0VaEGTaJ8+tC2zDv+A/AhPAQiygKToQ+BRk9s94zeIkaVO3IhRyUIzILV+bwZIqSLfaWBNWKJvgOlZAvEbFD4GQjfOoW1PvYd5doHp56hpaIL00gmdjZXgvU4ZwtpJi6JsUnXT0ztTH5N5EFnpF10it0/TqjV6vaBKggxvO73U0gkStf8h8W6FeQh2WvLdUsizRudZABWkTi53q2mR5vP1ELfmgVPjbvGBMXiuHcgWWgrriy3XPN52GKeaH/Gz79nOxCs5FBJKfN6aQSLGOPbw8wCdzUW2xqjAuLa9yPR1mMxY=
+	r4mvv24qutVJr3K3Ghdy23tqboOUNL0L8H8EB4mvtaUstDHm7bpGGa0Ajk7Bf3PttxBWDV+HTlut+EFSwGXlAWfk2CJ2aQ1Op+X3FLpl951r089P+B9jU42vEg49W6mYKWfo7dLgWMy8ueHS6iAH9sl4QmP6H8asjPupNSGBqq1I9PXREA7bNvrYVFgO3CU8N/Jea0OWtM5q3g/BQUweMXnYDCEdr6TOV19oRBKcv51lhNHMKZtTux4AxKWzLNvFzaMPXGmGjiL30Msaz/P13O17m3eMBw0mmzM1MpuWU54Ioo9dyFAyc2V+uy9405YzOAzhYwBzsPDL6r1orE+sBkFsH2/P1JcqnPvjRhtjNcXlsQ0oKQRV2b66VleyAVnjtXeU78De1R8cMjvsBsmJqQeKH97HcXOZYgdh3LfAfBTStVcmEr+DuFPmePFZnv7MJNrX9VV9ni+irswQI0bvmr+y9R4+sEB/bWrzQ/7Zlkj4ZuWEtiVoIUsJjLafpvr7H3yCtJZqkT19rWJ/Dw2/69liOgkI67lpU8KwlJ5LB+uIvTKTqDXSJmgIWH5RyUQ1uln9/7GajsYNJDVRt9BcbGY+d4mp804jPx4dPnTgCaa35a0oBIw+6Pb1v60ntjnEAwdPRaR67wu66pjhkVUxb2RLGrWD04x4vgYA7DB+2v8=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(7416014)(366016)(1800799024)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(10067099003)(260925021911599003)(260925021311599003)(260925022911599003)(261026121527099003)(261102123227099003)(261009223027099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(22082099003)(18002099003)(56012099006)(5023799004)(11063799006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tEPOVG4LuDxMs4m67brYwQLtmT313dw7tbEL38uAzaO61KE3x5BRlBytUyms?=
- =?us-ascii?Q?LSpueTB4cM1KaCNEQaIXq0SrrnvU7JBl/mqkKQSaeLGSkVvaTm3O5mrTYDvP?=
- =?us-ascii?Q?xv3zbgyommVEKBxFl2M8HOS8Of6YPehMIyZZZXxGczsRyfBda4HsfLGsUgUr?=
- =?us-ascii?Q?uN+KQHiUn2X7zNIu+OqHYJPzDozkMfz2jkEI//4A3vKWhxd03g4iD6eDvji+?=
- =?us-ascii?Q?pw+qStsizs96b5h9Vr0hR1TNbBFEz9W/6TvdqrnS/IkM9SyRWBtjsj/4jlSv?=
- =?us-ascii?Q?0NefAjWihKfBCovNFcZ2ZaN9sA0++e/cEFVYMR0etOkHL0dkh7jUq+02+gLa?=
- =?us-ascii?Q?v2u5l5VBf4iJudvBayIBjqYdo1ikrIaOVCJkrln2Jgk0VwfA/A0Ckf4QNH/s?=
- =?us-ascii?Q?9mbeLeITb1FZD+gaysZRo2uC5g0zm3c9sNGOgXChxofZokgS/vBlfgXt4IAo?=
- =?us-ascii?Q?i3hV3GYEvz2EAnM8OhswOTZpxIAFCeIagJFqcmJK2zh0Kb24HoWiG9/lnRmz?=
- =?us-ascii?Q?6ojC3UtUlg8o/DZhn36/6itN94qPIc6fe7G6ShiDRg/E4MskViAawVN2azQd?=
- =?us-ascii?Q?Q9VyjsXatQOhVC9qUHLGKjfqccvq6a0C00KTHadSbb7aTYhff8UaR9ogkhg1?=
- =?us-ascii?Q?f9KOtLWfZHy+57VeqMDuWDD/OK7o+h3bjRSbEEVv6TEGcOHTvU5Watm6Yrc4?=
- =?us-ascii?Q?QTkBukN5X6KJA5tJEHTE1W9sKeXD9B9tXtBbRXf7D6OqimVXa5yIAQ7tZ0+Z?=
- =?us-ascii?Q?WW+fI9PCQ9oyvm0+dpcdB2uW5V9TPHmxjfyh1uESYcKbXZWdPiV4k+dngzJO?=
- =?us-ascii?Q?U5m1GzFaGv0BU2IOmxm76FHGhUwlScLwgb4eBqDNHRa6JNSiQuhSS2fOyvxb?=
- =?us-ascii?Q?hzzr4VHmYRLG56IteLROFwsDSAgtJxrBeQn9sQXJe1fgug4RE2VYQYsq+lp9?=
- =?us-ascii?Q?9qrf83m4kmJ/0FtmW7pZ2cEcgfnsBPYYqP99mj9G37eKBLfJaD+6ljjyRXgv?=
- =?us-ascii?Q?NIC2xrS/TTeBjHU/+ESgeWB5ete8MCaytv8F8O4Skl7VCBqhOq35odZ5z2Sz?=
- =?us-ascii?Q?UL4IjUoYBKIl4WORWztR6gtDtjel+xrFmhsi1NUm9AgunZS5NUKDnLB7hbJI?=
- =?us-ascii?Q?912Muo/2N4RRQEtk5HWWTjzr4bJjeE/lQLo/Aow9XtWWEU2hLiFyTq01gMWJ?=
- =?us-ascii?Q?nJSl6KWj3Wr5VqhUIqG7tJKuEJa05IKRT0o91cVcirOvEQWTxvSbTAlcoByB?=
- =?us-ascii?Q?TtAlmpa6iV/yUwD/TWWJI29FdfJm6tXNtjWrW6PANNaBj+28jl3a+ZzsZ5AJ?=
- =?us-ascii?Q?nTA87n288xxPQ124iIDST0uDxSZNte9OczbauZ9dbxv3RDm4qSeW6Alm0NjN?=
- =?us-ascii?Q?T61hlAvGUKgCFuxriCHNlVzMW7GXWQIN7gjb/EgNLHcb9yVWxSDiF1rW+EnC?=
- =?us-ascii?Q?wB0B7R21wlEqha4a62z82oDXQJOWdTK8BH8KAldvEdvDvIIVAAcB030JsJjH?=
- =?us-ascii?Q?wgp3TmWYZf3FijdNq6Fe/ajwN8EpFpQcZ/SaB28AeCsCb8nAP1/DhPMsnd4K?=
- =?us-ascii?Q?Umb0fN4FnSALMF32+AaE0PPyGkYHo2rWYCtsxK6tGz8T0tBhXgoxH0txSnrc?=
- =?us-ascii?Q?reKNKuRWtQhLRRfxk7vxkS+Wm8vM4m4VV6kO6ZdR/zoNgG4ByjGV3Qq5p/GF?=
- =?us-ascii?Q?yIVu4fKXMKvDUSOmadBsg6a+UtnABxkhGjP5fP4UQ2UCbqMt?=
+	=?utf-8?B?ejd6MUxKQWk5RU5pZlpxUTdIRzJxTlNNYzNHSC8vT1FpcXJxanVHQ280MERP?=
+ =?utf-8?B?cGNDRUNSNnFWNmZJYlpoQTZxbXd2emMzVXpwYVd4d1JsdGYvdzBUY2dib3l3?=
+ =?utf-8?B?VjVCbnRIWW5CNERJNXhvV29pc092WHBPUFNFMXdGMjVVdGFZWjhoazlIRjVo?=
+ =?utf-8?B?WDBSZ0xNL21NTmJNTHh2elRmdzJPK2FXdGhtRG5YWDhyZEZ6eXJNdlJmZlRD?=
+ =?utf-8?B?emFEdlFCZWhvL01OWVRSaFUraExMd1poWG9NNW8zWmEzZ0p2WVpiZVhxV2Iw?=
+ =?utf-8?B?NnJRUThEek9yQmRFNXVKeDAzU2NKWG4vdGd3d0dkblFhOThuZ3A3cGo1MnRF?=
+ =?utf-8?B?bTRSVFR5aStoWnk4TnhaVmlQU0cwclFwVFpKdTFkdHg3dlBvVUJmZ1ppTzNJ?=
+ =?utf-8?B?UENqdURqUmwxVWhvTlFuY1hZTkZ0ZjZGM2pvbG5iSG1EdzQzMWZVTHdab3Mz?=
+ =?utf-8?B?cmtnZEczS2ViSHA3M3RoeU1Ka2g1dklTV05iTHFRVDArUGdDaHNXSHdjU0xy?=
+ =?utf-8?B?UUtZSjlTVE91dUpYSlV3N0IzZVB3dXNPbjkwYzdmaDdIWkcrWEFHL1VKT1po?=
+ =?utf-8?B?eVp2ZHF1SU82TG9qNXMrVGQ4MHJSR0Y2QngzL3BQeXR1T3E0U3VjYldVWnIy?=
+ =?utf-8?B?K0djeENmeG5mV0s3V00vMDY5K2VDOUk4bkkzbXIycDNUUFJXR1lQRnFMMS92?=
+ =?utf-8?B?NDlUUmQyYk1oNVpzU1V2RU1XVFFCb0ZZNXZhc1JGUU1rMkZPRnZxMkk3bHI2?=
+ =?utf-8?B?RHA0ZGp5SlZKSVlBUUFPeC9DT1RMRjFHakVRVHpwZUVVYk95VXdpcUVpQWpL?=
+ =?utf-8?B?Q1J1WnZyRlkvNHpLR3ZhREZVMXJSZTVuUjlpL3dQdk1QbW1XS0hXOXdGZFpY?=
+ =?utf-8?B?UVJwZ0MzN3hFNCtUOFl1b2U1dXUweStBbjdrNzZpbGVjYWNmUy93UUd2MlNQ?=
+ =?utf-8?B?SFBIRzBleFNQUDA0eDBZUTJDbkVMczdFUUFGZklWQTc3am5SRko4TmZ0bVBO?=
+ =?utf-8?B?WHByK0VwMWMzVEFkU05xNndoeHdjN1o0NTRSYTJyRlkxYWtvck10RVZ4YThT?=
+ =?utf-8?B?ZHBFMnVUMWFCREsvYWVscUtVMElIVkwyNzNXeHVFbTBlMXJ6QjZaby85SUty?=
+ =?utf-8?B?WXNTTkt4R1VFeng2QkZzZUFqWWFBNmVXZ2dEZ3JUdzA3MmhLbWFxUUVoZnFD?=
+ =?utf-8?B?TmlTWGxiaXV5VkxvSjBkUm9SV1JHSlk1M2t5dUtzR2ZlbDlLT3BpOERLckxB?=
+ =?utf-8?B?emwyeXVtZGxhcHNXNWlNZURpWFByUHkrUk5aMjhrc3B3M2JKWCtYY3J5eWEv?=
+ =?utf-8?B?bnMxNTdWNWQycmM0SG5FcEpnVWwxNDFLbDF3bXVKa3RMeU9rM0NJRVV2Skh5?=
+ =?utf-8?B?SEhXSFdIUmIxTDA5Wks1MC9GQ1VuWjV2QUZmNW9PV2dpNXNudVNqSVpSWGtT?=
+ =?utf-8?B?WUFNOHF4K01pZ3RvY3Y0OWloVks5Ulk1bVRrVEVwbWhrcjFYYm4zRytGbVkx?=
+ =?utf-8?B?Tm92eURDOE80cHNLV3gzaUdSM1l6czFDRy9lWjlmR0F3N1MweDl1OTVlWnYz?=
+ =?utf-8?B?OFRVTUh2Y2ZhRUFnL2tmcU9rdDZDdHBnKzNvaWxMbW5nRnZsRTdYTEdhRVNW?=
+ =?utf-8?B?bXByeUNCVHpkWVZua1Zabjhjem00WDFxT1Z6c09DSkJtd0xwQW1TWU5sbGRE?=
+ =?utf-8?B?ZGVLU0RTV1ExYm81Wkhzd3hPWC9rbWJYSjFWNk81aVY2WW01a1pJM0x5OWY1?=
+ =?utf-8?B?UzQ5eitCdXE1aWNtTGwvMWJsVVhDcG1CWmpWNDBuS2hhNUFjUk9aTFA1RGQ0?=
+ =?utf-8?B?eUJWbjhWbGpPRExUamczby85YURrOENwTTBsZHhVYmIvc045OHVDWXpxVlNo?=
+ =?utf-8?B?b2ZKclBZQ2dVaTkxd0k3TFlNSVprbEhxdXk2YjNLcCtmaTNxZHRoQk1yRGN2?=
+ =?utf-8?B?WWhKZEpKZFVjTjNkeUlzZ2IybEhRSVJDbmEweXppUzQzNmxESFdBYUFLdEFH?=
+ =?utf-8?B?UHR0KzNrZGlHbm5XT3lTUDRaTUNVUmF3d1BYVVcvWU8xOVd3YVloODY1U0l4?=
+ =?utf-8?B?czVtVE83bTlnbDJQaEpRWlBmOEduMEYzQzd6bzhFQjJUd0ZWejhKcmhMSTQ2?=
+ =?utf-8?B?a1VsQnZKaEVMS0xJQ1AvanlEbzczL2JZTm9zWXAwU2VSdHdXc0xUeG5rSUNv?=
+ =?utf-8?B?RTg4T2VKQSsxa1lGYUc1TWdrTW9UQUtIS05NZVd2ayt2SHY3QjY1WlFLbkZj?=
+ =?utf-8?B?Y3lJYUJSaUZFTURQZkI3UnpSRFZFU3haVkZFZHNMVGszbGd3MHpaMnBEVTNN?=
+ =?utf-8?B?TjhjZy9xdjQvY3ovcFEwVUJzUmwrUTJMSHZLVXZnRTd4UlJJOWJiQT09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a0abe3e1-2ed1-4116-b6f1-08df5622c6be
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e51eafbe-cddb-4383-25ca-08df562329aa
+X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:32:27.4492
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:35:13.3790
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7euSNYo6/FfifQgt+VsqkrrjR4LX6Hr0RFSG3thOm5LOQko5mLEtfXzYEfqvpgWG
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7279
+X-MS-Exchange-CrossTenant-UserPrincipalName: evrI0rqMlHTl5MBK+Ar0+6MJRy+osq4X8zArkhtaMqGC5d2Q3yq1APPrGvEjqs4iacLFhSAlg1NJX63UPp1IgQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5945
 
-On Mon, Dec 07, 2026 at 11:50:58AM +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
+
+
+On 09/12/2026 13:21, Paolo Abeni wrote:
+> On 12/3/26 14:16, netdev-bot+sashiko@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue(s) to consider.
+>>
+>> Critical: 0 · High: 0 · Medium: 1 · Low: 0
+>>
+>> If you believe none of the issues are legitimate, please reply to each
+>> issue of Medium severity or higher and explain why the AI is wrong.
+>> If any of them are legitimate and you plan to respin, please let 
+>> patchwork
+>> know by including "pw-bot: cr" as a separate line at the end of your 
+>> reply
+>> (one such reply per series is enough).
+>>
+>> - [Medium] The commit message says the request is refused "before any
+>>    register write".
+>>
+>> -- 
+>>
+>> net/mlx5e: Fix shared buffer size underflow
+>>
+>> This commit adds a check to port_update_shared_buffer() that rejects a
+>> request when the new headroom is larger than the current headroom plus
+>> the lossy egress and lossless ingress pools. Without the check, the u32
+>> shared_buffer_size wraps and the wrapped split is written to SBPR.
+>>
+>>> Refuse such a request before any register write.
+>>
+>> Does this hold when one DCB_ATTR_DCB_BUFFER request changes both the
+>> prio-to-buffer mapping and the buffer sizes? More detail is inline
+>> below.
+>>
+>>> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c 
+>>> b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+>>> index 4720523813b97..622ea8d9b12a5 100644
+>>> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+>>> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+>>> @@ -264,7 +264,7 @@ static int port_update_shared_buffer(struct 
+>>> mlx5_core_dev *mdev,
+>>>                   lossless_ipool.size;
+>>>       shared_buffer_size = total_buffer_size - new_headroom_size;
+>>> -    if (shared_buffer_size < 4) {
+>>> +    if (new_headroom_size > total_buffer_size || shared_buffer_size 
+>>> < 4) {
+>>
+>> [Severity: Medium]
+>> Can a request rejected here leave SBCM already reprogrammed?
+>>
+>> mlx5e_dcbnl_setbuffer() sets both MLX5E_PORT_BUFFER_PRIO2BUFFER and
+>> MLX5E_PORT_BUFFER_SIZE in changed when both arrays differ from the
+>> current config. It then calls mlx5e_port_manual_buffer_config() once.
+>> In that function the PRIO2BUFFER block runs first:
+>>
+>> mlx5e_port_manual_buffer_config() {
+>>      ...
+>>     if (change & MLX5E_PORT_BUFFER_PRIO2BUFFER) {
+>>         ...
+>>         err = update_buffer_lossy(priv->mdev, max_mtu, curr_pfc_en, 
+>> prio2buffer, xoff,
+>>                       port_buff_cell_sz, &port_buffer, &update_buffer);
+>>      ...
+>> }
+>>
+>> If the remap flips the lossy bit on any buffer, update_buffer_lossy()
+>> writes the pool config right away:
+>>
+>> update_buffer_lossy() {
+>>      ...
+>>     if (changed) {
+>>         ...
+>>         err = port_update_pool_cfg(mdev, port_buffer);
+>>      ...
+>> }
+>>
+>> When sbcam_reg is supported, port_update_pool_cfg() writes SBCM for all
+>> MLX5E_MAX_NETWORK_BUFFER buffers through mlx5e_port_set_sbcm(). It uses
+>> the new lossy bits and the old sizes.
+>>
+>> Next, the SIZE block passes the coarser spare_buffer_size check. Then
+>> port_set_buffer()->port_update_shared_buffer() reaches the new condition
+>> and returns -EINVAL. PBMC is never written, and
+>> mlx5e_port_manual_buffer_config() returns before it gets here:
+>>
+>>     if (update_prio2buffer)
+>>         err = mlx5e_port_set_priority2buffer(priv->mdev, prio2buffer);
+>>
+>> The device is then left with SBCM pool bindings for the new
+>> lossy/lossless layout. PBMC still has the old lossy bits and sizes, and
+>> PPTB still has the old prio2buffer mapping. Nothing rolls SBCM back,
+>> and user space only sees -EINVAL.
+>>
+>> This can be reached with mlnx_qos using both --prio2buffer and
+>> --buffer_size, as long as the remap flips a lossy bit and the requested
+>> headroom passes the PBMC spare check but is larger than the current
+>> headroom plus both pools.
+>>
+>> The missing rollback is older than this patch, since the existing
+>> spare_buffer_size reject behaves the same way. However, the commit
+>> message says the request is refused before any register write.
+
+This is correct. We will fix the commit message in v2.
+
+>>
+>> Should the shared buffer admission check move ahead of
+>> update_buffer_lossy() in mlx5e_port_manual_buffer_config()? If not,
+>> could the commit message be reworded so it doesn't make that claim?
+> Tariq, could you please TAL here and confirm this is really net material?
+> (i.e. real regression impacting users)
 > 
-> This series addresses ten critical issues across bnxt_re, erdma, qedr,
-> and irdma, grouped by driver.  The fixes cover SRQ SGE and resource
-> allocation ordering, device init error cleanup, umem and user CQ
-> validation, QP XArray publication ordering, double DMA frees, QP
-> creation error propagation, and IRQ affinity teardown.
+
+It is not a regression, the unchecked subtraction is there since the
+shared buffer handling was added in a440030d8946 (v6.3). It is a user
+visible bug though, so I think net is the right tree.
+
+> Thanks,
 > 
-> Lee Jones (10):
->   RDMA/bnxt_re: Allocate SRQ SWQ before creating HW SRQ
->   RDMA/erdma: Check ib_umem_find_best_pgsz() return value in
->     erdma_mem_init()
->   RDMA/erdma: Validate user CQ buffer length in erdma_init_user_cq()
->   RDMA/erdma: Reserve QP XArray slot before publishing QP
->   RDMA/qedr: Fix double dma_free_coherent() in qedr_alloc_pbl_tbl()
->   RDMA/qedr: Preserve error code in qedr_create_user_qp()
->   RDMA/irdma: Clear pbl_allocated after freeing PBLE on registration
->     error
->   RDMA/irdma: Do not set affinity hint when request_irq() fails
+> Paolo
 
-I picked up these ones and dropped the other two, thanks
-
-Jason
+pw-bot: cr
