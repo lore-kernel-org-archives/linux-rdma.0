@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827912;
-	b=3njuBQFUEzLlOsULfnAiAi8kG85996jEtv6fdGF41eavfcQSUCYqShyWbjbCVx5MMdk2
-	 WBGbW1qm87KM6FgnYMdTzQefUYBP7QyaUP1zifvTvqmdN+9iK9VmwhNQYoblEoK5kyer0
-	 iuNHVKxQQ0s70gqjnCUkye7FzFfVg4fUgTeuXqzYNlJm+8YfTCh9LlFj7/V7+iznRLmZR
-	 gwIBhpVEdhQRYEDNdpjLwyTIE6sKjyBJipn0yqnmZe8zABc1qpLOR6d42waronB+HYBni
-	 JG0YG9Tq/bof/kkM4ohRoI8qAlX+lUzEbYJRREWt+JrTRn3LgWUprra5KQyXRQr0GMg==
+	t=1796828750;
+	b=c81wYed63XT/B9kYx3cu3708ve6xYNDSRtRSNiizm3e2MKZn7RH4CwnpnebZ8vhrp3ub
+	 D5ncw5+Ey7uAzK3iqCUGUbYOJGjpACrIkmCHHevIv9ibfi6OcDISgFrtXCOnxLYJeZob8
+	 PzIS++m7fqqe97HEJg1WSh25WT8hhyRFKUrtpDYx4w4rlPDedWqzjpVlLxtOfJ6rEZXgI
+	 PJDrpwRQnAZuPqkCrAjJTm5rlwANrhx8YYxbqwbHloUCkWdqsJMqQXoFaNVEh4/rqjMEu
+	 TN0N/60NMj3Sg7o8Q5ctgvIBQOlsxHJFMEvlXbpqReTA3jBA23gQ6wUTcllIhlFEFng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827912;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tgzGLNerGRcZ7ytR+mR5VB6z8VS/TSdVv47ZZ5z4uiE=;
-	b=ZB5K0W9S/4soB2jMxeBt+PPQ+AjxWioUlIDoW/NOmV/UB1dIbP0rSrl8EKDhTLPTKxfE
-	 kNdCbSBZ+L7Fhwo2um3CRazDK7u0t/0/RjyFo2obM1Z0MUshd117nm+Wr/gmr/0Gcdn6S
-	 G+QRumlXwdmaycFs9mYzRpqnDpWoq2HnbpfsAZmF3mfLiuxIbAuO6L4SRcVidgEQWwjso
-	 +YM/yOCuBTaDam/TUI8alVTj80hFo8L80Bd6/GhxxlgVP+A+2CCi5JmIDYs6xeBKiId0N
-	 ooH7x59EfWYJPbq21dLGQGLXDXzOmku9yYonoRXWZ6eKVkJrv48tYum0J8ZoyjtQywg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828750;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lIii2eoIJdp0334HKJI3AWJu+L4xCWkHAW8I+TfarbA=;
+	b=5HZ3FsYcxZ/EPYJdYRrhFBxdh/oE1ZjtSHuiFeK0q7jgYB4uI73vMhCm/ngzBjfcgPwM
+	 Ei+A+hltvMGpWoNCF/6ENU5j5x0hqfYq27oXqkobu1vPtaJ5GCH01cqm+UFXkKhHdrPOM
+	 MOPNSXZU7l7Ek+iFZXcOtM59vwl0F2ZkhJGcOaGVgW/ZesyVgSU5E9ENxyEA98XfzDmnd
+	 zt60R46hYSloLD8hHRT4QUMmUYGyvb8dlEgjqIIc8Fr5Q5VZ51gMmcGFX/xWsaFFAKJef
+	 jBs8e2VRx0jEKnQutKfiOZnK/CfvMmu1xLZ674oA1NMKZIaPhaDR0fbUQZWHxZWHhxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xVXfo9kr;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhQnUINo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3AD1606A31D
-	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 14:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3AD1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B57606A32D
+	for <linux-rdma@vger.kernel.org>; Wed,  9 Dec 2026 15:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xVXfo9kr
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb5e3cbf45so1374605e9.1
-        for <linux-rdma@vger.kernel.org>; Wed, 09 Dec 2026 06:51:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796827910; x=1797432710; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tgzGLNerGRcZ7ytR+mR5VB6z8VS/TSdVv47ZZ5z4uiE=;
-        b=xVXfo9krwHMJal6ypRUtTk3kSx2x3qMUZSDb8c3GcCRnxKm0o8f63FFyEn9+Os2xUO
-         acopwEkboSeoMZIevVzkxR4nfccdugHtzL41gONjtKwNp3B6QX+jpyF2gtoKqxme5wYt
-         OBgSUAe+gTDAsqyH9VZZrO7N9NzWJFj/BTzTNrmPRYxmm3hfQNlpxAsqvyZSxBqz6Tf5
-         Irr2W6zXAhY8IF/2SCj2nF4HvMbtpQtVvnGe8bOXOLSgnIS0zZgRuOMbgzRjzaJymZP4
-         P2wBlQUrUsla0VkpYJ4fxv3ijbCpsDVXUzoy5USu/+P9be+91krLxgQlYjAnRAJ4w50/
-         tzDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827910; x=1797432710;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tgzGLNerGRcZ7ytR+mR5VB6z8VS/TSdVv47ZZ5z4uiE=;
-        b=adNw9rT+h+tv77gQwG0bpeln7ter26AEyFaqFH2tAdmJzED67QbV+a52/o6UcZyKj2
-         /wWt2KJ0lejRJSQ9u968K5FL3JF23frGBwNgTYpFZtcaddW2/5G45EG53g7rlVqrgy76
-         0Mb0Uq1KKQxlDuSv+2fI6Ta8/6JR9C2qGM8sJUj3VTi9ms9QdM1Qu6/3hmNECFWYoIth
-         wZJ4k0u5S1YPgYub6gcUEHV/HGkwg++kcpXLNG23B8+HhjirLEzKpvh7meBEEe1JUjEw
-         KTxeWm9Zo9oQ6aIPqTdWeos/cwYD0y1rlaDZh5cEdsXfe2uOWvTyePd7/FUsoyauwuTU
-         khog==
-X-Forwarded-Encrypted: i=1; AL+hErHT0UNFhi/9KKv4e5Z6npmvGaFSkORpBGHfvC98eWDYr6sqjss8EVHiL+tYmtcPnsOGs9nde1dJuPdM@vger.kernel.org
-X-Gm-Message-State: APuU4Z/uRNkX72UXupCck5zQPviRZW6VTSv/7xLKaTCBscbJQSSy0qq8
-	GQbEbPTMiMfCvbPErGBWZVabHt5CXwvAd25Y1+GwWtFVOhmoDNf7sKsd
-X-Gm-Gg: AZFdTZe1YNPWI1xhkZG9+yWvEkXgVOgKe6VgqnTRFbxuFAWzP0MosR1M5PrpkLGdCY7
-	gfLa8jntlnEFKq4xs0eYA+yfNIEb0JhxZc8h7/K8GEdtmPllXobRbwh7wkc9RAMCdyAaPH6jlh7
-	lMu4ZSAX9bErQp+VKHeSUG83tF3gotZ80eHlNx9PmsQngjg8qETng6PhwBjJZRKJfDA4f1s/wak
-	1DvuE4m2xJHMJUfMGJ3IoJ+P3VvNr7XO5nYJCI2aT+1jN+ann1JuQqtIWRbVxhPIB8GAFqSzU0D
-	JQFnngF2D7yHLo+Ul8HBFpn13FirJnmJZBfYHkMQS5VAidvFUzy8BE3MZLRiuAJc1ypxtlnyi83
-	SJHkJ7/7pFKBKyv1KmRG4pWlM/bHqmkbvYHl9LyKc48D6S3Q03HhWHUehX1gc8pWGLmLDrlEZwx
-	5Gk9wGl5QSHSMAraWRHRRRZOXIOQahNw3pZWPuwZgeQ7RPs8PgYjOORviMVWQf1J3eOt7KCb0xM
-	DAoUlW/30zAV8uO60Z0rYTHoILo/1mIIVxR64Pz8liduIwrViN/PjyEe/OTAstC9iOsdb1JUTIw
-	AIM63//TmKVP8I81156BIIbl3kHc02UG+vKWLlWvR8LAO4zSHgkT3JKTE6v2PmkNqKE7sok+NdV
-	jKYF0YxcfSeSsoTMMyYM=
-X-Received: by 2002:a05:600c:5343:b0:4bb:7ad8:99f2 with SMTP id 5b1f17b1804b1-4bc11e2c971mr20732055e9.0.1796827909991;
-        Wed, 09 Dec 2026 06:51:49 -0800 (PST)
-Received: from thomas-precision3591.paris.inria.fr (wifi-pro-83-006.paris.inria.fr. [128.93.83.6])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc11d99d2dsm43859445e9.8.2026.12.09.06.51.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:51:49 -0800 (PST)
-From: Thomas Fourier <fourier.thomas@gmail.com>
-To: 
-Cc: Thomas Fourier <fourier.thomas@gmail.com>,
-	Abhijit Gangurde <abhijit.gangurde@amd.com>,
-	Allen Hubbe <allen.hubbe@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	Andrew Boyer <andrew.boyer@amd.com>,
-	linux-rdma@vger.kernel.org (open list:AMD PENSANDO RDMA DRIVER)
-Subject: [PATCH net] RDMA/ionic: sync the page table for the device after filling it
-Date: Wed,  9 Dec 2026 15:50:27 +0100
-Message-ID: <20261209145029.96219-2-fourier.thomas@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhQnUINo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5D11F0092B;
+	Wed,  9 Dec 2026 15:05:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796828750;
+	bh=lIii2eoIJdp0334HKJI3AWJu+L4xCWkHAW8I+TfarbA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HhQnUINoqR4elZh4qFAJM8RnxtJwENLr8eXYR0Z3lM+uQrmnyfnqtm8hwKC11ipww
+	 ck3WtbGGuq/jKOuT6snatTjI9ClvmKXFelPPejHqtOnkSIoyMtrEgtRBbh/fiiTGUo
+	 vLiXeANzkvtyYs4xl2VQL0B03YRlqM9Bn8V3qqPmkUZgaGUmsXMKvSoBfH0NS016Jl
+	 KwuajivIuyoDxfCGX9Lqto8XJEPMdypC27+VEQXD1dWUI8DW9o6D6QOE//PmoT1bMS
+	 Yj4SLheCL18JtqhIlat2GG7RRCE2rSl7q2vXkk8HCgVqtkPkqW8n/oAD4keEYnabqa
+	 z0PNptKGchGiQ==
+Message-ID: <sashiko-outbox-258990@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] RDMA/ionic: sync the page table for the device
+ after filling it
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Thomas Fourier" <fourier.thomas@gmail.com>
+Cc: =?utf-8?b?b3BlbiBsaXN0OkFNRCBQRU5TQU5ETyBSRE1BIERSSVZFUg==?= <linux-rdma@vger.kernel.org>
+In-Reply-To: <20261209145029.96219-2-fourier.thomas@gmail.com>
+References: <20261209145029.96219-2-fourier.thomas@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -100,37 +60,56 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 15:05:49 +0000
 
-ionic_tbl_buf_alloc() maps the page table buffer with dma_map_single()
-before it is filled, and ionic_pgtbl_init() then writes the page
-addresses into it with the CPU (ionic_pgtbl_umem()/ionic_pgtbl_page())
-without syncing it for the device. The device may read the
-uninitialized kmalloc().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] RDMA/ionic: ionic_pgtbl_init() maps uninitialized buffer
+  before filling
+--
 
-Sync the table for the device once it has been filled.
+commit 90cb8b5a2eb7a1c060422e1a9583c5e4ab281c90
+Author: Thomas Fourier <fourier.thomas@gmail.com>
 
-Fixes: f3bdbd42702c ("RDMA/ionic: Create device queues to support admin operations")
-Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
----
- drivers/infiniband/hw/ionic/ionic_pgtbl.c | 4 ++++
- 1 file changed, 4 insertions(+)
+RDMA/ionic: sync the page table for the device after filling it
 
-diff --git a/drivers/infiniband/hw/ionic/ionic_pgtbl.c b/drivers/infiniband/hw/ionic/ionic_pgtbl.c
-index e74db73c9246..86dd621223e5 100644
---- a/drivers/infiniband/hw/ionic/ionic_pgtbl.c
-+++ b/drivers/infiniband/hw/ionic/ionic_pgtbl.c
-@@ -135,6 +135,10 @@ int ionic_pgtbl_init(struct ionic_ibdev *dev,
- 	if (rc)
- 		goto err_unbuf;
- 
-+	if (buf->tbl_buf)
-+		dma_sync_single_for_device(dev->lif_cfg.hwdev, buf->tbl_dma,
-+					   buf->tbl_size, DMA_TO_DEVICE);
-+
- 	return 0;
- 
- err_unbuf:
--- 
-2.53.0
+This commit adds a dma_sync_single_for_device() call in ionic_pgtbl_init()
+after populating buf->tbl_buf.
 
+> diff --git a/drivers/infiniband/hw/ionic/ionic_pgtbl.c b/drivers/infiniba=
+nd/hw/ionic/ionic_pgtbl.c
+> index e74db73c92464..86dd621223e59 100644
+> --- a/drivers/infiniband/hw/ionic/ionic_pgtbl.c
+> +++ b/drivers/infiniband/hw/ionic/ionic_pgtbl.c
+> @@ -135,6 +135,10 @@ int ionic_pgtbl_init(struct ionic_ibdev *dev,
+>  	if (rc)
+>  		goto err_unbuf;
+> =20
+> +	if (buf->tbl_buf)
+> +		dma_sync_single_for_device(dev->lif_cfg.hwdev, buf->tbl_dma,
+> +					   buf->tbl_size, DMA_TO_DEVICE);
+> +
+>  	return 0;
+> =20
+>  err_unbuf:
+
+[Severity: Medium]
+Should buf->tbl_buf be populated before calling dma_map_single() instead of
+adding a trailing dma_sync_single_for_device()?
+
+ionic_tbl_buf_alloc() allocates buf->tbl_buf with kmalloc() and maps it
+DMA_TO_DEVICE before ionic_pgtbl_umem() or ionic_pgtbl_page() fills it.
+That modifies a device-owned mapping, triggers KMSAN uninit checks in
+dma_map_single(), and doubles SWIOTLB bounces and cache cleans.
+
+On ionic_alloc_mr() with max_sg > 1, ionic_pgtbl_page() also only writes
+entry 0, leaving the remaining entries uninitialized during both the map
+and this sync.
+
+Since neither ionic_pgtbl_umem() nor ionic_pgtbl_page() reads buf->tbl_dma
+when buf->tbl_buf is set, allocating with kcalloc() and calling
+dma_map_single() once after filling buf->tbl_buf would avoid both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209145029.9621=
+9-2-fourier.thomas@gmail.com?part=3D1
