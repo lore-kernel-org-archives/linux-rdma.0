@@ -1,94 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796844239;
-	b=hhFy5AUCFXEDn9ejs5swPUtWiMlxvTdtnmXytyKYckFsV2IKqb1bw0FTsfbQIZbdkBqs
-	 spa/4tP1TdGjbDwNRgPTF+YGZ1VQS2OzGKRgQp1hMTJVGpE/Acq5ShXNZF27To5iCa+Sd
-	 uc2stF5A+bcnBysxC6ujykRx96DYYkH+jMGDAFnYa4imOGOb893WCsVaHzqISwh1E7Xk0
-	 fP3b0vO6EXAy4MctzETfbRKZaExT/YGOIUYvunVydLvFQevFKX+Ns4+wEb/ph+kBFXxuT
-	 j00FXdn/YvmJsgcI9FQ3B+h30HeHjlcjn6/2zq1hRhyrD09Fr+PX7+w6A4njt7KiaJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844239;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=G2wr0MMEyjrbo4RwaKBvtFOfEJ8SsGcICrBsOB3ltEA=;
-	b=HAKTb3yzKtR3AU30ZnyBpSvWYG/MqVqBVrHl5/agt+wkkUeN/gXNaES5d6L2p1T4e2aD
-	 z2DYPidmFz9nJDp4FyhyoVinofnnneNMwR4BbmoP8X4Cf2ZAcafhyt9ePErdz8Dpwc0f9
-	 hbWdtbnMTDraMSauEnZxZPnHc9NUy/8FyvhfmdTLMx1XxwbAP5I0F1xk1EdDwF+/3JICA
-	 Nf2iZVqOCuSx2r+Hz9aYsbRk8GlGibY9iotmrhkJVQQvRdRn9UsfazDQJJqC4DoBwc+TS
-	 4CcrD/YEanM3neG+cH2iN5O+TqYoJ5F0vmiBVkNascwvtu4sXQYPGwCdzeqpJHrYAOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="diBixp8/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.16
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011016.outbound.protection.outlook.com [40.107.208.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796844437;
+	b=PEboa+cSr3shK7lgQKRVWn3XdMHtvHt3I1u0fGhu7aDnRPJ+PkDFlHyXh9Lq+WAn3Uu7
+	 wu7DGoSiO2T3D4HwgAGD3BynffN1dwaGGMLx+hdAggT+cxp4wlwEYxWLMrZFLQNH9WwSO
+	 0k9z1+hvlLrmj60hbRprrDvbZtYAU4p52N67yxQ7DRARRDrNEPcYHw2k9wXvW5+LzXbli
+	 pJkdpUlDm9rQ0YY8sc6NVmeKMUkFF/huPa5mmF7i+D+m6juekYbgScAJLhP73leIrfN7h
+	 xgiAons7wZPUmY8kZE9I5ks8a9He8dFKf5Fneg2G4bzGbeR9Su1vhMTd+oqPDnNStJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844437;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=MoCXg+VCRmERQxaVbpfG+W4fZzing3AlEORtbGG/Vno=;
+	b=drq7tP1oHe//17c4OiOhEzz4Q8FV3EFVY9BMXhaxg2m5aH7d7+t1R9aVx02iINuDYhsO
+	 71qOPjmdB6wRRSpVsh2ZrHYAoiCKGvRazT+i2OzHHmd0DuI4zqv/h7fjWAVmUzDeMfWkh
+	 7ys32/CixXr5Zpg2K7Hkm8SjWPRFMLT8MH7HZZLXXxIpa0gmoLnznb9HDwrB1gC4lUEar
+	 BVCFlRG5QQCFKZzXUvF9p5g6RX0HteiOs/zWxLqCEXvH/mDer2coWsqKO8+H39utnOr4k
+	 OVHUJhd/sn1mCnxXkAZiHp2pKeBdNy9VUvOQPkYaB96WYEsNKqDTv6K2Aq70p4PwcYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WaJLr7WW;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720FE606A31A;
-	Wed,  9 Dec 2026 19:23:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 720FE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC32060A5BD1;
+	Wed,  9 Dec 2026 19:27:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC32060A5BD1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=diBixp8/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=otLSvsaMRTjhD2vXsrPeiwtKkf7OW6cdiIoYu9lsAmnMi70qz6VxRs8Z4kBY86raqFQ6Zx/5a5oJq5skKODIV3DIZL1P09/RshKNrSq/uXM69P1OMmXTJF681Ry2XKUj1R8rTUIlObNLEgu9GOQDImTsxKMGNNXU6eWNZVHOi+3Q1rdGfhNyTWXv/RhFbyPBuEUH7U/3i+Gkn03Fi8HZCmr/zHfd8NDWLwF9+wWQ8GSGQaDMZfIwnwj2ue98v0NTU8uupPzbzTsBlWaamhd0Q1C97LbBoCs28GZYMmgeZ0Pc7YYWNaLGxyOkYlGkzQ7TrVakGIEcGPT3wZXsLHxOPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=G2wr0MMEyjrbo4RwaKBvtFOfEJ8SsGcICrBsOB3ltEA=;
- b=RU7iMyNTUL4fYpdNPr5NuUAc1sHzJJdGFgMbgua1duZLvSDg2enJ1HRen0yhVZ5TiYDhoH3ggXegbgd2lmHSEQsaZSpPizafvEXi2luXOoRgfKG9JV0JBpTAN702d/P2mhEmQw3tlowgF9GS1ZHk/Fooe5rvwOuy80YGKY38Hqn72aDsnyGzDD+C9/nRk8CtB/UIAANIn3sjVbGs0qrWzlUU2TAuGgwL5CwJeV0wzQZ4k9CgIjXq1+uumWk8bqBJTS9Eb+jdLotAcw/tvG1YmKnDUUmfCZ0O6V4Mxn4L4VvbcAHo3nlSfcuUx0jHZOy5xLQX1UAiGrngEUzI/8mN/g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=G2wr0MMEyjrbo4RwaKBvtFOfEJ8SsGcICrBsOB3ltEA=;
- b=diBixp8/xoRu7YQ5nZW1GeVXpebR9jbYbgClSK0uV8KHFkx/lkNJAuvCsc2COMDLHdijeVn+7IPCWRF0whwfd9yofzWJKwsmlx7sd90iUYTaG5JZG+bpHCy2akJRjJuYK52WQb2nUW/fag6u3Bs9y5/x/i37WblIeTbWIkxTKdaaU1ztceFFqJF4//XSvZqY9IsfzkHccfOO0/oB7szjso6yhidRgjQj53urJyvNzF8VmgaZs4AWC3l1Tsa5WDJnY6D1ZhKRI4mP47bXpaQzN7CsB7Igl/lu0PLmWtd4CInzVKxKgCOIM0qnuX2cUZsKn+CbDdvRsfiqeqMYsYbQ2g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CY8PR12MB7122.namprd12.prod.outlook.com
- (2603:10b6:930:61::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 19:23:55 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 19:23:55 +0000
-Date: Wed, 9 Dec 2026 15:23:54 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: Leon Romanovsky <leon@kernel.org>, Shay Drory <shayd@nvidia.com>,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+9a9d0804227064a915d3@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: Re: [PATCH] RDMA/cma: Cancel the route query before dropping
- handler_mutex on removal
-Message-ID: <20261209192354.GA1873309@nvidia.com>
-References: <20261206131441.1767711-1-zhangjiayi1014@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206131441.1767711-1-zhangjiayi1014@gmail.com>
-X-ClientProxiedBy: YT4PR01CA0432.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10b::27) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WaJLr7WW
+Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9J1OAn1664261;
+	Wed, 9 Dec 2026 11:27:15 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=MoCXg+VCRmE
+	RQxaVbpfG+W4fZzing3AlEORtbGG/Vno=; b=WaJLr7WWuMAk5yndRLdc9wzacMH
+	b02aam7A5oNFOud3L372UDA4hVdtLhUgnCAWq1kLtrApSYS7mVzHLbTZ1xRSA225
+	Ne4JzHa/phSOL3ZvavkXw2GyuR5dKbDz1ZTBID4KUA2horX7GG11jnB4G/Brjdpg
+	S1vtgHqoSFHk6E73ZcaJDYMVQGZAwNN9mqEnSuMzcUHKM8OWZbqoWp7BGBP6B2X3
+	RDQsKn1wHu2gyls3IzKrKUcIgPKICpsmKFYSfFKRFfO2Me6tszwPhfj66PoAgtnn
+	/SiVYOpGtlcnhWYmDqsItXjsLPeUEy1ouoO5IZxj1Iy/oKVAg/sBXnPULUA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jent1237f-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 09 Dec 2026 11:27:15 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 9 Dec
+ 2026 19:27:14 +0000
+Date: Wed, 9 Dec 2026 11:27:13 -0800
+From: Todd Freed <toddfreed@meta.com>
+To: Willem de Bruijn <willemb@google.com>
+CC: <netdev@vger.kernel.org>, "David S. Miller" <davem@davemloft.net>,
+        Andrew
+ Lunn <andrew+netdev@lunn.ch>,
+        =?utf-8?B?QmrDtnJuIFTDtnBlbA==?=
+	<bjorn@kernel.org>,
+        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu
+	<cratiu@nvidia.com>,
+        Daniel Zahka <daniel.zahka@gmail.com>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Dragos Tatulea <dtatulea@nvidia.com>,
+        Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Jamal Hadi Salim
+	<jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+        Leon Romanovsky
+	<leon@kernel.org>, <linux-doc@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>,
+        Paolo Abeni
+	<pabeni@redhat.com>,
+        Pedro Tammela <pctammela@mojatatu.com>,
+        Saeed Mahameed
+	<saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
+        Tariq Toukan
+	<tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
+        Willem de Bruijn
+	<willemdebruijn.kernel@gmail.com>,
+        Kuniyuki Iwashima <kuniyu@google.com>, <bpf@vger.kernel.org>,
+        =?utf-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?=
+	<ast@fiberby.net>,
+        Qingfang Deng <qingfang.deng@linux.dev>,
+        Toke
+ =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan
+	<skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Matthieu
+ Baerts <matttbe@kernel.org>,
+        David Ahern <dsahern@kernel.org>,
+        Jonas
+ =?utf-8?B?S8O2cHBlbGVy?= <j.koeppeler@tu-berlin.de>,
+        Hangbin Liu
+	<hangbin.liu@linux.dev>,
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann
+	<daniel@iogearbox.net>,
+        Andrii Nakryiko <andrii@kernel.org>,
+        Eduard Zingerman
+	<eddyz87@gmail.com>,
+        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+        Martin KaFai
+ Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+        Yonghong Song
+	<yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+        Emil Tsalapatis
+	<emil@etsalapatis.com>,
+        Ihor Solodrai <ihor.solodrai@linux.dev>,
+        John
+ Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        Alexandre Cassen <acassen@corp.free.fr>
+Subject: Re: [PATCH net-next v4 00/13] psp: introduce socket-less associations
+Message-ID: <axmrkbkP/RFd83Xq@devvm71050.cco0.facebook.com>
+References: <20261207224731.1740952-1-toddfreed@meta.com>
+ <willemb.1e312eb5c5e68@google.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -98,118 +136,86 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CY8PR12MB7122:EE_
-X-MS-Office365-Filtering-Correlation-Id: f8ea2e9a-a956-49c1-acec-08df5629f763
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|261009221227099003|56012099006|10067099003|261026121527099003|261021123027099003|261022075727099003|261009223027099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	c2Ks1X8GoACsja29GzlXnC9AB5Ud+F0x9fpHvICcu/g9l4/B34tbFbRg0fglXUMOmVKdhSqSJSBNszzCTdRgYX0piLOw+zXSSW0/C6iO6fQ8dd3MA1XnpvwaMjnMAkUB9jA6sHO9cFtY+SUX7zePPQsT/hWrMySIrE5djGrubI/Qh7YgA/VSDUyy65m7JevFdijfUzgMO5DOfmT1T5tNOcMDnCzmMOwGBu3kbvDlIJPZQVjb6Mj1LAhv0a/0mkvtVdTI26K4phTPVPK26PkiXI7oqNXUOUSTYMddGCsM2FMsubwLC2rwuabVvbsgmLRugbNbYtc4LN7WriZFCOdnWVvnoyu4hXI8DzgFt5VEckXXpHzxJHmwNJ6ceypM4HlRcX5WgV/98tQxH1RbvI69w/7D4jtIsim+Kq9SXbzAd6e+Wqcn7I4RmklzCw7m+TA2x0eAJfC9xGIWJgucp2swZIpHz2A+7bi+yLu9KSNd5i6Yz0Yw5UT0yTFTILmC2YkeZiPEn3rVNku2aFhQqMaAr4VqZZOx/zTSOCtTqUrnU2T/Y6cKwiMWN7KTuQDLYWfUrTURoCQoXvcWd+DMATZFnDRFQFStR5o+swR1tUABsbO42mQwc/V/sj0MSwioZ0+J8vI/49kv2ZcFNOnF6HcUACCuDPHwGsmYBilJur06Bkk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(261009221227099003)(56012099006)(10067099003)(261026121527099003)(261021123027099003)(261022075727099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?6HHmEBK+CkjuyC6reUjsIXvBWArd5fud3hfzQIF24RcW868btzKWLvq98mc3?=
- =?us-ascii?Q?Uqw1yTf1wJy4lskFCEiWq6PU2r9WyuQCHtkLRvWz/JYL8RN/3Mb5dPReam+B?=
- =?us-ascii?Q?sHCKupvZaZdZprI8PKLC2eZLcmDjZmhe8HYstANzngyJpdNdVX0n9Vr6ye6x?=
- =?us-ascii?Q?dLT+FbYijAzxFJZuG48v7ZCwhyw0/9vVfj3ZVkVk1E48SDn14xla+3mAhV1M?=
- =?us-ascii?Q?2o6JTDiXVhO2GPkXqbKffu9JGUgpobOFj2ZPNXoC/qiMTvSmnYhdEoVhciLK?=
- =?us-ascii?Q?zulop8NANnRYC2NitR1wNuDJt/JlHpuMNZs2Ke8K0WegeMMEhKkeeXOXZqH6?=
- =?us-ascii?Q?nbMeeWfpByTGkViqFBt2BKyROxk/7TBJ/oT5Dg+UyTOsbyVY528UtAYfJFcP?=
- =?us-ascii?Q?VZqTwvTdEPUbqkEg75Be2/ska8UFS/y618rdH+B2oN89zMmzp34vdTaPhHWl?=
- =?us-ascii?Q?cHn0uCSW5noJ73AbpdHB+Q3zym6//NrbsYVPd5wP9Uucph9yvU2p24qdVd+E?=
- =?us-ascii?Q?YnvvlkGpwkq8t0LnIJQ2r1he2lBXKLFlbFO3ScP66nRDHDHOGFeWL2WWY5q9?=
- =?us-ascii?Q?yOk7urKA3W3N6hYwXj+6SKUzBO7tzgpeMsOp9IV5SGETZS8QYw9/fluubbWK?=
- =?us-ascii?Q?xQGfGeMiXXYJvGEV/+iNuQkpIU8mIMXIcGZBoslvaIOTf/cKm59n/kjxbd/I?=
- =?us-ascii?Q?9jZhz70FCP9URF9G7GnMZaa2tbltP0Kh7RzGPaxv1t+JClACkb4e0phLXY2U?=
- =?us-ascii?Q?WkTj86MgMyGjvSQ+mrsLXIcS1nyL+Ed/8i7eNL8ytNdcetu5N1WccidpzPEr?=
- =?us-ascii?Q?qSvnQFEuhD5nmFysSSSMyv6U6iwNulCj2eg7UKiRnXcK7ZbuPHXwRs06nkYT?=
- =?us-ascii?Q?CarY7Y7rrELeoa00tj03RMgi+WB5F9JLn1B15qn69FFCtU69KXG1QDn+2sXp?=
- =?us-ascii?Q?L/ZzeftvcUq0uXnq9lNepDOoWTzjo8UgNLWzQkT2IqOIRar426U3/VrJFL13?=
- =?us-ascii?Q?nw6xaK+i1z3xGythxFlUmm2osoalYw0IPjRu6aHq7mpDenk4ur2byB27Uwmm?=
- =?us-ascii?Q?d38eJC0r3U+4/AxIo3QU2eC2kccsbPAumSM4+P3vb7jnYEzYFkBAykaVweY7?=
- =?us-ascii?Q?PC/xlgH9DLj141JdCdn62HTBRiAz5XFCk6/NDMDPZfREdqCMwzg9KrAjLyy4?=
- =?us-ascii?Q?7TxDkw0ityEdlmSzNZ5jwXk1gGagxV+udiNZLkVD/2BtaPntCGd9JMhOLKaw?=
- =?us-ascii?Q?va7uUB4CEq3eHgdcy9zYT0zy4NYArkW7P30leu8+xhT9pHPVMJT8AnpcY7UK?=
- =?us-ascii?Q?eLdb0db8Z+ScnbhNRJzJbcwqso71UY8KmS9bhIfKUv0oeTccoa4xxkYbSzkE?=
- =?us-ascii?Q?XM/pULOr5OeUyReP7lsh4wwYorqbYBH0IaOTNcgNg84Fo26wnMa+2lh8/3Np?=
- =?us-ascii?Q?82pxdRZ63fHFmkSA3b+ch6gW0pPl9Eqf9QCs2Dyd0AVqtqCtWo31DwSCuBPZ?=
- =?us-ascii?Q?M5WgGb82vXMJ60ONx2m/ZF3f7vLI8h+T93m1HAiGyICjUXsrEOSLQ8gO8jvt?=
- =?us-ascii?Q?zSUgiX5Ba+z9j1CszJvh393RaNDuvxBXgAdZoY22K/s4K03CCs9PUy4C+Lrf?=
- =?us-ascii?Q?omu82kHz9E+i2wrYmWZ0tdkIOKh43MbHW/QTe/sVTQ/dz2VEswbfeDPLns5l?=
- =?us-ascii?Q?wY70vlYPvXCyRq9OYYh9/1m1KoA4nQC8oKBVwboCwk0TRuZ6?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f8ea2e9a-a956-49c1-acec-08df5629f763
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:23:55.5470
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ol7hbg8Gg19gKrIKk/3M17UokqRK39mx8K8pbIZ+KqTEoCU+0gefrEBr/N5rUl6Z
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7122
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <willemb.1e312eb5c5e68@google.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX+o6h8Z7BWX8T
+ zjOKSeDBpJYmtu8fD/yLX45Tb3XySt+uycgJrvGKxZQikkd98QpxSyjyg2ytjpLAXQyyaEUWr4m
+ DlyXLz748SmFtZmS6qkrlN+7ZEgIfm+2bRxPkd2y0ADr/Kf4H7xLxFyXHpyMZAM5xAFHzXmS6p7
+ KuCvv7wF8xcovjPc7/GN80y66O3ZU0wImO0Ihv+hinQoST8XCJgJSlhB3QfqLNynBcbGN+g4lxW
+ pmsYeQj4U2geNQ/T9tExJWa3DYYxNreW3rA5Mh9XWL2W/suZPwCqSeGPYCnQkFHBZO/9oRxbeG1
+ SAlL0BQ23PNDpVtOU7dITHPo2Q4GvvXzMOj9UFj4v+Hb0e0HKnWd2CnHxfNxKfRwUXfR4JXK8uT
+ YcbMBTfB7GIjwrw0JGbvzSspSaRsw7cT0iU9vFgNFWmpEAP/y33WYWfyfbEx35MwQmAe3UsXpGs
+ ziMDHDTQdMgpTbTg8VA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX1wk/PaXIuHoD
+ AyaXbikhNZ9K9jE3ahf/0m+0hhTiXdu5yuycNVwo9IaFxK7t0NrD4vXejePshwJjxcNHRi+Nec3
+ 0FRPXee166oshy4I7FFfwRbJWyxZsHA=
+X-Proofpoint-ORIG-GUID: SFKLEkQEFyHN9vkcTbLTrwRP51qVfe97
+X-Proofpoint-GUID: SFKLEkQEFyHN9vkcTbLTrwRP51qVfe97
+X-Authority-Analysis: v=2.4 cv=Eb9d0/mC c=1 sm=1 tr=0 ts=6b19ab93 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=VPQWRKBjVaYbyqFC_ngA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-On Sun, Dec 06, 2026 at 01:14:41PM +0000, Jiayi Zhang wrote:
-> When an RDMA device is removed, cma_send_device_removal_put() moves the
-> ID to RDMA_CM_DEVICE_REMOVAL, delivers the event to the ULP, drops
-> handler_mutex and then calls cma_cancel_operation() with the previous
-> state.
-> 
-> The ULP may destroy the ID as soon as handler_mutex is dropped; ucma
-> does this from its close_work. destroy_id_handler_unlock() sees
-> RDMA_CM_DEVICE_REMOVAL, leaves the cancel to the removal thread, and
-> _destroy_id() calls cma_release_dev(), which sets id_priv->id.device to
-> NULL. The reference held by the removal thread keeps id_priv alive, but
-> if the previous state was RDMA_CM_ROUTE_QUERY, cma_cancel_route() then
-> reads the cleared device:
-> 
->   KASAN: null-ptr-deref in range [0x0000000000000798-0x000000000000079f]
->   RIP: 0010:rdma_cap_ib_sa include/rdma/ib_verbs.h:3563 [inline]
->   RIP: 0010:cma_cancel_route drivers/infiniband/core/cma.c:1924 [inline]
->   RIP: 0010:cma_cancel_operation drivers/infiniband/core/cma.c:1979 [inline]
->   RIP: 0010:cma_send_device_removal_put drivers/infiniband/core/cma.c:5356 [inline]
->   RIP: 0010:cma_process_remove+0x6ae/0xc50 drivers/infiniband/core/cma.c:5372
->   Call Trace:
->    cma_remove_one+0x18a/0x340 drivers/infiniband/core/cma.c:5479
->    ...
->    nldev_dellink+0x3a4/0x440 drivers/infiniband/core/nldev.c:1906
+On Tue, Dec 08, 2026 at 19:50, Willem de Bruijn wrote:
+> In general, tc offload mirrors a software path so software and hardware
+> behave the same way (e.g., for exception packets and netdevsim testing).
+> This series adds a fair bit of core stack support to handle egress
+> transport mode in software, yet the planned switchdev modes (ingress
+> encap and tunnel mode) would be offload-only. Is the sw path here
+> expected to be actually exercised, or just for testing / tc rules.
 
-Okay, but it seems like a simpler fix to me is just this:
+The deployment I am building for is with switchdev mode, and tunnel mode
+rules in hardware, with skip_sw encap rules on the representors. The
+follow-up adds offload support only for that setup. So, the sw egress
+path here would be for testing only.
 
- static void cma_cancel_route(struct rdma_id_private *id_priv)
- {
--       if (rdma_cap_ib_sa(id_priv->id.device, id_priv->id.port_num)) {
--               if (id_priv->query)
--                       ib_sa_cancel_query(id_priv->query_id, id_priv->query);
--       }
-+       if (id_priv->query)
-+               ib_sa_cancel_query(id_priv->query_id, id_priv->query);
- }
+> On ingress encap specifically: in switchdev, a VM's transmit arrives on
+> its representor's ingress, so the tx rule is encap on ingress followed
+> by mirred egress redirect to the uplink. Patch 6 notes that software
+> drops encap on ingress because IP routing would overwrite the dst
+> carrying the PSP association, but mirred redirect bypasses IP routing
+> (similar to act_tunnel_key set + mirred redirect). Could software allow
+> ingress encap for that redirected path, and only drop if a packet
+> continues past tc ingress into the local stack, rather than making
+> ingress encap offload-only? (which also breaks the sw/hw parity which
+> questions the reason for implementing sw egress support).
 
-Then we don't touch the device during canceling and we don't have to
-worry about extending the handler_mutex over other things.
+Yes. I had blocked encap on ingress in sw to avoid packets marked
+skb->decrypted reaching the local stack. With the tunnel device that
+will be substantially easier, since skb->decrypted is not set until the
+tunnel device transmits to the psp device.
 
-If query is set it is already known there was an sa, the extra check
-was pointless, and apparently crashy.
+> On tunnel mode: skipping a virtual netdev makes sense for transport mode
+> only. Once tunnel mode is added, though, there may be outer headers,
+> routing and neighbor lookups, fragmentation, and MTU to handle (unless
+> always fully end-to-end). Other protocols (like vxlan or geneve) pair a
+> tunnel netdev with tc for this rather than doing tunnel encap in an
+> offload-only tc action. How do you see tunnel mode fitting into this tc
+> action, and would it make sense to work that out before settling on the
+> uAPI?
 
-Can you try it like that, is it OK?
+I had tunnel mode as offload only, with the routing and neighbor work done in
+the driver when the rule was installed. I agree that the tunnel netdev
+simplifies these areas.
 
-> The other case of cma_cancel_operation(), RDMA_CM_LISTEN, only acts on
-> a wildcard listener. A user listener on the device's list has a
-> specific address, and the wildcard per-device listeners on that list
-> return non-zero from cma_listen_handler() for the removal event, so
-> they are destroyed above and never get here. Calling
-> rdma_addr_cancel() directly therefore does not change the behaviour
-> for that state.
+Ok, given the above, I am thinking about restructuring as follows,
 
-I also don't like this, this reasoning is too deep. If we do want to
-cancel early then the cancel_operation should be still called, with an
-inverted guard:
+ * Drop act_psp transport mode. There will only be tunnel mode.
+ * Add a PSP tunnel netdev (ip link add DEV type psp), collect_md like vxlan or
+   geneve in external mode. It builds the outer header, and routes the
+   packet. Decap rules go on its ingress.
+ * The psp encap action becomes like tunnel_key set. It attaches the
+   association and outer addresses, and packets are then redirected to
+   the tunnel device.
+ * This gives tunnel mode a software path, which the offload mirrors
 
-	if (state != RDMA_CM_ROUTE_QUERY)
-	      cma_cancel_operation(id_priv, state);
+This series would add socket-less associations, the tc psp action, and
+the software path (including encap on ingress). The following series
+would add mlx5 offload, as before.
 
-Jason
+-Todd
