@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935040;
-	b=A807ryRODtFDGb9MjoJS1UqyxDjspGEPjYhKsKeGj4PYA60mXWf8v5TnV/inp8ALo45H
-	 5aERlTs9OqQbsaPpi8Y+nINfqMD9Ok7k/h0y77K7b7Up7BZrq2S9WNOhMmdIJ9BmmGPMT
-	 XLs+T0PWiP8s8bIyaag+ekl6K531Pgv7Zk6SrYGfodoWewygUZOqbD6CPXd8qD5G2lf9N
-	 yIQxsYN+jndQsTb7f3kE6JAiBmOjWIIKJpsYWtWmmsC0wA8Bin6vNde1RvY99yBqobF6i
-	 fgdQyKBclIHEmmkw6eewiOHhC6F5pM986GVbkRy9/gMuBmjwXuIkkceOJZalvdcZNqw==
+	t=1796935043;
+	b=3IsodUvwvVQnzPiDtc2kn5QNj6lDrAOrCx8Nq/qbUVpkknTOt8ZMtJEvquZOfA8MKmvd
+	 vXuF1nVHClcDacyjacwC+ttK/o8LqxHnNmnXts3c99B4lCK7X16g5ZkcwVQ/UGVnU69fr
+	 /p082rDG9eZox9J5+sJMyJMxXjxua9y79DUSgE7faCFiklkf9UtoHlDmDm1fVX8biiBzy
+	 VZr9zfoeFNvAh9d58MxqcElq6doouWVycnWV3bkCOVEi/NjY1dfQD0ZChipn2qnHGIDFm
+	 tkZ1qEmJRhy1+iq2XGJUQyu5v3lXQtxltGmugiq6tpTVyqTaCTTk0ew/s7cVtfRbRKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935043;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vMMoJTQjB1QTdOrJd8QrutLByCa9j2N/8pMdxi4cVgU=;
-	b=GPB9cX2q9ecvLArbEe7KHPRexuGtChRw+ta/Ss5pA86hxRpiYtiAf6mM6gCcCisIHAG7
-	 z6GeF09MgTFVBoww+JBt+kNrf0E9wrczZUAYJZ7nAbno5wP1wD+9iHaTiz9yChZaAwwCZ
-	 cXCDBSFA1xPZM3BoAu1YZJSpzO8Bo8rz+idVwwW8jq9Ky8iF8+bltgI/e3XuhHzbwn2Db
-	 7EAdktk1PEL34HC60dGwqzCbJPkN8kRsZ0U3/iPcFWQVk4bvh5GCjFxMWUpllIS8v+rZ4
-	 QXcAIa8F4IdNfIpIK3UR72LKMvlCuSR+KDyO1dfz5glg9WN+4J4XAAMXyUYr3xNpNTA==
+	bh=9ihKhhB+3hxnxd9IKvys6lu3e6Y5ZubSV/LOlbfs1rw=;
+	b=S84/EPptp05VPZRWpeDSh2TMOOifBqXkg7i5CPq2idU2huGyoYvIhdpgyj7rV2+FwPTQ
+	 e9ReQ+5DiuOxDWbk672jszs6a3DhJanZfs58/Sz4lJDLkbjnCAwGE/TLxEkkI/1O3a72T
+	 faBrsC/NHguFdAZhPUY8C9eI6JsAwAg0uboVEswqzGg1bi91CuZKKVcGDqOM0xCVntQcz
+	 ta44c4Hwfv2cI4sQ5LZYWPI6ubNDwlYxpTGCJjkxHjLPERYVPkR/bgmTutHpK2J7fzBOZ
+	 O3RPUnv6FknVGSuLHTr47mgkNxbl/HDiQw/ycPgaVvCv0eHECcjtaZNeJw0sZ14wonQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAVOd5HY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8hEWY2O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21E9606A331;
-	Thu, 10 Dec 2026 20:37:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B75B60A2619;
+	Thu, 10 Dec 2026 20:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAVOd5HY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84C4C1F00A06;
-	Thu, 10 Dec 2026 20:37:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8hEWY2O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80A21F00A06;
+	Thu, 10 Dec 2026 20:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935040;
-	bh=vMMoJTQjB1QTdOrJd8QrutLByCa9j2N/8pMdxi4cVgU=;
+	s=k20260515; t=1796935042;
+	bh=9ihKhhB+3hxnxd9IKvys6lu3e6Y5ZubSV/LOlbfs1rw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LAVOd5HYo+F4gnrj3hfKRaHXibTbdnDtzUP6XH52qmSIFpl0KCilMUQ/uiW0tO1IX
-	 yOg2RAxZFQU47nttSyNicNKjkKJzshfntP5759jbENf+RcuXnRssTBu5D+5L3WWdBu
-	 8SAnZDuhr9Pwwhj2inrKKS4R/bw19J41nd9Asu6RYWwhc/HT9jmfRfZAh3GFP0DWCk
-	 NtviaMhXUgsVVcqIMncTP8MmhlW4CF3/chQk/iOE5ULs1xNrVGHu4zCz+WD4xW7IQy
-	 18rOH3pN7+HN+IHK9FuIXVvDg0X7JnOOI+tGAvlpgNCY61KLbYcC8ay6UJOx3012FL
-	 V+ckztWdry+ew==
-Subject: Re: [PATCH net-next V5 6/7] selftests: net: gro: Add PSP
- encapsulation and encryption
+	b=J8hEWY2OuBHDlHh4ak50pUpyUcXKguGEFtSFobDmQLzLCmJE87TRb0TYdbG/3Z0RV
+	 RKKdYXXt8OzJ47l07c+PejMMcdmCzSoE86mV141MIZoy8FngimmcOKfCDMOkb/wYe5
+	 BagQnLfgXTqfFEOhMbcLRbzWHNqlFmq/IskCMUneGsH7mDddIKy1kUNBfLOJOSJkTe
+	 k6Tt/7DkTC6lJUjhi93fg92DXYyymh1K4krw+gLjkWvfQhdsc9x6yzD7VVUtJiK1i2
+	 zg69/Vy0LTyYAgnxRXKG/FQ/ZHzziGKpE9sOo2g943aqgILzyyC4e5UZ2f2OZSi9Fi
+	 Sz/IQdsEDeUMw==
+Subject: Re: [PATCH net-next V5 7/7] selftests: drv-net: Add PSP HW GRO
+ conformance tests
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -54,10 +54,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
  shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
  sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com, witu@nvidia.com
-Date: Thu, 10 Dec 2026 20:37:18 +0000
-Message-ID: <179693503809.3148.15635168590361440261@kernel.org>
-In-Reply-To: <20261207203614.1309090-7-tariqt@nvidia.com>
-References: <20261207203614.1309090-7-tariqt@nvidia.com>
+Date: Thu, 10 Dec 2026 20:37:20 +0000
+Message-ID: <179693504047.3148.3084748591843334184@kernel.org>
+In-Reply-To: <20261207203614.1309090-8-tariqt@nvidia.com>
+References: <20261207203614.1309090-8-tariqt@nvidia.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,10 +71,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -82,216 +82,283 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] For ip_csum in PSP mode, psp_encapsulate() puts a deliberately
-  corrupted checksum back into the outer IPv4 header (`bool bad_csum =…
-- [Low] psp_encapsulate() in tools/testing/selftests/net/lib/gro.c
-  derives the outer PSP UDP source port as `sport ^ dport`.
-- [Low] In PSP mode, the IP fragment test cases produce frames whose
-  layout no real PSP sender (including the kernel's own…
-- [Low] The new psp_* block in the gro.c header comment says that with
-  --psp-assoc 'the receiver sees plain frames and all cases above apply…
+- [Medium] psp_gro.py does not check whether the device under test
+  actually HW-decapsulates and HW-GROs PSP traffic.
+- [Medium] selftests: drv-net: psp_gro enables PSP before gro_lib
+  disables LRO
+- [Low] The comment in _psp_variants() (psp_gro.py) says "PSP doesn't
+  support IPv6 extension headers." and justifies skipping only…
 
 --
 
-selftests: net: gro: Add PSP encapsulation and encryption
+selftests: drv-net: Add PSP HW GRO conformance tests
 
-This adds a PSP mode to the gro selftest. Each transmitted frame is wrapped
-in PSP transport mode and encrypted in software with OpenSSL, and the
-receiving NIC is expected to decrypt and decapsulate it. It also adds the
-PSP-only cases psp_spi_diff, psp_ver_diff and psp_mixed, and makes gro link
-against libcrypto.
+This adds psp_gro.py, which runs the existing gro helper binary in PSP
+mode. SPIs come from a real PSP device and are passed to the sender and
+receiver via --psp-assoc. The receiver's NIC is expected to decrypt,
+decapsulate and HW-GRO the traffic. It also adds a few PSP-specific
+cases.
 
-> diff --git a/tools/testing/selftests/net/lib/gro.c b/tools/testing/selftests/net/lib/gro.c
-> index 5aaf7a897b0bf..1bf4015d60306 100644
-> --- a/tools/testing/selftests/net/lib/gro.c
-> +++ b/tools/testing/selftests/net/lib/gro.c
-> @@ -56,6 +56,18 @@
->   *  Boring cases used to test coalescing machinery itself and stats
->   *  more than protocol behavior.
->   *
-> + * psp_*:
-> + *  PSP transport mode encap, enabled with one or more --psp-assoc
-> + *  version,spi,key. The sender wraps and encrypts every frame in software;
-> + *  the receiving NIC decrypts and decapsulates, so the receiver sees plain
-> + *  frames and all cases above apply unchanged. Both sides must be given the
+> diff --git a/tools/testing/selftests/drivers/net/psp_gro.py b/tools/testing/selftests/drivers/net/psp_gro.py
+> new file mode 100755
+> index 0000000000000..0f82fd0102ead
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/psp_gro.py
+
+[ ... ]
+
+> +def _psp_variants():
+> +    for ver in range(4):
+> +        for proto, test_name in gro_variants():
+> +            if proto not in ("ipv4", "ipv6"):
+> +                continue
+> +            # PSP doesn't support IPv6 extension headers.
+> +            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
+> +                continue
 
 [Severity: Low]
-Is "all cases above apply unchanged" accurate? main() rejects --psp-assoc
-together with ipip, ip6ip6 and PPPoE:
+Is this comment accurate, given that ip_frag6 is still in the variant list?
 
-	if (psp_enabled && (ipip || ip6ip6 || pppoe))
-		error(1, 0, "--psp-assoc doesn't support ipip/ip6ip6/PPPoE");
+The commit message says the ext header tests fail "due to header ordering
+(IPv6|PSP|IPv6ext|...)". ip_frag6 also sends an IPv6 extension header.
 
-That means the ipip/ip6ip6 variants and pppoe_sid can't run in PSP mode.
-
-The ip_v6ext_* cases from the ip_* list are also excluded later, in
-"selftests: drv-net: Add PSP HW GRO conformance tests" ("PSP doesn't
-support IPv6 extension headers").
-
-Also, psp_encapsulate() copies the original IP protocol/nexthdr into
-psph->nexthdr. psp_write_headers() in net/psp/psp_main.c always writes
-psph->nexthdr = IPPROTO_TCP.
-
-The comment is still unchanged at the end of the series. Could it list the
-cases that don't apply under PSP?
-
-> + *  same --psp-assoc arguments: the receiver derives the expected MSS from the
-> + *  PSP encapsulation overhead (see calc_mss()).
-
-[ ... ]
-
-> @@ -421,6 +476,228 @@ static void fill_transportlayer(void *buf, int seq_offset, int ack_offset,
-
-[ ... ]
-
-> +static char *psp_encapsulate(const char *pkt, int *lenp)
-> +{
-
-[ ... ]
-
-> +	l4_off = ETH_HLEN + ip_hlen;
-> +	l4_len = len - l4_off;
-> +	if (l4_len < 4)
-> +		error(1, 0, "psp: no room for an L4 header");
-> +
-> +	/* Take the ports from the TCP header, after any fragment header. */
-> +	port_off = l4_off;
-> +	if (nexthdr == IPPROTO_FRAGMENT)
-> +		port_off += sizeof(struct ip6_frag);
-> +	if (len - port_off < 4)
-> +		error(1, 0, "psp: no room for L4 ports");
-> +
-> +	sport = *(__be16 *)(psp_scratch + port_off);
-> +	dport = *(__be16 *)(psp_scratch + port_off + sizeof(sport));
-> +
-> +	memmove(psp_scratch + l4_off + PSP_UDP_LEN + PSP_HDR_LEN,
-> +		psp_scratch + l4_off, l4_len);
-> +
-> +	udph = (struct udphdr *)(psp_scratch + l4_off);
-> +	udph->source = sport ^ dport;
-
-[Severity: Low]
-Does this read the wrong bytes for ip_v6ext_same and ip_v6ext_diff? Only
-IPPROTO_FRAGMENT is skipped, but add_ipv6_exthdr() puts an IPPROTO_DSTOPTS
-header at tcp_offset:
-
-	exthdr->hdrlen = 0;
-	exthdr->nexthdr = IPPROTO_TCP;
-	memcpy(exthdr_payload_start, ext_payload, MIN_EXTHDR_SIZE - sizeof(*exthdr));
-
-With ip6h->nexthdr == IPPROTO_DSTOPTS, port_off points at the DSTOPTS
-header. sport becomes {0x06, 0x00}. dport becomes the first two
-ext_payload bytes: {0x00, 0x00} for EXT_PAYLOAD_1 and {0x11, 0x11} for
-EXT_PAYLOAD_2.
-
-In ip_v6ext_diff, the two data frames of one TCP flow therefore get
-different outer UDP source ports. In both ext tests the data frames also
-differ from the FIN frame, which has no ext header and gets SPORT ^ DPORT.
-
-The NIC hashes on the outer UDP 4-tuple. Can these frames land on
-different RX queues and make the coalescing results meaningless?
-
-The later patch "selftests: drv-net: Add PSP HW GRO conformance tests"
-drops ip_v6ext_same/ip_v6ext_diff from the PSP variants and blames header
-ordering (IPv6|PSP|IPv6ext|...). ip_frag6 has the same ordering and is
-kept. The visible difference is that ip_frag6 gets the correct ports.
-
-Could the exclusion be hiding this? gro.c also still accepts these test
-names together with --psp-assoc.
-
-> +	udph->dest = htons(PSP_UDP_PORT);
-> +	udph->len = htons(PSP_UDP_LEN + PSP_HDR_LEN + l4_len + PSP_ICV_LEN);
-> +	udph->check = 0;
-> +
-> +	psph = (struct psphdr *)(udph + 1);
-> +	psph->nexthdr = nexthdr;
-
-[Severity: Low]
-What wire layout do the fragment cases produce in PSP mode?
-
-For ip_frag6, nexthdr is IPPROTO_FRAGMENT. The Fragment header ends up
-inside the encrypted PSP payload, and the outer packet is an unfragmented
-UDP datagram.
-
-For ip_frag4, send_fragment4() sets:
-
-	iph->frag_off = htons(0x6000); // DF = 1, MF = 1
-
-psp_encapsulate() only updates tot_len, protocol and check. The outer IPv4
-header keeps MF=1, with UDP dport 1000, the PSP header and the ICV behind
-it. The NIC would have to match and decrypt a non-final IP fragment. The
-mlx5 RX rule in setup_fte_udp_psp() matches only ip_protocol and the UDP
-dport.
-
-Neither layout matches what psp_write_headers() produces. If a device
-doesn't decrypt/decap these frames, the receiver gets UDP ciphertext, and
-the test fails for reasons unrelated to GRO. psp_gro.py, added later in
-the series, runs both ip_frag4 and ip_frag6 under PSP.
-
-Should main() reject these combinations the way it rejects
-ipip/ip6ip6/PPPoE? Or should the expected device behaviour be documented?
-
-> +	psph->hdrlen = PSP_HDRLEN_NOOPT;
-
-[ ... ]
-
-> +	if (proto == PF_INET) {
-> +		struct iphdr *iph = (struct iphdr *)(psp_scratch + ETH_HLEN);
-> +		bool bad_csum = checksum_fold(iph, ip_hlen, 0) != 0;
-> +
-> +		iph->tot_len = htons(ntohs(iph->tot_len) + PSP_ENCAP_LEN);
-> +		iph->protocol = IPPROTO_UDP;
-> +		iph->check = 0;
-> +		iph->check = checksum_fold(iph, ip_hlen, 0);
-> +		/* Reapply csum corruption if needed. */
-> +		if (bad_csum)
-> +			iph->check--;
-
-[Severity: Medium]
-Does the checksum corruption still reach the GRO engine for ip_csum? It is
-reapplied to the outer IPv4 header, and that is the header the receiver's
-decap rewrites.
-
-mlx5e_psp_offload_handle_rx_skb() calls the SW decap fallback,
-psp_dev_rcv(), when HW did not decap. psp_dev_rcv() always regenerates the
-checksum:
-
-net/psp/psp_main.c:psp_dev_rcv() {
+tools/testing/selftests/net/lib/gro.c:send_fragment6() {
     ...
-		iph->tot_len = htons(ntohs(iph->tot_len) - encap);
-		iph->check = 0;
-		iph->check = ip_fast_csum((u8 *)iph, iph->ihl);
+    ip6h->nexthdr = IPPROTO_FRAGMENT;
+    ip6h->payload_len = htons(ntohs(ip6h->payload_len) + extlen);
+    frag->ip6f_nxt = IPPROTO_TCP;
     ...
 }
 
-The commit "net/mlx5e: psp: Decapsulate RX PSP packets in HW" also says
-the HW decap rule "recomputes IP checksum".
+psp_encapsulate() in gro.c puts that Fragment header inside the PSP
+payload, which gives the same ordering. It even special-cases it to find
+the ports:
 
-This seems to contradict the commit message:
+    /* Take the ports from the TCP header, after any fragment header. */
+    port_off = l4_off;
+    if (nexthdr == IPPROTO_FRAGMENT)
+        port_off += sizeof(struct ip6_frag);
 
-  "the frames seen on the receiver on its AF_PACKET socket are identical
-  to the non-PSP ones and every geometry assertion in this file applies
-  unchanged"
-
-For ip_csum, the receiver expects 3 separate PAYLOAD_LEN frames.
-psp_gro.py runs v{0..3}_ipv4_ip_csum in hw mode, because only ip_v6ext_*
-are filtered.
-
-If the device's HW GRO doesn't keep the pre-decap checksum status, the
-frames coalesce. The receiver then exits with EXIT_OVER_COALESCE, which is
-reported as "GRO over-coalesced".
-
-If the device instead refuses to decap the bad-checksum frame and falls
-back to SW decap, the test passes because of the decap mismatch, not the
-checksum check.
-
-Is ip_csum meaningful in PSP mode, or should it be excluded there?
-
-> +	} else {
-> +		struct ipv6hdr *ip6h =
-> +			(struct ipv6hdr *)(psp_scratch + ETH_HLEN);
+If the limitation is specific to HBH/DSTOPTS, or only to cases that expect
+ext header packets to coalesce, could the comment and commit message say
+that? If it isn't, should ip_frag6 be excluded as well?
 
 [ ... ]
+
+> +def _setup(cfg, version):
+> +    """Enables PSP on the device under test."""
+> +    cfg.require_nsim(nsim_test=False)
+> +    init_psp_dev(cfg)
+> +    require_version(cfg, version)
+
+[Severity: Medium]
+What happens on a device that has a PSP device and rx-gro-hw, but does not
+HW-decap and HW-GRO PSP flows?
+
+This _setup() only checks three things: the device is not netdevsim, it
+has a PSP device, and it supports the version. After that,
+run_test(cfg, "hw", ...) calls gro_lib's _setup(), which turns off SW GRO:
+
+    elif mode == "hw":
+        set_ethtool_feat(cfg.ifname, cfg.feat,
+                         {"generic-receive-offload": False,
+                          "rx-gro-hw": True,
+                          "large-receive-offload": False},
+                          check=False)
+
+The only xfail path there is for rx-gro-hw being fixed off.
+
+The mlx5 commit in this series ("net/mlx5e: psp: Decapsulate RX PSP
+packets in HW") describes this kind of configuration: "Without FW support
+for PSP decap, the decap table isn't created and all PSP packets take the
+non-decapsulated (SW) path, as before" and "Non-decapped packets don't
+benefit from HW GRO."
+
+On such a device, would every case that expects coalescing (data_same,
+data_burst, flags_*, tcp_*, large_*, big_tcp_* and so on) fail instead of
+skipping, for every supported version?
+
+These failures are not over-coalescing (ret != 42), so run_test() retries
+each one max_retries = 6 times. _psp_variants() yields 4 x (33 + 24) = 228
+cases. gro_lib.py already notes that a full sweep "takes too long to fit
+in a single test's timeout", and drivers/net/settings uses timeout=900.
+Could this run past the timeout too?
+
+Would it make sense to probe for PSP HW decap/GRO support first, and skip
+or xfail when it is missing?
+
+[ ... ]
+
+> @@ -0,0 +1,127 @@
+> +#!/usr/bin/env python3
+> +# SPDX-License-Identifier: GPL-2.0
+> +
+> +"""
+> +PSP HW GRO conformance tests.
+> +
+> +This reuses the gro binary in PSP mode:
+> +The sender crafts encapsulated & SW-encrypted PSP packets with receiver's PSP
+> +rx-assoc, and the receiver's device decrypts and decapsulates the packets
+> +before an AF_PACKET tap gets to analyze them.
+> +
+> +All GRO conformance tests which could run with PSP are included.
+> +"""
+> +
+> +from gro_lib import gro_variants, run_test
+> +from psp_lib import init_psp_dev, make_lo_conn, require_version
+> +
+> +from lib.py import ksft_run, ksft_exit
+> +from lib.py import ksft_variants, KsftNamedVariant
+> +from lib.py import NetDrvEpEnv, PSPFamily
+> +from lib.py import defer
+> +
+> +
+> +def _psp_variants():
+> +    for ver in range(4):
+> +        for proto, test_name in gro_variants():
+> +            if proto not in ("ipv4", "ipv6"):
+> +                continue
+> +            # PSP doesn't support IPv6 extension headers.
+> +            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
+> +                continue
+> +            yield KsftNamedVariant(f"v{ver}_{proto}_{test_name}",
+> +                                   ver, proto, test_name)
+> +
+> +
+> +def _ip_variants():
+> +    """IPv4/IPv6."""
+> +    for proto in ("ipv4", "ipv6"):
+> +        yield KsftNamedVariant(proto, proto)
+> +
+> +
+> +def _psp_assoc(cfg, version=0):
+> +    # Loopback conn receives no traffic, exists solely to own the rx assoc.
+> +    # rx-assoc requires an established socket.
+> +    conn = make_lo_conn()
+> +    s = conn.__enter__()
+> +    defer(conn.__exit__, None, None, None)
+> +    return cfg.pspnl.rx_assoc({"version": version, "dev-id": cfg.psp_dev_id,
+> +                               "sock-fd": s.fileno()})['rx-key']
+> +
+> +
+> +def _setup(cfg, version):
+> +    """Enables PSP on the device under test."""
+> +    cfg.require_nsim(nsim_test=False)
+> +    init_psp_dev(cfg)
+> +    require_version(cfg, version)
+> +
+> +
+> +def _psp_args(cfg, versions):
+> +    """Produces PSP associations as gro binary --psp-assoc arguments."""
+> +    keys = [_psp_assoc(cfg, ver) for ver in versions]
+> +    return [f"--psp-assoc {ver},{key['spi']:x},{key['key'].hex()}"
+> +            for ver, key in zip(versions, keys)]
+> +
+> +
+> +def _run(cfg, test_name, protocol, versions):
+> +    """Sets up, associates and runs one gro test case under PSP + HW GRO."""
+> +    _setup(cfg, max(versions))
+> +
+> +    run_test(cfg, "hw", protocol, test_name,
+> +             common_args=_psp_args(cfg, versions))
+> +
+> +
+> +@ksft_variants(_psp_variants())
+> +def test_psp_gro(cfg, version, protocol, test_name):
+> +    """Runs one gro conformance case with PSP encapsulation."""
+> +    _run(cfg, test_name, protocol, [version])
+> +
+> +
+> +# PSP-specific GRO tests
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_spi_diff(cfg, protocol):
+> +    """Frames from two different SPIs must not coalesce."""
+> +    _run(cfg, "psp_spi_diff", protocol, [0, 0])
+> +
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_ver_diff(cfg, protocol):
+> +    """Frames from two different PSP versions are decapped and not coalesced."""
+> +    _run(cfg, "psp_ver_diff", protocol, [0, 1])
+> +
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_mixed(cfg, protocol):
+> +    """A PSP frame must not coalesce with a clear text one."""
+> +    _run(cfg, "psp_mixed", protocol, [0])
+> +
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_after_reconfig(cfg, protocol):
+> +    """Verifies that decap still works after PSP off + on."""
+> +    _setup(cfg, 0)
+> +
+> +    cap = cfg.psp_info['psp-versions-cap']
+> +    defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
+> +    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': []})
+> +    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
+> +
+> +    run_test(cfg, "hw", protocol, "data_same",
+> +             common_args=_psp_args(cfg, [0]))
+> +
+> +
+> +def main() -> None:
+> +    """ Ksft boiler plate main """
+> +
+> +    with NetDrvEpEnv(__file__) as cfg:
+> +        cfg.pspnl = PSPFamily()
+> +
+> +        ksft_run(cases=[test_psp_gro, test_psp_spi_diff, test_psp_ver_diff,
+> +                        test_psp_mixed, test_psp_after_reconfig],
+> +                 args=(cfg, ))
+> +    ksft_exit()
+> +
+> +
+> +if __name__ == "__main__":
+> +    main()
+
+[Severity: Medium]
+Does this ordering work on a DUT that starts out with LRO enabled?
+
+_setup() calls init_psp_dev(). Unless PSP is already enabled with all
+supported versions, that calls dev_set() to enable PSP and defers the
+restore. LRO is only turned off later, when run_test(cfg, "hw", ...)
+reaches gro_lib's _setup() and calls set_ethtool_feat() with
+large-receive-offload set to False.
+
+The mlx5 PSP patch earlier in this series refuses to enable PSP in
+that state. In drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c:
+
+accel_psp_fs_create() {
+    ...
+    if (mlx5e_psp_rx_decap_supported(priv->mdev) &&
+        (priv->netdev->features & NETIF_F_LRO)) {
+        NL_SET_ERR_MSG(extack, "PSP is incompatible with LRO");
+        return -EBUSY;
+    }
+    ...
+}
+
+On mlx5 with LRO on, would every case fail with an NlError from
+dev_set() before any traffic is sent?
+
+The teardown order also looks inverted. ksft_flush_defer() runs
+deferred calls in LIFO order. The ethtool restore that re-enables LRO
+therefore runs while PSP RX decap is still active, and only then does
+the PSP restore from init_psp_dev() run. In that window
+mlx5e_fix_features() warns "LRO is incompatible with PSP" and clears
+NETIF_F_LRO, so the interface is not left in the state the test found
+it in.
+
+test_psp_after_reconfig() has the same problem. It calls _setup() and
+does the dev_set() off/on toggle before run_test(), so it hits the
+-EBUSY even when PSP was already enabled at the start.
+
+Could LRO be disabled, and its restore deferred, before
+init_psp_dev() runs? One option would be to let gro_lib's feature
+setup be called separately from run_test(). That should fix both the
+setup failure and the restore order at teardown.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203614.1309090-1-tariqt%40nvidia.com
