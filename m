@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888337;
-	b=R4Bdce/Yaodiv3hLE3oBZ7EuQqr2+by01imiHgAgOYfcSNDmfWOctOt21mlJSTSu3gAY
-	 +RbnSTy0mraOLfKUuNJBykPL0l6MeEYEv0ULzxDmVkff5Oz/GYQWGRjMaITWN9EG1wmYJ
-	 kPX8AJ1sewIsLEMwhPHhEwvAblso7vJM/aYWQGtVN74zeQVoSNui5iw6v9Rjzp8FexoxG
-	 ds1XudnyBDJRkb8RMj5aEoDJU01OB5nTiXBkJ//JZtpbh+qZd9qz80ea+2S5p8VMbBJk7
-	 Le2vXlo+zYjxLp5hXO3DYTAS49sZoc6Vk/P0lMPbT7/mBKuKEzNrlqooIcreJtgY8Zw==
+	t=1796888365;
+	b=vidmqKXTTpbOsL7I7llw5kSb7s611DElnTOHZ98fiVJJrE4EfMQ2Pm0BT2xpH6Sho+1o
+	 N/m1qDJoBmyR2g5Koxhub0OmOOBbNLYM/cFJDS1aaGc9RlWan73wI35xMZJxAC795m5Ur
+	 5Ipu5sw4TqUU0c4MaQG5aANwOio/x76te3F6Q0qU7TUbp80+NvxEGNCvvloL/wzxCl6m2
+	 QDmXAp/4DqE43dUVS9wFZOF4CqwrDEjaGnGL9Qe7mxyng12wRR+DNG+ptQBCamWp+H4EK
+	 x17rRBFYQLhkcwz1/i76u1W7m7cNXlnUbxnRCchml4VxcCdREVrUfRrKmn8hp0W9qlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888337;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4ikjUoaio64Q+2d9c8N6cHCmeb2phD6yRDqW9iWPslk=;
-	b=R7itJJhn65PyJROde3GIcp7MsiGydQWrmHssYTBtGU4B3inNnAIAtP4e5U/uBp8VWUxk
-	 Y3FF/ZE7BmsoEWFm7/dXg9fDGtyUW5J/OARJsWLB2T3JCkj0aiY2po/zJyzjZ42R8cw5Y
-	 yfY6ZLG+o2sF6aNXE6J7kdDXOOzVBa4+4YFdwrt9tpuE3AC1mlflkxH0CM31GCfg7rbgx
-	 hnX9Tzo4m5YcbqKjI8bcv9qlj8Lc441s/h9E96qs0yRP6PpGZRLfEk138VoWovSU/3N+J
-	 Lvpn8LIrf2u7sLRK4k678EeQ/nXndkAO0vbM1DxEyKEj3EcbsV1iDskF5yzQCv0QL0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
+	 Message-ID:Date:Subject:From:To:Cc:Content-Type;
+	bh=yQB09YYhLcd8gvbzCEvAoe13unH0fOYr1e6gLNsGYMg=;
+	b=Mwuix3LtofK617BDYJVOyqySDESRZDAyzV3k13C2/fJ7TXrTMhPMe+9oB0F075+kVt9e
+	 cbtigFtD/dgzH2YlWQICYRkB0FycfFnWl1Q7LVhECsPS96SPLq8T/UO/YDFaS3J3Qf6gI
+	 12mCkdMsKEWYv3y+JifMfgfPTUDKpbQl/lHQ+DoG6hrvS/aLe3uL0KPvF3UXfOJ8hpHH2
+	 P2QJp9CQIUe4hoUhuGa4HpQA6Z50Ijn4EMgyLAZZW8Q0qPTLYK00nR51efaXFnY4eNPMT
+	 famFMJ96nfttlofLS9VzgBPB0qXUcpopsD2HAn1FofMEbsERZjbv/USmVEzBnT0Plvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvNHyqxA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGtd9gp9;
+	arc=none smtp.remote-ip=74.125.224.70
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3F2606A31D
-	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 07:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC6B606A688
+	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 07:39:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC6B606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvNHyqxA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 059661F0092B;
-	Thu, 10 Dec 2026 07:38:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888337;
-	bh=4ikjUoaio64Q+2d9c8N6cHCmeb2phD6yRDqW9iWPslk=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=ZvNHyqxAh61WQQdAz8hg8KVeZS9HFWQuHYDBb0W/0Vcn+b2nsmuohk/fXA8lpwRoy
-	 fnuuhG2P26i49dRFKyFFFecVYJAUbJO45PAg+862seu3NM7RH9Mhi8r+lJqXRpMJdC
-	 RvU+dBIYvmzg/hzfoRlSmV3xUeDAsBEvL2TtbJtB8+TL0PqrL0n6CE8KRVDkXynlQa
-	 fW2xaoDGPbpUnFmCKn+jcq3oVoeqa6sJToovxPacpC6/0kCH1l7exM1YfXIyth0y5o
-	 C5BE2pe1WCEanmhb2IcuCSxtEwTPFYuX5RoylINrg0xxqjRN3f/6Bcz2z3wS+dD8nC
-	 KjOUzDbUPK91w==
-Message-ID: <sashiko-outbox-260421@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] RDMA/rtrs-srv: do not send more than the read data
- to the client
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mar Dominguez" <mar@talkjune.com>, linux-rdma@vger.kernel.org
-In-Reply-To: <ilhVMdotg795EWB1Di8RD58qCYJTTUpnPs4l@talkjune.com>
-References: <ADQwIcKbGOIdusHYunhWcRwvX5hHsbq2Nj8H@talkjune.com>
- <ilhVMdotg795EWB1Di8RD58qCYJTTUpnPs4l@talkjune.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGtd9gp9
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67dabc6d5dfso3047915d50.2
+        for <linux-rdma@vger.kernel.org>; Wed, 09 Dec 2026 23:39:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796888364; x=1797493164; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:date:message-id:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yQB09YYhLcd8gvbzCEvAoe13unH0fOYr1e6gLNsGYMg=;
+        b=CGtd9gp9ljF7ZdRz8SL/taAra4oCFApkJMsjY3WXvf0uXUuuKrpCDcVEckl5+mk7Jd
+         /V6nljyGXyMawlWp41NRZrVLL8SzZdnrjbiDxmWofjfG5yYwlotsk9OHc7Pqk+Yt7Yyy
+         eft0Wd+n0daol87D5X8d8rPWWOrPKMTXSFz+ZtgGbO58ogpYFob9mqZC6eS5Of1ZQm0a
+         xrsBJxP0tTnxk+MDajZylBxHxUgK0turlxTrULcdLdY6SmTg0CiYorNFbUHs1jAHSUs1
+         Rhr71Bo8Toy1rr3q87Gtm6y/DjMRcq3U4h/cztBocti9D8QRpM9l+QT9WpU6WLB5UsHN
+         C1GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796888364; x=1797493164;
+        h=content-type:cc:to:from:subject:date:message-id:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yQB09YYhLcd8gvbzCEvAoe13unH0fOYr1e6gLNsGYMg=;
+        b=yeTe+oQ6FkLGnhjvvF4MFuVPTRIppl6+btBpTafAsmma1Rd940IdfTck+qqNRDd8+L
+         dcOp47towQJna/x6w06puM4GyJrLkSxfQpeovl4aCKPeuscucfDeTPKAISkBuKU/Yklf
+         W+BfNTEX+lkzC7SXeeSlfYWJGuXorSgKh11ez6XLWFHZQIgxnQsE6f3of3w+naJSjea6
+         e56Sk0z1GkN3o28/AkjYML8v19upc3MeLm6MxagipHtU1sv//BacvcNNJaehcO7znejr
+         htfHQyli4giCOb5M3/s1YxAyRQsE0gjtO0WEtYSARmQl31ywhXhrsUQJN0gDhqp5rq97
+         mvdw==
+X-Forwarded-Encrypted: i=1; AL+hErGzexwOSZhp9gjD72tzVo09zuhyX+FVy+Ex+lLmkT8jJYmngVJlXvS5wkaVPjML44y46SAGjXxXrriv@vger.kernel.org
+X-Gm-Message-State: APuU4Z8VMoQMZK7sJuPyYktOUmlCXGeuMr6AKMhueyikSI2SrRdzL1AM
+	uVTJE7TsrlIV0vmQtoXNSKsLhnwL4dnB13GTKsXayXsXD7xpgBVoKLyubMR0UboW3R4HklWsh/B
+	/Agc=
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,104 +71,51 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:38:56 +0000
+X-Received: by 2002:a05:690e:4386:b0:67f:f79a:18ea with SMTP id
+ 956f58d0204a3-6802dafa1fbmr1548597d50.23.1796888363596; Wed, 09 Dec 2026
+ 23:39:23 -0800 (PST)
+Message-ID: <autogen-java-a0178cb8-759b-430e-98bd-40ed633132a2@google.com>
+Date: Thu, 10 Dec 2026 07:39:23 +0000
+Subject: Re: [PATCH net v5] net/smc: serialize clcsock release against CDC
+ receive path
+From: Qican Ma <goonsomeway@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, 
+	sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com, 
+	guwen@linux.alibaba.com, willemb@google.com, linux-rdma@vger.kernel.org, 
+	linux-s390@vger.kernel.org, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] RDMA/rtrs-srv: TOCTOU bypass of desc[0].len check in
-  process_read()
-- [Medium] rtrs-srv: process_read() omits close_path() on invalid
-  descriptor length
---
+Hi,
 
-commit 66ad21adb64e8fe65ff28064da7e1b8584251d8f
-Author: Mar Dominguez <mar@talkjune.com>
+Both High findings are overtaken by events in v6, which is already on
+the list:
 
-RDMA/rtrs-srv: do not send more than the read data to the client
+1. cancel_work_sync() on a never-initialized abort_work: fixed in v6
+    exactly along the lines suggested here. INIT_WORK() of abort_work
+    moved from smc_conn_create() to smc_sk_init(), next to the other
+    conn work items, so it is initialized for every socket regardless
+    of whether a connection is ever created. This covers plain close(),
+    listen sockets and the smc_close_non_accepted() path.
 
-This patch computes data_len earlier in process_read() and rejects READ
-requests whose descriptor length exceeds data_len.
+2. Re-queue of abort_work after the lock-dropped cancel: this is the
+    same pre-existing deadlock pattern analyzed in detail in my reply
+    on the v6 thread. In unpatched mainline every smc_conn_free() caller
+    runs cancel_work_sync() under lock_sock() while the connection is
+    still registered, so the re-queue window exists identically with or
+    without this patch; the commit message explicitly scopes it out as
+    deserving its own fix. The lock-dropped cancel here only restores
+    the pre-v4 timing for work already queued before release.
 
-Link: https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmai=
-l.com
+    The disable_work_sync() idea is interesting and would indeed close
+    the re-queue window for the __smc_release() path specifically, but
+    it does nothing for the remaining smc_conn_free() callers, so it
+    belongs with the structural follow-up (unregister ordering and
+    lookup lifetime) rather than this minimal stable-targeted fix.
+    That structural direction overlaps with Mahanta Jambigi's net-next
+    series, and I would rather build on it once it lands.
 
-> diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/=
-ulp/rtrs/rtrs-srv.c
-> index 096c619f176eb..197276c2e1403 100644
-> --- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
-> +++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
-> @@ -1071,6 +1071,14 @@ static void process_read(struct rtrs_srv_con *con,
->  		pr_debug("rtrs-srv: Invalid usr_len %zu > off %u\n", usr_len, off);
->  		return;
->  	}
-> +	data_len =3D off - usr_len;
-> +	if (le16_to_cpu(msg->sg_cnt) &&
-> +	    le32_to_cpu(msg->desc[0].len) > data_len) {
-> +		rtrs_err_rl(s,
-> +			    "Processing read request failed, descriptor length %u exceeds dat=
-a length %zu\n",
-> +			    le32_to_cpu(msg->desc[0].len), data_len);
-> +		return;
-> +	}
+The v6 thread has the full analysis; happy to continue there.
 
-[Severity: Medium]
-Should this error path call close_path(srv_path) before returning?
-
-With always_invalidate enabled (the default), rtrs_srv_rdma_done()
-invalidates srv_path->mrs[buf_id].mr before process_read() runs.
-Because the MR is only re-registered when sending a response, a bare
-return leaves it permanently invalidated on a connected path.
-
-This also changes behavior for desc[0].len > max_chunk_size, which
-previously failed in rdma_write_sg() and triggered close_path(srv_path)
-in rtrs_srv_resp_rdma().
-
->  	rtrs_srv_get_ops_ids(srv_path);
->  	rtrs_srv_update_rdma_stats(srv_path->stats, off, READ);
->  	id =3D srv_path->ops_ids[buf_id];
-> @@ -1078,7 +1086,6 @@ static void process_read(struct rtrs_srv_con *con,
->  	id->dir		=3D READ;
->  	id->msg_id	=3D buf_id;
->  	id->rd_msg	=3D msg;
-> -	data_len =3D off - usr_len;
->  	data =3D page_address(srv->chunks[buf_id]);
->  	ret =3D ctx->ops.rdma_ev(srv->priv, id, data, data_len,
->  			   data + data_len, usr_len);
-
-[Severity: High]
-Can a remote peer bypass the desc[0].len check via a TOCTOU overwrite of
-msg in srv->chunks[buf_id] while the read I/O is in flight?
-
-process_read() validates msg->desc[0].len in place and stores the raw
-pointer id->rd_msg =3D msg.  In a multipath session, map_cont_bufs() maps
-the shared srv->chunks[] pages writable on every path, while
-rtrs_srv_rdma_done() invalidates only the receiving path's MR.
-
-Server (path 0)                     Remote peer (path 1)
-process_read()
-  desc[0].len <=3D data_len (ok)
-  id->rd_msg =3D msg
-  ctx->ops.rdma_ev() (async I/O)
-                                    RDMA write to srv->chunks[buf_id]
-                                      desc[0].len =3D max_chunk_size
-... I/O completes ...
-rtrs_srv_resp_rdma()
-  rdma_write_sg(id)
-    re-reads id->rd_msg->desc[0].len  <-- bypasses data_len check
-
-rdma_write_sg() checks the re-read length only against max_chunk_size, so
-the peer can still read up to max_chunk_size bytes of stale chunk data
-and headers.
-
-Through the same double-fetch, flipping msg->sg_cnt from 0 to 1 when off
-is max_chunk_size - sizeof(struct rtrs_msg_rdma_read) causes
-rdma_write_sg() to read id->rd_msg->desc[0] 16 bytes past the end of
-srv->chunks[buf_id].
-
-Snapshotting the validated sg_cnt, flags, and desc[0] into struct
-rtrs_srv_op in process_read() and consuming only that copy in
-rtrs_srv_resp_rdma() and rdma_write_sg() would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ADQwIcKbGOIdusHYunh=
-WcRwvX5hHsbq2Nj8H@talkjune.com?part=3D3
+Thanks,
+Qican Ma
