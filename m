@@ -1,102 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796933455;
-	b=a2Caz6Dbp9RQQUgUUGV3iHeavSXO8sC8wUy35VrCGdeW7IuQyizp49dlMtXqWPxoQoXj
-	 69oVVjP/Ib6zk45ZaVRUnhlenADzQoSRyJ4FbD0FsFKHgJbOVXD6UUuER7O9vilYJa0br
-	 S1CHnikJmF+kCYwoQQdCVUjKCvqyfIjmUdKV0js85fJ47Dt6aI+6ukE7QkHPeucWVA7B+
-	 V5DuHjryGTOhnyRJBCZz/a0tHSC4vaMTEL1I5SiGSsobLjG9i7u7JMMqtyDhSpFelJ+Jl
-	 tORHUNNaxSDQgbGZTwM2IAZKVRVnQGm5a9E9QLi7Csr83R5k6P0LmqwXDwHxIy5Uf5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
-	b=Gq6eJWzUCvlckoiQRJ+f56SUEBxGmBBJ4dieJZZCOtc8SfhK0JYKdnmytyOqs8WRDayR
-	 0ikclrP5Q7Pfw5vvmwqGmx01gESwOnNfrBikh96+it1AusPzeKCoJNdBFMyxj30sUuRJs
-	 DPj04wz0JLla9JlZ3rS5U90ynJMB0figEbr8/0X9UrLAVcHdplq3GkFMy9uIL6M3VM1GP
-	 YwinB6WUDmweCbtUyXMAvn9xUghQTIboVyGSw0oA8fhBvGidNJHs4Dx5baAn20Aqn3WUo
-	 9pMeTeCbsRhN1kdbbNRQMdw7wUHsWWqrC0BcEIYdH0QbpEE6ErPDEVm6ENZ6Qlp1bnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+dslCaR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796935030;
+	b=TmQ6vVzfn5gti2cCX7csLG+eUrbznFrtiU1od7g0y+63rBTFijz/O9VmCf6gsvJ9enda
+	 AOXPE4vlG8D5pvgzFq0caIstCwCxWBXYXC8Vnble7mAF0aPTJkUfz6THxv/VHvRvCeLmR
+	 Jn/rziiuaqGSTNrbKowe8+dXY/PM49L5dqUSuxYpyD6WKfpypR5t1vEMj1rPghxFwAFhL
+	 zbDweTDO+ON0Eum7T9EIluqTMZmc+cZtsgkfb6ryso+ZOZQ8LNrFR4vl12Sg9Rk6U0hcb
+	 C2ZjXvH7Yb2Vq+U8yh6Fs19zSdJcC78ZIDEK+HYSvWX3TvKDEKbxNc5u6z9zbJvdHbQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935030;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vIoo1gvfJn3zW2S/y6s4uFqFGqlFURRM7KU+6aNw3ZM=;
+	b=NPwh/tPfs8BE0ZxEPENZ1D/9t/cYzbojpMz6SBoTOsXFy44IPwlE04CG8s5lYAZjqdi/
+	 U5/397xbWHC4li2/KdReA3xXusbpFZLS1OXSt4Z5PZAwUBF6WmINpUch3xHhobK9kg6hA
+	 7EyAiPUD6/jIxEw1VVHLvFo+gGIFwwBfhbMKRx+PVGbHpcHLMJ+WNDIJG6miSn7Cta/aA
+	 XlxMuEtrnwaoHwsJQ7qbS3RRCpizWuIZbmT2jmYNKMa7XIbNqGoEJeSmInOU7XttFpBIB
+	 r3atfnD71Si2NKX+n3zfiwANxNT13Xh7IJBZu0U+Xuh3iGhnYeZrkn2w894S3M8y+NA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l2/qmGIU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E07606A325
-	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 20:10:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E07606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF30606A33C;
+	Thu, 10 Dec 2026 20:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+dslCaR
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so191a12.1
-        for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 12:10:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796933453; cv=none;
-        d=google.com; s=arc-20260327;
-        b=M6sEkL8UaEpniIkmcs8r8eBVfelaj9YSSD3JIUNsqSbBp6gUga3L20iY0yUu7cNFQh
-         U/9UAAsG2fyhghCulaFNPMGPkq5ek0NYe/8FVwnL1tX7Xgot5lYGNNu5Dq+e+FRdK01+
-         CAtkfDrpxiqAuTaEx/JBUnRlIUxP6+5XErs4pFGoUPTB7OWOgvlyiD4qCBLQqOpbLqmD
-         FfK+HRbgx+sMRoYQa3myfDTH+0OyQax1InMG/yIQeaiw0HAnbT/bBJi+E5BT922mmxzK
-         d2+EOpt0Bp+r/IZ4XIBgv0hHp9HNvLwvWoHomK6cxdcnU1VwA1V6xsnNDyt/ClPf6G5e
-         7wUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
-        fh=axT7n5t6rYBc87oysbG+moTVFkaQoUIXGG4JhWwQkIA=;
-        b=q1nJ7RSI9Ki8Dm8DclCWtE3WgLtEEA5sin2yjl2QFaxynhm2hxKQX3Gp9L8c0MEFIT
-         YGspm2I+9me5ALvEDwHPRWkxkQueadeNIvsS60FnQAV8ZT8PEzDKBUPWeUmTRzDeFgEs
-         Je++6I8KaF31Wit2oN4zmfIXpWPRzZPd1kBZivtqPkctpXBI2cALLTmIrL3l/NxUl62G
-         zsDkd50lxEMpTh7X4tB49dBrTfd32Cd454tT+3KcvxxRs7B+02PwKjv9FYaaAhcdxcAY
-         or1u487dphgBCZn3CQJEv5yo9K4PFEQ/lXlveUSh/Y323qKIMuJLoULx/2WL0K0hMZdN
-         qsKA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796933453; x=1797538253; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
-        b=Z+dslCaRO+SnC4hBJPnWio8otwv5kdlHGyZ/PkIzKqBncGZIYHEM2obJqYMrMvzsz9
-         qsEh2ZqI/9kmd6juwcWD3JsCtb1DbcTjYlCrchJtUM94afd3/CHTPabhIU3jc/Bvb3uy
-         XMQbjdvDLdvM9TyM/3ih+FWQ0QHGOVIOADpB2Pw8E+e84vBvfEzheHjAKRWJh8vrt0yG
-         RWNv5VrNPjHPV4UTzFqq4eJWsdi+IOwaKbd28BhJYvGqe+Dtzy2bBrkmqDpz+x8ABhHv
-         hyS4LswH1eHYqYMHIyZc5HNbgSa+3GMPTPy6ACzZf74XtdjAvkfYcelp+twBjx4UP8b8
-         CRIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796933453; x=1797538253;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
-        b=wj4dqSXZf5qZ4ZuUf7Y5l756mKmi34u2OlTqaeN32pndyUR5YB3H9GSQdXnyKn7UCX
-         Nj6iOvmXpeYhwuS9jwEDPv/kKqsF48josbLTz1DZUsEbwXw0/ekhQGWk4BWJ1C3gbbcd
-         f+yj9/CQmk5iL3L26zMBcOUsZ3WD0ZDtFvloLg32dh23I3OhPheulXUHJ6VTCe0R9ecG
-         2YX+vJo9GpHyMrXJZ+igs8uYbFTU1GfeCFUXQqp0NTv1jM9bCZzRSvlhmjATEQh/MEBk
-         7q0IO/6VYnTeYqcrfs+ogwmcj5wwGnt/6TfPBOO4tHpxpcv7pAQ0fCQjvq89burwHxV1
-         tt5g==
-X-Forwarded-Encrypted: i=1; AL+hErHkrBrPu1qmFNWjv5/oCrpvYRvme2j6QYHTK0TQQDg1/LXhy8bP+3AG2W+q39R3fCAj4/JWzpq3Rbad@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0D2apF/khxNkoUPcRcHEhq3572Mmb7CT0E1GczQBWeVuhFzfv
-	eHJLOaIQiinmL2HDFdRLuaO3Jx10mr0C4LM7gNKkhQsPc2YPr1c4aX4vbUBzDcf26OssZO3PZhV
-	WBxkKmK3b1hSk/8/eHP58eXoWG2pHZkFo7VICbCtf
-X-Gm-Gg: AZFdTZf4+xDdcUndY2T3jub97+uLdjOmQBm959KbEQ29j7vONqB0/qOlAHbk+49S6Iw
-	aAS8W2MZn/KABE2iXfCv+xAUm4b7gztmYoSnHQRlvJajvR66UL0rXPYzTivEZrCN2g3FLAKJsuA
-	ckX0eiRVdr8l7VUad/OvZ+o/OezhoAMXTi5SabwEY69dInVnt/BohKIhO1/3nB0UrtCfQES3Wgm
-	4M3DZQf3ciwZJ1+vH8tTLZCzMVWjMGUxleHYz+MAHyxxqabiferu0QDLffn0AtA2isxyA3pfN8j
-	uQueYF/7E/I/8OLrAFV8WcEMdwA6XrjgAlyW4Of8c46agNRG1LNnstFdER8NtPDAIZ20sfUHN3P
-	AixdezWmm08wFCDIr+roKan5Yyo1id5EOeyaHGvjTW5DjYo/l4v45iUEcLNpn+JLQAreAX8RvTP
-	3lW3Dt3kdnTgwNhHaRTqi8XlSc8uYafUGU+l6zNfGOJ22Y7+o7jpyvJy585HN4rMbj5jMNe913a
-	YvUVHI8c269sC9fqeY=
-X-Received: by 2002:a05:6402:2387:b0:6a6:7385:3eac with SMTP id
- 4fb4d7f45d1cf-6c17baaf704mr6691a12.11.1796933452366; Thu, 10 Dec 2026
- 12:10:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2/qmGIU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA751F0092B;
+	Thu, 10 Dec 2026 20:37:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796935030;
+	bh=vIoo1gvfJn3zW2S/y6s4uFqFGqlFURRM7KU+6aNw3ZM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=l2/qmGIUt1owaKE7+AacCmb/S09J3bAEdjF0BKlU8dBRPM8+re5c6Ut3hDmajbYgU
+	 m9RnPcDqPvGoj3feAjr+pKiGBf2h/f7P37oQu95I/eST/1WCfON0odjTlHCF11OUxg
+	 7/+BZIBEuUPFlpYSclwQBrpPFKZltmCOq9yuVJKr17AC4VmZVdUCLj6mg/H0MVpOXD
+	 c3Je9Lhx0Wt+3ihE5GzyHYoOr4sY8VVS9vN1WIkWQdyzl6sfFN0lxjE8Y35g2UBRQy
+	 rT2Q6uQPPm3LyW7T/A5u2Al2yu7S9+QRT0uBIue/DFfi+d5QW5ha7G1qR6JPisUcBA
+	 Xl4k9EaJJNdjw==
+Subject: Re: [PATCH net-next V5 2/7] net/mlx5e: psp: Handle HW-decapsulated RX
+ PSP packets
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, aleksandr.loktionov@intel.com, alazar@nvidia.com,
+ bjorn@kernel.org, borisp@nvidia.com, cjubran@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rdma@vger.kernel.org, maciej.fijalkowski@intel.com, mbloch@nvidia.com,
+ narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
+ shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
+ sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com, witu@nvidia.com
+Date: Thu, 10 Dec 2026 20:37:08 +0000
+Message-ID: <179693502833.3148.10168524686462070675@kernel.org>
+In-Reply-To: <20261207203614.1309090-3-tariqt@nvidia.com>
+References: <20261207203614.1309090-3-tariqt@nvidia.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -106,199 +70,126 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-3-bjorn@kernel.org>
-In-Reply-To: <20261204162723.755897-3-bjorn@kernel.org>
-From: Mina Almasry <almasrymina@google.com>
-Date: Thu, 10 Dec 2026 12:10:40 -0800
-X-Gm-Features: Aa3M54qGn2FioqVew3S8HiwIFg6P946DxYptaOZDKeRwEBPwsmXih3j2Qd1KvYw
-Message-ID: <CAHS8izPM+tEHrky642cavk6bFVfTks65-rES=1+SBcBjoERZcA@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 02/15] net: Add memory providers that only
- feed XDP
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
-	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
-	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
-	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 8:28=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.=
-org> wrote:
->
-> So far, the core requires header split for memory providers and
-> refuses native XDP next to them, as they serve payload to the stack.
-> The AF_XDP provider later in this series feeds only XDP.
->
-> Let a provider declare itself XDP-only with MP_XDP_ONLY, which lifts
-> both rules. Drivers opt in with PP_FLAG_ALLOW_XDP_ONLY_NETMEM, and the
-> install fails on others.
->
-> The provider takes no lock. With the flag, the driver lets one context
-> at a time use the queue's buffers, its NAPI or an operation that runs
-> only while that NAPI cannot use the rings. It runs that NAPI once
-> after the queue starts, so that a queue that starts with FILL empty
-> asks for a wakeup, and passes the buffers only to the queue's AF_XDP
-> socket.
->
-> Add netif_rxq_has_xdp_only_mp() for drivers that size a queue before
-> its page pools exist.
->
-> Until now, classic zero copy could not bind next to any provider of
-> the device. Refuse it only next to providers that block native XDP.
->
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
->
-> Notes (v2changes):
->     Changes in v2:
->     - Fold in v1 patch 11, netif_rxq_has_xdp_only_mp(), which drivers
->       call before the page pools of a queue exist.
->     - Refuse classic zero copy, also through netkit, only next to
->       providers that block native XDP, so that it binds next to an
->       XDP-only provider on another queue of the device, in either order
->       (Sashiko).
->     - Say that the private data of such a provider starts with its
->       net_iov area, and that a driver that sets the flag lets one context
->       at a time use the buffers of the queue and runs its NAPI once after
->       a start, as the provider takes no lock.
->     - Say in a comment that the core counts an XDP-only provider as
->       unreadable.
->
->  drivers/net/netkit.c                    |  2 +-
->  include/linux/netdevice.h               |  1 +
->  include/net/netdev_queues.h             |  1 +
->  include/net/page_pool/helpers.h         |  4 +-
->  include/net/page_pool/memory_provider.h | 19 +++++++++
->  include/net/page_pool/types.h           | 23 ++++++++++-
->  net/core/dev.c                          | 21 +++++++++-
->  net/core/netdev_rx_queue.c              | 51 +++++++++++++++++++++----
->  net/core/page_pool.c                    | 16 ++++++--
->  net/ethtool/rings.c                     |  5 ++-
->  net/xdp/xsk_buff_pool.c                 |  2 +-
->  11 files changed, 126 insertions(+), 19 deletions(-)
->
-> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-> index 82e608e733d9..b1f8e3b9292a 100644
-> --- a/drivers/net/netkit.c
-> +++ b/drivers/net/netkit.c
-> @@ -289,7 +289,7 @@ static int netkit_xsk(struct net_device *dev, struct =
-netdev_bpf *xdp)
->                 ret =3D -EOPNOTSUPP;
->                 goto out;
->         }
-> -       if (!create || !dev_get_min_mp_channel_count(phys))
-> +       if (!create || !dev_mp_blocks_xdp(phys))
->                 ret =3D phys->netdev_ops->ndo_bpf(phys, &xdp_lower);
->  out:
->         netdev_unlock(phys);
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index 694b6d29f680..9e542d793df7 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -4459,6 +4459,7 @@ u8 dev_xdp_sb_prog_count(struct net_device *dev);
->  u32 dev_xdp_prog_id(struct net_device *dev, enum bpf_xdp_mode mode);
->
->  u32 dev_get_min_mp_channel_count(const struct net_device *dev);
-> +bool dev_mp_blocks_xdp(const struct net_device *dev);
->
->  int __dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
->  int dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
-> diff --git a/include/net/netdev_queues.h b/include/net/netdev_queues.h
-> index c5335e935b7d..813388778797 100644
-> --- a/include/net/netdev_queues.h
-> +++ b/include/net/netdev_queues.h
-> @@ -235,6 +235,7 @@ void netdev_queue_config(struct net_device *dev, int =
-rxq,
->                          struct netdev_queue_config *qcfg);
->
->  bool netif_rxq_has_unreadable_mp(struct net_device *dev, unsigned int rx=
-q_idx);
-> +bool netif_rxq_has_xdp_only_mp(struct net_device *dev, unsigned int rxq_=
-idx);
->
->  /**
->   * DOC: Lockless queue stopping / waking helpers.
-> diff --git a/include/net/page_pool/helpers.h b/include/net/page_pool/help=
-ers.h
-> index 28635ce9454e..e3cca0a8efa1 100644
-> --- a/include/net/page_pool/helpers.h
-> +++ b/include/net/page_pool/helpers.h
-> @@ -513,7 +513,9 @@ static inline void page_pool_nid_changed(struct page_=
-pool *pool, int new_nid)
->   * kernel. This will only be the case if user space bound a memory provi=
-der (mp)
->   * which returns unreadable memory to the queue served by the page pool.
->   * If %PP_FLAG_ALLOW_UNREADABLE_NETMEM was set but there is no mp bound
-> - * this helper will return false. See also netif_rxq_has_unreadable_mp()=
-.
-> + * this helper will return false. An XDP-only mp is unreadable here too,
-> + * though netif_rxq_has_unreadable_mp() leaves it out, as its queue need=
-s
-> + * no header split.
->   *
->   * Return: true if memory allocated by the page pool may be unreadable
->   */
-> diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_p=
-ool/memory_provider.h
-> index bceb5f7740e2..ae300f9504d0 100644
-> --- a/include/net/page_pool/memory_provider.h
-> +++ b/include/net/page_pool/memory_provider.h
-> @@ -19,6 +19,24 @@ struct sk_buff;
->   * Per-provider custom logic must be delegated to memory_provider_ops ra=
-ther
->   * than handled directly in page_pool core code.
->   */
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
+
+Low priority / nit picks for your consideration:
+
+- [Low] This patch adds a consumer for a new CQE contract in
+  mlx5e_psp_offload_handle_rx_skb() (psp_rxtx.c), helpers in psp_rxtx.h,…
+
+Pre-existing issues:
+- [Medium] In mlx5e_handle_csum() (en_rx.c), a non-decapsulated PSP
+  packet (proto == MLX5E_ACCEL_FLOW_TAG_PROTO_PSP) is counted twice.
+
+--
+
+net/mlx5e: psp: Handle HW-decapsulated RX PSP packets
+
+This commit adds a new flow tag proto value for PSP packets that the
+hardware has decapsulated, along with helpers that read the PSP version
+from the flow tag and the SPI from cqe->ft_metadata.
+mlx5e_psp_offload_handle_rx_skb() builds the PSP skb extension from the
+CQE for decapsulated packets, and falls back to psp_dev_rcv() for all
+other packets. mlx5e_handle_csum() now lets decapsulated PSP packets use
+CHECKSUM_COMPLETE.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+> index 348fd7a962615..58143f1c48620 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+> @@ -118,12 +118,28 @@ bool mlx5e_psp_offload_handle_rx_skb(struct net_device *netdev, struct sk_buff *
+>  {
+>  	struct mlx5e_priv *priv = netdev_priv(netdev);
+>  	u16 dev_id = priv->psp->psd->id;
+> -	bool strip_icv = true;
+> -	u8 generation = 0;
+> +	struct psp_skb_ext *pse;
 > +
-> +/**
-> + * enum mp_flags - how a memory provider differs from the default
-> + * @MP_XDP_ONLY: Only XDP consumes the buffers: they never reach the sta=
-ck.
-> + *     They back the RX page pools of the queue that set
-> + *     %PP_FLAG_ALLOW_XDP_ONLY_NETMEM, so header split is not needed, an=
-d
-> + *     native XDP may run next to them.
-> + *     XDP may read them, but userspace may write them at any time,
-> + *     so the kernel must keep its own data out of them.
-> + *     The core finds the &net_iov_area of such a provider at the start
-> + *     of &page_pool.mp_priv, which must point to a struct that begins
-> + *     with one. The driver uses the buffers of the queue from one
-> + *     context at a time, see %PP_FLAG_ALLOW_XDP_ONLY_NETMEM.
-> + */
-> +enum mp_flags {
-> +       MP_XDP_ONLY             =3D BIT(0),
-> +};
+> +	if (likely(mlx5e_psp_is_decap(cqe))) {
+
+[Severity: Low]
+Can mlx5e_psp_is_decap() return true at this point in the series?
+
+At this commit the only PSP flow tag producer is
+accel_psp_fs_rx_decrypt_ft_create() in psp.c, and it only emits the old
+proto value:
+
+    spec->flow_context.flow_tag = FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK, MLX5E_ACCEL_FLOW_TAG_PROTO_PSP);
+
+Nothing sets MLX5E_ACCEL_FLOW_TAG_PROTO_PSP_DECAP or the version bits yet,
+and nothing copies the SPI into reg_b/ft_metadata. Until then this branch
+is never taken, so the likely() hint is backwards. The relaxed check in
+mlx5e_handle_csum() also has no effect yet.
+
+It looks like the later commit "net/mlx5e: psp: Decapsulate RX PSP
+packets in HW" fills this gap. It adds the decap rules that set
+PROTO_PSP_DECAP with the version, attaches the
+MLX5_REFORMAT_TYPE_REMOVE_PSP_TRANSPORT reformat, and copies the SPI into
+METADATA_REG_B. So the new code stays unused until then rather than doing
+anything wrong.
+
+Would it help to say in the commit message that the producer side comes
+in a later patch?
+
+> +		/* UDP + PSP headers and PSP trailer were removed by HW.
+> +		 * Construct the PSP extension from CQE metadata.
+> +		 */
+> +		pse = skb_ext_add(skb, SKB_EXT_PSP);
+> +		if (unlikely(!pse))
+> +			goto drop;
 > +
+> +		pse->spi = mlx5e_psp_get_spi(cqe);
+> +		pse->version = mlx5e_psp_get_version(cqe);
+> +		pse->dev_id = dev_id;
+> +		pse->generation = 0;
+> +		goto success;
+> +	}
 
-My gut feeling is that this is a bad violation of layering and
-separation of concerns. mp's are meant to be (and should be) dumb
-memory providers. Even the pp - a higher level allocator - never puts
-restrictions on where the mem allocated from it goes :(
+[ ... ]
 
-And what does 'they never reach the stack' concretely mean? Will these
-net-iovs never be part of an sk_buff? How are we going to make sure
-that never happens in posterity? Add checks to every callsite that
-adds a frag to an skb that it's one that can be added? Or is there an
-easily-maintainable way to do this I'm not aware of?
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> index 1586cb2404c01..6362a4e352232 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> @@ -1405,10 +1405,10 @@ static inline void mlx5e_handle_csum(struct net_device *netdev,
+>  		skb->ip_summed = CHECKSUM_COMPLETE;
+>  		skb->csum = csum_unfold((__force __sum16)cqe->check_sum);
+>  
+> -		if (unlikely(mlx5e_psp_is_rx_flow(cqe))) {
+> -			/* TBD: PSP csum complete corrections for now chose csum_unnecessary path */
+> +		/* PSP headers stripped in SW so CQE csum no longer applies. */
+> +		if (unlikely(mlx5e_psp_is_rx_flow(cqe) &&
+> +			     !mlx5e_psp_is_decap(cqe)))
+>  			goto csum_unnecessary;
 
+[Severity: Medium]
+This issue is pre-existing and was not introduced by this patch, but are
+non-decapsulated PSP packets counted twice in the per-RQ checksum stats?
 
+Just above this hunk, mlx5e_handle_csum() does:
 
---=20
-Thanks,
-Mina
+    stats->csum_complete++;
+    skb->ip_summed = CHECKSUM_COMPLETE;
+
+Then, for a packet tagged MLX5E_ACCEL_FLOW_TAG_PROTO_PSP, the goto lands
+in csum_unnecessary. That path increments csum_unnecessary or
+csum_unnecessary_inner, or falls through to csum_none. The packet ends up
+as CHECKSUM_UNNECESSARY or CHECKSUM_NONE but also stays counted in
+csum_complete.
+
+The baseline code had the same ordering. This patch narrows the condition,
+so decapsulated packets are no longer affected. Non-decapsulated PSP
+packets are still counted twice.
+
+Should the csum_complete increment move below this check, or be undone
+before the goto?
+
+>  
+>  		if (test_bit(MLX5E_RQ_STATE_CSUM_FULL, &rq->state))
+>  			return; /* CQE csum covers all received bytes */
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203614.1309090-1-tariqt%40nvidia.com
