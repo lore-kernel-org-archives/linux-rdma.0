@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796918984;
-	b=ffNd6NVbFH1XYaw8xG69MIwW46GKfIwfO0PVjlZkGLwGTRJMDLjlVB9KY3nVl9DS69gN
-	 gu5qTi8/wPAm7Nml0qwhDb5F2xqHmYqOTJRuATxtrk66fA7UqSgF78I6PodHIfDO2ATOw
-	 qYh0cvRZvzjs8Czb1wQj1nDfC30GQB4vL8KXDWNMbbjvz17w8MLlgQo6dt5DHOmrDHP67
-	 EoaUx1zK/jN/L1HMS1UCt2OdBMiYwg8eDmYM1NKUdEz+gDjCE9ZrrzGQjGxDtQnXLz0qv
-	 +ABRkQXx/fiK53TwU9V2//3w14wHJeEqSJMkCFEtoNRu7HNdC1kFek69TKMeS4GJErQ==
+	b=GrBVvYehUpcbMiUkL0giCS7SyMEta/xSq3KHe6kf1hyARW3Cm9jSZxy+BYw3EcCq6ge/
+	 T9x0u9IMUKebvplPwe7W3nRjSwtdHV3dHaABUPTa6Vi2GBuldGCiCKUqy8m7CC4bpjtMA
+	 3WLIqPmnd87L+uQGlWpnh8O6AkYVTyfjfl4/oYw9IFg1wphQ39V8FydVghArtyZJ2h4h7
+	 EHF4jbYGh08J6wtAZqXnbdwzOvcy1RyTgq2cw9053+AoStZrXIrijXLF40xsPU829B3kR
+	 Y+EKgJ2ibwi4yOihUI0+UTVA6dLydffsxESHxr6W92crrauLlJE9u0pgijl1sCkg20w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796918984;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yvXQVlpW1zJriN2X4a5s9IV5KCCORBDONKMM9IVBsMU=;
-	b=02SVo/ELCFGbVsnL2yb/YPDRWXe0gWRaqP3J4GGvfaoJI181Knb//96WeEeKoaqV1A62
-	 rFk+3vJKmnhASC30Gkgi8oiThwNW40WlW3mO9xlhZPIhKhQcefOQwVgC/yxcn/E/N3F01
-	 iHQ+Uwp41lovpwOJr86zrhEjmHM9PW6i3tkZMEPWhmf8AgbeLtEP8X2CMyb8+540koXTK
-	 +hrI+/7KJnZ/tdtRWk15shOQS9Ks9kthAreLzBkkkGi9oOAMU+NZWrfYpPTQGd7fx5FQt
-	 o+UKbdyj/egfSn+nh+8gHxqJj4pK6ArkHjy1XnnknDE/KiodsmSpKD9PtaoRL8lU7Lw==
+	bh=ALbxmK+hUNNhmsC9fVz5lEzTBSSZc3YqrpWN0oaH9Y0=;
+	b=zXhRZ7RY27Nq/RwGLdmef+FP3Dunn13ToScXuZdGXFhkYhdoYnOSnaMlCpnNlXBNaOw8
+	 kAkpvHyZrJeBaEiyDJfVp7/zyRXY0UcIwpRmhlPGuc04GdhC3rsOnR/oL0E6FmWc4hqBl
+	 IxId+ZyU13tppjZXWS8WlInxtq5UH+7IDZCxnn89VJimuTGsv7mFpPzOPR1AdXmFpEMvf
+	 wli5nGVcaQFdm9qi1nYlECNuMfzaQLTjg6uwNr2WXIJwk7aAlHImdku15wn52WEjyfoBj
+	 RptFpXsrwekceWFpJw4UxNCJ6y7DQLb6YrmxRBzVFpUHAlwDOctwQMtfef4izBvS7pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxSSytq3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ab3FKnh8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E69F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA86C606A327
 	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 16:09:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxSSytq3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E44A71F00936;
-	Thu, 10 Dec 2026 16:09:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ab3FKnh8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8171E1F0092B;
+	Thu, 10 Dec 2026 16:09:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796918984;
-	bh=yvXQVlpW1zJriN2X4a5s9IV5KCCORBDONKMM9IVBsMU=;
+	bh=ALbxmK+hUNNhmsC9fVz5lEzTBSSZc3YqrpWN0oaH9Y0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DxSSytq3Tn2EUAqVqvu8PSZ5P7KulptbZ90S1W4adNlTeUGzP0cZz4M8Og7hiDaZI
-	 p0CLzonrSBKzcGE9lQO/Wq4gb3sgFxm2cGQ0HnCk5n6j5X38ns/d+J+WY+oqZrstZs
-	 gBjs3McZRcDsR96xTk/wWryiLhaBA43lY01fmL/6i7Akl8Rj4grPu133AIQ1645p74
-	 0BET4UBVe6578EHvBQDjB0cu73McZE9etEn86frDdEYqZsmQZfLCCyD1tm/+tqZI46
-	 QgEsIznanEZnjJ8Q/wrj94cpZGmdGFZQTsNua3kNAIWynhXVyt0Ml4cPIuJAHu/hxL
-	 8r5CnJSHShLpg==
-Message-ID: <sashiko-outbox-261555@kernel.org>
+	b=Ab3FKnh8xqr9aTpFXFA8FChR8w3rIrD3fBGuIrJjLZ23CMK2oH5NYNCWuHVKjqcRj
+	 fAbPVbz175CT41Fak8LQugMjggdaACDbB+BUEanxf+xrsazrIYAkQYCiDW97SV+lrv
+	 7cWsVHYFeywALDJCFMEAPAdnEXa2Fa2dgTzAt8LQBq8MVmK0QJfmKgIIH3Rjd4eXdi
+	 Q74P3WZmG5HcF5PSqodwbq1Qkora0rXRs4CWixDSg7uHuP3I3yblM7rzGGl7KR7tjq
+	 d4HVN0HTtLXpS6eLbyGCs6OFHQZMcQkiQxczJYtIJ0KNculomMfSoM3/ZR2gtMtelA
+	 tkRDCvWXt6klA==
+Message-ID: <sashiko-outbox-261556@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v4 6/6] docs: networking: describe GTP-U TEID
- partitioning in TC queue filtering
+Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for
+ RX queue steering
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexandre Cassen" <acassen@corp.free.fr>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261209160921.274900-7-acassen@corp.free.fr>
+In-Reply-To: <20261209160921.274900-1-acassen@corp.free.fr>
 References: <20261209160921.274900-1-acassen@corp.free.fr>
- <20261209160921.274900-7-acassen@corp.free.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -61,49 +60,23 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:09:43 +0000
+Date: Thu, 10 Dec 2026 16:09:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] docs: networking: off-by-one channel count wording for 0-based
-  RX queues
---
+Sashiko has finished reviewing this 6-patch series:
 
-commit 17704c99186d3abc367cec768199546f7d807ff0
-Author: Alexandre Cassen <acassen@corp.free.fr>
+- Patches 3 and 5: no issues found.
+- Patch 1 ("net/mlx5e: TC, offload RX queue mapping in NIC flows"): 2
+  potential issues (2 Medium)
+- Patch 2 ("net: flow_dissector: add a GTP-U TEID key"): 2 potential
+  issues (2 Medium)
+- Patch 4 ("selftests: forwarding: tc_flower: test the GTP-U TEI..."): 2
+  potential issues (2 Low)
+- Patch 6 ("docs: networking: describe GTP-U TEID partitioning i..."): 1
+  potential issue (1 Low)
 
-docs: networking: describe GTP-U TEID partitioning in TC queue filtering
-
-This commit documents GTP-U TEID partitioning with TC flower filters in
-tc-queue-filters.rst, including the UDP destination port requirement and
-mlx5 behavior when reducing the channel count.
-
-> diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentatio=
-n/networking/tc-queue-filters.rst
-> index 6b417092276f6..c664dda417546 100644
-> --- a/Documentation/networking/tc-queue-filters.rst
-> +++ b/Documentation/networking/tc-queue-filters.rst
-> @@ -35,3 +35,20 @@ queues and/or a single queue are supported as below:
-[ ... ]
-> +  # GTP-U TEIDs whose two top bits are 01 go to queue 1
-> +  tc filter add dev eth0 ingress protocol ip flower skip_sw \
-> +      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
-> +      action skbedit queue_mapping 1 skip_sw
-> +
-> +The gtpu_teid key requires UDP destination port 2152.
-> +
-> +Reducing the number of channels below the queue of a filter drops the
-> +traffic of that filter on mlx5 devices until the channel returns.
-
-[Severity: Low]
-Should this say "to or below" instead of "below" since RX queue indices
-are 0-based?
-
-mlx5e_rx_res_channels_activate() only reactivates direct RQTs for
-indices 0 through nch - 1, leaving channel nch redirected to
-res->drop_rqn.  For the queue_mapping 1 example above, reducing the
-channel count to 1 already drops matching traffic (and 0 is rejected).
+Detailed reviews have been sent as separate replies to patches 1, 2, 4,
+and 6.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209160921.2749=
-00-1-acassen@corp.free.fr?part=3D6
+00-1-acassen@corp.free.fr
