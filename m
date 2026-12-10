@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.57
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796932732;
-	b=xw3b2iQOvSonGqjbcS1zN1VU/gd0OgrqcLRIMoI6txHdpUXsmQAPYAldIfrNwHDnORa7
-	 kpMIcBKazy/bj4GmL0Lnu2XoyxVa4kJ4t2jZlhG6gAvzKznCWgE7QjvlAQMxGixldBIuF
-	 +iEwEXvb/ls86000LkWM/Kc7YZLngciK03uNSBD1oOw0U3i7nuxaNQy9NLEzjEtqabXdG
-	 HNldh/ZANkGZCnzoBx+X4c4jVGk7ug4jHTlcFTQmrlHibI9314PWDYi+BibLnywFliMzR
-	 d+t1lttQjEKuVjlZKjfXjrN38CSI8MIkah6CVgS0adSHN2IblySIEIJCgfDbUUz43zQ==
+	t=1796932753;
+	b=2tLHETUO+VeJejZVgLJDyNUwWRLF04HybFymRWGcXJnu9cqonQazE74xq4URb4f/0lwN
+	 Uifm+359lndgsgwfvdewAJR3b778UlgkJ3HrrkuXcaJ00IpZ+nnnxjqbUYxmx4hdNd8Jx
+	 8tQw/3wv6EaA2ZE48/KnFWMzQg8zzD4Fw1z/r+khp7WVvdPKhxWk0onT/GfXklgJsRzec
+	 kedGGR0wR6XGnp/S0nSMUfPHb+2hhAmYgWB71qOdIAVoFqZ50UdZ7JylXEhuvS7S7Nhho
+	 0loVDxJwKoyfrPuzVaWktjub99nZl0JJo75u8b6bnpg+iic3ZyKIQwOnbttT1ehpJ6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932753;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=WlkX9spJ1PpMkJj8hDouvqDUakSSzp92xwprcOIKBkI=;
-	b=09CWvDOXcFFsigoQl4dRJWEhx5C3D/58A/bqNacuEgAfBXAnlpi1d38wJ1LUT0TMFvf/
-	 DBffpztmUBY1Jye4ZfhdXyNspzSMCBNp6B8mo+aqwcRqKCmkjBTmyRLEjQwhw10LGPP9J
-	 bLGod0VSV8Xg3AgMFcd6VrSWPce0j+GCqQOHkBPzS4/9M8x/Z3Wm8TL2E7XYDMRE4Hs6t
-	 07gs/fPiCou9HGVhHaGNGWX62dHIx3wE4Vcc2oPrcI2U2GnZqSLwuGRTw/uNdjdKSaZY3
-	 C2ihAcAhJy+pf5/dki9nUvnTHl6yGLI6vTlcUZUo95WwJBAIfbtPmHJcpIaePCMOIAA==
+	bh=XETZeV8qEFGeWbjm2AwNa7UY+1bmTsgtk5hLPKNHlIk=;
+	b=XZonkV3SkjanBrF1s2olEsIxi5IfvJFbFSgucpL2Fs+7srpYwhHY5byyufF55IwI2ina
+	 +XRs2h3VNoUvbgGzytwtVO77p+E9RvrO5Fg0RPARGDDyHP83Ov+cWg58xwzSAEK5nNt7g
+	 zpXCD8gqB69O7YYHugqt4573O/+cq8nJgWxihUkIO0Br/Tj2Jg70NB8H0rZa6W2pFy/NN
+	 9cltqTVePZlQhvT9qCWI/oj2xEEvEuvP8lATuI6AEVMCVgZOzNOEqsGZznYqEvMK4PNjO
+	 Qn12QGMRHxURnvriK8wNhPTueQ7c4/sJAXAZcuxDlq/H2zh5vxRf+YLfWjrywsU6jkA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KI2ldjiD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.57
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011057.outbound.protection.outlook.com [52.101.57.57])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=d3TmiwLK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.54
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012054.outbound.protection.outlook.com [52.101.43.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E7C606A6A2;
-	Thu, 10 Dec 2026 19:58:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E7C606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E3C4606A69F;
+	Thu, 10 Dec 2026 19:59:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E3C4606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KI2ldjiD
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=d3TmiwLK
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P3fY+RTNawvCNVVbqdm4HniHnNUiiOjXMb3WHNnWWaWmDFC+h3i9fphc8pYCq0YOcilOpzRWoX7n2azYrss5yFVsMFqU+b4NGqSPaD6zXOPue7cKSc0b9uTQcuvYs6fMUWukvkvXKYGkyhJSQYkysODf4tti5LLBST2HvBtdWqsANb2KuTFwfWKy3Km3uSF2ChF8IlfHTG0wUqMlxNzUCmwRrkjOqgiT10e8IK82zkTckCoTpWW3RnLn4RIabEiYnIHKIJS4gmK3Xw9/Up5Tp9MPL3Iwkt6qnkLs4e+tLLDeZ2k+U4+rYH+J/bjjFkDB4+sv7bghtDyzxFqH3YjhrQ==
+ b=kL2aCmlW64+Py2tgQEAy7F95eITAN+sx3cyWVgK9nPpYLXn49XC6sWTFiSSIWKX66vqMBZ75SeOnw50Q4bOsQK+/rCF2pbbQvWphXenT7WUv83t3HpVHsYwgeKlnh9vvGCMxvR7EraRsk4Trq1yTH7+EPdFGStDV1yPZOBbe1p0e+Uy0hhNRgnBvHC6QoMwLFNibR/66WJ2xqt441FAOkqXhPaj7I784SDEGlKyQGj3fN+3Pn+9XfgFLlBHN4Nex33yhIdHww4sDEW0xdhMjMHsQsnnN9moKe2gyE3Sy24SkKNH+WvKZ0I0iUR4xjHJJTdiyhEFHHAKM2ATBv7dryw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WlkX9spJ1PpMkJj8hDouvqDUakSSzp92xwprcOIKBkI=;
- b=jB7WC1oGsIFNtqyqmuk+FEHo4o5Xl6x+lky6vGo62Bm6wQsx1brnN+BxbBvVq7eo2WWBSAlC0Iwzm6LP26U6SA+cZu00Bw/ENv8JKaiLSN+2jhbzWnmJW0T03t2f2ztF/wF7xJhqz2c5MM1pJQvdq9HEMsAUSnvow8qq14K4QNxEXYwmAyYqw1FxcHEjV9Wg1xNfzx2Y3J3VDz+bgvwfHs9Dkq2IsObXJ6QIcR2AlnU5hMM/3VIXlJrrxGIt8clCrVL/W+TmNrF0gfhWHHMX3bXokcaqO73NCai9R6g33FESxMQhsU+bwrGZ02JeYfHOsW0DvMbtCyOnZx+30SrJOQ==
+ bh=XETZeV8qEFGeWbjm2AwNa7UY+1bmTsgtk5hLPKNHlIk=;
+ b=V/pc21PO0+vTmfk3ibQMDVF8wQh2/M5N6XUj0gTe25fWZwD3663lA2Hgjc/+OZgdEG0wggR43I6y4dV4cEjtqzRvrDuqyzQmII9rpDqA4zfz91qp4YSAe87YRBP6ajLo0s2df+8d3Ah+/tv2l2OIoH8/KQI2Ar7x6o7m7Mlb/kzSPCy6rglxWuWgKinHdcUK8lQD63ckm06xavOdWi5Ks+TYhzcRJKA7z6bjrCBLg/ttlNGu4c980kcBwhShk3eSjNpteBd44IQ1hUdLh8yTHc14r9tmpewO5WVAGbvVsdheF+WNDSN/xJ3xXj2ybZ5Hy5cuwAR7rvGHi/a2eVESxg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WlkX9spJ1PpMkJj8hDouvqDUakSSzp92xwprcOIKBkI=;
- b=KI2ldjiDdqEpfXJzinzkaR+tC4N4O3StwV1lSfpNf549ViBpKSuH7BaCK7V5x/NYU86nZJZ4m6OPhs9H9J8OztD2le6VYMS5b/15flXlgCxbh1hMZyiJd8dMuajgHd9OYU1AKEqqAcqOy4IbNfUOW9Di5G2eLIt8KCI/CZacC9srMEnx/rB3616wekTxjmo9Tsai7Ggjp3J4q2mLKglV739oxwBDpV9c4HxkaUhxWv338vjUnPvbaiZoQgaK3m/snXn1n1g0Fix4s4/+7gKlzD3A7B13+oeX91Y02DQCxfXWjDuXAVth1f12s8zmd99WIO5bn9pE/ZofxoJ6YT7s8A==
-Received: from BY1P220CA0010.NAMP220.PROD.OUTLOOK.COM (2603:10b6:a03:59d::12)
- by LV1PR12MB999304.namprd12.prod.outlook.com (2603:10b6:408:3f5::24) with
+ bh=XETZeV8qEFGeWbjm2AwNa7UY+1bmTsgtk5hLPKNHlIk=;
+ b=d3TmiwLKYby+3tZF6WrAmLqAqLAAa6mdU4S5AGBKWuopirIenXbxwO1cO/3ur7PcW4upBP0caBtAaypX/JIpppf0xnAOMYGhzIZTwBwMjthrTzUSgxFyooGYZK4ZSp0X7zSevJdBawu3OawvfEI81F0JIiEfpAtPUnxtKNTRgI6ApxPDupRVnDzF5Hc7SOfiSIkb24Be/2hBNXgwEv8ceJ77xrzguvP8ggFsK+B58r/5lWkdF9zd7XdKO1jpSLYofyFubsi8oNmNYZgKtQOQ5L7JW//2sElJpYlx4++kBmX9g9z+onNEK8rJVgzbU3vDbizyrRUDqqWO4h0C857iBw==
+Received: from BYAPR06CA0065.namprd06.prod.outlook.com (2603:10b6:a03:d4::40)
+ by SAVPR12MB999146.namprd12.prod.outlook.com (2603:10b6:806:4e8::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 19:58:44 +0000
-Received: from SJ1PEPF000037A1.namprd04.prod.outlook.com
- (2603:10b6:a03:59d:cafe::a6) by BY1P220CA0010.outlook.office365.com
- (2603:10b6:a03:59d::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 19:58:59 +0000
+Received: from SJ1PEPF000037A6.namprd04.prod.outlook.com
+ (2603:10b6:a03:d4:cafe::46) by BYAPR06CA0065.outlook.office365.com
+ (2603:10b6:a03:d4::40) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 19:58:43 +0000
+ 10 Dec 2026 19:58:59 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,20 +81,20 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000037A1.mail.protection.outlook.com (10.167.244.133) with Microsoft
+ SJ1PEPF000037A6.mail.protection.outlook.com (10.167.244.138) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 19:58:43 +0000
-Received: from rnnvmail205.nvidia.com (10.129.68.10) by mail.nvidia.com
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 19:58:58 +0000
+Received: from rnnvmail202.nvidia.com (10.129.68.7) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 11:58:17 -0800
-Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail205.nvidia.com
- (10.129.68.10) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 11:58:32 -0800
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail202.nvidia.com
+ (10.129.68.7) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 11:58:16 -0800
+ 2026 11:58:32 -0800
 Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.6)
  with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport; Thu, 10
- Dec 2026 11:58:08 -0800
+ Dec 2026 11:58:24 -0800
 From: Tariq Toukan <tariqt@nvidia.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -114,9 +114,9 @@ CC: Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Alexei Lazar
  Fomichev" <sdf@fomichev.me>, Stanislav Fomichev <sdf.kernel@gmail.com>,
 	"Tariq Toukan" <tariqt@nvidia.com>, Willem de Bruijn
 	<willemdebruijn.kernel@gmail.com>, William Tu <witu@nvidia.com>
-Subject: [PATCH net-next V6 RESEND 4/7] net/mlx5e: psp: Decapsulate RX PSP packets in HW
-Date: Thu, 10 Dec 2026 21:57:14 +0200
-Message-ID: <20261210195717.2766996-5-tariqt@nvidia.com>
+Subject: [PATCH net-next V6 RESEND 6/7] selftests: net: gro: Add PSP encapsulation and encryption
+Date: Thu, 10 Dec 2026 21:57:16 +0200
+Message-ID: <20261210195717.2766996-7-tariqt@nvidia.com>
 X-Mailer: git-send-email 2.44.0
 In-Reply-To: <20261210195717.2766996-1-tariqt@nvidia.com>
 References: <20261210195717.2766996-1-tariqt@nvidia.com>
@@ -134,560 +134,560 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A1:EE_|LV1PR12MB999304:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8664dd93-4f6c-4aec-07a3-08df56f7fe49
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A6:EE_|SAVPR12MB999146:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2df89946-6a78-4a20-aef3-08df56f8076b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|376014|1800799024|7416014|11063799006|18002099003|56012099006|3023799007|22082099003|261022075727099003|261021123027099003|261021121427099003|10067099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|261021135927099003|261009223027099003|261102124527099003|261102123227099003;
+	BCL:0;ARA:13230040|376014|36860700016|7416014|23010399003|1800799024|82310400026|10067099003|261102123227099003|260925022911599003|260925021911599003|260925021311599003|261021123027099003|261026121527099003|261021121427099003|56012099006|261009223027099003|261022115727099003|261021133027099003|261026140227099003|261022105027099003|261026135527099003|261022075727099003|261021135927099003|261026130827099003|261028144727099003|261022113327099003|261021130227099003|22082099003|18002099003|11063799006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	9tKIRwJz61lW7M+SAupTEanhyNCTZQIdgZjxdUh2K39wDzjnQMK/2T9ku19CQZ2X6NTtFC8NSqjAXOY5p+fp5w+vSl0EJxFevoihkRSm+KtUmM6jYXlytBd270kTmGkrL3ZaozD1azAA/DxUDTpc8APx0mjLAiSmDkU4Ga/O5rU+EKjiVhU13/FdL9yqZ96+YBdCq3QHy7oadgz1ghwzukT9K134HKPSCfc0FzcEBk/WHCLmGf/fzPGcnnD07C0RthZb0aBdUiIz3HceIX9sDFbwzIOJt33hHlK7FWcUh8mxeupr8z5//kJRHd0K3KJYplNWD0ov6XOJU0wqbLVp3Ep1HZy/REadYqEo1S43PNyHMsNZzC9rGvEes18fKVtRdOR1AG/FBbE3gJHuNXEPTkCK0EBQpikGYUOCWR3ImUg5xqucIvKbM1QeX8W48Rwx0JMlxyhFnR7m/t/w+s3hWGC4E1fKjYT9MH7qY+814QloWnC1yJvxjyauQfGcHOcDSiSlBYhCFZmxZ8noJ6S9DNTuN2QLhjZPrn5XC1ZMG2oGNR+bjWXDLCp+HulZ4xYwEajdmfxuLxkG3nU2qLMV3JMjA2+0V0kF/Xz8/TWpZ1Uf5Lbxpr6/hBb6Y9TCyxZrZfVXGT1bQneGo7HjD9LH0K6/tpHAC5I1MA0n349MRrs7H9b/c20fs+E/Zz+u++LiG9tPiE+p6Qr86dl9StQvxQ==
+	vwKWzrs3fYt/PnGjQ2noXYC/dX3j5qAqH6Xq1+RaxteEmDQe7o7CXp0JdJ/NDyxqXBaY/LAFDLmpCIk5RjTKAk6Xk/720HX81ObwBn7TloeLsh7BvES0P3/XkD1sn4YAHeqceHIAEXuvBv9e+jQX9Bgu899bhY2QQstUMYRXQpTXEnkAXLvoPO4Tt+eO9x3+fi2U6peGC/DoF8Fzb9uTBe5l1L8V7nbp01lHS/Y80SMNMxtAM7zDaidDeligZsq5crW9z7AAC9KvPV+Vp5MGcBmBwdPIoZPDTB7o/jQi6dbwQiEhIERdC2XeMRWwF2AJZJYgQ2tHft/syQ9/yPTzAEOmw784Rmfh09wgmPR/u2ou0aQ6OiAX3vf95KZ13OBJVJp5RAP/Z8KrWkuwkr4ZnpEDH3zFSQeBOKI5I0Ukr7VHL8mm+4QIj0tJBwdy+WSUO90WsPT3gdY46kRBIiPx+mlaGunOdLNtvJ5h9wtuzWdvRN2TuhsV7dCgtA3tJidclYoGBLwL/QTwo1Y97vvtnGFrNeoC8mtZBNXKj0lNO/BZDWOBiC8ASe5oaM9MUdi3k72dHfNflbSyB4Km4c26R8VWUJzl5dKcpo2noQ4lXpoK24RZQo4ubfEcdTWlzUrTULtfyoYA6PN3pnMI0S8y+FM+OBUOmG3qkNucD9vM0ySp7qbbWUqR1ghYvXHeQ8JIq0/ovZNJYYB26YMhFnXfZA==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(376014)(1800799024)(7416014)(11063799006)(18002099003)(56012099006)(3023799007)(22082099003)(261022075727099003)(261021123027099003)(261021121427099003)(10067099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(261021135927099003)(261009223027099003)(261102124527099003)(261102123227099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(36860700016)(7416014)(23010399003)(1800799024)(82310400026)(10067099003)(261102123227099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021123027099003)(261026121527099003)(261021121427099003)(56012099006)(261009223027099003)(261022115727099003)(261021133027099003)(261026140227099003)(261022105027099003)(261026135527099003)(261022075727099003)(261021135927099003)(261026130827099003)(261028144727099003)(261022113327099003)(261021130227099003)(22082099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	LH+fHskPaEC5vbEZSiocuypuzmj3UCDM8BX6G5khyro6QgLRED6QHCo3VxDw5Uk+bBvl6gbEPpzwFl2/DSywXuAVBCUpY/JR1jEOxLelb6SQ+twipCWvMraQAldawPbyxo0vqkOcoJwFTyKc9vYvUhGnHKT1bKrTH/5Jvj7GlhUk2YNcsit+Cy5xcXf/oIErCquey5CVtfIuLUWiTtUAeAnrvpFCCWqBIsA0O9+/4QSzc+U2OJW1rty6baIB+dpHjDGSjoXJLcnT6sb61XpaaGIlhUMomNv9eLP74njiMgWewA2rb7/fWbBZ4nhtXK29nyzHuRi1SmFrMbyuJbox+yZJ5ymF7Kb8bDJjU1kBz0c4HwgS31p/zNFXFp6iLTm7Tky7ZsLUnjULoZT2kTP6K0YBevrwwlYb8umVnzMGPpZvQ4oarv+Pn8A7JwQ5IFFu
+	GxXUlE7wp04OwnpgrEJ2GR1tFXGQprENYCoqZYXIdZT7DxBjVdu0ikZTZB0/KQbhRFtZngizkVTMQJUgY70GnEvU7eUQh4WV4uBlIhUcIRwUVVFtXlMKwYjaNfsPgA8yiINGZQAS1n17CsbRiAAU8v8HEmgaWmUiduAfgnw/yJtw9R4sdSZ3K24ti/ZrVe+udpGAxz9e1Cxcro8vbu20wek2xjsrpwnmWjoz8xs4PMpm9Sjn8nLLrwvH+6nzk4COezTBnyXgSLroEhkqIu1mc/s9Scgz//OZ3jmuolRidhCc9U3Dgyxt2ItKbR4sVgKwLrp5WwsCRT0deq/ikBioNurLfNRAZAXqs0Jka+YZBMVH4sMp93rGtmBDTe8sMavCjQpyE0lhI4bOwHjtv95R1aXyIWlN6doG2bJ4QELZ9KmPVnh1wghQx9YQ3gM6de4I
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:58:43.2737
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:58:58.5591
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8664dd93-4f6c-4aec-07a3-08df56f7fe49
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2df89946-6a78-4a20-aef3-08df56f8076b
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037A1.namprd04.prod.outlook.com
+	SJ1PEPF000037A6.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB999304
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAVPR12MB999146
 
 From: Cosmin Ratiu <cratiu@nvidia.com>
 
-Ingress PSP packets are decrypted by HW but not decapsulated.
-The driver handles decapsulation before handing them to the stack.
-This prevents HW-GRO from working, as its state machine works with
-plain TCP packets.
+Add a PSP mode which wraps every transmitted frame in PSP transport
+mode and encrypts them in SW with the help of OpenSSL.
+The receiving NIC decrypts and decapsulates, so the frames seen on the
+receiver on its AF_PACKET socket are identical to the non-PSP ones and
+every geometry assertion in this file applies unchanged.
 
-Make PSP decapsulate ingress packets in HW by adding a decap steering
-table between the PSP check and rx tables, containing:
-- one rule per supported PSP version, for PSP headers without
-  extensions (hdr_ext_len == 1), which:
-  - removes UDP+PSP headers and PSP trailer
-    - recomputes IP payload length
-    - reparses packet headers
-  - sets the PSP decap marker and the PSP version in the flow_tag
-  - forwards to the rx table
-- one rule per supported PSP version, for PSP headers with extensions
-  (e.g. the virtualization cookie), which:
-  - sets the PSP marker in the flow_tag
-  - forwards to the rx table
-- default drop rule for unsupported PSP versions (per PSP spec).
+Sender packet construction is unchanged, PSP uses a different buffer to
+avoid double encryption.
 
-The rx table remains the last PSP table: it sends non-decapsulated PSP
-traffic to UDP TIRs, while decapsulated traffic re-enters the TTC.
+A few PSP-only cases are added: psp_spi_diff, psp_ver_diff, psp_mixed,
+to cover coalescing scenarios which only exist for PSP.
 
-The UDP+PSP headers are therefore removed when they don't carry any
-extra information for SW (unlike PSP extension headers). Additionally,
-the HW decap action removes a fixed size PSP header, so it can't handle
-PSP header extensions.
-The flow_tag protocol marker differentiates PSP from decapsulated PSP.
-Non-decapsulated packets don't benefit from HW-GRO.
+The MSS is reduced by the PSP encapsulation overhead, so send_large()
+now errors out if the large packet count exceeds its static buffer.
 
-Without FW support for PSP decap, the decap table isn't created and
-all PSP packets take the non-decapsulated (SW) path, as before.
-
-Since decapsulated PSP packets could now be merged by legacy HW LRO,
-which is oblivious to PSP, add mutual exclusion between it and PSP (when
-HW decap is supported) to prevent merging of PSP packets across
-associations or with cleartext ones.
+gro now requires OpenSSL (libcrypto) to build.
 
 Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
 Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 ---
- .../net/ethernet/mellanox/mlx5/core/en/fs.h   |   1 +
- .../mellanox/mlx5/core/en_accel/psp.c         | 307 +++++++++++++++++-
- .../mellanox/mlx5/core/en_accel/psp.h         |  11 +
- .../net/ethernet/mellanox/mlx5/core/en_main.c |   5 +
- 4 files changed, 312 insertions(+), 12 deletions(-)
+ tools/testing/selftests/net/lib/Makefile |   6 +
+ tools/testing/selftests/net/lib/gro.c    | 367 ++++++++++++++++++++++-
+ 2 files changed, 371 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/fs.h b/drivers/net/ethernet/mellanox/mlx5/core/en/fs.h
-index aa370227b7bc..a3acd1b75c7b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/fs.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/fs.h
-@@ -98,6 +98,7 @@ enum {
- #if defined(CONFIG_MLX5_EN_PSP)
- 	MLX5E_ACCEL_FS_PSP_FT_LEVEL = MLX5E_INNER_TTC_FT_LEVEL + 1,
- 	MLX5E_ACCEL_FS_PSP_ERR_FT_LEVEL,
-+	MLX5E_ACCEL_FS_PSP_DECAP_FT_LEVEL,
- 	MLX5E_ACCEL_FS_PSP_RX_FT_LEVEL,
- #endif
- };
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-index 0999755b3d92..eddcc85ecd81 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-@@ -23,6 +23,13 @@ enum accel_psp_syndrome {
- 	PSP_BAD_TRAILER,
- };
+diff --git a/tools/testing/selftests/net/lib/Makefile b/tools/testing/selftests/net/lib/Makefile
+index 675b1b31571d..2fff65d07dd4 100644
+--- a/tools/testing/selftests/net/lib/Makefile
++++ b/tools/testing/selftests/net/lib/Makefile
+@@ -32,6 +32,12 @@ TEST_INCLUDES := $(wildcard py/*.py sh/*.sh)
  
-+static const u8 psp_supported_versions[] = {
-+	PSP_VERSION_HDR0_AES_GCM_128,
-+	PSP_VERSION_HDR0_AES_GCM_256,
-+};
-+
-+#define MLX5E_PSP_NUM_SUPPORTED_VERSIONS ARRAY_SIZE(psp_supported_versions)
-+
- struct mlx5e_psp_tx_table {
- 	struct mlx5_flow_namespace *ns;
- 	struct mlx5_flow_table *ft;
-@@ -46,6 +53,15 @@ struct mlx5e_psp_rx_decrypt_table {
- 	struct mlx5_flow_handle *rule;
- };
+ include ../../lib.mk
  
-+struct mlx5e_psp_rx_decap_table {
-+	struct mlx5_flow_table *ft;
-+	struct mlx5_flow_group *drop_group;
-+	struct mlx5_pkt_reformat *reformat;
-+	struct mlx5_flow_handle *rule[MLX5E_PSP_NUM_SUPPORTED_VERSIONS];
-+	struct mlx5_flow_handle *ext_rule[MLX5E_PSP_NUM_SUPPORTED_VERSIONS];
-+	struct mlx5_flow_handle *unsupported_rule;
-+};
++# gro needs OpenSSL for PSP.
++PKG_CONFIG ?= pkg-config
++$(OUTPUT)/gro: CFLAGS += $(shell $(PKG_CONFIG) --cflags libcrypto 2>/dev/null)
++$(OUTPUT)/gro: LDLIBS += $(shell $(PKG_CONFIG) --libs libcrypto 2>/dev/null || \
++				  echo -lcrypto)
 +
- struct mlx5e_psp_rx_table {
- 	struct mlx5_flow_table *ft;
- 	struct mlx5_flow_group *miss_group;
-@@ -65,8 +81,10 @@ struct mlx5e_psp_fs {
- 	struct mlx5_fc *rx_err_counter;
- 	struct mlx5_fc *rx_bad_counter;
+ BPF_PROG_DIRS := xsk
+ include ../bpf.mk
  
-+	struct mlx5_modify_hdr *decrypt_modify_hdr;
- 	struct mlx5e_psp_rx_decrypt_table decrypt[ACCEL_FS_PSP_NUM_TYPES];
- 	struct mlx5e_psp_rx_check_table check;
-+	struct mlx5e_psp_rx_decap_table decap;
- 	struct mlx5e_psp_rx_table rx;
- };
+diff --git a/tools/testing/selftests/net/lib/gro.c b/tools/testing/selftests/net/lib/gro.c
+index 5aaf7a897b0b..ea720d2772a9 100644
+--- a/tools/testing/selftests/net/lib/gro.c
++++ b/tools/testing/selftests/net/lib/gro.c
+@@ -56,6 +56,18 @@
+  *  Boring cases used to test coalescing machinery itself and stats
+  *  more than protocol behavior.
+  *
++ * psp_*:
++ *  PSP transport mode encap, enabled with one or more --psp-assoc
++ *  version,spi,key. The sender wraps and encrypts every frame in software;
++ *  the receiving NIC decrypts and decapsulates, so the receiver sees plain
++ *  frames and all cases above apply unchanged. Both sides must be given the
++ *  same --psp-assoc arguments: the receiver derives the expected MSS from the
++ *  PSP encapsulation overhead (see calc_mss()).
++ *   - psp_spi_diff: frames from two associations don't coalesce
++ *   - psp_ver_diff: same, with two PSP versions (needs two assocs
++ *                   of different versions)
++ *   - psp_mixed:    a PSP frame doesn't coalesce with a clear one
++ *
+  * MSS is defined as 4096 - header because if it is too small
+  * (i.e. 1500 MTU - header), it will result in many packets,
+  * increasing the "large" test case's flakiness. This is because
+@@ -70,6 +82,7 @@
+ #define _GNU_SOURCE
  
-@@ -111,6 +129,15 @@ static void accel_psp_fs_del_flow_rule(struct mlx5_flow_handle **rule)
- 	}
- }
+ #include <arpa/inet.h>
++#include <endian.h>
+ #include <errno.h>
+ #include <error.h>
+ #include <getopt.h>
+@@ -85,14 +98,20 @@
+ #include <netinet/ip.h>
+ #include <netinet/ip6.h>
+ #include <netinet/tcp.h>
++#include <netinet/udp.h>
+ #include <stdbool.h>
+ #include <stddef.h>
+ #include <stdio.h>
+ #include <stdarg.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <time.h>
+ #include <unistd.h>
  
-+static void accel_psp_fs_dealloc_modify_hdr(struct mlx5_core_dev *dev,
-+					    struct mlx5_modify_hdr **modhdr)
-+{
-+	if (*modhdr) {
-+		mlx5_modify_header_dealloc(dev, *modhdr);
-+		*modhdr = NULL;
-+	}
-+}
++#include <linux/psp.h>
 +
- static int accel_psp_fs_create_miss_group(struct mlx5_flow_table *ft,
- 					  struct mlx5_flow_group **group)
- {
-@@ -345,10 +372,9 @@ int accel_psp_fs_rx_check_ft_create(struct mlx5e_psp_fs *fs,
- 	}
++#include <openssl/evp.h>
++
+ #include "kselftest.h"
+ #include "ksft.h"
  
- 	accel_psp_setup_syndrome_match(spec, PSP_OK);
--	/* create fte */
- 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
- 	dest.type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
--	dest.ft = fs->rx.ft;
-+	dest.ft = fs->decap.ft ?: fs->rx.ft;
- 	fte = mlx5_add_flow_rules(check->ft, spec, &flow_act, &dest, 1);
- 	if (IS_ERR(fte)) {
- 		err = PTR_ERR(fte);
-@@ -403,6 +429,185 @@ int accel_psp_fs_rx_check_ft_create(struct mlx5e_psp_fs *fs,
- 	return err;
- }
+@@ -116,6 +135,38 @@
  
-+static
-+void accel_psp_fs_rx_decap_ft_destroy(struct mlx5e_psp_fs *fs,
-+				      struct mlx5e_psp_rx_decap_table *decap)
-+{
-+	int i;
-+
-+	accel_psp_fs_del_flow_rule(&decap->unsupported_rule);
-+	for (i = 0; i < MLX5E_PSP_NUM_SUPPORTED_VERSIONS; i++) {
-+		accel_psp_fs_del_flow_rule(&decap->ext_rule[i]);
-+		accel_psp_fs_del_flow_rule(&decap->rule[i]);
-+	}
-+	if (decap->reformat) {
-+		mlx5_packet_reformat_dealloc(fs->mdev, decap->reformat);
-+		decap->reformat = NULL;
-+	}
-+	accel_psp_fs_destroy_flow_group(&decap->drop_group);
-+	accel_psp_fs_destroy_ft(&decap->ft);
-+}
-+
-+/* Match a PSP version and, with @no_ext, a PSP header without extensions. */
-+static void setup_fte_psp_version(struct mlx5_flow_spec *spec, u8 version,
-+				  bool no_ext)
-+{
-+	void *misc_c, *misc_v;
-+
-+	memset(spec, 0, sizeof(*spec));
-+	spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_6;
-+	misc_c = MLX5_ADDR_OF(fte_match_param, spec->match_criteria,
-+			      misc_parameters_6);
-+	misc_v = MLX5_ADDR_OF(fte_match_param, spec->match_value,
-+			      misc_parameters_6);
-+	MLX5_SET_TO_ONES(fte_match_set_misc6, misc_c, psp_version);
-+	MLX5_SET(fte_match_set_misc6, misc_v, psp_version, version);
-+	if (no_ext) {
-+		MLX5_SET_TO_ONES(fte_match_set_misc6, misc_c, psp_hdr_ext_len);
-+		MLX5_SET(fte_match_set_misc6, misc_v, psp_hdr_ext_len,
-+			 PSP_HDRLEN_NOOPT);
-+	}
-+}
-+
-+/* Decapsulated packets continue to the rx table.
-+ * Packets with PSP header extensions are not decapsulated.
-+ * Unsupported PSP versions are dropped, per the PSP spec.
+ #define EXIT_OVER_COALESCE	42
+ 
++/* PSP transport mode encapsulation, as built by the sender:
++ *
++ *	[eth][IP][UDP dport=1000][PSP hdr][encrypted L4][ICV]
++ *
++ * Can't use the kernel-only include/net/psp/types.h header, so copy the
++ * encoding here.
 + */
-+static
-+int accel_psp_fs_rx_decap_ft_create(struct mlx5e_psp_fs *fs,
-+				    struct mlx5e_psp_rx_decap_table *decap)
++struct psphdr {
++	uint8_t		nexthdr;
++	uint8_t		hdrlen;
++	uint8_t		crypt_offset;
++	uint8_t		verfl;
++	uint32_t	spi;		/* big endian */
++	uint64_t	iv;		/* big endian */
++} __attribute__((packed));
++
++#define PSP_UDP_PORT		1000
++#define PSP_UDP_LEN		sizeof(struct udphdr)
++#define PSP_HDR_LEN		sizeof(struct psphdr)
++#define PSP_ICV_LEN		16
++/* total frame growth: the inserted headers plus the trailing ICV */
++#define PSP_ENCAP_LEN		(PSP_UDP_LEN + PSP_HDR_LEN + PSP_ICV_LEN)
++#define PSP_HDRLEN_NOOPT	1	/* (1 + 1) * 8 == PSP_HDR_LEN */
++#define PSP_VERFL_ONE		0x01
++#define PSP_VERFL_VER_SHIFT	2
++#define PSP_MAX_ASSOC		2
++#define PSP_KEY_LEN_MAX		32
++
++enum {
++	OPT_PSP_ASSOC = 256,
++};
++
+ /* Must match BIG_TCP_GRO_MAX_SIZE in gro_lib.py. */
+ #define BIG_TCP_GRO_MAX_SIZE	128000
+ 
+@@ -159,6 +210,9 @@ static bool pppoe;
+ static uint64_t txtime_ns;
+ static int num_flows = 4;
+ static bool order_check;
++static bool psp_enabled;
++static int psp_idx;
++static int psp_num_assoc;
+ 
+ #define CAPACITY_PAYLOAD_LEN 200
+ 
+@@ -174,7 +228,8 @@ static int max_payload(void)
+ 
+ static int calc_mss(void)
+ {
+-	return ASSUMED_MTU - (total_hdr_len - ETH_HLEN);
++	return ASSUMED_MTU - (total_hdr_len - ETH_HLEN) -
++		(psp_enabled ? PSP_ENCAP_LEN : 0);
+ }
+ 
+ static int num_large_pkt(void)
+@@ -421,6 +476,228 @@ static void fill_transportlayer(void *buf, int seq_offset, int ack_offset,
+ 	tcph->check = tcp_checksum(tcph, payload_len);
+ }
+ 
++struct psp_assoc {
++	uint32_t	spi;
++	uint8_t		key[PSP_KEY_LEN_MAX];
++	int		keylen;
++	int		version;
++	EVP_CIPHER_CTX	*ctx;
++};
++
++static struct psp_assoc psp_assocs[PSP_MAX_ASSOC];
++static uint64_t psp_next_iv = 1;
++
++static char psp_scratch[L2_HLEN_MAX + IP_MAXPACKET + PSP_ENCAP_LEN];
++
++static int psp_key_len(int version)
 +{
-+	struct mlx5_pkt_reformat_params reformat_params = {};
-+	struct mlx5_flow_table_attr ft_attr = {};
-+	struct mlx5_flow_destination dest = {};
-+	struct mlx5_core_dev *mdev = fs->mdev;
-+	struct mlx5_pkt_reformat *reformat;
-+	struct mlx5_flow_handle *rule;
-+	struct mlx5_flow_spec *spec;
-+	int i, err = 0;
-+
-+	spec = kvzalloc_obj(*spec);
-+	if (!spec)
-+		return -ENOMEM;
-+
-+	/* Create FT with two groups (decap, no decap), each with one rule per
-+	 * version, plus the drop rule. Autogroup sizes groups as
-+	 * entries / (max_num_groups + 1), hence 3 * versions.
-+	 */
-+	ft_attr.max_fte = 1 + 3 * MLX5E_PSP_NUM_SUPPORTED_VERSIONS;
-+	ft_attr.level = MLX5E_ACCEL_FS_PSP_DECAP_FT_LEVEL;
-+	ft_attr.prio = MLX5E_NIC_PRIO;
-+	ft_attr.flags = MLX5_FLOW_TABLE_TUNNEL_EN_REFORMAT;
-+	ft_attr.autogroup.num_reserved_entries = 1;
-+	ft_attr.autogroup.max_num_groups = 2;
-+	err = accel_psp_fs_create_ft(fs, &ft_attr, &decap->ft);
-+	if (err) {
-+		mlx5_core_err(mdev, "fail to create psp decap rx ft err=%d\n",
-+			      err);
-+		goto out_spec;
++	switch (version) {
++	case PSP_VERSION_HDR0_AES_GCM_128:
++	case PSP_VERSION_HDR0_AES_GMAC_128:
++		return 16;
++	case PSP_VERSION_HDR0_AES_GCM_256:
++	case PSP_VERSION_HDR0_AES_GMAC_256:
++		return 32;
++	default:
++		error(1, 0, "psp: unknown version %d", version);
++		return 0;
 +	}
-+
-+	/* Create drop group */
-+	err = accel_psp_fs_create_miss_group(decap->ft, &decap->drop_group);
-+	if (err) {
-+		mlx5_core_err(mdev,
-+			      "fail to create psp decap rx drop_group err=%d\n",
-+			      err);
-+		goto out_err;
-+	}
-+
-+	/* Add default drop rule */
-+	err = accel_psp_add_drop_rule(decap->ft, NULL, fs->rx_bad_counter,
-+				      &decap->unsupported_rule);
-+	if (err) {
-+		mlx5_core_err(mdev,
-+			      "fail to create psp decap unsupported versions drop rule err=%d\n",
-+			      err);
-+		goto out_err;
-+	}
-+
-+	/* pkt_reformat: decap PSP transport */
-+	reformat_params.type = MLX5_REFORMAT_TYPE_REMOVE_PSP_TRANSPORT;
-+	reformat = mlx5_packet_reformat_alloc(mdev, &reformat_params,
-+					      MLX5_FLOW_NAMESPACE_KERNEL);
-+	if (IS_ERR(reformat)) {
-+		err = PTR_ERR(reformat);
-+		mlx5_core_err(mdev,
-+			      "fail to alloc psp decap reformat err=%d\n",
-+			      err);
-+		goto out_err;
-+	}
-+	decap->reformat = reformat;
-+
-+	dest.type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
-+	dest.ft = fs->rx.ft;
-+
-+	for (i = 0; i < MLX5E_PSP_NUM_SUPPORTED_VERSIONS; i++) {
-+		u8 version = psp_supported_versions[i];
-+		struct mlx5_flow_act flow_act = {};
-+
-+		/* match(version, no ext) => decap, fwd to the rx table */
-+		setup_fte_psp_version(spec, version, true);
-+
-+		/* Set the PSP decap marker and version in the flow tag. */
-+		spec->flow_context.flags = FLOW_CONTEXT_HAS_TAG;
-+		spec->flow_context.flow_tag =
-+			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-+				   MLX5E_ACCEL_FLOW_TAG_PROTO_PSP_DECAP) |
-+			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PSP_VER_MASK, version);
-+
-+		flow_act.action = MLX5_FLOW_CONTEXT_ACTION_PACKET_REFORMAT |
-+				  MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-+		flow_act.pkt_reformat = reformat;
-+
-+		rule = mlx5_add_flow_rules(decap->ft, spec, &flow_act, &dest,
-+					   1);
-+		if (IS_ERR(rule)) {
-+			err = PTR_ERR(rule);
-+			mlx5_core_err(mdev,
-+				      "fail to create psp decap rule err=%d\n",
-+				      err);
-+			goto out_err;
-+		}
-+		decap->rule[i] = rule;
-+	}
-+
-+	/* Added after the decap rules, which thus take precedence. */
-+	for (i = 0; i < MLX5E_PSP_NUM_SUPPORTED_VERSIONS; i++) {
-+		u8 version = psp_supported_versions[i];
-+		struct mlx5_flow_act flow_act = {};
-+
-+		/* match(version) => fwd to the rx table without decap */
-+		setup_fte_psp_version(spec, version, false);
-+
-+		/* Set the PSP marker in the flow tag. */
-+		spec->flow_context.flags = FLOW_CONTEXT_HAS_TAG;
-+		spec->flow_context.flow_tag =
-+			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-+				   MLX5E_ACCEL_FLOW_TAG_PROTO_PSP);
-+
-+		flow_act.action = MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-+
-+		rule = mlx5_add_flow_rules(decap->ft, spec, &flow_act, &dest,
-+					   1);
-+		if (IS_ERR(rule)) {
-+			err = PTR_ERR(rule);
-+			mlx5_core_err(mdev,
-+				      "fail to create psp no decap rule err=%d\n",
-+				      err);
-+			goto out_err;
-+		}
-+		decap->ext_rule[i] = rule;
-+	}
-+	goto out_spec;
-+
-+out_err:
-+	accel_psp_fs_rx_decap_ft_destroy(fs, decap);
-+out_spec:
-+	kvfree(spec);
-+	return err;
 +}
 +
- static void
- accel_psp_fs_rx_decrypt_ft_destroy(struct mlx5e_psp_fs *fs,
- 				   struct mlx5e_psp_rx_decrypt_table *decrypt)
-@@ -474,18 +679,24 @@ accel_psp_fs_rx_decrypt_ft_create(struct mlx5e_psp_fs *fs,
- 	}
- 	decrypt->miss_rule = rule;
- 
--	/* Add PSP RX decrypt rule */
-+	/* Add PSP RX decrypt rule: decrypt and continue to the check table.
-+	 * With HW decap, also copy the SPI into REG_B (cqe.ft_metadata) while
-+	 * the PSP header is still present. Without it, set the PSP marker.
-+	 */
- 	setup_fte_udp_psp(spec, PSP_DEFAULT_UDP_PORT);
- 
--	/* Set PSP marker via flow_tag */
--	spec->flow_context.flags = FLOW_CONTEXT_HAS_TAG;
--	spec->flow_context.flow_tag =
--		FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
--			   MLX5E_ACCEL_FLOW_TAG_PROTO_PSP);
--
- 	flow_act.crypto.type = MLX5_FLOW_CONTEXT_ENCRYPT_DECRYPT_TYPE_PSP;
--	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_FWD_DEST |
--			  MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT;
-+	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT |
-+			  MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-+	if (fs->decrypt_modify_hdr) {
-+		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_MOD_HDR;
-+		flow_act.modify_hdr = fs->decrypt_modify_hdr;
++static bool psp_version_is_gmac(int version)
++{
++	return version == PSP_VERSION_HDR0_AES_GMAC_128 ||
++	       version == PSP_VERSION_HDR0_AES_GMAC_256;
++}
++
++/* Parses one --psp-assoc "version,spi,key".
++ * The SPI and key (both hex) are a PSP RX assoc from the device under test.
++ */
++static void psp_parse_assoc(char *arg)
++{
++	char *ver_s, *spi_s, *key_s, *end;
++	const EVP_CIPHER *cipher;
++	struct psp_assoc *assoc;
++	unsigned long val;
++	size_t len, i;
++
++	if (psp_num_assoc == PSP_MAX_ASSOC)
++		error(1, 0, "psp: at most %d associations", PSP_MAX_ASSOC);
++	assoc = &psp_assocs[psp_num_assoc];
++
++	ver_s = strtok(arg, ",");
++	spi_s = strtok(NULL, ",");
++	key_s = strtok(NULL, ",");
++	if (!ver_s || !spi_s || !key_s || strtok(NULL, ","))
++		error(1, 0, "psp: --psp-assoc wants version,spi,key");
++
++	errno = 0;
++	val = strtoul(ver_s, &end, 10);
++	if (errno || end == ver_s || *end ||
++	    val > PSP_VERSION_HDR0_AES_GMAC_256)
++		error(1, 0, "psp: bad version '%s'", ver_s);
++	assoc->version = val;
++
++	errno = 0;
++	val = strtoul(spi_s, &end, 16);
++	if (errno || end == spi_s || *end || val > 0xffffffffUL)
++		error(1, 0, "psp: bad SPI '%s'", spi_s);
++	assoc->spi = val;
++
++	len = strlen(key_s);
++	if (len != (size_t)psp_key_len(assoc->version) * 2 ||
++	    strspn(key_s, "0123456789abcdefABCDEF") != len)
++		error(1, 0, "psp: version %d needs a %d byte key, got '%s'",
++		      assoc->version, psp_key_len(assoc->version), key_s);
++
++	assoc->keylen = len / 2;
++	for (i = 0; i < len; i += 2) {
++		unsigned int byte;
++
++		if (sscanf(key_s + i, "%2x", &byte) != 1)
++			error(1, 0, "psp: bad key '%s'", key_s);
++		assoc->key[i / 2] = byte;
++	}
++
++	cipher = assoc->keylen == 16 ? EVP_aes_128_gcm() : EVP_aes_256_gcm();
++	assoc->ctx = EVP_CIPHER_CTX_new();
++	if (!assoc->ctx)
++		error(1, 0, "psp: EVP_CIPHER_CTX_new");
++	if (EVP_EncryptInit_ex(assoc->ctx, cipher, NULL, assoc->key,
++			       NULL) != 1)
++		error(1, 0, "psp: EVP_EncryptInit_ex key");
++	psp_num_assoc++;
++	psp_enabled = true;
++}
++
++static void psp_crypt(struct psp_assoc *assoc, const uint8_t *nonce,
++		      const uint8_t *aad, int aad_len,
++		      uint8_t *data, int data_len, uint8_t *icv)
++{
++	uint8_t *crypt_data = psp_version_is_gmac(assoc->version) ? NULL : data;
++	EVP_CIPHER_CTX *ctx = assoc->ctx;
++	int outl;
++
++	if (EVP_EncryptInit_ex(ctx, NULL, NULL, NULL, nonce) != 1)
++		error(1, 0, "psp: EVP_EncryptInit_ex nonce");
++	if (EVP_EncryptUpdate(ctx, NULL, &outl, aad, aad_len) != 1)
++		error(1, 0, "psp: EVP_EncryptUpdate aad");
++	if (EVP_EncryptUpdate(ctx, crypt_data, &outl, data, data_len) != 1)
++		error(1, 0, "psp: EVP_EncryptUpdate data");
++	if (EVP_EncryptFinal_ex(ctx, icv, &outl) != 1)
++		error(1, 0, "psp: EVP_EncryptFinal_ex");
++	if (EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_GET_TAG, PSP_ICV_LEN,
++				icv) != 1)
++		error(1, 0, "psp: EVP_CTRL_GCM_GET_TAG");
++}
++
++/* Encapsulates & encrypts @pkt with PSP transport mode into psp_scratch.
++ * Returns the scratch buffer and updates *@lenp.
++ */
++static char *psp_encapsulate(const char *pkt, int *lenp)
++{
++	struct psp_assoc *assoc = &psp_assocs[psp_idx];
++	int ip_hlen, l4_off, l4_len, aad_len, port_off;
++	struct psphdr *psph;
++	struct udphdr *udph;
++	__be16 sport, dport;
++	uint8_t *data, *icv;
++	int len = *lenp;
++	uint8_t nexthdr;
++
++	if (len + PSP_ENCAP_LEN > (int)sizeof(psp_scratch))
++		error(1, 0, "psp: %d byte frame does not fit", len);
++
++	memcpy(psp_scratch, pkt, len);
++
++	if (proto == PF_INET) {
++		struct iphdr *iph = (struct iphdr *)(psp_scratch + ETH_HLEN);
++
++		ip_hlen = iph->ihl * 4;
++		nexthdr = iph->protocol;
 +	} else {
-+		spec->flow_context.flags = FLOW_CONTEXT_HAS_TAG;
-+		spec->flow_context.flow_tag =
-+			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-+				   MLX5E_ACCEL_FLOW_TAG_PROTO_PSP);
++		struct ipv6hdr *ip6h =
++			(struct ipv6hdr *)(psp_scratch + ETH_HLEN);
++
++		ip_hlen = sizeof(*ip6h);
++		nexthdr = ip6h->nexthdr;
 +	}
- 	dest.type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
- 	dest.ft = fs->check.ft;
- 	rule = mlx5_add_flow_rules(decrypt->ft, spec, &flow_act, &dest, 1);
-@@ -506,6 +717,35 @@ accel_psp_fs_rx_decrypt_ft_create(struct mlx5e_psp_fs *fs,
- 	return err;
- }
- 
-+/* Copies the PSP SPI into REG_B, which ends up in cqe.ft_metadata. */
-+static int accel_psp_fs_rx_spi_modify_hdr_alloc(struct mlx5e_psp_fs *fs)
-+{
-+	u32 action[MLX5_UN_SZ_DW(set_add_copy_action_in_auto)] = {};
-+	struct mlx5_core_dev *mdev = fs->mdev;
-+	struct mlx5_modify_hdr *modhdr;
 +
-+	MLX5_SET(copy_action_in, action, action_type, MLX5_ACTION_TYPE_COPY);
-+	MLX5_SET(copy_action_in, action, src_field,
-+		 MLX5_ACTION_IN_FIELD_PSP_HEADER_1);
-+	MLX5_SET(copy_action_in, action, src_offset, 0);
-+	MLX5_SET(copy_action_in, action, length, 0);  /* 0 = 32 bits */
-+	MLX5_SET(copy_action_in, action, dst_field,
-+		 MLX5_ACTION_IN_FIELD_METADATA_REG_B);
-+	MLX5_SET(copy_action_in, action, dst_offset, 0);
++	l4_off = ETH_HLEN + ip_hlen;
++	l4_len = len - l4_off;
++	if (l4_len < 4)
++		error(1, 0, "psp: no room for an L4 header");
 +
-+	modhdr = mlx5_modify_header_alloc(mdev, MLX5_FLOW_NAMESPACE_KERNEL,
-+					  1, action);
-+	if (IS_ERR(modhdr)) {
-+		mlx5_core_err(mdev,
-+			      "fail to alloc psp SPI copy modify_header err=%ld\n",
-+			      PTR_ERR(modhdr));
-+		return PTR_ERR(modhdr);
++	/* Take the ports from the TCP header, after any fragment header. */
++	port_off = l4_off;
++	if (nexthdr == IPPROTO_FRAGMENT)
++		port_off += sizeof(struct ip6_frag);
++	if (len - port_off < 4)
++		error(1, 0, "psp: no room for L4 ports");
++
++	sport = *(__be16 *)(psp_scratch + port_off);
++	dport = *(__be16 *)(psp_scratch + port_off + sizeof(sport));
++
++	memmove(psp_scratch + l4_off + PSP_UDP_LEN + PSP_HDR_LEN,
++		psp_scratch + l4_off, l4_len);
++
++	udph = (struct udphdr *)(psp_scratch + l4_off);
++	udph->source = sport ^ dport;
++	udph->dest = htons(PSP_UDP_PORT);
++	udph->len = htons(PSP_UDP_LEN + PSP_HDR_LEN + l4_len + PSP_ICV_LEN);
++	udph->check = 0;
++
++	psph = (struct psphdr *)(udph + 1);
++	psph->nexthdr = nexthdr;
++	psph->hdrlen = PSP_HDRLEN_NOOPT;
++	psph->crypt_offset = 0;  /* Matches the kernel. */
++	psph->verfl = (assoc->version << PSP_VERFL_VER_SHIFT) | PSP_VERFL_ONE;
++	psph->spi = htonl(assoc->spi);
++	psph->iv = htobe64(psp_next_iv++);
++
++	data = (uint8_t *)psph + PSP_HDR_LEN;
++	icv = (uint8_t *)psph + PSP_HDR_LEN + l4_len;
++	aad_len = PSP_HDR_LEN;
++
++	/* The GCM nonce is wire (spi, iv), which are contiguous. */
++	psp_crypt(assoc,
++		  (const uint8_t *)psph + offsetof(struct psphdr, spi),
++		  (const uint8_t *)psph, aad_len, data, l4_len, icv);
++
++	if (proto == PF_INET) {
++		struct iphdr *iph = (struct iphdr *)(psp_scratch + ETH_HLEN);
++		bool bad_csum = checksum_fold(iph, ip_hlen, 0) != 0;
++
++		iph->tot_len = htons(ntohs(iph->tot_len) + PSP_ENCAP_LEN);
++		iph->protocol = IPPROTO_UDP;
++		iph->check = 0;
++		iph->check = checksum_fold(iph, ip_hlen, 0);
++		/* Reapply csum corruption if needed. */
++		if (bad_csum)
++			iph->check ^= 1;
++	} else {
++		struct ipv6hdr *ip6h =
++			(struct ipv6hdr *)(psp_scratch + ETH_HLEN);
++
++		ip6h->payload_len =
++			htons(ntohs(ip6h->payload_len) + PSP_ENCAP_LEN);
++		ip6h->nexthdr = IPPROTO_UDP;
 +	}
-+	fs->decrypt_modify_hdr = modhdr;
 +
-+	return 0;
++	*lenp = len + PSP_ENCAP_LEN;
++	return psp_scratch;
 +}
 +
- static void accel_psp_fs_rx_destroy(struct mlx5e_psp_fs *fs)
- {
- 	struct mlx5_ttc_table *ttc = mlx5e_fs_get_ttc(fs->fs, false);
-@@ -517,7 +757,9 @@ static void accel_psp_fs_rx_destroy(struct mlx5e_psp_fs *fs)
- 		mlx5_ttc_fwd_default_dest(ttc, fs_psp2tt(i));
- 		accel_psp_fs_rx_decrypt_ft_destroy(fs, &fs->decrypt[i]);
- 	}
-+	accel_psp_fs_dealloc_modify_hdr(fs->mdev, &fs->decrypt_modify_hdr);
- 	accel_psp_fs_rx_check_ft_destroy(&fs->check);
-+	accel_psp_fs_rx_decap_ft_destroy(fs, &fs->decap);
- 	accel_psp_fs_rx_ft_destroy(&fs->rx);
- 	if (tc_blocked)
- 		mlx5e_accel_unblock_tc_offload(fs->mdev);
-@@ -527,6 +769,7 @@ static int accel_psp_fs_rx_create(struct mlx5e_psp_fs *fs,
- 				  struct netlink_ext_ack *extack)
- {
- 	struct mlx5_ttc_table *ttc = mlx5e_fs_get_ttc(fs->fs, false);
-+	bool decap = mlx5e_psp_rx_decap_supported(fs->mdev);
- 	int i, err;
- 
- 	err = mlx5e_accel_block_tc_offload(fs->mdev);
-@@ -541,11 +784,30 @@ static int accel_psp_fs_rx_create(struct mlx5e_psp_fs *fs,
- 		goto err_unblock_tc;
- 	}
- 
-+	/* Without HW decap, all PSP packets are decapsulated in SW. */
-+	if (decap) {
-+		err = accel_psp_fs_rx_decap_ft_create(fs, &fs->decap);
-+		if (err) {
-+			NL_SET_ERR_MSG(extack,
-+				       "Failed creating RX decap steering table");
-+			goto err_ft;
-+		}
-+	}
++static bool psp_assoc_versions_differ(void)
++{
++	return psp_assocs[0].version != psp_assocs[1].version;
++}
 +
- 	err = accel_psp_fs_rx_check_ft_create(fs, &fs->check);
- 	if (err) {
- 		NL_SET_ERR_MSG(extack,
- 			       "Failed creating RX check steering table");
--		goto err_ft;
-+		goto err_decap_ft;
-+	}
++static bool psp_assoc_spis_differ(void)
++{
++	return psp_assocs[0].spi != psp_assocs[1].spi;
++}
 +
-+	if (decap) {
-+		err = accel_psp_fs_rx_spi_modify_hdr_alloc(fs);
-+		if (err) {
-+			NL_SET_ERR_MSG(extack,
-+				       "Failed allocating RX SPI copy action");
-+			goto err_check_ft;
-+		}
- 	}
+ static void write_packet(int fd, char *buf, int len, struct sockaddr_ll *daddr)
+ {
+ 	char control[CMSG_SPACE(sizeof(uint64_t))];
+@@ -429,6 +706,9 @@ static void write_packet(int fd, char *buf, int len, struct sockaddr_ll *daddr)
+ 	struct cmsghdr *cm;
+ 	int ret = -1;
  
- 	for (i = 0; i < ACCEL_FS_PSP_NUM_TYPES; i++) {
-@@ -572,7 +834,11 @@ static int accel_psp_fs_rx_create(struct mlx5e_psp_fs *fs,
- 		mlx5_ttc_fwd_default_dest(ttc, fs_psp2tt(i));
- 		accel_psp_fs_rx_decrypt_ft_destroy(fs, &fs->decrypt[i]);
- 	}
-+	accel_psp_fs_dealloc_modify_hdr(fs->mdev, &fs->decrypt_modify_hdr);
-+err_check_ft:
- 	accel_psp_fs_rx_check_ft_destroy(&fs->check);
-+err_decap_ft:
-+	accel_psp_fs_rx_decap_ft_destroy(fs, &fs->decap);
- err_ft:
- 	accel_psp_fs_rx_ft_destroy(&fs->rx);
- err_unblock_tc:
-@@ -632,6 +898,14 @@ static int accel_psp_fs_rx_init(struct mlx5e_psp_fs *fs)
- 	return err;
++	if (psp_enabled)
++		buf = psp_encapsulate(buf, &len);
++
+ 	iov.iov_base = buf;
+ 	iov.iov_len = len;
+ 
+@@ -664,6 +944,10 @@ static void send_large(int fd, struct sockaddr_ll *daddr, int remainder)
+ 	const int mss = calc_mss();
+ 	int i;
+ 
++	if (num_pkt > MAX_LARGE_PKT_CNT)
++		error(1, 0, "too many large packets: %d > %zu", num_pkt,
++		      (size_t)MAX_LARGE_PKT_CNT);
++
+ 	for (i = 0; i < num_pkt; i++)
+ 		create_packet(pkts[i], i * mss, 0, mss, 0);
+ 	create_packet(last, num_pkt * mss, 0, remainder, 0);
+@@ -1203,6 +1487,48 @@ static void send_changed_pppoe_sid(int fd, struct sockaddr_ll *daddr)
+ 	write_packet(fd, buf, pkt_size, daddr);
  }
  
-+/* True while PSP RX steering decapsulates PSP packets in HW.
-+ * Called under the netdev instance lock.
++/* PSP packets don't coalesce across associations. Two RX associations
++ * always have distinct SPIs, so the SPI mismatch alone terminates the
++ * session; psp_ver_diff additionally checks that frames of two PSP
++ * versions, decapsulated by separate steering rules, interleave on one
++ * flow without merging. It cannot isolate the version comparison.
 + */
-+bool mlx5e_psp_rx_decap_is_active(struct mlx5e_priv *priv)
++static void send_psp_assoc_switch(int fd, struct sockaddr_ll *daddr)
 +{
-+	return priv->psp && priv->psp->fs->decap.ft;
++	static char buf[MAX_HDR_LEN + PAYLOAD_LEN];
++	int pkt_size = total_hdr_len + PAYLOAD_LEN;
++
++	if (psp_num_assoc < 2)
++		error(1, 0, "%s needs two PSP associations", testname);
++	if (!strcmp(testname, "psp_ver_diff") && !psp_assoc_versions_differ())
++		error(1, 0, "%s needs two PSP versions", testname);
++	if (!strcmp(testname, "psp_spi_diff") && !psp_assoc_spis_differ())
++		error(1, 0, "%s needs two PSP SPIs", testname);
++
++	create_packet(buf, 0, 0, PAYLOAD_LEN, 0);
++	write_packet(fd, buf, pkt_size, daddr);
++
++	create_packet(buf, PAYLOAD_LEN, 0, PAYLOAD_LEN, 0);
++	psp_idx = 1;
++	write_packet(fd, buf, pkt_size, daddr);
++	psp_idx = 0;
 +}
 +
- void mlx5_accel_psp_fs_cleanup_rx_tables(struct mlx5e_priv *priv)
++/* A PSP packet and a cleartext packet of the same flow don't coalesce. */
++static void send_psp_mixed(int fd, struct sockaddr_ll *daddr)
++{
++	static char buf[MAX_HDR_LEN + PAYLOAD_LEN];
++	int pkt_size = total_hdr_len + PAYLOAD_LEN;
++
++	create_packet(buf, 0, 0, PAYLOAD_LEN, 0);
++	write_packet(fd, buf, pkt_size, daddr);
++
++	create_packet(buf, PAYLOAD_LEN, 0, PAYLOAD_LEN, 0);
++	psp_enabled = false;
++	write_packet(fd, buf, pkt_size, daddr);
++	psp_enabled = true;
++}
++
+ static void bind_packetsocket(int fd)
  {
- 	if (!priv->psp)
-@@ -833,6 +1107,15 @@ static int accel_psp_fs_create(struct mlx5e_priv *priv,
- {
- 	int err;
+ 	struct sockaddr_ll daddr = {};
+@@ -1669,6 +1995,16 @@ static void gro_sender(void)
+ 		usleep(fin_delay_us);
+ 		write_packet(txfd, fin_pkt, total_hdr_len, &daddr);
  
-+	/* HW LRO isn't aware of PSP and can merge HW decapsulated packets
-+	 * across different assocs. Don't allow PSP + HW LRO in that case.
-+	 */
-+	if (mlx5e_psp_rx_decap_supported(priv->mdev) &&
-+	    (priv->netdev->features & NETIF_F_LRO)) {
-+		NL_SET_ERR_MSG(extack, "PSP is incompatible with LRO");
-+		return -EBUSY;
-+	}
-+
- 	err = accel_psp_fs_rx_create(priv->psp->fs, extack);
- 	if (err)
- 		return err;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.h
-index 3f441e7dd55a..1392af400b16 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.h
-@@ -43,6 +43,12 @@ static inline bool mlx5_is_psp_device(struct mlx5_core_dev *mdev)
- 	return true;
- }
++	/* PSP sub-tests */
++	} else if (strcmp(testname, "psp_spi_diff") == 0 ||
++		   strcmp(testname, "psp_ver_diff") == 0) {
++		send_psp_assoc_switch(txfd, &daddr);
++		usleep(fin_delay_us);
++		write_packet(txfd, fin_pkt, total_hdr_len, &daddr);
++	} else if (strcmp(testname, "psp_mixed") == 0) {
++		send_psp_mixed(txfd, &daddr);
++		usleep(fin_delay_us);
++		write_packet(txfd, fin_pkt, total_hdr_len, &daddr);
+ 	} else {
+ 		error(1, 0, "Unknown testcase: %s", testname);
+ 	}
+@@ -1912,6 +2248,22 @@ static void gro_receiver(void)
+ 		printf("different PPPoE session ID doesn't coalesce: ");
+ 		check_recv_pkts(rxfd, correct_payload, 2);
  
-+static inline bool mlx5e_psp_rx_decap_supported(struct mlx5_core_dev *mdev)
-+{
-+	return MLX5_CAP_FLOWTABLE_NIC_RX(mdev, reformat_del_psp_transport);
-+}
-+
-+bool mlx5e_psp_rx_decap_is_active(struct mlx5e_priv *priv);
- void mlx5_accel_psp_fs_cleanup_rx_tables(struct mlx5e_priv *priv);
- void mlx5_accel_psp_fs_cleanup_tx_tables(struct mlx5e_priv *priv);
- int mlx5e_psp_register(struct mlx5e_priv *priv);
-@@ -50,6 +56,11 @@ void mlx5e_psp_unregister(struct mlx5e_priv *priv);
- int mlx5e_psp_init(struct mlx5e_priv *priv);
- void mlx5e_psp_cleanup(struct mlx5e_priv *priv);
- #else
-+static inline bool mlx5e_psp_rx_decap_is_active(struct mlx5e_priv *priv)
-+{
-+	return false;
-+}
-+
- static inline void mlx5_accel_psp_fs_cleanup_rx_tables(struct mlx5e_priv *priv) { }
- static inline void mlx5_accel_psp_fs_cleanup_tx_tables(struct mlx5e_priv *priv) { }
- static inline bool mlx5_is_psp_device(struct mlx5_core_dev *mdev)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 8be881065959..ac3c402d6412 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -4718,6 +4718,11 @@ static netdev_features_t mlx5e_fix_features(struct net_device *netdev,
- 		}
++	/* PSP sub-tests */
++	} else if (strcmp(testname, "psp_spi_diff") == 0) {
++		correct_payload[0] = PAYLOAD_LEN;
++		correct_payload[1] = PAYLOAD_LEN;
++		printf("different PSP SPI doesn't coalesce: ");
++		check_recv_pkts(rxfd, correct_payload, 2);
++	} else if (strcmp(testname, "psp_ver_diff") == 0) {
++		correct_payload[0] = PAYLOAD_LEN;
++		correct_payload[1] = PAYLOAD_LEN;
++		printf("different PSP version doesn't coalesce: ");
++		check_recv_pkts(rxfd, correct_payload, 2);
++	} else if (strcmp(testname, "psp_mixed") == 0) {
++		correct_payload[0] = PAYLOAD_LEN;
++		correct_payload[1] = PAYLOAD_LEN;
++		printf("PSP and cleartext don't coalesce: ");
++		check_recv_pkts(rxfd, correct_payload, 2);
+ 	} else {
+ 		error(1, 0, "Test case error: unknown testname %s", testname);
+ 	}
+@@ -1932,6 +2284,7 @@ static void parse_args(int argc, char **argv)
+ 		{ "ip6ip6", no_argument, NULL, 'E' },
+ 		{ "pppoev4", no_argument, NULL, 'p' },
+ 		{ "pppoev6", no_argument, NULL, 'P' },
++		{ "psp-assoc", required_argument, NULL, OPT_PSP_ASSOC },
+ 		{ "num-flows", required_argument, NULL, 'n' },
+ 		{ "rx", no_argument, NULL, 'r' },
+ 		{ "saddr", required_argument, NULL, 's' },
+@@ -1943,8 +2296,12 @@ static void parse_args(int argc, char **argv)
+ 	};
+ 	int c;
+ 
+-	while ((c = getopt_long(argc, argv, "46d:D:eEi:n:pPrs:S:t:ov", opts, NULL)) != -1) {
++	while ((c = getopt_long(argc, argv, "46d:D:eEi:n:pPrs:S:t:ov",
++			       opts, NULL)) != -1) {
+ 		switch (c) {
++		case OPT_PSP_ASSOC:
++			psp_parse_assoc(optarg);
++			break;
+ 		case '4':
+ 			proto = PF_INET;
+ 			ethhdr_proto = htons(ETH_P_IP);
+@@ -2034,6 +2391,12 @@ int main(int argc, char **argv)
+ 		error(1, 0, "Protocol family is not ipv4 or ipv6");
  	}
  
-+	if (mlx5e_psp_rx_decap_is_active(priv) && (features & NETIF_F_LRO)) {
-+		netdev_warn(netdev, "LRO is incompatible with PSP\n");
-+		features &= ~NETIF_F_LRO;
-+	}
++	if (psp_enabled && (ipip || ip6ip6 || pppoe))
++		error(1, 0, "--psp-assoc doesn't support ipip/ip6ip6/PPPoE");
 +
- 	if (MLX5E_GET_PFLAG(params, MLX5E_PFLAG_RX_CQE_COMPRESS)) {
- 		features &= ~NETIF_F_RXHASH;
- 		if (netdev->features & NETIF_F_RXHASH)
++	if (!strncmp(testname, "psp_", 4) && !psp_enabled)
++		error(1, 0, "test %s requires --psp-assoc", testname);
++
+ 	read_MAC(src_mac, smac);
+ 	read_MAC(dst_mac, dmac);
+ 
 -- 
 2.44.0
 
