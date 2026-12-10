@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918983;
-	b=MJTK6u2mcgAniFdHDJAhwoC3fkVwTSoMDVDuEnFkFq+1Abiwo33EaJ8hYxcGd2Ie0gsp
-	 cSQGBMOLGDBPeo3sZ/m6zSqUXSWYUrfEj79KeMFBeYg5XrQ+MQFwnmrQ8kZTxife+dQGm
-	 sxZpl+sA8L4MerN0rlXsKDRP6/E2sYRUC5JkJsFRTRtIDXfAWrG706xni95IRao+Y/NKL
-	 y/j3BYNI7tXa8vx4ysXjMRW95FlhPRLUlIMTfaIq/xOLA28IP8ggkaAqwmEaMf7knURnD
-	 /x4esalpSdNJtp8wYknouXS5eXzCO6+rPvmpZecJ/qjYzEg49JY1v5zpu9aGgfxZk1g==
+	t=1796918984;
+	b=ffNd6NVbFH1XYaw8xG69MIwW46GKfIwfO0PVjlZkGLwGTRJMDLjlVB9KY3nVl9DS69gN
+	 gu5qTi8/wPAm7Nml0qwhDb5F2xqHmYqOTJRuATxtrk66fA7UqSgF78I6PodHIfDO2ATOw
+	 qYh0cvRZvzjs8Czb1wQj1nDfC30GQB4vL8KXDWNMbbjvz17w8MLlgQo6dt5DHOmrDHP67
+	 EoaUx1zK/jN/L1HMS1UCt2OdBMiYwg8eDmYM1NKUdEz+gDjCE9ZrrzGQjGxDtQnXLz0qv
+	 +ABRkQXx/fiK53TwU9V2//3w14wHJeEqSJMkCFEtoNRu7HNdC1kFek69TKMeS4GJErQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918984;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tsEpv9g7eqOdsEWNu5ojT+dRmkBCxXCRgLUDkYDl39Q=;
-	b=HVoUlKl1aZC4hOivLCfGyzZsWlbVdzSs122/7dU9WV7p4igYzhPT44Was4audae80q/8
-	 0NDpAL846EL394yx5etREhyK5mQquLvXhUr5d/MzarrXBd9ffsTL2Nn39sM8ZhDwjpBLP
-	 8WPAB7b33OPSXPg+Lj+BeH+oiHSI9ReA2uCeo0tWgIuiw4Ir9DeC/fqUvX7BhzA4cfTcv
-	 iyS6bgQaDLGGXWm5YmknW/s2F7TPjlz17Zgj8xpvOmLJ7WKJrIWUTXUippUs4EQPnVYIK
-	 EVAXYbyshzAnALCXahViJThFWz+SZRHBWZDRQgCpPYjddD4AHLgpLmGnYH0TFNYtCeQ==
+	bh=yvXQVlpW1zJriN2X4a5s9IV5KCCORBDONKMM9IVBsMU=;
+	b=02SVo/ELCFGbVsnL2yb/YPDRWXe0gWRaqP3J4GGvfaoJI181Knb//96WeEeKoaqV1A62
+	 rFk+3vJKmnhASC30Gkgi8oiThwNW40WlW3mO9xlhZPIhKhQcefOQwVgC/yxcn/E/N3F01
+	 iHQ+Uwp41lovpwOJr86zrhEjmHM9PW6i3tkZMEPWhmf8AgbeLtEP8X2CMyb8+540koXTK
+	 +hrI+/7KJnZ/tdtRWk15shOQS9Ks9kthAreLzBkkkGi9oOAMU+NZWrfYpPTQGd7fx5FQt
+	 o+UKbdyj/egfSn+nh+8gHxqJj4pK6ArkHjy1XnnknDE/KiodsmSpKD9PtaoRL8lU7Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeqCTnAk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxSSytq3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D48606A32D
-	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 16:09:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E69F606A31A
+	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 16:09:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeqCTnAk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F531F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxSSytq3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E44A71F00936;
 	Thu, 10 Dec 2026 16:09:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918983;
-	bh=tsEpv9g7eqOdsEWNu5ojT+dRmkBCxXCRgLUDkYDl39Q=;
+	s=k20260515; t=1796918984;
+	bh=yvXQVlpW1zJriN2X4a5s9IV5KCCORBDONKMM9IVBsMU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GeqCTnAk09wYOxFnmDhQl5fK7Vv7TALuIuVPMroxhn4gHWa3/2g2oYPyb7HHNmw+x
-	 Xzos/CPvGe1VmRYxozkc/5iCI8Pkyf1z2qC4E0tuf7x8krWeStLPd8hXpzmofjprAO
-	 D8nzYzFkf6VUaQ6H5L+73iaBaDULZGKrpCwQhLPl6oY+yCl4MVXsYDQXNjKhpPpBRu
-	 3lxIrPbjOk0EX0gjosgzBKtURQpA0j85j4plaSVCDexqBXNWjkOpehKFC6xjxRhybb
-	 T9/4dRjeTTzuw7NpHo9vOKkaoUcA9U0waOeXRNm5+dbhDkb0o28OQjVo93I34FmxZu
-	 xkdg3lOK3C2yw==
-Message-ID: <sashiko-outbox-261553@kernel.org>
+	b=DxSSytq3Tn2EUAqVqvu8PSZ5P7KulptbZ90S1W4adNlTeUGzP0cZz4M8Og7hiDaZI
+	 p0CLzonrSBKzcGE9lQO/Wq4gb3sgFxm2cGQ0HnCk5n6j5X38ns/d+J+WY+oqZrstZs
+	 gBjs3McZRcDsR96xTk/wWryiLhaBA43lY01fmL/6i7Akl8Rj4grPu133AIQ1645p74
+	 0BET4UBVe6578EHvBQDjB0cu73McZE9etEn86frDdEYqZsmQZfLCCyD1tm/+tqZI46
+	 QgEsIznanEZnjJ8Q/wrj94cpZGmdGFZQTsNua3kNAIWynhXVyt0Ml4cPIuJAHu/hxL
+	 8r5CnJSHShLpg==
+Message-ID: <sashiko-outbox-261555@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v4 4/6] selftests: forwarding: tc_flower: test
- the GTP-U TEID key
+Subject: Re: [PATCH net-next v4 6/6] docs: networking: describe GTP-U TEID
+ partitioning in TC queue filtering
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexandre Cassen" <acassen@corp.free.fr>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261209160921.274900-5-acassen@corp.free.fr>
+In-Reply-To: <20261209160921.274900-7-acassen@corp.free.fr>
 References: <20261209160921.274900-1-acassen@corp.free.fr>
- <20261209160921.274900-5-acassen@corp.free.fr>
+ <20261209160921.274900-7-acassen@corp.free.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -61,74 +61,49 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:09:42 +0000
+Date: Thu, 10 Dec 2026 16:09:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests: forwarding: missing handle 101 cleanup in
-  match_gtpu_teid_test()
-- [Low] selftests: tc_flower: match_gtpu_teid_test() bypasses
-  log_test_skip()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] docs: networking: off-by-one channel count wording for 0-based
+  RX queues
 --
 
-commit 4d912e5e38af8ac134905beea27aa2c049620f17
+commit 17704c99186d3abc367cec768199546f7d807ff0
 Author: Alexandre Cassen <acassen@corp.free.fr>
 
-selftests: forwarding: tc_flower: test the GTP-U TEID key
+docs: networking: describe GTP-U TEID partitioning in TC queue filtering
 
-This commit adds a GTP-U TEID matching test case to tc_flower.sh,
-covering masked and exact TEID matches as well as rejecting a TEID
-filter without UDP destination port 2152.
+This commit documents GTP-U TEID partitioning with TC flower filters in
+tc-queue-filters.rst, including the UDP destination port requirement and
+mlx5 behavior when reducing the channel count.
 
-> diff --git a/tools/testing/selftests/net/forwarding/tc_flower.sh b/tools/=
-testing/selftests/net/forwarding/tc_flower.sh
-> index b58909a931129..9fbfb8b29deb3 100755
-> --- a/tools/testing/selftests/net/forwarding/tc_flower.sh
-> +++ b/tools/testing/selftests/net/forwarding/tc_flower.sh
-
+> diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentatio=
+n/networking/tc-queue-filters.rst
+> index 6b417092276f6..c664dda417546 100644
+> --- a/Documentation/networking/tc-queue-filters.rst
+> +++ b/Documentation/networking/tc-queue-filters.rst
+> @@ -35,3 +35,20 @@ queues and/or a single queue are supported as below:
 [ ... ]
-
-> @@ -280,6 +281,63 @@ match_vlan_test()
->  	log_test "VLAN match ($tcflags)"
->  }
-> =20
-> +match_gtpu_teid_test()
-> +{
-
-[ ... ]
-
-> +	if [[ $ret -ne 0 ]]; then
-> +		echo "SKIP: tc or the kernel lacks the GTP-U TEID key"
-> +		return 0
-> +	fi
+> +  # GTP-U TEIDs whose two top bits are 01 go to queue 1
+> +  tc filter add dev eth0 ingress protocol ip flower skip_sw \
+> +      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
+> +      action skbedit queue_mapping 1 skip_sw
+> +
+> +The gtpu_teid key requires UDP destination port 2152.
+> +
+> +Reducing the number of channels below the queue of a filter drops the
+> +traffic of that filter on mlx5 devices until the channel returns.
 
 [Severity: Low]
-Should this call log_test_skip() instead of echoing a skip message and
-returning 0?
+Should this say "to or below" instead of "below" since RX queue indices
+are 0-based?
 
-Without log_test_skip(), EXIT_STATUS stays at ksft_pass instead of
-ksft_skip, so kselftest/runner.sh reports a pass when tc or the kernel
-lacks gtpu_teid support.  Calling log_test_skip "GTP-U TEID match
-($tcflags)" with the skip reason fixes the exit status and output.
-
-> +
-> +	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
-> +		$tcflags ip_proto udp gtpu_teid 300 action drop 2> /dev/null
-> +	check_fail $? "Accepted a TEID without UDP destination port 2152"
-> +
-> +	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
-> +		$tcflags ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 \
-> +		action drop
-
-[Severity: Low]
-Should pref 1 handle 101 be deleted after check_fail in case the negative
-test unexpectedly installs the filter?
-
-check_fail() only records the failure in RET and continues, so the next
-tc filter add reuses pref 1 handle 101 and fails with -EEXIST.  The
-remaining packet checks then run against the unintended gtpu_teid 300
-rule instead of the masked 256/0xf00 rule.
+mlx5e_rx_res_channels_activate() only reactivates direct RQTs for
+indices 0 through nch - 1, leaving channel nch redirected to
+res->drop_rqn.  For the queue_mapping 1 example above, reducing the
+channel count to 1 already drops matching traffic (and 0 is rejected).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209160921.2749=
-00-1-acassen@corp.free.fr?part=3D4
+00-1-acassen@corp.free.fr?part=3D6
