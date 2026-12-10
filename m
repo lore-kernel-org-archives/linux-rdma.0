@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935035;
-	b=VMd6/bHSFZY4DJV+4qnsl48eAqjThxTz5zBMIadSLITEDtINXQUF1NNK6W5Yqla8wPML
-	 vtcmH3C7bwCxQsl9DBC7zhS1EI0I6H5y3vSI+cjWO7EangvRbOzeE3YnWFORWCZxcKh3W
-	 oYoZLt1IkScgsoq3KRmD1qiZJ+ceGghHumIcRTTma+TzK2x1XC9lEQGmy1MbB+piuPSVv
-	 sO1Zf6HEN/txBzWA1HmT70BzYtsSTCzt9y87wpn4CgaR4Rwb2lkJ3E2/OB8yhQDYXlCzs
-	 bWXDKAIiQi3JjhefaWMdHFx3Lu5tJTMuUTfcBNW7Jk85+P9hZer10zcSlc7lTKSF5QA==
+	t=1796935038;
+	b=qjr1BbIgdlzv3x7oz1yRDYxAjKbMpQ2WZ6oX2ENKBgf6JIuHkgElsynNX/Sm14JwsFy8
+	 0FamrWSayPwUrVfHDPIzzRKpMw5wiEZnL4QQd90JBoPwIyq2yk/ME5h7G0bugQACSrPSZ
+	 OrQUzWMZvfmIlbNB3L0cy/A78X5mCH2j1TVP+Hps0Iq3Uvll9Ow6WW/iWnXv892H1Iryt
+	 3WiezAP7O81iY4ErLpeG1eNPXXkwuhyvfszKaeua1Z7azJakR9lf8uGzIGTGr+fayWJyO
+	 FU3hcANNutHJ2VTPtPkD8pAiMOaHdQyYBr5rkTxklUO8BYwhQ5jzKWgu2hHrHCgFT6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935038;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vICYMt5P2Nt4KaQlNEjir5fLSJVtXL5X85eVcs2+Rww=;
-	b=a64iJzyJLyoNsfYPSc+K3mONW0zr1S+eIhT8gq2ogLhElg3oDUVCakn8WHAejpzuLauD
-	 hr76K6gNlziNk5WVEMWJLZ+O46ib+H37tcIaKtypAk/t3VISe4wfmlkAKsJ0nOvxANqGl
-	 wJORhoTa/0h+N8+cYjUssVvzzuU7sMJL/8Urk1shQvz3j70bEbLb/te3MJhwL3jNkdJPG
-	 KM0vpmwxVdzOZjG09b2tYrl6Gh0l9IKCm8/2kQZOQMahS9r3wq3YVezVRYsPFoa3DS8Cm
-	 cRw1U89zFdKhTVzUClCRN+DxrQglrhqZvjSpyGTf3l7RwUhtTiKhVGdHywcTLWPRdPw==
+	bh=NIo/0M21Yt5IiIa7R36ZamD7YXfai8R/82tJ/flgGrk=;
+	b=5YDPljQOBszGdOVDmc34IUm82ndNJjfkytBO5xpvIDNnHMiFsH/lUtiZT96eAZLPjTBk
+	 7z7oNxuUFn6MAbUjTI5BOAxr5zCVYJqQ9RGswLFu8uwZv94mP2HEymfP/p+VD48Iw27ge
+	 1N7wGjlewG65GwMV7tN09qpx9hNUhEL9tkjdHJuT1xVwPQHlkz79DOhEF9sg6yaGb5qgz
+	 lSkhlJIEKiQB9gLEEsDnH+69ZalRpgJ4xUMc7BKWk2UdyNUDrYztjrL8ca+3uleMXTcId
+	 mTF4Sxt4VCfHOzO+RSvqO6obh5qm5pEgqWPUkCZwm/+7m0dT6krkyNbsb39XqhX1vsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjHiphfX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z9Sk6/bx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B999D606A691;
-	Thu, 10 Dec 2026 20:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421EA606A6AF;
+	Thu, 10 Dec 2026 20:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjHiphfX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84FAF1F00A13;
-	Thu, 10 Dec 2026 20:37:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9Sk6/bx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 019CE1F00A13;
+	Thu, 10 Dec 2026 20:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935035;
-	bh=vICYMt5P2Nt4KaQlNEjir5fLSJVtXL5X85eVcs2+Rww=;
+	s=k20260515; t=1796935037;
+	bh=NIo/0M21Yt5IiIa7R36ZamD7YXfai8R/82tJ/flgGrk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KjHiphfX4LcUmua7sfrwNuUaRkNhUfK0WyWI8SXML54UVfa9NWbE0QEC/HdkOkxLl
-	 Wcwo+6CorCxBUOvxwjmGKi1AT2NUf8amSdzplJFIc78HEzrGiLpETDHyGH49LeGHue
-	 ObVlniiMQuEqA9y9ePKNWefHiZUgrlzy7hA5MklSPc+g8Ljh9vFTKI6slDuuUsITo7
-	 WKBNmRGExhxAIpPWoA6zZHX+sUOmE/oGLs6DPk0tcz7jiaHU8rQE94/33r9mJ4p3YM
-	 tMVPqoNa9GMKZ7ane59UgVf3FOAJNi0JC9Q55MfmVl/caZXm3wanp3lB2EIcF+i7H5
-	 ZgSgyBmmlReuA==
-Subject:
- Re: [PATCH net-next V5 4/7] net/mlx5e: psp: Decapsulate RX PSP packets in HW
+	b=Z9Sk6/bxuBzXR4OR90z8E7QNjObM8SauUuuSVChK8Ko2pqz0D7l9VK+8GSPMJYSmX
+	 94ZleSB48kzSdELjdIK41baffUCplUiSmfkV8HrV6P/SqlLa/rsCE+Q8heUAFyZNQt
+	 5z3d/TT3SdCnijS32U2+cxvWbrnZGTNgF7A5/rtVCydUMuBrpvqo9xJB8/DAZoLCvA
+	 ByF2sp62VpRoGLK87+0ILE7wdNKzch+aNTMuoicPIeI2hWjH/MiNFBlq6mUAlHGCYD
+	 nnvO/yIWU4lVw+4W01Jv/3353D7hkdODzxpG2rddATf5Edgq0Km7iHq4qec3nkzu2j
+	 VcBwVLeieWGbw==
+Subject: Re: [PATCH net-next V5 5/7] selftests: drv-net: psp: Extract shared
+ helpers into psp_lib.py
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -54,10 +54,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
  shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
  sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com, witu@nvidia.com
-Date: Thu, 10 Dec 2026 20:37:13 +0000
-Message-ID: <179693503309.3148.5264159139168720576@kernel.org>
-In-Reply-To: <20261207203614.1309090-5-tariqt@nvidia.com>
-References: <20261207203614.1309090-5-tariqt@nvidia.com>
+Date: Thu, 10 Dec 2026 20:37:15 +0000
+Message-ID: <179693503551.3148.14189358281466008519@kernel.org>
+In-Reply-To: <20261207203614.1309090-6-tariqt@nvidia.com>
+References: <20261207203614.1309090-6-tariqt@nvidia.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,10 +71,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -82,401 +82,153 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] mlx5e_fix_features() now drops NETIF_F_LRO while
-  mlx5e_psp_rx_decap_is_active(priv) is true, which means…
-- [Medium] One capability bit, MLX5_CAP_FLOWTABLE_NIC_RX(mdev,
-  reformat_del_psp_transport) via mlx5e_psp_rx_decap_supported(), turns…
-- [Low] The commit message attributes the SPI copy to the wrong steering
-  table.
-- [Low] net/mlx5e: accel_psp_fs_rx_decap_ft_create() omits autogroup
-  max_num_groups
+- [Medium] The refactor in tools/testing/selftests/drivers/net/psp.py is
+  incomplete.
+- [Low] The commit message says the 'logic for requiring a psp version'
+  was put into the shared psp_lib.py.
+- [Low] The docstring of `_establish_psp_conn()` in
+  tools/testing/selftests/drivers/net/psp.py (line 487) still says…
 
 --
 
-net/mlx5e: psp: Decapsulate RX PSP packets in HW
+selftests: drv-net: psp: Extract shared helpers into psp_lib.py
 
-This commit adds a PSP decap steering table between the PSP check and rx
-tables. PSP packets without header extensions are now decapsulated in HW,
-which lets HW GRO work on them. Packets with extensions still take the SW
-decap path, unsupported PSP versions are dropped, and LRO is made mutually
-exclusive with PSP when HW decap is supported.
+This patch moves init_psp_dev(), make_lo_conn() and a require_version()
+helper out of psp.py into a new psp_lib.py, so a second PSP test file can
+share them. psp.py now imports the helpers, and psp_lib.py is added to
+TEST_FILES.
 
-> Refactor PSP to decapsulate ingress packets in HW by adding a decap
-> steering table between the PSP check and rx tables, containing:
-> - one rule per supported PSP version, for PSP headers without
->   extensions (hdr_ext_len == 1), which:
->   - copies SPI into REG_B (which ends up as cqe.ft_metadata)
-
-[Severity: Low]
-Is this description accurate? The decap rules built in
-accel_psp_fs_rx_decap_ft_create() only reformat, set the flow_tag and
-forward:
-
-    flow_act.action = MLX5_FLOW_CONTEXT_ACTION_PACKET_REFORMAT |
-                      MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-    flow_act.pkt_reformat = reformat;
-
-The SPI copy (PSP_HEADER_1 -> METADATA_REG_B) is attached to the decrypt
-rule in accel_psp_fs_rx_decrypt_ft_create() through fs->decrypt_modify_hdr.
-That rule matches every UDP packet to PSP_DEFAULT_UDP_PORT. This includes
-packets with extension headers and packets that the check or decap tables
-later drop.
-
-The message also leaves out one change. When HW decap is supported, the
-decrypt rule no longer sets the MLX5E_ACCEL_FLOW_TAG_PROTO_PSP flow_tag,
-so the PSP marker comes only from the decap table rules.
-
-Could the commit message say where the SPI copy and the flow_tag are
-actually set?
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-> index 0999755b3d92c..01cbffc46550a 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-
-[ ... ]
-
-> @@ -527,6 +768,7 @@ static int accel_psp_fs_rx_create(struct mlx5e_psp_fs *fs,
->  				  struct netlink_ext_ack *extack)
->  {
->  	struct mlx5_ttc_table *ttc = mlx5e_fs_get_ttc(fs->fs, false);
-> +	bool decap = mlx5e_psp_rx_decap_supported(fs->mdev);
->  	int i, err;
+> diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
+> index 67577f722b3b8..da0e697e08cb5 100755
+> --- a/tools/testing/selftests/drivers/net/psp.py
+> +++ b/tools/testing/selftests/drivers/net/psp.py
+> @@ -11,7 +11,7 @@ import struct
+>  import termios
+>  import time
 >  
->  	err = mlx5e_accel_block_tc_offload(fs->mdev);
-> @@ -541,11 +783,30 @@ static int accel_psp_fs_rx_create(struct mlx5e_psp_fs *fs,
->  		goto err_unblock_tc;
->  	}
->  
-> +	/* Without HW decap, all PSP packets are decapsulated in SW. */
-> +	if (decap) {
-> +		err = accel_psp_fs_rx_decap_ft_create(fs, &fs->decap);
-> +		if (err) {
-> +			NL_SET_ERR_MSG(extack,
-> +				       "Failed creating RX decap steering table");
-> +			goto err_ft;
-> +		}
-> +	}
-> +
->  	err = accel_psp_fs_rx_check_ft_create(fs, &fs->check);
->  	if (err) {
->  		NL_SET_ERR_MSG(extack,
->  			       "Failed creating RX check steering table");
-> -		goto err_ft;
-> +		goto err_decap_ft;
-> +	}
-> +
-> +	if (decap) {
-> +		err = accel_psp_fs_rx_spi_modify_hdr_alloc(fs);
-> +		if (err) {
-> +			NL_SET_ERR_MSG(extack,
-> +				       "Failed allocating RX SPI copy action");
-> +			goto err_check_ft;
-> +		}
->  	}
+> -from contextlib import contextmanager
+> +from psp_lib import init_psp_dev, make_lo_conn, require_version
 
 [Severity: Medium]
-Is one capability bit enough to cover everything this layout needs?
-mlx5e_psp_rx_decap_supported() only checks:
+Do some call sites in psp.py still use the old underscore names? After
+this patch only init_psp_dev and make_lo_conn are bound. The block between
+assoc_twice() and data_send_bad_key() does not seem to have been converted.
 
-    MLX5_CAP_FLOWTABLE_NIC_RX(mdev, reformat_del_psp_transport)
+These functions still call _init_psp_dev(cfg):
 
-The HW decap path also relies on two other things:
+  _data_basic_send()
+  rekey_rx_incomplete()
+  rekey_tx_incomplete()
+  rekey_rx_version_mismatch()
+  rekey_tx_version_mismatch()
+  rekey_rx_basic()
+  rekey_tx_basic()
+  rekey_both_sides()
 
-- NIC RX matching on the misc6 psp_version and psp_hdr_ext_len fields,
-  in setup_fte_psp_version()
-- a modify header COPY from MLX5_ACTION_IN_FIELD_PSP_HEADER_1 into
-  METADATA_REG_B, in accel_psp_fs_rx_spi_modify_hdr_alloc()
+rekey_rx_incomplete() and rekey_tx_incomplete() also still use
+_make_lo_conn():
 
-No capability check covers either of these.
+def rekey_rx_incomplete(cfg):
+    ...
+    _init_psp_dev(cfg)
 
-psp_hdr_ext_len also came into the ifc in a later commit (12da9ec44209
-"net/mlx5: Add PSP header extension length match field") than
-reformat_del_psp_transport and psp_version (bee40a7d0bd1).
+    with _make_lo_conn() as s:
 
-Firmware could advertise the reformat bit but reject the misc6 match or
-the PSP_HEADER_1 copy. In that case mlx5_add_flow_rules() or
-mlx5_modify_header_alloc() fails, accel_psp_fs_rx_create() unwinds, and
-accel_psp_fs_create() fails. PSP then can't be enabled at all on a device
-that ran PSP with the SW decap path before this patch.
+With the local definitions removed, won't each of these tests raise
+NameError on its first line?
 
-Could the code check those capabilities too? Or could it fall back to the
-SW decap layout when the decap table or the SPI copy can't be created?
+data_basic_send, rekey_rx_basic, rekey_tx_basic and rekey_both_sides are
+listed explicitly in main():
 
-A related question about the commit message. It says the reformat
-"recomputes iph->tot_len" and "recomputes IP checksum". PSP4 and PSP6
-traffic share the decap table: both decrypt tables forward to
-fs->check.ft, and the check table forwards to fs->decap.ft.
+    cases = [data_basic_send, data_mss_adjust,
+             rekey_rx_basic, rekey_tx_basic, rekey_both_sides]
 
-Does the REMOVE_PSP_TRANSPORT reformat also update the IPv6 payload_len?
-If so, could the message describe that case?
+The other rekey_* tests are picked up through the rekey_ case prefix. So
+every variant of these tests would fail on any PSP-capable device.
 
-[ ... ]
+This also seems to contradict the commit message:
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> index 8be8810659596..ac3c402d6412a 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> @@ -4718,6 +4718,11 @@ static netdev_features_t mlx5e_fix_features(struct net_device *netdev,
->  		}
->  	}
->  
-> +	if (mlx5e_psp_rx_decap_is_active(priv) && (features & NETIF_F_LRO)) {
-> +		netdev_warn(netdev, "LRO is incompatible with PSP\n");
-> +		features &= ~NETIF_F_LRO;
-> +	}
-> +
+    No functional change for psp.py.
 
-[Severity: Medium]
-What re-runs feature resolution when PSP is toggled?
-mlx5e_psp_rx_decap_is_active() depends on priv->psp->fs->decap.ft.
-mlx5e_psp_set_config() creates and destroys that table:
-
-    netdev_lock(priv->netdev);
-    if (!psp_enabled && enable_psp)
-        err = accel_psp_fs_create(priv, extack);
-    else if (psp_enabled && !enable_psp)
-        accel_psp_fs_destroy(priv);
-    netdev_unlock(priv->netdev);
-
-mlx5_accel_psp_fs_cleanup_rx_tables() destroys it too. None of these
-paths call netdev_update_features() or schedule mlx5e_update_features().
-
-For example, with PSP active, "ethtool -K <dev> lro on" puts LRO in
-wanted_features and this check strips it. If PSP is then disabled through
-the PSP netlink family, LRO stays off ("off [requested on]"). It stays off
-until some unrelated event calls netdev_update_features().
-
-The XDP and hwtstamp constraints in this function are followed by a
-features update. For example, mlx5e_xdp_set() does:
-
-    /* Need to fix some features. */
-    if (!err)
-        netdev_update_features(netdev);
-
-The XSK refcnt constraint has the same gap, so not every constraint here
-follows this pattern.
-
-mlx5e_psp_set_config() runs under the netdev instance lock without RTNL,
-and __netdev_update_features() asserts RTNL. Would this need a deferred
-update such as mlx5e_update_features()?
+The same stale references are still there at the end of the series, after
+"selftests: drv-net: Add PSP HW GRO conformance tests". No later patch in
+the series seems to fix this.
 
 [ ... ]
 
-> @@ -403,6 +432,181 @@ int accel_psp_fs_rx_check_ft_create(struct mlx5e_psp_fs *fs,
->  	return err;
->  }
+> @@ -203,34 +192,13 @@ def _get_stat(cfg, key):
+>  # Test case boiler plate
+>  #
 >  
-> +static
-> +void accel_psp_fs_rx_decap_ft_destroy(struct mlx5e_psp_fs *fs,
-> +				      struct mlx5e_psp_rx_decap_table *decap)
-> +{
-> +	int i;
-> +
-> +	accel_psp_fs_del_flow_rule(&decap->unsupported_rule);
-> +	for (i = 0; i < MLX5E_PSP_NUM_SUPPORTED_VERSIONS; i++) {
-> +		accel_psp_fs_del_flow_rule(&decap->ext_rule[i]);
-> +		accel_psp_fs_del_flow_rule(&decap->rule[i]);
-> +	}
-> +	if (decap->reformat) {
-> +		mlx5_packet_reformat_dealloc(fs->mdev, decap->reformat);
-> +		decap->reformat = NULL;
-> +	}
-> +	accel_psp_fs_destroy_flow_group(&decap->drop_group);
-> +	accel_psp_fs_destroy_ft(&decap->ft);
-> +}
-> +
-> +/* Match a PSP version and, with @no_ext, a PSP header without extensions. */
-> +static void setup_fte_psp_version(struct mlx5_flow_spec *spec, u8 version,
-> +				  bool no_ext)
-> +{
-> +	void *misc_c, *misc_v;
-> +
-> +	memset(spec, 0, sizeof(*spec));
-> +	spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_6;
-> +	misc_c = MLX5_ADDR_OF(fte_match_param, spec->match_criteria,
-> +			      misc_parameters_6);
-> +	misc_v = MLX5_ADDR_OF(fte_match_param, spec->match_value,
-> +			      misc_parameters_6);
-> +	MLX5_SET_TO_ONES(fte_match_set_misc6, misc_c, psp_version);
-> +	MLX5_SET(fte_match_set_misc6, misc_v, psp_version, version);
-> +	if (no_ext) {
-> +		MLX5_SET_TO_ONES(fte_match_set_misc6, misc_c, psp_hdr_ext_len);
-> +		MLX5_SET(fte_match_set_misc6, misc_v, psp_hdr_ext_len,
-> +			 PSP_HDRLEN_NOOPT);
-> +	}
-> +}
-> +
-> +/* Decapsulated packets continue to the rx table.
-> + * Packets with PSP header extensions are not decapsulated.
-> + * Unsupported PSP versions are dropped, per the PSP spec.
-> + */
-> +static
-> +int accel_psp_fs_rx_decap_ft_create(struct mlx5e_psp_fs *fs,
-> +				    struct mlx5e_psp_rx_decap_table *decap)
-> +{
-> +	struct mlx5_pkt_reformat_params reformat_params = {};
-> +	struct mlx5_flow_table_attr ft_attr = {};
-> +	struct mlx5_flow_destination dest = {};
-> +	struct mlx5_core_dev *mdev = fs->mdev;
-> +	struct mlx5_pkt_reformat *reformat;
-> +	struct mlx5_flow_handle *rule;
-> +	struct mlx5_flow_spec *spec;
-> +	int i, err = 0;
-> +
-> +	spec = kvzalloc_obj(*spec);
-> +	if (!spec)
-> +		return -ENOMEM;
-> +
-> +	/* Create FT */
-> +	ft_attr.max_fte = 1 + 2 * MLX5E_PSP_NUM_SUPPORTED_VERSIONS;
-> +	ft_attr.level = MLX5E_ACCEL_FS_PSP_DECAP_FT_LEVEL;
-> +	ft_attr.prio = MLX5E_NIC_PRIO;
-> +	ft_attr.flags = MLX5_FLOW_TABLE_TUNNEL_EN_REFORMAT;
-> +	ft_attr.autogroup.num_reserved_entries = 1;
-> +	err = accel_psp_fs_create_ft(fs, &ft_attr, &decap->ft);
-> +	if (err) {
-> +		mlx5_core_err(mdev, "fail to create psp decap rx ft err=%d\n",
-> +			      err);
-> +		goto out_spec;
-> +	}
-> +
-> +	/* Create drop group */
-> +	err = accel_psp_fs_create_miss_group(decap->ft, &decap->drop_group);
-> +	if (err) {
-> +		mlx5_core_err(mdev,
-> +			      "fail to create psp decap rx drop_group err=%d\n",
-> +			      err);
-> +		goto out_err;
-> +	}
-> +
-> +	/* Add default drop rule */
-> +	err = accel_psp_add_drop_rule(decap->ft, NULL, fs->rx_bad_counter,
-> +				      &decap->unsupported_rule);
-> +	if (err) {
-> +		mlx5_core_err(mdev,
-> +			      "fail to create psp decap unsupported versions drop rule err=%d\n",
-> +			      err);
-> +		goto out_err;
-> +	}
-> +
-> +	/* pkt_reformat: decap PSP transport */
-> +	reformat_params.type = MLX5_REFORMAT_TYPE_REMOVE_PSP_TRANSPORT;
-> +	reformat = mlx5_packet_reformat_alloc(mdev, &reformat_params,
-> +					      MLX5_FLOW_NAMESPACE_KERNEL);
-> +	if (IS_ERR(reformat)) {
-> +		err = PTR_ERR(reformat);
-> +		mlx5_core_err(mdev,
-> +			      "fail to alloc psp decap reformat err=%d\n",
-> +			      err);
-> +		goto out_err;
-> +	}
-> +	decap->reformat = reformat;
-> +
-> +	dest.type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
-> +	dest.ft = fs->rx.ft;
-> +
-> +	for (i = 0; i < MLX5E_PSP_NUM_SUPPORTED_VERSIONS; i++) {
-> +		u8 version = psp_supported_versions[i];
-> +		struct mlx5_flow_act flow_act = {};
-> +
-> +		/* match(version, no ext) => decap, fwd to the rx table */
-> +		setup_fte_psp_version(spec, version, true);
-> +
-> +		/* Set the PSP decap marker and version in the flow tag. */
-> +		spec->flow_context.flags = FLOW_CONTEXT_HAS_TAG;
-> +		spec->flow_context.flow_tag =
-> +			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-> +				   MLX5E_ACCEL_FLOW_TAG_PROTO_PSP_DECAP) |
-> +			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PSP_VER_MASK, version);
-> +
-> +		flow_act.action = MLX5_FLOW_CONTEXT_ACTION_PACKET_REFORMAT |
-> +				  MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-> +		flow_act.pkt_reformat = reformat;
-> +
-> +		rule = mlx5_add_flow_rules(decap->ft, spec, &flow_act, &dest,
-> +					   1);
-> +		if (IS_ERR(rule)) {
-> +			err = PTR_ERR(rule);
-> +			mlx5_core_err(mdev,
-> +				      "fail to create psp decap rule err=%d\n",
-> +				      err);
-> +			goto out_err;
-> +		}
-> +		decap->rule[i] = rule;
-> +	}
-> +
-> +	/* Added after the decap rules, which thus take precedence. */
-> +	for (i = 0; i < MLX5E_PSP_NUM_SUPPORTED_VERSIONS; i++) {
-> +		u8 version = psp_supported_versions[i];
-> +		struct mlx5_flow_act flow_act = {};
-> +
-> +		/* match(version) => fwd to the rx table without decap */
-> +		setup_fte_psp_version(spec, version, false);
-> +
-> +		/* Set the PSP marker in the flow tag. */
-> +		spec->flow_context.flags = FLOW_CONTEXT_HAS_TAG;
-> +		spec->flow_context.flow_tag =
-> +			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-> +				   MLX5E_ACCEL_FLOW_TAG_PROTO_PSP);
-> +
-> +		flow_act.action = MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-> +
-> +		rule = mlx5_add_flow_rules(decap->ft, spec, &flow_act, &dest,
-> +					   1);
-> +		if (IS_ERR(rule)) {
-> +			err = PTR_ERR(rule);
-> +			mlx5_core_err(mdev,
-> +				      "fail to create psp no decap rule err=%d\n",
-> +				      err);
-> +			goto out_err;
-> +		}
-> +		decap->ext_rule[i] = rule;
-> +	}
-> +	goto out_spec;
-> +
-> +out_err:
-> +	accel_psp_fs_rx_decap_ft_destroy(fs, decap);
-> +out_spec:
-> +	kvfree(spec);
-> +	return err;
-> +}
-> +
->  static void
->  accel_psp_fs_rx_decrypt_ft_destroy(struct mlx5e_psp_fs *fs,
->  				   struct mlx5e_psp_rx_decrypt_table *decrypt)
+> -def _init_psp_dev(cfg, use_psp_ifindex=False):
+> -    if not hasattr(cfg, 'psp_dev_id'):
+
+[ ... ]
 
 [Severity: Low]
-Should this table also set ft_attr.autogroup.max_num_groups?
+This isn't a bug, but the docstring of _establish_psp_conn() in psp.py
+still names the removed helper:
 
-accel_psp_fs_rx_decap_ft_create() leaves it at 0, so
-mlx5_create_auto_grouped_flow_table() sets
-ft->autogroup.required_groups to 0. That makes this check in
-alloc_auto_flow_group() always false:
+def _establish_psp_conn(cfg, version, ipver=None):
+    """Establish a PSP connection and return after key exchange
 
-    if (ft->autogroup.num_groups < ft->autogroup.required_groups)
-        group_size = ft->autogroup.group_size;
+    Requires _init_psp_dev() to have been called first.
+    """
 
-group_size then falls back to 1.
+Should this now say init_psp_dev()? It is unchanged at the end of the
+series.
 
-The two decap rules share the same match criteria (psp_version plus
-psp_hdr_ext_len). The two ext rules also share theirs (psp_version
-only). With 1-entry groups, the second rule in each loop gets
--ENOSPC in try_add_to_existing_fg(). Each time, a new auto group is
-created with the same mask. The table ends up with four 1-entry
-groups plus drop_group, instead of two shared groups plus
-drop_group.
+[ ... ]
 
-Rule ordering still works, because mlx5_ft_pool_get_avail_sz()
-rounds the table size up. The extra groups still cost something:
+> diff --git a/tools/testing/selftests/drivers/net/psp_lib.py b/tools/testing/selftests/drivers/net/psp_lib.py
+> new file mode 100644
+> index 0000000000000..9e31047963e41
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/psp_lib.py
+> @@ -0,0 +1,70 @@
 
-- two extra CREATE_FLOW_GROUP/DESTROY_FLOW_GROUP firmware commands
-- extra flow group lookups on the RX path for AES-GCM-256 packets,
-  packets with extension headers, and unsupported versions
+[ ... ]
 
-The sibling tables in accel_psp_fs_rx_check_ft_create() and
-accel_psp_fs_rx_decrypt_ft_create() both set max_num_groups. Was
-ft_attr.autogroup.max_num_groups = 2 intended here as well?
+> +def require_version(cfg, version):
+> +    """Skip unless the device supports a PSP version.
+> +
+> +    Version 0 is required by the spec, so it never skips.  Before
+> +    skipping, check that the kernel rejects the unsupported version
+> +    properly - this is the only coverage that path gets.
+> +    """
+
+[Severity: Low]
+The commit message says the logic for requiring a psp version moves into
+the shared lib. However, psp.py imports require_version and never calls
+it. Was the plan to convert the existing copies in psp.py?
+
+psp.py still has three local versions of this logic, and they behave
+differently.
+
+_require_version() is kept. It only skips, without the EOPNOTSUPP check.
+rekey_rx_version_mismatch() and rekey_tx_version_mismatch() still use it.
+
+_establish_psp_conn() keeps an inline copy that matches the new
+require_version():
+
+    if version:
+        name = cfg.pspnl.consts["version"].entries_by_val[version].name
+        if name not in cfg.psp_info['psp-versions-cap']:
+            with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
+                with ksft_raises(NlError) as cm:
+    ...
+
+_data_basic_send_netkit_psp_assoc() keeps another inline copy that only
+skips.
+
+_establish_psp_conn() still exercises the EOPNOTSUPP path. Is "this is
+the only coverage that path gets" in the docstring above accurate?
+
+pylint or ruff may also flag the unused require_version import. At the
+end of the series psp.py still does not call require_version(). Only
+psp_gro.py calls it.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203614.1309090-1-tariqt%40nvidia.com
