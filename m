@@ -1,125 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.62
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796932763;
-	b=0073u+mA5wMwdRGU7BHhYgidtRX6TvN/eSNcxVju40kpIR+RYra/RGXvrUjmidlJXLc7
-	 nM1mpczj0R2W946hXkyS71jE+Lpp2LAiR4fWpcHoyWSBhBWd0CC8JbVPIwT44Y3limaPI
-	 kxHBcXbUeV6Z53twtvFx4z73BGKWYfGOTvUOYBAi7MTqPM9Bg0gcMf0qnFw9t4X6g4U/e
-	 hlvFerM2DlM7vTAGHbOk7pKrnsRJd0FCiRlVT550EF9DvNxswMbjD2FBxvS9XlDFQjjnF
-	 XSUSTxcwl9RZ2rrmjleMOBN26VMssLrYPiFxOzRizXIou5Xx1dIRJkXYP1wcbiIKu2w==
+	t=1796933455;
+	b=a2Caz6Dbp9RQQUgUUGV3iHeavSXO8sC8wUy35VrCGdeW7IuQyizp49dlMtXqWPxoQoXj
+	 69oVVjP/Ib6zk45ZaVRUnhlenADzQoSRyJ4FbD0FsFKHgJbOVXD6UUuER7O9vilYJa0br
+	 S1CHnikJmF+kCYwoQQdCVUjKCvqyfIjmUdKV0js85fJ47Dt6aI+6ukE7QkHPeucWVA7B+
+	 V5DuHjryGTOhnyRJBCZz/a0tHSC4vaMTEL1I5SiGSsobLjG9i7u7JMMqtyDhSpFelJ+Jl
+	 tORHUNNaxSDQgbGZTwM2IAZKVRVnQGm5a9E9QLi7Csr83R5k6P0LmqwXDwHxIy5Uf5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932763;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cJkrren2LO/PyB24s1PDfka4kKzKFI2yRg3pEi4dPl4=;
-	b=qgqNjWW7/iayq9sUmhoPWvrj3z4Yrdayk+dpQCb58iQXWyNiXOaNh7uRb5lj8mAc3Zlh
-	 O0F3d+yaM6w3a3B3Q1jMzlgDuA5bJ1al5QjXVeMGOrN0IbNZxes+B+3P4gSC9PSc+ej16
-	 icFPCG8f2zbC8xMh+G/Yzc/klB/hIEXijs9O9cZ2ni/5wEkQT3fP1KOeEoOqpeVzaBmEh
-	 6jVAGwfQAS80bEsTvAJY+b1timguB3SSu92dNWdx+pxFOCriFwS1QWgqtGZ7vaD9VQ+n6
-	 iqNFS59t9zYBxdIQbOKgBGNVvv3uHgnBZjn/3482sN0pzlGHO1qBJWUhsN51psnzFkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933455;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+	b=Gq6eJWzUCvlckoiQRJ+f56SUEBxGmBBJ4dieJZZCOtc8SfhK0JYKdnmytyOqs8WRDayR
+	 0ikclrP5Q7Pfw5vvmwqGmx01gESwOnNfrBikh96+it1AusPzeKCoJNdBFMyxj30sUuRJs
+	 DPj04wz0JLla9JlZ3rS5U90ynJMB0figEbr8/0X9UrLAVcHdplq3GkFMy9uIL6M3VM1GP
+	 YwinB6WUDmweCbtUyXMAvn9xUghQTIboVyGSw0oA8fhBvGidNJHs4Dx5baAn20Aqn3WUo
+	 9pMeTeCbsRhN1kdbbNRQMdw7wUHsWWqrC0BcEIYdH0QbpEE6ErPDEVm6ENZ6Qlp1bnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="LIAj/A8V";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.62
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013062.outbound.protection.outlook.com [40.93.196.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+dslCaR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1066C606A6A4;
-	Thu, 10 Dec 2026 19:59:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1066C606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E07606A325
+	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 20:10:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E07606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LIAj/A8V
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lEqDizjMYmkMXRENWPJk8N+5JR/dXejwESmtPQYh2yHLB0QshKo62McOY1rGG4/zl3EQRoUIsTrYCESdXr9ZMuAqXI56ofzyjCOR3ya6cE80yzo4QhO0OJfiCmVjwcCMQ36igJrzFadAOcP8wagmrCYjmV1EXAtN7hiCH8yYpUNyzs6nATVuQPvv6YlmXD5sCarFv/bSUaBPWHVYqgBp3gS/1O2XMzarqR3c9xgNJrYV6piYykpdd4HKzK9THoEu4NbNRdkNoiF+ia1+MVTVMzafgZUYJJxX+QPkgrjZzRcI8OlVUF4c29bPoxgPURyV/M62lDYLwJ/qVIWbYtUQOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cJkrren2LO/PyB24s1PDfka4kKzKFI2yRg3pEi4dPl4=;
- b=vAC/1r2/WouNO3/49hIfRaryVyBNuNJ02FRpysvTTRLQiR81HvDJPUBUv2PgTpJaDV3o+woqWy9R7Aqv6VvUTnoRCUORuwOOvezXLms08HAd8yAYU0s+Egp+K7w67N3CWuhUuUBluKfdQm6H/Al5hx1nVGD+5rs8aMG4ds22yq8N3N9qBttBUSqZ53Y5FLu/06nPtPEVxBOvuugYKJ9D6xsRFGltXZJ3Id08aXQmgzwmMkCYhETt4fwHbbAaPfmPARxJX4U6q5lQA5JNzlxA9+y+yvjhctUPlOmdDfDw6sEKgkMCQgh/K8j65bGsYGNzXpLxE4mwMXTAU7snutfsPQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cJkrren2LO/PyB24s1PDfka4kKzKFI2yRg3pEi4dPl4=;
- b=LIAj/A8Vp/bqXqRsVrSnkbzjY/jgFiYUWfjn5m2hrkpwjSpb9xklOGzxf9XpzIL+8VYr6YiYoFdDH5DpTf+Mdj3QbYSkJ8js/pc/K21yGX/E1hqx/rxF55YwY6FYdh/CCU1/eGyWD593RbWzD3cL2P5UMHoqaM1eqqRUcQvv0TWCv01sxoE7U68PTWR0VwNyksXgmBynWhSctpVXm3wKNv1FnRIZp8Td7MJa707qRNncR7tv2opm4ANl/trBB5r3PqS+fPMya2Q6gtYp1oUjgMPKt9um0Y20VGARpXhQ3NgcuDeU1/jnJxgogg6AKaWzbp7EJYyIKlTKA8mGaXArJQ==
-Received: from CH5PR02CA0018.namprd02.prod.outlook.com (2603:10b6:610:1ed::20)
- by DS6PR12MB934327.namprd12.prod.outlook.com (2603:10b6:8:4c5::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 19:59:11 +0000
-Received: from DS2PEPF00006E20.namprd05.prod.outlook.com
- (2603:10b6:610:1ed:cafe::29) by CH5PR02CA0018.outlook.office365.com
- (2603:10b6:610:1ed::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 19:59:11 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- DS2PEPF00006E20.mail.protection.outlook.com (10.167.23.213) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 19:59:10 +0000
-Received: from rnnvmail202.nvidia.com (10.129.68.7) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 11:58:40 -0800
-Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail202.nvidia.com
- (10.129.68.7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 11:58:40 -0800
-Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.6)
- with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport; Thu, 10
- Dec 2026 11:58:32 -0800
-From: Tariq Toukan <tariqt@nvidia.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-CC: Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Alexei Lazar
-	<alazar@nvidia.com>, <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
-	Carolina Jubran <cjubran@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
-	Daniel Zahka <daniel.zahka@gmail.com>, Dragos Tatulea <dtatulea@nvidia.com>,
-	Gal Pressman <gal@nvidia.com>, Leon Romanovsky <leon@kernel.org>, open list
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<linux-rdma@vger.kernel.org>, Maciej Fijalkowski
-	<maciej.fijalkowski@intel.com>, Mark Bloch <mbloch@nvidia.com>, "Narcisa
- Vasile" <narcisav.kernel@gmail.com>, Petr Machata <petrm@nvidia.com>, "Saeed
- Mahameed" <saeedm@nvidia.com>, Shuah Khan <shuah@kernel.org>, Shuah Khan
-	<skhan@linuxfoundation.org>, Simon Horman <horms@kernel.org>, "Stanislav
- Fomichev" <sdf@fomichev.me>, Stanislav Fomichev <sdf.kernel@gmail.com>,
-	"Tariq Toukan" <tariqt@nvidia.com>, Willem de Bruijn
-	<willemdebruijn.kernel@gmail.com>, William Tu <witu@nvidia.com>
-Subject: [PATCH net-next V6 RESEND 7/7] selftests: drv-net: Add PSP HW-GRO conformance tests
-Date: Thu, 10 Dec 2026 21:57:17 +0200
-Message-ID: <20261210195717.2766996-8-tariqt@nvidia.com>
-X-Mailer: git-send-email 2.44.0
-In-Reply-To: <20261210195717.2766996-1-tariqt@nvidia.com>
-References: <20261210195717.2766996-1-tariqt@nvidia.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+dslCaR
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so191a12.1
+        for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 12:10:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796933453; cv=none;
+        d=google.com; s=arc-20260327;
+        b=M6sEkL8UaEpniIkmcs8r8eBVfelaj9YSSD3JIUNsqSbBp6gUga3L20iY0yUu7cNFQh
+         U/9UAAsG2fyhghCulaFNPMGPkq5ek0NYe/8FVwnL1tX7Xgot5lYGNNu5Dq+e+FRdK01+
+         CAtkfDrpxiqAuTaEx/JBUnRlIUxP6+5XErs4pFGoUPTB7OWOgvlyiD4qCBLQqOpbLqmD
+         FfK+HRbgx+sMRoYQa3myfDTH+0OyQax1InMG/yIQeaiw0HAnbT/bBJi+E5BT922mmxzK
+         d2+EOpt0Bp+r/IZ4XIBgv0hHp9HNvLwvWoHomK6cxdcnU1VwA1V6xsnNDyt/ClPf6G5e
+         7wUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+        fh=axT7n5t6rYBc87oysbG+moTVFkaQoUIXGG4JhWwQkIA=;
+        b=q1nJ7RSI9Ki8Dm8DclCWtE3WgLtEEA5sin2yjl2QFaxynhm2hxKQX3Gp9L8c0MEFIT
+         YGspm2I+9me5ALvEDwHPRWkxkQueadeNIvsS60FnQAV8ZT8PEzDKBUPWeUmTRzDeFgEs
+         Je++6I8KaF31Wit2oN4zmfIXpWPRzZPd1kBZivtqPkctpXBI2cALLTmIrL3l/NxUl62G
+         zsDkd50lxEMpTh7X4tB49dBrTfd32Cd454tT+3KcvxxRs7B+02PwKjv9FYaaAhcdxcAY
+         or1u487dphgBCZn3CQJEv5yo9K4PFEQ/lXlveUSh/Y323qKIMuJLoULx/2WL0K0hMZdN
+         qsKA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796933453; x=1797538253; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+        b=Z+dslCaRO+SnC4hBJPnWio8otwv5kdlHGyZ/PkIzKqBncGZIYHEM2obJqYMrMvzsz9
+         qsEh2ZqI/9kmd6juwcWD3JsCtb1DbcTjYlCrchJtUM94afd3/CHTPabhIU3jc/Bvb3uy
+         XMQbjdvDLdvM9TyM/3ih+FWQ0QHGOVIOADpB2Pw8E+e84vBvfEzheHjAKRWJh8vrt0yG
+         RWNv5VrNPjHPV4UTzFqq4eJWsdi+IOwaKbd28BhJYvGqe+Dtzy2bBrkmqDpz+x8ABhHv
+         hyS4LswH1eHYqYMHIyZc5HNbgSa+3GMPTPy6ACzZf74XtdjAvkfYcelp+twBjx4UP8b8
+         CRIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796933453; x=1797538253;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+        b=wj4dqSXZf5qZ4ZuUf7Y5l756mKmi34u2OlTqaeN32pndyUR5YB3H9GSQdXnyKn7UCX
+         Nj6iOvmXpeYhwuS9jwEDPv/kKqsF48josbLTz1DZUsEbwXw0/ekhQGWk4BWJ1C3gbbcd
+         f+yj9/CQmk5iL3L26zMBcOUsZ3WD0ZDtFvloLg32dh23I3OhPheulXUHJ6VTCe0R9ecG
+         2YX+vJo9GpHyMrXJZ+igs8uYbFTU1GfeCFUXQqp0NTv1jM9bCZzRSvlhmjATEQh/MEBk
+         7q0IO/6VYnTeYqcrfs+ogwmcj5wwGnt/6TfPBOO4tHpxpcv7pAQ0fCQjvq89burwHxV1
+         tt5g==
+X-Forwarded-Encrypted: i=1; AL+hErHkrBrPu1qmFNWjv5/oCrpvYRvme2j6QYHTK0TQQDg1/LXhy8bP+3AG2W+q39R3fCAj4/JWzpq3Rbad@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0D2apF/khxNkoUPcRcHEhq3572Mmb7CT0E1GczQBWeVuhFzfv
+	eHJLOaIQiinmL2HDFdRLuaO3Jx10mr0C4LM7gNKkhQsPc2YPr1c4aX4vbUBzDcf26OssZO3PZhV
+	WBxkKmK3b1hSk/8/eHP58eXoWG2pHZkFo7VICbCtf
+X-Gm-Gg: AZFdTZf4+xDdcUndY2T3jub97+uLdjOmQBm959KbEQ29j7vONqB0/qOlAHbk+49S6Iw
+	aAS8W2MZn/KABE2iXfCv+xAUm4b7gztmYoSnHQRlvJajvR66UL0rXPYzTivEZrCN2g3FLAKJsuA
+	ckX0eiRVdr8l7VUad/OvZ+o/OezhoAMXTi5SabwEY69dInVnt/BohKIhO1/3nB0UrtCfQES3Wgm
+	4M3DZQf3ciwZJ1+vH8tTLZCzMVWjMGUxleHYz+MAHyxxqabiferu0QDLffn0AtA2isxyA3pfN8j
+	uQueYF/7E/I/8OLrAFV8WcEMdwA6XrjgAlyW4Of8c46agNRG1LNnstFdER8NtPDAIZ20sfUHN3P
+	AixdezWmm08wFCDIr+roKan5Yyo1id5EOeyaHGvjTW5DjYo/l4v45iUEcLNpn+JLQAreAX8RvTP
+	3lW3Dt3kdnTgwNhHaRTqi8XlSc8uYafUGU+l6zNfGOJ22Y7+o7jpyvJy585HN4rMbj5jMNe913a
+	YvUVHI8c269sC9fqeY=
+X-Received: by 2002:a05:6402:2387:b0:6a6:7385:3eac with SMTP id
+ 4fb4d7f45d1cf-6c17baaf704mr6691a12.11.1796933452366; Thu, 10 Dec 2026
+ 12:10:52 -0800 (PST)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -129,309 +106,199 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00006E20:EE_|DS6PR12MB934327:EE_
-X-MS-Office365-Filtering-Correlation-Id: bf19210f-861c-4988-937e-08df56f80ecb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|7416014|11063799006|56012099006|6133799003|3023799007|22082099003|18002099003|261022105027099003|10067099003|261028144727099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261009223027099003|261021135927099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	IIr/tl+Vnn7paMjmNBYKMzOtZZ32fzva0R6pHMJxL4YbBM89UPcPx65tteVKn6wHolIzjIJX+xwa2Qm8icCeIXcaS9aT2hbAIwIM1t9QGGax6H2717AZIbeyaNMRPbdBenNKs0vcTQcVUUXm50xjH+Pg5++9iE7a40e+kM5PAiRu5wcPcbC2moGALDU3VxEiN/qat9DWGx9UoBja8nCj/Uv+I/6h0s/x+J+8a4MrbJe10D0ITlELZ9HCYXut9AjxfCHBKp4KJPNxqzY9ANw23xVkJXlk4K1bGOgpSAI8vgSpGHX+jd4CKN7h9+dP3/P2waF08nO3HgOTYKHFHTSuiIHVMkKCo1xppIo9EaCUhPVunVpBgnedfPCb9IZSfNth+JQ7IX6wq3mrdkSiPZIdGbfZehQWnuuAcD9Q/HUkFZc8AYfEYZ9DW/hIwE8Vw8AWU+PTas8F71Hdxu1ntPViUhGfeHdwe8oqUh2DhIROUYY69kyG6z9H0jNetbEm35hSHMM/4Ioy9xyGIM4cr2DM8ySj4V9mJAnxo2gWNaBFzjeiMoriioFi1/yzcsuj1bumHulW3MAQK2V+T6oiAxqaFsDWwD4thq1lRL9eF1wLMHvRYyN5g/JXWxxwdY/aMx463XN90BneaXF+QOb28QGzkXTKPjBzAqv1r0qRYzqkZZFHJ+Nhi315rbSrehJgybVD/N7Jfcma6uTaKkfXzLodww==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(7416014)(11063799006)(56012099006)(6133799003)(3023799007)(22082099003)(18002099003)(261022105027099003)(10067099003)(261028144727099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261009223027099003)(261021135927099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	zHcfmgGTR8DjhMaYOcFrw+6gooYcEYSqa5FNS6ZRpCM2S0O10aOnamwux9uq7VaSEnfsfbpctURjbuXy5GRdWqPYCovAzTemCz7UooxoGqBNzanLZn2WhyctTto/+dla8ToVskyrxC+E5imni/mj4kX9XCU9/xzUBb+5gE2rABhljUTnFyRtNw1baTrehoyoEsLwLCKzsOuoNqZmXV1DnTm0W8t0UplRoLAGsNN8NRe97e4fvDB02YH036vt8jWpHDexYyXgGT1ZbTHS251MBUVM/Hd/089kr8UK0Y2yn/9oe7TCnlBzy5g7XyoqlI9VhUFRqQe4J0kKH1O940YWccE6lWwHJBlKIO+f1R6e8wzom6J66j9aIaMBMyrn0ykpLb55puTwTn/Vu7sEqhNPN/1lrIDnPkWdIrd/UeTu+s/Om+pU5EX5R1EvmgVVnh1j
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:59:10.8679
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: bf19210f-861c-4988-937e-08df56f80ecb
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS2PEPF00006E20.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB934327
+References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-3-bjorn@kernel.org>
+In-Reply-To: <20261204162723.755897-3-bjorn@kernel.org>
+From: Mina Almasry <almasrymina@google.com>
+Date: Thu, 10 Dec 2026 12:10:40 -0800
+X-Gm-Features: Aa3M54qGn2FioqVew3S8HiwIFg6P946DxYptaOZDKeRwEBPwsmXih3j2Qd1KvYw
+Message-ID: <CAHS8izPM+tEHrky642cavk6bFVfTks65-rES=1+SBcBjoERZcA@mail.gmail.com>
+Subject: Re: [PATCH net-next v2 02/15] net: Add memory providers that only
+ feed XDP
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
+	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
+	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
+	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
+	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
+	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+On Fri, Dec 4, 2026 at 8:28=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.=
+org> wrote:
+>
+> So far, the core requires header split for memory providers and
+> refuses native XDP next to them, as they serve payload to the stack.
+> The AF_XDP provider later in this series feeds only XDP.
+>
+> Let a provider declare itself XDP-only with MP_XDP_ONLY, which lifts
+> both rules. Drivers opt in with PP_FLAG_ALLOW_XDP_ONLY_NETMEM, and the
+> install fails on others.
+>
+> The provider takes no lock. With the flag, the driver lets one context
+> at a time use the queue's buffers, its NAPI or an operation that runs
+> only while that NAPI cannot use the rings. It runs that NAPI once
+> after the queue starts, so that a queue that starts with FILL empty
+> asks for a wakeup, and passes the buffers only to the queue's AF_XDP
+> socket.
+>
+> Add netif_rxq_has_xdp_only_mp() for drivers that size a queue before
+> its page pools exist.
+>
+> Until now, classic zero copy could not bind next to any provider of
+> the device. Refuse it only next to providers that block native XDP.
+>
+> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> ---
+>
+> Notes (v2changes):
+>     Changes in v2:
+>     - Fold in v1 patch 11, netif_rxq_has_xdp_only_mp(), which drivers
+>       call before the page pools of a queue exist.
+>     - Refuse classic zero copy, also through netkit, only next to
+>       providers that block native XDP, so that it binds next to an
+>       XDP-only provider on another queue of the device, in either order
+>       (Sashiko).
+>     - Say that the private data of such a provider starts with its
+>       net_iov area, and that a driver that sets the flag lets one context
+>       at a time use the buffers of the queue and runs its NAPI once after
+>       a start, as the provider takes no lock.
+>     - Say in a comment that the core counts an XDP-only provider as
+>       unreadable.
+>
+>  drivers/net/netkit.c                    |  2 +-
+>  include/linux/netdevice.h               |  1 +
+>  include/net/netdev_queues.h             |  1 +
+>  include/net/page_pool/helpers.h         |  4 +-
+>  include/net/page_pool/memory_provider.h | 19 +++++++++
+>  include/net/page_pool/types.h           | 23 ++++++++++-
+>  net/core/dev.c                          | 21 +++++++++-
+>  net/core/netdev_rx_queue.c              | 51 +++++++++++++++++++++----
+>  net/core/page_pool.c                    | 16 ++++++--
+>  net/ethtool/rings.c                     |  5 ++-
+>  net/xdp/xsk_buff_pool.c                 |  2 +-
+>  11 files changed, 126 insertions(+), 19 deletions(-)
+>
+> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
+> index 82e608e733d9..b1f8e3b9292a 100644
+> --- a/drivers/net/netkit.c
+> +++ b/drivers/net/netkit.c
+> @@ -289,7 +289,7 @@ static int netkit_xsk(struct net_device *dev, struct =
+netdev_bpf *xdp)
+>                 ret =3D -EOPNOTSUPP;
+>                 goto out;
+>         }
+> -       if (!create || !dev_get_min_mp_channel_count(phys))
+> +       if (!create || !dev_mp_blocks_xdp(phys))
+>                 ret =3D phys->netdev_ops->ndo_bpf(phys, &xdp_lower);
+>  out:
+>         netdev_unlock(phys);
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index 694b6d29f680..9e542d793df7 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
+> @@ -4459,6 +4459,7 @@ u8 dev_xdp_sb_prog_count(struct net_device *dev);
+>  u32 dev_xdp_prog_id(struct net_device *dev, enum bpf_xdp_mode mode);
+>
+>  u32 dev_get_min_mp_channel_count(const struct net_device *dev);
+> +bool dev_mp_blocks_xdp(const struct net_device *dev);
+>
+>  int __dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
+>  int dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
+> diff --git a/include/net/netdev_queues.h b/include/net/netdev_queues.h
+> index c5335e935b7d..813388778797 100644
+> --- a/include/net/netdev_queues.h
+> +++ b/include/net/netdev_queues.h
+> @@ -235,6 +235,7 @@ void netdev_queue_config(struct net_device *dev, int =
+rxq,
+>                          struct netdev_queue_config *qcfg);
+>
+>  bool netif_rxq_has_unreadable_mp(struct net_device *dev, unsigned int rx=
+q_idx);
+> +bool netif_rxq_has_xdp_only_mp(struct net_device *dev, unsigned int rxq_=
+idx);
+>
+>  /**
+>   * DOC: Lockless queue stopping / waking helpers.
+> diff --git a/include/net/page_pool/helpers.h b/include/net/page_pool/help=
+ers.h
+> index 28635ce9454e..e3cca0a8efa1 100644
+> --- a/include/net/page_pool/helpers.h
+> +++ b/include/net/page_pool/helpers.h
+> @@ -513,7 +513,9 @@ static inline void page_pool_nid_changed(struct page_=
+pool *pool, int new_nid)
+>   * kernel. This will only be the case if user space bound a memory provi=
+der (mp)
+>   * which returns unreadable memory to the queue served by the page pool.
+>   * If %PP_FLAG_ALLOW_UNREADABLE_NETMEM was set but there is no mp bound
+> - * this helper will return false. See also netif_rxq_has_unreadable_mp()=
+.
+> + * this helper will return false. An XDP-only mp is unreadable here too,
+> + * though netif_rxq_has_unreadable_mp() leaves it out, as its queue need=
+s
+> + * no header split.
+>   *
+>   * Return: true if memory allocated by the page pool may be unreadable
+>   */
+> diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_p=
+ool/memory_provider.h
+> index bceb5f7740e2..ae300f9504d0 100644
+> --- a/include/net/page_pool/memory_provider.h
+> +++ b/include/net/page_pool/memory_provider.h
+> @@ -19,6 +19,24 @@ struct sk_buff;
+>   * Per-provider custom logic must be delegated to memory_provider_ops ra=
+ther
+>   * than handled directly in page_pool core code.
+>   */
+> +
+> +/**
+> + * enum mp_flags - how a memory provider differs from the default
+> + * @MP_XDP_ONLY: Only XDP consumes the buffers: they never reach the sta=
+ck.
+> + *     They back the RX page pools of the queue that set
+> + *     %PP_FLAG_ALLOW_XDP_ONLY_NETMEM, so header split is not needed, an=
+d
+> + *     native XDP may run next to them.
+> + *     XDP may read them, but userspace may write them at any time,
+> + *     so the kernel must keep its own data out of them.
+> + *     The core finds the &net_iov_area of such a provider at the start
+> + *     of &page_pool.mp_priv, which must point to a struct that begins
+> + *     with one. The driver uses the buffers of the queue from one
+> + *     context at a time, see %PP_FLAG_ALLOW_XDP_ONLY_NETMEM.
+> + */
+> +enum mp_flags {
+> +       MP_XDP_ONLY             =3D BIT(0),
+> +};
+> +
 
-Add PSP conformance tests using the same gro helper binary as other gro
-tests, but in psp mode. SPIs are procured by psp_gro.py from a real
-PSP device and handed off to the gro sender & receiver via the
---psp-assoc arg. The sender crafts and encrypts packets in software, the
-receiver relies fully on the HW to decrypt, decapsulate and do HW-GRO.
+My gut feeling is that this is a bad violation of layering and
+separation of concerns. mp's are meant to be (and should be) dumb
+memory providers. Even the pp - a higher level allocator - never puts
+restrictions on where the mem allocated from it goes :(
 
-Because the NIC decrypts and decapsulates before the frames reach the
-receiver AF_PACKET tap, the gro receiver sees the plain frames and the
-assertions remain exactly the same as other gro tests.
+And what does 'they never reach the stack' concretely mean? Will these
+net-iovs never be part of an sk_buff? How are we going to make sure
+that never happens in posterity? Add checks to every callsite that
+adds a frag to an skb that it's one that can be added? Or is there an
+easily-maintainable way to do this I'm not aware of?
 
-So these tests verify, at length, that the device does PSP HW-GRO the
-same way as plain TCP.
 
-Additional PSP-specific tests are defined to check that GRO doesn't
-merge packets across PSP versions, SPIs, encryption-status, etc.
 
-The IPv6 extension header gro tests are not included because gro doesn't
-support them in PSP mode, and PSP doesn't really use them anyway.
-
-init_psp_dev() now disables LRO before enabling PSP, since devices
-decapsulating PSP in HW may not support LRO. This also benefits psp.py.
-
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
----
- tools/testing/selftests/drivers/net/Makefile  |   1 +
- .../testing/selftests/drivers/net/gro_lib.py  |  19 ++-
- .../testing/selftests/drivers/net/psp_gro.py  | 130 ++++++++++++++++++
- .../testing/selftests/drivers/net/psp_lib.py  |   7 +-
- 4 files changed, 150 insertions(+), 7 deletions(-)
- create mode 100755 tools/testing/selftests/drivers/net/psp_gro.py
-
-diff --git a/tools/testing/selftests/drivers/net/Makefile b/tools/testing/selftests/drivers/net/Makefile
-index 0e5f99a98477..7e167ac4570e 100644
---- a/tools/testing/selftests/drivers/net/Makefile
-+++ b/tools/testing/selftests/drivers/net/Makefile
-@@ -23,6 +23,7 @@ TEST_PROGS := \
- 	ping.py \
- 	pppoe_gro.py \
- 	psp.py \
-+	psp_gro.py \
- 	queues.py \
- 	ring_reconfig.py \
- 	rss_key.py \
-diff --git a/tools/testing/selftests/drivers/net/gro_lib.py b/tools/testing/selftests/drivers/net/gro_lib.py
-index 875a715b2ae1..7af52c78a929 100644
---- a/tools/testing/selftests/drivers/net/gro_lib.py
-+++ b/tools/testing/selftests/drivers/net/gro_lib.py
-@@ -187,7 +187,8 @@ def _setup_queue_count(cfg, num_queues):
- 
- 
- def _run_gro_bin(cfg, test_name, protocol=None, num_flows=None,
--                 order_check=False, verbose=False, fail=False):
-+                 order_check=False, verbose=False, fail=False,
-+                 common_args=None):
-     """Run gro binary with given test and return the process result."""
-     if not hasattr(cfg, "bin_remote"):
-         cfg.bin_local = cfg.net_lib_dir / "gro"
-@@ -215,6 +216,8 @@ def _run_gro_bin(cfg, test_name, protocol=None, num_flows=None,
-         base_args.append("--order-check")
-     if verbose:
-         base_args.append("--verbose")
-+    if common_args:
-+        base_args += common_args
- 
-     args = " ".join(base_args)
- 
-@@ -307,7 +310,7 @@ def _setup(cfg, mode, test_name):
-         _set_gro_size_restore(cfg, BIG_TCP_GRO_MAX_SIZE)
- 
- 
--def _gro_variants():
-+def gro_variants():
-     """Generator that yields all combinations of protocol and test types."""
- 
-     # Tests that work for all protocols
-@@ -356,8 +359,11 @@ def _gro_variants():
-                 yield protocol, test_name
- 
- 
--def run_test(cfg, mode, protocol, test_name):
--    """Run a single GRO test with retries."""
-+def run_test(cfg, mode, protocol, test_name, common_args=None):
-+    """Run a single GRO test with retries.
-+
-+    common_args are extra arguments passed to both gro sender and receiver.
-+    """
- 
-     ipver = "6" if protocol[-1] == "6" else "4"
-     cfg.require_ipver(ipver)
-@@ -371,7 +377,8 @@ def run_test(cfg, mode, protocol, test_name):
-     for attempt in range(max_retries):
-         fail_now = attempt >= max_retries - 1
-         rx_proc = _run_gro_bin(cfg, test_name, protocol=protocol,
--                               verbose=True, fail=fail_now)
-+                               verbose=True, fail=fail_now,
-+                               common_args=common_args)
- 
-         if rx_proc.ret == 0:
-             return
-@@ -392,7 +399,7 @@ def run_test(cfg, mode, protocol, test_name):
-         ksft_pr(f"Attempt {attempt + 1}/{max_retries} failed, retrying...")
- 
- 
--@ksft_variants(_gro_variants())
-+@ksft_variants(gro_variants())
- def test(cfg, mode, protocol, test_name):
-     """Run a single GRO test case."""
-     run_test(cfg, mode, protocol, test_name)
-diff --git a/tools/testing/selftests/drivers/net/psp_gro.py b/tools/testing/selftests/drivers/net/psp_gro.py
-new file mode 100755
-index 000000000000..8d0e2b4b4889
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/psp_gro.py
-@@ -0,0 +1,130 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
-+
-+"""
-+PSP HW GRO conformance tests.
-+
-+This reuses the gro binary in PSP mode:
-+The sender crafts encapsulated & SW-encrypted PSP packets with receiver's PSP
-+rx-assoc, and the receiver's device decrypts and decapsulates the packets
-+before an AF_PACKET tap gets to analyze them.
-+
-+All GRO conformance tests which could run with PSP are included.
-+"""
-+
-+from gro_lib import gro_variants, run_test
-+from psp_lib import init_psp_dev, make_lo_conn, require_version
-+
-+from lib.py import ksft_run, ksft_exit
-+from lib.py import ksft_variants, KsftNamedVariant
-+from lib.py import NetDrvEpEnv, PSPFamily
-+from lib.py import defer
-+
-+
-+def _psp_variants():
-+    """PSP versions x GRO conformance cases which apply to PSP."""
-+    for ver in range(4):
-+        for proto, test_name in gro_variants():
-+            if proto not in ("ipv4", "ipv6"):
-+                continue
-+            # IPv6 ext headers aren't supported by gro in PSP mode, and PSP
-+            # doesn't really use them anyway.
-+            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
-+                continue
-+            yield KsftNamedVariant(f"v{ver}_{proto}_{test_name}",
-+                                   ver, proto, test_name)
-+
-+
-+def _ip_variants():
-+    """IPv4/IPv6."""
-+    for proto in ("ipv4", "ipv6"):
-+        yield KsftNamedVariant(proto, proto)
-+
-+
-+def _psp_assoc(cfg, version=0):
-+    """Creates a PSP rx-assoc on the device under test, returns its key."""
-+    # Loopback conn receives no traffic, exists solely to own the rx assoc.
-+    # rx-assoc requires an established socket.
-+    conn = make_lo_conn()
-+    s = conn.__enter__()
-+    defer(conn.__exit__, None, None, None)
-+    return cfg.pspnl.rx_assoc({"version": version, "dev-id": cfg.psp_dev_id,
-+                               "sock-fd": s.fileno()})['rx-key']
-+
-+
-+def _setup(cfg, version):
-+    """Enables PSP on the device under test."""
-+    cfg.require_nsim(nsim_test=False)
-+    init_psp_dev(cfg)
-+    require_version(cfg, version)
-+
-+
-+def _psp_args(cfg, versions):
-+    """Produces PSP associations as gro binary --psp-assoc arguments."""
-+    keys = [_psp_assoc(cfg, ver) for ver in versions]
-+    return [f"--psp-assoc {ver},{key['spi']:x},{key['key'].hex()}"
-+            for ver, key in zip(versions, keys)]
-+
-+
-+def _run(cfg, test_name, protocol, versions):
-+    """Sets up, associates and runs one gro test case under PSP + HW GRO."""
-+    _setup(cfg, max(versions))
-+
-+    run_test(cfg, "hw", protocol, test_name,
-+             common_args=_psp_args(cfg, versions))
-+
-+
-+@ksft_variants(_psp_variants())
-+def test_psp_gro(cfg, version, protocol, test_name):
-+    """Runs one gro conformance case with PSP encapsulation."""
-+    _run(cfg, test_name, protocol, [version])
-+
-+
-+# PSP-specific GRO tests
-+
-+@ksft_variants(_ip_variants())
-+def test_psp_spi_diff(cfg, protocol):
-+    """Frames from two different SPIs must not coalesce."""
-+    _run(cfg, "psp_spi_diff", protocol, [0, 0])
-+
-+
-+@ksft_variants(_ip_variants())
-+def test_psp_ver_diff(cfg, protocol):
-+    """Frames from different PSP versions are decapsulated, not coalesced."""
-+    _run(cfg, "psp_ver_diff", protocol, [0, 1])
-+
-+
-+@ksft_variants(_ip_variants())
-+def test_psp_mixed(cfg, protocol):
-+    """A PSP frame must not coalesce with a clear text one."""
-+    _run(cfg, "psp_mixed", protocol, [0])
-+
-+
-+@ksft_variants(_ip_variants())
-+def test_psp_after_reconfig(cfg, protocol):
-+    """Verifies that decap still works after PSP off + on."""
-+    _setup(cfg, 0)
-+
-+    cap = cfg.psp_info['psp-versions-cap']
-+    defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
-+    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': []})
-+    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
-+
-+    run_test(cfg, "hw", protocol, "data_same",
-+             common_args=_psp_args(cfg, [0]))
-+
-+
-+def main() -> None:
-+    """ Ksft boiler plate main """
-+
-+    with NetDrvEpEnv(__file__) as cfg:
-+        cfg.pspnl = PSPFamily()
-+
-+        ksft_run(cases=[test_psp_gro, test_psp_spi_diff, test_psp_ver_diff,
-+                        test_psp_mixed, test_psp_after_reconfig],
-+                 args=(cfg, ))
-+    ksft_exit()
-+
-+
-+if __name__ == "__main__":
-+    main()
-diff --git a/tools/testing/selftests/drivers/net/psp_lib.py b/tools/testing/selftests/drivers/net/psp_lib.py
-index 9e31047963e4..6790527a4d02 100644
---- a/tools/testing/selftests/drivers/net/psp_lib.py
-+++ b/tools/testing/selftests/drivers/net/psp_lib.py
-@@ -6,7 +6,7 @@ import errno
- import socket
- 
- from contextlib import contextmanager
--from lib.py import defer
-+from lib.py import defer, ethtool, set_ethtool_feat
- from lib.py import ksft_eq, ksft_raises
- from lib.py import KsftSkipEx
- from lib.py import NlError
-@@ -65,6 +65,11 @@ def init_psp_dev(cfg, use_psp_ifindex=False):
-     cap = cfg.psp_info['psp-versions-cap']
-     ena = cfg.psp_info['psp-versions-ena']
-     if cap != ena:
-+        # Devices decapsulating PSP in HW may not support LRO. Disable LRO
-+        # before enabling PSP, so that LRO is restored after PSP is disabled.
-+        ifname = cfg.psp_ifname if use_psp_ifindex else cfg.ifname
-+        feat = ethtool(f"-k {ifname}", json=True)[0]
-+        set_ethtool_feat(ifname, feat, {"large-receive-offload": False})
-         cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
-         defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id,
-                                   'psp-versions-ena': ena})
--- 
-2.44.0
-
+--=20
+Thanks,
+Mina
