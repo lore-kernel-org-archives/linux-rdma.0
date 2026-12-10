@@ -1,49 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892919;
-	b=vaUe5cKn8sowa1Vwv5wwN+CpaFx1tkXDbCaAJ/k85XSRZ139LwqZHCtLVaiMaFd3TeLL
-	 R+WKuxJHCDq5kS/aH9NuEacVyMulwS6AGXWchUW3MT9emEacN30GQOTkC5vH5IKygiDjc
-	 22Cr+OtS8hHpsXaaYBzVL/7KJV95/MXbL4HzRa5iTdFUWUE1TtFLbvIC5KhQACs2a9xVZ
-	 mkO6dA9mc1kF6VCYSyefGHIxePCHGRQnFAS1xwLyvk54eibt82p1EqL3WNkZJ3UvTnwGX
-	 rj5WpEwTl7996RjabRSPtAfl9wSXjPpxoS3PKi2IX3OEhBOtZRP7AKhv+O0Cj7IxG4w==
+	t=1796893402;
+	b=ULy5BldR1xSKW+xUXW484+dkU5zeQ/phLVeJNmj+tRalTFpizntl/gXRMhJ6dS3EcWld
+	 uSiDIJHS+9PM7VJXMhashTxrWS8cU3DqzJxo0eIXnTJlz+7XkvJqULDEa3xuuTGqa2MsY
+	 d59xFy/7s7tvZiKeeGRmAQFhMzUehfLT3yDd+wFVgJ2bi9ss7FzP5+7l9V7/BMQgL1DWU
+	 lYIykKm42ZvgQxA5yZ170HcJ6bGjVIOVmxIy3bbHMF+NsxukQGvE/mEi3UTrnrqGW4Ovi
+	 2C939ULldDIlIlvcR7eoJb57a5AJLGcGi3GIcgVGlwldYF5+agDbb+nShvB6fd5M/Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892919;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=l9MsUzcct7kZqbP7Vek+rkkMFZcqqF/dhiOrxD0mmDs=;
-	b=VQ1i1JZ2ezKyulyD58Dm+v57D34vWsvadJurPPYEt7SWF0xCv0h8/eVWH3UahEklDWcu
-	 s4kd9fPu+VtJRTzSjOeEJBYedmt9LmE/+vp5nGvQKs40hpzxUn5D3QTmw02hpzP8cbBXJ
-	 pWmoRMqYmWgrH9LaJs4GV3RN9SVZ+GcgkPWAnnB/xaHpXXhiSA8THZCIJGJK6cprM4F7G
-	 KsdmFak3F52rfoXaZcJQAeygNOxPBqpW7gkCAP8nEkulXHi1octng6RGZWG+cTq7Mk1LQ
-	 RR7Vc88EP7zhZRI1C1gItP+QLufwY5f7k4DZW3mfEEzR5uLE8X+Xsuzq+5H8FqBQ7Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893402;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1Ng1s4jKM/Zof9UOGl5MA3THQfjnq5zOL34IsvABRBw=;
+	b=LPDif3QuNCJZi4DMWkJ65Gr4zDyYQwGWGVthY7Ju39UX3hDn87qo75rl41eMyv0r2E3c
+	 TkjVbu5s0G4CyWQUhSKVEFRo31Ncw7eYzD3m/R6mKcQfD/3qUX3UmTdorAinNtAh86T1s
+	 Tj7Zrlj7blJWRL2alE2f+pFTPPVevgdZfw8+BMiDX0Zyh56Mexq1DohgpH2CNHLe5z6kX
+	 rCqxyWadiMOARH8GW20rPyysPWyM0DdfRgmULpmAxlH7yYHPQHmRgFg4z2usJ57n6dodg
+	 A4WR58jTws0IWRSOA1x6R/ALL8fUVoT86h//x4X7Ddtvb/cdtveMeXERmG1iAi2z+rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=JwZyzBeG;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2713A606A31A;
-	Thu, 10 Dec 2026 08:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2713A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8uq5nY+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC00D606A682;
+	Thu, 10 Dec 2026 09:03:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=JwZyzBeG
-Received: from [10.26.7.43] (unknown [4.213.232.16])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 0204E20B7167;
-	Thu, 10 Dec 2026 00:55:09 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 0204E20B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796892914;
-	bh=l9MsUzcct7kZqbP7Vek+rkkMFZcqqF/dhiOrxD0mmDs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=JwZyzBeGxH3vpEvyIlrNixFovZBa71m0ql2QZe6r2F+y12n2PjWTlG4NMHSD7wxhW
-	 DHRTHEMzLcehHj2DFd6tJUOIZq66iH0sAnWdxzuD6v/cjZR8Djw/jtT0hXWiALQLdD
-	 75w7OyyA9TfAdwBzOj3IZz+6JERCnlwFBgiugraQ=
-Message-ID: <c6838696-aa91-43fe-b2b0-12c1cd5985a5@linux.microsoft.com>
-Date: Thu, 10 Dec 2026 14:25:11 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8uq5nY+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE23D1F00A12;
+	Thu, 10 Dec 2026 09:03:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796893401;
+	bh=1Ng1s4jKM/Zof9UOGl5MA3THQfjnq5zOL34IsvABRBw=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=X8uq5nY+UmT7oAwNwEYfI7Oty1t5xtJz96a7fs5ZgSJUm3F4MPDVkbyZohme//peM
+	 zxerolzOoLCE1S2hNOe+irN3twHyZD59wuKWVaIygPB1xPNYjq9I/iHsVQPu1DOw1F
+	 cQdDUAZLrXdTq9nlbDrcUbL86OCImn8Zob0x2WdId9gNhPdulxZgEUl/UB/Ib6KPUt
+	 AX9rFSCWhVv696seb9QR8eupt+GfnN17d7AWafvS8yDQK88qLa1rbP9n3TVNOqBL2K
+	 rozy5nfTeQ9uLOWQwPnpMKW1OZ078CpDhP6jIFOo/kZfbzcg3GF/XueJcqXe50QAJf
+	 3eJc5vFwOlRjg==
+Message-ID: <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
+Date: Thu, 10 Dec 2026 10:03:10 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -53,216 +51,140 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v5] net: mana: Avoid waiting on dead HWC after device
- reset
-To: netdev-bot+sashiko@kernel.org
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com,
- horms@kernel.org, ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
- mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
- schakrabarti@linux.microsoft.com, leitao@debian.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261126093032.816436-1-sahilchandna@linux.microsoft.com>
- <179577195250.3135.5489299451914207495@kernel.org>
-Content-Language: en-US
-From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-In-Reply-To: <179577195250.3135.5489299451914207495@kernel.org>
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
+ queue steering
+Content-Language: fr
+From: Matthieu Baerts <matttbe@kernel.org>
+To: Alexandre Cassen <acassen@corp.free.fr>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>
+References: <20261209160921.274900-1-acassen@corp.free.fr>
+ <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 27-11-2026 15:02, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] mana_dealloc_queues()
->   (drivers/net/ethernet/microsoft/mana/mana_en.c) used to wait up to 120…
-> - [Medium] mana_dealloc_queues() sets hwc_dead only when
->   mana_gd_dev_reset() returns 0.
-> 
-> --
-> 
-> net: mana: Avoid waiting on dead HWC after device reset
-> 
-> This patch drops the 120s sleep-based TX drain in mana_dealloc_queues().
-> It now polls each queue's CQ synchronously for about 300 ms and resets
-> the device if sends are still outstanding. A successful reset sets a new
-> hwc_dead flag, which makes mana_hwc_send_request() fail fast and skips
-> mana_fence_rqs() and the SHM teardown handshake.
-> 
->> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
->> index 95bf153c3e1a8..cf0409704b08b 100644
->> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
->> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> 
-> [ ... ]
-> 
->> @@ -3802,31 +3813,83 @@ static int mana_dealloc_queues(struct net_device *ndev)
->>  	 * to false, but it doesn't matter since mana_start_xmit() drops any
->>  	 * new packets due to apc->port_is_up being false.
->>  	 *
->> -	 * Drain all the in-flight TX packets.
->> -	 * A timeout of 120 seconds for all the queues is used.
->> -	 * This will break the while loop when h/w is not responding.
->> -	 * This value of 120 has been decided here considering max
->> -	 * number of queues.
->> +	 * Drain the in-flight TX completions for each queue. TX is already
->> +	 * stopped, so pending_sends can no longer grow. For each queue,
->> +	 * disable NAPI so it cannot run at the same time as this drain,
->> +	 * then poll its CQ for up to 300 ms. If sends are still missing,
->> +	 * the hardware is not responding: reset the device.
-> 
-> [ ... ]
-> 
->> +				tx_cq->budget = 0;
->> +				for (retry = 0; retry <= MANA_TX_DRAIN_RETRIES;
->> +				     retry++) {
->> +					do {
->> +						tx_cq->work_done = 0;
->> +						mana_poll_tx_cq(tx_cq);
->> +					} while (tx_cq->work_done);
->> +
->> +					if (!atomic_read(&txq->pending_sends) ||
->> +					    trigger_flr ||
->> +					    READ_ONCE(hwc->hwc_dead))
->> +						break;
->> +					if (retry < MANA_TX_DRAIN_RETRIES)
->> +						msleep(100);
->>  				}
-> 
-> [Severity: Medium]
-> Is 300 ms long enough to decide that the hardware is unresponsive?
-> 
-> mana_dealloc_queues() runs on every mana_detach() path, not only on
-> unload or after a hang:
-> 
->   - ndo_close
->   - mana_change_mtu()
->   - XDP install in mana_bpf.c
->   - the ethtool channel, ring and priv-flag paths
->   - mana_per_port_queue_reset_work_handler()
-> 
-> The driver itself expects TX to stall for seconds on working hardware:
-> 
-> mana_init_net_dev() {
->     ...
-> 	/* Recommended timeout based on HW FPGA re-config scenario. */
-> 	ndev->watchdog_timeo = 15 * HZ;
->     ...
-> }
-> 
-> Say a slow but working device still has completions outstanding 300 ms
-> after TX is stopped. An MTU change or ethtool -L would then go:
-> 
-> mana_detach()
->   mana_dealloc_queues()
->     mana_gd_dev_reset()   /* pcie_flr() on PCI, cdx_dev_reset() on CDX */
->     WRITE_ONCE(hwc->hwc_dead, true)
-> mana_attach()
->   -> fails with -ETIMEDOUT from mana_hwc_send_request()
-> 
-> The reset covers the whole function. Would the other vPorts and mana_ib
-> on the same gdma_context lose their HWC as well?
-> 
-> On PCI, recovery seems to depend on mana_gf_stats_work_handler() seeing
-> -ETIMEDOUT and calling mana_schedule_serv_work(gc,
-> GDMA_EQE_HWC_RESET_REQUEST). That runs a full suspend, 10 s sleep and
-> resume cycle, which also tears down RDMA.
-> 
-> mana_cdx_bus_ops has .dev_reset but no .schedule_serv_work, so
-> mana_schedule_serv_work() returns -EOPNOTSUPP there. Does that leave the
-> CDX netdev unusable until the device is unbound and rebound?
-> 
-> Nothing is logged in mana_dealloc_queues() when the reset succeeds. Also,
-> mana_need_log() now suppresses -ETIMEDOUT logging while hwc_dead is set.
-> Could these resets be hard to diagnose?
-> 
-> The commit message says the 300 ms "is not based on a hardware limit".
-> The commit being fixed, a7dfeda6fdec, picked 120 seconds as "more than
-> long enough for functional hardware to complete any sends".
-> 
-> This patch is tagged for stable. Could the commit message say that a
-> routine reconfiguration of one port can now reset the whole function?
-> 
-I am checking this internally before sending out a v6 addressing this.
-this has been established that since flr path can be called from
-multiple places some need a delay to drain CQ and verify pending_sends
-are indeed 0 before going to flr otherwise unnecessary causing FLR on a
-working device. I will address the comment in v6.
+Hi Alex,
 
-> [ ... ]
+On 09/12/2026 20:57, Matthieu Baerts wrote:
+> Hi Alex,
 > 
->> +		if (trigger_flr && !READ_ONCE(hwc->hwc_dead)) {
->> +			/* Completions never arrived: the device is
->> +			 * unresponsive, so reset it. Mark the HWC dead only
->> +			 * if the reset succeeds, so that later HWC commands
->> +			 * fail fast. If it fails, the device may still access
->> +			 * memory, so the teardown commands are still posted
->> +			 * and the first one waits the full hwc_timeout.
->> +			 */
->> +			err = mana_gd_dev_reset(gd->gdma_context);
->> +			if (err) {
->> +				netdev_err(ndev, "device reset failed %d with %d pkts pending in txq %u\n",
->> +					   err, flr_pending, flr_txq_id);
->> +			} else {
->> +				WRITE_ONCE(hwc->hwc_dead, true);
->>  			}
->>  		}
+> On 09/12/2026 17:09, Alexandre Cassen wrote:
+>> RSS cant spread GTP-U traffic between a few endpoints. The outer headers
+>> barely vary and mlx5 does not hash the TEID. One flower rule per TEID does
+>> not scale.
+>>
+>> Add a flower key for the GTP-U TEID with a mask and offload it on mlx5e
+>> NIC flows with skbedit queue_mapping. One rule then steers a block of
+>> TEIDs to an RX queue. This "TEID partitioning" supports fine-grained
+>> session placement. In a 5G mobile network, the UPF can place a session on
+>> a CPU by allocating its TEID from the right block [1]. Any scheduling
+>> algorithm can then pick that block.
+>>
+>>   tc filter add dev eth0 ingress protocol ip flower skip_sw \
+>>       ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
+>>       action skbedit queue_mapping 1 skip_sw
+>>
+>> The TEID key reads the packet as received, and software matches it
+>> too. enc_key_id keeps its meaning, the key of a decapsulated tunnel. A
+>> later series will add the same kind of key for the VXLAN and GENEVE VNI
+>> and for the GRE key. This series builds on an earlier GTP-U work [2].
+>>
+>> Patch 1 adds queue mapping to mlx5e NIC flows. Patches 2 to 4 add the
+>> TEID key to the flow dissector and flower, with its test. Patch 5 offloads
+>> it on mlx5e NIC flows. Patch 6 documents the result.
+>>
+>> Tested on ConnectX-7 with firmware 28.48.1000 in NIC mode. GTP-U needs
+>> flex parser profile 3. The selftest passes under QEMU and skips on a
+>> kernel or a tc without the TEID key.
+>>
+>> Multiple AI tools were used to test this feature.
+>>
+>> The iproute2 support is posted separately as v2.
 > 
-> [Severity: Medium]
-> Is it right to treat every non-zero return from mana_gd_dev_reset() as
-> meaning the device may not have been reset?
+> Just applied on the CI side. But in between, the CI validated this
+> series with a non-patched IPRoute2 version and drop it, so:
 > 
-> pcie_flr() can fail after the FLR has already been issued:
-> 
-> drivers/pci/pci.c:pcie_flr() {
->     ...
-> 	pcie_capability_set_word(dev, PCI_EXP_DEVCTL, PCI_EXP_DEVCTL_BCR_FLR);
->     ...
-> 	msleep(100);
-> 
-> 	ret = pci_dev_wait(dev, "FLR", PCIE_RESET_READY_POLL_MS);
-> done:
-> 	pci_dev_reset_iommu_done(dev);
-> 	return ret;
-> }
-> 
-> Only two failures happen before the reset starts: the -ENOTTY return
-> when pci_dev_config_accessible() is false, and a failing
-> pci_dev_reset_iommu_prepare().
-> 
-> If pci_dev_wait() times out, the function's state, including the HWC
-> queues, has already been reset, or the function is stuck in reset. In
-> that case hwc_dead stays false.
-> 
-> The driver will already have spent up to PCIE_RESET_READY_POLL_MS in
-> pci_dev_wait(). Would it then also:
-> 
->   - post MANA_CONFIG_VPORT_RX and wait the full hwc_timeout
->   - run mana_fence_rqs(), which sleeps 100 ms per RX queue on error
->   - run mana_smc_teardown_hwc() from mana_hwc_destroy_channel()
->     against a function that cannot answer
-> 
-> RTNL could then be held for well over 120 s. That is the hung-task
-> symptom this patch sets out to remove.
-> 
-> The commit message says "If the reset fails, the device may not have
-> been reset and may still access memory". Could the case where the FLR
-> was issued but the wait failed be told apart, or the device's reset
-> state be checked, so that this path also fails fast?
-> 
-I will address in commit message but the patch does not intend to change
-currently existing behaviour.
+> pw-bot: new
+
+Despite the new IPRoute2 version, the selftest is still failing:
+
+============================== 8< ==============================
++ tc filter add dev veth1 ingress protocol ip pref 1 handle 101 flower skip_hw ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 action drop
++ tc filter show dev veth1 ingress pref 1
+filter protocol ip flower chain 0
+filter protocol ip flower chain 0 handle 0x65
+  eth_type ipv4
+  ip_proto udp
+  dst_port 2152
+  skip_hw
+  not_in_hw
+        action order 1: gact action drop
+         random type none pass val 0
+         index 1 ref 1 bind 1
+============================== 8< ==============================
+
+=> So the "tc filter show dev $h2 ingress pref 1" doesn't show anything
+matching "gtpu_teid 256/0xf00"
 
 pw-bot: cr
+
+Cheers,
+Matt
