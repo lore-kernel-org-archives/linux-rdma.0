@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894771;
-	b=FkA9CKyvl7RMtbGBFjos5OggVUgP+EvwChCTwNwFfUdOaNk/2MoNSUmTsvVY1XHJw7ul
-	 lxpJqw///BSUsLHXVDsjxragQghJfJZNT9OQaiF+L6+bQ5J008tOXO3yYlCb2GWtBz0+i
-	 ytK/jrMY9Ai9YvCZ/s+GAF7tBayKlF2mdun3IT2ViWPVcVxRwZZ7C6tXscnDGPbQW7x9q
-	 hi2KQSmDxEWV/BbTyzyGHeeewVvXAWsEbt9QmH4VauH60w7SR8k3P0V/LlmA6CFXQD1dV
-	 yHsL/DGjfS5odDvfTyacDorZraVOD5SbBrqZ9mMR+tjbNWxvpXBnDJbMRo3k9nynOGg==
+	t=1796895249;
+	b=exJfhk9LZpT3UJ/pBUzwtv1qn0ZSwNeA3u8qJdDWfTXr0iHnsSN4nAkOeWcAtWxx+1eO
+	 +/G0qlbADD2FC9paTu3+YogB9pwxcH2sJJ0aZUkfp7B+Emvmf4dEbdl/8Vl1CRM8Fz22P
+	 SzHk3MJdkMM3dS0gAgs4vwG75IlOTivk8EkiF1hhB7C2QUPWdvvtpQ5Rqc4aHr/EP3vBR
+	 ACFUoHqH5431z2W+fxY6fXS3GOan8225XYroM8aUeokiA4XXhxv2i5Dtx6XAlbGS7nMJN
+	 +7cs1zQshJtb0QxkopdHLu9Vggn4gSJcp9qxTH4jCDReb9/fzp80dIglIRihpXt/v/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894771;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=9T/VbXy9/x8+jJJDz+sJ2RjP8zIMoqsPbX2Gn3Abm1o=;
-	b=NSd3gL2mRzurseF4rQW5GvRik/h5Yrc55QaGHWrRcrgy56mFkYTtG7l1wcMAf9mOMzkn
-	 l4u4LdWRjW2nUS8M045smKXqQNUxGiCBAg7Ds6/qg9Sjkwj25SUE4LkP9bZ9UI+QG6PBO
-	 PiHd3TP8XsgZHLbyfpl1XDo2lmPF0op/y1xsVFLN0gvUwNmkJPiDB1R9jComjTPXlnHGa
-	 LB5+W9TG9XZgtk0bhgQrQx2T2TfnMvMRC/vgdSz2VbxtQoGf1+CBlagf7pn/1eVdCsDDy
-	 YgrWYRf+SV2DDKHknL7qHUSthtvKrqgUOmnuePpLWvzyyWEi9ionRKV3tOr1eylwstA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895249;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/aoIof4pg/mZE3XvhC511nsLcUEhr/Q5XcTjy6Qum4I=;
+	b=bS7vser3ctJsqk6CPvOID6Rh1zE6HblViFmZeOZGm5DnE5HRLWe4gleY1BvHhU2y35zH
+	 VphHz0xDWAbfXL+aMOZ1tnw2F7yi1huTKPMRiqXEsAOlONGMqe7JGnF5mNQoZgh0I+vGX
+	 3B4SaizkCcBP2pQ1TiFqzgGIcw4wT09lAcpMHkOi6jgUYc5XH+n2YHSMbqTA/gHpYwJg4
+	 Bq8d++FTcPr/iSEfQkkZCsLShRZIKCi7IDOpR+EpEAdoz2hat549Su8eRFt+7r38t0xWH
+	 0hFL7kC4myMxOXX9eg5mxedvM1m4o9Rej6q8gErS5zHXF/SqWJEU2x62//Hf9nhOwYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=1FEU9I4H;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NDMP8CBX;
-	arc=none smtp.remote-ip=23.251.234.101
-Received: from e234-101.smtp-out.ap-northeast-1.amazonses.com (e234-101.smtp-out.ap-northeast-1.amazonses.com [23.251.234.101])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmAaelRa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2A5606A31A
-	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 09:26:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B2A5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB76D606A31D
+	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 09:34:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=1FEU9I4H;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NDMP8CBX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796894770;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=9T/VbXy9/x8+jJJDz+sJ2RjP8zIMoqsPbX2Gn3Abm1o=;
-	b=1FEU9I4Hnr3G6JAcveL3rha9Hgsso1dqyfEOtbqHlNQJv7WwMpULBLkRyy5Chw1e
-	4lpTLUZSQRqfozYf4hUSU0N/9GBi4g5BTyofWBvOBaqKyOW4DEUd1LZHcs/v63WcYi0
-	bO9wVGoLSJLFs2gmHUTq+a/RavudZcCKIUwGSrREIxnMHm8rYYbZSlwiplm4whOEYoS
-	PvJznVThTbh5OhfRJI+pvPJ3Gvh4kaTUlC/zB+fuSJvqgBiGMcF+KewCpu2ID3zHCZ2
-	HZ/dgt2ZiaSFbE2X7EhZ6hDv9l4DrNFnRIG2jE1Qmf8XHgD+YitPj/AaDYq3iCnIDlm
-	tZU0iY4VYw==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796894770;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=9T/VbXy9/x8+jJJDz+sJ2RjP8zIMoqsPbX2Gn3Abm1o=;
-	b=NDMP8CBXlajswQMfANRb5BB+PNj8tyEcCNt0JqRmNPbGFuPi7TSyYM0++zd0u+3G
-	syqy9jJZzaLntE0QAo1YQ0VsWfbyBkrFMIfZloV9Sa6xAvdLiZKxTKCvEYhwjicAggs
-	9jslEy+vCoqK7+FruTRLY7V27Rod6YDtFvypCBuY=
-From: Customer Care <care@chinamailservice.com>
-To: linux-rdma@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8C=E2=80=8C?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmAaelRa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2191F00A04;
+	Thu, 10 Dec 2026 09:34:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796895249;
+	bh=/aoIof4pg/mZE3XvhC511nsLcUEhr/Q5XcTjy6Qum4I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GmAaelRaLgczylDXbWl8/EEqaDHBIUuExBiEkThni96BhioyR8m9yqo6HWsWuFEU7
+	 C8MTdatZpIZKkBHIrcP7mB+q/Xp/6bloZIP8fNInqp3v7SJBG2XjGoTm7YbbPRcgFQ
+	 Lb+V0An/EC9CsXEeR86LDLeLl4ruIWT42Kn9uvSdvlybWzWrL/IYjRjI9aXZ2HWOAq
+	 mixCZbDO9+JtS5itf7M0HtrD62W8Gi1sHBXjmF5PelkmGd6HjLa9maZmIAwJ2Bq5jA
+	 Vn67V4SeTqcVgxL4ZWhVVaLuUQuSp5R9kdYohJE3J2+3IXGSnKH0dvIAGgRIfO568v
+	 C8e83XjVtA3Fw==
+Message-ID: <sashiko-outbox-260679@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net V2] net/mlx5e: Drain old TX SQs before activating
+ new channels
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tariq Toukan" <tariqt@nvidia.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261210091312.2494124-1-tariqt@nvidia.com>
+References: <20261210091312.2494124-1-tariqt@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,24 +60,43 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f46436f-4c6ee41c-13e8-41af-b06f-344f23eedaf1-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 09:26:10 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.101
+Date: Thu, 10 Dec 2026 09:34:08 +0000
 
-Hello,
+> On devices with tis_tir_td_order, the old channels are closed only
+> after the new ones are activated. A flow's WQEs still pending on an old
+> SQ can then execute after its newer ones on a new SQ, reordering its
+> packets and corrupting kTLS TX records.
+>=20
+> Drain the old TX SQs before activating the new channels. On timeout,
+> close the old channels first, as before the deferred closure.
+>=20
+> An error CQE or a PTP timestamp mismatch seen on a deactivated SQ does
+> not queue health work, which would deadlock against a channels switch
+> under the devlink lock.
+>=20
+> Post the NOP of the SQ deactivation only if WQEs are pending. It is
+> there to ring a last doorbell for them, and the drain would count the
+> CQE it requests on every channels switch, also with no traffic.
+>=20
+> Since commit bfc41dd2f61c ("net/mlx5e: ring the tx doorbell when an
+> accel offload drops a packet"), mlx5e_xmit() leaves no deferred
+> doorbell or open MPWQE session behind when it drops an skb, so an SQ
+> with no WQEs pending has nothing left to submit. The NOP is kept for
+> pending WQEs because IPoIB can still end a batch without calling the
+> driver's xmit.
+>=20
+> Reproduced on ConnectX-6 Dx by switching the number of channels under
+> kTLS TX traffic.
+>=20
+> Fixes: 3b88a535a8e1 ("net/mlx5e: Defer channels closure to reduce interfa=
+ce down time")
+> Reported-by: Rishikesh Jethwani <rjethwani@everpuredata.com>
+> Closes: https://lore.kernel.org/netdev/CAKaoeS1hj9XuM7ojLBCjGA=3DEXc2M-b+=
+eRjC2Sk=3D8L_8XYeJ18w@mail.gmail.com/
+> Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+Sashiko has reviewed this patch and found no issues.
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
-
-Kind regards,
-Customer Care
-
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8B=E2=80=8B
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210091312.2494=
+124-1-tariqt@nvidia.com?part=3D1
