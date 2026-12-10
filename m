@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796900266;
-	b=K+sL7N5A7fom74OPprQ69kMGy43DuoTeTq2Sg5nMG+ttrPmXsH3F01c3Jq8/1e6XHgko
-	 DZStydu73G3ulvePlDCbykaCv7KtOqZ5wbbF5ttfaAAR74bSmO5wvC42OoDF+tQcdnVbv
-	 qr3qDk0dSk1btKxMSW1qyaS+8muICo0cP/pAoVur83qWF9Q1bHXnSdEqGVlGqVbN1Gxe7
-	 E/Uq0BlptaAwUTCZ/aodntpxyhQ8OKDFPP9yShSbHlIXlgzczew97DWCjrP64pHd6EXMj
-	 Gi/mnIPilLBoPLXlOL63naWml77n+rR1dZyp+ico9T0kSfqt0YgVz1ybpMjreRrBthw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900266;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=/cOhIUXXEvVIzGyqsRC0516FqwKYIP79sT8SmZLf4sY=;
-	b=dBi22p5+Q+gJGvCcMb2/KWshe2XsLz/WczKIm+14EVEa9ul7OnU6ipfgeztKcPXrQU3a
-	 S41KUeAIpzSSzmp0Cmac3X/Zg3OQbjEa0hLU5thFZ3OPTamPzWFSENIw8nGrtZWfCDl2a
-	 YiqH0cYxyNRCRzLBZ1XpjJ48kySyUFeMfK6CMCLsJAwPLWTZHjqdAlo88QpGELQaDDoK2
-	 4hYuhE4kGtC1PLlYQLncOoDqOgQo2zudzYIdDDa7QM/VlNK2ga80/0G57eB2lRglEAS/j
-	 cq0IEIvMnp9cfuxjjPBFI2bE44eF8YxuAI0UuSo2ZFsS8J1e/65uU43TfKmJsCWYeDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EMdfBZ5F;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796904906;
+	b=0q4ozLiPn0bQAfoJTscPiJ91+Ygy9dc/Th2dVvRFFXkReKNZu+i6BBHYhflzbuxJ5A2o
+	 jk3gCIGL/5RWagdfIQFslKHJ5ERz5l7Ryu0y4p9r0kRFOblD4Ars6xlnMT/wXjMMpD7Oi
+	 9NeO60pw37+Z8iUFL4sdlzClFBmDtBrQZ53n9oy3yjtKRJH89nj4PLmwaPDpFxvrd832n
+	 tqk3RQoz7V9/kW9rdHvXig+ZNGzEcyDoebWdL4o/gw3Rek30Ko0Yo3O2nkwjyI1lBKSLy
+	 h18lMAGqciszVOwNcxVh3D8sxhPVKC3VMsTOKqHnaJryi+0MefZXwEfRNiRQYqJmxjg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904906;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=4HigbrjcReFbEu7y0McXj9IVGcFp6ylU+WgiGKlrTCQ=;
+	b=apn3Whp8h/naRnsI9/QusC+6M2YVjdQHEPoOC7Ik8a0nYGQUAWHg1oQ1FAFsZzzIIgYp
+	 A0P5tIa3+dVQ3ZHKxH6KqxQjfgaISnohcJTF7oKb3FOr18qsQqP6plrKlHedJPIoYmFIh
+	 LTpzPrRAX1D6ZT3v9jiPWeYGyva6PcNmwm2i0UTPEgD9aZ82iTaCYrUZ9Du+du1ULGFLj
+	 Nkab60pkYwsyeo6hCPHEZg45y4NmWchiXFnN7KcgKhG1k8RITRxu715gl5+SFaog0WJTG
+	 U4lIHmtSrg+V6qCUvlLBihDqYvugDj6hjAX99ckD+FokM6cXqhwVO8tDq86DuDmRzxA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bh3WUg6x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665F0606A325
-	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 10:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665F0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95708606A325;
+	Thu, 10 Dec 2026 12:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EMdfBZ5F
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a41f145599so117096f8f.0
-        for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 02:57:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796900265; cv=none;
-        d=google.com; s=arc-20260327;
-        b=diQCr0AD+t0eyO4nIfmkC6U811Manhq5pNXwMPAL8N2GmH/5XxU0qb8P2tKIb+GHby
-         f8SeP8kCyLEcQmep/Yotcuq+y/JaVL1fmSE160toXoAcDhRmQVwP5pQhyaFTqfma/0gA
-         we+XnZVJ0NpF8MKKk3jtUiVW1IL4Kn6lNjasQcmx0Q3ys9sbGV8b3sse9I1JkzoUjpOR
-         Xj5vHPtCo/FqnVF1gzgUeosZwk25vvLHbLlf5JsccD0/muKoZ1/WKG8jx79alHs1RFwq
-         +I2gVG/RNyLG19ayhukCoQDY1qRN97dNBQxJ8KqB36BBZNporc/BIpvr6T3UDMqtfaFI
-         FVKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=/cOhIUXXEvVIzGyqsRC0516FqwKYIP79sT8SmZLf4sY=;
-        fh=OoL4yN2UDN58LivH7zjjCBkakePjS+EQf06F6je8eV0=;
-        b=IFsZmbC0MAUdaqQ/9PGh/lj772TuTbRg04O6ujL8s4gQaQ3+gDxucy9RjuQ2kj8O6i
-         GWGpGASr1ARTbIH2bjjvQIPM0NAKHlxiXTbC/xmo6KyB2qw5Hq6y5MfdXBvgYOxUVfon
-         FdVCFSKPukrMuWmPhu62pu87VHQjJFl6cPU11mk0Ivx+AsgqcbmAAJzv6z7HkyxHdgn5
-         cRXzuZv/6ODNxdlc8xZVFZbD3om5N5TJHTuae8TITw+/ux6dzenPUiUtuGLWLU8SPlXt
-         ZHCs5nrpWpD4xn37RHkLLfFiZifMoUsR+MqKVeLLZog6HQNR+tSGzPrdm/9gjyqUXkFZ
-         2Rgw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796900265; x=1797505065; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/cOhIUXXEvVIzGyqsRC0516FqwKYIP79sT8SmZLf4sY=;
-        b=EMdfBZ5FEFw98cXN//F8krDJgy3UkoQ2s58nU6urX9IFg+l/NlQ1GZ76suF5R85ynG
-         3xMTgoQUmH2KC7HRH2V5RzZP3dGHsEUJpRxvwZbIhtZUaj19absM/uu/BlS0QoCuo2ro
-         mOZdlZ0zEAeRSMoGXMnvzOzVFXnBBa3cCgdkwKx7XuzbVxvLIoVQc9BZxsxNwApkA+TI
-         j6Uc92N3M8Uh3daN7k5++gTsNsPmc+5FrSACiV2uG9JMp0A09PZBkZdkcx7jSD2Ub/fF
-         T0VUxsx4woo2zt/iNVWqrrMvHpMhcLQoLKY2Tz7Jcjobu982m7y4mfvq/SYfPW7o33hO
-         endQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796900265; x=1797505065;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/cOhIUXXEvVIzGyqsRC0516FqwKYIP79sT8SmZLf4sY=;
-        b=oPLPPWMXTyWTxuC7cRqHo1D/d/OmXBvdZ5TKZGwVir3gqvd8nwfOObIXfNqVDSlj2M
-         T7ujINF5q8ioNqQ2xPEn8B/OUEbaIi41uw1r5Uwf8M0Qzvtwj4Y/9o/yFq1bDucLmjr7
-         wIC7WowW3R2zPCorUzWgPPv7uNPdcuqxZAzCTmCvL+glsqJjXJ3+0yYAor+J8FFWF4vh
-         m+fz8VlLDm4ajW9/gaaPUXhLK7C/KDCNHcEz7tpNuuj8v/KK6A1+vgQiBmjc6evScy6n
-         95MTv8uZH9Fog3j7DL7mtglNNjloDfZWbVXzKRBMUp4A/wLhFpxRskkdGN+gg8FriDZh
-         y7Gg==
-X-Forwarded-Encrypted: i=1; AL+hErFg/dWnLvp54m4DdI0pMKrvf/Ghxq5XVPM9B4L6v5QtCqYz+q6fVOcMAEDdCtu87Awh10egsGderx8N@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrQEqREDc+KIkLcHOZ8zER7Cj8Xtwc2ast1KuXR36xIC0PCS3S
-	5+xnNylW/HkZ5CcVGONu8S7PSxebNzCu7ljZ2+wu2eNGEI/yJ3xYwaux2Jb0hmDs/uh8mraWOtg
-	u5wvlCruKdyvrVQ60zQKdZVGekgFyGv0=
-X-Gm-Gg: AZFdTZcmD6Bu2ZBrX1mM+ZEvXvmuhp1EjnG61Eqtxn2aIpWUNGSYZia6hmzMkmQbA7e
-	0J4Ah5pRNyLlSfK5mfJUzbSE2EAe4jsyiCUyUtp6PI6hRyxu7K9nRHshDJvY8UImKJJ2G4F+FsL
-	7sCiqU2fdCdC6ZNGgLaonKf80tBBfciwLPsX1WXyzHvISMc9yVSyNg9MmGT/QW/Ksy5dGN3T4XG
-	pEpvZRj2MDZ9QvCrUE1RTGwYO+QQK8kIuG5n+oZtjjwr9pR69jz3kmb8wYKNkEpAwRBwEpEimxg
-	UDQytpd+A0h4fOtD02a31qkNsbevHfdnCw7SMtYF06tGylNMtg4gQaFelP9dR/fh/JuZEdVP++B
-	78r2+qC4PQpQTNBxI5EEI5p8e4E7JDLz7etVs
-X-Received: by 2002:a05:6000:4807:b0:48d:f4e6:7b2 with SMTP id
- ffacd0b85a97d-4e0f72cc03cmr7414913f8f.3.1796900264389; Thu, 10 Dec 2026
- 02:57:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bh3WUg6x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 409541F00936;
+	Thu, 10 Dec 2026 12:15:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796904906;
+	bh=4HigbrjcReFbEu7y0McXj9IVGcFp6ylU+WgiGKlrTCQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bh3WUg6xiHv/jRvKki2kw1HmgyoWJkwNtrMU6TcIbGgqq5Ggy6uo2y3ytNBLTJ6Cq
+	 7D8mcjsJJmI12XikM9XTcqbzhRv+eEtKAjFUla1BvLGmH1vSDpt/VGBu5d0ffD/etz
+	 kajk5UNGrYi3ey3whQKNu/gZ61o83UQbjZHWrGJWAev2QotAfBd8zoY8HON5P7J7+Z
+	 jzZDKdCKHpSVBrly5QVCQNiDSdT/SmavTwDM7gyoR5rsD4ugGBsa+698isISFaMiiV
+	 sd122F0QcU0d1PinlgvZNb6FT4PNEUU+vVyG+ytIUQzwNnZ7QSvVMv8nk0vNBnqD+N
+	 D18ja4Au9307w==
+Subject: Re: [PATCH net v3] net/rds: do not leave ic->i_cm_id pointing at a
+ freed cm_id
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, horms@kernel.org,
+ rds-devel@oss.oracle.com, ssantosh@kernel.org, avinash.repaka@oracle.com,
+ linux-kernel@vger.kernel.org, kapil@presceralabs.ai
+Date: Thu, 10 Dec 2026 12:15:04 +0000
+Message-ID: <179690490476.3148.3573134007833128029@kernel.org>
+In-Reply-To: <20261207121006.2416725-1-piyus@iiitd.ac.in>
+References: <20261207121006.2416725-1-piyus@iiitd.ac.in>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -103,125 +65,387 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130140215.66953-1-ziyuzhang201@gmail.com>
- <740d9273-5005-4562-9a84-7d56aeac7fe9@nvidia.com> <5ba974ea-ed45-4df2-837d-d54000305e5e@nvidia.com>
-In-Reply-To: <5ba974ea-ed45-4df2-837d-d54000305e5e@nvidia.com>
-From: ziyu zhang <ziyuzhang201@gmail.com>
-Date: Thu, 10 Dec 2026 18:57:31 +0800
-X-Gm-Features: Aa3M54pTDhazgiUZS70aF1rOt1c2VRcEXO34bdTUoxrwJZlDso6L-7omXqLnJSk
-Message-ID: <CACPoYJy90-M5hJ4aA6LB6XsEy2kDR_Tgmrm2R24J_7KiXEtqkg@mail.gmail.com>
-Subject: Re: [PATCH net v3] net/mlx5e: Wait for flow setup outside encap_tbl_lock
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: saeedm@nvidia.com, mbloch@nvidia.com, leon@kernel.org, 
-	netdev@vger.kernel.org, linux-rdma@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, roid@nvidia.com, 
-	baijiaju1990@gmail.com
-Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 10 Dec 2026 at 02:39, Tariq Toukan <tariqt@nvidia.com> wrote:
->
->
->
-> On 01/12/2026 19:14, Tariq Toukan wrote:
-> >
-> >
-> > On 30/11/2026 16:02, Ziyu Zhang wrote:
-> >> A post action can attach an FDB flow to an encap entry before flow
-> >> setup finishes. A neighbour or FIB update can then take encap_tbl_lock
-> >> and wait for init_done. For a TUN_RX flow the add path still needs the
-> >> same mutex in mlx5e_attach_decap_route(), so even a successful add can
-> >> block indefinitely. Parse error cleanup also needs the mutex to detach
-> >> the flow.
-> >>
-> >> Wait on the eswitch until all flows attached to the affected entry or
-> >> route are ready. Drop encap_tbl_lock while sleeping and rescan the lists
-> >> under the mutex before applying the update. A waiter holds no reference
-> >> to a partially initialized flow. Failed adds can therefore tear it down
-> >> and wake the waiter after detach. Successful adds publish their state
-> >> before waking waiters, as do flows retained for multipath retry.
-> >>
-> >> Process the encap entry even if no flow reference could be taken. A new
-> >> flow can reuse that entry before the deleting flow detaches, so the FIB
-> >> event must invalidate or rebuild its cached header.
-> >
-> > unrelated change?
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-The empty-list change came from Sashiko's v2 review [1]. I kept it
-because a new flow can reuse the entry while the last flow is being
-deleted. I'll split that out and handle the post-action teardown
-separately too.
+Critical: 0 · High: 1 (2) · Medium: 2 · Low: 2
 
-> >
-> >> Remove post-action
-> >> rules, including an extra split rule, before signalling del_hw_done so
-> >> the update can release the reformat object safely.
-> >>
-> >
-> > unrelated change?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Yes. As Jianbo pointed out, handling the extra split rule in neighbour
-and FIB updates needs a separate fix. I'll take that change out of the
-deadlock patch.
+- [High] The patch does not close the use-after-free it reports.
+- [Medium] The patch takes one READ_ONCE() snapshot of ic->i_cm_id, and
+  its own comment in rds_ib_get_mr() explains why: "the teardown can…
+- [Medium] net/rds: clearing i_cm_id before rdma_destroy_id() can double-
+  destroy cm_id
+- [Low] The new comment in rds_ib_post_reg_frmr() says its -ENODEV is
+  "what rds_ib_get_mr() reports for the same condition".
+- [Low] The patch sets up lockless publication of ic->i_cm_id ("Publish
+  only a valid cm_id: the FRMR paths ... read ic->i_cm_id without a…
 
-> >
-> >> This possible bug was found by our experimental static analysis tool,
-> >> which analyzes lock usage and completion-based synchronization to detect
-> >> potential deadlock patterns.
-> >>
-> >> Fixes: 8300f225268b ("net/mlx5e: Create new flow attr for multi table
-> >> actions")
-> >> Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
-> >> ---
-> >> Changes in v3:
-> >> - Drop encap_tbl_lock while waiting for flow setup in both the neighbour
-> >>    and FIB update paths. Rescan after wakeup so failed adds can detach.
-> >> - Update the encap entry even with an empty flow list and retire
-> >>    post-action rules before signalling del_hw_done.
-> >>
-> >> v2: https://lore.kernel.org/r/20261126084216.26436-1-
-> >> ziyuzhang201@gmail.com
-> >>
-> >>   .../ethernet/mellanox/mlx5/core/en/rep/tc.c   |  3 ++
-> >>   .../ethernet/mellanox/mlx5/core/en/tc_priv.h  |  2 +-
-> >>   .../mellanox/mlx5/core/en/tc_tun_encap.c      | 43 +++++++++++++++++--
-> >>   .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 27 ++++++++++--
-> >>   .../net/ethernet/mellanox/mlx5/core/en_tc.h   |  1 +
-> >>   .../net/ethernet/mellanox/mlx5/core/eswitch.c |  1 +
-> >>   .../net/ethernet/mellanox/mlx5/core/eswitch.h |  1 +
-> >>   7 files changed, 70 insertions(+), 8 deletions(-)
-> >>
-> >> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c b/
-> >> drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
-> >> index e1ebc9b2d061..1522458213bf 100644
-> >> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
-> >> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
-> >> @@ -103,6 +103,9 @@ void mlx5e_rep_update_flows(struct mlx5e_priv *priv,
-> >>       if (encap_connected == neigh_connected && ether_addr_equal(e-
-> >> >h_dest, ha))
-> >>           goto unlock;
-> >> +    wait_event_cmd(esw->offloads.encap_flow_wait,
-> >> mlx5e_encap_flows_ready(e),
-> >> +               mutex_unlock(&esw->offloads.encap_tbl_lock),
-> >> +               mutex_lock(&esw->offloads.encap_tbl_lock));
-> >
-> > How do you bound this wait?
-> >
-> > Today the update keeps encap_tbl_lock while it waits, so no new flow
-> > can attach, and it only waits for the flows that are already in setup.
-> >
-> > Thanks,
-> > Tariq
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  rds_ib_conn_info_visitor() and rds6_ib_conn_info_visitor() check…
+- [High] This problem wasn't introduced by this patch, but the new
+  READ_ONCE(ic->i_cm_id)/->qp test in rds_ib_post_reg_frmr() does not…
 
-You're right. I dropped the lock so flows already in setup could
-finish, but the rescan can pick up flows that attached in the
-meantime. I'll rework this so those later arrivals can't keep the
-worker waiting with RTNL held.
+--
 
-Thanks,
-Ziyu
+net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
 
-[1] https://lore.kernel.org/r/179577195076.3135.5834107513573731411@kernel.org
+This patch clears ic->i_cm_id with WRITE_ONCE() before the rdma_cm_id is
+destroyed in rds_ib_conn_path_shutdown() and on the connect failure
+paths. The FRMR readers (rds_ib_get_mr(), rds_ib_post_reg_frmr() and
+rds_ib_post_inv()) now take a single READ_ONCE() snapshot, and
+rds_ib_post_reg_frmr() returns -ENODEV when the cm_id or QP is gone.
 
->
-> pw-bot: cr
+> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> index 16bfeaaf3b974..7a79fc1b87aaa 100644
+> --- a/net/rds/ib_cm.c
+> +++ b/net/rds/ib_cm.c
+
+[ ... ]
+
+> @@ -990,24 +991,31 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
+>  	else
+>  #endif
+>  		handler = rds_rdma_cm_event_handler;
+> -	ic->i_cm_id = rdma_create_id(&init_net, handler, conn,
+> -				     RDMA_PS_TCP, IB_QPT_RC);
+> -	if (IS_ERR(ic->i_cm_id)) {
+> -		ret = PTR_ERR(ic->i_cm_id);
+> -		ic->i_cm_id = NULL;
+> +	cm_id = rdma_create_id(&init_net, handler, conn,
+> +			       RDMA_PS_TCP, IB_QPT_RC);
+> +	if (IS_ERR(cm_id)) {
+> +		ret = PTR_ERR(cm_id);
+>  		rdsdebug("rdma_create_id() failed: %d\n", ret);
+>  		goto out;
+>  	}
+> +	/* Publish only a valid cm_id: the FRMR paths in ib_rdma.c and
+> +	 * ib_frmr.c read ic->i_cm_id without a lock and test it for NULL
+> +	 * only, so they must never see an error pointer.
+> +	 */
+> +	WRITE_ONCE(ic->i_cm_id, cm_id);
+
+[Severity: Low]
+Is WRITE_ONCE() enough to publish a newly allocated object to lockless
+readers?
+
+rdma_create_id() allocates and initializes the rdma_cm_id with plain
+stores, and WRITE_ONCE() gives no release ordering. The readers in
+rds_ib_get_mr(), rds_ib_post_reg_frmr() and rds_ib_post_inv() have only
+the address dependency from READ_ONCE().
+
+On weakly ordered architectures such as arm64 or POWER, could another CPU
+see the new ic->i_cm_id before the initialization of the object
+(including ->qp) is visible? The passive side in
+rds_ib_cm_handle_connect() publishes the same way with
+WRITE_ONCE(ic->i_cm_id, cm_id).
+
+Would smp_store_release() or rcu_assign_pointer() be a better fit at both
+publish sites? The old plain store had the same ordering, and
+rds_ib_post_reg_frmr() checks ->qp again long after publication, so this
+is mostly a memory model concern.
+
+[ ... ]
+
+> @@ -1178,7 +1187,16 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
+>  		if (ic->i_recvs)
+>  			rds_ib_recv_clear_ring(ic);
+>  
+> -		rdma_destroy_id(ic->i_cm_id);
+> +		/* Clear the pointer before freeing what it points at, so a
+> +		 * reader that loads it from here on sees NULL instead of a
+> +		 * dangling pointer.  rds_ib_get_mr(), rds_ib_post_reg_frmr()
+> +		 * and rds_ib_post_inv() read ic->i_cm_id without holding
+> +		 * anything that excludes this teardown, so a reader that
+> +		 * loaded it just before can still use it after the free.
+> +		 */
+> +		cm_id = ic->i_cm_id;
+> +		WRITE_ONCE(ic->i_cm_id, NULL);
+> +		rdma_destroy_id(cm_id);
+
+[Severity: Medium]
+Does moving the clear ahead of rdma_destroy_id() change what the CM
+event handlers see while this teardown is running?
+
+Before this patch, ic->i_cm_id kept pointing at cm_id until
+rdma_destroy_id() had taken id_priv->handler_mutex. That mutex waits
+out any handler already in progress. rds_ib_cm_initiate_connect()
+depends on this so that it never tells rdma_cm to destroy a cm_id RDS
+still owns:
+
+net/rds/ib_cm.c:rds_ib_cm_initiate_connect() {
+    ...
+	if (ret) {
+		if (ic->i_cm_id == cm_id)
+			ret = 0;
+	}
+    ...
+}
+
+rds_conn_shutdown() drops cp_cm_lock after moving to
+RDS_CONN_DISCONNECTING. rds_conn_path_drop() can then overwrite that
+state with RDS_CONN_ERROR without the lock, for example from
+rds_ib_destroy_nodev_conns() -> rds_conn_destroy() during rmmod
+rds_rdma. rds_rdma_cm_event_handler_cmn() then no longer bails out on
+DISCONNECTING. A RDMA_CM_EVENT_ROUTE_RESOLVED still queued on cma_wq
+can then reach rds_ib_cm_initiate_connect() while shutdown is here:
+
+CPU1
+cma_work_handler()
+  mutex_lock(&id_priv->handler_mutex);
+  rds_rdma_cm_event_handler_cmn()
+    ibic->i_cm_id == cm_id            /* still true */
+
+CPU2
+rds_ib_conn_path_shutdown()
+    WRITE_ONCE(ic->i_cm_id, NULL);
+    rdma_destroy_id(cm_id);           /* waits for handler_mutex */
+
+CPU1
+    rds_ib_cm_initiate_connect(cm_id, isv6)
+      rds_ib_setup_qp()                /* reads ic->i_cm_id */
+
+If the NULL store lands before rds_ib_setup_qp() loads
+ic->i_cm_id->device, isn't that a NULL pointer dereference?
+
+Suppose rds_ib_setup_qp() or rdma_connect_locked() fails cleanly
+instead. For example, rds_ib_setup_qp() returns -EOPNOTSUPP once
+rds_ib_unregister_client() has cleared the client data. The
+ic->i_cm_id == cm_id test now sees NULL, so the error goes back to
+cma_work_handler(). That calls destroy_id_handler_unlock() and frees
+id_priv. CPU2 is waiting on handler_mutex inside that same id_priv,
+and then runs destroy_id_handler_unlock() on it a second time.
+Before the patch, this failure was turned into 0 and the cm_id was
+destroyed only once, by shutdown.
+
+rds_ib_cm_connect_complete() reads
+ic->i_cm_id->route.path_rec on RDMA_CM_EVENT_ESTABLISHED, so it has
+the same exposure if that event arrives in this window.
+
+The trigger needs module unload privilege and a narrow window, but
+the double destroy is new with this patch. Would it be enough to do
+the clear under conn->c_cm_lock? The event handler holds that lock
+across the i_cm_id comparison and rds_ib_cm_initiate_connect(). A
+handler would then either finish against the old pointer or see NULL
+and take the rds_conn_drop() branch. Or is there a better way to keep
+the ownership test in rds_ib_cm_initiate_connect() valid until
+rdma_destroy_id() has fenced the handlers?
+
+[Severity: High]
+The comment says a reader that loaded the pointer just before this point
+can still use it after the free. Doesn't that mean the KASAN report in
+the changelog can still be hit?
+
+The path is rds_release()->rds_ib_flush_mrs()->rds_ib_flush_mr_pool()->
+rds_ib_unreg_frmr()->rds_ib_post_inv():
+
+CPU1
+rds_ib_post_inv()
+    i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);   /* non-NULL */
+    <preempted>
+
+CPU2
+rds_ib_conn_path_shutdown()
+    cm_id = ic->i_cm_id;
+    WRITE_ONCE(ic->i_cm_id, NULL);
+    rdma_destroy_id(cm_id);
+
+CPU1
+    if (!i_cm_id || !i_cm_id->qp || !frmr->mr)   /* freed cm_id */
+
+->qp is at offset 0x10 in struct rdma_cm_id, which matches the address
+ending in 010 in the KASAN report. pool->flush_lock does not exclude
+this, because shutdown holds it only for its own rds_ib_flush_mrs() call.
+
+The registration side has the same problem.
+rds_ib_conn_path_shutdown_check_wait() is evaluated only once. A
+registration that starts after it passes takes its i_fastreg_wrs credit
+and its i_fastreg_inuse_count only after that point:
+
+sendmsg(RDS_CMSG_RDMA_MAP)
+  __rds_rdma_map()
+    rds_ib_get_mr()
+      rds_ib_reg_frmr()
+        rds_ib_map_frmr()
+          rds_ib_post_reg_frmr()
+            ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
+
+ic->i_cm_id and ->qp are still non-NULL at that point, so the old check
+and the new one both pass. Can ib_post_send() then call through
+qp->device->ops.post_send while shutdown is in rdma_destroy_qp(), or
+after rdma_destroy_id() has freed the cm_id? The snapshot in
+rds_ib_get_mr() has the same load-then-use shape.
+
+The changelog does acknowledge the remaining window. With the KASAN
+trace, the Fixes: tag and Cc: stable, though, this reads as a fix for
+that report.
+
+Could the registration and invalidation paths pin the cm_id/QP instead?
+Another option is to run them under a lock or SRCU section that teardown
+waits for after it publishes NULL and before rdma_destroy_qp() and
+rdma_destroy_id().
+
+>  
+>  		/*
+>  		 * Move connection back to the nodev list.
+> @@ -1186,7 +1204,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
+>  		if (ic->rds_ibdev)
+>  			rds_ib_remove_conn(ic->rds_ibdev, conn);
+>  
+> -		ic->i_cm_id = NULL;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the new comment above
+names rds_ib_get_mr(), rds_ib_post_reg_frmr() and rds_ib_post_inv() as
+the lockless readers. Don't the info visitors in net/rds/ib.c also race
+with this teardown?
+
+net/rds/ib.c:rds_ib_conn_info_visitor() {
+    ...
+	if (rds_conn_state(conn) == RDS_CONN_UP) {
+		struct rds_ib_device *rds_ibdev;
+
+		rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
+			       (union ib_gid *)&iinfo->dst_gid);
+
+		rds_ibdev = ic->rds_ibdev;
+		...
+		iinfo->max_send_sge = rds_ibdev->max_sge;
+    ...
+}
+
+rds_for_each_conn_info() holds only rcu_read_lock(), and
+rds_conn_shutdown() never waits for it. Suppose a getsockopt(SOL_RDS,
+RDS_INFO_IB_CONNECTIONS) caller sees RDS_CONN_UP and is then preempted.
+It can resume after rds_ib_conn_path_shutdown() has cleared and freed
+ic->i_cm_id, and after rds_ib_remove_conn() has cleared ic->rds_ibdev.
+
+Could rdma_read_gids() then dereference cm_id->device on a NULL or freed
+cm_id? Could the visitor dereference a NULL rds_ibdev?
+rds6_ib_conn_info_visitor() has the same pattern.
+
+> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> index 8397aa4a17ac8..358916c07c9c7 100644
+> --- a/net/rds/ib_frmr.c
+> +++ b/net/rds/ib_frmr.c
+
+[ ... ]
+
+> @@ -164,7 +165,22 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
+>  			IB_ACCESS_REMOTE_WRITE;
+>  	reg_wr.wr.send_flags = IB_SEND_SIGNALED;
+>  
+> -	ret = ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
+> +	/* Test it the way rds_ib_post_inv() does.  This catches a teardown
+> +	 * that has already cleared ic->i_cm_id; it does not exclude one in
+> +	 * progress, which can still destroy the QP or the cm_id under this
+> +	 * post.  -ENODEV is what rds_ib_get_mr() reports for the same
+> +	 * condition, and __rds_rdma_map() turns that into
+> +	 * rds_conn_connect_if_down() and rds_sendmsg() into -EAGAIN, so the
+> +	 * caller retries once the connection is back.
+> +	 */
+
+[Severity: Low]
+The comment says -ENODEV is what rds_ib_get_mr() reports for the same
+condition. The errno is the same, but rds_ib_get_mr()'s own
+no-cm_id/no-qp check jumps to out and prints nothing.
+
+The new -ENODEV here comes back through rds_ib_map_frmr() and
+rds_ib_reg_frmr() into the IS_ERR branch of rds_ib_get_mr():
+
+net/rds/ib_rdma.c:rds_ib_get_mr() {
+    ...
+	ibmr = rds_ib_reg_frmr(rds_ibdev, ic, sg, nents, key_ret);
+	if (IS_ERR(ibmr)) {
+		ret = PTR_ERR(ibmr);
+		pr_warn("RDS/IB: rds_ib_get_mr failed (errno=%d)\n", ret);
+    ...
+}
+
+rds_cmsg_send() treats -ENODEV as the expected "connection isn't
+established yet" case and turns it into -EAGAIN. Should this path skip
+the unratelimited pr_warn(), or should the comment be adjusted?
+
+> +	i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
+> +	if (!i_cm_id || !i_cm_id->qp) {
+> +		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+> +		ret = -ENODEV;
+> +		goto out_inc;
+> +	}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can an IB_WR_REG_MR still
+be posted after rds_ib_conn_path_shutdown() has decided the send side is
+drained?
+
+rds_ib_conn_path_shutdown_check_wait() is evaluated once. After it
+passes, shutdown stops polling the send CQ while ic->i_cm_id and ->qp
+are still set:
+
+net/rds/ib_cm.c:rds_ib_conn_path_shutdown() {
+    ...
+		disable_work_sync(&ic->i_send_work);
+		disable_work_sync(&ic->i_recv_work);
+
+		atomic_set(&ic->i_cq_quiesce, 1);
+
+		/* first destroy the ib state that generates callbacks */
+		if (ic->i_cm_id->qp)
+			rdma_destroy_qp(ic->i_cm_id);
+    ...
+}
+
+A sendmsg(RDS_CMSG_RDMA_MAP) that gets here in that window passes this
+check. It takes an i_fastreg_wrs credit, raises i_fastreg_inuse_count,
+sets fr_reg = true and posts. With the send work disabled and
+i_cq_quiesce set, rds_ib_mr_cqe_handler() never runs for that post.
+
+Would the sender then sleep forever in the uninterruptible wait later in
+this function?
+
+	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
+
+i_fastreg_wrs is set only in rds_ib_conn_alloc(), and neither counter is
+reset on reconnect. With those counters leaked, can a later
+rds_ib_conn_path_shutdown() on this connection ever satisfy this check?
+
+		 (atomic_read(&ic->i_fastreg_inuse_count)) == 0 &&
+		 (atomic_read(&ic->i_fastreg_wrs) == RDS_IB_DEFAULT_FR_WR))) ? 0
+
+Or does it loop forever in its wait_event_timeout() loop?
+
+> +
+> +	ret = ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
+
+[Severity: Medium]
+rds_ib_get_mr() gains the comment "the teardown can clear ic->i_cm_id
+between two loads of it". Doesn't the same apply to i_cm_id->qp?
+rdma_destroy_qp() sets id_priv->id.qp = NULL while ic->i_cm_id is still
+published:
+
+net/rds/ib_cm.c:rds_ib_conn_path_shutdown() {
+    ...
+		if (ic->i_cm_id->qp)
+			rdma_destroy_qp(ic->i_cm_id);
+    ...
+}
+
+Here the !i_cm_id->qp test and the i_cm_id->qp passed to ib_post_send()
+are two separate plain loads. In rds_ib_post_inv(), ->qp is tested on
+entry and loaded again for ib_post_send() after the
+atomic_dec_return()/cpu_relax() loop and the memset(), so the compiler
+has to reload it there.
+
+If the second load sees NULL, would ib_post_send() oops on qp->device?
+Would it be safer to take qp = READ_ONCE(i_cm_id->qp) once and pass that
+value? The use-after-free described above would still remain.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207121006.2416725-1-piyus%40iiitd.ac.in
