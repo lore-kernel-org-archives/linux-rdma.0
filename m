@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910474;
-	b=ABKE1oilM0TFP0dX6r+/HoWG7Sjxm5yMxIkjW+yfjVl75X3d9mz3ynfJmyJdRj6YRL9q
-	 65X9Hj7r0af8AK3W6HV427nqz66UEhm4BZSG1kR8vTMSP1oMQBR5kYZkGc4uDtSQW4/O8
-	 qewFF7ONTqrUnlhW0VmmAdrvf5vvg/QbrRh2PVs1Hbacy1Eldrnr8o+Flx0Jt3FysH6/X
-	 GDfPV3aORmdRrCl3g4LYVUijMKjXV8nEN8U8JMOvgKXc/Th3kAI1QPIvthRTX5dY2HZCv
-	 CsCBChXVGx1OpzwC+A4BiD8jq+mwvQnhRRDFv5UPDhmLGN51lYyxRUSujF5cHeDsk1g==
+	t=1796915854;
+	b=cZWiIrWb8b67vxtBZ88zjVgFLwEOJSrg56H2CgZCC9uBju68tQOREKiYUjP010ueFeH/
+	 Dk/mY2+6OgtcwNF+3wgfyR+h+QS6tOfVyxz9K9bzhKaySaqecBfNPit0YaiIhAmrBsgFl
+	 cnnY6i6ER70k5nt8gA5bRiUo0M2LNUePLR2doO4zoDmVhM5VpvcvEP1OR2sDFOS6+n/go
+	 O4vRyzpHvhsiszlrWUiGRLqgmaWlFEumeOeZ/D02ga8bw9VPV84yx51f03UAAUDfTFssF
+	 1LpKH/2/vdpkly8tfbmxV9SfXvGTCHmjCtfDPjOAbkSctt5T3Kr2RAyg75Thb73x6vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910474;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=lQSeJ2WkK/Ir6PqDq2Jo40Yo5/PjtcSxpfKcTSFg/0I=;
-	b=Y70jwfBXa2lZ7WHYfmXvb/a0To3s+2haS0164l7oYBfLxBOgWN9DZYbpDE/ql/30axfh
-	 9jR2fHSfmx7nGwsjStAkzgEeOhvQv5+bVxBrrLBULMP/zwF8yLvRMJUlkzqFhtB9Wbxn7
-	 CzbhYLtaS+HoC/QIb836CFmSKsS5+8Iq1Snbxrnj+soS9FHYvgthQtnUYW8PIqzzEuHUw
-	 IZ2G5Ij6E2lRwWCZtuMdd5elWiBvEv62Vtn1+O0hiOEF1Eih2Ki5HPzmug7mGO469XYIf
-	 ynrO5k6Ko8tjSQ8FsEr5j4V9Ht8nC/L0TZNzceRFGKVLcR908UaVcaFc8CmNNihW9mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915854;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=lHVQhnE0ykYbu4sFnlwa/nLc25+lZEOuGc+PiQb21yY=;
+	b=V/Hg1M5yMLTyE2W9bUa14OB2lslJfgC9kc/g/ZTXvHcB9ciPh8tuhN+tBnU+9rKEuL+O
+	 gZKdotpRrGn5lRKNo3JiALWkJ4suoXP66rfaFmxCzZ6O4oWdZEDW1DR0+Re4t6whSDq1W
+	 rsTIfZUqT1DjgRMIFjslVioRsEjnNjkGCXKsAnRp8AfSXb0gn/iRqEm0nKVWbq6zvRVoW
+	 iYQQinfKf4+gRJUx0c/Lgma/Ba2QdS6zkV7o3s7iZQ8uTsC54afUPhcgwz/iRrod8lxFk
+	 0mVRHRLcQeF3I+YsCTvcJC98dLTj5hIBRKvHxiVYiQnkRyk0zcB+H9vtt1KL+bMXXwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=BKhpOqlj;
-	arc=none smtp.remote-ip=209.85.210.227
-Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=H1eIdY41;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D66606A330
-	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 13:47:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4D66606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F5C606A6B0;
+	Thu, 10 Dec 2026 15:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3F5C606A6B0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=BKhpOqlj
-Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8dfd7870927so1345484b3a.1
-        for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 05:47:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1796910472; x=1797515272; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lQSeJ2WkK/Ir6PqDq2Jo40Yo5/PjtcSxpfKcTSFg/0I=;
-        b=BKhpOqljGXCIwpViBK1RsyFI1y5KyEdlCZEzt9DAc9ZR92mHHhzv2IoSEvZqRpzKsa
-         SQdzO0TH8SX/t0/UCpR2AKzhUlsE+2Ma/3GD/EbEb1Ywo69HP+tLAXm3tRLDSQ0XFDpi
-         nyrgA+xdU7vJPxjhTFVRwV4lnuw3/TYVvRrI0tJOh42nr1k72cIg1M4k4XG4BJLg3XXU
-         zHWp6ai54qAM2QxfxmqTJajIExLdykjD50r2u/scz6d/uEjE6QlOF4/tmswFZgZYN1z4
-         KNWge4KBwGrUODfnuXLcfh8EPMkpEtb0uldW5buwFZ/rwZSNubvvpBwmoFe1lA8ou1nJ
-         nM+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796910472; x=1797515272;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lQSeJ2WkK/Ir6PqDq2Jo40Yo5/PjtcSxpfKcTSFg/0I=;
-        b=UQtbmMBhh9tr8i9RN1/2rpgeB0twQJC/VH2pelNtKrW5LIJ3r1MXls5HbBxTkYUi5X
-         c+bCk2RQKjH+ONN7e4Q10DgqdNf0pSEQtQ3a4p+Tb0mxewiK6G/q2e3f4WZuskrbm12J
-         UaDsqhD8YEMIsEJeFZoinx81vnHZdA/yxrPtoYZO/5Rpl+U4vX/moSn8+uNysA5tq56i
-         g2iORIWQjkUaCBGCnOS7nHtFPqbSyJWPPLA+VXAyrTRsdPr8BHZQEaUT3us4NUA0d0UD
-         t8zGpTB42ZeYHoSEqiEuaWZNP+G9q8G9KqoSLbi8P4b7zEX4zdg2kx9Asq0PEPQvLGR1
-         hYSQ==
-X-Forwarded-Encrypted: i=1; AL+hErHH0iihChEYsqP2tNjeb08x5UwLdMbT7CA/blxx9ZTlN9HZSMkXDVF/q8jknefIwuxVuX5PXV0hbdOX@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKpaYgTJe8ESdnIcbcI0ez1LnA7SAPMmwrRCrZNXXajZ3MgWby
-	ZurlILTxCYmr8CHyVUjbVjXFzDAxUgvbwKUNha50aeOlWF0qHyx1nOFQan7YMMB+6r4YzKD7Qp4
-	meym/+tyhOLlxzcqMzaFB1LsPFs9bx9Tbhk4x
-X-Gm-Gg: AZFdTZeV2QLaIlhLFDo+OjKO4uDJyW9fiFlNiSMjNVvcmJVBVJ2b0fd/W73C47aHbHA
-	TzAIicLjIBAWahxMIDNd/VCa/8oKlGYWGFcI5uwALC5IvKzjEr2Rl0b6xmjAfPBYMIdODhF0kd4
-	wBDmxKcTv9MnP/K+OgflLNwZauF/Az7DKqOemJuqJSwrHOMS0e2GVcAMELhT+9lofJac8YeTgwd
-	xCy7OVHCTz/OyLfkhc8SUBbM05WkW49TKNvLDkG6keOhFPTNlOyS6MegMgYjSE+sPG215KtNIyF
-	I51gfxkk03S7hyx8ENbOo7qcnxCRwzGhvH6Mgv9ccpUr+WVEPLcHSfN0JXVBq/UyDgbkCLL23LV
-	52jLUZJ2VmiJXfWbJQpy2PayBY/zLJSfLk1PTmfE=
-X-Received: by 2002:a17:90a:c4f:b0:3b8:a67d:915a with SMTP id 98e67ed59e1d1-3b8a67da110mr1223182a91.31.1796910471912;
-        Thu, 10 Dec 2026 05:47:51 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b89d615b5csm1591175a91.6.2026.12.10.05.47.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:47:51 -0800 (PST)
-X-Relaying-Domain: everpuredata.com
-Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 5B284341704;
-	Thu, 10 Dec 2026 05:47:51 -0800 (PST)
-From: Tim Menninger <tmenninger@everpuredata.com>
-To: leon@kernel.org
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=H1eIdY41
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7079acef9;
+	Thu, 10 Dec 2026 23:17:29 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: mkalderon@marvell.com
 Cc: jgg@ziepe.ca,
+	leon@kernel.org,
+	ariel.elior@marvell.com,
 	linux-rdma@vger.kernel.org,
-	idosch@nvidia.com,
-	dsahern@kernel.org,
-	willemb@google.com,
-	netdev@vger.kernel.org,
-	bharat@chelsio.com,
-	slingappa@everpuredata.com,
-	rpatil@everpuredata.com,
-	Tim Menninger <tmenninger@everpuredata.com>
-Subject: [PATCH rdma-next v3] RDMA/core: Use the CM source port in IP route lookups
-Date: Thu, 10 Dec 2026 13:47:29 +0000
-Message-ID: <20261210134729.4294-1-tmenninger@everpuredata.com>
-X-Mailer: git-send-email 2.53.0
+	linux-kernel@vger.kernel.org,
+	ram.amrani@cavium.com,
+	rajesh.borundia@cavium.com,
+	dledford@redhat.com
+Subject: [PATCH] RDMA/qedr: Fix potential double free during PBL allocation
+Date: Thu, 10 Dec 2026 23:17:28 +0800
+Message-ID: <20261210151728.429266-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -105,90 +60,47 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26087e7b803a1kunm02966ccb9a57f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTR4aVk8eGUNDTEpLTEhJGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=H1eIdY41bROgQfdJwRz3075BOmhmrq80ayb2ls8Dw/OuzwQ+Zxol5F91wkvsJFwEk1/FsycGqHmCQGJMUfIoy46HCiN4WwtThN20mqL8gIYIe6Dvseu+eiSjjBfCdFsVdmabMv00A8XhLh/+pclk4/pbn1Xmnc0J52X3fM8cRWs=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=lHVQhnE0ykYbu4sFnlwa/nLc25+lZEOuGc+PiQb21yY=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Shiva Lingappa <slingappa@everpuredata.com>
+A failed PBL page allocation frees earlier pages explicitly and then
+calls qedr_free_pbl(), which frees those same non-NULL entries again.
 
-addr4_resolve() and addr6_resolve() leave the flow's source port zero,
-so every rdma_cm connection to a destination hashes to the same ECMP
-nexthop, even with an L4 fib_multipath_hash_policy, leaving the other
-paths idle.
+Use only the common cleanup, which already skips unallocated entries.
 
-Fill in fl4_sport/fl6_sport from the CM-assigned port in the source
-sockaddr. RoCE route setup keeps the interface and MAC chosen here. The
-CM port is not the RoCEv2 UDP source port, so this does not match switch
-hashing. Source-port FIB rules without an ipproto restriction can now
-match these lookups, and hash policies without the source port are
-unaffected.
+This issue was found by our static analysis tool under development.
 
-Two existing problems now vary per connection instead of per
-destination. For an IPv6 route through a multipath nexthop group, the
-source address comes from the group's first nexthop, so RoCE address
-resolution fails for connections hashed to another nexthop. iWARP
-drivers that repeat the route lookup (cxgb4, irdma, qedr) can pick a
-different nexthop than rdma_cm. Both are tracked separately.
-
-Tested with an NFSv4.1 flexfiles client (nconnect=16) over two-way ECMP
-on two 400G ports with hash policy 1. All 16 connections used one device
-before and both after, and read throughput went from 46596 to 92726
-MiB/s. Over IPv6, 64 rdma_cm IDs per destination split between both
-devices with no failures through a legacy multipath route.
-
-Reported-by: Rohit Patil <rpatil@everpuredata.com>
-Signed-off-by: Shiva Lingappa <slingappa@everpuredata.com>
-Co-developed-by: Tim Menninger <tmenninger@everpuredata.com>
-Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+Fixes: a7efd7773e31 ("qedr: Add support for PD,PKEY and CQ verbs")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
-Changes in v3:
-- Drop the IPv6 source address fix and its selftest. Ido will fix that
-  in net-next as a follow-up to his nexthop lookup series.
-- Describe the IPv6 nexthop group and iWARP cases in the commit message
-- Shorten the commit message
+ drivers/infiniband/hw/qedr/verbs.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
-Known problems raised on v1 and v2 that this patch does not fix. Both
-already happened per destination, and with this patch they vary per
-connection.
-- IPv6 routes through a multipath nexthop group take the source address
-  from the first nexthop, so RoCE address resolution fails for
-  connections hashed to another nexthop. Ido plans to fix it in net-next.
-  https://lore.kernel.org/all/20261208144734.GA1087364@shredder/
-- iWARP drivers (cxgb4, irdma, qedr) repeat the route lookup and can pick
-  a different nexthop than rdma_cm. Reported, no fix yet.
-  https://lore.kernel.org/all/20261206205415.1018938-1-tmenninger@everpuredata.com/
-
-If you'd prefer this as IPv4 only until Ido's fix lands, I can resend.
-
-Changes in v2:
-- Add the IPv6 source address fix and its selftest ahead of this patch
-- Add the IPv6 nexthop group results
-
-v2: https://lore.kernel.org/all/20261203234720.2428689-4-tmenninger@everpuredata.com/
-v1: https://lore.kernel.org/all/20261130193648.3170657-1-tmenninger@everpuredata.com/
-
- drivers/infiniband/core/addr.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/infiniband/core/addr.c b/drivers/infiniband/core/addr.c
-index bdaa3eb83bcc..6b80cc2c84c8 100644
---- a/drivers/infiniband/core/addr.c
-+++ b/drivers/infiniband/core/addr.c
-@@ -382,6 +382,7 @@ static int addr4_resolve(struct sockaddr *src_sock,
- 	memset(&fl4, 0, sizeof(fl4));
- 	fl4.daddr = dst_ip;
- 	fl4.saddr = src_ip;
-+	fl4.fl4_sport = src_in->sin_port;
- 	fl4.flowi4_oif = addr->bound_dev_if;
- 	rt = ip_route_output_key(addr->net, &fl4);
- 	ret = PTR_ERR_OR_ZERO(rt);
-@@ -411,6 +412,7 @@ static int addr6_resolve(struct sockaddr *src_sock,
- 	memset(&fl6, 0, sizeof fl6);
- 	fl6.daddr = dst_in->sin6_addr;
- 	fl6.saddr = src_in->sin6_addr;
-+	fl6.fl6_sport = src_in->sin6_port;
- 	fl6.flowi6_oif = addr->bound_dev_if;
+diff --git a/drivers/infiniband/hw/qedr/verbs.c b/drivers/infiniband/hw/qedr/verbs.c
+index 012a0ab98d6b..8926871bdb10 100644
+--- a/drivers/infiniband/hw/qedr/verbs.c
++++ b/drivers/infiniband/hw/qedr/verbs.c
+@@ -552,10 +552,6 @@ static struct qedr_pbl *qedr_alloc_pbl_tbl(struct qedr_dev *dev,
+ 	return pbl_table;
  
- 	dst = ip6_dst_lookup_flow(addr->net, NULL, &fl6, NULL);
+ err:
+-	for (i--; i >= 0; i--)
+-		dma_free_coherent(&pdev->dev, pbl_info->pbl_size,
+-				  pbl_table[i].va, pbl_table[i].pa);
+-
+ 	qedr_free_pbl(dev, pbl_info, pbl_table);
+ 
+ 	return ERR_PTR(-ENOMEM);
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
 -- 
-2.53.0
+2.43.0
 
