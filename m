@@ -1,100 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917458;
-	b=Tms6lWHbMlUpR1+458guPl1DMvgJ99A6PBrDz9iBenUNTIChMmT2DP29jWf1DOo9Rrl8
-	 MsjKjSYkSa06RTP+F3X8BjumVvkjSQCSUX8KrF9xJRJPC0UKgVLDGdQPE3/NvIH2KGDZQ
-	 yez/KKNn5eQkDTDQD73lAYUs7uLNkonPQvaan7qlXvN0PCgl968fuFV1+yllZXfncCqeL
-	 /eGxOjDBpeEfnTY98mZVALi6ObpLDHNe+P+4knk/0vSCForlsDiEO48+WKVPdFMLflnqC
-	 XfmBRllA+Hkh4vdQ4SDZv8m/zVmMnw386El2vKSH/glHEps3PC7f3GrmVaZdAy6qBvw==
+	t=1796918111;
+	b=ZEHLyW45dG94ZcsNQDX3IByhtg2FKgXfU9KV7y9ZEe/PHnPRdI5xoM63ee2G7QgxOihP
+	 Sluq+wj9q1WI/XeSFUcNXvNhTFvY/ZS6reM1eIKUCCQWr61XUZ1P0aWPDwKF07iGV/mfY
+	 oysbc9RMoJe8LPtKDA8h6AuyDosqGcUpitx2XeOuIlMei4eTBLOov3nf3da264K9viXh3
+	 c9w1ToqafUvLy52lqld+B2V6aQ7IV1AZIvqqz4e23mi2KOpR1HRXUsKZiBhfO7WLSd7Py
+	 KewQ68jrvKmsXVL1ClDTQMOXhdT6OmMv/WpHUREnYmGiaSM0ulF47VNfuk4uKqJRzMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917458;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fs8EY3+yLEY6gGzEpd4xpgxKlgcfYSkffWBZmccRW8M=;
-	b=Ckmq9N7gLkqm1+S44XZP/sETn1MQe7dqQgQf2tzMTuNb7Mf2yMGxygcca2kqETZsFuj3
-	 sL9+Lr1fGfRDWKbTNeGzK1Lm3GfHn6LCHeWNKpDEZvN9va8MG4UVIkxBYZpB/ox/lP3V5
-	 nIuTxgfT/8NL2G6zYAQrpJIolRD7OAATvz6Skvdl8lEk1fN1EjB8HNck5efitW5W6k3qj
-	 4LS1a5M3lj6QlYZK2lcjCzEU4N5HI0xHFr5Iy+w9qrJ+AcPNUg+zu9H4Bjpc2ohimKUQv
-	 MEi+Mvcn4mxxssFEy29KFKoKinMyHmdSgHI76Rd0A/JevnXDU/Ed+dj4xYKlQsf4mVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918111;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FQIpZgFtxBhrB74lINu/w9g2E28n68A/gZAgzg45B9U=;
+	b=tYVax9x7YiGBdWd+8jBao2/HxHf9GdtXVaC2o5iHNjFeTkjjt6x2j98RgMhmTolDgQlj
+	 CnXkoojV1+dsTDWHeycxC61vEI8j+Gu3p9RkJBlzPKxbNNPu9vhAX2w/R4ogGc4/fd3Tb
+	 nZX1aQCjBnZDwlXF/dXTzMAz3xOb1kevYYuw61jllO7OMxM97Sw6c0TwNAAAaToEI2GAt
+	 Xghf24UVHPTLRN6e4eZFjqYJ7maTnk/PUUNjTOwiMOaQAKEmk2NSwB81rZbX8SQLvztS3
+	 zjn44yFQs/7IFAu/k7dTe32M61Ozz3LB57fkulq7bR98puz3ZFAd5ZTuq1rnEFUtzFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=O24EQcMs;
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=M6jiC65X;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E058A606A31D
-	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 15:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E058A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE31606A31D;
+	Thu, 10 Dec 2026 15:55:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CE31606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=O24EQcMs
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-9497a167a6aso122424885a.1
-        for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 07:44:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796917457; x=1797522257; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fs8EY3+yLEY6gGzEpd4xpgxKlgcfYSkffWBZmccRW8M=;
-        b=O24EQcMs9PZlY77kyFJa0ejtJibTdW0gIYII9ewiHEy5ZX1omjn73ZheNSrcq4x3Zl
-         khTzzbWJOOLeMN4M/JapLILWjLJCrVLuRouJZ83oEOuWHfh25jx1WyL8fKr4Ef6et+RZ
-         L8Tk4KV6e2cSxfKXemg5wZtFAH1cVWm/a0UTLUOYGPbCJqiZEuX9NUSWKB+GvqO2oR/l
-         LHkJrEA6wR7uFQiluhF/4iPSxusqvpEbqmV6a9Y84cDK+RletWYFcgApHcc3FS8HJqrb
-         Y1N4dYxfsfRgaA6P85bd1lXLLsny+oOHBNqbhAWPNPUoBhrXUqM5Y693HR0AhLuRHxNS
-         3k+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917457; x=1797522257;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fs8EY3+yLEY6gGzEpd4xpgxKlgcfYSkffWBZmccRW8M=;
-        b=QvVXo1E8DMjlC+zVJuHAfTIwg+4OMneQqVxY1t9f+w+eCtSxRsqyPxoXAIxvXdfZ82
-         7pm7Nd04Cg16sr6AKra10Zeuf6QxuDhY6Y2Hi9LED/nZDxLAO0DjVJ3GA+kJ5ZdGQhlw
-         Ye/EidEq5dfxmRax1ucGbTlf1N1t+NSzY1oiWEfcmGl7+q6p8KoGmKnC2X2t+vDuS86d
-         qjDM6WIp5juO6MvDyRgjaLM2DKmPRC66WI+rjrh1RbnJSIXeS9dnaeAx79zqxxhJoc3L
-         mzFiER5/tIWt2L6WOJZsGOhgTXza7VLUiJAcdimKAeeU5VQyW1BO3abHAqylwhs5pn20
-         q0Gw==
-X-Forwarded-Encrypted: i=1; AL+hErHFIUtRwB752tJCCskJ8e13b+LODODSXgna4atxHsrtXSWZbVD4vgcH5vvo36CB/CdnGUSW0g5FL64H@vger.kernel.org
-X-Gm-Message-State: APuU4Z9HnfANTfxI9YdVgPQriwfejJS8Uobfyo3Quu0dudKgtjmJqjg/
-	cylWAhFCX7+ENdkaXp0oq58mQmSaZDPm82c9Fg76QPqVNX9RzEsIlIMeXZDkhv6ZFtw=
-X-Gm-Gg: AZFdTZcqKd2FFNEXbJaPfzvoB1m4dwHs2Z9onPHvPo9wMphLIAko6KoNmKVzWmwZ1ge
-	/CJgQV0hV3pqmgDNxTV4EtAWBH4ixNi4M5lR3YIEaKBi2vHTROtwvryyshvadolf9XZtRBgQ3eq
-	JaumN32Oo1UfUePwMxCNlFk9+imaDw0mGXyPkw352UCI2oDXyPwf1H9t67tq2mAw5cTKWB8rwk0
-	eCUoPt3pQwpiarVvcgGKC4Xy5wlT9XcNIGSsrlP9HckjAIv+9EZubNGgXns7TGpFiVcZ5Wepike
-	4V+PF+w1uPiWjgCZjko62f5wn7elRSODoNRLdVInXwYHNJsqF0cOZJJdCXEKwGskWiEbo4nehLY
-	MYE1SnRzqXVAOJgn8rlLB+X3GQCMxaXucTpGuoiqdfqz1Yta7E2wIMtF1l6BbrhzR7aPcXhiVA5
-	A57G4DHqoRNJKrQWOC8Or+LbF7kdKLRlaNolb8atZoia+s5W2mQ1Y+Loq2GqsD0CLeUdYV+MvXq
-	94Mwvirxescd1yNpjpYAIsl5imNwBMLkHmoQ+SlXxQ0Fv3OmhT2958C06M2mvnEDlpaX7mUoP1a
-	Gos2vcO5K+CLxgb29bYruyAYGQp1a5G5g+U0ryFULeYASGON0j50zp3ag+onFbNAusRiSwfc4+C
-	S4ViK+V+KXw==
-X-Received: by 2002:a05:620a:1b9b:b0:949:70c5:c0ce with SMTP id af79cd13be357-94ad2dfe83emr500251085a.19.1796917456830;
-        Thu, 10 Dec 2026 07:44:16 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43fb515sm463667485a.14.2026.12.10.07.44.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:44:16 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xbgJb-0000000AF5A-2GVK;
-	Thu, 10 Dec 2026 11:44:15 -0400
-Date: Thu, 10 Dec 2026 11:44:15 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: mkalderon@marvell.com, leon@kernel.org, ariel.elior@marvell.com,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-	ram.amrani@cavium.com, rajesh.borundia@cavium.com,
-	dledford@redhat.com
-Subject: Re: [PATCH] RDMA/qedr: Fix potential double free during PBL
- allocation
-Message-ID: <20261210154415.GC1855835@ziepe.ca>
-References: <20261210151728.429266-1-liguangshuo@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=M6jiC65X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1796918102; bh=C/RQ09cHtRsSzY7BqrmPa76+1s5wlphRg/iR4mJY9nY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=M6jiC65XINtDEKDGOBGHvR8x9Erh87H+WMHBoPek2Mg09hCaPTfUt63jC0D7Lx5/Q
+	 6IRPuAFs8Ay4Y5PFPGiTPClgeQBKh0m0d5DsWlvKsQCwHW0a/Y/tqHKBhpQInzV0Qj
+	 nQtA/KvL4G+oT1yTy4aY7sfHc17UtYVyhIixNiH78hITQf3I4RAJhFHVs1FBgpvMKe
+	 47qW3z6tz8s6pNRF65Hl4G6fkINc5RMIV1Xscn+9XMq1Gs+Jf0VVhQJCEcK588RpG7
+	 8vFmSs46z3zl8ECC55vO/ylh18BrwKasjItSCBkld3OrywiZCSBQXxgFyKoPruGmBc
+	 sBhz2l9yf8EAw==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 5279B44C0278;
+	Thu, 10 Dec 2026 16:55:00 +0100 (CET)
+Message-ID: <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
+Date: Thu, 10 Dec 2026 16:54:59 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -104,36 +56,71 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210151728.429266-1-liguangshuo@mail.sdu.edu.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
+ queue steering
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>
+References: <20261209160921.274900-1-acassen@corp.free.fr>
+ <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
+ <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 11:17:28PM +0800, Guangshuo Li wrote:
-> A failed PBL page allocation frees earlier pages explicitly and then
-> calls qedr_free_pbl(), which frees those same non-NULL entries again.
+Hello Matt,
+
+On 12/10/26 10:03, Matthieu Baerts wrote:
+> ============================== 8< ==============================
+> + tc filter add dev veth1 ingress protocol ip pref 1 handle 101 flower skip_hw ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 action drop
+> + tc filter show dev veth1 ingress pref 1
+> filter protocol ip flower chain 0
+> filter protocol ip flower chain 0 handle 0x65
+>    eth_type ipv4
+>    ip_proto udp
+>    dst_port 2152
+>    skip_hw
+>    not_in_hw
+>          action order 1: gact action drop
+>           random type none pass val 0
+>           index 1 ref 1 bind 1
+> ============================== 8< ==============================
 > 
-> Use only the common cleanup, which already skips unallocated entries.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: a7efd7773e31 ("qedr: Add support for PD,PKEY and CQ verbs")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/infiniband/hw/qedr/verbs.c | 4 ----
->  1 file changed, 4 deletions(-)
+> => So the "tc filter show dev $h2 ingress pref 1" doesn't show anything
+> matching "gtpu_teid 256/0xf00"
 
-Lee beat you too it:
+I think the test skips because the CI kernel does not have Todd's 
+patchset, while the CI tc has it. PSP v4 is in changes-requested, and 
+all the CI branches with my v4 were built without it, up to 
+net-next-2026-12-10--09-00.
 
-commit 4b3d0b1d36e7a56e6fe2275b3f282e9462cad0d2
-Author: Lee Jones <lee@kernel.org>
-Date:   Mon Dec 7 11:51:05 2026 +0000
+Here is a repo with both sets of iproute2 patches, conflicts resolved:
 
-    RDMA/qedr: Fix double dma_free_coherent() in qedr_alloc_pbl_tbl()
-    
-    On DMA allocation failure in qedr_alloc_pbl_tbl(), the error path frees
-    each already-allocated PBL page without clearing pbl_table[i].va and
-    then calls qedr_free_pbl(), which frees every non-NULL pbl_table[i].va
-    entry a second time.
+Just created a repo with both sets of iproute2 patches with conflicts 
+resolved:
+
+https://github.com/acassen/iproute2-next/tree/flower-gtpu-teid-v2-psp
 
 
-Jason
+my patches alone are here:
+
+https://lore.kernel.org/netdev/20261209160948.275391-1-acassen@corp.free.fr/
+
+Tell me if I can do something else.
+
+Alex
