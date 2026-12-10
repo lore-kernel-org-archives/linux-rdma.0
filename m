@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907075;
-	b=D5vYgEO+zXLpHbq9qVtHf390OTMfj1qrvJ1+C/MOmnM/0ejRPj38EysJ6T1+31qcgNOO
-	 /ThtvV/AeHHj3LFmbofkdaGcM5PLrbxh7lBT0n8k1hCgTc/bHI4uogePOM91n5GyqjP4f
-	 Dmpyx43XZzyRJk/s83QWhwctlAvu8zt4tsSrMXKQ00bZw4I4mi6Spvlqud9NXkwSlJH3/
-	 4zT7si8p7iCMN5qqQBfzc8YL5cGuv2LjxmoZk6EL0ycIpJB3e2UMhwMN2jhaK56egcdT3
-	 +/U3ARBMD3UJIJ0A3VSL8lFMR7xFBrR8oYlFPamvV7vB6rgd39XTX00FrpHrYWm06NQ==
+	t=1796907672;
+	b=xIRr/bLee0HgAcQHqTN3UQV/F6PnJbQkDqR52oj0LtGyAyBuMQ8PeeshHxKOmmPHFKW8
+	 rgzNWdctaacB8VMl3djDn5qZ5gfWrojFkGb+wxRyROpLczPaObqW/CanFWHvjhMYau2x4
+	 6L2isxd14JICpU9azh0ppOgqaQSUHde8Ifc3E7/QgaUp1KM7HTJxf+TAliC+fgt7RjsB0
+	 d2ZLCQYz1pVD1jCzPn9mDt4n19u8Bh/IhtgObcxr5lRhRLXI9MNw71DY7f8LsViDjeysh
+	 WGkw0NZrXlDPd5FUm94xmlgwIjVIDcU26JIYZOQPTZzItVYjnm6QRP5kAYywL5jnlVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907075;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=v+baJNnAs+zgA9ZFgGek0Ksjwbcjb/ZoyFgtrelRgBw=;
-	b=oNFSpueBWUsEuH6kQ2y05KITYFpANDJp9eDPBL+c8D+I+0cUjESSg9rTjLps6JoPVVIN
-	 kJYMYAZAYcVY8yHR4cjPN/tzr/t6zr0dhmXd7CPwiy5N3a5xlxm5wC6o1Dii/iYiFr6Bi
-	 szp2FiZIixJitbDHTaUXgQOPgfTqkbsxrfRGPRi6oXALQ0tLfZYQcYSCbA0ABJEhrcXaK
-	 CVTFQjjgYVzJLu7mOnY2re6swSN6C988W48AKFk6r2zaiB/lcgSjKWbNBzILkScbd7VG0
-	 0GNi8EsRblcqGbrVKQz6sEFzHsOC3YUF3DFFfKQHhL+gpXaZHievWqbp+GCh/cq4o8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907672;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CLKPJeVymlP4UnfJJDHiLz9gkeJ327LCaNuJac9q+A0=;
+	b=dyPe7bY7vDCWSpp/t2tFknfJTXjS6kWKSapPaJqOjNuOzc7ImfMS0OffaRvjEfDac2Bq
+	 eYdhZjKvUznTuO4L+o1Rx8Jm5mjTQkhvFCDAgZ+DT3VA709aFb+SLxUvYSSsn5UK3c4pI
+	 C5y1pCH5s7qt/RnZ/0WTpK9BNUOuUSGgX3ujckaQry1+6IB8gcFp34RlF+B29zK3W+YfJ
+	 /OoKnMMf8gIKFk99Js2lnu45y4u6KlSungHBfIRk6fwY/cbVKu6Hdq8pZ0WuVFyvpbw2w
+	 OP+PjUA6AOBuvLAC+4p3K/T9VmTMDVv1tQPzvKV1NJEdRGE/9GFDIbpUx3m9lI4PdlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=OLFIp9cq;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRlxj2Qk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D2C606A325;
-	Thu, 10 Dec 2026 12:51:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99D2C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BFB606A325
+	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 13:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=OLFIp9cq
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076c1798;
-	Thu, 10 Dec 2026 20:51:08 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: tariqt@nvidia.com,
-	netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	eranbe@mellanox.com,
-	saeedm@mellanox.com,
-	talal@mellanox.com,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2] net/mlx4_core: Fix potential special QP allocation leak on setup failure
-Date: Thu, 10 Dec 2026 20:51:07 +0800
-Message-ID: <20261210125107.180971-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRlxj2Qk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CF7E1F0092B;
+	Thu, 10 Dec 2026 13:01:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796907672;
+	bh=CLKPJeVymlP4UnfJJDHiLz9gkeJ327LCaNuJac9q+A0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KRlxj2QkRKq7DpGJ61ZpKYCukjGz+OzoXlGB3VKvmaO/ZnCMYT7WN//H8EyBqolD9
+	 6Jrpgs6HKfeT84MRSQShMtaf7TLTvxbnqDyxTrC4247PuIe9O4eUAyvggVCIXnQOEe
+	 1VbopDtv0+4axFFRkeQX6iJAzBRo+bTK2OXFq1pN6/NvuYmPGkueuk2uI6uFaxqYms
+	 SoudUitBewnE9xkWUsfJ2xVdayK6I2CNoxCymCqpxxiIAiS5d1mcL7y+0jO25Coj7j
+	 sveT8sEKy+CSCZMWdHfINhvnHKBNZ+Y181nkr4hwVcacpfLxmIcsBeVpGLng3whUee
+	 yshxAt4jCFhrQ==
+Message-ID: <sashiko-outbox-261110@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v2] net/mlx4_core: Fix potential special QP
+ allocation leak on setup failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261210125107.180971-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261210125107.180971-1-liguangshuo@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -62,52 +60,22 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26001eab903a1kunmc5afbbdf938c6
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHh9PVkodQhlKGUwaThpCSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=OLFIp9cqjz/RMCapFOfXydCZKCJJV/bUkPydU1U3Mo1JdaQScaAU1nCj2PzCtVRc+Vp4zR6IWVgidbLX2rEBgqqXmDdHKGr2iWXTJnzqm5d1Kwl4wjOOhuNAbbYOU61qTHzv1TFUMiyYIADF5UsRxqOC6gsd3CXALg/HO05g+LE=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=v+baJNnAs+zgA9ZFgGek0Ksjwbcjb/ZoyFgtrelRgBw=;
-	h=date:mime-version:subject:message-id:from;
+Date: Thu, 10 Dec 2026 13:01:11 +0000
 
-Multi-function masters also allocate the special QP capability array.
-If later setup fails, the load error path only frees it for slaves.
+> Multi-function masters also allocate the special QP capability array.
+> If later setup fails, the load error path only frees it for slaves.
+>=20
+> Release the array for either role, as the normal unload path does.
+>=20
+> This issue was found by our static analysis tool under development.
+>=20
+> Fixes: 47605df95398 ("mlx4: Modify proxy/tunnel QP mechanism so that gues=
+ts do no calculations")
+> Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-Release the array for either role, as the normal unload path does.
+Sashiko has reviewed this patch and found no issues.
 
-This issue was found by our static analysis tool under development.
-
-Fixes: 47605df95398 ("mlx4: Modify proxy/tunnel QP mechanism so that guests do no calculations")
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
-I do not have mlx4 hardware to test this change.
-
-Changes in v2:
-  - Target net-next and correct the Fixes tag as requested by Tariq Toukan.
-  - No code changes.
-  - Link to v1: https://lore.kernel.org/r/20261204130524.2418940-1-liguangshuo@mail.sdu.edu.cn
-
- drivers/net/ethernet/mellanox/mlx4/main.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c b/drivers/net/ethernet/mellanox/mlx4/main.c
-index 036135df23bf..6e70d2d0ed7e 100644
---- a/drivers/net/ethernet/mellanox/mlx4/main.c
-+++ b/drivers/net/ethernet/mellanox/mlx4/main.c
-@@ -3742,8 +3742,7 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
- 		mlx4_multi_func_cleanup(dev);
- 	}
- 
--	if (mlx4_is_slave(dev))
--		mlx4_slave_destroy_special_qp_cap(dev);
-+	mlx4_slave_destroy_special_qp_cap(dev);
- 
- err_close:
- 	mlx4_close_hca(dev);
-
-base-commit: b297340771f71d758b5106dddfdcf7e19a21e6a0
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210125107.1809=
+71-1-liguangshuo@mail.sdu.edu.cn?part=3D1
