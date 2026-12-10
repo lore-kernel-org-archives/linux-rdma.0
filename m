@@ -1,66 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935043;
-	b=3IsodUvwvVQnzPiDtc2kn5QNj6lDrAOrCx8Nq/qbUVpkknTOt8ZMtJEvquZOfA8MKmvd
-	 vXuF1nVHClcDacyjacwC+ttK/o8LqxHnNmnXts3c99B4lCK7X16g5ZkcwVQ/UGVnU69fr
-	 /p082rDG9eZox9J5+sJMyJMxXjxua9y79DUSgE7faCFiklkf9UtoHlDmDm1fVX8biiBzy
-	 VZr9zfoeFNvAh9d58MxqcElq6doouWVycnWV3bkCOVEi/NjY1dfQD0ZChipn2qnHGIDFm
-	 tkZ1qEmJRhy1+iq2XGJUQyu5v3lXQtxltGmugiq6tpTVyqTaCTTk0ew/s7cVtfRbRKQ==
+	t=1796936675;
+	b=aWMpBBGcieeobSIXroV0mbgTTWjSC4VxyQeWnhqADQcAQxvvZZEEzAZ/dwcorPIqhnSQ
+	 VfLYaceY7QX0EiJpPEVhlqKf+j2IrulkjU/rigUqdfy2UuGzoIA0CPSie4wOVbhcdXElP
+	 Zh6dacfQS/B3e1IKTbk7tT+fL7bDhmeSa9l8EFIOTl4NeovT5BlpyugQhpxdfdObgJ3ja
+	 a4o0HMm0x5fRDPLg90tuxTrQ8Y4R2Gty3ulUBXIfqm/f+8S8PeSndfjaQHlhrJ6qma9Pe
+	 Qnkr+lR7HCwavfivGNhES/22MpJw5IS6pltOMuMqREU96lUnX5AW0pDXfu+n97DTI+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935043;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=9ihKhhB+3hxnxd9IKvys6lu3e6Y5ZubSV/LOlbfs1rw=;
-	b=S84/EPptp05VPZRWpeDSh2TMOOifBqXkg7i5CPq2idU2huGyoYvIhdpgyj7rV2+FwPTQ
-	 e9ReQ+5DiuOxDWbk672jszs6a3DhJanZfs58/Sz4lJDLkbjnCAwGE/TLxEkkI/1O3a72T
-	 faBrsC/NHguFdAZhPUY8C9eI6JsAwAg0uboVEswqzGg1bi91CuZKKVcGDqOM0xCVntQcz
-	 ta44c4Hwfv2cI4sQ5LZYWPI6ubNDwlYxpTGCJjkxHjLPERYVPkR/bgmTutHpK2J7fzBOZ
-	 O3RPUnv6FknVGSuLHTr47mgkNxbl/HDiQw/ycPgaVvCv0eHECcjtaZNeJw0sZ14wonQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936675;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p6rvZHtLQLfNyhriPBmD17NYiziqUe79xX57WmLmFNI=;
+	b=4GLXIzisiYiw2iv6bOQwekvpnjivfg3pCdC6GHLdM7C9y/gHnzXLRDYyrb6553PNP5ze
+	 2SBum5GwoWA9NNuH8rwF4VLBHbn/u917ehSXUA7HH1OghHF3zb0TQLZ8fgyIT1QN6dAbh
+	 q33Jwwly9FA/hHXVdA0JXlONR+FFfRdHLfNvQr3GkBUn//PftxCIw33MGd5wIqdb2s9Do
+	 CMVg1ZFj/DUkzWuMIJEarAyveAVKRG+dVJiI2kWeVngP9P2g/8+AbzpFxuglVUFGiRRgp
+	 ApoZOaqJ7R4bYvUjc5uEQSbNd/A3BzLuKGFq+CM0KI1AUw81MdYXdXRGwGMdyIX7Jbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8hEWY2O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHZgUo70;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B75B60A2619;
-	Thu, 10 Dec 2026 20:37:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FAA7606A329
+	for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 21:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FAA7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8hEWY2O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80A21F00A06;
-	Thu, 10 Dec 2026 20:37:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935042;
-	bh=9ihKhhB+3hxnxd9IKvys6lu3e6Y5ZubSV/LOlbfs1rw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=J8hEWY2OuBHDlHh4ak50pUpyUcXKguGEFtSFobDmQLzLCmJE87TRb0TYdbG/3Z0RV
-	 RKKdYXXt8OzJ47l07c+PejMMcdmCzSoE86mV141MIZoy8FngimmcOKfCDMOkb/wYe5
-	 BagQnLfgXTqfFEOhMbcLRbzWHNqlFmq/IskCMUneGsH7mDddIKy1kUNBfLOJOSJkTe
-	 k6Tt/7DkTC6lJUjhi93fg92DXYyymh1K4krw+gLjkWvfQhdsc9x6yzD7VVUtJiK1i2
-	 zg69/Vy0LTyYAgnxRXKG/FQ/ZHzziGKpE9sOo2g943aqgILzyyC4e5UZ2f2OZSi9Fi
-	 Sz/IQdsEDeUMw==
-Subject: Re: [PATCH net-next V5 7/7] selftests: drv-net: Add PSP HW GRO
- conformance tests
-From: netdev-bot+sashiko@kernel.org
-To: tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, aleksandr.loktionov@intel.com, alazar@nvidia.com,
- bjorn@kernel.org, borisp@nvidia.com, cjubran@nvidia.com, cratiu@nvidia.com,
- daniel.zahka@gmail.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rdma@vger.kernel.org, maciej.fijalkowski@intel.com, mbloch@nvidia.com,
- narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
- shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
- sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com, witu@nvidia.com
-Date: Thu, 10 Dec 2026 20:37:20 +0000
-Message-ID: <179693504047.3148.3084748591843334184@kernel.org>
-In-Reply-To: <20261207203614.1309090-8-tariqt@nvidia.com>
-References: <20261207203614.1309090-8-tariqt@nvidia.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHZgUo70
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so48255b3a.2
+        for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 13:04:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796936671; x=1797541471; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p6rvZHtLQLfNyhriPBmD17NYiziqUe79xX57WmLmFNI=;
+        b=HHZgUo70yKIznAdf3qA6tI6+YH4lyDx7Rmv7vB6iXIuAGp7xX41w4fhGs6a4G3mR8g
+         byA0HFhXn1Al5Ybfj+TOoSMWPLtTDjS+FmDRNOBvsh+WtejhXSgl0o715Aubnhzfrytl
+         Q4Ka2ySTqN3dTGo0ovp+fPzJfO/n8JWIYdY95esTWMD1trrgr/ILQJ68Gx3y5lBoTU8Q
+         JiYFS/s8zEdsScqYkFiop4u8A3UigzKsBEjRqCAHPS7+6H0zGrYRMedu3xNQ03E8yCBD
+         ah3bCRc5vYNUSsO0drqksvzYklrX4IJtcNrbDr5Gu85k8/w7BEOeNAQKJ/1Sw2+AwNq5
+         Phrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796936671; x=1797541471;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p6rvZHtLQLfNyhriPBmD17NYiziqUe79xX57WmLmFNI=;
+        b=mzOTzGhyUluqzExHbKF8t0ItqyXv07y/pAgD9K7Jai/P+RGh/VyuYcq3BU5TIsFfIz
+         lCsUGY6y7NehZ0D6HZkBeT9AnOAYVgas1X4h8nUOVYZRsYq2M7BO3KsKJnU0Oa5mUtIu
+         6y30OF1aPqsDrmU75JGSDuo1kRSTvrSGbitQ/LIrbTjc+f6fTCJ2XEERtSBS5A+HxBAF
+         a3SsLpwHfsB1ZJ9rMk/kR7wvXi5S1GNr6fFFnBozo1OtIXf3q+JhdYl4UPWg4A1raooE
+         wLBRWY9erC/aG447zmbK0AdHtRxylBdyD4dDB9Ynwq7m+0PSJe9YIlz4RqtlL6a8ivtM
+         yQ8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHnu3ov/F/BLdqTla2lURDfL6c/mm1X1PYcsSU70NvZg54Ep9hDPbbGBo/harFkrKGUJmr6rasI9n2I@vger.kernel.org
+X-Gm-Message-State: AB4q+uHb5D5WkfZLqWtBJ4LvCFbKyRQFmYhow+XQ5jfph12FP6ZTevQP
+	Fq5/qQtWukQgbqiYRJj8/umMPyQaN0JCJtVuwKynTmu/mc6AqGPHXwJp
+X-Gm-Gg: AZFdTZfOffMvcDzXN0/aZ84WHNNT/titA8VfTXmeqJgvSgagJAR+qHY8hx2q1zePqSV
+	2M21OCfKxqZdPngbBcirZfArbxnU66rYJfkHHE6AVFCA4+WcqygQ06kNWpYdQtRGnYUCy0IoRu0
+	pRprnWLPOyTMCn/NN0ThQowMF+BC6a3+FRto8GDIn9XV2UQtAou+gJzizrZCepGGJ9PPif/90u/
+	WTjJghQKlHxReCEvkUtXWzD8sPjQ2THKGh7JbtFB3vOckOxzrS6ZoQ3SMtGlDE4kZI88EK9OwrH
+	BIGQDWlilc9q52a2BosIh4xR6lzn/1banwkKqxU/SQJvLYVuSA8OylKb3YAIIS+V07cOT9VrdT9
+	bbdwVa12WDvb531w/gRz5BnoDuJjjOEKYkIdS2oEacdGmBhjBMfNSJ4maGqFjtC98AfNIIIFxTk
+	dCHj/UCbgcX2WUnl8rN57OI5BV50W27zKlDPSjtnzqlWydmQL5ZkkCWv95OOIgkLYeV7TH06p2j
+	Tb35lRXwTlzDS3TzcOr/rTMVeN6v8pd2zhFFErxxMV9KYv36zPYj/59iWthYKtA9KwXwDKmlYlv
+	GdMlmR3nyu58qMVRvQHhy4WjQkPOHeJWYA==
+X-Received: by 2002:a17:90b:3944:b0:3b4:393:452a with SMTP id 98e67ed59e1d1-3b8ba7f3345mr201851a91.23.1796936670628;
+        Thu, 10 Dec 2026 13:04:30 -0800 (PST)
+Received: from localhost ([2a03:2880:7ff:5::])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e8087bad14sm53226b3a.48.2026.12.10.13.04.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 13:04:30 -0800 (PST)
+From: Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>
+Cc: Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Carolina Jubran <cjubran@nvidia.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>
+Subject: [PATCH net] net/mlx5e: Hold netdev instance lock for XDP features on profile change
+Date: Thu, 10 Dec 2026 13:04:29 -0800
+Message-ID: <20261210210429.3191091-1-dimitri.daskalakis1@gmail.com>
+X-Mailer: git-send-email 2.52.1
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -70,295 +111,105 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: Dimitri Daskalakis <daskald@meta.com>
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Switching the eswitch between legacy and switchdev re-inits the
+registered uplink netdev, and mlx5e_nic_init() and
+mlx5e_build_rep_params() update its XDP features holding only RTNL.
+xdp_set_features_flag_locked() requires the instance lock, so lockdep
+warns whenever the features change across the switch.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Take the instance lock inside RTNL, as mlx5e_attach_netdev() does right
+after profile init.
 
-- [Medium] psp_gro.py does not check whether the device under test
-  actually HW-decapsulates and HW-GROs PSP traffic.
-- [Medium] selftests: drv-net: psp_gro enables PSP before gro_lib
-  disables LRO
-- [Low] The comment in _psp_variants() (psp_gro.py) says "PSP doesn't
-  support IPv6 extension headers." and justifies skipping only…
+This was verified on a host with a ConnectX-7 and lockdep enabled.
+With an XDP program attached, legacy -> switchdev -> legacy:
+  before: WARNING: ./include/net/netdev_lock.h:17 at xdp_set_features_flag_locked+0x65/0x70
+  after:  no warnings
 
---
+Fixes: 8f7b00307bf1 ("net/mlx5e: Convert mlx5 netdevs to instance locking")
+Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
+---
+ drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 13 +++++++++----
+ drivers/net/ethernet/mellanox/mlx5/core/en_rep.c  | 13 +++++++++----
+ 2 files changed, 18 insertions(+), 8 deletions(-)
 
-selftests: drv-net: Add PSP HW GRO conformance tests
-
-This adds psp_gro.py, which runs the existing gro helper binary in PSP
-mode. SPIs come from a real PSP device and are passed to the sender and
-receiver via --psp-assoc. The receiver's NIC is expected to decrypt,
-decapsulate and HW-GRO the traffic. It also adds a few PSP-specific
-cases.
-
-> diff --git a/tools/testing/selftests/drivers/net/psp_gro.py b/tools/testing/selftests/drivers/net/psp_gro.py
-> new file mode 100755
-> index 0000000000000..0f82fd0102ead
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/net/psp_gro.py
-
-[ ... ]
-
-> +def _psp_variants():
-> +    for ver in range(4):
-> +        for proto, test_name in gro_variants():
-> +            if proto not in ("ipv4", "ipv6"):
-> +                continue
-> +            # PSP doesn't support IPv6 extension headers.
-> +            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
-> +                continue
-
-[Severity: Low]
-Is this comment accurate, given that ip_frag6 is still in the variant list?
-
-The commit message says the ext header tests fail "due to header ordering
-(IPv6|PSP|IPv6ext|...)". ip_frag6 also sends an IPv6 extension header.
-
-tools/testing/selftests/net/lib/gro.c:send_fragment6() {
-    ...
-    ip6h->nexthdr = IPPROTO_FRAGMENT;
-    ip6h->payload_len = htons(ntohs(ip6h->payload_len) + extlen);
-    frag->ip6f_nxt = IPPROTO_TCP;
-    ...
-}
-
-psp_encapsulate() in gro.c puts that Fragment header inside the PSP
-payload, which gives the same ordering. It even special-cases it to find
-the ports:
-
-    /* Take the ports from the TCP header, after any fragment header. */
-    port_off = l4_off;
-    if (nexthdr == IPPROTO_FRAGMENT)
-        port_off += sizeof(struct ip6_frag);
-
-If the limitation is specific to HBH/DSTOPTS, or only to cases that expect
-ext header packets to coalesce, could the comment and commit message say
-that? If it isn't, should ip_frag6 be excluded as well?
-
-[ ... ]
-
-> +def _setup(cfg, version):
-> +    """Enables PSP on the device under test."""
-> +    cfg.require_nsim(nsim_test=False)
-> +    init_psp_dev(cfg)
-> +    require_version(cfg, version)
-
-[Severity: Medium]
-What happens on a device that has a PSP device and rx-gro-hw, but does not
-HW-decap and HW-GRO PSP flows?
-
-This _setup() only checks three things: the device is not netdevsim, it
-has a PSP device, and it supports the version. After that,
-run_test(cfg, "hw", ...) calls gro_lib's _setup(), which turns off SW GRO:
-
-    elif mode == "hw":
-        set_ethtool_feat(cfg.ifname, cfg.feat,
-                         {"generic-receive-offload": False,
-                          "rx-gro-hw": True,
-                          "large-receive-offload": False},
-                          check=False)
-
-The only xfail path there is for rx-gro-hw being fixed off.
-
-The mlx5 commit in this series ("net/mlx5e: psp: Decapsulate RX PSP
-packets in HW") describes this kind of configuration: "Without FW support
-for PSP decap, the decap table isn't created and all PSP packets take the
-non-decapsulated (SW) path, as before" and "Non-decapped packets don't
-benefit from HW GRO."
-
-On such a device, would every case that expects coalescing (data_same,
-data_burst, flags_*, tcp_*, large_*, big_tcp_* and so on) fail instead of
-skipping, for every supported version?
-
-These failures are not over-coalescing (ret != 42), so run_test() retries
-each one max_retries = 6 times. _psp_variants() yields 4 x (33 + 24) = 228
-cases. gro_lib.py already notes that a full sweep "takes too long to fit
-in a single test's timeout", and drivers/net/settings uses timeout=900.
-Could this run past the timeout too?
-
-Would it make sense to probe for PSP HW decap/GRO support first, and skip
-or xfail when it is missing?
-
-[ ... ]
-
-> @@ -0,0 +1,127 @@
-> +#!/usr/bin/env python3
-> +# SPDX-License-Identifier: GPL-2.0
-> +
-> +"""
-> +PSP HW GRO conformance tests.
-> +
-> +This reuses the gro binary in PSP mode:
-> +The sender crafts encapsulated & SW-encrypted PSP packets with receiver's PSP
-> +rx-assoc, and the receiver's device decrypts and decapsulates the packets
-> +before an AF_PACKET tap gets to analyze them.
-> +
-> +All GRO conformance tests which could run with PSP are included.
-> +"""
-> +
-> +from gro_lib import gro_variants, run_test
-> +from psp_lib import init_psp_dev, make_lo_conn, require_version
-> +
-> +from lib.py import ksft_run, ksft_exit
-> +from lib.py import ksft_variants, KsftNamedVariant
-> +from lib.py import NetDrvEpEnv, PSPFamily
-> +from lib.py import defer
-> +
-> +
-> +def _psp_variants():
-> +    for ver in range(4):
-> +        for proto, test_name in gro_variants():
-> +            if proto not in ("ipv4", "ipv6"):
-> +                continue
-> +            # PSP doesn't support IPv6 extension headers.
-> +            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
-> +                continue
-> +            yield KsftNamedVariant(f"v{ver}_{proto}_{test_name}",
-> +                                   ver, proto, test_name)
-> +
-> +
-> +def _ip_variants():
-> +    """IPv4/IPv6."""
-> +    for proto in ("ipv4", "ipv6"):
-> +        yield KsftNamedVariant(proto, proto)
-> +
-> +
-> +def _psp_assoc(cfg, version=0):
-> +    # Loopback conn receives no traffic, exists solely to own the rx assoc.
-> +    # rx-assoc requires an established socket.
-> +    conn = make_lo_conn()
-> +    s = conn.__enter__()
-> +    defer(conn.__exit__, None, None, None)
-> +    return cfg.pspnl.rx_assoc({"version": version, "dev-id": cfg.psp_dev_id,
-> +                               "sock-fd": s.fileno()})['rx-key']
-> +
-> +
-> +def _setup(cfg, version):
-> +    """Enables PSP on the device under test."""
-> +    cfg.require_nsim(nsim_test=False)
-> +    init_psp_dev(cfg)
-> +    require_version(cfg, version)
-> +
-> +
-> +def _psp_args(cfg, versions):
-> +    """Produces PSP associations as gro binary --psp-assoc arguments."""
-> +    keys = [_psp_assoc(cfg, ver) for ver in versions]
-> +    return [f"--psp-assoc {ver},{key['spi']:x},{key['key'].hex()}"
-> +            for ver, key in zip(versions, keys)]
-> +
-> +
-> +def _run(cfg, test_name, protocol, versions):
-> +    """Sets up, associates and runs one gro test case under PSP + HW GRO."""
-> +    _setup(cfg, max(versions))
-> +
-> +    run_test(cfg, "hw", protocol, test_name,
-> +             common_args=_psp_args(cfg, versions))
-> +
-> +
-> +@ksft_variants(_psp_variants())
-> +def test_psp_gro(cfg, version, protocol, test_name):
-> +    """Runs one gro conformance case with PSP encapsulation."""
-> +    _run(cfg, test_name, protocol, [version])
-> +
-> +
-> +# PSP-specific GRO tests
-> +
-> +@ksft_variants(_ip_variants())
-> +def test_psp_spi_diff(cfg, protocol):
-> +    """Frames from two different SPIs must not coalesce."""
-> +    _run(cfg, "psp_spi_diff", protocol, [0, 0])
-> +
-> +
-> +@ksft_variants(_ip_variants())
-> +def test_psp_ver_diff(cfg, protocol):
-> +    """Frames from two different PSP versions are decapped and not coalesced."""
-> +    _run(cfg, "psp_ver_diff", protocol, [0, 1])
-> +
-> +
-> +@ksft_variants(_ip_variants())
-> +def test_psp_mixed(cfg, protocol):
-> +    """A PSP frame must not coalesce with a clear text one."""
-> +    _run(cfg, "psp_mixed", protocol, [0])
-> +
-> +
-> +@ksft_variants(_ip_variants())
-> +def test_psp_after_reconfig(cfg, protocol):
-> +    """Verifies that decap still works after PSP off + on."""
-> +    _setup(cfg, 0)
-> +
-> +    cap = cfg.psp_info['psp-versions-cap']
-> +    defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
-> +    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': []})
-> +    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
-> +
-> +    run_test(cfg, "hw", protocol, "data_same",
-> +             common_args=_psp_args(cfg, [0]))
-> +
-> +
-> +def main() -> None:
-> +    """ Ksft boiler plate main """
-> +
-> +    with NetDrvEpEnv(__file__) as cfg:
-> +        cfg.pspnl = PSPFamily()
-> +
-> +        ksft_run(cases=[test_psp_gro, test_psp_spi_diff, test_psp_ver_diff,
-> +                        test_psp_mixed, test_psp_after_reconfig],
-> +                 args=(cfg, ))
-> +    ksft_exit()
-> +
-> +
-> +if __name__ == "__main__":
-> +    main()
-
-[Severity: Medium]
-Does this ordering work on a DUT that starts out with LRO enabled?
-
-_setup() calls init_psp_dev(). Unless PSP is already enabled with all
-supported versions, that calls dev_set() to enable PSP and defers the
-restore. LRO is only turned off later, when run_test(cfg, "hw", ...)
-reaches gro_lib's _setup() and calls set_ethtool_feat() with
-large-receive-offload set to False.
-
-The mlx5 PSP patch earlier in this series refuses to enable PSP in
-that state. In drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c:
-
-accel_psp_fs_create() {
-    ...
-    if (mlx5e_psp_rx_decap_supported(priv->mdev) &&
-        (priv->netdev->features & NETIF_F_LRO)) {
-        NL_SET_ERR_MSG(extack, "PSP is incompatible with LRO");
-        return -EBUSY;
-    }
-    ...
-}
-
-On mlx5 with LRO on, would every case fail with an NlError from
-dev_set() before any traffic is sent?
-
-The teardown order also looks inverted. ksft_flush_defer() runs
-deferred calls in LIFO order. The ethtool restore that re-enables LRO
-therefore runs while PSP RX decap is still active, and only then does
-the PSP restore from init_psp_dev() run. In that window
-mlx5e_fix_features() warns "LRO is incompatible with PSP" and clears
-NETIF_F_LRO, so the interface is not left in the state the test found
-it in.
-
-test_psp_after_reconfig() has the same problem. It calls _setup() and
-does the dev_set() off/on toggle before run_test(), so it hits the
--EBUSY even when PSP was already enabled at the start.
-
-Could LRO be disabled, and its restore deferred, before
-init_psp_dev() runs? One option would be to let gro_lib's feature
-setup be called separately from run_test(). That should fix both the
-setup failure and the restore order at teardown.
-
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index 227695dfa51d..30f1eaba06a1 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -6047,7 +6047,7 @@ void mlx5e_destroy_q_counters(struct mlx5e_priv *priv)
+ static int mlx5e_nic_init(struct mlx5_core_dev *mdev,
+ 			  struct net_device *netdev)
+ {
+-	const bool take_rtnl = netdev->reg_state == NETREG_REGISTERED;
++	const bool need_lock = netdev->reg_state == NETREG_REGISTERED;
+ 	struct mlx5e_priv *priv = netdev_priv(netdev);
+ 	struct mlx5e_flow_steering *fs;
+ 	int err;
+@@ -6080,16 +6080,21 @@ static int mlx5e_nic_init(struct mlx5_core_dev *mdev,
+ 	mlx5e_health_create_reporters(priv);
+ 
+ 	/* If netdev is already registered (e.g. move from uplink to nic profile),
+-	 * RTNL lock must be held before triggering netdev notifiers.
++	 * RTNL and the netdev instance lock must be held before triggering
++	 * netdev notifiers.
+ 	 */
+-	if (take_rtnl)
++	if (need_lock) {
+ 		rtnl_lock();
++		netdev_lock(netdev);
++	}
+ 
+ 	/* update XDP supported features */
+ 	mlx5e_set_xdp_feature(priv);
+ 
+-	if (take_rtnl)
++	if (need_lock) {
++		netdev_unlock(netdev);
+ 		rtnl_unlock();
++	}
+ 
+ 	return 0;
+ }
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
+index ca5da48626f6..a7c5678fd70d 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
+@@ -847,7 +847,7 @@ static int mlx5e_rep_max_nch_limit(struct mlx5_core_dev *mdev)
+ 
+ static void mlx5e_build_rep_params(struct net_device *netdev)
+ {
+-	const bool take_rtnl = netdev->reg_state == NETREG_REGISTERED;
++	const bool need_lock = netdev->reg_state == NETREG_REGISTERED;
+ 	struct mlx5e_priv *priv = netdev_priv(netdev);
+ 	struct mlx5e_rep_priv *rpriv = priv->ppriv;
+ 	struct mlx5_eswitch_rep *rep = rpriv->rep;
+@@ -872,14 +872,19 @@ static void mlx5e_build_rep_params(struct net_device *netdev)
+ 		params->log_rq_mtu_frames = MLX5E_REP_PARAMS_DEF_LOG_RQ_SIZE;
+ 
+ 	/* If netdev is already registered (e.g. move from nic profile to uplink,
+-	 * RTNL lock must be held before triggering netdev notifiers.
++	 * RTNL and the netdev instance lock must be held before triggering
++	 * netdev notifiers.
+ 	 */
+-	if (take_rtnl)
++	if (need_lock) {
+ 		rtnl_lock();
++		netdev_lock(netdev);
++	}
+ 	/* update XDP supported features */
+ 	mlx5e_set_xdp_feature(priv);
+-	if (take_rtnl)
++	if (need_lock) {
++		netdev_unlock(netdev);
+ 		rtnl_unlock();
++	}
+ 
+ 	/* CQ moderation params */
+ 	params->rx_dim_enabled = MLX5_CAP_GEN(mdev, cq_moderation);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203614.1309090-1-tariqt%40nvidia.com
+2.52.1
+
