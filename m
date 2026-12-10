@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796932753;
-	b=2tLHETUO+VeJejZVgLJDyNUwWRLF04HybFymRWGcXJnu9cqonQazE74xq4URb4f/0lwN
-	 Uifm+359lndgsgwfvdewAJR3b778UlgkJ3HrrkuXcaJ00IpZ+nnnxjqbUYxmx4hdNd8Jx
-	 8tQw/3wv6EaA2ZE48/KnFWMzQg8zzD4Fw1z/r+khp7WVvdPKhxWk0onT/GfXklgJsRzec
-	 kedGGR0wR6XGnp/S0nSMUfPHb+2hhAmYgWB71qOdIAVoFqZ50UdZ7JylXEhuvS7S7Nhho
-	 0loVDxJwKoyfrPuzVaWktjub99nZl0JJo75u8b6bnpg+iic3ZyKIQwOnbttT1ehpJ6A==
+	t=1796932755;
+	b=v7o3jvZgY3SKopdyoBLqaozzvwkEglwBcFb12XwAS2iMZb5DiNZDxoRsMVsRdu9lG6hD
+	 U6VrOaPzXjWJpNkOt11eiWgmFuB2aw7MyyC9ks/2tF+Pl7YL/K7YweWyLGvdscGc8WU2r
+	 xenaqFb3AyUpv57+KB+Wvg2MJg7V+l+UHpxsK2Om7rNROo+FzB7ISE+Rb0/Tul1CbOqQH
+	 UEvU83Jwne/ZlVBXsUIXj7ckgAGYysp0zCEzmGJQT/pto49l99v91YxJazZGkIiNLMRgf
+	 UiGewbqeJZW6Nukie7dS0dbvyZkrLtzsmx1gMio2PbiBKf68EjKwOcSU/AScp7daNAA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932755;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XETZeV8qEFGeWbjm2AwNa7UY+1bmTsgtk5hLPKNHlIk=;
-	b=XZonkV3SkjanBrF1s2olEsIxi5IfvJFbFSgucpL2Fs+7srpYwhHY5byyufF55IwI2ina
-	 +XRs2h3VNoUvbgGzytwtVO77p+E9RvrO5Fg0RPARGDDyHP83Ov+cWg58xwzSAEK5nNt7g
-	 zpXCD8gqB69O7YYHugqt4573O/+cq8nJgWxihUkIO0Br/Tj2Jg70NB8H0rZa6W2pFy/NN
-	 9cltqTVePZlQhvT9qCWI/oj2xEEvEuvP8lATuI6AEVMCVgZOzNOEqsGZznYqEvMK4PNjO
-	 Qn12QGMRHxURnvriK8wNhPTueQ7c4/sJAXAZcuxDlq/H2zh5vxRf+YLfWjrywsU6jkA==
+	bh=FZ+CffH/OEVCspqLruuQ78Zhn8dHP96Hx+dBK9q3jd8=;
+	b=fGuYNXWe2FCGDNqY9s/o82n9luESYyj4aSwPrjVPBAwfpCuA4yC2r4XDV4VFtYF5QqBg
+	 oVfwIH0L/2hlVPKfcJkAJuhaumskRqXV+Nh8MWXD8BsvY2f4icKIn9FHw9u8nk1Rw07jl
+	 jE7faSgDQPKmGXqFI/ql00BtuMTsOxLdApGGqjyfdJtDwyEnheorU/cgpm53bUob6CXx9
+	 97cLnIKrwmTk12AoagIf6yN6pvRiYEss04dl7BXuCInFAOL8YHmlrycnAHLt8UEd7BLJh
+	 Ri3F5m0Sed6/alTDqkCD3Hko3Qa/axUmF6PaR82cX/sMZQHOc7sSICXYEhKUKj+Pu2w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=d3TmiwLK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.54
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012054.outbound.protection.outlook.com [52.101.43.54])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bQsi801o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.15
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011015.outbound.protection.outlook.com [40.107.208.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E3C4606A69F;
-	Thu, 10 Dec 2026 19:59:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E3C4606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF14606A6AD;
+	Thu, 10 Dec 2026 19:58:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF14606A6AD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=d3TmiwLK
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bQsi801o
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kL2aCmlW64+Py2tgQEAy7F95eITAN+sx3cyWVgK9nPpYLXn49XC6sWTFiSSIWKX66vqMBZ75SeOnw50Q4bOsQK+/rCF2pbbQvWphXenT7WUv83t3HpVHsYwgeKlnh9vvGCMxvR7EraRsk4Trq1yTH7+EPdFGStDV1yPZOBbe1p0e+Uy0hhNRgnBvHC6QoMwLFNibR/66WJ2xqt441FAOkqXhPaj7I784SDEGlKyQGj3fN+3Pn+9XfgFLlBHN4Nex33yhIdHww4sDEW0xdhMjMHsQsnnN9moKe2gyE3Sy24SkKNH+WvKZ0I0iUR4xjHJJTdiyhEFHHAKM2ATBv7dryw==
+ b=BlDnOFuyrC3+H1SDpACMC3x/nSjNBBYEDhWl3yLGHHbm/fGEJkWJX3muqNYGQvT9nCtpZIao/ECECQ21i5xInuapUtbQkG7FirY6QQaXjq5UETMR8LwxEbC5YlWAdIvhueIxGafSHusFc+f99S9muxyJ5IkXs73LkUBgH2nQOYw2zxEUSeqQKEvUDsxOwQxKY5YyZLymzAhD/H6wgrTUBHMJUJRIO0GRCKIatluM/KtSkB9f40y2JUSH/AgyIo7VLv32JKTmf9Fp/5WqbSa7t4woQuDHe52eryPZivozuCZYNCKbohVJzUxhAdDX43pjOx71dtdpSO83Y/ZzbnGXSw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XETZeV8qEFGeWbjm2AwNa7UY+1bmTsgtk5hLPKNHlIk=;
- b=V/pc21PO0+vTmfk3ibQMDVF8wQh2/M5N6XUj0gTe25fWZwD3663lA2Hgjc/+OZgdEG0wggR43I6y4dV4cEjtqzRvrDuqyzQmII9rpDqA4zfz91qp4YSAe87YRBP6ajLo0s2df+8d3Ah+/tv2l2OIoH8/KQI2Ar7x6o7m7Mlb/kzSPCy6rglxWuWgKinHdcUK8lQD63ckm06xavOdWi5Ks+TYhzcRJKA7z6bjrCBLg/ttlNGu4c980kcBwhShk3eSjNpteBd44IQ1hUdLh8yTHc14r9tmpewO5WVAGbvVsdheF+WNDSN/xJ3xXj2ybZ5Hy5cuwAR7rvGHi/a2eVESxg==
+ bh=FZ+CffH/OEVCspqLruuQ78Zhn8dHP96Hx+dBK9q3jd8=;
+ b=d+iNACOlejTUmZFutMrCQnkY7MinPtV35KEcgcKW7yS0+kbf83YiGXCSbp7qB/sNopE17QMRAkCQshSmZaCVaU9vEQX0/Hg1BowupvI30gU+51hHmh1AYh9e6cyfldInTA0OORFfRQ1cuN9r5RTXg3JziT8YUMrnusL9oIOXit7BxzaONQV4IHdilysB9yzpPDY72dPCAJoSM0Az0bPSwPti7cpkqbwUVlejzyxIdm2sDHGxk0WqpApMngmV50b4Ii46bI3a3bT+U5bDSqpMj/NG2TRxmLKWX+AvVeLKoJyJY/BSkET8Ws2WdgGF7m14Ohkgghkih3T6Xl5CyA/8bw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XETZeV8qEFGeWbjm2AwNa7UY+1bmTsgtk5hLPKNHlIk=;
- b=d3TmiwLKYby+3tZF6WrAmLqAqLAAa6mdU4S5AGBKWuopirIenXbxwO1cO/3ur7PcW4upBP0caBtAaypX/JIpppf0xnAOMYGhzIZTwBwMjthrTzUSgxFyooGYZK4ZSp0X7zSevJdBawu3OawvfEI81F0JIiEfpAtPUnxtKNTRgI6ApxPDupRVnDzF5Hc7SOfiSIkb24Be/2hBNXgwEv8ceJ77xrzguvP8ggFsK+B58r/5lWkdF9zd7XdKO1jpSLYofyFubsi8oNmNYZgKtQOQ5L7JW//2sElJpYlx4++kBmX9g9z+onNEK8rJVgzbU3vDbizyrRUDqqWO4h0C857iBw==
-Received: from BYAPR06CA0065.namprd06.prod.outlook.com (2603:10b6:a03:d4::40)
- by SAVPR12MB999146.namprd12.prod.outlook.com (2603:10b6:806:4e8::14) with
+ bh=FZ+CffH/OEVCspqLruuQ78Zhn8dHP96Hx+dBK9q3jd8=;
+ b=bQsi801oKq/dQLAQn9ACY8tYsNHtyDPbIAscmDqlVupPtzbzkL3cseZ++7I1eMh5IKiWK+JlyUtnDNGSDuEX0m3iLXejKzQBwK5v1AnKJz+nk0ATwrxhPX9MQVLuxs9YKfsHu7rON12VMlpkjXFMrA+YcP7NLl0YEWmI2vVjLs0UjKhOYZq0kEZNkVKxuswF1AdqQ2FtVvAo+jtSlDr4I+YPdQfb3MKIoBJvzt3WY5UHvZAH7fl6vIWA1Z7KEzyp1SoB0V82epjamUAwuX4qQdYop01krTEELtOUOZLJ3PVkmFdHuz/1ZHsifPRhFsRHD4GBMG6XW+ZMCFlmsgO6Og==
+Received: from BY1P220CA0009.NAMP220.PROD.OUTLOOK.COM (2603:10b6:a03:59d::7)
+ by CH3PR12MB502017.namprd12.prod.outlook.com (2603:10b6:610:347::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 19:58:59 +0000
-Received: from SJ1PEPF000037A6.namprd04.prod.outlook.com
- (2603:10b6:a03:d4:cafe::46) by BYAPR06CA0065.outlook.office365.com
- (2603:10b6:a03:d4::40) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
+ 2026 19:58:48 +0000
+Received: from SJ1PEPF000037A1.namprd04.prod.outlook.com
+ (2603:10b6:a03:59d:cafe::75) by BY1P220CA0009.outlook.office365.com
+ (2603:10b6:a03:59d::7) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 19:58:59 +0000
+ 10 Dec 2026 19:58:48 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,20 +81,20 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000037A6.mail.protection.outlook.com (10.167.244.138) with Microsoft
+ SJ1PEPF000037A1.mail.protection.outlook.com (10.167.244.133) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 19:58:58 +0000
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 19:58:48 +0000
 Received: from rnnvmail202.nvidia.com (10.129.68.7) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 11:58:32 -0800
+ 2026 11:58:24 -0800
 Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail202.nvidia.com
  (10.129.68.7) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 11:58:32 -0800
+ 2026 11:58:24 -0800
 Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.6)
  with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport; Thu, 10
- Dec 2026 11:58:24 -0800
+ Dec 2026 11:58:16 -0800
 From: Tariq Toukan <tariqt@nvidia.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -114,9 +114,9 @@ CC: Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Alexei Lazar
  Fomichev" <sdf@fomichev.me>, Stanislav Fomichev <sdf.kernel@gmail.com>,
 	"Tariq Toukan" <tariqt@nvidia.com>, Willem de Bruijn
 	<willemdebruijn.kernel@gmail.com>, William Tu <witu@nvidia.com>
-Subject: [PATCH net-next V6 RESEND 6/7] selftests: net: gro: Add PSP encapsulation and encryption
-Date: Thu, 10 Dec 2026 21:57:16 +0200
-Message-ID: <20261210195717.2766996-7-tariqt@nvidia.com>
+Subject: [PATCH net-next V6 RESEND 5/7] selftests: drv-net: psp: Extract shared helpers into psp_lib.py
+Date: Thu, 10 Dec 2026 21:57:15 +0200
+Message-ID: <20261210195717.2766996-6-tariqt@nvidia.com>
 X-Mailer: git-send-email 2.44.0
 In-Reply-To: <20261210195717.2766996-1-tariqt@nvidia.com>
 References: <20261210195717.2766996-1-tariqt@nvidia.com>
@@ -134,560 +134,579 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A6:EE_|SAVPR12MB999146:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2df89946-6a78-4a20-aef3-08df56f8076b
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A1:EE_|CH3PR12MB502017:EE_
+X-MS-Office365-Filtering-Correlation-Id: 81b40efd-2804-40a8-dbaf-08df56f80182
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|7416014|23010399003|1800799024|82310400026|10067099003|261102123227099003|260925022911599003|260925021911599003|260925021311599003|261021123027099003|261026121527099003|261021121427099003|56012099006|261009223027099003|261022115727099003|261021133027099003|261026140227099003|261022105027099003|261026135527099003|261022075727099003|261021135927099003|261026130827099003|261028144727099003|261022113327099003|261021130227099003|22082099003|18002099003|11063799006|6133799003|3023799007;
+	BCL:0;ARA:13230040|23010399003|36860700016|376014|7416014|1800799024|82310400026|22082099003|18002099003|261021123027099003|261028144727099003|261021121427099003|261009223027099003|261026140227099003|261102123227099003|261026121527099003|10067099003|261022105027099003|261022075727099003|56012099006|5023799004|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	vwKWzrs3fYt/PnGjQ2noXYC/dX3j5qAqH6Xq1+RaxteEmDQe7o7CXp0JdJ/NDyxqXBaY/LAFDLmpCIk5RjTKAk6Xk/720HX81ObwBn7TloeLsh7BvES0P3/XkD1sn4YAHeqceHIAEXuvBv9e+jQX9Bgu899bhY2QQstUMYRXQpTXEnkAXLvoPO4Tt+eO9x3+fi2U6peGC/DoF8Fzb9uTBe5l1L8V7nbp01lHS/Y80SMNMxtAM7zDaidDeligZsq5crW9z7AAC9KvPV+Vp5MGcBmBwdPIoZPDTB7o/jQi6dbwQiEhIERdC2XeMRWwF2AJZJYgQ2tHft/syQ9/yPTzAEOmw784Rmfh09wgmPR/u2ou0aQ6OiAX3vf95KZ13OBJVJp5RAP/Z8KrWkuwkr4ZnpEDH3zFSQeBOKI5I0Ukr7VHL8mm+4QIj0tJBwdy+WSUO90WsPT3gdY46kRBIiPx+mlaGunOdLNtvJ5h9wtuzWdvRN2TuhsV7dCgtA3tJidclYoGBLwL/QTwo1Y97vvtnGFrNeoC8mtZBNXKj0lNO/BZDWOBiC8ASe5oaM9MUdi3k72dHfNflbSyB4Km4c26R8VWUJzl5dKcpo2noQ4lXpoK24RZQo4ubfEcdTWlzUrTULtfyoYA6PN3pnMI0S8y+FM+OBUOmG3qkNucD9vM0ySp7qbbWUqR1ghYvXHeQ8JIq0/ovZNJYYB26YMhFnXfZA==
+	6WumFJm6elYlKRxdoSjlwZhCZWfF3wh4VNMVbg9sB0CzlkhJ/o+rtLA+Ohj9t+XET0svbDrTisvDC5X9xtYeN0+6x5qCEXJi2jxSoSO6TDa7DG5uCAAZAPcKWr5veBwssD1L1czfJe8RMw14d64UwX051Sn9o9pQXecl24lSU+Sf3Jps2/hmOcYZWYfvQAWdjNBS6z8E+wT3D/4i7S6pNJxs0TqPDz4GG9bR20HLZhiALmewCMQ7XdQnPk4NSagaRybnUW722sSGZkHZMWw1l9Jnsp4Umzu1uIpEdZgSXoAgUmahNGjtEsyoGjB6PorIwRk8UJz+ZJX95vLoKQ97cBqYER4Q1pUUEa5b7UeYrsaJKIwNPgVkoFu4kn3hqTbqutn5Q9nxq1WqYSoCFLFyYFyJziaYfDaBZKXhWhAl6Tz0QVaFmNqrW4uSA+fYvaPXqpTuJEBuAmyIZF6GLSUCyGYgeHdgsmyIEbF7aVPwCWj+ecLrPFqLi6Am6jUf9ryNCCsyPX5kevQYgVm3XIPuSR5DNCvFCUhYPhZXTbaOJeTEvvHiiLuYbhvbjt2UEbCQVHNrqHzyOOGEuJZiUSpBvUPzU7JHjjt7rZ/EhFCqBB7KO9Ut1s5qIXQoKCrXf44VCyMJyEV7BBXd1Il/YWOuyvZWXm3fWFhlKwps7tPqqn7+HGGiQbVeBEZleNt7LpQZROY3ITKewsBNfx5LcE3qSQ==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(36860700016)(7416014)(23010399003)(1800799024)(82310400026)(10067099003)(261102123227099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021123027099003)(261026121527099003)(261021121427099003)(56012099006)(261009223027099003)(261022115727099003)(261021133027099003)(261026140227099003)(261022105027099003)(261026135527099003)(261022075727099003)(261021135927099003)(261026130827099003)(261028144727099003)(261022113327099003)(261021130227099003)(22082099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(376014)(7416014)(1800799024)(82310400026)(22082099003)(18002099003)(261021123027099003)(261028144727099003)(261021121427099003)(261009223027099003)(261026140227099003)(261102123227099003)(261026121527099003)(10067099003)(261022105027099003)(261022075727099003)(56012099006)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	GxXUlE7wp04OwnpgrEJ2GR1tFXGQprENYCoqZYXIdZT7DxBjVdu0ikZTZB0/KQbhRFtZngizkVTMQJUgY70GnEvU7eUQh4WV4uBlIhUcIRwUVVFtXlMKwYjaNfsPgA8yiINGZQAS1n17CsbRiAAU8v8HEmgaWmUiduAfgnw/yJtw9R4sdSZ3K24ti/ZrVe+udpGAxz9e1Cxcro8vbu20wek2xjsrpwnmWjoz8xs4PMpm9Sjn8nLLrwvH+6nzk4COezTBnyXgSLroEhkqIu1mc/s9Scgz//OZ3jmuolRidhCc9U3Dgyxt2ItKbR4sVgKwLrp5WwsCRT0deq/ikBioNurLfNRAZAXqs0Jka+YZBMVH4sMp93rGtmBDTe8sMavCjQpyE0lhI4bOwHjtv95R1aXyIWlN6doG2bJ4QELZ9KmPVnh1wghQx9YQ3gM6de4I
+	rjWlUYY562b7n6bLteTCRajHAC4Km+NpDSu2mfSobfA4wckfdg8NDiZll4rWDYiNHsK809vzyiYeOX2xiroHMAMj/3ceM++nwOITwl4kxdMYIRNHLHJ+CtmM5v6NIhyBAhFvTa3Tt4VvdP9OZzr01Lzceyi0wRmzZOMRkMMVrk1gaujzSO3IMIwxETJiCNfHVCG1HCz2gEMWlnvRDy/vAWodSEUPBD8MYwjJKmWKulo2HhTQMVgz0/J0NTtvBSNtOodRradi7q7biBRRLgfEVbiyAb0I8r9n2/gnzMRt1bAsvuhZ9m9ijyoOHmmKg5yJojnampUCohbKiblwawQi5QP/+Cl/yyzYbk3FjFDftfUjTGEo0bXXJlG/0CQ6NxuVYT0zMNA7sr2V5TTJrkB5l7vQAvipXibHYowkVbAwM2Wac0dyM2N16xFsqn0zQC+u
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:58:58.5591
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:58:48.6582
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2df89946-6a78-4a20-aef3-08df56f8076b
+X-MS-Exchange-CrossTenant-Network-Message-Id: 81b40efd-2804-40a8-dbaf-08df56f80182
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037A6.namprd04.prod.outlook.com
+	SJ1PEPF000037A1.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAVPR12MB999146
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB502017
 
 From: Cosmin Ratiu <cratiu@nvidia.com>
 
-Add a PSP mode which wraps every transmitted frame in PSP transport
-mode and encrypts them in SW with the help of OpenSSL.
-The receiving NIC decrypts and decapsulates, so the frames seen on the
-receiver on its AF_PACKET socket are identical to the non-PSP ones and
-every geometry assertion in this file applies unchanged.
+Put init_psp_dev(), make_lo_conn() and the logic for requiring a psp
+version into a shared lib, since they will soon be used by a second test
+file.
 
-Sender packet construction is unchanged, PSP uses a different buffer to
-avoid double encryption.
-
-A few PSP-only cases are added: psp_spi_diff, psp_ver_diff, psp_mixed,
-to cover coalescing scenarios which only exist for PSP.
-
-The MSS is reduced by the PSP encapsulation overhead, so send_large()
-now errors out if the large packet count exceeds its static buffer.
-
-gro now requires OpenSSL (libcrypto) to build.
+No functional change for psp.py.
 
 Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
 Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 ---
- tools/testing/selftests/net/lib/Makefile |   6 +
- tools/testing/selftests/net/lib/gro.c    | 367 ++++++++++++++++++++++-
- 2 files changed, 371 insertions(+), 2 deletions(-)
+ tools/testing/selftests/drivers/net/Makefile  |   1 +
+ tools/testing/selftests/drivers/net/psp.py    | 141 ++++++------------
+ .../testing/selftests/drivers/net/psp_lib.py  |  70 +++++++++
+ 3 files changed, 117 insertions(+), 95 deletions(-)
+ create mode 100644 tools/testing/selftests/drivers/net/psp_lib.py
 
-diff --git a/tools/testing/selftests/net/lib/Makefile b/tools/testing/selftests/net/lib/Makefile
-index 675b1b31571d..2fff65d07dd4 100644
---- a/tools/testing/selftests/net/lib/Makefile
-+++ b/tools/testing/selftests/net/lib/Makefile
-@@ -32,6 +32,12 @@ TEST_INCLUDES := $(wildcard py/*.py sh/*.sh)
+diff --git a/tools/testing/selftests/drivers/net/Makefile b/tools/testing/selftests/drivers/net/Makefile
+index 81e0f4a9499e..0e5f99a98477 100644
+--- a/tools/testing/selftests/drivers/net/Makefile
++++ b/tools/testing/selftests/drivers/net/Makefile
+@@ -35,6 +35,7 @@ TEST_PROGS := \
  
- include ../../lib.mk
+ TEST_FILES := \
+ 	gro_lib.py \
++	psp_lib.py \
+ # end of TEST_FILES
  
-+# gro needs OpenSSL for PSP.
-+PKG_CONFIG ?= pkg-config
-+$(OUTPUT)/gro: CFLAGS += $(shell $(PKG_CONFIG) --cflags libcrypto 2>/dev/null)
-+$(OUTPUT)/gro: LDLIBS += $(shell $(PKG_CONFIG) --libs libcrypto 2>/dev/null || \
-+				  echo -lcrypto)
-+
- BPF_PROG_DIRS := xsk
- include ../bpf.mk
+ # YNL files, must be before "include ..lib.mk"
+diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
+index 67577f722b3b..dfb4e1dc3233 100755
+--- a/tools/testing/selftests/drivers/net/psp.py
++++ b/tools/testing/selftests/drivers/net/psp.py
+@@ -11,7 +11,7 @@ import struct
+ import termios
+ import time
  
-diff --git a/tools/testing/selftests/net/lib/gro.c b/tools/testing/selftests/net/lib/gro.c
-index 5aaf7a897b0b..ea720d2772a9 100644
---- a/tools/testing/selftests/net/lib/gro.c
-+++ b/tools/testing/selftests/net/lib/gro.c
-@@ -56,6 +56,18 @@
-  *  Boring cases used to test coalescing machinery itself and stats
-  *  more than protocol behavior.
-  *
-+ * psp_*:
-+ *  PSP transport mode encap, enabled with one or more --psp-assoc
-+ *  version,spi,key. The sender wraps and encrypts every frame in software;
-+ *  the receiving NIC decrypts and decapsulates, so the receiver sees plain
-+ *  frames and all cases above apply unchanged. Both sides must be given the
-+ *  same --psp-assoc arguments: the receiver derives the expected MSS from the
-+ *  PSP encapsulation overhead (see calc_mss()).
-+ *   - psp_spi_diff: frames from two associations don't coalesce
-+ *   - psp_ver_diff: same, with two PSP versions (needs two assocs
-+ *                   of different versions)
-+ *   - psp_mixed:    a PSP frame doesn't coalesce with a clear one
-+ *
-  * MSS is defined as 4096 - header because if it is too small
-  * (i.e. 1500 MTU - header), it will result in many packets,
-  * increasing the "large" test case's flakiness. This is because
-@@ -70,6 +82,7 @@
- #define _GNU_SOURCE
+-from contextlib import contextmanager
++from psp_lib import init_psp_dev, make_lo_conn, require_version
  
- #include <arpa/inet.h>
-+#include <endian.h>
- #include <errno.h>
- #include <error.h>
- #include <getopt.h>
-@@ -85,14 +98,20 @@
- #include <netinet/ip.h>
- #include <netinet/ip6.h>
- #include <netinet/tcp.h>
-+#include <netinet/udp.h>
- #include <stdbool.h>
- #include <stddef.h>
- #include <stdio.h>
- #include <stdarg.h>
-+#include <stdlib.h>
- #include <string.h>
- #include <time.h>
- #include <unistd.h>
+ from lib.py import defer
+ from lib.py import ksft_run, ksft_exit, ksft_pr
+@@ -64,17 +64,6 @@ def _make_psp_conn(cfg, version=0, ipver=None):
+     return s
  
-+#include <linux/psp.h>
-+
-+#include <openssl/evp.h>
-+
- #include "kselftest.h"
- #include "ksft.h"
  
-@@ -116,6 +135,38 @@
+-@contextmanager
+-def _make_lo_conn():
+-    # After tx-assoc, the client's egress is dropped, since lo has no
+-    # psp_dev, so its FIN never reaches the server. Closing the server
+-    # resets the unaccepted child, and the client accepts the cleartext
+-    # RST because it hasn't received any PSP traffic yet.
+-    with socket.create_server(("localhost", 0)) as srv, \
+-         socket.create_connection(srv.getsockname()[:2]) as s:
+-        yield s
+-
+-
+ def _close_conn(cfg, s):
+     _send_with_ack(cfg, b'data close\0')
+     s.close()
+@@ -189,13 +178,6 @@ def _psp_txrx(cfg, s, rounds, sent=0):
+     return sent
  
- #define EXIT_OVER_COALESCE	42
  
-+/* PSP transport mode encapsulation, as built by the sender:
-+ *
-+ *	[eth][IP][UDP dport=1000][PSP hdr][encrypted L4][ICV]
-+ *
-+ * Can't use the kernel-only include/net/psp/types.h header, so copy the
-+ * encoding here.
-+ */
-+struct psphdr {
-+	uint8_t		nexthdr;
-+	uint8_t		hdrlen;
-+	uint8_t		crypt_offset;
-+	uint8_t		verfl;
-+	uint32_t	spi;		/* big endian */
-+	uint64_t	iv;		/* big endian */
-+} __attribute__((packed));
-+
-+#define PSP_UDP_PORT		1000
-+#define PSP_UDP_LEN		sizeof(struct udphdr)
-+#define PSP_HDR_LEN		sizeof(struct psphdr)
-+#define PSP_ICV_LEN		16
-+/* total frame growth: the inserted headers plus the trailing ICV */
-+#define PSP_ENCAP_LEN		(PSP_UDP_LEN + PSP_HDR_LEN + PSP_ICV_LEN)
-+#define PSP_HDRLEN_NOOPT	1	/* (1 + 1) * 8 == PSP_HDR_LEN */
-+#define PSP_VERFL_ONE		0x01
-+#define PSP_VERFL_VER_SHIFT	2
-+#define PSP_MAX_ASSOC		2
-+#define PSP_KEY_LEN_MAX		32
-+
-+enum {
-+	OPT_PSP_ASSOC = 256,
-+};
-+
- /* Must match BIG_TCP_GRO_MAX_SIZE in gro_lib.py. */
- #define BIG_TCP_GRO_MAX_SIZE	128000
+-def _require_version(cfg, version):
+-    """Skip the test unless the device supports the given PSP version"""
+-    name = cfg.pspnl.consts["version"].entries_by_val[version].name
+-    if name not in cfg.psp_info['psp-versions-cap']:
+-        raise KsftSkipEx("PSP version not supported", name)
+-
+-
+ def _get_stat(cfg, key):
+     return cfg.pspnl.get_stats({'dev-id': cfg.psp_dev_id})[key]
  
-@@ -159,6 +210,9 @@ static bool pppoe;
- static uint64_t txtime_ns;
- static int num_flows = 4;
- static bool order_check;
-+static bool psp_enabled;
-+static int psp_idx;
-+static int psp_num_assoc;
+@@ -203,34 +185,13 @@ def _get_stat(cfg, key):
+ # Test case boiler plate
+ #
  
- #define CAPACITY_PAYLOAD_LEN 200
+-def _init_psp_dev(cfg, use_psp_ifindex=False):
+-    if not hasattr(cfg, 'psp_dev_id'):
+-        # Figure out which local device we are testing against
+-        # For NetDrvContEnv: use psp_ifindex instead of ifindex
+-        target_ifindex = cfg.psp_ifindex if use_psp_ifindex else cfg.ifindex
+-        for dev in cfg.pspnl.dev_get({}, dump=True):
+-            if dev['ifindex'] == target_ifindex:
+-                cfg.psp_info = dev
+-                cfg.psp_dev_id = cfg.psp_info['id']
+-                break
+-        else:
+-            raise KsftSkipEx("No PSP devices found")
+-
+-    # Enable PSP if necessary
+-    cap = cfg.psp_info['psp-versions-cap']
+-    ena = cfg.psp_info['psp-versions-ena']
+-    if cap != ena:
+-        cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
+-        defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id,
+-                                  'psp-versions-ena': ena })
+-
+ #
+ # Test cases
+ #
  
-@@ -174,7 +228,8 @@ static int max_payload(void)
+ def dev_list_devices(cfg):
+     """ Dump all devices """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
  
- static int calc_mss(void)
- {
--	return ASSUMED_MTU - (total_hdr_len - ETH_HLEN);
-+	return ASSUMED_MTU - (total_hdr_len - ETH_HLEN) -
-+		(psp_enabled ? PSP_ENCAP_LEN : 0);
- }
+     devices = cfg.pspnl.dev_get({}, dump=True)
  
- static int num_large_pkt(void)
-@@ -421,6 +476,228 @@ static void fill_transportlayer(void *buf, int seq_offset, int ack_offset,
- 	tcph->check = tcp_checksum(tcph, payload_len);
- }
+@@ -242,7 +203,7 @@ def dev_list_devices(cfg):
  
-+struct psp_assoc {
-+	uint32_t	spi;
-+	uint8_t		key[PSP_KEY_LEN_MAX];
-+	int		keylen;
-+	int		version;
-+	EVP_CIPHER_CTX	*ctx;
-+};
-+
-+static struct psp_assoc psp_assocs[PSP_MAX_ASSOC];
-+static uint64_t psp_next_iv = 1;
-+
-+static char psp_scratch[L2_HLEN_MAX + IP_MAXPACKET + PSP_ENCAP_LEN];
-+
-+static int psp_key_len(int version)
-+{
-+	switch (version) {
-+	case PSP_VERSION_HDR0_AES_GCM_128:
-+	case PSP_VERSION_HDR0_AES_GMAC_128:
-+		return 16;
-+	case PSP_VERSION_HDR0_AES_GCM_256:
-+	case PSP_VERSION_HDR0_AES_GMAC_256:
-+		return 32;
-+	default:
-+		error(1, 0, "psp: unknown version %d", version);
-+		return 0;
-+	}
-+}
-+
-+static bool psp_version_is_gmac(int version)
-+{
-+	return version == PSP_VERSION_HDR0_AES_GMAC_128 ||
-+	       version == PSP_VERSION_HDR0_AES_GMAC_256;
-+}
-+
-+/* Parses one --psp-assoc "version,spi,key".
-+ * The SPI and key (both hex) are a PSP RX assoc from the device under test.
-+ */
-+static void psp_parse_assoc(char *arg)
-+{
-+	char *ver_s, *spi_s, *key_s, *end;
-+	const EVP_CIPHER *cipher;
-+	struct psp_assoc *assoc;
-+	unsigned long val;
-+	size_t len, i;
-+
-+	if (psp_num_assoc == PSP_MAX_ASSOC)
-+		error(1, 0, "psp: at most %d associations", PSP_MAX_ASSOC);
-+	assoc = &psp_assocs[psp_num_assoc];
-+
-+	ver_s = strtok(arg, ",");
-+	spi_s = strtok(NULL, ",");
-+	key_s = strtok(NULL, ",");
-+	if (!ver_s || !spi_s || !key_s || strtok(NULL, ","))
-+		error(1, 0, "psp: --psp-assoc wants version,spi,key");
-+
-+	errno = 0;
-+	val = strtoul(ver_s, &end, 10);
-+	if (errno || end == ver_s || *end ||
-+	    val > PSP_VERSION_HDR0_AES_GMAC_256)
-+		error(1, 0, "psp: bad version '%s'", ver_s);
-+	assoc->version = val;
-+
-+	errno = 0;
-+	val = strtoul(spi_s, &end, 16);
-+	if (errno || end == spi_s || *end || val > 0xffffffffUL)
-+		error(1, 0, "psp: bad SPI '%s'", spi_s);
-+	assoc->spi = val;
-+
-+	len = strlen(key_s);
-+	if (len != (size_t)psp_key_len(assoc->version) * 2 ||
-+	    strspn(key_s, "0123456789abcdefABCDEF") != len)
-+		error(1, 0, "psp: version %d needs a %d byte key, got '%s'",
-+		      assoc->version, psp_key_len(assoc->version), key_s);
-+
-+	assoc->keylen = len / 2;
-+	for (i = 0; i < len; i += 2) {
-+		unsigned int byte;
-+
-+		if (sscanf(key_s + i, "%2x", &byte) != 1)
-+			error(1, 0, "psp: bad key '%s'", key_s);
-+		assoc->key[i / 2] = byte;
-+	}
-+
-+	cipher = assoc->keylen == 16 ? EVP_aes_128_gcm() : EVP_aes_256_gcm();
-+	assoc->ctx = EVP_CIPHER_CTX_new();
-+	if (!assoc->ctx)
-+		error(1, 0, "psp: EVP_CIPHER_CTX_new");
-+	if (EVP_EncryptInit_ex(assoc->ctx, cipher, NULL, assoc->key,
-+			       NULL) != 1)
-+		error(1, 0, "psp: EVP_EncryptInit_ex key");
-+	psp_num_assoc++;
-+	psp_enabled = true;
-+}
-+
-+static void psp_crypt(struct psp_assoc *assoc, const uint8_t *nonce,
-+		      const uint8_t *aad, int aad_len,
-+		      uint8_t *data, int data_len, uint8_t *icv)
-+{
-+	uint8_t *crypt_data = psp_version_is_gmac(assoc->version) ? NULL : data;
-+	EVP_CIPHER_CTX *ctx = assoc->ctx;
-+	int outl;
-+
-+	if (EVP_EncryptInit_ex(ctx, NULL, NULL, NULL, nonce) != 1)
-+		error(1, 0, "psp: EVP_EncryptInit_ex nonce");
-+	if (EVP_EncryptUpdate(ctx, NULL, &outl, aad, aad_len) != 1)
-+		error(1, 0, "psp: EVP_EncryptUpdate aad");
-+	if (EVP_EncryptUpdate(ctx, crypt_data, &outl, data, data_len) != 1)
-+		error(1, 0, "psp: EVP_EncryptUpdate data");
-+	if (EVP_EncryptFinal_ex(ctx, icv, &outl) != 1)
-+		error(1, 0, "psp: EVP_EncryptFinal_ex");
-+	if (EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_GET_TAG, PSP_ICV_LEN,
-+				icv) != 1)
-+		error(1, 0, "psp: EVP_CTRL_GCM_GET_TAG");
-+}
-+
-+/* Encapsulates & encrypts @pkt with PSP transport mode into psp_scratch.
-+ * Returns the scratch buffer and updates *@lenp.
-+ */
-+static char *psp_encapsulate(const char *pkt, int *lenp)
-+{
-+	struct psp_assoc *assoc = &psp_assocs[psp_idx];
-+	int ip_hlen, l4_off, l4_len, aad_len, port_off;
-+	struct psphdr *psph;
-+	struct udphdr *udph;
-+	__be16 sport, dport;
-+	uint8_t *data, *icv;
-+	int len = *lenp;
-+	uint8_t nexthdr;
-+
-+	if (len + PSP_ENCAP_LEN > (int)sizeof(psp_scratch))
-+		error(1, 0, "psp: %d byte frame does not fit", len);
-+
-+	memcpy(psp_scratch, pkt, len);
-+
-+	if (proto == PF_INET) {
-+		struct iphdr *iph = (struct iphdr *)(psp_scratch + ETH_HLEN);
-+
-+		ip_hlen = iph->ihl * 4;
-+		nexthdr = iph->protocol;
-+	} else {
-+		struct ipv6hdr *ip6h =
-+			(struct ipv6hdr *)(psp_scratch + ETH_HLEN);
-+
-+		ip_hlen = sizeof(*ip6h);
-+		nexthdr = ip6h->nexthdr;
-+	}
-+
-+	l4_off = ETH_HLEN + ip_hlen;
-+	l4_len = len - l4_off;
-+	if (l4_len < 4)
-+		error(1, 0, "psp: no room for an L4 header");
-+
-+	/* Take the ports from the TCP header, after any fragment header. */
-+	port_off = l4_off;
-+	if (nexthdr == IPPROTO_FRAGMENT)
-+		port_off += sizeof(struct ip6_frag);
-+	if (len - port_off < 4)
-+		error(1, 0, "psp: no room for L4 ports");
-+
-+	sport = *(__be16 *)(psp_scratch + port_off);
-+	dport = *(__be16 *)(psp_scratch + port_off + sizeof(sport));
-+
-+	memmove(psp_scratch + l4_off + PSP_UDP_LEN + PSP_HDR_LEN,
-+		psp_scratch + l4_off, l4_len);
-+
-+	udph = (struct udphdr *)(psp_scratch + l4_off);
-+	udph->source = sport ^ dport;
-+	udph->dest = htons(PSP_UDP_PORT);
-+	udph->len = htons(PSP_UDP_LEN + PSP_HDR_LEN + l4_len + PSP_ICV_LEN);
-+	udph->check = 0;
-+
-+	psph = (struct psphdr *)(udph + 1);
-+	psph->nexthdr = nexthdr;
-+	psph->hdrlen = PSP_HDRLEN_NOOPT;
-+	psph->crypt_offset = 0;  /* Matches the kernel. */
-+	psph->verfl = (assoc->version << PSP_VERFL_VER_SHIFT) | PSP_VERFL_ONE;
-+	psph->spi = htonl(assoc->spi);
-+	psph->iv = htobe64(psp_next_iv++);
-+
-+	data = (uint8_t *)psph + PSP_HDR_LEN;
-+	icv = (uint8_t *)psph + PSP_HDR_LEN + l4_len;
-+	aad_len = PSP_HDR_LEN;
-+
-+	/* The GCM nonce is wire (spi, iv), which are contiguous. */
-+	psp_crypt(assoc,
-+		  (const uint8_t *)psph + offsetof(struct psphdr, spi),
-+		  (const uint8_t *)psph, aad_len, data, l4_len, icv);
-+
-+	if (proto == PF_INET) {
-+		struct iphdr *iph = (struct iphdr *)(psp_scratch + ETH_HLEN);
-+		bool bad_csum = checksum_fold(iph, ip_hlen, 0) != 0;
-+
-+		iph->tot_len = htons(ntohs(iph->tot_len) + PSP_ENCAP_LEN);
-+		iph->protocol = IPPROTO_UDP;
-+		iph->check = 0;
-+		iph->check = checksum_fold(iph, ip_hlen, 0);
-+		/* Reapply csum corruption if needed. */
-+		if (bad_csum)
-+			iph->check ^= 1;
-+	} else {
-+		struct ipv6hdr *ip6h =
-+			(struct ipv6hdr *)(psp_scratch + ETH_HLEN);
-+
-+		ip6h->payload_len =
-+			htons(ntohs(ip6h->payload_len) + PSP_ENCAP_LEN);
-+		ip6h->nexthdr = IPPROTO_UDP;
-+	}
-+
-+	*lenp = len + PSP_ENCAP_LEN;
-+	return psp_scratch;
-+}
-+
-+static bool psp_assoc_versions_differ(void)
-+{
-+	return psp_assocs[0].version != psp_assocs[1].version;
-+}
-+
-+static bool psp_assoc_spis_differ(void)
-+{
-+	return psp_assocs[0].spi != psp_assocs[1].spi;
-+}
-+
- static void write_packet(int fd, char *buf, int len, struct sockaddr_ll *daddr)
- {
- 	char control[CMSG_SPACE(sizeof(uint64_t))];
-@@ -429,6 +706,9 @@ static void write_packet(int fd, char *buf, int len, struct sockaddr_ll *daddr)
- 	struct cmsghdr *cm;
- 	int ret = -1;
+ def dev_get_device(cfg):
+     """ Get the device we intend to use """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
  
-+	if (psp_enabled)
-+		buf = psp_encapsulate(buf, &len);
-+
- 	iov.iov_base = buf;
- 	iov.iov_len = len;
+     dev = cfg.pspnl.dev_get({'id': cfg.psp_dev_id})
+     ksft_eq(dev['id'], cfg.psp_dev_id)
+@@ -261,7 +222,7 @@ def dev_get_device_bad(cfg):
  
-@@ -664,6 +944,10 @@ static void send_large(int fd, struct sockaddr_ll *daddr, int remainder)
- 	const int mss = calc_mss();
- 	int i;
+ def dev_rotate(cfg):
+     """ Test key rotation """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
  
-+	if (num_pkt > MAX_LARGE_PKT_CNT)
-+		error(1, 0, "too many large packets: %d > %zu", num_pkt,
-+		      (size_t)MAX_LARGE_PKT_CNT);
-+
- 	for (i = 0; i < num_pkt; i++)
- 		create_packet(pkts[i], i * mss, 0, mss, 0);
- 	create_packet(last, num_pkt * mss, 0, remainder, 0);
-@@ -1203,6 +1487,48 @@ static void send_changed_pppoe_sid(int fd, struct sockaddr_ll *daddr)
- 	write_packet(fd, buf, pkt_size, daddr);
- }
+     prev_rotations = _get_stat(cfg, 'key-rotations')
  
-+/* PSP packets don't coalesce across associations. Two RX associations
-+ * always have distinct SPIs, so the SPI mismatch alone terminates the
-+ * session; psp_ver_diff additionally checks that frames of two PSP
-+ * versions, decapsulated by separate steering rules, interleave on one
-+ * flow without merging. It cannot isolate the version comparison.
-+ */
-+static void send_psp_assoc_switch(int fd, struct sockaddr_ll *daddr)
-+{
-+	static char buf[MAX_HDR_LEN + PAYLOAD_LEN];
-+	int pkt_size = total_hdr_len + PAYLOAD_LEN;
-+
-+	if (psp_num_assoc < 2)
-+		error(1, 0, "%s needs two PSP associations", testname);
-+	if (!strcmp(testname, "psp_ver_diff") && !psp_assoc_versions_differ())
-+		error(1, 0, "%s needs two PSP versions", testname);
-+	if (!strcmp(testname, "psp_spi_diff") && !psp_assoc_spis_differ())
-+		error(1, 0, "%s needs two PSP SPIs", testname);
-+
-+	create_packet(buf, 0, 0, PAYLOAD_LEN, 0);
-+	write_packet(fd, buf, pkt_size, daddr);
-+
-+	create_packet(buf, PAYLOAD_LEN, 0, PAYLOAD_LEN, 0);
-+	psp_idx = 1;
-+	write_packet(fd, buf, pkt_size, daddr);
-+	psp_idx = 0;
-+}
-+
-+/* A PSP packet and a cleartext packet of the same flow don't coalesce. */
-+static void send_psp_mixed(int fd, struct sockaddr_ll *daddr)
-+{
-+	static char buf[MAX_HDR_LEN + PAYLOAD_LEN];
-+	int pkt_size = total_hdr_len + PAYLOAD_LEN;
-+
-+	create_packet(buf, 0, 0, PAYLOAD_LEN, 0);
-+	write_packet(fd, buf, pkt_size, daddr);
-+
-+	create_packet(buf, PAYLOAD_LEN, 0, PAYLOAD_LEN, 0);
-+	psp_enabled = false;
-+	write_packet(fd, buf, pkt_size, daddr);
-+	psp_enabled = true;
-+}
-+
- static void bind_packetsocket(int fd)
- {
- 	struct sockaddr_ll daddr = {};
-@@ -1669,6 +1995,16 @@ static void gro_sender(void)
- 		usleep(fin_delay_us);
- 		write_packet(txfd, fin_pkt, total_hdr_len, &daddr);
+@@ -276,16 +237,16 @@ def dev_rotate(cfg):
  
-+	/* PSP sub-tests */
-+	} else if (strcmp(testname, "psp_spi_diff") == 0 ||
-+		   strcmp(testname, "psp_ver_diff") == 0) {
-+		send_psp_assoc_switch(txfd, &daddr);
-+		usleep(fin_delay_us);
-+		write_packet(txfd, fin_pkt, total_hdr_len, &daddr);
-+	} else if (strcmp(testname, "psp_mixed") == 0) {
-+		send_psp_mixed(txfd, &daddr);
-+		usleep(fin_delay_us);
-+		write_packet(txfd, fin_pkt, total_hdr_len, &daddr);
- 	} else {
- 		error(1, 0, "Unknown testcase: %s", testname);
- 	}
-@@ -1912,6 +2248,22 @@ static void gro_receiver(void)
- 		printf("different PPPoE session ID doesn't coalesce: ");
- 		check_recv_pkts(rxfd, correct_payload, 2);
+ def dev_rotate_spi(cfg):
+     """ Test key rotation and SPI check """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
  
-+	/* PSP sub-tests */
-+	} else if (strcmp(testname, "psp_spi_diff") == 0) {
-+		correct_payload[0] = PAYLOAD_LEN;
-+		correct_payload[1] = PAYLOAD_LEN;
-+		printf("different PSP SPI doesn't coalesce: ");
-+		check_recv_pkts(rxfd, correct_payload, 2);
-+	} else if (strcmp(testname, "psp_ver_diff") == 0) {
-+		correct_payload[0] = PAYLOAD_LEN;
-+		correct_payload[1] = PAYLOAD_LEN;
-+		printf("different PSP version doesn't coalesce: ");
-+		check_recv_pkts(rxfd, correct_payload, 2);
-+	} else if (strcmp(testname, "psp_mixed") == 0) {
-+		correct_payload[0] = PAYLOAD_LEN;
-+		correct_payload[1] = PAYLOAD_LEN;
-+		printf("PSP and cleartext don't coalesce: ");
-+		check_recv_pkts(rxfd, correct_payload, 2);
- 	} else {
- 		error(1, 0, "Test case error: unknown testname %s", testname);
- 	}
-@@ -1932,6 +2284,7 @@ static void parse_args(int argc, char **argv)
- 		{ "ip6ip6", no_argument, NULL, 'E' },
- 		{ "pppoev4", no_argument, NULL, 'p' },
- 		{ "pppoev6", no_argument, NULL, 'P' },
-+		{ "psp-assoc", required_argument, NULL, OPT_PSP_ASSOC },
- 		{ "num-flows", required_argument, NULL, 'n' },
- 		{ "rx", no_argument, NULL, 'r' },
- 		{ "saddr", required_argument, NULL, 's' },
-@@ -1943,8 +2296,12 @@ static void parse_args(int argc, char **argv)
- 	};
- 	int c;
+     top_a = top_b = 0
+-    with _make_lo_conn() as s:
++    with make_lo_conn() as s:
+         assoc_a = cfg.pspnl.rx_assoc({"version": 0,
+                                      "dev-id": cfg.psp_dev_id,
+                                      "sock-fd": s.fileno()})
+         top_a = assoc_a['rx-key']['spi'] >> 31
+     rot = cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
+-    with _make_lo_conn() as s:
++    with make_lo_conn() as s:
+         ksft_eq(rot['id'], cfg.psp_dev_id)
+         assoc_b = cfg.pspnl.rx_assoc({"version": 0,
+                                     "dev-id": cfg.psp_dev_id,
+@@ -296,9 +257,9 @@ def dev_rotate_spi(cfg):
  
--	while ((c = getopt_long(argc, argv, "46d:D:eEi:n:pPrs:S:t:ov", opts, NULL)) != -1) {
-+	while ((c = getopt_long(argc, argv, "46d:D:eEi:n:pPrs:S:t:ov",
-+			       opts, NULL)) != -1) {
- 		switch (c) {
-+		case OPT_PSP_ASSOC:
-+			psp_parse_assoc(optarg);
-+			break;
- 		case '4':
- 			proto = PF_INET;
- 			ethhdr_proto = htons(ETH_P_IP);
-@@ -2034,6 +2391,12 @@ int main(int argc, char **argv)
- 		error(1, 0, "Protocol family is not ipv4 or ipv6");
- 	}
+ def assoc_basic(cfg):
+     """ Test creating associations """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
  
-+	if (psp_enabled && (ipip || ip6ip6 || pppoe))
-+		error(1, 0, "--psp-assoc doesn't support ipip/ip6ip6/PPPoE");
+-    with _make_lo_conn() as s:
++    with make_lo_conn() as s:
+         assoc = cfg.pspnl.rx_assoc({"version": 0,
+                                   "dev-id": cfg.psp_dev_id,
+                                   "sock-fd": s.fileno()})
+@@ -315,7 +276,7 @@ def assoc_basic(cfg):
+ 
+ def assoc_bad_dev(cfg):
+     """ Test creating associations with bad device ID """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
+         with ksft_raises(NlError) as cm:
+@@ -327,7 +288,7 @@ def assoc_bad_dev(cfg):
+ 
+ def assoc_sk_only_conn(cfg):
+     """ Test creating associations based on socket """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     with _make_clr_conn(cfg) as s:
+         assoc = cfg.pspnl.rx_assoc({"version": 0,
+@@ -341,7 +302,7 @@ def assoc_sk_only_conn(cfg):
+ 
+ def assoc_sk_only_mismatch(cfg):
+     """ Test creating associations based on socket (dev mismatch) """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     with _make_clr_conn(cfg) as s:
+         with ksft_raises(NlError) as cm:
+@@ -356,7 +317,7 @@ def assoc_sk_only_mismatch(cfg):
+ 
+ def assoc_sk_only_mismatch_tx(cfg):
+     """ Test creating associations based on socket (dev mismatch) """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     with _make_clr_conn(cfg) as s:
+         with ksft_raises(NlError) as cm:
+@@ -374,7 +335,7 @@ def assoc_sk_only_mismatch_tx(cfg):
+ 
+ def assoc_sk_only_unconn(cfg):
+     """ Test creating associations based on socket (unconnected, should fail) """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
+         with ksft_raises(NlError) as cm:
+@@ -387,7 +348,7 @@ def assoc_sk_only_unconn(cfg):
+ 
+ def assoc_rx_unconnected(cfg):
+     """ Test that an Rx assoc is rejected on an unconnected socket """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
+         with ksft_raises(NlError) as cm:
+@@ -400,7 +361,7 @@ def assoc_rx_unconnected(cfg):
+ 
+ def assoc_rx_listener(cfg):
+     """ Test that an Rx assoc is rejected on a listening socket """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     with socket.create_server(("localhost", 0)) as s:
+         with ksft_raises(NlError) as cm:
+@@ -413,7 +374,7 @@ def assoc_rx_listener(cfg):
+ 
+ def assoc_version_mismatch(cfg):
+     """ Test creating associations where Rx and Tx PSP versions do not match """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     versions = list(cfg.psp_info['psp-versions-cap'])
+     if len(versions) < 2:
+@@ -422,7 +383,7 @@ def assoc_version_mismatch(cfg):
+     # Translate versions to integers
+     versions = [cfg.pspnl.consts["version"].entries[v].value for v in versions]
+ 
+-    with _make_lo_conn() as s:
++    with make_lo_conn() as s:
+         rx = cfg.pspnl.rx_assoc({"version": versions[0],
+                                  "dev-id": cfg.psp_dev_id,
+                                  "sock-fd": s.fileno()})
+@@ -448,7 +409,7 @@ def _require_tls_ulp():
+ 
+ def assoc_psp_ulp_exclusive(cfg):
+     """ Test that a TCP ULP cannot be attached to a PSP socket """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+     _require_tls_ulp()
+ 
+     with _make_clr_conn(cfg) as s:
+@@ -465,7 +426,7 @@ def assoc_psp_ulp_exclusive(cfg):
+ 
+ def assoc_ulp_psp_exclusive(cfg):
+     """ Test that a PSP assoc cannot be added to a socket with a TCP ULP """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+     _require_tls_ulp()
+ 
+     with _make_clr_conn(cfg) as s:
+@@ -483,7 +444,7 @@ def assoc_ulp_psp_exclusive(cfg):
+ 
+ def assoc_twice(cfg):
+     """ Test reusing Tx assoc for two sockets """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     def rx_assoc_check(s):
+         assoc = cfg.pspnl.rx_assoc({"version": 0,
+@@ -495,7 +456,7 @@ def assoc_twice(cfg):
+ 
+         return assoc
+ 
+-    with _make_lo_conn() as s:
++    with make_lo_conn() as s:
+         assoc = rx_assoc_check(s)
+         tx = cfg.pspnl.tx_assoc({"dev-id": cfg.psp_dev_id,
+                                "version": 0,
+@@ -504,7 +465,7 @@ def assoc_twice(cfg):
+         ksft_eq(len(tx), 0)
+ 
+         # Use the same Tx assoc second time
+-        with _make_lo_conn() as s2:
++        with make_lo_conn() as s2:
+             rx_assoc_check(s2)
+             tx = cfg.pspnl.tx_assoc({"dev-id": cfg.psp_dev_id,
+                                    "version": 0,
+@@ -516,19 +477,9 @@ def assoc_twice(cfg):
+ def _establish_psp_conn(cfg, version, ipver=None):
+     """Establish a PSP connection and return after key exchange
+ 
+-    Requires _init_psp_dev() to have been called first.
++    Requires init_psp_dev() to have been called first.
+     """
+-    # Version 0 is required by spec, don't let it skip
+-    if version:
+-        name = cfg.pspnl.consts["version"].entries_by_val[version].name
+-        if name not in cfg.psp_info['psp-versions-cap']:
+-            with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
+-                with ksft_raises(NlError) as cm:
+-                    cfg.pspnl.rx_assoc({"version": version,
+-                                        "dev-id": cfg.psp_dev_id,
+-                                        "sock-fd": s.fileno()})
+-                ksft_eq(cm.exception.nl_msg.error, -errno.EOPNOTSUPP)
+-            raise KsftSkipEx("PSP version not supported", name)
++    require_version(cfg, version)
+ 
+     s = _make_psp_conn(cfg, version, ipver)
+ 
+@@ -547,7 +498,7 @@ def _establish_psp_conn(cfg, version, ipver=None):
+ 
+ def _data_basic_send(cfg, version, ipver):
+     """ Test basic data send """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     s = _establish_psp_conn(cfg, version, ipver)
+     data_len = _send_careful(cfg, s, 100)
+@@ -582,9 +533,9 @@ def _rekey_tx(cfg, s, sent):
+ def rekey_rx_incomplete(cfg):
+     """Test rejecting Rx rekey until the PSP connection is established"""
+     psp_ver = 0
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+-    with _make_lo_conn() as s:
++    with make_lo_conn() as s:
+         assoc = cfg.pspnl.rx_assoc({"version": psp_ver,
+                                     "dev-id": cfg.psp_dev_id,
+                                     "sock-fd": s.fileno()})
+@@ -612,9 +563,9 @@ def rekey_rx_incomplete(cfg):
+ def rekey_tx_incomplete(cfg):
+     """Test rejecting Tx rekey until the PSP connection is established"""
+     psp_ver = 0
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+-    with _make_lo_conn() as s:
++    with make_lo_conn() as s:
+         assoc = cfg.pspnl.rx_assoc({"version": psp_ver,
+                                     "dev-id": cfg.psp_dev_id,
+                                     "sock-fd": s.fileno()})
+@@ -635,8 +586,8 @@ def rekey_tx_incomplete(cfg):
+ 
+ def rekey_rx_version_mismatch(cfg):
+     """Test rejecting an Rx rekey whose version does not match socket state"""
+-    _init_psp_dev(cfg)
+-    _require_version(cfg, 1)
++    init_psp_dev(cfg)
++    require_version(cfg, 1)
+ 
+     s = _establish_psp_conn(cfg, 0)
+     try:
+@@ -653,8 +604,8 @@ def rekey_rx_version_mismatch(cfg):
+ 
+ def rekey_tx_version_mismatch(cfg):
+     """Test rejecting a Tx rekey whose version does not match socket state"""
+-    _init_psp_dev(cfg)
+-    _require_version(cfg, 1)
++    init_psp_dev(cfg)
++    require_version(cfg, 1)
+ 
+     s = _establish_psp_conn(cfg, 0)
+     try:
+@@ -679,7 +630,7 @@ def _get_psp_ver_variants():
+ @ksft_variants(_get_psp_ver_variants())
+ def rekey_rx_basic(cfg, version):
+     """Test rekeying the Rx key of an established connection"""
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     s = _establish_psp_conn(cfg, version)
+     try:
+@@ -696,7 +647,7 @@ def rekey_rx_basic(cfg, version):
+ @ksft_variants(_get_psp_ver_variants())
+ def rekey_tx_basic(cfg, version):
+     """Test rekeying the Tx key of an established connection"""
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     s = _establish_psp_conn(cfg, version)
+     try:
+@@ -713,7 +664,7 @@ def rekey_tx_basic(cfg, version):
+ @ksft_variants(_get_psp_ver_variants())
+ def rekey_both_sides(cfg, version):
+     """Test rekeying both directions"""
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     s = _establish_psp_conn(cfg, version)
+     try:
+@@ -753,7 +704,7 @@ def __bad_xfer_do(cfg, s, tx, version='hdr0-aes-gcm-128'):
+ 
+ def data_send_bad_key(cfg):
+     """ Test send data with bad key """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     s = _make_psp_conn(cfg)
+ 
+@@ -768,7 +719,7 @@ def data_send_bad_key(cfg):
+ 
+ def data_send_disconnect(cfg):
+     """ Test socket close after sending data """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     with _make_psp_conn(cfg) as s:
+         assoc = cfg.pspnl.rx_assoc({"version": 0,
+@@ -786,7 +737,7 @@ def data_send_disconnect(cfg):
+ 
+ 
+ def _data_mss_adjust(cfg, ipver):
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     # First figure out what the MSS would be without any adjustments
+     s = _make_clr_conn(cfg, ipver)
+@@ -826,7 +777,7 @@ def _data_mss_adjust(cfg, ipver):
+ 
+ def data_stale_key(cfg):
+     """ Test send on a double-rotated key """
+-    _init_psp_dev(cfg)
++    init_psp_dev(cfg)
+ 
+     prev_stale = _get_stat(cfg, 'stale-events')
+     s = _make_psp_conn(cfg)
+@@ -1105,7 +1056,7 @@ def _check_disassoc_ntf(cfg, main_pspnl, peer_pspnl, ifindex):
+ 
+ def _dev_disassoc_notify_multi_ns_netkit(cfg):
+     """ Test the notifications dev-disassoc generates in both namespaces """
+-    _init_psp_dev(cfg, True)
++    init_psp_dev(cfg, True)
+     defer(delattr, cfg, 'psp_dev_id')
+     defer(delattr, cfg, 'psp_info')
+ 
+@@ -1132,7 +1083,7 @@ def _dev_disassoc_notify_one_of_two_netkit(cfg):
+     Disassociating the second one takes the device out of its view,
+     generates 'dev-del-ntf'.
+     """
+-    _init_psp_dev(cfg, True)
++    init_psp_dev(cfg, True)
+     defer(delattr, cfg, 'psp_dev_id')
+     defer(delattr, cfg, 'psp_info')
+ 
+@@ -1217,7 +1168,7 @@ def _psp_dev_get_check_netkit_psp_assoc(cfg):
+ 
+ def _dev_assoc_no_nsid(cfg):
+     """ Test dev-assoc and dev-disassoc without nsid attribute """
+-    _init_psp_dev(cfg, True)
++    init_psp_dev(cfg, True)
+ 
+     # Associate without nsid - should look up ifindex in caller's netns
+     cfg.pspnl.dev_assoc({'id': cfg.psp_dev_id,
+@@ -1293,7 +1244,7 @@ def _psp_dev_assoc_cleanup_on_netkit_del(cfg):
+     Creates a disposable netkit pair for this test to avoid destroying
+     the shared environment.
+     """
+-    _init_psp_dev(cfg, True)
++    init_psp_dev(cfg, True)
+     defer(delattr, cfg, 'psp_dev_id')
+     defer(delattr, cfg, 'psp_info')
+ 
+@@ -1339,7 +1290,7 @@ def _try_disassoc(cfg, psp_dev_id, ifindex, nsid=None):
+ 
+ def _assoc_nk_guest(cfg):
+     """Associate nk_guest with PSP device and register cleanup via defer()."""
+-    _init_psp_dev(cfg, True)
++    init_psp_dev(cfg, True)
+ 
+     cfg.pspnl.dev_assoc({'id': cfg.psp_dev_id,
+                          'ifindex': cfg.nk_guest_ifindex,
+diff --git a/tools/testing/selftests/drivers/net/psp_lib.py b/tools/testing/selftests/drivers/net/psp_lib.py
+new file mode 100644
+index 000000000000..9e31047963e4
+--- /dev/null
++++ b/tools/testing/selftests/drivers/net/psp_lib.py
+@@ -0,0 +1,70 @@
++# SPDX-License-Identifier: GPL-2.0
 +
-+	if (!strncmp(testname, "psp_", 4) && !psp_enabled)
-+		error(1, 0, "test %s requires --psp-assoc", testname);
++"""Shared helpers for the PSP selftests."""
 +
- 	read_MAC(src_mac, smac);
- 	read_MAC(dst_mac, dmac);
- 
++import errno
++import socket
++
++from contextlib import contextmanager
++from lib.py import defer
++from lib.py import ksft_eq, ksft_raises
++from lib.py import KsftSkipEx
++from lib.py import NlError
++
++
++@contextmanager
++def make_lo_conn():
++    """Yield an established loopback TCP socket."""
++    # After tx-assoc, the client's egress is dropped, since lo has no
++    # psp_dev, so its FIN never reaches the server. Closing the server
++    # resets the unaccepted child, and the client accepts the cleartext
++    # RST because it hasn't received any PSP traffic yet.
++    with socket.create_server(("localhost", 0)) as srv, \
++         socket.create_connection(srv.getsockname()[:2]) as s:
++        yield s
++
++
++def require_version(cfg, version):
++    """Skip unless the device supports a PSP version.
++
++    Version 0 is required by the spec, so it never skips.  Before
++    skipping, check that the kernel rejects the unsupported version
++    properly - this is the only coverage that path gets.
++    """
++    if not version:
++        return
++
++    name = cfg.pspnl.consts["version"].entries_by_val[version].name
++    if name in cfg.psp_info['psp-versions-cap']:
++        return
++
++    with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
++        with ksft_raises(NlError) as cm:
++            cfg.pspnl.rx_assoc({"version": version,
++                                "dev-id": cfg.psp_dev_id,
++                                "sock-fd": s.fileno()})
++        ksft_eq(cm.exception.nl_msg.error, -errno.EOPNOTSUPP)
++    raise KsftSkipEx("PSP version not supported", name)
++
++
++def init_psp_dev(cfg, use_psp_ifindex=False):
++    """Find the PSP device under test and enable all supported versions."""
++    if not hasattr(cfg, 'psp_dev_id'):
++        # Figure out which local device we are testing against
++        # For NetDrvContEnv: use psp_ifindex instead of ifindex
++        target_ifindex = cfg.psp_ifindex if use_psp_ifindex else cfg.ifindex
++        for dev in cfg.pspnl.dev_get({}, dump=True):
++            if dev['ifindex'] == target_ifindex:
++                cfg.psp_info = dev
++                cfg.psp_dev_id = cfg.psp_info['id']
++                break
++        else:
++            raise KsftSkipEx("No PSP devices found")
++
++    # Enable PSP if necessary
++    cap = cfg.psp_info['psp-versions-cap']
++    ena = cfg.psp_info['psp-versions-ena']
++    if cap != ena:
++        cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
++        defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id,
++                                  'psp-versions-ena': ena})
 -- 
 2.44.0
 
