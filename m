@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979147;
-	b=vgZ39AqHIrOhgM3Ya8FgjsKkMc6HVvgrErT0W5bdIXarXax7RA4hfUEQxKLN3vtkiQwP
-	 BuklJ/HuF4Wmxo3rLMNUfhAGR6YdThJ+Sb31JUWX54bjkUFrhA7IjZbPI5/D8cF+Pk6Fm
-	 ccsnNL7xSoa8gQN0aA6gfrPfeIkQlr+U7iiJSyp+6jbp0EBxm5e/ZFKNnTQdDbzfy0SkH
-	 zRpTCO5IKYW7Ja+bXOse1B13yl4EldMZ9UpAVs909nRw4pWGAJlkhDdNpzSekxjXIUbl/
-	 bIjX8CLEv8lezKDsY6li1PqYsvjzFOJ6XG4RtF/JFEZ1uzI+ExLeMXQRHfyROMBkTPg==
+	t=1796979497;
+	b=LCENIYRxZFB06au/MlpMV0LYv5PHRwUseFgb01FBQgdeZarLco1KvGMHGY4FCiGtI8u0
+	 LixmI0vUsvvhJUSFAsMYGI92T9GFX1LEsm5h3n3pL/60ez9W+WTvqWzO1X6S/HgWvv3Lt
+	 NMILR4rMur4gsI0x37GhUwqj5t55Qnt3m5gjOH5mZj4fYAgXNirZYQLTe9bv8uAra4z3m
+	 LMHe0A153EHRJ11+DenerLpqXZbmxXCn98lngag9oRy8rlrrWKDcmIbDvquNZvB901vnb
+	 J00hgUMhO7P3XFDCAW8vKEKvkzkEZL4J2mOIXWXVSeu+1B1Rh2th5AB6Uu4/oBDzr3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979497;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=y0RGHXkXKkS813OKSDTmvBR4i34cC9ggvrjSyhLGKXY=;
-	b=glx9gJUKnPCTqAhhwg+vICZuMBbR2XMmSNBkw2u00bso/cKBD6g4D/3J6e4w2atR8vFu
-	 ETQCIscvqyhc4sEIPAoDS5iXfl3zo0YPw98c1JG9xvCk3ZSUZ2e10v74CduOdHX/pK1sJ
-	 2vIaPJgGyAf+nRonfqNn3d7sc8P1JSPVWxzkvrrZv5DwOSa0B8JgFEWBM/tbdZiiMuixm
-	 x5PL9YBt5hicF9B2/79oVEVkYGSYZMG2KN/Cme+AIOiUj5nJ8iQ8p93rFNYdUSeafxHiq
-	 x9zRbmI1zR44+NUKlnCK2jPgP3zvZt3UxhgaLvgDj41ddSqwYUahlXibFbp+QZdWQfQ==
+	bh=UJ5HzDsekkXoCUepzvudxQpTwMXWb1y9cTRwnQkUMMc=;
+	b=ZcSEz/lF1K8RmrnwkJ5QAU8geODYr30xFOAGrMSvOGSGvxwDkUtYpmEij5Yy7TSk16x4
+	 Mv220QZlhsYnKBTe7GWg4v6qpZcmGRDFv8EXj8636ERV7aNDMmASUYFUUr9/3VuLN3w/z
+	 u4w8Jb1tKsO7HUQdW/6P8FVu4cXu3MvmrwOpQ/LXEyhpElDZLsI23QIj/XBm6XfHdwAHE
+	 Ox67Te1r9xQdVeUowxEkff/ZnHaeNJv3iJlGlZHSY0LWqXr3k1CgXdW4IhJ5+oMbtYcUb
+	 +jl4LmyAHs2QF9BhSI7MSudeIpdBo3771DQJzyUL+a1NhN8oplkOc0lZjjvitlhLTvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N5IVC/In";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8YQZMw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF60606A696;
-	Fri, 11 Dec 2026 08:52:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D565D606A687;
+	Fri, 11 Dec 2026 08:58:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5IVC/In
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724B11F0093B;
-	Fri, 11 Dec 2026 08:52:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8YQZMw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8BE1F0092B;
+	Fri, 11 Dec 2026 08:58:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979146;
-	bh=y0RGHXkXKkS813OKSDTmvBR4i34cC9ggvrjSyhLGKXY=;
+	s=k20260515; t=1796979497;
+	bh=UJ5HzDsekkXoCUepzvudxQpTwMXWb1y9cTRwnQkUMMc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N5IVC/InPjDuEyiyayEbS2YSPxgqDFyvbrQKweZNReCdtLS2Hp8M29VfIMKlTUa9+
-	 JBGxNJQmxLZu+jYqhTEJr0ltOTeymQx7p44dDGlYdpQfu4UTK6LVDaS+J/Vd3esLZS
-	 ZANlu0j9uu5fj9KJkdp0/+nDAjduhnl2xYFi3TYpEw21lIIbNqSkyN/b9pR7HpC9Ta
-	 Ai0vHHbK2VxyempK7Kj5fVNHkHzjnGk+XvVijVtQB4RnMs+QXMGQGTO9pyBTb11qzF
-	 OstBZbLTXjRTg7VIfCLE9Xcob1f+WMdhiWKBYrkmUQy1MhD0Qk4oYf+5ya8XFO0IyF
-	 SlupcsRN2LbGg==
-Message-ID: <sashiko-outbox-262925@kernel.org>
+	b=Bz8YQZMwkE57KgXqxbAB2RGjuLZcRXrlx0IJKhZmeFeTIgRzL22NqXLh3DCWgthRM
+	 wm1uflu1n2gpRaJQoJY/X0FkzZbh+O2df2Wd5P+yRBFt0KeNXOfsd7jyRZFbxB5Jth
+	 RYgeWAQcdZRF+iqjgsYAX2Rr4rPHTy2OEr8geVLpah/h1WzIsspzyp3Jwb701GiE8Y
+	 DsUx4nEMb+HM+kuWqeUxV1OCQK++xgVJ+6eqsHJROcQui+SmVRsRxugXu6aqju5gIh
+	 XMnULFvyR39IF+nuxU2AgHazAth35UbETcgCWbQeXFDHn1bq67DbjNJ77EWC+lepgu
+	 PX9GagJzP6S1g==
+Message-ID: <sashiko-outbox-262934@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/17] dma-shared-buf: Add struct dma_shared_buf
+Subject: Re: [PATCH 04/17] dma-shared-buf: Add dma_shared_buf_map_sgt()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alistair Popple" <apopple@nvidia.com>
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, kvm@vger.kernel.org, dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261211-dmabuf_shared_buf-v1-3-7bb2331c1de5@nvidia.com>
+In-Reply-To: <20261211-dmabuf_shared_buf-v1-4-7bb2331c1de5@nvidia.com>
 References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
- <20261211-dmabuf_shared_buf-v1-3-7bb2331c1de5@nvidia.com>
+ <20261211-dmabuf_shared_buf-v1-4-7bb2331c1de5@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -60,102 +60,160 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:52:26 +0000
+Date: Fri, 11 Dec 2026 08:58:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dma-shared-buf: over-allocates dma_addr_list in
-  dma_shared_buf_map_addrs()
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] dma-shared-buf: dma_addr_list_to_sgt() ignores device DMA
+  segment limits
+- [Medium] dma-buf: NULL deref from sg_set_page() with NULL page in
+  fill_sg_entry()
+- [Medium] dma-buf: dma_shared_buf_map_list_sgt() over-allocates and
+  retains addrs
+- [Low] dma-buf: redundant __GFP_ZERO in dma_addr_list_to_sgt()
+  sg_alloc_table()
 --
 
-commit 268cd22de4956e5ace5715308601c627a7c82780
+commit 38ea05b1823e17700cb1515503072033080258f1
 Author: Alistair Popple <apopple@nvidia.com>
 
-dma-shared-buf: Add struct dma_shared_buf
+dma-shared-buf: Add dma_shared_buf_map_sgt()
 
-This commit introduces the dma-shared-buf helper library to map physical
-memory ranges (system memory or PCI P2P MMIO) into an opaque
-dma_shared_buf holding a dma_addr_list for dma-buf importers.
+This commit adds the DMA_SHARED_BUF_SGT and DMA_SHARED_BUF_P2P_SGT mapping
+types along with dma_shared_buf_map_sgt() and dma_shared_buf_map_p2p_sgt()
+so exporters using the dma_shared_buf helpers can build DMA-only sg_tables
+for legacy dma_buf_map_sgt() importers.
 
 > diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-share=
 d-buf.c
-> new file mode 100644
-> index 0000000000000..e89c724753ebd
-> --- /dev/null
+> index e89c724753ebd..567d01f1b4563 100644
+> --- a/drivers/dma-buf/dma-shared-buf.c
 > +++ b/drivers/dma-buf/dma-shared-buf.c
-> @@ -0,0 +1,338 @@
 
 [ ... ]
 
-> +static int dma_shared_buf_map_addrs(struct dma_shared_buf *shared_buf,
-> +				    struct p2pdma_provider *provider,
-> +				    const struct phys_vec *ranges,
-> +				    size_t nr_ranges, unsigned long attrs)
+> @@ -291,6 +298,162 @@ dma_shared_buf_map_p2p_dma_list(struct device *dev,=
+ enum dma_data_direction dir,
+>  }
+>  EXPORT_SYMBOL_NS_GPL(dma_shared_buf_map_p2p_dma_list, "DMA_BUF");
+> =20
+> +#define MAX_SG_ENT_SZ ALIGN_DOWN(UINT_MAX, PAGE_SIZE)
+> +
+> +static struct scatterlist *fill_sg_entry(struct scatterlist *sgl, size_t=
+ length,
+> +					 dma_addr_t addr)
 > +{
-
-[ ... ]
-
-> +	addrs =3D kvzalloc(struct_size(addrs, ranges, nr_ranges), GFP_KERNEL);
-> +	if (!addrs)
-> +		return -ENOMEM;
-> +	addrs->size =3D size;
-> +	addrs->nr_ranges =3D nr_ranges;
-> +	addrs->attrs =3D attrs;
+> +	size_t len;
 > +
-> +	if (provider) {
-> +		switch (pci_p2pdma_map_type(provider, dev)) {
-> +		case PCI_P2PDMA_MAP_BUS_ADDR:
-> +			for (i =3D 0; i < nr_ranges; i++) {
-> +				addrs->ranges[i].addr =3D
-> +					pci_p2pdma_bus_addr_map(provider,
-> +								ranges[i].paddr);
-> +				addrs->ranges[i].len =3D ranges[i].len;
-> +			}
-> +			addrs->bus_addr =3D true;
-> +			goto out;
-> +		case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
-> +			addrs->attrs |=3D DMA_ATTR_MMIO;
-> +			break;
-> +		default:
-> +			ret =3D -EINVAL;
-> +			goto err_free;
-> +		}
-> +	}
-> +
-> +	if (dma_iova_try_alloc(dev, &addrs->state, 0, size)) {
-> +		for (i =3D 0; i < nr_ranges; i++) {
-> +			ret =3D dma_iova_link(dev, &addrs->state,
-> +					    ranges[i].paddr, mapped,
-> +					    ranges[i].len, dir, addrs->attrs);
-> +			if (ret)
-> +				goto err_iova;
-> +			mapped +=3D ranges[i].len;
-> +		}
-> +		ret =3D dma_iova_sync(dev, &addrs->state, 0, mapped);
-> +		if (ret)
-> +			goto err_iova;
-> +		addrs->ranges[0].addr =3D addrs->state.addr;
-> +		addrs->ranges[0].len =3D mapped;
-> +		addrs->nr_ranges =3D 1;
-> +		goto out;
-> +	}
+> +	while (length) {
+> +		len =3D min(length, MAX_SG_ENT_SZ);
+> +		length -=3D len;
+> +		/*
+> +		 * The scatterlist has no CPU list, only the DMA list. Always
+> +		 * set the page related values to NULL to ensure importers
+> +		 * can't use them. The phys_addr based DMA API does not
+> +		 * require the CPU list for mapping or unmapping.
+> +		 */
+> +		sg_set_page(sgl, NULL, 0, 0);
 
 [Severity: Medium]
-Does this over-allocate addrs on the IOMMU path?  When dma_iova_try_alloc()
-succeeds, all nr_ranges segments coalesce into a single IOVA entry
-(addrs->nr_ranges =3D 1), while the full nr_ranges allocation stays pinned
-until dma_shared_buf_unmap() frees it.
+Can calling sg_set_page() with a NULL page cause a NULL pointer dereference
+under CONFIG_DEBUG_VM?
 
-For a fragmented 1 GiB buffer of 4 KiB pages (262,144 ranges), this falls
-back to vmalloc and pins ~4 MiB of unused memory per mapping when only one
-range entry is needed.  Unsupported pci_p2pdma_map_type() results also
-allocate and zero addrs only to free it immediately.
+sg_set_page() executes VM_WARN_ON_ONCE(!page_range_contiguous(page, ...)).
+With CONFIG_SPARSEMEM enabled and CONFIG_SPARSEMEM_VMEMMAP disabled,
+page_range_contiguous() in mm/util.c calls page_to_pfn(page) before
+checking nr_pages, which dereferences ((struct page *)NULL)->flags in
+memdesc_section().
 
-Checking pci_p2pdma_map_type() and calling dma_iova_try_alloc() with a local
-struct dma_iova_state before kvzalloc() (as dma_buf_phys_vec_to_sgt() does)
-would size addrs to 1 entry on the IOVA path and skip allocation when P2P
-routing is unsupported.
+Using sg_assign_page(sgl, NULL) and setting sgl->offset and sgl->length to
+zero directly avoids this, matching dma_buf_wrap_sg_table().
+
+[ ... ]
+
+> +static int dma_addr_list_to_sgt(struct sg_table *sgt,
+> +				const struct dma_addr_list *addrs)
+> +{
+> +	struct scatterlist *sgl;
+> +	unsigned int nents =3D 0;
+> +	unsigned int i;
+> +	int ret;
+> +
+> +	for (i =3D 0; i < addrs->nr_ranges; i++) {
+> +		u64 added =3D DIV_ROUND_UP_ULL(addrs->ranges[i].len,
+> +					     MAX_SG_ENT_SZ);
+> +
+> +		if (check_add_overflow(nents, added, &nents))
+> +			return -E2BIG;
+> +	}
+
+[Severity: High]
+Should dma_addr_list_to_sgt() enforce dma_get_max_seg_size(dev) and
+dma_get_seg_boundary(dev) instead of splitting only at MAX_SG_ENT_SZ?
+
+Under an IOMMU, dma_shared_buf_map_addrs() coalesces the buffer into a
+single contiguous IOVA range, whereas dma_map_sgtable() previously split
+segments according to dev->dma_parms (such as the 64 KiB max segment size
+and 4 GiB boundary defaults for PCI devices).
+
+Legacy dma_buf_map_sgt() importers rely on those limits.  For example, USB
+FunctionFS passes the mapped sg_table straight to cdns3_ep_run_transfer(),
+which masks sg_dma_len(s) into a 17-bit TRB_LEN() field without splitting,
+silently truncating coalesced buffers of 128 KiB or more.
+
+Passing shared_buf->dev into dma_addr_list_to_sgt() and splitting ranges to
+respect both dma_get_max_seg_size(dev) and dma_get_seg_boundary(dev) would
+preserve the dma_buf_ops contract.
+
+> +
+> +	ret =3D sg_alloc_table(sgt, nents, GFP_KERNEL | __GFP_ZERO);
+
+[Severity: Low]
+Is __GFP_ZERO needed here?
+
+__sg_alloc_table() unconditionally calls sg_init_table() right after
+sg_kmalloc(), which memsets every allocated chunk to zero, so __GFP_ZERO
+zeroes the entire scatterlist table twice.
+
+[ ... ]
+
+> +static struct dma_shared_buf *
+> +dma_shared_buf_map_list_sgt(enum dma_shared_buf_type type, struct device=
+ *dev,
+> +			    enum dma_data_direction dir,
+> +			    struct p2pdma_provider *provider,
+> +			    const struct phys_vec *ranges, size_t nr_ranges,
+> +			    unsigned long attrs)
+> +{
+> +	struct dma_shared_buf *shared_buf;
+> +	int ret;
+> +
+> +	shared_buf =3D dma_shared_buf_map_list(type, dev, dir, provider, ranges,
+> +					     nr_ranges, attrs);
+> +	if (IS_ERR(shared_buf))
+> +		return shared_buf;
+> +
+> +	ret =3D dma_addr_list_to_sgt(&shared_buf->sgt, shared_buf->addrs);
+
+[Severity: Medium]
+Does dma_shared_buf_map_list_sgt() over-allocate and retain a large
+vmalloc-backed shared_buf->addrs alongside shared_buf->sgt for the lifetime
+of the mapping?
+
+dma_shared_buf_map_addrs() calls kvzalloc(struct_size(addrs, ranges,
+nr_ranges), GFP_KERNEL) before dma_iova_try_alloc().  For a fragmented
+1 GiB buffer (up to 262,144 ranges), that allocates over 4 MiB via vmalloc.
+Even when the IOMMU collapses the mapping to a single IOVA range and a
+1-entry sg_table, that allocation stays pinned until dma_shared_buf_unmap()
+even though dma_shared_buf_unmap_addrs() never reads addrs->ranges[] on the
+IOVA or P2P bus-address paths.
+
+Without an IOMMU, both the vmalloc addrs array and the full sg_table remain
+allocated together, and kvfree(addrs) on unmap triggers vfree() TLB
+shootdowns that the previous chained order-0 sg_alloc_table() path avoided.
+Building the sg_table directly after dma_iova_try_alloc() (or sizing addrs
+after the IOVA attempt) would avoid this overhead.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-dmabuf_sha=
-red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D3
+red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D4
