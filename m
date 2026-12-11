@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973806;
-	b=MrBJRPOHlJEjkhVh0JguBI2VoOC9bI/CLY+LKDMrXBGG907nKw85js0TzCUElhoS5nc0
-	 oks8naZPvJtnxCzzM8cZsozJ+Jbf5W96vaAX1aU9tyTFQ+VePiTcb2gUIZxLaBB4BV2wi
-	 1SNyPetR0J+zQUNlkwtoJfMazzSDaMIBXKrX6mi+mdChrITTMzCMaamhabvwhQbtxKXsu
-	 +gy4ws3zPk3iWRnyTMkKO/Bjxx3aV7K0VeCyTgpI7SMNdhiGrbZkq9jIghXoOlKTf3ebd
-	 U+EzEvryLS1DxbJrpevGL53ruduWlk5yAE1RgPpbkE0croTT2kQ8ypqJVHi0rK+iZqw==
+	t=1796974376;
+	b=fLaYjmLH6b36WLIzWPP8UgxgrYU9VxFYMrUg67DmN7s5pQVPruorPfFUvovkz8G8jgKv
+	 Is341jIMvBrri24Mv85Qf93+5vpGSn1YRIP3VtWXDZ8MmIeopLKGR37KHlQl0SJ2iVboQ
+	 sKpPShFDU1+GyHrIijit8eUtf3eqMW8sKUEbX9uimRffDyG1DT5aApvwUk4dBjJvohqgl
+	 GJqaxkX/K4WNz3N7pnfLHr4XvCl/wQWcIzY2F1Ah47fUV5bQMpmDiw31yq1khOKLiPaNa
+	 0Jqjj0j6yjyOZfoEtFwEFepPjM7/FRJu/w01SMSumU0frumZEIEwbuyX9nfgfxErQvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973806;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6BKUyCBwMJ2tkAMcCRXLUF3peSVjGGgFHYPGnv9uGcQ=;
-	b=AtmOyX8Hp4CMiYCcMvoDmsYQuxiWbUW9VaiKm0SuW0VVUKM++o2psWAD82KxtVNHLbH5
-	 vXorzC60tC6FYDO01Lxfnn3C/YeDT6ReIGUcbQEtWITw6u5fEFxLSKIXzvEVZwW5BTxxL
-	 EHbj4iZe2UKmM5rp2xfrKHUwO7C0Hblbc+pH5xL/K8tTrQRMrZB+50IXfWATDeKGuV9/L
-	 wzCkNwHeicADQruym2lcF1bDHsXS0fFS+GVvqMFmeQp/bp1rOl5rMKN9hbnN9OD+CCUhU
-	 DUGJhQLMpCy9JUPSPymvwtj7iv0P/VfWAGUGoPz40PNbBVh5MpSn8vP96Hc8uHH1cyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974376;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=aaGFLeMPiylniarWnFDD6NIBqZ2+nxRJuFlnkhzID/w=;
+	b=pOV/oIb/ec3/x76UTWt2CNSR6s46SgPoLSC9I23SP/b77l2g6Sp7BZ9UHaT5MtM9Q4vZ
+	 0Ae75/v0Ow22SuRNvvdYbSjf2AEJ2xhFQOfEpmY/PmsgtjuL21GjQCxhCPijnm823lPHC
+	 dsZDrc+CYptaVZjhF6aDmcEVIJRhNS8RitW/xD1VlCU5NVYCjD83Sw7doU4UxmcnHMKNs
+	 MXhSfZYLzJt+wqpBIE21NJPtxsaBNQy7efXURPyWy47kUcxOs4/RVyTy0g5YHysXjrgoN
+	 ObNyl78UFthVfdYuwbATN0q1m9nJWzNm/bs4aYoQyi0jMXG77AGiXbXHPg3ocxyommA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=hCeOUh2P;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKRTTOKc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60ADE606A32D;
-	Fri, 11 Dec 2026 07:23:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60ADE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C36606A31A
+	for <linux-rdma@vger.kernel.org>; Fri, 11 Dec 2026 07:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=hCeOUh2P
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796973804; bh=v+7iREULiM0jc4Riv2FLL56j6RyiLaj9wIN/nldM+xo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hCeOUh2P7vo2u4BraufX3jzzSJwvXv5GwmuWAW9Ty45yIZmHxoCKscD0NaUDgPBsz
-	 iaDHS2hQp5RBYdp8YTlksTdVUsqZqAy+vpEWA8jZdB8wnK3S6rqQrDngBQfi4WLI15
-	 JUkkswLszkKfNBdee3aGtlPIfrPUqaQQqGv8TKtRTOomnc/bGXS15BCKTXyMS3slaC
-	 2VWlBkN8urD93yOwOJbFcQP4tzfeaE71Febzs/HHuhnmbTsIIzrje3y/ztm8VieIuk
-	 mh+s9vOkcD0k7OwepZIP7ygs+D1VrsWAt1xFQVT0+LgGeuPtFLOCTL7c8jRgnUjewh
-	 MKc6mOrBo29xA==
-Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id AA02144C0325;
-	Fri, 11 Dec 2026 08:23:24 +0100 (CET)
-From: Alexandre Cassen <acassen@corp.free.fr>
-To: Potnuri Bharat Teja <bharat@chelsio.com>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	oss-drivers@corigine.com
-Subject: [PATCH net-next v2 3/3] net/mlx5e: TC, refuse a tunnel key wider than the VNI
-Date: Fri, 11 Dec 2026 08:23:14 +0100
-Message-ID: <20261211072315.1733689-4-acassen@corp.free.fr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211072315.1733689-1-acassen@corp.free.fr>
-References: <20261211072315.1733689-1-acassen@corp.free.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKRTTOKc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB26F1F0092B;
+	Fri, 11 Dec 2026 07:32:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796974376;
+	bh=aaGFLeMPiylniarWnFDD6NIBqZ2+nxRJuFlnkhzID/w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dKRTTOKc+f89KNc8gLvFLR4/s0O33f5xMPlquH0s0re772tARfaYQZWIx5jfRpWkN
+	 JflOp8fMyds/xf4kxh2bb97KjF+a/oq8utHd1beJRAEpviEVUB0Z/GyzesK6RYBkHN
+	 Dbw21pRvaSEKmZXTTTkzw1YfiiUv/a1JAJ/5OFSDfkEF9iHqHkjlOXhyn+qkYSK+ZN
+	 /ox1GUJbhKkMx4nksIxdvnXHByPseJagi5R07PgyyEyxfxADGk320Rqd1REj4ekE9I
+	 94K/8DeIfo38dToIYMODDprqZdq3ocgIpRy8HeZgsKeaULN5DJNk9fnTZ84BziuMpO
+	 1ElLPpRPNM9MQ==
+Message-ID: <sashiko-outbox-262790@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2] net/mlx5e: TC, reject tunnel keys without a
+ tunnel device
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Cassen" <acassen@corp.free.fr>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261211071934.1730398-1-acassen@corp.free.fr>
+References: <20261211071934.1730398-1-acassen@corp.free.fr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -75,71 +60,36 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 07:32:55 +0000
 
-VXLAN and GENEVE flows truncate the key and the mask of enc_key_id to a 24
-bit VNI. A key above bit 23 selects the wrong VNI. Refuse a key that no
-VNI can match. GRE keeps its 32 bit key.
+> The list of supported keys accepts the tunnel ones but only tunnel devices
+> parse them. On any other device these keys are silently dropped from the
+> match. Following rule is offloaded as a match on all IPv4 traffic:
+>=20
+>   tc filter add dev eth0 ingress protocol ip flower skip_sw \
+>       enc_key_id 5 action drop
+>=20
+> Commit 075973c7d7bb ("net/mlx5e: Rely on filter_dev instead of dissector
+> keys for tunnels") stopped parsing these keys on other devices. Reject
+> them there, for NIC and eswitch flows. Both checks take the tunnel keys
+> from one mask and can't go out of sync.
+>=20
+> Triggered during code development while preparing a generalized version of
+> earlier GTP-U work [1]. Reproduced on ConnectX-7 with firmware 28.48.1000
+> without kernel changes in NIC mode and on the uplink representor in
+> switchdev mode. With this patch the rule is refused in both modes and rul=
+es
+> on VXLAN and gretap devices stay offloaded. Not tested against kernel
+> selftests because none offloads tunnel keys on a physical port.
+>=20
+> Fixes: 075973c7d7bb ("net/mlx5e: Rely on filter_dev instead of dissector =
+keys for tunnels")
+> Link: https://github.com/acassen/research/tree/main/UPF-flow-steering [1]
+> Reviewed-by: Mark Bloch <mbloch@nvidia.com>
+> Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 
-Found by an AI code review agent while auditing the users of enc_key_id.
-Confirmed by code inspection. The wrong match was not triggered. Tested
-on ConnectX-7 with firmware 28.48.1000 in switchdev mode on VXLAN, GENEVE
-and gretap devices.
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: bbd00f7e2349 ("net/mlx5e: Add TC tunnel release action for SRIOV offloads")
-Fixes: 9272e3df3023 ("net/mlx5e: Geneve, Add support for encap/decap flows offload")
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
----
- .../net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c   | 9 +++++++++
- .../net/ethernet/mellanox/mlx5/core/en/tc_tun_vxlan.c    | 8 ++++++++
- 2 files changed, 17 insertions(+)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
-index bf969212cc77..102403ba87c0 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
-@@ -2,6 +2,7 @@
- /* Copyright (c) 2018 Mellanox Technologies. */
- 
- #include <net/geneve.h>
-+#include <net/vxlan.h>
- #include "lib/geneve.h"
- #include "en/tc_tun.h"
- 
-@@ -141,6 +142,14 @@ static int mlx5e_tc_tun_parse_geneve_vni(struct mlx5e_priv *priv,
- 	if (!enc_keyid.mask->keyid)
- 		return 0;
- 
-+	if (be32_to_cpu(enc_keyid.key->keyid) >= VXLAN_N_VID) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Tunnel key does not fit the 24 bit VNI");
-+		netdev_warn(priv->netdev,
-+			    "Tunnel key does not fit the 24 bit VNI\n");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	if (!MLX5_CAP_ESW_FLOWTABLE_FDB(priv->mdev, ft_field_support.outer_geneve_vni)) {
- 		NL_SET_ERR_MSG_MOD(extack, "Matching on GENEVE VNI is not supported");
- 		netdev_warn(priv->netdev, "Matching on GENEVE VNI is not supported\n");
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_vxlan.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_vxlan.c
-index 467fbe43b89e..1f812e8be6cd 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_vxlan.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_vxlan.c
-@@ -173,6 +173,14 @@ static int mlx5e_tc_tun_parse_vxlan(struct mlx5e_priv *priv,
- 	if (!enc_keyid.mask->keyid)
- 		return 0;
- 
-+	if (be32_to_cpu(enc_keyid.key->keyid) >= VXLAN_N_VID) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Tunnel key does not fit the 24 bit VNI");
-+		netdev_warn(priv->netdev,
-+			    "Tunnel key does not fit the 24 bit VNI\n");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_ENC_OPTS)) {
- 		int err;
- 
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211071934.1730=
+398-1-acassen@corp.free.fr?part=3D1
