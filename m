@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979497;
-	b=LCENIYRxZFB06au/MlpMV0LYv5PHRwUseFgb01FBQgdeZarLco1KvGMHGY4FCiGtI8u0
-	 LixmI0vUsvvhJUSFAsMYGI92T9GFX1LEsm5h3n3pL/60ez9W+WTvqWzO1X6S/HgWvv3Lt
-	 NMILR4rMur4gsI0x37GhUwqj5t55Qnt3m5gjOH5mZj4fYAgXNirZYQLTe9bv8uAra4z3m
-	 LMHe0A153EHRJ11+DenerLpqXZbmxXCn98lngag9oRy8rlrrWKDcmIbDvquNZvB901vnb
-	 J00hgUMhO7P3XFDCAW8vKEKvkzkEZL4J2mOIXWXVSeu+1B1Rh2th5AB6Uu4/oBDzr3Q==
+	t=1796979636;
+	b=KoUuSsADayb0CGsJ140Bb1+XPRoRXq6Y4pueQqlf/iC5z4VUhWL+agLnkikro/cWNu4L
+	 hgqOU2XkUfEGLjaGyXMED2ri6UlbvAixS3bvdN9cT7pSu5DKZEvMMX44Fp4AD8l//F707
+	 rycDcwRJaugCm5AvfpKN0wLCmiiMxlZuYy1L/ethLHNT6jvxhLsX/LK48F95XkISJTtR2
+	 YasuiTashitgcLTJSHDJwwFjfIQOpy0SwdhHt+cW1AB8PLFUgYULthf2rKwMyDalpSu/I
+	 kw1edfv5XZRzzbAGQ8TBpIqZSj3XLqa6T2q+xfah5sINot8BZXT9aulKxfB/B0bV3oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979636;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UJ5HzDsekkXoCUepzvudxQpTwMXWb1y9cTRwnQkUMMc=;
-	b=ZcSEz/lF1K8RmrnwkJ5QAU8geODYr30xFOAGrMSvOGSGvxwDkUtYpmEij5Yy7TSk16x4
-	 Mv220QZlhsYnKBTe7GWg4v6qpZcmGRDFv8EXj8636ERV7aNDMmASUYFUUr9/3VuLN3w/z
-	 u4w8Jb1tKsO7HUQdW/6P8FVu4cXu3MvmrwOpQ/LXEyhpElDZLsI23QIj/XBm6XfHdwAHE
-	 Ox67Te1r9xQdVeUowxEkff/ZnHaeNJv3iJlGlZHSY0LWqXr3k1CgXdW4IhJ5+oMbtYcUb
-	 +jl4LmyAHs2QF9BhSI7MSudeIpdBo3771DQJzyUL+a1NhN8oplkOc0lZjjvitlhLTvw==
+	bh=wh9Z4jfVPp0I9/TOHLHqJBYKNV7RTTixkar9OVSk5V0=;
+	b=PX3kJ2PrmRqsh7x3e/vPdGK0EPdJnMRTNcgWF8uagfgoCZrsQ/35YWwhbabdZci37S2F
+	 UbVFIDpWBHmPNqL+Qqnfo6swUqX6Eilqgx0Ac5bQFeOlspUxO7KLYqYeO/gr/wCWqugSY
+	 gN+O1Z5sLg2TfCzUZNmfw8mkxRuEAskc7XFgMF1OGX/onD433Ie0l5yhr8WUXQLt4Ze1H
+	 pQiukeNuMyzKdWXwPOaZUx7lqJsDoVqUEOEj1QRrJItiAaDOBkX1mm8Vd2pPHMW2nXQ8x
+	 ekpAtZGN8z0j2652kUiLjAKsEfQMCo5KE02fcqnqvusG6np8+NzZMh7z3b3TakVTEDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8YQZMw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2IbOKaD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D565D606A687;
-	Fri, 11 Dec 2026 08:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4F0606A680;
+	Fri, 11 Dec 2026 09:00:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8YQZMw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8BE1F0092B;
-	Fri, 11 Dec 2026 08:58:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2IbOKaD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85B3E1F0093B;
+	Fri, 11 Dec 2026 09:00:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979497;
-	bh=UJ5HzDsekkXoCUepzvudxQpTwMXWb1y9cTRwnQkUMMc=;
+	s=k20260515; t=1796979635;
+	bh=wh9Z4jfVPp0I9/TOHLHqJBYKNV7RTTixkar9OVSk5V0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Bz8YQZMwkE57KgXqxbAB2RGjuLZcRXrlx0IJKhZmeFeTIgRzL22NqXLh3DCWgthRM
-	 wm1uflu1n2gpRaJQoJY/X0FkzZbh+O2df2Wd5P+yRBFt0KeNXOfsd7jyRZFbxB5Jth
-	 RYgeWAQcdZRF+iqjgsYAX2Rr4rPHTy2OEr8geVLpah/h1WzIsspzyp3Jwb701GiE8Y
-	 DsUx4nEMb+HM+kuWqeUxV1OCQK++xgVJ+6eqsHJROcQui+SmVRsRxugXu6aqju5gIh
-	 XMnULFvyR39IF+nuxU2AgHazAth35UbETcgCWbQeXFDHn1bq67DbjNJ77EWC+lepgu
-	 PX9GagJzP6S1g==
-Message-ID: <sashiko-outbox-262934@kernel.org>
+	b=S2IbOKaDlnMxCieUhVDl6UrYU/nbNRt5rR7wcDQiV4OXtk+U8JXF8YyJrev//tks8
+	 iPOu459qSRYuhs6QLDnHGpZAdPbQhXtbrqCrHrHXI0HqjQ9kp6tDXm9arY/jN7fN75
+	 YHtxIpkUP0Dtj7knUEyXMkFD+Mt8O1omI1+JngvQi970YTpC0z4dgHp1q3W+jVRzjR
+	 S+P2yeWdjo75uqBP+NMZX1MKysND01NeYa/sfWw/mKPT1Cj6H1dhdOUMPWAo6MrttZ
+	 //XVOcAGTFwFGpXWfJDXVjvngwLI82L10/gEY7u5GaoZXGDGYE77fgdV4HAWpEDyyv
+	 SabIXeHlJZNDw==
+Message-ID: <sashiko-outbox-262943@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/17] dma-shared-buf: Add dma_shared_buf_map_sgt()
+Subject: Re: [PATCH 14/17] iommufd: Map DMA-bufs with
+ dma_buf_map_shared_buf()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alistair Popple" <apopple@nvidia.com>
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, kvm@vger.kernel.org, dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261211-dmabuf_shared_buf-v1-4-7bb2331c1de5@nvidia.com>
+In-Reply-To: <20261211-dmabuf_shared_buf-v1-14-7bb2331c1de5@nvidia.com>
 References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
- <20261211-dmabuf_shared_buf-v1-4-7bb2331c1de5@nvidia.com>
+ <20261211-dmabuf_shared_buf-v1-14-7bb2331c1de5@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -60,160 +61,121 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:58:16 +0000
+Date: Fri, 11 Dec 2026 09:00:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] dma-shared-buf: dma_addr_list_to_sgt() ignores device DMA
-  segment limits
-- [Medium] dma-buf: NULL deref from sg_set_page() with NULL page in
-  fill_sg_entry()
-- [Medium] dma-buf: dma_shared_buf_map_list_sgt() over-allocates and
-  retains addrs
-- [Low] dma-buf: redundant __GFP_ZERO in dma_addr_list_to_sgt()
-  sg_alloc_table()
+- [Medium] iommufd: iopt_area_fill_domain_dmabuf() ignores
+  disable_large_pages
+- [Low] iommufd: data race on priv->revoked in
+  iommufd_test_dma_buf_attach()
 --
 
-commit 38ea05b1823e17700cb1515503072033080258f1
+commit 336169ca1d487b6d3793e6be0f3fd65121f57702
 Author: Alistair Popple <apopple@nvidia.com>
 
-dma-shared-buf: Add dma_shared_buf_map_sgt()
+iommufd: Map DMA-bufs with dma_buf_map_shared_buf()
 
-This commit adds the DMA_SHARED_BUF_SGT and DMA_SHARED_BUF_P2P_SGT mapping
-types along with dma_shared_buf_map_sgt() and dma_shared_buf_map_p2p_sgt()
-so exporters using the dma_shared_buf helpers can build DMA-only sg_tables
-for legacy dma_buf_map_sgt() importers.
+This commit switches iommufd from the private vfio DMA-buf mapping interface
+to dma_buf_map_shared_buf() with DMA_SHARED_BUF_IOMMUFD, keeping the mapping
+to fill attached domains directly from its physical ranges.  It also updates
+the iommufd selftest exporter to implement the new map and unmap callbacks.
 
-> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-share=
-d-buf.c
-> index e89c724753ebd..567d01f1b4563 100644
-> --- a/drivers/dma-buf/dma-shared-buf.c
-> +++ b/drivers/dma-buf/dma-shared-buf.c
+> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+> index fcdbde007a9ab..c449f7e7aa002 100644
+> --- a/drivers/iommu/iommufd/pages.c
+> +++ b/drivers/iommu/iommufd/pages.c
 
 [ ... ]
 
-> @@ -291,6 +298,162 @@ dma_shared_buf_map_p2p_dma_list(struct device *dev,=
- enum dma_data_direction dir,
+> @@ -250,6 +250,95 @@ static void iopt_area_unmap_domain_range(struct iopt=
+_area *area,
+>  				   start_iova + 1);
 >  }
->  EXPORT_SYMBOL_NS_GPL(dma_shared_buf_map_p2p_dma_list, "DMA_BUF");
 > =20
-> +#define MAX_SG_ENT_SZ ALIGN_DOWN(UINT_MAX, PAGE_SIZE)
-> +
-> +static struct scatterlist *fill_sg_entry(struct scatterlist *sgl, size_t=
- length,
-> +					 dma_addr_t addr)
+> +/*
+> + * Map the whole area into @domain using the physical ranges of the dmab=
+uf.
+> + * The caller must hold the pages mutex to prevent the ranges being revo=
+ked.
+> + */
+> +static int iopt_area_fill_domain_dmabuf(struct iopt_area *area,
+> +					struct iopt_pages *pages,
+> +					struct iommu_domain *domain)
 > +{
-> +	size_t len;
+
+[ ... ]
+
+> +	/* Seek to the range holding offset, then map up to size bytes */
+> +	for (i =3D 0, vec =3D phys->ranges; i < phys->nr_ranges && size;
+> +	     i++, vec++) {
+> +		size_t len;
 > +
-> +	while (length) {
-> +		len =3D min(length, MAX_SG_ENT_SZ);
-> +		length -=3D len;
-> +		/*
-> +		 * The scatterlist has no CPU list, only the DMA list. Always
-> +		 * set the page related values to NULL to ensure importers
-> +		 * can't use them. The phys_addr based DMA API does not
-> +		 * require the CPU list for mapping or unmapping.
-> +		 */
-> +		sg_set_page(sgl, NULL, 0, 0);
+> +		if (offset >=3D vec->len) {
+> +			offset -=3D vec->len;
+> +			continue;
+> +		}
+> +
+> +		len =3D min(size, vec->len - offset);
+> +		rc =3D iommu_map(domain, iova, vec->paddr + offset, len,
+> +			       iommu_prot, GFP_KERNEL_ACCOUNT);
+> +		if (rc)
+> +			goto err_unmap;
 
 [Severity: Medium]
-Can calling sg_set_page() with a NULL page cause a NULL pointer dereference
-under CONFIG_DEBUG_VM?
+Does iopt_area_fill_domain_dmabuf() miss checking
+area->iopt->disable_large_pages?
 
-sg_set_page() executes VM_WARN_ON_ONCE(!page_range_contiguous(page, ...)).
-With CONFIG_SPARSEMEM enabled and CONFIG_SPARSEMEM_VMEMMAP disabled,
-page_range_contiguous() in mm/util.c calls page_to_pfn(page) before
-checking nr_pages, which dereferences ((struct page *)NULL)->flags in
-memdesc_section().
+Previously DMA-buf areas went through batch_to_domain(), which called
+batch_iommu_map_small() when disable_large_pages was set.  Calling
+iommu_map() for the full range installs huge IOPTEs even when userspace
+sets IOMMU_OPTION_HUGE_PAGES to 0, breaking PAGE_SIZE mapping granularity.
 
-Using sg_assign_page(sgl, NULL) and setting sgl->offset and sgl->length to
-zero directly avoids this, matching dma_buf_wrap_sg_table().
+Using batch_iommu_map_small() when area->iopt->disable_large_pages is set
+would match batch_to_domain().
 
 [ ... ]
 
-> +static int dma_addr_list_to_sgt(struct sg_table *sgt,
-> +				const struct dma_addr_list *addrs)
-> +{
-> +	struct scatterlist *sgl;
-> +	unsigned int nents =3D 0;
-> +	unsigned int i;
-> +	int ret;
+> diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/sel=
+ftest.c
+> index 25387969ab753..dd69630b70cf9 100644
+> --- a/drivers/iommu/iommufd/selftest.c
+> +++ b/drivers/iommu/iommufd/selftest.c
+> @@ -1959,9 +1959,14 @@ struct iommufd_test_dma_buf {
+>  	bool revoked;
+>  };
+> =20
+> +/* Fail attach for a revoked buffer in the same way as vfio */
+>  static int iommufd_test_dma_buf_attach(struct dma_buf *dmabuf,
+>  				       struct dma_buf_attachment *attachment)
+>  {
+> +	struct iommufd_test_dma_buf *priv =3D dmabuf->priv;
 > +
-> +	for (i =3D 0; i < addrs->nr_ranges; i++) {
-> +		u64 added =3D DIV_ROUND_UP_ULL(addrs->ranges[i].len,
-> +					     MAX_SG_ENT_SZ);
-> +
-> +		if (check_add_overflow(nents, added, &nents))
-> +			return -E2BIG;
-> +	}
-
-[Severity: High]
-Should dma_addr_list_to_sgt() enforce dma_get_max_seg_size(dev) and
-dma_get_seg_boundary(dev) instead of splitting only at MAX_SG_ENT_SZ?
-
-Under an IOMMU, dma_shared_buf_map_addrs() coalesces the buffer into a
-single contiguous IOVA range, whereas dma_map_sgtable() previously split
-segments according to dev->dma_parms (such as the 64 KiB max segment size
-and 4 GiB boundary defaults for PCI devices).
-
-Legacy dma_buf_map_sgt() importers rely on those limits.  For example, USB
-FunctionFS passes the mapped sg_table straight to cdns3_ep_run_transfer(),
-which masks sg_dma_len(s) into a 17-bit TRB_LEN() field without splitting,
-silently truncating coalesced buffers of 128 KiB or more.
-
-Passing shared_buf->dev into dma_addr_list_to_sgt() and splitting ranges to
-respect both dma_get_max_seg_size(dev) and dma_get_seg_boundary(dev) would
-preserve the dma_buf_ops contract.
-
-> +
-> +	ret =3D sg_alloc_table(sgt, nents, GFP_KERNEL | __GFP_ZERO);
+> +	if (priv->revoked)
+> +		return -ENODEV;
+>  	return 0;
+>  }
 
 [Severity: Low]
-Is __GFP_ZERO needed here?
+Can this plain read of priv->revoked race with iommufd_test_dmabuf_revoke()?
 
-__sg_alloc_table() unconditionally calls sg_init_table() right after
-sg_kmalloc(), which memsets every allocated chunk to zero, so __GFP_ZERO
-zeroes the entire scatterlist table twice.
+dma_buf_dynamic_attach() calls dmabuf->ops->attach() before taking
+dmabuf->resv, while iommufd_test_dmabuf_revoke() writes priv->revoked
+under dmabuf->resv:
 
-[ ... ]
+CPU0                                    CPU1
+----                                    ----
+iopt_map_dmabuf()                       iommufd_test_dmabuf_revoke()
+  dma_buf_dynamic_attach()                dma_resv_lock(dmabuf->resv, NULL)
+    iommufd_test_dma_buf_attach()         priv->revoked =3D revoked
+      if (priv->revoked)  <-- data race
+                                          dma_resv_unlock(dmabuf->resv)
 
-> +static struct dma_shared_buf *
-> +dma_shared_buf_map_list_sgt(enum dma_shared_buf_type type, struct device=
- *dev,
-> +			    enum dma_data_direction dir,
-> +			    struct p2pdma_provider *provider,
-> +			    const struct phys_vec *ranges, size_t nr_ranges,
-> +			    unsigned long attrs)
-> +{
-> +	struct dma_shared_buf *shared_buf;
-> +	int ret;
-> +
-> +	shared_buf =3D dma_shared_buf_map_list(type, dev, dir, provider, ranges,
-> +					     nr_ranges, attrs);
-> +	if (IS_ERR(shared_buf))
-> +		return shared_buf;
-> +
-> +	ret =3D dma_addr_list_to_sgt(&shared_buf->sgt, shared_buf->addrs);
-
-[Severity: Medium]
-Does dma_shared_buf_map_list_sgt() over-allocate and retain a large
-vmalloc-backed shared_buf->addrs alongside shared_buf->sgt for the lifetime
-of the mapping?
-
-dma_shared_buf_map_addrs() calls kvzalloc(struct_size(addrs, ranges,
-nr_ranges), GFP_KERNEL) before dma_iova_try_alloc().  For a fragmented
-1 GiB buffer (up to 262,144 ranges), that allocates over 4 MiB via vmalloc.
-Even when the IOMMU collapses the mapping to a single IOVA range and a
-1-entry sg_table, that allocation stays pinned until dma_shared_buf_unmap()
-even though dma_shared_buf_unmap_addrs() never reads addrs->ranges[] on the
-IOVA or P2P bus-address paths.
-
-Without an IOMMU, both the vmalloc addrs array and the full sg_table remain
-allocated together, and kvfree(addrs) on unmap triggers vfree() TLB
-shootdowns that the previous chained order-0 sg_alloc_table() path avoided.
-Building the sg_table directly after dma_iova_try_alloc() (or sizing addrs
-after the IOVA attempt) would avoid this overhead.
+Concurrent IOMMU_IOAS_MAP_FILE and IOMMU_TEST_OP_DMABUF_REVOKE ioctls on
+the same test DMA-buf fd trigger KCSAN data-race warnings.  Pairing
+READ_ONCE(priv->revoked) here with WRITE_ONCE(priv->revoked, revoked) in
+iommufd_test_dmabuf_revoke() would avoid the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-dmabuf_sha=
-red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D4
+red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D14
