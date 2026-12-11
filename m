@@ -1,62 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954106;
-	b=HPqVLkIYieo1/MHOco5aaN62m6nN8ivpHSqEuS9tQFUu6AQDzC6bgky5Urb6FlLrErWi
-	 J/Q4X4TC+UWiQD+OoH5sV45IZHnhDnpivCMvgGEDQAjv+4vYBybT53PPgsx1RESCWMLly
-	 MXqKarkEUbuZXVHaqGCr8es0ScIFRknl8hJsv5JhzIFu0DMvbRkxUpz792wk11q5sb3iG
-	 rHMaXef/PAveIQjNXRN916ukMo1RATbzprtmFnvqJ4WXPtH55e4dVJk3FBu+z16qtgZkO
-	 nSH1W74LWtesJEo0OEyh2+iqg2FRV2n5kM+9FY6zu15hux3dY+Aja5WfhakN7JkKujA==
+	t=1796959815;
+	b=XeFErh2yPbjxinpDwl/MzVNeNAe0Qfp9ycbn64Qq/pnh5PPZoiO1RIUpvvohh007z74A
+	 Fb1YFG9J8tjJ/b0lzMyBKci2n4Oa/4zv/kbPCkyQ/IsQvdE+NHVXtX1lB+ofAQPDVCmdF
+	 YuT/Yuf89xei/ag+FHK44EkcjrN7pw6yDWbHvjpk8tTDLzm2eGqRmTWVRriXVfp45zSOG
+	 pJAhknDItBmaAgWwtVSEeZtfUD82d27Zn+Rw2EmvKZJN5enZWBdbbFWn3TjIp3lQLiaKE
+	 f14wU0W7Ew9x66uZS3O8XiOSY5wy6F4A9xAlida91tM0zYDLMCaBb2YI9JKUH172PaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954106;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=c9RHzPEZP0ikV1rf1D6sWdgDBCE1vkXhzMbzCVwBLXQ=;
-	b=lATTGRomxVxG/5EMhvwi8OlNU2x2LVbhj/bZahr7ctTYiwr5WrQc9FbzTgk6Ru9OssDL
-	 TW1ruRw5m9G9iEkxrQA1DPMHttbzSy/P6bh9CYpYxFVL2L83j/ThFSw858jHGHfcI/jhv
-	 MkrUnBVwumJmLMWC88mwlLTWWkIKguao717ThKLd9jTz6lWhBbBoPZ9Raxi8V+vFzqMhp
-	 UunKn5zSUCr7nZhZRd90D5ghoxtl8gyltXgQGIyQOgtp7GR4dRvRuGcJ7XTaQn3sbW4Y4
-	 PDqAN7NuTK9jfnRq3LrCUYC7Y96usiiuISA0xmgo6zSkoWNP4AxohBNSGLp3qsIAxGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959815;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yEk9gYCSQMk7MhCcEKERrDMxvCY9l7MEU3gCrm5sKx0=;
+	b=WffF/026BI8k49Z+dsbQjna54rIDWYpjdJSxwoLk8WWN4IluxXHGmtZCTA4bLjrWPtyy
+	 AXJ3xr7X9CmXlIr13Ouo2Wrnp9+wyQA9wzhm9T8oNGW/yQLCsoutqy8ekuRZyXkkkAQZT
+	 U8Kdp586x5TReFwCMUA5H45LcsXZGAKuSEdWQaiTk7xXTzePlFqFMrI9SnW49XmkYv8KU
+	 GhorAxf1RK70nsXYuDid7IeuZaFN9ddfL4BtdtuiWvqUJf7MMXp+KReP+lZGivpiDHIy9
+	 LWHi2zYZ1YBjd5gr5tbKhZsU33X5SEnr+p0yTCEhvLuoVQf+uRAbtPpNt71v6E/pPkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIl2GLKd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dvbF1TAU;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54245606A31A;
-	Fri, 11 Dec 2026 01:55:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CABE606A31A
+	for <linux-rdma@vger.kernel.org>; Fri, 11 Dec 2026 03:30:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CABE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIl2GLKd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DCC71F00A07;
-	Fri, 11 Dec 2026 01:55:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796954105;
-	bh=c9RHzPEZP0ikV1rf1D6sWdgDBCE1vkXhzMbzCVwBLXQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FIl2GLKd/msX0170xzUiq3HiTI/MhVbtt6gxBaOWVIK3nrsOC1P6ND9wNzm6rvigX
-	 brM4/lwn60MF+kxTbdFIZlCmasCNVehgjB2YKBYU0W9QG9hS+/1zRFEIW/AvDXUmeI
-	 yZLa1ra/hYr0REFAAxoaKHzKhgTT2s+jNgz+tQr0dOVgxCcpw33EfPWVqdCvtMPL8Z
-	 urRHG4EpZzfvhFAknmW11NTYDVfu8EBnBkqTMdMt7vuMNujUFwSHFOKGTwoaYOlIA1
-	 JCCT1rf7Wl6FoKz+OOPfW85ECgUSu+MKAk6Eh6L+iZIOB4xTanWiEsLDcFB3zj19uS
-	 2hPI7O8Iyig3Q==
-Subject: Re: [PATCH net v6] net/smc: serialize clcsock release against CDC
- receive path
-From: netdev-bot+sashiko@kernel.org
-To: goonsomeway@gmail.com
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com,
- guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- netdev@vger.kernel.org
-Date: Fri, 11 Dec 2026 01:55:04 +0000
-Message-ID: <179695410455.3148.12846909643544380523@kernel.org>
-In-Reply-To: <179669490097.11644.9133115418925062106@gmail.com>
-References: <179669490097.11644.9133115418925062106@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dvbF1TAU
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389ac2a1c91so98913eec.0
+        for <linux-rdma@vger.kernel.org>; Thu, 10 Dec 2026 19:30:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796959814; x=1797564614; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yEk9gYCSQMk7MhCcEKERrDMxvCY9l7MEU3gCrm5sKx0=;
+        b=dvbF1TAULp6M90XmU336OU3eBVeuUhudrD7i4VO2Rp5ufhff+Js6+s05NiVD6/J8L3
+         La9aW9uE7XZ7K89FEc74TsABQNr8K2aPhaxEb7BltI5DsmJuw0A+WP5qM3Kya/A1a6HT
+         auy8KwomGvNJQ4shq2zMCTwH21VekvQOE5b2EzxNBYr+ChHbruHUTyaSCGjyr3yqNr+9
+         jkF6eZq/D9SumWBHBQCsLTmYAjN57XN1JW0PF6hR8CfQX3EuhHKd4GCp9N63MO/7vXMq
+         Kbx1khGSuNVouvYQ02+Izf04+hAVJxG4ts4CaD/EZ5mfZCNla/SKWTlwyyr9z3SSRYrT
+         g7wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796959814; x=1797564614;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yEk9gYCSQMk7MhCcEKERrDMxvCY9l7MEU3gCrm5sKx0=;
+        b=1k05XfIX/mJ/n6v7XZHb78QAOjjUfAXhcdeTJW3NIZUlquokHq91VsWMI04byNo5zI
+         FCzoTNK4R5sSqP92hEs98rSvlorwbKwhQrgI2sUf7eFXYzjMUeTq70r1dawFLGQymiCE
+         ORi7XWmROCmsCNcZLenQpFR/zNE2FNA6qzr6H6AbYXvWM5wujoaxvb4QEgwkJwdyMSmH
+         4ZtyCwvi8MvfTJt/Q94MPMWmAu8f4qCiJ4uI3sHTZ/fgMW+kzEr2Iylhb1nwtIS780I/
+         s4Zq6GnYRwuxuazvDtwHBAhtVA5HEV2+QMbbdv8BjsIN2PlutRxIleaIEmOMnWC6ya2B
+         LwIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGpXwaTZpshP+IU5MN0iVmeOeN1hdb5CH0WbLQpijRb9r+cFIwJs38ev0nN6yw+FDfpCpZysZcoegiL@vger.kernel.org
+X-Gm-Message-State: APuU4Z8B3NVhg+OUUXBiDBx9CoWlhNJ6TUFrQqbFtiYBf7AVcoWqMXd+
+	2P4ZDmP20JqNi5tLS+fBjM3Xu0MqX77ZL9c7yop4haxMNKOQEu18FFB3
+X-Gm-Gg: AZFdTZfeoMUlSgUGOGB8Yyb4AEmGoP5Z41JpkvXt+tRBZYErZynOFw6XhREMWjCljPB
+	2rGyOOA0ZStaqzvrEpGC5YqpNlcm/B3HgHsi33WQguAAmnhda3ovBfgUpc7XKqyt7mLjyChQtVO
+	jjcQzQjg9WYjklWaZ0XFmsLcIKiG5ZjFrFKmGqN7RvZPYM+yY/AoFmVeTNNRcDsK9Zd2r9CPFu3
+	ZKVvztmKJNL14WqgZuakBYw8eXgSlUHKx2xFxpRTwBFF+V+ebcZnAwzoTf9tE/dIgDoUHjzmv+q
+	EPTZc2VRVNAgTF88XzjztF888y65TjBUuNlch52FFzRYfOanqtFT1SzTeQTySM0/49A6gbgK7/q
+	4ckHCZTWPI3adS6QHMmMXcoH8Sy65UYsDgosyF+LhaJjdyr7ISkEvHPuaszSKU7Q0Z9d693YzNW
+	rBS/P7splcgn6rG+qWkri4zw+7ekMHPz8wOUFn3WCyOD2Ai0Wa5+QErjz7c7ST4SOCeitefjA1/
+	2e124CGP1Jydiku9Ep8gkYU+TJgNzaf/DElcpWelLpTyVoCUzWZQqu1BzXNrBDDLAZBoUUqWY16
+	X42sXwgKPkG+K5ZPD+iwbf0Qw4eyw+QkOHAKuYIp2i/WQ4PdU2k0vP6jeg==
+X-Received: by 2002:a05:7022:b182:10b0:1b5:5a81:d388 with SMTP id a92af1059eb24-1b614d5315emr1238506c88.4.1796959813813;
+        Thu, 10 Dec 2026 19:30:13 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c276c1sm1059484c88.9.2026.12.10.19.30.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 19:30:13 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	linux-rt-devel@lists.linux.dev,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] lib/irq_poll: Fix list corruption with preemptible softirqs on PREEMPT_RT
+Date: Fri, 11 Dec 2026 03:29:56 +0000
+Message-ID: <20261211032956.1256337-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -66,237 +101,136 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Since commit 3253cb49cbad ("softirq: Allow to drop the softirq-BKL lock
+on PREEMPT_RT"), PREEMPT_RT kernels without
+CONFIG_PREEMPT_RT_NEEDS_BH_LOCK no longer serialize softirq processing
+on a CPU. irq_poll_softirq() runs with interrupts enabled while it reads
+the head of the per-CPU list and calls ->poll(), and it can be preempted
+there. If IRQ_POLL_SOFTIRQ is raised again in the meantime, for example
+by irq_poll_sched() from a completion handler, another task on the same
+CPU can run irq_poll_softirq() from local_bh_enable().
 
-Critical: 0 · High: 2 · Medium: 0 · Low: 1
+irq_poll_softirq() assumes that nothing else works on the head of the
+list in that window. The second run finds the same irq_poll at the head
+with IRQ_POLL_F_SCHED still set and calls ->poll() on it as well. When
+both ->poll() calls finish below their weight, both call
+irq_poll_complete(), and the second list_del() finds the entry already
+deleted. With NVMe over RDMA on rxe this happens right after the first
+connection:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  list_del corruption, ...->next is LIST_POISON1 (dead000000000100)
+  kernel BUG at lib/list_debug.c:58!
+  Call Trace:
+   __irq_poll_complete lib/irq_poll.c:53 [inline]
+   irq_poll_complete+0x57/0x190 lib/irq_poll.c:73
+   ib_poll_handler+0x90/0x310 drivers/infiniband/core/cq.c:159
+   irq_poll_softirq+0x21b/0x580 lib/irq_poll.c:110
+   handle_softirqs+0x1d9/0x6c0 kernel/softirq.c:669
+   __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
+   __alloc_skb+0x1ae/0x7d0 net/core/skbuff.c:700
+   rxe_init_packet+0x235/0x7c0 drivers/infiniband/sw/rxe/rxe_net.c:599
+   rxe_requester+0x1109/0x42d0 drivers/infiniband/sw/rxe/rxe_req.c:805
+   ...
 
-- [High] The comment added in __smc_release() (net/smc/af_smc.c:317-321)
-  says that cancelling abort_work with the socket lock dropped means…
-- [High] The patch's guarantee that the CDC RX path never touches a
-  released clcsock relies on two things: smc_conn_free() setting…
-- [Low] The commit message says "The send path can observe the same
-  detached or freed clcsock" and adds a `smc->conn.freed ||…
+For an RDMA CQ the list is not the only casualty: the two ->poll() calls
+share cq->wc in ib_poll_handler(), so the second __ib_process_cq() can
+overwrite work completions that the first one has not handled yet.
 
---
+Serialize irq_poll_softirq() on a CPU with a per-CPU local_lock_t, taken
+with local_lock_nested_bh() around the whole function. The head entry
+stays on the per-CPU list while ->poll() runs, so the lock has to cover
+->poll() as well; on PREEMPT_RT, tasklet_action_common() also holds a
+per-CPU lock across the tasklet callbacks. A second run on the same CPU
+then waits until the first one leaves irq_poll_softirq(), and the first
+run is boosted to the waiter's priority if that is higher. The time
+window of a run starts after the lock is taken, so a run that waited
+for the lock still gets its full time. Without PREEMPT_RT the lock only
+adds lockdep annotations, and with CONFIG_PREEMPT_RT_NEEDS_BH_LOCK it is
+never contended.
 
-net/smc: serialize clcsock release against CDC receive path
+Fixes: 3253cb49cbad ("softirq: Allow to drop the softirq-BKL lock on PREEMPT_RT")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+Found with a test that runs NVMe over RDMA on rxe in one guest (nvmet
+with an rdma port, the host connected to it, four I/O threads, and a
+thread that deletes and reconnects the controller every 7 s), on
+syzbot's PREEMPT_RT config with KASAN and lockdep. Unpatched mainline
+(292ac9b693fa), QEMU:
+  PREEMPT_RT (no BH lock):              3 of 3 runs crash as above
+                                        at the start of I/O
+  PREEMPT_RT + PREEMPT_RT_NEEDS_BH_LOCK: 0 of 3, 150 s each
+  !PREEMPT_RT (PREEMPT=y):              0 of 2, 150 s each
+A test-only check in irq_poll_softirq(), which WARNs when a second task
+enters it on a CPU while another task is still in it, showed the two
+runs directly: ksoftirqd/0 was still in irq_poll_softirq() when an rxe
+work item entered it on the same CPU from local_bh_enable() in
+__alloc_skb().
 
-This patch moves smc_conn_free() ahead of the clcsock release in
-__smc_release(). It also skips smc_cdc_msg_recv_action() once conn->freed
-is set, so the CDC receive path should no longer write through a released
-clcsock. Finally, it cancels abort_work with the socket lock dropped,
-moves the abort_work initialization to smc_sk_init(), and adds a
-freed/NULL guard to smc_tx_is_corked().
+With this patch on the same PREEMPT_RT config, a QEMU run of 300 s
+(259k I/Os, 35 reconnects), and three more runs with the previous form
+of this patch, which read start_time before taking the lock (170k to
+260k I/Os each): no crash and no lockdep or KASAN report. The same test in kGym (a QEMU test platform built on syzkaller's
+tools, 5 instances of 10 minutes per job): unpatched 2 of 5 crash; with the
+lock taken before start_time was read (the previous form of this
+patch) 0 of 20.
 
-> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-> index bfc0c7e71a12b..050add3ef1fb9 100644
-> --- a/net/smc/af_smc.c
-> +++ b/net/smc/af_smc.c
-> @@ -313,13 +313,24 @@ static int __smc_release(struct smc_sock *smc)
->  	sk->sk_prot->unhash(sk);
->  
->  	if (sk->sk_state == SMC_CLOSED) {
-> +		if (!smc->use_fallback) {
-> +			/* abort_work takes lock_sock() itself; cancel it with
-> +			 * the lock dropped so that the cancel_work_sync() in
-> +			 * smc_conn_free() cannot deadlock against it. The
-> +			 * sock_put() compensates the sock_hold() of the
-> +			 * scheduler when the work never ran.
-> +			 */
-> +			release_sock(sk);
-> +			if (cancel_work_sync(&smc->conn.abort_work))
-> +				sock_put(sk);
-> +			lock_sock(sk);
-> +			smc_conn_free(&smc->conn);
+AI tools assisted with the analysis, the code and the changelog.
 
-[Severity: High]
-Is the "cannot deadlock" claim in this comment accurate?
+ lib/irq_poll.c |   16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-At this point the conn is still registered in lgr->conns_all, because
-smc_lgr_unregister_conn() only runs later inside smc_conn_free(). That
-means abort_work can be queued again after the cancel_work_sync() above
-and before the cancel_work_sync() in smc_conn_free().
-
-The only scheduler of abort_work is smc_cdc_msg_validate(). It runs in
-softirq when a peer sends a CDC with prod_flags.failover_validation set:
-
-smc_cdc_rx_handler()
-	if (cdc->prod_flags.failover_validation) {
-		smc_cdc_msg_validate(smc, cdc, link);
-		goto out;
-	}
-
-net/smc/smc_cdc.c:smc_cdc_msg_validate() {
-    ...
-		sock_hold(&smc->sk); /* sock_put in abort_work */
-		if (!queue_work(smc_close_wq, &conn->abort_work))
-			sock_put(&smc->sk);
-    ...
-}
-
-Nothing in that path checks conn->freed or socket teardown, so the new
-freed check in smc_cdc_msg_recv() does not cover it. If the work gets
-queued after lock_sock(sk) is retaken here:
-
-CPU1 (close)                          CPU2 (smc_close_wq)
-__smc_release()
-  lock_sock(sk)
-  smc_conn_free()
-    smc_cdc_wait_pend_tx_wr()         smc_conn_abort_work()
-                                        lock_sock(&smc->sk)  <- blocks
-    cancel_work_sync(&conn->abort_work)  <- waits for CPU2
-
-Can close() then hang in D state, with the smc_close_wq worker stuck
-behind it?
-
-__smc_release() can reach SMC_CLOSED with the conn still registered, for
-example on the APPCLOSEWAIT1/2, APPFINCLOSEWAIT and PROCESSABORT paths.
-The peer has also just received our close CDC from smc_close_final(), so
-it knows when this window is open. The sleep in smc_cdc_wait_pend_tx_wr()
-makes the window wider.
-
-The same window existed before this patch, but the commit message says it
-is closed for __smc_release(). There are two possible ways to close it:
-
-  - Stop abort_work from being queued before the final cancel, for example
-    by marking the conn out_of_sync or freed before the lock is retaken,
-    and checking that in smc_cdc_msg_validate().
-
-  - Avoid calling cancel_work_sync() on abort_work with lock_sock() held
-    in smc_conn_free().
-
-Would either of these fit better here?
-
-[ ... ]
-
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df3214..34c654e6600b7 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
->  {
->  	sock_hold(&smc->sk);
->  	bh_lock_sock(&smc->sk);
-> -	smc_cdc_msg_recv_action(smc, cdc);
-> +	if (!READ_ONCE(smc->conn.freed))
-> +		smc_cdc_msg_recv_action(smc, cdc);
-
-[Severity: High]
-Does this freed check cover the clcsock release in smc_accept_dequeue()?
-
-That function releases the clcsock of a child that has not been accepted
-yet. It holds only the parent's lock and never calls smc_conn_free(), so
-conn->freed can still be 0:
-
-net/smc/af_smc.c:smc_accept_dequeue() {
-    ...
-		if (new_sk->sk_state == SMC_CLOSED) {
-			new_sk->sk_prot->unhash(new_sk);
-			if (isk->clcsock) {
-				sock_release(isk->clcsock);
-				isk->clcsock = NULL;
-			}
-    ...
-}
-
-An ACTIVE child sitting on accept_q can reach that state through lgr
-termination:
-
-__smc_lgr_terminate()
-  smc_conn_kill()            <- freed == 0: killed = 1, unregister conn
-    smc_close_active_abort() <- ACTIVE -> PEERABORTWAIT -> CLOSED,
-                                no smc_conn_free(), clcsock still alive
-
-An smc_cdc_rx_handler() that looked up the conn before
-smc_lgr_unregister_conn() can then take bh_lock_sock(child), pass this
-check, and reach this code:
-
-smc_cdc_msg_recv_action()
-		if (smc->clcsock && smc->clcsock->sk)
-			smc->clcsock->sk->sk_shutdown |= RCV_SHUTDOWN;
-
-At the same time, the parent's accept() or listen close can be running
-smc_accept_dequeue() -> sock_release(isk->clcsock) on another CPU.
-
-The two sides share no lock: one holds bh_lock_sock(child), the other
-holds the parent's lock_sock. smc_accept_dequeue() also reads the child's
-sk_state without taking the child's lock.
-
-Could this hit a NULL clcsock->sk after inet_release()? Or could it OR
-RCV_SHUTDOWN into a TCP sock that tcp_close() has already freed? TCP socks
-are SLAB_TYPESAFE_BY_RCU, so that object may already belong to another
-connection.
-
-[ ... ]
-
-> diff --git a/net/smc/smc_tx.c b/net/smc/smc_tx.c
-> index 0f0c6df3bf2ce..a69809474df56 100644
-> --- a/net/smc/smc_tx.c
-> +++ b/net/smc/smc_tx.c
-> @@ -126,8 +126,12 @@ static int smc_tx_wait(struct smc_sock *smc, int flags)
->  
->  static bool smc_tx_is_corked(struct smc_sock *smc)
->  {
-> -	struct tcp_sock *tp = tcp_sk(smc->clcsock->sk);
-> +	struct tcp_sock *tp;
->  
-> +	if (smc->conn.freed || !smc->clcsock)
-> +		return true;
-
-[Severity: Low]
-The commit message says:
-
-  "The send path can observe the same detached or freed clcsock:
-  smc_tx_is_corked() dereferences smc->clcsock under lock_sock()."
-
-Is there a path where this guard can be true?
-
-smc_tx_is_corked() is only reached through smc_sendmsg() ->
-smc_tx_sendmsg() -> smc_tx_should_cork(). smc_sendmsg() holds lock_sock()
-and only lets ACTIVE, APPCLOSEWAIT1 and INIT through. smc_tx_sendmsg()
-then rejects INIT with -ENOTCONN.
-
-Each loop iteration in smc_tx_sendmsg() starts with:
-
-		if (smc->sk.sk_shutdown & SEND_SHUTDOWN ||
-		    (smc->sk.sk_err == ECONNABORTED) ||
-		    conn->killed)
-			return -EPIPE;
-		if (smc_cdc_rxed_any_close(conn))
-			return send_done ?: -ECONNRESET;
-
-The lock is only dropped inside smc_tx_wait(), and that path continues
-back to these checks.
-
-Every place that sets conn->freed or releases clcsock while the fd can
-still be in sendmsg() seems to be caught by these checks:
-
-  - smc_conn_kill() sets killed and ECONNABORTED before it calls
-    smc_close_active_abort().
-  - smc_close_passive_work() requires SOCK_DEAD or !sk->sk_socket.
-  - smc_conn_abort() only runs during the handshake.
-  - smc_release(), __smc_release() and smc_inet_destroy_sock() only run
-    after the fd is gone.
-
-Even if a freed connection could get here, the guard would come too late.
-Earlier in the same iteration, memcpy_from_msg() has already written into
-conn->sndbuf_desc->cpu_addr, and smc_should_autocork() has already read
-conn->sndbuf_desc->len. smc_conn_free() -> smcd_buf_detach() can set
-sndbuf_desc to NULL.
-
-Since this is tagged for stable, could the commit message describe this
-hunk as hardening? Alternatively, could the check move to the top of the
-loop next to the conn->killed check?
-
-[ ... ]
-
+diff --git a/lib/irq_poll.c b/lib/irq_poll.c
+index 08b242b..a3ddb90 100644
+--- a/lib/irq_poll.c
++++ b/lib/irq_poll.c
+@@ -11,10 +11,18 @@
+ #include <linux/cpu.h>
+ #include <linux/irq_poll.h>
+ #include <linux/delay.h>
++#include <linux/local_lock.h>
+ 
+ static unsigned int irq_poll_budget __read_mostly = 256;
+ 
+ static DEFINE_PER_CPU(struct list_head, blk_cpu_iopoll);
++/*
++ * On PREEMPT_RT without CONFIG_PREEMPT_RT_NEEDS_BH_LOCK, softirq
++ * processing is preemptible and two tasks on one CPU could otherwise
++ * run irq_poll_softirq at the same time and both poll the head entry.
++ */
++static DEFINE_PER_CPU(local_lock_t, blk_cpu_iopoll_lock) =
++	INIT_LOCAL_LOCK(blk_cpu_iopoll_lock);
+ 
+ /**
+  * irq_poll_sched - Schedule a run of the iopoll handler
+@@ -77,10 +85,13 @@ EXPORT_SYMBOL(irq_poll_complete);
+ 
+ static void __latent_entropy irq_poll_softirq(void)
+ {
+-	struct list_head *list = this_cpu_ptr(&blk_cpu_iopoll);
++	struct list_head *list;
+ 	int rearm = 0, budget = irq_poll_budget;
+-	unsigned long start_time = jiffies;
++	unsigned long start_time;
+ 
++	local_lock_nested_bh(&blk_cpu_iopoll_lock);
++	start_time = jiffies;
++	list = this_cpu_ptr(&blk_cpu_iopoll);
+ 	local_irq_disable();
+ 
+ 	while (!list_empty(list)) {
+@@ -133,6 +144,7 @@ static void __latent_entropy irq_poll_softirq(void)
+ 		__raise_softirq_irqoff(IRQ_POLL_SOFTIRQ);
+ 
+ 	local_irq_enable();
++	local_unlock_nested_bh(&blk_cpu_iopoll_lock);
+ }
+ 
+ /**
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179669490097.11644.9133115418925062106%40gmail.com
+2.53.0
+
