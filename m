@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.64
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796980995;
-	b=CR7ItFIg75jMbVZdnUU+gG9WDeyxbEJJN8kv9BJgrvZHge5+lhMUqT8LIwqqdz7YLtDR
-	 aISrogvEUKyEWpSm8QsRenTcJtjCVCHpNpxDyfsXV6F2yLndNebTSLar/vs/X5kZrsc0t
-	 bRxFY06e8Z31dlPk9NQ9XCUQTX6Qw+h3W0Un35udATY0/TLip9+yOgyodN2xcERkVU0dP
-	 GiqVk5DZro4MDsk544VQPCbl+asIx1CeDGth0bw93HQ7teK/WejxsJb6TFKK3y1f8nFiF
-	 EToHrFAPv9jqBeyTQd/EpkTvOGB0j/2l15YkAAeN0QU3jS4mtmteDnwpKxBDsplkMQg==
+	t=1796980998;
+	b=nZMIEb3G8hW585fzpdohhZ9Tv0xnXtr68JbYvlGRqbk6urq31H49amkPkS3lp2+Xxi+g
+	 FU3bKP7605CcpVpEeLbyv0vwuMBNLY/Wg5wHXblZu5WFQrMFeF2LBDWRZrSu46zaDEcmf
+	 blVubLYb0ZxhTymiOfDvnkebJBFlYk8UA15/rndZvFNEVxSIn+3/fDtu2VSo0qIbrKKoi
+	 sQh98DIiGe7ZQgOPkFDKsE3s3Y+GkQEVQZcvDN5lXENgXiIWirQ/EZWJS2cqxZR44rwA0
+	 C8sPO4BkcCM96N8ANN8lnh565cJBg/A2WCKMCyoYV+Ww6QN0QwyrFl3EkEMG9lTikvQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980998;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -26,52 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yFJRCYtCRkG/47JbfZLRBJwXZ5GbpoOUCf2YdN5/1vg=;
-	b=aeR3gnF08dEsHjPN9j9x+66MXpe/4nlU0tCkyMyR2G0KZNfGn71+0Q9ZzuwHH6RyJmlJ
-	 XJdYaGKNI+7KpJw5xf6lYH/ZxKScGEJP8jj9LA3CgtedOo7csQDenE2MAEiFgmnXO5lXv
-	 zJ+DSd6tX1Zf7abDvN5CEfNh5/Rmgf5vk4jRul2+sMYjfXBk2ZruB7NW3PQHsS/KB/82J
-	 2Nogac47boos5/9mhs5AOfZHaqdTz7TBJ8EBzxbfAj77ih90BiGh156WozvBTkGjrbgdZ
-	 wA8LTaLEks+8H3i3IhKHxvwiY2UUr+76ROETb7Zo7i97Ke5y2eN6Sy1ZNSULgwcnrEA==
+	bh=Z8sz0dLzzTj2rZg7Zv3AOF0U6Yq/X8heLua7b8nsqHM=;
+	b=dIkoTDlQkT2kGGgbTQ+oudaZca7OuegFnW/iZACm/xjDDzI6KlKMhflpxa5OtIdM8g3O
+	 Hv5S4xdE3nGa7Er6LQp764lUPsMy26Bn66ILIjgfhhvExl+6keVA6aTdIM96kATIb6mmA
+	 LmIbHXi2FQ6cyTwKODJRnObm6RRVL9ec+GjooqAu9ajEIWBwfF/xvMbhCCJffekWozTBk
+	 kDSk5qtvBjuNVVUYDdccM2RQb6Qq5ClEaMlSP2Wuh+3WCsAqEh0Wrdn4fePp8IDPLMQRi
+	 dNIjz7Poel9nTifXaODDrxq5JQvs1zc0NZ/1rbGTyZjydPPF1KOTon8JRYNOZ2hkZxA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aINglkEt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.64
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010064.outbound.protection.outlook.com [52.101.56.64])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YB0TxkNt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.43
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012043.outbound.protection.outlook.com [40.93.195.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EB1606A31D;
-	Fri, 11 Dec 2026 09:23:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67EB1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92150606A327;
+	Fri, 11 Dec 2026 09:23:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92150606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aINglkEt
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YB0TxkNt
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kC/OgxxWkl08bBsBvapFOuZdJDpyApZcn/QFT6fsvab8Wtbm2rC6o8qVBG3jVszK0br+WtvjA1paJI+rxlgBi3JPDfGeDMkldGHUcrKxqwOUkTcU1HNZgopzUnn3hKc9TzCZEXVUkX6dAdZI9Ly9oAVIMgGCw39ZrI3BVTkw3/42Zo0HAkqiBxAEKaZ4KLVp9SKtZoSoHc1bU9DBkoDkxQg6cIkimqNmxmk9gtSX4ypaxi7bRDzHr8AdV491YttbHymaOI8rxXOE9Ckp84UcWbM78q9oLOH+rF8yWqGza82OUfCfGzXsZfN6veOxq9gLi6o0ex2iRYwlYt6kG2udHg==
+ b=QDsivNhLiUai8nAZRsbYlE2PAuvCNxWFoYrdpcZ8TbNqTCcrJoaYswn+fhSymriitPN9qCwz7nbkPfTWkg2Q6l7czy83e1h5r1nWHmePs3zPHN86Mjpa5xYlLry7VARt6JCshnQNzDFCKQAgpwiCE0N31tA7QvNUqMV5XYfVgNzFei5Jx/1qqLXI8C+0h6KA8mplCMp9NA9k46RJklcWpR3uC5S+NBvvGT56PFDRSkPFTjKYqmgrjJCQJn+lTR7G/tKvkhhUVByMDl3BNxW/pgJx7qnLSZZeE3YBQ7wfAoE4gXO63No/NzwJooplZuaJhiU2N8VgyJ8KmskT0ZqQhg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yFJRCYtCRkG/47JbfZLRBJwXZ5GbpoOUCf2YdN5/1vg=;
- b=anxTyUK/jZ4fm6uNHO5RPGSgUqgTNUM4il3/4aTSArLN9M704jCqdBszjV5UpmdRWUrCYMVFjRtnCLGtVrGT7w+rAJwCLcRo+tmgwjGZjQr5JWubGTkx0nOqz0P3gT6/a+1FSrmELA2Ain7WygrVr0oVQ2EAMXIZvwG9xUCB7HZ1Hnqyq1vJc2H0lf4DvM2y2LXJsZwgheCi43kxNX8LjOD5P1R9bnPUzLKPzxCzUpI9yqYvPSJEhJb1SZsCpmlbr6Id82jgPx/Bm3j+K+LKX71yYZ7Ozcbj+24SlLNYM5Tn1tuDfeLprXmZrwb63fD1Je3F5W2TganmGx28eYiylg==
+ bh=Z8sz0dLzzTj2rZg7Zv3AOF0U6Yq/X8heLua7b8nsqHM=;
+ b=atayTH4TgmaqgdN879h0lpb2umfN3nE6J2UpaCBmYWlsnVJr+DQQgaV0ocWpF1sTEFdK+aCs6l8D+yGtXnou8NrjqJRSFuT4vGDj3gtSh0TxMKqgEMZZ0gmeeOhXpBgGAhIaEuKQk/RS++J3jEBvraats9mFJKnP0HbF4uxQ0YrtXzU9HVc/EaXRwRsSFGOCikc6dEiYwdMydW0g6LByUXKnm34JA2n9A6fzsTutuE8b3iByHJfo3YiE1un86MmVuRP8gXoRem/g0NtxIjLZo/pI2LzD1kTQFWyz5Gn9nbUBOcXfPVl2lsfDhvQSQe0YfHOtKz+YOKZMosLrcbiHZw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yFJRCYtCRkG/47JbfZLRBJwXZ5GbpoOUCf2YdN5/1vg=;
- b=aINglkEteuewm7/CV2wY+onxcbfDJJ8VBF9PgsQeH/icRwKzyDDEDnRwLhE68O5LKCToJK2csznDqZ0/8sF+udOiO52VhxjBytcx/YoucdZnKfln+i2XhFt5TyTCDoqzxXhwMiUi3IRugNpbgWX5+ibScR7moG943reCbF6viUQ=
-Received: from MW4PR02CA0001.namprd02.prod.outlook.com (2603:10b6:303:16d::21)
- by DS7PR12MB6285.namprd12.prod.outlook.com (2603:10b6:8:96::8) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.13; Fri, 11 Dec 2026 09:23:09 +0000
+ bh=Z8sz0dLzzTj2rZg7Zv3AOF0U6Yq/X8heLua7b8nsqHM=;
+ b=YB0TxkNtYuKeS8zQKFFmPaA+Sawi7TPHcgomiJi691OmhXej40uqTh7tu5OhvBUNWv6EFAEhrih1IJsUKby6/BX0jtguUZ17iHtb8kRPXK2Wx9wizWEhAlaejJC6YDWYZAEF0AxctzfQUIztmaukFpl/LK69n9NdUetAVdYkJjI=
+Received: from MW4PR02CA0010.namprd02.prod.outlook.com (2603:10b6:303:16d::8)
+ by PH7PR12MB6935.namprd12.prod.outlook.com (2603:10b6:510:1b9::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Fri, 11 Dec
+ 2026 09:23:09 +0000
 Received: from MW1PEPF0001888D.namprd03.prod.outlook.com
- (2603:10b6:303:16d:cafe::91) by MW4PR02CA0001.outlook.office365.com
- (2603:10b6:303:16d::21) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:303:16d:cafe::42) by MW4PR02CA0010.outlook.office365.com
+ (2603:10b6:303:16d::8) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
- 11 Dec 2026 09:23:09 +0000
+ 11 Dec 2026 09:23:08 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -82,21 +83,25 @@ Received: from satlexmb08.amd.com (165.204.84.17) by
  MW1PEPF0001888D.mail.protection.outlook.com (10.167.249.164) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 09:23:08 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 03:22:58 -0600
+ 2026 03:22:56 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 03:22:56 -0600
 Received: from xhdipdslab46.xilinx.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 11 Dec 2026 03:22:56 -0600
+ Transport; Fri, 11 Dec 2026 03:22:54 -0600
 From: Abhijit Gangurde <abhijit.gangurde@amd.com>
 To: <jgg@ziepe.ca>, <leon@kernel.org>
 CC: <allen.hubbe@amd.com>, <nikhil.agarwal@amd.com>,
 	<linux-rdma@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Abhijit
  Gangurde" <abhijit.gangurde@amd.com>, Jiri Pirko <jiri@nvidia.com>
-Subject: [for-next v6 5/5] RDMA/ionic: Accept QP SQ and RQ rings as ioctl umem attributes
-Date: Fri, 11 Dec 2026 14:52:34 +0530
-Message-ID: <20261211092234.1169845-6-abhijit.gangurde@amd.com>
+Subject: [for-next v6 4/5] RDMA/ionic: Accept CQ ring buffers as ioctl umem attributes
+Date: Fri, 11 Dec 2026 14:52:33 +0530
+Message-ID: <20261211092234.1169845-5-abhijit.gangurde@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211092234.1169845-1-abhijit.gangurde@amd.com>
 References: <20261211092234.1169845-1-abhijit.gangurde@amd.com>
@@ -113,230 +118,305 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW1PEPF0001888D:EE_|DS7PR12MB6285:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4aab93b8-ef40-4717-cbb8-08df57685ee4
+X-MS-TrafficTypeDiagnostic: MW1PEPF0001888D:EE_|PH7PR12MB6935:EE_
+X-MS-Office365-Filtering-Correlation-Id: 94494406-ceca-44e9-aeed-08df57685ec4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|22082099003|56012099006|10067099003|261021123027099003|261102123227099003|261021121427099003|261026121527099003|261028144727099003|261026140227099003|261022105027099003|261021135927099003|5023799004|11063799006|261009223027099003;
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|11063799006|5023799004|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261021121427099003|261028144727099003|261021123027099003|261021135927099003|261022075727099003;
 X-Microsoft-Antispam-Message-Info:
-	mP2Oxp6CYmhgVQJaULzC/BRGjdjXexRzYCI/WQvLqykU2kDlHR3plDq7bB6qYEyuKX9ecGjDw2nX5q0a0k21Trq6ip/hA7542PN2o1KNqw4gwrs/PxKte5LvPbJ4YBuM21s1ZrH1JMAaOGaEqNEt1kfEnnULKvVB1WAQnVEocAAPWjRuvQHjC+B73wDfRisK5OJHHgAaEB5Yna0Nq+PwjVLxXrx1OqstVx4IjKLPUqkp0EBl08JrnkNgetw/etmZBT6qjbcz+dFN14qsPPNyEkIhqYKQSeIStthLFyQcKdkS59+E7guc3RGPhskdISbkqHgNxiOB4bxOZQV22h6UJs/iW/rvJcLQAkV8OuV0JJqvDGzspXb9NrCWNKQwIO8vJj6V2HEV3DhRM9YZR5ojM6CRDvx5dZr4EuMcdsXU/0a4wF5Utmm+ySZBqY0FyHAVluKzaOphuo6IgqDKGj1/+55acTYW57VTnZME5lg9jQ4y8w6DQKjUtsn3eUfagS6OWWIBBoiW/B9kAVll3Rj05mx0NTxBzYWiJmYmVWh3Ywzd1LAsmbgdACzRxNqeKMb8MCTmEh37WxaddS3flXjVAhLTbzEYRcgvDQSDUQ43Ha8qwuXM8hzLMCf+m/HbZorXVfsmwxucBHg7RmnMdZwnuHWh5Bo/ZnR/jJnGtJMjFw/8oPs82eS80nDoSWpHVBFzXIvsgUp0Yq9DUI9Dm5bObw==
+	K4eaTXDECD9wJmPdQ+lE+5Gyt/rkOSVcvtyeSPutzurFyC9YOg1cZt1W3Rw47D/ySRQVfngowgL3sa3NjpBe01kujnkEjFZXlG6pvE8K4e17EC/h5qe5vyNrOSDhCUOM397CRODxhj3Sy32Ct9E7SF9iU70ZnAcjcgSNJQQAoFcI4s62bY+PbsEB3UunVAQLWJaNzmHBPbrv+yQH1ajeCkXk7ngDWjNLuaNKv3StcXrH0CzvVMB3oIy7J8TwY2SsvNOJQaVV8EaJ4eSerqSjzX0fSQoIpouJ4S5uWSyt3q2EnxAo9gmXqhldUopH8p+aKh8bpTkZqZLuUQKl98FB2xdj3I/ewwWdiJc/7mUbK1PENWyKvQQx0SS92FX+cBD4Lwm/o5XmCEKEqa20aRQnRQgOai/49JDL1Fyae7/E3qgnYEDwfpqqBnZ9Gh0VcHhPw3N63Kjyqe1v8RYda85nFXP7gyyZPCzKs60Kzg+6yM0s9ffvhDRv+odYqXBjSzFgX6fTAfZqtY+HgZwwpyuGa5D1FEvlU5uIVI8fm02bYJNCbnnbMMwzmaOWAb4QzJtP02oyhD7lSrE4X0ED2U8tg/ELtWeJiclhMJug1CU/7T8LvBKYXoNHXYJ2DQzDB1zsounSMjrKM2vhQKfKpgVw6teX7zjFtQJG6Z1a8bfaIsF6saxLKpPOrjly8rq1xFceHW5109Q7JAOoDPqN/O7XAA==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(56012099006)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021135927099003)(5023799004)(11063799006)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(5023799004)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261028144727099003)(261021123027099003)(261021135927099003)(261022075727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	pKsPM0z/HlgkikmS2H4KEoVCQV5GJl4CGPuFy+Jw0TkltxfZzjdO/OmQ3o4OPm1WAYolurUsMHMehD1scTOxrnAyG24x4YbLdd+OdEKzM2e51FMyPAAsBNZjF8e3zjkjWfTgHMylxHEPo6uzgkXxS9JOaoTVUvjdCer+op+sVHejKZvfpSsUvOfg71tP4J8CXn2fcZpAzUmHVfezFtochvhYJFW0fCsUjSli7Ku0Vx1oeqNipGx+JRQaE7Rb58EB2I6sw0/MCaHVur3G9u7H7dsNH/XZkve2RgmoNrj3BwcHuRMdyQK/dtigLsUtd0QlTM7hzrJl1UrbR/gguaarirfjrLVbztkb+vkjY/XcEN8IGcH+GcpkzMM2rhBrbkyfIzrdLc6MYqVDvE1iMllrHTJqMYksC3fmfr4S0bD+E8RNwFSQLUMT2Mbk78gtJhO3
+	qotLo7KJpd8yauusCxBe+LaqM1O2qCDQ6u3/Hc3Hf4OcsGn3hnYjLMf808gyVXkUPe3kpJOChTtb4/0f0EsDXunfBGJaMPx2zB9kTd/mWXOAGHye0R4HkYzsirR9Aw4ANIkioe2bTAbJHfvZKGcfwElCXty6aeebzGlgFU2zO5N3wDtHRmW5OkwzyMqncdiD3//WWGSonJjedHnjQtTbh+dG0kOklVnQ1MMnmhg3lLXPTyhsIqAA7lqKQRYDUEZaVmoKW9l2S1m0X7tcsasYT5xaN8ufAOljjQQMDddajfucC8/cfzfZ5SyooTUvikeDJASg2Ffisf76RdnAyqY56GIAWAuvZZdM8nQiX2GaofJpYc4P7UC6AawgOPi/wbUeTK9RA7lFoalUGqZEsXYB2nffvW2PKwEztbQdSNtz8cFm0rDSbTEn/sOCdWv2v2WC
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 09:23:08.8826
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 09:23:08.6748
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4aab93b8-ef40-4717-cbb8-08df57685ee4
+X-MS-Exchange-CrossTenant-Network-Message-Id: 94494406-ceca-44e9-aeed-08df57685ec4
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	MW1PEPF0001888D.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6285
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6935
 
-Userspace passes each QP ring to create_qp as a
-struct ib_uverbs_buffer_desc on the core attributes
-UVERBS_ATTR_CREATE_QP_SQ_BUF_UMEM and
-UVERBS_ATTR_CREATE_QP_RQ_BUF_UMEM. Those attributes are already
-optional on UVERBS_METHOD_QP_CREATE.
+Userspace can now pass each enabled CQ ring to create_cq as a
+struct ib_uverbs_buffer_desc in a per-UDMA driver attribute, instead
+of only as a raw address in ionic_cq_req.
 
-ionic_get_user_q_umem() now pins a ring with ib_umem_get_attr_or_va().
-The core resolves the descriptor, so the ring can be a virtual address
-or a dma-buf and the driver does not look inside it. The qdesc address
-is not used when the attribute is present. Without the attribute the
-ring is pinned from the qdesc address, as before.
+Register two optional UVERBS_ATTR_UMEM attributes,
+IONIC_IB_ATTR_CREATE_CQ_BUF_UMEM_0 and _1, on UVERBS_METHOD_CQ_CREATE
+through ibdev->driver_def. Support is advertised to userspace in the
+next patch, once the QP rings are handled as well.
 
-A ring passed in the attribute must be exactly the qdesc size, so the
-page table given to the device covers the ring and nothing else. Any
-other length is rejected with -EINVAL.
+For each UDMA index in udma_mask, ionic_cq_get_user_umem() pins the
+ring with ib_umem_get_attr() on the attribute for that index. The core
+resolves the descriptor, so the ring can be a virtual address or a
+dma-buf and the driver does not look inside it. req_cq->addr is not
+used when the attribute is present. Without the attribute the ring is
+pinned from req_cq->addr with DMA_FROM_DEVICE, as before.
 
-As for CQ rings, a dma-buf whose DMA segments are not page aligned is
-rejected with -EINVAL when the page table is built.
+A ring passed in the attribute must be exactly req_cq->size bytes, so
+the page table given to the device covers the ring and nothing else.
+Any other length is rejected with -EINVAL.
 
-Access is 0, so the VA mapping direction stays DMA_TO_DEVICE. SRQ
-creation passes no attribute bundle and still pins the qdesc address.
-A QP on an SRQ has no RQ ring, so an RQ attribute on it is rejected
-with -EINVAL, like a non-zero RQ qdesc.
+The ring page size is still chosen by ib_umem_find_best_pgoff() when
+the page table is built, so a dma-buf whose DMA segments are not page
+aligned is rejected with -EINVAL.
 
-Now that both CQ and QP rings are handled, advertise support with
-IONIC_CTX_CMASK_CQ_QP_BUF_UMEM in the get_context response. Bits 1 and
-2 of comp_mask are already used by the out-of-tree ionic driver, so
-they are left reserved and the new capability takes bit 3.
+A ring passed as a virtual address descriptor is mapped
+DMA_BIDIRECTIONAL, because ib_umem_get_attr() derives the direction
+from the access flags. The core CQ helpers that map DMA_FROM_DEVICE
+only take UVERBS_ATTR_CREATE_CQ_BUF_UMEM, not a driver attribute.
 
-ionic_qp_req is not changed, so a provider that does not send the
-attributes still creates a QP on the write path.
+An attribute for a UDMA index that is not in udma_mask is rejected
+with -EINVAL. The kernel admin CQ path passes no attribute bundle and
+is unchanged.
+
+ionic_cq_req and ionic_cq_resp are not changed, so older providers
+continue to use the write command path.
 
 Reviewed-by: Jiri Pirko <jiri@nvidia.com>
 Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
 ---
- .../infiniband/hw/ionic/ionic_controlpath.c   | 49 ++++++++++++++-----
- include/uapi/rdma/ionic-abi.h                 |  2 +
- 2 files changed, 39 insertions(+), 12 deletions(-)
+ MAINTAINERS                                   |  1 +
+ drivers/infiniband/hw/ionic/ionic_admin.c     |  2 +-
+ .../infiniband/hw/ionic/ionic_controlpath.c   | 57 ++++++++++++++++---
+ drivers/infiniband/hw/ionic/ionic_ibdev.c     | 17 ++++++
+ drivers/infiniband/hw/ionic/ionic_ibdev.h     |  2 +
+ include/uapi/rdma/ionic_user_ioctl_cmds.h     | 15 +++++
+ 6 files changed, 85 insertions(+), 9 deletions(-)
+ create mode 100644 include/uapi/rdma/ionic_user_ioctl_cmds.h
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b0793bdcfbc1..49e4ef9509c0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1293,6 +1293,7 @@ S:	Maintained
+ F:	Documentation/networking/device_drivers/ethernet/pensando/ionic_rdma.rst
+ F:	drivers/infiniband/hw/ionic/
+ F:	include/uapi/rdma/ionic-abi.h
++F:	include/uapi/rdma/ionic_user_ioctl_cmds.h
+ 
+ AMD PMC DRIVER
+ M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+diff --git a/drivers/infiniband/hw/ionic/ionic_admin.c b/drivers/infiniband/hw/ionic/ionic_admin.c
+index 0ccd869ad8e6..67ce56acb4dc 100644
+--- a/drivers/infiniband/hw/ionic/ionic_admin.c
++++ b/drivers/infiniband/hw/ionic/ionic_admin.c
+@@ -575,7 +575,7 @@ static struct ionic_vcq *ionic_create_rdma_admincq(struct ionic_ibdev *dev,
+ 	vcq->udma_mask = 1;
+ 	cq = &vcq->cq[0];
+ 
+-	rc = ionic_create_cq_common(vcq, &buf, &attr, NULL, NULL,
++	rc = ionic_create_cq_common(vcq, &buf, &attr, NULL, NULL, NULL,
+ 				    NULL, 0);
+ 	if (rc)
+ 		goto err_init;
 diff --git a/drivers/infiniband/hw/ionic/ionic_controlpath.c b/drivers/infiniband/hw/ionic/ionic_controlpath.c
-index 37e012f0614b..c9fe95915aab 100644
+index ad821d91a468..37e012f0614b 100644
 --- a/drivers/infiniband/hw/ionic/ionic_controlpath.c
 +++ b/drivers/infiniband/hw/ionic/ionic_controlpath.c
-@@ -484,7 +484,8 @@ int ionic_alloc_ucontext(struct ib_ucontext *ibctx, struct ib_udata *udata)
- 	resp.udma_count = dev->lif_cfg.udma_count;
- 	resp.expdb_mask = dev->lif_cfg.expdb_mask;
- 	resp.rcq_sign_bit = dev->lif_cfg.rcq_sign_bit;
--	resp.comp_mask |= IONIC_CTX_CMASK_IONIC_FLAGS;
-+	resp.comp_mask |= IONIC_CTX_CMASK_IONIC_FLAGS |
-+			  IONIC_CTX_CMASK_CQ_QP_BUF_UMEM;
- 
- 	if (dev->lif_cfg.sq_expdb)
- 		resp.expdb_qtypes |= IONIC_EXPDB_SQ;
-@@ -2031,7 +2032,8 @@ static void ionic_qp_sq_destroy_cmb(struct ionic_ibdev *dev,
+@@ -95,8 +95,15 @@ static int ionic_pgtbl_init_ring(struct ionic_ibdev *dev,
+ 	return ionic_pgtbl_init(dev, buf, umem, dma, 1, pg_sz);
  }
  
- static int ionic_get_user_q_umem(struct ionic_ibdev *dev, struct ionic_qdesc *q,
--				 struct ib_umem **umem_out)
-+				 const struct uverbs_attr_bundle *attrs,
-+				 u16 attr_id, struct ib_umem **umem_out)
++static const u16 ionic_cq_buf_attrs[] = {
++	IONIC_IB_ATTR_CREATE_CQ_BUF_UMEM_0,
++	IONIC_IB_ATTR_CREATE_CQ_BUF_UMEM_1,
++};
++
+ static int ionic_cq_get_user_umem(struct ionic_ibdev *dev, struct ionic_cq *cq,
+-				  const struct ionic_qdesc *req_cq)
++				  const struct ionic_qdesc *req_cq,
++				  const struct uverbs_attr_bundle *attrs,
++				  int udma_idx)
  {
  	struct ib_umem *umem;
  	int rc;
-@@ -2040,10 +2042,17 @@ static int ionic_get_user_q_umem(struct ionic_ibdev *dev, struct ionic_qdesc *q,
+@@ -105,11 +112,26 @@ static int ionic_cq_get_user_umem(struct ionic_ibdev *dev, struct ionic_cq *cq,
  	if (rc)
  		return rc;
  
--	umem = ib_umem_get_va(&dev->ibdev, q->addr, q->size, 0);
-+	umem = ib_umem_get_attr_or_va(&dev->ibdev, attrs, attr_id,
-+				      q->addr, q->size, 0);
+-	umem = ib_umem_get_cq_buf_or_va(&dev->ibdev, NULL, req_cq->addr,
+-					req_cq->size, IB_ACCESS_LOCAL_WRITE);
++	umem = ib_umem_get_attr(&dev->ibdev, attrs,
++				ionic_cq_buf_attrs[udma_idx], req_cq->size,
++				IB_ACCESS_LOCAL_WRITE);
  	if (IS_ERR(umem))
  		return PTR_ERR(umem);
  
++	if (!umem) {
++		umem = ib_umem_get_cq_buf_or_va(&dev->ibdev, NULL,
++						req_cq->addr, req_cq->size,
++						IB_ACCESS_LOCAL_WRITE);
++		if (IS_ERR(umem))
++			return PTR_ERR(umem);
++	}
++
 +	/* The device is given the pages of the ring and nothing else */
-+	if (umem->length != q->size) {
++	if (umem->length != req_cq->size) {
 +		ib_umem_release(umem);
 +		return -EINVAL;
 +	}
 +
- 	*umem_out = umem;
+ 	cq->umem = umem;
  	return 0;
  }
-@@ -2051,7 +2060,8 @@ static int ionic_get_user_q_umem(struct ionic_ibdev *dev, struct ionic_qdesc *q,
- static int ionic_qp_sq_init(struct ionic_ibdev *dev, struct ionic_ctx *ctx,
- 			    struct ionic_qp *qp, struct ionic_qdesc *sq,
- 			    struct ionic_tbl_buf *buf, int max_wr, int max_sge,
--			    int max_data, int sq_spec, struct ib_udata *udata)
-+			    int max_data, int sq_spec, struct ib_udata *udata,
-+			    const struct uverbs_attr_bundle *attrs)
+@@ -119,6 +141,7 @@ int ionic_create_cq_common(struct ionic_vcq *vcq,
+ 			   const struct ib_cq_init_attr *attr,
+ 			   struct ionic_ctx *ctx,
+ 			   struct ib_udata *udata,
++			   const struct uverbs_attr_bundle *attrs,
+ 			   struct ionic_qdesc *req_cq,
+ 			   int udma_idx)
  {
- 	u32 wqe_size;
- 	int rc = 0;
-@@ -2095,7 +2105,9 @@ static int ionic_qp_sq_init(struct ionic_ibdev *dev, struct ionic_ctx *ctx,
- 		return rc;
+@@ -147,7 +170,7 @@ int ionic_create_cq_common(struct ionic_vcq *vcq,
+ 	INIT_LIST_HEAD(&cq->flush_rq);
  
  	if (udata) {
--		rc = ionic_get_user_q_umem(dev, sq, &qp->sq_umem);
-+		rc = ionic_get_user_q_umem(dev, sq, attrs,
-+					   UVERBS_ATTR_CREATE_QP_SQ_BUF_UMEM,
-+					   &qp->sq_umem);
+-		rc = ionic_cq_get_user_umem(dev, cq, req_cq);
++		rc = ionic_cq_get_user_umem(dev, cq, req_cq, attrs, udma_idx);
  		if (rc)
- 			return rc;
+ 			goto err_qdesc;
  
-@@ -2309,7 +2321,8 @@ static void ionic_rq_destroy_cmb(struct ionic_ibdev *dev,
- static int ionic_rq_init(struct ionic_ibdev *dev, struct ionic_ctx *ctx,
- 			 struct ionic_rq *rq, struct ionic_qdesc *qdesc,
- 			 struct ionic_tbl_buf *buf, int max_wr, int max_sge,
--			 int rq_spec, struct ib_udata *udata)
-+			 int rq_spec, struct ib_udata *udata,
-+			 const struct uverbs_attr_bundle *attrs)
- {
- 	u32 wqe_size;
- 	int rc = 0;
-@@ -2327,7 +2340,9 @@ static int ionic_rq_init(struct ionic_ibdev *dev, struct ionic_ctx *ctx,
- 		return rc;
+@@ -1396,6 +1419,20 @@ static int ionic_destroy_cq_cmd(struct ionic_ibdev *dev, u32 cqid)
+ 	return ionic_admin_wait(dev, &wr, IONIC_ADMIN_F_TEARDOWN);
+ }
  
- 	if (udata) {
--		rc = ionic_get_user_q_umem(dev, qdesc, &rq->umem);
-+		rc = ionic_get_user_q_umem(dev, qdesc, attrs,
-+					   UVERBS_ATTR_CREATE_QP_RQ_BUF_UMEM,
-+					   &rq->umem);
- 		if (rc)
- 			return rc;
- 
-@@ -2424,6 +2439,7 @@ int ionic_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attr,
- 	struct ionic_qp *qp = to_ionic_qp(ibqp);
- 	struct ionic_ctx *ctx =
- 		rdma_udata_to_drv_context(udata, struct ionic_ctx, ibctx);
-+	const struct uverbs_attr_bundle *attrs = NULL;
- 	struct ionic_qp_resp resp = {};
- 	struct ionic_qp_req req = {};
- 	struct ionic_cq *cq;
-@@ -2432,6 +2448,8 @@ int ionic_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attr,
- 	int rc;
- 
- 	if (udata) {
-+		attrs = rdma_udata_to_uverbs_attr_bundle(udata);
++static bool ionic_cq_unused_buf_attr(const struct uverbs_attr_bundle *attrs,
++				     u8 udma_mask)
++{
++	int i;
 +
- 		rc = ib_copy_validate_udata_in(udata, req, rsvd);
- 		if (rc)
- 			return rc;
-@@ -2510,7 +2528,8 @@ int ionic_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attr,
++	for (i = 0; i < ARRAY_SIZE(ionic_cq_buf_attrs); i++) {
++		if (!(udma_mask & BIT(i)) &&
++		    uverbs_attr_is_valid(attrs, ionic_cq_buf_attrs[i]))
++			return true;
++	}
++
++	return false;
++}
++
+ int ionic_create_cq(struct ib_cq *ibcq, const struct ib_cq_init_attr *attr,
+ 		    struct uverbs_attr_bundle *attrs)
+ {
+@@ -1406,7 +1443,7 @@ int ionic_create_cq(struct ib_cq *ibcq, const struct ib_cq_init_attr *attr,
+ 	struct ionic_vcq *vcq = to_ionic_vcq(ibcq);
+ 	struct ionic_tbl_buf buf = {};
+ 	struct ionic_cq_resp resp = {};
+-	struct ionic_cq_req req;
++	struct ionic_cq_req req = {};
+ 	int udma_idx = 0, rc;
  
- 	rc = ionic_qp_sq_init(dev, ctx, qp, &req.sq, &sq_buf,
- 			      attr->cap.max_send_wr, attr->cap.max_send_sge,
--			      attr->cap.max_inline_data, req.sq_spec, udata);
-+			      attr->cap.max_inline_data, req.sq_spec, udata,
-+			      attrs);
- 	if (rc)
- 		goto err_sq;
- 
-@@ -2519,8 +2538,14 @@ int ionic_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attr,
- 		rq_buf.tbl_limit = 0;
- 		rq_buf.tbl_pages = 0;
- 
--		if (udata)
--			rc = ionic_validate_qdesc_zero(&req.rq);
-+		/* A QP on an SRQ has no RQ ring of its own */
-+		if (udata) {
-+			if (uverbs_attr_is_valid(attrs,
-+						 UVERBS_ATTR_CREATE_QP_RQ_BUF_UMEM))
-+				rc = -EINVAL;
-+			else
-+				rc = ionic_validate_qdesc_zero(&req.rq);
-+		}
- 	} else {
- 		if (udata && (req.rq_cmb & IONIC_CMB_ENABLE))
- 			qp->rq.cmb = req.rq_cmb;
-@@ -2529,7 +2554,7 @@ int ionic_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attr,
- 		qp->rq.qid = qp->qpid;
- 		rc = ionic_rq_init(dev, ctx, &qp->rq, &req.rq, &rq_buf,
- 				   attr->cap.max_recv_wr, attr->cap.max_recv_sge,
--				   req.rq_spec, udata);
-+				   req.rq_spec, udata, attrs);
+ 	if (udata) {
+@@ -1425,13 +1462,17 @@ int ionic_create_cq(struct ib_cq *ibcq, const struct ib_cq_init_attr *attr,
+ 		goto err_init;
  	}
+ 
++	if (udata && ionic_cq_unused_buf_attr(attrs, vcq->udma_mask)) {
++		rc = -EINVAL;
++		goto err_init;
++	}
++
+ 	for (; udma_idx < dev->lif_cfg.udma_count; ++udma_idx) {
+ 		if (!(vcq->udma_mask & BIT(udma_idx)))
+ 			continue;
+ 
+-		rc = ionic_create_cq_common(vcq, &buf, attr, ctx, udata,
+-					    &req.cq[udma_idx],
+-					    udma_idx);
++		rc = ionic_create_cq_common(vcq, &buf, attr, ctx, udata, attrs,
++					    &req.cq[udma_idx], udma_idx);
+ 		if (rc)
+ 			goto err_init;
+ 
+diff --git a/drivers/infiniband/hw/ionic/ionic_ibdev.c b/drivers/infiniband/hw/ionic/ionic_ibdev.c
+index b4d4544bb7ac..e64c8e891f30 100644
+--- a/drivers/infiniband/hw/ionic/ionic_ibdev.c
++++ b/drivers/infiniband/hw/ionic/ionic_ibdev.c
+@@ -11,6 +11,9 @@
+ 
+ #include "ionic_ibdev.h"
+ 
++#define UVERBS_MODULE_NAME ionic_rdma
++#include <rdma/uverbs_named_ioctl.h>
++
+ #define DRIVER_DESCRIPTION "AMD Pensando RoCE HCA driver"
+ #define DEVICE_DESCRIPTION "AMD Pensando RoCE HCA"
+ 
+@@ -217,6 +220,18 @@ static void ionic_disassociate_ucontext(struct ib_ucontext *ibcontext)
+ 	 */
+ }
+ 
++ADD_UVERBS_ATTRIBUTES_SIMPLE(
++	ionic_cq_create,
++	UVERBS_OBJECT_CQ,
++	UVERBS_METHOD_CQ_CREATE,
++	UVERBS_ATTR_UMEM(IONIC_IB_ATTR_CREATE_CQ_BUF_UMEM_0, UA_OPTIONAL),
++	UVERBS_ATTR_UMEM(IONIC_IB_ATTR_CREATE_CQ_BUF_UMEM_1, UA_OPTIONAL));
++
++static const struct uapi_definition ionic_uapi_defs[] = {
++	UAPI_DEF_CHAIN_OBJ_TREE(UVERBS_OBJECT_CQ, &ionic_cq_create),
++	{},
++};
++
+ static const struct ib_device_ops ionic_dev_ops = {
+ 	.owner = THIS_MODULE,
+ 	.driver_id = RDMA_DRIVER_IONIC,
+@@ -376,6 +391,8 @@ static struct ionic_ibdev *ionic_create_ibdev(struct ionic_aux_dev *ionic_adev)
+ 
+ 	ionic_stats_init(dev);
+ 
++	ibdev->driver_def = ionic_uapi_defs;
++
+ 	rc = ib_register_device(ibdev, "ionic_%d", ibdev->dev.parent);
  	if (rc)
- 		goto err_rq;
-@@ -3136,7 +3161,7 @@ int ionic_create_srq(struct ib_srq *ibsrq, struct ib_srq_init_attr *attr,
+ 		goto err_register;
+diff --git a/drivers/infiniband/hw/ionic/ionic_ibdev.h b/drivers/infiniband/hw/ionic/ionic_ibdev.h
+index 8e7e52c9f492..6cf8bad98672 100644
+--- a/drivers/infiniband/hw/ionic/ionic_ibdev.h
++++ b/drivers/infiniband/hw/ionic/ionic_ibdev.h
+@@ -10,6 +10,7 @@
+ #include <rdma/uverbs_ioctl.h>
  
- 	rc = ionic_rq_init(dev, ctx, &srq->rq, &req.rq, &buf,
- 			   attr->attr.max_wr, attr->attr.max_sge,
--			   req.rq_spec, udata);
-+			   req.rq_spec, udata, NULL);
- 	if (rc)
- 		return rc;
+ #include <rdma/ionic-abi.h>
++#include <rdma/ionic_user_ioctl_cmds.h>
+ #include <ionic_api.h>
+ #include <ionic_regs.h>
  
-diff --git a/include/uapi/rdma/ionic-abi.h b/include/uapi/rdma/ionic-abi.h
-index ac48fcd19a4f..abfc4c1e6001 100644
---- a/include/uapi/rdma/ionic-abi.h
-+++ b/include/uapi/rdma/ionic-abi.h
-@@ -24,6 +24,8 @@
- 
- enum ionic_ctx_resp_comp_mask {
- 	IONIC_CTX_CMASK_IONIC_FLAGS = 1 << 0,
-+	/* bits 1 and 2 are reserved */
-+	IONIC_CTX_CMASK_CQ_QP_BUF_UMEM = 1 << 3,
- };
- 
- struct ionic_ctx_req {
+@@ -490,6 +491,7 @@ int ionic_create_cq_common(struct ionic_vcq *vcq,
+ 			   const struct ib_cq_init_attr *attr,
+ 			   struct ionic_ctx *ctx,
+ 			   struct ib_udata *udata,
++			   const struct uverbs_attr_bundle *attrs,
+ 			   struct ionic_qdesc *req_cq,
+ 			   int udma_idx);
+ int ionic_post_create_cq_cmd(struct ionic_cq *cq,
+diff --git a/include/uapi/rdma/ionic_user_ioctl_cmds.h b/include/uapi/rdma/ionic_user_ioctl_cmds.h
+new file mode 100644
+index 000000000000..98bb8d7238e6
+--- /dev/null
++++ b/include/uapi/rdma/ionic_user_ioctl_cmds.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++/* Copyright (C) 2026, Advanced Micro Devices, Inc */
++
++#ifndef IONIC_USER_IOCTL_CMDS_H
++#define IONIC_USER_IOCTL_CMDS_H
++
++#include <linux/types.h>
++#include <rdma/ib_user_ioctl_cmds.h>
++
++enum ionic_ib_create_cq_attrs {
++	IONIC_IB_ATTR_CREATE_CQ_BUF_UMEM_0 = UVERBS_ID_DRIVER_NS_WITH_UHW,
++	IONIC_IB_ATTR_CREATE_CQ_BUF_UMEM_1,
++};
++
++#endif
 -- 
 2.43.0
 
