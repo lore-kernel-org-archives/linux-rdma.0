@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.128
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.122
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796965972;
-	b=E6FbzsTSt2GkgvXeQfEyQR0lC/VQ2n3fxG3jV9qTlZ0gPNEr2ct3a/1fmFCWhqbeDICp
-	 Vki+Xwt/ZyPZDf18BCx1L+l0XXX5+ISU0eO9gt2SY/sjLN6uCdiMFFTh/AxFlm8LTxjUT
-	 3Drp0XThnfhrwDhl4yqThXL85nox8SlcmPKsYhqRjaL/xbSNWIak/OUJcwU4NI29qkRa3
-	 dXxqasams93BsfsVDj8VSx8pjL7+rPQy72hHolx4K2oROVT+/2QBzVgyXzCPPiHAAoj7D
-	 0y23rJc7RNWKQKVEAm3wkgzQ2dNwoW7nRWkqJVD6GQHRog7Q0w2OROffkG/abgQAkkA==
+	t=1796965993;
+	b=PqdEHwsvVCDpiT4Rrc6U7MqULKOERHswoTiJ3V4/VGwFoh6FvciT4On74OXZU7DdYlXX
+	 4NFkDRLHAQbr8G0aZQUa7NpeUhhZAa+4M5wBfmts9WhfVQwbMqHEzZZUx0ceOOtSpQSRv
+	 afaQWRvJ2BRboNC0FHgzGvVV4TOBMK+RyF9Ba+n4Eb30NAbnmal3fn0VmU7Jsgh9ranFK
+	 XJ/csPObsOxCVr1YnkxTgnE0c7aDU5+HWSFZtBPTVwJjllpnEu2GoVqogtKzc9krGzpnm
+	 PcEWNPUfqz+er+SusuvTCWOSs2slFR4hs3FUxHXj/1bFDJ0pGQJgNWNvzo0DZkA+ziw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965993;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
 	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
 	 request-id:x-ms-office365-filtering-correlation-id:
 	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
@@ -26,125 +26,120 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VSDVNNa0Ow9eu12eaFQBisGXCHWaMMz6IHbiLsNKDyY=;
-	b=Lcgaxyy5iFDCSYwlCVamtNE54ml2X7Pq5Ba+aPwJkcSagKiXRihfgkyKp6KzJfzcSMsA
-	 8IHSsM+2RAF/g2xNSWztaIFA2kPb6cexluTrOJaSvUSyGozMgg/MUf3vy5ZwOoPq9fCZe
-	 NNBAHyv+NC0TxyTZA8jRdoeBac6yCb9VKbPa/LfnN1I6++avvyrav1cZgETDWUkftbH6v
-	 Jq/FhnTwIXQwTcWG3cAt/C4qZi38bmvFtr5R2suAH1I3YYTPr+ZbyS+jX7b1pWOKa9oKa
-	 Hado++s65YLniqOwCc7m73BZW9VwRAmTgWaTmBWcPBeRMSiDC0hMK4Bk5d/JqIIfZcA==
+	bh=NaMzrbmo6bDlEm8NgWS3L5g6rbbU4+K5LqwsHNTzdcA=;
+	b=1mnlShnkf3CI9A6zLmjEhtJtcRfi0FoJSCZIbAW/Zqk3WWza8y1xb02a73b2i/FH/xq4
+	 PzXBEkoUn4nBFCzJWHYKRmSCyC3IncEOMZr7fergNw/DEP3paMjTw4YHjX9KqxOe+8ZM8
+	 kJjKInjeGPfIPW1uO+xLMS1h4tbgexYF+rJ1sZfdKSq3xEJ29XvcUuq0/LCLylIN7nPBv
+	 4TS4tOL1UtC1PK3JaJHxnc2uXAegNmF53jjFlWqHLT82j8s9j3/DQu1Dipgi2ZKtCRT97
+	 9M+RV9m7MlDHwTxBaiWIGnKXLlozD7YnDTA+pVcr3xoKFGMaRecaP55cr8n9CzpLb7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microsoft.com;
 	spf=pass smtp.mailfrom=microsoft.com;
-	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=eeD03Rw9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.128
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11023128.outbound.protection.outlook.com [40.93.196.128])
+	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=XuwJ7JCu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.122
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11020122.outbound.protection.outlook.com [52.101.46.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B59606A31A;
-	Fri, 11 Dec 2026 05:12:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B59606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BA1606A31A;
+	Fri, 11 Dec 2026 05:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30BA1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=eeD03Rw9
+	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=XuwJ7JCu
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gX6B1ErzL5aQKjBX2gWl2R6n1xYYI40gtne5VL0RYwwgYBjyQrgwS8r6XehEVhJjlHVhwdXczoZJhqTNYG+sCXeNVIP8gwr02dg4kLK7FJ+JoNUX5Q4vtfjJS0Kd53IzkavPOVKapqQLQlOSNc78O9lY0SAqDFGp+CTJKQbaj5oONrUMI5sNKyEcQl+S/1cK/c4aRILdIdMqP3Sr2Mcmaiyc4gnxaQEZ9VnsM6fZvyxApGBq3h2WvmuvH21qO2IHp4XWp0MajCCagpeHgYWJCxhXlpD5k8hOJQtghHDU07Qdvz3jFcbit2niVySFE8afxgQ/nNkQcjPRLMnnC7F7Fw==
+ b=dqSIJ9Gnc1p4G7ayh9mNtSBJVyx80evuiXV37bNa9hsNpSm+KblCfuxpCZSBupmShSa+a8Ab6u7kUhEaK6s5o6Rhid+gpTMWgIPN3SPfRVeIAASxgBwUdMKOmAL24uG8SjTIYBzuO0kFq1ZNMrMnnUMwWg0fNbUeEGlAe/8WmTRGydJ7PzvFydhRo6B/mmxsqlksGoxfuctN4I19inQACq39yZPIrD6y8WvcNHmIHhVvdhaFukNLVGWkbgBtptCHtT7G87UI32oLHYQaTvAfOds44WgrdgW42fU13C7/1Iau+DZkTqzts6PjEVeM4C4zY/XOgDrwXehJ8k3e4gPrqQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VSDVNNa0Ow9eu12eaFQBisGXCHWaMMz6IHbiLsNKDyY=;
- b=ocL4oeJkCYUawkIEnEtiIWxtOPZIHeTOC8NeWrtLey3CKPapV0xzY7jj/oBLIzRiRltMpQa37wOrHnlxITFaeeIEX2FODzmoF8dGj6pnZ1Cg4S1fK/lIxdVuX7ij8kJKdFlqWOpiKnTvHsEckqvLF7SJrgmn3u/GWZO/quyr/Z/cmMvakH04KjUMO+Unw/mJlbhIQ2mAhx03QvPIEoar8bvalEXWBOPnpD35Ul19xmx99SeZ6P+/EEVZ+KSRtiGDD4EtWoUBUnsPs/Nf3r8c6CBhcbI0+URx865O9GBR40Bhe8SpDap7fCA2jxUenO3PeMFX+DD0W3fiBh1Jln4/TQ==
+ bh=NaMzrbmo6bDlEm8NgWS3L5g6rbbU4+K5LqwsHNTzdcA=;
+ b=Tkq9w3oSTe+hupFh2f9dUOKFVo5uAskbTQddMKah2/rrYQZnxsOe8KQf0mGZ94sN4P1ht3APGEb8By0iFPNuv9XlShJY18g3oR42yfWtv0NdDkwEUXIsgGjspWyNbBQ8UA7JCyNP+Yv+7+PJDMGEJSmsdP8AHFiLAHIbHATb/SH5/jecWysCxtjMeIQfoLAjFDBRXygKH1IKc2Zude0rylOwdld+tmEK8Nj0OhbzQAAIXSiyep3EdTS0ueZc0AUm27deHzy+8bGRJVukLKzU2t01hXEzjvlAJcAVT2a5s/oyzkcc1RDSaZvER7SP2oKUWu0nJg1C+bJ8hihdkPJiWQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=microsoft.com; dmarc=pass action=none
  header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VSDVNNa0Ow9eu12eaFQBisGXCHWaMMz6IHbiLsNKDyY=;
- b=eeD03Rw9/8PjgoTBdgpYbvhDwJxg+DWJs8GuLJNmEYte3tO8izVpMRbHrKwZocyY4EofgHvA17nBspQKjZUoiNoAHukmlAUYeIAyxvSHXpU6pB3bbBK3KHoESkRaeaMvPbnA4AiAtgdVzPzfSmcByF6Hur7hbp2VFrzs9ALI3KM=
+ bh=NaMzrbmo6bDlEm8NgWS3L5g6rbbU4+K5LqwsHNTzdcA=;
+ b=XuwJ7JCu8nJQA9Lf7EdyYgQ8TGkc/RrPGkhBsWAhdtY7ySSDD+RYqVXrG+Awsv+G01wq+FIaNDMaL22ngOBZz8+jStPpGJC0JAzRD0T02cu3Wa4OcyPAY1/cg2aQt53BZHoYXefipNNTfhphXYOZsIIAkNukw8+TwBmNb0f7YJo=
 Received: from DS4PR21MB5909.namprd21.prod.outlook.com (2603:10b6:8:2ee::12)
- by DS3PR21MB5708.namprd21.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 05:12:47 +0000
+ by DS4PR21MB6503.namprd21.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 05:13:10 +0000
 Received: from DS4PR21MB5909.namprd21.prod.outlook.com
  ([fe80::ef4d:24cc:4225:c0ad]) by DS4PR21MB5909.namprd21.prod.outlook.com
  ([fe80::ef4d:24cc:4225:c0ad%6]) with mapi id 15.21.0731.000; Fri, 11 Dec 2026
- 05:12:47 +0000
+ 05:13:10 +0000
 From: Zhiyue Qiu <zhiyueqiu@microsoft.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-CC: Leon Romanovsky <leon@kernel.org>, Konstantin Taranov
-	<kotaranov@microsoft.com>, Wei Hu <weh@microsoft.com>, Snehal Sanghvi
-	<snsanghvi@microsoft.com>, Haiyang Zhang <haiyangz@microsoft.com>, Dexuan Cui
-	<DECUI@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Manish Awasthi
-	<mawasthi@linux.microsoft.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
+CC: Konstantin Taranov <kotaranov@microsoft.com>, Wei Hu <weh@microsoft.com>,
+	Snehal Sanghvi <snsanghvi@microsoft.com>, Haiyang Zhang
+	<haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+	<DECUI@microsoft.com>, Manish Awasthi <mawasthi@linux.microsoft.com>, Andrew
+ Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
 	"linux-rdma@vger.kernel.org" <linux-rdma@vger.kernel.org>,
 	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
 	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH rdma-next v4] RDMA/mana_ib: Enable RDMA devices on the CDX
- bus
-Thread-Topic: [PATCH rdma-next v4] RDMA/mana_ib: Enable RDMA devices on the
+Subject: [PATCH rdma-next v5] RDMA/mana_ib: Enable RDMA devices on the CDX bus
+Thread-Topic: [PATCH rdma-next v5] RDMA/mana_ib: Enable RDMA devices on the
  CDX bus
-Thread-Index: AQHdiS5DbNUzzuzLB06Fo0PbH1MSuw==
-Date: Fri, 11 Dec 2026 05:12:47 +0000
+Thread-Index: AQHdiDnkPX/CX5zG90+CPNqWf7FgAA==
+Date: Fri, 11 Dec 2026 05:13:09 +0000
 Message-ID:
- <DS4PR21MB59098E66B36C31CFEECAE04DBE532@DS4PR21MB5909.namprd21.prod.outlook.com>
-References:
- <DS4PR21MB5909177EA9D30209A0043DA3BE562@DS4PR21MB5909.namprd21.prod.outlook.com>
- <20261209184403.GA1849812@nvidia.com>
-In-Reply-To: <20261209184403.GA1849812@nvidia.com>
+ <DS4PR21MB5909E155F5458922C753F630BE532@DS4PR21MB5909.namprd21.prod.outlook.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=microsoft.com;
-x-ms-traffictypediagnostic: DS4PR21MB5909:EE_|DS3PR21MB5708:EE_
+x-ms-traffictypediagnostic: DS4PR21MB5909:EE_|DS4PR21MB6503:EE_
 x-ms-publictraffictype: Email
-client-request-id: 3099e550-505c-4f7d-ae58-0f6e690ad017
-request-id: b481b219-57f6-4240-028a-08df5745658c
-x-ms-office365-filtering-correlation-id: b481b219-57f6-4240-028a-08df5745658c
+client-request-id: dd8c4615-ca17-458c-ac6d-54e46e9db5d7
+request-id: 7d146f25-0bc0-4295-40f5-08df574572c5
+x-ms-office365-filtering-correlation-id: 7d146f25-0bc0-4295-40f5-08df574572c5
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|376014|23010399003|1800799024|366016|4143699003|11063799006|261009223027099003|3023799007|38070700021|22082099003|18002099003|56012099006|261026121527099003|261021121427099003|10067099003|261102123227099003|7146999003;
+ BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|38070700021|11063799006|6133799003|18002099003|3023799007|261022105027099003|10067099003|7146999003|56012099006|261026121527099003|261102123227099003|261021123027099003|261028144727099003|261021121427099003|261009223027099003|261026140227099003;
 x-microsoft-antispam-message-info:
- cgKQWzLKFqkhtn5geTAGs0U9aJ+f46cLoIAO5wrV9YYq3xxYEkXuSqatCUl+YnHcfbG7w6i5pEqa9YUg7/9AwO5bLhPiTZ3yMZf2g0CxkThEDYIXiNh0z1VE3lGND9wRa+SZN/bUXH8EgStgN5M7bFgFd7DdYyasaUC2Bws1sTcvVeYufGYbFmQmCL9iT7dg32wWoehO2noMzj4gBV4jP5uGjCVPjMMyFeCjxNjCGfedTsz1+EEjuqyBkIwf4SQd8+cAxsEsSgx3MefcnkChPKyMYmwNNAnZTpBtfrXVTXnVlsOyVUMUR8I6gJmygfGVSQE2Yz4bjf9tdbmZDjClCajvv2luySRk+NdnMfCxca/bj2h8zdEEDeAlZsB0I+vu9k//YshoSfkSjy0r+TV+2b9wUaCc+BarwCV60kqdX7iHjdIAY6WKCMAITDSiLKsmEkdgipP5dxuiS+vk2Z3sTNQ3vrxmGY4fgWM4RDXV7OhynsN8vQI/gdX6iP8fZ7ifvxDcx9qIkuQuRi001sb9B0Oj2YoLCUwYI9oAwj08XW7nM9bMJYGnx+P+RxiFyK6qUxDv3dIiCCBr/3wX8BiezjVdu+EHaRWiM6jenH/9MfG5YdE2FgqxDtFT0hLS38ZiTNou1CWTQweFJgAe6k39YPBtYAo6OMHX3DvafocGcVo=
+ yyHX0bLR8uIcOE5MyOFDqKtpT+hM9YglSpT8Am5265rJqtV8OAejZcV38xdB+j+Aqx1DWebXIiVwCFoCLB9zDukiss/qDb0K5lImhtbiY0TIO+QEkDmJsfzZ5Rx0mkRIfkyUmI9Q8ufJBj1dxccGaBdZCR43UjYGRDK2eqt44t0wh46uljf6OBOyjQgasuA9tyTRRgwZHHgKZgdnvNrfXC/86ol8hlSyX0+LH+Rp/1855tUYgeV5YPtso3ZODJ573i9NCtG3//o4+BqdrmwAgeOf6G6c5eBhuWAAt8DvCxa5/mCSLNYAoy3j4qNL10PrwVIxRtJI4MHME1xMFgOvZV/wvIqjBg4Lem473vGFwp10OeJzdCyTgGdL71c+84f0fgCLWZqGTBWdl2dxKbn1Q++t+EIqwUGLLKcTLpxNSD/u3Y/Z/W26SAzmK8gxenisLIO9kdXNPZi+hseH1XEqSqLDbWWCEUeIRc0nvwV1S63GApPTrUPmmVRVtTTE0SBwZB11WnhhKRSxCGKWMeA9Yww1oGs9MUPqqh/gqyoZvbPJgWgUSVFVOTXM2cDzX3kDAhn14lljnKZLL5/IolMLcsyLKoWXq2z4IQNlCF7Ks/rscpweCJg8m/IOYaiB647yiujtVRMiBrr2BmvhbCz60Sz61YzYgsXyE84mGIwNVYo=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(1800799024)(366016)(4143699003)(11063799006)(261009223027099003)(3023799007)(38070700021)(22082099003)(18002099003)(56012099006)(261026121527099003)(261021121427099003)(10067099003)(261102123227099003)(7146999003);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(38070700021)(11063799006)(6133799003)(18002099003)(3023799007)(261022105027099003)(10067099003)(7146999003)(56012099006)(261026121527099003)(261102123227099003)(261021123027099003)(261028144727099003)(261021121427099003)(261009223027099003)(261026140227099003);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?4Ywbrnvg9j1AtiTbmkfLzRa4BwW6j/+PaxpISicOgNPX/kONjhmMsqnhrJqK?=
- =?us-ascii?Q?4OMhHz+/1a0RY4gU8Oj2qsI9gKzwXPIdNjUuBDx/X7NcN2ZQsc7COwU7fOIv?=
- =?us-ascii?Q?EsSj8CbkaQCw5qpgu11hbzieMWxShL+iDNoqaGGl9DvN/c6tUXIWBYHb099j?=
- =?us-ascii?Q?l5BUyWkWGmBN9OQKuk+OwylynP4m6YxsuPiBS6zNuaX962UqZQJc3P3W37l4?=
- =?us-ascii?Q?dWYM5stixSJwIM1ruxp5EXMf+Nz37Bqt4mHaexYOl8kK4oyjKQYsERIz/NZi?=
- =?us-ascii?Q?uGlaZQT0dJ+0UePYp36YpN6xhIph4HeeHKDPOfY5hqa/3OVmQvqwbgNbiTZE?=
- =?us-ascii?Q?W9+h9y+qAG4c7TJ27zDUWun3VUfZXQVlu7S4qUqRdIk5b6Fmzspae7ujS/4F?=
- =?us-ascii?Q?hgebiR6wmr4cI5jsRk20dx7CQq/m1fGj5ZJV7/LW6enKBuPP7qw5tRNtPuNu?=
- =?us-ascii?Q?QWDSD6Waaq/n/6K7xg3RjLQsAsO+LJXYssTg8/wRFaSgz4SdABB+X6ojI3DW?=
- =?us-ascii?Q?10y3tkPFq2vAk9i2W2PrW+CePNy+0yiKyRCYOR3zHeY/9DY8B9D5BlnvlgbF?=
- =?us-ascii?Q?n4Qcove3GOi3yOcBRpc2GbJsaXK+dIFeaaaDrFZ9A7N2rxdoT2wi4S+YNoRu?=
- =?us-ascii?Q?kJB5FPmZ3yvuM4eLtFUWXPwQrE7NxTmuVxfq6+pKkVSp5NagEy7bWMdXBZoL?=
- =?us-ascii?Q?HCJy7AW7Uz2RrlkNgs07hkJscYjHCICzorpDb3ipMhAzmSKabQeCbmkd5PFC?=
- =?us-ascii?Q?ZftIE74C4ZO05M0K8/DhihK0/8BSk4S8clbybe97crXVYX4osKZsoc5+bs97?=
- =?us-ascii?Q?yhFR5weKqEC1SrNoC9Ki9SROcNK05dE0PTDRFsNsTuKDmNX++r1+0yzL8kZC?=
- =?us-ascii?Q?boyNco8HRW0MqSh87b6ydcJNxtw2T33l00HQSXhGu7y/FOkPD8HdGmdyBqGy?=
- =?us-ascii?Q?ZpT2qj9nsjRL1Dm7oWSvakfp/t2HAdtFXHv1DygqqOgwQyPH/yvwhRVBpoTd?=
- =?us-ascii?Q?nmU0/EiMxTVPKkF5hg3gy94GfAe+6xCZztfRmxUGtMIjafVnwNo42/dxlO1i?=
- =?us-ascii?Q?Ed/j9JFszQKPnSUiZcQYWAyySGaNvz7cUraJIMEdHBgyPMXGHdLhd/458qnJ?=
- =?us-ascii?Q?8RvKapqlTGSW3b4tuMnRyxW0yCFImH91SXLC07r1RbqTA/jZ6hDUcdPt+Kyv?=
- =?us-ascii?Q?67/7e7BQWXu7LegB/QYE2FkXyOXJzKMgq/JQ7xS0CIeyd+2Palu0mDnE2DK2?=
- =?us-ascii?Q?jN4mLqFxVg7krzXNLGM8hYC7HW2pb/KwJ+AdOy8riPClEUH4zLBv/HCyD5Pk?=
- =?us-ascii?Q?zLiBSK/RhVpCMY1GCY1NLrvHgaNyQcUaRD7S0Yn+WKW2aWHWO+PSneYVtJGE?=
- =?us-ascii?Q?6sDq2J8GTi1ihtHM6LuflgmVFn8ZHPdNBpN9E3PCWw4qkBpq69lacBGo4s0y?=
- =?us-ascii?Q?3RoRpWuFvUxtPDYZfaaXyeMxrrEveOgjUTLniDGGQc4e4QEf036sotr+RmSH?=
- =?us-ascii?Q?EgR3z6pjGlQd6mOHbJbrTUdVkPwskLwh0M8K4sYs8BuE92xyV9MDQjCyV7Uu?=
- =?us-ascii?Q?Zn7BJ+rRC000eoftHownPIWgFRdcsa8nIDL0myR7HlXcV1NH6k9vtFPLvQRB?=
- =?us-ascii?Q?BB3ylDIJbipdz5F11J49T31nIlpAkpkgAAD+xkXriQhs8dAwAOyURLuQI7gk?=
- =?us-ascii?Q?htG8aQ=3D=3D?=
+ =?us-ascii?Q?DYjHhKb+JvP3C9T9D0BqOW16a87rowhDxAOhep+AVB+Kg2DgAxXc0IVugNyV?=
+ =?us-ascii?Q?ErUTC3uX1lRrKX4lf/Zv61eeAbIYEvc6UEipVXJMKdwJunPGpQxkVikLcA3E?=
+ =?us-ascii?Q?lt8etu8jLARS2QYbMvTTjkZ28IdFMYijyQqtB4hZyEOJQPFrEkGbuL40Meas?=
+ =?us-ascii?Q?t0j5Dtn8hFKrBtlSHJ7KM3Kce4dnksjgkzcoc514X0qfHd00OaLRrCCfVS8K?=
+ =?us-ascii?Q?M8+mR2OKbErd2hPMq0eyL4KtnXejo7nDAqKTDIV6TtLIG7F7l2hw2UWNfLQA?=
+ =?us-ascii?Q?5voXnAXEfBOj6zcTBw8u0PnNoQuxcapxTrzWGw27GuImBNvTWX+gc8Myp4jK?=
+ =?us-ascii?Q?3O8hs4Ub6Ltg155AXSaBbdSaoKaPXTAZZdfiTX6re3hTGsHKlL4lcXf5YDyG?=
+ =?us-ascii?Q?ABQ2zZoSJLeMm5sSi9tMt7e2uClmUGayoPpG8xcEesHgKZdt9Zg0/shHmTBD?=
+ =?us-ascii?Q?TBAj0qnmEUzB1NjVRGXb3vTQoeiTqYRAwf3pjDcc1vuGona2KYL3KRT7pbpP?=
+ =?us-ascii?Q?hUbB+fz73+63nGsl138+9ESlyMf283Pry3QlMlYk1vFIT+yo91yVwxae6VcD?=
+ =?us-ascii?Q?8K1wCDd8D+mFN3Qu314Y69i1UCIhPyq6K96T0KNyf8ecO5QKfREEDjYA1RIk?=
+ =?us-ascii?Q?TNdaAHuIGg6/f17zKB3cg/paqzisNv3piN02IKX94hwl4u6WwAlPKUgdYOtD?=
+ =?us-ascii?Q?fCmEtz9rUD+ZerNlEQFXmm7ofO/0DNEKsp1TfQ7IQOBXtXhoMoHdFPt0CB/f?=
+ =?us-ascii?Q?TV+5pS/9mMgS07W6yiNJoyDpBDaGbFgsUlRvlv40nVAWK/Q22axRu61el1Mq?=
+ =?us-ascii?Q?bHDyd/KGORDpvdfEQCU2wcWGRO6ooOt/Nv5RRlKn27hL7BzELWNZRkZS5eeA?=
+ =?us-ascii?Q?+Abd5i+9ftykoJN1orR9KmA4hRYoSEZ2FJQQF/o8SBpcvBgdf1pCod/7CD2V?=
+ =?us-ascii?Q?QK849KYoy0x4fCa2ovg6kjSh3oGbrWby7Uj2G4Qb+EhMC4jaJKiE3WU3ytzK?=
+ =?us-ascii?Q?OuoR5aM208uoRgkFB8fUSYRuuIoM/OzGiE4AUYVOX6qYV8v0GNY5vbJvO9oy?=
+ =?us-ascii?Q?xEuZtHzl6yup8rCBNUhBS/w/tEhy+1sAwvxigk7Dgu2zMDaUHgwIl3ZiMHfO?=
+ =?us-ascii?Q?7dt0XXUlEKQiakemQxeQ/RjLf3wwATktPjOlio08VjhatMjAKZ/wruO/uRe0?=
+ =?us-ascii?Q?/SuhGP6FpvqIj/GkJTbZk7NNBUy3v/WHLIFCq84DzRlFEEnTYqfxOAKtipjS?=
+ =?us-ascii?Q?+wbhJ07CDdWrp0mGcSpoShyAkQQW6SaTRUVnud9fmCYiuNyTwksCSCZsr+7F?=
+ =?us-ascii?Q?4pk6q5B9UaFMkIfUkJWKu+cck5wihuTnk5MoBVtu2IIQ2Lq0f/pJnfGAatU7?=
+ =?us-ascii?Q?x+YCFyqxJZaf+eQ4PaV6DcRgiaZiLgD7i+KDdBAFRLuUiVud1XV+oug3C00g?=
+ =?us-ascii?Q?/E4QQMEE0if09p1pgrV8/MmpeRNSR1d73cW1e3ExkWCEO2dRr6kWeuyn0utK?=
+ =?us-ascii?Q?WMllzo+m0kJ/NP+y8s4PwdafAl3AnXEx9DfEaVJkFL2W9iKByV5HwZHCYIUh?=
+ =?us-ascii?Q?8xRE2Pmy5wddQdCWM+270B9lPAH86mnmSlYWJxPoqpHH2JSp7lVQf0AvPXlu?=
+ =?us-ascii?Q?tMs6J785pehERUkVL00YQAfsRATUZyjpOxalUlVH+gbpfZpZhnWQc0YVbYW1?=
+ =?us-ascii?Q?d3v02Q=3D=3D?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -159,36 +154,209 @@ MIME-Version: 1.0
 X-OriginatorOrg: microsoft.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: DS4PR21MB5909.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b481b219-57f6-4240-028a-08df5745658c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 05:12:47.7578
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7d146f25-0bc0-4295-40f5-08df574572c5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 05:13:09.9092
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: pJMdszIvki1u4MJI/eLsLdwXkQD/Kn+WCQudOAcK5YKtY6KUPNeepdw1G+qZiPChr1LVmKjbtIWgS5P2MgjfDw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS3PR21MB5708
+X-MS-Exchange-CrossTenant-userprincipalname: h5Np21tPwt6S9Zqofop+YbSbez7V9SJOhZr6dU5uQpNQQ6CaLZLwCyC7BeyDmz2j75KEF2StImbO2djuHoTHdw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR21MB6503
 
-On Wed, Dec 09, 2026 at 02:44:03PM -0400, Jason Gunthorpe wrote:
-> On Tue, Dec 08, 2026 at 12:45:30AM +0000, Zhiyue Qiu wrote:
-> > @@ -241,6 +216,34 @@ static int mana_cdx_gd_probe(struct cdx_device *cd=
-x_dev)
-> >  	gc->bar0_va =3D bar0_va;
-> >  	gc->dev =3D &cdx_dev->dev;
-> >  	gc->bus_ops =3D &mana_cdx_bus_ops;
-> > +	/* The CDX bus does not provide DMA parameters */
-> > +	gc->dev->dma_parms =3D kzalloc_obj(*gc->dev->dma_parms);
-> > +	if (!gc->dev->dma_parms) {
->
-> This does not seem right, if you are going to have your own bus then
-> it should work properly not require drivers to populate this?
+Enable MANA RDMA on CDX by depending on the shared GDMA core and matching
+the CDX auxiliary devices.
 
-I sent a patch so that the CDX bus provides dma_parms for its
-devices, as PCI and platform devices do:
+On arm64, ioremap() maps the CDX doorbell pages in BAR0 as Device-nGnRE,
+but pgprot_writecombine() maps them as Normal-NC in userspace. Using
+pgprot_device() to match the kernel mapping fixes the observed CDX
+lockup. PCI write-combining is unchanged.
+
+mana_ib_query_device() reads the vendor ID through to_pci_dev(), but the
+GDMA device on CDX is not a pci_dev. Both MANA transport ID tables match
+only Microsoft's vendor ID (0x1414). Report PCI_VENDOR_ID_MICROSOFT
+directly so userspace gets the same ID on either bus without a PCI cast.
+
+Set the 32-bit DMA mask and the DMA segment limits in CDX probe, as the
+PCI driver does, instead of in HWC IRQ setup. With DMA parameters now
+provided by the CDX core, this also keeps user memory registration from
+falling back to 64 KiB DMA segments.
+
+Co-developed-by: Konstantin Taranov <kotaranov@microsoft.com>
+Signed-off-by: Konstantin Taranov <kotaranov@microsoft.com>
+Signed-off-by: Zhiyue Qiu <zhiyueqiu@microsoft.com>
+---
+This depends on "cdx: Provide DMA parameters for CDX devices":
 https://lore.kernel.org/r/DS4PR21MB59094C0E7A9382C7A00C3BC9BE542@DS4PR21MB5=
 909.namprd21.prod.outlook.com
+Without it, dma_set_max_seg_size() and dma_set_seg_boundary() WARN on
+CDX devices.
 
-I'll send v5, which drops the allocation from the driver and depends on
-that patch.
+Changes in v5:
+- Drop the DMA parameter allocation from the driver; the CDX core now
+  provides them (Jason).
+- Rebase onto the current rdma-next for-next branch.
+- Link to v4: https://lore.kernel.org/r/DS4PR21MB5909177EA9D30209A0043DA3BE=
+562@DS4PR21MB5909.namprd21.prod.outlook.com
 
-Thanks,
-Zhiyue
+Changes in v4:
+- Allocate the DMA parameters with kzalloc on every bind and free them
+  on unbind, instead of using devm and clearing the pointer.
+- Rebase onto the current rdma-next for-next branch.
+- Link to v3: https://lore.kernel.org/r/PH0PR21MB5918CB654FDD560F4CDD96EFBE=
+4B2@PH0PR21MB5918.namprd21.prod.outlook.com
+
+Changes in v3:
+- Explain the CDX doorbell memory type and the source of the RDMA vendor ID=
+.
+- Leave the Kconfig help text unchanged.
+- Move CDX DMA mask and segment setup from HWC IRQ setup to probe.
+- Link to v2: https://lore.kernel.org/r/20261117182043.149267-1-kotaranov@l=
+inux.microsoft.com
+
+Changes in v2:
+- Allocate missing CDX DMA parameters before GDMA setup.
+- Link to v1: https://lore.kernel.org/r/20261103115032.736554-1-kotaranov@l=
+inux.microsoft.com
+
+ drivers/infiniband/hw/mana/Kconfig            |  2 +-
+ drivers/infiniband/hw/mana/device.c           |  2 +
+ drivers/infiniband/hw/mana/main.c             |  9 ++--
+ .../net/ethernet/microsoft/mana/gdma_cdx.c    | 47 +++++++++----------
+ 4 files changed, 31 insertions(+), 29 deletions(-)
+
+diff --git a/drivers/infiniband/hw/mana/Kconfig b/drivers/infiniband/hw/man=
+a/Kconfig
+index 546640657bac..51f920e7a0f9 100644
+--- a/drivers/infiniband/hw/mana/Kconfig
++++ b/drivers/infiniband/hw/mana/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config MANA_INFINIBAND
+ 	tristate "Microsoft Azure Network Adapter support"
+-	depends on NETDEVICES && ETHERNET && PCI && MICROSOFT_MANA
++	depends on NETDEVICES && ETHERNET && MICROSOFT_GDMA_CORE
+ 	help
+ 	  This driver provides low-level RDMA support for Microsoft Azure
+ 	  Network Adapter (MANA). MANA supports RDMA features that can be used
+diff --git a/drivers/infiniband/hw/mana/device.c b/drivers/infiniband/hw/ma=
+na/device.c
+index cdaada7f6e8a..02ef219339bc 100644
+--- a/drivers/infiniband/hw/mana/device.c
++++ b/drivers/infiniband/hw/mana/device.c
+@@ -259,6 +259,8 @@ static void mana_ib_remove(struct auxiliary_device *ade=
+v)
+ static const struct auxiliary_device_id mana_id_table[] =3D {
+ 	{ .name =3D "mana.rdma", },
+ 	{ .name =3D "mana.eth", },
++	{ .name =3D "mana_cdx.rdma", },
++	{ .name =3D "mana_cdx.eth", },
+ 	{},
+ };
+=20
+diff --git a/drivers/infiniband/hw/mana/main.c b/drivers/infiniband/hw/mana=
+/main.c
+index 75403e6bdfcb..faa5341a116a 100644
+--- a/drivers/infiniband/hw/mana/main.c
++++ b/drivers/infiniband/hw/mana/main.c
+@@ -574,7 +574,11 @@ int mana_ib_mmap(struct ib_ucontext *ibcontext, struct=
+ vm_area_struct *vma)
+ 	pfn =3D (gc->phys_db_page_base +
+ 	       gc->db_page_size * mana_ucontext->doorbell) >>
+ 	      PAGE_SHIFT;
+-	prot =3D pgprot_writecombine(vma->vm_page_prot);
++	/* Match the Device attributes used by the CDX transport. */
++	if (dev_is_pci(gc->dev))
++		prot =3D pgprot_writecombine(vma->vm_page_prot);
++	else
++		prot =3D pgprot_device(vma->vm_page_prot);
+=20
+ 	ret =3D rdma_user_mmap_io(ibcontext, vma, pfn, PAGE_SIZE, prot,
+ 				NULL);
+@@ -625,14 +629,13 @@ int mana_ib_query_device(struct ib_device *ibdev, str=
+uct ib_device_attr *props,
+ 			 struct ib_udata *uhw)
+ {
+ 	struct mana_ib_dev *dev =3D container_of(ibdev, struct mana_ib_dev, ib_de=
+v);
+-	struct pci_dev *pdev =3D to_pci_dev(mdev_to_gc(dev)->dev);
+ 	int err;
+=20
+ 	err =3D ib_no_udata_io(uhw);
+ 	if (err)
+ 		return err;
+=20
+-	props->vendor_id =3D pdev->vendor;
++	props->vendor_id =3D PCI_VENDOR_ID_MICROSOFT;
+ 	props->vendor_part_id =3D dev->gdma_dev->dev_id.type;
+ 	props->max_mr_size =3D MANA_IB_MAX_MR_SIZE;
+ 	props->page_size_cap =3D dev->adapter_caps.page_size_cap;
+diff --git a/drivers/net/ethernet/microsoft/mana/gdma_cdx.c b/drivers/net/e=
+thernet/microsoft/mana/gdma_cdx.c
+index 0d01e3d2f0d9..73fe97d06b7b 100644
+--- a/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
++++ b/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
+@@ -42,31 +42,6 @@ static int mana_cdx_setup_hwc_irqs(struct gdma_context *=
+gc)
+ 		return -ENOSPC;
+ 	}
+=20
+-	/* Constrain the device to 32-bit DMA addresses, for both the MSI
+-	 * doorbells and the data path buffers, and never widen it afterwards.
+-	 *
+-	 * The MSI doorbell address has to land within the low 4GB. The data
+-	 * path carries a second constraint: the device does not perform
+-	 * writes to the final page of the 48-bit IOVA window, and
+-	 * iommu_dma_alloc_iova() allocates downwards from the top of that
+-	 * window, so the first queue created lands on the unusable page and
+-	 * its event queue stalls permanently. PCI devices are shielded from
+-	 * this by the low-4GB first attempt in iommu_dma_alloc_iova(), but
+-	 * that attempt is gated on dev_is_pci() and CDX devices do not
+-	 * qualify.
+-	 */
+-	err =3D dma_set_mask_and_coherent(gc->dev, DMA_BIT_MASK(32));
+-	if (err) {
+-		dev_err(&cdx_dev->dev, "Failed to set 32-bit DMA mask\n");
+-		return err;
+-	}
+-
+-	/* The PCI path also calls dma_set_max_seg_size(), but that is
+-	 * deliberately omitted here: the CDX core does not attach a
+-	 * dma_parms to the device, so the helper would only WARN, and MANA
+-	 * never builds scatter-gather lists, so the limit is never read.
+-	 */
+-
+ 	err =3D cdx_enable_msi(cdx_dev);
+ 	if (err) {
+ 		dev_err(&cdx_dev->dev, "Failed to enable MSI\n");
+@@ -242,6 +217,28 @@ static int mana_cdx_gd_probe(struct cdx_device *cdx_de=
+v)
+ 	gc->dev =3D &cdx_dev->dev;
+ 	gc->bus_ops =3D &mana_cdx_bus_ops;
+=20
++	/* Constrain the device to 32-bit DMA addresses, for both the MSI
++	 * doorbells and the data path buffers, and never widen it afterwards.
++	 *
++	 * The MSI doorbell address has to land within the low 4GB. The data
++	 * path carries a second constraint: the device does not perform
++	 * writes to the final page of the 48-bit IOVA window, and
++	 * iommu_dma_alloc_iova() allocates downwards from the top of that
++	 * window, so the first queue created lands on the unusable page and
++	 * its event queue stalls permanently. PCI devices are shielded from
++	 * this by the low-4GB first attempt in iommu_dma_alloc_iova(), but
++	 * that attempt is gated on dev_is_pci() and CDX devices do not
++	 * qualify.
++	 */
++	err =3D dma_set_mask_and_coherent(gc->dev, DMA_BIT_MASK(32));
++	if (err) {
++		dev_err(gc->dev, "Failed to set 32-bit DMA mask\n");
++		goto unmap_bar;
++	}
++
++	dma_set_max_seg_size(gc->dev, UINT_MAX);
++	dma_set_seg_boundary(gc->dev, DMA_BIT_MASK(32));
++
+ 	/* gc->is_pf is intentionally left clear: this device uses the VF
+ 	 * register layout, and the vPort and MAC filter registration that
+ 	 * is_pf selects is not required on this bus.
+
+base-commit: 2813277c2da4f8fd3d25520aa4d6191512b21f72
