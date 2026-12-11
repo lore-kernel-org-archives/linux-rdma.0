@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978882;
-	b=VpmqfboV3cS71mPbugT2M8KeDF/GsdYyDSc4pq7u0K+3a8gh8QHgZ8uPT0pm907+z13A
-	 27+WWYa1/wYeHE/6ausbgrCN0s4tVdKoTdcEfz37eAzUB7JEFgVlvY26UTIAe3CA6sAnA
-	 xG5bHdhdt58gJInKA5v4KxEI4BOUBWsEYIJi1LdbGimPxIFnIUN0VSwANDdc0W9SLNfKB
-	 B6Hfq8c3vZcnqchqbO6NBj7nTvSuML6mva2l/hXOPjZa+ToECO3OW0614yoUjSxZKKjPk
-	 aBQIRoIe00ySdtIrna20HnC8oyDE1x6rv+RkYw62nrmXPBnAOnDiu8YbShf23j3wABQ==
+	t=1796979131;
+	b=M3eAgTOzhHZaygs9+u/aMo2xA/N4zrdeo+c+sjYKnGdZKp8uvWJfpHzQ88so50Fq8gmD
+	 qjMVfy8osexJxV72/Om5JbnQqNNeU5mSwtqNX++eywWJ4F1GKOpZO6KwOHEGznEqxx/cy
+	 kflcLdwM5d97oJMAVxV/pMNer8NjY+hlM8NlMtH+rEVQUOjxuuMgSQWHMaNdocX75umR5
+	 Vm9uyuQhU5mp2oCvvr6vM2JhgWN9dkMzu2ih0NTLGYc1wNprXSR1MlCdTNKtXlBjDWZVs
+	 zbrpv3ySS11qehq6F2ZbatRtk7qF0rGtcPr1u3au/mk3HPnY1B25Ee6BYWc7aSTK8Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979131;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pD+Wqvd4o1FmiCP50RYdv4b0lFNwBG+T66oSdOJvMFE=;
-	b=0ZSs1VmR3P6YSa8IQZSoYIT6JSqMt3S6BR/AceI1DKFqAxBoS8TK37Dus8b6hqPYc5kt
-	 6FPy2Qc+NUtQ95QIlaIAuzL6qzxKCdwRjV9x8FovMa3XO6NYICB+yMFeW580wBQK2JICP
-	 N8CHJ3rcT2wQukZxxPi/2NNrI35Jxrbqhm2uY4vJVDWHejr3bts9+Hygrmg91uCxFa2pa
-	 /Tpa4jBW2nKTzsaEyFDVJnBVJ41KMRhn+1/Tju9RCxUeerZm+kOBPwz8/s5OkkEvNm2iz
-	 AkTowlAx5kWdca+BMriwYTHIvmHsbLyGbPrIz3JzND3Y1dgaAfzlM7ceJ9itytfJJSg==
+	bh=pPJEyEUVX80eUiHw4czaOsmeqNLaCR0FOPEAJ6snh9E=;
+	b=EN9oYmkhdQuBDEiAst6FSLNBbv1NsoLjpoJ0ldSrs/nh625tCYec4DZ6DTvyuOtv1NOv
+	 mbgOObb4X2x4LJzuEgvXRxI6vZwBdgj8Q1H3oP6sQZT+Y/ZJZPzqSfsBqnx3iZfVhwSy3
+	 EO2xegGxV30+i7x+l0p29QT9cXU8Y7B9DfL8+iRSf9pk3/eSmHS3rJ4A8u6eoWFdmYJdn
+	 Dx89P6GF/TbM1eVqUnWmDGKLafcSLL5UPPQ31zm63kryy7TQMVS0KIdJe05a3VvNgP+xh
+	 PmzDNVEwc0v1pE9HtQX/lRpUnXHX9zBUVV03A0CJb2cyxgX11AxIg+v4tkB5/+i2m5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O5ws0L/+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sny/MSCe";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360A8606A68C;
-	Fri, 11 Dec 2026 08:48:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635AE606A330;
+	Fri, 11 Dec 2026 08:52:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5ws0L/+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A71301F0092B;
-	Fri, 11 Dec 2026 08:48:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sny/MSCe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B22C1F0092B;
+	Fri, 11 Dec 2026 08:52:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796978882;
-	bh=pD+Wqvd4o1FmiCP50RYdv4b0lFNwBG+T66oSdOJvMFE=;
+	s=k20260515; t=1796979131;
+	bh=pPJEyEUVX80eUiHw4czaOsmeqNLaCR0FOPEAJ6snh9E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O5ws0L/+DjeKyiIc1KccWjobtQjohoHaryYD9dIbRstwBSnyJBAhk2A/fzBBmVoZ6
-	 DaC+SKmKKfkZ5uzF20KO/wJfmOqdKetQvOkSKHNg+8s4+Me+TLWriDNGWdPVSdpoVg
-	 db9H0E25zSTtqhqUCwLazOZbIOBrSW8fRQvRLl8Nu2KQSX9GsBkSt61+Das30aMBZc
-	 Ikd4a06tz3qqNho+uBumttgRahMytaEGgJbbizGB+wklm4gutu9NeASuK4SltEd+aM
-	 8rV4964y7IvxU0R6ytv/A0XDjC2pmywO/pJPlNxqm/iv3XMwYsuVn+MgpgV8qfLjN4
-	 SYF5T1SJLL78A==
-Message-ID: <sashiko-outbox-262907@kernel.org>
+	b=Sny/MSCexfFo3NqbWAaQg8k5QW1pDwGOhqKj6ecxQ95QufpMSQeqRkUbi1djGBb+c
+	 cCu0H2wT14Ug13B8PSwjvQHi0kOJQlp5+XXSwiafdE1Y3eyjD9QFwH8dOlGKdYey8I
+	 SSzHo9jSEpanm+z3MY0Q5AMSPclCx/u9kulzpKuao610hR2cQzs96eVh4Un0LI0tBc
+	 Oa/15VzVtxx1PBadTYqB2C/cqCGNdLAiHCnQddV6gGmPAEu5iGdT09MWzT6D0z68xy
+	 ORzQvlkgwREvMK6MsQ1QcSAbbHDyeaZNIGXn2+pCDPoN5pxFZ5bSLU3duJJklkFAXq
+	 vFnPrFUoNwcmw==
+Message-ID: <sashiko-outbox-262923@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 15/17] vfio/pci: Remove vfio_pci_dma_buf_iommufd_map()
+Subject: Re: [PATCH 07/17] dma-shared-buf: Add dma_shared_buf_map()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alistair Popple" <apopple@nvidia.com>
 Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, kvm@vger.kernel.org, dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261211-dmabuf_shared_buf-v1-15-7bb2331c1de5@nvidia.com>
+In-Reply-To: <20261211-dmabuf_shared_buf-v1-7-7bb2331c1de5@nvidia.com>
 References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
- <20261211-dmabuf_shared_buf-v1-15-7bb2331c1de5@nvidia.com>
+ <20261211-dmabuf_shared_buf-v1-7-7bb2331c1de5@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -60,40 +60,98 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:48:01 +0000
+Date: Fri, 11 Dec 2026 08:52:10 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] vfio/pci: unused struct dma_buf_attachment forward declaration
+- [Low] dma-buf: commit message and kernel-doc contradict
+  dma_shared_buf_map()
 --
 
-commit 1b934be428107a66e0a23b68f800af2c48c0df15
+commit 2902a588d7675e3fac5cb20859c7cad9f42acf68
 Author: Alistair Popple <apopple@nvidia.com>
 
-vfio/pci: Remove vfio_pci_dma_buf_iommufd_map()
+dma-shared-buf: Add dma_shared_buf_map()
 
-This commit removes the private vfio_pci_dma_buf_iommufd_map() interface
-and its declaration now that iommufd maps VFIO DMA-buf ranges through
-dma_buf_map_shared_buf().
+This commit adds dma_shared_buf_map(), a helper for dma-buf exporters to
+map a buffer using a default type preference order.
 
-> diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
-> index 2f3fa2787737a..f5e9c1dff152e 100644
-> --- a/include/linux/vfio_pci_core.h
-> +++ b/include/linux/vfio_pci_core.h
-> @@ -256,9 +256,6 @@ vfio_pci_core_get_iomap(struct vfio_pci_core_device *=
-vdev, unsigned int bar)
->  	return vdev->barmap[bar];
+> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-share=
+d-buf.c
+> index 969703f1c47af..4c74f1b0bde3a 100644
+> --- a/drivers/dma-buf/dma-shared-buf.c
+> +++ b/drivers/dma-buf/dma-shared-buf.c
+> @@ -522,6 +522,63 @@ dma_shared_buf_map_iommufd(struct p2pdma_provider *p=
+rovider,
 >  }
+>  EXPORT_SYMBOL_NS_GPL(dma_shared_buf_map_iommufd, "DMA_BUF");
 > =20
-> -int vfio_pci_dma_buf_iommufd_map(struct dma_buf_attachment *attachment,
-> -				 struct phys_vec *phys);
+> +/**
+> + * dma_shared_buf_map - Helper for an exporter to call to map a buffer
+> + *                      according to mutually accepted types
+> + * @dev: The importing device
+> + * @dir: Direction of the DMA transfer
+> + * @types: Mask of enum dma_shared_buf_type describing which types the
+> + *         exporter accepts.
+> + * @provider: The p2pdma provider of all of @ranges when they are PCI MM=
+IO,
+> + *            NULL for system memory
+[ ... ]
+> + * Convenience function for exporters that can map more than one type. P=
+2P
+> + * types are chosen in preference to system memory types when permitted.
+> + * Exporters with a different preference order can call the map helpers
+> + * directly.
+> + *
+> + * The P2P types are for MMIO only and require @provider so are skipped =
+if none
+> + * is provided.
+[ ... ]
+> +struct dma_shared_buf *
+> +dma_shared_buf_map(struct device *dev, enum dma_data_direction dir,
+> +		   unsigned int types, struct p2pdma_provider *provider,
+> +		   const struct phys_vec *ranges, size_t nr_ranges,
+> +		   unsigned long attrs)
+> +{
+> +	if (types & DMA_SHARED_BUF_IOMMUFD)
+> +		return dma_shared_buf_map_iommufd(provider, ranges, nr_ranges);
+> +
+> +	if (provider) {
+> +		if (types & DMA_SHARED_BUF_P2P_DMA_LIST)
+> +			return dma_shared_buf_map_p2p_dma_list(dev, dir,
+> +							       provider, ranges,
+> +							       nr_ranges);
+> +		if (types & DMA_SHARED_BUF_P2P_SGT)
+> +			return dma_shared_buf_map_p2p_sgt(dev, dir, provider,
+> +							  ranges, nr_ranges);
+> +
+> +		/* MMIO is never mapped as a system memory type */
+> +		return ERR_PTR(-EOPNOTSUPP);
+> +	}
+> +
+> +	if (types & DMA_SHARED_BUF_DMA_LIST)
+> +		return dma_shared_buf_map_dma_list(dev, dir, ranges, nr_ranges,
+> +						   attrs);
+> +	if (types & DMA_SHARED_BUF_SGT)
+> +		return dma_shared_buf_map_sgt(dev, dir, ranges, nr_ranges,
+> +					      attrs);
+> +	return ERR_PTR(-EOPNOTSUPP);
+> +}
 
 [Severity: Low]
-Can the forward declaration of struct dma_buf_attachment in
-include/linux/vfio_pci_core.h also be removed?  Commit 96ce2aeb15bd
-("vfio/pci: Add vfio_pci_dma_buf_iommufd_map()") added it solely for this
-prototype, and nothing else in the header references it.
+Do the commit message and kernel-doc match what dma_shared_buf_map()
+actually does?
+
+The commit message and kernel-doc say P2P types are preferred over system
+memory types with fallback to system memory.  Instead, the helper checks
+DMA_SHARED_BUF_IOMMUFD first, partitions P2P and system memory strictly by
+@provider without fallback, and prefers DMA_LIST over SGT within each.
+
+Also, @types is documented as the types the exporter accepts rather than
+the mutually accepted types (importer types filtered by exporter support).
+Clarifying both prevents exporter authors from passing an unfiltered mask
+or assuming P2P falls back to system memory.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-dmabuf_sha=
-red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D15
+red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D7
