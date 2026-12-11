@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.60
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.4
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796988977;
-	b=dlxGSaqsRuHyWHXMXLrrRE9YVpPkeE4CEMuBMav/76LxuSSustbECVzlmCEMosIaiyj1
-	 SgId82qocIp5B6KgdJ/dzAcX+Qlh0Cj7nX9uvXb9Wri56iz/XztpN+osBFayIvH+tNQ63
-	 rf6JafUo1JtGd1i1EoN091/ZZ8twdSCAp4Yj0+U+ujhVpDCjn7ertwG0aThYVKYq3mMLb
-	 pC2qv31LK+IshldCBwBeBLzre8SvutVemlZC6a4uonm+ESrHjimrhtC3xFEG3kj0fVc/T
-	 hxB0amJtOghqqh5yseAk4yVHjFk4vgLL7KOkfBDb2BMgZfBUg46eIFulV+5Cl4bcHfg==
+	t=1796989514;
+	b=RMxEwDcu/etpgJloL4riYoR4cZKxHavxjyG/PHnKEp8KWhQW067Oq/foORbSgUqxdniZ
+	 usCA169mep2YYDL2xkKntJaktSohRVoyGsTw2xWFfpt/mIE/beLSk7vK+4OG73wf82BxQ
+	 l49skthOhlDQz1SBqDTdQZsRAPTMa/IYLq3gddJrCw3gCBM9UhplzFCcSUCxvoLLyzFxI
+	 jiSMAz7JazWmVt37PrjU7HQlqCV72NlALOmO6gYECtTxG3vIUITVzAdnwub/tOZWAQGoK
+	 xabAv6jrTb7c6TID/8oR0UIFZiFVq1aQ4Id/bcZXSEVOEPqC+zRfhzLLVx4ckgMBJ4w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989514;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,71 +24,71 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xyewBfA+7dWnqgHfe5ngIb2KNgzOARzScvMxD6RLdP0=;
-	b=azjyvmdt+vpsJ8QHsWGmuSsUasvsXTg/owTjKqD9NBt6F3/vgarG6RSE30XL2mJ9esCS
-	 f+JuKkDuXyqAF1XYMuU8v0TjaJtr2/VHFJ2nPsaHxW/EVxfS+MhUTCBycJ5XFVEM8c3Ao
-	 fv7eXkmOolCEW6rgW9lxAp8cbLHKF5mjeXMZ+92001XVJXAaX1b6a4imLI1F/l/VlUE2a
-	 ZGgpOJZ2XUQool/qd9/krSGHLzbNTm5lgd1yaDU+ByQEHqA9J0AdBsPQR5FAsh/XF24ir
-	 i3wTkfcQoPrK1p05ZVCY4L88VIoYbpk/rXoOoc6pwSnJpX0UfatBQXnOecQqhT50yRQ==
+	bh=49fdAb7Sq0qgzkJ0uqDNW+EYnF06hEBC/Sr3+sKOmiQ=;
+	b=zswaxBODBpfV1MrPX7fxAsnVB3ZfOi9XI0dismJob9rZqiv9Ds1EPMUybD5m31v//3Ej
+	 2BrUHd9+VHbl+R48Gss/IWHU3W5RD8JThH48dIGH1VZmax3HRU9G39CUO6eiMh68Iim1E
+	 zbWFee5sSAjYeXKBNdjzfZH4cnUx/Kull+5QWVTMVDwPtfCf6mTDFQXuSI3XfRjEUi9yW
+	 EKWs1S92p8cqystPJxjjnhnD8MdBIPu9XpOiTZydT28Os+MfiEUodhzJd8b86L1G4AEsr
+	 9rVZXRS48U9wU2aAGPfnsziOigtXlr+CvUnmmQjorbY/rQaLxlwSyB8B60ewHcIHwgw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="SSyLM/QX";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.60
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012060.outbound.protection.outlook.com [40.107.209.60])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vGdAQMMF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.4
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012004.outbound.protection.outlook.com [40.93.195.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23ED8606A31A
-	for <linux-rdma@vger.kernel.org>; Fri, 11 Dec 2026 11:36:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23ED8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04960606A31A
+	for <linux-rdma@vger.kernel.org>; Fri, 11 Dec 2026 11:45:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04960606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SSyLM/QX
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vGdAQMMF
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tk4NVHxfFSP6x72SNTYaSPXHcAHdxT/tw2xSLsEylqafIl6vLSusYfN7e2iNvt1mSGPRft8BMdVQe931jhW3avYqG2svCEYpTzKPX2zFkNv2Qp+SKiq+SMF4YF4wF4tKgURvocrovW9LqegicbLNZSKkeOpkCj+ViZOxYYzjR7yXXWTsJ2XBGlj1R5fYgKrUsE4JgjkN179I4HEJ3nuJQ7eDA7GRhELKd4TfOkIU2Yc6pV4lvWC1/YBfVpaRUAy37t3qiYJIUSPvVInu9dB3f7gUy0+RU5WG3l90PWWZZQsw5fTtV4+7UZBSGVz9n8rb/B5OXI7Hej8HpGn1O75DZA==
+ b=K+mfOchi39kVe6hkT/h4JzDWc+AsN4v6QmAnatpYMvqmsu5TvMUwyuDXY5Cyd688oqpwfLVatLhz/dWej/EnBls7Y8wofiw4aoJh/4WgVvpfWTDLddei3xFWpTifAx6jfxKQb5KhaoANHxbmAOZ1N6UJmMJeAdz3V4xyxODExBshfDMb5TUzSajavtSaCxZfZnlMn9Y3/TC8f2a2d+0jFXaLKQfNoxdXZHktt0H+5bznQLL4oTqgjZ3qAM2XMPManxOocpeuCTIKltzCLOe/GnHwvB3aQpArgNVbWprrKMRDgBR1JqsaelwUJAEdI6G8RA2rqstW1uu98IvdyHUxvg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xyewBfA+7dWnqgHfe5ngIb2KNgzOARzScvMxD6RLdP0=;
- b=hFW2H+9Joh3ywdzyAEk2cuhzfDyvAxP+u3SBsWPKbnnt5NZGTq3wmtqKauaTphxFhDmv8yvxTKEX3TRaDEi/ncvrIapDM5odSddTFLQ4RJWcz0S0mFT0u4yhWNfe8FdZE/y7ua+4hxL4Dh9qLZbE4mJIJ2PAd1gDJWT4IUrCsEUo2zvdFGzEGNXCY9ut+YKGT6J3qgbzocfoMyRhp8i5OhiFBej20gDiQeIhmJmG/SchUFmsDcLU1kCjQgVKba8rDsWrZtMWqO4Nu02vrSdLFOEzTNwDrVJQ/StuBI5UQ4DYm5bhfAwjKkOfhpApdv29YXr4l6DHK8GciO2/51iL4Q==
+ bh=49fdAb7Sq0qgzkJ0uqDNW+EYnF06hEBC/Sr3+sKOmiQ=;
+ b=VwLA5QTNjPuTNELRi3VZQxnbX/x5+GaLfIV7xVE4ttldj2HcUI8pZDapkbjEXEwrkQsmr5wi2y3FJv2BFi8ZEbS30R2YPYcvGwPzCAxtiYXHEDN5o2RmsY8r9qwZbuDmQp/tI1Xy5ogGLFibEynxt1ipFCZfPWKwmiiTca04dhyoPoxBj/rLdWDQ4PTRQE3LvUxoSUh1pbKMRqpUQKdnBuC5kNyCGjowftO+co1yOcsZtLOTWCS5CqxcmXeGDEoTQlkMTLllrKqAO/UG+muP/6N8nnDn9UqMvdVqr4GWUl/wG/sEFtO5h5piwnVPQRgD7sCNbhr6lL15Bd7DiLbmSA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xyewBfA+7dWnqgHfe5ngIb2KNgzOARzScvMxD6RLdP0=;
- b=SSyLM/QXajrVwnBTDFkaoDzkdo7phFxrQO+Kjo9N/k0t9vhPJW/tgP++i2sObqJEtwjh7nWq1SdjOhYDTm2BcayVSoaYPKs6xf6ydqw8epqEW84CK7EVt4eoEVSdW+wFYpeoX2id63MCMY4PgClXw1YQGg+r4l9rtEZdCfpB0DQ=
+ bh=49fdAb7Sq0qgzkJ0uqDNW+EYnF06hEBC/Sr3+sKOmiQ=;
+ b=vGdAQMMFGzQnbfjjVwmEcLcp0rz+GKJLbSirFEFsSkd7KmlBWECwCLQsD2qzXzliRCgAV7eD1uakF6bXVZ1pyOUhqvJp77CkpovuUbUzU/qWR6zi+6Yx05xmQJNc/JQjcOX2Nmg/sAzs8uKfu0rXHVcn2bE9SIC6uMIMXQ5VGd0=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from DS2PR12MB285917.namprd12.prod.outlook.com (2603:10b6:8:401::20)
- by MN6PR12MB8472.namprd12.prod.outlook.com (2603:10b6:208:46c::21) with
+ by SN7PR12MB6790.namprd12.prod.outlook.com (2603:10b6:806:269::15) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
- 2026 11:36:14 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 11:45:10 +0000
 Received: from DS2PR12MB285917.namprd12.prod.outlook.com
  ([fe80::d806:374a:b7:10d9]) by DS2PR12MB285917.namprd12.prod.outlook.com
  ([fe80::d806:374a:b7:10d9%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 11:36:14 +0000
-Message-ID: <1d5ad51a-5d8a-9f0e-1347-ca8958293825@amd.com>
-Date: Fri, 11 Dec 2026 17:06:07 +0530
+ 11:45:09 +0000
+Message-ID: <ec6dbfb6-a36b-f6ca-e80a-a1d3600ef8b3@amd.com>
+Date: Fri, 11 Dec 2026 17:15:02 +0530
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
  Thunderbird/102.2.0
-Subject: Re: [for-next v6 2/5] RDMA/ionic: Use ib_umem_find_best_pgoff() for
- user ring page tables
+Subject: Re: [PATCH net,v2] RDMA/ionic: sync the query QP buffers before
+ reading them
 Content-Language: en-US
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org
-References: <20261211092234.1169845-1-abhijit.gangurde@amd.com>
- <20261211092234.1169845-3-abhijit.gangurde@amd.com>
- <sashiko-outbox-263083@kernel.org>
+To: Thomas Fourier <fourier.thomas@gmail.com>
+Cc: Allen Hubbe <allen.hubbe@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Andrew Boyer <andrew.boyer@amd.com>,
+ "open list:AMD PENSANDO RDMA DRIVER" <linux-rdma@vger.kernel.org>
+References: <20261211094810.26587-2-fourier.thomas@gmail.com>
 From: Abhijit Gangurde <abhijit.gangurde@amd.com>
-In-Reply-To: <sashiko-outbox-263083@kernel.org>
+In-Reply-To: <20261211094810.26587-2-fourier.thomas@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0188.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1ac::8) To DS2PR12MB285917.namprd12.prod.outlook.com
+X-ClientProxiedBy: MA5P287CA0173.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1af::9) To DS2PR12MB285917.namprd12.prod.outlook.com
  (2603:10b6:8:401::20)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -100,148 +100,136 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PR12MB285917:EE_|MN6PR12MB8472:EE_
-X-MS-Office365-Filtering-Correlation-Id: a10dbab4-4dd7-4251-79fc-08df577af662
+X-MS-TrafficTypeDiagnostic: DS2PR12MB285917:EE_|SN7PR12MB6790:EE_
+X-MS-Office365-Filtering-Correlation-Id: 237a7b18-9bff-4d1a-d6c9-08df577c353d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|22082099003|18002099003|261022105027099003|261028144727099003|10067099003|261009223027099003|261022075727099003|261102123227099003|261021121427099003|261021135927099003|261026140227099003|4143699003|11063799006|56012099006|6133799003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|18002099003|22082099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261009223027099003|261021121427099003|261021123027099003|261021135927099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	u/9A9wdmL0k6LIiiASK4AjuFjvPMgdkGGYeQpD8KKhNRD8hUmhwwTMlJNT9Q4ZDLjiSvImsTGQrpyqEUExrZ7z2k4Z0bq4DDUwku+TB0J3H7Zerg1aSuIp7U3dHgvT0NEo84hBY/YUgFv/nGNvRo57UqcUau22UIqsXGKaFWuRvG8t6i2TAZ9BhScN5mL/jVskELks2iMLT4QBuW3lX39whcrP/tbNdhmZSITQmCiNTwwPCD54KeqMuQQ4N1qjLvVGS7WdFwN+0h3jgICYz5HNnqH+2viqAS1/BcxtyJ19MvpKpIlgzc3EKo2FyEZ519cZYTtvy1YqjX+miJngWgzkQg/g2nQ1Cy5UapcZNkNdAhymu1cdAoP++o3R36cRGVV383SxfuknVwGyzMUg3p+Egd1AYwcs9uK13/0RBoRcW4LCG0ruIcVC5hPn41vLnHvCqIkzzz0oMOezmEo/BlBBdDlx0FwL7eUyHd4iTpw65vbHim6J2zFikzv6/DCH0Pq0OSyyMidboAMQSK+2aZ/aGUz2YD+y7LofIxxHR9TOxb0AdjHycJTBMsHXk0GMAdLI26qf584QzxnGvSDp4gBz4ZpdRI7SozaXGuurJRjm6tNJQt8rT+azR047w9m9NsZ3HZv6MkcjgHHWEtsDJgk1SNvpZIxhJQqWzXXYKP3pE=
+	Yy0NDYJZn/fLTiasOK0bbd1PTvlioRcgavB2bmuW1auQVt1+TPwjgdZ1Zc2Jg2XXsoWM4/V71xdKZ9MyZ5qBb0vyxggEgQExI+YMUDy0B/4HPI6oQJffU8BpoZXxam9B6Jcz4AstU2/BvyCGR1qxb5e/cADY3pX1R9uDAjBtpiH6XthsTyXa0wmbmHS9oX6Loa4TxE1THpab/bnZcclMYhMWnF6qGS0ctdrcykI0Bis+5gdOJ74AEIoyNIn6r0LxUGkHQHKFsHyCYmjb/JFGElPkRL9yJDedA2quXMk5OMJUL/HQfof/uZTHMWrOCQ1V2GgrJDrSC2eoXXIZu+Az5Sskph2P1Z9uUimLdTSLO+rvZqjsOf1v86mCa+bF3g+6t8Fde/gdIqNTZdJ8WsHk+/fJ5ZI5iJc7ptTl0p8rbErE0bZfCuaS6ijqEO4RiRMfN4dZTN8Qnw7nWG0byTXjPCjyCH0E6aesIwBHlc/6fV2ZGH5TtyY5ItfkDXzhSEm7LJSQ+FQ8Fi/B4IfvqzPjpvKAXnq3RcrVtGOVK170HQyEmBSz1NcuoNMC89TZgWNiGkKanyZikjMOt/VP2ugsLhqo6MRaR/pHzsWk6P8ZaFpKDGcz94JH8UXSBjBeNhQ8Spbo1aCHBgdg0xgxoRs/AurNWJQM+teU0FaM2E6HzSY=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS2PR12MB285917.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(22082099003)(18002099003)(261022105027099003)(261028144727099003)(10067099003)(261009223027099003)(261022075727099003)(261102123227099003)(261021121427099003)(261021135927099003)(261026140227099003)(4143699003)(11063799006)(56012099006)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS2PR12MB285917.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(18002099003)(22082099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261009223027099003)(261021121427099003)(261021123027099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?K1o2RVZTTkllT092Sm02OUtxeXlWSFY4VUtpR09IbGdLbU9uK0hZVEVPM1dD?=
- =?utf-8?B?MVNVNjNmMG9mM3NuZklWNlRKeWUxalFRTTNQVnJRQ2lMazgyQmJsL050Umth?=
- =?utf-8?B?bDh5VVhBcEpwYUZIM0Q3OTZlREpIcU1NbTF5R0x5N0JPSm1McG0wcGROTEsx?=
- =?utf-8?B?bDByZFVOd1VuNlF4L3l6amZIOVJFUld0NllzeGNWUUFWVE1LTHpOWHlPVnB1?=
- =?utf-8?B?Q0twYmYzWjlqaDJkYTh2Y0NLbldvY1p2WjY1NXpaV2FkQ2lmT1ZObGc4R0lL?=
- =?utf-8?B?Z29sNTI1MzkvRGhTV2J2OTA5dUtTSnZ2SjdFWkE0NDZRcXJYR1ZyWGlSMUhq?=
- =?utf-8?B?NmdBaTI4SFBwSS9aU0t0d0xxZ3d1Tm5URWVsNUpsVlB0S1k3S09YdWlRMnVm?=
- =?utf-8?B?V1BZL3RQV0JrMnhJOUtXcnA4eXkrK3FqMjFGTDVoM3gvSzk3Qkt0VC9nK2Rw?=
- =?utf-8?B?TEk5NS81VjFCR2hSb0hXaGE0VUhiRjUwTHBKQm4ya1NrdFduSTVQMHpWbGpt?=
- =?utf-8?B?M0ZGbjNXbXJSUUVpTHBsT1RKRFBPOVJjWE1PLzEyRmNlU2wzMlo5R25ITWJD?=
- =?utf-8?B?YjNJUDJuaVJqcmZZWll2SGRmWktwSVBhSmNUYm5GTDZoWGtjbkk3bHViMW9a?=
- =?utf-8?B?djZpakNVNTRNOUgxd25HMnZtc05BcDI3ZGJHRGxIeTVMTWcveVJuUUcyUEpH?=
- =?utf-8?B?bSt0MThOMzFjbzBYd3EzSitqTWZldWp3TVRNTHlnUVJZS0lWRmhpaUxjS04y?=
- =?utf-8?B?TDl4MDErRXZFc1E2a0lwanZYUDdxK0YrRk1iMXRHcTBMUlFnNlBVblBQc3lN?=
- =?utf-8?B?TjBNMUc4OEI0YVNnYzdxb0Eyd1BrTm5VNkpvRzFsQmdzaG54RHhpSVVsRGhS?=
- =?utf-8?B?NDVubG1nbS8wd09vb2gvbUc2WDhuaUNta1NTRmJmbUNBUFRZVVdSMm5pZlpC?=
- =?utf-8?B?d2J5cjhhTEkwd2QzN0dpYVhleWROemNib0NlNzFlaGdyd2pvRGR5c0lTZlZ3?=
- =?utf-8?B?cFFFYVU3UHhwN2NHTVBuTDVZdlFDdEw2QWRORFJCWFZFOUljUlc0NDd0NUJl?=
- =?utf-8?B?MndNWWtJaXJrc1VESmNDZGNEVXI5eW9YNmRsZnBFSGE4c3VxbHF5TjIxN1lS?=
- =?utf-8?B?N1BkNitTQzhmWXp1ZEVUVHVCT0ZZc0NPK3YxTW9wcVd1Sk4xV3ViM3FSWUZG?=
- =?utf-8?B?SFBaUGcvV2ZnY0FSZlZKakJZTGNqY1BLZ0d1b0llalFkemNtbWx1aDNPdG5D?=
- =?utf-8?B?MnQzMUUzRkJYWTVQbFZlSmttZXhJbjBNK3Vmd2wzbUU5UCt2cGY3SDFUUXBq?=
- =?utf-8?B?SHhEUEJLNWtGSldUZDlpQ3RSSzNmVWNmMzUwemQyV2Q5VlR3bTlwczNJTVRa?=
- =?utf-8?B?dUJ0cnE1R3dOVUgxLzJmQ2JOeWR5TTN1cTg1VWJxQUluRTBqZjVjcVBpVWI2?=
- =?utf-8?B?NXpyTktPTXRIYXNRTEJ6NDNzaHZIdmUvck5kNGNWZm1sNmFhYzBhcTd0dkdM?=
- =?utf-8?B?Mm10bXJ4Y0pPMW1PUFoyc1dxWDFqZnFIUjhLTFZJSksyc0xoVlh2RHNCZmow?=
- =?utf-8?B?TDNWRTZneVAvR0pDRDFKY3lpSnRXaHB4ZENadGttbWRpNjBONU1QdXNWOVhu?=
- =?utf-8?B?c3gxTjZlVVdNbGxtMTZ4ZWJaMy94WFpCZVd3cnRpdTkrTVNIR1pPNEFEVG0z?=
- =?utf-8?B?QkhRMjlOZ1BNNVFBSTFVRGNNSzdjMFovaWRKQ24zS2llZ3dvTCszNzdXbVlY?=
- =?utf-8?B?eHZ1b1h1OW1nWGMzcGtLS1NXSmNqYkpXOXpQUzRKSnhtMFhOSy8wWmt2VVR2?=
- =?utf-8?B?aG9oMTVkcnZibEJWWGhTbXlYQjJrbWJ1U1Fndjh5VnNnUmNZRWE5MktNaktK?=
- =?utf-8?B?bDl4K1NqcWpFZ2VWaWpkTWZzYUdINm43L2Mvelp4OHZWaDZWOXBVbzloS2NT?=
- =?utf-8?B?RGIvR2VMait3VFFQWnI5aVBuNjFOTGFRVXk5UUZFOUowbFFZVllsQmUrUlhU?=
- =?utf-8?B?Y1Y3aUhNUldYMXNtTWlsbmc4MjFCbE1qcXZxbm1WS0k2aWpUNjM1bVI2cUJ3?=
- =?utf-8?B?SkpTU0VZd280S2FqcmNGSm40ZHhHdzFxQ2xUNkxyWkpmVEhGaWpFT1dlaHFJ?=
- =?utf-8?B?ZG1UL3FCbnZwYTV6QVZzdlgwc2NEamJiR1BiWUF2WG05SC83Q3VaNDdJSUZr?=
- =?utf-8?B?MmFGNFZ0citkYU13L2hCZVEzcGQ4eCs4SlVzUnFOUEw4eHN1cnJ1VUxkVVhZ?=
- =?utf-8?B?eTJOczAzTjhiUGdsNi9NNHRSckZrbGloekU4VmhsUlQ2Y2RLS2VXYUJYazhE?=
- =?utf-8?B?Ni9FYkxrZklYSUd3bFF3TFJYWXZ3VnVFWHowdk90d1F3cTJxaGVUUT09?=
+	=?utf-8?B?N1QvSWl4dkUrWWp3eE5pWDdFSUV0bzVLb09lSHZlVWlsenlnWHJXT0JCTVJ3?=
+ =?utf-8?B?bDJkSHJ0N0VLcHpWbnlVNXA0T3NPbkxWdE1ObUc3V3hFWDVGaGxTRFo1SGVB?=
+ =?utf-8?B?eFZ1K05Rc2lMQmx6bUhEVDVyTFo2V2JHdnpaWmFiZ3dLZ3JSQmU3SE5ScFNT?=
+ =?utf-8?B?S0Y2ckZNRHNSejlxelRsQm5ZSW44M3FlMEJGbWVsZ1M0dEtIZlN2MmJjRDQr?=
+ =?utf-8?B?SU5veC9KeU9UaEVVTGpkYzhzZ3hwVnprOFl4dytJTDdyQ2NjUHVhaC9UaG1v?=
+ =?utf-8?B?Z0duSk1WbVBzMGVPS3A5Vy9uOVZHdDBEcmFTVU1NeXFaVU9pSWk1NGtua3N3?=
+ =?utf-8?B?L0ZVRkIrYkUvWlR3MmRsN0J2YXBxb2lQV2llaktYSzhVN2J0TXlxakpIMGJ3?=
+ =?utf-8?B?WDVkL2tVU3AwUFNCYTh5NWsvbEFpbUZtclZ2TTg1UUM0bHkxUzBDMEorM1Fj?=
+ =?utf-8?B?eFBFRmdqSFJRUEpRa1ZLejF6UnpqMVZoWDhVYVg1b0Nra1dPZmtlbUxLUTcv?=
+ =?utf-8?B?UXR5MGVPZkpMWW5NZjNEc0RlMnlxWTZPU3VYT2FycC9PVFBQL3UwT2RDOStw?=
+ =?utf-8?B?d0dZQUJSc3ZKMHZwV2Vmc1BBYWQ1RXU4Vm44MHJVR2p6YUEwaG13K3VsWVdn?=
+ =?utf-8?B?Y05OaFI1MDBOYVAwNTVucEgxNnBEcHpuN29SVDAxQzFYSEVwdWhVL0dDb295?=
+ =?utf-8?B?UTVxRExNS1RZY09MNFp4U3FnUzh1Y3RTNWdtNWYyUjZYb1FMdExaYVQreWFu?=
+ =?utf-8?B?RVc1aTB3V0lxaGhYTngxQ0cxbDlVV2JnY25mNkVsR2Mxc3M3VXNGY3Y1Y0ZO?=
+ =?utf-8?B?Z2JGNDVCSUVhNlZCVDQvZ2w3T05LM2JpTjJlcVBHdU5FVjFBVU9Ja003ODBD?=
+ =?utf-8?B?Rmw1d0dFWUlQWmY4MC9sdDByTGo5bnlNLzFKV2c5aWRFb1pCbE1DbVEyZDdU?=
+ =?utf-8?B?Y2syakxWdEIyem5lc1V3WHIzVnVzR3pFdkdzY1QxYU84OFlmSk5SemZNUUhp?=
+ =?utf-8?B?VnJqM2U1TDRZcDZ5aWcwUU9rQnFubVNBaHFiaEJjcExDaFlpTEpPQnQyOWNP?=
+ =?utf-8?B?bkszSGJDZm9LSU5oT1o5WnZRNmJLWmYvaERoZm96aGNCR1hVV0lKdFBEN05R?=
+ =?utf-8?B?Ylg5U0EzTlJqZ0ZFWERRL2pkRWJDOGFEV29nUmNhVUxkL3FSeDBNdUR0dEYx?=
+ =?utf-8?B?b0s5LzAwWGlpWFkycUhDdGpTUjZDbm5nVmp6cE1RQ2tTdVd1TnBtZzdJUmRs?=
+ =?utf-8?B?OEtzMU05US9HRDIwclkxUzNaQU84a21PMjZqQUIwVmxZMW9LTEFCaXBQbUlS?=
+ =?utf-8?B?VFdZQVVOR3BYN3NzaFQ1Q2VZQ1pNbVYwcXBNbVNyWTBpVmNxeTYvTlN4eGVW?=
+ =?utf-8?B?VWgzei83YXJQNVQ2Ung0cGMvbGtkMlFXVzh3c1Rmam4rdzdzbnZ6T1lIS1pi?=
+ =?utf-8?B?R3ErdUE4SXloMS8zRW4ybzM1d1JKREd6enZtek9UNmhZRkhCdDJOOC9KVXBl?=
+ =?utf-8?B?SisxRG12RUwyOFBBMlRJc0wzVWNrUXIwdDhZazdjeFpzZFV6YzlzMW5DcndM?=
+ =?utf-8?B?QjEwZTJnSkVhMkRnUE50bWhqV1dyVUdxZUJEVEpNQ2EwUE9INFZPNkNjNFA5?=
+ =?utf-8?B?MGNXQ1BCUkZ4TDBicFNmc1FNano2Wm1nY1hLSDMyeTBGMERtUGZzY3VkT1Ns?=
+ =?utf-8?B?WXNhenpkbWZSdzI1SUdEdDhiYjgzRnd2VGJ1ckhQdDJja1ZiUEczY29FWUpE?=
+ =?utf-8?B?d1QyTzliTk5SeXQzL0ZkWlNJQWlSSW4vSGN6SVFqSFZZNW1PWHZFV3ltQkVk?=
+ =?utf-8?B?UVQ2NGxWR1pnTHpWNXd6TFR6cXpjYlp5bXB2Z0tLakk1S21pRGR5ZmtVNU9h?=
+ =?utf-8?B?V1djUkxYYkRIQVp4UFFXVFJNUVpVRUwwRUJkSXpBazhQWkhMWHVSS2tJMVZm?=
+ =?utf-8?B?RUN4M1FrQkhIVDF0T3grVjJVeStML3RQUG1wRUpZOFVQK0ZmRUZDanU2Z3VH?=
+ =?utf-8?B?QXlsMjBDTnl2Z2w4R201cGJFNUZuTjhYWGN0V0pNV3FGWjYwUEtNN0pJa1Vo?=
+ =?utf-8?B?aEZQa3I1eFBqd2JwNHVGNWZnM1pKUGdQdVdVRVB1bjBxL1BGa215RUFhTjJu?=
+ =?utf-8?B?aW83WnJVeFZlN01saXNEM0NzckJyNG5kRitSRTFjZGpvYW5TaklqTVZMaTlx?=
+ =?utf-8?B?UVBrdXZ4bGluWmpheHZEa21aaFptU1BVTkJxdWM4VHpsaUpuNzYxUm5vRWpO?=
+ =?utf-8?B?YmhFVjRHQ1JTV09lNkZBNXRyRzVoaHd5L1lnNllMQ3BvcHNJQVRUUVc1ajVK?=
+ =?utf-8?Q?H70jIsmuXukZtg4Ixj?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a10dbab4-4dd7-4251-79fc-08df577af662
+X-MS-Exchange-CrossTenant-Network-Message-Id: 237a7b18-9bff-4d1a-d6c9-08df577c353d
 X-MS-Exchange-CrossTenant-AuthSource: DS2PR12MB285917.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 11:36:14.4454
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 11:45:09.1881
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: M3q9g5mgxwOOTczdnQ6DDE/fsIqYZzdu/KlcTyuiBWFTm7wNWIAFRAkbeIFOQp6gKpI49KlFPrqNeSQr6Q35Hg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR12MB8472
+X-MS-Exchange-CrossTenant-UserPrincipalName: mJ+rrsKSgHIxIXIpAI+n1uGRip6d4BiUZAyk4kaJ52IdL7oRUuT7iHUWk+1bBsnd4MZIecVpp7HwuQCwFPu1xQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6790
 
 
-On 12/11/26 15:54, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] RDMA/ionic: mm->pinned_vm leak on failed unaligned ring
->    creation
-> --
+On 12/11/26 15:18, Thomas Fourier wrote:
+> ionic_query_qp_cmd() reads the query_sqbuf and query_rqbuf answers
+> written by the device right after ionic_admin_wait(), while both
+> buffers are still DMA mapped (DMA_FROM_DEVICE); they are only unmapped
+> at the end of the function. The driver may read stale QP attributes
+> returned by ionic_query_qp_cmd().
 >
-> commit 40f49814e0d492791210486497091931f1fb7156
-> Author: Abhijit Gangurde <abhijit.gangurde@amd.com>
+> If dma_map_single() fails to map hdr_buf, it jumps to err_hdrdma which
+> unmaps hdr_buf which is not mapped.
 >
-> RDMA/ionic: Use ib_umem_find_best_pgoff() for user ring page tables
+> Unmap the buffers in the normal path to synchronyze before reading the
+> buffers and separate the error path.
 >
-> This commit removes the page-alignment check from ionic_validate_qdesc()
-> and introduces ionic_pgtbl_init_ring() to validate user ring alignment
-> and build the page table via ib_umem_find_best_pgoff().
+> Fixes: e8521822c733 ("RDMA/ionic: Register device ops for control path")
+> Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+> ---
+> v1->v2:
+>    - Remove use of DMA_MAPPIN_ERROR.
+>    - Separate error return and normal return path.
 >
->> diff --git a/drivers/infiniband/hw/ionic/ionic_controlpath.c b/drivers/infiniband/hw/ionic/ionic_controlpath.c
->> index f1d88f52c6d56..fd4af41a1d0cc 100644
->> --- a/drivers/infiniband/hw/ionic/ionic_controlpath.c
->> +++ b/drivers/infiniband/hw/ionic/ionic_controlpath.c
->> @@ -20,9 +20,6 @@ static int ionic_validate_qdesc(struct ionic_qdesc *q)
->>   	    !q->depth_log2 || !q->stride_log2)
->>   		return -EINVAL;
->>   
->> -	if (q->addr & (PAGE_SIZE - 1))
->> -		return -EINVAL;
->> -
->>   	/* Keep the shift counts below within the width of their types */
->>   	if (q->depth_log2 > order_base_2(IONIC_MAX_DEPTH))
->>   		return -EINVAL;
-> [ ... ]
+>   .../infiniband/hw/ionic/ionic_controlpath.c   | 24 ++++++++++++++-----
+>   1 file changed, 18 insertions(+), 6 deletions(-)
 >
->> @@ -80,6 +77,25 @@ static void ionic_put_cqid(struct ionic_ibdev *dev, u32 cqid)
->>   	ionic_resid_put(&dev->inuse_cqid, bitid);
->>   }
->>   
->> +/*
->> + * The device takes a user ring as a list of pages, with no offset into the
->> + * first page, so the ring has to start on a page boundary.
->> + */
->> +static int ionic_pgtbl_init_ring(struct ionic_ibdev *dev,
->> +				 struct ionic_tbl_buf *buf,
->> +				 struct ib_umem *umem, dma_addr_t dma)
->> +{
->> +	unsigned long pg_sz = PAGE_SIZE;
->> +
->> +	if (umem) {
->> +		pg_sz = ib_umem_find_best_pgoff(umem, PAGE_SIZE, 0);
->> +		if (!pg_sz)
->> +			return -EINVAL;
->> +	}
->> +
->> +	return ionic_pgtbl_init(dev, buf, umem, dma, 1, pg_sz);
->> +}
-> [Severity: High]
-> Can this leak mm->pinned_vm when userspace passes an unaligned ring
-> address?
->
-> With the check removed from ionic_validate_qdesc(), an unaligned ring
-> (for example, offset 0x800 with size PAGE_SIZE) is now pinned by
-> __ib_umem_get_va(), which sets umem->iova to the unaligned address and
-> charges 2 pages to mm->pinned_vm via ib_umem_num_pages(umem).
->
-> ionic_pgtbl_init_ring() then calls ib_umem_find_best_pgoff() ->
-> ib_umem_find_best_pgsz(umem, PAGE_SIZE, 0), which overwrites umem->iova
-> to 0 before returning 0.  On error, ib_umem_release() uncharges
-> ib_umem_num_pages(umem), which reads umem->iova and subtracts 1 page.
->
-> Repeated rejected ring creations permanently leak 1 page of pinned_vm
-> per call until the process hits RLIMIT_MEMLOCK and later allocations
-> fail with -ENOMEM.
->
-
-Right, but this is not specific to ionic. ib_umem_find_best_pgsz() 
-overwrites umem->iova, and ib_umem_release() derives the pinned_vm count 
-from it. Other drivers that request a zero offset and release the umem 
-on failure have the same pattern. I will send a separate fix for the 
-umem core.
-
-Abhijit
+> diff --git a/drivers/infiniband/hw/ionic/ionic_controlpath.c b/drivers/infiniband/hw/ionic/ionic_controlpath.c
+> index a6f8699f8d2c..a7dc5bc689bb 100644
+> --- a/drivers/infiniband/hw/ionic/ionic_controlpath.c
+> +++ b/drivers/infiniband/hw/ionic/ionic_controlpath.c
+> @@ -1753,8 +1753,19 @@ static int ionic_query_qp_cmd(struct ionic_ibdev *dev,
+>   
+>   	rc = ionic_admin_wait(dev, &wr, 0);
+>   
+> +	/* Unmap before the CPU reads the device-written buffers */
+> +	if (mask & IB_QP_AV) {
+> +		dma_unmap_single(dev->lif_cfg.hwdev, hdr_dma,
+> +				 PAGE_SIZE, DMA_FROM_DEVICE);
+> +		kfree(hdr_buf);
+> +	}
+> +	dma_unmap_single(dev->lif_cfg.hwdev, query_rqdma, PAGE_SIZE,
+> +			 DMA_FROM_DEVICE);
+> +	dma_unmap_single(dev->lif_cfg.hwdev, query_sqdma, PAGE_SIZE,
+> +			 DMA_FROM_DEVICE);
+> +
+>   	if (rc)
+> -		goto err_hdrdma;
+> +		goto err_sqdma;
+>   
+>   	flags = be16_to_cpu(query_sqbuf->access_perms_flags |
+>   			    query_rqbuf->access_perms_flags);
+> @@ -1794,12 +1805,13 @@ static int ionic_query_qp_cmd(struct ionic_ibdev *dev,
+>   		ionic_set_ah_attr(dev, &attr->ah_attr,
+>   				  qp->hdr, qp->sgid_index);
+>   
+> +	kfree(query_rqbuf);
+> +	kfree(query_sqbuf);
+> +
+> +	return 0;
+> +
+>   err_hdrdma:
+> -	if (mask & IB_QP_AV) {
+> -		dma_unmap_single(dev->lif_cfg.hwdev, hdr_dma,
+> -				 PAGE_SIZE, DMA_FROM_DEVICE);
+> -		kfree(hdr_buf);
+> -	}
+> +	kfree(hdr_buf);
+>   err_hdrbuf:
+>   	dma_unmap_single(dev->lif_cfg.hwdev, query_rqdma, PAGE_SIZE,
+>   			 DMA_FROM_DEVICE);
+Acked-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
 
