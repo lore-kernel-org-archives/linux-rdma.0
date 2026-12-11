@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982526;
-	b=3Ty6prUOwuwzBkVD3IABtQvPFEkrHgFEap4zViOiCm828/MMlcOaK8oHoz4HpVnw78/T
-	 a8VgxCFTM1Kse4v1o7KjbW8MD/MaKmFT66p3vaXgQ9RlCNGORcmYgBSZSeaKMqtK5/Omz
-	 Aq+cPQFLl6FnBnHAY1sXZD3qLDtueNXccPd8aLIjyp0Pqv2OLHHGNOh4qKNo2U6RixJpT
-	 HYrsvRJdzLuY75O1n9RdSqiYkDoH31gwsXioAlmTLM/HTxwUxWi1g+UXtQ1HDFGCY2yyg
-	 x1Vuh9XCtQbSAOVYb0L4cJcRhQdKW0bJy8H1mFcQa/a9tWSlXgG0pmhch/MwyQyBfhg==
+	t=1796982911;
+	b=duNcQyXraSKpO5Gg7hOCUHYtRwtfvsutNtUxfR8IQdZgOKZnz8B52q6PDSseqGXV2Qq/
+	 iNy+RMhcDqJ3p9Tohw+Lu1i+EmWhb9EI3EAjOkDl2h9gyTf+xj8AP0VvREjqXk8rbFRI3
+	 Yqxbt/eC5rNxyh/lvtGQVwpxyJUeOLN4yX84vlddt0F3PSbvsPExZn6mDDkIw11Oj6qw5
+	 uWj4TUAYpnpTBBSxwisnkgGx5MdZB+EH3CbER/qC03WtMqrePg///WFOntvWMM+9gwJwW
+	 pvEVrk1SP7lRXzHstXHAcZmMqod0ocHMUzP0WK1RJC+UaiGd9Lgi5M4gxaG81Yne3Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982526;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XfURXzvYLdW0Bf+3sGjPegASSGkh97AXUkPCr81oMA0=;
-	b=GvbcilI2Jz9mtLS3We9kYxfh/hjm0nM5mCPuWV8f8/z5fU/CBj7J4QVEAVinpGv24D4R
-	 Co3yOv5WjnTULWB7Vjuat+i0XOycFUjJwBsoHFkR2yADPvJoLoS5xflWifsuvlLjlH/Oa
-	 6ycdFtqxa02xNZ5Fpi6NWDjF5hlUPO1s0qMI8AhR7VlFOGqEKfb8W+AvQdc1sH7Qfo8b6
-	 6bE8S9zqRRLqxPDetJDRrLJToqGJj8Yrz7TQiQsI6hAQ3RNAzCks0xh+WUeQ3tWicL4bO
-	 rmd4sYjH/I//OREESiXHf8O0qZNb/QPsi63UhcvtZBtLTAkpeucpAq3X+/wy30XZeVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982911;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=0O+6SIH3IJWAFv5s5uqhEBcO1lC9HEOOrUgsevr9SXI=;
+	b=LalEofILvtJiDbdFi7dA6r8M4Bf4JHK4UfU/ggxp8tTOYRvp8ei4BhnZHxz57egNYkfo
+	 /XAKJrb3TBxswuw74XhBIXN+2GXhlafFbm6P7l0zdeLArgfZm0r9eH42Nu6sYqRc6VOVJ
+	 WI4c41Rvbx/avMuD9fAFTnLnZz86PtjGXIFiJJb45dMfpv9AxU6IlIEHBYD8hSNE9xdJ+
+	 Fn8BvtRBBBZjjzwIcy+R3Wkht2Szeld3ufNq520de3w7IIjQsTAotckJbEMNVr2EHLHAe
+	 WPP+JybrUQAlLQDx29/OIsbNaduztihxCce+blA2zcOnxmzMOUCUJRgj8YUytmytyTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wjcOSczr;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Alu8QekF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DFE606A6A9
-	for <linux-rdma@vger.kernel.org>; Fri, 11 Dec 2026 09:48:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7DFE606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEB3606A680;
+	Fri, 11 Dec 2026 09:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wjcOSczr
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc2ca0f5e4so217265e9.0
-        for <linux-rdma@vger.kernel.org>; Fri, 11 Dec 2026 01:48:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796982520; x=1797587320; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XfURXzvYLdW0Bf+3sGjPegASSGkh97AXUkPCr81oMA0=;
-        b=wjcOSczrrpb93bvF8KcO6PdYjIBqB7kUvnq3xPzPQNB33ciet28fN4d1ZJ7buhlsw+
-         ty1L0Om1Menjr72HduIzk9ZnaoMJ9o9L8KrgoE9G12IAiR/Ft9ZZyDOIBPKkSGKcviSa
-         YUkILW20BZT4Kq7CGJ+96swsD+MEEIxRIG6p8IaogvDiS8ZhoYRU9P38JnpXzFIsXy+R
-         kla1jahC/3hfgmZQf/FxYF/DT8n4xJEw9MBgSAHS9Y13gDm+YHetDsuDLLxcHprm/1uq
-         JZSbx3y15nY3yYdwdvcCoyxoq+YGNn+EduKX4olMEgiIXwAzgNYy3997wnT+zY2c5RoC
-         qULA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796982520; x=1797587320;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XfURXzvYLdW0Bf+3sGjPegASSGkh97AXUkPCr81oMA0=;
-        b=detEB2Et0fV6cSPpxRBXMLDc+164RPKM0TiQs7J7bLqz0GEd1Km2Cmdhb+Ct/oV2pS
-         mLGDESipJez3Jl/HRjfgz6mTU1gBdpiOR/zH9HA0BgeL1QIXwhkM68dI+MFSChQ6X0wh
-         xfNh+22FQuhdDcDY1V48WjuJ6mXEjqsgQA0tP18j8nHVK8tiGN8RZ9YNqNFPalIuTAvv
-         ouVxxv3cIFA0OXRCPcTK+qzCxjKc34dbOsnqMThqfSvXbJsd9KRjULumsGLmzngGSby/
-         hAfGH4c8280jiIqEKavlSJjHscU2GVJgDgG090CkzfDmvg7VjwQCJZ9VXGbvRNq8/N3K
-         4Qsg==
-X-Forwarded-Encrypted: i=1; AL+hErE7cm+MqO6wb22D2KJK+h2XfgxApnwmwb5WFI4vGNx0Rznw7vXMwIkU4T/tis5vu1GxJJ5y1oHcNhzb@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BMVGwoLN+1M7t9ln4VK1FDFptOsK6VfB6OyXBh6iI7GXP4nLS
-	51ZYx/X5wZ7ySYg2kDiFea9WmnNOHcyjV0OWXrbHDi134OKT7STUKk9c
-X-Gm-Gg: AZFdTZc0kWsGnD2o/8/0X2goVhCbgt7BPeqTST63CUpaEio+Wv0qbrKkkQ/WQ9LqvbO
-	rHMjSOlNHQBwATCL1LOqs9UfxCJitfAl9dj815DOZilg5jwzDkSH6OUp+aNomVnumI/gkTHhXMG
-	xITsNx1N6RW4gSnrnGD4qKdfb+FbT8849Y+iThPzDmb2nJmxE3MCWGctvUM+HX9hzjzxDUqVuYe
-	An0TaPJSWGR1xVNvwwncnu9hAkr12iggmuxizK3js3R2yBCi9e/0X1g0Nrt9BmumodLamO3kQJx
-	k+MadOG7JRIXwyp57h89+ZCStfIvQb6qrYmo6ivOU3jk4v+d/yjOThbSyRrAFUZBTDUG/1x/UOA
-	Z4dPlXzgpkzeGOMTagdrgHHyLkS6H3N34VfHkhxbaaLS+2WBHaL1+jnS3bGRfPD0mmJLTFZg36C
-	xnZ2VpfS2gloo5CGR3UFIsAgdLkAhPLa3NlSgi/llnXmmZ8WO5v+ImzAa+WROGwuLlB2cpRBFg2
-	XfT/pLuuFhlya7N+A7zXYDYAq9NcyWG0HsVQLFuIsOszOgB3r9NxnVd/tkxkTsoEisxoZ53HNIc
-	mf3GLmzicvdpAa/KrVAXy9yU765MohZcJMkoS2zMhokoLxSCBiy8/Ygrm2uvcQAaal1zJbUahQr
-	W2fgN655Cvq5ZBSs8wuk=
-X-Received: by 2002:a05:600c:55d0:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bc27a0548bmr24086265e9.2.1796982520028;
-        Fri, 11 Dec 2026 01:48:40 -0800 (PST)
-Received: from thomas-precision3591.paris.inria.fr (wifi-pro-83-006.paris.inria.fr. [128.93.83.6])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm36491055e9.6.2026.12.11.01.48.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:48:39 -0800 (PST)
-From: Thomas Fourier <fourier.thomas@gmail.com>
-To: 
-Cc: Thomas Fourier <fourier.thomas@gmail.com>,
-	Abhijit Gangurde <abhijit.gangurde@amd.com>,
-	Allen Hubbe <allen.hubbe@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	Andrew Boyer <andrew.boyer@amd.com>,
-	linux-rdma@vger.kernel.org (open list:AMD PENSANDO RDMA DRIVER)
-Subject: [PATCH net,v2] RDMA/ionic: sync the query QP buffers before reading them
-Date: Fri, 11 Dec 2026 10:48:09 +0100
-Message-ID: <20261211094810.26587-2-fourier.thomas@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Alu8QekF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3D311F0092B;
+	Fri, 11 Dec 2026 09:55:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796982911;
+	bh=0O+6SIH3IJWAFv5s5uqhEBcO1lC9HEOOrUgsevr9SXI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Alu8QekF7EF5/kBaR5yESdo1UbErNk9r6IUomEw0cSOR4xhMR2SK1tuWm4rWthClq
+	 BVxq8YYLlnjLBwgDFoqml+u3NnW0K9e0XOnA1gUnQ+FDKQwGYwke1SbSSxjUtuCufV
+	 3FX79PKW7AJCnOEfSxPP8seacC8IK2xfJGv23iDaSv3+oQRzDVcpog8WUnTaJ/Iv81
+	 oU3WqBp01i7e5YkKm+ICLdcwhN351eg+uXuI4UKS+1UQA+BSumH9ZMS8SVT9wjjEjJ
+	 Mxyvev0nNcpfXEMUUzdgdZSW8m4zicnFa/+YB3VQm5KhZROOlwXNTXZmqf+OnFEm2j
+	 qX7bi2/+3nJzg==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Mina Almasry <almasrymina@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
+ <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
+ (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 01/15] xdp: Let memory providers expose
+ net_iovs to XDP
+In-Reply-To: <CAHS8izMHSyiaxtvqz++x4QixJOuxz-nzmK34nq90=wXKQi59rA@mail.gmail.com>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-2-bjorn@kernel.org>
+ <CAHS8izMHSyiaxtvqz++x4QixJOuxz-nzmK34nq90=wXKQi59rA@mail.gmail.com>
+Date: Fri, 11 Dec 2026 10:55:07 +0100
+Message-ID: <87ld5wp2f8.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -100,74 +83,151 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-ionic_query_qp_cmd() reads the query_sqbuf and query_rqbuf answers
-written by the device right after ionic_admin_wait(), while both
-buffers are still DMA mapped (DMA_FROM_DEVICE); they are only unmapped
-at the end of the function. The driver may read stale QP attributes
-returned by ionic_query_qp_cmd().
+Mina Almasry <almasrymina@google.com> writes:
 
-If dma_map_single() fails to map hdr_buf, it jumps to err_hdrdma which
-unmaps hdr_buf which is not mapped.
+> On Fri, Dec 4, 2026 at 8:27=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kerne=
+l.org> wrote:
+>>
+>> Currently, the address helpers give NULL for net_iovs, so XDP cannot
+>> read them. The AF_XDP provider later in this series backs net_iovs
+>> with UMEM chunks that XDP must read. As for io_uring zcrx, these are
+>> user pages pinned with GUP, whose struct page fields mm owns, so they
+>> cannot be page_pool pages.
+>>
+>> Let a net_iov area offer an XDP view, an address per net_iov that XDP
+>> may read and write. Add xdp_netmem_address() and xdp_frag_address()
+>> for drivers and the BPF helpers. They give NULL for a net_iov without
+>> a view.
+>>
+>> The stack still treats every net_iov as unreadable, so other readers
+>> get NULL and fail closed. Such buffers must never become skb frags or
+>> xdp_frames.
+>>
+>> Providers still block native XDP and need header split until the next
+>> patch adds MP_XDP_ONLY.
+>>
+>> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+>> ---
+>>
+>> Notes (v2changes):
+>>     Changes in v2:
+>>     - Rename from "xdp: Let memory providers offer XDP a view of their
+>>       net_iovs".
+>>     - Name the provider by what it does, AF_XDP with explicit chunk
+>>       return, and say that MP_XDP_ONLY comes with the next patch.
+>>     - Bring the comment on unreadable XDP frags up to date, as XDP reads
+>>       such frags through the view of their provider (Sashiko).
+>>
+>>  include/net/netmem.h |  8 ++++++++
+>>  include/net/xdp.h    | 47 +++++++++++++++++++++++++++++++++++++++++---
+>>  net/core/filter.c    |  8 ++++----
+>>  3 files changed, 56 insertions(+), 7 deletions(-)
+>>
+>> diff --git a/include/net/netmem.h b/include/net/netmem.h
+>> index fb693bc1702a..4cf4ee1cd55d 100644
+>> --- a/include/net/netmem.h
+>> +++ b/include/net/netmem.h
+>> @@ -104,6 +104,14 @@ struct net_iov_area {
+>>         /* Array of net_iovs for this area. */
+>>         struct net_iov *niovs;
+>>         size_t num_niovs;
+>> +       /* XDP view, see xdp_netmem_address(): XDP may read and write ne=
+t_iov i
+>> +        * at xdp_vaddr + (i << xdp_shift), xdp_vsize bytes in all. NULL=
+ if the
+>> +        * provider offers none. The core and the stack take every net_i=
+ov as
+>> +        * unreadable either way.
+>> +        */
+>> +       void *xdp_vaddr;
+>> +       size_t xdp_vsize;
+>> +       unsigned int xdp_shift;
+>>  };
+>>
+>
+> I have to say I don't entirely like this, and I don't understand how
+> this came to be in v2. In v1 jakub commented that readable net_iovs
+> shouldn't exist. I responded that maybe they should, and he didn't
+> respond. I'm not sure I convinced him.
+>
+> But then this patchset comes with the really weird concept of a
+> net_iov that is only readable from xdp point of view. The rest of the
+> stack thinks its unreadable. The cover letter alludes to the design
+> being discussed offline. Was this discussed with Jakub and he's fine
+> with __this__? If so, why?=20
 
-Unmap the buffers in the normal path to synchronyze before reading the
-buffers and separate the error path.
+Thanks for taking a look, Mina. At the AF_XDP office hours [1], Jakub
+suggested letting the driver keep its RX buffer layout. That's what the
+cover letter was referring to, not agreement on the net_iov or page_pool
+implementation. Let's work that out here.
 
-Fixes: e8521822c733 ("RDMA/ionic: Register device ops for control path")
-Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
----
-v1->v2:
-  - Remove use of DMA_MAPPIN_ERROR.
-  - Separate error return and normal return path.
+> net_iov_address() returns NULL but
+> xdp_net_iov_address() returns a readable address on the exact same
+> net-iov? Seems like a mess to me.
 
- .../infiniband/hw/ionic/ionic_controlpath.c   | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+xdp_net_iov_address() gives XDP access to the UMEM bytes.
+netmem_address() still returns NULL; this series doesn't change what
+ordinary stack callers can read. I'll address where the original buffer
+can go in my reply to patch 2.
 
-diff --git a/drivers/infiniband/hw/ionic/ionic_controlpath.c b/drivers/infiniband/hw/ionic/ionic_controlpath.c
-index a6f8699f8d2c..a7dc5bc689bb 100644
---- a/drivers/infiniband/hw/ionic/ionic_controlpath.c
-+++ b/drivers/infiniband/hw/ionic/ionic_controlpath.c
-@@ -1753,8 +1753,19 @@ static int ionic_query_qp_cmd(struct ionic_ibdev *dev,
- 
- 	rc = ionic_admin_wait(dev, &wr, 0);
- 
-+	/* Unmap before the CPU reads the device-written buffers */
-+	if (mask & IB_QP_AV) {
-+		dma_unmap_single(dev->lif_cfg.hwdev, hdr_dma,
-+				 PAGE_SIZE, DMA_FROM_DEVICE);
-+		kfree(hdr_buf);
-+	}
-+	dma_unmap_single(dev->lif_cfg.hwdev, query_rqdma, PAGE_SIZE,
-+			 DMA_FROM_DEVICE);
-+	dma_unmap_single(dev->lif_cfg.hwdev, query_sqdma, PAGE_SIZE,
-+			 DMA_FROM_DEVICE);
-+
- 	if (rc)
--		goto err_hdrdma;
-+		goto err_sqdma;
- 
- 	flags = be16_to_cpu(query_sqbuf->access_perms_flags |
- 			    query_rqbuf->access_perms_flags);
-@@ -1794,12 +1805,13 @@ static int ionic_query_qp_cmd(struct ionic_ibdev *dev,
- 		ionic_set_ah_attr(dev, &attr->ah_attr,
- 				  qp->hdr, qp->sgid_index);
- 
-+	kfree(query_rqbuf);
-+	kfree(query_sqbuf);
-+
-+	return 0;
-+
- err_hdrdma:
--	if (mask & IB_QP_AV) {
--		dma_unmap_single(dev->lif_cfg.hwdev, hdr_dma,
--				 PAGE_SIZE, DMA_FROM_DEVICE);
--		kfree(hdr_buf);
--	}
-+	kfree(hdr_buf);
- err_hdrbuf:
- 	dma_unmap_single(dev->lif_cfg.hwdev, query_rqdma, PAGE_SIZE,
- 			 DMA_FROM_DEVICE);
--- 
-2.53.0
+> Either it's not readable and
+> everywhere is not reading it, or it's readable and all the call sites
+> read it except for the ones that chose not to read it.
 
+Classic AF_XDP zero copy already makes a similar distinction -- XDP
+reads packets in UMEM even though userspace can write it. On XDP_PASS,
+the stack gets a copy, not the original UMEM buffers.
+
+The new part is where the RX buffers come from. page_pool supplies UMEM,
+so the driver can keep its normal RX path and buffer layout.
+
+> And net_iov_area s meant to be exactly a common struct between all mp
+> agnostic net-iov data. Putting xdp specific data there is not great.
+
+I'll try keeping the mapping in XSK and leaving net_iov_area unchanged.
+We already have the owner pointer, so that may not need another load.
+I'll measure it against the posted version. If the change has a material
+RX cost, I'll bring back numbers so we can decide where the mapping
+belongs.
+
+> If this was discussed off-list, it would be nice to do so on-list and
+> include me. I'm curious why this direction. net-iovs maintainence is
+> complicated enough, and I don't like the idea of these
+> sometimes-readable netiovs.
+
+io_uring ZC Rx is a useful comparison. Its user-backed buffers are
+pinned pages that userspace can write. Like devmem payload, they can be
+attached to an skb, but the stack treats them as unreadable.
+
+Running XDP on those queues doesn't have to change that. With devmem,
+XDP could inspect the host-memory head while the payload stays
+unreadable. With user-backed io_uring, we could look at letting XDP read
+the payload as it already reads UMEM. Neither is part of this series.
+AF_XDP is the first user here. io_uring could reuse the XDP access part
+later without adopting the AF_XDP queue policy.
+
+We don't need to make net_iovs generally readable for this series. XDP
+needs access to the UMEM bytes, and the ordinary stack accessors can
+stay unchanged.
+
+> Also my naive understanding of XDP is that on XDP_PASS the frags will
+> be passed to the stack. Are you doing a copy or net-iov to mem
+> conversion?
+>
+> Or these become unreadable net-iovs on the stack and things like csum
+> and loopbacking will not work on them?
+
+Neither in this version. XDP_PASS drops these packets. No original UMEM
+buffer becomes an skb head or frag. I'd leave PASS for a follow-up to
+keep this series small. Like classic AF_XDP zero copy, that follow-up
+would give the stack a copy, so checksum and loopback would operate on
+the copy, not on UMEM.
+
+
+Bj=C3=B6rn
+
+
+[1] https://lore.kernel.org/netdev/aqPxxX9MeGmAqGy6@boxer/
