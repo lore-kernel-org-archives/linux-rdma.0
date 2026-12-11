@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796973806;
-	b=y6x6YWC+rNRkmsYeAHEvzPD/p5RZvVK9B+JIKEaj97rjvk6tA6fCma9npw6neSUdkrbg
-	 F+FdrlZHjSc3hWM8i7UnSuqxB5rPBcp7lDjak2eZeQ3+dz/4KpQY3s2fmlsCEXyJzbWfp
-	 UlVBNCmjgUAmweV60mhDPi3q/hd0pQxRAea7it0gFnCg721IxBTXc2EYriW0hQWXH+H3p
-	 wIE1qYIweEVNH7QKKTYCrT52+R3N6eVcd8g1lgmz9O5/94bf/vHrHEWdM+588uD78a0BM
-	 97zSvPeNXiA5ap2C/GIVjjhbd4Uc1Jt5L6F3GoijViRlgYDX3IxAGqRMz9TCCTRO+Lg==
+	b=Ert+PFJz/Nm/d+brqPausz8mP8tlAo16GvPgtjFGdw2OLqJp9+7KrYsXTrKTdRcecmAf
+	 vL2PPIxFe6UZ+62NleXJ9uJb9a6Vii/nufkFB0hHAW/QvKKAh+Jqlab+ZCFNtMPKLFS2T
+	 XqsgY4+E3rfO+1kcLxGDY/EyGrySRUvLIfqzgDYqM9NqAOiKGX5n5uYkrD/b3iMOlhGTx
+	 dyrMhw95qPMDSH0AO0QKr2J3Rzudt9zA2C+ooa0mMXIbOz/I9P20j+guJkCoZTh3GPrPE
+	 lRa3SIxbkamGm7YZ3DG4WObUkPEB5F4/sdJNM55rBEoxYmvBCdl7X6UFyfZljYNLLBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796973806;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7fFhlo6O0nU9FtqwL8/kGzvd3HNEMFxvycSI26XRbvs=;
-	b=sRNrM5afOPQ+KBBZP3vMJTF+rUYkz5u+d34O+ZBPsYWTYVQzDEzUMvPv5IcuZC7BMbkd
-	 ygPzpCxcMbEfDAyZLLxgKRcL7bslTq4VKOganm7FAbAf0t5TjFnTZkdqBrvxHK3qBLG15
-	 bb2SxChYwofkbe34EBIJXmHUynk2xdcuejAUiiJwlddDXCiroU1f2Xq7KtoLwhDTa/+/z
-	 mFs2G3vOyY7X3TgD6Jime7NO6tAm6OjQijH6u7UJGwWqkxPkaDzEBJ8Fj58xg58RpD6JD
-	 3O746qyrbXHSQtbBeInMRloMbrzWKm6sKiwlS5GVXhnt/bF2Hfe2J65MEoeRyE8k8xQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jgcWZFVp75A52yQogRG9W85qlHQ2o9f1qm2G7kT3ovE=;
+	b=U51RszkQLJi4GM1faSn6I4WFMHGYCgYbf226Wc7g3yFVt0F0R1CzXmK6PEBCsI3PmeY7
+	 XlDpqVqpefnsIhLxIWz5sPifYzCc217KBkZSnYCw8zMK6HKLW64jIJYGvdDSUoPPkerBT
+	 uySLhJn8eeuBxCXoR3yQOnS5OwxiYN9e7zVh/9HLWWnO8SpCk7MhyiY6efKxiazmfef8s
+	 zH3uTJ3xjpCN7xRXaww3+IPT/CHgdGNKPUXVdaD5r5GfoAdAjOYOIxQCpXnyMlne18fEF
+	 G7BWPpzN5VhAf/2xI9hldrYJFyWAMiD0tLQq199mC0bJqfw1pAq6FVJjlaflCwqbSdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b="R5xqn64/";
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=lktu3FDp;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D78606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CEC606A31A;
 	Fri, 11 Dec 2026 07:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6D78606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6CEC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=R5xqn64/
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=lktu3FDp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796973804; bh=PUybDI2KhaDZ71PICsg4rZZucItPPX0W4v6ABSn1XLY=;
-	h=From:To:Cc:Subject:Date:From;
-	b=R5xqn64/a7m7aF/MuBw6Sukq8IJ43W4VY3NELHThoj0Apw1r5c2zEa4sxqFkds4wJ
-	 DbCn6lwvRZ528x1vm4WUfjCEs8KZOEolmx5wvwocZZYGXY02a7rj+vlfgLqMwfsOXA
-	 +spFGdc+Yho/P9Xy1HgI5ilAXMnkwdVyjXks/R51VFUovHNu/0SmTZYE7rlKb/AxsG
-	 AIxrI+IuyoxnEFcuh+wZNZctEqOAQTxTiLVWu6sSWeovYPIoq9Iz3UFecd+rNbBQSv
-	 yG62Qh18yD2tSCiUAY04btpLZssDPmTCdERoUj/Na0VbDYcNR+phakATH6Ce/6dT3P
-	 2N4lApZl5xWRA==
+	t=1796973804; bh=w3nJkH1KxRfrNpNVTp6guNO2UP/sLby84Hgn9APUBzw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=lktu3FDph/2WquSKeYkNRTRbs4L0PftByfPokYMOc4BE7U92Mjr9oenASmtErQ11C
+	 WERjHaIwtjh8bOVHI1Gm9N3mbbyfRFMAWHXWJ0bSXUDXo1oe5S/3OMGlQ4NCNjiw4m
+	 tl1b1XVwklxBQHOyK76FHXUp4QBklArP/BlKnin5UqGlnBM+mjE4e6TYKLfdjtnpuJ
+	 y35UarMASr+pCDSY06hH+8dGKnoQ8jUGVU7Y6ep3aMFV+4pNUAKOdh+K7QvUOvnbxr
+	 k137tYhrWjiwsdv5hWOJpZZQYeyzyJdLXXMEN/hbmHFWxD9VIYsggclZe9g7KP0Rr2
+	 6SeFIdt7Z56UQ==
 Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id AF4B444C0278;
-	Fri, 11 Dec 2026 08:23:23 +0100 (CET)
+	by rcs.proxad.net (Postfix) with ESMTPSA id 10D7444C02F1;
+	Fri, 11 Dec 2026 08:23:24 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Potnuri Bharat Teja <bharat@chelsio.com>,
 	Saeed Mahameed <saeedm@nvidia.com>,
@@ -59,10 +60,12 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	oss-drivers@corigine.com
-Subject: [PATCH net-next v2 0/3] flower offload: refuse a tunnel key wider than the VNI
-Date: Fri, 11 Dec 2026 08:23:11 +0100
-Message-ID: <20261211072315.1733689-1-acassen@corp.free.fr>
+Subject: [PATCH net-next v2 1/3] cxgb4: flower: refuse a tunnel key wider than the VNI
+Date: Fri, 11 Dec 2026 08:23:12 +0100
+Message-ID: <20261211072315.1733689-2-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211072315.1733689-1-acassen@corp.free.fr>
+References: <20261211072315.1733689-1-acassen@corp.free.fr>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -74,40 +77,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cxgb4, nfp and mlx5e match the enc_key_id of a VXLAN or GENEVE flow as a
-24 bit VNI. They truncate a key above bit 23, and the rule then matches
-another VNI in hardware. Software never matches such a key. Refuse it.
+cxgb4 holds a 24 bit VNI and truncates the key and the mask of enc_key_id.
+A key above bit 23 selects the wrong VNI. Refuse a key that no VNI can
+match.
 
-These were patches 2 to 4 of the tunnel key partitioning series up to v3
-[1]. Its v4 [2] drops the enc_key_id mask they prepared for. They now go
-on their own.
+Found by an AI code review agent while auditing the users of enc_key_id.
+Confirmed by code inspection. The wrong match was not triggered. Build
+tested only.
 
-Multiple AI tools were used to test that series. They found these
-problems.
+Fixes: 98f3697f8d41 ("cxgb4: add tc flower match support for tunnel VNI")
+Reviewed-by: Potnuri Bharat Teja <bharat@chelsio.com>
+Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+---
+v3 of the tunnel key partitioning series also refused a mask without VNI
+bits. That check is gone because flower always gives enc_key_id a full
+mask. The key check is the one Potnuri reviewed, his Reviewed-by stays.
 
-v2:
-- mlx5: use VXLAN_N_VID as Mark suggested.
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-v1 (changes since v3 of that series):
-- Drop the sentences about partial masks.
-- cxgb4: drop the mask check. Flower always gives enc_key_id a full mask.
-  The key check is the one Potnuri reviewed, and his Reviewed-by stays.
-
-v1: https://lore.kernel.org/netdev/20261209154644.254476-1-acassen@corp.free.fr/
-[1] https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
-[2] https://lore.kernel.org/netdev/20261209160921.274900-1-acassen@corp.free.fr/
-
-Alexandre Cassen (3):
-  cxgb4: flower: refuse a tunnel key wider than the VNI
-  nfp: flower: refuse a tunnel key wider than the VNI
-  net/mlx5e: TC, refuse a tunnel key wider than the VNI
-
- .../ethernet/chelsio/cxgb4/cxgb4_tc_flower.c  | 11 ++++++++++
- .../mellanox/mlx5/core/en/tc_tun_geneve.c     |  9 ++++++++
- .../mellanox/mlx5/core/en/tc_tun_vxlan.c      |  8 +++++++
- .../ethernet/netronome/nfp/flower/offload.c   | 22 +++++++++++++++++++
- 4 files changed, 50 insertions(+)
-
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.c
+index 3307e5042681..d9a509be5c51 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.c
+@@ -316,6 +316,17 @@ static int cxgb4_validate_flow_match(struct netlink_ext_ack *extack,
+ 		return -EOPNOTSUPP;
+ 	}
+ 
++	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_ENC_KEYID)) {
++		struct flow_match_enc_keyid match;
++
++		flow_rule_match_enc_keyid(rule, &match);
++		if (be32_to_cpu(match.key->keyid) >> ENCAP_VNI_BITWIDTH) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Tunnel key does not fit the 24 bit VNI");
++			return -EOPNOTSUPP;
++		}
++	}
++
+ 	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_BASIC)) {
+ 		struct flow_match_basic match;
+ 
 -- 
 2.43.0
 
