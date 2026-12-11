@@ -1,95 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796967036;
-	b=H4Ipdp+RKBgOgbkebkt833OFOybi2MxfHzTbWVF6RE7fWZ5JOb1W9m25sZ6EjFimQosY
-	 zcRoH+/RE+/6UN/4pIO25SDMFBLmfOMpuHUlIg8TdcP7CvszVy3vcOnASQyawhL7eMTg8
-	 x+IqQZq/BjM36s3I7CJuyWIdKkj99a3pnoOY6ccvbJMGYP1zpy1a58GMMX4R4qyPVrDAt
-	 fsqJYsLmaGtAZM3hRBzkrwFzU5kVmyRjSnZB7nFhqqog5+4Qr3ZYmxB4IStTq+LZGp8qf
-	 nA31dHmT3qJ84nYfQr5BdaNZuVfpN2CLJZHWbE+/piYKvrQH2X+Ccygp+4AbbWEJsRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796967036;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2qiWUXKWXm7I5WSZdxyQZtSF+UBub72Ic5+ZH2f78v8=;
-	b=mytvmDNQJ4IsEKW9HvBRMAduRzuBa/6hxD/BFlkcBLdxNZdiAaoTBB26AglEUjjar9/5
-	 5iL4Y3aoL4AadR9Q9NYHJsuUisSFUXiM+Ov0GD8N1uJLNRaUZaNsPeqCR/YT5CLiKmILc
-	 DKpxReS8HoAMIh0YeR1b7J1cM0+lDfhSmkP4u9W11p5lRBPQ53jG4lcP3i1lj1+hCkn7+
-	 ffdfEdGjIQ4jSsPiqjqDYrZ+mY4fE3SDs3z0pb/qcmsn/NVz5wzLnGO51pclAXvJcrmwy
-	 mFIxdmDPQYF7yn+F9GQ558s3FxvC3az0ndwMDla491E6nWHdLp3E38B4H+FF8+HfG1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=BDAge5As;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.51
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011051.outbound.protection.outlook.com [52.101.52.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796969931;
+	b=svue2igFX8vaeuI7uHLr7ZgMnNiqXwAphwwxnDOzifapL9y1q0atS9lp8YDOARMhIRy6
+	 2jLqDGnp7CaljiTNiAsOSnE94CLvkKVKVvCM0bVNVHaTeHcAHMlxE158XC/DKlrAPTub5
+	 qR6PFZPATxWT4uels4hJuWBPdLTxdq7aSWOzGk8fr7zm6bB1D/dieolxTQ9XfAOHA+I76
+	 UqyHtEcixSOOSX6Nb58ibX+fgTUtSI5GR4iRhtkVzTWqtr8TjgyozugyZ4z4xV4Qn5tCV
+	 hOOthf4/ekDEoXp4G3N8QYTiFDEPl8Q/PtpNI4LnMb75kjciR4URyy8FtUQfFQMKteQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969931;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DSTWofAvL8a3vOKgDazBBtwpLaS/RhI4hORHy5v2hUA=;
+	b=tKXI6qCju94adXjec3g6isimq0qz8/Eyinrn4h3uU4YokKNwC9uvG36x0zTqd5z6EHD2
+	 EvjMPQmAd8ZGma00cND5VD63ZHHmfNBNr60CBvwhITdH/v2j9XftvPsbwjP578m57yekN
+	 kSbHbbYNWIzy3KCL4p+A8t78jwVS0LCMPnBEr8HwpKeH489FelQk5lZwL5U2W11xhQxv3
+	 sksSsft/J7/7wnJ58M8ZxzxTh+JIRzSXfi0DOXRGUgfZts6jT6nNEyiB7b4yRgrf7Zlc0
+	 Mbhvn/4rLWhd3aGZSOGHJJDaxGTOWWizvQanA5YSwdLEUQQIyesBch4zAE6R9ubOs6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiC9WQsK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67C6606A31A
-	for <linux-rdma@vger.kernel.org>; Fri, 11 Dec 2026 05:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E67C6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E235606A336;
+	Fri, 11 Dec 2026 06:18:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=BDAge5As
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=x1xDx966XRp6qBPj6dBMQO+lext5ugMdIiHo13UaBGYLDpp0u/KqQ9L8BUfA4kCRtHxsAjZ02eEojqL/BBI6Cn9qCwGrPWlPqPOpWzwkueL11A9sb38uYYBjmqpovTBzpC+Fp9yZpkYeHzOGM5iFIIhunC78TGQuMJ6aVFn7liHI1XUtZI0CngYisHqSaxk6Hz8r2K2QORcQ0v+uRjJ5tAlfHlLmiAkaM4r00NXVcfwyhZEvYS4XTU/vIQfLCUREorg5LhTAhZ/a6HVj2g+84PiZopNlmfuvceALJTOqAhggrTZxTvCgmwI4eO07bVwyWz1uZQkbK2xj3XfA+lw4Jg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2qiWUXKWXm7I5WSZdxyQZtSF+UBub72Ic5+ZH2f78v8=;
- b=OS+nZGrVh6garwJy+Tj6Vz8pUfUgdNCiRJVHSnQQK0pjQhKwBqDTurRuOS4Cnc8DncGNmtQNx9JTqjJ6nCr+JcMtF9l7CnoMtwduNRpzKh86CsVyKvfftVU5czUbHvI4aZJGdSI3G0v8xidOSMuGxmIxug0NWB7Lu2G+PfRqbUJYv530rA9JC/19Y46Xnyi3U0RmGEm1zsp90P6FzhpGQFMD8y2bDxCWhnTFhXeRcu/3bOA9YaGUEFCxSnypgkRcKaUnQGrygkum75uFAKXJfXn7Ebg/1GUvhGXwZnVEX+R7iLv9Ndk0MASEiC+dddydJipp2jGYZ09ooiIAgYCFqw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2qiWUXKWXm7I5WSZdxyQZtSF+UBub72Ic5+ZH2f78v8=;
- b=BDAge5As69XbvtuQQGVTXBHIzRn1KGhi39hkLXrUr5aR2hyPiv9CB6fRQElpVUF52X8kSXimtMDybl4gq/Xn9nG2bwfr69DIqV6fCX1nOAtf3MQJRRAFYjUJji2sZ3xyo0D1d4fKsESUxzNMfeFMpYbYLgJBoTu15zu28yFV7cE=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DS4PR12MB999102.namprd12.prod.outlook.com (2603:10b6:8:2fc::9)
- by LV3PR12MB9403.namprd12.prod.outlook.com (2603:10b6:408:217::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 05:30:32 +0000
-Received: from DS4PR12MB999102.namprd12.prod.outlook.com
- ([fe80::dd7a:c52c:c74c:2a25]) by DS4PR12MB999102.namprd12.prod.outlook.com
- ([fe80::dd7a:c52c:c74c:2a25%7]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 05:30:32 +0000
-Message-ID: <6e97fb86-0619-e7e7-c5e4-1db12420fdec@amd.com>
-Date: Fri, 11 Dec 2026 11:00:25 +0530
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.2.0
-Subject: Re: [PATCH net] RDMA/ionic: sync the query QP buffers before reading
- them
-Content-Language: en-US
-To: Thomas Fourier <fourier.thomas@gmail.com>
-Cc: Allen Hubbe <allen.hubbe@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Andrew Boyer <andrew.boyer@amd.com>,
- "open list:AMD PENSANDO RDMA DRIVER" <linux-rdma@vger.kernel.org>
-References: <20261210102906.119398-2-fourier.thomas@gmail.com>
-From: Abhijit Gangurde <abhijit.gangurde@amd.com>
-In-Reply-To: <20261210102906.119398-2-fourier.thomas@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiC9WQsK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8815C1F0092B;
+	Fri, 11 Dec 2026 06:18:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796969931;
+	bh=DSTWofAvL8a3vOKgDazBBtwpLaS/RhI4hORHy5v2hUA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GiC9WQsKxs5xJ9hhCT35emxfFosKcEpf3Rdty2+/pYWQMMJPGc4j+GcHWOeGoeLsY
+	 n3ZtOoS5ecpM+AwZlVeh+jWhA3SwM8LaKUweMusCH+rYOobuugmbWwUGkKaKrst2oc
+	 6aGwvn8+w39Sq5TD3u5JYDGsVTiwbJtD4T2rMaF5+6Rz563SRLxoTabWBValPJ8h5C
+	 g4TixBJJd8utM0mjV+cUwWabYot6fCtXkWjVvGaEX0ThlbpCxJ9TwdedfwSmdBiumI
+	 7LYOjwZCARUEmQt2MfLdRJF8zyB6flw69UygudsNLOCTG2t+U0gurO34oNKZcr5O4S
+	 yAaIY9Po75+hQ==
+Subject: Re: [PATCH net-next v14 2/5] net: mana: keep HWC queues until the PF
+ acknowledges teardown
+From: netdev-bot+sashiko@kernel.org
+To: weh@linux.microsoft.com
+Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
+ davem@davemloft.net, pabeni@redhat.com, edumazet@google.com,
+ andrew+netdev@lunn.ch, jgg@ziepe.ca, leon@kernel.org, haiyangz@microsoft.com,
+ wei.liu@kernel.org, decui@microsoft.com, shradhagupta@linux.microsoft.com,
+ horms@kernel.org, ernis@linux.microsoft.com, stephen@networkplumber.org,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
+ gargaditya@linux.microsoft.com, kees+treewide@kernel.org, kees@kernel.org,
+ mawasthi@linux.microsoft.com, weh@microsoft.com, edumazet@kernel.org
+Date: Fri, 11 Dec 2026 06:18:49 +0000
+Message-ID: <179696992906.3148.5357872704333359749@kernel.org>
+In-Reply-To: <hwc-v14.a50d19af5d5945c699eae0cbc4b94128.2@linux.microsoft.com>
+References: <hwc-v14.a50d19af5d5945c699eae0cbc4b94128.2@linux.microsoft.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0324.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:222::19) To DS4PR12MB999102.namprd12.prod.outlook.com
- (2603:10b6:8:2fc::9)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -99,178 +69,393 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PR12MB999102:EE_|LV3PR12MB9403:EE_
-X-MS-Office365-Filtering-Correlation-Id: ed3ea5ec-323b-4bb4-4af9-08df5747e015
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|11063799006|261009223027099003|22082099003|18002099003|261028144727099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261021135927099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	G/6wNezdW1DfhML6N+1i8owiexsZGUAXzWwRgRanGJETON6z1o+J0no/c8gq1vnzTQej7C3orMXrViJjE99Jxs3rfVEtyDT1T2ZxqZes2MR6uwtDSiRZl9m+SEJAbGGFdRCzuBuRY8eG5hpqGg062OCke8CFV0xFOdavKpzwigm+pkRZll5KcXH8rBns2YELrvSIzYviSuT86mHgpyEru/NSnQNRffVugaqYtKnyhLV6bHjwQTHayzIJiM07ke7e3aq2Nw2HGdaL23+AXG4VlWxzgQ9euTsyNcE2xWOeVZGtbt1TcqGWBBX+dpy0X2QLyACEmCQRFzfhR7NcgEL8VRTtBb2d1IyepMkDP/0TWSNPvGLX0GwWtehDPTs+4zEgE3AZE/VoR+yk8Olj3ABwl/2gYxdbnyIAoqgx4MI2KzgIChY760jTIPoQFZE+oG766Eqe+t9+7AjF3rslLUyC4FWufboXb8ZZF1XJYfShu2qVBvWUpVGw0z71fWGvpvcfZP6voKn/iC12yI67L7IrXv71Vp2xWwxbptmJhafFcXVo8GwwraCcK/HbF+MrzdlDb0ufQGy5Yx71UocnY++w1DKMrcecE3/DwJpoXxGCUimINaDwLay7cLFLiNB1hbQ1yJtKNYeAw3MOG8or96ui3Shl6QOQaBgi9U2G+mXAy7A=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB999102.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(11063799006)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261021135927099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UWJMeTY4UTRvazZpeUo0Vm9VQ2hVb1hTdE01TjRRcHIxWU1TSStrbUNTemQv?=
- =?utf-8?B?QVhQSXltdFNkOTduWEswY1RlUkN6K043NHVtQ1RaRDFhY3BsRGJTNWlUSmQ0?=
- =?utf-8?B?SkNEb0wxaThKN09IazJBb1lheVRyVXBsUFgrTDlCaWtqZXRlVXBhZzVROS9k?=
- =?utf-8?B?WitlWituWERia0EyRUdHTTVsOWZ1SDlPQk9ZMlhuM2xPcnJoMStzZWN6R2tQ?=
- =?utf-8?B?V1p1UEZ1b25iaVlDbTNPUzFPYzF6Y0x5bmhzb1o1c2krVzl4TUdwMHVxQXEz?=
- =?utf-8?B?R1JWa1NlcHBWV0hUallMTFFFWWUvcnNaY04remJTMnVodVUyTytkN2ZNMTJ4?=
- =?utf-8?B?dk9FdFBVM1YrRWdheDY3S2pKN1k5Vld4bDdOQWdKeU9mUUNQV0VKeHNhVGlh?=
- =?utf-8?B?ZksreUVWRi80cGxGVjhqMWNwWHFoQTNQcTAzM0VxN0VzMGI2Q1dYeE5IQjNm?=
- =?utf-8?B?LzV3V3ZhR2FaTTBESTlCRWRBNGhuWm1LTDBYV3BFYXJ1eTVWM0xKR3JCamcv?=
- =?utf-8?B?UjZhUXhUN1hJWWZ3VWRBc3lRbXRTd0RGNVNZYTlFanI0UTBRbjF3dVYvRjdy?=
- =?utf-8?B?cVowZGJ3YS94cHI1dFlxemlBNlZ5VS9OQTQwcVBCbE01eHc2ZW1jaW5EQXZH?=
- =?utf-8?B?U1NvRWZmNjhUdzRac2VXU2VKMHRzbE1tMlZNWTlYald2ZGNnc1BQTjZxWFl4?=
- =?utf-8?B?dll2TExYSkxmenhqRm52am9RUHZjNzV3S2dtckl5dGF2UHhUSmFETUZIWmxM?=
- =?utf-8?B?bFVaNXZSaitoSWNJcXBmR3FjOUthOFVYaTFDQUVkaEJHWFZBa3VNRXd1MXM1?=
- =?utf-8?B?RmMwaFNWSDFCNzQ0V2ZnYmppanF1a3VOWHNrZlRzQkl4NjN4V1NkUGQ2N2Fs?=
- =?utf-8?B?OHdRdG1JUW5GdE94ZFN6cFBxSnVSOHcxYXc0N2hnMlhVQ0ZhY1JKdkFHdDB5?=
- =?utf-8?B?Q3BLKzBKcFIrMWlpQXN6WGk3OVJtN2dsSTFDTkVtbjB6b1VoUXc2dGNwMzBy?=
- =?utf-8?B?UDJIMEIzZWZETGhYR1hTcngxRHhXQkZlbHBucUpqSUYwSWRTNDBSbC9nTk0w?=
- =?utf-8?B?OGtTUDNxTy84V2w2Tyt6Vis0REt1andWYlZyZXlOUEgvcjhOdjZuV2o5Nm1o?=
- =?utf-8?B?RmJ4SGtMWTBKT0JsdG9FU0YycVc1a2FObWVrcE94cnM2Mk9KSlh2bzJzSjRt?=
- =?utf-8?B?NGlZSFBraU9OTE1GUG9hWVZVZU1SUS80b1VEMmdXWUhrTTVVTDNVMGRoQ1kr?=
- =?utf-8?B?ZFFOb0JFM2tnUTdaMW9KdlUxT3paMytwV0RVSGF2amVrSnJlZzFpTFBSQ2da?=
- =?utf-8?B?V01tQUh4QnRTeHdvYkMwMEtiRkg5dlhFdzhLREd1cE9TUjVCVW5CVHpzdDYz?=
- =?utf-8?B?QzFJekRUUVBDS3grN0lVVE5vYmoyV2tsL0gyb0lGZDhQMXdmR2F1WTRSelZB?=
- =?utf-8?B?VkVLcHhwL20vb2RJL0hHNW1DYXJLZ0VWdXZnOVlWVHdxVjBBblZmNmRSdjRz?=
- =?utf-8?B?QUwyakJDQTF1UmlxcVg0TjJxQ1hrV3RNeFN4bWZiWHE0a2NTdDIzSmRtK1BO?=
- =?utf-8?B?Y0hZU0NGR0g4bG5PeW4vQUZYbmxodHJxUkxuN2kyS3phVXFkT1RwQmptNnJp?=
- =?utf-8?B?ZVM2ZFVUNmNEdnNwT3JyNnh0WHVLazdIWFpKWWNXWGFFM0FXR1d1M2xBU1Ir?=
- =?utf-8?B?V2FnT0dWd0tta1R1akNkWmVUc2FVcGE4NXhoVDNxZnVNWkpETy9xYzlBNUlu?=
- =?utf-8?B?K3NCSDRDc2NUQjlPUXFMZEpWaVBGS3o4bDRqeXBVRlIvbm9qM2FjZXRvb2F1?=
- =?utf-8?B?VjBWWUVwRXc1U29GRlJJU0F3RWVWa2tqL0RCWUlUbk1yWVA1NjVUd3hWeUV6?=
- =?utf-8?B?T0owdUZ5dXFLRXg4aU8rSHJWUW1TS2FORG9CVUxoc2RBaUYrUVR6VU90b2Nn?=
- =?utf-8?B?emwzRjlmL1lEMzVCQUpyRnlrUU9JWWdzTTBkSVBOd0ZocFhXdENSeUdRZUFI?=
- =?utf-8?B?Y2lONmFGRVoxYTZuYk1pZllkWEticXlFb1BSZ1EyL2VlYTNpb2pxVS9YUFpS?=
- =?utf-8?B?d1A2NVUxRnBFNlJubFJqQUdsUTRWdVZyb3A3cE0yZTdhQkxYbGhwNGNDZitx?=
- =?utf-8?B?bU9vbVMvTEdtbWFUN3pXUmwxUC9LeElZa0sra2d3OWdSbFF4WGRaMVpHOFpW?=
- =?utf-8?B?SVoyUDkwK0h2bEl2dGxPS1Rsa1lEUU1LWlIxV2tadWllSW9ZNkNBK3BWVnhu?=
- =?utf-8?B?TTlmRmN4Z3RXM1l5dlVTLzlidnNXT2xnRDgrQ2pycXlaZUs1WFZ3dkxia0NB?=
- =?utf-8?B?Q1MwSFBXaVFPOWVyUzF6aXVDVmwxTDBkWjBKaWVhMTlZT3ZOWGc2Zz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ed3ea5ec-323b-4bb4-4af9-08df5747e015
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB999102.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 05:30:32.7319
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hBcP5yhm5vWSK12EIMJdK26u6NprsfGICN5N5Y/ysvoqwP/7+70ggbblEg0YXrSuDImxLy++cXh5CL2CRVXS+g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9403
 
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-On 12/10/26 15:59, Thomas Fourier wrote:
-> ionic_query_qp_cmd() reads the query_sqbuf and query_rqbuf answers
-> written by the device right after ionic_admin_wait(), while both
-> buffers are still DMA mapped (DMA_FROM_DEVICE); they are only unmapped
-> at the end of the function. The driver may read stale QP attributes
-> returned by ionic_query_qp_cmd().
->
-> Sync both by unmapping them before reading them.
->
-> Fixes: e8521822c733 ("RDMA/ionic: Register device ops for control path")
-> Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
-> ---
->   drivers/infiniband/hw/ionic/ionic_controlpath.c | 17 +++++++++++++----
->   1 file changed, 13 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/infiniband/hw/ionic/ionic_controlpath.c b/drivers/infiniband/hw/ionic/ionic_controlpath.c
-> index a6f8699f8d2c..b29e7f0be65d 100644
-> --- a/drivers/infiniband/hw/ionic/ionic_controlpath.c
-> +++ b/drivers/infiniband/hw/ionic/ionic_controlpath.c
-> @@ -1756,6 +1756,13 @@ static int ionic_query_qp_cmd(struct ionic_ibdev *dev,
->   	if (rc)
->   		goto err_hdrdma;
->   
-> +	dma_unmap_single(dev->lif_cfg.hwdev, query_rqdma, PAGE_SIZE,
-> +			 DMA_FROM_DEVICE);
-> +	query_rqdma = DMA_MAPPING_ERROR;
-> +	dma_unmap_single(dev->lif_cfg.hwdev, query_sqdma, PAGE_SIZE,
-> +			 DMA_FROM_DEVICE);
-> +	query_sqdma = DMA_MAPPING_ERROR;
+Critical: 0 · High: 0 · Medium: 5 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The reset path can leave the device bound but dead, with
+  nothing left in the driver that will retry.
+- [Medium] The retention logic treats every DESTROY_HWC failure as 'the
+  PF still owns the HWC DMA'.
+- [Medium] The stale-service-work filter cannot tell the binding that
+  queued the work from a later rebind of the same pci_dev.
+- [Medium] net: mana: mana_gd_resume() bypasses HWC retention on RDMA
+  probe error
+- [Medium] net: mana: mana_hwc_free_retained_channel() leaks coherent DMA
+  on unbind
+- [Low] mana_serv_rescan() decides whether to rescan under device_lock
+  (`!pdev->dev.driver` for PROBE, `pdev->driver == &mana_driver` for…
+
+--
+
+net: mana: keep HWC queues until the PF acknowledges teardown
+
+This commit keeps the HWC rings and buffers whenever the PF does not
+acknowledge DESTROY_HWC. In that case it fences IRQ dispatch and retries
+DESTROY before a new ESTABLISH_HWC on the same binding. It also reworks
+cq_table publication and frees only software state on final detach. The
+PCI service and recovery paths now filter stale work and no longer
+escalate to PCI removal when a retained channel cannot be torn down.
+
+Link: https://lore.kernel.org/r/179527856753.3135.1812581824985082274@kernel.org
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/gdma_pci.c b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
+> index 208dadbcf977c..e002ecebf8cb9 100644
+> --- a/drivers/net/ethernet/microsoft/mana/gdma_pci.c
+> +++ b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
+
+[ ... ]
+
+> +static void mana_serv_rescan(struct pci_dev *pdev,
+> +			     enum mana_rescan_reason reason)
+>  {
+> +	struct pci_dev *target = pdev;
+>  	struct pci_bus *parent;
+> +	bool rescan;
+>  
+
+[ ... ]
+
+> +	/* Filter stale work. A separate bind can still race PCI removal. */
+> +	device_lock(&pdev->dev);
+> +	if (reason == MANA_RESCAN_PROBE)
+> +		rescan = !pdev->dev.driver;
+> +	else
+> +		rescan = pdev->driver == &mana_driver;
+> +	device_unlock(&pdev->dev);
+> +	if (!rescan)
+> +		return;
+>  
+>  	pci_lock_rescan_remove();
+> -
+> -	bus = pdev->bus;
+> -	if (!bus) {
+> -		dev_err(&pdev->dev, "MANA service: no bus\n");
+> +	if (!device_is_registered(&pdev->dev))
+>  		goto out;
+> -	}
+>  
+> -	parent = bus->parent;
+> -	if (!parent) {
+> +	if (reason == MANA_RESCAN_FPGA)
+> +		target = pci_upstream_bridge(pdev);
+> +	if (!target || !target->bus) {
+>  		dev_err(&pdev->dev, "MANA service: no parent bus\n");
+>  		goto out;
+>  	}
+>  
+> -	pci_stop_and_remove_bus_device(bus->self);
+> +	parent = target->bus;
+> +	pci_stop_and_remove_bus_device(target);
+
+[Severity: Low]
+mana_serv_rescan() decides whether to rescan while holding device_lock(),
+but it calls device_unlock() before pci_lock_rescan_remove(). Driver-core
+bind and unbind do not take pci_rescan_remove_lock.
+
+Can the binding change while this work waits for pci_rescan_remove_lock?
+For example, it could be waiting behind another FPGA rescan that holds the
+lock across msleep(MANA_SERVICE_PERIOD * 1000).
+
+Once the lock is taken, only device_is_registered() is checked. That means
+pci_stop_and_remove_bus_device(target) may act on a stale decision.
+
+The reset path has a second window. mana_serv_reset() drops its
+guard(device) before mana_do_service() calls
+mana_serv_rescan(pdev, MANA_RESCAN_RESET), which takes the device lock
+again.
+
+Would repeating the binding check after pci_lock_rescan_remove() narrow
+this? pci_stop_and_remove_bus_device() already uses the lock order
+rescan_remove -> device_lock.
+
+> @@ -82,23 +81,23 @@ static void mana_serv_fpga(struct pci_dev *pdev)
+>  	pci_unlock_rescan_remove();
+>  }
+>  
+> -static void mana_serv_reset(struct pci_dev *pdev)
+> +/* Return true if recovery needs to escalate to PCI re-enumeration. */
+> +static bool mana_serv_reset(struct pci_dev *pdev)
+>  {
+> -	struct gdma_context *gc = pci_get_drvdata(pdev);
+>  	struct hw_channel_context *hwc;
+> +	struct gdma_context *gc;
+>  	int ret;
+>  
+> -	if (!gc) {
+> -		/* Perform PCI rescan on device if GC is not set up */
+> -		dev_err(&pdev->dev, "MANA service: GC not setup, rescanning\n");
+> -		mana_serv_rescan(pdev);
+> -		return;
+> -	}
+> +	guard(device)(&pdev->dev);
+> +	if (pdev->driver != &mana_driver)
+> +		return false;
+>  
+> +	gc = pci_get_drvdata(pdev);
+
+[Severity: Medium]
+Can this check tell the binding that queued the work apart from a later
+rebind of the same pci_dev?
+
+mana_pci_schedule_serv_work() sets GC_IN_SERVICE on the current gc. It
+then queues work that records only the pdev and the type:
+
+    mns_wk->pdev = to_pci_dev(gc->dev);
+    mns_wk->type = type;
+    pci_dev_get(mns_wk->pdev);
+    INIT_WORK(&mns_wk->serv_work, mana_serv_func);
+    schedule_work(&mns_wk->serv_work);
+
+mana_gd_remove() does not cancel this work. Suppose the device is unbound
+and bound again before the work gets the device lock. Then
+pci_get_drvdata() returns the new gc.
+
+In that case the work sets hwc_timeout to 0 on the new HWC. It then runs a
+full suspend, msleep and resume cycle on a binding that never asked for a
+reset.
+
+At the end it clears GC_IN_SERVICE on the new gc, even though this work
+never set it there. The "Already in service" serialization for that
+binding is lost.
+
+If resume returns -ETIMEDOUT or -EPROTO, mana_serv_rescan(pdev,
+MANA_RESCAN_RESET) also removes and re-enumerates the new binding. The
+pdev->driver == &mana_driver check in mana_serv_rescan() has the same blind
+spot.
+
+Would it be enough to record the gc, or a binding generation, in the work
+item and compare it under the device lock?
+
+[ ... ]
+
+> @@ -714,7 +720,7 @@ static int mana_gd_resume(struct pci_dev *pdev)
+>  
+>  	err = mana_gd_setup(gc);
+>  	if (err)
+> -		return err;
+> +		goto check_hwc;
+>  
+
+[ ... ]
+
+> @@ -728,6 +734,10 @@ static int mana_gd_resume(struct pci_dev *pdev)
+>  
+>  cleanup_gd:
+>  	mana_gd_cleanup(gc);
+> +check_hwc:
+> +	/* Keep the binding and DMA handles for a later DESTROY retry. */
+> +	if (gc->hwc.driver_data)
+> +		return -ENOTRECOVERABLE;
+>  	return err;
+>  }
+
+[Severity: Medium]
+Does the mana_rdma_probe() failure path in mana_gd_resume() still
+escalate to PCI removal?
+
+check_hwc is only reached when mana_gd_setup() or mana_probe() fails.
+If both succeed and mana_rdma_probe() fails afterwards, the function
+calls mana_rdma_remove() and returns err directly:
+
+    err = mana_rdma_probe(&gc->mana_ib);
+    if (err)
+        mana_rdma_remove(&gc->mana_ib);
+
+    return err;
+
+mana_rdma_probe() sends GDMA_REGISTER_DEVICE through
+mana_gd_register_device(). If the PF stops answering here, that
+returns -ETIMEDOUT. If it replies with an error status, it returns
+-EPROTO. mana_serv_reset() returns true for both, and
+mana_do_service() then calls mana_serv_rescan(pdev,
+MANA_RESCAN_RESET).
+
+That runs pci_stop_and_remove_bus_device(), and mana_gd_remove()
+sends DESTROY_HWC for the channel that is still live. If the same
+unresponsive PF does not acknowledge it, mana_gd_free_context() drops
+only the software state and the HWC rings and buffers are abandoned.
+pci_rescan_bus() then probes the function again, and the new
+ESTABLISH_HWC can hand another bundle to the PF.
+
+The commit message says:
+
+    If resume cannot tear down its retained channel, leave it bound
+    rather than escalating to PCI removal.
+
+On this path resume never tried to tear the channel down, so the
+check_hwc guard is not involved. gc->hwc.driver_data is also non-NULL
+for a healthy channel here, so testing it would not separate the two
+cases.
+
+Should mana_serv_reset() only escalate to a rescan once the HWC has
+been destroyed with an acknowledgement? Or is this path meant to be
+handled differently?
+
+[Severity: Medium]
+What retries DESTROY on this binding after the reset path returns here?
+
+The first DESTROY_HWC attempt runs in
+mana_gd_suspend()->mana_gd_cleanup()->mana_hwc_destroy_channel(). About
+10 s later, a second attempt runs in
+mana_gd_resume()->mana_gd_setup()->mana_hwc_create_channel(). If both fail,
+mana_gd_resume() returns -ENOTRECOVERABLE.
+
+mana_serv_reset() only escalates on -ETIMEDOUT or -EPROTO:
+
+    if (ret == -ETIMEDOUT || ret == -EPROTO) {
+        ...
+        return true;
+    }
+    ...
+    clear_bit(GC_IN_SERVICE, &gc->flags);
+    return false;
+
+So it only logs, clears GC_IN_SERVICE and returns.
+
+By then the netdev is gone. mana_hwc_fence_channel() has fenced the HWC EQ
+that delivers GDMA_EQE_HWC_RESET_REQUEST. The other trigger, the
+gf_stats_work path in mana_en.c, needs a live mana context.
+
+The commit message says:
+
+    Retry its DESTROY before allocating a replacement on the same binding.
+
+That retry seems to happen only after an external PM resume, a manual
+unbind and rebind, or a reboot.
+
+Before this patch, the same failure escalated to a PCI remove and rescan.
+That normally brought the VF back.
+
+In mana_gd_probe(), -ENOTRECOVERABLE also turns off the delayed recovery
+rescan.
+
+Would a deferred retry be feasible here, for example by rescheduling the
+service work? This looks unchanged at the end of the series (dc52d685).
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/shm_channel.c b/drivers/net/ethernet/microsoft/mana/shm_channel.c
+> index d21b5db06e509..df9d05062dd57 100644
+> --- a/drivers/net/ethernet/microsoft/mana/shm_channel.c
+> +++ b/drivers/net/ethernet/microsoft/mana/shm_channel.c
+
+[ ... ]
+
+> -int mana_smc_teardown_hwc(struct shm_channel *sc, bool reset_vf)
+> +static int mana_smc_teardown_hwc_locked(struct shm_channel *sc, bool reset_vf,
+> +					bool *setup_active)
+>  {
+>  	union smc_proto_hdr hdr = {};
+>  	int err;
+>  
+> +	lockdep_assert_held(&sc->transaction_lock);
 > +
->   	flags = be16_to_cpu(query_sqbuf->access_perms_flags |
->   			    query_rqbuf->access_perms_flags);
->   
-> @@ -1801,11 +1808,13 @@ static int ionic_query_qp_cmd(struct ionic_ibdev *dev,
->   		kfree(hdr_buf);
->   	}
->   err_hdrbuf:
-> -	dma_unmap_single(dev->lif_cfg.hwdev, query_rqdma, PAGE_SIZE,
-> -			 DMA_FROM_DEVICE);
-> +	if (query_rqdma != DMA_MAPPING_ERROR)
-> +		dma_unmap_single(dev->lif_cfg.hwdev, query_rqdma, PAGE_SIZE,
-> +				 DMA_FROM_DEVICE);
->   err_rqdma:
-> -	dma_unmap_single(dev->lif_cfg.hwdev, query_sqdma, PAGE_SIZE,
-> -			 DMA_FROM_DEVICE);
-> +	if (query_sqdma != DMA_MAPPING_ERROR)
-> +		dma_unmap_single(dev->lif_cfg.hwdev, query_sqdma, PAGE_SIZE,
-> +				 DMA_FROM_DEVICE);
->   err_sqdma:
->   	kfree(query_rqbuf);
->   err_rqbuf:
->
-This works, but I don't want a DMA_MAPPING_ERROR sentinel and 
-conditional unmaps in the unwind path. Each buffer ends up with two 
-unmap sites and the labels no longer mirror the setup order.
+> +	if (!*setup_active)
+> +		return 0;
+> +
+>  	/* Ensure already has possession of shared memory */
+>  	err = mana_smc_poll_register(sc->base, false);
+>  	if (err) {
 
-The mappings are torn down on every path once ionic_admin_wait() has 
-returned, so do it right there, before looking at rc, the same way 
-ionic_create_cq_cmd() and ionic_create_srq_cmd() already do.
+[Severity: Medium]
+What happens on this path when the device is surprise-removed?
 
-Doing the same for hdr_buf fixes a second problem. Today a failed 
-dma_map_single() of hdr_buf jumps to err_hdrdma, which unmaps a handle 
-that was never mapped. Please mention that in the changelog too.
+pciehp marks a device that is no longer present with
+pci_dev_set_disconnected() before it calls
+pci_stop_and_remove_bus_device(). MMIO reads then return all-ones.
+MMIO to a VF the host has already revoked presumably reads back the
+same way. mana_smc_poll_register(sc->base, false) sees BIT(31) set in
+the last dword and waits out the full poll timeout. Then
+mana_smc_teardown_hwc() returns -ETIMEDOUT.
 
-Something like this (compile tested only):
+mana_hwc_destroy_channel() handles that like any other unacknowledged
+DESTROY_HWC. It fences the channel and leaves gc->hwc.driver_data set.
+mana_gd_remove() then calls mana_gd_free_context(), and
+mana_hwc_free_retained_channel() only kfree()s gdma_eq, gdma_cq and,
+through mana_hwc_free_retained_wq(), each wq's gdma_wq and msg_buf.
+mana_gd_free_memory() is never called. The six dma_alloc_coherent()
+buffers from mana_gd_create_hwc_queue() and mana_hwc_alloc_dma_buf()
+are leaked.
 
---- a/drivers/infiniband/hw/ionic/ionic_controlpath.c
-+++ b/drivers/infiniband/hw/ionic/ionic_controlpath.c
-@@ -1787,8 +1787,18 @@
+The commit message describes this leak as deliberate while the PF may
+still use the DMA. Does that still apply once
+pci_dev_is_disconnected() is true and the function is being removed?
+As it stands, each surprise removal leaks the whole HWC bundle. It
+also stalls remove for the poll timeout.
 
-      rc = ionic_admin_wait(dev, &wr, 0);
+The DMA API notices as well. After the remove callback returns,
+__device_release_driver() sends BUS_NOTIFY_UNBOUND_DRIVER and
+dma_debug_device_change() reports:
 
-+    /* Unmap before the CPU reads the device-written buffers */
-+    if (mask & IB_QP_AV) {
-+        dma_unmap_single(dev->lif_cfg.hwdev, hdr_dma,
-+                 PAGE_SIZE, DMA_FROM_DEVICE);
-+        kfree(hdr_buf);
-+    }
-+    dma_unmap_single(dev->lif_cfg.hwdev, query_rqdma, PAGE_SIZE,
-+             DMA_FROM_DEVICE);
-+    dma_unmap_single(dev->lif_cfg.hwdev, query_sqdma, PAGE_SIZE,
-+             DMA_FROM_DEVICE);
-      if (rc)
--        goto err_hdrdma;
-+        goto err_sqdma;
+    device driver has pending DMA allocations while released from device
 
-      flags = be16_to_cpu(query_sqbuf->access_perms_flags |
-                  query_rqbuf->access_perms_flags);
-@@ -1828,12 +1838,13 @@
-          ionic_set_ah_attr(dev, &attr->ah_attr,
-                    qp->hdr, qp->sgid_index);
+err_printk() uses WARN(), so with CONFIG_DMA_API_DEBUG and
+panic_on_warn the unbind panics.
 
-+    kfree(query_rqbuf);
-+    kfree(query_sqbuf);
-+
-+    return 0;
-+
-  err_hdrdma:
--    if (mask & IB_QP_AV) {
--        dma_unmap_single(dev->lif_cfg.hwdev, hdr_dma,
--                 PAGE_SIZE, DMA_FROM_DEVICE);
--        kfree(hdr_buf);
--    }
-+    kfree(hdr_buf);
-  err_hdrbuf:
-      dma_unmap_single(dev->lif_cfg.hwdev, query_rqdma, PAGE_SIZE,
-               DMA_FROM_DEVICE);
+Would it be safe to skip DESTROY_HWC and free the DMA normally when
+pci_dev_is_disconnected() reports the device gone? For the live-PF
+case, is this unbind WARN considered acceptable?
 
-Abhijit
+[ ... ]
 
+> @@ -283,5 +319,19 @@ int mana_smc_teardown_hwc(struct shm_channel *sc, bool reset_vf)
+>  		return err;
+>  	}
+>  
+> +	*setup_active = false;
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Only a reply with status 0 clears setup_active. Every other DESTROY_HWC
+outcome is treated as "the PF still owns the HWC DMA":
+
+  - an explicit PF NAK, where hdr.status != 0 makes mana_smc_read_response()
+    return -EPROTO after the aperture is handed back to the VF
+  - a malformed reply
+  - a timeout
+
+Teardown always passes reset_vf=false, so mana_smc_poll_register() never
+accepts SHMEM_VF_RESET_STATE:
+
+    if (reset && last_dword == SHMEM_VF_RESET_STATE)
+        return 0;
+    if (!(last_dword & BIT(31)))
+        return 0;
+    ...
+    return -ETIMEDOUT;
+
+During a function reset, an aperture that reads all-ones has BIT(31) set.
+It looks PF-owned and times out.
+
+The reset-request flow exists for the case where the PF or HWC is
+misbehaving. If the PF has reset and dropped the old HWC install, it may
+NAK DESTROY or never answer it. Would the channel then be retained forever?
+
+In that case mana_hwc_create_channel() refuses to issue a new
+ESTABLISH_HWC:
+
+    if (gd->driver_data) {
+        mana_hwc_destroy_channel(gc);
+        if (gd->driver_data)
+            return -ETIMEDOUT;
+    }
+
+mana_gd_resume() then returns -ENOTRECOVERABLE, and mana_serv_reset() does
+not escalate. A device that a rescan used to recover would stay stuck.
+
+Should an explicit NAK, where the PF has returned the aperture, be handled
+differently from a lost or unanswered request?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/hwc-v14.a50d19af5d5945c699eae0cbc4b94128.0%40linux.microsoft.com
