@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797042494;
-	b=A56Wf3r5xmdYfiMP/r0/+YgWvF6l0f6Y/e+PTrCappbZJ5mmYzw0Nu6AJuqrMu8/dUMU
-	 Gi+LwTbbVZcPVPOdK/zYLb7hmOoYSpaE6P5pkpRdqMwgjFpzKG6IyyrIlfOWtrPyr0TWg
-	 pQaiaOM5r1k/ILnhlivEjPjICD40F8K4WnK8GqAf1ArX1to6SDv5zyP1oL9tWfJmV3ZcS
-	 Qr8bI+mRTt3F5uvHbo/+oBz82Xegr0i7bKLtbGkiVs3lrqwFsNsfLWD4ixWWVfYNKrmyJ
-	 IZWMA2xhDyRO5y5SPhx3b40dJUf6/PNkGPqmi35dcSq4+cmump3HcSjGW5mFkhi8uCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797042494;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=Gbv4NtD5Dv76x4IPsVeogLaoM4T5Bts0w4q5fOOLW+A=;
-	b=eheb5sdxGiSoRuY1CdxGb8/1NDbrF2H//IMKbOcyqrMgVnQL5mwMpMT55DVaQO8RLQUT
-	 xXGfwBiXlaSi29YEtD5KZjIuBPxoFdVmZ3RjGwo0pGoU+eXiA08eAASww9zfu8ev+rEEK
-	 DEHVrqmiQrRqOsIKnr4fE4MqCTrSeIOEbWmC2rTmGH8F0AFV2GQZIaEjEHlY8dInPY1lM
-	 v+NmUyB+R7FqB9f29o5gpVmwOKMSXLAPYepLVvS8Xaf5vRhgAiBZFEdalWI0+6/4S5Ksf
-	 PajdEqqy4U9dQL9YFlHeWTzK0JHBQHy9680jdwMOSyYl1Pzz+qXH7V8CoYMV6VtzInw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JuO6X8iF;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797044308;
+	b=1FbYq3dg858QDVS6kUv6wnexSpEvdbYrJTaDpMvJXc+ev4/V4BToRF5o/MJppBbZVbcx
+	 lEXJpnFe+PJ7O80JFryWhESP9arG5EK8whA9rAVW2KpV3ypV3P3KzOiVdMKqUD6VQ0kwd
+	 4FEDcXOY+OPofMXVXM3Uwli14BPzFbRnhBMnroUyuRLx8zvHzExRUm57bW42ZRD8Auwoc
+	 6ntIYNJflcHy+y4vgc6DE13tGG4EluZgCExT9OAmRoQSW1ndt53zl+h/+2X7NqqNTRCnS
+	 1YZ2CTHZ/GNw5gzcc8S/60zXvVNMWz28eE1opjiEtKJZwRuMtXFbxvDjxojPsqBMCfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797044308;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aOTjK2By+Lph/6tuVXkGeCM+mGGN8+x7cr0oSoLFUtc=;
+	b=3Tgs20lUqSBlbQPQqx5AHZ0x7Zi38lhf1UCwoBEwkY7PrhOqQAraF9QXf00WfbTB6xTy
+	 890UYMplDZkd4kuohCdxiKfvRSMonVFL0jcWwd25rb33fHFbnF575L2vdA6J7yjqY0ETd
+	 qw1GRuc0LqMc2zdR26aMJJ7OrKErrBe05XK9v+Dq6OJ6WxREoXIuVClxjv9gxHydpw9DF
+	 1yBoWjVhWj1qDBrsGOVf4OGhh59nLOFwGJ4Ejq09aC4rGjuXOzVarNaXOJUpl4/NNMVGi
+	 aH5KYbOd9hIDsOFYd6/9M5YkE50jpUDrojsRVOxAQ0gP/IM4UAxDg7/ZYTMOB+wLtpQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8gZiBHI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CED606A31D;
+	Sat, 12 Dec 2026 02:58:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8gZiBHI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797044308;
+	b=qRTRYQd4Dt1WZvREgttyJIfB7Wy/GSXyLVrwAJ7kfdm6NVIuD8L5XFBY3ryL6PTe1Q1z
+	 /cGzQLYi50FOU8n8LsW4gAtl7SiXBP4hvQkZ43Z8rbW0Ny+WA7PiNRkChEbWj1GK9c8fr
+	 /0ho2ENuLN1JzyymtEZYgmGM46GjxSafkwgbVqSLG6YVt/BdALshgYihvj94BPB4oEDuu
+	 LHV82Ud6J+RWBNT/HzGzxuF0puOhu269y5PDRLWd/ON4QSwnBRlvfwQSVcK7DZb1EsWUX
+	 igXeCZLhrVJQNRF0jLFRvcRSrGYDFMsrM37S1BQADENkGBE1pc6rCvTInNrkwGxP08Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797044308;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aOTjK2By+Lph/6tuVXkGeCM+mGGN8+x7cr0oSoLFUtc=;
+	b=hAcHxpDjxT1eeSS02AoMetpmzGmAYkoIZJ4S6PkEWOK4/f4Feyr0y/uRQZ0B+RvLqc8h
+	 ev1CGTjHNgT9YMf/oozUymdlBigOFXOu3A8O/8XeDW1g3KJySlMzVsCiQ2nMKf3EZeB11
+	 owrRNsdI/mQ73MrORLhs3DVhyF5hIsc7zPQAwwOhyFuQ475DFPVQ4ocKS6+ayPN+JyugY
+	 a3DJEJG1hs3DtD4sUc0HIdznZiX1Tif0/53g/6O3d3RC26j4ysqy5WsnB1tSHl2fGAFm+
+	 CRi3lUUnaEaORVrpc/uWS3jIiZrwf0jhPI+yHoWXnDj0g75jkkgngloUwDpORkGQ6Jg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EDD606A327
-	for <linux-rdma@vger.kernel.org>; Sat, 12 Dec 2026 02:28:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3EDD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JuO6X8iF
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9495c71055bso353514585a.2
-        for <linux-rdma@vger.kernel.org>; Fri, 11 Dec 2026 18:28:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797042492; x=1797647292; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gbv4NtD5Dv76x4IPsVeogLaoM4T5Bts0w4q5fOOLW+A=;
-        b=JuO6X8iF3croscjlAOESwPpWlci1z/8w4hXRB98CWOf+uYvnjvZZ67bYEaT5Bo2iY9
-         VItpJDOvqvJhqFnt66wbHzfF2jzRrftfa7o1tew9Eqy3BPs/9OA+CjIGfs1qvjzJtjuU
-         /XBQ9hDimVNmrV1Ko/Kn4gwHJtyyKUon32gwGoXQ56cltp1Djv6/L2p+QAa8Jo6HqQFI
-         SoqSURDVuQHmFy/ELO72ZP2tsnYzS7i3ouIGC6Yk7GQHhLJX4SzsPR48YSgmTw9SQ3uo
-         UWsRijB4W8Y+NiyAZGtjn87ArwEa2wgj/BZglVuWltHllIGHJ6o6si1aKSMn0qqQlTlF
-         oeyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797042492; x=1797647292;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Gbv4NtD5Dv76x4IPsVeogLaoM4T5Bts0w4q5fOOLW+A=;
-        b=JpyY4pl34zr2jO6+nhloevLYJl7zMCYbdVCqtG7XsRYxUsG67y8/70pMcysF1sabtK
-         JlZ/OIyCZi1BIZ3tvETg389CS9JoeeMp9cjedkqv5RFZdDaElegQKHvtr4yACsaoNOIY
-         5UMz3KjXFmWMTHOH81JhWXRLZvVi4T0jWYWbDmCOUe0PQ0dxGvp+3SpTZx5JVHnx+jOU
-         HUNRvRDSiDw7AXazYqkfyMONaLlqxdpSd71qLbD2JXptHdsLq9+xlYh1pj1LmadW1sl2
-         UbfE6YMCbwANpic0H2sIE9pFOcx7StmstIVXawOPE/wQXqxrFvXA4SviiD6le4BGubSs
-         V+Gw==
-X-Forwarded-Encrypted: i=1; AL+hErHOe5opq5vJgvuSt1GKIOGRMn6kQGnBqt8PwAGRKToMEOBt/h/bH20ZpgjV4qYqE2tvh8nfjF6slDvF@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9uavezXUsya4yzNIw48TyhINQUIldftLPyJRNjNWBqIfUOl/b
-	YCAsEpGDS0Z3wtBEZ8JuGgSQOFO9eLCbM+zysBxxmKuUEubLCCVFP6n/8Ibox08wgDJft7NqTJy
-	HCiYMJ7wLFA==
-X-Received: from qkca16-n2.prod.google.com ([2002:a05:620a:a790:20b0:945:ea5e:43b2])
- (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:40d2:b0:94a:7c74:978a
- with SMTP id af79cd13be357-94afdf07c6amr33474485a.54.1797042492305; Fri, 11
- Dec 2026 18:28:12 -0800 (PST)
-Date: Sat, 12 Dec 2026 02:27:55 +0000
-In-Reply-To: <20261212022755.747945-1-jmoroni@google.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 9606C1F00936;
+	Sat, 12 Dec 2026 02:58:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797044308;
+	bh=aOTjK2By+Lph/6tuVXkGeCM+mGGN8+x7cr0oSoLFUtc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Z8gZiBHIYf66RTtoXvtJdhX8Xt4DlfqNEkaAqifw2wAGu9ZaqwxNBZ6HSc8+4YpSc
+	 ngJuZUqa4gIdxNxkTcPTYNaE64KBrnKAhOmRLTf3ySjJr0U2rZIROoy7XcjhO28xf1
+	 MLXPwS/DpqVo1B0951u1ocFmNIcZnLwQJY/kJ0gkUSWciahXxIDb+6ipYDSLDsMsXR
+	 BDSklaU+dXZpD56248XaA3WKG9OtstsRUg0pwKv+VWX/7VhEUbcmvGV1WygvjMV7pM
+	 Eyti+zKdQ2XutjXc1oBk6ogF5yC+9Umn4JIc03xgrIFOS2y9qOZugmzYKfFLGok21L
+	 yNtto/JAzRppQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E831552C0F;
+	Sat, 12 Dec 2026 02:58:26 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Fri, 11 Dec 2026 20:58:27 -0600
+Subject: [PATCH rdma-next] RDMA/core: Use the checked ndev in
+ rdma_read_gid_l2_fields()
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -78,90 +82,78 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261212022755.747945-1-jmoroni@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212022755.747945-4-jmoroni@google.com>
-Subject: [PATCH iwl-net v2 3/3] RDMA/irdma: Wait for the reset when a dma-buf
- revoke fails
-From: Jacob Moroni <jmoroni@google.com>
-To: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com, 
-	przemyslaw.kitszel@intel.com
-Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, jgg@ziepe.ca, leon@kernel.org, 
-	tatyana.e.nikolova@intel.com, emil.s.tantilov@intel.com, jay.bhat@intel.com, 
-	joshua.a.hay@intel.com, madhu.chittim@intel.com, brianvv@google.com, 
-	Jacob Moroni <jmoroni@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-kbug-l2629-v1-1-4db4ef27a31c@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAFK4HGsC/yWMyw6CMBAAf4Xs2U3alTSUXzEe+lhxUappwZAQ/
+ p2qx8lkZoPCWbhA32yQ+SNFXqmCPjUQ7i4NjBIrAykymrTCh18GfJIhi+FsLXfOR9MqqME7803
+ W3+wCOU4OE68zXP+qLH7kMH9nsO8HOXnub3kAAAA=
+X-Change-ID: 20261210-kbug-l2629-c399e8abd640
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797044306; l=1716;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=bwclRSDr7MDzLYZZ1ix9NuXpdhpKOPO1BB5Trq9wdf0=;
+ b=msBuPmiAU1qGdBlV3CWInspdm6QPnq1WAPRnOSlXUVtt2qhq8ILEZDvKZUjSx5Q4rEcUaf2x0
+ QZOj7M6nbrpDoSOH2tzJUF7TTobVPaISk6rjcZ/oOY/h9RQTWqsTGfl
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-If the deregistration issued by irdma_umem_dmabuf_revoke() fails, the
-key may still be valid in hardware. The callback therefore requests a
-reset since it's the only option, but it returns without waiting for
-the device to actually enter reset. The exporter then releases the
-pages while the hardware can still access them.
+From: Weidong Wang <weidongw@illinois.edu>
 
-Fix this by waiting for the reset to actually complete before returning.
+rdma_read_gid_l2_fields() checks the result of
+rcu_dereference(attr->ndev) for NULL, but then reads attr->ndev a second
+time for netdev_walk_all_lower_dev_rcu(). del_gid() clears attr->ndev
+while the GID attribute is still referenced, so the second read can
+return NULL and the lower device walk oopses on dev->adj_list.
 
-Note: The revoke callback cannot return an error and has to return in
-bounded time. If the wait ends without the reset being confirmed (see
-the previous patch), the pages are released as before.
+Pass the already checked ndev instead.
 
-The wait only applies for idpf. ice and i40e do not yet send the event.
+Found by a static analysis tool.
 
-Tested on an idpf VF (GEN3 HW) with a test exporter and a debug hook
-that fails the deregistration, while a peer writes into the MR. Before
-this change the revoke returned at once and writes continued for ~27 ms
-in 2/2 runs. With it the revoke returns after ~3 seconds and nothing is
-written afterwards in 5/5 runs. With the deregistration failing while
-idpf is being unbound, the unbind took 31 seconds before the
-WARN_REMOVE handling in the previous patch and does not wait with it.
-
-Fixes: 4707bf5f6c86 ("RDMA/irdma: Add support for revocable pinned dmabuf import")
-Signed-off-by: Jacob Moroni <jmoroni@google.com>
+Fixes: 943bd984b108 ("RDMA/core: Allow detaching gid attribute netdevice for RoCE")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
- drivers/infiniband/hw/irdma/main.h  | 1 +
- drivers/infiniband/hw/irdma/utils.c | 2 +-
- drivers/infiniband/hw/irdma/verbs.c | 1 +
- 3 files changed, 3 insertions(+), 1 deletion(-)
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-diff --git a/drivers/infiniband/hw/irdma/main.h b/drivers/infiniband/hw/irdma/main.h
-index 18e6bdfae0a2..85099ef90af5 100644
---- a/drivers/infiniband/hw/irdma/main.h
-+++ b/drivers/infiniband/hw/irdma/main.h
-@@ -523,6 +523,7 @@ bool irdma_cqp_crit_err(struct irdma_sc_dev *dev, u8 cqp_cmd,
- int irdma_handle_cqp_op(struct irdma_pci_f *rf,
- 			struct irdma_cqp_request *cqp_request);
- void irdma_hw_reset_done(struct irdma_pci_f *rf);
-+bool irdma_wait_hw_reset(struct irdma_pci_f *rf);
- 
- int irdma_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr, int attr_mask,
- 		    struct ib_udata *udata);
-diff --git a/drivers/infiniband/hw/irdma/utils.c b/drivers/infiniband/hw/irdma/utils.c
-index 1017d5b2010f..1c8124d20611 100644
---- a/drivers/infiniband/hw/irdma/utils.c
-+++ b/drivers/infiniband/hw/irdma/utils.c
-@@ -760,7 +760,7 @@ void irdma_hw_reset_done(struct irdma_pci_f *rf)
-  *
-  * Return: true if the hardware was reset, false if it is not known.
-  */
--static bool irdma_wait_hw_reset(struct irdma_pci_f *rf)
-+bool irdma_wait_hw_reset(struct irdma_pci_f *rf)
- {
- 	unsigned long timeout = msecs_to_jiffies(IRDMA_HW_RESET_WAIT_MS);
- 
-diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index 9cc1b65eea26..7fd56a12a051 100644
---- a/drivers/infiniband/hw/irdma/verbs.c
-+++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -3723,6 +3723,7 @@ static void irdma_umem_dmabuf_revoke(void *priv)
- 			iwdev->rf->reset = true;
- 			iwdev->rf->gen_ops.request_reset(iwdev->rf);
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/infiniband/core/cache.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/infiniband/core/cache.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/infiniband/core/cache.c b/drivers/infiniband/core/cache.c
+index 4e376a866715..972553ef5554 100644
+--- a/drivers/infiniband/core/cache.c
++++ b/drivers/infiniband/core/cache.c
+@@ -1382,8 +1382,8 @@ int rdma_read_gid_l2_fields(const struct ib_gid_attr *attr,
+ 			 * device is vlan device, consider vlan id of
+ 			 * the lower vlan device for this gid entry.
+ 			 */
+-			netdev_walk_all_lower_dev_rcu(attr->ndev,
+-					get_lower_dev_vlan, &priv);
++			netdev_walk_all_lower_dev_rcu(ndev, get_lower_dev_vlan,
++						      &priv);
  		}
-+		irdma_wait_hw_reset(iwdev->rf);
  	}
- }
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+ 	rcu_read_unlock();
+
+---
+base-commit: 2813277c2da4f8fd3d25520aa4d6191512b21f72
+change-id: 20261210-kbug-l2629-c399e8abd640
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
