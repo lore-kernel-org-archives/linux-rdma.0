@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797111446;
-	b=L3XMXEtUVyMTGa0vzqikvW66NylEjhajTWHFq4UFS/8nZvn6aO6JP5t0lVE2sXKcBD/f
-	 4+W30aaZ8yXtmatTEX+cdGBi5QdjaRj4jU+tfxS0JP/rSFzvZM44cUK16SjtGPFZ3ycdh
-	 8Xa5RuH1qCND+PSDzFa06Kya7UJOGuhV0A0I3aw8uS7+ZQQXPcYOfxB1lLYUgorLHifiJ
-	 dIfXMOyEm2NYvvHfm/pSPTpTKo7SNt97RhwfUJtryAZ+AQjhZs5RpKeYvWRcAfdUsAE1S
-	 Lq999Nf41E6WgF+GJ7ONr3OZvlDuXtnZqQNiUA3byJfQpDA5dtr2i0I+DTqzg1Izz9g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797111446;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VpH4NVIxH//T99WQdqjVb5EF9n6RZ6eAfBLEP7AM1FI=;
-	b=4+k4JHIJd7Q+h8ehBreUC5UsH83lL+BToiAO+kaBihnMI5eRhr/Wl7vV0aYzfwl7nZkd
-	 RYnQz56GZkaGRJ9Z+iqabE2sA96h3aB6no7sabJ+ooGyE1DfiOH9M9f8pXxetDVxhSijE
-	 +fXgARDFX//tbY8Ja9POWOy+5dpOik/TieCow0JR1DFOXEuwk15mpNtixKa+Q7CTlJDUM
-	 kCje9U+pD5M/5dwf0ZyWtL97kVsoiQXQ+PvUaDg/uaogTk23rtfy/0GbQq+s/DyW5Z2ni
-	 ZftJdPcya6xKsYI7J7LXjCQc/ocAZhDp+K476wboPxH2s4cJZmzxfJBL/DY7vG763yg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Q+0hbaFs;
-	arc=none smtp.remote-ip=109.224.244.122
-Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797115897;
+	b=JtbbojpiIX4Tev14T2OIVzO3QpKoac8b8zThGOlyRWSH9kf5g334BbJ6Fn1gj+6TU07q
+	 duSymP/eZsqscaWYcZWQZQXTUS6pXzbPZ6fMFdP85BBiyisvR7ztMESvTBOYCqKY3N/2l
+	 3j9njEpsUnmBnykcxeyO/RU+WvFokH3ewaLiszCEq1CbHgBQtzr2ZyOyQscdzau5338K+
+	 uWmVdbsr0zTddwdBQN5eMeeKcFpM1SfFFU9k3XFUK2KsaqoSxcEPOkwaY+VMP9y2yEGao
+	 /OZOE1FLWiFokI5hL366XyP6lWkpEFq1N7ucLDg2t3BO+dcmb+kqMjhp8SU1Vj+9zmA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115897;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lU+/hHzX2Iq4+zICspdElYAWpD5ZlpX3pz8Us+j+S4Y=;
+	b=bv1cd/to1Ao/3PRgCF8o2W0Tvoxh7nBynBMLUtqx3laZJWIKRQDXkVpQlHDEaI54Lsae
+	 NtV5g+BT9U+BV0IpZXZh459g1XXh+oo3iJsoLLIQWx2DWUwxq1RxYYfpvFvbgy6jzUPYW
+	 6YuEOyRDVQNCspY51enTgmsORHpudIw5o1l3S1NKfUQEkn+qBZZCUty01ILGIUJHrCyxw
+	 dmKr2wvtSx8JhDASqHA4/RcuJ6mkryRy6R9Gwo6ya1x7j2r28+Q1R9CynqfHV3r8jPoy5
+	 MmdPmdrbxKIL5HTtlOfeE2K3IRNjNH78Nuw/+XjxPkKpTd5Pbpjv73tHIXRxJSedbAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtQKhE3t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABD5606A31A;
+	Sat, 12 Dec 2026 22:51:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtQKhE3t
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797115897;
+	b=gFcRbC/33a+kWDVdK5kTxyD4Ir1kOqSfvEYzwzgDLEb6ldZRqLPPsL1fo8RApYi0KHIl
+	 riHomy3lzMqRpRO4DZv2tscSt7n2B6Ov4uJoM72sZMGU+VH97OhuMd3lBvhTLRZ972TAQ
+	 2Z9mcDvvqKv7v+Lhg56JprFx3RYd/DWLWInYo22vPkzEeawV8hS8nhVrHOsJdcgQgnnM3
+	 6E1qmUIaEZtb/jGOosQSOQrHmrevEi+IptQl9w1Rqs074QQcTGQ9CHGc2TvQCqrAjpXw8
+	 dKM69L17EzcX43PR2fC7ygAtZrHhsoCwP+XEuKNr3djalqLLdu5h4PfpYnGkKfZxTyQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797115897;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lU+/hHzX2Iq4+zICspdElYAWpD5ZlpX3pz8Us+j+S4Y=;
+	b=tPQ1VmWxPXTviN75+v5aXO4yC6fkZzigreLpkySFyBdlWG8/CI6UXBO8/jGpnkz+g9kH
+	 I49nDYGlT0W9hmTq6A/stnQ/T+zNBjFZS8jRvqeg1ZRbrHFb3EPpBbdzhuroDbvLAHE9v
+	 5vCqsYaBUdWp82E3Ac+vLGJRxD8QnXI6m6Q+penVCWgmBSbY0Qbz1HY75eqt2giiTayb8
+	 h4q0CzDhToY5KxQtiV49K9YbeUm9lQSzUCHgUfN/LR+VSV+ZTYdiQvOYX+TxkKt5nKP5c
+	 STIwiKkyjoSYiynQvwdJha7qKm6w+aC8WEPTsrxTkwLaV4UUA9/omDmwP6yQJ7e4HAA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205D7606A31D;
-	Sat, 12 Dec 2026 21:37:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205D7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Q+0hbaFs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797111443; x=1797370643;
-	bh=VpH4NVIxH//T99WQdqjVb5EF9n6RZ6eAfBLEP7AM1FI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Q+0hbaFs8PxphdOMsW80e85jXPTQ7wQ/zqEHRJzNkm8PRq7CNMXbPdwlMKE9Vqkuk
-	 ycaEhHvQunt5TlfF2tFY3pIrxe8cqrqguYNlKvIYzRxaterISWeufzptUpUa1SK/Pw
-	 REz/z96TeNoHuuCrJE/G6fAjfgY9kgCdJK8SJIyVVlbNDmUTjGNanKnJUXSNqV2Mah
-	 oZbTmdfHWedLo9pQF2+CVR3lfB0DhYRThmH3+mV1y2AJm1NlHbDvjc6DkpSvVPKUfe
-	 9mVzNL4Gbr4QYpqc4YjfgtD9Ybt57+Ru+eoAL9jYogy2Iv/Dhh4ntgH3FRalkTqmI5
-	 /XdIHZX4bUdwQ==
-Date: Sat, 12 Dec 2026 21:37:18 +0000
-To: netdev-bot+sashiko@kernel.org
-From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: "D . Wythe" <alibuda@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>, Sidraya Jayagond <sidraya@linux.ibm.com>, Willem de Bruijn <willemb@google.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, Eric Dumazet <edumazet@kernel.org>, Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>, netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>, Wen Gu <guwen@linux.alibaba.com>, Guangguan Wang <guangguan.wang@linux.alibaba.com>, Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v4 8/8] net/smc: switch the cursors of a connection in SMC_APPCLOSEWAIT1
-Message-ID: <20261212213711.1299071-1-hexlabsecurity@proton.me>
-In-Reply-To: <179681901510.3148.16651955600453127755@kernel.org>
-References: <20261206-b4-disp-7aa83bc6-v4-8-90de285008a0@proton.me> <179681901510.3148.16651955600453127755@kernel.org>
-Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: 13b7e36dc22d22bb9ebb42d4b77c736924d23422
+	by smtp.kernel.org (Postfix) with ESMTPS id 6D0161F00936;
+	Sat, 12 Dec 2026 22:51:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797115897;
+	bh=lU+/hHzX2Iq4+zICspdElYAWpD5ZlpX3pz8Us+j+S4Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=BtQKhE3tn8PxyiqqNTOJCMz1CI4wX/PGotVBJuK7y35PW072uGiuoFt8q7sxvzgnB
+	 OAnlCyLcd0I4+BXcYeqkJw++ZDEu3nWDm6+M3YFV8Krigo4JeTNiMVlf4JnGp5LhFl
+	 BeT/bq5WZ4s1WfBhipm+ofUNPOGYz8PJj0EMxMvldTzH32lWlMQZX/cniPevHXs61D
+	 2WspRdchp4dzpwptYsvZVYsQg/MY5+2gXf6jCMkF5cQbkh1K45CFO3ilXqyreFP7+m
+	 yGbSStgfV8i98OfEn12uOKSIGvwxtoWgfp4eBonZll/OxbLJ40TAq55g6U7y8+JCip
+	 pyfaY4rTozxaQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BDD35530F8;
+	Sat, 12 Dec 2026 22:51:35 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Sat, 12 Dec 2026 17:51:36 -0500
+Subject: [PATCH net] net/smc: bound the wire-controlled producer cursor to
+ the RMB
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -64,103 +83,155 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-b4-disp-a52c9954-v1-1-b71830deda05@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywqDMBAAf0X23AWzPiD9ldLDmqx1PUTJ2lIQ/
+ 73RHmdgZgeTrGJwr3bI8lHTJRVwtwrCxOklqLEwUE29I0c4tBjVVuSOgvddiyOz66WJjbCHkq1
+ ZRv1eywck2eD5l/YeZgnbOYPj+AEHaXzjeQAAAA==
+X-Change-ID: 20261212-b4-disp-a52c9954-faa16e3d3ea9
+To: Eric Dumazet <edumazet@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ Dust Li <dust.li@linux.alibaba.com>, Willem de Bruijn <willemb@google.com>, 
+ Paolo Abeni <pabeni@redhat.com>, "D. Wythe" <alibuda@linux.alibaba.com>, 
+ Mahanta Jambigi <mjambigi@linux.ibm.com>, Jakub Kicinski <kuba@kernel.org>, 
+ Sidraya Jayagond <sidraya@linux.ibm.com>
+Cc: Ursula Braun <ubraun@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, 
+ Hidayath Khan <hidayath@linux.ibm.com>, 
+ Guangguan Wang <guangguan.wang@linux.alibaba.com>, 
+ Stefan Raspl <raspl@linux.ibm.com>, netdev@vger.kernel.org, 
+ Wen Gu <guwen@linux.alibaba.com>, Simon Horman <horms@kernel.org>, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Wenjia Zhang <wenjia@linux.ibm.com>, linux-s390@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797115895; l=5018;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=E9bdWMGY/rQpc+l9pEcKCU/gxJygsbMnvWCXZYac47Q=;
+ b=jomZ81Rs+wqAz+GZ7uXYCqjm4Q7gJExrV901YTM6O2fou3yyaXE8Xicye328bv1pssmy+sdwX
+ a5C+V5R3pSTCHmP8Zv3NrrykS/RTLx14XFCiPlzS+S8YJ+ngpRSEVXq
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Wed, 09 Dec 2026 12:23:35 +0000, netdev-bot+sashiko@kernel.org wrote:
-> - [High] The fix is incomplete.
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-Yes. 8/8 leaves the other closing states as they are on net, and only
-the cover says so, under "Not fixed here". The commit message should say
-it too.
+smcr_cdc_msg_to_host() and smcd_cdc_msg_to_host() import the peer's
+producer cursor from the wire into conn->local_rx_ctrl.prod without
+bounding it to the RMB. smc_cdc_handle_urg_data_arrival() then uses its
+count as a raw index into the RMB, so a producer cursor past
+rmb_desc->len makes the receive tasklet read past the RMB, and
+recv(MSG_OOB) hands that byte to the application.
 
-They are not safe on the fast path. I ran both outcomes you name over
-SMC-R (rxe), with the server's last 8192 bytes and its shutdown(SHUT_WR)
-flushed on the failing link. They are the same on net and with v4. In
-SMC_PEERCLOSEWAIT1, SMC_PEERCLOSEWAIT2 and SMC_APPCLOSEWAIT2 the client
-gets the bytes before the flushed ones and then times out without EOF.
-In SMC_PEERCLOSEWAIT1, when the server then sends one more CDC on the
-new link (a consumer cursor update), the client reads 8192 bytes that
-its RMB held, as stream data, and then EOF. I did not run
-SMC_APPFINCLOSEWAIT and SMC_PEERFINCLOSEWAIT; those two are by
-inspection. I have not run any of the five states on the slow path.
+Bound the producer cursor count to rmb_desc->len when it comes off the
+wire, for SMC-R and SMC-D. Leave the consumer cursor alone: it indexes
+the peer's RMB, which can be larger than ours, so clamping it to our
+RMB would under-credit peer_rmbe_space and could stall sending to that
+peer. Conforming peers are unaffected.
 
-> - [High] Taking SMC_APPCLOSEWAIT1 off the fast-path list sends half-
->   closed connections down the slow path of smc_switch_conns().
+Fixes: de8474eb9d50 ("net/smc: urgent data support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
+---
+This is v9 1/6 [1] on its own, as Dust Li asked [2]: same diff (same
+patch-id) and same commit message, rebased on the current net, so I
+kept the two Reviewed-by tags. It needs none of the other five
+patches.
 
-The window where a close() frees the connection while the switch waits
-for a slot is real, and 8/8 makes it wider.
+Retested alone on the base-commit below (v7.4-rc5 KASAN kernel, smc.ko
+from that commit's net/smc plus test code, with and without the
+patch). A test knob in the sender adds the RMB size + 4096 to the
+producer count of the CDC message that carries the urgent byte. The
+receiver records the count that smc_cdc_handle_urg_data_arrival()
+uses as the index:
 
-The delisted lgr: yes, I ran it. A test pause in smc_switch_conns(),
-before smc_cdc_get_free_slot(), stands in for the slot wait. When the
-pause starts, a test hook calls smc_lgr_terminate_sched() and holds
-terminate_work back. The hook stands in for a DELETE_LINK with
-DEL_LINK_ALL from the peer. I ran it on the server's lgr. By inspection
-the real message would wait for llc_conf_mutex there; the path that does
-not take it is the client's, smc_llc_process_cli_delete_link(), as you
-say. I did not run the client.
+  SMC-D, loopback, 65504-byte RMB: 69602 unpatched, with a KASAN
+  use-after-free read in smc_cdc_msg_recv_action(); 65504 patched (the
+  read lands on the last byte of the RMB), no splat.
+  SMC-R, rxe, 65536-byte RMB: 69634 unpatched, with a KASAN
+  slab-use-after-free read in the same function; 65536 patched, no
+  splat.
 
-With v4, a close() on the server in SMC_APPCLOSEWAIT1 then returns while
-the switch is still paused. smc_conn_free() runs before
-smc_switch_link_and_count(). The switch then leaves conn_cnt at -1 on
-the old link and one too high on the new link. Right after the switch
-the old link has one reference, while the run without the delisting has
-two. The new link has two references and no connection on it. So yes:
-from_lnk is put a second time, and the hold on to_lnk is never dropped.
-I saw no refcount underflow splat. The device removal that fails the old
-link then gives 11 warnings (in smc_ib_remove_dev(), rxe_pool_cleanup(),
-rdma_restrack_clean() and gid_table_release_one()).
+With one transport's bound taken out of the patch, the run over that
+transport gives the unpatched count again. Conforming peers over SMC-R
+see no change. With and without the patch, 32 MiB streams between
+equal (64 KiB) and unequal (16 KiB and 1 MiB) RMBs arrive intact, and
+so do 8 messages of 600 KiB. Bounding the consumer cursor too (a test
+variant, not this patch) stalls the 600 KiB transfer after 1 of the 8
+messages.
 
-Without the delisting, the close() waits for the switch. The counts are
-right and there is no warning.
+The other 23 arms of the SMC-D run give the same result with and
+without the patch. That includes the arms where producer cursors
+forged one wrap ahead push bytes_to_rcv past the RMB and recv() or
+splice() reads past it. This patch alone does not close those reads;
+v9 2/6 is the patch for them.
 
-On net the connection in SMC_APPCLOSEWAIT1 takes the fast path and never
-waits for a slot. But a connection in SMC_ACTIVE has the same window on
-net. I ran that with the same pause and hook, and a test knob that gives
-the server the peer's close inside the pause. A local close() comes
-after the peer's close, still inside the pause. Net and v4 both end with
-the same counts, references and warnings as above. IOW, 8/8 does not add
-the window. With 8/8 a local close() alone reaches it, while an
-established connection on net also needs the peer's close to come inside
-the wait.
+[1] https://lore.kernel.org/all/20261112-b4-disp-0287c16e-v9-1-e5e8fa688177@proton.me/
+[2] https://lore.kernel.org/all/axjXfPBLPy2U_grG@linux.alibaba.com/
+---
+ net/smc/smc_cdc.h | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-Then I removed the RDMA device of the new link, on net after the
-SMC_ACTIVE run and with v4 after the SMC_APPCLOSEWAIT1 run. The removal
-does not return: after 60 s the rdma link del command still waits in
-smc_smcr_terminate_all(), called from smc_ib_remove_dev(), as you
-expect. In both runs, about 30 s after the links came up, a timer
-expires with a NULL function (the WARN_ON_ONCE in __run_timers()). I
-have not found which timer it is.
+diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
+index 696cc11f2303..4d630a305118 100644
+--- a/net/smc/smc_cdc.h
++++ b/net/smc/smc_cdc.h
+@@ -221,7 +221,8 @@ static inline void smc_host_msg_to_cdc(struct smc_cdc_msg *peer,
+ 
+ static inline void smc_cdc_cursor_to_host(union smc_host_cursor *local,
+ 					  union smc_cdc_cursor *peer,
+-					  struct smc_connection *conn)
++					  struct smc_connection *conn,
++					  int max_count)
+ {
+ 	union smc_host_cursor temp, old;
+ 	union smc_cdc_cursor net;
+@@ -235,6 +236,12 @@ static inline void smc_cdc_cursor_to_host(union smc_host_cursor *local,
+ 	if ((old.wrap == temp.wrap) &&
+ 	    (old.count > temp.count))
+ 		return;
++	/* The urgent path uses the producer count as a raw index into our
++	 * RMB, so bound it. max_count == 0 leaves the consumer cursor alone:
++	 * it indexes the peer's RMB, which can be larger than ours.
++	 */
++	if (max_count && temp.count > max_count)
++		temp.count = max_count;
+ 	smc_curs_copy(local, &temp, conn);
+ }
+ 
+@@ -246,8 +253,9 @@ static inline void smcr_cdc_msg_to_host(struct smc_host_cdc_msg *local,
+ 	local->len = peer->len;
+ 	local->seqno = ntohs(peer->seqno);
+ 	local->token = ntohl(peer->token);
+-	smc_cdc_cursor_to_host(&local->prod, &peer->prod, conn);
+-	smc_cdc_cursor_to_host(&local->cons, &peer->cons, conn);
++	smc_cdc_cursor_to_host(&local->prod, &peer->prod, conn,
++			       conn->rmb_desc->len);
++	smc_cdc_cursor_to_host(&local->cons, &peer->cons, conn, 0);
+ 	local->prod_flags = peer->prod_flags;
+ 	local->conn_state_flags = peer->conn_state_flags;
+ }
+@@ -260,6 +268,9 @@ static inline void smcd_cdc_msg_to_host(struct smc_host_cdc_msg *local,
+ 
+ 	temp.wrap = peer->prod.wrap;
+ 	temp.count = peer->prod.count;
++	/* as in smc_cdc_cursor_to_host(): bound prod, not cons */
++	if (temp.count > conn->rmb_desc->len)
++		temp.count = conn->rmb_desc->len;
+ 	smc_curs_copy(&local->prod, &temp, conn);
+ 
+ 	temp.wrap = peer->cons.wrap;
 
-In a separate v4 run of the SMC_APPCLOSEWAIT1 case, without removing the
-new link's device, rmmod smc fails with "in use" although every SMC
-socket is closed. The timer warning shows there too. I did not run rmmod
-on net.
+---
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
+change-id: 20261212-b4-disp-a52c9954-faa16e3d3ea9
 
-With v4, if the lgr is delisted but the close() comes after the switch,
-the removal returns and rmmod works. I watched that removal, and the one
-without the delisting, for 60 s after the links came up. Neither gave a
-warning.
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
 
-The sndbuf: yes, that happens too, and I ran it. It needs a vmalloc
-sndbuf, so net.smc.smcr_buf_type must be 1 or 2. That is not the
-default, and I ran it with 1. The sndbuf descriptor must also have
-is_reg_err. An add-link that failed earlier sets it, and I set it with a
-test knob. With v4 the close() then frees the descriptor inside the
-pause. KASAN reports a slab-use-after-free in the switch: a read of size
-4 in smc_switch_cursor() (inlined in smc_switch_conns()). Without
-is_reg_err there is no report. On net the connection takes the fast path
-and there is no report either. By inspection nothing is written through
-conn->sndbuf_desc. Also by inspection, 4/8 makes this wider: with 4/8
-the switch reads conn->sndbuf_desc->len every time, while net reads it
-only in the catch-up.
-
-So this sentence in the commit message is too broad: "While the link
-group is listed, a close() that meanwhile frees the connection waits in
-smcr_buf_unuse()." It is true for the RMB, the link count and the link
-hold. It is not true for the sndbuf, and nothing makes the close() wait
-when the lgr is delisted.
-
-Thanks,
-Bryam
 
