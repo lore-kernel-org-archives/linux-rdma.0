@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034857;
-	b=5k6nvlQt7q98RMVlhQrBu7+w67jIeE4/C5mhWQ3M5mxuyyzI88c7PztCc72DgLhmdMk6
-	 kiSeumP5E7C8ukjwaFOSSwFS2cqGOtgd7toVdbWEF3H4Ed1CFOe/lUR3UvzEpONB5e+3C
-	 SdufCaAywsebHkAN2JwGIZMejsSZVpSJApw/jV2KiUbPjjg+gRGkQHFDcey8sN0ptidWO
-	 ieN4sohKJqKgTYNL6e/UIYq89cF1RyiyCBzbeVLvW15exJfGNfF4HGSiQ7nFhCU8aIWES
-	 IXFEOLpDAtOhpkVGHED43cxPloS4pTHXDL8zqym3oIY9QAyz3fGkwQEYiNDxWDtW3fg==
+	t=1797034859;
+	b=3oQz1lWuyYTCeCIWhkZIAiMvWBOgfwQCmLTBXJtagb9AWvXkOQJF795UtPNhfkP3Od2z
+	 SpxVke5/r6NuhmBpTyNhBDTJks9m50CxrYsdaJP5gVrQV2pmqcxenN8sApctlwulcQfEz
+	 DApyrPWdhzGxJkltZfiEHYC7lS1GCfNBF8VxLLLS9ZudPKEFxlLMLXaHgivAMfbhbWBoW
+	 6wrHPyLIUud7PPSh9fIoDnJR3KwH7+9uZVc0Rd84SfFNcA64wD07FWVoColya2wU0483i
+	 DA5ly2i6jxyHEhHK5nfAF5XSKj1dtsyfrrWpKNcATH4fA0VpkL/2mIAF+M0EJq5YjoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034859;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+wJDiRSwqlL5GlqCnvn+yIud7jI+6jceTDpKVwdSUpY=;
-	b=Q5eTrpkO7qKdrRdOxAL57kWSKHwbxSDHMF42pI1Yq397YTHqUyH1nWBxF4HwzWODeoCc
-	 phZJ0ruAaXDKR3auLUMdkMpa96NRcp+ioTtJ/hooiJ+Y3FbzUSbxudnixKF0GOrZZnY6u
-	 ksWINFrsqWWE8ga3lmlqowAdHPTtDtIWuSUaF9ZX0YrWiZXwEc8cME9zVU31Psy1Lfi+g
-	 Y0S8j1tuc8w8OzaAIXpnJrTidDRM8xSwukCGEb1TtWCwnup2T5LK+HEwaM+19M+GgHH8O
-	 i57rHftX+KvPLocsZekmbMzm8IUXKZt2Gs/jxyqmRD6ZrHHCmAG4MWJHLVC+c0RNj3w==
+	bh=xxa3uKFffAZ34v03yKbvN3UcW/ioKxiXU/YQay9MooY=;
+	b=CYXEW5kkag8yUAcpeSTTyofdOYtzclV4BXjKdOJnOiAhxfCvzrP1UMtP9yjHW9CRt2iO
+	 G9eLza48EfnGFb88wXUe7tCgLjyjD88/nZMfhQnFy0tvBDFu7+tJ1SEACuCXtmLc2De76
+	 YBfyD6y1hZ/CSmxThhcJmZfYeEwdvpT3k2PmeaKc9ctug1EEvc7utRwiB/f86Zeyegy/Z
+	 V/TBNGXmaAxyjmyvNN+eQiyrQO+CRJ0ZFRcUVKIZbPX5k+7Uc1ThlD5a7Xr0EtiO1SbYu
+	 OgVWQbSaZKNywwZHaKEGetc/39jd1HdczKzvF58tIU2Q0VUNv/ZJZHzHBxkMyy2xC6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POEhOZOz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl+Tm4yb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A08606A31A
-	for <linux-rdma@vger.kernel.org>; Sat, 12 Dec 2026 00:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC11606A31A
+	for <linux-rdma@vger.kernel.org>; Sat, 12 Dec 2026 00:20:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POEhOZOz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E13C1F01562;
-	Sat, 12 Dec 2026 00:20:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl+Tm4yb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827FE1F01565;
+	Sat, 12 Dec 2026 00:20:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797034857;
-	bh=+wJDiRSwqlL5GlqCnvn+yIud7jI+6jceTDpKVwdSUpY=;
+	s=k20260515; t=1797034859;
+	bh=xxa3uKFffAZ34v03yKbvN3UcW/ioKxiXU/YQay9MooY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=POEhOZOzBFUW5lq/rsdMl102tB5uksW3zw0UPiazL7BpS8d8+pWxCjJ8HN/mLyS2V
-	 FIES9K5GgMMDE3Asp8nawt2sGqtB8YRMEMGtVpBfZudPQYax1mdwAcrU3hLdaltytZ
-	 rnVoCqXEsCgtHjOROMLeNKG3gEfKSDYno5dTX08lVf41bn3ygnMt4FeZt5rkKRJLQ4
-	 4zBHhxk9Z6ShIEJmHr199VxnZTElOLtzgubCpO3qW/d6yLC2vWlFHwvN2e1vztj0o/
-	 MaGBDZ6leHkzlwGVv1vWqgbduGA3YYv/ek2vgE7fm2vDg/Sg1oPmnDPzS3pA65IjfR
-	 1/n7dp70i6YYA==
-Message-ID: <sashiko-outbox-264782@kernel.org>
+	b=Jl+Tm4ybfJmgk+6sUz3bcR4eE/Gz04I2bNNWenjYC6Ad689hVIjCN2N2ea1KIkNfZ
+	 ZH05uE+NTEbkT9FoNhuJ05p/303AB6CEWZy6H/AZSYqXKOFeha/HjBTdly6JMg6K01
+	 Kg7qbR+tK/1g35ZcLLRyezPDZ6Z/GrYStdQGt+MDbv2QWqIz2fXUKQ75Q7uz/7mzuM
+	 5rnRwQFrdp78aroABXyKPaOca4izRXkV/JvP09eQuYhK+4eqkUIScJPKUtSgzWdmdT
+	 AwCBGllUcGb9N7qgbXBW6t+O2PXj6U/PsNzyIG5C+BhTzysFWDwr3E5hCLVHq2Wmdq
+	 fVKtdd37FPJrg==
+Message-ID: <sashiko-outbox-264783@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] mm/kasan/kunit: add page_alloc_skip_kasan test
+Subject: Re: [PATCH v3 0/2] mm: kasan: skip KASAN for GFP_HIGHUSER
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jeff Xu" <jeffxu@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "David
  Hildenbrand" <david@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Johannes
@@ -65,10 +65,9 @@ Cc: "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R . Howlett" <liam@infradead.org>,
  Yadav" <pratyush@kernel.org>, "Allison Henderson" <achender@kernel.org>, "David
  S . Miller" <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
  Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Simon
- Horman" <horms@kernel.org>, linux-mm@kvack.org, kasan-dev@googlegroups.com, kexec@lists.infradead.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
-In-Reply-To: <20261211002027.1385448-3-jeffxu@chromium.org>
+ Horman" <horms@kernel.org>, kasan-dev@googlegroups.com, kexec@lists.infradead.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
+In-Reply-To: <20261211002027.1385448-1-jeffxu@chromium.org>
 References: <20261211002027.1385448-1-jeffxu@chromium.org>
- <20261211002027.1385448-3-jeffxu@chromium.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -80,84 +79,16 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 00:20:53 +0000
+Date: Sat, 12 Dec 2026 00:20:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/kasan: page_alloc_skip_kasan_helper() does not prime
-  non-kernel page tags
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit 3bbb94d3e38a5c8e6c9c44161e4d735495f683b1
-Author: Jeff Xu <jeffxu@chromium.org>
+- Patch 1: no issues found.
+- Patch 2 ("mm/kasan/kunit: add page_alloc_skip_kasan test"): 1
+  potential issue (1 Low)
 
-mm/kasan/kunit: add page_alloc_skip_kasan test
-
-This commit adds a KUnit test under CONFIG_KASAN_HW_TAGS to verify that
-multi-page allocations with __GFP_SKIP_KASAN reset page_kasan_tag() and
-page_address() tags to KASAN_TAG_KERNEL across all sub-pages.
-
-> diff --git a/mm/kasan/kasan_test_c.c b/mm/kasan/kasan_test_c.c
-> index f34163e19bd68..7a19e8b825876 100644
-> --- a/mm/kasan/kasan_test_c.c
-> +++ b/mm/kasan/kasan_test_c.c
-> @@ -380,6 +380,44 @@ static void page_alloc_uaf(struct kunit *test)
->  	KUNIT_EXPECT_KASAN_FAIL_READ(test, ((volatile char *)ptr)[0]);
->  }
-> =20
-> +static void page_alloc_skip_kasan_helper(struct kunit *test, gfp_t gfp)
-> +{
-> +	/*
-> +	 * Allocate multiple pages (order > 0) so we verify tag resets on
-> +	 * sub-pages as well as the head page.
-> +	 */
-> +	const unsigned int order =3D 2;
-> +	struct page *pages;
-> +	int i;
-> +
-> +	pages =3D alloc_pages(gfp, order);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, pages);
-> +
-> +	for (i =3D 0; i < (1 << order); i++) {
-> +		/*
-> +		 * __GFP_SKIP_KASAN allocations must carry the match-all tag
-> +		 * in page->flags, and so in page_address(), not a random tag.
-> +		 */
-> +		KUNIT_EXPECT_EQ(test, page_kasan_tag(pages + i), (u8)KASAN_TAG_KERNEL);
-> +		KUNIT_EXPECT_EQ(test, (u8)get_tag(page_address(pages + i)), (u8)KASAN_=
-TAG_KERNEL);
-> +	}
-> +
-> +	__free_pages(pages, order);
-> +}
-> +
-> +static void page_alloc_skip_kasan(struct kunit *test)
-> +{
-> +	/*
-> +	 * On non-MTE hardware or with kasan=3Doff, kasan_suite_init() aborts
-> +	 * the suite before any test runs because kasan_enabled() is false.
-> +	 */
-> +	KASAN_TEST_NEEDS_CONFIG_ON(test, CONFIG_KASAN_HW_TAGS);
-> +
-> +	page_alloc_skip_kasan_helper(test, GFP_KERNEL | __GFP_SKIP_KASAN);
-> +	page_alloc_skip_kasan_helper(test, GFP_HIGHUSER);
-> +	page_alloc_skip_kasan_helper(test, GFP_HIGHUSER_MOVABLE);
-> +}
-
-[Severity: Low]
-Does page_alloc_skip_kasan_helper() reliably test tag resets on sub-pages
-when the allocated pages have not been primed with a non-kernel tag first?
-
-Newly initialized pages already report KASAN_TAG_KERNEL from
-page_kasan_tag().  In addition, the first helper call frees an already-0xff
-order-2 block onto the per-CPU list, which the GFP_HIGHUSER call tends to
-reuse immediately.
-
-If post_alloc_hook() stopped resetting tags on sub-pages, this test could
-still pass on fresh or already-reset pages.  Allocating and freeing an
-order-2 block without __GFP_SKIP_KASAN for the matching migratetype first
-would ensure the pages carry a non-kernel tag before the reset is tested.
+A detailed review has been sent as a separate reply to patch 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211002027.1385=
-448-1-jeffxu@chromium.org?part=3D2
+448-1-jeffxu@chromium.org
