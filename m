@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797052407;
-	b=ANurtBt08DRkMTSr79ffa+ncADWi50CkiODRntxIFvuxJ+/8ZuCIFSYf7C2LBTfRzlx1
-	 WKhVxu2nQtTtZL3zie253kDsqLOGlmUF+1R0FMuNsdqsyhbtQ1Nbr1WT42adXKFM3bjt6
-	 d8qRervgIdAEfxp3fIvtE2vpFCcLUnJqnEnI/5z5OituQ4FCviTJgLio/w5zW/zsok51v
-	 8Hzs3eg0xrCY0wiW3jlFUrIqT5GryVbj1uAb+6TWjSyuF9C2lYiJ0g75u1q2cJcmU2+9N
-	 ouadZvHmC8ZtiQPfKqlnVkGTRVj3TBczvxMSIN7EtvbuCXHmaJTQiDFR3mxGkFGRIoA==
+	t=1797057925;
+	b=KkNSdiRXql+sTbhyr2LP06gjCSFNESFmoSzmYSi4TYk6sJYdCkV+I/mvkfg5Hq9oDjfX
+	 y56Ty+0n5RnMOuyOmwkwhtDz4p7kMfZG2H9IOvLcnA+waqR9uv5XBJuNA7Z1v9GoHJFYS
+	 Ze0NlPcdzWEgVG4fVu3REGTujV+yKfjzMVXHQp1pINLLF/t9sYKUToYSwBZYeZwUTb1gF
+	 IFjciT136ZXOqXlbVdzy43S/tIE74QndXTSoOkwOwkPANnQ/HvxrzlvdjZRJ7VKhCaK55
+	 M7XK98Nat/pTFpTkNJJ6A0QsWa75Bo7t2kalZfnAXrynQRWtHwceyVxc5eMAWjeTgPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797052407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057925;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=h/k+DhXSKc68JYP41cuoTJoQuFtNHjOwr/CjVEShH5g=;
-	b=EaCVwNQ8SHwmdKlBhBx4fu2YeZ3uB/xn3BfAW1nAUiPLGPi8/tPMn/xs8mamranCPejY
-	 ml9Fz25MPCqWgNyHXQssezpElLW3COWvSpGyQF9F0kCC43eZU5y4DdqHh2F1uMnJLM9uh
-	 NhkuqpB6pyZCqUepQvVtz5vti7/KEgUJ2PS87NjZx+dpAnH/RSRm+Wd8AmUieGBoaq0Px
-	 2KN5Vf+AXS3Mzr27BLZkw/Tg7c3ldP0LGzju3qILiQoBrxJYjrajxiasv6AttoJKvyQt8
-	 H8CyxMxH46LFqudwqFH+33s2zWBBCwdUqbOwFdrl/LEKXsZjJLk/a2iui8yFG5oJ6tw==
+	bh=Q5IswF/5UrA8ftaQQDqQUB8X6tyGcqZePEE/xBXteII=;
+	b=nI7DBaQnFvrmjhoEaUEdZ2aP2AUdWMtwvv/0G0+cxeatVImNbh0ME4r4iO6gCHCgm7DM
+	 ESaAHrt3iUiOhB4GySXTe0l/qtamrDO0QkBk719053RMlPKVlSbwNtRqWlDeSWLq2vHmz
+	 lS0sNrn6wVlQFqo8vPenH/jOawnHx6WFtQEGDI0duP0QAFTP4RBqfmP+RlweHcEKPmIpE
+	 N3QOt5fmgcV50Ji11qNZDnPC3i2sY1t6S+gaH8P5hND6/vp2rp+foFDuaEYqMvR0K1Wa1
+	 ReYn+94LWrEQavYgg+Gl4qL5o2iNwZamwVkhvBXmwMo+EA0xIYnz7MAiILjvHlKeZHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JK3fDCkp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPameSSk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDAA606A31A;
-	Sat, 12 Dec 2026 05:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA8D606A31A
+	for <linux-rdma@vger.kernel.org>; Sat, 12 Dec 2026 06:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JK3fDCkp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA4811F00936;
-	Sat, 12 Dec 2026 05:13:26 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPameSSk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E26BC1F00936;
+	Sat, 12 Dec 2026 06:45:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797052406;
-	bh=h/k+DhXSKc68JYP41cuoTJoQuFtNHjOwr/CjVEShH5g=;
+	s=k20260515; t=1797057925;
+	bh=Q5IswF/5UrA8ftaQQDqQUB8X6tyGcqZePEE/xBXteII=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JK3fDCkp8r3MV/G0xZtdMxFttG9+vPJ5Q2yLgG9hTdKytI03dGebyTG9xAzWuSse9
-	 36IU/ccPmZH94IfYWmRwytkybn7L+tzoS5qURXAMtSQBhhPr2ULr3Xfg5EqofdEQqM
-	 +G2QCvlydD78kZZiWXaNDHcfYiW+fxMfxfoCRCpZVgl67lePvTbHcQ/gCPMOM8VBx9
-	 hXWCF8Xg55QyzdcbjwWrdi4WomTgGfOGM5LU1wE6I/KMJnjS9L7GzBxuaOClHFNPuS
-	 dVP5hzoXrTeocznWTux6I1IrLZxtMahamSvAX0fDbHw5BkW86fiUrMmtF6eliXns1M
-	 Gks3/EfRp/8kg==
-Message-ID: <sashiko-outbox-265058@kernel.org>
+	b=WPameSSkTIQKGsNAdS4fwvSbxzAQoV7usOH7OSJvnTTrpta2Tf5rlnCqRrcMCfYMF
+	 rInPmSl4F6APa9AIPDPPnHc8BO1/AUYGGMG/UkQxiY25sHcaJSOZJj3iLPycHtstIn
+	 rKivy93J48nnfe2M4TQF2d1IIRaue3Dv8XAT9KYqprlPhFQw+5o1xKtla6RKe+3nAx
+	 YM59QFQ+rEyODPRG6mDu3k5AcvAQwD92Mt8P1LApgehuuJ95YEYaDGlKSQB19Mzd0o
+	 gZ6MNC3g/Ta/Gf9JBla7UGr68jPckmZ/mtfTU18m/F3gHAQcFBDtjltqw+pmndXGwz
+	 iHTQY4PjYTDww==
+Message-ID: <sashiko-outbox-265130@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next v5] RDMA/mana_ib: Enable RDMA devices on the
- CDX bus
+Subject: Re: [PATCH 6.1.y 1/2] xprtrdma: Fix ep kref imbalance on
+ ADDR_CHANGE
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhiyue Qiu" <zhiyueqiu@microsoft.com>
-Cc: =?utf-8?b?bGludXgtcmRtYUB2Z2VyLmtlcm5lbC5vcmc=?= <linux-rdma@vger.kernel.org>,
- =?utf-8?b?bGludXgtaHlwZXJ2QHZnZXIua2VybmVsLm9yZw==?= <linux-hyperv@vger.kernel.org>
-In-Reply-To: <DS4PR21MB5909E155F5458922C753F630BE532@DS4PR21MB5909.namprd21.prod.outlook.com>
-References: <DS4PR21MB5909E155F5458922C753F630BE532@DS4PR21MB5909.namprd21.prod.outlook.com>
+To: "Dickson Wu" <dickson.wu@certik.com>
+Cc: linux-rdma@vger.kernel.org, "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
+ Schumaker" <anna@kernel.org>
+In-Reply-To: <20261211-rdma-bond-61-v1-1-8ef750bfa8b9@certik.com>
+References: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
+ <20261211-rdma-bond-61-v1-1-8ef750bfa8b9@certik.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -61,57 +62,90 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 05:13:26 +0000
+Date: Sat, 12 Dec 2026 06:45:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] net: mana: missing CDX dma_parms prerequisite causes probe
-  WARN_ONs
+- [High] xprtrdma: ADDR_CHANGE breaks 6.1.y DEVICE_REMOVAL ep kref put
 --
 
-commit 79b14254dfa41b3aaf0918f1ee781d2cf02124a1
-Author: Zhiyue Qiu <zhiyueqiu@microsoft.com>
+commit 04c7b7fccd78f9e2d594953ff03b53d6f2f9828e
+Author: Chris Mason <clm@meta.com>
 
-RDMA/mana_ib: Enable RDMA devices on the CDX bus
+xprtrdma: Fix ep kref imbalance on ADDR_CHANGE
 
-This commit enables MANA RDMA on the CDX bus by depending on the shared
-GDMA core, matching the CDX auxiliary devices, using device memory
-attributes for CDX doorbells, reporting the Microsoft vendor ID directly,
-and moving CDX DMA mask and segment setup into mana_cdx_gd_probe().
+This backport updates the RDMA_CM_EVENT_ADDR_CHANGE handler in
+rpcrdma_cm_event_handler() to dispatch on the prior re_connect_status
+via xchg(), avoiding an unbalanced rpcrdma_ep_put() before
+RDMA_CM_EVENT_ESTABLISHED while leaving the 6.1.y
+RDMA_CM_EVENT_DEVICE_REMOVAL handler intact.
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/gdma_cdx.c b/drivers/net=
-/ethernet/microsoft/mana/gdma_cdx.c
-> index 0d01e3d2f0d96..73fe97d06b7ba 100644
-> --- a/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
-> +++ b/drivers/net/ethernet/microsoft/mana/gdma_cdx.c
+> diff --git a/net/sunrpc/xprtrdma/verbs.c b/net/sunrpc/xprtrdma/verbs.c
+> index 650798c02c1ea..056c3c7f6efe8 100644
+> --- a/net/sunrpc/xprtrdma/verbs.c
+> +++ b/net/sunrpc/xprtrdma/verbs.c
+> @@ -256,8 +256,17 @@ rpcrdma_cm_event_handler(struct rdma_cm_id *id, stru=
+ct rdma_cm_event *event)
+>  		}
+>  		return 0;
+>  	case RDMA_CM_EVENT_ADDR_CHANGE:
+> -		ep->re_connect_status =3D -ENODEV;
+> -		goto disconnected;
+> +		switch (xchg(&ep->re_connect_status, -ENODEV)) {
+> +		case 0:
+> +			goto wake_connect_worker;
+> +		case 1:
+> +			/* The later DISCONNECTED event balances the
+> +			 * ESTABLISHED get; do not put here.
+> +			 */
+> +			rpcrdma_force_disconnect(ep);
+> +			return 0;
+> +		}
+> +		return 0;
+>  	case RDMA_CM_EVENT_ESTABLISHED:
+>  		rpcrdma_ep_get(ep);
+>  		ep->re_connect_status =3D 1;
 
-[ ... ]
+[Severity: High]
+Can this leak ep and deadlock RDMA device removal if
+RDMA_CM_EVENT_DEVICE_REMOVAL arrives after RDMA_CM_EVENT_ADDR_CHANGE
+and before RDMA_CM_EVENT_DISCONNECTED?
 
-> @@ -242,6 +217,28 @@ static int mana_cdx_gd_probe(struct cdx_device *cdx_=
-dev)
->  	gc->dev =3D &cdx_dev->dev;
->  	gc->bus_ops =3D &mana_cdx_bus_ops;
+After RDMA_CM_EVENT_ESTABLISHED (ep->re_kref =3D=3D 3,
+ep->re_connect_status =3D=3D 1), RDMA_CM_EVENT_ADDR_CHANGE overwrites
+ep->re_connect_status with -ENODEV and defers the ESTABLISHED
+rpcrdma_ep_put(ep) to a later RDMA_CM_EVENT_DISCONNECTED event.
 
-[ ... ]
+In 6.1.y, RDMA_CM_EVENT_DEVICE_REMOVAL still drops that reference only
+when re_connect_status was 1:
 
-> +	dma_set_max_seg_size(gc->dev, UINT_MAX);
-> +	dma_set_seg_boundary(gc->dev, DMA_BIT_MASK(32));
+net/sunrpc/xprtrdma/verbs.c:rpcrdma_cm_event_handler() {
+	...
+	case RDMA_CM_EVENT_DEVICE_REMOVAL:
+		pr_info("rpcrdma: removing device %s for %pISpc\n",
+			ep->re_id->device->name, sap);
+		switch (xchg(&ep->re_connect_status, -ENODEV)) {
+		case 0: goto wake_connect_worker;
+		case 1: goto disconnected;
+		}
+		return 0;
+}
 
-[Severity: Medium]
-Can dma_set_max_seg_size() and dma_set_seg_boundary() succeed here when
-cdx_device_add() still leaves cdx_dev->dev.dma_parms NULL in this tree?
+When RDMA device removal happens while disconnect is in flight (for
+example, bonding failover followed by device unbind),
+cma_send_device_removal_put() sets id_priv->state to
+RDMA_CM_DEVICE_REMOVAL before invoking the handler.
 
-Without the prerequisite CDX core patch ("cdx: Provide DMA parameters for
-CDX devices") in the ancestry, both helpers hit WARN_ON_ONCE(!dev->dma_parm=
-s)
-and return without updating the segment limits, leaving user memory
-registration at the 64 KiB fallback.
+Once in that state, cma_ib_handler() and cma_iw_handler() drop further
+disconnect events, so RDMA_CM_EVENT_DISCONNECTED never arrives.
 
-Enabling mana_cdx.rdma and mana_cdx.eth also causes mana_ib_probe() ->
-ib_register_device() to hit WARN_ON(dma_device && !dma_device->dma_parms)
-on every CDX probe, panicking systems with panic_on_warn=3D1 and breaking
-git bisect if merged before the CDX prerequisite.
+Because RDMA_CM_EVENT_DEVICE_REMOVAL sees -ENODEV instead of 1, it
+skips the disconnected label and returns 0 without rpcrdma_ep_put(ep).
+
+rpcrdma_xprt_disconnect() then leaves ep->re_kref at 1 and skips
+rdma_destroy_id(id), leaking ep and blocking cma_process_remove()
+forever in wait_for_completion(&cma_dev->comp).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/DS4PR21MB5909E155F5=
-458922C753F630BE532@DS4PR21MB5909.namprd21.prod.outlook.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-rdma-bond-=
+61-v1-0-8ef750bfa8b9@certik.com?part=3D1
