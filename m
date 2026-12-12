@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797042487;
-	b=zFNnjDNGvz3w7f+sPKPL4tU0ML+ENMk5kHrO1TbunS/hn6Q62TboAlaK4fifEXb90Dyp
-	 4AV2tLHI2Z6Dpoyk9/WbHRDdXt/A43Dbk8+ddQD6y5bq/+7H1IZl8111n6Fh/f7aNskrN
-	 snp5vsBT+8hal4DZjnuV4E5LpCxw+bsaiu9Df38WfdyNXL0VNuKffprPB26ctAhAyti0e
-	 sPEgobH0sn4ZilJJG70zINtHpyOwF8IsxneK3FD8rwDDeYNQq4btCcw8Zw7jPVk+OCL9X
-	 Jcj3astyHggkMEwza8CzDbBLjdlj7vPsMRII7Z/BuJ2lT0E20HLgc4VQoHKLh5bHxnQ==
+	t=1797042490;
+	b=RII22rGcd4QMR/XyGVs7QN7irV0zmpH3ATGh6OFEq3gEdYiT0TeD0RQJjXBXGFrbNACh
+	 dL6ygq1kO+6JnKisW/RJ3IQz7ogi6695AzCxgkepKOwCaDHZ2vWWXmm8IEhSDpEFkfX8G
+	 q9hWo1xTVGH7WwCgkux1L3eZ8+XmtN/j21n0QRVO18Z1o7syGiLnAsPHLfl3CoQUZ2O9E
+	 yMP0eDB914jKpO2us1Xj33uWm6TSMH0CJX32lZXz8a0PQTDtjxbgym6G8i8jojVFXvXUz
+	 CFWCpGOe1mxNh0GR5ly2/vi8hOo7VXdshw219TL7zwoiWD1WC79oKcV36KRdoFqkV2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797042487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797042490;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=0sQcOsSLwh9Yj2rtZiBXOR2XO9e0dd8vdrmVeR8vF2Q=;
-	b=r9rg4Mgm673BuFRInyBAaXMjA+6dbYgszs5NeSJh+5qvod3tTJ4R9PCiT207AQVJt0h5
-	 RzdEHiWdjQod5vFBAO5izkqJcY8JeDx+Iqbm8vOHilQ/Xbd2xHSVSa8GyJtgIdmGjnBhh
-	 gfQzQfL3gg8u5KIoMfCbOJ4EiyIsOXcMe4kSdf7vuNI3dux5b7TpooveAtNuImyoSPJPA
-	 4CMB8kufqNVUwE5nBnRk2W8aD0BGnNoM3Kd9xLedBmmGsmxm0Q8dvxEFF3/3+eDOsvSql
-	 Ywg8d8lcnXlooZOh+OJ+gxGHm7trTWNgfmMMgl41ZM4EcnhlhPA3y4ijYBhfM1uuG8A==
+	bh=OthCGEP7ExO7uO0R70Y4qqVUff5cvYXBOLu7kEmWt+U=;
+	b=5O0rmTPvkEXVgJLLOYBDdp1hlPy0G7/zoXJrMeP79RqK8ulGaRlF7NAOH9aA5sh9u7/9
+	 3fd9ywglyl1wPfLJrsCISHyFBxtlrzHBqTavmjdjNqm3HdafeAs/VP6VXltl/K/iMJcwR
+	 qSgyrix55VdkER0YT2NH6JJ8RzZ5mvS7bFdZu9ykCRxOXa1w6wvf9fsL8dcs2KcKtYjLg
+	 fKs6eE+VRYSXGU1qEfIvT9hksjCgBmeM1UsIa9avnQ5AsZqiO78LrMRswy2k/qsjJic8q
+	 Twp6EOhyiAOZdMlutZcqQ3JfyZV8mqMhKU4FeWvZws7BywcuIeG024LhOW41/Wxhv1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KjPfbgjD;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p6681e2m;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8482D606A31A
-	for <linux-rdma@vger.kernel.org>; Sat, 12 Dec 2026 02:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8482D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1239F606A31D
+	for <linux-rdma@vger.kernel.org>; Sat, 12 Dec 2026 02:28:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1239F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KjPfbgjD
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93909014c85so346109985a.0
-        for <linux-rdma@vger.kernel.org>; Fri, 11 Dec 2026 18:28:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p6681e2m
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921d44e2cebso21229936d6.2
+        for <linux-rdma@vger.kernel.org>; Fri, 11 Dec 2026 18:28:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797042485; x=1797647285; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797042489; x=1797647289; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0sQcOsSLwh9Yj2rtZiBXOR2XO9e0dd8vdrmVeR8vF2Q=;
-        b=KjPfbgjDZLb92iaWEmlnmMlJQSoBDplwHHpgK2+j/GofGN58jwYw5e7p71sh8L8Ljc
-         kHnj/cvzM4XkpbsqbKn5gDAPOHUVqFVv1qlv/9+5cmrXb+ByaWJsqPAmesUp/oYAIJD2
-         IelxkVwuI3G0feb2ALeEKjnc+RhDfwv2/2FjJnPFvZ77jtEtRqdnzFUjPkHp51nBoBIe
-         28V7KRSustz0/XtkPd0P3tWIsnsqBH0enczX7rHtMjDZ9z4Lcx0Wx9x7NdMoqVT6w0Dw
-         iiYqTKje+foM1srRU93SkaitdWNkZhMdf21/JJyGXF1zsWF4W9zM//ewKuYgl+fFLif0
-         3IeQ==
+        bh=OthCGEP7ExO7uO0R70Y4qqVUff5cvYXBOLu7kEmWt+U=;
+        b=p6681e2mM9L7b20Qa9NvrdFOMgxmbzX3ziPQ+nSTrPXqqD3ixNMvz0I7anjaoKdaQU
+         FGnWEMzm9qJf3KEpvy9OzYWohzwV+uoim8jPwMt23FfpNnM1GajRYauQ4XVoAjab9qV6
+         8oaPOIioDiMT+AMni1jKfw/OjiH98Poatt1MGuwNANjHC5QyY8kakYpEHIHp6LR8PJWi
+         g/nCsr5PCT1AK4Y9Yrq0Qf8vUZslcxqGTxLNblKbJt2hE71SogvZ56UdSirRGnrKlLwX
+         CIfnZLPkH3+ScMHkXamNZAbNJzQrFv9X1sV1Ime6NRrNiAPOoxJe2kbAVS7rdEEDIMbh
+         yZ0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797042485; x=1797647285;
+        d=1e100.net; s=20260707; t=1797042489; x=1797647289;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0sQcOsSLwh9Yj2rtZiBXOR2XO9e0dd8vdrmVeR8vF2Q=;
-        b=eymquG9WeP17ztOmNwWhlf8ZPFYTzb/s08tLJ9ZjQBL518Ho1EHZIWjVBdyPOTYMgO
-         fdOq8Hn7GpB6YOjpohc1ZeB2dgXjlaWn76TnF8mEvIbJfVXhaENYMwEKpXpt/IL/+oT5
-         PBOeweAU+zdiCqQcQ8oKMZQUj4u0h6+ndS+dRMOVc/w6/sDJPkuEhLwTKdw2WEi25UFc
-         OWerq523AsALPRxOh/eAXQxpLK48xOJJatl6n+79OrIDHOm5B9r74/43GJ4phg4O83MN
-         OEjpp+blA+3/opZ5kp5ssLS2I/yyicjapvpbcsUuUKMg2B5Fz03T//R2xdNUbshDw/wy
-         zrjA==
-X-Forwarded-Encrypted: i=1; AL+hErF1bcWF1tDruAeUIVvtetREbcGFA8hwozi8SCzvQdRej1CmK92qQnkL8Q/vusfr5q6AnQClkWyMOUCT@vger.kernel.org
-X-Gm-Message-State: APuU4Z8AO3waJcnb1ZC7Oxg+cmJAAcMiTQX8leWV9Ydc13o4HKj3T1wI
-	5BU+Pt4ASM7yLb0NZ6+OroGAcdG3Rn1AbMtxNQA4aZt5JDAhzeO9lcMABz5DLSTTuFqApIuxFDC
-	mgPoyFiuPoA==
-X-Received: from qkoe9.prod.google.com ([2002:a05:620a:12a9:b0:93f:20dc:bb74])
- (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:40c6:b0:947:920d:662d
- with SMTP id af79cd13be357-94afde4ead7mr37450885a.35.1797042485324; Fri, 11
- Dec 2026 18:28:05 -0800 (PST)
-Date: Sat, 12 Dec 2026 02:27:53 +0000
+        bh=OthCGEP7ExO7uO0R70Y4qqVUff5cvYXBOLu7kEmWt+U=;
+        b=hiw+DCxY7vqYY5BG9LgF3cLlhf0yAyH6pTyzudghOZNDVOXKdHZRxF3FcwvpX6LAWl
+         k5x/2Bi65h4YaF0+LRF7FhOOwDmk/cfWDRAxvXiDvrlZrkM4RAJkxM16p+1AfGXF9c5i
+         YOyb0HKzhta0dsmrxk1aleAY920NgANrU2nTvToDYDYMNd7OQfBr81WnSETuhOtBezqt
+         /AlMdX/xly+DBta6apJOlkRTjywgudS6PjW5p+hklk+RIfOLawFzcPVNKhYxHi9Gczr8
+         /Fpc+xbJwRFNRRK/318aqQ/Op8ckUQNXS4XYCegb4U00Zd2P2mRw9bx9hZGLjiW5evLf
+         sLcg==
+X-Forwarded-Encrypted: i=1; AL+hErHfPgBRoDkaJbt/ZMi6qAUgRAnYpT3On1Lbici3qu9AFkkrDe84+TOsJT0N1pjxeZ9qspwToKsyArti@vger.kernel.org
+X-Gm-Message-State: AB4q+uFp5jHC89Xd6VWx6rreQPiiNbxms4Pg3vVUpzQg5+lAVqJwLRcc
+	mMwhEJ0vw+PVj9DsGSLMEytv+bt5veQYouuHNrH1Zv39k9C05kmfcNeCru0LzHkOCIlrdVnGtB9
+	aHmXSeG5PSg==
+X-Received: from qvsf9.prod.google.com ([2002:a05:6214:c9:b0:91c:cfa1:ac1b])
+ (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:1d2d:b0:922:1670:2f2f
+ with SMTP id 6a1803df08f44-923e58c9f2amr64154006d6.55.1797042488720; Fri, 11
+ Dec 2026 18:28:08 -0800 (PST)
+Date: Sat, 12 Dec 2026 02:27:54 +0000
 In-Reply-To: <20261212022755.747945-1-jmoroni@google.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261212022755.747945-1-jmoroni@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212022755.747945-2-jmoroni@google.com>
-Subject: [PATCH iwl-net v2 1/3] idpf: reset the device before removing the
- RDMA aux devices
+Message-ID: <20261212022755.747945-3-jmoroni@google.com>
+Subject: [PATCH iwl-net v2 2/3] RDMA/irdma: Wait for reset completion before
+ releasing memory
 From: Jacob Moroni <jmoroni@google.com>
 To: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com, 
 	przemyslaw.kitszel@intel.com
@@ -95,158 +95,242 @@ Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch,
 	Jacob Moroni <jmoroni@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On a driver-initiated reset (for example, an IRDMA CQP timeout),
-the IDPF driver removes the RDMA aux device before it actually
-triggers the HW reset. However, by this point, the IRDMA driver's
-reset state has already been latched, which causes all CQP commands
-to be dropped. As a result, the destroy calls made during RDMA device
-removal free their memory without telling the hardware, which is still
-running. This can lead to DMA-after-free.
+Once a reset is pending, irdma rejects every CQP command, but the
+hardware keeps running until the reset actually happens. Destroy
+verbs issued in that window are problematic because:
 
-Fix this by triggering the reset and waiting for it to complete, then
-notifying IRDMA with a new "AFTER_RESET" event before the core is
-deinitialized, which is where the RDMA aux devices are removed.
+- irdma_dereg_mr() fails with an error code. If this occurs during
+  process exit or device removal, it results in an IB core warning
+  and any pinned pages are leaked.
+- QP, CQ and SRQ destroy ignore the failure and free queue memory
+  that the hardware may still be using.
 
-If the device never reports a completed reset, the reset task now gives
-up before the core is deinitialized, so the core and the RDMA aux
-devices are left in place and no "AFTER_RESET" event is sent. They are
-intentionally left in place since the HW has not been confirmed to
-be in reset, so removing them would potentially release memory that
-may still be in use. IDPF_HR_FUNC_RESET stays set in that case, so
-the driver keeps treating a reset as in progress.
+Fix this by waiting for the AFTER_RESET event from idpf whenever a
+destroy related CQP command fails due to a reset, and then return
+success.
 
-Also send a new "WARN_REMOVE" event during removal/shutdown so that
-irdma doesn't wait for an "AFTER_RESET" that can never come.
+If the reset done event does not arrive within 30 seconds, the
+command fails as before.
 
-Tested on an idpf VF (GEN3 HW) together with the irdma change that
-waits for the event. In 3/3 test cases, the new event was emitted
-about 3 seconds after the reset was requested. Prior to this change,
-the aux device was removed ~2 seconds _before_ the reset was even
-requested. The resets were requested through a test-only module
-parameter that makes the next CQP command time out.
+For idpf, a reset cannot occur during removal/shutdown, so the
+WARN_REMOVE event is used to avoid an unnecessary wait for a reset
+done event that will never come.
 
-Fixes: bf86a012e676 ("idpf: implement remaining IDC RDMA core callbacks and handlers")
+The wait only applies for idpf. ice and i40e do not send the event
+and are unchanged but will be fixed in a subsequent commit.
+
+Tested on an idpf VF (GEN3 HW), with resets requested through a debug
+hook that simulates a CQP timeout. Destroys returned 0, and five
+resets with 8 GiB of registered memory left nothing pinned. With a
+peer writing into an MR across the reset, nothing was written after
+ibv_dereg_mr() returned in 10/10 runs. Without this change, writes
+continued for ~23 ms in 3/3 runs. A dma-buf MR gave the same result
+for deregistration and for a revoke by a test exporter (5/5 each).
+
+Removing idpf while a reset is pending was tested with the same hook
+armed during an unbind of idpf. Without the WARN_REMOVE handling the
+unbind took 31 seconds. With it the unbind does not wait, and the
+destroys failed as before in both cases.
+
+Fixes: d5edd33364a5 ("RDMA/irdma: Add GEN3 core driver support")
 Signed-off-by: Jacob Moroni <jmoroni@google.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf.h      |  3 ++-
- drivers/net/ethernet/intel/idpf/idpf_idc.c  |  5 +++--
- drivers/net/ethernet/intel/idpf/idpf_lib.c  | 22 ++++++++++++++-------
- drivers/net/ethernet/intel/idpf/idpf_main.c |  8 ++++++++
- include/linux/net/intel/iidc_rdma.h         |  2 ++
- 5 files changed, 30 insertions(+), 10 deletions(-)
+ drivers/infiniband/hw/irdma/hw.c         |  2 +
+ drivers/infiniband/hw/irdma/ig3rdma_if.c | 20 +++++++
+ drivers/infiniband/hw/irdma/main.h       |  6 ++
+ drivers/infiniband/hw/irdma/utils.c      | 73 +++++++++++++++++++++++-
+ 4 files changed, 99 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf.h b/drivers/net/ethernet/intel/idpf/idpf.h
-index 98adaed4d3a2..311393e7a993 100644
---- a/drivers/net/ethernet/intel/idpf/idpf.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf.h
-@@ -1027,7 +1027,8 @@ int idpf_idc_init_aux_core_dev(struct idpf_adapter *adapter,
- 			       enum iidc_function_type ftype);
- void idpf_idc_deinit_core_aux_device(struct idpf_adapter *adapter);
- void idpf_idc_deinit_vport_aux_device(struct iidc_rdma_vport_dev_info *vdev_info);
--void idpf_idc_issue_reset_event(struct iidc_rdma_core_dev_info *cdev_info);
-+void idpf_idc_issue_reset_event(struct iidc_rdma_core_dev_info *cdev_info,
-+				enum iidc_rdma_event_type event_type);
- void idpf_idc_vdev_mtu_event(struct iidc_rdma_vport_dev_info *vdev_info,
- 			     enum iidc_rdma_event_type event_type);
- 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_idc.c b/drivers/net/ethernet/intel/idpf/idpf_idc.c
-index 9d3c55854477..7016b6548784 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_idc.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_idc.c
-@@ -261,10 +261,11 @@ static void idpf_unplug_aux_dev(struct auxiliary_device *adev)
- /**
-  * idpf_idc_issue_reset_event - Function to handle reset IDC event
-  * @cdev_info: IDC core device info pointer
-+ * @event_type: Reset event type.
-  */
--void idpf_idc_issue_reset_event(struct iidc_rdma_core_dev_info *cdev_info)
-+void idpf_idc_issue_reset_event(struct iidc_rdma_core_dev_info *cdev_info,
-+				enum iidc_rdma_event_type event_type)
+diff --git a/drivers/infiniband/hw/irdma/hw.c b/drivers/infiniband/hw/irdma/hw.c
+index 1d57b3c9f490..bc829ee716bb 100644
+--- a/drivers/infiniband/hw/irdma/hw.c
++++ b/drivers/infiniband/hw/irdma/hw.c
+@@ -2022,6 +2022,8 @@ int irdma_ctrl_init_hw(struct irdma_pci_f *rf)
  {
--	enum iidc_rdma_event_type event_type = IIDC_RDMA_EVENT_WARN_RESET;
- 	struct iidc_rdma_core_auxiliary_drv *iadrv;
- 	struct iidc_rdma_event event = { };
- 	struct auxiliary_device *adev;
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-index f0ebc0f18620..795e1f15cfa5 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -1939,15 +1939,16 @@ static void idpf_init_hard_reset(struct idpf_adapter *adapter)
- 	/* Prepare for reset */
- 	if (test_bit(IDPF_HR_DRV_LOAD, adapter->flags)) {
- 		reg_ops->trigger_reset(adapter, IDPF_HR_DRV_LOAD);
--	} else if (test_and_clear_bit(IDPF_HR_FUNC_RESET, adapter->flags)) {
--		bool is_reset = idpf_is_reset_detected(adapter);
--
--		idpf_idc_issue_reset_event(adapter->cdev_info);
-+	} else if (test_bit(IDPF_HR_FUNC_RESET, adapter->flags)) {
-+		/* Notify the RDMA driver that a reset is pending. It will be
-+		 * notified again after the reset completes before the aux devs
-+		 * are removed.
+ 	struct irdma_sc_dev *dev = &rf->sc_dev;
+ 	int status;
++
++	init_completion(&rf->reset_comp);
+ 	do {
+ 		status = irdma_setup_init_state(rf);
+ 		if (status)
+diff --git a/drivers/infiniband/hw/irdma/ig3rdma_if.c b/drivers/infiniband/hw/irdma/ig3rdma_if.c
+index b3e49e5bef10..e7a88e0c135b 100644
+--- a/drivers/infiniband/hw/irdma/ig3rdma_if.c
++++ b/drivers/infiniband/hw/irdma/ig3rdma_if.c
+@@ -12,7 +12,15 @@ static void ig3rdma_idc_core_event_handler(struct iidc_rdma_core_dev_info *cdev_
+ 
+ 	if (*event->type & BIT(IIDC_RDMA_EVENT_WARN_RESET)) {
+ 		rf->reset = true;
++		rf->hw_reset_started = true;
+ 		rf->sc_dev.vchnl_up = false;
++	} else if (*event->type & BIT(IIDC_RDMA_EVENT_AFTER_RESET)) {
++		irdma_hw_reset_done(rf);
++	} else if (*event->type & BIT(IIDC_RDMA_EVENT_WARN_REMOVE)) {
++		/* idpf is being removed and will not report a reset. Stop
++		 * waiting.
 +		 */
-+		idpf_idc_issue_reset_event(adapter->cdev_info,
-+					   IIDC_RDMA_EVENT_WARN_RESET);
- 
--		idpf_vc_core_deinit(adapter);
--		if (!is_reset)
-+		if (!idpf_is_reset_detected(adapter))
- 			reg_ops->trigger_reset(adapter, IDPF_HR_FUNC_RESET);
--		idpf_deinit_dflt_mbx(adapter);
- 	} else {
- 		dev_err(dev, "Unhandled hard reset cause\n");
- 		err = -EBADRQC;
-@@ -1962,6 +1963,13 @@ static void idpf_init_hard_reset(struct idpf_adapter *adapter)
- 		goto unlock_mutex;
++		complete_all(&rf->reset_comp);
  	}
+ }
  
-+	if (test_and_clear_bit(IDPF_HR_FUNC_RESET, adapter->flags)) {
-+		idpf_idc_issue_reset_event(adapter->cdev_info,
-+					   IIDC_RDMA_EVENT_AFTER_RESET);
-+		idpf_vc_core_deinit(adapter);
-+		idpf_deinit_dflt_mbx(adapter);
+@@ -182,6 +190,12 @@ static int ig3rdma_core_probe(struct auxiliary_device *aux_dev,
+ 	if (err)
+ 		goto err_cfg_rf;
+ 
++	/* idpf supports "reset done" notification. Set the flag before device
++	 * registration to ensure there is no window for a destroy and reset to
++	 * occur without waiting.
++	 */
++	rf->hw_reset_wait = true;
++
+ 	err = irdma_ctrl_init_hw(rf);
+ 	if (err)
+ 		goto err_ctrl_init;
+@@ -211,6 +225,12 @@ static void ig3rdma_core_remove(struct auxiliary_device *aux_dev)
+ 	struct iidc_rdma_core_dev_info *cdev_info = idc_adev->cdev_info;
+ 	struct irdma_pci_f *rf = auxiliary_get_drvdata(aux_dev);
+ 
++	/* Reset events cannot be delivered during core removal. If idpf has
++	 * not started a reset, it cannot start one until removal is done, so
++	 * stop waiting. Otherwise, let the destroys wait for the timeout.
++	 */
++	if (!rf->hw_reset_started)
++		complete_all(&rf->reset_comp);
+ 	idpf_idc_vport_dev_ctrl(cdev_info, false);
+ 	irdma_ctrl_deinit_hw(rf);
+ 	ig3rdma_decfg_rf(rf);
+diff --git a/drivers/infiniband/hw/irdma/main.h b/drivers/infiniband/hw/irdma/main.h
+index 8c17a201c1fd..18e6bdfae0a2 100644
+--- a/drivers/infiniband/hw/irdma/main.h
++++ b/drivers/infiniband/hw/irdma/main.h
+@@ -84,6 +84,7 @@ extern struct iidc_rdma_core_auxiliary_drv ig3rdma_core_auxiliary_drv;
+ #define IRDMA_EVENT_TIMEOUT_MS		5000
+ #define IRDMA_VCHNL_EVENT_TIMEOUT	100000
+ #define IRDMA_RST_TIMEOUT_HZ		4
++#define IRDMA_HW_RESET_WAIT_MS		30000
+ 
+ #define	IRDMA_NO_QSET	0xffff
+ 
+@@ -343,6 +344,10 @@ struct irdma_pci_f {
+ 	struct irdma_device *iwdev;
+ 	DECLARE_HASHTABLE(ah_hash_tbl, 8);
+ 	struct mutex ah_tbl_lock; /* protect AH hash table access */
++	struct completion reset_comp;
++	bool hw_reset_started;
++	bool hw_reset_done;
++	bool hw_reset_wait;
+ };
+ 
+ struct irdma_device {
+@@ -517,6 +522,7 @@ bool irdma_cqp_crit_err(struct irdma_sc_dev *dev, u8 cqp_cmd,
+ 			u16 maj_err_code, u16 min_err_code);
+ int irdma_handle_cqp_op(struct irdma_pci_f *rf,
+ 			struct irdma_cqp_request *cqp_request);
++void irdma_hw_reset_done(struct irdma_pci_f *rf);
+ 
+ int irdma_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr, int attr_mask,
+ 		    struct ib_udata *udata);
+diff --git a/drivers/infiniband/hw/irdma/utils.c b/drivers/infiniband/hw/irdma/utils.c
+index 3efc4125bb59..1017d5b2010f 100644
+--- a/drivers/infiniband/hw/irdma/utils.c
++++ b/drivers/infiniband/hw/irdma/utils.c
+@@ -736,6 +736,64 @@ bool irdma_cqp_crit_err(struct irdma_sc_dev *dev, u8 cqp_cmd,
+ 	return true;
+ }
+ 
++/**
++ * irdma_hw_reset_done - Signal that the hardware has been reset
++ * @rf: RDMA PCI function
++ *
++ * Called once the LAN driver reports that the reset took effect. Hardware DMA
++ * is guaranteed to be stopped at this point, so it is safe to release objects
++ * without issuing any CQP command.
++ */
++void irdma_hw_reset_done(struct irdma_pci_f *rf)
++{
++	WRITE_ONCE(rf->hw_reset_done, true);
++	complete_all(&rf->reset_comp);
++}
++
++/**
++ * irdma_wait_hw_reset - wait for a pending reset to stop the hardware
++ * @rf: RDMA PCI function
++ *
++ * rf->reset only means that a reset was requested or announced (the hardware
++ * may still be running). Wait for the LAN driver to report that the reset took
++ * effect, but only if the LAN driver supports the notification.
++ *
++ * Return: true if the hardware was reset, false if it is not known.
++ */
++static bool irdma_wait_hw_reset(struct irdma_pci_f *rf)
++{
++	unsigned long timeout = msecs_to_jiffies(IRDMA_HW_RESET_WAIT_MS);
++
++	if (rf->hw_reset_wait &&
++	    !wait_for_completion_timeout(&rf->reset_comp, timeout)) {
++		dev_warn(&rf->pcidev->dev,
++			 "timed out waiting for device reset\n");
++		/* Do not make every later destroy wait this long again */
++		complete_all(&rf->reset_comp);
 +	}
 +
- 	/* Reset is complete and so start building the driver resources again */
- 	err = idpf_init_dflt_mbx(adapter);
- 	if (err) {
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_main.c b/drivers/net/ethernet/intel/idpf/idpf_main.c
-index 21be83dc82b1..30c9ccd4cb83 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_main.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_main.c
-@@ -134,6 +134,11 @@ static void idpf_remove(struct pci_dev *pdev)
- 	if (adapter->num_vfs)
- 		idpf_sriov_configure(pdev, 0);
- 
-+	/* The reset task cannot run any more. Tell the RDMA driver not to wait
-+	 * for a reset while its devices are removed.
-+	 */
-+	idpf_idc_issue_reset_event(adapter->cdev_info,
-+				   IIDC_RDMA_EVENT_WARN_REMOVE);
- 	idpf_vc_core_deinit(adapter);
- 
- 	/* Be a good citizen and leave the device clean on exit */
-@@ -206,6 +211,9 @@ static void idpf_shutdown(struct pci_dev *pdev)
- 	 * transaction that is already running keeps its own timeouts.
- 	 */
- 	WRITE_ONCE(adapter->vc_xn_timeout_ms, IDPF_VC_XN_SHUTDOWN_TIMEOUT_MSEC);
++	return READ_ONCE(rf->hw_reset_done);
++}
 +
-+	idpf_idc_issue_reset_event(adapter->cdev_info,
-+				   IIDC_RDMA_EVENT_WARN_REMOVE);
- 	idpf_vc_core_deinit(adapter);
- 	idpf_deinit_dflt_mbx(adapter);
++/**
++ * irdma_cqp_op_is_destroy - check whether a command destroys an object
++ * @cqp_cmd: CQP command
++ *
++ * Return: true if the command frees an object with memory subject to HW DMA.
++ */
++static bool irdma_cqp_op_is_destroy(u8 cqp_cmd)
++{
++	switch (cqp_cmd) {
++	case IRDMA_OP_QP_DESTROY:
++	case IRDMA_OP_CQ_DESTROY:
++	case IRDMA_OP_SRQ_DESTROY:
++	case IRDMA_OP_DEALLOC_STAG:
++		return true;
++	default:
++		return false;
++	}
++}
++
+ /**
+  * irdma_handle_cqp_op - process cqp command
+  * @rf: RDMA PCI function
+@@ -746,11 +804,15 @@ int irdma_handle_cqp_op(struct irdma_pci_f *rf,
+ {
+ 	struct irdma_sc_dev *dev = &rf->sc_dev;
+ 	struct cqp_cmds_info *info = &cqp_request->info;
++	bool wait_reset = cqp_request->waiting &&
++			  irdma_cqp_op_is_destroy(info->cqp_cmd);
+ 	int status;
+ 	bool put_cqp_request = true;
  
-diff --git a/include/linux/net/intel/iidc_rdma.h b/include/linux/net/intel/iidc_rdma.h
-index 8baad1082042..041f77abefa3 100644
---- a/include/linux/net/intel/iidc_rdma.h
-+++ b/include/linux/net/intel/iidc_rdma.h
-@@ -18,6 +18,8 @@ enum iidc_rdma_event_type {
- 	IIDC_RDMA_EVENT_AFTER_TC_CHANGE,
- 	IIDC_RDMA_EVENT_WARN_RESET,
- 	IIDC_RDMA_EVENT_CRIT_ERR,
-+	IIDC_RDMA_EVENT_AFTER_RESET,
-+	IIDC_RDMA_EVENT_WARN_REMOVE,
- 	IIDC_RDMA_EVENT_NBITS		/* must be last */
- };
+-	if (rf->reset)
+-		return -EBUSY;
++	if (rf->reset) {
++		status = -EBUSY;
++		goto reset;
++	}
+ 
+ 	irdma_get_cqp_request(cqp_request);
+ 	status = irdma_process_cqp_cmd(dev, info);
+@@ -779,6 +841,13 @@ int irdma_handle_cqp_op(struct irdma_pci_f *rf,
+ 	if (put_cqp_request)
+ 		irdma_put_cqp_request(&rf->cqp, cqp_request);
+ 
++reset:
++	/* A destroy that fails because of a reset must wait for the reset to
++	 * actually complete, but after that, is considered a success.
++	 */
++	if (wait_reset && rf->reset && irdma_wait_hw_reset(rf))
++		return 0;
++
+ 	return status;
+ }
  
 -- 
 2.56.1.987.g2ec0ab4260-goog
