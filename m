@@ -1,48 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049713;
-	b=L0k+wnXE1ztr4MFnmOIU3GgJIJbPkOd2AKhV9ZVMITH6NGJR/1ZOijaeYW0DouUzn4zB
-	 BMHwr4M54vfvJpwsLJP/35HdNOfmg8WIpDiawyjBk7xRv1wtM4OAOZreAoGTB6DIlf+s9
-	 GGMre++Rbge9S8RPNMtPkyxa7hmDw3UsfZvs4qabKn5ICCR8IglaQOa01iNHfe/6tFk1c
-	 SRjK5HeBE001EZgifbYAlsnMPAPujeAdVpgjM2keqAPL1fIwRMfOQFbLvWAh6F856hFRN
-	 5w0CpbHbXGo78+5Ttgka0EAnMMdCN0NLVEFbZIcls7C4wYoRqayPfABmwyyb1ofmrJQ==
+	t=1797050045;
+	b=YgInlAmFEuyygfHQSsM42qajeJwQozun9VTjvfuUpCv4Ph3HO3RTcdjz+h51f1hqcWLG
+	 mXps7xMns1uk7TkVH/WpwdEzEs6yGFS8vHoi2/k2DgcKQI3Mmcl3EeBm/0P+k27oDcyIj
+	 +m5KBYn5orCqXzsqBETWmDxFS6278Hka0olTFw1iuSu2ZoH2kj6WItuE7YNM+Il4QxhcU
+	 Zd/j9enrHDPF6iHESZ2F7sVPAWOv0yv9C/OMHGwy/sewaTEaEgBr09uV0qQCpvnCiy13l
+	 kSyIKHaKYic51jMYjJ8nmYI2bblVssy1CHeU7IY16BTHdbzJbtB0jtT2vHYTUkSu8XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049713;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature;
-	bh=7uCLVoM9iBNOBxUaLMav38PMZZxnKFKxEwibT1qu1AQ=;
-	b=IDhv2bqMB6fZVAo9eJh5ogjKaiyfktO0sS1rWelj9EYjakAsEZSPgRBFJNJzF7bDBH36
-	 bhJH73F+clANVmHKZBgrB+xgDWdM7eBUkhKut2FY0MckxGQWYRL9kMfgjS8b6fuklJxW6
-	 jd5nV02/rA1RYPefxBcLNxQ7NQLqOy/27ZZx5Hm+4LDAPz18dgPlKi3aREFI9pl7gBAOj
-	 1aNWimbUOGmNmOz/ee4oNnFh4BZsKVHyRlO7WL11gnpaUquuU4Mb6MKvb15Xxp6Xm6GWw
-	 2TbrbvaWLzTENq0oVXcuUpep7YrDGbF1mlKGl3mDa/lxqJdTp/SP0Phm1vq4ZZlP17g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050045;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=TXGNw6hYoc6jkH5PyoGV/I5cv0FQU3qA0NmBX4iqZS4=;
+	b=IP1mHcXKHkLmBdYCzJhqGWY02GkFqq+jIDo7tpCH+kR2FhndseSXAZFw1VIdsT+3zzcK
+	 wY3YJii4OUHOWWZkXBE6mm52pGmVD+SEp7SAPxOwrY6iJZppacJpcjXZqPhwuPQ8kwcFa
+	 2000ACoaX7L+Glm3MQEVj+dyDzqsShRdi6+Y5Zo72/3O+2D4b4k9yaOpTX70CRg4yczd9
+	 mZXXQ+QgT8xJHCQv9EnjqqPsHf62LZV70GxBtGSu+ziSiWxfocIk4viOizIgJ1C1eAq89
+	 49gyYV0NLsAHpNlMzax8mrk/OKWpGJUwHT6RkUkO0/cG/XroGBexBEhzEvIQHrJNLeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b="Ayki/6xO";
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id 1F4C9606A31D;
-	Sat, 12 Dec 2026 04:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F4C9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fca6lcvr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA7E606A31A
+	for <linux-rdma@vger.kernel.org>; Sat, 12 Dec 2026 04:34:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=Ayki/6xO
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.50.47
-From: lirongqing <lirongqing@baidu.com>
-To: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, <netdev@vger.kernel.org>, <linux-rdma@vger.kernel.org>
-CC: Li RongQing <lirongqing@baidu.com>
-Subject: [PATCH net-next] mlx5: Propagate data direct notifier registration errors
-Date: Sat, 12 Dec 2026 12:28:19 +0800
-Message-ID: <20261212042819.1872-1-lirongqing@baidu.com>
-X-Mailer: git-send-email 2.17.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fca6lcvr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02A5E1F00936;
+	Sat, 12 Dec 2026 04:34:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797050045;
+	bh=TXGNw6hYoc6jkH5PyoGV/I5cv0FQU3qA0NmBX4iqZS4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=fca6lcvrD8trSIe64vRLCrntj87eCK8MQY189qS4F9kBO3dqqwUseyIPoCDKlQMRB
+	 w5G63PXbHzsUl54ZZ51PJHNUVKszbbsh5wwChRix9OM38oXaKNa6c3cT5LyloAqGbB
+	 DOvsQfaGXWFs9f5ceQXeDJrZJ+6zbXkJfxdwhJAToBaCCpAqrr5Q+Bj2Sb4kP/qgiW
+	 bQmjw2EQuqeXvOt3wJDhKznYkRJfuuGQI7bABCi/lFXVD7heM05YzTCKq3t3V0AumZ
+	 7wjlFU+YmDs8dLjsRQ2nGulPH2DVTSnWjTGX/7psUsOO9GojDGLzub9UOgNwVPn41v
+	 sKnilIM8g5KYA==
+Message-ID: <sashiko-outbox-265018@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next] mlx5: Propagate data direct notifier
+ registration errors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: lirongqing <lirongqing@baidu.com>, linux-rdma@vger.kernel.org
+In-Reply-To: <20261212042819.1872-1-lirongqing@baidu.com>
+References: <20261212042819.1872-1-lirongqing@baidu.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -52,48 +59,20 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: bjhj-exc2.internal.baidu.com (172.31.3.12) To
- bjkjy-exc3.internal.baidu.com (172.31.50.47)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1797049712;
-	bh=7uCLVoM9iBNOBxUaLMav38PMZZxnKFKxEwibT1qu1AQ=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=Ayki/6xOTpT2JqV8KdhG4giQHWtabyqJMRWMqpYJDptvLHXjmgf0LG/Tm/KheSojK
-	 zMgFd2b0E09Znywob2b7oTHmxJzIgLs+CcZSv86au6Q7P2Nwolf80P3KWHcpzjslhR
-	 jnRa2NZxKCdQlACQ7sdK+2Ho4Z3HpzqVsUW3voU2rHSO6McWOtQUC9RG6Q/Cu+OIj6
-	 AaVBl96YHq1UThfIFn4cdCuO41T1vY+RLOev9vb0fi/zNwWgICZcaQzyZhPWlNHg20
-	 mpjCN0SV9xNIqMx1w5SbSVzOgjYN9wnh9XoZ90mAiV2QBNbDwW9U3+hWpVfCM4mjbn
-	 gl9isg5ML19Zg==
+Date: Sat, 12 Dec 2026 04:34:04 +0000
 
-From: Li RongQing <lirongqing@baidu.com>
+> From: Li RongQing <lirongqing@baidu.com>
+>=20
+> mlx5_data_direct_register() ignores the return value of
+> blocking_notifier_chain_register() and always reports success, hiding a
+> failed registration from mlx5_ib_data_direct_init().
+>=20
+> Found by code inspection and only compile-tested.
+>=20
+> Signed-off-by: Li RongQing <lirongqing@baidu.com>
 
-mlx5_data_direct_register() ignores the return value of
-blocking_notifier_chain_register() and always reports success, hiding a
-failed registration from mlx5_ib_data_direct_init().
+Sashiko has reviewed this patch and found no issues.
 
-Found by code inspection and only compile-tested.
-
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
----
- drivers/net/ethernet/mellanox/mlx5/core/data_direct.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/data_direct.c b/drivers/net/ethernet/mellanox/mlx5/core/data_direct.c
-index 5afb11a..70e9a42 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/data_direct.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/data_direct.c
-@@ -277,9 +277,7 @@ int mlx5_data_direct_register(struct mlx5_core_dev *mdev,
- 
- 	reg = container_of(mdev->data_direct,
- 			   struct mlx5_data_direct_registration, dd);
--	blocking_notifier_chain_register(&reg->users, nb);
--
--	return 0;
-+	return blocking_notifier_chain_register(&reg->users, nb);
- }
- EXPORT_SYMBOL_GPL(mlx5_data_direct_register);
- 
--- 
-2.9.4
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212042819.1872=
+-1-lirongqing@baidu.com?part=3D1
