@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097249;
-	b=C6ST1q+GQkfGM9kHmlHLyBdcME2WaguiA/LLxAkIPQ+L5QecuIhW5rYb2QndDUvLpCSG
-	 NPWCKRH+iisILbC/OGuXqs1OY+JqFr6yacQZwWRh+dZ5p9XR4aFA5haHItG4WLqhrHU0G
-	 4o0GDY+wNUfPv+LryGFkO0oCAaPhlHxNlYInvAk4BnXw7NV80S4QcKfEqZIBWCPe3UEr0
-	 2MCm7ks6jdo7a51XBIyRUCyfAAXPNo/Tn9GZBJHDVWGbNqki/sjvMaYNOPWjUASMBM91F
-	 WBx2T3DHV9G+HUsUc8511/bkolUEPM/2J1/nU0FKHT1aGd7lVav7vJ8zj9iK/T5LZZw==
+	t=1797099351;
+	b=oh6qiO8k5/lz1NcJyJOhsRCRArjBnt/OT4br0YTHioOS0tAprgx5mbkoTQXXPO5e8RYP
+	 +rhAnhfUbtBRH6vyjJxzyfyxfHXIrJ6SS/sb5HnialntC7UFblEMlblyPWIe+tunxRHRu
+	 mbwpAVlvl11BuIM4x+V6WKNgbhDW2Ovm67hiGOOd8ec1a0wY2lFTfZ0wiSHgxYzN9AOwQ
+	 jDTlOoFmXY1bkY+UwCQ8L3bsdqrMjDY4/laB3h0vmsP3y90JrrivM0nggMHi8Z4hnWbB+
+	 Q6k7yi2rSez5aLRim/EMjv+3gJzV6rd7dIn2PSdZCFugjX6MIfVD/vMUct7tQH5tMNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097249;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3mgBr3gVjjo1FnCVmBfARS3kFmY4zIN7zuee16nI9yE=;
-	b=OGjjArceWIB8+8ujA6IvHG6JzN+OYsT2EGiU0cqb3ShMgwiD5lUQr5lJsTzuzXyw0voU
-	 N8B2AhguN7bp0tDBCy5ONbhEAVqCUe9gjjbEZM35tXInvCH7ejHb5SLkLtUIXNlYXjdtH
-	 MXF1l3/kYMYY3U6e4FJT2JgIing/OE05lVsHJwH9l8MEWUUPUN557eILycV01fkaoiNTf
-	 O2CU73Ja9BEvHh59KakeR5U88FaEPPP2tyjtPGqmy30w0VQT5NT2V0HDQ5e4geaFGlzFL
-	 8GHmxt7pzBsitqgohTTKbn7eOjJUpF8lS0caB3oAQRgGDqeahc5yXGmijauuFFmSYFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099351;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=p1G8bYLmff+PBVCUFj0q4JArIJT9Y3+Kz0BQwbB6m+I=;
+	b=rJYVrgqdy6WIe/PDUveIzIoZ+NsfbR3shTT+L0wUjY4b/AHRlJThy6j7MeJdNVPnKhX0
+	 5aZWy2uXBtrZwrDdIPCZ6KS8JCLCJrUfrEX/Hfi29qBO2o2maLRNxnw0XCF2XOKFGJm7M
+	 rcVKkk04ERAbHb8BJwvKSaEKGek2PBU7b87TtMsaiC7eKnCtb398KSh5JSQHZ3rxLCImY
+	 4NqIJfaTPP1boUbpeZjNf9vZ55rOrCTQarhs07S+SGeb13fTcHXPoaLxb4wZ+ZYhmZID8
+	 5tP/4RYvo0km8jLhiFxbkBHoUneUmMtQwjUcW/smRDTWDSGmdt7VNEWwr5GcC+p1WDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SiKHhXT8;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=ELBSOYKm;
+	arc=none smtp.remote-ip=109.224.244.22
+Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C51C606A31D
-	for <linux-rdma@vger.kernel.org>; Sat, 12 Dec 2026 17:40:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C51C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1936606A31D;
+	Sat, 12 Dec 2026 18:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1936606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SiKHhXT8
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so1262642a91.3
-        for <linux-rdma@vger.kernel.org>; Sat, 12 Dec 2026 09:40:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797097249; x=1797702049; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3mgBr3gVjjo1FnCVmBfARS3kFmY4zIN7zuee16nI9yE=;
-        b=SiKHhXT84UO5I1lCAQmPW4NOOx5VbiQvgQ5/YxrcPCM44vqrOT34ZmdcLnyprXkU9M
-         IyNzT3+toqX1d8k5EDGByDIL5PKX1j5BFY7QpBTSSJ5OEtSJcIFFDfmdg8ye64TX3PLv
-         eXlHYvPMLMQnWWwiIkWXdNj6JPfGJPhwz0y7N2lqO/Vw1E3pjfXk2WpwMXFyTQpOzN/T
-         W2v9KvAD/FTHim6sGucTXIzLRRUaShGESP322HmDWPz+NhqM2cuCQecEOaoUkX56db80
-         8inbC6StrIZXqEZ4BLCsrNJXYza0vKjKNQLB4z1xh+U28kSmOfodRCiQtDRUNulhOkYL
-         CR0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797097249; x=1797702049;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3mgBr3gVjjo1FnCVmBfARS3kFmY4zIN7zuee16nI9yE=;
-        b=xiYJw1IYfoduRqAZ6NdV540cWBDHnbMxIr7pVXXILvJgf9QAEZJBLZbn1XZ5ygwyKr
-         Vot2lQiMlL+LgSA7yrO81lnfjT5YWlyn2fg+HKVoEqDkObpk1f7ubvdSLSEuGwrmEJgs
-         O+COwfWSyl+lnreOKCciycYfgXPWUL8S96w3S3KS9mk1OQUUU4qL82eaNl4CMT3LvtWo
-         oI+snKUNSAC4sVqvBd99+F4zs/Q1hTdLd1XC455vGDk91+ZUqSs6AYkGNOuN/abH0Nvv
-         efeF2Ou8lROMNI/PPI1+OvPW6CSVGdE/BdrwK//Mhz69vFFL4gyvOt2PF6xPmbptyCD0
-         zUiw==
-X-Forwarded-Encrypted: i=1; AL+hErFxdN0K51jfhV8GnWiS9mIbtuI87SmJUXhqF0V0ea8h6uPoneazRoF88Mfo3pCXBvtWGYGzyJaTbYuh@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcj0GnIiPWavk4bwhaq6OHwpvM3FdRl7W0ICJgO+5xkO/MGL8J
-	LyvHqhJrz23vrZrp7fEfPB9m+Ze3QYFxVtksk1SuTzoyMIhLntAEi+gi
-X-Gm-Gg: AZFdTZdyFwkI64xrSPiC+sIgAkqQU0oQnEuIQNCIbt8cKML7FS9gMAL3RXAi4ZIyqR6
-	IilKLFOI5dIAYazwJwi6bO+7EBdEWwf+fi7rRNm1c/Eqwrr9eQAd1rXfLd6+GE2d0MSmrDu4NAk
-	/A/gW1bTHK5MOM4mx89/TYALOcend256eZcL47W4yDhSDjvBce0OQxJuhMFn4/Z4Z9/ZoCg703V
-	AtPaGPQBVpXkoRRh1fWICYy0sAVIE9z+YdtoQ7BRv2lIkk9xSbmjNV7OskwhngKUO68V2+uKN97
-	jzmQCawk9zwj3juaunEGxF0MjSpfvqPP/rAnWEPpn03CpnsQ6f32Fhgb/DXemK10V1MT6s+mC7g
-	pu2HWMtehr2lkzAYff4qDJmYq4wPUP3G5RdRTuD9q3vvox9dFcqcbHl2vAPByZupTa62X9VK9Vu
-	kl0HQwgYQOa3J86DKV+8tzEARfwKsz9MqpdFDDEqJUi1UiWLCagLXG03uT15+sjT/iOASjbdzvE
-	mJrI4DJZSmZ7f6IlOI3HwOyjVxe4ucABL2/xZOhcH9a8rYs2kPA0YlRxDa55JbbWe2droOCQ2Kr
-	71WlAez0ZTXRoLdu3lKGcFB6Ja74cCjK4KSeV1+xj+CEwXOCVeNWdfjOn72B01TDz2bOEc5Nd42
-	3ND+ddTiuYdqZiLWgpFujTFghsZiAe/xA+rdNABvZkJBA7JMQtHujwkwAj0Ir4Q==
-X-Received: by 2002:a17:90b:5544:b0:3b5:35eb:5ea7 with SMTP id 98e67ed59e1d1-3b8e9ff56bemr1062569a91.33.1797097248727;
-        Sat, 12 Dec 2026 09:40:48 -0800 (PST)
-Received: from localhost.localdomain ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cf6f5sm4495211a91.2.2026.12.12.09.40.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:40:48 -0800 (PST)
-From: Lee Seong Hyeon <ihopenre@gmail.com>
-To: alibuda@linux.alibaba.com,
-	dust.li@linux.alibaba.com,
-	sidraya@linux.ibm.com,
-	mjambigi@linux.ibm.com
-Cc: tonylu@linux.alibaba.com,
-	guwen@linux.alibaba.com,
-	wenjia@linux.ibm.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	willemb@google.com,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org
-Subject: [PATCH net RESEND 1/1] net/smc: check the peer DMB before using it as sndbuf
-Date: Sun, 13 Dec 2026 00:40:13 +0700
-Message-ID: <20261212174013.106-2-ihopenre@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.3
-In-Reply-To: <20261212174013.106-1-ihopenre@gmail.com>
-References: <20261212174013.106-1-ihopenre@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=ELBSOYKm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1797099348; x=1797358548;
+	bh=p1G8bYLmff+PBVCUFj0q4JArIJT9Y3+Kz0BQwbB6m+I=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ELBSOYKmIEDYcLGHwZ7JEWXpCQqowyBUGbu83gc2eGwfIVIJwS+AAyRvvf1N/iw/J
+	 6X0KwS0Jp63L9zr09kUIrv47k30JpCkRZmZqP6PGFWep1aLSAyhwMKsjmsX638qfgl
+	 BSg3v2K8PI5epVGSu71GIr7BRXDkDEYaxqQFXWLNaxgOnWxIz+P+mEDvijYNAMQdVg
+	 KyrQ2Ny6W/FpAEHTdZWbZL9dwbInSFACb+K3udO79ftKA7LK6YXeRc0LOl6yP2OYhm
+	 /LrlvfkpnDkqdGUSrve6OqLgreLg5+hylMUfqceNXqR/CWWAin5ZJdcjhf3qwYqAg1
+	 v95pPlkPkxHpg==
+Date: Sat, 12 Dec 2026 18:15:38 +0000
+To: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, furina.see.fun@gmail.com
+Subject: [PATCH net] net/smc: reject CLC ACCEPT with version greater than SMC_V2
+Message-ID: <20261212181528.2778191-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 820cf233f6b4be14187c6f11496df9e73cce412c
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -111,82 +61,107 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-With a DIBS device that supports nocopy (loopback-ism), smcd_buf_attach()
-looks up the DMB named by the token in the peer's CLC accept or confirm
-and uses it as sndbuf. sndbuf_desc->len is taken from that DMB, while
-peer_rmbe_size is derived from the dmbe_size field of the same CLC
-message. Nothing checks that the two agree, or that the token names a
-buffer of the peer.
+A malicious or misbehaving peer can send a CLC ACCEPT with
+hdr.version > SMC_V2 (3..15) and typev1 =3D=3D SMC_TYPE_D. Because
+smc_clc_wait_msg() only rejects version < SMC_V1 and
+smc_connect_check_aclc() checks aclc->hdr.version >=3D SMC_V2, the
+message is accepted and passed to smc_connect_ism() with
+ini->smcd_version clamped to SMC_V2.
 
-CLC messages travel over TCP, so the sender does not have to be on the
-local host. A TCP peer that has seen one CLC proposal of the host (it
-carries the loopback-ism GID and the UEIDs) can replay it to an AF_SMC
-listener, and send the accept it gets back as confirm with dmbe_size
-set to 0. The token then names the server connection's own RMB: the
-connection talks to itself, with a sndbuf of 65504 bytes and a
-peer_rmbe_size of 16352. The producer cursor wraps at peer_rmbe_size
-but is accounted against rmb_desc->len on receive, so bytes_to_rcv and
-sndbuf_space grow beyond the buffer, and once the application uses the
-socket, recvmsg() and sendmsg() run past the end of the DMB:
+Inside smc_connect_ism(), however, the V2 setup block is guarded by
+aclc->hdr.version =3D=3D SMC_V2, so smc_v2_determine_accepted_chid(),
+gid_ext, and first-contact extension handling are skipped entirely.
+This leaves ini->ism_selected at its default value of 0, which is the
+V1 device slot. On clients with only V2 ISM devices (such as
+CONFIG_DIBS_LO=3Dy loopback ISM or any PNETID-less V2-only ISM device),
+ini->ism_dev[0] is NULL, leading to a NULL pointer dereference in
+smc_conn_create() / smc_lgr_create():
 
-  BUG: KASAN: use-after-free in _copy_to_iter+0x180/0x1410
-  Read of size 79152 at addr ffff888003940020 by task init/96
+  BUG: kernel NULL pointer dereference, address: 0000000000000060
+  #PF: supervisor write access in kernel mode
+  #PF: error_code(0x0002) - not-present page
+  Oops: Oops: 0002 [#1] SMP NOPTI
+  RIP: 0010:_raw_spin_lock_bh+0x1c/0x30
   Call Trace:
-   _copy_to_iter
-   smc_rx_recvmsg
-   smc_recvmsg
-   sock_recvmsg
-   __sys_recvfrom
+   <TASK>
+   smc_conn_create+0x392/0x9c0
+   __smc_connect+0xcf8/0x1320
+   smc_connect+0x1bc/0x230
+   __sys_connect+0xc9/0x130
+   __x64_sys_connect+0x18/0x20
+   do_syscall_64+0xd1/0x4c0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-  BUG: KASAN: use-after-free in _copy_from_iter+0x16c/0x1250
-  Write of size 144656 at addr ffff888003940020 by task init/96
-  Call Trace:
-   _copy_from_iter
-   smc_tx_sendmsg
-   smc_sendmsg
+Even when ini->ism_dev[0] is non-NULL, skipping the V2 block selects
+the wrong device slot and skips gid_ext and first-contact validation.
 
-Refuse the peer DMB if its length is not the one announced in the CLC
-message, or if it is the connection's own RMB. A regular peer registers
-its DMB with exactly the size it announces, see __smc_buf_create(), so
-it is not affected. The callers already handle a failing
-smcd_buf_attach().
+Note that commit 277740023def ("net/smc: reject CHID-0 ACCEPT that
+matches an empty ism_dev slot") added a check inside
+smc_v2_determine_accepted_chid(), which only covers version =3D=3D SMC_V2
+and is bypassed when hdr.version > SMC_V2.
 
-This issue was found and the fix was drafted with the help of an AI
-coding assistant (Claude Code, model claude-mythos-5-2).
+Since a Linux SMC client never proposes a version higher than SMC_V2,
+reject any CLC ACCEPT with aclc->hdr.version > SMC_V2 in
+smc_connect_check_aclc() with SMC_CLC_DECL_VERSMISMAT so the client
+sends a CLC DECLINE and falls back to TCP. Leave smc_clc_wait_msg()
+unchanged so servers can continue to accept higher-version PROPOSAL
+messages and downgrade them to SMC_V2.
 
-Fixes: ae2be35cbed2 ("net/smc: {at|de}tach sndbuf to peer DMB if supported")
+SMC-R ACCEPT messages with version > SMC_V2 will now also decline and
+fall back to TCP instead of proceeding as SMC_V2. That is intentional:
+smc_connect_rdma() passes aclc->hdr.version straight to
+smc_clc_send_confirm(), so proceeding would echo an undefined CLC
+version back to the peer in the CONFIRM message.
+
+Validated without modifying the kernel in a QEMU VM (CONFIG_SMC=3Dy,
+CONFIG_DIBS_LO=3Dy, CONFIG_TUN=3Dy). The reproducer is a plain AF_SMC
+client and a userspace TUN peer doing:
+
+ 1. create a TUN device with 10.99.0.1/24; the peer address
+    10.99.0.2 is emulated by the userspace process itself,
+    which reads and writes raw IP/TCP frames on the TUN fd
+ 2. echo the SMC TCP option in the SYN-ACK
+ 3. read the CLC PROPOSAL (192 bytes) and reply with a 78-byte SMC-D
+    ACCEPT with hdr.version =3D 3, typev1 =3D SMC_TYPE_D, typev2 =3D 0 and
+    d1.chid =3D 0
+ 4. connect() to 10.99.0.2:12345 via AF_SMC; with the bug the client
+    panics, with the fix it sends a 44-byte V2 DECLINE and falls back
+    to TCP
+
+The fix was tested against this reproducer in the same QEMU VM (no SMC
+selftests exist under tools/testing/selftests/net/): the client now
+replies with the V2 CLC DECLINE (peer_diagnosis 0x030c0000,
+SMC_CLC_DECL_VERSMISMAT), falls back to TCP, and completes data
+transfer with no Oops or warnings.
+
+Fixes: a7c9c5f4af7f ("net/smc: CLC accept / confirm V2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Assisted-by: DeepSeek:deepseek-v4.1-flash-1017
+Signed-off-by: Yun Wang <arsenova@a7snv.com>
 ---
- net/smc/smc_core.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ net/smc/af_smc.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a3164201c142..67a6a95593e1 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -2640,6 +2640,19 @@ int smcd_buf_attach(struct smc_sock *smc)
- 	if (rc)
- 		goto free;
- 
-+	/* The token comes from the peer's CLC message. The DMB it names is
-+	 * about to be used as sndbuf with the DMB's real length, while
-+	 * peer_rmbe_size was derived from the dmbe_size of the same message.
-+	 * Both must describe the same buffer, and it can't be our own RMB.
-+	 */
-+	if (buf_desc->token == conn->rmb_desc->token ||
-+	    buf_desc->len !=
-+	    conn->peer_rmbe_size + sizeof(struct smcd_cdc_msg)) {
-+		smc_ism_detach_dmb(smcd, peer_token);
-+		rc = -EINVAL;
-+		goto free;
-+	}
+diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+index bfc0c7e71a12..7f97bbda4c59 100644
+--- a/net/smc/af_smc.c
++++ b/net/smc/af_smc.c
+@@ -1504,6 +1504,9 @@ static int smc_connect_ism(struct smc_sock *smc,
+ static int smc_connect_check_aclc(struct smc_init_info *ini,
+ =09=09=09=09  struct smc_clc_msg_accept_confirm *aclc)
+ {
++=09if (aclc->hdr.version > SMC_V2)
++=09=09return SMC_CLC_DECL_VERSMISMAT;
 +
- 	smc->sk.sk_sndbuf = buf_desc->len;
- 	buf_desc->cpu_addr =
- 		(u8 *)buf_desc->cpu_addr + sizeof(struct smcd_cdc_msg);
--- 
-2.53.0
+ =09if (aclc->hdr.version >=3D SMC_V2) {
+ =09=09if ((aclc->hdr.typev1 =3D=3D SMC_TYPE_R &&
+ =09=09     !smcr_indicated(ini->smc_type_v2)) ||
+--=20
+2.56.1
+
 
