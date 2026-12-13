@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797124263;
-	b=m8oS2A73hz26n1Ie7RxfMfCwZililqZXTEt+jxSWac38qTM+fTG96F3dtBbwws+ZyHp8
-	 rwdm0VqOu3DWLGQk2+Xtx5vfJYgG5UVMB6eBazBJnRPdTwcHlOW+jgMyw0uo2afXD4R/H
-	 TCkemKdt6w8MZ1p7E35T4pYtVfiKNDN8ip037O97EK72yNU4eSJsvOQTie06yMLYY5a8h
-	 qDL1VQKGWyjiih2eZLGmlrBovkEpAQfrRXPiWw4UmdJr62MCi/O+hjjkVwxAVp7k38w0Z
-	 3+IbavwTNBlCZOFI8aOHa2qeO10bj7/cPmX1tiy6t7hKiftvc6PxmFnrcNOPTI2xE2w==
+	t=1797128909;
+	b=xxuyvjteOSPgdQG2sDopO4n46XnkHls1DpJD4VS1G1R02V/plm6ydswontKgjMcKqTQ3
+	 jy0ifV7RwwrpY7RoGExCBM8NCqnCyWGJywTbreUUAFpdzRkW/UZoT+blTI0A1XGiuQiG1
+	 VMBdJDhH2TZoPS95uAhruHfEJu8Mir+mRGpmfsGCl4qGCn+hIxuEzsHpC9h+/4lt2XXuJ
+	 Bu33Hi4TVD6+e+iMrIX2owmew5orSI1nxyg+4gk24ZPX7uaww3hPvNBZV7JYAOXQJ7QKu
+	 EKGGUIn0HqAUftdMm3PKEuqX/ODVFFJgpALbF3ewkNVJdw8GgI1la/KuDkWjG/gml2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797124263;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Rf+cl96esiy+k27W3BaTCuU+5saUUDAjz/Y38+RCYZA=;
-	b=M/+a8JQ5W4f4MQXcaGuIxAa3OVe/Xa3qUlfr6DiHK9DOrGaAOS38eD0yqhg7+RUuYHZZ
-	 mtIeL7mVDRH5jAPURmVTQPvQ0ruD8G/RKulUDhpVAVYwwDdEah88FJWCyq7VSJbZcBzmV
-	 ZqTfPsUPwVjw1as+GI2NL1Z4aVbzdpyutC6yAywbEqMIXBW+p5AlHRC7upKs+IEBguWI/
-	 xzWa/SNd5LpkxTnEu31XyrHHjOKE0sgRCks6BVuLdbW+p5B56r2cfzcwtnIZ1aDaTHc0Z
-	 oj0evvpPn8AJ/o4cgiNP3z/dXoZsZckYnIl9Ie7kZuWGgqlhQFVIC6TFn6V5vjk7gwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797128909;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=FUb48G0uYoRRgUa4f6tFgMT+OmwaOrtwP43BuSVy0OE=;
+	b=vgAWzJl7rvvTtZai+xx1N+vqP+TyFJsekSS6ACw2COQLzDkopaU+vRCgL5EH62/2I6Vp
+	 uP6tASAEwdjOIN0GEiSAUPD96Tvt0AProiu6K9Je4se0ZDubpO8WRIQfrWB4LcU7R6KZE
+	 7qvr/bSS+Q0capL3fesMoqfIqT+UGHyUCVfgoD/3IB92htxYn5Ykpnl5UW+Oic1w/fsqD
+	 aECdZTj/tyyf3LpjhuzXPnB9j47TLLAByy7ekKK/AN6gwFgOBldAoJa7kNaWzfZ6M4ja+
+	 iNJRXa0w9FCSr5cbKaqDSpNPE5AFY4RX8UBTwBmbQAONPQ3ab0zwXWQjVLj5y2AutGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG8J3Q+L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHMYk41G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA8660A2604;
-	Sun, 13 Dec 2026 01:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4753F606A31D
+	for <linux-rdma@vger.kernel.org>; Sun, 13 Dec 2026 02:28:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG8J3Q+L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5577D1F0156B;
-	Sun, 13 Dec 2026 01:11:02 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHMYk41G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE6DB1F00936;
+	Sun, 13 Dec 2026 02:28:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797124263;
-	bh=Rf+cl96esiy+k27W3BaTCuU+5saUUDAjz/Y38+RCYZA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dG8J3Q+LC6MSs2zc+4ZxReyQdjy605klVCnJN42H8PSIy3nQPl5NHEXA95aNzjr9o
-	 tg+/Ia0jj/1O/TS8KkwOzqTcoBWFtSNzhQkSICwaIsP4WuYE1NqLT0fu1b8+2ghiwQ
-	 2X5y0Kh74hep3wF8WrAxdUkGpG+9DJpmBAgbvYZCn5NHMEVeuo8W+WskLHkE5soZ+f
-	 vm2oLPifqQue89T0kDiEvq2l7u2CCUFo6NcLcvBY/VVMArWI627ROo0WTi0FIuv7Nb
-	 J3zFsMhemEqWmXL6J5zCl5ixBbkjQ4pw3mqjVth7BaMS/33E9lEGI+IWtWYzvviQrT
-	 EqK+H+VHUGfuA==
-Subject: Re: [PATCH net v2] net: mana: use software GSO for skbs that the
- hardware can't segment
-From: netdev-bot+sashiko@kernel.org
-To: hamza@kernel.org
-Cc: netdev@vger.kernel.org, haiyangz@microsoft.com, wei.liu@kernel.org,
- decui@microsoft.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com,
- kotaranov@microsoft.com, willemb@google.com, horms@kernel.org,
- stephen@networkplumber.org, linux-hyperv@vger.kernel.org,
- linux-rdma@vger.kernel.org, stable@vger.kernel.org,
- netdev-bot+sashiko@kernel.org
-Date: Sun, 13 Dec 2026 01:11:01 +0000
-Message-ID: <179712426177.3136.15594188673367406776@kernel.org>
-In-Reply-To: <20261212010807.1539551-1-hamza@kernel.org>
-References: <20261212010807.1539551-1-hamza@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797128908;
+	bh=FUb48G0uYoRRgUa4f6tFgMT+OmwaOrtwP43BuSVy0OE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XHMYk41GAhAp8S0k6ShHrHnJd7hX2RbJGJEBPg7QJjG0IEcTI2q/0XYw16kVBOJs9
+	 jUiFKXbfZ+u3J716BeXpi6CsmGdHkGVSovdZ6lI9nLRfO7DQgXw9KxBaIdBWP7+QED
+	 ewpdHJV4aeaqIiJ0ha40NTlgu9poyWziUygz/NMk2vr4B6w7iI+daT2c6+FY3FmnZD
+	 LYb2i1ohZSYWVz7p/G0svLtp4sCdrZkk6Fwh3QPCp+eqz4hJhlDxnxhGW6zX+5kEqL
+	 zqI43UvPM9Q4KcSR0De2jrfLCTCKWTbPO2T6ShN9SRLyBnwAOaCuxIO6MT0ggExOEa
+	 /2eVwejo0fjpA==
+Message-ID: <sashiko-outbox-266218@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH iwl-net v2 1/3] idpf: reset the device before removing
+ the RDMA aux devices
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jacob Moroni" <jmoroni@google.com>, intel-wired-lan@lists.osuosl.org
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261212022755.747945-2-jmoroni@google.com>
+References: <20261212022755.747945-1-jmoroni@google.com>
+ <20261212022755.747945-2-jmoroni@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -67,129 +61,171 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Sun, 13 Dec 2026 02:28:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new MSS guard in mana_features_check()
-  (`skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu)`) only stops the…
-
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] idpf: device_lock in idpf_idc_issue_reset_event() causes 30s
+  stall on unbind
+- [Medium] idpf: deferring idpf_vc_core_deinit() leaves PTP active on
+  reset and timeout
+- [Low] idpf: WARN_REMOVE in idpf_remove() can be missed by concurrent
+  irdma bind
 --
 
-net: mana: use software GSO for skbs that the hardware can't segment
+commit b827583d4224d000d737687504a4dff00748aad9
+Author: Jacob Moroni <jmoroni@google.com>
 
-This patch clears the GSO features in mana_features_check() when an skb's
-gso_size is above the MTU. For skbs that aren't IPv4/IPv6, or that carry a
-VLAN tag the device can't insert, it clears both the GSO and checksum
-offload features. It also builds mana_features_check() unconditionally and
-advertises a new GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION capability to the
-PF.
+idpf: reset the device before removing the RDMA aux devices
 
-Closes: https://lore.kernel.org/r/179633972649.3146.6197822221634880833@kernel.org/
+This commit triggers the hardware reset and waits for completion before
+calling idpf_vc_core_deinit() and removing the RDMA auxiliary devices.  It
+also adds IIDC_RDMA_EVENT_AFTER_RESET for post-reset notification and
+IIDC_RDMA_EVENT_WARN_REMOVE for remove and shutdown paths.
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 95bf153c3e1a8..4c61b89b258ad 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-
-[ ... ]
-
-> @@ -612,10 +612,29 @@ static netdev_features_t mana_features_check(struct sk_buff *skb,
->  		 */
->  		features &= ~NETIF_F_GSO_MASK;
->  	}
-> -	return features;
-> -}
->  #endif
->  
-> +	/* The HW stops the SQ if the MSS is larger than its maximum payload
-> +	 * size. The MTU never exceeds that.
-> +	 */
-> +	if (skb_is_gso(skb) &&
-> +	    skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu))
-> +		features &= ~NETIF_F_GSO_MASK;
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/eth=
+ernet/intel/idpf/idpf_lib.c
+> index f0ebc0f186204..795e1f15cfa57 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> @@ -1939,15 +1939,16 @@ static void idpf_init_hard_reset(struct idpf_adap=
+ter *adapter)
+>  	/* Prepare for reset */
+>  	if (test_bit(IDPF_HR_DRV_LOAD, adapter->flags)) {
+>  		reg_ops->trigger_reset(adapter, IDPF_HR_DRV_LOAD);
+> -	} else if (test_and_clear_bit(IDPF_HR_FUNC_RESET, adapter->flags)) {
+> -		bool is_reset =3D idpf_is_reset_detected(adapter);
+> -
+> -		idpf_idc_issue_reset_event(adapter->cdev_info);
+> +	} else if (test_bit(IDPF_HR_FUNC_RESET, adapter->flags)) {
+> +		/* Notify the RDMA driver that a reset is pending. It will be
+> +		 * notified again after the reset completes before the aux devs
+> +		 * are removed.
+> +		 */
+> +		idpf_idc_issue_reset_event(adapter->cdev_info,
+> +					   IIDC_RDMA_EVENT_WARN_RESET);
+> =20
+> -		idpf_vc_core_deinit(adapter);
+> -		if (!is_reset)
+> +		if (!idpf_is_reset_detected(adapter))
+>  			reg_ops->trigger_reset(adapter, IDPF_HR_FUNC_RESET);
+> -		idpf_deinit_dflt_mbx(adapter);
+>  	} else {
 
 [Severity: Medium]
-Does this check fully cover the 14-bit MSS truncation described in the
-commit message?
+Does deferring idpf_vc_core_deinit() leave the PTP clock registered and
+idpf_ptp_do_aux_work() running throughout the reset and indefinitely if
+idpf_check_reset_complete() times out?
 
-The commit message says:
+Previously, idpf_vc_core_deinit() called idpf_ptp_release() before
+trigger_reset(), cancelling the 500ms aux worker and unregistering the PHC.
+On a PF with IDPF_PTP_DIRECT access, idpf_ptp_read_src_clk_reg_direct() and
+idpf_ptp_get_sync_device_time_direct() do not check idpf_is_reset_in_prog()
+or 0xFFFFFFFF responses, so they keep writing cmd_sync, reading clock
+registers, and returning 0 with bogus or all-ones timestamps to userspace
+and cached_phc_time.
 
-    The MSS field is also only 14 bits wide, so a gso_size of 16384 is
-    sent as an MSS of 0.
-
-and:
-
-    The MTU never exceeds the hardware limit, so it works as the gso_size
-    limit
-
-The MTU ceiling, however, comes from a PF-reported value that is only
-checked against a lower bound. mana_query_device_cfg() accepts any
-resp.adapter_mtu that is at least ETH_MIN_MTU + ETH_HLEN:
-
-drivers/net/ethernet/microsoft/mana/mana_en.c:mana_query_device_cfg() {
-    ...
-		} else if (resp.adapter_mtu < ETH_MIN_MTU + ETH_HLEN) {
-			dev_err(dev, "Adapter MTU too small: %u\n",
-				resp.adapter_mtu);
-			return -EPROTO;
-		} else {
-			gc->adapter_mtu = resp.adapter_mtu;
-		}
-    ...
-}
-
-mana_probe_port() then sets the ceiling directly from that value, and so
-does mana_bpf.c:
-
-	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
-
-On the xmit side, __mana_start_xmit() passes gso_size through without a
-mask:
-
-	pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
-
-mana_gd_post_work_request() then stores it in the 14-bit field of
-struct gdma_wqe:
-
-	header->client_data_unit = wqe_req->client_data_unit;
-
-	u32 client_data_unit	:14;
-
-Suppose the PF reports adapter_mtu >= 16398. The MTU can then be set to
-16384 or more. A GSO skb with a gso_size of 16384, 32768 or 49152 would
-pass this check and reach the hardware with an MSS of 0. Any other
-gso_size of 16384 or more would wrap to a small, wrong MSS.
-
-This needs the PF to report an L2 MTU above the 9K jumbo limit the commit
-message mentions, so it may not be reachable with current firmware.
-
-The comment on the new capability flag in include/net/mana/gdma.h also
-tells the PF:
-
-    Driver never posts an LSO WQE with an MSS of 0 or above the MTU
-
-Could gso_size also be bounded by the field width, for example by checking
-it against min(mtu, GENMASK(13, 0))? Clamping max_mtu at probe time would
-also work. Either way, the guarantee would no longer depend on the adapter_mtu
-value the firmware supplies.
-
-> +
-> +	/* __mana_start_xmit() can only offload checksums and segmentation
-> +	 * for IPv4 and IPv6 skbs. That rules out an skb with a tag that the
-> +	 * device can't insert, which validate_xmit_vlan() pushes into the
-> +	 * packet after this.
-> +	 */
+Gating direct PTP MMIO accesses on idpf_is_reset_in_prog(adapter) or
+calling idpf_ptp_release() before triggering the reset would avoid this.
 
 [ ... ]
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212010807.1539551-1-hamza%40kernel.org
+> @@ -1962,6 +1963,13 @@ static void idpf_init_hard_reset(struct idpf_adapt=
+er *adapter)
+>  		goto unlock_mutex;
+>  	}
+> =20
+> +	if (test_and_clear_bit(IDPF_HR_FUNC_RESET, adapter->flags)) {
+> +		idpf_idc_issue_reset_event(adapter->cdev_info,
+> +					   IIDC_RDMA_EVENT_AFTER_RESET);
+> +		idpf_vc_core_deinit(adapter);
+> +		idpf_deinit_dflt_mbx(adapter);
+> +	}
+
+[Severity: Medium]
+Can delivering IIDC_RDMA_EVENT_AFTER_RESET under
+device_lock(&cdev_info->adev->dev) in idpf_idc_issue_reset_event() cause a
+30-second stall when irdma is unbound or unloaded during a reset?
+
+CPU0                              CPU1
+idpf_init_hard_reset()
+  mutex_lock(&vport_ctrl_lock)
+  idpf_idc_issue_reset_event(WARN_RESET)
+  reg_ops->trigger_reset()
+  idpf_check_reset_complete()
+                                  device_release_driver_internal()
+                                    device_lock(&cdev_info->adev->dev)
+                                    ig3rdma_core_remove()
+                                      idpf_idc_vport_dev_ctrl(..., false)
+                                        ...
+                                          irdma_wait_hw_reset()
+                                            wait_for_completion_timeout()
+  idpf_idc_issue_reset_event(AFTER_RESET)
+    device_lock(&cdev_info->adev->dev)  <-- blocks 30s on CPU1
+
+With commit "RDMA/irdma: Wait for reset completion before releasing memory",
+rf->hw_reset_started is already set when ig3rdma_core_remove() runs, so it
+skips complete_all(&rf->reset_comp) and waits in irdma_wait_hw_reset() while
+destroying IB resources (such as ib_mad's GSI QP1/CQ).  That blocks
+idpf_init_hard_reset() from delivering AFTER_RESET while vport_ctrl_lock is
+held, and when the 30-second timeout expires rf->hw_reset_done is still
+false, causing irdma_dereg_mr() to fail with -EBUSY and leak pinned pages.
+
+Two DMA-after-free paths also remain on concurrent unbind: if no vport IB
+device is bound, ig3rdma_core_remove() enters irdma_ctrl_deinit_hw() without
+calling irdma_wait_hw_reset() and frees AEQ, CEQ, CCQ, HMC, and CQP DMA
+memory while the reset is still in progress; if unbind acquires device_lock
+between idpf_idc_request_reset() and WARN_RESET, !rf->hw_reset_started is
+still true so it completes reset_comp early and frees DMA memory before
+trigger_reset() runs.
+
+Signaling reset completion via state or a completion on cdev_info without
+taking device_lock(&cdev_info->adev->dev) would let ig3rdma_core_remove()
+wait cleanly for the hardware reset.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_main.c b/drivers/net/et=
+hernet/intel/idpf/idpf_main.c
+> index 21be83dc82b1b..30c9ccd4cb839 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_main.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_main.c
+> @@ -134,6 +134,11 @@ static void idpf_remove(struct pci_dev *pdev)
+>  	if (adapter->num_vfs)
+>  		idpf_sriov_configure(pdev, 0);
+> =20
+> +	/* The reset task cannot run any more. Tell the RDMA driver not to wait
+> +	 * for a reset while its devices are removed.
+> +	 */
+> +	idpf_idc_issue_reset_event(adapter->cdev_info,
+> +				   IIDC_RDMA_EVENT_WARN_REMOVE);
+>  	idpf_vc_core_deinit(adapter);
+
+[Severity: Low]
+Can a concurrent irdma bind miss this one-shot IIDC_RDMA_EVENT_WARN_REMOVE
+event and stall idpf_remove() for 30 seconds?
+
+CPU0 (idpf_remove)                CPU1 (modprobe / sysfs bind)
+idpf_idc_issue_reset_event(WARN_REMOVE)
+  /* !adev->dev.driver, dropped */
+idpf_vc_core_deinit()
+  idpf_ptp_release()
+                                  ig3rdma_core_probe()
+                                    /* rf->reset_comp uncompleted */
+                                  ig3rdma_vport_probe()
+  idpf_deinit_task()
+    idpf_vport_dealloc()
+      idpf_idc_deinit_vport_aux_device()
+        ig3rdma_vport_remove()
+          /* CQP destroy fails -> waits 30s for reset_comp */
+  idpf_idc_deinit_core_aux_device()  <-- not reached until timeout
+
+Because idpf_idc_issue_reset_event() drops the event when no driver is bound
+and idpf_deinit_task() tears down vport auxiliary devices before
+idpf_idc_deinit_core_aux_device() runs ig3rdma_core_remove(), any CQP
+destroy failure during vport removal waits for an AFTER_RESET that
+vc_event_task will never send once IDPF_REMOVE_IN_PROG is set.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212022755.7479=
+45-1-jmoroni@google.com?part=3D1
