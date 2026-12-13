@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179120;
-	b=CiTzNwIq08Exd4Lpt9xUXr29BMBRbenTwZKVWYdZTm4i7yBMaC9hAwbSbhM0V9Mbijsx
-	 yBQEox7lMavXiAKQp03PS0fQWyewoSsf/aXx2HLftjeZNJApUO0u+Xsk4smzCgNHUgraQ
-	 Wxi1XzgHsZa9v3b1Uv7gP3EXbIWnD/BrRa17uaZAlUeGrhUAuhGarP2T3JXfWtykS4HWU
-	 1NoUEKzhG5X3XqEucmade3S0ZJCJG19qeLC0D5Ho1EdxNIzqsEGkHBbbX1YBzllvV6fxx
-	 XCMKjOsfbI7mkXeB1zC9iY16QFEMhMKSjS59nNvoKfLGbjYk2i5PtBYgtZHeNjBw8RQ==
+	t=1797183666;
+	b=kXcuIVeN3a1ITknoTtxEpcqWd5eFrPxEhW+BhFg/9mQ9B2ICJVe3Dkoaib/ciRXjSbyp
+	 WZFqbUSSqxxWrmFT/gtDrB0v6wlzsO6vZROcAwVlX16g1OVAHRIfel11Ro7kWxs8LxYIF
+	 zlx+uEYhLVryA06DRyR6ZawulZn71Qr4h7FG96LrB6e2FWgPDlYouJytdHfsxMJYmY8Qy
+	 tN3uVK/P2wmzn3GTDrSwVe/A67DyjVikATqKN2XjbUFa7oHl/nKJbywoqkLvUCR0MzyTa
+	 x3FWXvEqXUaDIUZnGGpAZu9Fo4PRib2Kdnkir9SjyQm3amEpY4NkTWmKcdJSraZfvtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183666;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=C3IFJIQbt+/WMlUW1S6vhlPfFiQwKWOg3PqYF3iU4+4=;
-	b=Ve7JZjvrHsSsHDhfCMFFrP4aId0DNI0zUK52QT7vyIUkWhr4WUjVY8i6MQ6Vw/wg/xSM
-	 tuVSbVsQyDL6T1P0NczpVFDODwDMFSB2AD4JlZcjupW/y2i8zWO7xrhB3papFCxVkiTRW
-	 RzLplEysLIrCOb9p46e/ePp8FuMg+nsmEL3S1qCKGOFNLkuEjX7Wgnf42I9N3sbaJ5oK/
-	 2Z/y56wjPtd9H3i0kWER4459j1tFEdCaWxCIV8rvn9fQhk9k+JfCUYo8iD8IRdw4HXxKn
-	 gs/LeIph+DMTED6QU9DWeDlnSXmvHkWHFZHQnIGNaxF3u8I0BwkEihD8IxD6iCI/W2A==
+	bh=x0blU1Q2d0SXQV5Al2AJ+pJ8PMTG/7WQqsD1tnnEdrM=;
+	b=kncdD6XKBw+a7JKfpvk7PfBy5+J+AhCb7cmNAl/qEqV2y1g4ifgqF7s0dh6+ddN0yCLg
+	 rIHOq5+fSjIDszoRrCQLYy9hE5yrEOVF1ExrDkPn6ytIW/hU9NfYGxn25+LepE5hzVC2z
+	 YgVY5sOPjpgkAdV8n0Gxyhgs1w55K2N5wmuo4Tqe4Jc5QaEhQIBv72E1z0aVZI/In6j19
+	 YOGpQT/QyBOSDehLlLZ2zXIGj5LX+kPjnUKJhUscWGkoGC1NuOytRxdDw/4XVfR3aoj4x
+	 FbzG1lGHyumwvAsQs6K5Voyezd+3yvR+VoXe8Q5cjo6b3c/K5rAnxtHjks0ie9MEy7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFEVcQ2x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4c+bbz2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989AD606A31D;
-	Sun, 13 Dec 2026 16:25:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BD3606A31D;
+	Sun, 13 Dec 2026 17:41:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFEVcQ2x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6021F00936;
-	Sun, 13 Dec 2026 16:25:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4c+bbz2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AE501F00936;
+	Sun, 13 Dec 2026 17:41:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179120;
-	bh=C3IFJIQbt+/WMlUW1S6vhlPfFiQwKWOg3PqYF3iU4+4=;
+	s=k20260515; t=1797183665;
+	bh=x0blU1Q2d0SXQV5Al2AJ+pJ8PMTG/7WQqsD1tnnEdrM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EFEVcQ2xJNw1gPoVWMIn1vOoTgjvCS1Bmeft5sl+PUVc1SKjyqudOsd8iIqfQTzhm
-	 VEMkz1qmkfNhcaEgNLSbqR06g+pGxn1kA5Ml+Je1oBrn8sToNnIEZ2Io0QaYRUcZqX
-	 52A/ZDfcRR7sM+YDFDLlkACZZYP8ShWJe9dNunakzubS8JvuFo6eQ9HlrJBrMbWQ6o
-	 8j7agtZSt/YEuF69yVO5Jp8k7Dn/OiBdV1Q7h5SF4T7SYBw5Er8YCuMjlnch48HeIE
-	 pcjFITFeHvNQDYkFFC1OfxjUynaf7LQ53dwOn0elbxFFRBds/5wje4CsUDE2lEOe5p
-	 tD20/wAeaxb4g==
-Message-ID: <sashiko-outbox-266954@kernel.org>
+	b=j4c+bbz2Dx233I+/aVOSHUTvIzgF96v8YIuBurxufnuYNcXXWk09PsL6EKet6wWsc
+	 AUeL6wWIZr91qaIU1pYQVox2r5+S4b9PwkWOp1ba6DlG2tBODmjIFFYmC9qYhmZnu9
+	 JF6MUf2J/8eCdUI5fSrgDvUGss5AAbLfp0EhsKbIcju9roqlETlf2wwXZSIlTVU7Vo
+	 2hwtKlmNsKrqE5SvpNneW19IqBuufFLLv49JtWSCeG79qbhO90f0c9HpKuJ4BYig9L
+	 M0p11ZcDK2rIl+qju2G5iU4MnC1psvLIy7iJEu+8e3Ft3kyWKMunp0lO/JST4ijoZq
+	 PNiv5VBJyWYkQ==
+Message-ID: <sashiko-outbox-267107@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v7 1/3] xfrm: make the head private before the
- output path writes to it
+Subject: Re: [PATCH net RESEND 1/1] net/smc: check the peer DMB before using
+ it as sndbuf
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julius Bairaktaris" <julius@bairaktaris.de>
-Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261212162501.3576906-2-julius@bairaktaris.de>
-References: <20261212162501.3576906-1-julius@bairaktaris.de>
- <20261212162501.3576906-2-julius@bairaktaris.de>
+To: "Lee Seong Hyeon" <ihopenre@gmail.com>
+Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261212174013.106-2-ihopenre@gmail.com>
+References: <20261212174013.106-1-ihopenre@gmail.com>
+ <20261212174013.106-2-ihopenre@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -61,91 +63,76 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 16:25:19 +0000
+Date: Sun, 13 Dec 2026 17:41:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] xfrm: double pskb_expand_head() on header-cloned GSO packets
-  in xfrm_output()
-- [Low] xfrm: missing Fixes trailers for standalone skb header
-  corruption fix
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Critical] net/smc: smcd_buf_attach() allows multi-attach and pooled
+  DMB hijacking
 --
 
-commit ec8f5feb8559df1dfa562e99158bbab4cea472a3
-Author: Julius Bairaktaris <julius@bairaktaris.de>
+commit f47fef5a6f11197b2723f97e97e57814e5d0d794
+Author: Lee Seong Hyeon <ihopenre@gmail.com>
 
-> xfrm: make the head private before the output path writes to it
->
-> xfrm_output_one() writes into the head of the packet it transforms: the
-> BEET mode output writes the new IP header over the start of the old one,
-> the transport mode output moves the IP header towards the head to make
-> room for ESP, and ESP writes its header behind it. xfrm_output() also
-> ORs SKB_GSO_ESP into the shared info of a GSO packet for crypto offload.
-> xfrm_skb_check_space() expands the head only when headroom or tailroom
-> is short, so a packet that arrives header-cloned is rewritten under its
-> clone.
->
-> An xfrm interface hands the packet it transmits to dst_output(), and a
-> packet socket on the interface has taken a clone of it in
-> dev_queue_xmit_nit() just before. A packet forwarded into the interface
-> keeps the headroom it arrived with, and when it is not CHECKSUM_PARTIAL
-> nothing unclones it on the way. With a BEET mode SA, a packet socket
-> without a ring then reads IPv4 and IPv6 headers that start with the
-> outer destination address and the ESP header.
->
-> Let xfrm_skb_check_space() expand a header-cloned head as well. It runs
-> before every mode output, type output and offload encapsulation, for
-> every mode, family and transform of a bundle. Unclone the GSO packet of
-> the crypto offload path before its gso_type is changed, after the
-> xfrm_output_gso() return, which segments the packet and frees it.
->
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+net/smc: check the peer DMB before using it as sndbuf
 
-[Severity: Low]
-This fixes shared-buffer corruption on header-cloned skbs in the xfrm
-output path.  Should this include:
+This commit validates the peer DMB in smcd_buf_attach() by rejecting the
+buffer if its token matches the connection's own RMB or if its length does
+not match peer_rmbe_size plus the SMC-D CDC header size.
 
-  Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-  Fixes: d77e38e612a0 ("xfrm: Add an IPsec hardware offloading API")
-
-> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index 60ffe9549c094..318a4873bbe65 100644
-> --- a/net/xfrm/xfrm_output.c
-> +++ b/net/xfrm/xfrm_output.c
-
-[ ... ]
-
-> @@ -814,6 +815,10 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->  			if (skb->inner_protocol && x->props.mode =3D=3D XFRM_MODE_TUNNEL)
->  				return xfrm_output_gso(net, sk, skb);
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index a3164201c1420..67a6a95593e14 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -2640,6 +2640,19 @@ int smcd_buf_attach(struct smc_sock *smc)
+>  	if (rc)
+>  		goto free;
 > =20
-> +			/* The GSO type is in the shared info */
-> +			err =3D skb_header_unclone(skb, GFP_ATOMIC);
-> +			if (err)
-> +				goto error;
->  			skb_shinfo(skb)->gso_type |=3D SKB_GSO_ESP;
->  			goto out;
->  		}
+> +	/* The token comes from the peer's CLC message. The DMB it names is
+> +	 * about to be used as sndbuf with the DMB's real length, while
+> +	 * peer_rmbe_size was derived from the dmbe_size of the same message.
+> +	 * Both must describe the same buffer, and it can't be our own RMB.
+> +	 */
+> +	if (buf_desc->token =3D=3D conn->rmb_desc->token ||
+> +	    buf_desc->len !=3D
+> +	    conn->peer_rmbe_size + sizeof(struct smcd_cdc_msg)) {
+> +		smc_ism_detach_dmb(smcd, peer_token);
+> +		rc =3D -EINVAL;
+> +		goto free;
+> +	}
 
-[Severity: Medium]
-Can this cause a double pskb_expand_head() on header-cloned GSO packets
-that need extra headroom or tailroom?
+[Severity: Critical]
+Can a remote TCP peer still trigger the same out-of-bounds read and write
+by attaching two connections to a third connection's DMB?
 
-skb_header_unclone() calls pskb_expand_head(skb, 0, 0, GFP_ATOMIC)
-without reserving space.  After goto out, xfrm_output2() ->
-xfrm_output_resume() -> xfrm_output_one() -> xfrm_skb_check_space() calls
-pskb_expand_head() again when nhead > 0 or ntail > 0, freeing that head.
+Neither smcd_buf_attach() nor dibs_lo_attach_dmb() checks that the DMB
+token belongs to the actual peer or that no other connection is already
+attached to it; dibs_lo_attach_dmb() simply increments dmb_node->refcnt
+for any token in ldev->dmb_ht.
 
-Because xfrm_dev_offload_ok() returns true for software ESP GSO as well
-as hardware crypto offload, this doubles GFP_ATOMIC head allocations and
-linear copies on cloned GSO packets such as forwarded GRO traffic over an
-xfrm interface with a packet socket attached.
+Using the same CLC replay attack, a peer can open three connections to an
+AF_SMC listener, learn their RMB tokens and real dmbe_size, and confirm
+two of them with the third connection's token and matching dmbe_size.
+Both pass these checks and share the third connection's RMB as sndbuf.
 
-Since nothing reads skb_shinfo(skb)->gso_type before
-xfrm_skb_check_space(), setting SKB_GSO_ESP after xfrm_skb_check_space()
-in xfrm_output_one() would handle both uncloning and space expansion in a
-single pskb_expand_head() call.
+When one writer wraps its producer cursor and the other still sends with
+wrap 0, smcd_cdc_msg_to_host() overwrites local_rx_ctrl.prod with no
+monotonicity check.
+
+Each flip makes smc_cdc_msg_recv_action() add smc_curs_diff() to
+bytes_to_rcv beyond 2 * rmb_desc->len, so smc_rx_recvmsg() reads past
+the DMB folio (and symmetrically for cons.wrap, sndbuf_space, and
+smc_tx_sendmsg()).
+
+Separately, smcd_lgr_match() ignores sock_net(sk) and UID, and
+smc_buf_unuse() pools unused RMBs without unregistering their tokens.
+An unprivileged local user can attach to an idle token and corrupt data
+or inject CDC updates once another user or netns reuses that slot.
+
+Enforcing exclusive 1:1 active-peer DMB attachment and link-group
+isolation (along with wrap and space bounds in smcd_cdc_msg_to_host() and
+smc_cdc_msg_recv_action()) would close both paths.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212162501.3576=
-906-1-julius@bairaktaris.de?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212174013.106-=
+1-ihopenre@gmail.com?part=3D1
