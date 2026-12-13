@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.20
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797148550;
-	b=rc29qO6iZb0DglhPgkIqTkhxsfqU+ZlRVPD9VF1jJwmPP7XOXHkGIJRsYPlzAD49v9Ot
-	 H7w20EafTjJ2HlG7W1DkOaClLUUs4oK54gTjthGl2eejXCRwFmBGLthToPfxegOD76WuO
-	 MMvN7GZzb6STqOhTXwwjfH5BfZBjb7prl24BIXo0AlTyYsVp5JUwA0rL1nFw5O69DnsUn
-	 1Axi0cfuetez7GC+PBE9VfdNmmkI4q4hPU/AWzVQF7l9hPGp0vn+MOEjFFyusvi67wYUu
-	 Mby5s2pMFJQJKlS6CvjWsYcTKU25WqmCLbuh78w/LJHytbyGGZkut9eAPO6ayys8aTQ==
+	t=1797149767;
+	b=LnIoFwPcp4Cnxnuhdag+YChqPkwXJomlJId4sUX4iUW0Ms8/Ek4q7879MdU8Or6D6vo3
+	 uie74AiWhF/Zs99ur1RqnUDv0yPuvdxwzD1OWx+ehgEPLluxyFiWUhbysckjQwGrr/y0/
+	 UdZMByERoo2uttm9ItusrJhwFjhgfil8LDNXE0hXqVkpsrc8OgLXvfVDgypDMCBrMyoOt
+	 X1NoDpNdJPQElvtio69fJOLA2Ji+XaIM7jjh8nfUQd73r2HP85bHAsUapBqcEgeJ9lgvf
+	 L2FbDu888KE4xaPTUn0FAud73rEBT/+NsVR8jb4LpqH2UVoji2DUgvnWK88/HS5rDeg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797148550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797149767;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,77 +24,71 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=a+JLulmMGDtpfHYiIAn6f+8phETECojAH9Z/F/eTYtU=;
-	b=q2ns/OhQ7txBXUB7tHU4+FgdMbP26F4rig5j8Jpdv/kBj7MDcK/MJmDqkE1U/UEU/9pj
-	 snUdtR4vJlYiTqwDOMXtwTlrPrDs7GCVW5ZrgiLqZDNTORp3WAcsNkJ+vJ1tvNps0zuzD
-	 BMYoLHyKqksfU3we3BWzg+cBDcNgSXiMpXjOBReupbFls1bp6MMbl7Eh8fGcnHLKLCB02
-	 ibIfTMf79CSdbQEDlEWCDe35TpCggtyZKMX5YS7KmuBvFvA2qsW7DM75t1M0ng/vBGm+u
-	 OKHpgp4WIH61lKIDu6B6ctgtvm/qT5CW7L7+gL4vuS732wp+UAyUAs0P2lzUzK5wVSg==
+	bh=CFefjZdUBLxZsNa7Dc98NXlntEXXvM/xGbVIn3LBheM=;
+	b=FdzHQakIQhMKsy7pxGvbAZWym+MgLrvH4fNKuuQbsYQIcIeFpiWFAECTyAEjZpONaWwZ
+	 y665BVheGcIGmkhOItXctZpELTNQSpQ8kMG9f/V1MQWsXUSbPPUd4sZS5pflG7PfXzpgY
+	 23VAV2zvpqo1PDD99mHOjjsYpAvPLWy7Sx4dE/Flt66lXTyLzg6NILLpgsOHEo2nerSMj
+	 kir2mN7z5byOO8cX45jpNQczysSpkbtb5pUY+UBH48yoo93NHmKQ8d8cEAh+6dtDrDfVi
+	 KO8euBipHH9bFVzDEd/8m1SbooLY7PPTty8IqoNUepcP0wBtU27KKhmI9NEfp4BryBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=F6ZY+Uqo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.20
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010020.outbound.protection.outlook.com [52.101.56.20])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JIfmQHhq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.51
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013051.outbound.protection.outlook.com [40.93.196.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765D2606A330;
-	Sun, 13 Dec 2026 07:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 765D2606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFED606A31D;
+	Sun, 13 Dec 2026 08:16:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AFED606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=F6ZY+Uqo
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JIfmQHhq
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=j3wkGKeDSe439eGtG+qDl3apdU/fqDk0EgIWZEPCXMMiHD8PouF7SDip34KNC6Oh1VL8Xj3dwQ3c5N0LjZQJSxW60UfuKlJBM8MCxzulSeZgWalEaGbonn5Ms8sBcQr0Jnff/LYxMqJpCi3CbzRmMVLmTCS5cW+yvSGrKCNNycMY8+Xp6WltxrhWVhzVlEtma8FWHWHIoy34fZOpPU6KwIAQk798I6toytgnWPHAvar5tVO9qsqdyRD0YVD3y3sA0TmhuKyKLaQQTOhR/e5waVRd3ZmDsHcGi4Opet68GXfdqxZgDSxKl1KhDbfyiPlHVjx+JosyQLYiIowlfW2BDw==
+ b=tdo6kSoQuRM/IVHuK/1t1lUaiynEZ/jXnAhJsDWOCU/9gTcG9Eikz3geMNptJ2JttA1UH6hfkWnoJwzO1ePfHQatsaCPTd1z6tgFZINwemK8m7+UF8hpthX7ywyMO2JTzsh04spJAIm581aBqKodpHnUYdnM/KSQ1urw/06hCsWz6r+GN471MuKplWesB6NOcgNBrZ4hQ6qdj9CCYULr+C+Z1L+vKjvBDHUiSjTKOirQ8UBOlcDheXZZWYPKX4CIPcKC9EZiqa6ws7eBYkbYMBHp1ZVFXQOJVwq4Xuofza6um/Bg3sKYiFQy6E11oc1peqp0DaI2+5VCx0HuwbXmTg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=a+JLulmMGDtpfHYiIAn6f+8phETECojAH9Z/F/eTYtU=;
- b=nbzXCuqYtjeSUvJ/0o2FsrtiHIrVxax7qjEm15QASp34I7F5LAU7dHW8Vst00NDEZH3Hs8XQ76QnopI7O64XrYydzr9BGxJhDtMt6sPAjIkH5nXLfiCgsCZn12Fo1V61gQ620wupwqkeTji5TZRd13xCWcCTXn4Hx+tkg5/swrHrJDfBazn05sWIjR/PGU2C2JVF4U27bWx4lccx7vbzUH1RhtwUvzNOXJvNnTVWmNOesZIu34WqsHOYs3HT93wJQ+W74ay5MIQlqejZkhRLwjoIeqv0qxdrCxVdS+Bhc+aiPL50nHUwLv9QoK4LgSGXOAAGwVJcYXMTx2acvBwo5A==
+ bh=CFefjZdUBLxZsNa7Dc98NXlntEXXvM/xGbVIn3LBheM=;
+ b=qS2loNBvY6s7YDoGtii1facVGVjU1wAekH8jIJtBHgyXhKOGmxwlEpEJOveoL4H1iHKl6tIPiiuVZL1vXergEcUeAPXcJDK9KqhncrQTAgHBO7IJijKevFjII33esevHetBTef7SGgX8TA7vkRYd3JBtWECBfnvg6XjWdwtQJapXMD0/TEqEhViPcW/C43+zNfNWJHN3W7nvwqDkH8tgUdHotSHY+3N7LeSZ6W5RGg8bSnY3lzGbDK7Y9Kynmm7P3bYwk7vuoQGVQE2O/bHPYT+drG710+at6v8El4dgG2bjKD+p8AnuRK0Vz1GgneD7isUfgMqweOR+Lamzb4LddQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=a+JLulmMGDtpfHYiIAn6f+8phETECojAH9Z/F/eTYtU=;
- b=F6ZY+Uqo+FEdJeD/C+hUIqU4LRXfQhviR7CNKQgrc5aU9v2Ahq0E0RZgmxfzJ/GbIa2Ok6UGw093NWG0NuhGwHpV3itn9d4qexiagGEkzd16uPa16scVc4sb7CaWrk/We/d/OUnQ/erzQcdURc0oROVWGCBVdRb/IDr7EMjufwMStFsOfuzogx/mBQahBfWUXRAxjZIDc5TK3O1GZMZSy11GO9LdpJ9S59XTmvzmMFlO+Y6XyJ/xiZ+Vu1pqPDlpJhd1Q908ygwMM2PxN62yBrsEBVy00OL8qE2kMJQFVgNx+udcb60Rj3QREFMK+Gpl83uHNWP8UCnZOIGi3LfJaQ==
+ bh=CFefjZdUBLxZsNa7Dc98NXlntEXXvM/xGbVIn3LBheM=;
+ b=JIfmQHhqyyphlQjOXGlhXHYn9EekzcMRn+pckS+1q2owHB/kZZGChdspVc1r4F7+KTwKF4LEe4yHsReOZaogyl4tfnkre4YsBd0R2Q3rjarqAI6fzx0joGab8RP77X2ll6gjhJpO0q41ALTEb3fh0UrINsWGENKHVqQxztp6rnrwqmotv8eAHt8U670mHxTv7fXCR19EjQTOuuA/emNc9d9a8koferyEiQ4R3oFBxYEYtJyIzIG/XckSXVvHjDXtVbBuc2Vq2lGNLYNfgfGkjYtbUFjTETEvTNuQ4Hfcg8Gj31wHCaQ9awaJ/yiAobfk3Tt7FIAm60NMCSkCI4bTHw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SA0PR12MB4367.namprd12.prod.outlook.com (2603:10b6:806:94::13)
- by IA0PR12MB8253.namprd12.prod.outlook.com (2603:10b6:208:402::5) with
+ by DM4PR12MB6496.namprd12.prod.outlook.com (2603:10b6:8:bd::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sun, 13 Dec
- 2026 07:55:45 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sun, 13 Dec
+ 2026 08:15:57 +0000
 Received: from SA0PR12MB4367.namprd12.prod.outlook.com
  ([fe80::2815:8a95:1a44:be1c]) by SA0PR12MB4367.namprd12.prod.outlook.com
  ([fe80::2815:8a95:1a44:be1c%6]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
- 07:55:45 +0000
-Message-ID: <5cfb90ac-c925-4008-b0fb-3acefd48f9a2@nvidia.com>
-Date: Sun, 13 Dec 2026 09:55:41 +0200
+ 08:15:56 +0000
+Message-ID: <4f37dc2b-3389-490c-9974-dd9ce1f206b9@nvidia.com>
+Date: Sun, 13 Dec 2026 10:15:52 +0200
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net/mlx5e: TC, reject tunnel keys without a tunnel
- device
-To: Alexandre Cassen <acassen@corp.free.fr>,
- Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Vlad Buslov <vladbu@nvidia.com>, Roi Dayan <roid@nvidia.com>,
- Jianbo Liu <jianbol@nvidia.com>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org
-References: <20261211071934.1730398-1-acassen@corp.free.fr>
+Subject: Re: [PATCH net-next] net/mlx5e: TC, Fix CT label mapping leak in NIC
+ flows
+To: Wanhui Fu <fuwh1120@163.com>, saeedm@nvidia.com, tariqt@nvidia.com,
+ leon@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+References: <20261213054248.926697-1-fuwh1120@163.com>
 Content-Language: en-US
 From: Mark Bloch <mbloch@nvidia.com>
-In-Reply-To: <20261211071934.1730398-1-acassen@corp.free.fr>
+In-Reply-To: <20261213054248.926697-1-fuwh1120@163.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TL0P290CA0011.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::13) To SA0PR12MB4367.namprd12.prod.outlook.com
- (2603:10b6:806:94::13)
+X-ClientProxiedBy: TL2P290CA0017.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::7)
+ To SA0PR12MB4367.namprd12.prod.outlook.com (2603:10b6:806:94::13)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -105,158 +99,120 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA0PR12MB4367:EE_|IA0PR12MB8253:EE_
-X-MS-Office365-Filtering-Correlation-Id: bcc40662-c597-4112-e5f0-08df58ee7df7
+X-MS-TrafficTypeDiagnostic: SA0PR12MB4367:EE_|DM4PR12MB6496:EE_
+X-MS-Office365-Filtering-Correlation-Id: 75f9d5de-b91d-4a30-981f-08df58f15030
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|261026121527099003|10067099003|261022105027099003|261021123027099003|261022075727099003|261009223027099003|261021135927099003|261021121427099003|261028144727099003|261026140227099003|261102123227099003|6133799003|56012099006|11063799006|3023799007|15866825006|41080700001;
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|22082099003|18002099003|10067099003|261021123027099003|261026121527099003|261022105027099003|261021121427099003|261021135927099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|56012099006|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	5VJlx+OcckO0614CfuD/ASUC+dWULsvyyV/zNF3me/Hcx8femhbf2W73OAisf7fy+4iHNb9mgKP4MRDGEGuxJ8tOrbiGjrX58UTDUDQNHbPP0dPmxOujh8l/odkTNdpmJ9fGEWz4201C89Z/rJk2sKW8SpxWByIw0XqrB2IyLthm2H9ZaBY6BwV1cfO+wcybUB2pGstfkdb7P0dUlPChuRbHhwUrL4+bdJBxn1XFSiYBYIhw6AfgxmTiG+WFuw9W2KXUtyozAhjYef3SZqX9rl8tJlMMgehWGJDZM46zPAD9ZKlJmDTJjpbtagkd2zRn/7bvtRo08Qz1gqyAMvJDi/hHvoc+2574yChOClix2SbCs3OGe/U+VlTWh468QVGzIfAdieohQ+d0tYENzeuuMYUZpyaNa3Zj8DyJD5WPXLJt3Y8q3wohJU52/1QjkYzCdnAVxYKLgrAotYDP2qcBbErB2tRrL9oWaZffSJppmK50Dl+hqoMIxQK7Cbrt4r9euf54LZiCL1vfWmOLboIBwj/1OQOdMOhDup5IKpFi9jG32TNQ0eQITOPupFdwhYRE4NAr4/QNQekLJ8Ja1dwir7z+T+JvYMiuj9jQCZcYs3x21ipF6vdNagA7ow4nSWc/tA9aIMotjEMVgAxmDjaaKjbJxH4DRCgsmAiJvXui99djRvClSnoj8fXwijpVa0KHVZTMdKUuQ5UQx87hU25P0AO2PRoYMcC6zWB9VrqcPU8KzWhcLWiZJDygxebJ3Sy80eoaZVsKvixYzTbbbNh55g==
+	AQL9z7ICcAWbrRg+up9KRi1Hm8LOOJB6Ugz0KwcuLoUxkd5f0nTRRV8F+35Z99brLq8IfNIRcx96Mx13EAuCcyiq2D5yZG4fnpZaY5oKnOd/QrgaBSqvLmuf/YfZHejHqjLDVUTEnTl4Bt0iniPVHEb7EeHspdHckfXadBfKU7KYfgS+l/i6VXV90xZBE655H/rUfb5VBNRTcqwkgcrdzQvrnpelWQAUGYTkniCOKd8Mm8FSOXJDxFdSI7m+x8e0pz/Vn3toDgemVjn3B15dNK6TflBf5lH/fVY7ySjmo48yheyFr2HgC39w7kR6Bs41g8RLZSQojwo9kQDFj0w6dsNKzfsln0ZgkQSfs1krU3tMq9LOCyhc6WtCXPfYk+upCvO08I5YdhB88HKkTAZsVSDKjn2UGucS4Os5UGIWemwuyrcMoktAAP43hbZEuzDIRKFU0SW1eNJnZLV71YWT8yUuNCrfUzV1nj4fGVDWQFxb0OSqxz4q9zwY/IO04SqkHCG4GAKI9KBIRAQl0u7FjG81DkqeOqPiETTgD7/KKeXU+b2vl4WYAMknItmCFIFTbJKpD11+eE3IzAf0mzZWcPR2leX9xtEXaMPKexKN67bS6QmoMa0scfI8HLzuD0fP/0ZJ9UMt/e/eViYgv0wRLpVEKUQix1b16kG/jmdcxm4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA0PR12MB4367.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(261026121527099003)(10067099003)(261022105027099003)(261021123027099003)(261022075727099003)(261009223027099003)(261021135927099003)(261021121427099003)(261028144727099003)(261026140227099003)(261102123227099003)(6133799003)(56012099006)(11063799006)(3023799007)(15866825006)(41080700001);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA0PR12MB4367.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(22082099003)(18002099003)(10067099003)(261021123027099003)(261026121527099003)(261022105027099003)(261021121427099003)(261021135927099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RXNFK3hHbkhiNTdtaUpCL053bzY5RDVKQTVnMDY5bUh6bnZ5dUcrdE5udmdx?=
- =?utf-8?B?bnpEbjlaRlJocVF2STlLczlFRVZRSkVudlJPdlhBZ0taaWV2WDgvVS9WWldx?=
- =?utf-8?B?M29TZUF2UmlSNDRFUGQxN0FrZHZSbm5ZZ1k4bTFvcXhSNXJBSjd3cWJwcWlP?=
- =?utf-8?B?eWtieXBldlFZaU9CaER5TlA0ZHlQVEdPZDFjVUhYdDZZQW9sS2RtTVo4Qlpk?=
- =?utf-8?B?MEpWQ0RyWkFjenR5QXc3UXloTmV2bkh0RFFsaTVLK2NCUlJyRHNRTjlTUXBj?=
- =?utf-8?B?NXhKM3R1QmQ0cVpKMmhnU2VBOFU4M3VUVkhtL2dwcEhOSTZyL054ZUR1OFNq?=
- =?utf-8?B?NzFxVVJWZnNxbGU1SG5lRERiY2VmOTd1Uk1yUlowM2xsU2FYTEgwSjNSVGFJ?=
- =?utf-8?B?S2tzeVl6TS9tSWF1ak1IbE9tTlpUcmpNYXVBZGo4bFU3WkRkT0kzdUpDa09l?=
- =?utf-8?B?YVYydER1cVlQOUVOZXVJS2FRUVc1REhOeGxsV05ndlpVOUdWQzV1YWxxWFli?=
- =?utf-8?B?WFl2clJKZVFEdm1mWjhEemlzVml1QTBtNGczbzJqTFdWNFVVd1JxKzhKcDdq?=
- =?utf-8?B?dkRrWTFqK1VSRGVlVXN2RUs4OFcrL2FGN3N3TFlhMGR0L2hzbStObEFuM2kw?=
- =?utf-8?B?T2lLTElDeVk4amI1K3hnVVB1dHRlRW1FYnBtcUlkV3JqNFh6ZkVwQ1k4NWJ2?=
- =?utf-8?B?T3V4NldTcitPdTlwR0FzYjM5THlyRnZjSG95MGo4L0N0eCtxSnZmZVVnVXNl?=
- =?utf-8?B?dEQvSUhlM1Nsa1FEbFdtTTZFUXorWkdQUUJzbFBmM2c4RHJhOUVSUGNWSGxk?=
- =?utf-8?B?aWtkRXlNbjlDWHpnQU16OFJOTmI0M21EajA5MTI2WldqSUVQN0JiZklTYlVE?=
- =?utf-8?B?OTU0L2dRcVdJQlUvVmhvbk1HdEdtRCtrQjFXM2IveEt1MERqYWlKY0R1OFhQ?=
- =?utf-8?B?S0VwRG5SVW1lT2t1ZkJaWFdpSjJUclloWXl1c0xjb3FzSVg0bWZFZzFYR3Rk?=
- =?utf-8?B?VjdSbzBVcDl2L2tQbTcxeDFlYk9zQnJzd283WE5qcVlTWGFIRVRoQm9aZllX?=
- =?utf-8?B?aHNpbitlVnFUdi8xZkZHTk9Way8rc2hiZ0U3YjdCNEljZGphcmJSUEVaYjJ6?=
- =?utf-8?B?cEpTaUZOc1cvbUF4eC9FalVPelRsZERFck9JblZubkRGRXBvRHo5Y21sZVgv?=
- =?utf-8?B?ZFZsejZYNm41Szc2MG1wNGY5c2pydWdlMHp2QlI4aFB6NkNvbnZveE56eTZW?=
- =?utf-8?B?RStmUEpwVWl1eElRSmNqdndoM25xWndramc5a3h0T1NZOTAzdVZIKzdFVmVs?=
- =?utf-8?B?VkpqbFp1NzVSSzZSMTZHMzljVk1JQmJUYTladVpsdkVXNEJycUF0VG92NzJo?=
- =?utf-8?B?NHRINGRCVHZJTHg2YmhWVXk2MDlOaHd3cWJxVWluK2RCdUM2VzNHeWF0a0NS?=
- =?utf-8?B?Z1R6MkNrTHBRUXVzb3M2Y0RwSWYxK1lCSno0VUlaMXJ0dTd5eE1ETDJvVFFh?=
- =?utf-8?B?WWhWSzhQdXh3ejhoeWgyelFHUUpCV056a2ZFS0dsN2c1TjgrVDI1eS9OdHdM?=
- =?utf-8?B?Z0JqVFZUV0N3L3FmOVBkditiRG9Ya3V5UkJUbXR4ZUJHTGlzQXQwQ1Z3UFRk?=
- =?utf-8?B?bWpNd2haams0OVJpeklFaGx2RnVOSHlvSGloWE8vdVEwdlpGRjlyZjk0cW50?=
- =?utf-8?B?ak5sRkZsaWU0UWlEUlJlWTFWU2Y0NDNxUDFUSDB1YU5EbWV1NmkwUzk1dDhz?=
- =?utf-8?B?L1k0UDY0OUIzRmJJb3E2TU5ZTkd3d0w0Slc4bEZJaFdHYS9OSkY4WC84OTFr?=
- =?utf-8?B?Z2Z2NEtMS0VyRHlvSW1RRC9xbzFQTTN1MmROazI5S09JTDJoWmx0SVNLMEs1?=
- =?utf-8?B?RUlqcVhndU1wMS9xSmx2bVNZQTEwL3Y2WHY3NXVOVnREdmdweFU4NEVBM1hK?=
- =?utf-8?B?bjFudkpwenhUV2tGNVRtWFBYRjIwSkdkcDBhbmw0aThOUmk4aXZRMGcvaWhm?=
- =?utf-8?B?Yk5EaGRjWGZIc1ZNZEcxYkxqVXRGSVJCaDZDOFhSSUVpRXdNYUwzUDhJYWZj?=
- =?utf-8?B?NUg0UEczZTJpYXI4Q09LMHhiVHRKd3NPZVNRYjlnWGZwYjBoWlVIMWdXTGZh?=
- =?utf-8?B?N3Nha21vOUxOY3QxeWhLTGVGVkVDNU5PNEZzWmtPaDg0YzhycFVnZWpDYm1p?=
- =?utf-8?B?OHRIcit6SDE5dWtVNjEyUXN5TDlDa0JxNVVWdG1xcDVEdlBXcFlHT3g1SzAv?=
- =?utf-8?B?RVkrRkpjK2dmelhQaTVJSzRid041aGxON2ozajNYb3cwSE16OEhobWF4cllq?=
- =?utf-8?B?YVN2UGxXUDBFZmowMWRNbE9HZmZ2WlU1a3Q0d1dEellIOEFZQVhVUT09?=
+	=?utf-8?B?YkNuVFBIUllIcUlIQ2NmM0VCL2lBYXpaOHpOUGpLS2tYY211TWVXNTFaVjNs?=
+ =?utf-8?B?QUR5eGJkeWxTWlp1VDhwUEh2dCt1Nko0WDhVbWxBV081MU1vT2hRNnhvZ1p5?=
+ =?utf-8?B?SkFyTEgyNVUrdVVvSVNab3RrNElPR1NmT1dwTmU5aTNMYks4ZE54SjhNd0hQ?=
+ =?utf-8?B?QjY3RWdaenY5N1JnTXBoQm1VMFMyR3hCK1d5SEVsL29POG03cGdRTG80aWhk?=
+ =?utf-8?B?Zk0wOE13OG53TEZlTDltQVhpN3cya29ITElJZlo0RzltOVA4bGtuTEhTSW52?=
+ =?utf-8?B?ajd6cHVRMkhTUi92REEwbk1qclZQSUU2bEdoNEU3Q0QvRG53NitXcUYwTmF5?=
+ =?utf-8?B?eWc4NlMzVmNHcUpYSTZaTk9pT3l6bSsvTnkwSjJ3cDhKakdqRjdWV3NHN3NQ?=
+ =?utf-8?B?MWU0b2FHUFdpOStyQVhhUVNrT1IrNDNJa1R6SjVMU0MxTkUrV256NHZpSUlC?=
+ =?utf-8?B?cGVZTnhIeUg2VHBNaG9MblFzTVF3Y3JIUFh6bTg3TkhLeVdsY2hXSTQxNGlk?=
+ =?utf-8?B?VGd3ZkJKekk1cWNOMXVCdUNQc0ZnVXk4S0Rnc0J4NjJsc1J6MEZQRG1iR3dO?=
+ =?utf-8?B?VnBrNlJsQXBycjJvNjVKL3ZTZmJKK3N4MDdwZWt3Wk5Cb3JIejNQVWpEMVhp?=
+ =?utf-8?B?a0tOYkd0Um4xcTJPdXBMMjkraENNMGljbUFhYnZZbWZOc293c2g1b0hCM1p1?=
+ =?utf-8?B?ZTBYV3BNSWR0VGxhNTl2TUR3YkZUSlVUU1dMSlRoVmVWWGZRNERCdkk5OTcv?=
+ =?utf-8?B?VWYxUkMvSUY4c3A3N0VuRWUrK2hTcjZtclF0TFN3Rzc2cE9sM2ExK052aXVO?=
+ =?utf-8?B?bUxla1p2R05IOTRiNW9NLzZ0aFBEZXpCQldIZElRY3lMVVBvV0djOUtjT0N2?=
+ =?utf-8?B?OGRxTGdubC9ETkFNQjJXQkVDYWdIb3l6YWpxcmU1NEt5WDJ2ekpWN1BNWFd2?=
+ =?utf-8?B?bkJDYlVMOTZNMklyTFowWE5xNXNNZzRvdGVmK2FtZnQ4ZzE2TGNHemZBRERz?=
+ =?utf-8?B?QmhCRUVkNnkxNHJyWWxWS25OSkRxbGxMUlVDQmNMSmJGWldpODFGTUVkUnhs?=
+ =?utf-8?B?MUhJUE4wQi83OFlDM2dRdzNOVXMyTGZoNnBORWdBUllkK21qc0s5Mk80bmxG?=
+ =?utf-8?B?cVRSSkIvNDFXb2xwbmxLWGhuS2tvemNMZ0RWV0ZyeFFUaW90b2ZyMGFGSHBm?=
+ =?utf-8?B?M3NTMzBUTkx1c05Xb2RqeC95azI2VWRXQTRiWTBXeVpheXhXWFc5WDFjQzQr?=
+ =?utf-8?B?WkhwN3VRUVlLK1d1WnFBOXFCaFIvbEJMY0oxWHdhdHN6dk9yc2xQS2hnbm83?=
+ =?utf-8?B?Z1pPQ2RTUCs2OU5OS1NwZjZjRFRBeHFuYzI0Nmg1R0pQN2J3STd2UTFNRnpx?=
+ =?utf-8?B?UThSdk5EUDZSR2pnS2w3bktGOU9taUNtbWlCUkVhVndETmRPbmsyTzY2YkpM?=
+ =?utf-8?B?bWJxZkk5akl3TTYraUI5cU5nTkNiMjBBc052TTZyMG9GMGZpa3FGVi9sdCtl?=
+ =?utf-8?B?VENqVURQVVliTE5vbGlLOHFDeUYwUFZ3akxZMXhVVDAyQUw4cmlFYUNOQm4z?=
+ =?utf-8?B?dVpFZUxXUWtNZE8xTDZCOVAvWFRpTjNwdzBENDE3VHZYZXY4QmJmZHpQdkhX?=
+ =?utf-8?B?UnN2djI2dnJNbzlaK1AzWm4xWVBNZ3hQU2Q1Qk12NHVLcXRnZVY5M05idTFm?=
+ =?utf-8?B?bXN4Y1BMSUgxd3FvSmNPak5rb2lvY200T0VUcVdFdzZiVGljT3lncmpncFFM?=
+ =?utf-8?B?U1lzMENDT0xLTDFYTE9DZFZZOXZPWmZnY1h0V3BWUERiK0ErK0dCakY2Q01L?=
+ =?utf-8?B?bFZRYzdKYnBOaGc5bEJRVDFYZjRjcm81WlpSSVFqRCt4WmVmUHo2N0t5a1oz?=
+ =?utf-8?B?L1Jhc2FWOGNMSVNqdTRDTVIrbnhyZDR5dWJlMVY5ekVTZ0Z2TlVmK1BHNUkz?=
+ =?utf-8?B?UkRlRzRaTDJjS2pWWWZYUGpyaDc3QjBMSFlDbmdBcElpemp0MTFUZE44ZW0w?=
+ =?utf-8?B?bGVBRHRleE9ITGNsaHpvL0NzRGRWSXZFcVBwU0NwS2JRVS9Cc1MyYlkwSlFI?=
+ =?utf-8?B?ZVRQbzBVUjQrQUs3M1J6aE9IeUhSSjVJSUpiVFpKMGNUYkNQdlpVVkpvTnJL?=
+ =?utf-8?B?ZnZwb3NKYllvV1hYTWVpbG5ObWFVdGg5SVBCcmpBcVltbVBxQ3FlbUF3TWtj?=
+ =?utf-8?B?WVY3OCt3R1I1QTBwWHJOSFEvZjg5OWpkeTdsSStMc1RITzlCR0dLZ2x3T0Rp?=
+ =?utf-8?B?bTNGVTJIVmZjaXR3VC9Hd3ovSmFsWXE4VmV0UHQ1REVxK0xJNnVad2FMbHZz?=
+ =?utf-8?B?RWlhOUdXSVd5N3o5WXdYV1MzK2oyS3ZKMVV0MEJOT3VTOTN6eVFjZz09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bcc40662-c597-4112-e5f0-08df58ee7df7
+X-MS-Exchange-CrossTenant-Network-Message-Id: 75f9d5de-b91d-4a30-981f-08df58f15030
 X-MS-Exchange-CrossTenant-AuthSource: SA0PR12MB4367.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 07:55:45.0066
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 08:15:56.6575
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IjiVLBGEis+j0Ku54qJfnMby4l6+nEi7qQQgvfXDy+ZlnsNUYGuYyxs7Q+/iShLwmodVLDTT0Y0YLE+SPb27aw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8253
+X-MS-Exchange-CrossTenant-UserPrincipalName: TnKRxMTxVRGoS2NO8dWxB+FjuJhAxKnMOT30sSpl7dnVWxbeYot6NTa6vvXffjEZHpazmQ9Ibc3sq8vUCqWGFg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6496
 
 
 
-On 11/12/2026 9:19, Alexandre Cassen wrote:
-> The list of supported keys accepts the tunnel ones but only tunnel devices
-> parse them. On any other device these keys are silently dropped from the
-> match. Following rule is offloaded as a match on all IPv4 traffic:
+On 13/12/2026 7:42, Wanhui Fu wrote:
+> mlx5_tc_ct_match_add() takes a reference to the label mapping if the
+> masked CT label is nonzero. mlx5e_tc_del_nic_flow() does not drop this
+> reference when the flow is deleted or when flow setup fails.
 > 
->   tc filter add dev eth0 ingress protocol ip flower skip_sw \
->       enc_key_id 5 action drop
+> Call mlx5_tc_ct_match_del() in mlx5e_tc_del_nic_flow() as done in
+> mlx5e_tc_del_fdb_flow().
 > 
-> Commit 075973c7d7bb ("net/mlx5e: Rely on filter_dev instead of dissector
-> keys for tunnels") stopped parsing these keys on other devices. Reject
-> them there, for NIC and eswitch flows. Both checks take the tunnel keys
-> from one mask and can't go out of sync.
+> Found it by a self-developed static analysis tool and compile-test passed.
 > 
-> Triggered during code development while preparing a generalized version of
-> earlier GTP-U work [1]. Reproduced on ConnectX-7 with firmware 28.48.1000
-> without kernel changes in NIC mode and on the uplink representor in
-> switchdev mode. With this patch the rule is refused in both modes and rules
-> on VXLAN and gretap devices stay offloaded. Not tested against kernel
-> selftests because none offloads tunnel keys on a physical port.
+> Fixes: aedd133d17bc ("net/mlx5e: Support CT offload for tc nic flows")
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+> ---
+>  drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> Fixes: 075973c7d7bb ("net/mlx5e: Rely on filter_dev instead of dissector keys for tunnels")
-> Link: https://github.com/acassen/research/tree/main/UPF-flow-steering [1]
-> Reviewed-by: Mark Bloch <mbloch@nvidia.com>
-> Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> index 142cccba907e..4056d8b73272 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> @@ -1456,6 +1456,7 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
+>  		mlx5e_hairpin_flow_del(priv, flow);
+>  
+>  	free_flow_post_acts(flow);
+> +	mlx5_tc_ct_match_del(get_ct_priv(priv), &attr->ct_attr);
 
-I don't see a reason for this to go to net, net-next is fine with me.
+mlx5 supports flower in NIC mode, where a user can configure TC rules
+on NIC RX. On a change from legacy to switchdev the driver deletes
+those rules when it cleans up the NIC profile.
 
-Reviewed-by: Mark Bloch <mbloch@nvidia.com>
+At that point the eswitch mode is already switchdev, so
+get_ct_priv(priv) returns the uplink's ct_priv, which is not set up
+yet. The reference is not released and still leaks.
+
+This should probably be:
+mlx5_tc_ct_match_del(tc->ct, &attr->ct_attr);
+
+>  	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
+
+The same lookup looks worse on this line. On a
+change to switchdev get_ct_priv() returns NULL here, and
+for a NIC flow with a ct action mlx5_tc_ct_delete_flow() then takes
+priv->control_lock on a NULL ct_priv.
+
+Using tc->ct here as well would cover it. Should be a separate patch
+if you don't mind fixing this as well.
 
 Mark
 
-> ---
-> v2:
-> - Share one mask of the tunnel keys between the supported key check and
->   the new check, as Mark suggested.
-> 
-> v1: https://lore.kernel.org/netdev/20261209154503.252869-1-acassen@corp.free.fr/
-> 
->  .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 20 ++++++++++++-------
->  1 file changed, 13 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> index 142cccba907e..01a5d2478bcd 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> @@ -2690,6 +2690,14 @@ static bool skip_key_basic(struct net_device *filter_dev,
->  	return false;
->  }
 >  
-> +#define MLX5E_TC_TUNNEL_KEYS (BIT_ULL(FLOW_DISSECTOR_KEY_ENC_KEYID) | \
-> +			      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IPV4_ADDRS) | \
-> +			      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IPV6_ADDRS) | \
-> +			      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_PORTS) | \
-> +			      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_CONTROL) | \
-> +			      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IP) | \
-> +			      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_OPTS))
-> +
->  static int __parse_cls_flower(struct mlx5e_priv *priv,
->  			      struct mlx5e_tc_flow *flow,
->  			      struct mlx5_flow_spec *spec,
-> @@ -2732,16 +2740,10 @@ static int __parse_cls_flower(struct mlx5e_priv *priv,
->  	      BIT_ULL(FLOW_DISSECTOR_KEY_IPV4_ADDRS) |
->  	      BIT_ULL(FLOW_DISSECTOR_KEY_IPV6_ADDRS) |
->  	      BIT_ULL(FLOW_DISSECTOR_KEY_PORTS) |
-> -	      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_KEYID) |
-> -	      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IPV4_ADDRS) |
-> -	      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IPV6_ADDRS) |
-> -	      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_PORTS)	|
-> -	      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_CONTROL) |
-> +	      MLX5E_TC_TUNNEL_KEYS |
->  	      BIT_ULL(FLOW_DISSECTOR_KEY_TCP) |
->  	      BIT_ULL(FLOW_DISSECTOR_KEY_IP)  |
->  	      BIT_ULL(FLOW_DISSECTOR_KEY_CT) |
-> -	      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_IP) |
-> -	      BIT_ULL(FLOW_DISSECTOR_KEY_ENC_OPTS) |
->  	      BIT_ULL(FLOW_DISSECTOR_KEY_ICMP) |
->  	      BIT_ULL(FLOW_DISSECTOR_KEY_MPLS))) {
->  		NL_SET_ERR_MSG_MOD(extack, "Unsupported key");
-> @@ -2771,6 +2773,10 @@ static int __parse_cls_flower(struct mlx5e_priv *priv,
->  		err = mlx5e_tc_verify_tunnel_ecn(priv, f, &match_inner_ecn);
->  		if (err)
->  			return err;
-> +	} else if (dissector->used_keys & MLX5E_TC_TUNNEL_KEYS) {
-> +		NL_SET_ERR_MSG_MOD(extack,
-> +				   "Tunnel keys are only supported on tunnel devices");
-> +		return -EOPNOTSUPP;
->  	}
->  
->  	err = mlx5e_flower_parse_meta(filter_dev, f);
+>  	mlx5e_tc_free_parse_attr(attr);
 
