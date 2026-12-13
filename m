@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183683;
-	b=Hfpm7x5fFqTcWiM1qfYkKNPekO5syL53OWEI4DbO73BCfvVkfUTTv43fVgpAE0Qu+QWQ
-	 Lt7iWck+XJ7ksJ6dr13Kozp6V2IldEzLWKJE3sWREMPfzJiUpcp3IDBJwDZ5LlgkbHnzv
-	 gSZp5iw2mpyRnvcXKyr7E1COYMdxyJF8wZLmJS/rievgjYpLQFPej5LtHW047G3RmBE6s
-	 IKWX/DyaYxttrGvnR218uhdHphTsLB5AYrOYDI2T37VeIyirsdhb3T+nJAmoiOaJSkdYZ
-	 IoAaioECzmFmMQ/NjQrGD3Jl3rhcONgiTVKHw9ZRe+OzOmL/9GfK3L25Aa3YTO21BHA==
+	t=1797183685;
+	b=GIFkxIZ8TiFEpi5LTbJtYx7QhibkJhYJJmQQnIPikgqR+JO44Chy7qAE33P6f3ZrdfSm
+	 ucwqxxNd3NmGwbPHurjZ7d2HS67kDl2EntgRrHumzc4SjAmRG+mbMIjgPuebF0Pzd7Y1r
+	 8g5456dDWn+gWth0Du49luXMxm3DCVhX/G5F/w+Egi55lfxZ2P+jZCn6PxY/Aw2Q61qC3
+	 mUNsS0Q/TumlXNkOFAZFif6F3nwJi5xuFOBYfl5zHxRvUZWO1UzWMXtKbocxCFpVkKDBu
+	 Y9e40jTXtwOT2un5BfEtMS0AjuLhNhalRn+9eR3TDO/hJaGbMhgZoVCJb/cYIYCAh1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183685;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=GncPLU7OBkxncIEx7AemtUycQm/2fY/+Lw6oAk12PHs=;
-	b=zwi6wEMdQ28kY4Wh073VHJhTFIoTlayJpv8raM2xhSdwDiobfm9yMSts8Oz07zZCRyIz
-	 deMp3i0Yd6HmAOi18TmtvVTY9ONzn92gH9Y6tFWo9QzcVw/vJBRNXNWdp1DrIe+sfT9f5
-	 srUSb5itGZNN/apke7WzY16vl4pI0mQsqW4txCRKLsNHtdFDW+OPpKtYT4/8vkiQSEnI7
-	 cR4CEVsdqpJ4sxSs6tfCCU5JPPNqV6XMFi4m0eeQAfMV70GXim2Xt57h18ne3XV5FGiAu
-	 VdQSf7LMmKiWkrzxxqU1j9MYC1zPdXqQr3Ivom1XV5/1GxC5TwF9ALVj/JhbRT7hIPQ==
+	bh=QFt84uBMHnupRLNTcQXmJbHJygz5cU4MiE9u3ipxM34=;
+	b=miRcX/g6BLN10v6Hi9o6UI0flftB7+jXtfFU9IdanUK2VJK5NXUkfd9U+TaJVsCJ80Oo
+	 79Z3pFtJGhKAGSKM8OGX3lLGVb2MMfppclDmDA9RStM43s6oLPluJ+YjQQLlAjKC1LMOY
+	 utu1EEesr/ar9zUacOX0advbhDCaK915C7Vd/TBgkpggcuauM7X1PHEWopRkzCu5Wq4I5
+	 Vu7lDAEU6mQBpmetHF6hw3BY3wiU1oDy6+NhbyLxPlYtPaCRmxJzP4SMB3E+dFtkbCdQ9
+	 RWEceoY0VVbLcrEgzJfqo5FWh+06UtxSZMSoOvx1620iQze1+6OVa8l5HMkgT5XLmcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en3B4FQT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2WYHxj7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB56606A31D;
-	Sun, 13 Dec 2026 17:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C81606A31D;
+	Sun, 13 Dec 2026 17:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en3B4FQT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3401F01562;
-	Sun, 13 Dec 2026 17:41:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2WYHxj7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331FB1F01566;
+	Sun, 13 Dec 2026 17:41:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183683;
-	bh=GncPLU7OBkxncIEx7AemtUycQm/2fY/+Lw6oAk12PHs=;
+	s=k20260515; t=1797183685;
+	bh=QFt84uBMHnupRLNTcQXmJbHJygz5cU4MiE9u3ipxM34=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=en3B4FQTuFyGmmVS1GZa9RXu4zXaeuV/gdaNObY4LymES/esER4dldnNpGnSAQPjk
-	 1iwcqN2WGwRmx5W3fSBWRywZFGrhdtdSQsX3E+3qmETeRf84vUYpHWjEuldC85pGHw
-	 8gm6VSZ5XrOh2qVW3PiYnEUb3k26oht6qojvWLBui0V5rVpoGNkzcbe/qpORnuEzhK
-	 dn9Q9hcVcNGVSU+jSiA77ty4j4j6QU4B46fHfxcloFrmyxN6/Oi29/cTSEjDbu6jDH
-	 Vum9i9xLI0zpnKXm5f8k5mMYjXZx8gwviB8EvjOuWv2AHp1RycQrh7egW+czzXapG9
-	 yp8yQOh2f1Y7w==
-Subject: Re: [PATCH net-next v4 1/6] net/mlx5e: TC, offload RX queue mapping
- in NIC flows
+	b=P2WYHxj71v+cj5DZyd2NMgCK7xvTCiSDoZLmabo/GoZ9zIyc9JCSIXjfLRZ4IIZDK
+	 +IXpPWJH4kxzAuWjGvr7NmWCeIZQGOK75y4FG+UG3BZOkYPaB+2N31bWPuY9tsAkWm
+	 p6Jj6hi79tnkFhVyQ03wioCA4s1wnABbc0WEl7knzRijkefwadU4KDVv9iCmqJR+/x
+	 J25Ubrzw+nICkCXydM5y9rUJ/XMfwppISfbMYuNucRoVjUEQvWW12PqimcsnJ1QM1F
+	 gCU4I4q9cVdENqt+pw62bRQmfSOR1bLiQmedxY2JaJA2uvM9+YtoHSnImaDG2Tg1zG
+	 jnGw/WR9mYqgQ==
+Subject: Re: [PATCH net-next v4 2/6] net: flow_dissector: add a GTP-U TEID key
 From: netdev-bot+sashiko@kernel.org
 To: acassen@corp.free.fr
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
@@ -52,11 +51,11 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
  shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 13 Dec 2026 17:41:21 +0000
-Message-ID: <179718368185.3136.3779714325008982948@kernel.org>
-In-Reply-To: <20261209160921.274900-2-acassen@corp.free.fr>
-References: <20261209160921.274900-2-acassen@corp.free.fr>
-X-sashiko-severity: Medium
+Date: Sun, 13 Dec 2026 17:41:23 +0000
+Message-ID: <179718368375.3136.15203943544416167925@kernel.org>
+In-Reply-To: <20261209160921.274900-3-acassen@corp.free.fr>
+References: <20261209160921.274900-3-acassen@corp.free.fr>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -69,150 +68,125 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit note says 'num_channels never exceeds the maximum
-  channel count.
-- [Low] tc_act_can_offload_rx_queue()
-  (drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c:42)…
+- [Low] __skb_flow_dissect_gtpu() in net/core/flow_dissector.c accepts
+  any UDP packet sent to destination port 2152 as GTP-U.
 
 --
 
-net/mlx5e: TC, offload RX queue mapping in NIC flows
+net: flow_dissector: add a GTP-U TEID key
 
-This patch adds offload of the tc skbedit queue_mapping action to mlx5e
-NIC flows. Matching traffic goes to the direct TIR of the selected
-channel, the same way ethtool steering rules do. The action must come last
-and cannot follow a terminating action.
+This commit adds a flow dissector key, FLOW_DISSECTOR_KEY_GTPU, that holds
+the GTP-U TEID. The new __skb_flow_dissect_gtpu() reads the TEID from the
+GTP-U header of UDP packets sent to destination port 2152. It also adds a
+flow_rule_match_gtpu() helper for drivers.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
-> new file mode 100644
-> index 0000000000000..32598a2163009
-> --- /dev/null
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
+> diff --git a/include/net/flow_dissector.h b/include/net/flow_dissector.h
+> index ced79dc8e8560..8e5ec30e204d3 100644
+> --- a/include/net/flow_dissector.h
+> +++ b/include/net/flow_dissector.h
+> @@ -322,6 +322,14 @@ struct flow_dissector_key_ipsec {
+>  	__be32 spi;
+>  };
+>  
+> +/**
+> + * struct flow_dissector_key_gtpu - GTP-U header key
+> + * @teid: tunnel endpoint identifier of a GTP-U packet
+> + */
+> +struct flow_dissector_key_gtpu {
+> +	__be32 teid;
+> +};
 
 [ ... ]
 
-> +static bool
-> +tc_act_can_offload_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
-> +			    const struct flow_action_entry *act,
-> +			    int act_index,
-> +			    struct mlx5_flow_attr *attr)
+> diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
+> index 1be6c739e3c71..f6233524865af 100644
+> --- a/net/core/flow_dissector.c
+> +++ b/net/core/flow_dissector.c
+
+[ ... ]
+
+> @@ -273,6 +274,31 @@ static void __skb_flow_dissect_l2tpv3(const struct sk_buff *skb,
+>  	key_l2tpv3->session_id = hdr->session_id;
+>  }
+>  
+> +static void __skb_flow_dissect_gtpu(const struct sk_buff *skb,
+> +				    struct flow_dissector *flow_dissector,
+> +				    void *target_container, const void *data,
+> +				    int nhoff, int hlen)
 > +{
-> +	struct flow_action *flow_action = parse_state->flow_action;
-> +	struct netlink_ext_ack *extack = parse_state->extack;
-> +	struct mlx5e_tc_flow *flow = parse_state->flow;
+> +	struct flow_dissector_key_gtpu *key_gtpu;
+> +	struct {
+> +		struct udphdr udp;
+> +		struct gtp1_header gtp;
+> +	} *hdr, _hdr;
 > +
-
-[ ... ]
-
-> +	if (act->rx_queue >= flow->priv->channels.params.num_channels) {
+> +	if (!dissector_uses_key(flow_dissector, FLOW_DISSECTOR_KEY_GTPU))
+> +		return;
+> +
+> +	hdr = __skb_header_pointer(skb, nhoff, sizeof(_hdr), data, hlen, &_hdr);
+> +	if (!hdr || hdr->udp.dest != htons(GTP1U_PORT))
+> +		return;
+> +
+> +	key_gtpu = skb_flow_dissector_target(flow_dissector,
+> +					     FLOW_DISSECTOR_KEY_GTPU,
+> +					     target_container);
+> +
+> +	key_gtpu->teid = hdr->gtp.tid;
 
 [Severity: Low]
-Is it safe to read flow->priv->channels.params.num_channels here without
-a lock?
+Should this check the GTPv1 header before treating hdr->gtp.tid as a TEID?
 
-mlx5e_setup_tc() registers the flower block with
-f->unlocked_driver_cb = true, so this path does not run under rtnl. It
-does not take priv->state_lock either.
+Here the only test is the UDP destination port. hdr->gtp.flags (version
+and PT bits) and hdr->gtp.type are never looked at. So any UDP packet sent
+to port 2152 has bytes 4-7 of its UDP payload stored in key_gtpu->teid. In
+the software path, such a packet can then match a TEID rule in flower.
 
-The writer is mlx5e_switch_priv_channels(). It copies the whole struct
-under state_lock and can roll the copy back:
+The kernel-doc for struct flow_dissector_key_gtpu describes the field as
+the "tunnel endpoint identifier of a GTP-U packet", but the parser does
+not check for that.
 
-	priv->channels = *new_chs;
-	...
-	if (preactivate) {
-		err = preactivate(priv, context);
-		if (err) {
-			priv->channels = *old_chs;
-			goto out;
-		}
-	}
+The in-tree GTP-U receiver checks the version before it trusts tid:
 
-Apart from the KCSAN data race report, the check can accept a rule against
-a channel count that never gets committed. Say ethtool -L moves from 4 to
-16 channels and then rolls back to 4 because preactivate failed. A rule
-with queue_mapping 10 could pass the check during that window. It would
-then point at the direct TIR of an inactive channel.
+drivers/net/gtp.c:gtp1u_udp_encap_recv() {
+    ...
+	if ((gtp1->flags >> 5) != GTP_V1)
+		return 1;
+    ...
+}
 
-The commit message covers a channel change that races with the check. It
-doesn't cover a count that is never committed. rtnl serializes ethtool
-ntuple rules against set_channels, but that doesn't apply here, and
-mlx5e_ethtool_set_channels() has no record of TC rx_queue rules.
+Other parsers in flow_dissector.c do the same kind of check. For example,
+__skb_flow_dissect_gre() bails out when gre_ver > 1, and the PPPoE path
+uses is_pppoe_ses_hdr_valid().
 
-Would doing the check under priv->state_lock, or at least annotating the
-read, keep it consistent with the committed channel state?
+Would it make sense to add a similar (hdr->gtp.flags >> 5) == GTP_V1 check
+here, and possibly a PT bit check as well?
 
-> +		NL_SET_ERR_MSG_MOD(extack, "RX queue index out of range");
-> +		return false;
-> +	}
-> +
-> +	return true;
+Packets that are not sent to port 2152, or whose header read fails, leave
+the TEID at zero. The later cls_flower patch in this series handles that
+case: fl_set_key_gtpu() requires ip_proto UDP and an exact dst_port of 2152.
+The remaining gap is a packet to port 2152 that is not GTPv1 or is
+truncated.
+
 > +}
 > +
-> +static int
-> +tc_act_parse_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
-> +		      const struct flow_action_entry *act,
-> +		      struct mlx5e_priv *priv,
-> +		      struct mlx5_flow_attr *attr)
-> +{
-> +	attr->nic_attr->rx_tirn = mlx5e_rx_res_get_tirn_direct(priv->rx_res,
-> +							       act->rx_queue);
 
-[Severity: Medium]
-The notes below the commit message say:
+[ ... ]
 
-  num_channels never exceeds the maximum channel count. Any value read is
-  a valid bound for the direct TIRs.
-
-The commit message also says "The rule always points to a valid one."
-Does the code actually guarantee this?
-
-The range check in tc_act_can_offload_rx_queue() is the only bound on
-act->rx_queue. act_skbedit accepts any u16 queue_mapping, and
-tcf_skbedit_offload_act_setup() passes it through unchanged.
-
-mlx5e_rx_res_get_tirn_direct() does no bounds check of its own:
-
-	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
-
-and res->channels has only max_nch entries:
-
-	res->channels = kvzalloc_objs(*res->channels, res->max_nch);
-
-The bound comes from a plain lockless load of a u16. The whole-struct copy
-in mlx5e_switch_priv_channels() writes that u16. Such a copy usually
-compiles to a memcpy (rep movsb on x86 with FSRM), which doesn't promise to
-write the two bytes of num_channels atomically.
-
-Take max_nch == 256 (MLX5E_MAX_NUM_CHANNELS) and ethtool -L going from 256
-to 128 channels. A torn read could see 0x0180 (384).
-
-Could an rx_queue in the range 256 to 383 then pass the check? If so,
-tc_act_parse_rx_queue() would read past the end of res->channels[] and
-program a garbage TIR number as the rule destination.
-
-This depends on the compiler emitting a non-atomic write for
-num_channels. That hasn't been confirmed in generated code.
-
-Would it help to also bound act->rx_queue by
-mlx5e_rx_res_get_max_nch(priv->rx_res) or priv->max_nch, or to do the
-check under priv->state_lock? Either would remove the reliance on a
-lockless read that is never torn.
-
-> +	attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
+> @@ -1648,6 +1674,11 @@ bool __skb_flow_dissect(const struct net *net,
+>  				       data, nhoff, hlen);
+>  		break;
+>  
+> +	case IPPROTO_UDP:
+> +		__skb_flow_dissect_gtpu(skb, flow_dissector, target_container,
+> +					data, nhoff, hlen);
+> +		break;
 > +
-> +	return 0;
-> +}
 
 [ ... ]
 
