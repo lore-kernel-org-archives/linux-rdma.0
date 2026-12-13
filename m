@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199056;
-	b=QTfvBFx+plSbsnDAELgu8qOZ3TgPb6KNQ+EYN0n56ystVZbHv9nO+QnU555d7AztCMQm
-	 DCxL/zfueN/ErZKkbJ4EkkEJE7UDtpYIkfXNwusqU7UeNb92kv8DKijY12RVKkjJ7cKhw
-	 HlIPw5jbs+e44dYPIgRettkG0DgJXku0mhUlTaeXJa9H/ijbne2YEFIM4Zr2HtDqrgNrg
-	 5dEpGVG69Iqt48QZPo1YUef5+uns/NB5XZD6IcmzjlD7evUxvMN3vxmf/4FxmBJmgqTMj
-	 A8oekeryb8iuwBVQGdE3dX/UsoaXxyEN8YtQiBvfR9mg4/wHYSEegRxUU8g35uLFo7A==
+	t=1797199790;
+	b=sWg2Wy3ghDf39rC2lyk3BbfoYo2b7pkRLg07PFGcqjJMHH+Nk+k5Q3ETg1p3a/BOrSsO
+	 FWtvG+nGP57D9umHo2jEQWuvKp3lDmW2nyP0xdtaM41OIOsyLfs+h2eGPmSQnMjZyLQZi
+	 prw8kQFZiU5WDN5VQEfcf2mnCBJEzZC6tZ0Al1SnStztdDdyk29VGgSFUpt4aSaNgHvti
+	 zcFd7/n9eJh/78zM81ofaO9mbCOahKSZyfTaZor4kl+0+5m4fvVxsaNex4+CNv1HkJPwz
+	 jF6J7o8kB++TNpQtxRfuUIIBel5NdCXcqNDECDyiljGiG+Q6Z9Nom4rqYQQia13WXYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199790;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=PATYgXrGxH39hnuqlZRKXiCLqca5EhMj1m1OauJMQ0Y=;
-	b=X+i3jk6nL5nLNrbuaJDVYkhTxtcevuLOrIk12lU2alWfRZcPMWmQAOalJE9XJ0RI1whp
-	 jd7WrQQPL/eENVTWwV9RKTjl7x+c2Y0D8xELGXXX+ONSuq5x9K7iLE7yB3T3IpY370JUy
-	 8jZPMD6yFIrB6urVkTmXQS2AlpLpMPcJHeWQDkvsxjf6D8SS/Ub+G4vt2N9DGbZNzzKt4
-	 s5jmIgS82oIjPav61Gsm6ZUf9MtSayjnITEleAoypnzsRgspa5789tWCvKA/dD4lW9Uot
-	 i0Np5/B06j/WiuJV/D26/dRj50vX2OAMCzwzc++PcA2yY0Q3uZwLLmuSRsrsfM1ayzg==
+	bh=uSuEAIxduqw42WtB8IjlhKdY5xOTdJxDPtIL2Qf+eZk=;
+	b=FWVnR9KJsPLHf/Gd3VsuV6+nB1ipG7N04mjVbQtlAjCTwed6ZVmPD+kIhFwRo+IsULRH
+	 2I+5mAXfXywBlkfNflc1L5y9w5Onxh/n8TSkaz65U+k9drbJijC4N12Czsizz4PYIbTUG
+	 z2CJZVZFix+/+fw535TVDtr5qlF7ZGbqI04ydfo5XPQVGauMP6J9OCtZHCCEpEM/fOIfh
+	 5D6YdQD/YSDAL1ztLxebaCzSEaVX5uKCw3ccDm5p/4SxTCIcL2tE+seWBu2xDiVUzaZAf
+	 A1r6SILnVEQ65vh27QO7AHo6FCKWSrhz9jBx8reyt/7Fy/YEL79qA8Mn2tiKVHXBd+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=my08VMME;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=QHeDDFlF;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75BA606A33A;
-	Sun, 13 Dec 2026 21:57:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D75BA606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A56606A31D;
+	Sun, 13 Dec 2026 22:09:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0A56606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=my08VMME
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=QHeDDFlF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797199047; bh=c+GvhEdkKyyIO61IreRUeJNCPeeRFO0ukBXnVILaf/Q=;
+	t=1797199787; bh=9s7eEf38Tnq26i+mhQg/CfcE25chLW3MsNz1cP2xnaE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=my08VMMESKy4uAaTfrvjAbHXPXOMix4u06FsmyNheby77wg8727Y2uCd5Ke4DvRYG
-	 SlYJPV5nDvTeQT87BpAi2Fnwpq7wI0cS9kGm/fNJJXOyzV6J2rBubFcVq1eOQt3kSO
-	 hjKiRNgb6syIhsRwHJOJ3vajzsNdEEkApeGiz93sdyj26zC1icc5mBz/ykFsyw7fOE
-	 JgU9iwV6/CWKbHnJa4bpw5FLQRi/+zCn8gJBEUpn6LqjKQGYNriPu4JNC6ILLOLpQR
-	 TKXkDwU7lprPAdE4xxNQ3Gssez3MfdRFiEEK513Ejc9UolvWNG7aAc0DMPyMfsXjVk
-	 CWngx8NbWH6OQ==
+	b=QHeDDFlFOOxhLj4tS6H9bymtE7Gi0C9jqYCI/PdVHtCsubLtY7gZtowQucv0SluzK
+	 gSXioZ/D/WVM9/rWkFWZEAyvYroQNhUVtPWetlV8Cp8jlGeIZym1ujdLat+hjvkqYZ
+	 WZQaRlTXEUV0PgjO7PbdZ/33lRTntQWbyfCcS3nHJGM0QDCXc2PmyTOCJMLhpFs/qV
+	 +vj0I5kvvJrynpi6J2SrUw9dUuG/AKZfZPJC0b8a+He1U+GKhaSw+wMVU30q36K73H
+	 XPhZYDDPmFcHwMSrCW+Ag5xcRs3636KCmbcX+fdks5r6EVFvfORBnENV4RaVMqFCAD
+	 oMqB1jL9ylhBQ==
 Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id CDB5F44C00D4;
-	Sun, 13 Dec 2026 22:57:25 +0100 (CET)
-Message-ID: <527e44f8-2fc6-45bb-9666-6faa4523ae0a@corp.free.fr>
-Date: Sun, 13 Dec 2026 22:57:24 +0100
+	by rcs.proxad.net (Postfix) with ESMTPSA id EBDCA44C011A;
+	Sun, 13 Dec 2026 23:09:45 +0100 (CET)
+Message-ID: <fce4d34e-7ffc-41cc-bcbf-dbf58ac2a6bf@corp.free.fr>
+Date: Sun, 13 Dec 2026 23:09:45 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -57,8 +57,7 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v4 1/6] net/mlx5e: TC, offload RX queue mapping
- in NIC flows
+Subject: Re: [PATCH net-next v4 2/6] net: flow_dissector: add a GTP-U TEID key
 To: netdev-bot+sashiko@kernel.org
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
@@ -68,11 +67,11 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
  shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261209160921.274900-2-acassen@corp.free.fr>
- <179718368185.3136.3779714325008982948@kernel.org>
+References: <20261209160921.274900-3-acassen@corp.free.fr>
+ <179718368375.3136.15203943544416167925@kernel.org>
 Content-Language: en-US
 From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <179718368185.3136.3779714325008982948@kernel.org>
+In-Reply-To: <179718368375.3136.15203943544416167925@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
@@ -80,100 +79,34 @@ Content-Transfer-Encoding: 7bit
 
 On 12/13/26 18:41, netdev-bot+sashiko@kernel.org wrote:
 > [Severity: Low]
-> Is it safe to read flow->priv->channels.params.num_channels here without
-> a lock?
+> Should this check the GTPv1 header before treating hdr->gtp.tid as a TEID?
 > 
-> mlx5e_setup_tc() registers the flower block with
-> f->unlocked_driver_cb = true, so this path does not run under rtnl. It
-> does not take priv->state_lock either.
+> Here the only test is the UDP destination port. hdr->gtp.flags (version
+> and PT bits) and hdr->gtp.type are never looked at. So any UDP packet sent
+> to port 2152 has bytes 4-7 of its UDP payload stored in key_gtpu->teid. In
+> the software path, such a packet can then match a TEID rule in flower.
 > 
-> The writer is mlx5e_switch_priv_channels(). It copies the whole struct
-> under state_lock and can roll the copy back:
+> The kernel-doc for struct flow_dissector_key_gtpu describes the field as
+> the "tunnel endpoint identifier of a GTP-U packet", but the parser does
+> not check for that.
 > 
-> 	priv->channels = *new_chs;
-> 	...
-> 	if (preactivate) {
-> 		err = preactivate(priv, context);
-> 		if (err) {
-> 			priv->channels = *old_chs;
-> 			goto out;
-> 		}
-> 	}
+> The in-tree GTP-U receiver checks the version before it trusts tid:
 > 
-> Apart from the KCSAN data race report, the check can accept a rule against
-> a channel count that never gets committed. Say ethtool -L moves from 4 to
-> 16 channels and then rolls back to 4 because preactivate failed. A rule
-> with queue_mapping 10 could pass the check during that window. It would
-> then point at the direct TIR of an inactive channel.
+> drivers/net/gtp.c:gtp1u_udp_encap_recv() {
+>      ...
+> 	if ((gtp1->flags >> 5) != GTP_V1)
+> 		return 1;
+>      ...
+> }
 > 
-> The commit message covers a channel change that races with the check. It
-> doesn't cover a count that is never committed. rtnl serializes ethtool
-> ntuple rules against set_channels, but that doesn't apply here, and
-> mlx5e_ethtool_set_channels() has no record of TC rx_queue rules.
+> Other parsers in flow_dissector.c do the same kind of check. For example,
+> __skb_flow_dissect_gre() bails out when gre_ver > 1, and the PPPoE path
+> uses is_pppoe_ses_hdr_valid().
 > 
-> Would doing the check under priv->state_lock, or at least annotating the
-> read, keep it consistent with the committed channel state?
+> Would it make sense to add a similar (hdr->gtp.flags >> 5) == GTP_V1 check
+> here, and possibly a PT bit check as well?
 
 
-v5 will read netdev->real_num_rx_queues with READ_ONCE(). That annotates 
-the read.
-
-The window remains. mlx5e_num_channels_changed() raises 
-real_num_rx_queues before mlx5e_update_tc_and_tx_queues() and sets it 
-back when that call fails. A rule checked in between points at a channel
-that does not come up. Its traffic is dropped, as when the channel of a
-rule goes away. state_lock would close this window, but the count can
-still drop right after the check, with the same result. The v5 notes
-will cover this case.
-
-
-
-> [Severity: Medium]
-> The notes below the commit message say:
-> 
->    num_channels never exceeds the maximum channel count. Any value read is
->    a valid bound for the direct TIRs.
-> 
-> The commit message also says "The rule always points to a valid one."
-> Does the code actually guarantee this?
-> 
-> The range check in tc_act_can_offload_rx_queue() is the only bound on
-> act->rx_queue. act_skbedit accepts any u16 queue_mapping, and
-> tcf_skbedit_offload_act_setup() passes it through unchanged.
-> 
-> mlx5e_rx_res_get_tirn_direct() does no bounds check of its own:
-> 
-> 	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
-> 
-> and res->channels has only max_nch entries:
-> 
-> 	res->channels = kvzalloc_objs(*res->channels, res->max_nch);
-> 
-> The bound comes from a plain lockless load of a u16. The whole-struct copy
-> in mlx5e_switch_priv_channels() writes that u16. Such a copy usually
-> compiles to a memcpy (rep movsb on x86 with FSRM), which doesn't promise to
-> write the two bytes of num_channels atomically.
-> 
-> Take max_nch == 256 (MLX5E_MAX_NUM_CHANNELS) and ethtool -L going from 256
-> to 128 channels. A torn read could see 0x0180 (384).
-> 
-> Could an rx_queue in the range 256 to 383 then pass the check? If so,
-> tc_act_parse_rx_queue() would read past the end of res->channels[] and
-> program a garbage TIR number as the rule destination.
-> 
-> This depends on the compiler emitting a non-atomic write for
-> num_channels. That hasn't been confirmed in generated code.
-> 
-> Would it help to also bound act->rx_queue by
-> mlx5e_rx_res_get_max_nch(priv->rx_res) or priv->max_nch, or to do the
-> check under priv->state_lock? Either would remove the reliance on a
-> lockless read that is never torn.
-
-Not in v4. v5 will check netdev->real_num_rx_queues with READ_ONCE()
-instead. It is an unsigned int and no struct copy writes it. mlx5e only
-sets it to a channel count, and mlx5e_attach_netdev() caps that count at
-max_nch before TC can add a rule. Every value read is then a valid bound
-for res->channels.
-
-
-
+v5 will check the version like gtp1u_udp_encap_recv(). It will not check
+PT, like that function. GTP' runs on port 3386. The selftest will also
+send a header with another version.
