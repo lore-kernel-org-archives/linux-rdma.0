@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183685;
-	b=GIFkxIZ8TiFEpi5LTbJtYx7QhibkJhYJJmQQnIPikgqR+JO44Chy7qAE33P6f3ZrdfSm
-	 ucwqxxNd3NmGwbPHurjZ7d2HS67kDl2EntgRrHumzc4SjAmRG+mbMIjgPuebF0Pzd7Y1r
-	 8g5456dDWn+gWth0Du49luXMxm3DCVhX/G5F/w+Egi55lfxZ2P+jZCn6PxY/Aw2Q61qC3
-	 mUNsS0Q/TumlXNkOFAZFif6F3nwJi5xuFOBYfl5zHxRvUZWO1UzWMXtKbocxCFpVkKDBu
-	 Y9e40jTXtwOT2un5BfEtMS0AjuLhNhalRn+9eR3TDO/hJaGbMhgZoVCJb/cYIYCAh1A==
+	t=1797183687;
+	b=0SYKMsQeR7ETs2Y2/41Zebs7O7rqTlHRw9mlJDmXCVqXsfd5C/kArkBTrWvXtYSGCN0/
+	 fWQlaDKuN7XcKt5KKk+BXVnMoevwSJbRjiBYKAEOZk+HX3ayJFBpJWDYHjXxbT0m4gvNO
+	 z3HZbJI+PfaHTCK6oHDANjtO3q++zBAD/GNge/mOqbOwWayhaioQXnLzhvYZOx/yG3pej
+	 WLNWDkTDIzDvlfoFWbTH2PDkKSJkYz95G2yfUEzrex2orxNtlfbNe4WbQPRkmpwAqRGmP
+	 1P5d3brdjf6rAxa3tw63HM4MIGMIdtbqIrnmONIUH22D2UhIsOrqFjyNdk5Mvrx63GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183687;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=QFt84uBMHnupRLNTcQXmJbHJygz5cU4MiE9u3ipxM34=;
-	b=miRcX/g6BLN10v6Hi9o6UI0flftB7+jXtfFU9IdanUK2VJK5NXUkfd9U+TaJVsCJ80Oo
-	 79Z3pFtJGhKAGSKM8OGX3lLGVb2MMfppclDmDA9RStM43s6oLPluJ+YjQQLlAjKC1LMOY
-	 utu1EEesr/ar9zUacOX0advbhDCaK915C7Vd/TBgkpggcuauM7X1PHEWopRkzCu5Wq4I5
-	 Vu7lDAEU6mQBpmetHF6hw3BY3wiU1oDy6+NhbyLxPlYtPaCRmxJzP4SMB3E+dFtkbCdQ9
-	 RWEceoY0VVbLcrEgzJfqo5FWh+06UtxSZMSoOvx1620iQze1+6OVa8l5HMkgT5XLmcA==
+	bh=oA9dmIBN3NTOK+YDZJ8XzdypNEkPVEjlXY3ttHzkUXc=;
+	b=itWUntXb+/5bTtQM2cEsNhZGcQnr1aFH71adVGu9nkYz3GCJDAOJvBHpXdKpZwt3wbod
+	 ster11NJ/MiRCpgeZnmQ/4jnGhx8k720FDkRgy3bBk4TWvBIxoX0umNAIsWQtdw77jsBx
+	 IOnQ0X1CjhDgwtVHqnwA0EfkMx2KzsE90ZuWIlsAftFxm1rwps/DIlgPlc5ztpJVkI7g6
+	 y5Eg5qQZsfvWvQBN5NC5V9IdtM7n43x+aMls+325Q6WB/X9Y0mhkGyYI1v4xxZWHSvqZ1
+	 Hn4A7Dk+gooZ5WqD7iAMGA4UCjOTK0qxOwWN6jdkpa7ZSvAh4OTXyFQjgjiImgKK6uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2WYHxj7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajG6OCg3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C81606A31D;
-	Sun, 13 Dec 2026 17:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99743606A327;
+	Sun, 13 Dec 2026 17:41:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2WYHxj7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331FB1F01566;
-	Sun, 13 Dec 2026 17:41:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajG6OCg3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31C621F01565;
+	Sun, 13 Dec 2026 17:41:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183685;
-	bh=QFt84uBMHnupRLNTcQXmJbHJygz5cU4MiE9u3ipxM34=;
+	s=k20260515; t=1797183687;
+	bh=oA9dmIBN3NTOK+YDZJ8XzdypNEkPVEjlXY3ttHzkUXc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P2WYHxj71v+cj5DZyd2NMgCK7xvTCiSDoZLmabo/GoZ9zIyc9JCSIXjfLRZ4IIZDK
-	 +IXpPWJH4kxzAuWjGvr7NmWCeIZQGOK75y4FG+UG3BZOkYPaB+2N31bWPuY9tsAkWm
-	 p6Jj6hi79tnkFhVyQ03wioCA4s1wnABbc0WEl7knzRijkefwadU4KDVv9iCmqJR+/x
-	 J25Ubrzw+nICkCXydM5y9rUJ/XMfwppISfbMYuNucRoVjUEQvWW12PqimcsnJ1QM1F
-	 gCU4I4q9cVdENqt+pw62bRQmfSOR1bLiQmedxY2JaJA2uvM9+YtoHSnImaDG2Tg1zG
-	 jnGw/WR9mYqgQ==
-Subject: Re: [PATCH net-next v4 2/6] net: flow_dissector: add a GTP-U TEID key
+	b=ajG6OCg37t1SbqUKIkPzXlAZEnLuiMZ4GePhMWI0kWxFgHDuN1y181vbMTtNDLQmk
+	 7Vi4a44uLZklMwEv8yo+777mUyPoRDJX0sb382bJsADcOm2ilJt30s8jefN1UKQHG8
+	 jYpzdN5nTgQntkFH8oHpXpmDhLZDjJgvpj2PJEU+4CVgAmnb3fge+9xwkkSpJ253m/
+	 3bVegu5XFQEpqmldhJIG/OHVJBo+AC1KwUOgPgRbKSnoJZT6YXJtOypr/3zzE9eGaa
+	 EFJu6CjJk5+qcKQhKw24ZSIB1H4b4toE8Hrl58nrLqh2xCJMHv/+/6yi4SAWEAwpGa
+	 B8+Y1m4UwY6eA==
+Subject: Re: [PATCH net-next v4 4/6] selftests: forwarding: tc_flower: test
+ the GTP-U TEID key
 From: netdev-bot+sashiko@kernel.org
 To: acassen@corp.free.fr
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
@@ -51,11 +52,11 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
  shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 13 Dec 2026 17:41:23 +0000
-Message-ID: <179718368375.3136.15203943544416167925@kernel.org>
-In-Reply-To: <20261209160921.274900-3-acassen@corp.free.fr>
-References: <20261209160921.274900-3-acassen@corp.free.fr>
-X-sashiko-severity: Low
+Date: Sun, 13 Dec 2026 17:41:25 +0000
+Message-ID: <179718368578.3136.11518995470649365076@kernel.org>
+In-Reply-To: <20261209160921.274900-5-acassen@corp.free.fr>
+References: <20261209160921.274900-5-acassen@corp.free.fr>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,125 +69,133 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] __skb_flow_dissect_gtpu() in net/core/flow_dissector.c accepts
-  any UDP packet sent to destination port 2152 as GTP-U.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In match_gtpu_teid_test()
+  (tools/testing/selftests/net/forwarding/tc_flower.sh), the feature…
+- [Low] selftests: forwarding: missing handle 101 cleanup in
+  match_gtpu_teid_test()
 
 --
 
-net: flow_dissector: add a GTP-U TEID key
+selftests: forwarding: tc_flower: test the GTP-U TEID key
 
-This commit adds a flow dissector key, FLOW_DISSECTOR_KEY_GTPU, that holds
-the GTP-U TEID. The new __skb_flow_dissect_gtpu() reads the TEID from the
-GTP-U header of UDP packets sent to destination port 2152. It also adds a
-flow_rule_match_gtpu() helper for drivers.
+This adds match_gtpu_teid_test() to tc_flower.sh. It checks that a masked
+TEID filter matches a TEID inside the block and not one outside it. It also
+checks that a TEID key without UDP destination port 2152 is refused, and it
+runs a probe filter first so the test is skipped when tc or the kernel lacks
+the key.
 
-> diff --git a/include/net/flow_dissector.h b/include/net/flow_dissector.h
-> index ced79dc8e8560..8e5ec30e204d3 100644
-> --- a/include/net/flow_dissector.h
-> +++ b/include/net/flow_dissector.h
-> @@ -322,6 +322,14 @@ struct flow_dissector_key_ipsec {
->  	__be32 spi;
->  };
->  
-> +/**
-> + * struct flow_dissector_key_gtpu - GTP-U header key
-> + * @teid: tunnel endpoint identifier of a GTP-U packet
-> + */
-> +struct flow_dissector_key_gtpu {
-> +	__be32 teid;
-> +};
+> diff --git a/tools/testing/selftests/net/forwarding/tc_flower.sh b/tools/testing/selftests/net/forwarding/tc_flower.sh
+> index b58909a931129..9fbfb8b29deb3 100755
+> --- a/tools/testing/selftests/net/forwarding/tc_flower.sh
+> +++ b/tools/testing/selftests/net/forwarding/tc_flower.sh
 
 [ ... ]
 
-> diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
-> index 1be6c739e3c71..f6233524865af 100644
-> --- a/net/core/flow_dissector.c
-> +++ b/net/core/flow_dissector.c
-
-[ ... ]
-
-> @@ -273,6 +274,31 @@ static void __skb_flow_dissect_l2tpv3(const struct sk_buff *skb,
->  	key_l2tpv3->session_id = hdr->session_id;
+> @@ -280,6 +281,63 @@ match_vlan_test()
+>  	log_test "VLAN match ($tcflags)"
 >  }
 >  
-> +static void __skb_flow_dissect_gtpu(const struct sk_buff *skb,
-> +				    struct flow_dissector *flow_dissector,
-> +				    void *target_container, const void *data,
-> +				    int nhoff, int hlen)
+> +match_gtpu_teid_test()
 > +{
-> +	struct flow_dissector_key_gtpu *key_gtpu;
-> +	struct {
-> +		struct udphdr udp;
-> +		struct gtp1_header gtp;
-> +	} *hdr, _hdr;
+> +	local ret
 > +
-> +	if (!dissector_uses_key(flow_dissector, FLOW_DISSECTOR_KEY_GTPU))
-> +		return;
+> +	RET=0
 > +
-> +	hdr = __skb_header_pointer(skb, nhoff, sizeof(_hdr), data, hlen, &_hdr);
-> +	if (!hdr || hdr->udp.dest != htons(GTP1U_PORT))
-> +		return;
+> +	# The test only needs the software match
+> +	if [[ $tcflags == "skip_sw" ]]; then
+> +		return 0
+> +	fi
 > +
-> +	key_gtpu = skb_flow_dissector_target(flow_dissector,
-> +					     FLOW_DISSECTOR_KEY_GTPU,
-> +					     target_container);
+> +	# An old tc refuses the key and an old kernel drops it
+> +	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
+> +		$tcflags ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 \
+> +		action drop 2> /dev/null
+> +	tc filter show dev $h2 ingress pref 1 | grep -q "gtpu_teid 256/0xf00"
+> +	ret=$?
+> +	tc filter del dev $h2 ingress protocol ip pref 1 handle 101 flower \
+> +		2> /dev/null
+> +	if [[ $ret -ne 0 ]]; then
+> +		echo "SKIP: tc or the kernel lacks the GTP-U TEID key"
+> +		return 0
+> +	fi
+
+[Severity: Medium]
+
+Can this probe tell a missing feature apart from a broken one?
+
+The probe ignores the exit status of its tc filter add and throws away its
+stderr. Only the grep on the tc filter show output decides whether the test
+runs or is skipped. Three different cases end up on the same path:
+
+  - an old tc that rejects the gtpu_teid keyword
+  - an old kernel that ignores the unknown attribute
+  - a regression in the new kernel code, for example fl_set_key_gtpu()
+    wrongly rejecting a valid filter, or fl_dump_key() no longer dumping
+    TCA_FLOWER_KEY_GTPU_TEID and TCA_FLOWER_KEY_GTPU_TEID_MASK
+
+In the third case, wouldn't the test report a skip instead of a failure?
+
+The probe also expects iproute2 to print the masked key as exactly
+"gtpu_teid 256/0xf00". The kernel only dumps the raw attributes, and the
+commit message does not give a minimum iproute2 version. If the printed
+format is different, would the test be skipped on every run?
+
+Both the skip_sw early return and this skip return 0 without calling
+log_test() or log_test_skip(). tests_run() ignores the return value of each
+test, and EXIT_STATUS only changes inside log_test(). As a result, no
+"TEST: ... [SKIP]" line is printed and ksft_skip never reaches the exit
+status. Would something like this work instead?
+
+	log_test_skip "GTP-U TEID match ($tcflags)"
+	return 0
+
+The check_tc_mpls_support() and check_tc_erspan_support() helpers in
+forwarding/lib.sh also just echo SKIP, so the silent skip follows an
+existing convention. Two things are new in this patch: the probe relies on
+the dumped text, and kernel regressions get reported as a skip.
+
 > +
-> +	key_gtpu->teid = hdr->gtp.tid;
+> +	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
+> +		$tcflags ip_proto udp gtpu_teid 300 action drop 2> /dev/null
+> +	check_fail $? "Accepted a TEID without UDP destination port 2152"
 
 [Severity: Low]
-Should this check the GTPv1 header before treating hdr->gtp.tid as a TEID?
+What happens here if the negative check does not hold? Suppose a
+kernel regression lets cls_flower accept gtpu_teid without UDP
+destination port 2152.
 
-Here the only test is the UDP destination port. hdr->gtp.flags (version
-and PT bits) and hdr->gtp.type are never looked at. So any UDP packet sent
-to port 2152 has bytes 4-7 of its UDP payload stored in key_gtpu->teid. In
-the software path, such a packet can then match a TEID rule in flower.
+check_fail() only records the failure in RET and then returns. The
+unmasked gtpu_teid 300 filter therefore stays installed at pref 1
+handle 101.
 
-The kernel-doc for struct flow_dissector_key_gtpu describes the field as
-the "tunnel endpoint identifier of a GTP-U packet", but the parser does
-not check for that.
+The next tc filter add uses the same pref and handle. tc sets
+NLM_F_CREATE | NLM_F_EXCL, so tc_new_tfilter() rejects it with -EEXIST
+("Filter already exists") and the masked 256/0xf00 rule is never
+installed.
 
-The in-tree GTP-U receiver checks the version before it trusts tid:
+The test is already marked as failed at that point, so this is not a
+false pass. But the cleanup does not hold up in that case:
 
-drivers/net/gtp.c:gtp1u_udp_encap_recv() {
-    ...
-	if ((gtp1->flags >> 5) != GTP_V1)
-		return 1;
-    ...
-}
+  - the later tc_check_packets calls on handle 101 run against the
+    gtpu_teid 300 rule instead of the 256/0xf00 one
+  - the output gets an extra RTNETLINK error, which hides the real
+    cause of the failure
 
-Other parsers in flow_dissector.c do the same kind of check. For example,
-__skb_flow_dissect_gre() bails out when gre_ver > 1, and the PPPoE path
-uses is_pppoe_ses_hdr_valid().
-
-Would it make sense to add a similar (hdr->gtp.flags >> 5) == GTP_V1 check
-here, and possibly a PT bit check as well?
-
-Packets that are not sent to port 2152, or whose header read fails, leave
-the TEID at zero. The later cls_flower patch in this series handles that
-case: fl_set_key_gtpu() requires ip_proto UDP and an exact dst_port of 2152.
-The remaining gap is a packet to port 2152 that is not GTPv1 or is
-truncated.
-
-> +}
-> +
-
-[ ... ]
-
-> @@ -1648,6 +1674,11 @@ bool __skb_flow_dissect(const struct net *net,
->  				       data, nhoff, hlen);
->  		break;
->  
-> +	case IPPROTO_UDP:
-> +		__skb_flow_dissect_gtpu(skb, flow_dissector, target_container,
-> +					data, nhoff, hlen);
-> +		break;
-> +
+Would it make sense to delete pref 1 handle 101 right after the
+negative check, with stderr discarded as the probe already does?
+Another option is a separate handle for the negative filter, removed if
+the add unexpectedly succeeds.
 
 [ ... ]
 
