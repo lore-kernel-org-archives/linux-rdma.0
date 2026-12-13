@@ -1,93 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.147.53.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797194276;
-	b=iw0/ILorBqe3+iVgPhCNObt/28K02A8Mw0tYqPkgUWJGmhfZPQvyO9egXJ0z5a7szdyq
-	 OJkJG8sib7XeZ1aUJE+hQCg7BTG5yeXeODwQ2vQTbYzlwlBClkIVlM0+sari1dBrWDHK3
-	 1idv8jjjkdSw76XyBvXv4TBiq1aFYz4Xf/5IjSyl5GgXKrYXIvVZbqhz4h0cxFFhly1CB
-	 N450BcW+LruEt5QuS5lvIDtqqXU5nXqJKHb9c/mjym4vutZ/Tv6vTBHr5EEb+XdXS+w7p
-	 Lq4Fc/Oe6MaO1MWdMj8UZRAtMcV9/PsALfKfVuQjlsX9gjhaQSMJb5Ife7nzrvdZb1A==
+	t=1797199056;
+	b=QTfvBFx+plSbsnDAELgu8qOZ3TgPb6KNQ+EYN0n56ystVZbHv9nO+QnU555d7AztCMQm
+	 DCxL/zfueN/ErZKkbJ4EkkEJE7UDtpYIkfXNwusqU7UeNb92kv8DKijY12RVKkjJ7cKhw
+	 HlIPw5jbs+e44dYPIgRettkG0DgJXku0mhUlTaeXJa9H/ijbne2YEFIM4Zr2HtDqrgNrg
+	 5dEpGVG69Iqt48QZPo1YUef5+uns/NB5XZD6IcmzjlD7evUxvMN3vxmf/4FxmBJmgqTMj
+	 A8oekeryb8iuwBVQGdE3dX/UsoaXxyEN8YtQiBvfR9mg4/wHYSEegRxUU8g35uLFo7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194276;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Envelope-Sender:
-	 X-RUB-Notes:Received:X-Virus-Status:X-Virus-Scanned:Received:Received:
-	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:Content-Type:Content-ID:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=taodEtf1lEVc6J0vfHdzDP1ssQCeFpayTpzJzdGd9pw=;
-	b=fQJ9GAtZlOfQXkojKXkPoZuZscmSdlxkqhYySk2feB0I1KS6C9DmjMULJuFOjydr77FH
-	 w7nPjd0VeNfbQbBMKMsQsswBPl4Geo8egVWgyjXG6R8kX/2yvnAXRbEuM+tZhlvgtEar2
-	 m8DVA9mq36QMnTLoL5vrSJI9fwHZgedzozJav8rTA9rIcITGu8uSHnIBGWs7DhcJ4QHXd
-	 82SLmjzkMKeDawpFkDjDoqc7LK9ljHMSjgNa6689HOpZPtGiZGGStCAbaafe03FmYqiPq
-	 eDj5JwQ310wdiFhS1sxQk8WNvYYO0Oad3DQgzBB/BDFwWljoZXDZGPrr++v+ai1f5mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199056;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PATYgXrGxH39hnuqlZRKXiCLqca5EhMj1m1OauJMQ0Y=;
+	b=X+i3jk6nL5nLNrbuaJDVYkhTxtcevuLOrIk12lU2alWfRZcPMWmQAOalJE9XJ0RI1whp
+	 jd7WrQQPL/eENVTWwV9RKTjl7x+c2Y0D8xELGXXX+ONSuq5x9K7iLE7yB3T3IpY370JUy
+	 8jZPMD6yFIrB6urVkTmXQS2AlpLpMPcJHeWQDkvsxjf6D8SS/Ub+G4vt2N9DGbZNzzKt4
+	 s5jmIgS82oIjPav61Gsm6ZUf9MtSayjnITEleAoypnzsRgspa5789tWCvKA/dD4lW9Uot
+	 i0Np5/B06j/WiuJV/D26/dRj50vX2OAMCzwzc++PcA2yY0Q3uZwLLmuSRsrsfM1ayzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ruhr-uni-bochum.de;
-	spf=pass smtp.mailfrom=ruhr-uni-bochum.de;
-	dkim=pass header.d=ruhr-uni-bochum.de header.i=@ruhr-uni-bochum.de header.a=rsa-sha256 header.s=mail-2024 header.b=P85hQyc2;
-	arc=none smtp.remote-ip=134.147.53.149
-Received: from out1.mail.ruhr-uni-bochum.de (out1.mail.ruhr-uni-bochum.de [134.147.53.149])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=my08VMME;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8393606A327
-	for <linux-rdma@vger.kernel.org>; Sun, 13 Dec 2026 20:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8393606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ruhr-uni-bochum.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ruhr-uni-bochum.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75BA606A33A;
+	Sun, 13 Dec 2026 21:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D75BA606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ruhr-uni-bochum.de header.i=@ruhr-uni-bochum.de header.a=rsa-sha256 header.s=mail-2024 header.b=P85hQyc2
-Received: from mx1.mail.ruhr-uni-bochum.de (localhost [127.0.0.1])
-	by out1.mail.ruhr-uni-bochum.de (Postfix mo-ext) with ESMTP id 4jnZr73Cqbz8SMC;
-	Sun, 13 Dec 2026 21:37:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ruhr-uni-bochum.de;
-	s=mail-2024; t=1797194263;
-	bh=taodEtf1lEVc6J0vfHdzDP1ssQCeFpayTpzJzdGd9pw=;
-	h=From:To:CC:Subject:Date:From;
-	b=P85hQyc26uhe9YwR1EN59Dr5b0ZHSxvNOSZl5FhkgKxojw8tU+btFFSfplcUFlWtM
-	 zaWCO+EqoZsg3Y+1aeowQbug88OOYEWU7DoDZXFlsv+TLuF8vF03Xa2TasFD8kLzGX
-	 mPOnLvCFW3CiMyjKLgj6CDg1ONFMYJ8UXSpFhGCil8T0pHtnEIiXGpmSK5QKimbMkj
-	 tqLpgfh1n9EijV2UcC3f5J7jFtPtqW9Vn6K9s8HDNON/aPhGlYrCpoabpSlSpGB3rc
-	 /cKTFPb0gwi3IplVZAVAcaayJfjltYQzlGhYEfkBWEYuJZUgmBLgoke4H3GZR1jLNg
-	 ECnGshKMs0prg==
-Received: from out1.mail.ruhr-uni-bochum.de (localhost [127.0.0.1])
-	by mx1.mail.ruhr-uni-bochum.de (Postfix idis) with ESMTP id 4jnZr71lZjz8SP3;
-	Sun, 13 Dec 2026 21:37:43 +0100 (CET)
-X-Envelope-Sender: <Robert.Externbrink@ruhr-uni-bochum.de>
-X-RUB-Notes: Internal origin=IPv6:2a05:3e00:c:100f:134:147:179:218
-Received: from mail.exchange.ruhr-uni-bochum.de (ex24srv-2.ruhr-uni-bochum.de [IPv6:2a05:3e00:c:100f:134:147:179:218])
-	by out1.mail.ruhr-uni-bochum.de (Postfix mi-int) with ESMTPS id 4jnZr52M2gz8SKN;
-	Sun, 13 Dec 2026 21:37:40 +0100 (CET)
-X-Virus-Status: Clean
-X-Virus-Scanned: clamav-milter 1.5.2 at mx1.mail.ruhr-uni-bochum.de
-Received: from ex24srv-2.ruhr-uni-bochum.de (134.147.179.218) by
- ex24srv-2.ruhr-uni-bochum.de (134.147.179.218) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 21:37:40 +0100
-Received: from ex24srv-2.ruhr-uni-bochum.de ([fe80::9cff:78ed:d8d8:1426]) by
- ex24srv-2.ruhr-uni-bochum.de ([fe80::9cff:78ed:d8d8:1426%14]) with mapi id
- 15.02.2562.058; Sun, 13 Dec 2026 21:37:40 +0100
-From: "Externbrink, Robert" <Robert.Externbrink@ruhr-uni-bochum.de>
-To: "dennis.dalessandro@cornelisnetworks.com"
-	<dennis.dalessandro@cornelisnetworks.com>, "m.szyprowski@samsung.com"
-	<m.szyprowski@samsung.com>, "robin.murphy@arm.com" <robin.murphy@arm.com>
-CC: "jgg@ziepe.ca" <jgg@ziepe.ca>, "leon@kernel.org" <leon@kernel.org>,
-	"david@kernel.org" <david@kernel.org>, "linux-rdma@vger.kernel.org"
-	<linux-rdma@vger.kernel.org>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: [REGRESSION] RDMA/hfi1: eager receive mmap fails on Omni-Path 100
-Thread-Topic: [REGRESSION] RDMA/hfi1: eager receive mmap fails on Omni-Path
- 100
-Thread-Index: AQHdi0HMdAA4/L2VO0KWtb3SJ4FqtA==
-Date: Sun, 13 Dec 2026 20:37:40 +0000
-Message-ID: <da03982e-a091-4097-b431-f980e271d0e7@rub.de>
-Accept-Language: de-DE, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <13CEAA1682733645ADA78E9607DFF3E8@ruhr-uni-bochum.de>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=my08VMME
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797199047; bh=c+GvhEdkKyyIO61IreRUeJNCPeeRFO0ukBXnVILaf/Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=my08VMMESKy4uAaTfrvjAbHXPXOMix4u06FsmyNheby77wg8727Y2uCd5Ke4DvRYG
+	 SlYJPV5nDvTeQT87BpAi2Fnwpq7wI0cS9kGm/fNJJXOyzV6J2rBubFcVq1eOQt3kSO
+	 hjKiRNgb6syIhsRwHJOJ3vajzsNdEEkApeGiz93sdyj26zC1icc5mBz/ykFsyw7fOE
+	 JgU9iwV6/CWKbHnJa4bpw5FLQRi/+zCn8gJBEUpn6LqjKQGYNriPu4JNC6ILLOLpQR
+	 TKXkDwU7lprPAdE4xxNQ3Gssez3MfdRFiEEK513Ejc9UolvWNG7aAc0DMPyMfsXjVk
+	 CWngx8NbWH6OQ==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id CDB5F44C00D4;
+	Sun, 13 Dec 2026 22:57:25 +0100 (CET)
+Message-ID: <527e44f8-2fc6-45bb-9666-6faa4523ae0a@corp.free.fr>
+Date: Sun, 13 Dec 2026 22:57:24 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -97,36 +56,124 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v4 1/6] net/mlx5e: TC, offload RX queue mapping
+ in NIC flows
+To: netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
+ donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261209160921.274900-2-acassen@corp.free.fr>
+ <179718368185.3136.3779714325008982948@kernel.org>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <179718368185.3136.3779714325008982948@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-SGkgRGVubmlzLCBNYXJlaywgUm9iaW4gYW5kIGFsbCwNCg0KT24gdHdvIHg4Ni02NCBob3N0cyB3
-aXRoIENvcm5lbGlzIE5ldHdvcmtzIE9tbmktUGF0aCAxMDAgYWRhcHRlcnMNCihzaW5nbGUgcG9y
-dCwgUENJZSB4MTYpLCB3ZSBzZWUgbW1hcCgpIGZhaWwgd2l0aCBFSU5WQUwgZm9yIHRoZSBIRkkx
-IA0KZWFnZXIgcmVjZWl2ZSBidWZmZXIuIFRoaXMgcHJldmVudHMgYm90aCBPUFggYW5kIFBTTTIg
-ZnJvbSBpbml0aWFsaXppbmcuDQoNClRoZSBhZmZlY3RlZCBrZXJuZWwgaXMgRmVkb3JhIDcuMy44
-LTMwMC5mYzQ1Lng4Nl82NCB3aXRoIGlvbW11PXB0Lg0KVGhlIHNhbWUgb3BlcmF0aW9uIHdvcmtl
-ZCBvbiBvbmUgb2YgdGhlc2UgaG9zdHMgd2l0aCBhbiBFTDktYmFzZWQNCjUuMTQga2VybmVsLiBS
-ZWJ1aWxkaW5nIHRoZSB1bm1vZGlmaWVkIDcuMy44IEhGSTEgZHJpdmVyIGRpZCBub3QNCmNoYW5n
-ZSB0aGUgcmVzdWx0Lg0KDQpXZSBjYW4gcmVwcm9kdWNlIHRoaXMgYXMgYW4gdW5wcml2aWxlZ2Vk
-IHVzZXIgd2l0aG91dCBNUEkgb3INCmxpYmZhYnJpYy4gQWZ0ZXIgYXNzaWduaW5nIGEgY29udGV4
-dCBhbmQgcXVlcnlpbmcgSEZJMV9JT0NUTF9DVFhUX0lORk8NCmFuZCBIRkkxX0lPQ1RMX1VTRVJf
-SU5GTywgd2UgbWFwIHRoZSByZWNlaXZlIGJ1ZmZlcnMgd2l0aCBQUk9UX1JFQUQNCmFuZCBNQVBf
-U0hBUkVELiBUaGUgMjU2IEtpQiBoZWFkZXIgcXVldWUgbWFwcyBzdWNjZXNzZnVsbHkuIFRoZSA4
-IE1pQg0KZWFnZXIgbWFwcGluZyBhdCByY3ZlZ3JfYnVmYmFzZSAoMzIgeCAyNTYgS2lCKSBmYWls
-cyB3aXRoIEVJTlZBTCwNCndpdGggYW5kIHdpdGhvdXQgTUFQX0xPQ0tFRC4NCg0KSEZJMSB0ZW1w
-b3JhcmlseSBuYXJyb3dzIHRoZSBzYW1lIFZNQSBmb3IgZWFjaCBETUEgYWxsb2NhdGlvbi4gV2l0
-aA0KdGhlIFBGTiB0cmFja2luZyBpbnRyb2R1Y2VkIGJ5IGY4ZTk3NjEzZmVkMiwgdGhlIHNlY29u
-ZCBmdWxsLVZNQQ0KcmVtYXAgZW5jb3VudGVycyB0aGUgZmlyc3QgbWFwcGluZydzIHRyYWNraW5n
-IGNvbnRleHQuIEEgUUVNVSBQQ0kNCnRlc3QgcmVwcm9kdWNlcyB0aGUgZmFpbHVyZSBvbiB0aGUg
-c2Vjb25kIGFsbG9jYXRpb24gd2l0aCBkaXJlY3QgRE1BDQphbmQgSU9NTVUgcGFzc3Rocm91Z2gu
-IFRyYW5zbGF0ZWQgSU9NTVUgRE1BIHdvcmtlZCBpbiB0aGF0IHRlc3QuDQpXZSBpZGVudGlmaWVk
-IHRoZSBjb21taXQgYnkgc291cmNlIGNvbXBhcmlzb24gYW5kIHJlcHJvZHVjdGlvbi4NCldlIGhh
-dmUgbm90IGRvbmUgYSBoYXJkd2FyZSBiaXNlY3Rpb24uDQoNCldlIGhhdmUgYSB0d28tcGF0Y2gg
-UkZDIHRoYXQga2VlcHMgdGhlIFZNQSBpbnRhY3QgYW5kIG1hcHMgZWFjaA0KY29tcGxldGUgY29o
-ZXJlbnQgYWxsb2NhdGlvbiBhdCBpdHMgb3duIGFkZHJlc3MuIFdvdWxkIHlvdSBwcmVmZXIgYQ0K
-Y29tbW9uIERNQSBoZWxwZXIgZm9yIHRoaXMgb3Igc2VwYXJhdGUgRE1BIGJhY2tlbmQgb3BlcmF0
-aW9ucz8gV2hpY2gNCnRyZWUgd291bGQgYmUgdGhlIGJlc3QgZml0IGZvciB0aGUgc2VyaWVzPw0K
-DQpUaGUgcHJvcG9zZWQgcGFpciB3YXMgdGVzdGVkIHdpdGggYSB2aXJ0dWFsIFBDSSBkZXZpY2Uu
-IE9uIHRoZSByZWFsDQpPbW5pLVBhdGggMTAwIGFkYXB0ZXJzIHdlIHRlc3RlZCBzZXBhcmF0ZSBk
-cml2ZXItb25seSBjaGFuZ2VzLg0KT3BlbkFJIENvZGV4IGFzc2lzdGVkIHdpdGggdGhlIGFuYWx5
-c2lzLCBjb2RlLCB0ZXN0cyBhbmQgZHJhZnRpbmcuDQoNClRoYW5rcywNClJvYmVydCBFeHRlcm5i
-cmluaw0K
+
+
+On 12/13/26 18:41, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Low]
+> Is it safe to read flow->priv->channels.params.num_channels here without
+> a lock?
+> 
+> mlx5e_setup_tc() registers the flower block with
+> f->unlocked_driver_cb = true, so this path does not run under rtnl. It
+> does not take priv->state_lock either.
+> 
+> The writer is mlx5e_switch_priv_channels(). It copies the whole struct
+> under state_lock and can roll the copy back:
+> 
+> 	priv->channels = *new_chs;
+> 	...
+> 	if (preactivate) {
+> 		err = preactivate(priv, context);
+> 		if (err) {
+> 			priv->channels = *old_chs;
+> 			goto out;
+> 		}
+> 	}
+> 
+> Apart from the KCSAN data race report, the check can accept a rule against
+> a channel count that never gets committed. Say ethtool -L moves from 4 to
+> 16 channels and then rolls back to 4 because preactivate failed. A rule
+> with queue_mapping 10 could pass the check during that window. It would
+> then point at the direct TIR of an inactive channel.
+> 
+> The commit message covers a channel change that races with the check. It
+> doesn't cover a count that is never committed. rtnl serializes ethtool
+> ntuple rules against set_channels, but that doesn't apply here, and
+> mlx5e_ethtool_set_channels() has no record of TC rx_queue rules.
+> 
+> Would doing the check under priv->state_lock, or at least annotating the
+> read, keep it consistent with the committed channel state?
+
+
+v5 will read netdev->real_num_rx_queues with READ_ONCE(). That annotates 
+the read.
+
+The window remains. mlx5e_num_channels_changed() raises 
+real_num_rx_queues before mlx5e_update_tc_and_tx_queues() and sets it 
+back when that call fails. A rule checked in between points at a channel
+that does not come up. Its traffic is dropped, as when the channel of a
+rule goes away. state_lock would close this window, but the count can
+still drop right after the check, with the same result. The v5 notes
+will cover this case.
+
+
+
+> [Severity: Medium]
+> The notes below the commit message say:
+> 
+>    num_channels never exceeds the maximum channel count. Any value read is
+>    a valid bound for the direct TIRs.
+> 
+> The commit message also says "The rule always points to a valid one."
+> Does the code actually guarantee this?
+> 
+> The range check in tc_act_can_offload_rx_queue() is the only bound on
+> act->rx_queue. act_skbedit accepts any u16 queue_mapping, and
+> tcf_skbedit_offload_act_setup() passes it through unchanged.
+> 
+> mlx5e_rx_res_get_tirn_direct() does no bounds check of its own:
+> 
+> 	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
+> 
+> and res->channels has only max_nch entries:
+> 
+> 	res->channels = kvzalloc_objs(*res->channels, res->max_nch);
+> 
+> The bound comes from a plain lockless load of a u16. The whole-struct copy
+> in mlx5e_switch_priv_channels() writes that u16. Such a copy usually
+> compiles to a memcpy (rep movsb on x86 with FSRM), which doesn't promise to
+> write the two bytes of num_channels atomically.
+> 
+> Take max_nch == 256 (MLX5E_MAX_NUM_CHANNELS) and ethtool -L going from 256
+> to 128 channels. A torn read could see 0x0180 (384).
+> 
+> Could an rx_queue in the range 256 to 383 then pass the check? If so,
+> tc_act_parse_rx_queue() would read past the end of res->channels[] and
+> program a garbage TIR number as the rule destination.
+> 
+> This depends on the compiler emitting a non-atomic write for
+> num_channels. That hasn't been confirmed in generated code.
+> 
+> Would it help to also bound act->rx_queue by
+> mlx5e_rx_res_get_max_nch(priv->rx_res) or priv->max_nch, or to do the
+> check under priv->state_lock? Either would remove the reliance on a
+> lockless read that is never torn.
+
+Not in v4. v5 will check netdev->real_num_rx_queues with READ_ONCE()
+instead. It is an unsigned int and no struct copy writes it. mlx5e only
+sets it to a channel count, and mlx5e_attach_netdev() caps that count at
+max_nch before TC can add a rule. Every value read is then a valid bound
+for res->channels.
+
+
+
