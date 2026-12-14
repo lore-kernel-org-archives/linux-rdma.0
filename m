@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283837;
-	b=RYpxv1eM2Zk2//Y+lV0y+WvNR40CGKBO/+KAe5ZeJhRZF04Sc5PYOh614imuEruFcUUR
-	 0CY3JmMdkJNxh2u8A/MlnVfbihrnxqTevr3lGGLQh9E0NLxhPQv50f8Wu7GkdEM7fv4D/
-	 Y5PiAKx8P8/Tp5aPSUNh2AJSi+lnDJWgYk8EHlcxKgM4RpNUNgrwc4OBrDXdlXywEfY5+
-	 FJmr2H76/es/uOnUjqY5ag6vtB5mT30LFUlS6hNbyIXMZjLvKdpBqQIw8T8SEbnLYsCh4
-	 1xOUIFQ//n6+3exUpC1YTr9K82W12A0ga02Khrj769L6cteNUIpheq07YlVEraGewyg==
+	t=1797283833;
+	b=knqqj2CGp+hETGqdSmEJOwdpNFi8uVtBR5GpfKEdtYTtI2IqSvzSOKIpdUVkXZa2hf9q
+	 mLrNvsVSk4OOiF6XljVY44lDR45ZE8RKFF6o9CfSskPUUXCO1VxEJdv9LFa+b/56KfdFu
+	 ztD+itmg/C25/7kQ+uWftvZGyFOjd2lSzDGW8suS8PUuSbXdtzmVXz4oM3nGUTMU5N4pM
+	 gxMrtgnC8kks7ncKwu7pB5YDo4DgmGXPi8XHrTOh4TrGOFn/XO26f93qz3OtGhObooiAl
+	 vR8Np6gRxFqinOlakPLPwTC4D7imxlENV5PNCuds8+A5wwOojddA5VIue1j5OvWQeUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283833;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=qoMWUCptIMGzmmaLys7wqnIXP8Eql27+/ksKsET5I3o=;
-	b=e05e0upYR09eqeClgyMdduJJyVw2Ez5/EQZvhVZq+4HcbxZ+jGKP2Fv/ZejL/5A4nTku
-	 vM4kMYdKa+yBawkCzISeNtai+5/EqBow45N9xKlUyrh5zyv6tGww01j1ugsk3cvJpf56J
-	 VvM50RlkrtJOTwaQhl1L1HltmxaUp8krGLmavsBbvaQBBxjJGkwyG2H2qfJRm2CFOwC3J
-	 H8cnvztevpR+UmItQeTVMtSOXHvio5+r60SzLzx0Th6hPIzjNEGunKvE5lk3V2wGT4qwZ
-	 UcDTrr6xXGULDqXoYe3gYH+GPXylmaJdQb5ggI+rQv8nUUM+/43BTxd6mArAa10V47A==
+	bh=cqQFkn7gdo04g6CUT+QuDUOilNS1xTGDgF1/T+zcrWk=;
+	b=MNzKpULeNerIwZwsa3C/DhpAPikyagA7aLwMYZlZ/dymUqp92fO5R9ZZQVYm+SlHDO7+
+	 9+vn1MSuq+kKwBX+RWplIfO5N0iQPHnuf3RFXfkxFNy0jxF6r9qq8n9ylX8Mx3CUg1qsA
+	 L4Dtnu8ri1oq5M9dN4kWnOcJ57et02mVOqXS/MEJLYf91HHaSa/jbBDq6MJDeTUGXcviv
+	 qxWdA2P0H3cZDmCy23S9yidixnP8vMjJ3buN0HbP4oosm609Ab2/Vn33Kzgzsc57Tfr1p
+	 CCFTReJImC0O2Hh/KREurgXyAvzvmga5fy0NoOATSU/k5JaME83nrSAGevI07UMpTyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5ehWfPC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkWHuwu2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD6E606A332;
-	Mon, 14 Dec 2026 21:30:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D3E606A31F;
+	Mon, 14 Dec 2026 21:30:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5ehWfPC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EE81F0156B;
-	Mon, 14 Dec 2026 21:30:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkWHuwu2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205D71F00936;
+	Mon, 14 Dec 2026 21:30:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797283837;
-	bh=qoMWUCptIMGzmmaLys7wqnIXP8Eql27+/ksKsET5I3o=;
+	s=k20260515; t=1797283832;
+	bh=cqQFkn7gdo04g6CUT+QuDUOilNS1xTGDgF1/T+zcrWk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i5ehWfPCdvfAjvBH/56Mun3CrNOTp2pJ8lSu4BGMFIzg3gTypI3oTFgDZNWOXsfkG
-	 MTADMt97BUDyc/ShNuiKMML5RJoVlmP0dT9QspkdhdTRiIl4NbaVS4q2xtDzL6myoj
-	 sWblwsCOmyG2j6eqh3SB55k3eYcOXvsFdfMo0k5jMcHfT4ol4wiAzVbnM4LdQVYFgo
-	 wih6sgHMzmpgQiEkU98LLcjtB7+xeCRTabKglT4NTZpHdtt4EfNjYjl68WhBnOpNzU
-	 OEIpA69sR+BmvWhAe4UyThRvojj5kHrIq71E3c0dFcGDRq0PgJnODM+QOgNzYMZY0T
-	 8nG16oUKMXkMw==
-Subject: Re: [PATCH net-next V6 RESEND 5/7] selftests: drv-net: psp: Extract
- shared helpers into psp_lib.py
+	b=YkWHuwu2Hb4tu2FgvKQ56TPiU5ucmxL51ooLofJzijuCx4ScKcttwM9uquUvR8KBO
+	 A7J0XlbP95Xv/FQ1YvmHch+DqaCrJ/XWxbaCWHuFhCcl690MMKBT/qtWMpTxyBgt6r
+	 142gCCJCpa5MoyJJPvpv8zKybCawQ181IbZScFF/xcvdu041OBsBhFOPjFaasF4kjs
+	 sASJONMWLGohL5ZwMfGTbQuNp0epJrH59nDgl2lxAItNEttd6ZtPnhwIuqaFbd8oMy
+	 h3uwQmcnSHB7WbzWpU2p8JeK8a0cbhal0PIJpJ+bnGKn7BvdC6job5LRWoiZ97kJLK
+	 gDuY7NyUpFsSQ==
+Subject: Re: [PATCH net-next V6 RESEND 3/7] net/mlx5e: SHAMPO: Flush session
+ on PSP mismatch
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,10 +55,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
  sdf@fomichev.me, sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com,
  witu@nvidia.com
-Date: Mon, 14 Dec 2026 21:30:35 +0000
-Message-ID: <179728383546.3136.16186191530134102411@kernel.org>
-In-Reply-To: <20261210195717.2766996-6-tariqt@nvidia.com>
-References: <20261210195717.2766996-6-tariqt@nvidia.com>
+Date: Mon, 14 Dec 2026 21:30:30 +0000
+Message-ID: <179728383064.3136.4703103439390622466@kernel.org>
+In-Reply-To: <20261210195717.2766996-4-tariqt@nvidia.com>
+References: <20261210195717.2766996-4-tariqt@nvidia.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,104 +78,100 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message says "No functional change for psp.py", but
-  two tests in psp.py now behave differently.
-- [Low] In psp.py, the '# Test case boiler plate' section header (lines
-  184-186) is now empty.
+- [Low] Concern: the commit message frames the patch as adding flush
+  conditions ("Flush SHAMPO session on PSP status change ... or on…
 
 --
 
-selftests: drv-net: psp: Extract shared helpers into psp_lib.py
+net/mlx5e: SHAMPO: Flush session on PSP mismatch
 
-This commit moves init_psp_dev(), make_lo_conn() and the PSP version
-check out of psp.py and into a new shared psp_lib.py, and adds that file
-to TEST_FILES. The old _require_version() and the inline version probe in
-_establish_psp_conn() are merged into a single require_version() helper.
+This commit flushes the current SHAMPO HW-GRO session when a packet's
+PSP status changes, or when its SPI or version differs from the
+session's. PSP packets that HW did not decapsulate are now flagged by
+mlx5e_accel_shampo_must_flush(). mlx5e_handle_rx_cqe_mpwrq_shampo()
+then flushes them instead of merging them.
 
-> diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
-> index 67577f722b3b8..dfb4e1dc3233d 100755
-> --- a/tools/testing/selftests/drivers/net/psp.py
-> +++ b/tools/testing/selftests/drivers/net/psp.py
-
-[ ... ]
-
-> @@ -203,34 +185,13 @@ def _get_stat(cfg, key):
->  # Test case boiler plate
->  #
->  
-> -def _init_psp_dev(cfg, use_psp_ifindex=False):
-> -    if not hasattr(cfg, 'psp_dev_id'):
-
-[ ... ]
-
-> -        defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id,
-> -                                  'psp-versions-ena': ena })
-> -
->  #
->  # Test cases
->  #
-
-[Severity: Low]
-This isn't a bug, but _init_psp_dev() has moved to psp_lib.py, so the
-"Test case boiler plate" section header is now empty. It is followed
-directly by the "Test cases" header.
-
-Should this header be removed, or changed to point at psp_lib.py? It is
-still there at the end of the series.
-
-[ ... ]
-
-> @@ -635,8 +586,8 @@ def rekey_tx_incomplete(cfg):
->  
->  def rekey_rx_version_mismatch(cfg):
->      """Test rejecting an Rx rekey whose version does not match socket state"""
-> -    _init_psp_dev(cfg)
-> -    _require_version(cfg, 1)
-> +    init_psp_dev(cfg)
-> +    require_version(cfg, 1)
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> index c974cd73644f3..f8d4b5ed9d37c 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> @@ -106,8 +106,19 @@ static inline __be32 mlx5e_psp_get_spi(struct mlx5_cqe64 *cqe)
+>  static inline bool
+>  mlx5e_psp_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
+>  {
+> -	/* PSP packets cannot be merged. */
+> -	return !skb_ext_exist(skb, SKB_EXT_PSP) && !mlx5e_psp_is_rx_flow(cqe);
+> +	struct psp_skb_ext *pse = skb_ext_find(skb, SKB_EXT_PSP);
+> +	bool is_psp = mlx5e_psp_is_rx_flow(cqe);
+> +
+> +	if (likely(!is_psp && !pse))
+> +		return true;
+> +
+> +	/* No match on PSP status change (no crypto -> crypto or vice-versa). */
+> +	if (unlikely(is_psp != !!pse))
+> +		return false;
+> +
+> +	/* No match on security parameters change. */
+> +	return pse->spi == mlx5e_psp_get_spi(cqe) &&
+> +		pse->version == mlx5e_psp_get_version(cqe);
+>  }
 
 [Severity: Low]
-The commit message says:
+This isn't a bug, but could the commit message say more directly that
+mlx5e_psp_shampo_can_merge() no longer follows the "PSP packets cannot
+be merged" rule?
 
-    No functional change for psp.py.
+With this hunk, two PSP CQEs with the same SPI and version can merge.
+The commit message describes the change like this:
 
-Does that hold for rekey_rx_version_mismatch() and
-rekey_tx_version_mismatch()?
+  Flush SHAMPO session on PSP status change (no PSP -> PSP or vice-versa)
+  or on SPI/version mismatch.
 
-The old _require_version() only checked the capability list:
+That reads mostly as adding flush conditions. The fact that PSP packets
+can now be aggregated only comes through indirectly, in "sessions must
+be terminated when security parameters change".
 
-    name = cfg.pspnl.consts["version"].entries_by_val[version].name
-    if name not in cfg.psp_info['psp-versions-cap']:
-        raise KsftSkipEx("PSP version not supported", name)
+As far as I can tell, nothing changes at runtime with this commit.
+psp.c only programs MLX5E_ACCEL_FLOW_TAG_PROTO_PSP, so
+mlx5e_psp_is_decap() is never true. That means
+mlx5e_accel_shampo_must_flush() returns true for every PSP CQE.
 
-The rx_assoc probe was only in _establish_psp_conn(). The new
-require_version() in psp_lib.py always runs that probe before it skips:
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> index 6362a4e352232..b35121ccc82a1 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> @@ -2263,7 +2263,8 @@ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cq
+>  
+>  	data_offset = wqe_offset & (page_size - 1);
+>  	page_idx = wqe_offset >> rq->mpwqe.page_shift;
+> -	if (unlikely(cqe_bcnt <= ETH_ZLEN + 2 * VLAN_HLEN)) {
+> +	if (unlikely(cqe_bcnt <= ETH_ZLEN + 2 * VLAN_HLEN ||
+> +		     mlx5e_accel_shampo_must_flush(cqe))) {
+>  		match = false;
+>  		flush = true;
+>  	}
 
-    with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
-        with ksft_raises(NlError) as cm:
-            cfg.pspnl.rx_assoc({"version": version,
-                                "dev-id": cfg.psp_dev_id,
-                                "sock-fd": s.fileno()})
-        ksft_eq(cm.exception.nl_msg.error, -errno.EOPNOTSUPP)
-    raise KsftSkipEx("PSP version not supported", name)
+Here match is set to false, so the match check is short-circuited and
+mlx5e_accel_shampo_can_merge() is never called for PSP packets:
 
-On a device without PSP v1, both rekey version mismatch tests now send
-an extra rx_assoc request and run an extra ksft_eq() before they skip.
-If that request ever returned a different errno, or succeeded, these
-tests would report a failure instead of a skip.
+	if (*skb &&
+	    !(match &&
+	      mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt, page_size) &&
+	      mlx5e_accel_shampo_can_merge(*skb, cqe))) {
 
-With the current kernel, psp_nl_rx_assoc_doit() returns -EOPNOTSUPP in
-this case, so the tests still skip.
+PSP merging only seems to start with the later patch "net/mlx5e: psp:
+Decapsulate RX PSP packets in HW".
 
-There is also a smaller difference. require_version(cfg, 0) never skips,
-but the old _require_version(cfg, 0) could. No caller passed 0 to the
-old helper, so this has no effect.
+A smaller wording point is "they flush the current session and don't
+open a new one". In practice, the packet is still placed in
+rq->hw_gro_data->skb, and it is flushed at the end of the same
+mlx5e_handle_rx_cqe_mpwrq_shampo() call:
 
-The extra coverage may well be intended, and this is unchanged at the
-end of the series. Could the commit message mention it instead of saying
-there is no functional change?
+	if (flush && rq->hw_gro_data->skb)
+		mlx5e_shampo_flush_skb(rq, cqe, match);
 
-[ ... ]
+So no later CQE can join it, and the statement holds in effect. Would
+it help to make both of these points explicit in the commit message?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210195717.2766996-1-tariqt%40nvidia.com
