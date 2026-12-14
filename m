@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228500;
-	b=jf9opPO5m2+aLjYOuHSV03EpgEAqVJNWupTsKEN7s0DLNp/U73FDc75jamjqkrLtxsct
-	 qATwAVnhuM/xmnHbFSakI/9wIJcbvdc9IqKZyCuucSiww6aiaoBzyiob7q4JZLLgNVEaI
-	 16W9D7/R7qUQUuoToG0xk2et4/fsvCzLJOvu5tAlmIDTNV+ZCsUl5165NkGCczMhwhH5C
-	 kH8o+1GM3lwlZdEjCHx3G2ktN7pmOI5jbBBdG5tA2FJ8IlOyTbD+/cTokU/vSP9W++Zv1
-	 EqSgoO+DTBT6iuu4fl1x9PE+tLjuJIoggJsZI52mOgyL0JFlppJWncngJuHZYK9F13A==
+	t=1797228915;
+	b=j9TzHr1smEZCl6tURsWB4U9whUQo8IWzyqEavsNcHmYqBkxihHeL2ruA/FhXbC3/6uHF
+	 XPVBOW87b5rQOxEe6rcc5HcVyLqn7VFNWf2XLU40DVfNBmDdT1RxkwPqTKdmXZrSJgk+R
+	 3BDg9AQhJunANmJlIbLO/9XsOs6u7CqaL77YqPazLkdYrepV7SfqxRf71jC7LGDFp97hk
+	 YwK79jNVYs9Ste/m3EJ/8kHfeKFhS74z7y5Qh33csIp9AsJpqdpQX5DrjAy4upZybk1he
+	 ITbWttSZ1NTnskfel517QaDU1zOpj36IQtyO8bcBPdXtiIn2nzwuVN0OSLA+dAWFerQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228915;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version;
-	bh=AxePjaoFl7CbxoKOdioeWbatSGkCqDWCtxOU6YYk8Ic=;
-	b=zzvMt6m55Cx3YPLNHbg0yy7QpcC+ybGf9QWqnfiTuAZoNODBMz/DII+XVMQaedMochiP
-	 4lz2avbnUceoIPajK4bU7Y265Obn7kmTV7HQjcEciPKgTc9hRn7GEi7nUOqi/5UJOlVJW
-	 nj4hfTTJGPc4ToV5xhTqmmEUvVToh+noNWAMAGtMqFijOajAG27DPwfO+eNGvB3cDi/Ki
-	 Y0Vp7zAr5BA7yx9OoIp7q3yVxyJaOn++GIHC/NRooLMorWAeFcaFCKdi0Jq/HKwpZpvmz
-	 hfRV1z7bukY3LmbM4laT5DeH/NsK6WyxGpUbiwoaj7mu4jLwb6PJsJRW0tquY0/nvnA==
+	bh=+usKUwCNYoDPd0uhjKSALs5dkaNqzHCA+Zxs/qhjam4=;
+	b=y0vLTb9Fcidf/YtBtmYNn5r/7/tyJ24vOYcC+pE6x8mhxl69GnZYOlrpF0JPCv3IDzM4
+	 nC4Q1qQLcbm5cEZqF7c5lXsZRTsQuBpEu3eAMM3rCbHXiFfkZ5cs4OMMVJXbHKgQ3K/b1
+	 HMNuU1BNvsk0l4/a1IpaOgcY1T9WVVjyDDL8rITv25wGHBzkFXOnqpINtGKnbeE15bYmr
+	 HC+lvubHzM0Tp3EhkrPHrn0T2VuumtPFfRo2oF4MsBwo7AiRo4+7jSJleiqOZ7W1kXkWa
+	 u6TJ59mYnmt1d50voUt/yujY4s40KMXqIirerPtSwP4ETHR7QIfRxvzJOrgcYydTgrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JAPTxiE/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CY6Xb+Rp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C47606A31D;
-	Mon, 14 Dec 2026 06:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B22B606A32F;
+	Mon, 14 Dec 2026 06:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAPTxiE/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE5321F00936;
-	Mon, 14 Dec 2026 06:08:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CY6Xb+Rp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858C11F01563;
+	Mon, 14 Dec 2026 06:15:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797228499;
-	bh=AxePjaoFl7CbxoKOdioeWbatSGkCqDWCtxOU6YYk8Ic=;
+	s=k20260515; t=1797228915;
+	bh=+usKUwCNYoDPd0uhjKSALs5dkaNqzHCA+Zxs/qhjam4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JAPTxiE/pSGsyEdNT+tVbJm9hnYCB/tt+5+q72TOVJr6uFxIfo1eVSb+VBZ9vbLkh
-	 DoDHph+nv3hvI5K9T2hojC/XlRN+mLvuxzytf0mM1VaEYfT1H+aKyyTOrl9BPa3jRS
-	 ramH0xbPqwyFjJnCVIYA+naYFTDlzv0qPhtd68B8ax3js9iBjYG4+wRlDkdHGEa607
-	 s+IQmEpsZ561aQ5262wjBURnSJDwQyJOie9Z8ZRKNPKCLC5Wk+XiJ6zhM/mpSvNBhY
-	 tTZHjx/IoJTwnEiC+RSqS9Fn6a4NZR/UHzUQueI8DQ7B4P5h/27PQ+Z5QrGEhelxCc
-	 pkdXB5la128aA==
-Message-ID: <a9eac73f68a39731e3b158bd1d5c7f9d6b7bdfcf.camel@kernel.org>
+	b=CY6Xb+RpBqKTHJbXapCKNFQ/Z1VW6pruf42k/AquZNIs1tOszYDkfCfxWUjVm7128
+	 mRloDO2opaseEHODFhR3SvMJQREl5D6L3+JxdIktwt0PZ2uQTGN/YrGCn0l04we65W
+	 jBEEiInJeVD4pYa4f+iRhxD0Nyl2pxK9zUx1FzuNOIo/S0PGvheFQiX/KJcGlLVKKa
+	 JWs5u+rJ4k6oGlEwqRFL5QLqeh1s1eC6mOjM0uFQBvf+lJb14BIe7CLMjAK1pMBBgk
+	 BFAPxnLjdXtaCXYjMc/kMfu17917uh3XdGsjxFeL3ziawUiUsibHldOzD2av1uL4Kf
+	 YaFLPnCpGy/jw==
+Message-ID: <d3fd994ae22d8c92f8c571165b192aebc2115214.camel@kernel.org>
 Subject: Re: [PATCH net v4] net/rds: do not leave ic->i_cm_id pointing at a
  freed cm_id
 From: Allison Henderson <achender@kernel.org>
-To: Piyus Kedia <piyus@iiitd.ac.in>, Jason Gunthorpe <jgg@ziepe.ca>, Leon
- Romanovsky <leon@kernel.org>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- linux-rdma@vger.kernel.org, netdev@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, rds-devel@oss.oracle.com, Santosh
- Shilimkar <ssantosh@kernel.org>, Avinash Repaka
- <avinash.repaka@oracle.com>,  linux-kernel@vger.kernel.org, Kapil Vaswani
- <kapil@presceralabs.ai>
-Date: Sun, 13 Dec 2026 23:08:18 -0700
-In-Reply-To: <20261208162436.291968-1-piyus@iiitd.ac.in>
+To: netdev-bot+sashiko@kernel.org, piyus@iiitd.ac.in
+Cc: jgg@ziepe.ca, leon@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+  kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ linux-rdma@vger.kernel.org,  netdev@vger.kernel.org, horms@kernel.org,
+ rds-devel@oss.oracle.com,  ssantosh@kernel.org, avinash.repaka@oracle.com,
+ linux-kernel@vger.kernel.org,  kapil@presceralabs.ai
+Date: Sun, 13 Dec 2026 23:15:13 -0700
+In-Reply-To: <179709341270.3148.1046200164678046956@kernel.org>
 References: <20261208162436.291968-1-piyus@iiitd.ac.in>
+	 <179709341270.3148.1046200164678046956@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.52.3-0ubuntu1.1 
@@ -69,320 +67,284 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Tue, 2026-12-08 at 21:54 +0530, Piyus Kedia wrote:
-> rds_ib_conn_path_shutdown() frees the connection's rdma_cm_id and clears
-> ic->i_cm_id only afterwards, so in between the field points at freed
-> memory.  rds_ib_get_mr(), rds_ib_post_reg_frmr() and rds_ib_post_inv()
-> read it with nothing that excludes the teardown, and rds_ib_post_inv()'s
-> NULL test does not catch a dangling pointer:
+On Sat, 2026-12-12 at 16:36 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
 >=20
->   BUG: KASAN: slab-use-after-free in rds_ib_unreg_frmr+0x119/0x860
->   Read of size 8 at addr ffff888022d67010
->    rds_ib_flush_mr_pool+0x685/0x9f0
->    rds_ib_flush_mrs+0x57/0xc0
->    rds_release+0xc9/0x220
+> Critical: 0 =C2=B7 High: 1 (1) =C2=B7 Medium: 2 =C2=B7 Low: 0
 >=20
-> Clearing it before the free is not enough on its own: the CM event
-> handler tells rdma_cm whether to destroy the id by comparing it with
-> ic->i_cm_id, so a handler running during the teardown would see it
-> cleared and have rdma_cm destroy the id the teardown destroys too.  Add
-> rdma_destroy_id_and_clear(), which clears the caller's pointer under the
-> id's handler_mutex, in the same hold that stops further callbacks, and us=
-e
-> it wherever RDS destroys ic->i_cm_id.  The FRMR readers take one
-> READ_ONCE() snapshot, rds_ib_post_reg_frmr() gets the NULL test and
-> returns -ENODEV like rds_ib_get_mr(), and a new cm_id is published only
-> after its IS_ERR() test.
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
 >=20
-> This does not serialise the two sides: a reader that has already loaded a
-> non-NULL pointer can still be preempted before using it.  Closing that
-> would mean giving the registration path the exclusion the other users of
-> ic->i_cm_id have, which is a larger change than this one.
+> - [High] The patch is tagged Fixes:/Cc: stable for the KASAN slab-use-
+>   after-free reached through rds_release -> rds_ib_flush_mrs ->=E2=80=A6
+> - [Medium] The NULL test that this patch adds to rds_ib_post_reg_frmr()
+>   does not keep ib_post_send() off a NULL QP.
+> - [Medium] The patch builds a lockless publish/consume scheme for
+>   ic->i_cm_id: WRITE_ONCE() in rds_ib_conn_path_connect() (ib_cm.c:1005)=
+=E2=80=A6
 >=20
-> This was found with syzkaller driven by an AI agent; the fix and this
-> changelog were drafted with Claude Code and reviewed and tested by us.
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but the patch's
+>   clear-before-free scheme does nothing for two other unlocked readers=E2=
+=80=A6
 >=20
-> Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registrat=
-ion mode")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Allison Henderson <achender@kernel.org>
-> Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-> ---
-> v4: the Sashiko review of v3 - a CM handler running during the teardown
-> could see ic->i_cm_id cleared and have rdma_cm destroy the id twice.  It
-> is now cleared by a new rdma_destroy_id_and_clear(), under the id's
-> handler_mutex.  One patch for now; I can split out the rdma_cm part.
-> v3: https://lore.kernel.org/r/20261207121006.2416725-1-piyus@iiitd.ac.in/
-> Tested with KASAN and lockdep on rxe: with debug-only delays forcing the
-> review's sequence, v3 hit KASAN in _destroy_id() in 2 of 2 runs and v4 in
-> 0 of 2; v4 also ran the v1 reproducer's 600 s connection-drop loop clean.
+> --
 >=20
->  drivers/infiniband/core/cma.c | 11 ++++++++++
->  include/rdma/rdma_cm.h        | 14 +++++++++++++
->  net/rds/ib_cm.c               | 39 ++++++++++++++++++++++-------------
->  net/rds/ib_frmr.c             | 20 ++++++++++++++++--
->  net/rds/ib_rdma.c             |  7 ++++++-
->  5 files changed, 74 insertions(+), 17 deletions(-)
+> net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
 >=20
-> diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.=
-c
-> index 337a49d1acf7..d3ced8c4e823 100644
-> --- a/drivers/infiniband/core/cma.c
-> +++ b/drivers/infiniband/core/cma.c
-> @@ -2126,6 +2126,17 @@ void rdma_destroy_id(struct rdma_cm_id *id)
->  }
->  EXPORT_SYMBOL(rdma_destroy_id);
-> =20
-> +void rdma_destroy_id_and_clear(struct rdma_cm_id **idp)
-> +{
-> +	struct rdma_id_private *id_priv =3D
-> +		container_of(*idp, struct rdma_id_private, id);
-> +
-> +	mutex_lock(&id_priv->handler_mutex);
-> +	WRITE_ONCE(*idp, NULL);
-> +	destroy_id_handler_unlock(id_priv);
-> +}
-> +EXPORT_SYMBOL(rdma_destroy_id_and_clear);
-> +
+> This patch adds rdma_destroy_id_and_clear(), which clears the caller's
+> cm_id pointer under the id's handler_mutex before destroying it. RDS now
+> uses it wherever it destroys ic->i_cm_id. The FRMR paths take a single
+> READ_ONCE() snapshot of ic->i_cm_id, and rds_ib_post_reg_frmr() gains a
+> NULL test. The target is a KASAN slab-use-after-free reached through
+> rds_release()->rds_ib_flush_mrs().
+>=20
+> > diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> > index 16bfeaaf3b974..8ed802aaa463b 100644
+> > --- a/net/rds/ib_cm.c
+> > +++ b/net/rds/ib_cm.c
+>=20
+> [ ... ]
+>=20
+> > @@ -990,24 +991,27 @@ int rds_ib_conn_path_connect(struct rds_conn_path=
+ *cp)
+> >  	else
+> >  #endif
+> >  		handler =3D rds_rdma_cm_event_handler;
+> > -	ic->i_cm_id =3D rdma_create_id(&init_net, handler, conn,
+> > -				     RDMA_PS_TCP, IB_QPT_RC);
+> > -	if (IS_ERR(ic->i_cm_id)) {
+> > -		ret =3D PTR_ERR(ic->i_cm_id);
+> > -		ic->i_cm_id =3D NULL;
+> > +	cm_id =3D rdma_create_id(&init_net, handler, conn,
+> > +			       RDMA_PS_TCP, IB_QPT_RC);
+> > +	if (IS_ERR(cm_id)) {
+> > +		ret =3D PTR_ERR(cm_id);
+> >  		rdsdebug("rdma_create_id() failed: %d\n", ret);
+> >  		goto out;
+> >  	}
+> > +	/* Publish only a valid cm_id: the FRMR paths in ib_rdma.c and
+> > +	 * ib_frmr.c read ic->i_cm_id without a lock and test it for NULL
+> > +	 * only, so they must never see an error pointer.
+> > +	 */
+> > +	WRITE_ONCE(ic->i_cm_id, cm_id);
+>=20
+> [Severity: Medium]
+>=20
+> The comment here says lockless readers consume ic->i_cm_id. Is
+> WRITE_ONCE() enough to publish the new cm_id to them?
+>=20
+> __rdma_create_id() initializes the object: kzalloc zeroes ->qp, then a
+> series of plain stores follow. Only the IS_ERR() test sits between that
+> and this store, and WRITE_ONCE() gives no store-store ordering.
+>=20
+> On arm64 or POWER, rds_ib_get_mr() running on another CPU could see the
+> new pointer before the zeroing of ->qp is visible:
+>=20
+>     i_cm_id =3D ic ? READ_ONCE(ic->i_cm_id) : NULL;
+>     if (!i_cm_id || !i_cm_id->qp) {
+>=20
+> It would then treat stale slab contents as a non-NULL qp. From there it
+> would continue into
+> rds_ib_reg_frmr()->rds_ib_map_frmr()->rds_ib_post_reg_frmr()->ib_post_sen=
+d().
+> rds_ib_get_mr() is reachable from sendmsg/setsockopt without a
+> connection state check, so it can run while the connection is in
+> RDS_CONN_CONNECTING.
+>=20
+> rds_ib_cm_handle_connect() uses the same unordered store.
+>=20
+> Should these use smp_store_release() or rcu_assign_pointer(), paired
+> with an acquire or dependency-ordered load? This is speculative, because
+> a lot of code in __rdma_create_id() runs before the publish.
 
-Hi Piyus,
+I think sashiko is correct here. If you respin as the shortened patch descr=
+ibed
+in the v4 thread, this complaint will likely come back with it. smp_store_r=
+elease()
+at the two publish sites should take care of it.
 
-Thanks for sticking with this.  I missed that clearing ic->i_cm_id
-before rdma_destroy_id() breaks the ownership check in
-rds_ib_cm_initiate_connect().  The new helper does fix that, but I'd
-rather RDS not need a special rdma_destroy_id() variant in the RDMA
-core, and I think the exclusion work makes the reorder unnecessary
-anyway.
-
-If you're still working on the map pending gate for the registration
-side, I think the invalidate side then only needs a small change in
-rds_ib_post_inv(): test fr_state before loading ic->i_cm_id instead of
-after.  Shutdown waits for i_fastreg_inuse_count to reach zero before
-it destroys anything, so an MR that is still FRMR_IS_INUSE should mean
-the cm_id is still live, and one that isn't never needs to look at it.
-I haven't tested that, but your forced-delay setup should be able to
-confirm it.
-
-That would shrink this patch down to the RDS-local changes: publishing
-the cm_id only after the IS_ERR() check in rds_ib_conn_path_connect(),
-and the checks in rds_ib_get_mr() and rds_ib_post_reg_frmr(), which I
-think are worth having either way.  The KASAN trace and the
-Fixes/stable tags would then go with the patches that close the race.
-
-Thanks!
+Thanks for working on this!
 Allison
 
-pw-bot: cr
-
->  static int cma_rep_recv(struct rdma_id_private *id_priv)
->  {
->  	int ret;
-> diff --git a/include/rdma/rdma_cm.h b/include/rdma/rdma_cm.h
-> index d639ff889e64..346c7b9b86fc 100644
-> --- a/include/rdma/rdma_cm.h
-> +++ b/include/rdma/rdma_cm.h
-> @@ -168,6 +168,20 @@ struct rdma_cm_id *rdma_create_user_id(rdma_cm_event=
-_handler event_handler,
->    */
->  void rdma_destroy_id(struct rdma_cm_id *id);
-> =20
-> +/**
-> + * rdma_destroy_id_and_clear - Destroys an RDMA identifier and clears th=
-e
-> + *   caller's pointer to it.
-> + *
-> + * @idp: Where the caller keeps the identifier.
-> + *
-> + * *idp is set to NULL under the identifier's handler lock, in the same
-> + * critical section that stops further event callbacks: an event handler=
- for
-> + * the identifier has either returned before the pointer is cleared or i=
-s
-> + * not called again.  Code that reads *idp without a lock sees NULL from=
- then
-> + * on rather than a pointer to freed memory.
-> + */
-> +void rdma_destroy_id_and_clear(struct rdma_cm_id **idp);
-> +
->  /**
->   * rdma_restrict_node_type - Restrict an RDMA identifier to specific
->   *   RDMA device node type.
-> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> index 16bfeaaf3b97..8ed802aaa463 100644
-> --- a/net/rds/ib_cm.c
-> +++ b/net/rds/ib_cm.c
-> @@ -901,7 +901,7 @@ int rds_ib_cm_handle_connect(struct rdma_cm_id *cm_id=
-,
->  	BUG_ON(cm_id->context);
->  	BUG_ON(ic->i_cm_id);
-> =20
-> -	ic->i_cm_id =3D cm_id;
-> +	WRITE_ONCE(ic->i_cm_id, cm_id);
->  	cm_id->context =3D conn;
-> =20
->  	/* We got halfway through setting up the ib_connection, if we
-> @@ -978,6 +978,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp=
-)
->  	struct sockaddr_storage src, dest;
->  	rdma_cm_event_handler handler;
->  	struct rds_ib_connection *ic;
-> +	struct rdma_cm_id *cm_id;
->  	int ret;
-> =20
->  	ic =3D conn->c_transport_data;
-> @@ -990,24 +991,27 @@ int rds_ib_conn_path_connect(struct rds_conn_path *=
-cp)
->  	else
->  #endif
->  		handler =3D rds_rdma_cm_event_handler;
-> -	ic->i_cm_id =3D rdma_create_id(&init_net, handler, conn,
-> -				     RDMA_PS_TCP, IB_QPT_RC);
-> -	if (IS_ERR(ic->i_cm_id)) {
-> -		ret =3D PTR_ERR(ic->i_cm_id);
-> -		ic->i_cm_id =3D NULL;
-> +	cm_id =3D rdma_create_id(&init_net, handler, conn,
-> +			       RDMA_PS_TCP, IB_QPT_RC);
-> +	if (IS_ERR(cm_id)) {
-> +		ret =3D PTR_ERR(cm_id);
->  		rdsdebug("rdma_create_id() failed: %d\n", ret);
->  		goto out;
->  	}
-> +	/* Publish only a valid cm_id: the FRMR paths in ib_rdma.c and
-> +	 * ib_frmr.c read ic->i_cm_id without a lock and test it for NULL
-> +	 * only, so they must never see an error pointer.
-> +	 */
-> +	WRITE_ONCE(ic->i_cm_id, cm_id);
-> =20
->  	/* rds_ib_laddr_check() only vouched for the local address being
->  	 * on an IB device; the address resolution below picks the device
->  	 * on its own, so restrict it to the same kind.
->  	 */
-> -	ret =3D rdma_restrict_node_type(ic->i_cm_id, RDMA_NODE_IB_CA);
-> +	ret =3D rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
->  	if (ret) {
->  		rdsdebug("rdma_restrict_node_type() failed: %d\n", ret);
-> -		rdma_destroy_id(ic->i_cm_id);
-> -		ic->i_cm_id =3D NULL;
-> +		rdma_destroy_id_and_clear(&ic->i_cm_id);
->  		goto out;
->  	}
-> =20
-> @@ -1045,10 +1049,9 @@ int rds_ib_conn_path_connect(struct rds_conn_path =
-*cp)
->  				(struct sockaddr *)&dest,
->  				RDS_RDMA_RESOLVE_TIMEOUT_MS);
->  	if (ret) {
-> -		rdsdebug("addr resolve failed for cm id %p: %d\n", ic->i_cm_id,
-> +		rdsdebug("addr resolve failed for cm id %p: %d\n", cm_id,
->  			 ret);
-> -		rdma_destroy_id(ic->i_cm_id);
-> -		ic->i_cm_id =3D NULL;
-> +		rdma_destroy_id_and_clear(&ic->i_cm_id);
->  	}
-> =20
->  out:
-> @@ -1178,7 +1181,16 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pat=
-h *cp)
->  		if (ic->i_recvs)
->  			rds_ib_recv_clear_ring(ic);
-> =20
-> -		rdma_destroy_id(ic->i_cm_id);
-> +		/* Clear the pointer before freeing what it points at, so a
-> +		 * reader that loads it from here on sees NULL instead of a
-> +		 * dangling pointer.  rds_ib_get_mr(), rds_ib_post_reg_frmr()
-> +		 * and rds_ib_post_inv() read ic->i_cm_id without holding
-> +		 * anything that excludes this teardown, so a reader that
-> +		 * loaded it just before can still use it after the free.
-> +		 * The CM event handler sees no change: for this id it runs
-> +		 * entirely before the clear or not at all.
-> +		 */
-> +		rdma_destroy_id_and_clear(&ic->i_cm_id);
-> =20
->  		/*
->  		 * Move connection back to the nodev list.
-> @@ -1186,7 +1198,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path=
- *cp)
->  		if (ic->rds_ibdev)
->  			rds_ib_remove_conn(ic->rds_ibdev, conn);
-> =20
-> -		ic->i_cm_id =3D NULL;
->  		ic->i_pd =3D NULL;
->  		ic->i_send_cq =3D NULL;
->  		ic->i_recv_cq =3D NULL;
-> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> index 8397aa4a17ac..358916c07c9c 100644
-> --- a/net/rds/ib_frmr.c
-> +++ b/net/rds/ib_frmr.c
-> @@ -123,6 +123,7 @@ static void rds_ib_free_frmr(struct rds_ib_mr *ibmr, =
-bool drop)
->  static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
->  {
->  	struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
-> +	struct rdma_cm_id *i_cm_id;
->  	struct ib_reg_wr reg_wr;
->  	int ret, off =3D 0;
-> =20
-> @@ -164,7 +165,22 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ib=
-mr)
->  			IB_ACCESS_REMOTE_WRITE;
->  	reg_wr.wr.send_flags =3D IB_SEND_SIGNALED;
-> =20
-> -	ret =3D ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
-> +	/* Test it the way rds_ib_post_inv() does.  This catches a teardown
-> +	 * that has already cleared ic->i_cm_id; it does not exclude one in
-> +	 * progress, which can still destroy the QP or the cm_id under this
-> +	 * post.  -ENODEV is what rds_ib_get_mr() reports for the same
-> +	 * condition, and __rds_rdma_map() turns that into
-> +	 * rds_conn_connect_if_down() and rds_sendmsg() into -EAGAIN, so the
-> +	 * caller retries once the connection is back.
-> +	 */
-> +	i_cm_id =3D READ_ONCE(ibmr->ic->i_cm_id);
-> +	if (!i_cm_id || !i_cm_id->qp) {
-> +		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-> +		ret =3D -ENODEV;
-> +		goto out_inc;
-> +	}
-> +
-> +	ret =3D ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
->  	if (unlikely(ret)) {
->  		/* Failure here can be because of -ENOMEM as well */
->  		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-> @@ -270,7 +286,7 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  {
->  	struct ib_send_wr *s_wr;
->  	struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
-> -	struct rdma_cm_id *i_cm_id =3D ibmr->ic->i_cm_id;
-> +	struct rdma_cm_id *i_cm_id =3D READ_ONCE(ibmr->ic->i_cm_id);
->  	int ret =3D -EINVAL;
-> =20
->  	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-> diff --git a/net/rds/ib_rdma.c b/net/rds/ib_rdma.c
-> index db7e92e7bd29..b85486734a4b 100644
-> --- a/net/rds/ib_rdma.c
-> +++ b/net/rds/ib_rdma.c
-> @@ -549,6 +549,7 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigned =
-long nents,
->  	struct rds_ib_device *rds_ibdev;
->  	struct rds_ib_mr *ibmr =3D NULL;
->  	struct rds_ib_connection *ic =3D NULL;
-> +	struct rdma_cm_id *i_cm_id;
->  	int ret;
-> =20
->  	rds_ibdev =3D rds_ib_get_device(rs->rs_bound_addr.s6_addr32[3]);
-> @@ -604,7 +605,11 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigned=
- long nents,
-> =20
->  	if (conn) {
->  		ic =3D conn->c_transport_data;
-> -		if (!ic || !ic->i_cm_id || !ic->i_cm_id->qp) {
-> +		/* One snapshot: the teardown can clear ic->i_cm_id between
-> +		 * two loads of it.
-> +		 */
-> +		i_cm_id =3D ic ? READ_ONCE(ic->i_cm_id) : NULL;
-> +		if (!i_cm_id || !i_cm_id->qp) {
->  			ret =3D -ENODEV;
->  			goto out;
->  		}
+>=20
+> [ ... ]
+>=20
+> > @@ -1178,7 +1181,16 @@ void rds_ib_conn_path_shutdown(struct rds_conn_p=
+ath *cp)
+> >  		if (ic->i_recvs)
+> >  			rds_ib_recv_clear_ring(ic);
+> > =20
+> > -		rdma_destroy_id(ic->i_cm_id);
+> > +		/* Clear the pointer before freeing what it points at, so a
+> > +		 * reader that loads it from here on sees NULL instead of a
+> > +		 * dangling pointer.  rds_ib_get_mr(), rds_ib_post_reg_frmr()
+> > +		 * and rds_ib_post_inv() read ic->i_cm_id without holding
+> > +		 * anything that excludes this teardown, so a reader that
+> > +		 * loaded it just before can still use it after the free.
+> > +		 * The CM event handler sees no change: for this id it runs
+> > +		 * entirely before the clear or not at all.
+> > +		 */
+> > +		rdma_destroy_id_and_clear(&ic->i_cm_id);
+>=20
+> [Severity: High]
+>=20
+> This is tagged Fixes: and Cc: stable for the KASAN report in
+> rds_ib_unreg_frmr(). Does it close the use-after-free, or only make the
+> window smaller?
+>=20
+> rds_ib_get_mr(), rds_ib_post_reg_frmr() and rds_ib_post_inv() each take
+> a READ_ONCE() snapshot and then dereference ->qp. None of them takes
+> id_priv->handler_mutex or anything else that this teardown takes.
+>=20
+> A reader that loads a non-NULL pointer and is then preempted can still
+> dereference the cm_id after _destroy_id() has freed id_priv. Both paths
+> are preemptible: the flush path runs under pool->flush_lock (a mutex),
+> and the get_mr path runs from sendmsg/setsockopt.
+>=20
+> The KASAN read was at offset 0x10. That is ->qp, the field these readers
+> still load from the snapshot.
+>=20
+> The QP lifetime also looks uncovered. Earlier in this same function:
+>=20
+>     if (ic->i_cm_id->qp)
+>         rdma_destroy_qp(ic->i_cm_id);
+>=20
+> and rdma_destroy_qp() does:
+>=20
+>     mutex_lock(&id_priv->qp_mutex);
+>     ib_destroy_qp(id_priv->id.qp);
+>     id_priv->id.qp =3D NULL;
+>     mutex_unlock(&id_priv->qp_mutex);
+>=20
+> This happens well before ic->i_cm_id is cleared, under a mutex the RDS
+> readers never take.
+>=20
+> rds_ib_post_reg_frmr() can still run after
+> rds_ib_conn_path_shutdown_check_wait() has passed. RDS_IN_XMIT does not
+> cover __rds_rdma_map(), and the reader only adjusts i_fastreg_wrs and
+> i_fastreg_inuse_count after check_wait has sampled them.
+>=20
+> Can such a reader pass the new !i_cm_id->qp test and then call
+> ib_post_send() on a freed QP?
+>=20
+> The changelog acknowledges the first race. However, the kernel-doc for
+> the new exported rdma_destroy_id_and_clear() says:
+>=20
+>     Code that reads *idp without a lock sees NULL from then
+>     on rather than a pointer to freed memory.
+>=20
+> That only holds for loads made after the clear.
+>=20
+> Does the stable fix need real exclusion between the FRMR paths and
+> teardown? That could be a lock, or an SRCU-style grace period before the
+> QP and the cm_id are freed.
+>=20
+> > =20
+> >  		/*
+> >  		 * Move connection back to the nodev list.
+> > @@ -1186,7 +1198,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pa=
+th *cp)
+> >  		if (ic->rds_ibdev)
+> >  			rds_ib_remove_conn(ic->rds_ibdev, conn);
+> > =20
+> > -		ic->i_cm_id =3D NULL;
+> >  		ic->i_pd =3D NULL;
+> >  		ic->i_send_cq =3D NULL;
+> >  		ic->i_recv_cq =3D NULL;
+>=20
+> [Severity: High]
+>=20
+> This is a pre-existing issue, not one introduced by this patch. The
+> clear-before-free scheme doesn't help two other unlocked readers of
+> ic->i_cm_id, and the new comment above doesn't list them.
+>=20
+> rds_ib_conn_info_visitor() in net/rds/ib.c runs from
+> getsockopt(RDS_INFO_IB_CONNECTIONS) through rds_for_each_conn_info(),
+> which only holds rcu_read_lock():
+>=20
+>     if (rds_conn_state(conn) =3D=3D RDS_CONN_UP) {
+>         struct rds_ib_device *rds_ibdev;
+>=20
+>         rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
+>                        (union ib_gid *)&iinfo->dst_gid);
+>=20
+>         rds_ibdev =3D ic->rds_ibdev;
+>         ...
+>         iinfo->max_send_sge =3D rds_ibdev->max_sge;
+>=20
+> rds6_ib_conn_info_visitor() has the same pattern.
+>=20
+> rds_conn_shutdown() can move the path out of RDS_CONN_UP right after
+> that check and then run rds_ib_conn_path_shutdown(). There,
+> rdma_destroy_id_and_clear() frees the cm_id and sets ic->i_cm_id to
+> NULL, and rds_ib_remove_conn() sets ic->rds_ibdev to NULL. No
+> synchronize_rcu() runs before either of these.
+>=20
+> Can the visitor then pass NULL or a freed cm_id to rdma_read_gids(), and
+> dereference a NULL rds_ibdev? rds_info_getsockopt() has no capability
+> check, so any local user can reach this.
+>=20
+> Should these visitors be covered too, or at least named in the comment?
+>=20
+> > diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> > index 8397aa4a17ac8..358916c07c9c7 100644
+> > --- a/net/rds/ib_frmr.c
+> > +++ b/net/rds/ib_frmr.c
+>=20
+> [ ... ]
+>=20
+> > @@ -164,7 +165,22 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *=
+ibmr)
+> >  			IB_ACCESS_REMOTE_WRITE;
+> >  	reg_wr.wr.send_flags =3D IB_SEND_SIGNALED;
+> > =20
+> > -	ret =3D ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
+>=20
+> [ ... ]
+>=20
+> > +	i_cm_id =3D READ_ONCE(ibmr->ic->i_cm_id);
+> > +	if (!i_cm_id || !i_cm_id->qp) {
+> > +		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+> > +		ret =3D -ENODEV;
+> > +		goto out_inc;
+> > +	}
+> > +
+> > +	ret =3D ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
+>=20
+> [Severity: Medium]
+>=20
+> i_cm_id->qp is loaded once for the test and again for ib_post_send().
+>=20
+> rds_ib_conn_path_shutdown() calls rdma_destroy_qp() while ic->i_cm_id is
+> still published. rdma_destroy_qp() frees the QP and then sets id->qp to
+> NULL under qp_mutex, which this path doesn't hold.
+>=20
+> Can the test pass and the reload then return NULL, so that
+> ib_post_send() dereferences qp->device? The reload could also return the
+> freed QP.
+>=20
+> rds_ib_post_inv() has the same check and reload, with the i_fastreg_wrs
+> spin loop in between:
+>=20
+>     if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+>         goto out;
+>     ...
+>     ret =3D ib_post_send(i_cm_id->qp, s_wr, NULL);
+>=20
+> The rds_ib_get_mr() change snapshots ic->i_cm_id because "the teardown
+> can clear ic->i_cm_id between two loads of it". Yet ->qp, which the same
+> teardown clears earlier, is still loaded twice in both functions.
+>=20
+> Before this patch the post had no check at all, so this isn't a new
+> crash. Still, the new test doesn't keep ib_post_send() away from a NULL
+> QP, which is what the changelog's "rds_ib_post_reg_frmr() gets the NULL
+> test" suggests.
+>=20
 
