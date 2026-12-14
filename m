@@ -1,78 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267459;
-	b=fzJITtKaRFt+Mbs1uixYf9ImERbxaF7XU58hc7KVRq26i3OGsEbMBRJRLU3vvDJf/2Um
-	 NxoD6rSnQWoYwG3McVQ8QYkUkBTQXZM8zf1mgjQqn9OmYI72KzOfQzY20pJD+SkdoxYUV
-	 Lq4BXNiBfwrY2T9Of+CasIQko7Wq8+o0oMp7hviNTuv6xBScwXOAYTm9k5uNeJYHuK/kV
-	 OtvjaYXKwA3ue05UPey2k4pLqIF9rZIkAaGt2Shu3Wr47eC4cGNb+I8jl9JEA61Ldwig7
-	 BVFxgJ955wiV2ygbpF9z2Geo6/PjfKFg8Y2VAsage6Ib/3gB/xf1la3PrsMj5tdMBkg==
+	t=1797268030;
+	b=XhXdsbg//l7kfZCN9y5IcHvAb2tI60yByRFC44Bhp4ODHuXI6mZdPJRkJta89rnh3fxB
+	 v1xiBmPbWUfmF2zrzMe4kafJNRNsDHUWZc6OVDcFXopmfzrELA/aEk708NNg0fWOwCu7K
+	 z9Mm7Q0qpkEd8uLSuZ5EHUWUazrwZw+t8PN72rHtTLWP08SgUrNb/zFeBEE8VMhvlE4qe
+	 dMggBHIyTWvlswPsTPqrdDS00c6MJ0WpVNQQ5TyMWomT4bGmZnn7frn28lbe2IfjmW755
+	 0IcWrdieTk5ob6kx5gDG75TtLmXIzORBerABAIvjsvBbzNNxZIm8X6tBVr+GyP4YpHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267459;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
-	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=6xGSe8pQLtlf26a5B7wrRuQL5YyhppVuXyNG/lsFYhE=;
-	b=tA7WEj1x9qB6gyvF+Kee11MUU975AeZggSJcs9VX7PQeXW357H+s6ATJNbOmWWB6gooq
-	 YkrQRsexBPHrgpmrfMACHox17aI3W94ke3WTDpTxAjlEwxckVmW94+S2N/Mng3GVXr5zX
-	 S6CWuoAjCoHvtByEsOPstYUwcBK7kLlXmMfh0JZMeIEWpmjyb+q0svXuwpaUJAka6zLMp
-	 BK0QO5W1UC7Dt5jyBxwS+CwwsK9SgMEcoPymx4njWsWKxkgpxijwTG90A0a7giL5TU2+9
-	 VDFfnilQr1soImAHDEDWtTaH+mHxuN4xZDT7w23XQvfweuLNNppH+5bIDuTckwsGztg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268030;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HKIR0ffoXji+E7x3LOV9Y6J7uehjfpImSXs9QFKHi/Q=;
+	b=s3oBWJyAlWyNwioutpU05j5kb+f9bPlavCAgM2tgI0Un2vmoDD2lgyqPtWHxt8BWYp4L
+	 Ug959FL/PyaOJj+BAacY5E5EYLC+znvDJ52zD+756vSdHVCiFkfMdBV9XjXL40ejNGhz4
+	 3uB4p8XPovsv1fHRlXkYNFokwj+OdwawpSEQoVbSMGJ9XMn+5lb9ofZOOcXdTHKOzRpXr
+	 TYPljsjjOJyw49gVZZTkXHVhJmAKLLkd4VcWrP9vLL5hdPrivSzcuQGRePHc1xeHIBhAU
+	 cx+6UzhsbMeUtXnRNYTjlcN0GGGdHufy7HZfExtRFLQvqrc3YO9j8JvI8ltiUuI0RIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=NZbLMUDd;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JuoW54j1;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03C2606A33C
-	for <linux-rdma@vger.kernel.org>; Mon, 14 Dec 2026 16:57:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03C2606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC8B606A684
+	for <linux-rdma@vger.kernel.org>; Mon, 14 Dec 2026 17:07:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FC8B606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=NZbLMUDd
-Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEG9tvb227724
-	for <linux-rdma@vger.kernel.org>; Mon, 14 Dec 2026 08:57:38 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=6xGSe8pQLtlf26a5B7wrRuQL5YyhppVuXyNG/
-	lsFYhE=; b=NZbLMUDddLhUenTyAV9a+6iaFJhLOYYTCxj5HnRnSPSn0/8GVLM4Q
-	N/GgbPU8lxGP8MD7yEzbi0+mQRgQra+aCOdjG3WFOo3hYuqsQ0zHL/P6qKWQifUM
-	TiKD/O9keRPNbO9W1cccJDp0cOsdQQ0WdGWSQcBT7K0/IJgDS6sBFZjeVhxOnv2L
-	Y6LZPRZwOsqWWKYbM8ySUYUR9SbAFpr17hFx3kf2fDlPALzMtNvixqLHN2e5heKL
-	fbqDRzSJkAiyl+I88N1qyptJYIn+RCxJRIjrmhwAC+md0GoUclo38ThNUDy4x06w
-	RSlDlz5Fjbk7HBUrnQnjiVyzv2L5SA05w==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh362j90x-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-rdma@vger.kernel.org>; Mon, 14 Dec 2026 08:57:38 -0800 (PST)
-Received: from twshared26121.54.prn1.facebook.com (2620:10d:c0a8:1b::2d) by
- mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 14 Dec 2026 16:57:36 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 433E830AA4AF6;
-	Mon, 14 Dec 2026 08:33:51 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>,
-        Andrew Stellman
-	<bugs@stellman-greene.com>
-CC: Keith Busch <kbusch@kernel.org>, <linux-nvme@lists.infradead.org>,
-        <linux-rdma@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261212032435.8982-1-bugs@stellman-greene.com>
-References: <20261212032435.8982-1-bugs@stellman-greene.com>
-Subject: Re: [PATCH] nvmet-rdma: reject inline data on admin queues
-Message-ID: <179726603127.2108814.2219013430460443772.b4-ty@meta.com>
-Date: Mon, 14 Dec 2026 08:33:51 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JuoW54j1
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-38752b8f3c5so1060777eec.0
+        for <linux-rdma@vger.kernel.org>; Mon, 14 Dec 2026 09:07:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797268027; x=1797872827; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HKIR0ffoXji+E7x3LOV9Y6J7uehjfpImSXs9QFKHi/Q=;
+        b=JuoW54j1tpnKO5brlb1sgE+l8Pn8BGz2Aqp0cE1NBgMDbPz1M6q8zPJiBDCumAj2H8
+         R8Nt6tz9XIbQrCxJvFU4Q9zFZwm8BYuRL/b33eWX5XuwnxSIVq5MYz/OeXHpni8S85o7
+         ffyVdaZOqQsto8zqzYcJDOtQndruC/KNRgeBi6bYwndH0wu3GzVkylmj9w11mNOE3j1a
+         oLmOYKJppfS9SeKVvNQMWVt+vwRsL50RSgeY18HDQX4stE6pmQPjRB4hSjV/wPA9o13b
+         Q35xlBxH+Xi6HG5gh2g89uND2mtcw1xKGZ5aSmcxfohuMybAkgHvFHtjV5KRAUiv4ffY
+         8isw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797268027; x=1797872827;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HKIR0ffoXji+E7x3LOV9Y6J7uehjfpImSXs9QFKHi/Q=;
+        b=x569JgZyUZSk08ANI26kkQEXF75riks5n11xItyeYsuXmqhUD5eA3Hxw5M1cIxpX/E
+         mX9j41fwezpVpNhxbr3NOsVZVaTAtIgayiZKzmTqfcuduc2bzarKKqKweWLenNIq3wBw
+         J86TgU34f9wF6qgcGKbyxJAEL8nPnIiVVEi9x6Cfc33R43G0Quw1t2ZJfQqsPLmEmby+
+         Qxj4XfjhYJFDGXEdBMQNEd5qc3t4wOJgwOfameHN88u6BAfSXCGIA9vejlp90lMphlz+
+         VTb79V1yEK/anWSxwjuTYusK+QUlzY9EE4UHRO6z7GYPxFk0Euw+8gPQZ32AtT+S/m6Y
+         PjcQ==
+X-Forwarded-Encrypted: i=1; AL+hErFqWtZho1q/SGZ0YDxh78hnZRAO87YkxfIL7VDKvvMLgiCkoZp/2qVjwDVRQV62hOJ71P+rUPC8zc1p@vger.kernel.org
+X-Gm-Message-State: APuU4Z88jPhpzQgecs+7WR02IoYImw/IRwq+UBB6VlGC9EGr2Ax/uVwj
+	VnienVsulTXkJ6GHn1Z07t/rg6uiuCz4HXDbqP4tulP9895YlMkscxNv
+X-Gm-Gg: AZFdTZcn0e1PCxKNueQR8J2hhpWjDV4KvjEd6g9Cb/oqyO+MDXd2RcNzvDy3opiidct
+	iO+cUD1NShFzkNB/nCaoNQTR5CsAEy1nQvrEKj6bcdHVUpq7SqXxZsGnPeXeOR+mhXR8u4lu4Ot
+	2WyVSR9Mev+9nfWtROCJzxX2Cb6sInr8vMIs0UP1F3PkxijvvA3pt8xPb4RLN2zF8auvREjpyY7
+	WDWqToGere2DKZD/OIsnjvNrtfFhez/+7VNE5vgRk2L7npn//rQ7SyooQ72y79l+0WgJiw4xP8K
+	qsjf08klyKbr1rBRp5vDwKkR21AQwsRtlX6OfIWwRIq3A0IZs2zd/4xA23RuRezUOdTCAZq9yRD
+	1OjjaoW0mzMMG0+UJkgs7eN6sYETAe6gFUhhYumyEZEea24rcC9DUwZpcQETekS8ZWXrCNRxzOe
+	eLIUzeDPrJcqjN0DNuZrz0w0f1MkUwS5Et7cJKUbJn2ofsHDwqJTJpy1dZqP7ZnghWqa43UF5D3
+	a2KlchNlU0282Dd6zidtHvnKG9RQKAlbk1tZSrrJr3r5/kGMRwlwyK7I1IzXbAlE0VZ3DeXY0za
+	DLWHmHQx1EOkHxbeY4tLBKgqA/YNq3Y7dnZy4EI6cT73jgvp9r+JB3YE
+X-Received: by 2002:a05:7300:2392:b0:389:9e26:4c7e with SMTP id 5a478bee46e88-389fc909031mr9720728eec.11.1797268026509;
+        Mon, 14 Dec 2026 09:07:06 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7d6sm26441970eec.5.2026.12.14.09.07.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 09:07:06 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+011761c424a36ac49794@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH] RDMA/mad: Wait for the CQ work before destroying the MAD QPs
+Date: Mon, 14 Dec 2026 17:06:57 +0000
+Message-ID: <20261214170657.977974-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -82,95 +98,90 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Proofpoint-ORIG-GUID: F9KRawGWmOVGnr0cR6pmXMc-grOb1tCA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NyBTYWx0ZWRfX7l42gOJQ2CGI
- xpeji7GNxr/NdrYGRHK/YU0TVhcex3D4MpCDmle7ZoDICDUYDqwBHIYIi6o93h0hRvmi5A6LPct
- O/syGcUoAUVV3hN5JNgBRt2FjEOM1j4=
-X-Authority-Analysis: v=2.4 cv=M9zYuCws c=1 sm=1 tr=0 ts=6b202002 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22
- a=VwQbUJbxAAAA:8 a=8AdAlcKCrR0SRqr1kKgA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: F9KRawGWmOVGnr0cR6pmXMc-grOb1tCA
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NyBTYWx0ZWRfXxtfvMv+0QOIh
- X39QQdnUF7wvWugkkUe8cmhP41gdsM5dDE4cVj7GrBD8LRmee3a5sUPTv6KWmxUq8PByhy8Xli2
- lmS0aLTYzs2BV7bkezC+BJbRgDrjkVShLqY1cEEf1gpIo1LK5Du/M9XvJrPDOR2H7rJAEZ/TU5a
- ba+XTw7gsSy/SDfUyGniWSn1kUW+dTSnF0Vml8KG/vAQ1dB0HrM3x+WV2PNtuUTxhx+2b/2tnBx
- p+q/2oz6h6vHqEUnGZL+K6I4R+Ub/H1LgVTmekRakQLceWTPw7GpvWW9gVHaxwoC5i0mDdaKx95
- c8FUA4Qn5qg7m4Ja3fbQaPQ1Cfj0oxDzyNs9/XekfCzP+neKCLh0gnIWOFMytLUNG15MveCqWDC
- 8m3C8KdQ/RtB0zr/bsmNaqrCLFG5K3LAhRLQypfj8VJVEERZVAHSAdL+QL36LnfYTsNAPD/m2FV
- NfhwDBNdJetDoX1wuNg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 22:24:35 -0500, Andrew Stellman wrote:
-> Admin queues don't have inline pages, but nvmet_rdma_map_sgl_inline()
-> doesn't check whether the command is on an admin queue before mapping
-> inline data. In testing, this caused a kernel Oops in
-> nvmet_copy_from_sgl():
-> 
-> [   37.875755] Unable to handle kernel paging request at virtual address ffff700200000000
-> [   37.875758] KASAN: probably wild-memory-access in range [0xffff801000000000-0xffff801000000007]
-> [   37.875760] Mem abort info:
-> [   37.875760]   ESR = 0x0000000096000005
-> [   37.875761]   EC = 0x25: DABT (current EL), IL = 32 bits
-> [   37.875763]   SET = 0, FnV = 0
-> [   37.875763]   EA = 0, S1PTW = 0
-> [   37.875764]   FSC = 0x05: level 1 translation fault
-> [   37.875765] Data abort info:
-> [   37.875766]   ISV = 0, ISS = 0x00000005, ISS2 = 0x00000000
-> [   37.875766]   CM = 0, WnR = 0, TnD = 0, TagAccess = 0
-> [   37.875767]   GCS = 0, Overlay = 0, DirtyBit = 0
-> [   37.875768] swapper pgtable: 4k pages, 48-bit VAs, pgdp=0000000044d58000
-> [   37.875770] [ffff700200000000] pgd=0000000000000000, p4d=10000001000b6403, pud=0000000000000000
-> [   37.875774] Internal error: Oops: 0000000096000005 [#1]  SMP
-> [   37.884829] Modules linked in:
-> [   37.885258] CPU: 4 UID: 0 PID: 119 Comm: kworker/4:1H Not tainted 7.4.0-rc6 #1 PREEMPT(full)
-> [   37.886350] Hardware name: linux,dummy-virt (DT)
-> [   37.886723] Workqueue: ib-comp-wq ib_cq_poll_work
-> [   37.887293] pstate: 21400005 (nzCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
-> [   37.888171] pc : kasan_check_range+0x98/0x1a8
-> [   37.888711] lr : __asan_memcpy+0x3c/0xa0
-> [   37.889124] sp : ffff800080eb7710
-> [   37.889537] x29: ffff800080eb7710 x28: dfff800000000000 x27: ffff0000ecc2b230
-> [   37.890260] x26: 1ffff000101d6ee8 x25: 0000000000000001 x24: ffff0000ed244800
-> [   37.890897] x23: 0000000000000400 x22: ffff0000ed244800 x21: ffff801000000000
-> [   37.891690] x20: ffffde780dbc7320 x19: 0000000000000400 x18: 1fffe0001c096d48
-> [   37.892199] x17: ffffde780e8cb6a8 x16: ffffde780e8c926c x15: ffffde780e8b53c8
-> [   37.892702] x14: ffffde780d432dbc x13: 0000000000000000 x12: ffff700200000080
-> [   37.893130] x11: 1ffff0020000007f x10: ffff70020000007f x9 : dfff800000000000
-> [   37.893560] x8 : ffff8010000003ff x7 : 0000000000000080 x6 : ffff700200000000
-> [   37.893990] x5 : ffff801000000000 x4 : ffff700200000000 x3 : ffffde780dbc7320
-> [   37.894426] x2 : 0000000000000000 x1 : 0000000000000400 x0 : ffff700200000080
-> [   37.894883] Call trace:
-> [   37.895045]  kasan_check_range+0x98/0x1a8 (P)
-> [   37.895315]  sg_copy_buffer+0xf0/0x1b8
-> [   37.895548]  sg_pcopy_to_buffer+0x14/0x20
-> [   37.895791]  nvmet_copy_from_sgl+0x70/0x104
-> [   37.896052]  nvmet_execute_admin_connect+0x204/0x544
-> [   37.896350]  nvmet_rdma_execute_command+0x1e0/0x334
-> [   37.896647]  nvmet_rdma_handle_command+0x378/0x9e0
-> [   37.896937]  nvmet_rdma_recv_done+0x288/0x794
-> [   37.897201]  __ib_process_cq+0xc8/0x1a0
-> [   37.897434]  ib_cq_poll_work+0x48/0x148
-> [   37.897667]  process_one_work+0x5f0/0xcb8
-> [   37.897912]  worker_thread+0x3ac/0xaa0
-> [   37.898147]  kthread+0x36c/0x41c
-> [   37.898345]  ret_from_fork+0x10/0x20
-> [   37.898566] Code: 14000004 91002084 eb04001f 540006e0 (f9400086)
-> [   37.898930] ---[ end trace 0000000000000000 ]---
-> 
-> [...]
+When an RDMA device is removed, ib_mad_port_close() destroys the MAD
+QPs before it frees the CQ. The CQ work is only stopped in ib_free_cq(),
+so a receive completion can still be handled in ib_mad_recv_done() at
+that point. That function ends by posting the receive buffer again on
+the QP, which has just been destroyed. On rxe this triggers the
+WARN_ON_ONCE(!qp->valid) in rxe_post_recv():
 
-Thanks, applied to nvme-7.5.
+  WARNING: drivers/infiniband/sw/rxe/rxe_verbs.c:1021 at rxe_post_recv+0x1fd/0x4d0
+  Call Trace:
+   ib_post_recv include/rdma/ib_verbs.h:4161 [inline]
+   ib_mad_post_receive_mads+0x6ab/0xdb0 drivers/infiniband/core/mad.c:3013
+   ib_mad_recv_done+0x2c90/0x3e60 drivers/infiniband/core/mad.c:2433
+   __ib_process_cq+0x21d/0x5a0 drivers/infiniband/core/cq.c:110
+   ib_cq_poll_work+0x51/0x150 drivers/infiniband/core/cq.c:183
+   process_one_work kernel/workqueue.c:3507 [inline]
 
-[1/1] nvmet-rdma: reject inline data on admin queues
-      commit: 103bc807651218dfc831b096c7fca3b34d358ace
---
-Keith Busch <kbusch@kernel.org>
+If the QP has already been freed, the post is a use-after-free. KASAN
+reports it on rxe when a delay is added in ib_mad_recv_done().
 
+The race comes from commit d53e11fdf053 ("IB/mad: use CQ abstraction").
+Before it, completions were handled on port_priv->wq, which is
+destroyed before the QPs. That change also added a port_list check at
+the start of the completion handlers, but the check only stops
+handlers that start after the port is removed from the list. A handler
+that has already passed it is not waited for.
+
+After the port is removed from the list and before the QPs are
+destroyed, cancel the CQ work with cancel_work_sync(). It waits for a
+handler that is still running, and later runs of the work return at
+the port_list check. Do the same on the error path of
+ib_mad_port_open(), where receive buffers may already be posted.
+
+Fixes: d53e11fdf053 ("IB/mad: use CQ abstraction")
+Reported-by: syzbot+011761c424a36ac49794@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=011761c424a36ac49794
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+The syzbot report has no reproducer. Tested in QEMU with the KASAN
+config from the report (MODVERSIONS and GENDWARFKSYMS turned off for
+the local build) and a program that creates an rxe device on a dummy
+interface through RDMA netlink, creates a listening ucma ID and 16
+client IDs, resolves their addresses and routes, and then sends CONNECT
+on all clients (each CM REQ is received on QP1 and handled in
+ib_mad_recv_done()) while another thread deletes the rxe device after
+0 to 3 ms, in a loop. A test-only mdelay(20) in ib_mad_recv_done()
+right before the receive buffer is posted again widens the window:
+  without this patch: in both runs, the first round hit a
+    slab-use-after-free in ib_mad_post_receive_mads()
+  with this patch:    40 rounds in 300 s (640 CONNECTs, an rxe device
+    created and deleted in each round), no reports. A test-only message
+    showed that in all 40 device removals the port was closed while a
+    receive handler was running.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ drivers/infiniband/core/mad.c |    4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/infiniband/core/mad.c b/drivers/infiniband/core/mad.c
+index 8124e0b..79478b2 100644
+--- a/drivers/infiniband/core/mad.c
++++ b/drivers/infiniband/core/mad.c
+@@ -3306,6 +3306,8 @@ error9:
+ 	list_del_init(&port_priv->port_list);
+ 	spin_unlock_irqrestore(&ib_mad_port_list_lock, flags);
+ 
++	cancel_work_sync(&port_priv->cq->work);
++
+ 	destroy_workqueue(port_priv->wq);
+ error8:
+ 	destroy_mad_qp(&port_priv->qp_info[1]);
+@@ -3343,6 +3345,8 @@ static int ib_mad_port_close(struct ib_device *device, u32 port_num)
+ 	list_del_init(&port_priv->port_list);
+ 	spin_unlock_irqrestore(&ib_mad_port_list_lock, flags);
+ 
++	cancel_work_sync(&port_priv->cq->work);
++
+ 	destroy_workqueue(port_priv->wq);
+ 	destroy_mad_qp(&port_priv->qp_info[1]);
+ 	destroy_mad_qp(&port_priv->qp_info[0]);
+-- 
+2.53.0
 
