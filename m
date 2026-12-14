@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797271318;
-	b=Il1RfBCjw+HhaXOtZNeC5xiA0VwBcWAyNRGNm/XKDUlhaMN/F2sxhHVCmWqblUSShvHk
-	 1sHbAOqNmjrXKh5lY3V1nf6kbrW5zFry4tUrY0AYIeUuAo3wt3u/4dCqqhmss5rUZG40s
-	 1C4EVxk7OllOXW29TjjIzffBnsz55y13uwFHgSyWwaBChEAf8tm+VrhpqDcLxEtp2H0vb
-	 m0DYwYeJ5WhR6uHanIofaOGukWQDMmKBWQ9pJ+I54/UGn7jz7vuPL1afydZashC9MYfpR
-	 Q72P6k3lu0DgylQaF4BXWMFP0GcvzBFjsdVJyMTxHatu9opdelBj0DH9Rby7rqQ9yXw==
+	b=rvJwL9vvjA2O8eMNHMgZYLzj4Ilb03DKnZOKLLdzuUif8H/heuNEn5xQCbUEfTcViYET
+	 oKftrBHRCF+FRDpYzwBFh5xJU/7jdGqsMwEMSarLp1okZFgfEp8bPubacwkDTULS4ppZs
+	 g2ESURGsJu1AxAHtzbWkas/Gzv3FkherowHtGnB7cKEtFfx5Q+bQjtgaBSFC8je1ohLXV
+	 cFIuEqOm6y5WkNVSyDpjK2FxDvklMN1u6klS904xiZKC67VfFM3wyNdMp2ccC2sqLJN+y
+	 NdELTLQ+mepjQB0BUhVxfctAhnH0TNQKpY/U5042GJvmttcKg6bnGU4IUVsivnGonvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797271318;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=w9XwlLBDKRD36+IDej9BsZYLdbY4sqU5Hyx1Mzl09fg=;
-	b=d4yG/KN2Wn/Axl9j5IhogThQve+48WFMc9tWj4m+hq6vA+Gq97xExDxGPnTcUMcwpb6O
-	 zuYtYM2uf1HmPFT7wAb8VQ6hGcq0pdwJ7J8fy3hjtqkwedxJYBHIDVN3QhvtmQA53DsdT
-	 3CJEAj+2CyM41ZCJ7KKifMpdS2DyaZZ2exdO8STH6TI4JXOcoSm/2Ru1cod6V9csvetOF
-	 BrhPtB1S4bIe2e7AmJ4fzzsz3g8NoPgG8wlQQ8YOBaRgQvuj55naFZgM5IArDaGWVn6vO
-	 P671va1U4tnpZ/5H2r2Yy08PSZhjqfs2yPexOcwzrE+19ngTXRWfdBsJD/ZnCcRlTvg==
+	bh=H76JxVNKIQRAgs3Td3YhnMCD+2GaSDXYctIZ6pvzHeU=;
+	b=KHTMSZbew+Ph/A22IxjEXiV8RMT4B4TL447w/rZZuWlSxmSpaWLyVlJqwohvYOFU6mC1
+	 N2SdjiRD9XfGK0CVNJn+VuuwhRKkahH7DWtEPOtNwhFHKg0UdyHwoZ5ltfH6HE59U4mLN
+	 C1WjagIxHzCj3u+azux7LrgqkFS7to8Y8GLTHzWO01yDa/g0JJ8PUCACcObsweIrlCTJJ
+	 CrOSmf0DALHJ46QKzMXwbtzUdOd2cM41ZuUc0RPwfuggtnzHhHbOXktKYFotiGSNdmrkZ
+	 EegVGlBmECSKKjLo1COxRshevH8np4d7ZtT/zEHfSRkGDgdCBKObDDZvt1nA+mNAHMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=YCqFdGEI;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=djoI01VX;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A193606A69C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1B5606A69D;
 	Mon, 14 Dec 2026 18:01:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A193606A69C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A1B5606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=YCqFdGEI
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=djoI01VX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797271315; bh=XZcn8jSDH0arjq632lVIvRukQWFf/83ktEdDAKNKvZk=;
+	t=1797271314; bh=juOuqd26EeC0e4DxImGfvnIfwMy3p9Un/EscOrHY7dA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=YCqFdGEIRMV64WL55nmPAk63MfBlw4byILyrxw2LQg5X4jJTI8i2AljCnhIDXOdUe
-	 G3H2HYCSw8arFOVKS9PKhgLctKlqgEaODjyus8Jd8BEx9JljLnFlWyMp6FmdnwSeYB
-	 VJbiunugXp6Y+6XKV1ANu2GozDlsAg6P59YCGasgu6Lb4oa2sKZH+cQkZ8jFE680YZ
-	 7z0QeJnH2rNuQsorj0v8eYxm1ODX/81BW0Rs5780t6+K1NCA5wFCqEoKy3eVXD71hy
-	 nzoAzFmj6eQDMiq0Evw4F1DP0CHvSKLu7IaMsG9CZHCvDA1kNuWWxn6tCuP87Pd4HG
-	 LM5wxE6I0Y6pw==
+	b=djoI01VXRRGeQw7rYQ3d0zTnZ3iqvqCwlvoAbDPmwWtp/fYc1/E6LBjGl3zz+7lTm
+	 yF0Xw13RhxEPgGHY9ZIvsvNBDF+pogYr7LxLziPLJTQMnxEUfSxpn0wyXDAtFX+0Vw
+	 vuCkVngQ0Du22FPvjN3GkHwEQxe7HIPwANdpolLzvVO8LfIsOHSmEfD/5G3BM9K3hg
+	 wQJOdYXCtI6RCWU0Qa/wnUmsOMJgK7hXAv7ctT2yo9Ec4wfBIPbFkLb0/i9LokdFEQ
+	 5Cn2RkNbSsGJvxmBfcRVJjthYleUtvyRn201M8zHsRMfM6cxLRtO4zuDCRX604h9I6
+	 CqNVxM6+9om/A==
 Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id DE6A744C6E48;
+	by rcs.proxad.net (Postfix) with ESMTPSA id 6B75244C6E47;
 	Mon, 14 Dec 2026 19:01:54 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Saeed Mahameed <saeedm@nvidia.com>,
@@ -71,9 +71,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v5 6/6] docs: networking: describe GTP-U TEID partitioning in TC queue filtering
-Date: Mon, 14 Dec 2026 19:01:42 +0100
-Message-ID: <20261214180145.1290933-7-acassen@corp.free.fr>
+Subject: [PATCH net-next v5 5/6] net/mlx5e: TC, match the GTP-U TEID in NIC flows
+Date: Mon, 14 Dec 2026 19:01:41 +0100
+Message-ID: <20261214180145.1290933-6-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214180145.1290933-1-acassen@corp.free.fr>
 References: <20261214180145.1290933-1-acassen@corp.free.fr>
@@ -88,42 +88,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GTP-U TEID partitioning steers blocks of sessions to RX queues with a
-mask on gtpu_teid. Document this use, the port the key requires and
-where mlx5 offloads it. Also document that mlx5 drops the traffic of an
-RX queue_mapping filter when its queue goes away.
+With skbedit queue_mapping, one flower rule on the GTP-U TEID steers a
+block of sessions to an RX queue:
+
+  tc filter add dev <dev> ingress protocol ip flower skip_sw \
+      ip_proto udp dst_port 2152 gtpu_teid <teid>/<mask> \
+      action skbedit queue_mapping <q> skip_sw
+
+Program the key in the GTP-U TEID field of the misc parameters 3. The
+flex parser reads it. The ip_proto and dst_port keys that flower requires
+stay in the match. Without them a rule on a masked TEID of zero also
+catches all other IPv4 traffic on ConnectX-7. Unlike software, the card
+does not check the GTP version. Only version 1 uses port 2152.
+
+Only NIC flows take the key. They are the ones offloading queue_mapping.
+Eswitch flows can follow with a user.
+
+Tested on ConnectX-7 with firmware 28.48.1000 in NIC mode. GTP-U needs
+flex parser profile 3.
 
 Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
- Documentation/networking/tc-queue-filters.rst | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
-index 6b417092276f..d33148f8a8ff 100644
---- a/Documentation/networking/tc-queue-filters.rst
-+++ b/Documentation/networking/tc-queue-filters.rst
-@@ -35,3 +35,21 @@ queues and/or a single queue are supported as below:
-    devices, TC filter directing traffic to a queue have higher
-    priority over flow director filter assigning a queue. The hash
-    filter has lowest priority.
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+index 336b3c8bbb5b..12a7847c6d0f 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+@@ -2736,6 +2736,7 @@ static int __parse_cls_flower(struct mlx5e_priv *priv,
+ 	      BIT_ULL(FLOW_DISSECTOR_KEY_ETH_ADDRS) |
+ 	      BIT_ULL(FLOW_DISSECTOR_KEY_VLAN) |
+ 	      BIT_ULL(FLOW_DISSECTOR_KEY_CVLAN) |
++	      BIT_ULL(FLOW_DISSECTOR_KEY_GTPU) |
+ 	      BIT_ULL(FLOW_DISSECTOR_KEY_IPV4_ADDRS) |
+ 	      BIT_ULL(FLOW_DISSECTOR_KEY_IPV6_ADDRS) |
+ 	      BIT_ULL(FLOW_DISSECTOR_KEY_PORTS) |
+@@ -3142,6 +3143,28 @@ static int __parse_cls_flower(struct mlx5e_priv *priv,
+ 			spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_3;
+ 		}
+ 	}
++	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_GTPU)) {
++		struct flow_match_gtpu match;
 +
-+   On mlx5 devices, removing the channel of a queue drops the traffic
-+   of its filters until the channel returns.
++		if (mlx5e_is_eswitch_flow(flow)) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Matching on GTP-U TEID is only supported in NIC flows");
++			return -EOPNOTSUPP;
++		}
++		if (!(MLX5_CAP_GEN(priv->mdev, flex_parser_protocols) &
++		      MLX5_FLEX_PARSER_GTPU_TEID_ENABLED)) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Matching on GTP-U TEID is not supported");
++			return -EOPNOTSUPP;
++		}
 +
-+GTP-U TEID partitioning splits the TEID space into blocks. One filter with
-+a mask on gtpu_teid steers a block to its own queue. This helps with
-+traffic that RSS cannot spread because its hashed fields barely vary, such
-+as GTP-U tunnels between a few endpoints. The user plane of a mobile
-+network can then place a session on a queue by allocating its TEID from
-+the block of that queue::
-+
-+  # GTP-U TEIDs whose two top bits are 01 go to queue 1
-+  tc filter add dev eth0 ingress protocol ip flower skip_sw \
-+      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
-+      action skbedit queue_mapping 1 skip_sw
-+
-+The gtpu_teid key requires UDP destination port 2152. mlx5 devices offload
-+it outside switchdev mode. Their firmware must enable flex parser profile 3.
++		flow_rule_match_gtpu(rule, &match);
++		MLX5_SET(fte_match_set_misc3, misc_c_3, gtpu_teid,
++			 be32_to_cpu(match.mask->teid));
++		MLX5_SET(fte_match_set_misc3, misc_v_3, gtpu_teid,
++			 be32_to_cpu(match.key->teid));
++		spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_3;
++	}
+ 	/* Currently supported only for MPLS over UDP */
+ 	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_MPLS) &&
+ 	    !netif_is_bareudp(filter_dev)) {
 -- 
 2.43.0
 
