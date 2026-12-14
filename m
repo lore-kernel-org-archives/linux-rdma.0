@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271316;
-	b=NuGnNYHY0FyKHHRIIZgfcU5kzgFGK7MkiCeRabeDRwlRqoqlm5PM2100M5VLN7NXUNuC
-	 0ipw9b7NFw9pCGbsbWgmvH0VUoYXKrLJervjwu2OiXws/6FPft+1f1hLUFcztFLgX5Ce1
-	 NnuH9A2EHc5QAgER3jY4o3ooh0vFnrNLU8JEkWOF32gINN9o4HgX9vftG1rUgw5o9nSSJ
-	 N2DARwsawXbgpmZYI+vwLt0B21P+ORQTU2h/tdwg5/JMOiAD7Uz1zU6JjaHnJaOWji62+
-	 XRHImkNymhYImjwWQxGdPEj/FBZj7+44hXdeGpmQzh+Ns9SwWOf+ZOGc0Ec2qz3yJRA==
+	t=1797271318;
+	b=Il1RfBCjw+HhaXOtZNeC5xiA0VwBcWAyNRGNm/XKDUlhaMN/F2sxhHVCmWqblUSShvHk
+	 1sHbAOqNmjrXKh5lY3V1nf6kbrW5zFry4tUrY0AYIeUuAo3wt3u/4dCqqhmss5rUZG40s
+	 1C4EVxk7OllOXW29TjjIzffBnsz55y13uwFHgSyWwaBChEAf8tm+VrhpqDcLxEtp2H0vb
+	 m0DYwYeJ5WhR6uHanIofaOGukWQDMmKBWQ9pJ+I54/UGn7jz7vuPL1afydZashC9MYfpR
+	 Q72P6k3lu0DgylQaF4BXWMFP0GcvzBFjsdVJyMTxHatu9opdelBj0DH9Rby7rqQ9yXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271318;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ofzW9muQZY8XMAhUSYd8qdvO/QGBQr3E/rbiLUgQYPc=;
-	b=lDelBp63t/T6hx9L6uHIhGrDNF+CHxvgLJC7PcDAH3YYenwV8/CWn4vW7aKXG9eWrpOb
-	 AiPyIzOxtcIQaO/gP2nQugWWReCW3jLoX8mcP/kkBRzkK4ECkTavt+Ub+x7opggr/jZKl
-	 Bg7WQZI6wEDLZdVJxubd3cssvn5BxW05d4anN3+tX1t6ArWg/3YkFSdrBHB++OlZMd1zc
-	 aMfBKHyNx2FJbFEV4C+4IIAh3vmxVH4OvvfX61EEb7Kzec//vZGHzJ1XA5bsjJDkK5H3Q
-	 ObyEt4Fo0MwjDxOkUSABOgZzWHb2Qp0ISxshdBfkTGoXlUXitmqHiSSLChkpPLJxnJg==
+	bh=w9XwlLBDKRD36+IDej9BsZYLdbY4sqU5Hyx1Mzl09fg=;
+	b=d4yG/KN2Wn/Axl9j5IhogThQve+48WFMc9tWj4m+hq6vA+Gq97xExDxGPnTcUMcwpb6O
+	 zuYtYM2uf1HmPFT7wAb8VQ6hGcq0pdwJ7J8fy3hjtqkwedxJYBHIDVN3QhvtmQA53DsdT
+	 3CJEAj+2CyM41ZCJ7KKifMpdS2DyaZZ2exdO8STH6TI4JXOcoSm/2Ru1cod6V9csvetOF
+	 BrhPtB1S4bIe2e7AmJ4fzzsz3g8NoPgG8wlQQ8YOBaRgQvuj55naFZgM5IArDaGWVn6vO
+	 P671va1U4tnpZ/5H2r2Yy08PSZhjqfs2yPexOcwzrE+19ngTXRWfdBsJD/ZnCcRlTvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=EqQqLOO1;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=YCqFdGEI;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC0D606A322;
-	Mon, 14 Dec 2026 18:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC0D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A193606A69C;
+	Mon, 14 Dec 2026 18:01:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A193606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=EqQqLOO1
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=YCqFdGEI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797271313; bh=wjgD86EejCs8/j60K8AUWJX9uKU9QM01IzIjIDxU5JA=;
+	t=1797271315; bh=XZcn8jSDH0arjq632lVIvRukQWFf/83ktEdDAKNKvZk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=EqQqLOO1yZWYbvaCNGAx+3wisxJeb5j3yCNDUOf5YllMh8DW3F+GsXTRPRI3xNQmW
-	 hjHvwvNB2N/ttYHMqGPwUpVcbZNGd3u01vAssOfxmxHyKdgAysRyf6kPFG2iFUkNNE
-	 syYdtuvcWfZXSxcC48lh/6z1k6x35IvvVcaylygTM/gkYNlY+gbesIBOfDXMKyYmi8
-	 MHP8Cha7Ps1Hfnae2KhJUGJJ+oJ2Z/OvM3HpOBgMMHkQPFOpoY6XinAiH9O3IIZ143
-	 VrNiVOZ8xZ0z92pdZavBkUDJAQ9GYVuhpV6a+hzqFJc7Lfkw/9jadYbuvnFW9QGGZ0
-	 UqBdFEt6omCLg==
+	b=YCqFdGEIRMV64WL55nmPAk63MfBlw4byILyrxw2LQg5X4jJTI8i2AljCnhIDXOdUe
+	 G3H2HYCSw8arFOVKS9PKhgLctKlqgEaODjyus8Jd8BEx9JljLnFlWyMp6FmdnwSeYB
+	 VJbiunugXp6Y+6XKV1ANu2GozDlsAg6P59YCGasgu6Lb4oa2sKZH+cQkZ8jFE680YZ
+	 7z0QeJnH2rNuQsorj0v8eYxm1ODX/81BW0Rs5780t6+K1NCA5wFCqEoKy3eVXD71hy
+	 nzoAzFmj6eQDMiq0Evw4F1DP0CHvSKLu7IaMsG9CZHCvDA1kNuWWxn6tCuP87Pd4HG
+	 LM5wxE6I0Y6pw==
 Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 07BEE44C6E44;
-	Mon, 14 Dec 2026 19:01:53 +0100 (CET)
+	by rcs.proxad.net (Postfix) with ESMTPSA id DE6A744C6E48;
+	Mon, 14 Dec 2026 19:01:54 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Saeed Mahameed <saeedm@nvidia.com>,
 	Leon Romanovsky <leon@kernel.org>,
@@ -71,9 +71,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v5 2/6] net: flow_dissector: add a GTP-U TEID key
-Date: Mon, 14 Dec 2026 19:01:38 +0100
-Message-ID: <20261214180145.1290933-3-acassen@corp.free.fr>
+Subject: [PATCH net-next v5 6/6] docs: networking: describe GTP-U TEID partitioning in TC queue filtering
+Date: Mon, 14 Dec 2026 19:01:42 +0100
+Message-ID: <20261214180145.1290933-7-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214180145.1290933-1-acassen@corp.free.fr>
 References: <20261214180145.1290933-1-acassen@corp.free.fr>
@@ -88,157 +88,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GTP-U tunnels carry the user traffic of a mobile network. The TEID names
-the session, and the outer headers barely vary between two endpoints.
-Add a dissector key for the TEID. A classifier can then match it.
-
-The key reads the GTP-U header after UDP destination port 2152. 3GPP
-assigns this port to GTP-U. Like the L2TPv3 and IPsec keys, it is only
-read when a dissector uses it. A header with another GTP version is
-ignored, as in the GTP driver. Also add the match helper for drivers.
+GTP-U TEID partitioning steers blocks of sessions to RX queues with a
+mask on gtpu_teid. Document this use, the port the key requires and
+where mlx5 offloads it. Also document that mlx5 drops the traffic of an
+RX queue_mapping filter when its queue goes away.
 
 Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
- include/net/flow_dissector.h |  9 +++++++++
- include/net/flow_offload.h   |  6 ++++++
- net/core/flow_dissector.c    | 33 +++++++++++++++++++++++++++++++++
- net/core/flow_offload.c      |  7 +++++++
- 4 files changed, 55 insertions(+)
+ Documentation/networking/tc-queue-filters.rst | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/include/net/flow_dissector.h b/include/net/flow_dissector.h
-index ced79dc8e856..8e5ec30e204d 100644
---- a/include/net/flow_dissector.h
-+++ b/include/net/flow_dissector.h
-@@ -322,6 +322,14 @@ struct flow_dissector_key_ipsec {
- 	__be32 spi;
- };
- 
-+/**
-+ * struct flow_dissector_key_gtpu - GTP-U header key
-+ * @teid: tunnel endpoint identifier of a GTP-U packet
-+ */
-+struct flow_dissector_key_gtpu {
-+	__be32 teid;
-+};
+diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
+index 6b417092276f..d33148f8a8ff 100644
+--- a/Documentation/networking/tc-queue-filters.rst
++++ b/Documentation/networking/tc-queue-filters.rst
+@@ -35,3 +35,21 @@ queues and/or a single queue are supported as below:
+    devices, TC filter directing traffic to a queue have higher
+    priority over flow director filter assigning a queue. The hash
+    filter has lowest priority.
 +
- /**
-  * struct flow_dissector_key_cfm
-  * @mdl_ver: maintenance domain level (mdl) and cfm protocol version
-@@ -376,6 +384,7 @@ enum flow_dissector_key_id {
- 	FLOW_DISSECTOR_KEY_L2TPV3, /* struct flow_dissector_key_l2tpv3 */
- 	FLOW_DISSECTOR_KEY_CFM, /* struct flow_dissector_key_cfm */
- 	FLOW_DISSECTOR_KEY_IPSEC, /* struct flow_dissector_key_ipsec */
-+	FLOW_DISSECTOR_KEY_GTPU, /* struct flow_dissector_key_gtpu */
- 
- 	FLOW_DISSECTOR_KEY_MAX,
- };
-diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
-index 70a02ee14308..1d213232a3ff 100644
---- a/include/net/flow_offload.h
-+++ b/include/net/flow_offload.h
-@@ -92,6 +92,10 @@ struct flow_match_l2tpv3 {
- 	struct flow_dissector_key_l2tpv3 *key, *mask;
- };
- 
-+struct flow_match_gtpu {
-+	struct flow_dissector_key_gtpu *key, *mask;
-+};
++   On mlx5 devices, removing the channel of a queue drops the traffic
++   of its filters until the channel returns.
 +
- struct flow_rule;
- 
- void flow_rule_match_meta(const struct flow_rule *rule,
-@@ -146,6 +150,8 @@ void flow_rule_match_pppoe(const struct flow_rule *rule,
- 			   struct flow_match_pppoe *out);
- void flow_rule_match_l2tpv3(const struct flow_rule *rule,
- 			    struct flow_match_l2tpv3 *out);
-+void flow_rule_match_gtpu(const struct flow_rule *rule,
-+			  struct flow_match_gtpu *out);
- 
- enum flow_action_id {
- 	FLOW_ACTION_ACCEPT		= 0,
-diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
-index 1be6c739e3c7..9fb928fc59d0 100644
---- a/net/core/flow_dissector.c
-+++ b/net/core/flow_dissector.c
-@@ -11,6 +11,7 @@
- #include <net/ip.h>
- #include <net/ipv6.h>
- #include <net/gre.h>
-+#include <net/gtp.h>
- #include <net/pptp.h>
- #include <net/tipc.h>
- #include <linux/igmp.h>
-@@ -23,6 +24,7 @@
- #include <linux/stddef.h>
- #include <linux/if_ether.h>
- #include <linux/if_hsr.h>
-+#include <linux/gtp.h>
- #include <linux/mpls.h>
- #include <linux/tcp.h>
- #include <linux/ptp_classify.h>
-@@ -273,6 +275,32 @@ static void __skb_flow_dissect_l2tpv3(const struct sk_buff *skb,
- 	key_l2tpv3->session_id = hdr->session_id;
- }
- 
-+static void __skb_flow_dissect_gtpu(const struct sk_buff *skb,
-+				    struct flow_dissector *flow_dissector,
-+				    void *target_container, const void *data,
-+				    int nhoff, int hlen)
-+{
-+	struct flow_dissector_key_gtpu *key_gtpu;
-+	struct {
-+		struct udphdr udp;
-+		struct gtp1_header gtp;
-+	} *hdr, _hdr;
++GTP-U TEID partitioning splits the TEID space into blocks. One filter with
++a mask on gtpu_teid steers a block to its own queue. This helps with
++traffic that RSS cannot spread because its hashed fields barely vary, such
++as GTP-U tunnels between a few endpoints. The user plane of a mobile
++network can then place a session on a queue by allocating its TEID from
++the block of that queue::
 +
-+	if (!dissector_uses_key(flow_dissector, FLOW_DISSECTOR_KEY_GTPU))
-+		return;
++  # GTP-U TEIDs whose two top bits are 01 go to queue 1
++  tc filter add dev eth0 ingress protocol ip flower skip_sw \
++      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
++      action skbedit queue_mapping 1 skip_sw
 +
-+	hdr = __skb_header_pointer(skb, nhoff, sizeof(_hdr), data, hlen, &_hdr);
-+	if (!hdr || hdr->udp.dest != htons(GTP1U_PORT) ||
-+	    (hdr->gtp.flags >> 5) != GTP_V1)
-+		return;
-+
-+	key_gtpu = skb_flow_dissector_target(flow_dissector,
-+					     FLOW_DISSECTOR_KEY_GTPU,
-+					     target_container);
-+
-+	key_gtpu->teid = hdr->gtp.tid;
-+}
-+
- void skb_flow_dissect_meta(const struct sk_buff *skb,
- 			   struct flow_dissector *flow_dissector,
- 			   void *target_container)
-@@ -1648,6 +1676,11 @@ bool __skb_flow_dissect(const struct net *net,
- 				       data, nhoff, hlen);
- 		break;
- 
-+	case IPPROTO_UDP:
-+		__skb_flow_dissect_gtpu(skb, flow_dissector, target_container,
-+					data, nhoff, hlen);
-+		break;
-+
- 	case IPPROTO_ICMP:
- 	case IPPROTO_ICMPV6:
- 		__skb_flow_dissect_icmp(skb, flow_dissector, target_container,
-diff --git a/net/core/flow_offload.c b/net/core/flow_offload.c
-index 5071d7fe6ce2..0cd500da0117 100644
---- a/net/core/flow_offload.c
-+++ b/net/core/flow_offload.c
-@@ -256,6 +256,13 @@ void flow_rule_match_l2tpv3(const struct flow_rule *rule,
- }
- EXPORT_SYMBOL(flow_rule_match_l2tpv3);
- 
-+void flow_rule_match_gtpu(const struct flow_rule *rule,
-+			  struct flow_match_gtpu *out)
-+{
-+	FLOW_DISSECTOR_MATCH(rule, FLOW_DISSECTOR_KEY_GTPU, out);
-+}
-+EXPORT_SYMBOL(flow_rule_match_gtpu);
-+
- struct flow_block_cb *flow_block_cb_alloc(flow_setup_cb_t *cb,
- 					  void *cb_ident, void *cb_priv,
- 					  void (*release)(void *cb_priv))
++The gtpu_teid key requires UDP destination port 2152. mlx5 devices offload
++it outside switchdev mode. Their firmware must enable flex parser profile 3.
 -- 
 2.43.0
 
