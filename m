@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283835;
-	b=WOHSUiCVMJ7xrfQsg8SLEFpoCLN5DZL6DXhgTa5Aeg2hhFXgb7P6ECBjDnHV2k+ZfejE
-	 6Tc6eOrzMHfOt1Nyk5BbNCTIXVg0V/DZUPDCJ97WJ98Ft4LR6ijI1M69zkIw/OgcEXOL9
-	 shv1ZsGWpSbFAc8Hun+KZrvnkILNek9JZRgrNgHCj+cyzilm2CAwm3pl57EUCp6TSH3BR
-	 V/H/AqGoBd1KvC7HBxbT9PxhV6HzwuxBWYr60PS/eWSiiEh5QmDwUDs+kcIRCY/+rKzuF
-	 RA5PNoGCcFgFY9vMP1qun5ls3T01ro6IVBPUWi4WEKCIQyFhLgaNobTd6C8EJPN6aRQ==
+	t=1797283837;
+	b=RYpxv1eM2Zk2//Y+lV0y+WvNR40CGKBO/+KAe5ZeJhRZF04Sc5PYOh614imuEruFcUUR
+	 0CY3JmMdkJNxh2u8A/MlnVfbihrnxqTevr3lGGLQh9E0NLxhPQv50f8Wu7GkdEM7fv4D/
+	 Y5PiAKx8P8/Tp5aPSUNh2AJSi+lnDJWgYk8EHlcxKgM4RpNUNgrwc4OBrDXdlXywEfY5+
+	 FJmr2H76/es/uOnUjqY5ag6vtB5mT30LFUlS6hNbyIXMZjLvKdpBqQIw8T8SEbnLYsCh4
+	 1xOUIFQ//n6+3exUpC1YTr9K82W12A0ga02Khrj769L6cteNUIpheq07YlVEraGewyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283837;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Hsd/B+m52dS1Jl1hA8MMHdFh5mGGIrN5rL4cs0ePqO8=;
-	b=cTTfmQfpMMSP5Qtl/E0t/FEHPflDLKvQy0zwS/acaDypAg0HxVCQFGGmBhQSyS4RSSqB
-	 2+HMNPcVOjtyzbfzbWZ4HLhm4orkWIN+xjAXARNbBGDZYPRAfvpVD5N8V6D+JhLeMBx2o
-	 y4pjVM9DLqHi4j7Pb9hqsAi854lJ61TIvBjyQSyGvpQiJHBsfzFYs0tWppPUuVPPOyO9u
-	 xK2jOvj04ddJ9DSUX85VNGh00GuB5Gj/6RZffuptfasa9YAS5kU5SY7BpS9fYdn+VJZk/
-	 RoD68o0Xq8f6iHjGChse92N4SFa0BTCX1Eo6EZgJsvKryXrwkg3fr09qVP6nC8IRtdA==
+	bh=qoMWUCptIMGzmmaLys7wqnIXP8Eql27+/ksKsET5I3o=;
+	b=e05e0upYR09eqeClgyMdduJJyVw2Ez5/EQZvhVZq+4HcbxZ+jGKP2Fv/ZejL/5A4nTku
+	 vM4kMYdKa+yBawkCzISeNtai+5/EqBow45N9xKlUyrh5zyv6tGww01j1ugsk3cvJpf56J
+	 VvM50RlkrtJOTwaQhl1L1HltmxaUp8krGLmavsBbvaQBBxjJGkwyG2H2qfJRm2CFOwC3J
+	 H8cnvztevpR+UmItQeTVMtSOXHvio5+r60SzLzx0Th6hPIzjNEGunKvE5lk3V2wGT4qwZ
+	 UcDTrr6xXGULDqXoYe3gYH+GPXylmaJdQb5ggI+rQv8nUUM+/43BTxd6mArAa10V47A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gq/w488t";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5ehWfPC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7C9606A31D;
-	Mon, 14 Dec 2026 21:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD6E606A332;
+	Mon, 14 Dec 2026 21:30:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gq/w488t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B06D1F00936;
-	Mon, 14 Dec 2026 21:30:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5ehWfPC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EE81F0156B;
+	Mon, 14 Dec 2026 21:30:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797283835;
-	bh=Hsd/B+m52dS1Jl1hA8MMHdFh5mGGIrN5rL4cs0ePqO8=;
+	s=k20260515; t=1797283837;
+	bh=qoMWUCptIMGzmmaLys7wqnIXP8Eql27+/ksKsET5I3o=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gq/w488ti6I8CRLzVZmwBC52e3HcpXVoG5aZ1oQK4d04ETD1UWcKOc/Vreg6lk+lW
-	 bLpKdLeSfuMBQcLTxYKyB2jQcMwiiIcPNKtER0abat7fqfXr/d82NGuEKeq4/UhTSz
-	 TlpUpPIH+cnwXcJATaj+6VB+o3R6xmNwUJLWkPqWqskqgOI3qloEubVd9V1XED++oo
-	 ZkIfhKiTGX+vVLtnYoOVcRLH2KC4Pc4idqN+B1HoQDniA0i9M7dEFjOJRckLxRg2j4
-	 8hhQWT2gRZMP78G8F0coCdS2crwJxpT6OfmNE/NQVNooBIebboXU9tgq5DISrU/GxJ
-	 jb7VHoVABvNig==
-Subject: Re: [PATCH net-next V6 RESEND 4/7] net/mlx5e: psp: Decapsulate RX PSP
- packets in HW
+	b=i5ehWfPCdvfAjvBH/56Mun3CrNOTp2pJ8lSu4BGMFIzg3gTypI3oTFgDZNWOXsfkG
+	 MTADMt97BUDyc/ShNuiKMML5RJoVlmP0dT9QspkdhdTRiIl4NbaVS4q2xtDzL6myoj
+	 sWblwsCOmyG2j6eqh3SB55k3eYcOXvsFdfMo0k5jMcHfT4ol4wiAzVbnM4LdQVYFgo
+	 wih6sgHMzmpgQiEkU98LLcjtB7+xeCRTabKglT4NTZpHdtt4EfNjYjl68WhBnOpNzU
+	 OEIpA69sR+BmvWhAe4UyThRvojj5kHrIq71E3c0dFcGDRq0PgJnODM+QOgNzYMZY0T
+	 8nG16oUKMXkMw==
+Subject: Re: [PATCH net-next V6 RESEND 5/7] selftests: drv-net: psp: Extract
+ shared helpers into psp_lib.py
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,11 +55,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
  sdf@fomichev.me, sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com,
  witu@nvidia.com
-Date: Mon, 14 Dec 2026 21:30:33 +0000
-Message-ID: <179728383304.3136.14225356289982053606@kernel.org>
-In-Reply-To: <20261210195717.2766996-5-tariqt@nvidia.com>
-References: <20261210195717.2766996-5-tariqt@nvidia.com>
-X-sashiko-severity: Medium
+Date: Mon, 14 Dec 2026 21:30:35 +0000
+Message-ID: <179728383546.3136.16186191530134102411@kernel.org>
+In-Reply-To: <20261210195717.2766996-6-tariqt@nvidia.com>
+References: <20261210195717.2766996-6-tariqt@nvidia.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -72,89 +72,108 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch makes mlx5e_fix_features()
-  (drivers/net/ethernet/mellanox/mlx5/core/en_main.c) clear NETIF_F_LRO…
+- [Low] The commit message says "No functional change for psp.py", but
+  two tests in psp.py now behave differently.
+- [Low] In psp.py, the '# Test case boiler plate' section header (lines
+  184-186) is now empty.
 
 --
 
-net/mlx5e: psp: Decapsulate RX PSP packets in HW
+selftests: drv-net: psp: Extract shared helpers into psp_lib.py
 
-This commit adds a PSP decap steering table between the PSP check and rx
-tables, so that ingress PSP packets without header extensions are
-decapsulated in HW and can benefit from HW-GRO. When HW decap is
-supported, it also makes PSP and legacy HW LRO mutually exclusive.
+This commit moves init_psp_dev(), make_lo_conn() and the PSP version
+check out of psp.py and into a new shared psp_lib.py, and adds that file
+to TEST_FILES. The old _require_version() and the inline version probe in
+_establish_psp_conn() are merged into a single require_version() helper.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> index 8be8810659596..ac3c402d6412a 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> @@ -4718,6 +4718,11 @@ static netdev_features_t mlx5e_fix_features(struct net_device *netdev,
->  		}
->  	}
+> diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
+> index 67577f722b3b8..dfb4e1dc3233d 100755
+> --- a/tools/testing/selftests/drivers/net/psp.py
+> +++ b/tools/testing/selftests/drivers/net/psp.py
+
+[ ... ]
+
+> @@ -203,34 +185,13 @@ def _get_stat(cfg, key):
+>  # Test case boiler plate
+>  #
 >  
-> +	if (mlx5e_psp_rx_decap_is_active(priv) && (features & NETIF_F_LRO)) {
-> +		netdev_warn(netdev, "LRO is incompatible with PSP\n");
-> +		features &= ~NETIF_F_LRO;
-> +	}
-> +
+> -def _init_psp_dev(cfg, use_psp_ifindex=False):
+> -    if not hasattr(cfg, 'psp_dev_id'):
 
-[Severity: Medium]
-Once PSP is disabled, does anything re-run feature negotiation so that a
-pending LRO request gets applied?
+[ ... ]
 
-Consider this sequence on a device that supports HW decap:
+> -        defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id,
+> -                                  'psp-versions-ena': ena })
+> -
+>  #
+>  # Test cases
+>  #
 
-1. PSP is enabled, so priv->psp->fs->decap.ft is set.
-2. "ethtool -K <dev> lro on" is run. mlx5e_fix_features() drops
-   NETIF_F_LRO and prints "LRO is incompatible with PSP". LRO stays set
-   in dev->wanted_features.
-3. PSP is disabled.
+[Severity: Low]
+This isn't a bug, but _init_psp_dev() has moved to psp_lib.py, so the
+"Test case boiler plate" section header is now empty. It is followed
+directly by the "Test cases" header.
 
-The disable path in drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
-looks like this:
+Should this header be removed, or changed to point at psp_lib.py? It is
+still there at the end of the series.
 
-mlx5e_psp_set_config() {
-    ...
-	netdev_lock(priv->netdev);
-	if (!psp_enabled && enable_psp)
-		err = accel_psp_fs_create(priv, extack);
-	else if (psp_enabled && !enable_psp)
-		accel_psp_fs_destroy(priv);
-	netdev_unlock(priv->netdev);
-	return err;
-}
+[ ... ]
 
-accel_psp_fs_destroy()->accel_psp_fs_rx_destroy() clears decap.ft, so
-mlx5e_psp_rx_decap_is_active() now returns false. However,
-netdev_update_features() is not called, so LRO stays off.
+> @@ -635,8 +586,8 @@ def rekey_tx_incomplete(cfg):
+>  
+>  def rekey_rx_version_mismatch(cfg):
+>      """Test rejecting an Rx rekey whose version does not match socket state"""
+> -    _init_psp_dev(cfg)
+> -    _require_version(cfg, 1)
+> +    init_psp_dev(cfg)
+> +    require_version(cfg, 1)
 
-LRO only comes back after some unrelated re-evaluation, such as an MTU,
-XDP, pflags or hwtstamp change. Sending "lro on" again does nothing
-because wanted_features has not changed. The user has to turn LRO off and
-then back on.
+[Severity: Low]
+The commit message says:
 
-The existing priv->xsk.refcnt exclusion in mlx5e_fix_features() has the
-same one-way behavior. Also, the PSP set_config path seems to run without
-rtnl_lock, which netdev_update_features() needs. So the re-evaluation may
-need to happen somewhere other than mlx5e_psp_set_config().
+    No functional change for psp.py.
 
-Could the PSP disable path trigger a feature update, or could the
-interaction be documented so that users know to toggle LRO again?
+Does that hold for rekey_rx_version_mismatch() and
+rekey_tx_version_mismatch()?
 
->  	if (MLX5E_GET_PFLAG(params, MLX5E_PFLAG_RX_CQE_COMPRESS)) {
->  		features &= ~NETIF_F_RXHASH;
->  		if (netdev->features & NETIF_F_RXHASH)
+The old _require_version() only checked the capability list:
+
+    name = cfg.pspnl.consts["version"].entries_by_val[version].name
+    if name not in cfg.psp_info['psp-versions-cap']:
+        raise KsftSkipEx("PSP version not supported", name)
+
+The rx_assoc probe was only in _establish_psp_conn(). The new
+require_version() in psp_lib.py always runs that probe before it skips:
+
+    with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
+        with ksft_raises(NlError) as cm:
+            cfg.pspnl.rx_assoc({"version": version,
+                                "dev-id": cfg.psp_dev_id,
+                                "sock-fd": s.fileno()})
+        ksft_eq(cm.exception.nl_msg.error, -errno.EOPNOTSUPP)
+    raise KsftSkipEx("PSP version not supported", name)
+
+On a device without PSP v1, both rekey version mismatch tests now send
+an extra rx_assoc request and run an extra ksft_eq() before they skip.
+If that request ever returned a different errno, or succeeded, these
+tests would report a failure instead of a skip.
+
+With the current kernel, psp_nl_rx_assoc_doit() returns -EOPNOTSUPP in
+this case, so the tests still skip.
+
+There is also a smaller difference. require_version(cfg, 0) never skips,
+but the old _require_version(cfg, 0) could. No caller passed 0 to the
+old helper, so this has no effect.
+
+The extra coverage may well be intended, and this is unchanged at the
+end of the series. Could the commit message mention it instead of saying
+there is no functional change?
 
 [ ... ]
 
