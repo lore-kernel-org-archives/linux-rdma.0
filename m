@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303609;
-	b=BbA3Y7YpUtiIl46VcXCTw85laTSsBy7znmwPH4XnuElGDPd8ZkEpd/0FHNnDvf8H410U
-	 C+kHEsap3DEDUe96FWtuzq4QbCS/pbbvrcl1ltxT995cNdkvXJb9hBHQ1kWvAL4FI0gt0
-	 zsS022pnLfrUd/M49jHHfbUXX0kcMEhUad2NuZuVqGXV/o3KPRE87J2C0PfKGd+dR8l7Z
-	 ZadLAZXHvTASdCQGE3hsisnLe+pr7L2r4ASReSPNRnBnp0pDfug4XP21y5RgYNq+QxKh3
-	 NbtR2BnKIvxmv7gBpT/3/6etdXiCdbS4jbfPBHucao6ofY+EWKDnMvNpseZDeawVRIA==
+	t=1797308886;
+	b=Bovd+LmfMBlegbGn3g8Lsvr8nF1Wqh4T7iED68Lu1fvfCu43okZJmzmsNt5WkyoKWwk+
+	 O2SQVjkyJo2irJo9E+wTc0AmzDYIBlcYGu/8u0zGwhZNjeP/lZHKzt+HOfNQt4AYPOryL
+	 AC2y3j+hVA3BVw2SpOGm4HBnExYzsBIy59Bow54R7ec5pVZkMZ51MmrvLw+p7tgr9xyOQ
+	 MRL30FoWWrs3JsA42VZXXpnPwO7kgf64ZWTeqLBppLp56hHvAVnNtjiK33n6ARAZl3Vmc
+	 fWjo6zuz4y2xymULCXnyl40UadI6MNAcyIF9VreXG0IL2k1ZvUDo8mcjNLdl38qqRNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308886;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=clwsBXe8At8CET+pOQ7JH782k/ibSYfUzmTZjFw/ph4=;
-	b=tDFk2Zc96TC12p3CpmWLZBh1+iCeNpTIce26pwpnyp8nKlxenGOZY6D1i16R7auBw9nv
-	 bth1EcQR3bwhqWwwdIgpU9WGVvAMK1ithr6vmu+h4Rbf9RqTfxmRMCvVd23VZzTdpHrMT
-	 KJKOQ08zuATqrXkKJQPDfSpad31sFj/EQHadMffL4kyLqQZ7ClkXySkygjaqcwIRoR0iU
-	 eAblyWleqW9kfGMwyj1yeVkKZ9+cAG/EMf9zmvJbzFoiYM7YDbs5PRKicPGz1QKNHTmEB
-	 i96FgwjRUDFucsl+pLqNotAXNtWH2fRD+rV/LWtrFpAAKC9JvC3rCjwdOs3AdgIoThQ==
+	bh=r5yoECQ+f/YZcfIYlmRlgre+aGhetvxM5GDQj+Ke3I8=;
+	b=2UHR7Bh9SozzsP2B36heAQHEiCd7wKc8PPFLrOoGIKshSLA+DTFjmWTZ79RlLKqSEM1g
+	 SlALISLKRIWa6KDrpgh+TLwL4dH5puWeZjqSwK9Mer0gMRl/6ZPCnfp1vRuvsUbnFKWm/
+	 bQPy0CAkSwTf+od053LFHezm39OTaKXnMfPwhCtjfnY4Q1z32LHmrdxaUW/T6FfpQtg2h
+	 U00IizCY1lB5PQ4kju9lkcU1vMiwen7x/+x9LjSMHBSIUCnOqYy++JKIlS07NXPveMHKA
+	 kPbMn7X9Tn6CtjuK2hiQL/Eef6Q4PexGNn/V2WiMt4trzhaft85Pr2hMRqSAeX3r8Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U8//WgBn";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBABqXfP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5738606A32F;
-	Tue, 15 Dec 2026 03:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D22F606A31D;
+	Tue, 15 Dec 2026 04:28:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8//WgBn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292681F01566;
-	Tue, 15 Dec 2026 03:00:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBABqXfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E17061F00936;
+	Tue, 15 Dec 2026 04:28:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303609;
-	bh=clwsBXe8At8CET+pOQ7JH782k/ibSYfUzmTZjFw/ph4=;
+	s=k20260515; t=1797308885;
+	bh=r5yoECQ+f/YZcfIYlmRlgre+aGhetvxM5GDQj+Ke3I8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=U8//WgBnrPwTIng/rEZfWjBlPbxkbPyjbsC4lvAA/hlw5TC18i523fql/wdPmpDoG
-	 5AFWf3DP0gsIlnw/csjWIDNmme/AQvQ0mFm+zrB3hMeqy/mVkpV1fAf9GN7I73C3/w
-	 bWdfl91fGyVuGsRZ+jPmXs5V5eThvOkK0r30lqqvHmdFVEI5SCuBh9JjrvV5apaGOP
-	 HjrwOIuu/rNt3Qrka7PytNOc+fPdpMCoaOHUHLK4GtYImykeMjx3mBK2u/6/lWkaby
-	 2Mkh5RyCbMEsdCx0sRgDxCByXS8ky8U9J/kcf/n4TebviJJUZauBigXesx9n1uPS0/
-	 0/yDRf5P7yfQQ==
+	b=cBABqXfP7FOG8lLMQicJhPlqcoovlFsu/WACD2ILJFqdKCr4LyFI9JZsyIzqWR7ez
+	 Sl2Gmbf7imLbphCCWSYi5tcEkRon2+O1PMUEHCJCMLSA2kNgZ0yiQJFNhxAIjRve+7
+	 98uFhw6cAbzGpOdEQv9ntgJ0kxaC1tUzdocbAwRsr+in/cbw5JKabB8E+rVFJMZQC1
+	 Sb4hSyl8hA3XZPkU+1NMsNS+4AGobKmKcvxYXd+zXH3lvWyEVuHHIlfYWyPRdELHmn
+	 z1qJDhpLC+BgUMw0Vu8kfPezMG0SnZQURApvo3ETDSJOEXEJp7ivnh/LazLPgZnCeh
+	 6XGnzYCJ6Zl9Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA983805CDB;
-	Tue, 15 Dec 2026 03:00:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BBC3805CF3;
+	Tue, 15 Dec 2026 04:28:05 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -54,42 +54,41 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net V2] net/mlx5e: Drain old TX SQs before activating new
- channels
+Subject: Re: [PATCH net-next v3] net: mana: Add CQE polling as first level TX
+ timeout recovery
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179730360765.3819725.17417643639662401715.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 03:00:07 +0000
-References: <20261210091312.2494124-1-tariqt@nvidia.com>
-In-Reply-To: <20261210091312.2494124-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, cjubran@nvidia.com, cratiu@nvidia.com,
- dtatulea@nvidia.com, gal@nvidia.com, jacob.e.keller@intel.com,
- leon@kernel.org, linux-rdma@vger.kernel.org, lirongqing@baidu.com,
- mbloch@nvidia.com, richardcochran@gmail.com, rjethwani@everpuredata.com,
- saeedm@nvidia.com, horms@kernel.org, vadim.fedorenko@linux.dev
+ <179730888439.3852554.13115254439672455214.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 04:28:04 +0000
+References: <20261209071129.681698-1-sahilchandna@linux.microsoft.com>
+In-Reply-To: <20261209071129.681698-1-sahilchandna@linux.microsoft.com>
+To: Sahil Chandna <sahilchandna@linux.microsoft.com>
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com,
+ horms@kernel.org, ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
+ mawasthi@linux.microsoft.com, leitao@debian.org,
+ linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 10 Dec 2026 11:13:12 +0200 you wrote:
-> On devices with tis_tir_td_order, the old channels are closed only
-> after the new ones are activated. A flow's WQEs still pending on an old
-> SQ can then execute after its newer ones on a new SQ, reordering its
-> packets and corrupting kTLS TX records.
-> 
-> Drain the old TX SQs before activating the new channels. On timeout,
-> close the old channels first, as before the deferred closure.
+On Wed,  9 Dec 2026 01:11:15 -0600 you wrote:
+> The current mana_tx_timeout() handler unconditionally schedules a full
+> port queue reset (detach/attach) whenever the TX watchdog fires. This is
+> unnecessary for transient stall scenarios which can occur when the TX
+> completions are already in the TX CQ and only the notification for that
+> CQ did not reach the driver, for example because the CQ was not
+> re-armed.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,V2] net/mlx5e: Drain old TX SQs before activating new channels
-    https://git.kernel.org/netdev/net-next/c/26db42b8baeb
+  - [net-next,v3] net: mana: Add CQE polling as first level TX timeout recovery
+    https://git.kernel.org/netdev/net-next/c/80419ac0a225
 
 You are awesome, thank you!
 -- 
