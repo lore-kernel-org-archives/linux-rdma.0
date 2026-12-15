@@ -1,118 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.38
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797325130;
-	b=PZHuNjZjK1ycRX+bHPaAcHJDxOl1Hep4IvyfWDWIoQbP0gWfoebmt7vBXB2FeWAQhajw
-	 apRHFwPr0GU+81T1Ar+fvjwN+OMmIHBKjfNfLaXKZ+j7S8h40BetQ+fxe7hARZMOL85cB
-	 yrSPkU55Ovw/dQFhToRvWZwsO55mSggy5MLNvbz++auDscjeANLeEWuhVRrMf/Ytlp51x
-	 LjMMJ/7W82OJN3R3aYWC04oJ8eSc2biRApqieXIjweUsa1/PwVVCu34bPu7/BwcGwVGnB
-	 m3r1Cq0BD/S1ayknmd6hfus55aNSiYTlh8GHLTaTMtfUwyyfWZlRcoC3BUDx3cF2Dbg==
+	t=1797325705;
+	b=pobgmkjyqteA1OI5eqCwesQHRcBH5xz24emASmh2RBZod3MxeWvhxe6vcosJlA4BSePt
+	 budvWchzafqNK+/eOTeNPkDgQDXlqdEHS21js0Fel5w0EtznrT5gfVD1kxvfcW4D7fx5A
+	 4yHtJp4ZLrsHvlz5F7v9obH9XdYhBVeLCwXRAiDI1SzaZRjztyqA57IJG7HaO+2yqkHQO
+	 m7Ktw1erZn6HG+ZpKkq41lvtyw7tdWtAAOphIA/7iG4SNe6MHT/rPOu3h3t+U2shz91Q9
+	 eo20PMF2w/L5oRRYr1Hg/Fp6ZDm0go3M8JaxP4Z9j3PCMqhZr4OsTShSuxIuO/eg1fA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325130;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325705;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IGWFBrAuwY/UXTjd6KJFPEEjyKpmOZ5nPJ7+4YgfjLI=;
-	b=0qjzMUj5+/gq0u2qIK3VMTb82SlB5cpHCcND3pbZBJNxTgg1+Us/QbFhGYBotpqnZQf/
-	 76m9ZbZ90kGPy36FVn8hEJVbEeH7OYXWHPjiZQwkuAkzeGmdu4HDRrQlOGigt3PnMOZi3
-	 SvrTX0CcUOR9/DT4CrmzlxnAqlsrMeuTnrL18Xk5KnSFXckq7oz6v373O44U3zbsonlVG
-	 4cHLFZDvNsoYkM/axBe9bzKKCwzmvKVcqrOlrdIBpqCLZG327H3CIx7BZFswwmLXuevfZ
-	 VtOcADHaXnWSJYRpzXIVlqW3pOpdNm9ac3ecWoyjLeiRhdNGruPM6z+fhJzt4exsMRQ==
+	bh=br+72a/Yep1zK5MsjNBSoDblprJEJYPTW1KWv481q0E=;
+	b=QRxrXCNlCFfOv8hiuLI4Uzyy7dAB1pp6NBx8vzgzWoQ7QahTMhvGcmjuu3vni7tdJ9Uu
+	 /Seq6fwuyswUgT4GaeQIqVBFdoXwjVLg0UNFYga0mBYQl1Bng20CqnAoMlyf2J1KCAAYZ
+	 ELZfblKbpOqDDWjgSWWagb4UDeuKUwQC5Ytkfv3B6wpO0Ix1xREOLq6/j2MeQCA50H2l7
+	 wrswHvMrmBuR7OG+nt5+Ox5z3bZMfil8Ct6J25gOBFD0xYPJY/Syi3ViaGk6xgMIAzb7K
+	 BDWjgZwTSArrP/lY2yFiWDeY9G4wucbCDG+f0TcCuuB2x9npnwpoxcAaeT5L5xwqV7g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Y7pM0ppd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.38
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012038.outbound.protection.outlook.com [40.93.195.38])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YiDlYv4J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.51
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012051.outbound.protection.outlook.com [52.101.53.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38AE1606A327;
-	Tue, 15 Dec 2026 08:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38AE1606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CEC606A31D;
+	Tue, 15 Dec 2026 09:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93CEC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Y7pM0ppd
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YiDlYv4J
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N5QbgyR+uDDILhXonzR3WbOoUhJ8d0qsMhyJKJVNpqUxB8dX9R2uMCMSIanVS6LvAEmM+W0YzwsMP7WckxNcDUWmIs/YASSKmu2itIFViBWJ286ng3wDwqVZb7D8w8GO1De4NKYI2ov7PMtgeRdA4NXBSZ3TeQ+g4XqIDLVoV44omMZZJGwJ+fvcVbaPGGYArfBaC3MDWVkAu4FPI75rfstZJCFzlN76AAU3bndJocWozMSpaQNTIEiGPvPkqYZImTSFXiVBWzMx4itWykUh+jNZX9Djw4pv0EiOGrydN1Kcrjpz7WSr6X1243OUdnV/fTt237+MkpTdMj/HMGWpTQ==
+ b=lCZ4qVDSX3cLXeaygLKF/Ynqwl2vc5dbkmtTTnU4Sr+fKoWRVF3cguYovvMOluMi/DpGxawqQD5xX2hNaEZ0+4xNhhWmdh5SIxuESp8YAO7I8sqQg3/XGZFGLQnaK45j896WUrs1hpLKeUcWh8VzvWZmtia2pEjlfHbNHh7CD6R60OHlGsUYWO3bU3seaYo2xr3ZojD5PAUeElp8uddF1e6CqVn7+aCScKej1gLAes4sHXxwF9UlSrSMpMoWkSSVr1fwFvojXOD/r0sDlHZnyLtCslHxWX3OMXiSoRhdRv3MsLdf/FoBDnx0DpcrbaJEwVV/C0zR+AlxO0rUoh89Jw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IGWFBrAuwY/UXTjd6KJFPEEjyKpmOZ5nPJ7+4YgfjLI=;
- b=D0wjBYRMV4GlTdyOKZmlXYzoVzac0Ndoe5CjvfdTziaktDItxf+QbCPfr789PbbQKYz6LsNfGdVfkuC7QNNxBzhZuvg3bdd9IHTS8zYdNFHk7FmmoUdcDhP7BRve/XVpWHAkAUayPJ2A0Md6l5sMeGQh7G+59G9mouJl+LNxgtWwkbRwIa0C2NU5OK9bJXBoanpshqvmZOeNmsf/hy2OJvUzlhAqPeZHtnGNO4gPqtzH7nP7HE/LyZraYX9Bv2HvRRjYSRANlssvYO8BuSdmUR3nneDG8KOJumxbEpwq0U4sgsZVsPvAd7yi46rzGpu56Pd8mFPX25XPY65AtRUA6g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
+ bh=br+72a/Yep1zK5MsjNBSoDblprJEJYPTW1KWv481q0E=;
+ b=E4EAst96Wt5zT2po5CAQIBU6/rYrb03dumWbakk5WIsHPzYz6+HdGXVJZ41x1mdWhlr7+JAZj9qOiGadGu63CL21cp/R1Fx8tYQltJ1odTgKY8BtgQFDA7ZLEh3uXwszFiBHPs9LQfIj3ryIp/Vn6/xb1fW4B04YAAGQOflpUgtDcCXIe0UX0Laan29cW0sTLW8GROq+SnK9rbFpVeSETckm6dWmPaC0LVSaIqrsEq5VsnBSfwzpTZelhwxXEvi11n7OfuZrfWBQjdgpOsHlchwv7XI0y4c7Uu4TlNYcq4YfFY4t9t79CsPSnXT9MduTloK8qGFu5SWdks+0nZekrA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IGWFBrAuwY/UXTjd6KJFPEEjyKpmOZ5nPJ7+4YgfjLI=;
- b=Y7pM0ppdaqrg3dv1lZjGCLLCDpGUM/SeBQIjDGLB+QePExid43+h03Q6vYRCRHof9MhHdABII1D/EOjs3ySCjYrvxsJESl6sC49peXYIcJ0S7+7XGb07DFCPkt/UYBo4VByvnaG0gC/Rdu1CLTQzKnml/1nmJxw1on6/P+p4IEWud7ESFqIbFUP6ZnxCKqVKhczUaWx3ZxZPbcslw0T/bF7i1VYNowuWOwcQWlLqixikme7iiA+H06zzwGZet5DzWQ6ET+XbCi9s4yc0fNCfGMtMp23q4gIRXMqkDaZIqa3tb+RvPLvM+v2Yxw2ICpORQPaaPmaz8c6G6pnCHoxOvg==
-Received: from MW4PR03CA0012.namprd03.prod.outlook.com (2603:10b6:303:8f::17)
- by DS4PR12MB9636.namprd12.prod.outlook.com (2603:10b6:8:27f::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 15 Dec
- 2026 08:58:40 +0000
-Received: from CO1PEPF00018862.namprd02.prod.outlook.com
- (2603:10b6:303:8f:cafe::72) by MW4PR03CA0012.outlook.office365.com
- (2603:10b6:303:8f::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 08:58:40 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- CO1PEPF00018862.mail.protection.outlook.com (10.167.249.251) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 08:58:40 +0000
-Received: from rnnvmail205.nvidia.com (10.129.68.10) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 00:58:24 -0800
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by rnnvmail205.nvidia.com
- (10.129.68.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 00:58:24 -0800
-Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.8)
- with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Tue, 15
- Dec 2026 00:58:19 -0800
+ bh=br+72a/Yep1zK5MsjNBSoDblprJEJYPTW1KWv481q0E=;
+ b=YiDlYv4JoZ21GZVKqRn9HDOXsnUel+Cuykf+x6LLXy1Z/L7UzC0cgEG+I/FO3ySNhEjj5AqRIJiD4/qJK0Tsicugt0HGoTtEkSc9iCf++C6gZ3Yqt3MgoOW38BWX+8TG31Eoi1PMPHvsaGh0gcEFfLnAsZsfexSsRWdd//vFFcEd0DcGj1ePmzzhZDONhK5pXrx/Pj5VZtqDCKpU/OevhbQZTLPdkhDF+LKYFpfHWFgwWmi1JWbg1fA3xd3Jw3tLUEH5RlDVDqHC8dlBz79A7vBHdEJZeg0/Cw0uD7XdhDb6P2AH23Uoe4Rhi99sAz5kzLz/J4XMnqT/3MOJSb8Z5Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15) by IA1PR12MB8335.namprd12.prod.outlook.com
+ (2603:10b6:208:3fa::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
+ 2026 09:08:16 +0000
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 09:08:16 +0000
+Message-ID: <e7cbf3cc-96a3-482b-950c-37bfca70e724@nvidia.com>
+Date: Tue, 15 Dec 2026 11:08:12 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 0/2] net/mlx5e: Count frags freed by XDP on every path
+To: Paolo Abeni <pabeni@redhat.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Saeed Mahameed <saeedm@nvidia.com>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Dragos Tatulea <dtatulea@nvidia.com>, netdev@vger.kernel.org,
+ bpf@vger.kernel.org
+Cc: Stanislav Fomichev <sdf@fomichev.me>, linux-rdma@vger.kernel.org
+References: <20261210192746.3190572-1-bjorn@kernel.org>
+ <e23e0354-2297-4cee-958d-cbdf751c05a1@redhat.com>
+Content-Language: en-US
 From: Tariq Toukan <tariqt@nvidia.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-CC: Carolina Jubran <cjubran@nvidia.com>, Chris Mi <cmi@nvidia.com>, "Cosmin
- Ratiu" <cratiu@nvidia.com>, Gal Pressman <gal@nvidia.com>, Kees Cook
-	<kees+treewide@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	<linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>, Moshe Shemesh
-	<moshe@nvidia.com>, Or Har-Toov <ohartoov@nvidia.com>, Parav Pandit
-	<parav@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Shay Drori
-	<shayd@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>
-Subject: [PATCH net-next V2 2/2] net/mlx5: Add controller number for SF and ECVF phys_port_name
-Date: Tue, 15 Dec 2026 10:57:34 +0200
-Message-ID: <20261215085734.835083-3-tariqt@nvidia.com>
-X-Mailer: git-send-email 2.44.0
-In-Reply-To: <20261215085734.835083-1-tariqt@nvidia.com>
-References: <20261215085734.835083-1-tariqt@nvidia.com>
+In-Reply-To: <e23e0354-2297-4cee-958d-cbdf751c05a1@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL2P290CA0020.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::9)
+ To IA4PR12MB932075.namprd12.prod.outlook.com (2603:10b6:207:12d::15)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -122,620 +106,100 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00018862:EE_|DS4PR12MB9636:EE_
-X-MS-Office365-Filtering-Correlation-Id: db94aab8-8c02-41b4-ac1f-08df5a899d28
+X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|IA1PR12MB8335:EE_
+X-MS-Office365-Filtering-Correlation-Id: b2db1b55-db96-4dad-f772-08df5a8af49e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|7416014|82310400026|376014|22082099003|18002099003|261021135927099003|10067099003|261026121527099003|261021123027099003|261026140227099003|261022105027099003|261021133027099003|261022115727099003|261026130827099003|261022113327099003|261028144727099003|261021121427099003|261021130227099003|261022075727099003|261102123227099003|261026135527099003|261009223027099003|6133799003|56012099006|11063799006;
+	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|261021135927099003|261026140227099003|261022075727099003|261026121527099003|261022105027099003|921020|18002099003|22082099003|56012099006|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	OODMEDKKA2HTgrKgpjRzXdM2lnM1cbfa/XpbCkUzu8goOZlgpRNIEL5X48u/CM+tTf35++pELXt6H3XzJOSfZiGne1UyneBjW8rShHh+x1sURswcRr26cLXub+xdPbDDpUt18kMDbfLPY1UDoXge5lvkEHgciz/3Vdex0IAoIlNrShSOyMXXKf0U8Sq6zA71z+r2/elt9sozUnez1PovZ1XEurSV7sBSNvnqzpCmoA3GiU1EmoRYUmAM1ZsmP9DU4fespZa9ggErEEkuOrT/SdCimuv159xk158RSJLNzpiFdAyZDDn6RhrvX1ofVYFkM9N8Ei9riMpaew6IjA726PRTLBUhc4xlwu5svx+8Szn89aFNW3AR/dTIjMPtJTQolVkOqB8eFR5e6T4RrTMadHhlFc/SF2tqfhh4O8EL0kW85CIYj3whSwfvnXueHqFBBi3MRCg2+ch9KiKjanmmxsj75eMBTh4JGZySAbU6fTF3RtMBXaESM5uqm3i/XbI4+a2NK9uvqox1PqmPFO7FLwNOJ4QkyQ16xKmVwHNiKJlmMKlwQMKgdG82fONgkSpuwZHV0F22oIyX/T9wnRa6ijAMSa9/rFFKsRCmGGePj78Ip4BYZtS8uqp+Qx+HHJI6Bp5pWcxopyUQ7H+uFLESWIEquVkMbJ6HEqAWwQJCjGhvWoR6hUYEXFmyc8F5nN1UhYxl7ybmoW7ifx8I6yDK2A==
+	RTjaJIF0Qvi29iMClq+EVe3bprxc7J91zIUN23ODhAf/VlSDGVI6e42lQLIYVW9RLanFGk0IkCv3Suia0QgBnAV9wcchx8vCi0t2JpWrwHiKKss7d/HMnFQnJOyBnrQgrSMCFjaSMVTFaeIeiKdA4wkg2hC6yfZlLZEV1VGXY8acm15oCgYBXue2okI8TXvBnsA880f8HeewfvC2cNZaRF0uMuwCXOsvEQGsIirD4F/uCCQEd8XiK9NrDthqWF0JQ8z8AiZddXcg3JA/7ZWUKMqncjcSQ9zyjmigkrr0hnDQUKmTi+icAIkirE7SUTL6iD9lqDZ3eRitScyLD7AljWVeAb+Y87/7bs2BbyNn/qMvWJIPulNxnO6nsKOxbbzXqifxFSbHKzVqfL5/XEgeHOLNLPck9mjT1+lYq7odUeSVCYl38xdsUxMHj2PiOx4Lny4nThx6YnTwK3w5HiwtrDuNPC0w4LdexzR9kAyPXBBeQzJKXIHRsLraTPTULlz43FtoToCtckaUcRmNFdXMHzEKLm3sljyoZ1LClSAXb14q2yko8qqmoLVgKRFTV6FRx8SbZrXq9OvfYpPqkMq4n5wzppLS1uEAO+TP3/yLxp0C0AsEM8CByI26wQGWsX/wEo+0i5hojE2txXGEfzCjmgQdHpqv1KYegd7hUHQRS4/ldMa771J1jol/LlwseWFCAb3YSIn57ODfxuyHuE51Og==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(7416014)(82310400026)(376014)(22082099003)(18002099003)(261021135927099003)(10067099003)(261026121527099003)(261021123027099003)(261026140227099003)(261022105027099003)(261021133027099003)(261022115727099003)(261026130827099003)(261022113327099003)(261028144727099003)(261021121427099003)(261021130227099003)(261022075727099003)(261102123227099003)(261026135527099003)(261009223027099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(261021135927099003)(261026140227099003)(261022075727099003)(261026121527099003)(261022105027099003)(921020)(18002099003)(22082099003)(56012099006)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	gE6pg4wun1cxiyKPPz+9aOo1QdEVTQ+WzMQEiSFOen++fbCIm5z+c/ADPz7cuzCjUoGmZgFxcynks9Vh2GFc+2oDDY+pFX0LMk5u1F+g5Knrg6KsEm5pp8UFQMC6wS7sKvC87KY6pNg9Kg15FOXJAK2o1qcdSZW+1QPwv5DRoWmp5GrLrrYJAZ4DibdKh3C2jrvaXN9L98kMubbb+MC9fO6fg1sfFjz8hD5XC+FxWgiW3RpraLO8h8CaUus72gO1M4Z9BqpsyXHd5ej9Bb8yP9wL9WEmAB/j6Srmr1EzNKRMCR08fqG2puNPkj5ju77KccAkP8K4kM3ve4n5d8WTRWraaUy/vQXRCu8TYQZGnZzGUursbE6CubMPi5bEzksD/QZwJKctijg9Vlp1XuNwEfXtuB7LwJLlnrxFcbBL03wm6GsQhfUcP+Od46Xa2MMF
+	=?utf-8?B?R3YyNDVwSlMwUkJ2MnloMWloTDBqTG82cHdUb2xGY0Q5SU4vdWRCNUUzejFS?=
+ =?utf-8?B?Q2NrV1QzVnFwZ1NlR1dEVWZmNGtVWUhLU0ZXbWNYVHVTTGtyaTN1S0JtRFd6?=
+ =?utf-8?B?YnlVUFg0MnRDc1FyRVFQSFVQZkRacXh4ekJFNzdNczBTM3RUeWJxcU12bjFO?=
+ =?utf-8?B?QlhwbC9WRFoyVEs1N2FDdnIzaGpJTkh4anVnVFZUYlhCMGxOZk0yVXl6S21N?=
+ =?utf-8?B?emhPTjJmZzVJam56QmhsYlVxd2ZRd0VlNWpFc1VGKzdoUWVKdm1USTM1RmZu?=
+ =?utf-8?B?SWo5VlV5cnNCV05SbHFZQTh2cjFpN0N6L09qdnQrR3ZVVXVYM1NvQkZEbU5Q?=
+ =?utf-8?B?RDA3Y2NXSDU5eEVwVjNxQmx0TFFRcFVBNVkzVjR5N1pGMDQ5enFBVjZYUzRO?=
+ =?utf-8?B?OWQzdXBNTWxsOC9MOGQwT1Q0anRTbEU0dGZMbW9xbGQ2M1RIUXN1RCtkTGRi?=
+ =?utf-8?B?RXlDTUpUR2lzOU8xU3lqM3JacXpPMm9LVnVxaStQYkZodUxaYS9kRUVNS2JR?=
+ =?utf-8?B?WXFZU1I0VllIOG12T0pWTHZ6YmZVK2FqejhpOW5rSC9lNXlVem5JZEUwWnI1?=
+ =?utf-8?B?WWJSZ2VIMnErTWpnU0RWdmFLRmR3WTFmdGZHNHpUcHI3cVFNRE1QSDgvaTlt?=
+ =?utf-8?B?Y3dscDhBeG5XUXIzZFp2d0hWNmVTRlFOV3pXVE9kZE5PTlAzYnlpVFFhU2JB?=
+ =?utf-8?B?UHJkUmZGeUtka2FmaVNEVlVkNG9VTEJEVlBxNWt1TDBVbUJHNlBFckUzUk42?=
+ =?utf-8?B?UEVRWElEaWJjR1RVbXgvMC9TbVVJRmF1TG9heWlHWHJVZVhEM0xISDhCeS81?=
+ =?utf-8?B?UFgyVi9xQmJRY2VudGRhVnptMnJpNUUvRHFDa0JnM0pTUXpvaGthNUNsMFR2?=
+ =?utf-8?B?ZUdvMnJWSFBRTFZ6T2ZTR3hOcUtXa0Ftek9NZHYwS2xKTnI4aFo1eVA4L3RO?=
+ =?utf-8?B?VjlZU3QvdW5rbnhJTmRhQ1A2YllWN0ZuNFRZclN5ZGdQWCs2Uk1BeUFHK3Fq?=
+ =?utf-8?B?TThHWnN4TEE5K0tuaW1OL2l6cVhvdmVvNXBjRzNGczJHWjV1YUFwaUZVd0Y2?=
+ =?utf-8?B?VmlqcUZsVnJYUWxCM3hEODJTZGh0VnExS3ZNTTNOcURGY0VLMW1TRkxkTnVI?=
+ =?utf-8?B?U2ZrdWh1VmNOc3VOSFNnMnk3QnBPbnVMNlNsSFo0SFRKQldhRmFYOElveU95?=
+ =?utf-8?B?V3lTc2t0SkswWmgzWThwUlNObTJ0Y09BOXVzY0YxM1BNdElNR1RWc0xwd0JH?=
+ =?utf-8?B?dUxYbWowc1VvSllmU2h5a0RzTHFYQ0kyYk54YldoVzBSZEQ4WmZuNnhJbERz?=
+ =?utf-8?B?ZnA2eW52VHRkSldOR21YSDZJVS8zcG55TzR5NEs0RTVFNFR4ejIzcVNqTlpB?=
+ =?utf-8?B?SW8xT0dYOFRudDd0QUp3YldBR1dCQ3pIdk5nOVNNb1ZmR3VOYWUraHpGNkcr?=
+ =?utf-8?B?QTVGYWxNRnpSenkxc1BMTGd1SE92TUJndVJQS3hUUE1Pd2ZvLzhCc2FsMVN3?=
+ =?utf-8?B?RFBTaFlkQmJYRExzVjV5eVEzeVVoQVp3cVd5ODJpb2grMnZOT2xBcHBwdy9J?=
+ =?utf-8?B?VUh2bjFZb2RZekFWd0NJTkduRVh3azlvUTU2NDFhZk1WSWFDckFvdytNYU5C?=
+ =?utf-8?B?TjVFa01UVStUM0J5OTJGRk1rRFZkckcyVHJDZWtiUjF3ZEh0Z2Y2b0xncFI2?=
+ =?utf-8?B?R3NOV3ZoVVpYOTdlbWw4ZzdhUHd5eW9mcGtRWExiTDB1Qk5wZXhqcTNSUnZD?=
+ =?utf-8?B?ZEd2RHJMNGNBSHpUaXducndoWGJzcWxUTlJ3bVFRZGhSVW41VFgxajZiQVov?=
+ =?utf-8?B?aitlOUg2RUsxdjV2YjI4ZytlZnZrOFhQaTBhbU5oNE9SdGNIMkdpeWRDQ1lx?=
+ =?utf-8?B?bDRxWUNmODlHYytvWUx5VzlrMjhKRDZQMG5lR1Q5ajZsZVhUK3R3TXQzeVlw?=
+ =?utf-8?B?MjRXSzc2Rld5Q05IUGVCcVhQenQvU2ZtUzB0Qk1xRW9NazZpd3BUOEltVGNV?=
+ =?utf-8?B?K1dHenBob3NQOUdCcEQzU3BGblRnWlVmZFBJbGxuMURNT3g4UlVrL2Z1d2lM?=
+ =?utf-8?B?TnVjZnBpbVJ3Ni95ZXhZR2cyTVBOZk8vRUR2MXc2Z1RlT3ZZZUhmdmR2REtB?=
+ =?utf-8?B?M200eHBod1J5S0FpamxKN0RHWnBKZmc3KzZhbHRjN0RYem04QlcrRTJJVWJW?=
+ =?utf-8?B?UG40RmRXY2E1SEtoTm1mMGNtTjhXL0M5aTkrWG1rNnVRSG1oalY1TWtmN0Fp?=
+ =?utf-8?B?bUVqMVdrRFlJNWRvcS9oWGh4NDhwK283S0YwbmVoQmhMeHJwaUdjNWhCZzMv?=
+ =?utf-8?B?Y3hkeUt2SUNxZmJFTVhrWjBPMUtwR2JaT1ZoTlYrbm1odTBMak1TZz09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:58:40.2538
+X-MS-Exchange-CrossTenant-Network-Message-Id: b2db1b55-db96-4dad-f772-08df5a8af49e
+X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:08:16.6648
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: db94aab8-8c02-41b4-ac1f-08df5a899d28
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CO1PEPF00018862.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9636
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: bhCzuJAEaacR4k/d6lWfqzh7H20n8PZb2kNXbIxeKPBzS9EEtbOqkTGmrZaryFhZ0E8vHiiocaWado8nlC1xyw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8335
 
-From: Chris Mi <cmi@nvidia.com>
 
-phys_port_name for the SF/VF representors is derived from the
-devlink port attributes such as controller number, function
-number (pf num) and the SF/VF number itself. However, if SF/VF
-controller number is 0, the controller number is not added to
-the phys_port_name.
 
-In a BlueField-4 Socket-Direct topology [1], there are two PCI
-links. Under single eswitch, there are duplicate function number
-(pf num) and SF/VF number. The result is they share the same
-phys_port_name [2]. Hence, annotate the non-master PCI link
-with its own controller number so its SFs/VFs can be uniquely
-identified. This streamlines the design so that all PCI links
-which are not on the eswitch PF get their own unique controller
-number.
+On 15/12/2026 10:53, Paolo Abeni wrote:
+> On 12/10/26 20:27, Björn Töpel wrote:
+>> An XDP program that frees frags of a multi-buffer packet, with
+>> bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), and then drops the
+>> packet or passes it without frags, makes mlx5 drain one page reference
+>> too many. This is a sibling of the bug that Dragos fixed for transmit,
+>> redirect and pass with frags left, in
+>>
+>>    commit db25c42c2e1f ("net/mlx5e: RX, Fix XDP multi-buf frag 
+>> counting for striding RQ")
+>>    commit a6413e6f6c9d ("net/mlx5e: RX, Fix XDP multi-buf frag 
+>> counting for legacy RQ")
+>>
+>> Patch 1 fixes the remaining cases for the striding RQ, patch 2 for the
+>> legacy RQ.
+>>
+>> On the legacy RQ the warning comes from NAPI, once per packet. On a
+>> host with a serial console, a burst of them stalled RCU into a panic.
+>>
+>> Both were reproduced and tested on ConnectX-7, at MTU 5000, with a
+>> program per case, on both RQ types.
+> Since both patches here address issues present since day 1, are entirely
+> sashiko driven, do not look critical, we are very late in the cycle, I'll
+> move this one to net-next.
+> 
+> /P
 
-Use the MLX5_PCI_PF_TYPE_QUERY_PF entry from QUERY_ESW_FUNCTIONS
-to read the host_number for each PCI link. Controller number is
-host_number + 1. The non-master PCI link devices get a non-zero
-phys_port_ctrl_num so their SFs/VFs display the controller prefix.
+Sure np.
 
-Since self PF and satellite PF share the same controller number,
-use pfnum to locate the right hwc table. Device guarantees pfnum
-is unique per controller.
-
-For example, if the device controller number is 4, user can create
-an SF like this:
-
-$ devlink port add pci/0006:01:00.0 flavour pcisf pfnum 0 sfnum 0
-
-or
-
-$ devlink port add pci/0006:01:00.0 flavour pcisf pfnum 0 sfnum 0
-  controller 4
-
-But if user specifies an invalid controller number, command fails.
-
-[1]
-PCI           NET
-0002:01:00.0  net-B21c1pf0,net-p0,net-B21pf0sf0
-0006:01:00.0  net-B61c1pf1,net-p1,net-B61pf0sf0
-0002:01:00.1  net-B21c2pf0
-0006:01:00.1  net-B61c2pf1
-
-[2]
-Before this enhancement:
-$ cat /sys/class/net/B21pf0sf0/phys_port_name
-pf0sf0
-$ cat /sys/class/net/B61pf0sf0/phys_port_name
-pf0sf0
-
-[3]
-After this enhancement:
-$ cat /sys/class/net/B21pf0sf0/phys_port_name
-pf0sf0
-$ cat /sys/class/net/B61c4pf0sf0/phys_port_name
-c4pf0sf0
-
-$ devlink port show
-pci/0002:01:00.0/360450: type eth netdev B21pf0sf0 flavour pcisf
-	controller 0 pfnum 0 sfnum 0 external false splittable false
-  function:
-    hw_addr 00:00:00:00:00:00 state inactive opstate detached
-
-pci/0006:01:00.0/491520: type eth netdev B61c4pf0sf0 flavour pcisf
-	controller 4 pfnum 0 sfnum 0 external false splittable false
-  function:
-    hw_addr 00:00:00:00:00:00 state inactive opstate detached
-
-Signed-off-by: Chris Mi <cmi@nvidia.com>
-Reviewed-by: Parav Pandit <parav@nvidia.com>
-Reviewed-by: Shay Drori <shayd@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
----
- .../mellanox/mlx5/core/esw/devlink_port.c     |   4 +-
- .../net/ethernet/mellanox/mlx5/core/eswitch.c | 137 +++++++++++++++++-
- .../net/ethernet/mellanox/mlx5/core/eswitch.h |  12 +-
- .../mellanox/mlx5/core/eswitch_offloads.c     |   8 +-
- .../mellanox/mlx5/core/lag/shared_fdb.c       |  58 ++++++++
- .../ethernet/mellanox/mlx5/core/sf/devlink.c  |  34 ++++-
- .../ethernet/mellanox/mlx5/core/sf/hw_table.c |  23 ++-
- 7 files changed, 257 insertions(+), 19 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.c b/drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.c
-index faf022a4f170..4c255a683179 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.c
-@@ -81,7 +81,9 @@ static void mlx5_esw_offloads_pf_vf_devlink_port_attrs_set(struct mlx5_eswitch *
- 
- 		memcpy(dl_port->attrs.switch_id.id, ppid.id, ppid.id_len);
- 		dl_port->attrs.switch_id.id_len = ppid.id_len;
--		devlink_port_attrs_pci_vf_set(dl_port, 0, pfnum,
-+		controller_num = mlx5_esw_get_self_pf_ctrl_num(esw);
-+		pfnum = mlx5_esw_get_self_pf_pfnum(esw);
-+		devlink_port_attrs_pci_vf_set(dl_port, controller_num, pfnum,
- 					      vport_num - base_vport, false);
- 	} else if (mlx5_esw_is_spf_vport(esw, vport_num)) {
- 		int spf_idx = mlx5_esw_spf_vport_to_idx(esw, vport_num);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-index 40e81d5d3547..105404cf7c0c 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-@@ -2163,6 +2163,21 @@ int mlx5_esw_spf_get_host_number(struct mlx5_core_dev *dev, int spf_idx,
- 	return 0;
- }
- 
-+int mlx5_esw_spf_get_pf_num(struct mlx5_core_dev *dev, int spf_idx,
-+			    u16 *pf_num)
-+{
-+	struct mlx5_eswitch *esw = dev->priv.eswitch;
-+
-+	if (!mlx5_esw_allowed(esw))
-+		return -EOPNOTSUPP;
-+
-+	if (spf_idx >= esw->esw_funcs.num_spfs)
-+		return -EINVAL;
-+
-+	*pf_num = esw->esw_funcs.spfs[spf_idx].pf_num;
-+	return 0;
-+}
-+
- u16 mlx5_esw_get_hpf_host_number(struct mlx5_core_dev *dev)
- {
- 	struct mlx5_eswitch *esw = dev->priv.eswitch;
-@@ -2184,21 +2199,69 @@ u16 mlx5_esw_get_hpf_pf_num(struct mlx5_core_dev *dev)
- 	return PCI_FUNC(dev->pdev->devfn);
- }
- 
--u16 mlx5_esw_sf_controller_to_pfnum(struct mlx5_core_dev *dev, u32 controller)
-+u32 mlx5_esw_get_self_pf_ctrl_num(struct mlx5_eswitch *esw)
-+{
-+	struct mlx5_esw_functions *esw_funcs = &esw->esw_funcs;
-+
-+	return esw_funcs->phys_port_ctrl_num;
-+}
-+
-+u16 mlx5_esw_get_self_pf_pfnum(struct mlx5_eswitch *esw)
-+{
-+	struct mlx5_core_dev *dev = esw->dev;
-+
-+	if (mlx5_core_is_ecpf_esw_manager(dev) &&
-+	    MLX5_CAP_GEN(dev, query_host_net_function_v1))
-+		return esw->esw_funcs.self_pf_pfnum;
-+
-+	return PCI_FUNC(dev->pdev->devfn);
-+}
-+
-+bool mlx5_esw_sf_is_external(struct mlx5_eswitch *esw, u32 controller,
-+			     u32 pfnum)
-+{
-+	/* Self PF SFs may carry a non-zero controller number. Use the
-+	 * firmware controller number, as phys_port_ctrl_num can be reset.
-+	 */
-+	return controller &&
-+	       !(controller == esw->esw_funcs.ctrl_num &&
-+		 pfnum == mlx5_esw_get_self_pf_pfnum(esw));
-+}
-+
-+bool mlx5_esw_sf_controller_to_pfnum_valid(struct mlx5_core_dev *dev,
-+					   u32 controller, u32 pfnum)
- {
- 	struct mlx5_eswitch *esw = dev->priv.eswitch;
- 	struct mlx5_esw_functions *esw_funcs;
-+	bool known_controller = false;
- 	int i;
- 
--	if (!controller)
--		return PCI_FUNC(dev->pdev->devfn);
-+	if (!MLX5_CAP_GEN(dev, query_host_net_function_v1))
-+		return pfnum == PCI_FUNC(dev->pdev->devfn);
- 
- 	esw_funcs = &esw->esw_funcs;
--	for (i = 0; i < esw_funcs->num_spfs; i++)
--		if (controller == esw_funcs->spfs[i].host_number + 1)
--			return esw_funcs->spfs[i].pf_num;
-+	if (!controller || controller == mlx5_esw_get_self_pf_ctrl_num(esw)) {
-+		known_controller = true;
-+		if (mlx5_esw_get_self_pf_pfnum(esw) == pfnum)
-+			return true;
-+	}
-+
-+	for (i = 0; i < esw_funcs->num_spfs; i++) {
-+		if (controller != esw_funcs->spfs[i].host_number + 1)
-+			continue;
-+		known_controller = true;
-+		if (esw_funcs->spfs[i].pf_num == pfnum)
-+			return true;
-+	}
- 
--	return mlx5_esw_get_hpf_pf_num(dev);
-+	/* controller matched self pf or a satellite PF, but pfnum matched
-+	 * neither. It's invalid, do not continue on to check the external
-+	 * host PF.
-+	 */
-+	if (known_controller)
-+		return false;
-+
-+	return mlx5_esw_get_hpf_pf_num(dev) == pfnum;
- }
- 
- bool mlx5_esw_has_spf_sfs(struct mlx5_core_dev *dev)
-@@ -2265,6 +2328,61 @@ void mlx5_esw_vport_free(struct mlx5_eswitch *esw, struct mlx5_vport *vport)
- 	kfree(vport);
- }
- 
-+static void mlx5_esw_self_pf_cleanup(struct mlx5_eswitch *esw)
-+{
-+	struct mlx5_esw_functions *esw_funcs = &esw->esw_funcs;
-+
-+	esw_funcs->ctrl_num = 0;
-+	esw_funcs->phys_port_ctrl_num = 0;
-+	esw_funcs->self_pf_pfnum = 0;
-+}
-+
-+static int mlx5_esw_self_pf_init(struct mlx5_eswitch *esw)
-+{
-+	struct mlx5_esw_functions *esw_funcs = &esw->esw_funcs;
-+	struct mlx5_core_dev *dev = esw->dev;
-+	int num_entries;
-+	const u8 *entry;
-+	const u32 *out;
-+	int i;
-+
-+	esw_funcs->self_pf_pfnum = PCI_FUNC(dev->pdev->devfn);
-+
-+	if (!MLX5_CAP_GEN(dev, query_host_net_function_v1))
-+		return 0;
-+
-+	out = mlx5_esw_query_functions(dev);
-+	if (IS_ERR(out))
-+		return PTR_ERR(out);
-+
-+	num_entries = MLX5_GET(query_esw_functions_out, out, net_function_num);
-+	if (!num_entries)
-+		goto out_free;
-+
-+	entry = MLX5_ADDR_OF(query_esw_functions_out, out, net_function_params);
-+	for (i = 0; i < num_entries; i++) {
-+		int pf_type;
-+
-+		pf_type = MLX5_GET(network_function_params, entry, pci_pf_type);
-+		if (pf_type != MLX5_PCI_PF_TYPE_QUERY_PF) {
-+			entry += MLX5_UN_SZ_BYTES(net_function_params);
-+			continue;
-+		}
-+
-+		esw_funcs->ctrl_num =
-+			MLX5_GET(network_function_params,
-+				 entry, host_number) + 1;
-+		esw_funcs->self_pf_pfnum =
-+			MLX5_GET(network_function_params,
-+				 entry, pci_device_function);
-+		break;
-+	}
-+
-+out_free:
-+	kvfree(out);
-+	return 0;
-+}
-+
- static void mlx5_esw_spfs_cleanup(struct mlx5_eswitch *esw)
- {
- 	struct mlx5_esw_functions *esw_funcs = &esw->esw_funcs;
-@@ -2372,6 +2490,7 @@ static void mlx5_esw_vports_cleanup(struct mlx5_eswitch *esw)
- 	mlx5_esw_for_each_vport(esw, i, vport)
- 		mlx5_esw_vport_free(esw, vport);
- 	xa_destroy(&esw->vports);
-+	mlx5_esw_self_pf_cleanup(esw);
- }
- 
- static int mlx5_esw_vports_init(struct mlx5_eswitch *esw)
-@@ -2382,6 +2501,10 @@ static int mlx5_esw_vports_init(struct mlx5_eswitch *esw)
- 	int err;
- 	int i;
- 
-+	err = mlx5_esw_self_pf_init(esw);
-+	if (err)
-+		return err;
-+
- 	xa_init(&esw->vports);
- 
- 	err = mlx5_esw_hpf_info_init(esw);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
-index 50eaf61dbb03..fc86723df922 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
-@@ -370,6 +370,9 @@ struct mlx5_esw_functions {
- 	bool			has_spf_sfs;
- 	struct mlx5_esw_spf	*spfs;
- 	int			num_spfs;
-+	u32			ctrl_num;
-+	u32			phys_port_ctrl_num;
-+	u32			self_pf_pfnum;
- };
- 
- enum {
-@@ -914,9 +917,16 @@ int mlx5_esw_sf_max_spf_functions(struct mlx5_core_dev *dev, int spf_idx,
- int mlx5_esw_get_num_spfs(struct mlx5_core_dev *dev);
- int mlx5_esw_spf_get_host_number(struct mlx5_core_dev *dev, int spf_idx,
- 				 u16 *host_number);
-+int mlx5_esw_spf_get_pf_num(struct mlx5_core_dev *dev, int spf_idx,
-+			    u16 *pf_num);
- u16 mlx5_esw_get_hpf_host_number(struct mlx5_core_dev *dev);
- u16 mlx5_esw_get_hpf_pf_num(struct mlx5_core_dev *dev);
--u16 mlx5_esw_sf_controller_to_pfnum(struct mlx5_core_dev *dev, u32 controller);
-+u32 mlx5_esw_get_self_pf_ctrl_num(struct mlx5_eswitch *esw);
-+u16 mlx5_esw_get_self_pf_pfnum(struct mlx5_eswitch *esw);
-+bool mlx5_esw_sf_is_external(struct mlx5_eswitch *esw, u32 controller,
-+			     u32 pfnum);
-+bool mlx5_esw_sf_controller_to_pfnum_valid(struct mlx5_core_dev *dev,
-+					   u32 controller, u32 pfnum);
- bool mlx5_esw_has_spf_sfs(struct mlx5_core_dev *dev);
- 
- int mlx5_esw_vport_vhca_id_map(struct mlx5_eswitch *esw,
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-index de6af2b99400..9b15b2aaffae 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-@@ -4255,7 +4255,12 @@ bool mlx5_esw_offloads_controller_valid(const struct mlx5_eswitch *esw, u32 cont
- 	const struct mlx5_esw_functions *esw_funcs;
- 	int i;
- 
--	/* Local controller is always valid */
-+	/* User specifies correct non-zero self PF controller number */
-+	esw_funcs = &esw->esw_funcs;
-+	if (esw_funcs->phys_port_ctrl_num &&
-+	    controller == esw_funcs->phys_port_ctrl_num)
-+		return true;
-+
- 	if (controller == 0)
- 		return true;
- 
-@@ -4266,7 +4271,6 @@ bool mlx5_esw_offloads_controller_valid(const struct mlx5_eswitch *esw, u32 cont
- 	if (controller == mlx5_esw_get_hpf_host_number(esw->dev) + 1)
- 		return true;
- 
--	esw_funcs = &esw->esw_funcs;
- 	for (i = 0; i < esw_funcs->num_spfs; i++) {
- 		if (controller == esw_funcs->spfs[i].host_number + 1)
- 			return true;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lag/shared_fdb.c b/drivers/net/ethernet/mellanox/mlx5/core/lag/shared_fdb.c
-index 90209e4b99f7..6cd613a3baa4 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lag/shared_fdb.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lag/shared_fdb.c
-@@ -192,6 +192,44 @@ void mlx5_lag_destroy_single_fdb(struct mlx5_lag *ldev)
- 	mlx5_lag_destroy_single_fdb_filter(ldev, MLX5_LAG_FILTER_ALL);
- }
- 
-+static void mlx5_self_controller_set(struct mlx5_lag *ldev, u32 filter)
-+{
-+	struct mlx5_core_dev *dev, *master_dev = NULL;
-+	struct mlx5_esw_functions *esw_funcs;
-+	struct mlx5_eswitch *esw;
-+	int i;
-+
-+	mlx5_lag_for_each(i, 0, ldev, filter) {
-+		dev = mlx5_lag_fn(ldev, i)->dev;
-+		esw = dev->priv.eswitch;
-+		esw_funcs = &esw->esw_funcs;
-+		if (!mlx5_lag_is_master(dev))
-+			esw_funcs->phys_port_ctrl_num = esw_funcs->ctrl_num;
-+		else
-+			master_dev = dev;
-+	}
-+
-+	if (!master_dev)
-+		return;
-+
-+	mlx5_lag_for_each(i, 0, ldev, filter) {
-+		struct mlx5_esw_functions *master_esw_funcs;
-+		u32 host_ctrl_num, master_host_ctrl_num;
-+		struct mlx5_eswitch *master_esw;
-+
-+		dev = mlx5_lag_fn(ldev, i)->dev;
-+		esw = dev->priv.eswitch;
-+		esw_funcs = &esw->esw_funcs;
-+		host_ctrl_num = esw_funcs->ctrl_num;
-+
-+		master_esw = master_dev->priv.eswitch;
-+		master_esw_funcs = &master_esw->esw_funcs;
-+		master_host_ctrl_num = master_esw_funcs->ctrl_num;
-+		if (host_ctrl_num == master_host_ctrl_num)
-+			esw_funcs->phys_port_ctrl_num = 0;
-+	}
-+}
-+
- /**
-  * mlx5_lag_shared_fdb_create - Create shared FDB LAG
-  * @ldev: LAG device
-@@ -259,6 +297,9 @@ int mlx5_lag_shared_fdb_create(struct mlx5_lag *ldev,
- 
- 	if (filter == MLX5_LAG_FILTER_PORTS || filter == MLX5_LAG_FILTER_ALL)
- 		mlx5_lag_set_vports_agg_speed(ldev);
-+
-+	mlx5_self_controller_set(ldev, filter);
-+
- 	return 0;
- 
- err_rescan_drivers:
-@@ -279,6 +320,21 @@ int mlx5_lag_shared_fdb_create(struct mlx5_lag *ldev,
- 	return err;
- }
- 
-+static void mlx5_self_controller_reset(struct mlx5_lag *ldev, u32 filter)
-+{
-+	struct mlx5_esw_functions *esw_funcs;
-+	struct mlx5_core_dev *dev;
-+	struct mlx5_eswitch *esw;
-+	int i;
-+
-+	mlx5_lag_for_each(i, 0, ldev, filter) {
-+		dev = mlx5_lag_fn(ldev, i)->dev;
-+		esw = dev->priv.eswitch;
-+		esw_funcs = &esw->esw_funcs;
-+		esw_funcs->phys_port_ctrl_num = 0;
-+	}
-+}
-+
- void mlx5_lag_shared_fdb_destroy(struct mlx5_lag *ldev, u32 group_id)
- {
- 	u32 filter = group_id ? group_id : MLX5_LAG_FILTER_ALL;
-@@ -286,6 +342,8 @@ void mlx5_lag_shared_fdb_destroy(struct mlx5_lag *ldev, u32 group_id)
- 	int err;
- 	int i;
- 
-+	mlx5_self_controller_reset(ldev, filter);
-+
- 	mlx5_lag_remove_devices_filter(ldev, filter);
- 
- 	if (filter == MLX5_LAG_FILTER_PORTS || filter == MLX5_LAG_FILTER_ALL) {
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.c b/drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.c
-index 2002b7f376ee..bd2ed57495fc 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.c
-@@ -237,6 +237,18 @@ int mlx5_devlink_sf_port_fn_state_set(struct devlink_port *dl_port,
- 	return mlx5_sf_state_set(dev, table, sf, state, extack);
- }
- 
-+static u32
-+mlx5_sf_get_self_controller(struct mlx5_eswitch *esw,
-+			    const struct devlink_port_new_attrs *new_attr)
-+{
-+	struct mlx5_esw_functions *esw_funcs = &esw->esw_funcs;
-+
-+	if (!new_attr->controller_valid && esw_funcs->phys_port_ctrl_num)
-+		return esw_funcs->phys_port_ctrl_num;
-+
-+	return new_attr->controller;
-+}
-+
- static int mlx5_sf_add(struct mlx5_core_dev *dev, struct mlx5_sf_table *table,
- 		       const struct devlink_port_new_attrs *new_attr,
- 		       struct netlink_ext_ack *extack,
-@@ -244,9 +256,11 @@ static int mlx5_sf_add(struct mlx5_core_dev *dev, struct mlx5_sf_table *table,
- {
- 	struct mlx5_eswitch *esw = dev->priv.eswitch;
- 	struct mlx5_sf *sf;
-+	u32 controller;
- 	int err;
- 
--	sf = mlx5_sf_alloc(table, esw, new_attr->controller, new_attr->pfnum,
-+	controller = mlx5_sf_get_self_controller(esw, new_attr);
-+	sf = mlx5_sf_alloc(table, esw, controller, new_attr->pfnum,
- 			   new_attr->sfnum, extack);
- 	if (IS_ERR(sf))
- 		return PTR_ERR(sf);
-@@ -254,7 +268,7 @@ static int mlx5_sf_add(struct mlx5_core_dev *dev, struct mlx5_sf_table *table,
- 	mlx5_esw_reps_block(esw);
- 	err = mlx5_eswitch_load_sf_vport(esw, sf->hw_fn_id,
- 					 MLX5_VPORT_UC_ADDR_CHANGE,
--					 &sf->dl_port, new_attr->controller,
-+					 &sf->dl_port, controller,
- 					 new_attr->pfnum,
- 					 new_attr->sfnum);
- 	mlx5_esw_reps_unblock(esw);
-@@ -274,6 +288,8 @@ static int
- mlx5_sf_new_check_attr(struct mlx5_core_dev *dev, const struct devlink_port_new_attrs *new_attr,
- 		       struct netlink_ext_ack *extack)
- {
-+	struct mlx5_esw_functions *esw_funcs;
-+	struct mlx5_eswitch *esw;
- 	u32 controller;
- 
- 	if (new_attr->flavour != DEVLINK_PORT_FLAVOUR_PCI_SF) {
-@@ -295,9 +311,16 @@ mlx5_sf_new_check_attr(struct mlx5_core_dev *dev, const struct devlink_port_new_
- 		NL_SET_ERR_MSG_MOD(extack, "External controller is unsupported");
- 		return -EOPNOTSUPP;
- 	}
-+	esw = dev->priv.eswitch;
-+	esw_funcs = &esw->esw_funcs;
-+	if (new_attr->controller_valid && !new_attr->controller &&
-+	    esw_funcs->phys_port_ctrl_num) {
-+		NL_SET_ERR_MSG_MOD(extack, "Invalid controller supplied");
-+		return -EOPNOTSUPP;
-+	}
- 	controller = new_attr->controller_valid ? new_attr->controller : 0;
--	if (new_attr->pfnum !=
--	    mlx5_esw_sf_controller_to_pfnum(dev, controller)) {
-+	if (!mlx5_esw_sf_controller_to_pfnum_valid(dev, controller,
-+						   new_attr->pfnum)) {
- 		NL_SET_ERR_MSG_MOD(extack, "Invalid pfnum supplied");
- 		return -EOPNOTSUPP;
- 	}
-@@ -586,7 +609,8 @@ void mlx5_sf_table_esw_changed_event_handler(struct mlx5_core_dev *dev)
- 
- 	mutex_lock(&table->sf_state_lock);
- 	xa_for_each(&table->function_ids, index, sf) {
--		if (!sf->controller)
-+		if (!mlx5_esw_sf_is_external(dev->priv.eswitch, sf->controller,
-+					     sf->pf_num))
- 			continue;
- 
- 		if (sf->hw_state == MLX5_VHCA_STATE_IN_USE)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/sf/hw_table.c b/drivers/net/ethernet/mellanox/mlx5/core/sf/hw_table.c
-index d8d061683497..476447e14127 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/sf/hw_table.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/sf/hw_table.c
-@@ -22,6 +22,7 @@ struct mlx5_sf_hwc_table {
- 	int max_fn;
- 	u16 start_fn_id;
- 	u32 controller;
-+	u32 pfnum; /* SPF only */
- };
- 
- enum {
-@@ -40,10 +41,21 @@ static struct mlx5_sf_hwc_table *
- mlx5_sf_controller_to_hwc(struct mlx5_core_dev *dev, u32 controller, u32 pfnum)
- {
- 	struct mlx5_sf_hw_table *table = dev->priv.sf_hw_table;
-+	struct mlx5_eswitch *esw = dev->priv.eswitch;
-+	struct mlx5_esw_functions *esw_funcs;
- 	int i;
- 
-+	/* If shared fdb is destroyed, phys_port_ctrl_num is reset to 0.
-+	 * So use ctrl_num directly which is read from firmware.
-+	 */
-+	esw_funcs = &esw->esw_funcs;
-+	if (controller == esw_funcs->ctrl_num &&
-+	    pfnum == mlx5_esw_get_self_pf_pfnum(esw))
-+		return &table->hwc[MLX5_SF_HWC_LOCAL];
-+
- 	for (i = MLX5_SF_HWC_FIRST_SPF; i < table->num_hwc; i++) {
--		if (table->hwc[i].controller == controller)
-+		if (table->hwc[i].controller == controller &&
-+		    table->hwc[i].pfnum == pfnum)
- 			return &table->hwc[i];
- 	}
- 
-@@ -148,7 +160,7 @@ int mlx5_sf_hw_table_sf_alloc(struct mlx5_core_dev *dev, u32 controller,
- 	if (err)
- 		goto vhca_err;
- 
--	if (controller) {
-+	if (mlx5_esw_sf_is_external(dev->priv.eswitch, controller, pfnum)) {
- 		/* If this SF is for external controller, SF manager
- 		 * needs to arm firmware to receive the events.
- 		 */
-@@ -339,19 +351,24 @@ int mlx5_sf_hw_table_init(struct mlx5_core_dev *dev)
- 		goto hwc_init_err;
- 
- 	for (i = 0; i < num_spfs; i++) {
--		u16 spf_max_sfs, spf_base_id, host_number;
-+		u16 spf_max_sfs, spf_base_id, host_number, spf_pfnum;
- 		int hwc_idx = MLX5_SF_HWC_FIRST_SPF + i;
- 
- 		err = mlx5_esw_spf_get_host_number(dev, i, &host_number);
- 		if (err)
- 			goto hwc_init_err;
- 
-+		err = mlx5_esw_spf_get_pf_num(dev, i, &spf_pfnum);
-+		if (err)
-+			goto hwc_init_err;
-+
- 		err = mlx5_esw_sf_max_spf_functions(dev, i, &spf_max_sfs,
- 						    &spf_base_id);
- 		if (err)
- 			goto hwc_init_err;
- 
- 		table->hwc[hwc_idx].controller = host_number + 1;
-+		table->hwc[hwc_idx].pfnum = spf_pfnum;
- 		err = mlx5_sf_hw_table_hwc_init(&table->hwc[hwc_idx],
- 						spf_max_sfs, spf_base_id);
- 		if (err)
--- 
-2.44.0
-
+For the series:
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
