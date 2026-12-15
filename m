@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360571;
-	b=UokWqvrry4uzexPbmQpuJpRTt/hY8bkqgpKxzBzUyMKkoFcrl/PA8+BLC8MFQ6uBBdow
-	 /cdh9+y/xa8tUf9KycGD7n5TjWo/vYiZTNwK94KN6AaZhFi1QiKjd3zH0thrLPOQpAlhn
-	 G1LTFT/iXKa61RRZEhSfSGLUQQFYU4vXjGmHvF8ov8JyWDoAC6EFxh3JOLeD959JKTzb1
-	 okCcobifgr6FLQAmbV8HlCdLw67pcCBkmaZycW2jYtFGksx00KzABziL0KuUDuc/M2a/u
-	 HqIjyFT3owX8yl9X9707EXjIIE5eb12J/04ENWa25onLd4T1Sg0yJPFEdrS4DuJAOng==
+	t=1797361158;
+	b=fcLMcg165BoiYkZQKtUUHyoaNBPFL2OwRAtSPjnt+18cXSNZ1jIAGBje934iBF7eBSZ9
+	 81RNRW0nsLba3+JbXJU8NuwDbJUaW7ENZVChG7HdyIxV8YBAa8caiIJx0DGLYj3/BYs7j
+	 W2NFKLSBvAEdtewu3UV8+1vU1zj0XtBQPDGT1izC3I0ZKu3usFWRkXvOk41dr7BtU9ybJ
+	 VMQTyozIOJrfcvDCnNccRzPF6fNVVO97zsvK3R2lH4Pgdq2Gpm8ZwucdoxY/UWxQ90w6r
+	 1ZDbflkZw4k86GdkPU9AH6mETi/LzIFHVUoXht8LrCynU1obfHJxiSjGNK6S6Pps49A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360571;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
-	b=cUGsalIKFAauOSm9+uSuxL/zuoVUOjuP5AvIVvG/ARwFlbgURRaSMfE81rjfg9yhPuHf
-	 VBprO0Yt9x4s3fQNVAWT7Rfbv4dDRYoz54/8Lr5BqZHalpSKsQtEn26IE4xPM3IzaB1hg
-	 V3E/sKCHgu2J9oPvfjwyGAWL/cf9N6dD+cWXNPLv8vKo7jXXqujwqsgaPCMRwxvP8fTZp
-	 wQ6IULxFqzBGZzqDi7NtgtNROUOvOnn3zlY4fSjStwozAftN34NKViYdKwJNcLHAQc4Za
-	 6+MAOXHIxvoVtpwJqhGnCFuk5yTmTS/LSafNyU3cM/V/OajwYLBxD3LHjU9Mq8Xr11g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361158;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QgngckOcYK7Fh3RbtokE1ZDLM0CswA4Zab76ST5alpU=;
+	b=jgLX+/5sfWNuusjf78iJCp3tfEboQF1htjMsCcqGEmtvFuI9ZaqxinEuPFvIqJ/HXK93
+	 pAIhU7WXL2sPwflHyo7pzHOi0DVHHeCIA3nH9/J1p2Z2XfmdM1QZw+m7eMkNKn6lj6pNf
+	 3puclt+uEVUbMMUxmFBRu/YPl53mf+SgDJySZaEbGRDjwZecZuw7YQ+ezfuklYS8Z4Muu
+	 i+GIUpkvAA06i029kTYD4TEM6xLtMkHpeQDrFYz9UBZ4orgsbuqAbWeVx309WEKG9y5oP
+	 AzgBp8QzDaEd39xbbuAFxbK2y2Z7FT4uRFI6V3Hqyr66QEuK5HMLj7d+HFvX5+/ualg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="q1/1rIXw";
-	arc=none smtp.remote-ip=91.218.175.130
-Received: from mta0.migadu.com (out-130.mta0.migadu.com [91.218.175.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iA/VTPrh";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B17C8606A326
-	for <linux-rdma@vger.kernel.org>; Tue, 15 Dec 2026 18:49:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B17C8606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2891606A31D
+	for <linux-rdma@vger.kernel.org>; Tue, 15 Dec 2026 18:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q1/1rIXw
-X-Envelope-To: linux-rdma@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797360568; v=1; x=1797965368;
- b=q1/1rIXwriK0kophEYXZaSXzFIp+aMe2TzbZhegc8kTQiyevCJZypdeoyyB6IYk6JCyBaOaa
- B67Tct3aGxO8L1+80WAnwhOgiEIoMBzKefv7Gn7YTzAw4pWTFaSoNtTWFiiNJ2QSSjS6L1Litcn
- 8Ku93gnt5nnaat23dOHLKLFY=
-X-Envelope-To: linux-rdma@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
-	Tue, 15 Dec 2026 18:49:26 +0000
-X-Mizu-Trace-ID: 62ff0bc1d206a7b8
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
-Date: Tue, 15 Dec 2026 10:49:08 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iA/VTPrh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 560CC1F01564;
+	Tue, 15 Dec 2026 18:59:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797361158;
+	bh=QgngckOcYK7Fh3RbtokE1ZDLM0CswA4Zab76ST5alpU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iA/VTPrhNsLVz8jwZHgU2NIDtbFYalmpNpddXyOvc2C8WnGubygGQgOMZK8WBnEeN
+	 x7rwX3sGWH4LXW6I+gt1Yy7mP10t8fuDntzba9J1hcSbBabJRYZFS7sU/u14vI47To
+	 cDW3xoZMvkMj5gM+/EnojuJZU7znmRAzsxT9rvdtpealIKeUUMqw9dOCoa0mbIzkzG
+	 iXTIovz+MFSR+p3oKuR3qNUZYYYyR5tMe8u/VCNM8xeVduvGLYqwZD8GxqIbf54QIM
+	 VlUw3VtnJ5QjfNvSJS6sIysXjDtsII85jZLuO4MXcbllzhPiwHis1xwrWtBA2n4fSP
+	 LyrZz7rB32jAQ==
+Message-ID: <sashiko-outbox-271297@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next 2/4] net/mlx5: SD, set up the group from
+ mlx5_load()/mlx5_unload()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tariq Toukan" <tariqt@nvidia.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261214185738.523873-3-tariqt@nvidia.com>
+References: <20261214185738.523873-1-tariqt@nvidia.com>
+ <20261214185738.523873-3-tariqt@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,196 +61,138 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
- the IPv4 stack
-To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
- pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
- Allison Henderson <achender@kernel.org>, Andy Moreton
- <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
- Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
- Petr Machata <petrm@nvidia.com>,
- Steen Hegelund <Steen.Hegelund@microchip.com>,
- Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
- Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Arend van Spriel <arend.vanspriel@broadcom.com>,
- Miri Korenblit <miriam.rachel.korenblit@intel.com>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
- <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
- Marek Lindner <marek.lindner@mailbox.org>,
- Simon Wunderlich <sw@simonwunderlich.de>,
- Antonio Quartulli <antonio@mandelbit.com>,
- Sven Eckelmann <sven@narfation.org>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
- Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
- linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
- linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
- brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
- linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
- linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
- bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
- rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
- linux-security-module@vger.kernel.org
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 18:59:17 +0000
 
-在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-> 
-> Acked-by: Chuck Lever <cel@kernel.org>
-> Acked-by: Allison Henderson <achender@kernel.org> # rds
-> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
-> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
-> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
-> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
-> ---
->   drivers/infiniband/Kconfig                    |  2 +-
->   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
->   drivers/net/Kconfig                           | 23 ++++++++++---------
->   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
->   drivers/net/ethernet/intel/Kconfig            |  2 ++
->   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
->   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
->   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
->   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
->   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
->   drivers/net/ethernet/rocker/Kconfig           |  1 +
->   drivers/net/ethernet/sfc/Kconfig              |  1 +
->   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
->   drivers/net/ethernet/sun/Kconfig              |  2 +-
->   drivers/net/ethernet/via/Kconfig              |  1 +
->   drivers/net/ppp/Kconfig                       |  1 +
->   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
->   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
->   drivers/nvme/host/Kconfig                     |  2 +-
->   drivers/nvme/target/Kconfig                   |  2 +-
->   drivers/s390/net/Kconfig                      |  1 +
->   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
->   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
->   drivers/target/iscsi/Kconfig                  |  2 +-
->   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
->   fs/Kconfig                                    |  1 +
->   fs/afs/Kconfig                                |  2 +-
->   fs/nfs/Kconfig                                |  2 +-
->   fs/nfsd/Kconfig                               |  2 +-
->   net/Kconfig                                   | 12 ++++++----
->   net/batman-adv/Kconfig                        |  6 ++---
->   net/bridge/Kconfig                            |  2 +-
->   net/bridge/netfilter/Kconfig                  |  3 ++-
->   net/ipv4/Kconfig                              | 21 ++++++++++++++---
->   net/ipv4/Makefile                             | 21 ++++++++---------
->   net/ipv4/netfilter/Kconfig                    |  2 +-
->   net/ipv6/Kconfig                              | 17 ++++++++++----
->   net/ipv6/netfilter/Kconfig                    |  2 +-
->   net/l2tp/Kconfig                              |  2 +-
->   net/mptcp/Kconfig                             |  2 +-
->   net/netfilter/Kconfig                         |  2 +-
->   net/netfilter/ipset/Kconfig                   |  2 +-
->   net/netfilter/ipvs/Kconfig                    |  2 +-
->   net/rds/Kconfig                               |  1 +
->   net/rxrpc/Kconfig                             |  2 +-
->   net/sched/Kconfig                             |  2 +-
->   net/sctp/Kconfig                              |  2 +-
->   net/smc/Kconfig                               |  2 +-
->   net/sunrpc/Kconfig                            |  2 +-
->   net/tipc/Kconfig                              |  1 +
->   net/xfrm/Kconfig                              | 10 ++++++--
->   security/smack/Kconfig                        |  1 +
->   52 files changed, 120 insertions(+), 66 deletions(-)
-> 
-> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
-> index 086195758a8a..e9302002b6ea 100644
-> --- a/drivers/infiniband/Kconfig
-> +++ b/drivers/infiniband/Kconfig
-> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
->   	tristate "InfiniBand support"
->   	depends on HAS_IOMEM && HAS_DMA
->   	depends on NET
-> -	depends on INET
-> +	depends on INET && IPV4
->   	depends on !ALPHA
->   	select DMA_SHARED_BUFFER
->   	select IRQ_POLL
-> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
-> index 1ed5b63f8afc..e4272f863944 100644
-> --- a/drivers/infiniband/sw/rxe/Kconfig
-> +++ b/drivers/infiniband/sw/rxe/Kconfig
-> @@ -1,7 +1,7 @@
->   # SPDX-License-Identifier: GPL-2.0-only
->   config RDMA_RXE
->   	tristate "Software RDMA over Ethernet (RoCE) driver"
-> -	depends on INET && PCI && INFINIBAND && 64BIT
-> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
->   	depends on INFINIBAND_VIRT_DMA
->   	select NET_UDP_TUNNEL
->   	select CRC32
-For RDMA_RXE
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] net/mlx5: UAF and unbalanced rwsem unlock in SD init/cleanup vs
+  MPESW
+- [Medium] net/mlx5: mlx5_sd_is_supported() misses eth enabled/supported
+  checks
+--
 
-Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+commit 77558ce1e402709059fa8230c7ac83c73f401cdf
+Author: Shay Drory <shayd@nvidia.com>
 
-ZhuYanjun
-> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-> index cb4d4bb87afc..cfee984cbc64 100644
-> --- a/drivers/net/Kconfig
-> +++ b/drivers/net/Kconfig
-> @@ -40,7 +40,7 @@ if NET_CORE
->   
->   config BONDING
->   	tristate "Bonding driver support"
-> -	depends on INET
-> +	depends on INET && IPV4
->   	depends on TLS || TLS_DEVICE=n
->   	help
->   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
-> @@ -73,7 +73,7 @@ config DUMMY
->   
+net/mlx5: SD, set up the group from mlx5_load()/mlx5_unload()
+
+This commit moves Socket-Direct group initialization and cleanup from the
+mlx5e auxiliary driver probe/remove/suspend/resume paths into mlx5_load()
+and mlx5_unload(), and builds lib/sd.o unconditionally in mlx5_core.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c b/drivers/n=
+et/ethernet/mellanox/mlx5/core/lib/sd.c
+> index 39cd0777adb1c..37e2a05fac23c 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
+> @@ -252,6 +252,9 @@ static int sd_init(struct mlx5_core_dev *dev)
+>  	if (!mlx5_core_is_pf(dev))
+>  		return 0;
+> =20
+> +	if (!mlx5_core_is_eth_enabled(dev) || !mlx5_eth_supported(dev))
+> +		return 0;
+> +
+>  	err =3D mlx5_query_nic_vport_sd_group(dev, &sd_group, &group_size);
+>  	if (err)
+>  		return err;
+
+[Severity: Medium]
+Should mlx5_sd_is_supported() also check mlx5_core_is_eth_enabled() and
+mlx5_eth_supported()?
+
+With the CONFIG_MLX5_CORE_EN stub removed from lib/sd.h,
+mlx5_sd_is_supported() now runs even when CONFIG_MLX5_CORE_EN=3Dn (as well
+as when enable_eth is disabled via devlink) and returns true on an
+SD-capable PF even though sd_init() skips SD setup.  As a result,
+mlx5_lag_dev_alloc() skips registering ldev->nb, which breaks regular LAG
+netdev tracking for peer ports on a multi-port HCA if this PF allocates
+the shared mlx5_lag.
+
+mlx5_lag_sd_single_port_supported() also returns true in this case,
+allocating an unused mlx5_lag instance on single-port SD PFs.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net=
+/ethernet/mellanox/mlx5/core/main.c
+> index 6e9c4fb2f85d9..cc334dba4d6dc 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+
+[ ... ]
+
+> @@ -1331,6 +1332,12 @@ static int mlx5_load(struct mlx5_core_dev *dev)
+>  		goto err_sriov;
+>  	}
+> =20
+> +	err =3D mlx5_sd_init(dev);
+> +	if (err) {
+> +		mlx5_core_err(dev, "SD init failed %d\n", err);
+> +		goto err_sd;
+> +	}
+> +
+>  	mlx5_sf_dev_table_create(dev);
+> =20
+>  	err =3D mlx5_devlink_traps_register(priv_to_devlink(dev));
+> @@ -1347,6 +1354,8 @@ static int mlx5_load(struct mlx5_core_dev *dev)
+>  	mlx5_devlink_traps_unregister(priv_to_devlink(dev));
+>  err_traps_reg:
+>  	mlx5_sf_dev_table_destroy(dev);
+> +	mlx5_sd_cleanup(dev);
+> +err_sd:
+>  	mlx5_sriov_detach(dev);
+>  err_sriov:
+>  	mlx5_lag_remove_mdev(dev);
+> @@ -1379,6 +1388,7 @@ static void mlx5_unload(struct mlx5_core_dev *dev)
+>  	mlx5_devlink_traps_unregister(priv_to_devlink(dev));
+>  	mlx5_vhca_event_stop(dev);
+>  	mlx5_sf_dev_table_destroy(dev);
+> +	mlx5_sd_cleanup(dev);
+>  	mlx5_sriov_detach(dev);
+>  	mlx5_lag_remove_mdev(dev);
+>  	mlx5_ec_cleanup(dev);
+
+[Severity: High]
+Can moving mlx5_sd_init() and mlx5_sd_cleanup() out from under
+hca_devcom_comp race with mlx5_mpesw_sd_devcoms_lock() and cause a
+use-after-free on sd->devcom?
+
+Previously, mlx5_sd_init() and mlx5_sd_cleanup() ran from mlx5e while
+mlx5_register_device() and mlx5_unregister_device() held
+hca_devcom_comp.  Now mlx5_unload() runs mlx5_sd_cleanup() without
+hca_devcom_comp while dev is still published in ldev->fns, allowing a
+concurrent mlx5_mpesw_work() on a peer port to race with teardown:
+
+CPU0 (PF0 unload)                 CPU1 (ldev->wq)
+mlx5_unload(PF0)
+  mlx5_sd_cleanup(PF0)
+                                  mlx5_mpesw_work()
+                                    mlx5_devcom_comp_lock(hca_devcom)
+                                    mlx5_mpesw_sd_devcoms_lock(ldev)
+                                      sd_devcom =3D mlx5_sd_get_devcom(PF0)
+    mlx5_devcom_comp_unlock(...)
+    sd_unregister(PF0)
+      devcom_free_comp_dev()
+        kfree(devcom)
+        kref_put(&comp->ref, ...)
+    sd_cleanup(PF0)
+      kfree(sd)
+                                      mlx5_devcom_comp_lock(sd_devcom)
+                                        down_write(&devcom->comp->sem)
+                                          <-- use-after-free
+
+The same race happens in reverse during mlx5_load(): PF0 is already in
+ldev->fns with PF0->sd =3D=3D NULL when mlx5_mpesw_sd_devcoms_lock() skips
+it, and if sd_register() installs sd->devcom before
+mlx5_mpesw_sd_devcoms_unlock() runs, unlock calls up_write() on an
+rw_semaphore it never acquired.
+
+Holding hca_devcom_comp around mlx5_sd_init() and mlx5_sd_cleanup() (or
+keeping SD setup outside the ldev->fns lifetime window) would avoid both
+races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214185738.5238=
+73-1-tariqt@nvidia.com?part=3D2
