@@ -1,74 +1,173 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330176;
-	b=qlZwE/pKshos6igVcbtqTzqbgbJEAHyqQfklgygKwUM5k2/ZKCTGCwUArf0hjcWB1l+v
-	 EUO5N7wEj38D0bzX439zzgzxZx/ItrNUK6N11RWfZOnTHP1FsJFE24SNjv3XNRVi5gv4x
-	 UuIkk5jd9XlGbKsGcP22CbTdV6ZP0aixCk0aPLuy4etsu9mqUR0akjFXEZyx7M6D0Fit5
-	 oBgRQzKlOUE+qbqcWlTxiv15aEY1WabmnD6oNfcn+bsnqPhT7j2AORASTVI0C6zCazQn4
-	 LFMHC09T6GHLKXYW71Fd2/dIRZ7+O2VzoL03fGiL/ccmfTJpDmHfxJLfYGdbvPx3lvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330176;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=lbRYVbWZomh7GyPd6g7tpKg/5p0/q5E2cY9VbLtbLlg=;
-	b=mIizp1qxF4NIm8YIqO7p6WZAtV4dGZ6piplLqzjFQopjrXGReATTGLYp3DOY0wk4YYy1
-	 9RtFbkD7vA5QP2pIpzqJicgLu6P8yQmAvy/hk8RvDZBXezRBniTWJjid2r+5T6PzvTFf9
-	 gbtXey/IEtl3P1702jVkwii+pF2Itdk5SjrIOVFlkXI0AIzIlTuhOWid2IWZuRL3MA/Lx
-	 SmLaS+MUosH6Tyd53U9St/TkZz2WIRJbii2bmJ7S2Dd7yvHzyexJktCw7ntdWr/RfRucI
-	 RGifGGYSXW8IqoYeZvggfAUMqgCvZjkl7nQ5gZLeZ1+Bq6ETc618kXF4PPw/aNo2C/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=R3oOfplq;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66C87606A68B;
-	Tue, 15 Dec 2026 10:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C87606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797331314;
+	b=FP026dBKV0djm5QIrg0y1Cn5g/sW2QEgI37vaciJInEo6aEyrWYLLbmFnqWBUo6cmToD
+	 sR0OfkEWteQXzSz2dKfRMn6dpKeqpJ5t5z/F+KTx4g2HIzqmaskuHExq6xbyZFFw/8/fp
+	 qQmpc7RBAVtC9cNs/60tGxTtZyctJmuhCiwaKQgAXKLNxGiOvIn8KiQ82dF6HH8FVooxE
+	 3yMeiUhiUANnan0fR9H0hPR5JmebZOcaOBG1oaZmequ7vfdQjUrHUv8eO1JVT+BkdzyeV
+	 txW/YVxe87a2OEE0HSR0oXLJoRxxomKL2ZTq4Od8i7syeuzrKJiI8q381BYLYaUO9hw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331314;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cuP0gz63ZFI+b7MoES23MLs1iJ9UB4lyItJllGB3cZo=;
+	b=J7QkMFZPtqQMk9Z8fRynSTCR1A+dk2HprDMTOI8NF/YGf/aL+khA4BH7jMXFgi5o9DBT
+	 SbBTU1D/6LljzD0U/m3iUWVc+R2j+qKS7Df5xroxduobpafMa7ZsETzGY6MhbSUIAvggs
+	 Nows3iUXfehnLoOlaKijPRiQTUy+ZCLgpGTrPigEKWegIkB00AQSMCDaOLxPOf3yn8DhT
+	 bgPSJH+xdyGDhikIC3RFycSgSmPVVnqCzPPGOkxIqEFJIoPeOhqbhe8DENqkoqYtxhaJA
+	 5caxNu4Oic+JmHF4/QK6on4Ay1/q50tc69GtlCNv+eQeRjnh7hnPeHRMleLZj9Ev9sQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="s/n+sk4W";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.19
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013019.outbound.protection.outlook.com [40.93.196.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF8F606A31D;
+	Tue, 15 Dec 2026 10:41:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF8F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=R3oOfplq
-Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id A403A20B7166;
-	Tue, 15 Dec 2026 02:22:46 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com A403A20B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797330167;
-	bh=lbRYVbWZomh7GyPd6g7tpKg/5p0/q5E2cY9VbLtbLlg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=R3oOfplqFfvCmbP3jWBNATuybY0Alph9AHFYvwfZpTINUgqD5nPi/Q0FhAWu6rIbZ
-	 PM5gR+7IXMBNuubMexp7kOjpgjwB0ksWDS8C7GBjVLWQwpzOlFeI0ogFNNKcb4r480
-	 vSxcwYXYKBEUDg1KIU5EVXDV0mSxnEOHLwvot4R8=
-From: Wei Hu <weh@linux.microsoft.com>
-To: longli@kernel.org,
-	kotaranov@microsoft.com,
-	kuba@kernel.org,
-	davem@davemloft.net,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	andrew+netdev@lunn.ch,
-	willemb@google.com,
-	jgg@ziepe.ca,
-	leon@kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	shradhagupta@linux.microsoft.com,
-	horms@kernel.org,
-	ernis@linux.microsoft.com
-Cc: netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	weh@microsoft.com
-Subject: [PATCH net-next v16 4/4] net: mana: add dynamic HWC queue depth with reinit path
-Date: Tue, 15 Dec 2026 10:22:42 +0000
-Message-ID: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.4@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.0@linux.microsoft.com>
-References: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.0@linux.microsoft.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=s/n+sk4W
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xm7lRtptvHwlRkWP7fTy2jprFy+gfye7xHSJtPPK95duHccq4oorNoAX+707sso8uulhTskIuAgFrxM0DBp+abEok0SnFVt25rSMjgwt/TWvd/P1+ZNHtXui4jV5pTyzW2gWDriQdzwUQ+5DFlp9gXy4ZsBhTgna69EXOJmpbAss9rvVrs27vB+ifnmHjxrWF2k4AsX0fWMq2rdzdtloX9bzPUoA9oKe6E3sy3xru4adiiy+KU3oeiJk16QAqNE+/pgI0063oBkm8tRkTKfK9ng2UMUvTw3/7AKwjoJM7IHEiJePeVqkLXh13GY1h37RXg1wxnf59LIXWCW1zUyFOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cuP0gz63ZFI+b7MoES23MLs1iJ9UB4lyItJllGB3cZo=;
+ b=a95i3DWWAklS2RZBcQPPouRnRE/m5JJ/8pTmLxzmfXsXJyncbiiDlWF5bsp4CDgPF3ZKN/dj8k1eBbzKKBLmX9/h4RPxsIYdC672TOQjkhzdNZItGh0Y70k/u48UW7cBIYLZ7oZ1r7uMc9WIk1RIpkD8EXbWfhLaiOsnY23UpQ/TMEsDy6g58UAWs/dTHss7TuTJQGDdp/lIIsrilIDx97t6CgMNchUC1AW88AmsJbsoT+ZltpJhQAUlbCNHlulj3Li+7f6BEIkCABTVvqCBi3x3PJ9w4GQAx2JB6VJfWcBihCuc3SNnBurSrpGHyms3O6BvmWVeUCYI5QFfg3JKSA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cuP0gz63ZFI+b7MoES23MLs1iJ9UB4lyItJllGB3cZo=;
+ b=s/n+sk4WeBuB+VjmQuzWoytsoTR2wiFp/5hAjxBbkmiS55J7DGLeobGt5gIrEdTlmKsHqPSZ0tWjNkc56n5vJ3rq5xSukZqS7hCmztSlA7RwP0rd07ozqATCzxygx+ehx924ZOJRwWikxBYiH39tXfxX/nGTNQSIFWBiDW6KRuo1pH6A7gNQcZrTC/SlX420gtncUwV/SkjpIDMwmtG+N2mKgyzEBDolMgc9yJKnj+c4BfbfTfMucXo8XUQaXuOSwFpx/oOIQwXFa962aCznYoaqspsT60MdUFQGYYxsbBwQYcLzbna3pwYpVIw7pWgk4TEhsFrTLwLyM6kQPKWO5Q==
+Received: from DS5PPF266051432.namprd12.prod.outlook.com
+ (2603:10b6:f:fc00::648) by DM6PR12MB4075.namprd12.prod.outlook.com
+ (2603:10b6:5:21d::8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
+ 2026 10:41:48 +0000
+Received: from DS5PPF266051432.namprd12.prod.outlook.com
+ ([fe80::5515:4955:eee1:6c57]) by DS5PPF266051432.namprd12.prod.outlook.com
+ ([fe80::5515:4955:eee1:6c57%8]) with mapi id 15.21.0688.018; Tue, 15 Dec 2026
+ 10:41:47 +0000
+From: Cosmin Ratiu <cratiu@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>, "netdev-bot+sashiko@kernel.org"
+	<netdev-bot+sashiko@kernel.org>
+CC: "willemdebruijn.kernel@gmail.com" <willemdebruijn.kernel@gmail.com>,
+	"bjorn@kernel.org" <bjorn@kernel.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "daniel.zahka@gmail.com" <daniel.zahka@gmail.com>,
+	"davem@davemloft.net" <davem@davemloft.net>, "pabeni@redhat.com"
+	<pabeni@redhat.com>, "horms@kernel.org" <horms@kernel.org>, William Tu
+	<witu@nvidia.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "willemb@google.com" <willemb@google.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>, Boris Pismenny <borisp@nvidia.com>,
+	"kuba@kernel.org" <kuba@kernel.org>, "leon@kernel.org" <leon@kernel.org>,
+	"narcisav.kernel@gmail.com" <narcisav.kernel@gmail.com>, Saeed Mahameed
+	<saeedm@nvidia.com>, "shuah@kernel.org" <shuah@kernel.org>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, Mark Bloch
+	<mbloch@nvidia.com>, Alex Lazar <alazar@nvidia.com>, Carolina Jubran
+	<cjubran@nvidia.com>, Gal Pressman <gal@nvidia.com>, Petr Machata
+	<petrm@nvidia.com>, "linux-rdma@vger.kernel.org"
+	<linux-rdma@vger.kernel.org>, "skhan@linuxfoundation.org"
+	<skhan@linuxfoundation.org>, "edumazet@kernel.org" <edumazet@kernel.org>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
+	"sdf.kernel@gmail.com" <sdf.kernel@gmail.com>, "maciej.fijalkowski@intel.com"
+	<maciej.fijalkowski@intel.com>, "sdf@fomichev.me" <sdf@fomichev.me>,
+	"aleksandr.loktionov@intel.com" <aleksandr.loktionov@intel.com>
+Subject: Re: [PATCH net-next V6 RESEND 3/7] net/mlx5e: SHAMPO: Flush session
+ on PSP mismatch
+Thread-Topic: [PATCH net-next V6 RESEND 3/7] net/mlx5e: SHAMPO: Flush session
+ on PSP mismatch
+Thread-Index: AQHdiODbOq8zz754DEunD0h9VYFKbrddEu0AgADdEgA=
+Date: Tue, 15 Dec 2026 10:41:47 +0000
+Message-ID: <38f8c39675e3d46a861f9ac1a18f2095068a618e.camel@nvidia.com>
+References: <20261210195717.2766996-4-tariqt@nvidia.com>
+	 <179728383064.3136.4703103439390622466@kernel.org>
+In-Reply-To: <179728383064.3136.4703103439390622466@kernel.org>
+Reply-To: Cosmin Ratiu <cratiu@nvidia.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS5PPF266051432:EE_|DM6PR12MB4075:EE_
+x-ms-office365-filtering-correlation-id: 189c8a3b-55c2-4c2a-fdfc-08df5a980506
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|56012099006|11063799006|5023799004|4143699003|3023799007|261009223027099003|38070700021|22082099003|18002099003|261028144727099003|261026121527099003|261102123227099003|261022105027099003|261026140227099003|261021121427099003|10067099003;
+x-microsoft-antispam-message-info:
+ 0ajBfM28Bmj3ZSs28p3T/q5W7UwTQYcg9a9VwPEx0jFgepmhZoyIr7JfBGs/a4N9JjR/dX8pV55TawOw0o0EvmAzmeXilBBRq909dhAqNt2iM4m7K6ag1HLwZEFPOiV0mUyUiRk4LkiNsngpIp/rga6kAkJ9XJ55JBt3OJXY0cpumEFYJZyZPh4x1HNhjDxJYhlZyndxlUlVFUN0gxvnG2GOzgbD5ocSFfdDicJKT4b8j1lxE02cWVEj1Jkf1KDskFaARd2LVEeDYsaVlghOE/kuBmRq45bBTFk/bgH59EHXe4TECB1vj0ps2y3kYJTBp5WT+cf07hLgDcNN/mVIhvXAfFGSipmChkTvF5r9Xu8PrbjTlZw2Zk8Y2EfbG9K1wfe/7tsZfgcvikJ/nBYJ8/QKIvSkkzTIRdTzFK4LqykX4SpZ90ccK0EkyN2bugit6ogXgFYr95H0RyVDZ4OdrjlPFjJmCEe6Sx1I3uSKJCdoLR4C4D1ZfC0tgyPf8peim6mts7FAYuiF5rB8MGSXFVpJ3DmLC/rpQtmRrAGVH+2nCS6qOtTMKHzaQVtFj2g5KDPWa9OktMBIW7pM0j2vi556ZPhuJR4M5OgIMPFYPPJC74qT0E2ozBcFd1FkD+9lB5QKAVot/0/ufAMTFnYS33CqAwaSIeTyfxFzGn3v1mioXyn2xpH19U4hG8B0Iv79v4YVjybSsuAg5PkxuwJV2cx8SAlBF1CuZsFf6Oebfyg=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS5PPF266051432.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(11063799006)(5023799004)(4143699003)(3023799007)(261009223027099003)(38070700021)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261102123227099003)(261022105027099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?NnBXeFZaRnBXSUh2VkZkVHRTSWc2UzVmb0o0dnl3VzZaOS9NVDR1UjVjdHVr?=
+ =?utf-8?B?c0RrQTRkNUtHbHRFUkoxazZkWnkxb1JZcGVScjhVVXZrUnY5bXg1eFZ1QXhL?=
+ =?utf-8?B?YTVCeXVqeVZ3M3UzK0drQ3dGUEpjSVhuVTRTbEFGVXFZcjN1bTJlZVpjQi9o?=
+ =?utf-8?B?QllNbVpMZFd3MzZaTzBSM0JyYTMxNmRDTDBYcmd1REc0NjROa3RCd2JSdk05?=
+ =?utf-8?B?SWhucTFSSks2ZE0yUEJVeStDQVowOUVIWlJ0bHE2RnI0RHN4Z21BODJITklS?=
+ =?utf-8?B?bGdiNVIrdllhNVRpOWZBY3ppRC9kT2xhMHNYMCtvS3lsdzVpTTM5S2lpU1BL?=
+ =?utf-8?B?dDNwbllEanp3ZVIzUWhLSFFRZ3ZQNUhBcW05QmxFbHdqd2NtRHN5c2NZQk1x?=
+ =?utf-8?B?VzdrQ1Jzdi9ZQ0ZNVkxMWUQ2R2xPbG1vTXRWcWNFSDlIdDBpcHJtV3RMYXkv?=
+ =?utf-8?B?WSsxU3NNejg3RnNzL2l6a0p1QlN2YTU2MlFkRjF6UW04dGJXK2gyK0lQaHFN?=
+ =?utf-8?B?Z1c1c3A2eHRRK1hhUENEZzhFVSt1RkFFMzVFTlJIUHRJVGJxbU0xNzFmcTBG?=
+ =?utf-8?B?aVZJdzhkYmQyUG9aZ05EeGg3SW8wRjFNQy9ZeUx4bXBXZ1VGbm0yRFFtK1Nt?=
+ =?utf-8?B?ajVCRm93dWZCS2NpZkdkdCtFN3hlTFZYZjk0SVU4d21iQ1FEU09hQnZzd052?=
+ =?utf-8?B?dkxHRmZFMDYvYUcrU0RWdnZlWXBYMFBHZEZwOWc0bDhybHR2VVRRanFlUnRI?=
+ =?utf-8?B?Sm1uMjRMZjZQTWNlTTZjR01nTk5ReG15RUVUUTlQRStERWViWmRIK1l3cnE1?=
+ =?utf-8?B?dGZyMVhJckhja1Z3blBkY3U1bm1ITU9IY3k2d216S1FBZW0zcW9YeVBNY2tt?=
+ =?utf-8?B?aGUrY25iWEZRWDFJK1BSNytaRzVPMFhicXhGYnlxSXZLQ1Q5MENLbTU1M3BZ?=
+ =?utf-8?B?ZXZiT1VaeWszSTFveUJLQ0YxaEkySnRxc3lPUVg1NVZibTg1disvSVNWSWFE?=
+ =?utf-8?B?T1BUaE1ZUXhheStKWHAvN1U2S2lsNXJaRDZCaUVBOTV2cjBIam9rUVVrWTVv?=
+ =?utf-8?B?cEV2SmlUNHZVUkhidG5VYlhoZVhWNVdKdUo1OGxxMmpQTHR0b3hTL3dyd0FQ?=
+ =?utf-8?B?SkpKbG56bCtXUzFMWGEzaUROY0xQeE1Lc1BLZ0xINVM1bXRERWVYbU1TNFA5?=
+ =?utf-8?B?aklxV3FHa2dUc0l3T0VIaTE5WVZwNkRXbHdtS2M4QkZXZ2UxSHZ0eXMyTmdT?=
+ =?utf-8?B?ZUNZUktDeTZQTllQQUtPTFFFVTBkbVBRQ2Rpd0x1VjlmcThYSFdoWHBHWGpv?=
+ =?utf-8?B?SmZJSnRVbzFDM3ZkRks3anhYQ1hIWWMzWW1RUHBqanBCZVdKczZnVElpREpS?=
+ =?utf-8?B?KzF0c2FabHhTb1JDOS9DM2FLMHZiZDJCUjF0T1dlWEtlejlHSFBQUTdFYXhK?=
+ =?utf-8?B?OUxuYXQ4aGVQOWdyMGdrUVJwWEhITTZVQnF0SWFMaWJhOEpRVEZVbmgxQzBj?=
+ =?utf-8?B?VFRhZWE1U04zTUg5Wm9nRmN1N0ZvNjk3SkEzNklwaERTN3Avb2I2NlNMTXhH?=
+ =?utf-8?B?UTBqTDlmZ2pOSWt3L3AyNE1pQWkzVFVTMWhpbXl6YUNteDhUVkhVVjBreUNX?=
+ =?utf-8?B?T1VSdjJlTmlCMzdhcVFTdEJzYVVOQTFha2dsc3RmazlJMS8rZjF6MWNEUjRF?=
+ =?utf-8?B?OGxveEpLTEYwNU1hNHIxTU5yTEhxK29MU2JiQnJSdWE5OHRIcWx0clFZVHlU?=
+ =?utf-8?B?czVKRUlmWmpnVkE2bTlYY2lmSXRHRmhDdG5idW4rVyt4TzB4ckxjL3JUckQw?=
+ =?utf-8?B?UTJyTk43aW4zQUxjQjlDOGFpUFAwMVZTUENCSVlzeE0vZVJHZ0VtUks5OWdn?=
+ =?utf-8?B?a1ZOZ1F6MEZZTWFKYys5S1kzMW4xSkxYWk0xVzAvemxrT2duQ0dGYUxJUndD?=
+ =?utf-8?B?RjY2d2l2eHJhMzZqMEViUFZ5VmlqUmhRa01Ob0J4MmJXWkFCR2NrZUFsQ1hH?=
+ =?utf-8?B?aHlRQjhsZ3RWK1pZS0tEM0gramhHdUlldkkvdUgzRkVUN0lOdG9nRkZaODZZ?=
+ =?utf-8?B?WWFqa3c4SEhLS3ZxaVpQTmpWSEpxTkZJSmRkbUNxdEhSUmhIaHlZYlcySHND?=
+ =?utf-8?B?MGhrZzlNUWxCcVlhbUFaQVhjR2JyOFl3aTdDY2owdy9BVC9PdTJMeFFJaWR3?=
+ =?utf-8?B?dCtzWWFFUkN5czVjT0hjSURjSXFFaFBOa2R6RWh6ZXBCVExOM1UzeUljSlhs?=
+ =?utf-8?B?WU5mcFBsRURMWk12Wi9ucGx3TlNtM3AzNVJyYjNNRElkd3hVQWZFcXN2a1Vt?=
+ =?utf-8?B?OW9LUUh3SytPMVdvQ29oZDBnQ21CTS96NFVGcG83WFMyL1Y4a0NCUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <818028B6CF3C2F4FA82B9A65A6220D35@namprd12.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -78,921 +177,100 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS5PPF266051432.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 189c8a3b-55c2-4c2a-fdfc-08df5a980506
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 10:41:47.5331
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: X45CEFUJdMPNCBI/SU5nNVfl/z2EIRjYyX2sd+llAcuEI4HotE2NqToJpixWCPGJCRGpoBd6SHtNzQG/5vmNLQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4075
 
-From: Long Li <longli@microsoft.com>
-
-Currently the HWC always runs with a queue depth of 1 even when the PF
-reports a larger queue depth during initialization.
-
-Add a reinitialization path in mana_hwc_create_channel() so that after
-bootstrapping at depth 1, if the PF reports a larger queue depth that
-fits within the fixed 4 KiB descriptor rings (sized for worst-case
-WQE/CQE/EQE slots) and matches the bootstrap message sizes, the driver
-tears down the bootstrap queues, rebuilds the HWC at the reported depth,
-validates the rebuilt init report, and tests the rebuilt channel before
-publishing gc->hwc.driver_data. If the rebuild fails at any step,
-restore the post-teardown bootstrap timeout and fall back to a tested
-depth-1 bootstrap channel unless SMC teardown itself fails.
-
-While adding multi-depth sizing and reinitialization, harden the
-protocol and initialization boundaries exercised by the new path:
-
-- Initialize EQ state before IRQ registration and defer HWC EQ IRQ
-  registration until all HWC queues, buffers, and message limits are
-  initialized, guarding mana_gd_destroy_eq() against unregistering an
-  unregistered EQ. Initialize hwc_init_eqe_comp once per context, rearm
-  it with reinit_completion() before registering the EQ IRQ, and gate
-  GDMA_EQE_HWC_INIT_* handling on hwc_init_in_progress so early or late
-  init events cannot observe partial state or corrupt a live channel.
-- Validate PF-supplied doorbell IDs with overflow-safe BAR0 bounds
-  checks before storing them, read gdma_dev->doorbell with READ_ONCE()
-  when ringing doorbells, fail initialization explicitly when no valid
-  doorbell arrives, and guard mana_gd_ring_doorbell() against
-  INVALID_DOORBELL so early or failed init cannot write out-of-bounds
-  MMIO.
-- Preserve the full 24-bit HWC_INIT_DATA_QUEUE_DEPTH value when checking
-  whether the reported depth fits in the 4 KiB rings, and round HWC
-  message DMA buffers up to a power of two as required by
-  mana_gd_alloc_memory().
-- Normalize omitted (zero) PF-reported message limits to the bootstrap
-  sizes in mana_hwc_establish_channel() so bootstrap comparison, rebuild
-  validation, and runtime enforcement use the same values. Track the VF
-  receive (HWC_INIT_DATA_MAX_REQUEST) and send
-  (HWC_INIT_DATA_MAX_RESPONSE) limits per the MANA HWC firmware init
-  contract (matching mana_hwc_init_queues()), expose the effective TX
-  limit through mana_hwc_get_max_req_size(), and reject oversized
-  requests or responses with -EMSGSIZE before claiming a slot while
-  preserving -ENODEV and -ETIMEDOUT precedence.
-
-Signed-off-by: Long Li <longli@microsoft.com>
-Signed-off-by: Wei Hu <weh@microsoft.com>
----
- .../net/ethernet/microsoft/mana/gdma_main.c   |  83 ++--
- .../net/ethernet/microsoft/mana/hw_channel.c  | 401 ++++++++++++++----
- include/net/mana/gdma.h                       |   2 +
- include/net/mana/hw_channel.h                 |   8 +-
- 4 files changed, 387 insertions(+), 107 deletions(-)
-
-diff --git a/drivers/net/ethernet/microsoft/mana/gdma_main.c b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-index 9e6c8b41ebb7..ae4496761f05 100644
---- a/drivers/net/ethernet/microsoft/mana/gdma_main.c
-+++ b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-@@ -4,6 +4,7 @@
- #include <linux/bitfield.h>
- #include <linux/debugfs.h>
- #include <linux/module.h>
-+#include <linux/overflow.h>
- #include <linux/sizes.h>
- #include <linux/utsname.h>
- #include <linux/version.h>
-@@ -569,13 +570,31 @@ static int mana_gd_disable_queue(struct gdma_queue *queue)
- #define DOORBELL_OFFSET_EQ	0xFF8
- #define DOORBELL_OFFSET_DIM	0x820
- 
-+bool mana_gd_is_valid_doorbell(struct gdma_context *gc, u32 db_id)
-+{
-+	u64 db_end;
-+
-+	if (db_id == INVALID_DOORBELL || !gc->db_page_size ||
-+	    gc->db_page_off >= gc->bar0_size)
-+		return false;
-+
-+	if (check_mul_overflow(gc->db_page_size, (u64)db_id + 1, &db_end))
-+		return false;
-+
-+	return db_end <= gc->bar0_size - gc->db_page_off;
-+}
-+
- static void mana_gd_ring_doorbell(struct gdma_context *gc, u32 db_index,
- 				  enum gdma_queue_type q_type, u32 qid,
- 				  u32 tail_ptr, u8 num_req, u8 client_offset)
- {
--	void __iomem *addr = gc->db_page_base + gc->db_page_size * db_index;
- 	union gdma_doorbell_entry e = {};
-+	void __iomem *addr;
-+
-+	if (unlikely(db_index == INVALID_DOORBELL))
-+		return;
- 
-+	addr = gc->db_page_base + gc->db_page_size * db_index;
- 	addr += client_offset;
- 
- 	switch (q_type) {
-@@ -636,16 +655,18 @@ void mana_gd_wq_ring_doorbell(struct gdma_context *gc, struct gdma_queue *queue)
- 	/* Hardware Spec specifies that software client should set 0 for
- 	 * wqe_cnt for Receive Queues. This value is not used in Send Queues.
- 	 */
--	mana_gd_ring_doorbell(gc, queue->gdma_dev->doorbell, queue->type,
--			      queue->id, queue->head * GDMA_WQE_BU_SIZE, 0, 0);
-+	mana_gd_ring_doorbell(gc, READ_ONCE(queue->gdma_dev->doorbell),
-+			      queue->type, queue->id,
-+			      queue->head * GDMA_WQE_BU_SIZE, 0, 0);
- }
- EXPORT_SYMBOL_NS(mana_gd_wq_ring_doorbell, "NET_MANA");
- 
- void mana_gd_wq_ring_doorbell_ext(struct gdma_context *gc, struct gdma_queue *queue,
- 				  u32 tail_ptr, u8 wqe_cnt, u8 client_offset)
- {
--	mana_gd_ring_doorbell(gc, queue->gdma_dev->doorbell, queue->type,
--			      queue->id, tail_ptr, wqe_cnt, client_offset);
-+	mana_gd_ring_doorbell(gc, READ_ONCE(queue->gdma_dev->doorbell),
-+			      queue->type, queue->id, tail_ptr, wqe_cnt,
-+			      client_offset);
- }
- EXPORT_SYMBOL_NS(mana_gd_wq_ring_doorbell_ext, "NET_MANA");
- 
-@@ -657,8 +678,8 @@ void mana_gd_ring_cq(struct gdma_queue *cq, u8 arm_bit)
- 
- 	u32 head = cq->head % (num_cqe << GDMA_CQE_OWNER_BITS);
- 
--	mana_gd_ring_doorbell(gc, cq->gdma_dev->doorbell, cq->type, cq->id,
--			      head, arm_bit, 0);
-+	mana_gd_ring_doorbell(gc, READ_ONCE(cq->gdma_dev->doorbell), cq->type,
-+			      cq->id, head, arm_bit, 0);
- }
- EXPORT_SYMBOL_NS(mana_gd_ring_cq, "NET_MANA");
- 
-@@ -679,8 +700,8 @@ void mana_gd_ring_dim(struct gdma_queue *cq, u32 mod_usec, bool mod_usec_vld,
- 	if (mod_usec_vld)
- 		dim_val |= MANA_INTR_MODR_USEC_VLD;
- 
--	mana_gd_ring_doorbell(gc, cq->gdma_dev->doorbell, GDMA_DIM, cq->id,
--			      dim_val, mod_comps_vld, 0);
-+	mana_gd_ring_doorbell(gc, READ_ONCE(cq->gdma_dev->doorbell), GDMA_DIM,
-+			      cq->id, dim_val, mod_comps_vld, 0);
- }
- EXPORT_SYMBOL_NS(mana_gd_ring_dim, "NET_MANA");
- 
-@@ -947,24 +968,21 @@ void mana_gd_process_eq_events(void *arg)
- 
- 	head = eq->head % (num_eqe << GDMA_EQE_OWNER_BITS);
- 
--	mana_gd_ring_doorbell(gc, eq->gdma_dev->doorbell, eq->type, eq->id,
--			      head, SET_ARM_BIT, 0);
-+	mana_gd_ring_doorbell(gc, READ_ONCE(eq->gdma_dev->doorbell), eq->type,
-+			      eq->id, head, SET_ARM_BIT, 0);
- }
- 
--static int mana_gd_register_irq(struct gdma_queue *queue,
--				const struct gdma_queue_spec *spec)
-+int mana_gd_register_eq_irq(struct gdma_queue *queue, unsigned int msi_index)
- {
- 	struct gdma_dev *gd = queue->gdma_dev;
- 	struct gdma_irq_context *gic;
- 	struct gdma_context *gc;
--	unsigned int msi_index;
- 	unsigned long flags;
- 	struct device *dev;
--	int err = 0;
-+	int err;
- 
- 	gc = gd->gdma_context;
- 	dev = gc->dev;
--	msi_index = spec->eq.msix_index;
- 
- 	if (msi_index >= gc->num_msix_usable) {
- 		err = -ENOSPC;
-@@ -974,15 +992,14 @@ static int mana_gd_register_irq(struct gdma_queue *queue,
- 		return err;
- 	}
- 
--	queue->eq.msix_index = msi_index;
--	/* The caller acquired a GIC reference via mana_gd_get_gic().
--	 * That refcount prevents mana_gd_put_gic() from erasing this
--	 * irq_contexts entry concurrently.
-+	/* MSI-X 0 is held for the device lifetime; other callers hold a GIC
-+	 * reference via mana_gd_get_gic() preventing concurrent erasure.
- 	 */
- 	gic = xa_load(&gc->irq_contexts, msi_index);
- 	if (WARN_ON(!gic))
- 		return -EINVAL;
- 
-+	queue->eq.msix_index = msi_index;
- 	spin_lock_irqsave(&gic->lock, flags);
- 	list_add_rcu(&queue->entry, &gic->eq_list);
- 	spin_unlock_irqrestore(&gic->lock, flags);
-@@ -1104,7 +1121,10 @@ static void mana_gd_destroy_eq(struct gdma_context *gc, bool flush_evenets,
- 			dev_warn(gc->dev, "Failed to flush EQ: %d\n", err);
- 	}
- 
--	mana_gd_deregister_irq(queue);
-+	if (queue->eq.msix_index != INVALID_PCI_MSIX_INDEX) {
-+		mana_gd_deregister_irq(queue);
-+		queue->eq.msix_index = INVALID_PCI_MSIX_INDEX;
-+	}
- 
- 	if (queue->eq.disable_needed)
- 		mana_gd_disable_queue(queue);
-@@ -1132,18 +1152,18 @@ static int mana_gd_create_eq(struct gdma_dev *gd,
- 		return -EINVAL;
- 	}
- 
--	err = mana_gd_register_irq(queue, spec);
--	if (err) {
--		dev_err(dev, "Failed to register irq: %d\n", err);
--		return err;
--	}
--
- 	queue->eq.callback = spec->eq.callback;
- 	queue->eq.context = spec->eq.context;
- 	queue->head |= INITIALIZED_OWNER_BIT(log2_num_entries);
- 	queue->eq.log2_throttle_limit = spec->eq.log2_throttle_limit ?: 1;
- 
- 	if (create_hwq) {
-+		err = mana_gd_register_eq_irq(queue, spec->eq.msix_index);
-+		if (err) {
-+			dev_err(dev, "Failed to register irq: %d\n", err);
-+			return err;
-+		}
-+
- 		err = mana_gd_create_hw_eq(gc, queue);
- 		if (err)
- 			goto out;
-@@ -1157,7 +1177,6 @@ static int mana_gd_create_eq(struct gdma_dev *gd,
- out:
- 	dev_err(dev, "Failed to create EQ: %d\n", err);
- 	mana_gd_destroy_eq(gc, false, queue);
--	queue->eq.msix_index = INVALID_PCI_MSIX_INDEX;
- 	return err;
- }
- 
-@@ -1602,13 +1621,7 @@ int mana_gd_register_device(struct gdma_dev *gd)
- 		return err ? err : -EPROTO;
- 	}
- 
--	/* Validate that doorbell page for db_id is within the BAR0 region.
--	 * In mana_gd_ring_doorbell(), the address is calculated as:
--	 *   addr = db_page_base + db_page_size * db_id
--	 *        = (bar0_va + db_page_off) + (db_page_size * db_id)
--	 * So we need: db_page_off + db_page_size * (db_id + 1) <= bar0_size
--	 */
--	if (gc->db_page_off + gc->db_page_size * ((u64)resp.db_id + 1) > gc->bar0_size) {
-+	if (!mana_gd_is_valid_doorbell(gc, resp.db_id)) {
- 		dev_err(gc->dev, "Doorbell ID %u out of range\n", resp.db_id);
- 		return -EPROTO;
- 	}
-diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-index aa1ca5fa278d..750e0cdfefc8 100644
---- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
-+++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-@@ -1,13 +1,16 @@
- // SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
- /* Copyright (c) 2021, Microsoft Corporation. */
- 
--#include <net/mana/gdma.h>
--#include <net/mana/mana.h>
--#include <net/mana/hw_channel.h>
- #include <linux/export.h>
-+#include <linux/minmax.h>
- #include <linux/sched.h>
-+#include <linux/sizes.h>
- #include <linux/vmalloc.h>
- 
-+#include <net/mana/gdma.h>
-+#include <net/mana/mana.h>
-+#include <net/mana/hw_channel.h>
-+
- struct hwc_slot_waiter {
- 	struct list_head list;
- 	struct task_struct *task;
-@@ -71,10 +74,27 @@ static void mana_hwc_release_slot_locked(struct hw_channel_context *hwc,
- 	bitmap_clear(r->map, msg_id, 1);
- }
- 
--static int mana_hwc_get_msg_index(struct hw_channel_context *hwc, u16 *msg_id)
-+static u32 mana_hwc_tx_msg_limit(const struct hw_channel_context *hwc)
-+{
-+	/* Per the MANA HWC firmware init contract (matching
-+	 * mana_hwc_init_queues()), HWC_INIT_DATA_MAX_RESPONSE reports the VF
-+	 * send (SQ) buffer limit and HWC_INIT_DATA_MAX_REQUEST reports the VF
-+	 * receive (RQ) buffer limit.
-+	 */
-+	return min(hwc->tx_msg_size_limit, hwc->max_resp_msg_size);
-+}
-+
-+static u32 mana_hwc_rx_msg_limit(const struct hw_channel_context *hwc)
-+{
-+	return min(hwc->rx_msg_size_limit, hwc->max_req_msg_size);
-+}
-+
-+static int mana_hwc_get_msg_index(struct hw_channel_context *hwc, u32 req_len,
-+				  u32 resp_len, u16 *msg_id)
- {
- 	struct gdma_resource *r = &hwc->inflight_msg_res;
- 	struct hwc_slot_waiter waiter;
-+	u32 tx_limit, rx_limit;
- 	unsigned long rem, flags;
- 	u32 index;
- 	int err;
-@@ -91,6 +111,16 @@ static int mana_hwc_get_msg_index(struct hw_channel_context *hwc, u16 *msg_id)
- 		goto unlock;
- 	}
- 
-+	tx_limit = mana_hwc_tx_msg_limit(hwc);
-+	rx_limit = mana_hwc_rx_msg_limit(hwc);
-+	if (req_len > tx_limit || resp_len > rx_limit) {
-+		spin_unlock_irqrestore(&r->lock, flags);
-+		dev_err(hwc->dev,
-+			"HWC: message sizes req=%u/%u resp=%u/%u exceed limits\n",
-+			req_len, tx_limit, resp_len, rx_limit);
-+		return -EMSGSIZE;
-+	}
-+
- 	if (list_empty(&hwc->slot_waiters)) {
- 		index = find_first_zero_bit(r->map, r->size);
- 		if (index < r->size) {
-@@ -290,12 +320,28 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
- 
- 	switch (event->type) {
- 	case GDMA_EQE_HWC_INIT_EQ_ID_DB:
-+		if (!READ_ONCE(hwc->hwc_init_in_progress))
-+			break;
-+
- 		eq_db.as_uint32 = event->details[0];
-+		if (!mana_gd_is_valid_doorbell(gd->gdma_context,
-+					       eq_db.doorbell)) {
-+			dev_err(hwc->dev, "HWC: invalid doorbell ID %u\n",
-+				eq_db.doorbell);
-+			WRITE_ONCE(hwc->hwc_init_error, -EPROTO);
-+			WRITE_ONCE(hwc->hwc_init_in_progress, false);
-+			complete(&hwc->hwc_init_eqe_comp);
-+			break;
-+		}
-+
- 		hwc->cq->gdma_eq->id = eq_db.eq_id;
--		gd->doorbell = eq_db.doorbell;
-+		WRITE_ONCE(gd->doorbell, eq_db.doorbell);
- 		break;
- 
- 	case GDMA_EQE_HWC_INIT_DATA:
-+		if (!READ_ONCE(hwc->hwc_init_in_progress))
-+			break;
-+
- 		type_data.as_uint32 = event->details[0];
- 		type = type_data.type;
- 		val = type_data.value;
-@@ -314,7 +360,8 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
- 			break;
- 
- 		case HWC_INIT_DATA_QUEUE_DEPTH:
--			WRITE_ONCE(hwc->hwc_init_q_depth_max, (u16)val);
-+			/* Keep the 24-bit value for ring-capacity checks. */
-+			WRITE_ONCE(hwc->hwc_init_q_depth_max, val);
- 			break;
- 
- 		case HWC_INIT_DATA_MAX_REQUEST:
-@@ -350,6 +397,15 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
- 		break;
- 
- 	case GDMA_EQE_HWC_INIT_DONE:
-+		if (!READ_ONCE(hwc->hwc_init_in_progress))
-+			break;
-+
-+		if (READ_ONCE(gd->doorbell) == INVALID_DOORBELL) {
-+			dev_err(hwc->dev,
-+				"HWC: init completed without a valid doorbell\n");
-+			WRITE_ONCE(hwc->hwc_init_error, -EPROTO);
-+		}
-+		WRITE_ONCE(hwc->hwc_init_in_progress, false);
- 		complete(&hwc->hwc_init_eqe_comp);
- 		break;
- 
-@@ -524,7 +580,6 @@ static int mana_hwc_create_gdma_eq(struct hw_channel_context *hwc,
- 	spec.eq.context = ctx;
- 	spec.eq.callback = cb;
- 	spec.eq.log2_throttle_limit = DEFAULT_LOG2_THROTTLING_FOR_ERROR_EQ;
--	spec.eq.msix_index = 0;
- 
- 	return mana_gd_create_hwc_queue(hwc->gdma_dev, &spec, queue);
- }
-@@ -646,23 +701,30 @@ static int mana_hwc_alloc_dma_buf(struct hw_channel_context *hwc, u16 q_depth,
- 	struct hwc_dma_buf *dma_buf;
- 	struct gdma_mem_info *gmi;
- 	void *virt_addr;
-+	u64 raw_size;
- 	u32 buf_size;
- 	u8 *base_pa;
- 	int err;
- 	u16 i;
- 
-+	raw_size = MANA_PAGE_ALIGN((u64)q_depth * max_msg_size);
-+	if (!raw_size || raw_size > BIT_ULL(31))
-+		return -EINVAL;
-+
-+	/* mana_gd_alloc_memory() requires a power-of-two length. */
-+	buf_size = roundup_pow_of_two((u32)raw_size);
-+
- 	dma_buf = kzalloc_flex(*dma_buf, reqs, q_depth);
- 	if (!dma_buf)
- 		return -ENOMEM;
- 
- 	dma_buf->num_reqs = q_depth;
- 
--	buf_size = MANA_PAGE_ALIGN(q_depth * max_msg_size);
--
- 	gmi = &dma_buf->mem_info;
- 	err = mana_gd_alloc_memory(gc, buf_size, gmi, false);
- 	if (err) {
--		dev_err(hwc->dev, "Failed to allocate DMA buffer size: %u, err %d\n",
-+		dev_err(hwc->dev,
-+			"Failed to allocate DMA buffer size: %u, err %d\n",
- 			buf_size, err);
- 		goto out;
- 	}
-@@ -671,10 +733,12 @@ static int mana_hwc_alloc_dma_buf(struct hw_channel_context *hwc, u16 q_depth,
- 	base_pa = (u8 *)dma_buf->mem_info.dma_handle;
- 
- 	for (i = 0; i < q_depth; i++) {
-+		size_t off = (size_t)i * max_msg_size;
-+
- 		hwc_wr = &dma_buf->reqs[i];
- 
--		hwc_wr->buf_va = virt_addr + i * max_msg_size;
--		hwc_wr->buf_sge_addr = base_pa + i * max_msg_size;
-+		hwc_wr->buf_va = virt_addr + off;
-+		hwc_wr->buf_sge_addr = base_pa + off;
- 
- 		hwc_wr->buf_len = max_msg_size;
- 	}
-@@ -838,17 +902,35 @@ static int mana_hwc_init_inflight_msg(struct hw_channel_context *hwc,
- 	return 0;
- }
- 
--static int mana_hwc_test_channel(struct hw_channel_context *hwc, u16 q_depth,
--				 u32 max_req_msg_size, u32 max_resp_msg_size)
-+struct mana_hwc_init_report {
-+	u32 queue_depth;
-+	u32 max_req_msg_size;
-+	u32 max_resp_msg_size;
-+};
-+
-+static void mana_hwc_normalize_report(struct mana_hwc_init_report *report)
-+{
-+	/* Per the MANA HWC firmware init contract (matching
-+	 * mana_hwc_init_queues()), HWC_INIT_DATA_MAX_REQUEST carries the VF
-+	 * receive (RQ) limit and HWC_INIT_DATA_MAX_RESPONSE carries the VF
-+	 * send (SQ) limit. Default omitted (zero) limits to bootstrap sizes.
-+	 */
-+	if (!report->max_req_msg_size)
-+		report->max_req_msg_size = HW_CHANNEL_MAX_REQUEST_SIZE;
-+	if (!report->max_resp_msg_size)
-+		report->max_resp_msg_size = HW_CHANNEL_MAX_RESPONSE_SIZE;
-+}
-+
-+static int mana_hwc_test_channel(struct hw_channel_context *hwc)
- {
- 	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
- 	struct hwc_wq *hwc_rxq = hwc->rxq;
- 	struct hwc_work_request *req;
- 	int err;
--	int i;
-+	u16 i;
- 
- 	/* Post all WQEs on the RQ */
--	for (i = 0; i < q_depth; i++) {
-+	for (i = 0; i < hwc->num_inflight_msg; i++) {
- 		req = &hwc_rxq->msg_buf->reqs[i];
- 		err = mana_hwc_post_rx_wqe(hwc_rxq, req);
- 		if (err)
-@@ -860,8 +942,7 @@ static int mana_hwc_test_channel(struct hw_channel_context *hwc, u16 q_depth,
- 
- static int mana_hwc_establish_channel(struct gdma_context *gc,
- 				      struct hw_channel_context *hwc,
--				      u16 *q_depth, u32 *max_req_msg_size,
--				      u32 *max_resp_msg_size)
-+				      struct mana_hwc_init_report *report)
- {
- 	struct gdma_queue *rq = hwc->rxq->gdma_wq;
- 	struct gdma_queue *sq = hwc->txq->gdma_wq;
-@@ -871,28 +952,32 @@ static int mana_hwc_establish_channel(struct gdma_context *gc,
- 	u32 max_num_cqs, cq_id;
- 	int err;
- 
--	WRITE_ONCE(hwc->hwc_init_q_depth_max, 0);
--	WRITE_ONCE(hwc->hwc_init_max_req_msg_size, 0);
--	WRITE_ONCE(hwc->hwc_init_max_resp_msg_size, 0);
--	WRITE_ONCE(hwc->hwc_init_max_num_cqs, 0);
--	WRITE_ONCE(hwc->hwc_init_cq_id, 0);
--	init_completion(&hwc->hwc_init_eqe_comp);
--
- 	err = mana_smc_setup_hwc(&gc->shm_channel, false,
- 				 eq->mem_info.dma_handle,
- 				 cq->mem_info.dma_handle,
- 				 rq->mem_info.dma_handle,
- 				 sq->mem_info.dma_handle,
- 				 eq->eq.msix_index, &hwc->setup_active);
--	if (err)
-+	if (err) {
-+		WRITE_ONCE(hwc->hwc_init_in_progress, false);
- 		return err;
-+	}
- 
--	if (!wait_for_completion_timeout(&hwc->hwc_init_eqe_comp, 60 * HZ))
-+	if (!wait_for_completion_timeout(&hwc->hwc_init_eqe_comp, 60 * HZ)) {
-+		WRITE_ONCE(hwc->hwc_init_in_progress, false);
- 		return -ETIMEDOUT;
-+	}
- 
--	*q_depth = READ_ONCE(hwc->hwc_init_q_depth_max);
--	*max_req_msg_size = READ_ONCE(hwc->hwc_init_max_req_msg_size);
--	*max_resp_msg_size = READ_ONCE(hwc->hwc_init_max_resp_msg_size);
-+	WRITE_ONCE(hwc->hwc_init_in_progress, false);
-+
-+	err = READ_ONCE(hwc->hwc_init_error);
-+	if (err)
-+		return err;
-+
-+	report->queue_depth = READ_ONCE(hwc->hwc_init_q_depth_max);
-+	report->max_req_msg_size = READ_ONCE(hwc->hwc_init_max_req_msg_size);
-+	report->max_resp_msg_size = READ_ONCE(hwc->hwc_init_max_resp_msg_size);
-+	mana_hwc_normalize_report(report);
- 
- 	/* Snapshot the device-reported values once so cq_table allocation,
- 	 * bounds checks, and publication stay consistent.
-@@ -923,6 +1008,9 @@ static int mana_hwc_init_queues(struct hw_channel_context *hwc, u16 q_depth,
- {
- 	int err;
- 
-+	if (!q_depth || q_depth > U16_MAX / 2)
-+		return -EINVAL;
-+
- 	err = mana_hwc_init_inflight_msg(hwc, q_depth);
- 	if (err)
- 		return err;
-@@ -954,10 +1042,20 @@ static int mana_hwc_init_queues(struct hw_channel_context *hwc, u16 q_depth,
- 	}
- 
- 	hwc->max_req_msg_size = max_req_msg_size;
-+	hwc->max_resp_msg_size = max_resp_msg_size;
-+
-+	/* Register the HWC EQ IRQ only after all HWC queues and limits are
-+	 * initialized so early interrupts cannot observe partial state.
-+	 */
-+	err = mana_gd_register_eq_irq(hwc->cq->gdma_eq, 0);
-+	if (err) {
-+		dev_err(hwc->dev, "Failed to register HWC EQ irq: %d\n", err);
-+		goto out;
-+	}
- 
- 	return 0;
- out:
--	/* mana_hwc_create_channel() will do the cleanup.*/
-+	/* The setup path tears down any partially initialized queues. */
- 	return err;
- }
- 
-@@ -990,11 +1088,13 @@ static void mana_hwc_stop_channel(struct hw_channel_context *hwc)
- 	spin_unlock_irqrestore(&r->lock, flags);
- }
- 
--static void mana_hwc_teardown_channel(struct gdma_context *gc,
--				      struct hw_channel_context *hwc)
-+static int mana_hwc_teardown_queues(struct gdma_context *gc,
-+				    struct hw_channel_context *hwc)
- {
- 	struct gdma_queue **cq_table;
--	int err;
-+	int err = 0;
-+
-+	WRITE_ONCE(hwc->hwc_init_in_progress, false);
- 
- 	if (hwc->setup_active) {
- 		err = mana_smc_teardown_hwc(&gc->shm_channel, false);
-@@ -1041,23 +1141,209 @@ static void mana_hwc_teardown_channel(struct gdma_context *gc,
- 	mana_gd_free_res_map(&hwc->inflight_msg_res);
- 
- 	hwc->num_inflight_msg = 0;
-+	hwc->abandoned_msgs = 0;
-+	hwc->channel_up = false;
-+	hwc->max_req_msg_size = 0;
-+	hwc->max_resp_msg_size = 0;
-+	hwc->rx_msg_size_limit = 0;
-+	hwc->tx_msg_size_limit = 0;
- 
--	hwc->gdma_dev->doorbell = INVALID_DOORBELL;
-+	WRITE_ONCE(hwc->gdma_dev->doorbell, INVALID_DOORBELL);
- 	hwc->gdma_dev->pdid = INVALID_PDID;
-+	hwc->dest_vrq_id = 0;
-+	hwc->dest_vrcq_id = 0;
- 
--	hwc->hwc_timeout = 0;
-+	return err;
-+}
- 
-+static void mana_hwc_teardown_channel(struct gdma_context *gc,
-+				      struct hw_channel_context *hwc)
-+{
-+	mana_hwc_teardown_queues(gc, hwc);
-+	hwc->hwc_timeout = 0;
- 	kfree(hwc);
- 	gc->hwc.gdma_context = NULL;
- }
- 
-+static bool mana_hwc_depth_fits(u32 depth)
-+{
-+	/* ESTABLISH_HWC passes ring base addresses without sizes, so every HWC
-+	 * descriptor ring must remain within its fixed 4 KiB wrap point when
-+	 * sized with worst-case WQE/CQE/EQE slots.
-+	 */
-+	return depth > 0 &&
-+	       depth <= SZ_4K / GDMA_MAX_SQE_SIZE &&
-+	       depth <= SZ_4K / GDMA_MAX_RQE_SIZE &&
-+	       depth <= SZ_4K / (2 * GDMA_CQE_SIZE) &&
-+	       depth <= SZ_4K / (2 * GDMA_EQE_SIZE);
-+}
-+
-+static int mana_hwc_build_channel(struct gdma_context *gc,
-+				  struct hw_channel_context *hwc, u16 q_depth,
-+				  struct mana_hwc_init_report *report)
-+{
-+	int err;
-+
-+	/* Reset init state and rearm completion before registering EQ IRQ. */
-+	WRITE_ONCE(hwc->hwc_init_q_depth_max, 0);
-+	WRITE_ONCE(hwc->hwc_init_max_req_msg_size, 0);
-+	WRITE_ONCE(hwc->hwc_init_max_resp_msg_size, 0);
-+	WRITE_ONCE(hwc->hwc_init_max_num_cqs, 0);
-+	WRITE_ONCE(hwc->hwc_init_cq_id, 0);
-+	WRITE_ONCE(hwc->hwc_init_error, 0);
-+	WRITE_ONCE(hwc->gdma_dev->doorbell, INVALID_DOORBELL);
-+	hwc->gdma_dev->pdid = INVALID_PDID;
-+	hwc->dest_vrq_id = 0;
-+	hwc->dest_vrcq_id = 0;
-+	reinit_completion(&hwc->hwc_init_eqe_comp);
-+	WRITE_ONCE(hwc->hwc_init_in_progress, true);
-+
-+	err = mana_hwc_init_queues(hwc, q_depth, HW_CHANNEL_MAX_REQUEST_SIZE,
-+				   HW_CHANNEL_MAX_RESPONSE_SIZE);
-+	if (err) {
-+		WRITE_ONCE(hwc->hwc_init_in_progress, false);
-+		dev_err(hwc->dev, "Failed to initialize HWC depth %u: %d\n",
-+			q_depth, err);
-+		return err;
-+	}
-+
-+	err = mana_hwc_establish_channel(gc, hwc, report);
-+	if (err)
-+		dev_err(hwc->dev, "Failed to establish HWC depth %u: %d\n",
-+			q_depth, err);
-+
-+	return err;
-+}
-+
-+static int mana_hwc_finish_channel(struct hw_channel_context *hwc,
-+				   const struct mana_hwc_init_report *report)
-+{
-+	int err;
-+
-+	hwc->rx_msg_size_limit = report->max_req_msg_size;
-+	hwc->tx_msg_size_limit = report->max_resp_msg_size;
-+
-+	err = mana_hwc_test_channel(hwc);
-+	if (err)
-+		dev_err(hwc->dev, "Failed to test HWC: %d\n", err);
-+
-+	return err;
-+}
-+
-+static int
-+mana_hwc_validate_rebuild_report(struct hw_channel_context *hwc,
-+				 const struct mana_hwc_init_report *report,
-+				 u16 expected_depth)
-+{
-+	if (report->queue_depth != expected_depth) {
-+		dev_err(hwc->dev, "HWC: rebuilt depth %u, expected %u\n",
-+			report->queue_depth, expected_depth);
-+		return -EPROTO;
-+	}
-+
-+	if (report->max_req_msg_size != HW_CHANNEL_MAX_REQUEST_SIZE ||
-+	    report->max_resp_msg_size != HW_CHANNEL_MAX_RESPONSE_SIZE) {
-+		dev_err(hwc->dev,
-+			"HWC: rebuilt maxima req=%u resp=%u, expected %u/%u\n",
-+			report->max_req_msg_size, report->max_resp_msg_size,
-+			HW_CHANNEL_MAX_REQUEST_SIZE,
-+			HW_CHANNEL_MAX_RESPONSE_SIZE);
-+		return -EPROTO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mana_hwc_rebuild_channel(struct gdma_context *gc,
-+				    struct hw_channel_context *hwc,
-+				    u16 q_depth,
-+				    struct mana_hwc_init_report *report)
-+{
-+	u32 saved_timeout;
-+	int cleanup_err;
-+	int err;
-+
-+	err = mana_hwc_teardown_queues(gc, hwc);
-+	if (err)
-+		return err;
-+
-+	/* Snapshot the bootstrap timeout after fencing the bootstrap EQ so a
-+	 * late HWC_DATA_CFG_HWC_TIMEOUT update is not lost on fallback.
-+	 */
-+	saved_timeout = READ_ONCE(hwc->hwc_timeout);
-+
-+	err = mana_hwc_build_channel(gc, hwc, q_depth, report);
-+	if (!err)
-+		err = mana_hwc_validate_rebuild_report(hwc, report, q_depth);
-+	if (!err)
-+		err = mana_hwc_finish_channel(hwc, report);
-+	if (!err)
-+		return 0;
-+
-+	dev_warn(hwc->dev,
-+		 "HWC depth %u rebuild failed (%d), restoring bootstrap\n",
-+		 q_depth, err);
-+
-+	cleanup_err = mana_hwc_teardown_queues(gc, hwc);
-+	if (cleanup_err)
-+		return cleanup_err;
-+
-+	/* Restore the pre-rebuild timeout after fencing the failed EQ so a
-+	 * timed-out rebuild test cannot leave the bootstrap fallback at 1 ms.
-+	 */
-+	WRITE_ONCE(hwc->hwc_timeout, saved_timeout);
-+
-+	err = mana_hwc_build_channel(gc, hwc,
-+				     HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
-+				     report);
-+	if (err)
-+		return err;
-+
-+	return mana_hwc_finish_channel(hwc, report);
-+}
-+
-+static int mana_hwc_prepare_channel(struct gdma_context *gc,
-+				    struct hw_channel_context *hwc)
-+{
-+	struct mana_hwc_init_report report = {};
-+	int err;
-+
-+	err = mana_hwc_build_channel(gc, hwc,
-+				     HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
-+				     &report);
-+	if (err)
-+		return err;
-+
-+	if (report.queue_depth > HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH) {
-+		if (!mana_hwc_depth_fits(report.queue_depth)) {
-+			dev_warn(hwc->dev,
-+				 "HWC depth %u exceeds ring capacity, keeping bootstrap\n",
-+				 report.queue_depth);
-+		} else if (report.max_req_msg_size !=
-+			   HW_CHANNEL_MAX_REQUEST_SIZE ||
-+			   report.max_resp_msg_size !=
-+			   HW_CHANNEL_MAX_RESPONSE_SIZE) {
-+			dev_warn(hwc->dev,
-+				 "HWC maxima req=%u resp=%u differ from bootstrap %u/%u, keeping bootstrap\n",
-+				 report.max_req_msg_size,
-+				 report.max_resp_msg_size,
-+				 HW_CHANNEL_MAX_REQUEST_SIZE,
-+				 HW_CHANNEL_MAX_RESPONSE_SIZE);
-+		} else {
-+			return mana_hwc_rebuild_channel(gc, hwc,
-+							report.queue_depth,
-+							&report);
-+		}
-+	}
-+
-+	return mana_hwc_finish_channel(hwc, &report);
-+}
-+
- int mana_hwc_create_channel(struct gdma_context *gc)
- {
--	u32 max_req_msg_size, max_resp_msg_size;
- 	struct gdma_dev *gd = &gc->hwc;
- 	struct hw_channel_context *hwc;
- 	unsigned long flags;
--	u16 q_depth_max;
- 	int err;
- 
- 	hwc = kzalloc_obj(*hwc);
-@@ -1065,6 +1351,7 @@ int mana_hwc_create_channel(struct gdma_context *gc)
- 		return -ENOMEM;
- 
- 	INIT_LIST_HEAD(&hwc->slot_waiters);
-+	init_completion(&hwc->hwc_init_eqe_comp);
- 	gd->gdma_context = gc;
- 	hwc->gdma_dev = gd;
- 	hwc->dev = gc->dev;
-@@ -1075,32 +1362,11 @@ int mana_hwc_create_channel(struct gdma_context *gc)
- 	gd->dev_id.type = GDMA_DEVICE_HWC;
- 
- 	gd->pdid = INVALID_PDID;
--	gd->doorbell = INVALID_DOORBELL;
--
--	/* mana_hwc_init_queues() only creates the required data structures,
--	 * and doesn't touch the HWC device.
--	 */
--	err = mana_hwc_init_queues(hwc, HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
--				   HW_CHANNEL_MAX_REQUEST_SIZE,
--				   HW_CHANNEL_MAX_RESPONSE_SIZE);
--	if (err) {
--		dev_err(hwc->dev, "Failed to initialize HWC: %d\n", err);
--		goto out;
--	}
--
--	err = mana_hwc_establish_channel(gc, hwc, &q_depth_max,
--					 &max_req_msg_size, &max_resp_msg_size);
--	if (err) {
--		dev_err(hwc->dev, "Failed to establish HWC: %d\n", err);
--		goto out;
--	}
-+	WRITE_ONCE(gd->doorbell, INVALID_DOORBELL);
- 
--	err = mana_hwc_test_channel(hwc, HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
--				    max_req_msg_size, max_resp_msg_size);
--	if (err) {
--		dev_err(hwc->dev, "Failed to test HWC: %d\n", err);
-+	err = mana_hwc_prepare_channel(gc, hwc);
-+	if (err)
- 		goto out;
--	}
- 
- 	spin_lock_irqsave(&gc->hwc_lock, flags);
- 	gd->driver_data = hwc;
-@@ -1207,7 +1473,7 @@ u32 mana_hwc_get_max_req_size(struct gdma_context *gc)
- 	spin_lock_irqsave(&gc->hwc_lock, flags);
- 	hwc = gc->hwc.driver_data;
- 	if (hwc)
--		max_req_size = hwc->max_req_msg_size;
-+		max_req_size = mana_hwc_tx_msg_limit(hwc);
- 	spin_unlock_irqrestore(&gc->hwc_lock, flags);
- 
- 	return max_req_size;
-@@ -1231,20 +1497,13 @@ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
- 	u16 msg_id;
- 	int err;
- 
--	err = mana_hwc_get_msg_index(hwc, &msg_id);
-+	err = mana_hwc_get_msg_index(hwc, req_len, resp_len, &msg_id);
- 	if (err)
- 		return err;
- 
- 	ctx = hwc->caller_ctx + msg_id;
- 	tx_wr = &txq->msg_buf->reqs[msg_id];
- 
--	if (req_len > tx_wr->buf_len) {
--		dev_err(hwc->dev, "HWC: req msg size: %d > %d\n", req_len,
--			tx_wr->buf_len);
--		err = -EINVAL;
--		goto out;
--	}
--
- 	req_msg = (struct gdma_req_hdr *)tx_wr->buf_va;
- 	if (req)
- 		memcpy(req_msg, req, req_len);
-diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
-index c9f92ab2e352..e1a7b7198794 100644
---- a/include/net/mana/gdma.h
-+++ b/include/net/mana/gdma.h
-@@ -597,6 +597,7 @@ int mana_gd_test_eq_hwc(struct gdma_context *gc, struct gdma_queue *eq,
- int mana_gd_create_hwc_queue(struct gdma_dev *gd,
- 			     const struct gdma_queue_spec *spec,
- 			     struct gdma_queue **queue_ptr);
-+int mana_gd_register_eq_irq(struct gdma_queue *queue, unsigned int msi_index);
- 
- int mana_gd_create_mana_eq(struct gdma_dev *gd,
- 			   const struct gdma_queue_spec *spec,
-@@ -1191,6 +1192,7 @@ int mana_gd_post_and_ring(struct gdma_queue *queue,
- int mana_gd_alloc_res_map(u32 res_avail, struct gdma_resource *r);
- void mana_gd_free_res_map(struct gdma_resource *r);
- 
-+bool mana_gd_is_valid_doorbell(struct gdma_context *gc, u32 db_id);
- void mana_gd_wq_ring_doorbell(struct gdma_context *gc,
- 			      struct gdma_queue *queue);
- void mana_gd_wq_ring_doorbell_ext(struct gdma_context *gc, struct gdma_queue *queue,
-diff --git a/include/net/mana/hw_channel.h b/include/net/mana/hw_channel.h
-index 3afd742230cc..790e8e1f7f23 100644
---- a/include/net/mana/hw_channel.h
-+++ b/include/net/mana/hw_channel.h
-@@ -193,13 +193,19 @@ struct hw_channel_context {
- 
- 	u16 num_inflight_msg;
- 	u32 max_req_msg_size;
-+	u32 max_resp_msg_size;
-+	/* Reported limits for VF receive (RQ) and send (SQ) directions. */
-+	u32 rx_msg_size_limit;
-+	u32 tx_msg_size_limit;
- 
--	u16 hwc_init_q_depth_max;
-+	u32 hwc_init_q_depth_max;
- 	u32 hwc_init_max_req_msg_size;
- 	u32 hwc_init_max_resp_msg_size;
- 	u32 hwc_init_max_num_cqs;
- 	u32 hwc_init_cq_id;
- 
-+	int hwc_init_error;
-+	bool hwc_init_in_progress;
- 	struct completion hwc_init_eqe_comp;
- 
- 	struct hwc_wq *rxq;
--- 
-2.43.0
-
+T24gTW9uLCAyMDI2LTEyLTE0IGF0IDIxOjMwICswMDAwLCBuZXRkZXYtYm90K3Nhc2hpa29Aa2Vy
+bmVsLm9yZyB3cm90ZToNCj4gVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlr
+byBBSSByZXZpZXcgZm91bmQgbW9yZSBzZXZlcmUNCj4gaXNzdWUocykgaW4gb3RoZXIgcGF0Y2hl
+cyBvZiB0aGlzIHNlcmllcy4gVGhpcyBtYWlsIGlzIG9ubHkgYW4gRllJLA0KPiBpbiBjYXNlDQo+
+IHlvdSB3YW50IHRvIGFkZHJlc3MgdGhlIG5pdCBwaWNrcyBiZWxvdyB3aGVuIHlvdSByZXNwaW4u
+DQo+IA0KPiBMb3cgcHJpb3JpdHkgLyBuaXQgcGlja3MgZm9yIHlvdXIgY29uc2lkZXJhdGlvbjoN
+Cj4gDQo+IC0gW0xvd10gQ29uY2VybjogdGhlIGNvbW1pdCBtZXNzYWdlIGZyYW1lcyB0aGUgcGF0
+Y2ggYXMgYWRkaW5nIGZsdXNoDQo+IMKgIGNvbmRpdGlvbnMgKCJGbHVzaCBTSEFNUE8gc2Vzc2lv
+biBvbiBQU1Agc3RhdHVzIGNoYW5nZSAuLi4gb3Igb27igKYNCj4gDQo+IC0tDQo+IA0KPiBuZXQv
+bWx4NWU6IFNIQU1QTzogRmx1c2ggc2Vzc2lvbiBvbiBQU1AgbWlzbWF0Y2gNCj4gDQo+IFRoaXMg
+Y29tbWl0IGZsdXNoZXMgdGhlIGN1cnJlbnQgU0hBTVBPIEhXLUdSTyBzZXNzaW9uIHdoZW4gYSBw
+YWNrZXQncw0KPiBQU1Agc3RhdHVzIGNoYW5nZXMsIG9yIHdoZW4gaXRzIFNQSSBvciB2ZXJzaW9u
+IGRpZmZlcnMgZnJvbSB0aGUNCj4gc2Vzc2lvbidzLiBQU1AgcGFja2V0cyB0aGF0IEhXIGRpZCBu
+b3QgZGVjYXBzdWxhdGUgYXJlIG5vdyBmbGFnZ2VkIGJ5DQo+IG1seDVlX2FjY2VsX3NoYW1wb19t
+dXN0X2ZsdXNoKCkuIG1seDVlX2hhbmRsZV9yeF9jcWVfbXB3cnFfc2hhbXBvKCkNCj4gdGhlbiBm
+bHVzaGVzIHRoZW0gaW5zdGVhZCBvZiBtZXJnaW5nIHRoZW0uDQo+IA0KPiA+IGRpZmYgLS1naXQN
+Cj4gPiBhL2RyaXZlcnMvbmV0L2V0aGVybmV0L21lbGxhbm94L21seDUvY29yZS9lbl9hY2NlbC9w
+c3Bfcnh0eC5oDQo+ID4gYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9tZWxsYW5veC9tbHg1L2NvcmUv
+ZW5fYWNjZWwvcHNwX3J4dHguaA0KPiA+IGluZGV4IGM5NzRjZDczNjQ0ZjMuLmY4ZDRiNWVkOWQz
+N2MgMTAwNjQ0DQo+ID4gLS0tIGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvbWVsbGFub3gvbWx4NS9j
+b3JlL2VuX2FjY2VsL3BzcF9yeHR4LmgNCj4gPiArKysgYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9t
+ZWxsYW5veC9tbHg1L2NvcmUvZW5fYWNjZWwvcHNwX3J4dHguaA0KPiA+IEBAIC0xMDYsOCArMTA2
+LDE5IEBAIHN0YXRpYyBpbmxpbmUgX19iZTMyIG1seDVlX3BzcF9nZXRfc3BpKHN0cnVjdA0KPiA+
+IG1seDVfY3FlNjQgKmNxZSkNCj4gPiDCoHN0YXRpYyBpbmxpbmUgYm9vbA0KPiA+IMKgbWx4NWVf
+cHNwX3NoYW1wb19jYW5fbWVyZ2Uoc3RydWN0IHNrX2J1ZmYgKnNrYiwgc3RydWN0IG1seDVfY3Fl
+NjQNCj4gPiAqY3FlKQ0KPiA+IMKgew0KPiA+IC0JLyogUFNQIHBhY2tldHMgY2Fubm90IGJlIG1l
+cmdlZC4gKi8NCj4gPiAtCXJldHVybiAhc2tiX2V4dF9leGlzdChza2IsIFNLQl9FWFRfUFNQKSAm
+Jg0KPiA+ICFtbHg1ZV9wc3BfaXNfcnhfZmxvdyhjcWUpOw0KPiA+ICsJc3RydWN0IHBzcF9za2Jf
+ZXh0ICpwc2UgPSBza2JfZXh0X2ZpbmQoc2tiLCBTS0JfRVhUX1BTUCk7DQo+ID4gKwlib29sIGlz
+X3BzcCA9IG1seDVlX3BzcF9pc19yeF9mbG93KGNxZSk7DQo+ID4gKw0KPiA+ICsJaWYgKGxpa2Vs
+eSghaXNfcHNwICYmICFwc2UpKQ0KPiA+ICsJCXJldHVybiB0cnVlOw0KPiA+ICsNCj4gPiArCS8q
+IE5vIG1hdGNoIG9uIFBTUCBzdGF0dXMgY2hhbmdlIChubyBjcnlwdG8gLT4gY3J5cHRvIG9yDQo+
+ID4gdmljZS12ZXJzYSkuICovDQo+ID4gKwlpZiAodW5saWtlbHkoaXNfcHNwICE9ICEhcHNlKSkN
+Cj4gPiArCQlyZXR1cm4gZmFsc2U7DQo+ID4gKw0KPiA+ICsJLyogTm8gbWF0Y2ggb24gc2VjdXJp
+dHkgcGFyYW1ldGVycyBjaGFuZ2UuICovDQo+ID4gKwlyZXR1cm4gcHNlLT5zcGkgPT0gbWx4NWVf
+cHNwX2dldF9zcGkoY3FlKSAmJg0KPiA+ICsJCXBzZS0+dmVyc2lvbiA9PSBtbHg1ZV9wc3BfZ2V0
+X3ZlcnNpb24oY3FlKTsNCj4gPiDCoH0NCj4gDQo+IFtTZXZlcml0eTogTG93XQ0KPiBUaGlzIGlz
+bid0IGEgYnVnLCBidXQgY291bGQgdGhlIGNvbW1pdCBtZXNzYWdlIHNheSBtb3JlIGRpcmVjdGx5
+IHRoYXQNCj4gbWx4NWVfcHNwX3NoYW1wb19jYW5fbWVyZ2UoKSBubyBsb25nZXIgZm9sbG93cyB0
+aGUgIlBTUCBwYWNrZXRzDQo+IGNhbm5vdA0KPiBiZSBtZXJnZWQiIHJ1bGU/DQo+IA0KPiBXaXRo
+IHRoaXMgaHVuaywgdHdvIFBTUCBDUUVzIHdpdGggdGhlIHNhbWUgU1BJIGFuZCB2ZXJzaW9uIGNh
+biBtZXJnZS4NCj4gVGhlIGNvbW1pdCBtZXNzYWdlIGRlc2NyaWJlcyB0aGUgY2hhbmdlIGxpa2Ug
+dGhpczoNCj4gDQo+IMKgIEZsdXNoIFNIQU1QTyBzZXNzaW9uIG9uIFBTUCBzdGF0dXMgY2hhbmdl
+IChubyBQU1AgLT4gUFNQIG9yIHZpY2UtDQo+IHZlcnNhKQ0KPiDCoCBvciBvbiBTUEkvdmVyc2lv
+biBtaXNtYXRjaC4NCj4gDQo+IFRoYXQgcmVhZHMgbW9zdGx5IGFzIGFkZGluZyBmbHVzaCBjb25k
+aXRpb25zLiBUaGUgZmFjdCB0aGF0IFBTUA0KPiBwYWNrZXRzDQo+IGNhbiBub3cgYmUgYWdncmVn
+YXRlZCBvbmx5IGNvbWVzIHRocm91Z2ggaW5kaXJlY3RseSwgaW4gInNlc3Npb25zDQo+IG11c3QN
+Cj4gYmUgdGVybWluYXRlZCB3aGVuIHNlY3VyaXR5IHBhcmFtZXRlcnMgY2hhbmdlIi4NCj4gDQo+
+IEFzIGZhciBhcyBJIGNhbiB0ZWxsLCBub3RoaW5nIGNoYW5nZXMgYXQgcnVudGltZSB3aXRoIHRo
+aXMgY29tbWl0Lg0KPiBwc3AuYyBvbmx5IHByb2dyYW1zIE1MWDVFX0FDQ0VMX0ZMT1dfVEFHX1BS
+T1RPX1BTUCwgc28NCj4gbWx4NWVfcHNwX2lzX2RlY2FwKCkgaXMgbmV2ZXIgdHJ1ZS4gVGhhdCBt
+ZWFucw0KPiBtbHg1ZV9hY2NlbF9zaGFtcG9fbXVzdF9mbHVzaCgpIHJldHVybnMgdHJ1ZSBmb3Ig
+ZXZlcnkgUFNQIENRRS4NCg0KSW5kZWVkLCB0aGlzIGNvbW1pdCBwcmVwYXJlcyBTSEFNUE8gZm9y
+IGhhbmRsaW5nIGRlY2Fwc3VsYXRlZCBwYWNrZXRzLA0Kd2hpY2ggY29tZSBpbiB0aGUgbGF0dGVy
+IHBhdGNoIGluIHRoZSBzZXJpZXMuDQpXaWxsIHJld29yZCBpbiBWNy4NCg0KPiANCj4gPiBkaWZm
+IC0tZ2l0IGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvbWVsbGFub3gvbWx4NS9jb3JlL2VuX3J4LmMN
+Cj4gPiBiL2RyaXZlcnMvbmV0L2V0aGVybmV0L21lbGxhbm94L21seDUvY29yZS9lbl9yeC5jDQo+
+ID4gaW5kZXggNjM2MmE0ZTM1MjIzMi4uYjM1MTIxY2NjODJhMSAxMDA2NDQNCj4gPiAtLS0gYS9k
+cml2ZXJzL25ldC9ldGhlcm5ldC9tZWxsYW5veC9tbHg1L2NvcmUvZW5fcnguYw0KPiA+ICsrKyBi
+L2RyaXZlcnMvbmV0L2V0aGVybmV0L21lbGxhbm94L21seDUvY29yZS9lbl9yeC5jDQo+ID4gQEAg
+LTIyNjMsNyArMjI2Myw4IEBAIHN0YXRpYyB2b2lkDQo+ID4gbWx4NWVfaGFuZGxlX3J4X2NxZV9t
+cHdycV9zaGFtcG8oc3RydWN0IG1seDVlX3JxICpycSwgc3RydWN0DQo+ID4gbWx4NV9jcQ0KPiA+
+IMKgDQo+ID4gwqAJZGF0YV9vZmZzZXQgPSB3cWVfb2Zmc2V0ICYgKHBhZ2Vfc2l6ZSAtIDEpOw0K
+PiA+IMKgCXBhZ2VfaWR4ID0gd3FlX29mZnNldCA+PiBycS0+bXB3cWUucGFnZV9zaGlmdDsNCj4g
+PiAtCWlmICh1bmxpa2VseShjcWVfYmNudCA8PSBFVEhfWkxFTiArIDIgKiBWTEFOX0hMRU4pKSB7
+DQo+ID4gKwlpZiAodW5saWtlbHkoY3FlX2JjbnQgPD0gRVRIX1pMRU4gKyAyICogVkxBTl9ITEVO
+IHx8DQo+ID4gKwkJwqDCoMKgwqAgbWx4NWVfYWNjZWxfc2hhbXBvX211c3RfZmx1c2goY3FlKSkp
+IHsNCj4gPiDCoAkJbWF0Y2ggPSBmYWxzZTsNCj4gPiDCoAkJZmx1c2ggPSB0cnVlOw0KPiA+IMKg
+CX0NCj4gDQo+IEhlcmUgbWF0Y2ggaXMgc2V0IHRvIGZhbHNlLCBzbyB0aGUgbWF0Y2ggY2hlY2sg
+aXMgc2hvcnQtY2lyY3VpdGVkIGFuZA0KPiBtbHg1ZV9hY2NlbF9zaGFtcG9fY2FuX21lcmdlKCkg
+aXMgbmV2ZXIgY2FsbGVkIGZvciBQU1AgcGFja2V0czoNCj4gDQo+IAlpZiAoKnNrYiAmJg0KPiAJ
+wqDCoMKgICEobWF0Y2ggJiYNCj4gCcKgwqDCoMKgwqAgbWx4NWVfaHdfZ3JvX3NrYl9oYXNfZW5v
+dWdoX3NwYWNlKCpza2IsIGRhdGFfYmNudCwNCj4gcGFnZV9zaXplKSAmJg0KPiAJwqDCoMKgwqDC
+oCBtbHg1ZV9hY2NlbF9zaGFtcG9fY2FuX21lcmdlKCpza2IsIGNxZSkpKSB7DQo+IA0KPiBQU1Ag
+bWVyZ2luZyBvbmx5IHNlZW1zIHRvIHN0YXJ0IHdpdGggdGhlIGxhdGVyIHBhdGNoICJuZXQvbWx4
+NWU6IHBzcDoNCj4gRGVjYXBzdWxhdGUgUlggUFNQIHBhY2tldHMgaW4gSFciLg0KPiANCj4gQSBz
+bWFsbGVyIHdvcmRpbmcgcG9pbnQgaXMgInRoZXkgZmx1c2ggdGhlIGN1cnJlbnQgc2Vzc2lvbiBh
+bmQgZG9uJ3QNCj4gb3BlbiBhIG5ldyBvbmUiLiBJbiBwcmFjdGljZSwgdGhlIHBhY2tldCBpcyBz
+dGlsbCBwbGFjZWQgaW4NCj4gcnEtPmh3X2dyb19kYXRhLT5za2IsIGFuZCBpdCBpcyBmbHVzaGVk
+IGF0IHRoZSBlbmQgb2YgdGhlIHNhbWUNCj4gbWx4NWVfaGFuZGxlX3J4X2NxZV9tcHdycV9zaGFt
+cG8oKSBjYWxsOg0KPiANCj4gCWlmIChmbHVzaCAmJiBycS0+aHdfZ3JvX2RhdGEtPnNrYikNCj4g
+CQltbHg1ZV9zaGFtcG9fZmx1c2hfc2tiKHJxLCBjcWUsIG1hdGNoKTsNCj4gDQo+IFNvIG5vIGxh
+dGVyIENRRSBjYW4gam9pbiBpdCwgYW5kIHRoZSBzdGF0ZW1lbnQgaG9sZHMgaW4gZWZmZWN0LiBX
+b3VsZA0KPiBpdCBoZWxwIHRvIG1ha2UgYm90aCBvZiB0aGVzZSBwb2ludHMgZXhwbGljaXQgaW4g
+dGhlIGNvbW1pdCBtZXNzYWdlPw0KPiANCg0KV2lsbCBkby4NCg0KQ29zbWluLg0K
