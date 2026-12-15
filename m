@@ -1,52 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354026;
-	b=z1jwILTSuXuyi6l0agORS84vtpyJ9vF0cuKBj7SR1lXxhOuvFlBa0rt9mvCn+YRkq9zU
-	 RMIc8/m19gAjdrG2SgUH7wJS+0deFEAqltsyLs2YMWWQsked4oRi3AQdkj/VTunvKa4Z0
-	 1QXHun5wTnJfz8RsJuqwRwgh647z7Ab0Yz46y2EcPezMazfQDDcV40xU56Q2/wTlluPef
-	 Ffkvcqm0sT/4RmbPfHodAE0atohh5l0TMWS4/sozyu6/P0rUtENy2cpqkGMomhlwrA24j
-	 fLQfCf7141LsFeEK9oiBOs7imhhudPy+gRJYSkrKHSTk0fhynH3FKsK94HPDqMi3aKA==
+	t=1797357726;
+	b=RElAoQzq/lod5JvZ8h9VxkDovlEmgYe/qsXYixIozJxiAtrsgO5/y5w7e6Q9lCq0MrtA
+	 BNi+ftUoaShlzWx2FtFsPjAbzWaG1CiOdAHbiOVDV9GMlCkhyPW4GVlub2ICqcqhe5BfH
+	 ibIw+1KSrPVTX40i+XqMsrlHmju+XBMgZcWC+bLsEaeibh2a8wQxtvloprlsGe+EijDod
+	 v8Lf6NaL9wSes1FK9CTGvcgKpD7HbXwPiFtBWYTNszbvfVcoxJSPxYdGAyzRIdtc+oWWM
+	 r472Vj15DWRTGcZxY6BNE6ZucMzpZFseDU5MKVXHOxvw29vuXKCkK6DmaE6cUsogF9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354026;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PzLp29CRKDRcM4CNx9hkOaoAxASSkWRUq/m7xUkxds4=;
-	b=5fGDSrFGxnZbE6XGzgTl4V07Q4QxvzpQesY6UJGgd+SON4R4tdTdBSM2U+dcmpxw4ZVb
-	 LYrMLZVbSw3nNxK4y1jezYZZ5XX1lxugqQvnuWmzQg1IzTOIbVfLZbiM/3WCaaoReiG35
-	 k+Co1+FTAUOMFc9E0lFhCQPQ2yhAnHvwH0oZYwMUrsyighThcBfe3bRT5hlXszqoX4Gl5
-	 LdEDh5TLTEKZkXAduSRlFXZHkY/RTn56v2r5aw5t7wdXeyKCz6kgIk7qb2SrV0RyJc5Ti
-	 OuH9WGF96xT3qksvbrVOSkxPcMiMbhO0npF6Btzt/kWxE41ekwOMJ+lee3piunYJTuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357726;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uYv+lMqdH9VazULoyD9YzPDLJEA/TuUvXr++TMZo8Vo=;
+	b=4HZQLbPo9GYTcOk7yiadbOALOfPDwXac57UVrPuX5Df9cUqEJALgfJUm8/7vcj/gJAdJ
+	 JNayneoL9xBMpzFJvR160XuMFXj8ah27Tx2E4iKYtMpJAs7jiubWspU2Dj9ZzFucLdXIO
+	 7gTQnSwHZX986u829Ip0B1C+v1WKcn2b2mvXcFYhrDp39XBEJyTW3sLhe3qhyIwXY5eaR
+	 TEzXYmAooAWlR+d9N9jQG47d07zz+PjQO+JuxHE6DZtAEMuBAQwzJFwQ1/ppA2iSicmQk
+	 ZIH4do7u3ozsY+4ktxb5QFr0+nCTh7fNa9MxLCL22s38u8Rvm4Pakiqg5OLKYeiUB1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Zkhpum2v;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndeYmt4e;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5EA9606A329;
-	Tue, 15 Dec 2026 17:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5EA9606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD288606A31D
+	for <linux-rdma@vger.kernel.org>; Tue, 15 Dec 2026 18:02:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Zkhpum2v
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797354023; bh=m9YGf7lJsPgnQ+WGx31Jc41c86OUdd1KzOxhDskRlus=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Zkhpum2v/Ca9/hcRQGpKwaMc0EuZ79zoXsOLpA6XEhtYhcm0RFS9O7YOGJv5Ifkqh
-	 CiGLCnSfHfPb9zawdSp+z0cdP6Y6AG5oAw2FV6H1c4Uagd+vEX8FbuWT2acJCfiUZR
-	 Ri/4kuRBDB1fgW+xW3eH6gVHNmc5gzphyGL7ybfKQ0fOujr9g7zIyjMDMOX/FkE8/6
-	 UAx0qftci7ZRVLVljJUqGZbxTmj0eWYyeU4LAUjZZR7LtFbk1u8VpQeGyYZA/cSUs2
-	 6uVRGYvSWjf6ALpdcRtVtFYb0mfJwQMkSo43EbnW2WYe7BQGOGxQwiseQShV8pEmMD
-	 F+MwGOBlyX2fg==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id A32DD44C059E;
-	Tue, 15 Dec 2026 18:00:21 +0100 (CET)
-Message-ID: <15cb4008-d478-49df-b340-7e427eacfc0d@corp.free.fr>
-Date: Tue, 15 Dec 2026 18:00:21 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndeYmt4e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E04B1F00936;
+	Tue, 15 Dec 2026 18:02:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797357726;
+	bh=uYv+lMqdH9VazULoyD9YzPDLJEA/TuUvXr++TMZo8Vo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ndeYmt4eNZybou5uYO6TY76fp+BXxk2reRGjbJBv7lKvrrde3xfRW2hEOMUS/QxXf
+	 CWk7X18Q5lxAH6vGqF0A9FySlrF/DW8bUL5A6yzmmok+dzL0yRiX4AzU497onzAw8W
+	 7dmbwl7xmbIDGgTOaOX5PDy+jTHhvahU9w3uvBO8szBKphYz8cZVC8N8HNCIy8eL8G
+	 X0u29Fd+wnjTlqrtwPFrfUpKL9U5XeER11J6fi9j3BgkCp+cRR/PxPHizY7gpkxb1B
+	 c1vyFAo1xle/QmnTVy1lMKoA+E4bHCH9jb48Rs6yyrnFFhPXfMRQ3IrYmDHB5jEc0k
+	 lg+tdN7ifrrcg==
+Message-ID: <sashiko-outbox-271198@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v5 2/6] net: flow_dissector: add a GTP-U TEID
+ key
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Cassen" <acassen@corp.free.fr>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261214180145.1290933-3-acassen@corp.free.fr>
+References: <20261214180145.1290933-1-acassen@corp.free.fr>
+ <20261214180145.1290933-3-acassen@corp.free.fr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -56,55 +61,112 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 5/6] net/mlx5e: TC, match the GTP-U TEID in
- NIC flows
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261214180145.1290933-1-acassen@corp.free.fr>
- <20261214180145.1290933-6-acassen@corp.free.fr>
- <acf06ddd-254b-4623-8030-5f278b0bad98@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <acf06ddd-254b-4623-8030-5f278b0bad98@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 18:02:05 +0000
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] net: flow_dissector: non-GTPv1 and short UDP/2152 packets
+  alias TEID 0
+- [Medium] net: flow_dissector: missing UDP length check in
+  __skb_flow_dissect_gtpu()
+- [Low] net: flow_dissector: missing GTPv1 PT bit check in
+  __skb_flow_dissect_gtpu()
+--
 
-On 12/15/26 10:42, Jianbo Liu wrote:
-> With skip_hw, the v2 packet from patch 4 doesn't match the "gtpu_teid 
-> 256/0xf00 action drop" rule. Since it has 300 at the TEID offset, 
-> wouldn't the offloaded rule drop it?
+commit 5c1aa158bb443fa77c7a0bd1f49f73d6b35ea1aa
+Author: Alexandre Cassen <acassen@corp.free.fr>
 
+net: flow_dissector: add a GTP-U TEID key
 
-yes, v5 match any GTP version on the card
+This commit adds FLOW_DISSECTOR_KEY_GTPU and flow_rule_match_gtpu() to
+extract the 32-bit TEID from GTPv1-U packets arriving on UDP destination
+port 2152.
 
+> diff --git a/include/net/flow_dissector.h b/include/net/flow_dissector.h
+> index ced79dc8e8560..8e5ec30e204d3 100644
+> --- a/include/net/flow_dissector.h
+> +++ b/include/net/flow_dissector.h
+> @@ -322,6 +322,14 @@ struct flow_dissector_key_ipsec {
+>  	__be32 spi;
+>  };
+> =20
+> +/**
+> + * struct flow_dissector_key_gtpu - GTP-U header key
+> + * @teid: tunnel endpoint identifier of a GTP-U packet
+> + */
+> +struct flow_dissector_key_gtpu {
+> +	__be32 teid;
+> +};
 
-> With flex parser profile 3, does the device also advertise 
-> MLX5_FLEX_PARSER_GTPU_DW_0_ENABLED? If so, can we match the version
-> bits in gtpu_dw_0 along with gtpu_teid?
+[Severity: Medium]
+Can non-GTPv1 or truncated UDP/2152 packets alias TEID 0 here?
 
-it does on CX7 fw 28.48.1000 (at least ours)
+struct flow_dissector_key_gtpu has only teid and no presence or version
+field.  When __skb_flow_dissect_gtpu() returns early, key_gtpu->teid stays
+at its caller-zeroed value of 0 while dst_port 2152 is still extracted.
 
-agreed, will make the version part of the flower key. where flower asks 
-for v1 and mlx5 matches it in gtpu_dw_0.
+TEID 0 is a valid GTPv1-U TEID (used for Echo and Error Indication
+messages, as in gtp1u_build_echo_msg()), so a software cls_flower rule
+with zero masked TEID bits will false-match non-GTPv1 and short UDP/2152
+packets.
 
-this will also fix sw path, there a packet without a GTPv1 hdr match a 
-block holding TEID 0...
+[ ... ]
 
+> diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
+> index 1be6c739e3c71..9fb928fc59d06 100644
+> --- a/net/core/flow_dissector.c
+> +++ b/net/core/flow_dissector.c
 
-thanks for your review !
+[ ... ]
 
--- Alexandre
+> @@ -273,6 +275,32 @@ static void __skb_flow_dissect_l2tpv3(const struct s=
+k_buff *skb,
+>  	key_l2tpv3->session_id =3D hdr->session_id;
+>  }
+> =20
+> +static void __skb_flow_dissect_gtpu(const struct sk_buff *skb,
+> +				    struct flow_dissector *flow_dissector,
+> +				    void *target_container, const void *data,
+> +				    int nhoff, int hlen)
+> +{
+> +	struct flow_dissector_key_gtpu *key_gtpu;
+> +	struct {
+> +		struct udphdr udp;
+> +		struct gtp1_header gtp;
+> +	} *hdr, _hdr;
+> +
+> +	if (!dissector_uses_key(flow_dissector, FLOW_DISSECTOR_KEY_GTPU))
+> +		return;
+> +
+> +	hdr =3D __skb_header_pointer(skb, nhoff, sizeof(_hdr), data, hlen, &_hd=
+r);
+
+[Severity: Medium]
+Should __skb_flow_dissect_gtpu() validate hdr->udp.len against
+sizeof(_hdr)?
+
+On TC ingress, __skb_flow_dissect() runs before ip_rcv_core() and
+__udp4_lib_rcv() trim Ethernet padding, without clamping hlen to the IP
+length.  A short UDP datagram (udp.len < 16) in a 60-byte Ethernet frame
+then populates key_gtpu->teid from out-of-datagram padding bytes.
+
+Checking ntohs(hdr->udp.len) < sizeof(_hdr) (while allowing udp.len =3D=3D 0
+for IPv6 jumbograms) would prevent reading past the UDP datagram.
+
+> +	if (!hdr || hdr->udp.dest !=3D htons(GTP1U_PORT) ||
+> +	    (hdr->gtp.flags >> 5) !=3D GTP_V1)
+> +		return;
+
+[Severity: Low]
+Should this also check the GTPv1 Protocol Type (PT) bit (0x10) in
+hdr->gtp.flags?
+
+Bit 4 distinguishes GTP (PT =3D=3D 1, 8-byte header with a TEID, as in
+gtp1_push_header()) from GTP-prime (PT =3D=3D 0, 6-byte header with no TEID=
+).
+Without checking (hdr->gtp.flags & 0x10), a version-1 PT =3D=3D 0 packet on
+port 2152 populates key_gtpu->teid with sequence number and payload bytes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214180145.1290=
+933-1-acassen@corp.free.fr?part=3D2
