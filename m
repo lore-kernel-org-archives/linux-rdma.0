@@ -1,142 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332853;
-	b=WqoBWsipT8kq13MP1EI7Fq4UfV1EeyYOUGfrzBr1jrlssJu4JC3CkhrDDP3HbJ/PmRXW
-	 f1aOIW8zW+gA9NBvSi3rG3MW7/tB2d8XeWK5EuXW6eb3v3m2eXUN7JfBAzh2mGpy/jSa0
-	 NM2MCmqp7yucsqf2OIrYrr0sUWGyvy3zimZOLrzUxE4ib7d+41bdLcwiOaA9j6HI9M4LZ
-	 s5/72qNu5UU47r2nY2ssyu3YG6nWJ7b5HZOZxny/omNykUJNVtvEE5luas4ycFv4FN8at
-	 L2XGjWQ9/9ZVcY3L4PuT+cqhuQ3q9qx+s4vfGIJj/d93b1YrcYx3//HRDJ4ROSAe8Vg==
+	t=1797333028;
+	b=kxnO2dwOmn3aa0LzEWvZbiNhbOt9ALC61Q2DyrCsWHp9rqEVuQ5zmQykrN0rJ3lHZ2V9
+	 0eW6hrGLQanP65jVVpf0bi46eU4VS+dDhVKLBWvtm6wQVxW0FXsiqDsSU6iFTCC16DxNH
+	 IcLoUTXlqFDFQxbH0d/y1sUhcWO9xj8kKLFcE80QC9tWJZY+sDVKJICHi0GCN0qJb3NWn
+	 y+o0ztTb2bnhUWJKafHNQa+KSTsjWzwd9ccJJZziuEdp8wwTpLbahvxjJv4OUd7/4+UaD
+	 11Fb6tANdPvRs5WkmlpWfniRYCQEvl82fZwNNLCEtrkvGsLzJVOd46TlWsfwLgpmh2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332853;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hsfYVVb1KMiUI5Vy1r/QI0lPEGaTL3ffWxzc4fNQF18=;
-	b=epaL/I58XihbwhuYOKg/oNbw3BhDU85069kOtpZ7loYVQWpfoPee4jBKseqIaGuomVqZ
-	 g5tim47l1EEa4DObMhgDr1oC62sIxoip6LE47eH6HZcwddX0fsqz0Pu2E3IaAPdLoAXgU
-	 6011u746u2/MUJm5JAGVp9vtKPXmwZaJDlBQ8BPleIPZ5YD2NF5/4VmRiIcv1u+gwx3kO
-	 6R+IO8Gp0dp0aN2Feso/pxyjYJ1AfNnYg2vxuTx65DwCyJdTOUbAVAs6qB8wgxtcDnHX5
-	 qHvQ5u2mFSc4qTsUwOVlF9uajTL0uUka/oyfMPyYMzhpimPxSl3ErO2JIpHrdjeYTvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333028;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=44yYlK9dbHqZgRDOWxUchZoWq9Iu9rKwH91pDaQAC0M=;
+	b=wE7rfmjaijlSAvI81BSuF+1h3Jwpnm7t64gjU3KhCa5notqZEHfwcivOSw3HhNjQ7VgP
+	 QSCL5lgQ4HPjO02eLfU6dlxd0HEDGaJQ6UtGfi3Wl1+hcAAw/S3rYy4khJ3lswb8F9/MC
+	 sKVr9FSufw+XRDU+7xum2maER7R8AFmqM8L2Xu0T8oVcrdomjXUmZCZaly7hdd1HUMqKr
+	 qNU6TYPd0/EfiEDKwof0DhE9ern3kvaNYi3GbZ7j95ydEtjUJHPqycUcCW42stGKvnJbN
+	 24SZ4AqeQHD4ge7dETu7LnXQXU+LsLMd+60SkQvwInmF0dpDWQZKc6Ck64c/ZiL14kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wI1ENSci;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XVjPrVP6;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3B1606A321;
-	Tue, 15 Dec 2026 11:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D3B1606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79904606A31D;
+	Tue, 15 Dec 2026 11:10:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79904606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wI1ENSci
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797332862; x=1828868862;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1sdVqwMppmg4W+WTKQmIlSxQgUwpNJSqwij64oyyCyA=;
-  b=wI1ENSci+Iyscw/HfgOHAzZi9Rpt2wP5RR7kIJ2b2/Ai9ncid5nwAgRD
-   dnutKUgV8IuVvdPAYSSpgDAkAYw1ndWt7u3KopqAky+DfxCN0TVgXswiR
-   +ExbjDxgZyCbyJt5DYrQVIYzjcslM9UHHVXlsvTGPo4TtsEK71gsAZc6U
-   +Pe0OUbB2cQyFZffhqlqsG+QiGXXM9StIjSoPIRhHSk+90ft3HepjS/0Y
-   6JeYugkb1S+asUE986ObnINMrBmGyt1qAkxBHz0DnzKK5xaYa6E4ix1GC
-   J4jt9OWnontH4r+tKMv1qPFHyUqYz2XtBXMhNY0LOva2t10IzjWqm6mdr
-   g==;
-X-CSE-ConnectionGUID: SWwYkNJpSJiNbrtXfX3wiA==
-X-CSE-MsgGUID: u2WfkEN+RH+HJjZjkpY3dw==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
-   d="scan'208";a="67927066"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 04:07:38 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Tue, 15 Dec 2026 04:07:28 -0700
-Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex03.mchp-main.com
- (10.10.85.151) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Tue, 15 Dec 2026 04:07:08 -0700
-Date: Tue, 15 Dec 2026 12:07:08 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Fernando Fernandez Mancera <fmancera@suse.de>
-CC: <netdev@vger.kernel.org>, <davem@davemloft.net>, <kuba@kernel.org>,
-	<edumazet@kernel.org>, <pabeni@redhat.com>, <horms@kernel.org>, Chuck Lever
-	<cel@kernel.org>, Allison Henderson <achender@kernel.org>, Andy Moreton
-	<andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>, "Leon
- Romanovsky" <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, Tony Nguyen <anthony.l.nguyen@intel.com>, "Przemek
- Kitszel" <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
-	Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, "Mark
- Bloch" <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>, Petr Machata
-	<petrm@nvidia.com>, Steen Hegelund <Steen.Hegelund@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, Jiri Pirko <jiri@resnulli.us>, Alex Austin
-	<alex.austin@amd.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Arend van Spriel
-	<arend.vanspriel@broadcom.com>, Miri Korenblit
-	<miriam.rachel.korenblit@intel.com>, Keith Busch <kbusch@kernel.org>, "Jens
- Axboe" <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg
-	<sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
-	<wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>, "Heiko
- Carstens" <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, "Varun
- Prakash" <varun@chelsio.com>, "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
-	<mkp@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner
-	<brauner@kernel.org>, Jan Kara <jack@suse.cz>, David Howells
-	<dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, "Trond
- Myklebust" <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Jeff
- Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, Olga Kornievskaia
-	<okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey
-	<tom@talpey.com>, Willem de Bruijn <willemb@google.com>, Marek Lindner
-	<marek.lindner@mailbox.org>, Simon Wunderlich <sw@simonwunderlich.de>,
-	Antonio Quartulli <antonio@mandelbit.com>, Sven Eckelmann
-	<sven@narfation.org>, Nikolay Aleksandrov <razor@blackwall.org>, "Pablo Neira
- Ayuso" <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter
-	<phil@nwl.cc>, Mat Martineau <martineau@kernel.org>, Geliang Tang
-	<geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>, Jamal Hadi Salim
-	<jhs@mojatatu.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, "Xin
- Long" <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li
-	<dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>,
-	Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>, "Tung Quang
- Nguyen" <tung.quang.nguyen@est.tech>, Steffen Klassert
-	<steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>,
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>, Qingfang Deng
-	<qingfang.deng@linux.dev>, Julian Braha <julianbraha@gmail.com>, "Ethan
- Nelson-Moore" <enelsonmoore@gmail.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, David Disseldorp <ddiss@suse.de>, Eric Biggers
-	<ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel
-	<t.fuechsel@gmx.de>, Martin KaFai Lau <martin.lau@kernel.org>, "Kuniyuki
- Iwashima" <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>, Alyssa Ross
-	<hi@alyssa.is>, <linux-rdma@vger.kernel.org>,
-	<intel-wired-lan@lists.osuosl.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-net-drivers@amd.com>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-wireless@vger.kernel.org>, <brcm80211@lists.linux.dev>,
-	<brcm80211-dev-list.pdl@broadcom.com>, <linux-nvme@lists.infradead.org>,
-	<linux-s390@vger.kernel.org>, <linux-scsi@vger.kernel.org>,
-	<target-devel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
-	<linux-afs@lists.infradead.org>, <linux-nfs@vger.kernel.org>,
-	<b.a.t.m.a.n@lists.open-mesh.org>, <bridge@lists.linux.dev>,
-	<netfilter-devel@vger.kernel.org>, <coreteam@netfilter.org>,
-	<mptcp@lists.linux.dev>, <lvs-devel@vger.kernel.org>,
-	<rds-devel@oss.oracle.com>, <linux-sctp@vger.kernel.org>,
-	<tipc-discussion@lists.sourceforge.net>, <ipsec@lists.linux.dev>,
-	<linux-security-module@vger.kernel.org>
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to
- decouple the IPv4 stack
-Message-ID: <20261215110708.oos2kjh4jsl7okur@DEN-DL-M70577>
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XVjPrVP6
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UJAk1815974;
+	Tue, 15 Dec 2026 11:10:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=44yYlK9dbHqZgRDOWxUchZoWq9Iu9rKwH91pDaQAC
+	0M=; b=XVjPrVP63s6bHygB+hCc0vLmVqOJEZn71whGTYzIu7p2hdfVRkX1EbYXV
+	VpH+RPlh7ri6KZgL9dsQSHAZ0yAF++RytH8FEV+Hk5chwD53aQW7tIt6jlA+NfjW
+	R7NptyZP31nOLX+FM3vU0jf4FQRMb3wzJ/a1UNwNCZK5Kxeusw66WvkpL8EU8mT0
+	tN8Hp6+malu++VnEQeQrw/aTyHNaq2/SnqGXLu8n44ejORARFZPGtc4cUpf4Ekvy
+	LJcDJ8gyPwAbj94SOFwoB90kbBDBsitRVnzAglPVDDPfOhp0f1WUeBwh5wFpTtrw
+	bKSsyf7jxKJR1G3IRXTzZcVtrYuvQ==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemeuuf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 11:10:25 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8LJ6A1140821;
+	Tue, 15 Dec 2026 11:10:24 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhgyvh4dh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 11:10:24 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFBAN4u30016196
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 11:10:23 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 81D0158059;
+	Tue, 15 Dec 2026 11:10:23 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8698658065;
+	Tue, 15 Dec 2026 11:10:21 +0000 (GMT)
+Received: from mahanta-jambigi.bl1-in.ibm.com (unknown [9.123.8.4])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 11:10:21 +0000 (GMT)
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org, Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        stable@vger.kernel.org
+Subject: [PATCH rdma-rc] RDMA/uverbs: fix WQ lookup leak in modify_wq error paths
+Date: Tue, 15 Dec 2026 16:40:20 +0530
+Message-ID: <20261215111019.27806-2-mjambigi@linux.ibm.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -146,44 +90,91 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MyBTYWx0ZWRfX4pzcQFe6KAwP
+ MzDvo+icA/hBoCe4lxQBCC+FfKbwmmM7uSpkrUyIhxZL9OxZcgCmGmFxKVYiPKPFkb7gl4MJP4m
+ ZwLyxAz0c5zHWJBvTnmISTdvAalNn5U=
+X-Proofpoint-GUID: oeDJnAM_4kINuHS34lRzKe9QgWwr5fP_
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b212021 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=h_IE0j9g879I_ZA-sl8A:9
+X-Proofpoint-ORIG-GUID: oeDJnAM_4kINuHS34lRzKe9QgWwr5fP_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MyBTYWx0ZWRfXz37cldtUOC1V
+ W4xJ2EUPl2TKELvqr+omB2UEyNn01wgiH9Dxx2nlL9hIaBxael7gUrvjzEddkrYT5EaJpyqYf1A
+ AXqWjgqiro0LqlLkDgQ0Jkv6gcfQnYiXhz6fY3Cg0/OCUqVxjwCCdvedgidC0x5aK0wRzQzq1D0
+ /VRiUWZIFVoM4zQf7LkbnrD6oRBUVvmF1K85Zb5IwZo/gy6cuqel0E0iVnLxAAkS/dtVx7+BLVy
+ sAsmVp4RVqKw6L3mTxKEk2qIgqFJ97zgN+54KmhGmn+yVvkmPKt2qmtdHwVRg4KRwM7nuvFx/xT
+ Y6rELtva4ZEXBSxec7lcJvAc9Q+azOLRvL+PSa+7joPIVmCkvojOtziduxO7GVGqABfYOrK3u7l
+ Alv41lawMsGpY+g5gBgEIWdYpReeGCfOh7QMiqZderjRiXaInlZ2fjB4ZAPJeZUWpj1xMGZPxqz
+ 9Rg8AR+n5Xy3d6RQk0A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150043
 
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-> 
-> Acked-by: Chuck Lever <cel@kernel.org>
-> Acked-by: Allison Henderson <achender@kernel.org> # rds
-> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
-> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
-> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
-> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+ib_uverbs_ex_modify_wq() takes a reference on the WQ with
+uobj_get_obj_read(), but an out-of-range curr_wq_state or wq_state
+returns -EINVAL without dropping it. The leaked reference keeps the WQ
+use count elevated, so a later destroy_wq fails with -EBUSY, and at file
+close WARN_ON(uverbs_try_lock_object()) in the ufile cleanup path trips.
 
-[..]
+The bug is reachable only on mlx4, mlx5 and mana, the drivers that
+implement modify_wq. This was found by code inspection, not from a
+reported crash; reproduced on mlx5, where destroy_wq returns -EBUSY
+before the change and succeeds after it.
 
-> --- a/drivers/net/ethernet/microchip/sparx5/Kconfig
-> +++ b/drivers/net/ethernet/microchip/sparx5/Kconfig
-> @@ -6,6 +6,7 @@ config SPARX5_SWITCH
->  	depends on ARCH_SPARX5 || ARCH_LAN969X || COMPILE_TEST
->  	depends on PTP_1588_CLOCK_OPTIONAL
->  	depends on BRIDGE || BRIDGE=n
-> +	depends on IPV4 || !INET
->  	select PHYLINK
->  	select PHY_SPARX5_SERDES
->  	select RESET_CONTROLLER
+Validate both states before the lookup so the reference is only taken
+for a valid request.
 
-Acked-by: Daniel Machon <daniel.machon@microchip.com>
+Fixes: f97442887275 ("RDMA/core: Sanitize WQ state received from the userspace")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+---
+ drivers/infiniband/core/uverbs_cmd.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
+index 65af0aabb1fe..eaed295428b6 100644
+--- a/drivers/infiniband/core/uverbs_cmd.c
++++ b/drivers/infiniband/core/uverbs_cmd.c
+@@ -2961,6 +2961,11 @@ static int ib_uverbs_ex_modify_wq(struct uverbs_attr_bundle *attrs)
+ 	if (cmd.attr_mask > (IB_WQ_STATE | IB_WQ_CUR_STATE | IB_WQ_FLAGS))
+ 		return -EINVAL;
+ 
++	if ((cmd.attr_mask & IB_WQ_CUR_STATE &&
++	     cmd.curr_wq_state > IB_WQS_ERR) ||
++	    (cmd.attr_mask & IB_WQ_STATE && cmd.wq_state > IB_WQS_ERR))
++		return -EINVAL;
++
+ 	wq = uobj_get_obj_read(wq, UVERBS_OBJECT_WQ, cmd.wq_handle, attrs);
+ 	if (IS_ERR(wq))
+ 		return PTR_ERR(wq);
+@@ -2971,18 +2976,12 @@ static int ib_uverbs_ex_modify_wq(struct uverbs_attr_bundle *attrs)
+ 	}
+ 
+ 	if (cmd.attr_mask & IB_WQ_CUR_STATE) {
+-		if (cmd.curr_wq_state > IB_WQS_ERR)
+-			return -EINVAL;
+-
+ 		wq_attr.curr_wq_state = cmd.curr_wq_state;
+ 	} else {
+ 		wq_attr.curr_wq_state = wq->state;
+ 	}
+ 
+ 	if (cmd.attr_mask & IB_WQ_STATE) {
+-		if (cmd.wq_state > IB_WQS_ERR)
+-			return -EINVAL;
+-
+ 		wq_attr.wq_state = cmd.wq_state;
+ 	} else {
+ 		wq_attr.wq_state = wq_attr.curr_wq_state;
+-- 
+2.50.1 (Apple Git-155)
+
