@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363201;
-	b=Fa6eHXyzIuRE/TgccTvAB8B2fhfLgUIEeHkVcXYpiSUR5eStSbn6hq5OFesoL09JS1Qc
-	 KVV+2AbRFR2Csg9zib+05k6PNcYAShKxSoaJv87xLS6RCvPXiG5i5UnuV3XO4FQtg8B1H
-	 wRsAFTb0y6yad4bAOhEXW1zSRMOxr2uKPdRivOdcp6/E+1FDuGPBX/sDJGSHjWhZQQ4lm
-	 H31/FXqKIVI6Hwqps7eUvz3RhH3qxUycAHty1tbTcMf3886/mLMaHXjDB5j19UL+r4Q0K
-	 zpg8CVbNEZmAqR9wy4urkO2bG/zxPS8rmIZjauJf4sZ08OHU+iJ8jzgqN/Ch91iO5QQ==
+	t=1797363476;
+	b=ROLmYNW96QKteKaHdfpUojOXsOief1bD8d9MXKNL+xoWWweApHtU3JyT2d4eilaCvBVy
+	 rmaj3+mF5F/ZW8SUcu5Y5bbfwPoERMJeVJNnYcjqM5oDzRigtaBZTA38hrIBLzPd+5+8t
+	 JSeXa8ybMkZUiphRcw9PgjYBHHtdkUASM0mr/HAbHoyx+fYC5olvFLOnr+opz1gHbTz9g
+	 sS9Zlr3McxqhW3TVKVpXgA6Jjy+j/vOGV5yfL3PwScbow3xSqu/m2BTHR19A5AfY0KLG9
+	 FQmTMWUxbpLfIuKWq5q9Ha5+o6PCigB7B2I40U4vC0cE3xaU3jIf0cIvOqsx9lDxWsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363476;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
 	 Content-Type;
-	bh=vLfdo88dDE+8KXfCzQTiyUfIDHBhSfMsDeCW3rv3nKA=;
-	b=Omr53NJdhaKsJK2cjzESyK9Wd0KYy4RP1clZ4CvHJbEJrWBu6PyLshUXOZNzPTSEd+RI
-	 D6wwdwqtB2fkQ82gAio3CdioRu+FNCOtptivMKVNt7LBy3gMEIzJ4Tuh2M+4h5QQBKzo8
-	 EpDaC+GxK1YjACq9Bblq0nDFxjaBfXetGuV8FrtvJ2zC/lGl7z1JBHyg5mtOtrazBMy0P
-	 /HR9RnkO+tTpOKhLrpSiqUEmARdDWbStpw4me4RADR7CZrdoW4PYKMwN3XRnK3ZIeO/af
-	 xNXWmpTL9Nwf4hxPwgXx0FCF+cwDINS2x9uZ5EFJry5WAYyjg+R7h8AFBWLqh5K6MOA==
+	bh=NfRjRCGngZ2eayYzjGvWjTExrhDpi9uZVQLsnmmGYvo=;
+	b=DX8P98tDSTILTvuRtdfLh35o4FRrKr/FOT6CsCNtN64+5dIYi8gZqsPzwuS4Du1oYYRe
+	 vK99i49ff52QijhffxV7gdqmvutvsmeKXjuVc7yho9ecT8scsfUoPo8Jxqi08zyx+uL1J
+	 YxBCIGdlTyT1NOGOgNuw8/JzrX9Bn+p4Guouk6KwC6jObw9HzI9a6pnyQIxgOd+SThdrZ
+	 R3fUOhPvkIuTTeGmI7JR6LJ4iw1Wb/89GpmjBFuCUc3biQD3c1H4/MDaeAptiw8tb4FPM
+	 tYjT5h/dUNZAIiWXHGgZWUJqr44rLrnM4dm0NUCioqiRxrYrvhjFveHMWC35a/uzcdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Jcdn4cwu;
-	arc=none smtp.remote-ip=209.85.160.225
-Received: from mail-qt1-f225.google.com (mail-qt1-f225.google.com [209.85.160.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=fXQzN2U7;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4EA6606A32E
-	for <linux-rdma@vger.kernel.org>; Tue, 15 Dec 2026 19:33:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4EA6606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7953E606A31D
+	for <linux-rdma@vger.kernel.org>; Tue, 15 Dec 2026 19:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7953E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Jcdn4cwu
-Received: by mail-qt1-f225.google.com with SMTP id d75a77b69052e-56036ab118dso8650631cf.0
-        for <linux-rdma@vger.kernel.org>; Tue, 15 Dec 2026 11:33:20 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=fXQzN2U7
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so941975a91.0
+        for <linux-rdma@vger.kernel.org>; Tue, 15 Dec 2026 11:37:56 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797363199; x=1797967999;
+        d=1e100.net; s=20260707; t=1797363476; x=1797968276;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vLfdo88dDE+8KXfCzQTiyUfIDHBhSfMsDeCW3rv3nKA=;
-        b=RkEg12bAb54HfGbUX3K0hw6vV1D78y+60FI9UpDBRzDgcIhRuj2+PVAE0oNVzlv0My
-         e/cEHGs6Gn8bx3geCTUK4T6AgRK7zc7Y9KhEMwyNe796vjHuvFD2WZ6aqDzuFlfqnsie
-         O0PHIyT2qeWp5XBrLh//fUhd0i+StmkeL9zgtqqdUV4AwIe5J/efR+c5cqXZIh6H8o5l
-         0baQeIKXu6SQGnFa9XjYa0Q9ZFNos4ZQqlKdeW4Fa+h4fENlz31bjXrYjSARkMLUXsF5
-         cRgJNmYUogsFHj+IjnozeJg4QW5uY/wcydQKuv5Wzd7nqcPwUQsnAEd7TyfXTmOHZKH6
-         h/+g==
-X-Forwarded-Encrypted: i=1; AL+hErGN1U6M96nXe/YaTMQ/FZeomukWlPOU8wtOT/7ay2/kho0lrSz2XHYemOHjMNECRhIMWIk4JXlajC6W@vger.kernel.org
-X-Gm-Message-State: AB4q+uHET42CxiuUn2KhNErb9GWSs/AkaeHhMJ7LjWkNCeFXZoHfTOi9
-	6OilSvL6fWqy7GtYiJqIpI9tVlOuJp2V4xWLgl+xwlOIy1N8T1gz78H7Y6jACekay+sJUBsG4Id
-	DfFyjG2+f4JT4YEJaiJDw5bAuZwFw7ecf9W1D3uls3v/N+/d9YnFXKTbmMdBwRf74udFgPkGFqg
-	8yT7VnAqKmC0V2JjURizDBORV96aE4qx8HnT1rdfONIAHMulqMpcq6B2r7aWeWISlBAgDHHqmTa
-	0gx73XLMBJzjQ==
-X-Gm-Gg: AZFdTZdni861UqR9B/pmc9pNBdNkSS/XndMFBlJEwLjh2G3UojW4/QPjZp/sHwcwXMj
-	O1lsrn7TJciqxwQIWx4je6MfivzT959z6in/Idzs8en+QaKnw7uSZkxg0jPdHTHjKEe2ZjjnWUa
-	i2jvaXpTUGHgWkMZq9lpwoyjHN1K0lEX3TI2YT2TU9P7vPZi9+90GVghGN3DUkVDm9CxUmdt3va
-	/PPsGIJm8VRKOIF/38lzGIYC0SQ6gogjxOHgBIpSxVSNUJxFzbxHQy25qt2J8n7lvY1IkZtJlOc
-	jWBdvMWbH9ORtflpY0h8h6yVJ+G5f3GurTtzE8beJm0Nzc7lUct51cbenOR886jhj5OflQep6ai
-	DEumWbDUBo7vg8cYmqSNBZvqz5rCvxDO6ttMx55kFPVldC92Q+ddgq+wZZ/mDKy6C9ZbU/6Gi9w
-	aT/j5DDlPtk/IRRDFPAnccYP6svld6KA==
-X-Received: by 2002:a05:622a:1647:b0:560:2965:172 with SMTP id d75a77b69052e-5603dc91459mr7536801cf.10.1797363199507;
-        Tue, 15 Dec 2026 11:33:19 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
-        by smtp-relay.gmail.com with ESMTPS id d75a77b69052e-5603e0816c8sm13691cf.55.2026.12.15.11.33.19
+        bh=NfRjRCGngZ2eayYzjGvWjTExrhDpi9uZVQLsnmmGYvo=;
+        b=hzh/cEGEU1yOAOPkyCC7X+tKZ3ZHQHiRAyMXqi/xWmqQYzJduOMMg2u4NhpfzUPSAN
+         evYw+ZZOMbz74fuXOMXOhzqpQOaqIDtRPJczr978etuebjButS566FVGoF59zqL4hdYt
+         WhupCVflIQu45NZ1qFI5LjpWutGvMhX+i9gky6fQYsbaHGSdWRX3VhFOvE9LR3W/FqTU
+         sQYezjh7eXXyKBdSC+H91GXRj49wxKZrZd5MjXIYi1PIcaN2P5+JsFae1V6MBoLfi8RL
+         t7T+D/6496osNBFFjbg8eeHjElMTXyNwOJFol0yikBpzpZiE2oz5VnkuXtgIXHP0qs+v
+         KvJw==
+X-Forwarded-Encrypted: i=1; AL+hErGQHoskvotlbUIRlLVjRmtoW8/kq1AC3EVHBGdU3S4SvQzvKw9p3loJGCSrDySD5iot3bVwVgiD7z1X@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZnAyWrcYfYQ3wXfUk/NCGhhPwuNWnqWUSsLhtQTKuQTw9b+oW
+	XAbxZLO7RNN69+FOlS4P200nyG/gE3ncnt/A5WO8iFfVDFc5ya9bCRgMsZme6caayglZfJzt1wJ
+	g50GMmgti+sGCGFhfmZjq0dxeHzGnJpcMAVYN4/9/0VzNV6vm7lq5bRtP9LLgwGf3TfWBG4kMOu
+	bSt6dv/joC9YIHM6QcG9e/HAOW6UUny3oL/yC5NMOBPkiEPIKSJpP5pYHxI8SizU41kKv2Ze//E
+	izTPDE0UQ0sLw==
+X-Gm-Gg: AZFdTZeVKJzTIaNGLTtpLFJhy6PSXowXlLPyQJQ0pSsM5SJ+bQ0jiJXLTu51pZKdNS9
+	2sswapFu3J2wnTLinAzDLBKkgkY8sY1aVhVNpIUmCZ5lJtO0g/AnCj3c8Miw4R+5Y5K0gpXQLoX
+	VzPzXiONCwU6ON5LZDHoT9ZIaqQbc8ngK0EQiuP/udYxCw8JeCZ2R2OX2EU4OTdZNwp33nygUjo
+	CX6+KkoCXbdRssxKs6twdEBx4FQpwRFIglaZieiBlphUgN3xlJBJ5+8ay9MX6Gnpk5Vu7BOAM5l
+	05t/g1nlIPAzPkEaK9Hg39SwYtb5YRImJyd+jXufGu1rPE3q3kRvzsp+qVyZNY7HBQHQHnunyya
+	Y8d+TkgX9E7ktYC+OrI7nd8mSHfjphvz2RCcbsiOs9Xc5ih9OOxaQmCus
+X-Received: by 2002:a17:90b:4b06:b0:3ac:9ad9:6afe with SMTP id 98e67ed59e1d1-3b9460800cbmr278052a91.39.1797363475580;
+        Tue, 15 Dec 2026 11:37:55 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9350da9b8sm1184992a91.7.2026.12.15.11.37.55
         for <linux-rdma@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 15 Dec 2026 11:33:19 -0800 (PST)
+        Tue, 15 Dec 2026 11:37:55 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6b9095eeb5bso983325a12.0
-        for <linux-rdma@vger.kernel.org>; Tue, 15 Dec 2026 11:33:18 -0800 (PST)
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c5613042970so88039166b.0
+        for <linux-rdma@vger.kernel.org>; Tue, 15 Dec 2026 11:37:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797363198; x=1797967998; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797363473; x=1797968273; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vLfdo88dDE+8KXfCzQTiyUfIDHBhSfMsDeCW3rv3nKA=;
-        b=Jcdn4cwuJXrF6ERf8ClU+6dt/CIWvVK3VJRzc8Sj/chcz35tEejedb/4ZNDck8KYeU
-         n/dmGrWRvUnWE859PDUnbijM140OmUWL+5BkSkMqYoNddPDScFdMCcIy6no5YFahnoAj
-         dok1HkHgc1cknbto9Gwxju8fFLwI7+zWYqa8M=
-X-Forwarded-Encrypted: i=1; AL+hErG0OP6QVqOc8Y5WXBbqIIgDl0dx0tfXrokNo/lhNI4UddwkUs0WOYOoLnBLN9q/7sXDjrSMGJUTLiSy@vger.kernel.org
-X-Received: by 2002:a17:907:72cf:b0:c56:7041:d516 with SMTP id a640c23a62f3a-c567041d705mr31817866b.13.1797363197854;
-        Tue, 15 Dec 2026 11:33:17 -0800 (PST)
-X-Received: by 2002:a17:907:72cf:b0:c56:7041:d516 with SMTP id
- a640c23a62f3a-c567041d705mr31816266b.13.1797363197428; Tue, 15 Dec 2026
- 11:33:17 -0800 (PST)
+        bh=NfRjRCGngZ2eayYzjGvWjTExrhDpi9uZVQLsnmmGYvo=;
+        b=fXQzN2U7kGh1wUQY/+Ow2s3k5pvAcI40NCJ5A1+Y9zoxP7y4ngU7lYCo1HtuAT2l3F
+         QzH3Bl+fDb4NSOzPccOdKXjNqLU03Xvff3+5fWcT+1EszKfUk3ve/Z8Omc2BN275lFMA
+         p0XhtQgD3yvaKSn0/Laf85PPvqCfdzaaeVyPA=
+X-Forwarded-Encrypted: i=1; AL+hErEiWdGJA9NuXTcnKn3nOlyecfW8+z2oPr12lqM1zOnRmAL5YYEH7OkqO90ZkfgSTBZBLWYpVM7RWmWF@vger.kernel.org
+X-Received: by 2002:a17:907:8691:b0:c56:6eb3:e083 with SMTP id a640c23a62f3a-c566eb3e192mr41264366b.17.1797363473320;
+        Tue, 15 Dec 2026 11:37:53 -0800 (PST)
+X-Received: by 2002:a17:907:8691:b0:c56:6eb3:e083 with SMTP id
+ a640c23a62f3a-c566eb3e192mr41262666b.17.1797363472836; Tue, 15 Dec 2026
+ 11:37:52 -0800 (PST)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -99,47 +98,51 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261109-uet-ib-core-v3-0-3e7e7ffed2e9@broadcom.com>
- <20261109-uet-ib-core-v3-3-3e7e7ffed2e9@broadcom.com> <20261116143818.GB34010@dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com>
-In-Reply-To: <20261116143818.GB34010@dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com>
+ <20261109-uet-ib-core-v3-4-3e7e7ffed2e9@broadcom.com> <20261116144105.GC34010@dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com>
+In-Reply-To: <20261116144105.GC34010@dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com>
 From: Eric Davis <eric.davis@broadcom.com>
-Date: Tue, 15 Dec 2026 11:32:49 -0800
-X-Gm-Features: Aa3M54opjybysn_W7xoYPxqQ_Yj8eJziEBX_7Qv9Q10SpupIG6z4gkyv6ZfowmM
-Message-ID: <CAMouMYKXK=u+9LO4Maw3hbpNMSEBxnsTb7W=bNwZFEKnWZ+h6Q@mail.gmail.com>
-Subject: Re: [PATCH rdma-next v3 03/13] RDMA/core: report the reliable
- unconnected device capabilities
+Date: Tue, 15 Dec 2026 11:37:24 -0800
+X-Gm-Features: Aa3M54qamctzJspKfNM5NDpZPsrwFpu72_PJFihwULG3kbGLbnNn8-CZGfNgQT4
+Message-ID: <CAMouMYJc7Zy4vjdpj5cpcTRb71ZdwMsMfeUet77ek4+ufRp=Kw@mail.gmail.com>
+Subject: Re: [PATCH rdma-next v3 04/13] RDMA/core: add the reliable
+ unconnected queue pair type
 To: Michael Margolin <mrgolin@amazon.com>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000f717830662b13af3"
+	boundary="0000000000006267e50662b14b94"
 
---000000000000f717830662b13af3
+--0000000000006267e50662b14b94
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 16, 2026 at 6:38=E2=80=AFAM Michael Margolin <mrgolin@amazon.co=
+On Mon, Nov 16, 2026 at 6:41=E2=80=AFAM Michael Margolin <mrgolin@amazon.co=
 m> wrote:
-> Does RU have to imply jobs? Leaving out the job ops works fine: the objec=
-ts disappear and alloc_job
-> returns EOPNOTSUPP. The only way userspace can tell is max_job_ids =3D=3D=
- 0, though.
->
-> Would a separate cap bit for jobs make sense, so IB_UVERBS_DEVICE_RU mean=
-s just the QP type?
+> The QPN checks here, and the EADDRINUSE on a duplicate RU QPN, seem to ex=
+ist only because restrack
+> keys QPs by their number. The nldev LQPN get and counter bind could find =
+a QP by number and port
+> without that key. Would allocating QP IDs like other objects work? Duplic=
+ate RU QPNs would still
+> need some way to tell them apart in nldev, but that seems separate from t=
+he QPN layout.
 
-No, RU doesn't have to imply jobs. I'd rather not add another bit
-though. "max_job_ids =3D=3D 0" already says the device has no jobs, the sam=
-e
-way "max_srq =3D=3D 0" says there are no SRQs. In v4 I'll fix the comment s=
-o
-IB_UVERBS_DEVICE_RU means just the QP type, and say that jobs are
-reported by max_job_ids.
+Yes, that works. For v4 an RU QP gets its restrack ID allocated like
+other objects, from a range IB QPNs never use. All other QP types stay
+keyed by QPN so nothing changes for them. That drops the QPN checks and
+the -EADDRINUSE, and duplicate RU QPNs are allowed. This matters for UET
+since a node can host ranks from more than one job, and relative QPNs
+repeat across jobs.
+
+nldev will still report the QPN as LQPN. A lookup by LQPN tries the QPN
+first, then searches RU QPs by QPN and port. If more than one RU QP
+matches it returns -ENOTUNIQ.
 
 Thanks,
 - eric
 
---000000000000f717830662b13af3
+--0000000000006267e50662b14b94
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -232,13 +235,13 @@ ZMEsct9jQXibihTD7z9wLTIkXqOHumCc6f53zhsQCRofr8m7Tm0YrckGCHd0BowU12A6oVax5xEQ
 6j1hyszkhFPrlLKAlaFU7VuIwlcjKvN9XYrmOfXfTnYoVV6f1IDwhgbtJNlKnJksqoCzfsbAVd0e
 usA704DOznTCfAYJqjGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAXBgNVBAoTEEdsb2Jh
 bFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1FIENBIDIwMjMCDFfq
-Ldxf930IzIe8izANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQgqD+0+Eniv+aP2gb3
-BLEN86jvG4UsSLwPz9PRjT3NdG8wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0B
-CQUxDxcNMjYxMjE1MTkzMzE4WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgB
+Ldxf930IzIe8izANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQgETkl+foSWE1quK+O
+T5rx/oaA5LrZAtJl/bHqW876pdcwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0B
+CQUxDxcNMjYxMjE1MTkzNzUzWjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgB
 ZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzALBglghkgBZQMEAgEw
-DQYJKoZIhvcNAQEBBQAEggEAt91jP14jagdYotlPvQAHzV/OIur8vVEUCF9sltHB9VB32dVWkBwK
-5s4Wzp2Thf5SDQC6ew7p6IymVUeE+9k54KSvKdKvqvuEPZGaUmlENH3TgYacEZHru+6yC3UgnAVA
-rMM/pmE0l6nxdj5hMvgYtwof6mpenRS390b9A/sFGwUQoqQB727YPAbARB2Ry9B8AINMi3GZiBNM
-IcDa6YiUTXzTYSW5D1kjMDoEW931dyNSYURhyhbPA5F+UxlCEtz8dJfLIwKGS5GURuvQBtGjs2a5
-ApRbXtChhu1Zk2scmSHoWA44gzXhg6erZM0trywUrnPwnxreYKF/6P82y/Ljfg==
---000000000000f717830662b13af3--
+DQYJKoZIhvcNAQEBBQAEggEAVhUdOfppJQ4XSspyT3pVdTzt5aj5hxWYfijFKohYPbRp5w0uIIdU
+W5KVlhbX4RVb64Z5n4/9BLLQw7Vv6xB7rWpTqabJzUG0+Z6mfe+NRith90pC1nhBSqJeZ9WpsnKR
+GYusKuvy7K1pBJqsnIUFWTt94czb6wVJjY1qUJIzT2k4jfgeeBh38z1oEqxJdHyZdq5AHtBZPmB9
+quQJIVG77J0ytq5ApHxicO+X2CUTQH7DF7c0nuzPIh8JILa0qrORMLGEV4cb9pPspFkhe4W2XCTh
+SmmopOVMav/Jq/6gjBMovrsNoRzuJezGePugukcpDJ2yKGMFu8jxpRPJbUViww==
+--0000000000006267e50662b14b94--
