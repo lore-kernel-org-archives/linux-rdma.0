@@ -1,58 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452484;
-	b=wnHHorUJ+uP7Y6G8XLh19Uw/lpR0al69IoNPQYl2PIhLWk5Nmqvcl0gHfubQq9lMSRk6
-	 exRMymVHYqQ52dB1v9ow+sreQ23NBt3tA7mGRnrnrNTr2SW3C4vjsl96s/xCw7dAnvS4+
-	 hgh0emCUy6KLA44e9PlnyroYJK+On5vpnAFHF0bkaSkdrpMosXf4K1+xQivA2WoGzLl8C
-	 IyvoZs93fGmXr6H9JLt+FEu2LBSMbVtpKD7SA4VFBAUNUfyTqG4VkycJTkdOAA4y3AU9C
-	 4t1+aCpNUTRxOARrpKXjBXHUYR/lh7mht5rJ+FmODbjvQ6vk9woWcn9YhMKKof3x0UA==
+	t=1797454451;
+	b=otxriIrMo9fssEsvpY7FqEz5fz2XirDqAIvtDQCG3Wle3m9PgTeGegdeM3Za4Tv7iC2s
+	 uqIPjipp0mjoSmxpYpm8eu6snHSfHnJmkU8MmzGfLKT9MutUnUN9xTyCYm9YBZeu+MJB/
+	 vCT1PAPhyXKRitAAE7j6qs004qKq4FeikxBZkpT91erCETT/KtAH1iQUv+WXQV1hIgz5G
+	 Y3XN/NJa7uSK7CkFRXdT/IVp7ilvT7I6cSYWT2CJG5t3y89ABiTmSSuO84MMTdeZXfGcH
+	 xhbzFoCo9tCTPxX7B6zuU6D1q+DOUkGyxdNhNrJeMur6vNa/mhoQgfD1k9FD+MNZ8ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452484;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=yaFxR2kNSTK/OMmPJPdvhbjSQnmuNlK+GB6MTV0GQpk=;
-	b=XcYwBmjmfxk+b9rWRBrWDOqIlVQcWH12fbZTyUzEFYdBxYRd3u8fCUmzq0Ec15V0Yz+5
-	 4GtpoIPuX+i2OZh2Cg+UG+pmKWfIkjq+riUyTZwvJnJILGrvVCEm68nYGoxTDUOIEtg+d
-	 LTj5SGRICS00Gij4YxdtI31nibx9MX4kO7pIvPETIp/LxuoBnewWk17348BiRhkfsc+kB
-	 HewnX0G6bkWghJA/vQekQMajuFQSLNBq99HmRbONrC8v+FIOhGnA1RqfTzSBEEB1UIDRs
-	 SVZv9JNfJyjvpCwQ9tjtWw/VMhzV5pF03WhhqFy0f8ewSuPVSCwBARJjN+aRQtQkRjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454451;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gqBe0d/0r+bdMH+qUZwCsfUNPVDnFcz3Ycvs2s7Zf8Q=;
+	b=w1KrfSUwQFypwCijaHgvNEb4FndZVTXmyP+M47Bic/r4M9LleKzH8gFZ2ARFHBi72+nd
+	 r1r2mSFVYI2qaJ8ubcL7kKs8f3oOmwQx5Cx3EIYzftftMDDlp2Zl9FT1ogin42JydxDV4
+	 io6NFr9/kboqfj0AB8iC9NCkc92M22glAJr3J9+cZ9z9saSI3dztpsEvCKc9Z34WGVSFz
+	 2ibR4jppC3+RfcUOXDlVmRAiU26MPOmd8+qtUZS8/s5dG/t+uFxrZbpWkPz2ZrGzkDaDX
+	 SdyCna7JEPDX9EqeN8YwHbPLegewVedwO9MGqTYe8Dsl/QKutjyN81GDY3tM39mDsiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zmzdr27C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6EEvOzY;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C7460A2617;
-	Wed, 16 Dec 2026 20:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F16606A69D
+	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 20:54:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66F16606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zmzdr27C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5E041F01577;
-	Wed, 16 Dec 2026 20:21:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797452484;
-	bh=yaFxR2kNSTK/OMmPJPdvhbjSQnmuNlK+GB6MTV0GQpk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Zmzdr27C419BhoKJmZinv97uEIQq/px6NV1nl1pVGEob6VY+Axafo4TbCzJNeSzgF
-	 deynKE5bwPIO+CpVqH7FRuBP4M9mC+vsWca403LedypwNGRNr6IiC9Z2GjnYRnQtE9
-	 z0gEL9eifpxqKy7RirGvgvVKJbXAveweq6NvVA4ng07kLBzXq2VtP0MLTB3RtWgHmy
-	 m4lQnEphP7F3yd9+YoquthDIq4ngrAEXdL+tpNnJ6U4ZOGd0G5JUJkQO0VpU1dKhen
-	 MwKByMPKphtEdIqFLXXk/aPNzclv255laGN8Lbhs7XY3byTcRVeMsj2ta/Ohq6car0
-	 mrPsQbJVzo7TA==
-Subject: Re: [PATCH] net/mlx5e: Hash aRFS-steered packets like RSS
-From: netdev-bot+sashiko@kernel.org
-To: mkhalfella@purestorage.com
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, leon@kernel.org, mbloch@nvidia.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Wed, 16 Dec 2026 20:21:23 +0000
-Message-ID: <179745248317.3136.496094221873462193@kernel.org>
-In-Reply-To: <20261215195256.4123856-1-mkhalfella@purestorage.com>
-References: <20261215195256.4123856-1-mkhalfella@purestorage.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6EEvOzY
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94960131b30so9421085a.0
+        for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 12:54:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797454450; x=1798059250; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gqBe0d/0r+bdMH+qUZwCsfUNPVDnFcz3Ycvs2s7Zf8Q=;
+        b=K6EEvOzYcUlFI/jknUBeCQah4rB1c/A1iJuG3zjwFjxx4K8/Flcs3nqJqhC+S+XWL2
+         WWZvaA7Y40XDJ6VbaY2fbY3A1vo4yU0OJizuehK8m/bJAFD4cWhi+V+G6yVmcTxQt1PA
+         LfIKoqOsRwPJoVfj67k6uy6tCJl7i1OUYgxfYAIAgYWBC0hehLPeDLeCyHHl8G9Qygjn
+         M0rG8c/wkY8MASSdHq2/p/6ctT90hGQs2u4p2D1P7JxKzHlv+/QcLxIkzcj/DZaZdK42
+         n0UQ6iXI8wUGoVKSUldFJKLy4x9UcTh0se5wvWXlga2givWQ/b6+/mCwF20cK395Vecp
+         WJ6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797454450; x=1798059250;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gqBe0d/0r+bdMH+qUZwCsfUNPVDnFcz3Ycvs2s7Zf8Q=;
+        b=0y8PEreTpJVpoy6sp5S4ubF7wgQLZU4hxH4VecS1GJpm47WnM83o0WdJPfKY6SCnhi
+         Loq6jV1X8QBR/o6qyENHpskN0pzp78aPBQ++jazbvOJ0nHNrIXCz6LxzHOwgzu7IarBP
+         sMHgEy52cZfqqXI5A1TzFtHEM5f8X6terxJfvxvRl8tx6GljplM9JbxLpKtkIFgySeou
+         uwgX/2FajhVeMQSgUcq+6Ix5D60cg2bhCzAUuJmTlThqDyNnnTDXlTnT7qVUB36rfHbQ
+         5t2KZ98vGatBWuCB66hKAWotFFjNi4/kVjaQkCiu29hvC6tpbr4X5zQMEWJ1SfVEf7nQ
+         mLMQ==
+X-Gm-Message-State: AB4q+uFu1Pu/kCvNvACQIAfC8D1Xlm++pkNpapdWP5QSobOF/RtoIITn
+	kCezX5CV/SxxCRuBnK5awStobtO+XFVaWmQb4yaylzehfdRIBWwZ1Er7
+X-Gm-Gg: AZFdTZfY96zqTy4gC9Qi7DaKgKIh8wIZaYrPgh8PIEG5ZT9lNypiIDBNiw+SE+itFha
+	kaSwDsp4Og6LNnrcySYO3BkfSm17mX2FpSbV+eTrrfeQLXeMAImZqVTsEy7fwJVLuIVozfOPwzI
+	QUCX7tclZKv/hXIhJO4Gmyx7NWS4pP0ws0wRFVqnbXpMI8omOHvW6QeJ9uy/Mx73jmeESvjOl+1
+	/3VACXqFdM2jBSWsrm8EoGCQa+np4Kg5MJrJokZnNMowuhagiP3rmYrv1JfYO512QKbtfeMsX6m
+	R/ftBpd60PdWJdDbBj+npgk3iW0yPAJrfRz7xPmQql2vj2CGFGXUbZ8FfEsrCwxhSI2Mn1t2Wtq
+	pMrlDhMPPx8FSf5IYr+mDe6wyAkYETqG/5LA5xyHMoP7JuZLf0fGGUkS4/S+gQUyVS6+wjhgCQv
+	YC2WL9l/3xgLcSaJCktTBVBCSM6e4QI+0/CJgGjFIReCPprH2Ma/RhpzZOalhNz7cpnZOuGOF+y
+	KUEd+hLpj7N8OebwOHNTqTCWOBR7h/vBWsfCRJ+UFpL+s5p5o+GKIPBZiN2VQCNBQbI73mnNii8
+	xuNbTnq6m5g6Me3hco/HFIihcKWkoiIL5eYjO9vuBqI4Ve3cSV22uZDa6pjgjZ7v743T+b6fvGA
+	jteN83oER7SslzvZqVK790qhKwWPfA8gLDYBFzT0w6z0qBsGiDgy4HmJR
+X-Received: by 2002:a05:620a:414f:b0:94e:49e3:9ef0 with SMTP id af79cd13be357-94e4a034aaemr319054785a.63.1797454450342;
+        Wed, 16 Dec 2026 12:54:10 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e64f7bfsm264306085a.23.2026.12.16.12.54.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 12:54:09 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH rdma-next v2] RDMA/core: Use the local IPv4 address for RoCE GIDs
+Date: Wed, 16 Dec 2026 12:54:05 -0800
+Message-Id: <20261216205405.60391-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -62,241 +96,89 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+roce_gid_mgmt takes the IPv4 address of a GID from ifa_address.  For
+an address with a peer address, ifa_address is the peer and ifa_local
+is the address of the interface:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+  # ip addr add 10.9.0.1 peer 10.9.0.2 dev veth0
+  # cat /sys/class/infiniband/rxe0/ports/1/gids/1
+  0000:0000:0000:0000:0000:ffff:0a09:0002
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The GID table then holds the address of the other host and not the
+local one.  rdma_bind_addr() to the local address fails with -ENODEV
+and rdma_resolve_addr() ends in RDMA_CM_EVENT_ADDR_ERROR.
 
-- [Medium] When CONFIG_MLX5_EN_ARFS is enabled, mlx5e_init_nic_rx() sets
-  MLX5E_RX_RES_FEATURE_ARFS from the Kconfig option alone.
-- [Low] mlx5e_get_pf_num_tirs() now adds MLX5E_RX_RES_NUM_ARFS_TT (4)
-  TIRs per channel to the PF reservation whenever CONFIG_MLX5_EN_ARFS is…
-- [Low] mlx5e_rx_res_rss_set_rxfh() and
-  mlx5e_rx_res_rss_set_hash_fields() call…
-- [Low] The commit message describes a long-standing, user-visible
-  defect: aRFS rules for steered mlx5e flows are repeatedly expired and…
+Use ifa_local, both when the addresses of a net device are listed and
+when an address is added or removed.  Without a peer address the two
+fields are equal.
 
---
+Several addresses of a net device can have the same local address:
+10.9.0.1/24 and 10.9.0.1/16, and now also 10.9.0.1/24 and 10.9.0.1
+peer 10.9.0.2.  They share one GID, and removing one of them deleted
+it.  Keep the GID until the last of them is removed.
 
-net/mlx5e: Hash aRFS-steered packets like RSS
+Fixes: 03db3a2d81e6 ("IB/core: Add RoCE GID table management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+v2: keep the GID while another address of the net device has the same
+local address. With v1, deleting "10.9.0.1 peer 10.9.0.2" beside
+10.9.0.1/24 removed the GID of 10.9.0.1 (found by the Sashiko review).
+The same loss with 10.9.0.1/24 and 10.9.0.1/16 is older and is fixed
+too. Rebased on for-next (00beefb7c437).
+v1: https://lore.kernel.org/r/20261216035309.96056-1-evanfengff@gmail.com
 
-This commit adds aRFS TIRs, one per channel and per aRFS traffic type.
-Each one points to the channel's direct RQT but hashes like the default
-RSS context. aRFS rules now point at these TIRs, so steered packets keep
-the same skb->hash they had on the RSS path. The new TIRs follow changes
-to the RSS key, hash function, symmetric setting and hash fields, and to
-LRO, and they are counted in mlx5e_get_pf_num_tirs().
+Tested in QEMU (arm64) with rxe on a veth pair. 57 steps add and delete
+addresses (with and without a peer, the same local address two and
+three times in every order of deleting, secondaries, VLAN, macvlan,
+bridge and bond above, MAC change, link down and up, scan at
+registration) and compare the IPv4 GIDs with the local addresses: the
+base is right in 19, v1 in 46, v2 in 57, and no step that is right on
+the base is wrong with v2. rping over a peer address fails on the base
+and works with v2. KASAN, lockdep and kmemleak: no report.
+irdma, cxgb4 and usnic read ifa_address in their own code: not touched,
+no hardware here.
+Found and written with the help of an AI coding assistant.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-> index 8520394705448..efba2d1bf53ec 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+ drivers/infiniband/core/roce_gid_mgmt.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-[ ... ]
+diff --git a/drivers/infiniband/core/roce_gid_mgmt.c b/drivers/infiniband/core/roce_gid_mgmt.c
+index 59a504b648d5..b57337541b35 100644
+--- a/drivers/infiniband/core/roce_gid_mgmt.c
++++ b/drivers/infiniband/core/roce_gid_mgmt.c
+@@ -398,7 +398,7 @@ static void enum_netdev_ipv4_ips(struct ib_device *ib_dev,
+ 			continue;
+ 
+ 		entry->ip.sin_family = AF_INET;
+-		entry->ip.sin_addr.s_addr = ifa->ifa_address;
++		entry->ip.sin_addr.s_addr = ifa->ifa_local;
+ 		list_add_tail(&entry->list, &sin_list);
+ 	}
+ 
+@@ -921,9 +921,17 @@ static int inetaddr_event(struct notifier_block *this, unsigned long event,
+ 	struct sockaddr_in	in;
+ 	struct net_device	*ndev;
+ 	struct in_ifaddr	*ifa = ptr;
++	struct in_ifaddr	*other;
++
++	if (event == NETDEV_DOWN) {
++		in_dev_for_each_ifa_rtnl(other, ifa->ifa_dev) {
++			if (other->ifa_local == ifa->ifa_local)
++				return NOTIFY_DONE;
++		}
++	}
+ 
+ 	in.sin_family = AF_INET;
+-	in.sin_addr.s_addr = ifa->ifa_address;
++	in.sin_addr.s_addr = ifa->ifa_local;
+ 	ndev = ifa->ifa_dev->dev;
+ 
+ 	return addr_event(this, event, (struct sockaddr *)&in, ndev);
 
-> @@ -261,8 +328,15 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
->  	if (!rss)
->  		return -ENOENT;
->  
-> -	return mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
-> -				  res->rss_rqns, vhca_ids, res->rss_nch);
-> +	err = mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
-> +				 res->rss_rqns, vhca_ids, res->rss_nch);
-> +	if (err || rss_idx != 0 || !(key || hfunc || symmetric))
-> +		return err;
-> +
-> +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
-> +	for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++)
-> +		mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
-> +	return 0;
->  }
-
-[ ... ]
-
-> @@ -292,7 +367,13 @@ int mlx5e_rx_res_rss_set_hash_fields(struct mlx5e_rx_res *res, u32 rss_idx,
->  	if (!rss)
->  		return -ENOENT;
->  
-> -	return mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
-> +	err = mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
-> +	if (err || rss_idx != 0)
-> +		return err;
-> +
-> +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
-> +	mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
-> +	return 0;
->  }
-
-[Severity: Low]
-Should the return value of mlx5e_rx_res_arfs_tirs_update_hash() be passed
-back to the caller here and in mlx5e_rx_res_rss_set_rxfh() above?
-
-Both callers ignore it and return 0. As a result, ethtool -X and ethtool
--N rx-flow-hash report success even when the aRFS TIRs were not updated.
-
-mlx5e_rx_res_arfs_tirs_update_hash() can fail in two ways. The first is
-a builder allocation failure:
-
-    builder = mlx5e_tir_builder_alloc(true);
-    if (!builder)
-        return -ENOMEM;
-
-This returns without a warning, and no aRFS TIR is updated.
-
-The second is an mlx5e_tir_modify() failure on one channel. The loop
-keeps going, so some channels end up with the new key, hfunc, symmetric
-setting or fields, and others keep the old ones.
-
-In mlx5e_rx_res_rss_set_hash_fields(), mlx5e_rss_set_hash_fields() has
-already committed rss->rx_hash_fields[tt] and the indirect (and inner)
-TIRs. Nothing rolls those back if the aRFS update fails.
-
-Would the affected channels then hash differently from the RSS TIRs? That
-would bring back the skb->hash mismatch and the rule add/expire churn this
-patch is meant to fix.
-
-The existing mlx5e_rss_set_rxfh() also ignores the return value of
-mlx5e_rss_update_tirs(), so this matches the local convention. The new
-comment, however, says the TIRs are kept in sync.
-
-[ ... ]
-
-> @@ -516,12 +666,18 @@ mlx5e_rx_res_create(struct mlx5_core_dev *mdev, enum mlx5e_rx_res_features featu
->  	if (err)
->  		goto err_rss_destroy;
->  
-> -	err = mlx5e_rx_res_ptp_init(res);
-> +	err = mlx5e_rx_res_arfs_tirs_init(res);
->  	if (err)
->  		goto err_channels_destroy;
-
-[Severity: Medium]
-Should a failure to create these optional aRFS TIRs make
-mlx5e_rx_res_create() fail?
-
-mlx5e_init_nic_rx() sets MLX5E_RX_RES_FEATURE_ARFS based only on the
-Kconfig option:
-
-    if (IS_ENABLED(CONFIG_MLX5_EN_ARFS))
-        features |= MLX5E_RX_RES_FEATURE_ARFS;
-
-So mlx5e_rx_res_arfs_tirs_init() creates 4 * max_nch extra TIRs up front,
-which is up to 1024 with MLX5E_MAX_NUM_CHANNELS = 256. This happens
-whether or not the device can do aRFS.
-
-mlx5e_build_nic_netdev() only adds NETIF_F_NTUPLE to hw_features when
-flow_modify_en, modify_root, identified_miss_table_mode and
-flow_table_modify are all supported. NTUPLE is also off by default, and
-it is removed from hw_features again if aRFS table creation fails.
-
-In addition, mlx5e_get_max_num_channels() does not limit the NIC
-profile's max_nch by log_max_tir.
-
-Suppose one of these CREATE_TIR commands fails, for example because a VF
-or SF hits its TIR limit, or because of a firmware error:
-
-mlx5e_init_nic_rx()
-  mlx5e_rx_res_create()
-    mlx5e_rx_res_arfs_tirs_init()
-      mlx5e_tir_init() fails
-    goto err_channels_destroy
-
-The NIC netdev then fails to come up, where it loaded fine before this
-patch.
-
-mlx5e_rx_res_get_tirn_arfs() already falls back to the direct TIR when
-the feature bit is clear. Could init clear MLX5E_RX_RES_FEATURE_ARFS and
-continue instead? Alternatively, could the feature be set only when the
-flow table caps allow NTUPLE?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
-> index 6baffc76de3a0..f66419411a57d 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
-
-[ ... ]
-
-> @@ -588,7 +600,9 @@ static struct mlx5_flow_handle *arfs_add_rule(struct mlx5e_priv *priv,
->  		       16);
->  	}
->  	dest.type = MLX5_FLOW_DESTINATION_TYPE_TIR;
-> -	dest.tir_num = mlx5e_rx_res_get_tirn_direct(priv->rx_res, arfs_rule->rxq);
-> +	tt = arfs_get_tt(arfs_table - arfs->arfs_tables);
-> +	dest.tir_num = mlx5e_rx_res_get_tirn_arfs(priv->rx_res,
-> +						  arfs_rule->rxq, tt);
-
-[Severity: Low]
-This isn't a bug, but the commit message describes a long-standing,
-user-visible defect: aRFS rules point at the direct TIR, which hashes
-with INVERTED_XOR8 and no hash fields. The patch has no Fixes: tag.
-
-Is this meant for net or net-next? If it is a fix, should it carry a
-Fixes: tag for the commit that first pointed aRFS rules at the direct
-TIR?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> index 30f1eaba06a11..0d06c2ab9fd7c 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-
-[ ... ]
-
-> @@ -6375,11 +6377,17 @@ mlx5e_calc_max_nch(struct mlx5_core_dev *mdev, struct net_device *netdev,
->  
->  int mlx5e_get_pf_num_tirs(struct mlx5_core_dev *mdev)
->  {
-> -	/* Indirect TIRS: 2 sets of TTCs (inner + outer steering)
-> -	 * and 1 set of direct TIRS
-> +	int nch = mlx5e_profile_max_num_channels(mdev, &mlx5e_nic_profile);
-> +	int tirs_per_ch = 1;
-> +
-> +	/* Indirect TIRS: 2 sets of TTCs (inner + outer steering).
-> +	 * Per channel: 1 direct TIR and, with aRFS, 1 aRFS TIR per aRFS
-> +	 * traffic type.
->  	 */
-> -	return 2 * MLX5E_NUM_INDIR_TIRS
-> -		+ mlx5e_profile_max_num_channels(mdev, &mlx5e_nic_profile);
-> +	if (IS_ENABLED(CONFIG_MLX5_EN_ARFS))
-> +		tirs_per_ch += MLX5E_RX_RES_NUM_ARFS_TT;
-> +
-> +	return 2 * MLX5E_NUM_INDIR_TIRS + tirs_per_ch * nch;
->  }
-
-[Severity: Low]
-Does this reserve aRFS TIRs in the only mode where this budget is read,
-even though none are created there?
-
-The only user of mlx5e_get_pf_num_tirs() is mlx5e_rep_max_nch_limit():
-
-    return (max_tir_num - mlx5e_get_pf_num_tirs(mdev)
-        - (num_vports * REP_NUM_INDIR_TIRS)) / num_vports;
-
-That function only runs when representors exist, which means switchdev
-mode.
-
-In switchdev mode the PF runs the uplink rep profile.
-mlx5e_init_ul_rep_rx()->mlx5e_init_rep_rx() creates the rx_res with
-features set to 0:
-
-    priv->rx_res = mlx5e_rx_res_create(priv->mdev, 0, priv->max_nch,
-
-So MLX5E_RX_RES_FEATURE_ARFS is never set, and no aRFS TIRs are created.
-NTUPLE is also disabled in switchdev mode.
-
-The budget therefore reserves up to 4 * nch TIRs that never exist. When
-the TIR budget is the limiting factor, each representor's channel limit
-drops by roughly 4 * nch / num_vports.
-
+base-commit: 00beefb7c43778cdada3dd1162fa31d86263ade0
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215195256.4123856-1-mkhalfella%40purestorage.com
+2.39.3 (Apple Git-146)
+
