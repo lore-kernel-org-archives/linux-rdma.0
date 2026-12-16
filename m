@@ -1,81 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406610;
-	b=hkmOae3FNFrP6N1iumKTIknMAxgDNEx3oJLRSRTlWE7Q68rhZ4uKEdPACsR3/1Voyrga
-	 3xasBz1t4srhMJTcQemAlKt3Y5/X1JYmKqvkKWpvqOGfreyApKBXiwjFpKSRUpEgImFJg
-	 6N3cXqV5u+To4KOAPdcCtsEBIiohxyeJ3BQMS/hBzwngXYFQbNz5LOmzsgBakezjDABs3
-	 DaynAAPaQw+X7avIRhES1MzeUv5rJsWXArFRiUSwgTX+uyiv6m0u9y0107Rv2eeKAc5iC
-	 9aoQwsY6RfI8SquZTjGyjC9rOaEwR4ckezEpPVI5gZfAGv1IXw+2DKLyd+ukliBdW2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406610;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=HDJJCMDPsK/Vdhlppo99iV1Qdhn/W3X3sPmdGVm8D8Y=;
-	b=fwgN+XzCvIZNdaxE0rJNcX93mc2kA5ERrugGNopVeYm6C6ENRFB9Kbc7536FkFFlbW7b
-	 gwnSzvh616VDlKE/YXmmBnMqofSBTlIKvctFgE0HMYNesqqE5APaXChj2d7xU3+QyVaZ1
-	 voKw5yXhuYohnyDS4sSMJ59UsZrIkttaovZf81tUqcV4T3BMxClWwmtbC6+u/jkeX2E3b
-	 shrDq0tMSjSjyZJ9QSfod7qOM+6HSD3NTfd1Rpn1R0qzrK9IIOo8z7FyEjQhMmclCFsX2
-	 fCnsfYoh+ORdXGb85yMYlSujzhy4dslR3IjoXyBOBwPAwpXD/HPsDP4T5myfMyebW/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WYbmOcIO;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.34
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797409513;
+	b=UcLXUKnQpplfVstUo5wWHgTNFlpXqJLtTBELxMBnGgg5z4LmgPTW8bZZICrB1UXwSlNe
+	 66l9CpdMGL+ID3xUobjONL0JMvXtqYBHLfBQ1DhZyT5+wkAuNXF//ZY+qTR50OhQMMDls
+	 bEAOrvCXwjQpzvEBVuxd05uJ8rBU21uVICvqVgy2FYxpRYtmljKLCJberxbNkvynUdLsp
+	 KqITI5xlYrFONaVxrlTwDGF7TIzEIydudA5C4sfnshxGqTceorVkgnkhq4alPssRVk+dH
+	 XL4yY4awGZiEHAuspvA2Q+F3JtotrGKpVG+3dvRaErc+PPlqo9KrfnPwd38s/3SEZ3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409513;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VCSTmBjsRRn6sZN8akheAblGaRPtd+RdcnkFiX8pbxs=;
+	b=yirdPcS+rFWyOjkPIAryreUvz9SMWPKXZ7nd7AgqoW6zxy8G0XQb5S/rc/SiW/xTfsKM
+	 C0SFFfLCCo/ChxWCvb9bij4vWz4jGZzmXlkNyhtTVK6stu6T9oclqjOczapWmMjzMeEi1
+	 g2RpNab+1PJ9JrPVRXjntJRQyS6GOg7UgEjfT+Ulj8kny1CVv8kotSkfrPXpuKRF6vsZ5
+	 9uJKCRBs6DIAcTox1HVQAuSqbTW/QI5EbvD6CYbFRQNSGPhrSMEpJFHSDRffyvQl9hira
+	 YpUZGAmfoSNsvDHT1t/zDInIE8z76R3P0JRJ3Qu/UsJ07nBKmoC9ZaSdu6Ec7dIQEqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NzUKScJb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.34
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013034.outbound.protection.outlook.com [40.107.201.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6E3606A31D;
-	Wed, 16 Dec 2026 07:36:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F6E3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F86C606A31F;
+	Wed, 16 Dec 2026 08:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F86C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WYbmOcIO
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG208kp2334988;
-	Wed, 16 Dec 2026 07:36:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=HDJJCM
-	DPsK/Vdhlppo99iV1Qdhn/W3X3sPmdGVm8D8Y=; b=WYbmOcIOoCP0h46saGkGSd
-	g7Z/bVuwjZPhMGUl+528suyfc9A9FnY1tEXKENRBnUiT6g2Y0tHMjUf+WXG6GtOH
-	cneNwicKD2uaBupyH8OWKkcBE+m/JAp+IAIR0plsil1wcDpuxAzF53e53WunbZzM
-	ijdi3ChYaXh7QwTrsEQ69U1XfGtnWbe4cz+RIb36UTTlwfKH3NhqA7yVsdwJLm7D
-	tXcwVdvi3v9xIX5cfflCZIh7y7fYtE1c+PRwHJHwoBvXrJnwkKQLCL/onPaFh1K0
-	yXayvdCnUKdS8nhiiHBxhg3z3HgLVqxqEhNKtwQV+Bbr3EprPTkghUEnn4bbWe8w
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwcmw5-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 07:36:49 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG70Fiw2985633;
-	Wed, 16 Dec 2026 07:36:48 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf83qm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 07:36:48 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG7amtY30343788
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 07:36:48 GMT
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 07E0758059;
-	Wed, 16 Dec 2026 07:36:48 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0032958043;
-	Wed, 16 Dec 2026 07:36:46 +0000 (GMT)
-Received: from [9.123.8.4] (unknown [9.123.8.4])
-	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 07:36:46 +0000 (GMT)
-Message-ID: <a968577c-3e50-4248-b7e1-d46aa0709486@linux.ibm.com>
-Date: Wed, 16 Dec 2026 13:06:45 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NzUKScJb
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IZDiCja050+5OmgmILSpgkqeyUuPLBJT5R45psxcvqymRUBMYg6duvG31/JsL+yCbYBg2wf3KqtIrtMK6Fxf2rE1FBVwq9UZaYnPPUDg8Cpe95aUOQ938AQCRhH5rKoAVMQHAuKBjqsX/bhHWHxdwwr+0Nte3VCxX3fOFenCkYIc0/cKliv0v7SeQ+SeCxbQ7j06akz3wyDfIxshyqOh7ibmidAmVR0u+91KsaNAhV3Pv97vB6soPp3Cr723psbAOE3asCi4DruGj6yhu9fWxd5zGAykTOkTS83YBLbGGebkpwvBIDvGt1AHxr1ECOtao4Clpkzn8ILmY3xZf1Z0sA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VCSTmBjsRRn6sZN8akheAblGaRPtd+RdcnkFiX8pbxs=;
+ b=hS9jRyioOqY5ySwUXrFWDbpTBHit9kXEXeud8frrxjmfiPThu3+4DQznGLyeUrHE6AzjKOsrtsefUNZ3OmKcjEMC8YP/BXfOP6PCdoK9P0TmdDIiZd8PBUUf9PwQj6W/Iu4X6Tj/XiQN1G1EVn0OHbgFsTNHXjjN0FAbM22MYN/tNH28T0iB0uUIFyxyL50BmBmh58Uj6488pqEcvPKv3Kxa/9Mg1cgfW12rjGG3g/tEEqwfKIDCpHq5RNAvKihGBo6OBti1/IFa7DH+YOuPt8KlrXjYw9ONdB4osl2nwgVvqivVtrUSWvOg1FHyCBDNbDRCWBd4QrHzRvNaXItMXw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VCSTmBjsRRn6sZN8akheAblGaRPtd+RdcnkFiX8pbxs=;
+ b=NzUKScJbTP6aBq0p86HDfv36ueEMjkS/EMfJLTjm8oI9DUruoMtqkm4P5Cspok1gxYaNGLJOXj3M8ImYk6yCVZ6A+Suzg+i9e+Jx0b4epLXHSp6T1egxARIlTKhqaHtBCYD1o41jcbAydgIdGsOn0RNSoFzwOLVMgyA33CT5/kk=
+Received: from CH2PR14CA0036.namprd14.prod.outlook.com (2603:10b6:610:56::16)
+ by CYYPR12MB8871.namprd12.prod.outlook.com (2603:10b6:930:c2::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
+ 2026 08:25:05 +0000
+Received: from CH3PEPF0002457B.namprd04.prod.outlook.com
+ (2603:10b6:610:56:cafe::42) by CH2PR14CA0036.outlook.office365.com
+ (2603:10b6:610:56::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed,
+ 16 Dec 2026 08:25:05 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH3PEPF0002457B.mail.protection.outlook.com (10.167.252.21) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 08:25:04 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 02:25:04 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Wed, 16 Dec
+ 2026 00:25:04 -0800
+Received: from xhdipdslab46.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 16 Dec 2026 02:25:02 -0600
+From: Abhijit Gangurde <abhijit.gangurde@amd.com>
+To: <jgg@ziepe.ca>, <leon@kernel.org>
+CC: <nikhil.agarwal@amd.com>, <linux-rdma@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Abhijit Gangurde <abhijit.gangurde@amd.com>,
+	<stable@vger.kernel.org>
+Subject: [for-next v1 1/1] RDMA/umem: Fix pinned_vm accounting when the IOVA page offset differs
+Date: Wed, 16 Dec 2026 13:54:53 +0530
+Message-ID: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -85,135 +112,120 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-rc] RDMA/counter: fix a double unbind of a QP counter
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org
-References: <20261216063236.83899-2-mjambigi@linux.ibm.com>
- <sashiko-outbox-272332@kernel.org>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <sashiko-outbox-272332@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b223f91 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=Uq-9NXYrBX_Ik1H2m7QA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: J_JVL6cG_OVM0n4GFVUSh3ptih2HnjOa
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOSBTYWx0ZWRfX7fxDlzOmpJCr
- L2BCodz+N3xku2gt8InXVvmldfB/I0/bds7gEwSketrarDZ31KQJNz0/181+14lw39+oiGM/uVh
- EITsg/d6gJD8bGWgt3dxKrNiLA/vu08=
-X-Proofpoint-GUID: J_JVL6cG_OVM0n4GFVUSh3ptih2HnjOa
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOSBTYWx0ZWRfXzzaZrtDb56cT
- U22Ijp5hKN/5s0QaDDjuOOAskqhfCW03yCi81oNEW83JI4mLixFJDngAVSKxlkyM05bvWyX99HP
- Un3cxwHBe3yYWOI/ylMtuX5RnPTMMmAb3SJdElksPmkr22iYGB4I/TBr+nsOOQP/uOsxZwycZfg
- DQMPcjJunZD9+iVHTBlJ/TGuZ4S4CCGtX/hsU08J5VmHfBmbSL4toiJPsML6UwSCcqNBeEap157
- wemx5Yv0MtQVoHLiyazL6uZpuhNEc0hkwB8tqI13dcz/jMxa4faUGsfB9N2wr/LcxVxx1UN0s3u
- kcuFqwVyn829mAY8TmQI3QQ9YpgReA9fZksUBrvnhuUUJMEFAepLNK+YkY9+ukO2oK9TCKihPdA
- PBZNLHZQR9d/r8jdJGWR8sBNahGUI5O4UbWfhp5uv6zz+MgckOqer2xH9KVaUSeIufePnAL0z9f
- zIRijGwvVxH0LARC0aA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160029
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PEPF0002457B:EE_|CYYPR12MB8871:EE_
+X-MS-Office365-Filtering-Correlation-Id: 78834d37-a454-4b52-1aa1-08df5b4e1655
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|5023799004|11063799006|261022105027099003|6133799003|261021121427099003|261026121527099003|261026140227099003|261021123027099003|18002099003|56012099006|261009223027099003|261102123227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	5yBf0FcSjQMbZslmB0RCSwFtPkQTyywWlFmztxrDoloh3LmVpo+VzWHafArEX/5/m53vJwpn68odajFSOrq1ua+sj/1EMQ7u4aT2t5RRLvSZANyNO9i7IQFyWKBOSTt66hTpX+cih3VMocsr62ugR1ZYmAbrOKvrjFhLTeLQo/QPuxSTxUArS6s3WfQ9qoFdM7sasdAp6Hmecr+ZmLegM4BOFu1KA29irkszQI9ry33/AGq0NTFOCNAD4BvyA9B8jxqJdMQkgjDOINkGq/ugenhYjvsKLRrSt9EI/iueYZEQt6WAFCvx2fStNBY5L45lYKYsDU6E3cFXOKGy+e6yMyDAfORgtNHb69JYRZtKuJkVsZFWT/BC0L0ivRfxIAGa1UF8oC+z4Ypa/HVsCRPFCng9yqteLWv9LexnCzqLwdbaIKNzpvQK+1BHfXlIuT12cPkJxrhxSKE0qeWPgKNnhkf8cUs2nIyif0/25s/3RbdPcxWXKD6Dl1ELSvZ2QT6j2O4rjo9UDHvxoAHazaTxaIECvXFfw7pOlRFAMVULsUt+g1rnOar+wDqicJfVOnK3oZql88Uo7l0sEjdSqCxTDua81141msJXWjpVvOZRK/2FwTxlFcbmGkU+YdpnHhlYewreeYvqRJCIebLWb8J2ZjLYRteMdU3N+YW2gDtQsS1V3p6yfWG6pZgyVNzMkLTGtPAsZGEw06dTUDj5kM/4mw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(5023799004)(11063799006)(261022105027099003)(6133799003)(261021121427099003)(261026121527099003)(261026140227099003)(261021123027099003)(18002099003)(56012099006)(261009223027099003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	0hBuW+D04YaFrCh3pdjrCn2LnjYrPbR6cUBPnjXvAbhlHSXDWM/P0USw+BdML8N/o7qmgUPT50amaNQru1vIdSRjrG2Icl7t+TXe1AACvio60ItWYXLr5zfl/5oSqEZIX5T4VsBVAx4ixPT/4sLM4EhK9ItCINch0CYqeyUQub9diP2g+CldiAgizQmw7LdUPrX0IcKQLFcYVRLsh1f+SnAaMG+6+R3W7q0c0OFB8RjKPHBTsqSNJkd+hrEhF0w7PBDqC5SleQM4Zqjwe5c0Y0xcixIgEXB1FTjb718DQQqZ22jqIAaR9d98XgG/lgwIF+Prdi/g3D6T7vhNud5gAqLN8FxL3w+xcIHERD+xjEgtcAkXjv7BnCJdC36UNnG5+uqxx+qGLeLnhvnu29ArNABZv2GDMqJzow3kfuCu5nwH1c0G7rhWwdF9dWZzB6wd
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 08:25:04.9882
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 78834d37-a454-4b52-1aa1-08df5b4e1655
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH3PEPF0002457B.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8871
 
+__ib_umem_get_va() adds the number of pages it pins to mm->pinned_vm and
+ib_umem_release() subtracts it again. Both take the number from
+ib_umem_num_pages(), which is computed from umem->iova.
 
+umem->iova starts out as the user address, but ib_umem_find_best_pgsz()
+replaces it with the IOVA the driver asks for, and does so before it can
+fail. When that IOVA has a different offset into the page than the user
+address, the range spans a different number of pages, and the number
+subtracted at release is not the number that was added.
 
-On 16/12/26 12:16 pm, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] RDMA/counter: KCSAN data races on qp->counter and
->   port_counter->mode.mode
-> --
-> 
-> commit 24705141e1face98dc1e3a9e06ffab6558944882
-> Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
-> 
-> RDMA/counter: fix a double unbind of a QP counter
-> 
-> This patch looks up the counter by id in rdma_counter_unbind_qpn() and
-> revalidates qp->counter under counter->lock in __rdma_counter_unbind_qp()
-> before running the driver unbind and dropping the binding reference.
-> 
->> diff --git a/drivers/infiniband/core/counters.c b/drivers/infiniband/core/counters.c
->> index a2c85840c501a..0d148e11190f4 100644
->> --- a/drivers/infiniband/core/counters.c
->> +++ b/drivers/infiniband/core/counters.c
-> 
-> [ ... ]
-> 
->> @@ -616,15 +628,25 @@ int rdma_counter_unbind_qpn(struct ib_device *dev, u32 port,
->>  		goto out;
->>  	}
->>  
->> +	counter = rdma_get_counter_by_id(dev, counter_id);
->> +	if (!counter) {
->> +		ret = -EINVAL;
->> +		goto out;
->> +	}
->> +
->>  	port_counter = &dev->port_data[port].port_counter;
->> -	if (!qp->counter || qp->counter->id != counter_id ||
->> +	if (qp->counter != counter ||
->>  	    port_counter->mode.mode != RDMA_COUNTER_MODE_MANUAL) {
->>  		ret = -EINVAL;
->> -		goto out;
->> +		goto out_counter;
->>  	}
-> 
-> [Severity: Low]
-> Does this unlocked read of qp->counter trigger a KCSAN data race when two
-> STAT_DEL requests run concurrently? While one request checks qp->counter
-> here without counter->lock, the other can be clearing qp->counter with a
-> plain store in the driver's counter_unbind_qp() callback.
-> 
-> The new qp->counter != counter check in __rdma_counter_unbind_qp() also
-> races with a concurrent bind to a different counter under that second
-> counter's lock, and port_counter->mode.mode is read here without
-> port_counter->lock while paths like rdma_counter_set_auto_mode() update it.
-> 
-> Using READ_ONCE()/WRITE_ONCE() for qp->counter (and reading
-> port_counter->mode.mode under port_counter->lock or with READ_ONCE())
-> would avoid these data races.
+Drivers that need a user buffer to start on a page boundary ask for an
+IOVA of 0, for example mana_ib_create_queue() and bnxt_re_setup_sginfo().
+With 4K pages, a buffer of 0x1000 bytes at an address ending in 0x800
+pins two pages. ib_umem_find_best_pgsz() sets the IOVA to 0 and returns
+0, the driver releases the umem, and one page is subtracted. Every such
+call leaves one page in pinned_vm until the mm is destroyed, so a process
+can reach RLIMIT_MEMLOCK with nothing pinned. The count can also change
+when the call succeeds, if the device page size is smaller than
+PAGE_SIZE, because only the offset into the device page has to match.
 
-Subject: Re: [PATCH rdma-rc] RDMA/counter: fix a double unbind of a QP
-counter
+ib_umem_num_pages() is for callers that work on CPU pages, and the pages
+that are pinned are those of the user address range, whichever IOVA the
+driver picks later. Compute it from umem->address and umem->length
+again, as it was before ib_umem_num_dma_blocks() was split out of it.
 
-Hi,
+ib_umem_dmabuf_get_with_dma_device() used ib_umem_num_pages() to reject
+a zero size. That only worked because umem->iova is still 0 there;
+counted from the offset, a zero size at an unaligned offset is one page.
+Check the size directly.
 
-Thanks for the review. These are hint reads, not the authoritative check
-for the unbind.
+The remaining callers have an IOVA with the same page offset as the
+address, for which the result does not change.
 
-The same-counter case is serialized by `counter->lock`:
-`__rdma_counter_unbind_qp()` revalidates `qp->counter == counter` under
-that lock, and the driver re-reads `qp->counter` under its own lock
-(`mqp->mutex` in mlx5). A stale value observed before the lock either
-returns `-EINVAL` or makes the driver call re-check the pointer, so the
-race cannot corrupt the refcount.
+Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_num_dma_blocks()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+---
+ drivers/infiniband/core/umem_dmabuf.c | 5 +----
+ include/rdma/ib_umem.h                | 8 +++++++-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-The remaining case — a concurrent bind to a different counter writing
-`qp->counter` under that counter's lock — is the separate bind-vs-unbind
-gap. This patch only serializes unbind-vs-unbind for the same counter
-and does not claim to close that one.
+diff --git a/drivers/infiniband/core/umem_dmabuf.c b/drivers/infiniband/core/umem_dmabuf.c
+index 39b5564a4c35..8dd4ecf2dac0 100644
+--- a/drivers/infiniband/core/umem_dmabuf.c
++++ b/drivers/infiniband/core/umem_dmabuf.c
+@@ -126,7 +126,7 @@ ib_umem_dmabuf_get_with_dma_device(struct ib_device *device,
+ 	unsigned long end;
+ 	struct ib_umem_dmabuf *ret = ERR_PTR(-EINVAL);
+ 
+-	if (check_add_overflow(offset, (unsigned long)size, &end))
++	if (!size || check_add_overflow(offset, (unsigned long)size, &end))
+ 		return ret;
+ 
+ 	dmabuf = dma_buf_get(fd);
+@@ -149,9 +149,6 @@ ib_umem_dmabuf_get_with_dma_device(struct ib_device *device,
+ 	umem->writable = ib_access_writable(access);
+ 	umem->is_dmabuf = 1;
+ 
+-	if (!ib_umem_num_pages(umem))
+-		goto out_free_umem;
+-
+ 	umem_dmabuf->attach = dma_buf_dynamic_attach(
+ 					dmabuf,
+ 					dma_device,
+diff --git a/include/rdma/ib_umem.h b/include/rdma/ib_umem.h
+index dcb645419692..added17a6e3b 100644
+--- a/include/rdma/ib_umem.h
++++ b/include/rdma/ib_umem.h
+@@ -71,9 +71,15 @@ static inline size_t ib_umem_num_dma_blocks(struct ib_umem *umem,
+ 	       pgsz;
+ }
+ 
++/*
++ * Number of CPU pages the umem spans. This must stay a function of the user
++ * range, umem->iova is replaced by ib_umem_find_best_pgsz().
++ */
+ static inline size_t ib_umem_num_pages(struct ib_umem *umem)
+ {
+-	return ib_umem_num_dma_blocks(umem, PAGE_SIZE);
++	return (ALIGN(umem->address + umem->length, PAGE_SIZE) -
++		ALIGN_DOWN(umem->address, PAGE_SIZE)) >>
++	       PAGE_SHIFT;
+ }
+ 
+ struct ib_udata;
+-- 
+2.43.0
 
-`port_counter->mode.mode` is a policy check: a concurrent mode change
-only decides whether this manual-mode request is accepted, and it was
-read unlocked before this patch as well.
-
-All three accesses predate the change: the old code read `qp->counter`
-twice and `mode.mode` unlocked in `rdma_counter_unbind_qpn()`, and
-`__rdma_counter_unbind_qp()` read `qp->counter` before taking the lock.
-The patch passes the counter in and moves the recheck under
-`counter->lock`; it does not add a new race class.
-
-`READ_ONCE()`/`WRITE_ONCE()` would be reasonable hygiene, but the stores
-are in mlx5 and ionic, so it would spread this stable fix across
-drivers. I can send a separate cleanup adding the annotations (or
-`data_race()` for the hint reads) if wanted.
