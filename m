@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378147;
-	b=zzMbhAvmtB1MhapcHs8aSZd8bxWBfJq4emVCMQEe2xBNM3RGZSIDCwJTeJn2rfXuMcvh
-	 8A8jRU9QTX/ArAxZiAMdKFXAjWha9TSmOR8KXBYb0nEzsGrko3KKOc5daPBezSTTiiR3K
-	 VfrM0mDMC1WPXS/cb8r9AfuvYstQf7e81QgrHDyba5qq/YvFgC0e4a3ZMCGJCXMAQoSZ0
-	 lqmLtB7bkwX6oKuH6BF9m3H9UbJxjsp/xdD2L5RrQdzZkzUR3W9nz1+3jaIX8BEbExSoQ
-	 UA2G3vECjNIQCk3sqRt7z4Atmjykgel6Ib0SgGLzouUxAafdFBEXddxGSNxxWd33b6A==
+	t=1797385215;
+	b=kYatpN4VRakE4VwRA5l2m4oA+/Xx/CXpNQIsRhjpMMA5jhRM6kEgHjCUWeP4lsshHW+N
+	 qsiqlmWj17YW9vzQo73H1pqzGFiSBkwKV6O+GrsiUMFPbQCNbFa39QPMjlCS3OAtlDIx8
+	 s9OwJ3pp3q0ZC/GDLAaqxiw8SUjE/X86wy0kushfe1L4Cwwm+szrIkJ+Q6KNj4JysZ97W
+	 Znr/dFMAXxm91dnrX0k/16GfXbMsH+5rNhcipVqQ/YKvU72cdrKq3agd4olnS7p5AUtmU
+	 +X/jhoNFzD03OPv9kwhyOz0GJhWQmnYctHjNGYZgYsIoxWba+iRSaDA7W7GmiG4ijkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378147;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=OWID4l/brbxeYJBe7ZLwVFSOKg/4BszQ4Z11xWGoT24=;
-	b=Ru8/gi3FPuErb81U6I+wuObeqdiQDOPeghwTicgC0milmFeqasvzx0INQwtRvrL/qH8x
-	 DnVnhhOPU9/QpSmGwTwcMvzn6fnuj+loR7FxhrHWg6mj/qwzxzPtUX4o2vhAg1wWwCWMg
-	 LLPgdpp5HIOa33oqsK/CUEArlIE0XqkbrCf9hUCnYRuPE75MFrP2weY09w/AbxROEBsU8
-	 1LUT8xiVETNxklp9Qg7YYAtM67UJVfi1CrGZi1yJcPzlLP/lfGEHpsuPQt+ICGytI+aQ5
-	 D3LWlhOVGdkyxzd0PHQxfKKpo3Cv1xDRGLU/zPORovrrOYKgq+QghgMN6F5NDBmyBDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385215;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=2sE8+UgxV6c3x7HEoHEW1bVNx7jSfUNZsnEDWDW5Pm8=;
+	b=zKsOlw1eMiogvNGuz62wgo7deMTBP8k/NYEUlo96SVvbq8A+d3D+MpoLLRF/gXeE5GBG
+	 dGepdo0tKTSmMVqgoUg1V/iAbz43nDEQ/UvBVu9u9p57Mn0Mqj34tdiPLUyYtPOMc2EWF
+	 f60S11mw1xSkpfgXR9RpoQKki9H/x632L2UnW/O0oHcLxPNJ9CJspVS7EUa9brS81Rt3v
+	 EYhYKo3dBaIqia0MxPK7Ggv2DBtUy09zrTHY3Oi//0AcJykX1osn7jTBpTH6dOMIhzTUj
+	 FXtJO1yse6xq6y1GBURiDqbcy14dSZCCFdt5uEcOvgNiigEuZnWNQNEE0A1mGkBv+7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RY6Htk1Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhb6OMkl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FAF606A326
-	for <linux-rdma@vger.kernel.org>; Tue, 15 Dec 2026 23:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52721606A32C;
+	Wed, 16 Dec 2026 01:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RY6Htk1Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA7B11F00936;
-	Tue, 15 Dec 2026 23:42:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhb6OMkl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDEF11F01562;
+	Wed, 16 Dec 2026 01:40:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797378146;
-	bh=OWID4l/brbxeYJBe7ZLwVFSOKg/4BszQ4Z11xWGoT24=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RY6Htk1Yu9DGhvarHCKzCqjR8EHo0plsHGbb8T/i9tlzQ38zwW8sU2qGUNenLP9hz
-	 fCo4Ec4qDU81NmAfEntnaT+00wRl+OdWZ2y9tH+N6NWaaTCgkOUfKRvOweAPdfPtcr
-	 2b4Tvph4W8JqQpGJN3yC44gFBkzWkCRhTLESmLGxTLX/ECxxcvDJeDJgnh0SeY7b8W
-	 1E/5Zw6+6WW6eG7H2PuEcDG+dXL6glA9uNmgAOWW9CrguO+zWPnQQPQOH1RqOvEe32
-	 D4S0RB4ggs/PYXtGi4gpmi0fnCxM4SqKQLtaq0Tv7bMVLsVH5HXjHw14Q2JFw0w2ds
-	 GiEvB4XDx5G2w==
-Message-ID: <sashiko-outbox-271629@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-net v3 0/3] idpf, RDMA/irdma: Wait for device reset
- before releasing memory
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jacob Moroni" <jmoroni@google.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261214234204.3449583-1-jmoroni@google.com>
-References: <20261214234204.3449583-1-jmoroni@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797385214;
+	bh=2sE8+UgxV6c3x7HEoHEW1bVNx7jSfUNZsnEDWDW5Pm8=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=mhb6OMklHFCCfZhe/R3RreTTmICI2blIcaa0JfknmIGIBrJtY61MJ3nvtdAL5JASj
+	 rwX/AFg+PTXZInw/Gr170hWVHVG2Mh5m0A13DaCBUGtzHMUl4EKYVd+ZVxGoDcC6yE
+	 hTDOZhVtQwR+wy0pkAU2SC4qlT8DHvrnn/odhg/nC0wQ3/QCzoSs4+Uyt/kGLHwwOX
+	 RacHO+29zwBBA3RXWzBfhS0qzuyLvI6QrK/Pmf4Ria0k2cEPAFV+7a5S149t9sPLXz
+	 /4Ga0NuRxPk9LElIuzEToXc1X6nuY5wWAK7/xnStv7vL9Dr2FIGjR6U6KH96jQcwdr
+	 WZHMwmg7fpe5g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B89392ED32;
+	Wed, 16 Dec 2026 01:40:14 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,18 +53,43 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 23:42:26 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net/mlx5e: TC,
+ reject tunnel keys without a tunnel device
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179738521339.786282.9139630378519454851.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 01:40:13 +0000
+References: <20261211071934.1730398-1-acassen@corp.free.fr>
+In-Reply-To: <20261211071934.1730398-1-acassen@corp.free.fr>
+To: Alexandre Cassen <acassen@corp.free.fr>
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, vladbu@nvidia.com, roid@nvidia.com,
+ jianbol@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org
 
-Sashiko has finished reviewing this 3-patch series:
+Hello:
 
-- Patch 3: no issues found.
-- Patch 1 ("idpf: reset the device before removing the RDMA aux..."): 1
-  potential issue (1 Low)
-- Patch 2 ("RDMA/irdma: Wait for reset completion before releasi..."): 2
-  potential issues (1 High, 1 Medium)
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Detailed reviews have been sent as separate replies to patches 1 and 2.
+On Fri, 11 Dec 2026 08:19:33 +0100 you wrote:
+> The list of supported keys accepts the tunnel ones but only tunnel devices
+> parse them. On any other device these keys are silently dropped from the
+> match. Following rule is offloaded as a match on all IPv4 traffic:
+> 
+>   tc filter add dev eth0 ingress protocol ip flower skip_sw \
+>       enc_key_id 5 action drop
+> 
+> [...]
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214234204.3449=
-583-1-jmoroni@google.com
+Here is the summary with links:
+  - [net,v2] net/mlx5e: TC, reject tunnel keys without a tunnel device
+    https://git.kernel.org/netdev/net-next/c/d2039357c18a
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
