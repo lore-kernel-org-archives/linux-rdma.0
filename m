@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797434325;
-	b=qaTQZyWK81eLorrBAewB3fQ872rMvDUYkH8M8/tzR7vjN2a6C1a0neXwweMDe7ztINGx
-	 Ep/98ZU/U24u7M/ZUl//UhRFI6Y7zBeVCQvBSCqgePQdYTuFx0urY1XW3MQbpTGSWZw8S
-	 V75xR8Md3ymQ0NsagcYsmguKHyT1dF2hW9yYkZMMXqISHsOHi/S54+3uA2EEmldCghzX7
-	 HSZwIH2A1LuKDnitjJx6v74gMkm1hD1u1/Mnql9QL0lbC6sS2LdrjTbsmZ9y29l5seSfX
-	 1nsIh6QS5yPRH9mVW3A+cPyi/fSSnLBb6YGJs1WEI4kyFOW2g0EjEcC9MsfBSaQG/3w==
+	b=U/3gHN1htZ5MTGtPVfIgTV+NBESxSE89gh26zrlV/NHp28RC8Z2E7FISVzKrVGyVuj6/
+	 HKUZt7mkzLpxEKLau+PZ/82uIxuR9a1qgzP7Znv/Q4RKoavc/cVzyyIuIvXSEH2eVw/LB
+	 gKQv8+C56tKR/3d1iF1uTGJQ/Y1MlfRvmr44ZMWAIBhq+iYbAQUkp1eLmfpDJITnipIM4
+	 VsA3u3vMezr1MIW6wwl4PujLpo06YJCcjAL8Dx0fVB/nHn9oSBNQXHIbb2V6jKU31R8il
+	 KjrnmmzZf5H9DKto+SQhxjXaEw6y4k2DQkQLrdPF3dM+tPmWfmuWvwcPtfBVtXZ1r6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797434325;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ERHfHyZG1s60u8Bef6MnZl0HzwHGQR7dmvYeLhJlDcg=;
-	b=Ft/5fxR9acYshXjlJ6Zk5zrOsOOKEl3xhtf9BRmaWb7V1d4HNc82PuduCZZnVlzR5q4l
-	 NMvnyjzA9DeEo3Va/cw8TNH4ahdbZDEPCXNm2GMlOPYZ3s8XwK1wjEIKB4/CMB60L1wku
-	 6fb7ZXrMncmuEWMmyFmXg0fowYCI3RxlMICayJAdkQB5xP2af/YacmySujT9YCJMEYKE7
-	 DeuVj1YfNT0S03J25ioc1/i6boSqW9zGMAXS5dVsLPhXLcDEZZVwpQs/OR6Ppu2QmrTKn
-	 nJtinltJPKVXYxZcM7WXBTgdDjcjArkxVvFy+xxt3GYG4iq15eCQ/0/joibkNot6T7w==
+	bh=clCs48wA6y+cAyRACerSPve3cOsMoQ3guIOVX5Z2rMc=;
+	b=KOaHPZccXdpdAD5srctpiIVXq1XZ+TCG4tuMwd5PuBW01q23TCNaZt0Jo/0z7n7ppZgI
+	 niNStteL5APbGt6e90diDD6L7X044ZfE4LrEht4vlRv5IRh8wHr6IbtmljoLhBle5bdYl
+	 lHSlpZQIaY772DbUkQvfM6caN6Y1cPO6Os9niyzvuLQPlDaNzn/YJFpd7AnPKf9+4Uc9q
+	 4Ep+lCkUWcLkH37PMjHxQFThZK1xh8RLRKps38pJw9KvrpuvJzplt+PJ81q+bPvfj7WtU
+	 bdEi/Cl3Pm72tp1uPfgXQXWjvL2sdiqIdvXA58xy4c3wEbVTNBBnxsgtFPZm+JgrHcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3Uz+VRB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9d+xItQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E28606A33C
-	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 15:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CC2606A326
+	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 15:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3Uz+VRB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95DC91F01569;
-	Wed, 16 Dec 2026 15:18:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9d+xItQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CB141F01562;
+	Wed, 16 Dec 2026 15:18:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434324;
-	bh=ERHfHyZG1s60u8Bef6MnZl0HzwHGQR7dmvYeLhJlDcg=;
+	s=k20260515; t=1797434325;
+	bh=clCs48wA6y+cAyRACerSPve3cOsMoQ3guIOVX5Z2rMc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K3Uz+VRBOmBVs7Vx6QvTDTJ4U2Qj5bU3CEc/PJbf0V2i8HbiEli6m+7/z0DxAeOib
-	 3QYdynoCbclRJZOhZHIRhSJsRoDx+nvHL+6+5ODfpqO2/l1hDKaC6lp57BRzb0ziu2
-	 +zB0xtrTI66guiPHJohyDlyNVjI25FU+9Jm51J9AtnZcliGgzLrKBpW9+FDCxEtUys
-	 NOGwzIOMO2OttSfGBGEs9bR+bIG3PLCdT+De42PAYx+Dpy9fmvrT1EV28Kobd71Jko
-	 ELBhLHbm4iBohJwkUfNFRGo/jUGp7iqYEpQ1UultE1zZyGOWBCJUKUNDX0qqRJrJhe
-	 ByyNIBmitu0xg==
-Message-ID: <sashiko-outbox-273289@kernel.org>
+	b=C9d+xItQ/8iMSVzZUNxqLaOM7wdWvDfGiqQf3Z1GsEl2QzRuSZLaKKzuJFnK3skZj
+	 IKQpI1Wu+Sx/gq/4oemP79KfJsIMYVUZgwxywM+PUVq6IR1rwEIOhyHuiXJ3zFp5wl
+	 ngL+bc8/Ia+f/ydEVZzAxeZi8vc/735JcbDeKMqTGW3/60sRSrtNlaiET1FVZidBHP
+	 hwgJVNulxe3GN7gseY93lxCOjA9Y57lqxZFMu4gE981Y7yjtX7s7pdkjxUdkGq9o9r
+	 muIPYvNSuhQbUHat0ovUcM+tsLq8262Mnt4ekbUBmn8Pe7bbMvh79GGgCeRdg+u/40
+	 Kjh77OQCU3c+A==
+Message-ID: <sashiko-outbox-273290@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net RESEND 2/3] net/mlx5e: IPoIB, compare real rx queues
- when creating a PKEY child
+Subject: Re: [PATCH net RESEND 3/3] net/mlx5e: IPoIB, open PKEY child with
+ max_nch channels
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Etienne AUJAMES" <eaujames@ddn.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <50727c88c992dd1879d2e421b6084977915d44eb.1797345886.git.eaujames@ddn.com>
+In-Reply-To: <45d661ce65c1e303b805668fbf2afe55a4b867c9.1797345886.git.eaujames@ddn.com>
 References: <cover.1797345886.git.eaujames@ddn.com>
- <50727c88c992dd1879d2e421b6084977915d44eb.1797345886.git.eaujames@ddn.com>
+ <45d661ce65c1e303b805668fbf2afe55a4b867c9.1797345886.git.eaujames@ddn.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -63,75 +63,62 @@ Precedence: list
 MIME-Version: 1.0
 Date: Wed, 16 Dec 2026 15:18:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] net/mlx5e: default netlink IPoIB PKEY child creation fails with
-  -EINVAL
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] net/mlx5e: unconditional max_nch channels per PKEY child in
+  mlx5i_pkey_init()
+- [Medium] net/mlx5e: RTNL PKEY child creation still fails above 128
+  parent channels
 --
 
-commit 6d18784581363ed4ee8dd8904b4152b6e6278607
+commit ce267747d936fd50b773f5ae932700d556abef3e
 Author: Etienne AUJAMES <eaujames@ddn.com>
 
-net/mlx5e: IPoIB, compare real rx queues when creating a PKEY child
+net/mlx5e: IPoIB, open PKEY child with max_nch channels
 
-This commit changes mlx5i_pkey_dev_init() to check dev->real_num_rx_queues
-instead of dev->num_rx_queues against parent_dev->real_num_rx_queues when
-creating a PKEY child interface.
+This commit sets PKEY child interfaces to open priv->max_nch channels in
+mlx5i_pkey_init() so that the child has at least as many channels as the
+parent interface.
 
 > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b=
 /drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-> index 4a7ec23292cb7..f0a0ef732e9c5 100644
+> index f0a0ef732e9c5..3adf66c3d3371 100644
 > --- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
 > +++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-> @@ -172,10 +172,10 @@ static int mlx5i_pkey_dev_init(struct net_device *d=
-ev)
->  		return -EINVAL;
->  	}
+> @@ -307,6 +307,9 @@ static int mlx5i_pkey_init(struct mlx5_core_dev *mdev,
+>  	/* Use dummy rqs */
+>  	priv->channels.params.log_rq_mtu_frames =3D MLX5E_PARAMS_MINIMUM_LOG_RQ=
+_SIZE;
 > =20
-> -	if (dev->num_rx_queues < parent_dev->real_num_rx_queues) {
-> +	if (dev->real_num_rx_queues < parent_dev->real_num_rx_queues) {
->  		mlx5_core_warn(priv->mdev,
->  			       "failed to create child device with rx queues [%d] less than p=
-arent's [%d]\n",
-> -			       dev->num_rx_queues,
-> +			       dev->real_num_rx_queues,
->  			       parent_dev->real_num_rx_queues);
->  		mlx5i_parent_put(dev);
->  		return -EINVAL;
+> +	/* make sure: child num_channels >=3D parent num_channels */
+> +	priv->channels.params.num_channels =3D priv->max_nch;
 
-[Severity: High]
-Does this break default netlink PKEY child creation (such as ip link add
-type ipoib) with -EINVAL on devices that advertise ts_cqe_to_dest_cqn?
+[Severity: Medium]
+Does setting priv->channels.params.num_channels to priv->max_nch
+unconditionally over-allocate channels on hosts with more than 128 CPUs
+and MSI-X vectors when the parent stays at its default 128 channels?
 
-When a PKEY child is created via netlink with default queue counts,
-ipoib_get_max_num_queues() sets both num_rx_queues and num_tx_queues to
-min(num_possible_cpus(), 128).  The parent allocates 8 * nch TX queues in
-mlx5_rdma_rn_get_params(), so its real_num_rx_queues reaches that full coun=
-t.
+Every extra child channel allocates 3 HW CQs, 2 HW SQs, an unused dummy
+RQ with page_pool buffers, and a persistent completion EQ and MSI-X IRQ
+via mlx5_comp_eqn_get().  It also doubles per-channel synchronize_net()
+expedited RCU IPIs under rtnl_lock() on open, close, and heavy flushes.
 
-For the child, mlx5e_calc_max_nch() deducts QoS and PTP TX queues without
-checking mlx5e_profile_feature_cap() like mlx5e_get_max_num_txqs() does:
+Since mlx5i_set_channels() already rejects parent channel changes while
+ipriv->num_sub_interfaces > 0, could the child be sized to
+parent_dev->real_num_rx_queues instead?
 
-drivers/net/ethernet/mellanox/mlx5/core/en_main.c:mlx5e_calc_max_nch() {
-	...
-	tmp =3D netdev->num_tx_queues;
-	if (mlx5_qos_is_supported(mdev))
-		tmp -=3D mlx5e_qos_max_leaf_nodes(mdev);
-	if (MLX5_CAP_GEN(mdev, ts_cqe_to_dest_cqn))
-		tmp -=3D profile->max_tc;
-	tmp =3D tmp / profile->max_tc;
-	max_nch =3D min_t(unsigned int, max_nch, tmp);
-	...
-}
+[Severity: Medium]
+Will default rtnetlink PKEY child creation still fail with -EINVAL when
+the parent is raised above 128 channels?
 
-Because mlx5i_pkey_nic_profile enables neither QOS_HTB nor PTP_TX, those
-deductions shrink the child's max_nch and dev->real_num_rx_queues below
-parent_dev->real_num_rx_queues, causing this check to reject child creation
-with -EINVAL.
+When userspace creates a child with ip link add without specifying
+IFLA_NUM_RX_QUEUES and IFLA_NUM_TX_QUEUES, ipoib_get_max_num_queues()
+caps netdev->num_rx_queues and netdev->num_tx_queues at 128.
 
-Gating the QoS and PTP deductions in mlx5e_calc_max_nch() on
-mlx5e_profile_feature_cap() would avoid the regression.
+mlx5e_calc_max_nch() then clamps priv->max_nch to netdev->num_rx_queues,
+so mlx5i_pkey_dev_init() still rejects the child because
+dev->real_num_rx_queues is below parent_dev->real_num_rx_queues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797345886.gi=
-t.eaujames@ddn.com?part=3D2
+t.eaujames@ddn.com?part=3D3
