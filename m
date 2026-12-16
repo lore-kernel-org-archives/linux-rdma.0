@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447468;
-	b=nZ94lb7yxxDH88L+nvtJFFb5sAQ2neeKb2Zq3kqtyNMvaj7neesxbszu35DNc7eYCnRe
-	 NZ9nBxxUEs7cepa7MWt6WSOSCLv4AqWS/LFEe9g2F2gavi/OzSMVWvbs5s2nNARJXsRUL
-	 9OfknLTP4Q8PZ2vap4jILA+Wr7Gi4BNs5HaOjRMfeA6McV/TWqZmAjIzwHXRr810ojT09
-	 0j2hBXKLiqtPlX0jGK6AoqohqkYbSTFWai4YpppuprJCJ8iQvCN3Rh2ZAhWUSj+0W/p6a
-	 uYMaNZ1hhzinaa1p55p0mKJfJfjacL2lbN8e+VCdY7zmLRqslui39nUF9FNcJWWQTCQ==
+	t=1797447470;
+	b=MCjPUzRQLjHhUI4DYRVZoy00GjVzM2AVdh4mjWwJlQLl9iQvmuxCd0MtpxIyeosRhTWo
+	 nvRdSN3NLpozMSx9KPANv3OccyEsd5NiteE9SqNcmulL9Fsbq1vFZ7XiDZZLvVs7VM38n
+	 oQ5HY7+2V4y9ApwjK/Y9eqb1ZkyMNb3pl97XD4nSi2sP0+WB2f+YvRiypNKb8KATcL9FO
+	 +HgOc756YfgucTQ633hz4cG5riSuevLst4Rq1IueJy3BfK9OW1NblI9Mdteg+P+NiYrGU
+	 oeVy5BGhYOqcURwSJtZa50tPfG9+QarIiogIia+35Emc7RSYFbgF4985GObIZOQcYcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447470;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Y5fhrhSe7WP2jlz+j/xZct0ZX2LIHarnH44l/7JBUPk=;
-	b=UcA2nII8H9VMdX21+xEdqHTrGMnsj5D5BEj87mwzRSgXE5GhGwKOADIymnxpcPrdBzch
-	 FGdIHLmdvvOsWIoKl4dq/YAKwPj6EGf9p3RbnXN5pFpnK+1QSyfA56KnwP2Kp7K1bg2Wx
-	 Y7ksgm6eqmZO51CKKdi2efxwSVhIP0NF15dDYGeRjKPSSYC8/pvBGqdkHJq4pYhk3LZw1
-	 9TW4QzVugtydWdFTRZdhO87uTw5u1vOwO8w5YvAdRcL8t8pLUU45yypefUPADbplqEslF
-	 g0KodFNX7qGd+738MW8egL3OVWkd0yzPpop3sf1wXt4dct8SaSYKHNmoRSLyp7NiBDg==
+	bh=FCM7CvVzJZGxBc3w/lBA563MUXpQJQManJBb93MmWCw=;
+	b=RB3s2QoxlFrW0F50V8BvPGPhd3O8Qn1fZy77bMI6mxwdPPobaOhf+vbZhob1JDsS9PQO
+	 HxE+m6xgPUv/kA5gvBpR4Fpm+LJUsLzx1EyVCP7pRbvTp2XUwY0jvTMws+OmVIEBwN/k3
+	 DrLVRZTtH918S7eAf3IV1UOaGdBJjvvwCDvlTcr9CeDzqAM74TfA+IdWnX59z/G72svTa
+	 wChPI0I7G87nBtzjn/4Cc/eCSjCWDh0fGWHCwjYHqjwMOKXL7W0MHLOKjiKBvHb60oFX1
+	 QLFxCyASAt/efC/3ieSUy5qNnyeC1ltDKdcU+p1Mlry6nQbUcKVCQNOInbk3ZtqqzVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLk4LhZJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ox4oFD+r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2D3606A321;
-	Wed, 16 Dec 2026 18:57:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A27606A333;
+	Wed, 16 Dec 2026 18:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLk4LhZJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6B8C1F00936;
-	Wed, 16 Dec 2026 18:57:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ox4oFD+r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6487D1F00936;
+	Wed, 16 Dec 2026 18:57:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447468;
-	bh=Y5fhrhSe7WP2jlz+j/xZct0ZX2LIHarnH44l/7JBUPk=;
+	s=k20260515; t=1797447470;
+	bh=FCM7CvVzJZGxBc3w/lBA563MUXpQJQManJBb93MmWCw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KLk4LhZJkQthPb3mcCSGnA0ooxSSFWqtGIcfft5yn+7vsnw6Xt9+GNxgOaX9pRbLI
-	 QtwuSRwAq+LjsVwmbBadNCyO26Gl/a62BEcDQMC1ISy2yBfRo+Vcm7KcOWbx2pon/w
-	 gk2O5r4r9hKRV2iuG4jJraeBeTa2CBFFD9QJwPeIWjWOSQp0Qa5Mq6KhOxIU5d348H
-	 WaJgCxIsI+aiqPoZnzzB/jW0tXLIm1i8NdFz6r4X8VVJUfWoM/YlA3yT5dtwaiPKYo
-	 OGMJN3rUMGNQFvhCZpPxYQ2ECIFxQ0/5tHO769i1QHMPlUuvxMkDkKvg8JhSSZ5nQq
-	 RK9gYOW8ra4hQ==
-Subject: Re: [PATCH net-next 1/4] net/mlx5: SD, track the eth binding and adev
- per device
+	b=ox4oFD+r25arJXp7sB6p+BK9YJMwmMRSZuoFTfVGr7LbvxLaO93wXzk5K1pvAXxC6
+	 UvVDaC2gjNmbypPpV67LrFvPVKz5fUxf8jIskpvOM1xDfyWOJWz+XZUcwDCNStMLyW
+	 uFC4ILlDBmcdd8ZYR5m1gh0OLwDJdLlScx7aqx57Td1IKSiXYW8kykQTt7oThzRMSq
+	 3QzKKdcRmODH8RixQB4GbkglM5qM8UAk7Zm6//5yV9EGzgt+AtCsqU51W9oU3N9QyZ
+	 FB+ihBxYvitbiwXiTBGORzMybXnbkjt5uvjPRel6UxK7WWVJCie2dc6fPWXAYxAUAi
+	 bwgGnTl83R2Yw==
+Subject: Re: [PATCH net-next 2/4] net/mlx5: SD, set up the group from
+ mlx5_load()/mlx5_unload()
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -49,10 +49,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  willemb@google.com, agoldberger@nvidia.com, gal@nvidia.com, leon@kernel.org,
  linux-rdma@vger.kernel.org, mbloch@nvidia.com, saeedm@nvidia.com,
  shayd@nvidia.com
-Date: Wed, 16 Dec 2026 18:57:47 +0000
-Message-ID: <179744746747.3136.465865396988092727@kernel.org>
-In-Reply-To: <20261214185738.523873-2-tariqt@nvidia.com>
-References: <20261214185738.523873-2-tariqt@nvidia.com>
+Date: Wed, 16 Dec 2026 18:57:48 +0000
+Message-ID: <179744746892.3136.16289035603757198573@kernel.org>
+In-Reply-To: <20261214185738.523873-3-tariqt@nvidia.com>
+References: <20261214185738.523873-3-tariqt@nvidia.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (2) · Medium: 0 · Low: 1
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,267 +77,206 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] Concurrent eth probes of the SD primary P and secondary S can
-  both run _mlx5e_probe() on P's eth adev.
-- [Low] This patch fixes a real NULL pointer dereference but has no
-  Fixes: tag and never says the old code oopses.
+- [High] Moving mlx5_sd_init()/mlx5_sd_cleanup() into
+  mlx5_load()/mlx5_unload() drops the serialization that the LAG MPESW…
+- [Medium] In mlx5_load()
+  (drivers/net/ethernet/mellanox/mlx5/core/main.c:1335-1339), any…
 
 Pre-existing issues:
-- [High] Readiness means only 'every member eth_bound', not 'the combined
-  netdev exists'.
-- [High] mlx5_sd_get_adev() reads `primary_adev =
-  mlx5_get_sd(primary)->eth_adev` under the SD devcom, takes a…
+- [High] This problem wasn't introduced by this patch, but the patch
+  keeps the same assumption in mlx5e_remove(): a NULL actual_adev is…
 
 --
 
-net/mlx5: SD, track the eth binding and adev per device
+net/mlx5: SD, set up the group from mlx5_load()/mlx5_unload()
 
-This patch adds per-device eth_bound and eth_adev tracking to the SD
-state. The mlx5e probe/remove/suspend/resume paths set it through
-mlx5_sd_eth_bind() and mlx5_sd_eth_unbind(). mlx5_sd_get_adev() now
-requires every group member to be bound, and takes the primary's eth adev
-from the SD state instead of from primary->priv.adev[idx].
+This patch moves SD group setup and teardown out of the mlx5e
+probe/resume/suspend/remove callbacks and into mlx5_load()/mlx5_unload().
+The group now follows the core device lifetime, and mlx5e only tracks its
+own eth binding. An SD init error now fails mlx5_load() instead of only the
+eth auxiliary device probe.
 
 > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> index 8be8810659596..213f15d285327 100644
+> index 213f15d285327..9cb108abffeba 100644
 > --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 
 [ ... ]
 
-> @@ -7081,8 +7083,9 @@ static int mlx5e_probe(struct auxiliary_device *adev,
->  	err = mlx5_sd_init(mdev);
->  	if (err)
->  		return err;
-> +	mlx5_sd_eth_bind(mdev, adev);
->  
-> -	actual_adev = mlx5_sd_get_adev(mdev, adev, edev->idx);
-> +	actual_adev = mlx5_sd_get_adev(mdev, adev);
->  	if (actual_adev) {
->  		err = _mlx5e_probe(actual_adev);
->  		if (err)
-
-[Severity: High]
-Can concurrent eth probes of the primary P and the secondary S both run
-_mlx5e_probe() on P's eth adev?
-
-mlx5_sd_eth_bind() and mlx5_sd_get_adev() run in separate SD devcom
-critical sections. The only thing serialising each member's probe is its
-own device_lock. If both members are bound before P calls
-mlx5_sd_get_adev():
-
-P: mlx5e_probe()  [driver core holds device_lock(P adev)]
-   mlx5_sd_eth_bind(P)
-   mlx5_sd_get_adev(P) -> all bound, dev == primary, returns P adev
-   _mlx5e_probe(P adev)
-
-S: mlx5e_probe()
-   mlx5_sd_eth_bind(S)
-   mlx5_sd_get_adev(S)
-     primary_adev = mlx5_get_sd(primary)->eth_adev;
-     device_lock(&primary_adev->dev);   <- waits for P's probe
-
-When P's probe finishes, eth_bound is still true for both members. The
-re-check in mlx5_sd_get_adev(S) therefore passes:
-
-	ready = mlx5_sd_eth_ready(dev);
-
-and mlx5e_probe(S) calls _mlx5e_probe(P adev) a second time.
-
-_mlx5e_resume() checks netif_device_present(), but _mlx5e_probe() has no
-equivalent guard. The second call:
-
-- creates a new devlink/mlx5e_dev and overwrites drvdata through
-  auxiliary_set_drvdata()
-- re-runs mlx5e_create_mdev_resources() for every SD member, on top of the
-  mdev->mlx5e_res state the first netdev is still using
-- registers a second netdev and overwrites the uplink netdev
-
-A later _mlx5e_remove() tears down only the instance that drvdata points
-to. The first netdev then stays registered over destroyed mdev resources.
-If the second probe fails partway, its error path frees the new mlx5e_dev
-while drvdata still points to it.
-
-The commit message describes this exact scenario ("A secondary probing at
-the same time, e.g. with async probe, can find the group ready ..."). The
-NULL dereference is gone, but S now waits on P's device lock and then
-repeats the combined probe. The re-check comment covers only the case where
-the primary has completed remove.
-
-This can happen with async probe, with concurrent sysfs bind of the two
-eth adevs, or with concurrent devlink reload/rescan of both PFs. The
-follow-up "net/mlx5: SD, set up the group from mlx5_load()/mlx5_unload()"
-keeps the same bind/get_adev structure.
-
-Could the choice of which member creates the combined netdev be made
-atomically, for example by having the bind report that it completed the
-group? Alternatively, could the re-check detect that the combined netdev
-already exists?
-
-[ ... ]
-
-> @@ -7142,10 +7146,11 @@ static void mlx5e_remove(struct auxiliary_device *adev)
->  	struct mlx5_core_dev *mdev = edev->mdev;
->  	struct auxiliary_device *actual_adev;
->  
-> -	actual_adev = mlx5_sd_get_adev(mdev, adev, edev->idx);
-> +	actual_adev = mlx5_sd_get_adev(mdev, adev);
->  	if (actual_adev)
+> @@ -7151,7 +7143,6 @@ static void mlx5e_remove(struct auxiliary_device *adev)
 >  		_mlx5e_remove(actual_adev);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can mlx5e_remove() call
-_mlx5e_remove() on a primary adev that was never combined-probed?
-
-mlx5_sd_eth_ready() checks only that every member is eth_bound. It does
-not check that the combined netdev exists. Consider:
-
-P: mlx5e_probe() while S is unbound
-   mlx5_sd_get_adev(P) returns NULL, _mlx5e_probe() never runs,
-   drvdata(P adev) stays NULL
-
-S: mlx5e_probe()
-   mlx5_sd_eth_bind(S)                  <- group is now ready
-   mlx5_sd_get_adev(S)
-     device_lock(&primary_adev->dev)    <- blocks
-
-P: unbind  [driver core holds device_lock(P adev)]
-   mlx5e_remove(P)
-     mlx5_sd_get_adev(P) -> all bound, dev == primary, returns P adev
-     _mlx5e_remove(P adev)
-       mlx5e_dev = auxiliary_get_drvdata(adev);   <- NULL
-       netdev = mlx5e_dev->netdev;
-
-mlx5e_suspend() has the same problem through
-_mlx5e_suspend(actual_adev, false), which also dereferences drvdata
-without a check. mlx5_detach_device() does not take P's device_lock, so
-the suspend path does not serialise against S's probe at all.
-
-The baseline devcom readiness check had the same window, and the code is
-unchanged at the end of the series.
-
 >  
-> +	mlx5_sd_eth_unbind(mdev);
->  	mlx5_sd_cleanup(mdev);
+>  	mlx5_sd_eth_unbind(mdev);
+> -	mlx5_sd_cleanup(mdev);
 >  	if (actual_adev)
 >  		mlx5_sd_put_adev(actual_adev, adev);
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
-> index f843efbca660c..39cd0777adb1c 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
-
-[ ... ]
-
-> @@ -919,48 +921,96 @@ void mlx5_sd_cleanup(struct mlx5_core_dev *dev)
-
-[ ... ]
-
->  	primary = mlx5_sd_get_primary(dev);
-> -	if (!primary || dev == primary) {
-> +	if (dev == primary) {
->  		mlx5_devcom_comp_unlock(sd->devcom);
->  		return adev;
->  	}
->  
-> -	primary_adev = primary->priv.adev[idx];
-> -	get_device(&primary_adev->adev.dev);
-> +	primary_adev = mlx5_get_sd(primary)->eth_adev;
-> +	get_device(&primary_adev->dev);
-
-[Severity: Low]
-This change appears to fix a real NULL pointer dereference. The removed
-code did:
-
-	primary_adev = primary->priv.adev[idx];
-	get_device(&primary_adev->adev.dev);
-	...
-	device_lock(&primary_adev->adev.dev);
-
-priv->adev[i] is assigned only after add_adev() returns in
-mlx5_rescan_drivers_locked()/mlx5_attach_device():
-
-	priv->adev[i] = add_adev(dev, i);
-
-add_adev() runs the primary's synchronous eth probe inside
-auxiliary_device_add(). A secondary probing concurrently, for example
-during devlink reloads of both PFs, can therefore see a NULL slot. Since
-adev and dev are both at offset 0, device_lock() dereferences NULL->mutex.
-
-The code came from d466ddda5500 ("net/mlx5e: SD, Fix race condition in
-secondary device probe/remove"), which carries Fixes: 381978d28317.
-
-Should this have a Fixes tag, such as:
-
-  Fixes: d466ddda5500 ("net/mlx5e: SD, Fix race condition in secondary device probe/remove")
-
-Could the fix also be split from the eth_bound readiness change? That
-change exists only to support the follow-up "net/mlx5: SD, set up the
-group from mlx5_load()/mlx5_unload()". The subject reads as preparation
-and does not mention the oops, so stable backporters may not pick it up.
-
->  	mlx5_devcom_comp_unlock(sd->devcom);
->  
-> -	device_lock(&primary_adev->adev.dev);
-> +	device_lock(&primary_adev->dev);
->  	/* Primary may have completed remove between dropping devcom and
->  	 * acquiring device_lock; recheck.
->  	 */
-> -	if (!mlx5_devcom_comp_is_ready(sd->devcom)) {
-> -		device_unlock(&primary_adev->adev.dev);
-> -		put_device(&primary_adev->adev.dev);
-> +	mlx5_devcom_comp_lock(sd->devcom);
-> +	ready = mlx5_sd_eth_ready(dev);
-> +	mlx5_devcom_comp_unlock(sd->devcom);
-> +	if (!ready) {
-> +		device_unlock(&primary_adev->dev);
-> +		put_device(&primary_adev->dev);
->  		return NULL;
->  	}
-> -	return &primary_adev->adev;
-> +	return primary_adev;
+>  }
 
 [Severity: High]
-This is a pre-existing issue, but can primary_adev be stale by the time
-the re-check passes?
+This isn't a bug introduced by this patch, but mlx5e_remove() still treats
+a NULL return from mlx5_sd_get_adev() as "nothing to tear down". Can this
+leak the primary's registered netdev?
 
-primary_adev is read under the SD devcom, and the lock is then dropped
-across the sleeping device_lock(). The re-check asks only whether every
-member is still bound. It does not check that
-mlx5_get_sd(primary)->eth_adev is still primary_adev:
+Take a combined group with primary P and secondary S. S goes through PCI PM
+suspend, which is the only caller that passes suspend=true:
 
-S: mlx5e_remove(S)
-   mlx5_sd_get_adev(S)
-     primary_adev = A (P's eth adev), get_device(A)
-     device_lock(&A->dev)                 <- blocks
+mlx5_suspend(S)
+  mlx5_unload_one(S, true)
+    mlx5_detach_device(S)
+      mlx5e_suspend(S adev)
+        mlx5_sd_get_adev() redirects to P's adev
+        _mlx5e_suspend(P adev, false)
+          mlx5e_detach_netdev(priv)   <- P's netdev stays registered
+    mlx5_unload(S)
+      mlx5_sd_cleanup(S)              <- SD devcom marked not ready
 
-P: devlink reload_down
-   mlx5_detach_device(suspend=false) -> del_adev(A)
-     mlx5e_remove(P) destroys the combined netdev,
-     mlx5_sd_eth_unbind(P)
-     A is deleted, only S's reference keeps it in memory
-   reload_up -> add_adev() -> new adev B
-     mlx5e_probe(B): mlx5_sd_eth_bind(P, B), combined netdev on B
+Suppose S's resume in mlx5_load_one() then fails. With this patch, that
+failure can also come from mlx5_sd_init(). The group stays not ready, and a
+later removal of P goes:
 
-S: acquires device_lock(&A->dev)
-   mlx5_sd_eth_ready(S) -> true (P and S are both bound)
-   returns A
-   _mlx5e_remove(A) -> NULL drvdata dereference
+mlx5_uninit_one(P)
+  mlx5_unregister_device(P)
+    mlx5e_remove(P adev)
+      mlx5_sd_get_adev(P)
+        mlx5_sd_eth_ready(P)
+          mlx5_sd_get_primary(P) returns NULL
+        returns NULL
 
-If S was probing or resuming instead, it would build a second combined
-netdev on the deleted A, over B's mdevs.
+In that case _mlx5e_remove() is skipped. For P, unregister_netdev(),
+profile->cleanup(), mlx5e_destroy_netdev(), mlx5e_devlink_port_unregister()
+and mlx5e_destroy_devlink() never run.
 
-The re-check already re-takes the devcom. Would comparing
-mlx5_get_sd(mlx5_sd_get_primary(dev))->eth_adev with primary_adev there
-close this window?
+Would P's netdev then stay registered after P's mlx5_core_dev is freed?
+After rmmod, its netdev_ops would also point into unloaded module text.
 
-The baseline priv.adev[idx] lookup had the same readiness-only re-check,
-and the code is unchanged at the end of the series.
+Before this patch, mlx5e_suspend() called mlx5_sd_cleanup() itself, and
+mlx5e_remove() had the same NULL handling.
 
->  }
->  
->  #ifdef CONFIG_MLX5_ESWITCH
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+> index 6e9c4fb2f85d9..cc334dba4d6dc 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
 
 [ ... ]
+
+> @@ -1331,6 +1332,12 @@ static int mlx5_load(struct mlx5_core_dev *dev)
+>  		goto err_sriov;
+>  	}
+>  
+> +	err = mlx5_sd_init(dev);
+> +	if (err) {
+> +		mlx5_core_err(dev, "SD init failed %d\n", err);
+> +		goto err_sd;
+> +	}
+> +
+
+[Severity: Medium]
+The commit message says:
+
+    SD init fails only on a FW command or a memory allocation error, which
+    the other mlx5_load() steps treat as fatal as well.
+
+Is that accurate? Some of the failure sources here don't fit that
+description.
+
+mlx5_init_once() treats a devcom registration failure as non-fatal:
+
+    dev->priv.devc = mlx5_devcom_register_device(dev);
+    if (!dev->priv.devc)
+        mlx5_core_warn(dev, "failed to register devcom device\n");
+
+With devc left NULL, sd_register() returns:
+
+    if (!devcom)
+        return -EINVAL;
+
+On an SD-capable PF, wouldn't a single tolerated allocation failure at init
+then make every later mlx5_load() fail?
+
+mlx5_sd_init() also sends FW commands to peer functions:
+
+- When the loading PF is the last to register, it calls
+  sd_cmd_set_primary(primary, ...) and sd_cmd_set_secondary(pos, ...) on
+  other PFs.
+- During sd_register(), the devcom handlers sd_handle_fw_silent_check() and
+  sd_handle_primary_set() call mlx5_fs_cmd_query_l2table_silent() on peers.
+- sd_cmd_set_primary() returns -EOPNOTSUPP if the primary has no egress
+  namespace.
+
+Suppose a peer is in internal error state and has not been unloaded yet.
+Could mlx5_internal_err_ret_value() return -ENOLINK for the peer's command
+and fail mlx5_load() on a healthy PF? A FW fatal error is usually seen by
+all PFs of the NIC, and each one recovers independently.
+
+This error path runs at probe and also in devlink reload, FW reset and
+health recovery through mlx5_load_one_devl_locked(). There, a load failure
+leaves the device in internal error state and takes down RDMA, the SFs and
+the other auxiliary devices. Before this patch, in the suspend=false paths,
+only the eth aux bind failed, because add_adev() doesn't propagate probe
+errors.
+
+Several other mlx5_load() steps are not fatal on FW or allocation errors:
+mlx5_fw_tracer_init(), mlx5_rsc_dump_init(), mlx5_sf_dev_table_create()
+and mlx5_lag_add_mdev(). The comment above sd_lag_init() also describes SD
+LAG integration as optional.
+
+Should an SD init failure be non-fatal for mlx5_load()? If not, could the
+commit message describe these cases?
+
+[ ... ]
+
+> @@ -1379,6 +1388,7 @@ static void mlx5_unload(struct mlx5_core_dev *dev)
+>  	mlx5_devlink_traps_unregister(priv_to_devlink(dev));
+>  	mlx5_vhca_event_stop(dev);
+>  	mlx5_sf_dev_table_destroy(dev);
+> +	mlx5_sd_cleanup(dev);
+>  	mlx5_sriov_detach(dev);
+>  	mlx5_lag_remove_mdev(dev);
+>  	mlx5_ec_cleanup(dev);
+
+[Severity: High]
+Does moving mlx5_sd_init()/mlx5_sd_cleanup() here drop the serialization
+the LAG MPESW code relied on?
+
+Before this patch, the core-driven calls came from mlx5e
+probe/resume/suspend/remove. Those run inside mlx5_register_device(),
+mlx5_attach_device(), mlx5_detach_device() and mlx5_unregister_device(),
+and all four hold dev->priv.hca_devcom_comp. mlx5_mpesw_work() takes that
+same component:
+
+    mlx5_devcom_comp_lock(devcom);
+    mlx5_mpesw_sd_devcoms_lock(ldev);
+    mutex_lock(&ldev->lock);
+
+mlx5_mpesw_sd_devcoms_lock() and mlx5_mpesw_sd_devcoms_unlock() walk the
+ldev port fns without ldev->lock. Each loop calls mlx5_sd_get_devcom()
+again:
+
+    mlx5_ldev_for_each(i, 0, ldev) {
+        sd_devcom = mlx5_sd_get_devcom(mlx5_lag_fn(ldev, i)->dev);
+        if (sd_devcom)
+            mlx5_devcom_comp_lock(sd_devcom);
+    }
+
+With this patch, mlx5_load() calls mlx5_lag_add_mdev() before
+mlx5_sd_init(), and mlx5_unload() calls mlx5_sd_cleanup() before
+mlx5_lag_remove_mdev(). Neither path holds hca_devcom_comp.
+
+During setup, the lock loop can see PF_A's sd as NULL, and PF_A's
+mlx5_sd_init() can then set sd->devcom. Would the unlock loop then release
+a devcom rwsem the worker never took? It could even be one PF_A holds
+inside sd_register().
+
+During teardown, the worker can read PF_A's sd->devcom just before PF_A's
+mlx5_sd_cleanup() frees it in sd_unregister()/sd_cleanup(). Could the
+worker's lock call then touch freed memory? And if the unlock loop sees sd
+as NULL, would the SD group rwsem stay held and hang the other members?
+
+This looks reachable from the devlink esw_multiport param or an eswitch
+mode change on PF_B. Either one runs mlx5_devlink_esw_multiport_set() ->
+mlx5_lag_mpesw_enable()/disable() -> mpesw work. That can race with a
+devlink reload, PCI probe/remove or health recovery of PF_A, which hold a
+different devlink lock.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214185738.523873-1-tariqt%40nvidia.com
