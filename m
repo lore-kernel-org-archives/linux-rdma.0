@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414448;
-	b=p74PGabTooMBOWEtG89ryzh+iQQ0am2ONk3HBefUMJTNqm54ECRGqLIIrB/X8J0i25Lh
-	 q0WB5tpao6KcIEFsH1oGMX0bUj+SAHSdgNitcSDLCc33etG0ohL8crJUA/OT4a8uvBMLd
-	 q8YjQFzfxXKpxHlrZa+rloPKV354+dxVrcku2k3RbEjqqoPXOGxDb9SnE3+NcgrJeX3r2
-	 J4mzPua+W0bGA2Pb7JXXym6xWmhcRgsVwLIMvJW9CATBlU5bWbiq1U2peADf/2UQzGoK/
-	 dX2Ex73Qq88k7MuZHOv0JQKH1lyxu999A7uLKSvVu1sD1AViSm7nvu7yVaafV03/WaA==
+	t=1797415864;
+	b=BzOm5grmoMXfKizRsoGXoXod6u0WIm5vaYfyp+/GosIKf0ENPjJxdw7DEk0o6Eb4/Nce
+	 qNRPzcD8pE4VRvvmlytlZmmoT1EE4j7iw2jbd4q501j0NTmIzSjPZ5eoRgxoxUE8Vpp6P
+	 w+avSUCgG9MY2+n8x13KsFXOAkjRqFSIAK7VSPxzQ/6hbEnCHeiS2pw8s6HZpDTogKY5K
+	 RSQa2SEHtl3jXJsZVCV/+b061NyiuxR3oU8mBbVfPbDn94YZSkuKzoye/soUtLXZolFM9
+	 V4ngB73s7ULJxHWsVHo3FvDuEkHq2OxEzUWKCbVlbuaxvbA4xrWMqJFVx7tP1f1+ZCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414448;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RUExTBHvDGccI8EYazishNZk1hoRIC3UBtTNIdrx2I4=;
-	b=EmWqVTTabjDwrJnF6KCcm2k9cXUh6FnYBlRsbtHv7Gp/sB9c6e3JYbkemRknHMX8qigr
-	 ZH1jnuE03sQNunq8O6GZz5KGVMIr3JtYb1xyNFNF3kGslRSNjkc5fkQrLJJFkR2O25x+S
-	 m+hdRK7Zd6ZsGk4dCgWtKzHB9+Exi7OmA3NvCPwc5Eqe7yFRPvxv2ESWSfq75rNFTDXpG
-	 Z0WNi3jj0vrLLuXzPG/6k75iJE7GBF0klrrNrVZ21Y0295AmihrBczfB35qIGJ0e8dFv7
-	 dQ0hvj9UgZz+EtE7Kb2ffd6UJtaAiG19dJ1FHZ/QGxlS8oXpAqf7km6LYW6PtziBGRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xg6UckwJobyHbN0m0fAGrTYLoZVOM1mpRhZNkY3vQrE=;
+	b=U/AvNcI+h1RtcFbFN8s6qUbM5x2V3g8Iz5rrMrhE6b6KZi+nYXxeXX64X9TOxrJjgPQ/
+	 UcQlWSO/GTReE93GrNkV55fuaQy76yfeaKDeHYd4L01f9fzFCr+DXmH04K84G6q4/F+y1
+	 p/Vmlcziorf8D+PRCS4xfeYruX0RhbULIyOGo/jWQ3zcP8gDVrmwUshOsODK7fJDnlmbH
+	 iEWIDhQ0Nl7JFO4GL3pLdQcMNzIH766DJ4w8uAwsHoASpsGDoM6/1XnedzTgzp97OJydd
+	 Pm2s2YhTBAHsFIJHdwDKF2jx4lk6ZzZ6WAdeEBYGTMAS3nyVR8RtwHlLfxf4/yQjELQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD29WS3c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dc+gJmz9;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7818606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 09:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A99A606A31F
+	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 10:11:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A99A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD29WS3c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7F91F00936;
-	Wed, 16 Dec 2026 09:47:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797414448;
-	bh=RUExTBHvDGccI8EYazishNZk1hoRIC3UBtTNIdrx2I4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gD29WS3c2JNml3X1PPfVo5X66U7lCi5WJ52sz2Bz1zs2I0wqrse46YmWCNslbmCqJ
-	 86dQgCG8rjz9tY93K0Q5diUaG7UagowMn+sWrP4LFY2S2F984XL48+YcSsOVb4OZ1O
-	 dJQJA8KdzaZUCmn9/N1+v0gUlsDW4EyHpj4528kMedvfAq8cx8g+d8uWaTCm3P1Coo
-	 0f/9M47IVgQYMfFVnRYan8JVBb1I7xQXoh8oJtgQ/7+o3gC+ikDB+2++LXxD8Gu4n+
-	 yJ5U7/l22ucEuXjrelQhm1vKEGGuvEQ5WP9zGA8ZAq4OnJu6lcF5so7PHL8Y2oOrJl
-	 RAL4v92QpIehg==
-Message-ID: <sashiko-outbox-272665@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next] RDMA/ocrdma: Destroy the EQ when
- request_irq() fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Serhat Kumral" <serhatkumral1@gmail.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261216093740.33240-1-serhatkumral1@gmail.com>
-References: <20261216093740.33240-1-serhatkumral1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dc+gJmz9
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-49d611f6938so90969f8f.3
+        for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 02:11:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797415863; x=1798020663; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xg6UckwJobyHbN0m0fAGrTYLoZVOM1mpRhZNkY3vQrE=;
+        b=Dc+gJmz9OPJqk/AjF4Oei3d0R2ZX7OdckK2Cv2mTre0uo5fMYRHcrl/nEJzDSvPc1w
+         6b+pv7Cws7s0u33GgR/4eDaJR0ZNmLUEXViZaP3tkxsoBOxqbZ5DlnaOPuZCoeZym9Sm
+         w2t9Eoa2yeBJwlpcTXJL0Bj72sd759JQNPU7A/Ov/SrqCcywaAWMOrRbCpAiKlf7Rs1D
+         TXDt1deT3au4v+4gk3LXlZl2J+mQ8efvba0Wmt7T4wjzLSjSz+IS6v3TER9jmxjqhlUG
+         26svv2yDmzTgNUZYltl+DHxeUyU/L4vVQGDQAwcsS8YpO3W+048gaptU1VcslPPEtsmw
+         S3EQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797415863; x=1798020663;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xg6UckwJobyHbN0m0fAGrTYLoZVOM1mpRhZNkY3vQrE=;
+        b=mMpwAq4vqug09PM2o29Nelpi/ZmuUzpkhWSlEoJMz28xfBrYgIgun4ipD6FkCFoZGG
+         0OijuUJAkESCUgI9T6veVeC3hWhDkg1G/fnoinRoa6xpKgAiycbl1xIjf939+p1GKVb4
+         z96bFZia3F98sIgryuYqo9oWeQMCB7LDG3QFG7YYMsBajcAAcwuaGlmTM3Lvz1XgQQZf
+         mqEYmw4fMPeolJOmG5bv254g4gq5ljR5MkNMOI5DDmnKggLwC4tfMn3sTfIYRD/45Pv9
+         yf4xOKMXP8Pfz+ZLZW3h3tGY1VFuyXt9qUwylidDzWKU2JIPHTI6f3WcBvjQIJx28shi
+         z7vQ==
+X-Forwarded-Encrypted: i=1; AL+hErHo9UUKAhij7bsjD4uxBSZ4fvk2QFUaFNuempFBjZcrg7ZP6533XdsNnTC6/ksQoEKrUXcnbvdRxvYJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl/BKRmOZ7vuTc/IVQMxofnuDjmPgAMXDTVhtIFMCqykg0vlP2
+	iTEOEYUFqt4oT1c9qUSgyYDjFoyZNjLABbAy9MIly2x4B5xIqbeLJFjV
+X-Gm-Gg: AZFdTZeSupjjHRajC8LhIscZjG04k9izC4vlbT5x9vIVI8YS3izU/R+mvSuBeXSUd9z
+	Khqfb1IfRp/TlGxuCONOvJ2LPnayL+whGaDt8DsV06mfHhQPvy1dSgZhIZ3TknCnT4czwy3QtWT
+	8f2UUMk4lSBeNeSf30713sISq94uUXf45AjWNN29c9/fydij/WAqnQb3ZZQg+qYFCIWlm1JzMta
+	wLO2o+lqkVaIoOIiSinlgKUMSG+h0IZvMKBELNDVvMcLn+O8vO3+nB9gdSYKJ6YzUkR5wNcOffj
+	6G19Kz9VXJSRrlWgOgrMDOG18+dUTwmME3sYiM3VomIKG8NFOCbPsUG63v6uMX7l3sl/OR9uB/Q
+	j+9+qyMucZhm/9PLiNKDvx6E/nUUZYBul5ggC0Hzd3HbeU/H43zxo/ZLeJ2hWVczpmfa9L6QNKh
+	efc4oa865wR8QA9NR21SWUE7hXtw+oEDAPVzzB3J/mcFJZHGiQCpyvjwJiWLbkuUi4Jpq/ITMtH
+	dHygYBEWXpWQrFFOpLPiuBaJffvgSV6GtjKg/jrYEyDA27VfHPfL/UOTpgxgThgu8O6YdIYof6o
+	CjUTtnHl3OTw5XRTVk9iXxGmjpQqp+aLq+v5fdHnOCFf85s3XE+LKF/Dn+0p6k2+i5dR0S6AghJ
+	6MikgTVXaK1Beap+rOC+gmo9n+L+21bg4cd0bs5Rn
+X-Received: by 2002:a05:600c:c109:b0:4bd:18ba:406c with SMTP id 5b1f17b1804b1-4bd92bfb575mr30705925e9.0.1797415862670;
+        Wed, 16 Dec 2026 02:11:02 -0800 (PST)
+Received: from thomas-precision3591.paris.inria.fr (wifi-pro-83-006.paris.inria.fr. [128.93.83.6])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm193014755e9.15.2026.12.16.02.11.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:11:02 -0800 (PST)
+From: Thomas Fourier <fourier.thomas@gmail.com>
+To: 
+Cc: Thomas Fourier <fourier.thomas@gmail.com>,
+	Abhijit Gangurde <abhijit.gangurde@amd.com>,
+	Allen Hubbe <allen.hubbe@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Andrew Boyer <andrew.boyer@amd.com>,
+	linux-rdma@vger.kernel.org (open list:AMD PENSANDO RDMA DRIVER)
+Subject: [PATCH net,v2] RDMA/ionic: sync the page table for the device after filling it
+Date: Wed, 16 Dec 2026 11:08:05 +0100
+Message-ID: <20261216100808.174468-2-fourier.thomas@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,54 +100,101 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 09:47:28 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] RDMA/ocrdma: EQ disarm in ocrdma_create_eqs() omits
-  clear_int=3Dtrue
---
+ionic_tbl_buf_alloc() maps the page table buffer with dma_map_single()
+before it is filled, and ionic_pgtbl_init() then writes the page
+addresses into it with the CPU (ionic_pgtbl_umem()/ionic_pgtbl_page())
+without syncing it for the device. The device may read the
+uninitialized kmalloc() memory.
 
-commit 6efc8fe2ad131f67edf8053413c5424dd6071968
-Author: Serhat Kumral <serhatkumral1@gmail.com>
+Split the buf->tbl_buf allocation and DMA mapping to fill buf->tbl_buf
+before DMA-mapping it.
 
-RDMA/ocrdma: Destroy the EQ when request_irq() fails
+Fixes: f3bdbd42702c ("RDMA/ionic: Create device queues to support admin operations")
+Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+---
+v1->v2:
+  - remove explicit synchronization after mapping to map after setting
+    the buffer
 
-This commit disarms the EQ doorbell and destroys the newly created EQ on
-the request_irq() error path in ocrdma_create_eqs() so its hardware EQ
-and DMA memory are not leaked.
+ drivers/infiniband/hw/ionic/ionic_pgtbl.c | 42 ++++++++---------------
+ 1 file changed, 14 insertions(+), 28 deletions(-)
 
-> diff --git a/drivers/infiniband/hw/ocrdma/ocrdma_hw.c b/drivers/infiniban=
-d/hw/ocrdma/ocrdma_hw.c
-> index 35049d3497b1f..7306a105fbf4a 100644
-> --- a/drivers/infiniband/hw/ocrdma/ocrdma_hw.c
-> +++ b/drivers/infiniband/hw/ocrdma/ocrdma_hw.c
-> @@ -3101,8 +3101,11 @@ static int ocrdma_create_eqs(struct ocrdma_dev *de=
-v)
->  		status =3D request_irq(irq, ocrdma_irq_handler, flags,
->  				     dev->eq_tbl[i].irq_name,
->  				     &dev->eq_tbl[i]);
-> -		if (status)
-> +		if (status) {
-> +			ocrdma_ring_eq_db(dev, dev->eq_tbl[i].q.id, false, false, 0);
-> +			_ocrdma_destroy_eq(dev, &dev->eq_tbl[i]);
->  			goto done;
-> +		}
+diff --git a/drivers/infiniband/hw/ionic/ionic_pgtbl.c b/drivers/infiniband/hw/ionic/ionic_pgtbl.c
+index e74db73c9246..256f442340be 100644
+--- a/drivers/infiniband/hw/ionic/ionic_pgtbl.c
++++ b/drivers/infiniband/hw/ionic/ionic_pgtbl.c
+@@ -52,27 +52,6 @@ int ionic_pgtbl_page(struct ionic_tbl_buf *buf, u64 dma)
+ 	return 0;
+ }
+ 
+-static int ionic_tbl_buf_alloc(struct ionic_ibdev *dev,
+-			       struct ionic_tbl_buf *buf)
+-{
+-	int rc;
+-
+-	buf->tbl_size = buf->tbl_limit * sizeof(*buf->tbl_buf);
+-	buf->tbl_buf = kmalloc(buf->tbl_size, GFP_KERNEL);
+-	if (!buf->tbl_buf)
+-		return -ENOMEM;
+-
+-	buf->tbl_dma = dma_map_single(dev->lif_cfg.hwdev, buf->tbl_buf,
+-				      buf->tbl_size, DMA_TO_DEVICE);
+-	rc = dma_mapping_error(dev->lif_cfg.hwdev, buf->tbl_dma);
+-	if (rc) {
+-		kfree(buf->tbl_buf);
+-		return rc;
+-	}
+-
+-	return 0;
+-}
+-
+ static int ionic_pgtbl_umem(struct ionic_tbl_buf *buf, struct ib_umem *umem)
+ {
+ 	struct ib_block_iter biter;
+@@ -91,10 +70,6 @@ static int ionic_pgtbl_umem(struct ionic_tbl_buf *buf, struct ib_umem *umem)
+ 
+ void ionic_pgtbl_unbuf(struct ionic_ibdev *dev, struct ionic_tbl_buf *buf)
+ {
+-	if (buf->tbl_buf)
+-		dma_unmap_single(dev->lif_cfg.hwdev, buf->tbl_dma,
+-				 buf->tbl_size, DMA_TO_DEVICE);
+-
+ 	kfree(buf->tbl_buf);
+ 	memset(buf, 0, sizeof(*buf));
+ }
+@@ -122,9 +97,12 @@ int ionic_pgtbl_init(struct ionic_ibdev *dev,
+ 
+ 	/* skip pgtbl if contiguous / direct translation */
+ 	if (limit > 1) {
+-		rc = ionic_tbl_buf_alloc(dev, buf);
+-		if (rc)
+-			return rc;
++		buf->tbl_size = buf->tbl_limit * sizeof(*buf->tbl_buf);
++		buf->tbl_buf = kmalloc(buf->tbl_size, GFP_KERNEL);
++		if (!buf->tbl_buf) {
++			rc = -ENOMEM;
++			goto err_unbuf;
++		}
+ 	}
+ 
+ 	if (umem)
+@@ -135,6 +113,14 @@ int ionic_pgtbl_init(struct ionic_ibdev *dev,
+ 	if (rc)
+ 		goto err_unbuf;
+ 
++	if (buf->tbl_buf) {
++		buf->tbl_dma = dma_map_single(dev->lif_cfg.hwdev, buf->tbl_buf,
++					      buf->tbl_size, DMA_TO_DEVICE);
++		rc = dma_mapping_error(dev->lif_cfg.hwdev, buf->tbl_dma);
++		if (rc)
++			goto err_unbuf;
++	}
++
+ 	return 0;
+ 
+ err_unbuf:
+-- 
+2.53.0
 
-[Severity: Low]
-Does ocrdma_ring_eq_db() with arm=3Dfalse and clear_int=3Dfalse actually
-disarm the EQ?
-
-ocrdma_create_eq() arms the EQ via ocrdma_ring_eq_db(..., true, true, 0).
-Passing arm=3Dfalse, clear_int=3Dfalse, and num_eqe=3D0 leaves
-OCRDMA_EQ_CLR_SHIFT (bit 9), OCRDMA_REARM_SHIFT, and num_eqe all zero,
-which is a no-op on Emulex SLI-4 hardware.
-
-The sibling be2net driver sharing the same doorbell BAR passes
-clear_int=3Dtrue with arm=3Dfalse in be_eq_clean() to leave an EQ disarmed.
-Passing clear_int=3Dtrue here would match that behavior (the same call in
-ocrdma_destroy_eq() has the same pre-existing issue).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216093740.3324=
-0-1-serhatkumral1@gmail.com?part=3D1
