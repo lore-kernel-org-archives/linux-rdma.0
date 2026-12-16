@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464393;
-	b=GXbEhTm2qraenaszRbH8ViLMZGmNGUiMq8sfB0BEPzRQSDubiYDk3qBsoM+dyDQD1nMN
-	 fAAnutwJDiW0x6HvHbFuarPpABUz227998Ts9mAGoCcKekWU7VvMcrMl4ignoNLrn+mdY
-	 hnA90xZIiR4a7QOk82YfChuhZYGTYHAv/W0NX1LviTQLFT6mhuKRx3wwuhjHa92go6934
-	 x/iBvDPj/kEtd3mFBizGjz/79qTKx4Oj8I6U8ztxErsrWd2zqBldcOEsGFwNg+k7mvklr
-	 C0qPrtfH03VHj0W8LiFQdIgY1uHbN0KK3e4iPkzvSSSZX/BnAdIi9/fiOsanfjaya/Q==
+	t=1797464425;
+	b=ja/DldEsrDgzMQr3QI2AcM3PC3CThTRM8lKf5X6cc+wjUsq+xA9H2IVdDtkATB87VO2T
+	 EJnZ0tOcewKTxd/lLAEi6iJaHRKi9MPh4e2gl6SWV/YQDxmrsS6snrHSXfCWBDERza9Ao
+	 BNs0NOuqlv3noAj33rj0m3c4AV9VLEe4rYd4UgkecwFRxxOsLenTdOnpuv6BSCoALOUkL
+	 gB+64P3DSH/j6hV5i2wSGlejOk0T29b5MkRbeh2L6xfnlQgk1A8QI2peaTGqi3YlK2Puc
+	 NbIxXPdktWS5BnLDx4cVA6p+kDoqNHyQgKPuZcpZDhFPTNa9s/OaQtebrxl4Pgysnmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464393;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FMkmhmp9Y9s0brZeKNxNP21h+8pffUTCzhgRhFMHPeA=;
-	b=z0REkrdEPxufW3qy0KCdSuEydhG7BZHl57aZW1NuJsa4Bec6e+Zim9irwuGsdYlI+SIK
-	 1o4wkec1DWylzMQHCGu0CuShY7bsNkl+TOq6Rzue+4YcKvqSHXX6lb6YG4ZXztMwM+DjK
-	 HxEat3n/dkx/CP1wcwLYUvLD+nQScxFoUxMqvuusUQuUTpgTY49W+0GuXXh+hALF3kzud
-	 RW/uGWKXm2qoQ/gx8bUh0JD116wSgasiqlRSfwbJlhSOlesW6XCWPJAEsL5W5JDJxhZP8
-	 9qULcYpT55yFvRr3teodHHouzPCNzXB8k7gIDxmdAeBXeB65dMri02VTbSdYGHmDzrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464425;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=dfNB82UmZ0vVgngWlspl8KCF/PvH923OJQYdofEZ1zs=;
+	b=orlCqXwqtlqgnix0jlxYIYFQtXM/BjYPMLQN3KWGFgfQg5ZrxLBETIjZq7bobB67cPSt
+	 QLvwSAOfOR7UkRYO+c33AgSbROtRVhmpJ7xgUEOiT2jRpNZt0K0wDod6+RY7KNN9L3qzV
+	 Lm9dHbixys7DNbiciJ41k1smBtZxMpqIBX5VwI3Lqja8lKnEl7+x4tR/gkrKNMFLMedZO
+	 iJOOjPDX10oGOvkHRiHi+ZtvXvRZlSSLsnomsSbJYuW28OHbrszIt0JxtHRRnjgFKzJWa
+	 rDaRew8dWqaxphXLYv4zA3Cra45Pz69kvZFRN6wO+zs5B4zcQ//CQbO3OQrt//XupSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMsmoanS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahXjPpxi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0611606A31D
-	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 23:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 885B0606A320;
+	Wed, 16 Dec 2026 23:40:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMsmoanS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BFF81F00936;
-	Wed, 16 Dec 2026 23:39:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahXjPpxi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 729DB1F00936;
+	Wed, 16 Dec 2026 23:40:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797464392;
-	bh=FMkmhmp9Y9s0brZeKNxNP21h+8pffUTCzhgRhFMHPeA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TMsmoanSVlmgkBrImAZGkqXVyCN5tOghXdl1iFqhTjKCKt3UfkIW84hYwGKEAJ/92
-	 n2J8FIUi8IeuVTDOWxFCUSCnCm5CvCdSmIsVVGIq+V49bVJsrrKNNzOpelpflIaNWN
-	 qOXNcCzm5kwlLveVXr9ucN+0iOyScXdAGayEGX/UnFXjMZlwyU2l0pq8wHcQK+nTIk
-	 zvkh/ytKbNeys0ZGUQRJuSdjI6SRuXdpI6tb6gCysFK8Gpad1LOQRO6sRYiCA7qjpL
-	 5X7h2CQgl9922idq/pbwlTfL8VflUPUoOCft35RABsQu4deoC2yWP7FsXMaZoSe4v6
-	 R18zF8b1ZGTKQ==
-Message-ID: <sashiko-outbox-274182@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] net: annotate data-races around dev->flags
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Eren <manbing3@gmail.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261216232740.1787637-1-manbing3@gmail.com>
-References: <20261216232740.1787637-1-manbing3@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797464425;
+	bh=dfNB82UmZ0vVgngWlspl8KCF/PvH923OJQYdofEZ1zs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ahXjPpxiLbKBJYc2AqtntPSKICSnbC1/eD7CeTlRHiibtpHM7TnWuM36BVoU2UOtv
+	 MNCV8uW3ob0GV/0qEM/yWfilTc+0R2xIIXLepJU0/tUgM+Dljigd/OoJ/c6fBUXg+v
+	 HXQYjD4ixqdPCu3LjEwt5Wv3O/yJE0cqS1N2+LyE03ty+vMbls0aH3l8vKQyQaGZp0
+	 sBBk0guVaj3wp5V1LEZ7K/UkzpcRpOgOyb7weowwt3dbU0KeOnbKyAla5HzIgaWVdn
+	 XM8svWpVxD/OTKocC3quB6kGoswLp+eKJ8Iw+/jHCVcoVZ6msGPH0oGQ67d602jzKc
+	 lgMz+LG4UrbIQ==
+Subject: Re: [PATCH net-next 3/4] net/mlx5: Export mlx5_fc_local_get()
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, agoldberger@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com,
+ saeedm@nvidia.com, shayd@nvidia.com
+Date: Wed, 16 Dec 2026 23:40:23 +0000
+Message-ID: <179746442399.3147.8367646879511625676@kernel.org>
+In-Reply-To: <20261215084011.817099-4-tariqt@nvidia.com>
+References: <20261215084011.817099-4-tariqt@nvidia.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,32 +64,78 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 23:39:50 +0000
 
-> syzbot/KCSAN reported a data-race between __dev_open() and
-> is_eth_port_of_netdev_filter():
->=20
->   BUG: KCSAN: data-race in __dev_open / is_eth_port_of_netdev_filter
->=20
->   read-write to 0xffff8881178020b0 of 4 bytes by task 3644 on cpu 0:
->    __dev_open+0x354/0x550
->    __dev_change_flags+0x1c8/0x490
->    rtnl_configure_link+0x171/0x2a0
->    rtnl_newlink_create+0x219/0x4a0
->    rtnl_newlink+0x1255/0x1510
->    ...
->=20
->   read to 0xffff8881178020b0 of 4 bytes by task 12 on cpu 1:
->    is_eth_port_of_netdev_filter+0x8c/0x1b0
-> [ ... ]
->=20
-> Fixes: 238fdf48f2b5 ("IB/core: Add RoCE table bonding support")
-> Reported-by: syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dd74535df2e7569594384
-> Signed-off-by: Eren <manbing3@gmail.com>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Sashiko has reviewed this patch and found no issues.
+Low priority / nit picks for your consideration:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216232740.1787=
-637-1-manbing3@gmail.com?part=3D1
+- [Low] The commit message describes a double-free that cannot happen at
+  this commit, and the new export has no modular user anywhere in the…
+
+--
+
+net/mlx5: Export mlx5_fc_local_get()
+
+This patch exports mlx5_fc_local_get() from mlx5_core. According to the
+commit message, an SD DEVX CREATE_FLOW error path needs it to give the
+slave rule its own counter reference before that rule is deleted.
+
+> net/mlx5: Export mlx5_fc_local_get()
+>
+> With SD, the DEVX CREATE_FLOW handler of a slave PF creates two rules:
+> one on the slave that attaches to the counter, and one on the master
+> that forwards to the slave. If the master rule fails, deleting the
+> slave rule also frees the counter, and the handler then frees it again.
+
+[Severity: Low]
+Is this description accurate for the current tree? It uses the present
+tense, but neither this commit nor the end of the series contains an SD
+slave/master two-rule handler.
+
+UVERBS_HANDLER(MLX5_IB_METHOD_CREATE_FLOW) in drivers/infiniband/hw/mlx5/fs.c
+creates one counter and adds one rule:
+
+    counter = mlx5_fc_local_create(counter_id, offset, fc_bulk_size);
+
+On failure it frees the counter exactly once:
+
+destroy_counter:
+	if (counter)
+		mlx5_fc_local_destroy(counter);
+	return ret;
+
+So the double-free described above can't happen here. The file has no
+master, slave or SD logic.
+
+Could the commit message say that this prepares for a later mlx5_ib change,
+for example "A following mlx5_ib patch will need this ..."? As written, it
+reads as though a live double-free exists and this export fixes it.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c b/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c
+> index fdbdcadef63ba..7e62fa83f3bb3 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c
+> @@ -605,6 +605,7 @@ void mlx5_fc_local_get(struct mlx5_fc *counter)
+>
+>  	refcount_inc(&counter->fc_local_refcount);
+>  }
+> +EXPORT_SYMBOL(mlx5_fc_local_get);
+
+[Severity: Low]
+Is there a user of this export outside mlx5_core? At the end of the series,
+the only caller of mlx5_fc_local_get() is still inside mlx5_core:
+
+drivers/net/ethernet/mellanox/mlx5/core/steering/hws/fs_hws_pools.c:
+	mlx5_fc_local_get(counter);
+
+That leaves an exported symbol with no in-tree modular user. Would it make
+sense to send this export together with the mlx5_ib patch that needs it?
+
+>
+>  void mlx5_fc_local_put(struct mlx5_fc *counter)
+>  {
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215084011.817099-1-tariqt%40nvidia.com
