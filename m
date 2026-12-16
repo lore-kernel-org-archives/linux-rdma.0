@@ -1,52 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422966;
-	b=Sdh0Ef0JvricYkodCUf7l4T28K5Xu+V7U4zbAH6F9ZW5ONvphiUECp6m2KgD8ESrwTle
-	 UuP1W21VxoVzLskf2wHcM8xiY9NfcUUXfBelv+zWYYQApQbwz89RyF5bfUPIzRnn9jz8C
-	 sYJfooDp3bReBcii/333cUAANLY4sAaTQe2JOsFh1IU81OQdS+HFV0l4fJD4IQEUxx7ii
-	 Oh/uVjudmSrm3Ya12sWsfGHmP4mB231zJcC9r50BNoyyu7TLoWDpESXEEI0md8xZasFIc
-	 zOFOFpphupSg5FIjfyHRpU/OmoVqUmALe49xwaObSo20yDH73q6iEhczBz2ba1QWUvQ==
+	t=1797425087;
+	b=YOQnQR4TrerEFxm0X9VQkc1uRAmjdxYFnBE9V+YkLR/odl82qXQJzCgLLED52vUcjU8N
+	 QMu09WQCuGWmW71H0betgFvhrgKnyDliuMr1DkMhptktrywaTKb6ACaeGgb2jviEobMZm
+	 rcjKOxIq46RbATJy8GTNGpxJ/hugjFgO+yw315wlJEsv/lcUbHo4CUhweZtTmvqkamZZP
+	 Pc7ablQtuucsqTkF6GDpBqGS5DD18IilcsBDMvb0UrDJOMQa2VpTHNlSx/AC883CfjpXP
+	 x4P2NfzjrcnBYFIliU0tfcluDvFIExNfEVA5nU6m+E6uZA3fSNhqn9IdlSsAWDa5gQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422966;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qqP/l52Jz1d9d3cTK7cHM+wcg52KyaHwzT7TCyS5kpw=;
-	b=C+eQH68e1++9Y5R+vw2AbAinXVqrhXg79Ns18GaDzqaqCdS/n7oVUrHfRwWvjoeMw17R
-	 IvVt9hjLq03WXn1zE4bGboHqzHYSTnDuRgU5CFsXf++dqYtohTCK0CJA+2J5CKBBuShlo
-	 miIVdVBOE/Bx1ITT5lfHCDEvrhDYgYT8u2zU8+MbnbX/SKaGTGTx5k25Jf8x1+qzjNDYD
-	 94PsYdMqW7vB8WeMFC9NG3nSxq+MvJEUnolKJMyJfP+ExftTmtAB6YG62IM6aP0CxTxK/
-	 i+9KouoSHzXLG34QYNcnRUNQsYmzABg9/Q4YZH9wHfmxifPplX8+4XVKb/ct8drIrPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425087;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rc+72stnV8OpCIXaKldclVLag0lke6mOBEMEejOhucY=;
+	b=JaRQfX6mvzGPvd0NIhFekpPWCcnLr9EaAa6itjsUql0OvQHwm+FELe0f7ZTOQp99tR25
+	 U0Yw+H5iCJWMiUxli30p78Sdxe1aVIt5XsKOOdCRV6Zw7DQ+6PI2tAHvH19ZyqRwJzfoP
+	 gsdw3UBDDdJ6mWvIwRn/GNW/MgYZmuOIlQ/MoIQIRQE4ehj0/Z5HCNJ4vjkDJ/3JsRunA
+	 cKbuU2YhHOvFiexecCSxpfdWz0p2gx+Osev23fjCCjuG8Za6QmvxjatFP4rH8uqi83xF5
+	 2i/mXb99FbDeMUh/p5Ap20FaqCG6mKivw9lPXHhOHk4f4kfXIIrgqyDilyKL24Kgq8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=rfLEMoPD;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fyB/WzYC";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F22606A32E;
-	Wed, 16 Dec 2026 12:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F22606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A081C606A31D;
+	Wed, 16 Dec 2026 12:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=rfLEMoPD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797422962; bh=OiSZ+r268kCLYZCco3GS3qsWn1Yh3GYSvf2UkSHJBtI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=rfLEMoPDtyWmCLla2hlhI17wTWIVLwA0matL0ueVySY8DQzAGU08QpmHpPTu4Bpc6
-	 rdovjqmhhICjvFYcK8ci+/s3oWwA8apKAbsPaZq3iCsnFHuUhlPqqF5CFlP7NdPQud
-	 k7Wx1W08h2P+rzzQfCUD2plGf8aqwdgRTw/7DIhyoPGW7hvZ4H5U3rw96fjjn4BIjk
-	 iKbCBHp0pMGTanHyXU3zsiWB+nHVNFR9uNoZk0Jj1Chr7ghd1VVqCTrsxDP2I6A7TY
-	 lc51PVlp+raV+DPZlx75vs0fBDgMr2tEWsveA95jRMGZm1Mnds8dQeXy/Fgxx9V+uV
-	 ba6fKq2IFnuzA==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 225E544C007E;
-	Wed, 16 Dec 2026 13:09:21 +0100 (CET)
-Message-ID: <d5bc6a3f-b420-4858-ae7e-3f31c975021b@corp.free.fr>
-Date: Wed, 16 Dec 2026 13:09:20 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyB/WzYC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A55B1F00936;
+	Wed, 16 Dec 2026 12:44:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797425087;
+	bh=rc+72stnV8OpCIXaKldclVLag0lke6mOBEMEejOhucY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fyB/WzYCDMS6DPs5+IsxcNFZExlC1rR+J983pLbCdQKseC9wOXJ7mZ87kIxphdXYV
+	 RS7MxIkLQmlqGt9MaCx6kd4Lov4v00nFx8KJAtb0CTbrHonOsS0r13M72JBAfiFPew
+	 z5HVo/0WmZ+c7xadbttfRnVodLHPP3e85+FqwGOj7lXdQpbE5YzsIBV7aXrD0pp63t
+	 kg94XnbLOqrcy5t9m/wiytGgSkaSIKKbQCoENNhdPP3LehuL9eWSN6eF4ctZwWVKIk
+	 IAmzK2a1oeiB+naPmRLOFM1WHjgtZU3ZPucZ65wt9QzUVd/1ms3ue2/04/dQ59tbv7
+	 +3LEKRGAJivGg==
+Subject:
+ Re: [PATCH net-next] net/mlx5e: TC, Fix CT label mapping leak in NIC flows
+From: netdev-bot+sashiko@kernel.org
+To: fuwh1120@163.com
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+Date: Wed, 16 Dec 2026 12:44:46 +0000
+Message-ID: <179742508617.3136.9969249478692904010@kernel.org>
+In-Reply-To: <20261213054248.926697-1-fuwh1120@163.com>
+References: <20261213054248.926697-1-fuwh1120@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -56,60 +64,111 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/4] net/mlx5e: TC offload with IPsec packet
- offload in NIC mode
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Boris Pismenny <borisp@nvidia.com>,
- Sabrina Dubroca <sd@queasysnail.net>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261214195423.1399212-1-acassen@corp.free.fr>
- <2f8b8157-fb99-42fc-b7b0-358ab083008d@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <2f8b8157-fb99-42fc-b7b0-358ab083008d@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hi Jianbo,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-On 12/16/26 04:27, Jianbo Liu wrote:
-> I'm not sure a devlink parameter should decide how packets enter a TC 
-> chain. Setting postdecrypt_chain to 5 effectively adds a jump to
-> chain 5 for decrypted packets, but that jump isn't visible in the TC
-> rules.
-> 
-> If we remove skip_sw from your example, the redirect works in hardware,
-> but nothing sends packets to chain 5 if the filter falls back to
-> software. Shouldn't the behavior be the same with and without TC
-> offload?
-> 
-> I'm not sure if it's correct, but for NIC mode, could we start with
-> tunnel-mode packet offload and send the inner packet back through
-> ingress chain 0 after decapsulation? That's where TC starts when 
-> software XFRM reinjects the inner packet on the same device.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-your option is best, my only point with this devlink param was to keep 
-current behaviour if not set, but with your proposal nothing changes for 
-a dev that was only filter or only SA...
+- [High] The patch adds `mlx5_tc_ct_match_del(get_ct_priv(priv),
+  &attr->ct_attr)` to mlx5e_tc_del_nic_flow()…
 
-will drop the devlink in v2 and adapt to the proper plumbing.
+--
 
-one point maybe here is that a filter of chain 0 will match packets 
-before and after decryption. is it ok/right to keep the filters with 
-goto, ct, or mark mutually exclusive with this SA in the v2 ? (in NIC 
-RX, TC and IPsec rules writes the same reg_b and flow_tag)
+net/mlx5e: TC, Fix CT label mapping leak in NIC flows
 
+This commit adds a call to mlx5_tc_ct_match_del() in
+mlx5e_tc_del_nic_flow(). The call drops the CT label mapping reference
+that mlx5_tc_ct_match_add() takes, both when a NIC flow is deleted and
+when flow setup fails. It follows what mlx5e_tc_del_fdb_flow() already
+does.
 
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> index 707af8f014e87..cc338fba3da74 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> @@ -1459,6 +1459,7 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
+>  		mlx5e_hairpin_flow_del(priv, flow);
+>  
+>  	free_flow_post_acts(flow);
+> +	mlx5_tc_ct_match_del(get_ct_priv(priv), &attr->ct_attr);
 
-pw-bot: cr
+[Severity: High]
+
+Is the label mapping still leaked when the eswitch moves from legacy to
+switchdev?
+
+mlx5_tc_ct_match_add() took the reference on tc->ct->labels_mapping,
+because the NIC flow was added in legacy mode. get_ct_priv() chooses the
+ct_priv from the eswitch mode at the time it is called, not the mode at
+add time:
+
+get_ct_priv() {
+	if (is_mdev_switchdev_mode(priv->mdev)) {
+		uplink_rpriv = mlx5_eswitch_get_uplink_priv(esw, REP_ETH);
+		uplink_priv = &uplink_rpriv->uplink_priv;
+
+		return uplink_priv->ct_priv;
+	}
+
+	return tc->ct;
+}
+
+On a legacy to switchdev change, the NIC flows appear to be torn down
+after the mode has already flipped:
+
+mlx5_devlink_eswitch_mode_set()
+  mlx5_eswitch_disable_locked()          <- NIC flows left alone
+  esw_offloads_start()
+    esw_mode_change(esw, MLX5_ESWITCH_OFFLOADS)  <- esw->mode = OFFLOADS
+    mlx5_eswitch_enable_locked()
+      esw_offloads_enable()
+        ...
+          mlx5e_vport_rep_load()
+            rep->rep_data[REP_ETH].priv = rpriv;  <- freshly kvzalloc'd
+            mlx5e_vport_uplink_rep_load()
+              mlx5e_netdev_change_profile()
+                mlx5e_detach_netdev()
+                  mlx5e_cleanup_nic_rx()
+                    mlx5e_tc_nic_cleanup()
+                      rhashtable_free_and_destroy()
+                        _mlx5e_tc_del_flow()
+                          mlx5e_tc_del_nic_flow()
+
+At that point is_mdev_switchdev_mode() returns true. uplink_priv->ct_priv
+in the zeroed rpriv is still NULL, since it is only set later in
+mlx5e_tc_esw_init(). mlx5_tc_ct_match_del() then returns early on !priv,
+and mapping_remove() is never called.
+
+Next, mlx5e_tc_nic_cleanup() calls mlx5_tc_ct_clean(tc->ct). Calling
+mapping_destroy() on labels_mapping does not free live mapping items, so
+each item and its stored label data would leak. labels_mapping is created
+with mapping_create_for_id(..., MAPPING_TYPE_LABELS, ..., true), so the
+ctx can be shared with other ports that have the same system image GUID.
+The stale id could therefore stay in the shared ctx.
+
+The FDB path this patch copies does not hit the problem when going from
+switchdev to legacy. There, mlx5_eswitch_disable_locked() unloads the reps
+while esw->mode is still OFFLOADS, before esw_offloads_stop() changes it.
+
+Could this use the ct_priv that was used at add time? Two options would be
+tc->ct directly for NIC flows, or a ct_priv stored in the flow attr.
+
+>  	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
+
+This is a pre-existing issue, not one introduced by this patch. The
+mlx5_tc_ct_delete_flow() call just below does the same mode-dependent
+lookup. On this teardown path it would also get a NULL priv for NIC flows
+that have a CT action.
+
+>  
+>  	mlx5e_tc_free_parse_attr(attr);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213054248.926697-1-fuwh1120%40163.com
