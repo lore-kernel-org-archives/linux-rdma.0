@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434332;
-	b=1yrFZhf/x33ERI6V+rVF0hjgqhBrDnw/att6OqL+8OtNwfY3r436gWfOd6kRO/IErP2V
-	 t6/pst1Z4i82zUppVi7i3XkuHIbtNJgS3I3ENQga7XachXKRHrgfTEPF8Wu3oNi9atlhW
-	 c8Yc7Q5/cZe/wN+ScmZjYpnQyQzH4S/ggDIQdcZfzBgiaRmuBIQHKNoXIIlhOTqKF1hnj
-	 mKXkqMwP9VB5KB+KCeS5cD4IB9GHsnzO/K6axGLFsJ5ieCJNnR2uRdv50ci0RwTrRycUz
-	 4ncxWQzi/1iOFCBsTxJa5Df8pYqvnw8ElVzA4OAQiSqRK4/UW9mSMsbdEBWlNWpu7CQ==
+	t=1797434339;
+	b=RiOk6l4PGuESQ8T4eQVCQgXla9yB6+jJtQbwW8d49sXk1ky5AcybGG3GyO9sbxCTnt1T
+	 cwYYA6VCYajgM3mLsN028XguUkaI30FYmrBz3rhHLjapETETkAEt2R6mI68i+JIkvavZB
+	 nEBPZQFDe6Sjuqb+bQDJDQEp3EDQUqWzl6vyex4TumSFoSxydpePOihS6D6paTDMG3zTX
+	 frT4DFjI2FPvzPaQo5Kii7Gd3eGg9sFhOoVPIgrq50zMBK1FT25jIPCbjW7+XjTD7BPzX
+	 FeGQGbWhficYNQRSpMKCm2Shj0+itgFA63xGX81hTTNBcIgBBjxdsNav6uKjttLV+dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434339;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Py6+1PP8v80p66Eg1mMUVwu96nMlpFjL5nSL200xa1A=;
-	b=iGpFXl3SUZTw3OpsKMxSXinWbfzdRCdbKprsUpNgTlma5N41860N0G5jsjZ9jn0p6Gul
-	 xXX6fJGLwQHJhaU0of0G4Sr5ESgIjrYJq+PDXGMvcCWKnpUXiTWXhCP8zzkdKDqee6ngo
-	 o1MRiw1sCVwBc01yWnPGP1H/Mpo13IbWsxrn2kg6PIvSKtS6dm3KBMUAJn1VmC/t43rEZ
-	 ZcWAfrb3cx8G4txkyZ1LMsw+zCCCkvnRHjmsc/dtYvR/sfcwMuzcemjo4OF5oyAt3SMS4
-	 sIqO5U8yD4GeOrtu5bjH5srsZMRa0hzED6mnSDXzhMMNufR+Vq+XUWP8PrXAkIB92+A==
+	bh=WPucNp3uVCGu5PHyzV7TBlMkAr9onxgSphN5U6uC1yY=;
+	b=BwSSTsXT6VJV74R1SXs2kV8PsR+Tl+aaBg91XgfM2ga2CE9yE7VdOSetdtn70r/64fbd
+	 o68h1FKfz7sr7KyYED977R4MdietJrdBHanC3tB1HW6X7ISqc3JL0aWQs35NCqafoFIq2
+	 +c745x6vgRSzRL2hje+SzuRBO2dKz7N7uHi0b2s0UOlr4gKCnonUwvMLphxI+tBCvUvVy
+	 dME6WcterJYHb8Bp619fEjt8SXRyRXWhB9Fvw2fxD5TYoVB+0+ix4b5Ei/h3wPySutEzh
+	 Gw3SdNpc696lMaau6Uno1a9Sf8aHOGRQUY+bBFzFbOXRWAnTrg2ds/+Xiur9pbnsjKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ah9nnHFK;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0I9gh71/";
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B164606A320
-	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 15:18:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B164606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C60606A324
+	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 15:18:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C60606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ah9nnHFK
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so939298a12.0
-        for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 07:18:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0I9gh71/
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so939371a12.0
+        for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 07:18:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797434331; x=1798039131; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797434338; x=1798039138; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Py6+1PP8v80p66Eg1mMUVwu96nMlpFjL5nSL200xa1A=;
-        b=ah9nnHFKOgqJwkwyGHJv1i1v+R2IHhqoQu04xU24hS3tguBI7fF1178r6Hw8dI2+dv
-         BQgfWJ8K6EAMp1dTA86JfywxR4MnAyC5HEzB6IR9L8LfWAUvlFLfXRQFTTOH0LuxnIzY
-         RWsQl4J8ShgJyi+H+Yl9g5l74qW/Uo3QaIZom1ujWGcSf8NIQ/0MHDFK6jcxYO3B6L84
-         voGmxcoQjNMDdDilOQr8/N/rgFLr6qaw0rDVaocOWZdsO8lIH+/2FAfFnXhwfLpgkK14
-         5fjbsh+k9Ttxv+Aq7e1GfgnpniNEiy1EoT1txr7X2CUuWowesr+nVcQmpSnQHxNw63Hv
-         ZO7Q==
+        bh=WPucNp3uVCGu5PHyzV7TBlMkAr9onxgSphN5U6uC1yY=;
+        b=0I9gh71/VhwGQ/fbD0QGP/RsWAhvQ4o2efETwmrZlol3DASBkZSixDW7HsEAgyGoLs
+         zf8e7Xzm+ECeBIJGB3ijReUGewe2rZELgpQHECeHA8ja9s8BvcMxlBkShu1I58tcMVb0
+         3Q2DRVicBqq47+7u8A28LkT+2oWTSb75Eh7FoYcABI1SMTxHb3EkiRWwvoOs4coXYoZW
+         dzpWAQ9ecBlwk0Mg4Ryot3GFVSQHexVA4Bf2jNcNfPrkXj0HXEP9UKO8qHz+1RGgXz7l
+         Vyb3ZFb2nUZlGzVHbwqP96A1636WkFQMiVlHQQPsq8iQEHl9rtk4mrY4ZtYy3T9xoN0p
+         DVxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434331; x=1798039131;
+        d=1e100.net; s=20260707; t=1797434338; x=1798039138;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Py6+1PP8v80p66Eg1mMUVwu96nMlpFjL5nSL200xa1A=;
-        b=LcgBK0vtJGw3nwjvRVPdIEbnQWgeuzmeAnNwHS71lGvChzJrg/dHWVLzHhd+aIpyXa
-         nmIicNcn5TfKjVFkN2pzlunVtVMg0B//e5hAY6X8y8+jDmuweT7VYCnChtEqULaKoGHS
-         Uxv11+ZulfppkzAsr8jfJ/4HSO7QtDBQNY+HJQ5QvNi923vK8/W0+/8XYO8ux/H/XkdO
-         zRqo4J9yIfzmQZvGQEE5SMphYL/Zyvo2sBJRpPMsqhJ39LEoi/TFFeQjw/J+tvKUCwCh
-         1nug3NICRUQngEkO9teVzaAg17YtsY6wPY4i8vyijULPWmc3FzAZDrKfFMhMI8wOP5Ht
-         zs9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGAq+ntIDHPwHpL1G/aWJXI/mW0dUgAlHujD8GCc6hNVisCZVTsaU33wtU7v8PzW8RgjB9lMdiJyytM@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtvjlf2kwNItEm02BIdAMWJf+1NApCN5MatK+Dd5Q9RCwn+Zn0
-	LcETWSiYvQfMrUvrnP/CGG4bRqPS+pedQZZxicQIMuh5Sy0aV40v0qmz
-X-Gm-Gg: AZFdTZePdBRlqBZVSCWbKJXd8mqhyZf9tP9WfkI91fmdKSDMBfgvAnOV7aU4niY/Uvl
-	3AxdHqiJy1LcDLUGZcBKtataB623ksO0pS0STyCb7Gv3ZldNEEdekOoMonUNLRBjBwSZjcIuvjS
-	GoDjFMvl1yITjB6/xTBWr9NsUTJ0JtxsK7FzLwdvX1UFHK3+y6gz2OWh/Hz/HTXx6TJN7dOIg+n
-	bB7TjpQ15CoWvyJSZ7f/QjZIvQxVSa8+EISCAaGE/XM41g/yVtjNGKzZxGVUdJxedBu69FQzaGo
-	pxSUyCsgsDdlb1ehQGmjDuyT9xE4GcpYY++VdCVQqahfqwZ0fMSIthufIlOf+hsmvNmhhP174WK
-	34UyhhlE9iIqlznP9AE1+/lh1w2vc5PamHfWyByQ2sE3KVPoHVGEkCeQXWOuTDNHqwY4cg0nDAf
-	M88FBeknt2RL2ng3v8TUbJvsVp8PSmVyeXOI3rkFW9mJ7uM7Tnx7atuUp/i324Kped+Omfyy9mr
-	v4bqe+UKOzDCseAurFv6jxzA/vpeZEzCdHS/TIJcJzyE7UEl0316/uNtNN8UNSurIMuJx3S+qNj
-	AeJ+7mcWqfXofvtiwlHaiSQNSRku4g5tgEPLiGc07ajzhD8D06Xs/7Ba648XHo8AlgTVlyh3bt5
-	xPYW0
-X-Received: by 2002:a05:6a21:e101:b0:425:9228:aea0 with SMTP id adf61e73a8af0-4282fffedaamr2960239637.38.1797434330725;
-        Wed, 16 Dec 2026 07:18:50 -0800 (PST)
+        bh=WPucNp3uVCGu5PHyzV7TBlMkAr9onxgSphN5U6uC1yY=;
+        b=PfBgrDJ22IR3aO5hOPFgsDodDvF2PwgLjII5gRBU8C1S72bK4JDbkB1XIfHX4y0+7c
+         jCzwY0FIBpWpQ31bzKrd6jDp39f+FMa8FAHe26z97HqP0/k0cbhrewDySUT76P4EJMPE
+         avo5wxdwMXJjgnKKoI1Z85ZOUDXvhq3+rNNYBJp0pqAWGwGAbQ1BaUn1npRpKyL8cxww
+         pP9s+f4Pli054ys6eRryNWYYdvnyXcRk+M33/x3UQ8hTX/tbZ0C6vSpYg6MAaW5vN5iG
+         rSy6aYihWfJbJemYrTqy2xgD1wF/UgpKYVrVzy25fcnGdx81mpFWrQQdeNd73KNozGYE
+         HTQQ==
+X-Forwarded-Encrypted: i=1; AL+hErFiqUYgin7tM4CX6DH3ezDcTkYcOj36wCXGJHL545sEcwY5PpsZwQQAAel3Bw1npmSBUbhqf8WMs3VC@vger.kernel.org
+X-Gm-Message-State: AB4q+uEL698PbLW6S/wnnuuuHtC5jwhNKTyIq5w89V4Xzfhm1ZnUFkKT
+	hja9Mwb88UWa2wf290+7i+06BBvR8AKEpble9XF4cr/ZJcczF07dhKZw
+X-Gm-Gg: AZFdTZefbhpjVIT/jbtoeGZt3jwIs0P/Fu8fdm94jcMd8yYW/PMZS166QopPThOSv+B
+	JDWVvRODxVqR+HaoG4kNjAmqZydLbqvPk+ovFIOPKuOfusNdc4K382NANBwbnn3Q35hvGLsYosO
+	WGF1YSp2GbWguxdKdBaKHmfE0aYHpkP8aDbEU2/UV2r7J3SkvjKIUCy/1iVDnWOKWWCU7i2rsKh
+	v2SfZDHZGUvoVU2fjdMMuuo2x27o29uB9KFHzlznDfDZogAOfjdKjHAM4+61DG4mUBbwueFetxK
+	sY4GU9vq3HBe4j18dqTUgfNoot0yQc9k0cb9Zui2ZQ7iUSj5Ks0YvH1KFpsWO36NJ7j3b1IdKw4
+	w33bZZslXghmp+lxXTlY4+6EjTm5vIO///RGjSzoNoPqrPr8rPh5qSCoskP2UlN59jfu81MPTlR
+	D7wfURRM+3LtaVHCsx9WcZrbC+pp4QQodXg/wiS2jUjSvZnlYgACF+zKJw/d3wxnqFZDy+JRbWi
+	kRnE0sWCMNmfTqeZp1dKI0TpWl6g4RC/IMv0fy/oK0KzMRo2wGNWiyZBtNbkT/oM0M2bZZWhf4r
+	Tl5HtPLuYbkYi5Je+BtahnWz1Ex0TSXlpOw+z+SVrKX3Ql8rHgME8OcWSfphu0gUx+dBx/0dTx+
+	MMAt67Y4mrrt90SHgbhVLwV/94Q==
+X-Received: by 2002:a05:6a21:3282:b0:426:a12c:c3b9 with SMTP id adf61e73a8af0-4282da30cc9mr2653868637.9.1797434338187;
+        Wed, 16 Dec 2026 07:18:58 -0800 (PST)
 Received: from gmail.com ([2409:8900:1a44:8071:f8c7:cfd6:8daa:4d87])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm3016257a12.7.2026.12.16.07.18.43
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm3016257a12.7.2026.12.16.07.18.51
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 07:18:50 -0800 (PST)
+        Wed, 16 Dec 2026 07:18:57 -0800 (PST)
 From: Yue Sun <samsun1006219@gmail.com>
 To: davem@davemloft.net,
 	edumazet@kernel.org,
@@ -109,9 +109,9 @@ Cc: netdev@vger.kernel.org,
 	herbert@gondor.apana.org.au,
 	maoyixie.tju@gmail.com,
 	xmei5@asu.edu
-Subject: [RFC net 3/4] net: ipvlan: Check netlink credentials for cross-netns lower devices
-Date: Wed, 16 Dec 2026 23:18:15 +0800
-Message-ID: <20261216151816.29692-4-samsun1006219@gmail.com>
+Subject: [RFC net 4/4] net: macvlan: Check netlink credentials for bc_queue_len
+Date: Wed, 16 Dec 2026 23:18:16 +0800
+Message-ID: <20261216151816.29692-5-samsun1006219@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216151816.29692-1-samsun1006219@gmail.com>
 References: <20261216151816.29692-1-samsun1006219@gmail.com>
@@ -126,18 +126,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ipvlan_nl_changelink() and ipvlan_link_new() check CAP_NET_ADMIN in the
-lower device's netns with ns_capable(), which only tests the sender.  A
-request sent on a socket opened by an unprivileged process in its own
-user namespace can therefore change an ipvlan whose real lower device
-lives in another netns.
+macvlan_validate() rejects an IFLA_MACVLAN_BC_QUEUE_LEN above the
+default unless capable(CAP_NET_ADMIN) in the initial user namespace.
+The validate callback has no request skb parameter, and
+capable() only tests the sender and does not check the socket
+creator's credentials.
 
-Use rtnl_dev_link_net_capable() with the request skb so the socket
-creator is checked as well for implicit-destination messages.
+Move the check into the newlink and changelink paths, where the request
+skb is available. Use netlink_capable() to check the socket creator
+for implicit-destination messages. In-kernel creation without an
+skb keeps the capable() fallback.
 
-When the device and lower device are in the same netns, the helper
-uses the existing upper rtnetlink authorization. This patch
-depends on both preceding rtnetlink patches.
+The rtnetlink entry points have the request skb, although validate()
+does not receive it. Invalid attributes are rejected by validate()
+before the new permission check, so a malformed request can now
+return -EINVAL instead of -EPERM. This patch depends on the
+preceding rtnetlink patches.
 
 AI-assisted review identified the discrepancy. In QEMU, targeted
 tests reproduced the issue on Linux 7.4-rc7 and confirmed rejection
@@ -146,31 +150,75 @@ operations passed. These were targeted tests on virtual devices.
 No upstream networking selftest or physical hardware result is claimed.
 Reproducers are available privately to maintainers.
 
-Fixes: 7cc9f7003a96 ("ipvlan: disallow userns cap_net_admin to change global mode/flags")
+Fixes: 1a930d5734b7 ("macvlan: require init-userns CAP_NET_ADMIN to raise bc_queue_len")
 Signed-off-by: Yue Sun <samsun1006219@gmail.com>
 ---
- drivers/net/ipvlan/ipvlan_main.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/macvlan.c | 34 +++++++++++++++++++++++++---------
+ 1 file changed, 25 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ipvlan/ipvlan_main.c b/drivers/net/ipvlan/ipvlan_main.c
-index 6197d431d71e..9691c5dae156 100644
---- a/drivers/net/ipvlan/ipvlan_main.c
-+++ b/drivers/net/ipvlan/ipvlan_main.c
-@@ -507,7 +507,7 @@ static int ipvlan_nl_changelink(const struct sk_buff *skb,
- 
+diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
+index b0509b352d32..76165c8be4b7 100644
+--- a/drivers/net/macvlan.c
++++ b/drivers/net/macvlan.c
+@@ -1353,15 +1353,6 @@ static int macvlan_validate(struct nlattr *tb[], struct nlattr *data[],
  	if (!data)
  		return 0;
--	if (!ns_capable(dev_net(ipvlan->phy_dev)->user_ns, CAP_NET_ADMIN))
-+	if (!rtnl_dev_link_net_capable(skb, dev, dev_net(ipvlan->phy_dev)))
- 		return -EPERM;
  
- 	if (data[IFLA_IPVLAN_MODE]) {
-@@ -613,7 +613,7 @@ int ipvlan_link_new(struct net_device *dev, struct rtnl_newlink_params *params,
- 		struct ipvl_dev *tmp = netdev_priv(phy_dev);
+-	if (data[IFLA_MACVLAN_BC_QUEUE_LEN] &&
+-	    nla_get_u32(data[IFLA_MACVLAN_BC_QUEUE_LEN]) >
+-			MACVLAN_DEFAULT_BC_QUEUE_LEN &&
+-	    !capable(CAP_NET_ADMIN)) {
+-		NL_SET_ERR_MSG_ATTR(extack, data[IFLA_MACVLAN_BC_QUEUE_LEN],
+-				    "bc_queue_len above the default requires CAP_NET_ADMIN in the initial user namespace");
+-		return -EPERM;
+-	}
+-
+ 	if (data[IFLA_MACVLAN_FLAGS] &&
+ 	    nla_get_u16(data[IFLA_MACVLAN_FLAGS]) & ~(MACVLAN_FLAG_NOPROMISC |
+ 						      MACVLAN_FLAG_NODST))
+@@ -1482,6 +1473,23 @@ static int macvlan_changelink_sources(struct macvlan_dev *vlan, u32 mode,
+ 	return 0;
+ }
  
- 		phy_dev = tmp->phy_dev;
--		if (!ns_capable(dev_net(phy_dev)->user_ns, CAP_NET_ADMIN))
-+		if (!rtnl_dev_link_net_capable(params->skb, dev, dev_net(phy_dev)))
- 			return -EPERM;
- 	} else if (!netif_is_ipvlan_port(phy_dev)) {
- 		/* Exit early if the underlying link is invalid or busy */
++static int macvlan_check_bc_queue_len(const struct sk_buff *skb,
++				      struct nlattr *data[],
++				      struct netlink_ext_ack *extack)
++{
++	struct nlattr *attr = data ? data[IFLA_MACVLAN_BC_QUEUE_LEN] : NULL;
++
++	if (!attr || nla_get_u32(attr) <= MACVLAN_DEFAULT_BC_QUEUE_LEN)
++		return 0;
++
++	if (skb ? netlink_capable(skb, CAP_NET_ADMIN) : capable(CAP_NET_ADMIN))
++		return 0;
++
++	NL_SET_ERR_MSG_ATTR(extack, attr,
++			    "bc_queue_len above the default requires CAP_NET_ADMIN in the initial user namespace");
++	return -EPERM;
++}
++
+ int macvlan_common_newlink(struct net_device *dev,
+ 			   struct rtnl_newlink_params *params,
+ 			   struct netlink_ext_ack *extack)
+@@ -1496,6 +1504,10 @@ int macvlan_common_newlink(struct net_device *dev,
+ 	int macmode;
+ 	int err;
+ 
++	err = macvlan_check_bc_queue_len(params->skb, data, extack);
++	if (err)
++		return err;
++
+ 	if (!tb[IFLA_LINK])
+ 		return -EINVAL;
+ 
+@@ -1653,6 +1665,10 @@ static int macvlan_changelink(const struct sk_buff *skb,
+ 	enum macvlan_macaddr_mode macmode;
+ 	int ret;
+ 
++	ret = macvlan_check_bc_queue_len(skb, data, extack);
++	if (ret)
++		return ret;
++
+ 	if (data &&
+ 	    (data[IFLA_MACVLAN_BC_QUEUE_LEN] || data[IFLA_MACVLAN_BC_CUTOFF]) &&
+ 	    !rtnl_dev_link_net_capable(skb, dev, dev_net(vlan->lowerdev))) {
