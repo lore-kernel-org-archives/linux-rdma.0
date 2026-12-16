@@ -1,60 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425087;
-	b=YOQnQR4TrerEFxm0X9VQkc1uRAmjdxYFnBE9V+YkLR/odl82qXQJzCgLLED52vUcjU8N
-	 QMu09WQCuGWmW71H0betgFvhrgKnyDliuMr1DkMhptktrywaTKb6ACaeGgb2jviEobMZm
-	 rcjKOxIq46RbATJy8GTNGpxJ/hugjFgO+yw315wlJEsv/lcUbHo4CUhweZtTmvqkamZZP
-	 Pc7ablQtuucsqTkF6GDpBqGS5DD18IilcsBDMvb0UrDJOMQa2VpTHNlSx/AC883CfjpXP
-	 x4P2NfzjrcnBYFIliU0tfcluDvFIExNfEVA5nU6m+E6uZA3fSNhqn9IdlSsAWDa5gQA==
+	t=1797434307;
+	b=FEPjqhIU3JVWIXVupwBmVQYTRxuAl7IYZMwbqudLFmKLmR7fS9UINzSEI+Vn6eb8d1mB
+	 rlV25l3p5YtpGySeEHTrVaqoxO3ps1dsYBXyewHNPIu9QlToeyIUTH5ldJlZ4vak/Jg0n
+	 PEdg4TKiMLlb4P8Ch7FhO0M8xiZj63TeLETgaKY+ekXbvS0eBcb92mnX+aaZGqq7QMGln
+	 /gw0WuqxAIhFirBqcrVW7a83AH7NuZXeQcyTelsLEKCop7tX3CgScNPer0uLvAH40NKNT
+	 uF0A21SVx9CZ1S0PcbGz/cRRX8iLChgbB7/KoPAJ0uM7cD4ldnvOQVMuvU/ZdsnxW/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425087;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=rc+72stnV8OpCIXaKldclVLag0lke6mOBEMEejOhucY=;
-	b=JaRQfX6mvzGPvd0NIhFekpPWCcnLr9EaAa6itjsUql0OvQHwm+FELe0f7ZTOQp99tR25
-	 U0Yw+H5iCJWMiUxli30p78Sdxe1aVIt5XsKOOdCRV6Zw7DQ+6PI2tAHvH19ZyqRwJzfoP
-	 gsdw3UBDDdJ6mWvIwRn/GNW/MgYZmuOIlQ/MoIQIRQE4ehj0/Z5HCNJ4vjkDJ/3JsRunA
-	 cKbuU2YhHOvFiexecCSxpfdWz0p2gx+Osev23fjCCjuG8Za6QmvxjatFP4rH8uqi83xF5
-	 2i/mXb99FbDeMUh/p5Ap20FaqCG6mKivw9lPXHhOHk4f4kfXIIrgqyDilyKL24Kgq8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dkgdHFOAxOTFe3sZiUgR54NoRVySdBAICCnNs8mpp6s=;
+	b=YEYCTTE1nUozlQk/qGe0INne9kCS2PfT5RIp7GRcgrbyCvKKawLLpi4lI+rSKQaksOZl
+	 cBi2Luj2dbWpriVStyde7Y64X/HOyWvvc4CpUaYImmCdnQv4QfUuxBnDG8f2xV4ee2hvs
+	 Cz3VBmnQI2Y4qE+zXngC1UBxp8Cln3KOmWKxL2M/Tbs0wvkIHzBJaTIQNNn2eN+Xybm9I
+	 pQ1SVRQommykOEemzOvnb/w1wDLzMrZzJ+LkYI3jjQ1AJtQYqPvIwUhe5UBE4nhQd/kPq
+	 Um1QKB5vuiW8DIDde+ZWtUUbKxiz39iFSoO7VWawxmn/KaLELzofR7NiUsRxsMbeMmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fyB/WzYC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c+q9ux+Z;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A081C606A31D;
-	Wed, 16 Dec 2026 12:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC05606A324
+	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 15:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DC05606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyB/WzYC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A55B1F00936;
-	Wed, 16 Dec 2026 12:44:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797425087;
-	bh=rc+72stnV8OpCIXaKldclVLag0lke6mOBEMEejOhucY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fyB/WzYCDMS6DPs5+IsxcNFZExlC1rR+J983pLbCdQKseC9wOXJ7mZ87kIxphdXYV
-	 RS7MxIkLQmlqGt9MaCx6kd4Lov4v00nFx8KJAtb0CTbrHonOsS0r13M72JBAfiFPew
-	 z5HVo/0WmZ+c7xadbttfRnVodLHPP3e85+FqwGOj7lXdQpbE5YzsIBV7aXrD0pp63t
-	 kg94XnbLOqrcy5t9m/wiytGgSkaSIKKbQCoENNhdPP3LehuL9eWSN6eF4ctZwWVKIk
-	 IAmzK2a1oeiB+naPmRLOFM1WHjgtZU3ZPucZ65wt9QzUVd/1ms3ue2/04/dQ59tbv7
-	 +3LEKRGAJivGg==
-Subject:
- Re: [PATCH net-next] net/mlx5e: TC, Fix CT label mapping leak in NIC flows
-From: netdev-bot+sashiko@kernel.org
-To: fuwh1120@163.com
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:44:46 +0000
-Message-ID: <179742508617.3136.9969249478692904010@kernel.org>
-In-Reply-To: <20261213054248.926697-1-fuwh1120@163.com>
-References: <20261213054248.926697-1-fuwh1120@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c+q9ux+Z
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so1420955b3a.3
+        for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 07:18:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797434307; x=1798039107; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dkgdHFOAxOTFe3sZiUgR54NoRVySdBAICCnNs8mpp6s=;
+        b=c+q9ux+ZThZg5fhc1A8SlP+aYmNK1yUTVLYC6qzJE9v9YhCOC3aBhmAK63xtzaUr6O
+         5SuCoLXyCkSJ/8MCJD+oPTydNvfHKF+7hH/6hziGitQoFeXf+2QBGf54YjTsgxETQg7k
+         o1vkgxRfhPxQGnXPZWwy3EC02BYtp14tYrwbFtpFb4CI61AKgRWYlKELwsbEryho+FTx
+         VnNWIsEqjoqgK84vIJ4jLbbKNArnB03/J/5maJGDeLnaEfzIENg677Tk1HNTJ1LeO5mK
+         AsBEwPy5gQETYC8T6DUcUDoAbBokSr4N5dwaIaHmM34YEBaZny51/xSYMR8Mg0kndM+x
+         qy5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797434307; x=1798039107;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dkgdHFOAxOTFe3sZiUgR54NoRVySdBAICCnNs8mpp6s=;
+        b=D7c71ysqloHH/DbB9scyPt7OzmM8QdGH+/xJaw0epod+fLlMlAZuQS0XqoFMG1XCzL
+         PxcI6UtlmUJjtfXQQRAkeSnipAh94GwHO8o2iNsxifb4RZknf5PWfwZBG4aVk9hdzopg
+         4VjQtNeJK9UWcdGpTQBJ6p3juPPhzvAmn/I1fpvqSCAsmhTZMGmBSAn7hPMrBN82Gqg1
+         koxc79YCuH3oHZEOaCIMbIpsjGENdm9Xv0bYpy1hf1tvpyiuxYz2/snZoWbdxIuIcY71
+         XqJJl0a0/Xoz0SyUqphq5P+JEcTkZ60f9Ky1eyEJQuFAO02q6SEw/8r3eBHxf7tyTzUE
+         p4LA==
+X-Forwarded-Encrypted: i=1; AL+hErFZVjkzJQ66qL4IA1JEmM3rg5qXEU7uvjt4Ni1zBk0lNt0vgXwdn56hQX2rQLJQ48rTWRjXRZOMmNzU@vger.kernel.org
+X-Gm-Message-State: AB4q+uGn0UCbVz/wGqSYv5y60IHyZfD9nb8vvkp7wFIbHQca4AYl24xk
+	O+XXL2cbzhrESz4ZWZeMj/aLSK7upQyxglELj4KzVqHm+2k+bhER7dIq
+X-Gm-Gg: AZFdTZcNLy6r8KBUmWALKbXIXKUyu0v5EXhB9cD35nRWswYdgSctKLGAQPAqH/1oMN/
+	la6pD9d/Geq4VFj3mv+GCAash7NQ4MpwVMU/OZRmKsryHtFIjCsO/6o5P6Sro1i2m7NMKy0lM5I
+	pg3qSMqk991K+YwFT/RLJ6qJd4JH0MuOH1VEqCmjMIdynb8nJVABojCj45PWjhb4DsUZqkvgNbj
+	bUx9KUr1vr0p7f1F+EsYijtlz61jeCUmqdhHIFj8AogR3HxQ/ZaIQhD83icmRo/7mrYH75A5D4A
+	CDw1ygKdDAkRqYVL00hritjhhi94HeWnAlUqjmYDf2YcD/fKK54uJy1mgAqTKwZh3Xu/b56taC7
+	vzMGZLVAePlonI2zRMydnfc8WH7znyhJi9mPNrat1nahKvrZvCR17POkKnV3lCxQX4ry3K6bhOt
+	ySf9dYpamcPqe3tFVxPyqyZHPehR1d4WdVapVawpGwpRVX/zOQnWm6I1pgLuPswRK8AmG5+JXJG
+	cmLyGsBxFqxjzpoh25ioo+Ywl+7bsw/Q/K17qZmg3f0Bl0Nf6VKhjEufWwLXoC5FUZHJPC4RPIi
+	m03+Oi4yN5Pd++IS4PfMLZoPHCdVjXBHo/Y+vs8/z6x7U5P0bBTbT5GefRURuuHSW3mUUKB1/R5
+	GUTX2eRc/mwkZxHujt3/fcP01GA==
+X-Received: by 2002:a17:90b:534f:b0:3b9:53f5:da24 with SMTP id 98e67ed59e1d1-3b953f5dea9mr1567904a91.45.1797434306536;
+        Wed, 16 Dec 2026 07:18:26 -0800 (PST)
+Received: from gmail.com ([2409:8900:1a44:8071:f8c7:cfd6:8daa:4d87])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm3016257a12.7.2026.12.16.07.18.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 07:18:26 -0800 (PST)
+From: Yue Sun <samsun1006219@gmail.com>
+To: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	andrew+netdev@lunn.ch
+Cc: netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-can@vger.kernel.org,
+	bpf@vger.kernel.org,
+	bridge@lists.linux.dev,
+	ipsec@lists.linux.dev,
+	jgg@ziepe.ca,
+	leon@kernel.org,
+	jv@jvosburgh.net,
+	mkl@pengutronix.de,
+	mailhol@kernel.org,
+	subash.a.kasiviswanathan@oss.qualcomm.com,
+	sean.tranchetti@oss.qualcomm.com,
+	sd@queasysnail.net,
+	daniel@iogearbox.net,
+	razor@blackwall.org,
+	idosch@nvidia.com,
+	olteanv@gmail.com,
+	dsahern@kernel.org,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	maoyixie.tju@gmail.com,
+	xmei5@asu.edu
+Subject: [RFC net 0/4] net: rtnetlink: Check request credentials in link operations
+Date: Wed, 16 Dec 2026 23:18:12 +0800
+Message-ID: <20261216151816.29692-1-samsun1006219@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -64,111 +121,96 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Some link operations require a capability check in a namespace that
+only the driver can identify. The driver has the device and attributes,
+but it lacks the original netlink request needed to check the socket
+opener's credentials as well as the sender's.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+This RFC asks how best to pass the request to link callbacks. It is
+based on net. Please hold off on applying it for now.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Patch 1 passes a borrowed const skb to ->changelink() and adds it to
+struct rtnl_newlink_params. It makes no policy changes. Patch 2 uses
+the request in the shared cross-netns checks. Patches 3 and 4 cover
+IPvlan lower devices and MACvlan broadcast queue lengths respectively.
+The RMNET bridge membership callbacks still have no request skb and
+are outside this series.
 
-- [High] The patch adds `mlx5_tc_ct_match_del(get_ct_priv(priv),
-  &attr->ct_attr)` to mlx5e_tc_del_nic_flow()…
+Why pass the request down?
 
---
+A blanket check in rtnl_changelink() using ->get_link_net() would
+also cover operations that only affect the local device. For example,
+MACsec distinguishes local changes from requests that reach the real
+device, and MACvlan distinguishes shared port settings from local
+attributes. Geneve and RMNET do not provide ->get_link_net() here.
 
-net/mlx5e: TC, Fix CT label mapping leak in NIC flows
+Of the 23 distinct ->changelink() implementations on this base, 16
+use the skb in this series. A second, optional callback would spare
+seven implementations but leave two interfaces for the same operation.
+A separate changelink parameter structure would allow future growth,
+at the cost of converting the existing attribute arguments now.
 
-This commit adds a call to mlx5_tc_ct_match_del() in
-mlx5e_tc_del_nic_flow(). The call drops the CT label mapping reference
-that mlx5_tc_ct_match_add() takes, both when a NIC flow is deleted and
-when flow setup fails. It follows what mlx5e_tc_del_fdb_flow() already
-does.
+I'd appreciate feedback on three points.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> index 707af8f014e87..cc338fba3da74 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> @@ -1459,6 +1459,7 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
->  		mlx5e_hairpin_flow_del(priv, flow);
->  
->  	free_flow_post_acts(flow);
-> +	mlx5_tc_ct_match_del(get_ct_priv(priv), &attr->ct_attr);
+1. Is a direct skb argument preferable to a parameter structure like
+   the one used for ->newlink()?
 
-[Severity: High]
+2. Patch 4 moves the queue length check out of ->validate(). For some
+   malformed requests, this can change -EPERM to -EINVAL. Should we
+   preserve the original error order?
 
-Is the label mapping still leaked when the eswitch moves from legacy to
-switchdev?
+3. Is the interface change suitable for net together with the fixes,
+   or would you prefer a different split for net and net-next?
 
-mlx5_tc_ct_match_add() took the reference on tc->ct->labels_mapping,
-because the NIC flow was added in legacy mode. get_ct_priv() chooses the
-ct_priv from the eswitch mode at the time it is called, not the mode at
-add time:
+On net 4f5fcf28ef40, all 22 affected C files and wwan_core.o built
+with Clang 18 and W=1, both after patch 1 and after the full series.
+The two alternative interfaces were compile-tested only.
 
-get_ct_priv() {
-	if (is_mdev_switchdev_mode(priv->mdev)) {
-		uplink_rpriv = mlx5_eswitch_get_uplink_priv(esw, REP_ETH);
-		uplink_priv = &uplink_rpriv->uplink_priv;
+Runtime tests used a separate Linux 7.4-rc7 mainline build with this
+series and other fixes applied. In QEMU the Geneve, IPvlan and MACvlan
+cases rejected the previously accepted requests. Ordinary link
+operations passed. The tests used implicit netlink destinations.
+No upstream networking selftest or physical hardware result is claimed.
+Reproducers are available privately to maintainers.
 
-		return uplink_priv->ct_priv;
-	}
+AI tools assisted with the review, patches and commit messages.
 
-	return tc->ct;
-}
+Thanks,
+Yue
 
-On a legacy to switchdev change, the NIC flows appear to be torn down
-after the mode has already flipped:
+Yue Sun (4):
+  net: rtnetlink: Pass the request skb to rtnl_link_ops::changelink()
+  net: rtnetlink: Check request credentials in cross-netns
+    newlink/changelink
+  net: ipvlan: Check netlink credentials for cross-netns lower devices
+  net: macvlan: Check netlink credentials for bc_queue_len
 
-mlx5_devlink_eswitch_mode_set()
-  mlx5_eswitch_disable_locked()          <- NIC flows left alone
-  esw_offloads_start()
-    esw_mode_change(esw, MLX5_ESWITCH_OFFLOADS)  <- esw->mode = OFFLOADS
-    mlx5_eswitch_enable_locked()
-      esw_offloads_enable()
-        ...
-          mlx5e_vport_rep_load()
-            rep->rep_data[REP_ETH].priv = rpriv;  <- freshly kvzalloc'd
-            mlx5e_vport_uplink_rep_load()
-              mlx5e_netdev_change_profile()
-                mlx5e_detach_netdev()
-                  mlx5e_cleanup_nic_rx()
-                    mlx5e_tc_nic_cleanup()
-                      rhashtable_free_and_destroy()
-                        _mlx5e_tc_del_flow()
-                          mlx5e_tc_del_nic_flow()
+ drivers/infiniband/ulp/ipoib/ipoib_netlink.c  |  5 ++-
+ drivers/net/bonding/bond_netlink.c            |  5 ++-
+ drivers/net/can/dev/netlink.c                 |  4 +-
+ .../ethernet/qualcomm/rmnet/rmnet_config.c    |  9 ++--
+ drivers/net/geneve.c                          |  5 ++-
+ drivers/net/ipvlan/ipvlan_main.c              |  7 ++--
+ drivers/net/macsec.c                          | 10 +++--
+ drivers/net/macvlan.c                         | 41 +++++++++++++------
+ drivers/net/netkit.c                          |  3 +-
+ drivers/net/vxlan/vxlan_core.c                |  5 ++-
+ include/net/rtnetlink.h                       |  8 +++-
+ net/8021q/vlan_netlink.c                      |  6 +--
+ net/bridge/br_netlink.c                       |  6 +--
+ net/core/rtnetlink.c                          | 15 +++++--
+ net/dsa/netlink.c                             |  4 +-
+ net/ipv4/ip_gre.c                             | 11 ++---
+ net/ipv4/ip_vti.c                             |  6 +--
+ net/ipv4/ipip.c                               |  6 +--
+ net/ipv6/ip6_gre.c                            | 10 +++--
+ net/ipv6/ip6_tunnel.c                         |  5 ++-
+ net/ipv6/ip6_vti.c                            |  6 +--
+ net/ipv6/sit.c                                |  5 ++-
+ net/xfrm/xfrm_interface_core.c                |  8 ++--
+ 23 files changed, 116 insertions(+), 74 deletions(-)
 
-At that point is_mdev_switchdev_mode() returns true. uplink_priv->ct_priv
-in the zeroed rpriv is still NULL, since it is only set later in
-mlx5e_tc_esw_init(). mlx5_tc_ct_match_del() then returns early on !priv,
-and mapping_remove() is never called.
 
-Next, mlx5e_tc_nic_cleanup() calls mlx5_tc_ct_clean(tc->ct). Calling
-mapping_destroy() on labels_mapping does not free live mapping items, so
-each item and its stored label data would leak. labels_mapping is created
-with mapping_create_for_id(..., MAPPING_TYPE_LABELS, ..., true), so the
-ctx can be shared with other ports that have the same system image GUID.
-The stale id could therefore stay in the shared ctx.
-
-The FDB path this patch copies does not hit the problem when going from
-switchdev to legacy. There, mlx5_eswitch_disable_locked() unloads the reps
-while esw->mode is still OFFLOADS, before esw_offloads_stop() changes it.
-
-Could this use the ct_priv that was used at add time? Two options would be
-tc->ct directly for NIC flows, or a ct_priv stored in the flow attr.
-
->  	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
-
-This is a pre-existing issue, not one introduced by this patch. The
-mlx5_tc_ct_delete_flow() call just below does the same mode-dependent
-lookup. On this teardown path it would also get a NULL priv for NIC flows
-that have a CT action.
-
->  
->  	mlx5e_tc_free_parse_attr(attr);
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213054248.926697-1-fuwh1120%40163.com
+base-commit: 4f5fcf28ef40d1da0e6d7fd8334500a1d96b9165
