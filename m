@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393581;
-	b=EF5Dyc1H9mjuhzFtBajm9XYQwkJI8cFfCTK86k39WFVaHnxQA36R3O7mf2qrHU8S72iJ
-	 UOJKsX4dERy4x9yWZ1IHOKWS9qpccHMGJwHB8Nnjz/3zKMPWFMicIDMphYsUtGJJrAWrL
-	 0OscVNdy0PRHzSclOsAMQovFnWNpjV0BFejMwBFvp//MWJ9CCsgYBpZ9yuZ5Oa5fqBBrk
-	 HyZk+0nIoTLQpw13IEVclNzGhzw1ukGCduFWEyBFjA39pz+Eh+NWcZUORrCfknx7fZ8hr
-	 uJ8KJQc7r6QbnyuB5+CtYDs37Vy+hTUw18hi8PPCrl0lPLPAB5PryWcnCEZ08tOaasg==
+	t=1797393622;
+	b=fy+ox9494EKAY28eWqqkxE7OYNdMlOfPHQ5SDkHRn8zoLi/Z8EJ1166uPgMl9dT4bQZV
+	 pxX5lFdSKxYe/oNqDBLUwZyBCGnAeGKbGU0h5ncEAvdmL9U+f353NMU9jiSIIHFVTuPlD
+	 CMVyK+uccS/M9iYqHth4mMZVWV+8tHP2BpxSBurji73GORt3FT1oi1t02iciTTdh+uK/V
+	 7usY7PmFz/h1+dHzaAqHjzulw1eElZqe3gu0TmLH449rZ1MlcUASmV8X73yqDZBgpVCW+
+	 r8VHakR5ncon05k7TOpNAlg4vJZWQ+KwqwjXzRT7uSMtWQB5rkTYYHINJpLKTtM0dZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393581;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BOGlheDen2dwlsfFHL2DbXy6n3S+k/kMYEfIVzX4e6A=;
-	b=uNdObAKjzjGMsvNEhsqfRtbjnKKj5veodvKFf2naWxcWQuQP7ihTaImUPMy+JeyOqaPT
-	 Aa8HSOI0HPQh7a0oW3ivR5nIvtIHC7PIkNjMMhdQgoe3oydG5d/QLPD+Fbl1UVMAqBpx+
-	 J6rRgeI3SN7NqaBnoPYgkh72hxQTIq/Eu5ynjdw5cHlUFFQ6y5b9NQcpJj71Ey3YbREPw
-	 DUbVHv0515nkfjUdveWhfjyWo08enR9Yut18bI14ORlgeOLJW4LglRSGGjfGb0BMUD0WY
-	 GQ5ABP8k2gxoNv+9QWqGTHE086DDJ786F/3s4QBFrVIhSlfHvltKJGkIEzd9M5jh5fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393622;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=N4vtC8dWb2P5QN2IQLwqyZXaIzmzwpQzzrJ5i8nRXOY=;
+	b=EbreIXWCD21gEZoE2JYzF3JhVkTwCC2Y6BJ+9bsnw2CaGOMJ5MKTou3lwt0ttDDhyEqe
+	 FGkJoDLWXmOBsnSdEsOBqSJPzhuvcMQqj4WreSVXGTiuCEmM3XtAbAwX9Q+0ZD8XmSoR1
+	 9cbZZd3YLx1yBOwvkOWzEX83pHlIaaiQ7RwIadHh7T089ty4lc0pBFynaOV424Vi9ZlWM
+	 Zc4ZuLOdsBTfKgUaiWDdsqkQpNXXg3vyVvpiBsy/Lemuvv8JRwmDrLhzI32gxDIqBVwaX
+	 1vxIYud1RYr410HB8TbJSvZ7AcTCrJZdG/peLZCUbyquOT8IHJpoCuh9PG+QV4zgtaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOcwbMkX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bs4qakDN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24662606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 03:59:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79D4606A327;
+	Wed, 16 Dec 2026 04:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOcwbMkX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8D91F00936;
-	Wed, 16 Dec 2026 03:59:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bs4qakDN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6337F1F01568;
+	Wed, 16 Dec 2026 04:00:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797393581;
-	bh=BOGlheDen2dwlsfFHL2DbXy6n3S+k/kMYEfIVzX4e6A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aOcwbMkXs+5pmA1q+vn8sINTyuo8B3yVyauOxuH/rvH3R5Jv48vrYivrluJc6i1mk
-	 HBlR66LE5h1ZL1cq86ODg9hmeUYnIK8327hcWa97ktqM4AnLVYpHuUo+vGOjeSYlAa
-	 CWXrhIBA6yKmj7mL/PO32WgfqjtDhov9aYZCf1PscqysePv5Z1Z42GrBVYTGoM8JS7
-	 I0ZI8nj/LrAPyDeTuXWjLwX8vo7Rnbxx4hV8lM7hG3om6bcms+CODZrl3XtAKQkGTU
-	 YPHJ2063sNa0T8vV/kPpxedSYPgzR6ziLsfPqZJ1h12IESRdk82lFJrfZt9nld7Ap0
-	 WnMMevpygWo0Q==
-Message-ID: <sashiko-outbox-272023@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next] RDMA/core: Use the local IPv4 address for
- RoCE GIDs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yifan Feng" <evanfengff@gmail.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261216035309.96056-1-evanfengff@gmail.com>
-References: <20261216035309.96056-1-evanfengff@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797393622;
+	bh=N4vtC8dWb2P5QN2IQLwqyZXaIzmzwpQzzrJ5i8nRXOY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Bs4qakDNmB2Le+po6M/WxM76wP7i+BPQlUPta+VJFLNVzEG6Zxdx3I+KYEawBd5QE
+	 Vf2tz2HH/Sp6D69TyGjD0Qfimu8ntqlFLQsl5rkiX7v9BEw8tqFHChWgfBTedoklQk
+	 7xwzUZ/XripJSSEaf8+MI8BF2SX+vxFwUMO+XaUpmc+cQ3D+G3HX28YcFy8FsB2ZlV
+	 x+m1VmNcZzbNvNsLPfkzLGLUwnZFl8z0ZlOSl6BgvV7UUhDtmrIC3ksQkABkBntekV
+	 eMR29nnLnSRizHvLY+ktdzNT7clJQoOI4tbfruGJoPMAPUC2dspeBcHVZRcgCnCI4l
+	 GvmPdWJQre62w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 599C5392ED48;
+	Wed, 16 Dec 2026 04:00:22 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,60 +53,48 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 03:59:40 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v2 0/3] flower offload: refuse a tunnel key wider
+ than the VNI
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179739362089.846116.16514977346637867476.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 04:00:20 +0000
+References: <20261211072315.1733689-1-acassen@corp.free.fr>
+In-Reply-To: <20261211072315.1733689-1-acassen@corp.free.fr>
+To: Alexandre Cassen <acassen@corp.free.fr>
+Cc: bharat@chelsio.com, saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com,
+ mbloch@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, oss-drivers@corigine.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] RDMA/core: premature GID deletion in inetaddr_event() on
-  shared ifa_local
---
+Hello:
 
-commit bc8568f4b1cb0cd1a56d6c093ee53874edb384f4
-Author: Yifan Feng <evanfengff@gmail.com>
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-RDMA/core: Use the local IPv4 address for RoCE GIDs
+On Fri, 11 Dec 2026 08:23:11 +0100 you wrote:
+> cxgb4, nfp and mlx5e match the enc_key_id of a VXLAN or GENEVE flow as a
+> 24 bit VNI. They truncate a key above bit 23, and the rule then matches
+> another VNI in hardware. Software never matches such a key. Refuse it.
+> 
+> These were patches 2 to 4 of the tunnel key partitioning series up to v3
+> [1]. Its v4 [2] drops the enc_key_id mask they prepared for. They now go
+> on their own.
+> 
+> [...]
 
-This commit switches roce_gid_mgmt from reading ifa_address to ifa_local
-when enumerating IPv4 addresses on a net device and handling inetaddr
-notifier events.
+Here is the summary with links:
+  - [net-next,v2,1/3] cxgb4: flower: refuse a tunnel key wider than the VNI
+    https://git.kernel.org/netdev/net-next/c/108945c6a3f0
+  - [net-next,v2,2/3] nfp: flower: refuse a tunnel key wider than the VNI
+    https://git.kernel.org/netdev/net-next/c/42a556c8a9a6
+  - [net-next,v2,3/3] net/mlx5e: TC, refuse a tunnel key wider than the VNI
+    https://git.kernel.org/netdev/net-next/c/31038dca422c
 
-> diff --git a/drivers/infiniband/core/roce_gid_mgmt.c b/drivers/infiniband=
-/core/roce_gid_mgmt.c
-> index 4a2a4638b476a..a652879b7b26e 100644
-> --- a/drivers/infiniband/core/roce_gid_mgmt.c
-> +++ b/drivers/infiniband/core/roce_gid_mgmt.c
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[ ... ]
 
-> @@ -883,7 +883,7 @@ static int inetaddr_event(struct notifier_block *this=
-, unsigned long event,
->  	struct in_ifaddr	*ifa =3D ptr;
-> =20
->  	in.sin_family =3D AF_INET;
-> -	in.sin_addr.s_addr =3D ifa->ifa_address;
-> +	in.sin_addr.s_addr =3D ifa->ifa_local;
->  	ndev =3D ifa->ifa_dev->dev;
-> =20
->  	return addr_event(this, event, (struct sockaddr *)&in, ndev);
-
-[Severity: Medium]
-Can removing a peer address now delete the active RoCE GID when another
-address on the same interface shares ifa_local?
-
-When an interface has both 10.9.0.1/24 and 10.9.0.1 peer 10.9.0.2/32,
-__ib_cache_gid_add() ignores the duplicate GID without reference counting.
-Deleting the peer entry sends NETDEV_DOWN for 10.9.0.1, so
-_ib_cache_gid_del() removes the GID and rdma_bind_addr() fails with -ENODEV.
-
-Previously, deleting the peer entry sent GID_DEL for 10.9.0.2 and left the
-10.9.0.1 GID intact, so this is a regression for mixed regular and peer
-configurations.
-
-Since __inet_del_ifa() unlinks the deleted entry from in_dev->ifa_list
-before calling inetaddr_chain, inetaddr_event() could skip queueing GID_DEL
-on NETDEV_DOWN if another in_ifaddr on ifa->ifa_dev still matches
-ifa->ifa_local.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216035309.9605=
-6-1-evanfengff@gmail.com?part=3D1
