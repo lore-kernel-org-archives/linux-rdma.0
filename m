@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435958;
-	b=rxn7oEkkYQX0WgXYZMx5FCuhPDaITHjZ1WG16SPTQLYELOFmhWgTzKvJAoJS+87DNw/g
-	 qlyJbvUFz5hg5bTMFLU2AkkyleyVlkuDc1PePoopi02yFLR7iHA9wUjfRBo7f9b7KfJHU
-	 L8L56CD/QjFUIubKHPOB6IelfWq3tpFRzjyj1Djn9NHTCkgtwvlMtrI5IwQ9MvFpwdg2n
-	 9lIUuRVFMlvFY84tGtI2v8Z0hXtpXH4v/pYxRuDpUZOWrfqhbeqa9vwNbjpwAsgwApqW6
-	 aAnL6hdnIudL/wEHp9nCm46zZLJmlVB0n9za/gwdNPPCTyHtR1Ue5sCgxct3ZCytIDw==
+	t=1797435959;
+	b=cOfZvAuHyVB0PJJSDE9bgz9rxNTEd3Y14P+nysVupAF+WJXhShIMJ7B2jjAz+L3SMUF7
+	 m6Q0Zu9PwtVZkmQR64upBi4g8vFnBCiawdyJmnuUR19Wg7NW7panbQ0WVZYdgEZCKxl1G
+	 SP2QRy8NMO58nRnDI5Df97FuqFlRgd00kvAzppfM7Y2keBjqE/X2fnGsmGGpkxlx+aQpQ
+	 Wj5YvlSaDtoKyMvzTmY13uMNaVxmGmiTxHbysYkIxFEOkpo4k6UxcXZvNjV5QyPJQQtRY
+	 rWLA5Gwx8NcHpYGskboF9o+Zs9yL4V+ua6Oban0F3eYqyGR4eeFExX2Dno3pFixm+Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435959;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XEpDINbb/DMzJHklw3JBz2IR7kjcjRbY1w7/f3jVmAc=;
-	b=TBwSEWzjWy/Yx5Jq6BK4twY+xgxhzQZWO7O9yVWSOGVqlcNXCTIr8VvNFxe0Ipv/M6xL
-	 ZIc28c6xg7MiSwFL8ipdgSBBT5bRdCU0X3PllbcdgTOZFS8kgc3O8pj2bLGpxsrAE3FKl
-	 QpgKpGq8zrEecyUiFE7ZLQIu+8rj4tvv2WyMRWbM1kllimaMNSlQB/ve7GM01kyzUL0j8
-	 ga8Gwyio8CygGw6wQQhIDXU7CX1G7h9PNhErGGg6YAt/6Msb9QIyfrR6DY2OQlAwGvjk7
-	 oe2wPJ0gVU9Hm7SIqinjS5kvM4iE0M/akelqlm7RK/VuX/S6ZEmfaph/D9rDMMDRrlg==
+	bh=lOpYiqUOKDmrrQsBXkzqiPesLKqfKpS5mF79W/x/QTk=;
+	b=h9XeRvc+FC6x9piUlOZsFkUHLfdHLCGnaakO/Vc7KJJ4mgGotwK0TApk/2lsCueGFz9w
+	 AGWfDwH7Ow8YJDv+7B8z2UFGVCAV5LJ/IUmrlcKKdcpDLb8su8cUiQE+W0wQqTQW7KfI/
+	 lXnoTcMRP6vbDkBAtr0f/KSywZ1LLSVP81EqEAWs6XWAkCDNH026RcqPuhQ85M33NWxJ9
+	 qNPCj8+6YKUtAlBcEDPnoJ6CV+evygRd690L7BWfQwcu7NneZ7F9UagVtiHN/ZelFGUVt
+	 H/XAj1jlEkaWH7LV5gkW3UK4tD7CF3CBA13vs2IhzwclJosyeTGcmHmOPawj26myJ+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEkQy9KQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdXP6zgS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A73F606A327;
-	Wed, 16 Dec 2026 15:45:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EDB7606A68C;
+	Wed, 16 Dec 2026 15:45:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEkQy9KQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38A1A1F01565;
-	Wed, 16 Dec 2026 15:45:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdXP6zgS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 915991F01562;
+	Wed, 16 Dec 2026 15:45:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435957;
-	bh=XEpDINbb/DMzJHklw3JBz2IR7kjcjRbY1w7/f3jVmAc=;
+	s=k20260515; t=1797435959;
+	bh=lOpYiqUOKDmrrQsBXkzqiPesLKqfKpS5mF79W/x/QTk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IEkQy9KQw5YqOXyTfTrStlMe5b0NJLAEQXN5z5K/wMW+gLLaUWFS5qpM07jTBstrp
-	 9Wf6sSkJcHbBzb75liuAWZoFMPAAUtjMVRNKJ2Ar4ZvrZuD6ld/hOSnv+yvrSlt8Ij
-	 oBZ+u1z4gcS4eyne3mEpMAy8b1rFkOVWyJZM0m4lRPq6nYJOBaLqJhdMVD1pFbE6cK
-	 zOlKcyUAccLB2EcZgbedjy43SZlbatWfowr/q1+npGJYtKqbObaIk/I6SSIsSMF7WJ
-	 eNYybeOcMUKp63qvAjsYht3Q3J+X+Bmvf0wuoyxoht3NLln4BijrcE3AqdyfwdBfol
-	 Y/XY1tjouzErg==
-Subject: Re: [PATCH net RESEND 2/3] net/mlx5e: IPoIB, compare real rx queues
- when creating a PKEY child
+	b=LdXP6zgSsj04OPPwrpcLZVEasBrvi+X4zgp5Vb+gXs12zNsMqjj13+0F1rZ9sI/Cc
+	 rbLhELpusPrv/ehLo9tno7Q6LhPMT7MDyHXNRd2hNO4AWMwmv8FbRfpbkGgAMGJsdj
+	 1l56aB2A1jjEebOsbXXMQLDZRQnHLEwPi7Wc6BKPL9HQs6U1h9PVhfzgx7zHSR1B+y
+	 WKzYYJBy5/38mg2sm9ypMjMhR5Rds3M0wLBw1d49PGxKADqAfFhg5EPJUr3Rb9ANdw
+	 ryxjUXcJ4JjHI93J5pLKqJspOpFVtLRL3IqgqXvKmIy6lOAtLgiudKQvqxCDzcJifj
+	 QWR2GIcZt3d/Q==
+Subject: Re: [PATCH net RESEND 3/3] net/mlx5e: IPoIB, open PKEY child with
+ max_nch channels
 From: netdev-bot+sashiko@kernel.org
 To: eaujames@ddn.com
 Cc: tariqt@nvidia.com, saeedm@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
  mbloch@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  feliu@nvidia.com, davem@davemloft.net, guillaume.courrier@cea.fr,
  jean-francois.lassignardie@bull.com, kuba@kernel.org
-Date: Wed, 16 Dec 2026 15:45:56 +0000
-Message-ID: <179743595677.3136.5567375763989414108@kernel.org>
-In-Reply-To: <50727c88c992dd1879d2e421b6084977915d44eb.1797345886.git.eaujames@ddn.com>
-References: <50727c88c992dd1879d2e421b6084977915d44eb.1797345886.git.eaujames@ddn.com>
-X-sashiko-severity: High
+Date: Wed, 16 Dec 2026 15:45:58 +0000
+Message-ID: <179743595810.3136.18285546802852797938@kernel.org>
+In-Reply-To: <45d661ce65c1e303b805668fbf2afe55a4b867c9.1797345886.git.eaujames@ddn.com>
+References: <45d661ce65c1e303b805668fbf2afe55a4b867c9.1797345886.git.eaujames@ddn.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,147 +76,82 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] net/mlx5e: default netlink IPoIB PKEY child creation fails with
-  -EINVAL
-- [Low] The code change in mlx5i_pkey_dev_init() (ipoib_vlan.c) is
-  correct: it now compares dev->real_num_rx_queues with…
+- [Medium] net/mlx5e: RTNL PKEY child creation still fails above 128
+  parent channels
+- [Medium] net/mlx5e: unconditional max_nch channels per PKEY child in
+  mlx5i_pkey_init()
 
 --
-
-net/mlx5e: IPoIB, compare real rx queues when creating a PKEY child
-
-This commit changes the check in mlx5i_pkey_dev_init(). The child's
-real_num_rx_queues is now compared against the parent's real_num_rx_queues,
-in place of the child's num_rx_queues. The goal is to reject PKEY children
-that open fewer channels than the parent has rx queues.
-
-> mlx5i_pkey_dev_init() checks this against the child's num_rx_queues,
-> which is only the number of queues allocated for the netdev. The
-> channels the child opens are capped by max_nch, and mlx5e_calc_max_nch()
-> also bounds max_nch by the TX queue count, so the child can open fewer
-> channels than num_rx_queues. The check then passes, and the parent's
-> rq->ix overflows the child's channel_stats[].
-
-[Severity: Low]
-
-The code change looks right. Does the commit message describe the trigger
-and the failure accurately, though?
-
-The TX queue bound in mlx5e_calc_max_nch() gives the same result for the
-parent and the child. Both netdevs get their queue geometry from
-mlx5_rdma_rn_get_params(). Both profiles use max_tc = MLX5I_MAX_NUM_TC, and
-neither one sets max_nch_limit. So both end up with the same max_nch:
-
-drivers/net/ethernet/mellanox/mlx5/core/en_main.c:mlx5e_calc_max_nch() {
-    ...
-	tmp = netdev->num_tx_queues;
-	if (mlx5_qos_is_supported(mdev))
-		tmp -= mlx5e_qos_max_leaf_nodes(mdev);
-	if (MLX5_CAP_GEN(mdev, ts_cqe_to_dest_cqn))
-		tmp -= profile->max_tc;
-	tmp = tmp / profile->max_tc;
-	max_nch = min_t(unsigned int, max_nch, tmp);
-    ...
-}
-
-The mismatch seems to come from the default set in
-mlx5e_build_nic_params() instead:
-
-	params->num_channels = min_t(unsigned int, MLX5E_MAX_NUM_CHANNELS / 2,
-				     priv->max_nch);
-
-By default the child opens at most 128 channels. The parent can be raised
-past that with ethtool -L, through mlx5i_set_channels(), up to max_nch. The
-mismatch only shows up when max_nch is larger than 128.
-
-About "overflows the child's channel_stats[]": mlx5e_priv_init() sizes the
-pointer array by max_nch. That value is the same for parent and child, so
-the parent's rq->ix stays within the array:
-
-	priv->channel_stats =
-		kcalloc_node(nch, sizeof(*priv->channel_stats), GFP_KERNEL, node);
-
-The entries themselves are allocated lazily by mlx5e_channel_stats_alloc(),
-and only for the channels the child actually opens. Wouldn't the failure
-then be a NULL pointer dereference in mlx5i_complete_rx_cqe(), rather than
-an out-of-bounds access?
-
-	stats = &priv->channel_stats[rq->ix]->rq;
-
-The message also doesn't mention that the old check could never fire. The
-child's num_rx_queues is mlx5e_get_max_num_channels(mdev), and that is
-never below the parent's real_num_rx_queues. The check added by
-31c70bfe58ef was effectively dead code.
-
-A later patch in this series, "net/mlx5e: IPoIB, open PKEY child with
-max_nch channels", does describe the case of more than 128 channels. This
-patch carries its own Fixes: tag, though, and may be backported on its own.
-
-Could the message describe the ethtool -L trigger and the NULL dereference,
-instead of the TX queue limit and an array overflow?
-
-[ ... ]
 
 > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
 > --- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
 > +++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-> @@ -172,10 +172,10 @@ static int mlx5i_pkey_dev_init(struct net_device *dev)
->  		return -EINVAL;
->  	}
+> @@ -307,6 +307,9 @@ static int mlx5i_pkey_init(struct mlx5_core_dev *mdev,
+>  	/* Use dummy rqs */
+>  	priv->channels.params.log_rq_mtu_frames = MLX5E_PARAMS_MINIMUM_LOG_RQ_SIZE;
 >  
-> -	if (dev->num_rx_queues < parent_dev->real_num_rx_queues) {
-> +	if (dev->real_num_rx_queues < parent_dev->real_num_rx_queues) {
->  		mlx5_core_warn(priv->mdev,
->  			       "failed to create child device with rx queues [%d] less than parent's [%d]\n",
-> -			       dev->num_rx_queues,
-> +			       dev->real_num_rx_queues,
->  			       parent_dev->real_num_rx_queues);
->  		mlx5i_parent_put(dev);
->  		return -EINVAL;
+> +	/* make sure: child num_channels >= parent num_channels */
+> +	priv->channels.params.num_channels = priv->max_nch;
+> +
+>  	return 0;
+>  }
+>  
 
-[Severity: High]
-Does this break the default netlink path for creating a PKEY child?
+[Severity: Medium]
+This makes every PKEY child open priv->max_nch channels, whatever the
+parent actually uses. mlx5e_build_nic_params() deliberately caps the
+default at MLX5E_MAX_NUM_CHANNELS / 2, and the parent normally stays
+there. So on the large hosts this patch targets, each child now opens
+up to twice as many channels as before. Yet only the parent's rq->ix
+range is ever used to index the child's channel_stats[].
 
-Take a plain "ip link add link ib0 name ib0.8001 type ipoib pkey
-0x8001". rtnl_create_link() sizes the new netdev through
-ipoib_link_ops. Both get_num_tx_queues and get_num_rx_queues point at
-ipoib_get_max_num_queues():
+Those extra channels have real costs:
 
-	return min_t(unsigned int, num_possible_cpus(), 128);
+- mlx5e_open_queues() creates the ICOSQ, TX SQ and RQ with their CQs.
+  The RQ is a dummy, but it still gets a page_pool and posted buffers.
+- mlx5e_open_channel() calls mlx5_comp_irqn_get(), which lazily
+  creates completion EQs for vectors that would otherwise stay unused.
+- Activating and deactivating the channels calls synchronize_net()
+  per channel, and several times per channel on close, all under
+  rtnl_lock. With RTNL held, each call is an expedited RCU grace
+  period.
+- IPOIB_FLUSH_HEAVY events repeat this stop and open for every child
+  interface.
 
-The child therefore gets N rx queues and only N tx queues. The parent
-is allocated through mlx5_rdma_rn_get_params() and gets
-nch * MLX5_MAX_NUM_TC tx queues.
+Multiplied by the number of PKEY children, this adds up.
 
-mlx5e_priv_init() then runs mlx5e_calc_max_nch() for the child. That
-function takes the tx bound from netdev->num_tx_queues. It subtracts
-mlx5e_qos_max_leaf_nodes() when mlx5_qos_is_supported() is true, and
-it subtracts profile->max_tc when ts_cqe_to_dest_cqn is set.
+mlx5i_set_channels() already refuses to change the parent's channel
+count while ipriv->num_sub_interfaces > 0. Would it be enough to size
+the child from the parent's current real_num_rx_queues where the
+parent is known, instead of always using max_nch? Another option is
+to decouple the channel_stats[] sizing from the number of channels
+actually opened. Which approach do you prefer?
 
-Unlike mlx5e_get_max_num_txqs(), it does not check
-mlx5e_profile_feature_cap() for QOS_HTB or PTP_TX. mlx5i_pkey_nic_profile
-sets neither feature, so the deductions apply anyway. The parent has
-enough spare tx queues to absorb them. The child has none.
+[Severity: Medium]
+This only helps children whose netdev was allocated with more than
+128 rx queues. priv->max_nch is computed by mlx5e_calc_max_nch(),
+which clamps it to netdev->num_rx_queues.
 
-On an HCA with ts_cqe_to_dest_cqn, the child's max_nch drops to N - 1,
-or lower when QoS is supported and the leaf count is below N.
-mlx5e_attach_netdev() then sets the child's real_num_rx_queues to
-N - 1.
+That works for the legacy sysfs path, where the queue counts come from
+mlx5_rdma_rn_get_params() and can reach MLX5E_MAX_NUM_CHANNELS. It
+does not work for a child created with ip link add ... type ipoib
+pkey .... There, rtnl_create_link() allocates the netdev through
+ipoib_link_ops. Its get_num_rx_queues and get_num_tx_queues callbacks
+both use ipoib_get_max_num_queues(), which returns
+min(num_possible_cpus(), 128).
 
-With all CPUs online and enough MSI-X vectors, the parent's
-real_num_rx_queues is N. The old check compared the child's
-num_rx_queues, which is N, so it passed. The new check compares N - 1
-against N and returns -EINVAL.
+Take the >128 channel setup described in the commit message. An
+rtnetlink-created child still ends up with max_nch, and therefore
+real_num_rx_queues, of at most 128. mlx5i_pkey_dev_init() then still
+rejects it with -EINVAL because that is below the parent's
+real_num_rx_queues. Unless userspace explicitly passes
+IFLA_NUM_RX_QUEUES and IFLA_NUM_TX_QUEUES, the problem this patch
+fixes is still there on the netlink path.
 
-The default ip link add then fails on such hardware. So does an
-explicit request with equal numrxqueues and numtxqueues. Patch 3/3
-sets num_channels to priv->max_nch, which is still N - 1, so the
-series does not recover from this.
-
-Should mlx5e_calc_max_nch() gate those deductions on the profile
-feature caps, as mlx5e_get_max_num_txqs() does, before this check is
-tightened? Or should the IPoIB netlink path give the child more tx
-queues?
+Should the netlink path be raised as well, either in
+ipoib_get_max_num_queues() or via the rdma netdev params? Or is it
+intentionally out of scope? If it is, please say so in the commit
+message, so nobody assumes the >128 case is fully covered.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797345886.git.eaujames%40ddn.com
