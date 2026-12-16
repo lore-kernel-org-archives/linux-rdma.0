@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410501;
-	b=uMjVWKfY6erX/v5fETdZ8JR9CJGC+/oynGoNgBI+H4Zw/3ggHC8jbbPC2i73Bs8MjgDF
-	 Lroxcyab7UMZWbX4YiHbDDalfZjaZxGGtOQf81Ij2KtN9+VJPxFzp+hWjKbyyVhrDbWlT
-	 hfNumnPNelltklE/RCKO2rOHHwoSO477+VIQF4dvbHSuIoTgs9vE3/cL+OJyWUltJnSE6
-	 6B8BF/XWV4CsIfz0dZpZ5MYIoBBPwdJVOGZnyCY0s+YMXkE2wqzpWOZx0Ow3x90GNCiWa
-	 tcJuu2xcDijX82rn7CMrU8tGM/x9sWCimlLspuPB7mnZTt3mTIyCtZHChzMVhgp8+jQ==
+	t=1797410522;
+	b=bd1c/VuM3XSuJzL8B5ZpzcYiSF5qUaVzwbeidsR8qC3SimfgxB7EfvizwQun676QJYzh
+	 qrdzklmh3T9a/42cslZUMQXzgMtNeLsZUiHaAFqMuDWqFZhZiNY7f7CjcMaFPe6DXrNLU
+	 S6v79rpT1xHmlv8AlyL67lStkaqO3ALz+s2k1WoFq6VMheeJeIHJVGBKDdvaY8pwaUx9v
+	 02Izb5OoHFEfaPG8fxyxlQfWPTwo81OGvMR9oYwGOqXWbm3vtBpJiDvZTNQDNfC5rXaWg
+	 /YC2KO36ATuxFWS9mJItHPYhWDZgCxwDIexleWuMeLTVNX2JUL674RgDRc4JICTMMYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410522;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=A1FP/ytyF05EMYM7QPNDVAai9NHvRJbvF5apHd1Egvc=;
-	b=Jp98gwb7ea26RGKkwX8mQLrhFm06vfM+nBrWn21dBh53biIvEmV3XOZlqRuz2ac+M5Vj
-	 YObq2bcG/uykffD1Xvk4MtRYC/uj3A8CXJ02erkgjWSWadUzRizIvgcDhNhFQxDidASab
-	 ttZ6RgybUAnNXvFnvitasv+CGQt7d7hTynX1Tkwviq+BiTj9rFCN4g4Lbz8UqIULFPavy
-	 yg18N//T2M4+TowWKuRDtfdMaAgLROK/zZ5nNg6IyeOZxJUg3dFwSXp/BDQnB/sGJ3ho5
-	 tNuGzkgyydZh6K2GRD62LiNBrqX0L1BGIx3HqW8kAuF7q6W2+KOl4dEZIcMbMnx50Xg==
+	bh=K6sFCH7k+c/y4auVPU07b10wUst6XMnICHTulZTAfW4=;
+	b=ubvZ/bApTKSzPRtgwnqvdMOaS6hLAE6a0Z7+gxPufiNgH5bi5KhtCKDQ7+E8u4gC2CBt
+	 s5x6iedmGnY6VwWNtDYnxUIgFmlxqutdMghnJi5sdP/10L0s1ZRF6LJABy9bBzUGgbTgJ
+	 1t5gcdB9H02U4PUAq3aFaWpOhSovTlooXWEu7RuJVvrpJDpZWs5MfCAGN1pIDKsHdQ++x
+	 QkCsnN1I8s/7/f7FaYFdmr+xHb69NpBNt5M2qtZfEejZ4bFd0EqI0MY/zbzYMf2euOjzt
+	 a9jYaxF6bqMNkksMaNvK30vpoUgyoa9FAe0XIpNq/m2XN/rM3mKrJScb73DWrCa2IAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuPH2Kwh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EB7vFsyA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF34D606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 08:41:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347B0606A321
+	for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 08:42:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuPH2Kwh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ACE61F00936;
-	Wed, 16 Dec 2026 08:41:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EB7vFsyA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD93C1F01562;
+	Wed, 16 Dec 2026 08:42:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410500;
-	bh=A1FP/ytyF05EMYM7QPNDVAai9NHvRJbvF5apHd1Egvc=;
+	s=k20260515; t=1797410521;
+	bh=K6sFCH7k+c/y4auVPU07b10wUst6XMnICHTulZTAfW4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OuPH2KwhIvWvt+pQSoguFXRt5XjbS0UTpAdcKrnWjfQRVLm8SxLfUXnyh5xwSpr4o
-	 pQ+Eh514gIJBzFMhSEg3MUUPaA4d1YsDnRe3dGcNZYQwbLxYoc/H1vCYkNDYG0C/tq
-	 E+Oppiy8u6EaUMYmnqITiUZ80wTF+CcJzN/8WjvqkpQEK2z+XDcpq9PKA8yUdVbRjt
-	 lJ/k+H4xv2kYdKh/eVuUFYfPrmZAKMSbXxmjZZJJk09iTQrkDd1yZE3F0v2jTJLx3n
-	 ycvId3xdcfva1jnQc3JKbk30UFUITYhHMxAUYXy5MIiwUJ1N94GK/m8+A/1BexFhlG
-	 cJ6HDUSYHsA6Q==
-Message-ID: <sashiko-outbox-272536@kernel.org>
+	b=EB7vFsyABZwN9AvdYPytn1ZBRal9Tg7PzlEIWFMuVg/52bewIY0UTd8PQGOHsBQjA
+	 BD9fc96dwO6kOBZZl4bPXK6dMW7mdEPE7noGrTSplKDArYx9Tz8KBXhXuf9UgzQN1/
+	 9YT3+uJUTXFWgvltXQgIvkHuVu10/KPw/9lE2kcAsMaRsyn76j4RVMrhmZWLoAqeb6
+	 o+x3oK2f/c5KeTu5WoXLsDzDs9YDBDLQj4c7h9Z72++DiUp7driD9x3dUA//MwuCHf
+	 2gwM4PJvNO1WG3GtnrpVDzS8kmtOZBvFEVnSP+D+X3ZFzeH97wCKd0r3IstcHhBrki
+	 kgK+SNPwoLsDQ==
+Message-ID: <sashiko-outbox-272540@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 0/4] net/mlx5: Prepare for Socket-Direct RDMA
- in RoCE LAG
+Subject: Re: [for-next v1 1/1] RDMA/umem: Fix pinned_vm accounting when the
+ IOVA page offset differs
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tariq Toukan" <tariqt@nvidia.com>
+To: "Abhijit Gangurde" <abhijit.gangurde@amd.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261215084011.817099-1-tariqt@nvidia.com>
-References: <20261215084011.817099-1-tariqt@nvidia.com>
+In-Reply-To: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
+References: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -60,16 +60,33 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:41:40 +0000
+Date: Wed, 16 Dec 2026 08:42:01 +0000
 
-Sashiko has finished reviewing this 4-patch series:
+> __ib_umem_get_va() adds the number of pages it pins to mm->pinned_vm and
+> ib_umem_release() subtracts it again. Both take the number from
+> ib_umem_num_pages(), which is computed from umem->iova.
+>=20
+> umem->iova starts out as the user address, but ib_umem_find_best_pgsz()
+> replaces it with the IOVA the driver asks for, and does so before it can
+> fail. When that IOVA has a different offset into the page than the user
+> address, the range spans a different number of pages, and the number
+> subtracted at release is not the number that was added.
+>=20
+> Drivers that need a user buffer to start on a page boundary ask for an
+> IOVA of 0, for example mana_ib_create_queue() and bnxt_re_setup_sginfo().
+> With 4K pages, a buffer of 0x1000 bytes at an address ending in 0x800
+> pins two pages. ib_umem_find_best_pgsz() sets the IOVA to 0 and returns
+> 0, the driver releases the umem, and one page is subtracted. Every such
+> [ ... ]
+> address, for which the result does not change.
+>=20
+> Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_n=
+um_dma_blocks()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
 
-- Patches 1, 2, and 4: no issues found.
-- Patch 3 ("net/mlx5: Export mlx5_fc_local_get()"): 1 potential issue (1
-  Medium)
-
-A detailed review has been sent as a separate reply to patch 3.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215084011.8170=
-99-1-tariqt@nvidia.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216082453.1212=
+095-1-abhijit.gangurde@amd.com?part=3D1
