@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435959;
-	b=cOfZvAuHyVB0PJJSDE9bgz9rxNTEd3Y14P+nysVupAF+WJXhShIMJ7B2jjAz+L3SMUF7
-	 m6Q0Zu9PwtVZkmQR64upBi4g8vFnBCiawdyJmnuUR19Wg7NW7panbQ0WVZYdgEZCKxl1G
-	 SP2QRy8NMO58nRnDI5Df97FuqFlRgd00kvAzppfM7Y2keBjqE/X2fnGsmGGpkxlx+aQpQ
-	 Wj5YvlSaDtoKyMvzTmY13uMNaVxmGmiTxHbysYkIxFEOkpo4k6UxcXZvNjV5QyPJQQtRY
-	 rWLA5Gwx8NcHpYGskboF9o+Zs9yL4V+ua6Oban0F3eYqyGR4eeFExX2Dno3pFixm+Dw==
+	t=1797436439;
+	b=kmIeahBbkLTz7IDPF2EbC+m0Xq8V/o0bmJzHYzUjNlRYfHlsLbARD1cA+RyH8hPF2eim
+	 Z7x5RP9EV1M86f+MFXi3XEwpj5ykuJUH8xTTJDZtj/7OD+IViQukHmNob3tLkvYcqNGV0
+	 Hab7tkMzui2J5sWs9ur7y7Iv+TzruSvtqSVXJMWd7U2xHdwhuFHS3Tmqm4yrbt0hdzQ3U
+	 Y1Lq3rPJ3zEoKciJcQ+D+Z3gzu5JYgB3s2UoGTYp5YhBZSXMwjDzOPdy44LlPvTpa/k8T
+	 jcnvlvyqkgcPR4vWzJZNfpVr3zbFa+o43SRcSqbV10OF6cj9n0mxk6Krm6Jn4x1Fbmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435959;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=lOpYiqUOKDmrrQsBXkzqiPesLKqfKpS5mF79W/x/QTk=;
-	b=h9XeRvc+FC6x9piUlOZsFkUHLfdHLCGnaakO/Vc7KJJ4mgGotwK0TApk/2lsCueGFz9w
-	 AGWfDwH7Ow8YJDv+7B8z2UFGVCAV5LJ/IUmrlcKKdcpDLb8su8cUiQE+W0wQqTQW7KfI/
-	 lXnoTcMRP6vbDkBAtr0f/KSywZ1LLSVP81EqEAWs6XWAkCDNH026RcqPuhQ85M33NWxJ9
-	 qNPCj8+6YKUtAlBcEDPnoJ6CV+evygRd690L7BWfQwcu7NneZ7F9UagVtiHN/ZelFGUVt
-	 H/XAj1jlEkaWH7LV5gkW3UK4tD7CF3CBA13vs2IhzwclJosyeTGcmHmOPawj26myJ+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436439;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xZwUn3vZPM/PuP2hyY9m7MVDzGkwoV2Xik8/o+/Sixo=;
+	b=qpM2s4IKoRXW4iJhG9ks2Ygy/ylxo6Iwm1QgKXH9WTDVHctASoJfZVM/9cgwIe5hznW0
+	 ha6kQmZ1Mfry0Z5ohEW14N7b9cWdsZ68ylj57RtM8/SFajBjzZVEfqLsra2qsQBlxDK05
+	 cwW/vyhvQpwsofl2mZf2e612rk13hYtlliJrWuP5AmDhMVxkm1DxZGn2z+q7zwnOU1Bn7
+	 EsWxyKe4/J4io+HecP8/CaltUIvPQK2pDMAwOL9/K6kVczMNMr0tS/gQZQWJCv443hgLP
+	 SejyPZWVnowm6Y9sTT2VwJvlo6Fhgmmr93PEGJwa30rZ9hCImqzQI/u1K9TkLswSQvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdXP6zgS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ygiygjPn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EDB7606A68C;
-	Wed, 16 Dec 2026 15:45:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5559F606A32F;
+	Wed, 16 Dec 2026 15:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdXP6zgS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 915991F01562;
-	Wed, 16 Dec 2026 15:45:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435959;
-	bh=lOpYiqUOKDmrrQsBXkzqiPesLKqfKpS5mF79W/x/QTk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LdXP6zgSsj04OPPwrpcLZVEasBrvi+X4zgp5Vb+gXs12zNsMqjj13+0F1rZ9sI/Cc
-	 rbLhELpusPrv/ehLo9tno7Q6LhPMT7MDyHXNRd2hNO4AWMwmv8FbRfpbkGgAMGJsdj
-	 1l56aB2A1jjEebOsbXXMQLDZRQnHLEwPi7Wc6BKPL9HQs6U1h9PVhfzgx7zHSR1B+y
-	 WKzYYJBy5/38mg2sm9ypMjMhR5Rds3M0wLBw1d49PGxKADqAfFhg5EPJUr3Rb9ANdw
-	 ryxjUXcJ4JjHI93J5pLKqJspOpFVtLRL3IqgqXvKmIy6lOAtLgiudKQvqxCDzcJifj
-	 QWR2GIcZt3d/Q==
-Subject: Re: [PATCH net RESEND 3/3] net/mlx5e: IPoIB, open PKEY child with
- max_nch channels
-From: netdev-bot+sashiko@kernel.org
-To: eaujames@ddn.com
-Cc: tariqt@nvidia.com, saeedm@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
- mbloch@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- feliu@nvidia.com, davem@davemloft.net, guillaume.courrier@cea.fr,
- jean-francois.lassignardie@bull.com, kuba@kernel.org
-Date: Wed, 16 Dec 2026 15:45:58 +0000
-Message-ID: <179743595810.3136.18285546802852797938@kernel.org>
-In-Reply-To: <45d661ce65c1e303b805668fbf2afe55a4b867c9.1797345886.git.eaujames@ddn.com>
-References: <45d661ce65c1e303b805668fbf2afe55a4b867c9.1797345886.git.eaujames@ddn.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ygiygjPn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD8BF1F01562;
+	Wed, 16 Dec 2026 15:53:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797436439;
+	bh=xZwUn3vZPM/PuP2hyY9m7MVDzGkwoV2Xik8/o+/Sixo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ygiygjPnwWfmxRdf3D73kaAel4jrg1OsvID7fnW1pmejPjCBchdcmcW8xqettM4UC
+	 RrpomjkmMwYzlKbZY2C8loyvu1mGpDtvIRtUabQJcCC+km84NseNR3/Z08Vm41Zsef
+	 yfG+GNpqHqYHPkR+it7ClPqoEgj/SEtugHFpW0os=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	linux-rdma@vger.kernel.org,
+	Stefan Metzmacher <metze@samba.org>
+Subject: [PATCH 7.3 1055/1124] smb: smbdirect: dont expose DMA addresses as iova of our MRs
+Date: Wed, 16 Dec 2026 15:53:16 +0100
+Message-ID: <20261216145409.207873577@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -64,94 +68,107 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+------------------
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+From: Stefan Metzmacher <metze@samba.org>
 
-- [Medium] net/mlx5e: RTNL PKEY child creation still fails above 128
-  parent channels
-- [Medium] net/mlx5e: unconditional max_nch channels per PKEY child in
-  mlx5i_pkey_init()
+commit bb1a167d17eba1a77efe02e128424500bd956081 upstream.
 
---
+ib_map_mr_sg() uses the DMA address of the first page as iova of the
+MR and smbdirect sends that iova to the peer as offset of the buffer
+descriptor, so the peer learns our DMA addresses, without an IOMMU
+these are the physical addresses of the buffers.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-> @@ -307,6 +307,9 @@ static int mlx5i_pkey_init(struct mlx5_core_dev *mdev,
->  	/* Use dummy rqs */
->  	priv->channels.params.log_rq_mtu_frames = MLX5E_PARAMS_MINIMUM_LOG_RQ_SIZE;
->  
-> +	/* make sure: child num_channels >= parent num_channels */
-> +	priv->channels.params.num_channels = priv->max_nch;
-> +
->  	return 0;
->  }
->  
+The peer just uses the offset as base address of its RDMA READs and
+WRITEs, so the value is up to us, the hardware only needs the offset
+within the first page in the low bits of the iova. So keep these bits,
+leave the rest of the low 24 bits zero (more for a page size above
+16 MiB), so that the addresses the peer uses show the position within
+the MR in traces, and put random bits above them up to bit 55, which
+also makes it harder to reuse an old offset with a token whose key
+wrapped around.
 
-[Severity: Medium]
-This makes every PKEY child open priv->max_nch channels, whatever the
-parent actually uses. mlx5e_build_nic_params() deliberately caps the
-default at MLX5E_MAX_NUM_CHANNELS / 2, and the parent normally stays
-there. So on the large hosts this patch targets, each child now opens
-up to twice as many channels as before. Yet only the parent's rq->ix
-range is ever used to index the child's channel_stats[].
+The top byte is always 0, so iova + length stays far below 2^64 even
+for a length of U32_MAX. This also avoids a problem with irdma: with
+an IOMMU that allocates IOVAs top-down, the first 64-bit IOVA range of
+a device ends exactly at 2^64. If that is the buffer of an MR,
+iova + length is 0 and irdma rejects the RDMA READ of the peer with
+IRDMA_AE_AMP_TO_WRAP (ae_id 0x10a), even if the last byte of the MR is
+at 2^64 - 1, so the connection is torn down.
 
-Those extra channels have real costs:
+Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
+Cc: Jacob Moroni <jmoroni@google.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-rdma@vger.kernel.org
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ fs/smb/smbdirect/mr.c |   29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-- mlx5e_open_queues() creates the ICOSQ, TX SQ and RQ with their CQs.
-  The RQ is a dummy, but it still gets a page_pool and posted buffers.
-- mlx5e_open_channel() calls mlx5_comp_irqn_get(), which lazily
-  creates completion EQs for vectors that would otherwise stay unused.
-- Activating and deactivating the channels calls synchronize_net()
-  per channel, and several times per channel on close, all under
-  rtnl_lock. With RTNL held, each call is an expedited RCU grace
-  period.
-- IPOIB_FLUSH_HEAVY events repeat this stop and open for every child
-  interface.
+--- a/fs/smb/smbdirect/mr.c
++++ b/fs/smb/smbdirect/mr.c
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "internal.h"
++#include <linux/random.h>
+ 
+ /*
+  * Allocate MRs used for RDMA read/write
+@@ -326,6 +327,8 @@ smbdirect_connection_register_mr_io(stru
+ 	struct smbdirect_mr_io *mr;
+ 	int ret, num_pages, num_mapped;
+ 	struct ib_reg_wr *reg_wr;
++	u64 random_bits, page_offset;
++	unsigned int shift;
+ 	unsigned long flags;
+ 
+ 	num_pages = iov_iter_npages(iter, sp->max_frmr_depth + 1);
+@@ -380,6 +383,32 @@ smbdirect_connection_register_mr_io(stru
+ 		goto map_mr_error;
+ 	}
+ 
++	/*
++	 * ib_map_mr_sg() uses the DMA address of the first page as
++	 * iova, which goes to the peer as offset of the buffer
++	 * descriptor. Don't expose DMA addresses (without an IOMMU
++	 * physical addresses) to the peer, the hardware only needs
++	 * the offset within the first page in the low bits, all
++	 * other bits are up to us.
++	 *
++	 * The low 24 bits (or more for a page size above 16 MiB) are
++	 * only that page offset, so in traces they show the position
++	 * within the MR plus that offset (an SMB3 READ/WRITE is at
++	 * most 16 MiB). The bits above up to bit 55 are random, which
++	 * makes it harder to reuse an old offset with a token whose
++	 * key wrapped around.
++	 *
++	 * The top byte is always 0, so iova + length stays far below
++	 * 2^64 even for a length of U32_MAX. irdma rejects the access
++	 * to an MR ending exactly at 2^64 with IRDMA_AE_AMP_TO_WRAP,
++	 * which happened with an IOMMU that allocates the first
++	 * 64-bit IOVA range at the very top.
++	 */
++	shift = max_t(unsigned int, 24, ilog2(mr->mr->page_size));
++	random_bits = ((u64)get_random_u32() << shift) & GENMASK_ULL(55, 24);
++	page_offset = mr->mr->iova & (mr->mr->page_size - 1);
++	mr->mr->iova = random_bits | page_offset;
++
+ 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
+ 	if (mr->mr->rkey == mr->base_tag)
+ 		ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
 
-Multiplied by the number of PKEY children, this adds up.
 
-mlx5i_set_channels() already refuses to change the parent's channel
-count while ipriv->num_sub_interfaces > 0. Would it be enough to size
-the child from the parent's current real_num_rx_queues where the
-parent is known, instead of always using max_nch? Another option is
-to decouple the channel_stats[] sizing from the number of channels
-actually opened. Which approach do you prefer?
-
-[Severity: Medium]
-This only helps children whose netdev was allocated with more than
-128 rx queues. priv->max_nch is computed by mlx5e_calc_max_nch(),
-which clamps it to netdev->num_rx_queues.
-
-That works for the legacy sysfs path, where the queue counts come from
-mlx5_rdma_rn_get_params() and can reach MLX5E_MAX_NUM_CHANNELS. It
-does not work for a child created with ip link add ... type ipoib
-pkey .... There, rtnl_create_link() allocates the netdev through
-ipoib_link_ops. Its get_num_rx_queues and get_num_tx_queues callbacks
-both use ipoib_get_max_num_queues(), which returns
-min(num_possible_cpus(), 128).
-
-Take the >128 channel setup described in the commit message. An
-rtnetlink-created child still ends up with max_nch, and therefore
-real_num_rx_queues, of at most 128. mlx5i_pkey_dev_init() then still
-rejects it with -EINVAL because that is below the parent's
-real_num_rx_queues. Unless userspace explicitly passes
-IFLA_NUM_RX_QUEUES and IFLA_NUM_TX_QUEUES, the problem this patch
-fixes is still there on the netlink path.
-
-Should the netlink path be raised as well, either in
-ipoib_get_max_num_queues() or via the rdma netdev params? Or is it
-intentionally out of scope? If it is, please say so in the commit
-message, so nobody assumes the >128 case is fully covered.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797345886.git.eaujames%40ddn.com
