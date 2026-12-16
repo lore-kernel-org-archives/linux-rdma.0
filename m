@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435195;
-	b=S8hnOO3NSqWl8WEMMvDZsv55fSc8QEKHSShO9HnTdZBLOn2cmYzU4wvF/R/ch2DoMCfA
-	 YmM6Cd3lQs6EhcwsB8VUA2Vygd6gENLDWNqMLfqT/NhvUTAtFtTfNKzBe2pcI1NPgfYGm
-	 drUvR39mfEBn6phdeVCL+IRKhUiQPmuH364Dn0ow/WxwaoywrTFVhYRWe1Ed0CKzlCiWU
-	 P2ywAPId5YocALnLIq2F8Gr4PuCvlwML9KhNTarCxYJbd1oMplHKs8Ez/m8RslpkZ0ox/
-	 hGOoI1gGFFWMT7W5El7QiOtAJDpylzz+DIeZcI0o/2XF572BZBZfVUT3PQwnYhSEPjw==
+	t=1797435958;
+	b=rxn7oEkkYQX0WgXYZMx5FCuhPDaITHjZ1WG16SPTQLYELOFmhWgTzKvJAoJS+87DNw/g
+	 qlyJbvUFz5hg5bTMFLU2AkkyleyVlkuDc1PePoopi02yFLR7iHA9wUjfRBo7f9b7KfJHU
+	 L8L56CD/QjFUIubKHPOB6IelfWq3tpFRzjyj1Djn9NHTCkgtwvlMtrI5IwQ9MvFpwdg2n
+	 9lIUuRVFMlvFY84tGtI2v8Z0hXtpXH4v/pYxRuDpUZOWrfqhbeqa9vwNbjpwAsgwApqW6
+	 aAnL6hdnIudL/wEHp9nCm46zZLJmlVB0n9za/gwdNPPCTyHtR1Ue5sCgxct3ZCytIDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435958;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=N0Q68X58X/EBhmsaIPWfUHQvkvXZxZf97tNf8IGlYLg=;
-	b=ZQjDG1Wd5UQSuJga16aKVkFipaCxR+IxEdCy0IebTjdHrMtYLVLDHEOsZct0tY9F1G8k
-	 0uGgmEoXm6o6pkPIJu7g/eJHqfIxEUZR4CWIR9MxxrBHStbDHFtPPc6NLA1o132L/yjtR
-	 u2kAwEheMn33yaugFnPz5jCwHkxJD4J7r5M8wUpC8AY+PnL2/4ETUfirlj+VYW+YW7GR6
-	 +rmkseapGI0aZZEmpMo555RGCVtjH4fFW9dgawVBhByNHGjSC3yl8wlOY7a8of9mnTM7W
-	 V65+p9BIHgF2FZ4sXnfpVCXsuO9OvckvDvRRFJ7cOVZoAjYDMNsHc1igSvhCbky6Exw==
+	bh=XEpDINbb/DMzJHklw3JBz2IR7kjcjRbY1w7/f3jVmAc=;
+	b=TBwSEWzjWy/Yx5Jq6BK4twY+xgxhzQZWO7O9yVWSOGVqlcNXCTIr8VvNFxe0Ipv/M6xL
+	 ZIc28c6xg7MiSwFL8ipdgSBBT5bRdCU0X3PllbcdgTOZFS8kgc3O8pj2bLGpxsrAE3FKl
+	 QpgKpGq8zrEecyUiFE7ZLQIu+8rj4tvv2WyMRWbM1kllimaMNSlQB/ve7GM01kyzUL0j8
+	 ga8Gwyio8CygGw6wQQhIDXU7CX1G7h9PNhErGGg6YAt/6Msb9QIyfrR6DY2OQlAwGvjk7
+	 oe2wPJ0gVU9Hm7SIqinjS5kvM4iE0M/akelqlm7RK/VuX/S6ZEmfaph/D9rDMMDRrlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YncyIglE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEkQy9KQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC48606A31D;
-	Wed, 16 Dec 2026 15:33:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A73F606A327;
+	Wed, 16 Dec 2026 15:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YncyIglE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E6F1F01567;
-	Wed, 16 Dec 2026 15:33:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEkQy9KQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38A1A1F01565;
+	Wed, 16 Dec 2026 15:45:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435195;
-	bh=N0Q68X58X/EBhmsaIPWfUHQvkvXZxZf97tNf8IGlYLg=;
+	s=k20260515; t=1797435957;
+	bh=XEpDINbb/DMzJHklw3JBz2IR7kjcjRbY1w7/f3jVmAc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YncyIglEePQ244PVHywKHSdChCwQ2Ad9ebu55tZsOYhxHZTGO6EBD1M+jubTyliLg
-	 rhiDRR4TJqkR1tvcRkr0HA0Qb8zcKKtQeGQDucA+17fcZdCeZ2RSVw0so3olmvERol
-	 qxS6dGh23C8IkY/ichXjmZrs1zFuWEDy9wU+R85IVm+4bU4AzMz/9u1sObli/K/1An
-	 ckw2cqI9WBQlbXxuQNzxmqJq2mn9k8RSlMjS5HSOe+xk6TX3+kQ5s47raFpGKJ/zoX
-	 MLRXfua9bu2hm987m0yNBaEp+9KzBYi/VISBldB+CYm19n+WcOBcX6PqY6o1LR6F6t
-	 ODW6S59TWrtMA==
-Subject: Re: [PATCH net] net: annotate data-races around dev->flags
+	b=IEkQy9KQw5YqOXyTfTrStlMe5b0NJLAEQXN5z5K/wMW+gLLaUWFS5qpM07jTBstrp
+	 9Wf6sSkJcHbBzb75liuAWZoFMPAAUtjMVRNKJ2Ar4ZvrZuD6ld/hOSnv+yvrSlt8Ij
+	 oBZ+u1z4gcS4eyne3mEpMAy8b1rFkOVWyJZM0m4lRPq6nYJOBaLqJhdMVD1pFbE6cK
+	 zOlKcyUAccLB2EcZgbedjy43SZlbatWfowr/q1+npGJYtKqbObaIk/I6SSIsSMF7WJ
+	 eNYybeOcMUKp63qvAjsYht3Q3J+X+Bmvf0wuoyxoht3NLln4BijrcE3AqdyfwdBfol
+	 Y/XY1tjouzErg==
+Subject: Re: [PATCH net RESEND 2/3] net/mlx5e: IPoIB, compare real rx queues
+ when creating a PKEY child
 From: netdev-bot+sashiko@kernel.org
-To: manbing3@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org, jgg@ziepe.ca,
- leon@kernel.org, matanb@mellanox.com, dledford@redhat.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
-Date: Wed, 16 Dec 2026 15:33:14 +0000
-Message-ID: <179743519427.3136.2634335705668958258@kernel.org>
-In-Reply-To: <20261215152734.1478335-1-manbing3@gmail.com>
-References: <20261215152734.1478335-1-manbing3@gmail.com>
+To: eaujames@ddn.com
+Cc: tariqt@nvidia.com, saeedm@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
+ mbloch@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ feliu@nvidia.com, davem@davemloft.net, guillaume.courrier@cea.fr,
+ jean-francois.lassignardie@bull.com, kuba@kernel.org
+Date: Wed, 16 Dec 2026 15:45:56 +0000
+Message-ID: <179743595677.3136.5567375763989414108@kernel.org>
+In-Reply-To: <50727c88c992dd1879d2e421b6084977915d44eb.1797345886.git.eaujames@ddn.com>
+References: <50727c88c992dd1879d2e421b6084977915d44eb.1797345886.git.eaujames@ddn.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +65,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,237 +76,147 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete on the reader side.
-- [Medium] The commit message says it converts 'the remaining plain
-  stores in netif_set_up() and __dev_change_flags()'.
-- [Low] net: commit message misstates dev->flags locking and cites
-  __dev_set_allmulti()
+- [High] net/mlx5e: default netlink IPoIB PKEY child creation fails with
+  -EINVAL
+- [Low] The code change in mlx5i_pkey_dev_init() (ipoib_vlan.c) is
+  correct: it now compares dev->real_num_rx_queues with…
 
 --
 
-net: annotate data-races around dev->flags
+net/mlx5e: IPoIB, compare real rx queues when creating a PKEY child
 
-This patch changes the plain stores to dev->flags in netif_set_up() and
-__dev_change_flags() to WRITE_ONCE(), and adds READ_ONCE() to
-netif_is_bond_master(). It addresses a KCSAN report where the RoCE GID
-workqueue reads dev->flags under rcu_read_lock() only, while __dev_open()
-updates it under RTNL.
+This commit changes the check in mlx5i_pkey_dev_init(). The child's
+real_num_rx_queues is now compared against the parent's real_num_rx_queues,
+in place of the child's num_rx_queues. The goal is to reject PKEY children
+that open fewer channels than the parent has rx queues.
 
-Closes: https://syzkaller.appspot.com/bug?extid=d74535df2e7569594384
-
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index 6c0c38d8884a4..1847dbf3a7871 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -5626,7 +5626,8 @@ static inline bool netif_is_macvlan_port(const struct net_device *dev)
->  
->  static inline bool netif_is_bond_master(const struct net_device *dev)
->  {
-> -	return dev->flags & IFF_MASTER && dev->priv_flags & IFF_BONDING;
-> +	return READ_ONCE(dev->flags) & IFF_MASTER &&
-> +	       dev->priv_flags & IFF_BONDING;
->  }
->  
->  static inline bool netif_is_bond_slave(const struct net_device *dev)
-
-[Severity: High]
-Should netif_is_bond_slave() get the same READ_ONCE()? It still does a
-plain load of the same word:
-
-static inline bool netif_is_bond_slave(const struct net_device *dev)
-{
-	return dev->flags & IFF_SLAVE && dev->priv_flags & IFF_BONDING;
-}
-
-The RoCE GID work handler from the syzbot trace calls it without RTNL. On
-NETDEV_UP, NETDEV_REGISTER or NETDEV_CHANGEADDR, netdevice_event() queues
-work that uses is_ndev_for_default_gid_filter() as the filter:
-
-netdevice_event_work_handler()
-  ib_enum_all_roce_netdevs()
-    ib_enum_roce_netdev()
-      is_ndev_for_default_gid_filter()
-        netif_is_bond_slave(rdma_ndev)
-
-drivers/infiniband/core/roce_gid_mgmt.c:is_ndev_for_default_gid_filter() {
-    ...
-	res = ((cookie_ndev == rdma_ndev && !netif_is_bond_slave(rdma_ndev)) ||
-	       (netif_is_bond_master(cookie_ndev) &&
-		rdma_is_upper_dev_rcu(rdma_ndev, cookie_ndev)));
-    ...
-}
-
-The filter runs under rcu_read_lock() only, and because of the
-short-circuit, rdma_ndev is the device that raised the event. If that
-device is brought up or down again, or has its flags changed while the
-work runs, __dev_change_flags() and netif_set_up() write the same 4-byte
-word on another CPU.
-
-Could KCSAN still report this pair, for example as "data-race in
-__dev_open / is_ndev_for_default_gid_filter"?
-
-There is also a plain read of IFF_UP under rcu_read_lock() in
-cma_ib_id_from_event() in drivers/infiniband/core/cma.c:
-
-	rcu_read_lock();
-	if (*net_dev) {
-		...
-		if (((*net_dev)->flags & IFF_UP) == 0) {
-			id_priv = ERR_PTR(-EHOSTUNREACH);
-			goto err;
-		}
-
-That is the bit netif_set_up() now writes with WRITE_ONCE(). Should this
-read be annotated as part of this change too?
-
-[ ... ]
-
-> diff --git a/net/core/dev.h b/net/core/dev.h
-> index 4e9e8cd156977..25f84922d3796 100644
-> --- a/net/core/dev.h
-> +++ b/net/core/dev.h
-> @@ -200,9 +200,9 @@ void unregister_netdevice_many_notify(struct list_head *head,
->  static inline void netif_set_up(struct net_device *dev, bool value)
->  {
->  	if (value)
-> -		dev->flags |= IFF_UP;
-> +		WRITE_ONCE(dev->flags, dev->flags | IFF_UP);
->  	else
-> -		dev->flags &= ~IFF_UP;
-> +		WRITE_ONCE(dev->flags, dev->flags & ~IFF_UP);
-
-[Severity: Medium]
-The commit message says:
-
-    Do the same for the remaining plain stores in netif_set_up() and
-    __dev_change_flags(), and use READ_ONCE() in netif_is_bond_master().
-
-That is true within net/core. The bonding driver, though, still updates
-dev->flags at runtime under RTNL with plain read-modify-writes:
-
-drivers/net/bonding/bond_main.c:bond_master_upper_dev_link() {
-    ...
-	slave->dev->flags |= IFF_SLAVE;
-    ...
-}
-
-drivers/net/bonding/bond_main.c:bond_upper_dev_unlink() {
-    ...
-	slave->dev->flags &= ~IFF_SLAVE;
-}
-
-drivers/net/bonding/bond_main.c:bond_setup_by_slave() {
-    ...
-		bond_dev->flags &= ~(IFF_BROADCAST | IFF_MULTICAST);
-		bond_dev->flags |= (IFF_POINTOPOINT | IFF_NOARP);
-    ...
-}
-
-drivers/net/bonding/bond_main.c:bond_ether_setup() {
-    ...
-	ether_setup(bond_dev);
-	bond_dev->flags |= IFF_MASTER | flags;
-    ...
-}
-
-Here ether_setup() first does a plain overwrite:
-
-	dev->flags		= IFF_BROADCAST|IFF_MULTICAST;
-
-Can these writers still race with the RoCE readers? In bond_enslave(),
-dev_open(slave_dev) emits NETDEV_UP, which queues the roce_gid_mgmt work
-with slave_dev as the cookie:
-
-bond_enslave()
-  dev_open(slave_dev)
-    -> NETDEV_UP queues work (is_eth_port_of_netdev_filter,
-       is_ndev_for_default_gid_filter)
-  ...
-  bond_master_upper_dev_link()
-    slave->dev->flags |= IFF_SLAVE;
-
-The queued work runs on gid_cache_wq without RTNL. It reads the same
-slave_dev->flags word through netif_is_bond_master() (now READ_ONCE) and
-netif_is_bond_slave() (plain).
-
-KCSAN does not treat compound writes as atomic, even with
-CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC. The original report already shows
-a read-write access coming from the |= in netif_set_up().
-
-Should the bonding writers also be converted to WRITE_ONCE()? If not,
-could the commit message say that only the net/core stores are covered?
-
-Separately, this isn't something introduced by this patch, but
-bond_ether_setup() briefly clears IFF_MASTER on a live bond between
-ether_setup() and the |=. The READ_ONCE() in netif_is_bond_master() does
-not stop a lockless reader from seeing that intermediate state.
-
-[ ... ]
-
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -9826,11 +9826,12 @@ int __dev_change_flags(struct net_device *dev, unsigned int flags,
->  	 *	Set the flags on our device.
->  	 */
->  
-> -	dev->flags = (flags & (IFF_DEBUG | IFF_NOTRAILERS | IFF_NOARP |
-> -			       IFF_DYNAMIC | IFF_MULTICAST | IFF_PORTSEL |
-> -			       IFF_AUTOMEDIA)) |
-> -		     (dev->flags & (IFF_UP | IFF_VOLATILE | IFF_PROMISC |
-> -				    IFF_ALLMULTI));
-> +	WRITE_ONCE(dev->flags,
-> +		   (flags & (IFF_DEBUG | IFF_NOTRAILERS | IFF_NOARP |
-> +			     IFF_DYNAMIC | IFF_MULTICAST | IFF_PORTSEL |
-> +			     IFF_AUTOMEDIA)) |
-> +		   (dev->flags & (IFF_UP | IFF_VOLATILE | IFF_PROMISC |
-> +				  IFF_ALLMULTI)));
->  
->  	/*
->  	 *	Load in the correct multicast list now the flags have changed.
+> mlx5i_pkey_dev_init() checks this against the child's num_rx_queues,
+> which is only the number of queues allocated for the netdev. The
+> channels the child opens are capped by max_nch, and mlx5e_calc_max_nch()
+> also bounds max_nch by the TX queue count, so the child can open fewer
+> channels than num_rx_queues. The check then passes, and the parent's
+> rq->ix overflows the child's channel_stats[].
 
 [Severity: Low]
-A few statements in the commit message don't match the current tree.
-This patch is about documenting who may touch dev->flags without a
-lock, so it would be good to get them right.
 
-The log says:
+The code change looks right. Does the commit message describe the trigger
+and the failure accurately, though?
 
-    All writers of dev->flags are serialized by RTNL, but some readers
-    do not hold it.
+The TX queue bound in mlx5e_calc_max_nch() gives the same result for the
+parent and the child. Both netdevs get their queue geometry from
+mlx5_rdma_rn_get_params(). Both profiles use max_tc = MLX5I_MAX_NUM_TC, and
+neither one sets max_nch_limit. So both end up with the same max_nch:
 
-That does not seem to hold for ops-locked devices. When
-netdev_need_ops_lock(dev) is true, netdev_work_proc() in
-net/core/netdev_work.c takes netdev_lock_ops_compat(dev), which only
-acquires dev->lock. It then calls netdev_work_run(), which reaches
-__dev_set_promiscuity() through netif_rx_mode_run(). That path reads
-and writes dev->flags without RTNL held.
+drivers/net/ethernet/mellanox/mlx5/core/en_main.c:mlx5e_calc_max_nch() {
+    ...
+	tmp = netdev->num_tx_queues;
+	if (mlx5_qos_is_supported(mdev))
+		tmp -= mlx5e_qos_max_leaf_nodes(mdev);
+	if (MLX5_CAP_GEN(mdev, ts_cqe_to_dest_cqn))
+		tmp -= profile->max_tc;
+	tmp = tmp / profile->max_tc;
+	max_nch = min_t(unsigned int, max_nch, tmp);
+    ...
+}
 
-This is also why __dev_change_flags() and netif_set_allmulti() assert
-netdev_assert_locked_ops_compat() rather than ASSERT_RTNL(). The
-writers are serialized by the instance lock: RTNL for devices without
-the ops lock, dev->lock for the others. It is not RTNL in general.
-Could the message describe the locking in terms of
-netdev_lock_ops_compat() instead? Otherwise someone auditing the
-remaining unannotated accesses may assume that holding RTNL is enough
-to exclude every writer.
+The mismatch seems to come from the default set in
+mlx5e_build_nic_params() instead:
 
-The log also says:
+	params->num_channels = min_t(unsigned int, MLX5E_MAX_NUM_CHANNELS / 2,
+				     priv->max_nch);
 
-    __dev_set_promiscuity() and __dev_set_allmulti() already update
-    dev->flags with WRITE_ONCE().
+By default the child opens at most 128 channels. The parent can be raised
+past that with ethtool -L, through mlx5i_set_channels(), up to max_nch. The
+mismatch only shows up when max_nch is larger than 128.
 
-There is no __dev_set_allmulti() in the tree any more. The existing
-WRITE_ONCE() is in netif_set_allmulti() in net/core/dev.c.
+About "overflows the child's channel_stats[]": mlx5e_priv_init() sizes the
+pointer array by max_nch. That value is the same for parent and child, so
+the parent's rq->ix stays within the array:
 
-Finally, "the remaining plain stores in netif_set_up() and
-__dev_change_flags()" overstates what is covered. As mentioned above,
-the bonding driver still does plain read-modify-writes of dev->flags
-on registered devices, in bond_master_upper_dev_link(),
-bond_upper_dev_unlink(), bond_setup_by_slave() and
-bond_ether_setup(). If those are intentionally left for a follow-up,
-could the message say that only the net/core stores are converted
-here?
+	priv->channel_stats =
+		kcalloc_node(nch, sizeof(*priv->channel_stats), GFP_KERNEL, node);
+
+The entries themselves are allocated lazily by mlx5e_channel_stats_alloc(),
+and only for the channels the child actually opens. Wouldn't the failure
+then be a NULL pointer dereference in mlx5i_complete_rx_cqe(), rather than
+an out-of-bounds access?
+
+	stats = &priv->channel_stats[rq->ix]->rq;
+
+The message also doesn't mention that the old check could never fire. The
+child's num_rx_queues is mlx5e_get_max_num_channels(mdev), and that is
+never below the parent's real_num_rx_queues. The check added by
+31c70bfe58ef was effectively dead code.
+
+A later patch in this series, "net/mlx5e: IPoIB, open PKEY child with
+max_nch channels", does describe the case of more than 128 channels. This
+patch carries its own Fixes: tag, though, and may be backported on its own.
+
+Could the message describe the ethtool -L trigger and the NULL dereference,
+instead of the TX queue limit and an array overflow?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+> @@ -172,10 +172,10 @@ static int mlx5i_pkey_dev_init(struct net_device *dev)
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (dev->num_rx_queues < parent_dev->real_num_rx_queues) {
+> +	if (dev->real_num_rx_queues < parent_dev->real_num_rx_queues) {
+>  		mlx5_core_warn(priv->mdev,
+>  			       "failed to create child device with rx queues [%d] less than parent's [%d]\n",
+> -			       dev->num_rx_queues,
+> +			       dev->real_num_rx_queues,
+>  			       parent_dev->real_num_rx_queues);
+>  		mlx5i_parent_put(dev);
+>  		return -EINVAL;
+
+[Severity: High]
+Does this break the default netlink path for creating a PKEY child?
+
+Take a plain "ip link add link ib0 name ib0.8001 type ipoib pkey
+0x8001". rtnl_create_link() sizes the new netdev through
+ipoib_link_ops. Both get_num_tx_queues and get_num_rx_queues point at
+ipoib_get_max_num_queues():
+
+	return min_t(unsigned int, num_possible_cpus(), 128);
+
+The child therefore gets N rx queues and only N tx queues. The parent
+is allocated through mlx5_rdma_rn_get_params() and gets
+nch * MLX5_MAX_NUM_TC tx queues.
+
+mlx5e_priv_init() then runs mlx5e_calc_max_nch() for the child. That
+function takes the tx bound from netdev->num_tx_queues. It subtracts
+mlx5e_qos_max_leaf_nodes() when mlx5_qos_is_supported() is true, and
+it subtracts profile->max_tc when ts_cqe_to_dest_cqn is set.
+
+Unlike mlx5e_get_max_num_txqs(), it does not check
+mlx5e_profile_feature_cap() for QOS_HTB or PTP_TX. mlx5i_pkey_nic_profile
+sets neither feature, so the deductions apply anyway. The parent has
+enough spare tx queues to absorb them. The child has none.
+
+On an HCA with ts_cqe_to_dest_cqn, the child's max_nch drops to N - 1,
+or lower when QoS is supported and the leaf count is below N.
+mlx5e_attach_netdev() then sets the child's real_num_rx_queues to
+N - 1.
+
+With all CPUs online and enough MSI-X vectors, the parent's
+real_num_rx_queues is N. The old check compared the child's
+num_rx_queues, which is N, so it passed. The new check compares N - 1
+against N and returns -EINVAL.
+
+The default ip link add then fails on such hardware. So does an
+explicit request with equal numrxqueues and numtxqueues. Patch 3/3
+sets num_channels to priv->max_nch, which is still N - 1, so the
+series does not recover from this.
+
+Should mlx5e_calc_max_nch() gate those deductions on the profile
+feature caps, as mlx5e_get_max_num_txqs() does, before this check is
+tightened? Or should the IPoIB netlink path give the child more tx
+queues?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215152734.1478335-1-manbing3%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797345886.git.eaujames%40ddn.com
