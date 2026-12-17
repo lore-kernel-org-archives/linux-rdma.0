@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499718;
-	b=wB5nTnyGUpOyDPmrDYaw/Mz5WtksOI4UP2eLXm0JSqU1SsWIL2lVRvynL99O83ZQm4zR
-	 dNfLSc5BQibo+UdLf3eJkKhn61TU3UksdB+rc6FZM/8AVAizk3bPzYVZXbG3sNqdiwZrj
-	 zTJMdsCyd6H0oxI35z/yf5z5rCg5/u3li2dE6zbbCQsizAXPoN010CbeZbqmIsmPhlZng
-	 L0EDZZh12uRHYQsR1wIgmjRmQV6dq8y0QkrE6iqwQ5HnO8Hy2NmPIndE4t2dwhmAua2G5
-	 8ZrepPSohojOM13pKdIsBsoRYJ/PtmcJ2wljbbpPTk3vT+/Y5mudd9DoMy8cudcu/gA==
+	t=1797500192;
+	b=e3lGXSGoQUTEs1VNG3xGCTLxwQRdmWwhg2aA/CWVtQtL46M8Bln1dZ2RqLgKxgbbX5Aw
+	 GRRoh5Pz1pocv+aXcnMtePM1f/PBXNQ3WHtL4ocftjwI194osK7eZS4iLaePjrW8Sh/XX
+	 I1MdN5PadvUo2zx/gn9c0a+ueya+b4T67c8A1dvt7g35phUGS8xveA4hlv1zG2fbljGSi
+	 5Z0lHKkirKd/uBqWQf8F49zfoIoAdd/5wYR9vwHkGT67V1ZFCh+gR+XQFA7Dn6ylzuNyt
+	 quucY0WkjEZG9MXCtWFZDyYKypVvF4qGinCjk6KYEMie9V5jsCpQL5SKiTWdY7JZl5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499718;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=fO6WLGh46bns/fM1WMT6KVHXv8G/20zsU5CXNVwOfCw=;
-	b=lhTUmYM+trIOfy2c7m2mANIMKKI08Cm4olfol/QxofzueFsgg6673LhkEZRMqdyRQWPV
-	 bp55ZBE0rCcA7bfPqIAhseb+ExaM6N3Co4ZekHi/Hfa98ypeMU4j8uiwSAMO7ctsv1O8J
-	 lcHgjDoRLbZkVxO1i8pllFjJadk2eRUYuXLNpj67ZCW0MALg1qFWuPevjCe6EIFV/6iQU
-	 CcSnJ1Zm+lNAue2ldppj62qC0WvKbOQp4rzDHlbg5ab9g7bP++p/ozxEjjZkTebRW/znw
-	 PUJTyTvmwck2PI84OAmcoCohWede+s8RnNHj0pn6nWZyJzIffFQhfaxtypztXr2zsvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500192;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LtWLoqtZNtPhLj47hSqBacrJxXrKlcae3HJX9Isw3NY=;
+	b=rDyO0j4Ssuax7Y/NLQZd3a8doD+E8FDqYFpdgoYd7LWvnsMpu9yt4wLZI6tgneupYwsk
+	 mpYlcVDixM+e2JNpYKvERLrpXp7BKve8imoqfl8B7tz6smiSugemNZ7ChRAIbLieW6UFd
+	 OfxOqgw8cqbAtyy9t7DVnEJEh1iN2AeDkAAANQc0ue0xCv5+31m+wJQPcYaUcH2DO6EkG
+	 8CWz853juJFAs5Lz8UbwduZ0lJpZdDMyv0qMvmdCzdsrOijuGZKBbOX4YovOulzkywV5s
+	 HaJv9h7/ze54ZlWuQkchZVvLT4/2Z92moQpnlXl5XVD8LpsvqtgB6E3mP/iQKdXsICQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfk8yKP+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=cb5sQGLh;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B4D606A329;
-	Thu, 17 Dec 2026 09:28:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B18B606A329;
+	Thu, 17 Dec 2026 09:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B18B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfk8yKP+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F21D01F00936;
-	Thu, 17 Dec 2026 09:28:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499717;
-	bh=fO6WLGh46bns/fM1WMT6KVHXv8G/20zsU5CXNVwOfCw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=gfk8yKP+PjN54Ru7fvNWh3dYed8Ox63ytkCxQxGGc0c+FxjOh+4y+hjUSLFDCvS/6
-	 a0rIipHUwjuUQpW+QcpeUslKeiQMUkM79ruCleG1hN/GmfRZh49cDBRlvEcNSFv1Y8
-	 0wHIrkV8rxFEncMtX3wRNudDpNLLmxLAn2cmqQHDg1ZZlfLpYjinRe3hDU05YmiLBX
-	 PJezgNeEaC1Ye3p2QmxO/bafqB+zj5c93cgIonlc6mVpXoDFDJmRzmfOC6KSENIm8a
-	 WOSANBbbBm9pHiBljAbQdFPqfFgqRLmuKqkmPXHw+2qmCGzk2cmumR3p9GnSPiad7A
-	 M8j1DwsYF2gFA==
-From: Leon Romanovsky <leon@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Weidong Wang <weidongw@illinois.edu>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261211-kbug-l2629-v1-1-4db4ef27a31c@illinois.edu>
-References: <20261211-kbug-l2629-v1-1-4db4ef27a31c@illinois.edu>
-Subject: Re: [PATCH rdma-next] RDMA/core: Use the checked ndev in
- rdma_read_gid_l2_fields()
-Message-Id: <179749971277.462697.15257715025831824870.b4-ty@b4>
-Date: Thu, 17 Dec 2026 11:28:32 +0200
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=cb5sQGLh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797500190; bh=PwALUzoN2VFXa1YZA6ptYE6knrw0I/iIrJuws3pWwKA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=cb5sQGLhK+6nHabTGR3JX5N0ZB9SSB0tQP1TGe9tYfAhR1wCTuDvLgwhLOINKM6qq
+	 vCFdAildIRCYX3+Rku+BeeUMelnIse7i7j+WjCFF9DF+2lrfyqnwYNazUzwH4QsjHE
+	 N/AQ9VR60oPov9bq37FiiMITejDF46EqallmBSnEIQeFARkb5EkkEJs2mJ1cS0Pyjj
+	 BX0zqc9iLku5lzuG+1kkYFTjGyxn8mReWFFuaw5G03Aump2f25jRHUekd39ylKEdyq
+	 yRVTyDzXqdGVaQ7hbDw3jTmIJ8oY7PHIw6zdnr0CTFqkMjGIHCzcqeEInGti5UDZTC
+	 QAUMTmRb7Vx8g==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 779B144C5A1B;
+	Thu, 17 Dec 2026 10:36:28 +0100 (CET)
+Message-ID: <080e0eba-c63d-4fc7-bc0f-ada0247205d3@corp.free.fr>
+Date: Thu, 17 Dec 2026 10:36:27 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,28 +56,63 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 2/6] net: flow_dissector: add a GTP-U TEID key
+Content-Language: en-US
+To: netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
+ donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261214180145.1290933-3-acassen@corp.free.fr>
+ <179746571930.3147.11158875256040973287@kernel.org>
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <179746571930.3147.11158875256040973287@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
 
 
-On Fri, 11 Dec 2026 20:58:27 -0600, Weidong Wang wrote:
-> rdma_read_gid_l2_fields() checks the result of
-> rcu_dereference(attr->ndev) for NULL, but then reads attr->ndev a second
-> time for netdev_walk_all_lower_dev_rcu(). del_gid() clears attr->ndev
-> while the GID attribute is still referenced, so the second read can
-> return NULL and the lower device walk oopses on dev->adj_list.
+
+On 12/17/26 1:01 AM, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> __skb_flow_dissect_gtpu() pulls 16 bytes, the UDP header plus the
+> mandatory part of the GTPv1 header, but never looks at hdr->udp.len.
+> Can a truncated datagram be classified here using bytes that are not
+> part of it?
 > 
-> Pass the already checked ndev instead.
+> On TC ingress, flower runs the dissector from sch_handle_ingress().
+> That happens before ip_rcv_core() trims the skb to iph->tot_len, and
+> before __udp4_lib_rcv() or __udp6_lib_rcv() trim it to the UDP
+> length. __skb_flow_dissect() does not clamp hlen to the IP length
+> either.
 > 
-> [...]
+> Take a UDP datagram to port 2152 with a length between 8 and 15, sent
+> in a minimum size 60 byte Ethernet frame. It still has enough bytes
+> after nhoff for __skb_header_pointer() to succeed. The GTP flags and
+> TEID are then read from the Ethernet padding, or from trailing bytes
+> past the datagram, and key_gtpu->teid is filled from them.
+> 
+> __skb_header_pointer() keeps the read inside the skb, so this is not a
+> memory safety problem. It does mean flower can match a TEID that the
+> GTP driver would never see, since gtp1u_udp_encap_recv() only gets the
+> trimmed datagram. __skb_flow_dissect_tcp() already refuses a header
+> whose doff is smaller than struct tcphdr.
+> 
+> Would checking ntohs(hdr->udp.len) >= sizeof(_hdr) be enough here?
 
-Applied, thanks!
+yes it can, as with every other key... The flow dissector checks no IP 
+or UDP length. flower even matches dst_port on an IP packet without a 
+UDP header when the Ethernet padding holds the ports. I will not add a 
+length check for this key alone.
 
-[1/1] RDMA/core: Use the checked ndev in rdma_read_gid_l2_fields()
-      https://git.kernel.org/rdma/rdma/c/06010a3da451f0
+The check would not protect anything. A sender can put any TEID in a 
+valid header. The GTP driver still drops the short datagram.
 
-Best regards,
--- 
-Leon Romanovsky <leon@kernel.org>
+v6 will make the GTP version part of the key. An empty datagram with 
+zero padding then no longer matches TEID 0. Only a datagram that starts 
+like a GTPv1 header still does.
 
