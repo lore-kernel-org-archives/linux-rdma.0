@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533368;
-	b=bSnsaix45O4JB+7+xACy1tGaokgZhQUr/ivswOPU+mULt18qLn64dM28T+lRSP47EZ+P
-	 Q4IL1iuIj1aIi5Hu2T9rd1VVRCDz245UaCbbR/Qqw4FB68CID+SNX6ySW0trOJHf6o1Lm
-	 QA0lBrSS5EJDHR7YEDT4JxzvXjjU+1pRv03686pGEXGywK6bfrlhh6aGSsStPNvge3pjt
-	 eUDwut7VEWpm2pSTn3Gk6kHPbcrG92kLtSYW7K5OfdcD9vQ0ROjZdaqRqp/HNknRGwAUb
-	 jjzqPVeV6Gk9hF37M+amM+lwfmokBApWD3E6xacD8QfLeNYe9TfgVbIGA4JHtQ1rRfg==
+	t=1797533371;
+	b=1+qUDLsnNU5yfhun1p2tkCTvLSxR3VUzGGaXaM8Jhjj74PhjRozpVRmaHyX0t5+Rbtr/
+	 +3ZZ2IHMP/gUQHwoZZ4gTOawLJOyLF8y4yaz5jBL+Z6oSuS01PLTOWh/VIikr+45fj+Wk
+	 QGwNxC4dFCHy5NyX8VCHUOXE3dZDGmCwpRS+/DuvtlLLO0I/56YvwIJtfy6LZT+HtD4WM
+	 F18yM7oGUC3+diVon3InDGV3fQ7nvpeqBAXjMAmWLpG58Eaon4YsxUrKn5ERU0sGQJWDK
+	 xJaOZEA8tFTTKDHhl+TtaqZD++KemnF7JRsr+sd0GcIROnZ929Y6j7tjqtzcMF2J3iA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533371;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fq8O3oMGyIhDMYE7CPeVgO+p85PpVgPmQsnMiOulPhY=;
-	b=2Zv46u4KxHck1m6Y3P0zMBj+cbbDZFVrRSSlyhdXvxwMS9Sg5FUSV67PDSL52Zj0AmNT
-	 HI9LQnzWMGgSUcH13ALJQxK7XDWyGGsyrn0WfKqOmY8mLH07N3eeDqzWxZjDsDNRZKUsq
-	 0mgOVUMqMPDsG/arR5JCbbqZ4X5Bwru25qoHQQUCnH0gMteiE1d0drDZhQEtWSNtopaVM
-	 y21meamZc/FbNT3F2gGms0BFRized1x1+/Xrr6EDfTt3+njjKYrw8/NWC6+E25vQhjsIo
-	 paHB17wXSPtezKqq2ag/vBXh+CUsOYWYibeDbPvtVVKbxTiloG5ZTuDnlXCRbCBAxkA==
+	bh=sPrbZROvBq8Ve5FbwkpN2HKxQpIyzk88uBuurWRu2yo=;
+	b=Z3WTakYFRMIkxn5Gh3H/FPP9ZVAbA7lZE4nAE4TK5S7FE0i7+MzcZH1xDVMM37HqFPdd
+	 r2QmFVrl2v3rjVsDSISKZ3CoRtIvCfk1thQEzj5L1WUP2yiMPNqHZdpc5enGI9A4cocjv
+	 SQmjBl247U19SNKwkVhxeNqdmAJC5lkE09RpchBvvq5p0zHshoOz9EiBgM2zrvOoULZet
+	 SJx2Dow/jwxWBbbqUYZxHX5KuvhccDyPiyFFmWi/SJhM/YjzCP1LBvt7rHWyeGxiLr5PW
+	 S9+mqoTNpgyYZHo4UsfcmuMMjRQY25eDgE8ues6rV3stG29x3Hgp6iN6xsDx7Ic/2XA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jA8K77bf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I9/54m1b";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C21E606B963;
-	Thu, 17 Dec 2026 18:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5A860A2614;
+	Thu, 17 Dec 2026 18:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jA8K77bf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9/54m1b
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797533368;
-	b=fIJwUQ+pYT2+hF3MqvHhIDTPIVEMvBSh7CH31vr1NwuH5RCwgRFSS/VOLi6er5KHBWqJ
-	 A8u3ugANGW9PKLmASJM+g31HLdliT77QDdyeCp1WYQ1cN45WXWWWMlXvGVW9TFyzz/KFk
-	 fzfV3eWEH19xbbWtpKcmqoZI4bS9GmC+BAPnAsodD+dSYGcvxF2vWJNLVdkesJVzjdA7O
-	 8ovK59DNMa/wUUdIu8kzAca4s947Wl7QZsCpoCOBf7lKy0NVpQKg+oiYeViyFS3hRFEtA
-	 2fiCAMWukDLavL6DIe2nOQcGQ24llmp871NHjKOsE67rAAXAQajyMOcSiR35tytHJCg==
+	t=1797533371;
+	b=lexWw5liEwnWQTddKe6HsorvLkbHF6D6+U1+dB7ivdOdjvhqdh+CPPMeQofitSZpuG4c
+	 wXKYEyOEx0xfRpqZh65Hruhi+QyeSJ2jMrd4sDLb9mJI2Sz6eOxSEypuaLz1dSAlKhJJm
+	 XDfYeTJx2hPNNQ25Md8UIEqpxKR1i7/g8MMO21eBUP1kKyHGqRJx+uqdZwBGXwfwDHJ+r
+	 qNTow68yVMUzdvUXPK43G/LeFCBwuyqBCaH6dAElOrZP0IbupzrRPf6XHI3LoM2gO9Iwv
+	 HN6w1ztdj3MexqY/LbkJi9fKt8C3HVMD37z+XjkUajYX1T4LgfltohjI3gBKZMF+atQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533368;
+	c=relaxed/relaxed; t=1797533371;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fq8O3oMGyIhDMYE7CPeVgO+p85PpVgPmQsnMiOulPhY=;
-	b=MRg/DsRnyMtdOyDMnBBKrUknke/LPh80GFuAtCyp17lqMP+NMRq0hdAaegVWvwYygGvN
-	 mdpUueOPq9vKE3GLvHoPJOnZhh4j8jf7stUCa0BbM4eddmEwI4OorD8b/qjkyIf25QJ7L
-	 DcL6in6icr4C6mr+SmLQRRAYksYOdDGT80OajxriU5ThVcucyn6SIArco/WRvVrPcaieD
-	 F9RSkupAf2aka/i9UhOyAlUnIwjtCR7Un6CM8LlZyxuSP3DBCK9H8/z8OHd39snh/hJVj
-	 WAFcDX/As96e3WD7aotHyLZ18bYJY7aVMj5kcDFQlFa3MxU/Y5X1epUmk7a+w4Y/+Pw==
+	bh=sPrbZROvBq8Ve5FbwkpN2HKxQpIyzk88uBuurWRu2yo=;
+	b=sGcELVi81hkV6vf483EDoiO1TiQx43PIqezMUfrAtIZrcH/8WWY3qWoLMnGmaQGYm+Fv
+	 urWG+rxGbroFNW97ipZKjNvmbiBYr3fQCZSpwDJmnHz1K0UhDns0HUArxATb0BELKYmoM
+	 AJ8c+kL2Ic3kxwVESo5GTjzQ8xD4p+k2gUOMF6voeh/OXlvVsYLHVBqMdWzpZnI7alDAv
+	 Nrfzscagl2EgLVD5qzsQZ6r3QDVOX8H6+KvDEIUldI4PWcAy/5ebSw4NWPXUJtfp0f/FE
+	 du+CeXWx+HKTjoU/G9nwV3OPDRwceGbeW/Vp+LBY4eNn7aldCRaNAYv+QgbuSSPYFvQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 830E81F000DD;
-	Thu, 17 Dec 2026 18:49:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B5C3E1F000D9;
+	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533368;
-	bh=fq8O3oMGyIhDMYE7CPeVgO+p85PpVgPmQsnMiOulPhY=;
+	s=k20260515; t=1797533371;
+	bh=sPrbZROvBq8Ve5FbwkpN2HKxQpIyzk88uBuurWRu2yo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jA8K77bfJ15R7cbOTt4IbfdjikQP+bFE+2wTtIK6LTLexXVfkW4gth1p9a5olWexA
-	 9aYbM40AQluS0Y7e1J7sbOUEwhPxFgy3pLUgBSPTJtRJ/VVN0wAnqKNgGDeUH/vWar
-	 s32ttqMhC03kt2y5udJEpIdSCJjg02wOP9BrsK4rfGW1MNChCM4L0n8pI8RE1rgIVd
-	 I7LdxexAjX4cK2wWaEuagrwNhMVNGCfAb7GWWWHMO8iV+0Vp+6aGGAjsuR1KhASdkd
-	 3+eZVGCioKoEPg2bSjWM7bBrNjBD2gFSEYTs5eH7F5MqoXXuCd8cKFUuDHLfm6F3ED
-	 MdrSkal2Pbmxg==
+	b=I9/54m1bMMLe8bke/xCR0TmxXNnQh98conYEsZ8NWvp3fpfDoaQ/Gtu7tOiUUy/rO
+	 zr2O6Y1ixMmxT92UadCCgex981hNtHrgyL5lhuc+tgsgUlzJF3A4cxjTQav96VbhAs
+	 zK6Kw+rnKX/cieOM4HPhVsssMmtRZe8f98IKJfy42jboyCe9MFPeCE4NNGg0aEeChW
+	 tAz2lHR9BZdp01zpIYqivb9Cod5+1p8JQh+JfLYqR9pibl8DCXTyo/8RZFjeAfq0YC
+	 eaVG80rkOQlU5jmI3svalAkW8Sqp1psiIfbAQnh4p/aqt4nA8/maYQOLY3NqNHyx2x
+	 GgRhdb0KdWT/w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9AE4D4121C;
-	Thu, 17 Dec 2026 18:49:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9CC6B4122B;
+	Thu, 17 Dec 2026 18:49:21 +0000 (UTC)
 From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
-Date: Thu, 17 Dec 2026 10:49:03 -0800
-Subject: [PATCH rdma-next v4 05/14] RDMA/core: add the reliable unconnected
- queue pair type
+Date: Thu, 17 Dec 2026 10:49:07 -0800
+Subject: [PATCH rdma-next v4 09/14] RDMA/uverbs: factor out the queue pair
+ attribute copy
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -84,18 +84,18 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-uet-ib-core-v4-5-e4e3e9075b44@broadcom.com>
+Message-Id: <20261217-uet-ib-core-v4-9-e4e3e9075b44@broadcom.com>
 References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
 In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
 Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=14719;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=9500;
  i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
- bh=4RMxGSVH+IilZVTm+Q2ILnq+ucG9bE+EPxxBlkQ5FXE=;
- b=Z7Of1tccFR6/9K4ua+GWaxsZK/iXmUUmlIjyacuPshAzGnu4Bo20XNnNJb+s8JViVUypoBKQ3
- Zyqn81nWdXwDuFz4Vsb2Zv2uMw9w0s/lyfaQSKu0SlDXG3lRkPIYn+s
+ bh=jlvR8tRFHWp6JTUScPiSrPxL7hJyYxJzW0dY/ypdAJU=;
+ b=JqcvEwOR84JT0ztMTM8KVfpwj82uOF4ruYhD/kBgN/AR/xwP2KQAd2yo0/YtfNaO34JABQ6oh
+ AZQiU81ujN4D/R7TPWC4Tj/o9QzoRoyaGtHyQA5Yu+kCfts2bQXDQDR
 X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
  pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
 X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
@@ -106,418 +106,259 @@ Content-Transfer-Encoding: 7bit
 
 From: Eric Davis <eric.davis@broadcom.com>
 
-Add IB_QPT_RU and its userspace counterpart, together with the field
-layout of a reliable unconnected queue pair number used by UET.
+modify_qp() validates a set of attributes that came from userspace and
+copies the ones its mask names into their kernel form. Queue pair
+creation needs the same work for a transport that is ready to send as
+soon as the pair exists, so move it into ib_uverbs_copy_qp_attr().
 
-Such a number may use all 32 bits, unlike the 24-bit InfiniBand and
-RoCE one, and pairs in two jobs may share a relative number, while
-restrack keys a queue pair by its number. Track a reliable unconnected
-pair under an ID from a range no other queue pair uses instead. A
-lookup by number, from nldev or a counter bind, also searches that
-range, and fails with -ENOTUNIQ if the number isn't unique on the
-port. Telling such pairs apart needs a key the lookup doesn't take yet,
-which can be added without changing this. The SRQ dump lists such pairs
-one by one, as their numbers aren't in ID order.
-
-A later patch creates such a queue pair. Its driver checks its state
-moves, so the core state table has no entries for it.
-
-The provider posts its work requests, so the write post_send and
-post_recv commands refuse such a queue pair.
+No functional change.
 
 Signed-off-by: Eric Davis <eric.davis@broadcom.com>
 ---
- drivers/infiniband/core/counters.c      |  27 ++++-----
- drivers/infiniband/core/nldev.c         |  53 ++++++++++++++++-
- drivers/infiniband/core/restrack.c      | 100 ++++++++++++++++++++++++++++++++
- drivers/infiniband/core/restrack.h      |   6 ++
- drivers/infiniband/core/uverbs_cmd.c    |  14 +++++
- include/rdma/ib_verbs.h                 |   1 +
- include/uapi/rdma/ib_user_ioctl_verbs.h |  19 ++++++
- 7 files changed, 205 insertions(+), 15 deletions(-)
+ drivers/infiniband/core/uverbs.h     |   6 ++
+ drivers/infiniband/core/uverbs_cmd.c | 189 +++++++++++++++++++----------------
+ 2 files changed, 110 insertions(+), 85 deletions(-)
 
-diff --git a/drivers/infiniband/core/counters.c b/drivers/infiniband/core/counters.c
-index a2c85840c501..80b0cef19879 100644
---- a/drivers/infiniband/core/counters.c
-+++ b/drivers/infiniband/core/counters.c
-@@ -459,14 +459,15 @@ u64 rdma_counter_get_hwstat_value(struct ib_device *dev, u32 port, u32 index)
- 	return sum;
- }
- 
--static struct ib_qp *rdma_counter_get_qp(struct ib_device *dev, u32 qp_num)
-+static struct ib_qp *rdma_counter_get_qp(struct ib_device *dev, u32 port,
-+					 u32 qp_num)
- {
- 	struct rdma_restrack_entry *res = NULL;
- 	struct ib_qp *qp = NULL;
- 
--	res = rdma_restrack_get_byid(dev, RDMA_RESTRACK_QP, qp_num);
-+	res = rdma_restrack_get_qp(dev, qp_num, port);
- 	if (IS_ERR(res))
--		return NULL;
-+		return ERR_CAST(res);
- 
- 	qp = container_of(res, struct ib_qp, res);
- 	if (qp->qp_type == IB_QPT_RAW_PACKET && !rdma_dev_has_raw_cap(dev))
-@@ -476,7 +477,7 @@ static struct ib_qp *rdma_counter_get_qp(struct ib_device *dev, u32 qp_num)
- 
- err:
- 	rdma_restrack_put(res);
--	return NULL;
-+	return ERR_PTR(-ENOENT);
- }
- 
- static struct rdma_counter *rdma_get_counter_by_id(struct ib_device *dev,
-@@ -512,9 +513,9 @@ int rdma_counter_bind_qpn(struct ib_device *dev, u32 port,
- 	if (port_counter->mode.mode == RDMA_COUNTER_MODE_AUTO)
- 		return -EINVAL;
- 
--	qp = rdma_counter_get_qp(dev, qp_num);
--	if (!qp)
--		return -ENOENT;
-+	qp = rdma_counter_get_qp(dev, port, qp_num);
-+	if (IS_ERR(qp))
-+		return PTR_ERR(qp);
- 
- 	counter = rdma_get_counter_by_id(dev, counter_id);
- 	if (!counter) {
-@@ -568,9 +569,9 @@ int rdma_counter_bind_qpn_alloc(struct ib_device *dev, u32 port,
- 	if (port_counter->mode.mode == RDMA_COUNTER_MODE_AUTO)
- 		return -EINVAL;
- 
--	qp = rdma_counter_get_qp(dev, qp_num);
--	if (!qp)
--		return -ENOENT;
-+	qp = rdma_counter_get_qp(dev, port, qp_num);
-+	if (IS_ERR(qp))
-+		return PTR_ERR(qp);
- 
- 	if (rdma_is_port_valid(dev, qp->port) && (qp->port != port)) {
- 		ret = -EINVAL;
-@@ -607,9 +608,9 @@ int rdma_counter_unbind_qpn(struct ib_device *dev, u32 port,
- 	if (!rdma_is_port_valid(dev, port))
- 		return -EINVAL;
- 
--	qp = rdma_counter_get_qp(dev, qp_num);
--	if (!qp)
--		return -ENOENT;
-+	qp = rdma_counter_get_qp(dev, port, qp_num);
-+	if (IS_ERR(qp))
-+		return PTR_ERR(qp);
- 
- 	if (rdma_is_port_valid(dev, qp->port) && (qp->port != port)) {
- 		ret = -EINVAL;
-diff --git a/drivers/infiniband/core/nldev.c b/drivers/infiniband/core/nldev.c
-index 91b7be84b15f..1d8387cf0e23 100644
---- a/drivers/infiniband/core/nldev.c
-+++ b/drivers/infiniband/core/nldev.c
-@@ -846,6 +846,47 @@ static int fill_res_range_qp_entry(struct sk_buff *msg, uint32_t min_range,
- 	return -EMSGSIZE;
- }
- 
-+/* the reliable unconnected QPs of an SRQ, one entry each */
-+static int fill_res_srq_ru_qps(struct sk_buff *msg, struct ib_srq *srq)
-+{
-+	struct rdma_restrack_root *rt = &srq->device->res[RDMA_RESTRACK_QP];
-+	struct rdma_restrack_entry *res;
-+	struct nlattr *entry_attr;
-+	unsigned long id;
-+	struct ib_qp *qp;
-+	int ret = 0;
-+
-+	xa_lock(&rt->xa);
-+	xa_for_each_range(&rt->xa, id, res,
-+			  rdma_restrack_ru_qp_id_min(srq->device),
-+			  RESTRACK_RU_QP_ID_MAX) {
-+		if (!rdma_restrack_get(res))
-+			continue;
-+
-+		qp = container_of(res, struct ib_qp, res);
-+		if (qp->qp_type != IB_QPT_RU || !qp->srq ||
-+		    qp->srq->res.id != srq->res.id) {
-+			rdma_restrack_put(res);
-+			continue;
-+		}
-+
-+		entry_attr = nla_nest_start(msg, RDMA_NLDEV_ATTR_RES_QP_ENTRY);
-+		if (!entry_attr ||
-+		    nla_put_u32(msg, RDMA_NLDEV_ATTR_RES_LQPN, qp->qp_num)) {
-+			if (entry_attr)
-+				nla_nest_cancel(msg, entry_attr);
-+			rdma_restrack_put(res);
-+			ret = -EMSGSIZE;
-+			break;
-+		}
-+		nla_nest_end(msg, entry_attr);
-+		rdma_restrack_put(res);
-+	}
-+	xa_unlock(&rt->xa);
-+
-+	return ret;
-+}
-+
- static int fill_res_srq_qps(struct sk_buff *msg, struct ib_srq *srq)
- {
- 	uint32_t min_range = 0, prev = 0;
-@@ -866,7 +907,9 @@ static int fill_res_srq_qps(struct sk_buff *msg, struct ib_srq *srq)
- 			continue;
- 
- 		qp = container_of(res, struct ib_qp, res);
--		if (!qp->srq || (qp->srq->res.id != srq->res.id)) {
-+		/* RU QP numbers aren't in ID order and may repeat */
-+		if (!qp->srq || qp->srq->res.id != srq->res.id ||
-+		    qp->qp_type == IB_QPT_RU) {
- 			rdma_restrack_put(res);
- 			continue;
- 		}
-@@ -892,6 +935,9 @@ static int fill_res_srq_qps(struct sk_buff *msg, struct ib_srq *srq)
- 	if (fill_res_range_qp_entry(msg, min_range, prev))
- 		goto err;
- 
-+	if (fill_res_srq_ru_qps(msg, srq))
-+		goto err;
-+
- 	nla_nest_end(msg, table_attr);
- 	return 0;
- 
-@@ -1573,7 +1619,10 @@ res_get_common_doit(struct sk_buff *skb, struct nlmsghdr *nlh,
- 	}
- 
- 	id = nla_get_u32(tb[fe->id]);
--	res = rdma_restrack_get_byid(device, res_type, id);
-+	if (res_type == RDMA_RESTRACK_QP)
-+		res = rdma_restrack_get_qp(device, id, port);
-+	else
-+		res = rdma_restrack_get_byid(device, res_type, id);
- 	if (IS_ERR(res)) {
- 		ret = PTR_ERR(res);
- 		goto err;
-diff --git a/drivers/infiniband/core/restrack.c b/drivers/infiniband/core/restrack.c
-index a8b838fdc7b5..37e231b85f03 100644
---- a/drivers/infiniband/core/restrack.c
-+++ b/drivers/infiniband/core/restrack.c
-@@ -131,6 +131,23 @@ static void rdma_restrack_attach_task(struct rdma_restrack_entry *res,
- 	res->user = true;
- }
- 
-+/**
-+ * rdma_restrack_ru_qp_id_min() - first ID of a reliable unconnected QP
-+ * @dev: IB device
-+ *
-+ * Every other QP is tracked under its 24-bit number, an SMI or GSI one
-+ * with its port in the bits above, so the IDs above the last port's are
-+ * free.
-+ *
-+ * Return: the first of them
-+ */
-+u32 rdma_restrack_ru_qp_id_min(struct ib_device *dev)
-+{
-+	u32 port = rdma_end_port(dev);
-+
-+	return port < U8_MAX ? (port + 1) << 24 : U32_MAX;
-+}
-+
- static struct rdma_restrack_root *res_to_rt(struct rdma_restrack_entry *res)
- {
- 	struct ib_device *dev = res_to_dev(res);
-@@ -241,6 +258,22 @@ void rdma_restrack_add(struct rdma_restrack_entry *res)
- 		/* Special case to ensure that LQPN points to right QP */
- 		struct ib_qp *qp = container_of(res, struct ib_qp, res);
- 
-+		/* A reliable unconnected QP number may be 32 bits wide, and
-+		 * may repeat, as one per job. Such a QP gets an ID from a
-+		 * range no other QP uses, and rdma_restrack_get_qp() finds it
-+		 * by its number.
-+		 */
-+		if (qp->qp_type == IB_QPT_RU) {
-+			u32 min = rdma_restrack_ru_qp_id_min(qp->device);
-+
-+			ret = xa_alloc_cyclic(&rt->xa, &res->id, res,
-+					      XA_LIMIT(min,
-+						       RESTRACK_RU_QP_ID_MAX),
-+					      &rt->next_id, GFP_KERNEL);
-+			ret = (ret < 0) ? ret : 0;
-+			goto out;
-+		}
-+
- 		WARN_ONCE(qp->qp_num >> 24 || qp->port >> 8,
- 			  "QP number 0x%0X and port 0x%0X", qp->qp_num,
- 			  qp->port);
-@@ -324,6 +357,73 @@ rdma_restrack_get_byid(struct ib_device *dev,
- }
- EXPORT_SYMBOL(rdma_restrack_get_byid);
- 
-+/**
-+ * rdma_restrack_get_qp() - translate from QP number to restrack object
-+ * @dev: IB device
-+ * @qp_num: QP number
-+ * @port: port of the QP, or 0 for any
-+ *
-+ * A QP is tracked under its number, except a reliable unconnected one,
-+ * whose number may repeat. Those are searched as well, under the lock a
-+ * QP dump walks every QP with. A QP's port is read as the counter code
-+ * reads it, without the QP's lock, so a modify racing the lookup can only
-+ * make it answer as of before or after that modify. A QP that isn't on a
-+ * port yet matches any port, as the counter code treats it.
-+ *
-+ * Return: Pointer to restrack entry, -ENOENT if there is none, or
-+ * -ENOTUNIQ if more than one QP on the port has the number. A QP tracked
-+ * under its number and a reliable unconnected one with the same number
-+ * count as two, as the number alone can't tell them apart. Telling them
-+ * apart needs a key the lookup doesn't take yet.
-+ */
-+struct rdma_restrack_entry *rdma_restrack_get_qp(struct ib_device *dev,
-+						 u32 qp_num, u32 port)
-+{
-+	struct rdma_restrack_root *rt = &dev->res[RDMA_RESTRACK_QP];
-+	struct rdma_restrack_entry *res, *e, *ru = NULL;
-+	unsigned long id;
-+	struct ib_qp *qp;
-+	bool clash;
-+	u32 qport;
-+
-+	xa_lock(&rt->xa);
-+	res = xa_load(&rt->xa, qp_num);
-+	qp = res ? container_of(res, struct ib_qp, res) : NULL;
-+	/* an RU QP's ID isn't its number */
-+	if (qp && qp->qp_type == IB_QPT_RU)
-+		res = NULL;
-+
-+	/* The QP tracked under the number conflicts only if it has the
-+	 * number, as SMI and GSI are tracked under number and port, and only
-+	 * on the same port or on none yet.
-+	 */
-+	qport = res ? READ_ONCE(qp->port) : 0;
-+	clash = res && qp->qp_num == qp_num &&
-+		(!port || !qport || qport == port);
-+
-+	xa_for_each_range(&rt->xa, id, e, rdma_restrack_ru_qp_id_min(dev),
-+			  RESTRACK_RU_QP_ID_MAX) {
-+		qp = container_of(e, struct ib_qp, res);
-+		qport = READ_ONCE(qp->port);
-+		if (qp->qp_type != IB_QPT_RU || qp->qp_num != qp_num ||
-+		    (port && qport && qport != port))
-+			continue;
-+		if (ru || clash) {
-+			ru = ERR_PTR(-ENOTUNIQ);
-+			break;
-+		}
-+		ru = e;
-+	}
-+	if (ru)
-+		res = ru;
-+
-+	if (!res || (!IS_ERR(res) && !rdma_restrack_get(res)))
-+		res = ERR_PTR(-ENOENT);
-+	xa_unlock(&rt->xa);
-+
-+	return res;
-+}
-+
- static void restrack_release(struct kref *kref)
- {
- 	struct rdma_restrack_entry *res;
-diff --git a/drivers/infiniband/core/restrack.h b/drivers/infiniband/core/restrack.h
-index 2df78e084e10..cbb2e567f535 100644
---- a/drivers/infiniband/core/restrack.h
-+++ b/drivers/infiniband/core/restrack.h
-@@ -23,9 +23,15 @@ struct rdma_restrack_root {
- 	u32 next_id;
+diff --git a/drivers/infiniband/core/uverbs.h b/drivers/infiniband/core/uverbs.h
+index 1fe3520b597d..c8bd4f547ce4 100644
+--- a/drivers/infiniband/core/uverbs.h
++++ b/drivers/infiniband/core/uverbs.h
+@@ -319,6 +319,12 @@ struct ib_uverbs_flow_spec {
+ 	};
  };
  
-+/* the last ID of a reliable unconnected QP */
-+#define RESTRACK_RU_QP_ID_MAX	U32_MAX
++int ib_uverbs_copy_qp_attr(struct uverbs_attr_bundle *attrs,
++			   struct ib_device *device,
++			   struct ib_qp_attr *attr,
++			   const struct ib_uverbs_ex_modify_qp *src,
++			   u32 mask);
 +
- int rdma_restrack_init(struct ib_device *dev);
- void rdma_restrack_clean(struct ib_device *dev);
- void rdma_restrack_add(struct rdma_restrack_entry *res);
-+u32 rdma_restrack_ru_qp_id_min(struct ib_device *dev);
-+struct rdma_restrack_entry *rdma_restrack_get_qp(struct ib_device *dev,
-+						 u32 qp_num, u32 port);
- void rdma_restrack_abort_del(struct rdma_restrack_entry *res);
- void rdma_restrack_del(struct rdma_restrack_entry *res);
- void rdma_restrack_sync(struct rdma_restrack_entry *res);
+ int ib_uverbs_kern_spec_to_ib_spec_filter(enum ib_flow_spec_type type,
+ 					  const void *kern_spec_mask,
+ 					  const void *kern_spec_val,
 diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
-index 95f8c2ff53ab..c35c5a3069ea 100644
+index 994a73e8239f..a00a584006e4 100644
 --- a/drivers/infiniband/core/uverbs_cmd.c
 +++ b/drivers/infiniband/core/uverbs_cmd.c
-@@ -2063,6 +2063,12 @@ static int ib_uverbs_post_send(struct uverbs_attr_bundle *attrs)
- 		goto out;
- 	}
+@@ -1784,7 +1784,7 @@ int copy_ah_attr_from_uverbs_ah(struct ib_device *dev,
  
-+	/* reliable unconnected work requests are posted by the provider */
-+	if (qp->qp_type == IB_QPT_RU) {
-+		ret = -EOPNOTSUPP;
-+		goto out_put;
-+	}
-+
- 	is_ud = qp->qp_type == IB_QPT_UD;
- 	sg_ind = 0;
- 	last = NULL;
-@@ -2340,6 +2346,14 @@ static int ib_uverbs_post_recv(struct uverbs_attr_bundle *attrs)
- 		goto out;
- 	}
+ static void copy_ah_attr_from_uverbs(struct ib_device *dev,
+ 				     struct rdma_ah_attr *rdma_attr,
+-				     struct ib_uverbs_qp_dest *uverb_attr)
++				     const struct ib_uverbs_qp_dest *uverb_attr)
+ {
+ 	rdma_attr->type = rdma_ah_find_type(dev, uverb_attr->port_num);
+ 	if (uverb_attr->is_global) {
+@@ -1805,6 +1805,106 @@ static void copy_ah_attr_from_uverbs(struct ib_device *dev,
+ 	rdma_ah_set_make_grd(rdma_attr, false);
+ }
  
-+	/* reliable unconnected work requests are posted by the provider */
-+	if (qp->qp_type == IB_QPT_RU) {
-+		rdma_lookup_put_uobject(&qp->uobject->uevent.uobject,
-+					UVERBS_LOOKUP_READ);
-+		ret = -EOPNOTSUPP;
-+		goto out;
-+	}
-+
- 	resp.bad_wr = 0;
- 	ret = qp->device->ops.post_recv(qp->real_qp, wr, &bad_wr);
- 
-diff --git a/include/rdma/ib_verbs.h b/include/rdma/ib_verbs.h
-index 18b4fd22c790..18cbb7a44eb1 100644
---- a/include/rdma/ib_verbs.h
-+++ b/include/rdma/ib_verbs.h
-@@ -1188,6 +1188,7 @@ enum ib_qp_type {
- 	IB_QPT_RAW_PACKET = IB_UVERBS_QPT_RAW_PACKET,
- 	IB_QPT_XRC_INI = IB_UVERBS_QPT_XRC_INI,
- 	IB_QPT_XRC_TGT = IB_UVERBS_QPT_XRC_TGT,
-+	IB_QPT_RU = IB_UVERBS_QPT_RU,
- 	IB_QPT_MAX,
- 	IB_QPT_DRIVER = IB_UVERBS_QPT_DRIVER,
- 	/* Reserve a range for qp types internal to the low level driver.
-diff --git a/include/uapi/rdma/ib_user_ioctl_verbs.h b/include/uapi/rdma/ib_user_ioctl_verbs.h
-index 7ba27399ca50..eedabb89fe14 100644
---- a/include/uapi/rdma/ib_user_ioctl_verbs.h
-+++ b/include/uapi/rdma/ib_user_ioctl_verbs.h
-@@ -93,6 +93,7 @@ enum ib_uverbs_qp_type {
- 	IB_UVERBS_QPT_RAW_PACKET = 8,
- 	IB_UVERBS_QPT_XRC_INI,
- 	IB_UVERBS_QPT_XRC_TGT,
-+	IB_UVERBS_QPT_RU,
- 	IB_UVERBS_QPT_DRIVER = 0xFF,
- };
- 
-@@ -304,6 +305,24 @@ struct ib_uverbs_buffer_desc {
- 	__aligned_u64 length;
- };
- 
-+/* A UET reliable unconnected queue pair number uses all 32 bits:
++/* Validate a set of QP attributes that came from userspace and copy the ones
++ * the mask names into their kernel form. Shared by the modify command, and by
++ * queue pair creation which takes the same set of attributes for a transport
++ * that is ready to send as soon as the QP is created.
 + *
-+ *	[ absolute 1b | reserved 7b | resource index 12b | PIDonFEP 12b ]
-+ *
-+ * An absolute pair is named by its number alone. A relative one is named
-+ * within a job, so it must carry a job key when it is created, and a number
-+ * the device picks is relative only for a pair that has one. The reserved
-+ * bits are zero. A reliable unconnected pair isn't specific to UET, so the
-+ * UET driver validates a number it is given, not the core. Pairs in
-+ * different jobs may share a relative number.
++ * Only the fields the mask names are written, so the caller passes attr
++ * zeroed. The caller limits the mask to the fields its command carries, and
++ * applies its own rules for IB_QP_AV and IB_QP_PORT. The mask check here is
++ * the one a caller without its own relies on.
 + */
-+#define IB_UVERBS_QPN_UET_PID_ON_FEP_MASK	0x00000fff
-+#define IB_UVERBS_QPN_UET_PID_ON_FEP_SHIFT	0
-+#define IB_UVERBS_QPN_UET_RI_MASK		0x00fff000
-+#define IB_UVERBS_QPN_UET_RI_SHIFT		12
-+#define IB_UVERBS_QPN_UET_RESERVED_MASK		0x7f000000
-+#define IB_UVERBS_QPN_UET_ABSOLUTE_ADDR_BIT	0x80000000
++int ib_uverbs_copy_qp_attr(struct uverbs_attr_bundle *attrs,
++			   struct ib_device *device,
++			   struct ib_qp_attr *attr,
++			   const struct ib_uverbs_ex_modify_qp *src,
++			   u32 mask)
++{
++	/* Last bit is reserved for extending the attr_mask by using
++	 * another field.
++	 */
++	if (mask & ~(IB_QP_ATTR_STANDARD_BITS | IB_QP_RATE_LIMIT))
++		return -EOPNOTSUPP;
 +
- enum ib_uverbs_comp_cntr_entry {
- 	IB_UVERBS_COMP_CNTR_ENTRY_COMP,
- 	IB_UVERBS_COMP_CNTR_ENTRY_ERR,
++	if ((mask & IB_QP_PORT) &&
++	    !rdma_is_port_valid(device, src->base.port_num))
++		return -EINVAL;
++
++	if ((mask & IB_QP_AV) &&
++	    !rdma_is_port_valid(device, src->base.dest.port_num))
++		return -EINVAL;
++
++	if ((mask & IB_QP_ALT_PATH) &&
++	    (!rdma_is_port_valid(device, src->base.alt_port_num) ||
++	     !rdma_is_port_valid(device, src->base.alt_dest.port_num) ||
++	     src->base.alt_port_num != src->base.alt_dest.port_num))
++		return -EINVAL;
++
++	if (((mask & IB_QP_CUR_STATE) && src->base.cur_qp_state > IB_QPS_ERR) ||
++	    ((mask & IB_QP_STATE) && src->base.qp_state > IB_QPS_ERR))
++		return -EINVAL;
++
++	if (mask & IB_QP_STATE)
++		attr->qp_state = src->base.qp_state;
++	if (mask & IB_QP_CUR_STATE)
++		attr->cur_qp_state = src->base.cur_qp_state;
++	if (mask & IB_QP_PATH_MTU)
++		attr->path_mtu = src->base.path_mtu;
++	if (mask & IB_QP_PATH_MIG_STATE)
++		attr->path_mig_state = src->base.path_mig_state;
++	if (mask & IB_QP_QKEY) {
++		if (src->base.qkey & IB_QP_SET_QKEY &&
++		    !(rdma_nl_get_privileged_qkey() ||
++		      rdma_uattrs_has_raw_cap(attrs)))
++			return -EPERM;
++		attr->qkey = src->base.qkey;
++	}
++	if (mask & IB_QP_RQ_PSN)
++		attr->rq_psn = src->base.rq_psn;
++	if (mask & IB_QP_SQ_PSN)
++		attr->sq_psn = src->base.sq_psn;
++	if (mask & IB_QP_DEST_QPN)
++		attr->dest_qp_num = src->base.dest_qp_num;
++	if (mask & IB_QP_ACCESS_FLAGS)
++		attr->qp_access_flags = src->base.qp_access_flags;
++	if (mask & IB_QP_PKEY_INDEX)
++		attr->pkey_index = src->base.pkey_index;
++	if (mask & IB_QP_EN_SQD_ASYNC_NOTIFY)
++		attr->en_sqd_async_notify = src->base.en_sqd_async_notify;
++	if (mask & IB_QP_MAX_QP_RD_ATOMIC)
++		attr->max_rd_atomic = src->base.max_rd_atomic;
++	if (mask & IB_QP_MAX_DEST_RD_ATOMIC)
++		attr->max_dest_rd_atomic = src->base.max_dest_rd_atomic;
++	if (mask & IB_QP_MIN_RNR_TIMER)
++		attr->min_rnr_timer = src->base.min_rnr_timer;
++	if (mask & IB_QP_PORT)
++		attr->port_num = src->base.port_num;
++	if (mask & IB_QP_TIMEOUT)
++		attr->timeout = src->base.timeout;
++	if (mask & IB_QP_RETRY_CNT)
++		attr->retry_cnt = src->base.retry_cnt;
++	if (mask & IB_QP_RNR_RETRY)
++		attr->rnr_retry = src->base.rnr_retry;
++	if (mask & IB_QP_ALT_PATH) {
++		attr->alt_port_num = src->base.alt_port_num;
++		attr->alt_timeout = src->base.alt_timeout;
++		attr->alt_pkey_index = src->base.alt_pkey_index;
++	}
++	if (mask & IB_QP_RATE_LIMIT)
++		attr->rate_limit = src->rate_limit;
++
++	if (mask & IB_QP_AV)
++		copy_ah_attr_from_uverbs(device, &attr->ah_attr,
++					 &src->base.dest);
++
++	if (mask & IB_QP_ALT_PATH)
++		copy_ah_attr_from_uverbs(device, &attr->alt_ah_attr,
++					 &src->base.alt_dest);
++
++	return 0;
++}
++
+ static int modify_qp(struct uverbs_attr_bundle *attrs,
+ 		     struct ib_uverbs_ex_modify_qp *cmd)
+ {
+@@ -1823,18 +1923,7 @@ static int modify_qp(struct uverbs_attr_bundle *attrs,
+ 		goto out;
+ 	}
+ 
+-	if ((cmd->base.attr_mask & IB_QP_PORT) &&
+-	    !rdma_is_port_valid(qp->device, cmd->base.port_num)) {
+-		ret = -EINVAL;
+-		goto release_qp;
+-	}
+-
+ 	if ((cmd->base.attr_mask & IB_QP_AV)) {
+-		if (!rdma_is_port_valid(qp->device, cmd->base.dest.port_num)) {
+-			ret = -EINVAL;
+-			goto release_qp;
+-		}
+-
+ 		if (cmd->base.attr_mask & IB_QP_STATE &&
+ 		    cmd->base.qp_state == IB_QPS_RTR) {
+ 		/* We are in INIT->RTR TRANSITION (if we are not,
+@@ -1883,80 +1972,10 @@ static int modify_qp(struct uverbs_attr_bundle *attrs,
+ 		}
+ 	}
+ 
+-	if ((cmd->base.attr_mask & IB_QP_ALT_PATH) &&
+-	    (!rdma_is_port_valid(qp->device, cmd->base.alt_port_num) ||
+-	    !rdma_is_port_valid(qp->device, cmd->base.alt_dest.port_num) ||
+-	    cmd->base.alt_port_num != cmd->base.alt_dest.port_num)) {
+-		ret = -EINVAL;
+-		goto release_qp;
+-	}
+-
+-	if ((cmd->base.attr_mask & IB_QP_CUR_STATE &&
+-	    cmd->base.cur_qp_state > IB_QPS_ERR) ||
+-	    (cmd->base.attr_mask & IB_QP_STATE &&
+-	    cmd->base.qp_state > IB_QPS_ERR)) {
+-		ret = -EINVAL;
++	ret = ib_uverbs_copy_qp_attr(attrs, qp->device, attr, cmd,
++				     cmd->base.attr_mask);
++	if (ret)
+ 		goto release_qp;
+-	}
+-
+-	if (cmd->base.attr_mask & IB_QP_STATE)
+-		attr->qp_state = cmd->base.qp_state;
+-	if (cmd->base.attr_mask & IB_QP_CUR_STATE)
+-		attr->cur_qp_state = cmd->base.cur_qp_state;
+-	if (cmd->base.attr_mask & IB_QP_PATH_MTU)
+-		attr->path_mtu = cmd->base.path_mtu;
+-	if (cmd->base.attr_mask & IB_QP_PATH_MIG_STATE)
+-		attr->path_mig_state = cmd->base.path_mig_state;
+-	if (cmd->base.attr_mask & IB_QP_QKEY) {
+-		if (cmd->base.qkey & IB_QP_SET_QKEY &&
+-		    !(rdma_nl_get_privileged_qkey() ||
+-		      rdma_uattrs_has_raw_cap(attrs))) {
+-			ret = -EPERM;
+-			goto release_qp;
+-		}
+-		attr->qkey = cmd->base.qkey;
+-	}
+-	if (cmd->base.attr_mask & IB_QP_RQ_PSN)
+-		attr->rq_psn = cmd->base.rq_psn;
+-	if (cmd->base.attr_mask & IB_QP_SQ_PSN)
+-		attr->sq_psn = cmd->base.sq_psn;
+-	if (cmd->base.attr_mask & IB_QP_DEST_QPN)
+-		attr->dest_qp_num = cmd->base.dest_qp_num;
+-	if (cmd->base.attr_mask & IB_QP_ACCESS_FLAGS)
+-		attr->qp_access_flags = cmd->base.qp_access_flags;
+-	if (cmd->base.attr_mask & IB_QP_PKEY_INDEX)
+-		attr->pkey_index = cmd->base.pkey_index;
+-	if (cmd->base.attr_mask & IB_QP_EN_SQD_ASYNC_NOTIFY)
+-		attr->en_sqd_async_notify = cmd->base.en_sqd_async_notify;
+-	if (cmd->base.attr_mask & IB_QP_MAX_QP_RD_ATOMIC)
+-		attr->max_rd_atomic = cmd->base.max_rd_atomic;
+-	if (cmd->base.attr_mask & IB_QP_MAX_DEST_RD_ATOMIC)
+-		attr->max_dest_rd_atomic = cmd->base.max_dest_rd_atomic;
+-	if (cmd->base.attr_mask & IB_QP_MIN_RNR_TIMER)
+-		attr->min_rnr_timer = cmd->base.min_rnr_timer;
+-	if (cmd->base.attr_mask & IB_QP_PORT)
+-		attr->port_num = cmd->base.port_num;
+-	if (cmd->base.attr_mask & IB_QP_TIMEOUT)
+-		attr->timeout = cmd->base.timeout;
+-	if (cmd->base.attr_mask & IB_QP_RETRY_CNT)
+-		attr->retry_cnt = cmd->base.retry_cnt;
+-	if (cmd->base.attr_mask & IB_QP_RNR_RETRY)
+-		attr->rnr_retry = cmd->base.rnr_retry;
+-	if (cmd->base.attr_mask & IB_QP_ALT_PATH) {
+-		attr->alt_port_num = cmd->base.alt_port_num;
+-		attr->alt_timeout = cmd->base.alt_timeout;
+-		attr->alt_pkey_index = cmd->base.alt_pkey_index;
+-	}
+-	if (cmd->base.attr_mask & IB_QP_RATE_LIMIT)
+-		attr->rate_limit = cmd->rate_limit;
+-
+-	if (cmd->base.attr_mask & IB_QP_AV)
+-		copy_ah_attr_from_uverbs(qp->device, &attr->ah_attr,
+-					 &cmd->base.dest);
+-
+-	if (cmd->base.attr_mask & IB_QP_ALT_PATH)
+-		copy_ah_attr_from_uverbs(qp->device, &attr->alt_ah_attr,
+-					 &cmd->base.alt_dest);
+ 
+ 	ret = ib_modify_qp_with_udata(qp, attr,
+ 				      modify_qp_mask(qp->qp_type,
 
 -- 
 2.56.1
