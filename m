@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533374;
-	b=CRREY3Ale3qCesvApVOJydIr2Ngvenlkqjmvp4527ffXzn5cTlIRNOd2y/+lmPMX8YXo
-	 0N+Um3N34yLPcIOC/7o5BoUCwnplQ4uIy0mi0npLq7pyt456eIvKsS23A/bRSO1C3aUzL
-	 HZYVN7o3T2Xf4GbUqrY7TtrG4jt4QyIewp6RHK5xkQMiFb6+McpW4FoUJiMc58Gwneh+1
-	 H6uUPbpKLX0ISXGeBoYqS2+ks6uKl7hD3g6/kpbRaWAZGCxu1wUgVo5X9xfH5E+TNVc4R
-	 M/SoTyBBMisUt/OXzGpXdbnHJk4g7kidxuZBu0nWyCnx9f65ZZ2pZa8FM0kE9uxmDzw==
+	t=1797533381;
+	b=NVGz8HtuC3h/ad03/ABagGDb+fzWYJ0CZn4UJJ4N6YYGkbAmvgB4aZI5U6HvnBUl47RS
+	 erwvEyJJysHytauoyb5UOo+6iD1HduLBG2vU4kEDebjy93g51A4uSa32f86RekBlXJdBs
+	 RpF7Iv+JPwGGTVbcfG0M95hEDF0iZ7zkXYh5HEnF7b+t3qgAe/WanJaezkB9n1NsFqabn
+	 pMYC7AvWyvdSYynSI0N6PZqx4TRUeLAtf0izsXU2emaAEflkPIqW5db+H1Q7KFP+QC494
+	 /pMum7QmeAJO3jm2gOzyPSeVXvupN1AMkE2wZfTNz9o/ik10P2JJesvKC+zxoRF58tw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533381;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ulfFovj5avVmorKeAuGlN3uwjNwG8ODRgz72JQEwjks=;
-	b=1j7QWyOz8TVxKu1zDG71joTtaHKwAXhbZPTjIBLPl2hujkv0fu6ZcHe8GZJivw81Sr53
-	 1XyXgCTmxnRMrV3oL1L9mX1ChPW7nGcNp8dhKRDPHTxWfMnuOuppwYYKVHd60U4xZeS8l
-	 9XBWQXGVSDQcI8wzHkckabzpXnZcq6Op9XGqzHvohCX9gkWF1qHJai1R52x4iQ70VrN5a
-	 mr29irIFn/k8nTJaeG70Q2C5IPsjzy9DSeu+ZEcSG4QSb+wNvOBBvFZVQfFDLuldr4GRA
-	 exsIV6Y+ib/yxNcFaARj6fVIBTcI+Ccbumm4mdReiETPTI7g9KMTr18slVqfC7ZIBkQ==
+	bh=VuXyat+YQxYFKyfSbQTex8aBrOlyWILQjQljIuPlerI=;
+	b=FPj6UbcIFuZNrbFd/JL0cVOLhNBLOJwyIdOxeROfxUvHaml05qCo3vrJ1bwJuAOg//XN
+	 ypHnJu7DlAq9lhm6Uz5465a9sfS19TEqFz1LPYH9u54EUQEaCPfqtEprMWwqbjxNsJbo8
+	 yc6EGRMg1HpQL7x+38+9Fk5VxExqt8GlNAXl6upQF9aXiAOgmGeDMuFAD80ZnLGMWzGhr
+	 h1Vf7t3bGV281O315OqCvlje5V9mLAv5+3rH1l7lixbrg2H8rXgWLkn4JaF0jsyBOLz5k
+	 uOQKbe59EbPau/UyOCzNDG/JJsm4qe3JQpwAwSxU907BChd5O1k6LDOmVBouDhQ40lg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7mTcROt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfmLDdqJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3341F606F3EF;
-	Thu, 17 Dec 2026 18:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BFC606B79F;
+	Thu, 17 Dec 2026 18:49:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7mTcROt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfmLDdqJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797533373;
-	b=f/p0W0cRuM1mivxoWeInX4DpLLBJtM56wMuLFHckx+kz4Vkn4QuTypopQ3zRdiwZN1fc
-	 JhHDmQadscsnGt+DcNlZGY3edgPR0qCEvubi1T5JE++I9oSzaRJoY1RZDx5y7xT4m5UyC
-	 tuYirwZJRDzTM+DkQz45Yc+94/o2DhDvNsgteAHqLzEMR4fLV9QzryO6i+Ko/2zg3NXyd
-	 ua05JjA7xnAP8KVd26R02iwfs+B/Q8TM8pFZ7KhBzZXoxu3LU2JeoF5SwlN6XK1Awdfj9
-	 54629hd/oAdcYO6mHaLclVtm2eRY/9joI0W1hWvnWXr712Bcz8V7gx2p9GG/SYTLbkw==
+	t=1797533381;
+	b=GZ+iSg5ZYVchurSvXxBrXPGPKMp7IG41HmhFzbaSeAd7zV09J/V7l6we3h4sYYevB/Ac
+	 83M//Pml+QeNgWZSQsUC70AF0ZODV6JnpTK5dRQsw9I3t2SWjJpaL5P0OTvl/ZOr2PsVZ
+	 ROVCPwQuNNcYA+PS4uyF31/OAfUca9iekUzCmyQTeMR77tcpVNIwkLrqQlH6yl6Fbgnal
+	 +2ds1Ij+6d0zLBr2mIWqH2WiCaaKEy0a4/xM3v/r2Aq6mdd0esEECTdVW2HrQswqzfGgf
+	 GIygpgeAAoQ7DLKUw2UOBX3Zd5i4EhCu3HsvWOhmmLiFSgedt81ZEVStApRWZwx09IA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533373;
+	c=relaxed/relaxed; t=1797533381;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ulfFovj5avVmorKeAuGlN3uwjNwG8ODRgz72JQEwjks=;
-	b=qK1JmzrRFOGOLoZTFxXT7oTeGQ3nBa+LoJho+Zh9UNMBhrTQ4KUJDkuMZdmV038hJUqH
-	 gOfH+JUbFHIOegRWGZkw8FiOOwGvqTBPb0uwoeHlSVtGTl1AY45yyVoqxYdxpnsGEaCtg
-	 ViQV9Ex2voaxsbsBo/NAesB51IktYVzW36o4nw1ZWSJZ1PAV1Y7+YTW0ZZMGbltMRs9x4
-	 a6Qffksqqg+YQB2j2yujP0j9bsT2n6wKoapgLP0zYmHpv/XjLSB4h8MMSN7mChywc4oSH
-	 4LmL3qEYPJKHPkBr+rZuCGgnistXJaH6vaH2+MvwuF4FjM66GVNq2Af2pY7Q7nBT8WA==
+	bh=VuXyat+YQxYFKyfSbQTex8aBrOlyWILQjQljIuPlerI=;
+	b=JBbEiUUzhbRifDk0FPO/2WPWUBmK8Fc/HtTMyMQiAduxV8jYHOVzD655xeCvWRQd1p7f
+	 dGKcbOrc7o4ALUHng5tB/jU1RXLOD3n1DntJ9xGEhrniMRHCif2oSEHdU9ZrFQFcSZiSu
+	 mM3iWUaHP+OZZPM76605E0GVJGhOuoefhZ5ETw1bJdzNG902vP9P+GPdh8KiVQx1Pb2i5
+	 krML7L14vaH3VC6l+zzgLpNsk8+4a13J7iYr15nUU0BXsFhGpOWacFkYP/XMbSJLxIqKz
+	 dPYj7R02HFCHqyzzWKhNyUVXHG+eYPCYV58PkMGtc16o0trFG9/tgvYoq5rVOeoad6w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DDDE31F00AFD;
-	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8CD241F00AFF;
+	Thu, 17 Dec 2026 18:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533373;
-	bh=ulfFovj5avVmorKeAuGlN3uwjNwG8ODRgz72JQEwjks=;
+	s=k20260515; t=1797533381;
+	bh=VuXyat+YQxYFKyfSbQTex8aBrOlyWILQjQljIuPlerI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=B7mTcROtfo8Kw2Nms/WsQ4s85WzCbHzN8uKxTIjW9vQx2L44FvjA2Ewb+Shb/hEoX
-	 P+x67eSGDy5doFuvWVYqobCTL1EjEocI+pw6RDkGza/cGwem+cBJHmENL8QrYuff43
-	 8Ma0wKbYEgsCxkA9LLt3i+dUydKaeE0NRDXO0G/YNVhSS0s/IUzXJ+1ZT/WJPMyop1
-	 NXO6H247JPjpb7DCe7lrBTTK93epbMayXtURZsMzTk08no5O7YUH5Kec9nyjVd31zD
-	 KsGynel2KDwHT1ZNwJzqNAGU9jSkQ2LR08+npNWl9Noh4NUIA5w+O/jC2LNg/VbWj2
-	 fGU0ylK5GGW+g==
+	b=QfmLDdqJ2YI+Bc2kkrndkliJ5WnMhTYpF79dZm4Krfz3T0ezleFc3qnRzt8K6Ynjq
+	 z5GNd/qhIFrmFB4YQe5QhFQ7kr0AgK0eEmxSBKT04bTj+8qLIzkYed1S6s0g4wEsRw
+	 U69MIs2m36ZpIhVs1H5Jv8pOlz6h3TLW6DS+RYSskUTB3ClqsK7iHqPl9ZG9/Vpqzs
+	 J+5eGk0SsAtA0pCuLKJ/xqlpI6MVkxiUAVQ1htKt+5I10TFgomu9Lt8FUDkpfaYh6z
+	 LhGD/FaxE0XqeHgwaomeTaFQz72Ak3rfw0Gxr5rsUzCUW7eHzbEuwAzC0G4TLCWC4L
+	 AOD2PRaBWdlNQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 17DF941233;
+	by lkml.kernel.org (Postfix) with ESMTP id C12454123C;
 	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
 From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
-Date: Thu, 17 Dec 2026 10:49:09 -0800
-Subject: [PATCH rdma-next v4 11/14] RDMA/core: queue pair attributes for
- unconnected transports
+Date: Thu, 17 Dec 2026 10:49:12 -0800
+Subject: [PATCH rdma-next v4 14/14] RDMA/core: attach a memory region to a
+ queue pair
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -84,18 +84,18 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-uet-ib-core-v4-11-e4e3e9075b44@broadcom.com>
+Message-Id: <20261217-uet-ib-core-v4-14-e4e3e9075b44@broadcom.com>
 References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
 In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
 Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=13917;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=10400;
  i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
- bh=/B2o+pAfTNmGa7v5vMQK7Si0PteLKctKhdU2UB6hi1Q=;
- b=rHokN4Bb5dS/2U/9Dj400/TFwfv/BuBfoS3286BU7G8nIPAkF4AWgwDuVCWX7VmDeh35NshSl
- 0ZIjgyiuq9bCWjzrmsd/JUNqaYhDGo2bODS0Po1XHJI+OQuyrRpTo2Z
+ bh=7lwLMf5adRBVzVgrCq7O5BuV8uPrr4SptFG1mL14hDI=;
+ b=+mynlNWZZS+biK1UTZUb7rY268N5NKZ7vqgnEFHpmsJZQXmzM2uHe/htzKVfThP9qVH9Zd2q+
+ cY30VuO8pPcDvnoKFVYg0pSa44x0b6evGoG1hM5+mOjTD+4F2RnVULt
 X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
  pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
 X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
@@ -106,376 +106,291 @@ Content-Transfer-Encoding: 7bit
 
 From: Eric Davis <eric.davis@broadcom.com>
 
-A queue pair on an unconnected transport is created with more than the
-connected attributes. A job key authorizing it to act within a job, the
-initiator identity it sends under, and the ordering guarantees the caller
-wants it to keep.
+A region registered against a protection domain is reachable from every QP
+in it. When a device can narrow that, let a region be attached to one QP
+and detached again, so the network only reaches the MR over that QP.
 
-A create that doesn't select an immediate data mode gets the one
-consuming a posted receive if the device reports it, else the one it
-reports, so a queue pair has at most one. Asking for the posted receive
-mode by setting neither flag reaches the driver as IMM_DATA_RQ.
-
-The QP holds a reference to its job key for as long as it lives, so the
-job cannot go away underneath it.
+Which restrictions a device supports is reported through the memory region
+access capability bits.
 
 Signed-off-by: Eric Davis <eric.davis@broadcom.com>
 ---
- drivers/infiniband/core/uverbs_std_types_qp.c | 191 ++++++++++++++++++++++++++
- drivers/infiniband/core/verbs.c               |   5 +
- include/rdma/ib_verbs.h                       |  21 +++
- include/uapi/rdma/ib_user_ioctl_cmds.h        |   3 +
- include/uapi/rdma/ib_user_ioctl_verbs.h       |   5 +-
- 5 files changed, 224 insertions(+), 1 deletion(-)
+ drivers/infiniband/core/device.c              |   2 +
+ drivers/infiniband/core/uverbs_std_types_mr.c |   2 +-
+ drivers/infiniband/core/uverbs_std_types_qp.c | 120 +++++++++++++++++++++++++-
+ drivers/infiniband/core/verbs.c               |  12 +++
+ include/rdma/ib_verbs.h                       |  13 ++-
+ include/uapi/rdma/ib_user_ioctl_cmds.h        |  12 +++
+ 6 files changed, 158 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/infiniband/core/device.c b/drivers/infiniband/core/device.c
+index 3569a8e4eb60..20c311093eee 100644
+--- a/drivers/infiniband/core/device.c
++++ b/drivers/infiniband/core/device.c
+@@ -3027,6 +3027,8 @@ void ib_set_device_ops(struct ib_device *dev, const struct ib_device_ops *ops)
+ 	SET_DEVICE_OP(dev_ops, query_pkey);
+ 	SET_DEVICE_OP(dev_ops, query_port);
+ 	SET_DEVICE_OP(dev_ops, query_port_speed);
++	SET_DEVICE_OP(dev_ops, qp_attach_mr);
++	SET_DEVICE_OP(dev_ops, qp_detach_mr);
+ 	SET_DEVICE_OP(dev_ops, query_qp);
+ 	SET_DEVICE_OP(dev_ops, query_qp_semantics);
+ 	SET_DEVICE_OP(dev_ops, query_srq);
+diff --git a/drivers/infiniband/core/uverbs_std_types_mr.c b/drivers/infiniband/core/uverbs_std_types_mr.c
+index a285455f7f80..0059ddb14d4c 100644
+--- a/drivers/infiniband/core/uverbs_std_types_mr.c
++++ b/drivers/infiniband/core/uverbs_std_types_mr.c
+@@ -42,7 +42,7 @@ static int uverbs_free_mr(struct ib_uobject *uobject,
+ {
+ 	struct ib_mr *mr = uobject->object;
+ 
+-	/* regions derived from this one still use it */
++	/* regions derived from this one, or the QP it is attached to, use it */
+ 	if (atomic_read(&mr->usecnt))
+ 		return -EBUSY;
+ 
 diff --git a/drivers/infiniband/core/uverbs_std_types_qp.c b/drivers/infiniband/core/uverbs_std_types_qp.c
-index 17c082828b69..de1b56e7de0f 100644
+index de1b56e7de0f..0493ecef080a 100644
 --- a/drivers/infiniband/core/uverbs_std_types_qp.c
 +++ b/drivers/infiniband/core/uverbs_std_types_qp.c
-@@ -79,6 +79,175 @@ static void set_caps(struct ib_qp_init_attr *attr,
- 	}
- }
+@@ -709,12 +709,130 @@ DECLARE_UVERBS_NAMED_METHOD(
+ 			     enum ib_uverbs_qp_attach_comp_cntr_op,
+ 			     UA_MANDATORY));
  
-+/* A QP may relax what its type guarantees on this device, but not ask for
-+ * more than the device advertises for it.
-+ */
-+static int create_qp_semantics_check(struct ib_device *device,
-+				     enum ib_qp_type qp_type,
-+				     const struct ib_qp_semantics *req)
++/* bind a region to the QP that will use it */
++static int UVERBS_HANDLER(UVERBS_METHOD_QP_ATTACH_MR)(
++	struct uverbs_attr_bundle *attrs)
 +{
-+	struct ib_qp_semantics adv = {}, eff;
-+	u32 m = req->comp_mask;
++	struct ib_qp *qp =
++		uverbs_attr_get_obj(attrs, UVERBS_ATTR_QP_ATTACH_MR_QP_HANDLE);
++	struct ib_mr *mr =
++		uverbs_attr_get_obj(attrs, UVERBS_ATTR_QP_ATTACH_MR_MR_HANDLE);
++	u64 caps = qp->device->attrs.device_cap_flags;
++	u32 id;
 +	int ret;
 +
-+	if (!device->ops.query_qp_semantics)
++	/* a region attached has to be detachable */
++	if (!qp->device->ops.qp_attach_mr || !qp->device->ops.qp_detach_mr)
 +		return -EOPNOTSUPP;
 +
-+	ret = device->ops.query_qp_semantics(device, qp_type, &adv);
++	if (qp->real_qp != qp || qp->qp_type != IB_QPT_RU)
++		return -EINVAL;
++
++	if (mr->pd != qp->pd || mr->type != IB_MR_TYPE_USER)
++		return -EINVAL;
++
++	/* the device has to implement the access class the region asks for */
++	if (!(caps & (mr->jkey ? IB_DEVICE_MR_QP_JOB_RESTRICTED :
++				 IB_DEVICE_MR_QP_RESTRICTED)))
++		return -EOPNOTSUPP;
++
++	/* a region restricted to a job serves a QP in that job */
++	if (mr->jkey && (!qp->jkey || qp->jkey->job != mr->jkey->job))
++		return -EINVAL;
++
++	/* One QP at a time. The attachment restricts this region's key, not
++	 * its memory, so a region derived from it isn't attached with it. Its
++	 * owner could as well register that memory again unrestricted.
++	 */
++	if (cmpxchg(&mr->attached_qp, NULL, qp))
++		return -EBUSY;
++
++	ret = xa_alloc(&qp->attached_mrs, &id, mr, xa_limit_32b, GFP_KERNEL);
++	if (ret)
++		goto err_claim;
++
++	ret = qp->device->ops.qp_attach_mr(qp, mr);
++	if (ret)
++		goto err_xa;
++
++	/* the QP holds the region until detach or its own destroy */
++	mr->attach_id = id;
++	atomic_inc(&mr->usecnt);
++	/* the MR's read lock drops with a relaxed atomic, order the hold
++	 * before it so a dereg that gets in next sees the region in use
++	 */
++	smp_mb__after_atomic();
++
++	return 0;
++
++err_xa:
++	xa_erase(&qp->attached_mrs, id);
++err_claim:
++	WRITE_ONCE(mr->attached_qp, NULL);
++	return ret;
++}
++
++static int UVERBS_HANDLER(UVERBS_METHOD_QP_DETACH_MR)(
++	struct uverbs_attr_bundle *attrs)
++{
++	struct ib_qp *qp =
++		uverbs_attr_get_obj(attrs, UVERBS_ATTR_QP_DETACH_MR_QP_HANDLE);
++	struct ib_mr *mr =
++		uverbs_attr_get_obj(attrs, UVERBS_ATTR_QP_DETACH_MR_MR_HANDLE);
++	int ret;
++
++	if (!qp->device->ops.qp_detach_mr)
++		return -EOPNOTSUPP;
++
++	if (qp->real_qp != qp)
++		return -EINVAL;
++
++	if (READ_ONCE(mr->attached_qp) != qp)
++		return -EINVAL;
++
++	ret = qp->device->ops.qp_detach_mr(qp, mr);
 +	if (ret)
 +		return ret;
 +
-+	/* check against what the query reports */
-+	qp_semantics_reported(&adv);
-+
-+	if (m & ~adv.comp_mask)
-+		return -EINVAL;
-+
-+	if (((m & IB_UVERBS_QP_SEMANTICS_MASK_MSG_ORDER) &&
-+	     (req->msg_order & ~adv.msg_order)) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_RAW) &&
-+	     req->max_rdma_raw_size > adv.max_rdma_raw_size) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_WAR) &&
-+	     req->max_rdma_war_size > adv.max_rdma_war_size) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_WAW) &&
-+	     req->max_rdma_waw_size > adv.max_rdma_waw_size) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_PDU) &&
-+	     req->max_pdu > adv.max_pdu) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_IMM) &&
-+	     req->imm_data_size > adv.imm_data_size) ||
-+	    ((m & IB_UVERBS_QP_SEMANTICS_MASK_USAGE) &&
-+	     (req->usage_flags & ~adv.usage_flags)))
-+		return -EINVAL;
-+
-+	/* Selecting neither immediate data mode asks for the one consuming a
-+	 * posted receive, which the device has to report. A create that
-+	 * doesn't select usage_flags gets that mode if the device reports it,
-+	 * else the one it reports.
-+	 */
-+	if ((m & IB_UVERBS_QP_SEMANTICS_MASK_USAGE) && !req->usage_flags &&
-+	    !(adv.usage_flags & IB_UVERBS_QP_USAGE_IMM_DATA_RQ))
-+		return -EINVAL;
-+
-+	/* The driver keeps its advertised value for an ordering field not
-+	 * selected, so check the ordering the QP ends up with: none whose
-+	 * data-ordering size is 0.
-+	 */
-+	eff = adv;
-+	if (m & IB_UVERBS_QP_SEMANTICS_MASK_MSG_ORDER)
-+		eff.msg_order = req->msg_order;
-+	if (m & IB_UVERBS_QP_SEMANTICS_MASK_RAW)
-+		eff.max_rdma_raw_size = req->max_rdma_raw_size;
-+	if (m & IB_UVERBS_QP_SEMANTICS_MASK_WAR)
-+		eff.max_rdma_war_size = req->max_rdma_war_size;
-+	if (m & IB_UVERBS_QP_SEMANTICS_MASK_WAW)
-+		eff.max_rdma_waw_size = req->max_rdma_waw_size;
-+
-+	if ((!eff.max_rdma_raw_size && (eff.msg_order & QP_ORDER_RAW_SIZED)) ||
-+	    (!eff.max_rdma_war_size && (eff.msg_order & QP_ORDER_WAR_SIZED)) ||
-+	    (!eff.max_rdma_waw_size && (eff.msg_order & QP_ORDER_WAW_SIZED)))
-+		return -EINVAL;
++	xa_erase(&qp->attached_mrs, mr->attach_id);
++	WRITE_ONCE(mr->attached_qp, NULL);
++	/* once usecnt reads zero the MR can be freed under us */
++	smp_mb__before_atomic();
++	atomic_dec(&mr->usecnt);
 +
 +	return 0;
 +}
 +
-+/* Process the optional creation attributes. A job to act within, a source
-+ * identity, a set of ordering guarantees to ask for. They belong to a
-+ * reliable unconnected QP. A requested QP number is validated by the
-+ * driver.
-+ */
-+static int create_qp_opt_attrs(struct uverbs_attr_bundle *attrs,
-+			       struct ib_device *device, struct ib_pd *pd,
-+			       struct ib_qp_init_attr *attr,
-+			       struct ib_qp_semantics *sem)
-+{
-+	struct ib_uverbs_qp_semantics usem = {};
-+	struct ib_jkey *jkey;
-+	bool has_semantics;
-+	u32 m;
-+	int ret;
-+
-+	has_semantics = uverbs_attr_is_valid(attrs,
-+					     UVERBS_ATTR_CREATE_QP_SEMANTICS);
-+
-+	if (attr->qp_type != IB_QPT_RU) {
-+		if (has_semantics ||
-+		    uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_QP_SRC_ID) ||
-+		    uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_QP_JOB_KEY))
-+			return -EOPNOTSUPP;
-+
-+		return 0;
-+	}
-+
-+	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_QP_SRC_ID)) {
-+		ret = uverbs_copy_from(&attr->src_id, attrs,
-+				       UVERBS_ATTR_CREATE_QP_SRC_ID);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_QP_JOB_KEY)) {
-+		jkey = uverbs_attr_get_obj(attrs,
-+					   UVERBS_ATTR_CREATE_QP_JOB_KEY);
-+		if (IS_ERR(jkey))
-+			return PTR_ERR(jkey);
-+
-+		/* a key acts within the PD it was made on */
-+		if (jkey->pd != pd)
-+			return -EINVAL;
-+
-+		attr->jkey = jkey;
-+	}
-+
-+	if (has_semantics) {
-+		ret = uverbs_copy_from_or_zero(&usem, attrs,
-+					       UVERBS_ATTR_CREATE_QP_SEMANTICS);
-+		if (ret)
-+			return ret;
-+
-+		m = usem.comp_mask;
-+		if ((m & ~QP_SEMANTICS_MASK_ALL) ||
-+		    ((m & IB_UVERBS_QP_SEMANTICS_MASK_MSG_ORDER) &&
-+		     (usem.msg_order & ~QP_ORDER_ALL)) ||
-+		    ((m & IB_UVERBS_QP_SEMANTICS_MASK_USAGE) &&
-+		     ((usem.usage_flags & ~QP_USAGE_ALL) ||
-+		      /* at most one immediate data mode */
-+		      (usem.usage_flags & QP_USAGE_IMM_MODES) ==
-+		      QP_USAGE_IMM_MODES)) ||
-+		    memchr_inv(usem.reserved, 0, sizeof(usem.reserved)))
-+			return -EINVAL;
-+
-+		/* only the fields comp_mask selects reach the driver */
-+		sem->comp_mask = m;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_MSG_ORDER)
-+			sem->msg_order = qp_order_expand(usem.msg_order);
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_RAW)
-+			sem->max_rdma_raw_size = usem.max_rdma_raw_size;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_WAR)
-+			sem->max_rdma_war_size = usem.max_rdma_war_size;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_WAW)
-+			sem->max_rdma_waw_size = usem.max_rdma_waw_size;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_PDU)
-+			sem->max_pdu = usem.max_pdu;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_USAGE)
-+			sem->usage_flags = usem.usage_flags;
-+		if (m & IB_UVERBS_QP_SEMANTICS_MASK_IMM)
-+			sem->imm_data_size = usem.imm_data_size;
-+
-+		ret = create_qp_semantics_check(device, attr->qp_type, sem);
-+		if (ret)
-+			return ret;
-+
-+		/* the posted receive mode reaches the driver as its flag */
-+		if ((m & IB_UVERBS_QP_SEMANTICS_MASK_USAGE) &&
-+		    !(sem->usage_flags & QP_USAGE_IMM_MODES))
-+			sem->usage_flags |= IB_UVERBS_QP_USAGE_IMM_DATA_RQ;
-+
-+		attr->qp_semantics = sem;
-+	}
-+
-+	return 0;
-+}
-+
- /* The attributes the QP would be modified with via modify_qp calls. Used for
-  * implementations that support having QPs be in RTS immediately after QP
-  * creation. These attributes arrive in the same format the modify command
-@@ -144,6 +313,7 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 	struct ib_qp_init_attr attr = {};
- 	struct ib_qp_attr qp_attr = {};
- 	u32 qp_attr_mask;
-+	struct ib_qp_semantics qp_semantics = {};
- 	struct ib_uverbs_qp_cap cap = {};
- 	struct ib_rwq_ind_table *rwq_ind_tbl = NULL;
- 	struct ib_qp *qp;
-@@ -198,6 +368,7 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 	case IB_UVERBS_QPT_UC:
- 	case IB_UVERBS_QPT_UD:
- 	case IB_UVERBS_QPT_XRC_INI:
-+	case IB_UVERBS_QPT_RU:
- 	case IB_UVERBS_QPT_DRIVER:
- 		if (uverbs_attr_is_valid(attrs,
- 					 UVERBS_ATTR_CREATE_QP_XRCD_HANDLE) ||
-@@ -249,6 +420,11 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 		return -EINVAL;
- 	}
- 
-+	/* only a device that implements the transport takes an RU QP */
-+	if (attr.qp_type == IB_QPT_RU &&
-+	    !(device->attrs.device_cap_flags & IB_DEVICE_RU))
-+		return -EOPNOTSUPP;
-+
- 	ret = uverbs_get_flags32(&attr.create_flags, attrs,
- 			 UVERBS_ATTR_CREATE_QP_FLAGS,
- 			 IB_UVERBS_QP_CREATE_BLOCK_MULTICAST_LOOPBACK |
-@@ -272,6 +448,10 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QP_CREATE)(
- 		attr.create_flags |= IB_QP_CREATE_SOURCE_QPN;
- 	}
- 
-+	ret = create_qp_opt_attrs(attrs, device, pd, &attr, &qp_semantics);
-+	if (ret)
-+		return ret;
-+
- 	ret = create_qp_attr_set(attrs, device, &attr, &qp_attr,
- 				 &qp_attr_mask);
- 	if (ret)
-@@ -403,6 +583,17 @@ DECLARE_UVERBS_NAMED_METHOD(
- 	UVERBS_ATTR_FLAGS_IN(UVERBS_ATTR_CREATE_QP_FLAGS,
- 			     enum ib_uverbs_qp_create_flags,
- 			     UA_OPTIONAL),
-+	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_CREATE_QP_SRC_ID,
-+			   UVERBS_ATTR_TYPE(u32),
-+			   UA_OPTIONAL),
-+	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_CREATE_QP_SEMANTICS,
-+			   UVERBS_ATTR_STRUCT(struct ib_uverbs_qp_semantics,
-+					      imm_data_size),
-+			   UA_OPTIONAL),
-+	UVERBS_ATTR_IDR(UVERBS_ATTR_CREATE_QP_JOB_KEY,
-+			UVERBS_OBJECT_JKEY,
++DECLARE_UVERBS_NAMED_METHOD(
++	UVERBS_METHOD_QP_ATTACH_MR,
++	UVERBS_ATTR_IDR(UVERBS_ATTR_QP_ATTACH_MR_QP_HANDLE,
++			UVERBS_OBJECT_QP,
++			UVERBS_ACCESS_WRITE,
++			UA_MANDATORY),
++	UVERBS_ATTR_IDR(UVERBS_ATTR_QP_ATTACH_MR_MR_HANDLE,
++			UVERBS_OBJECT_MR,
 +			UVERBS_ACCESS_READ,
-+			UA_OPTIONAL),
- 	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_CREATE_QP_ATTR,
- 			   UVERBS_ATTR_STRUCT(struct ib_uverbs_ex_modify_qp,
- 					      reserved),
++			UA_MANDATORY));
++
++DECLARE_UVERBS_NAMED_METHOD(
++	UVERBS_METHOD_QP_DETACH_MR,
++	UVERBS_ATTR_IDR(UVERBS_ATTR_QP_DETACH_MR_QP_HANDLE,
++			UVERBS_OBJECT_QP,
++			UVERBS_ACCESS_WRITE,
++			UA_MANDATORY),
++	UVERBS_ATTR_IDR(UVERBS_ATTR_QP_DETACH_MR_MR_HANDLE,
++			UVERBS_OBJECT_MR,
++			UVERBS_ACCESS_READ,
++			UA_MANDATORY));
++
+ DECLARE_UVERBS_NAMED_OBJECT(
+ 	UVERBS_OBJECT_QP,
+ 	UVERBS_TYPE_ALLOC_IDR_SZ(sizeof(struct ib_uqp_object), uverbs_free_qp),
+ 	&UVERBS_METHOD(UVERBS_METHOD_QP_CREATE),
+ 	&UVERBS_METHOD(UVERBS_METHOD_QP_DESTROY),
+-	&UVERBS_METHOD(UVERBS_METHOD_QP_ATTACH_COMP_CNTR));
++	&UVERBS_METHOD(UVERBS_METHOD_QP_ATTACH_COMP_CNTR),
++	&UVERBS_METHOD(UVERBS_METHOD_QP_ATTACH_MR),
++	&UVERBS_METHOD(UVERBS_METHOD_QP_DETACH_MR));
+ 
+ const struct uapi_definition uverbs_def_obj_qp[] = {
+ 	UAPI_DEF_CHAIN_OBJ_TREE_NAMED(UVERBS_OBJECT_QP,
 diff --git a/drivers/infiniband/core/verbs.c b/drivers/infiniband/core/verbs.c
-index 641826f15b6e..b74fa9049403 100644
+index d7957f095eb5..f67dc6353959 100644
 --- a/drivers/infiniband/core/verbs.c
 +++ b/drivers/infiniband/core/verbs.c
-@@ -1343,6 +1343,7 @@ static struct ib_qp *create_qp(struct ib_device *dev, struct ib_pd *pd,
- 	qp->qp_type = attr->qp_type;
- 	qp->rwq_ind_tbl = attr->rwq_ind_tbl;
- 	qp->srq = attr->srq;
-+	qp->jkey = attr->jkey;
- 	qp->event_handler = __ib_qp_event_handler;
- 	qp->registered_event_handler = attr->event_handler;
- 	qp->port = attr->port_num;
-@@ -1438,11 +1439,15 @@ void ib_qp_usecnt_inc(struct ib_qp *qp)
- 		atomic_inc(&qp->srq->usecnt);
- 	if (qp->rwq_ind_tbl)
- 		atomic_inc(&qp->rwq_ind_tbl->usecnt);
-+	if (qp->jkey)
-+		atomic_inc(&qp->jkey->usecnt);
- }
- EXPORT_SYMBOL(ib_qp_usecnt_inc);
+@@ -1351,6 +1351,7 @@ static struct ib_qp *create_qp(struct ib_device *dev, struct ib_pd *pd,
  
- void ib_qp_usecnt_dec(struct ib_qp *qp)
- {
-+	if (qp->jkey)
-+		atomic_dec(&qp->jkey->usecnt);
- 	if (qp->rwq_ind_tbl)
- 		atomic_dec(&qp->rwq_ind_tbl->usecnt);
- 	if (qp->srq)
+ 	spin_lock_init(&qp->mr_lock);
+ 	xa_init(&qp->comp_cntrs);
++	xa_init_flags(&qp->attached_mrs, XA_FLAGS_ALLOC);
+ 	INIT_LIST_HEAD(&qp->rdma_mrs);
+ 	INIT_LIST_HEAD(&qp->sig_mrs);
+ 	init_completion(&qp->srq_completion);
+@@ -1385,6 +1386,7 @@ static struct ib_qp *create_qp(struct ib_device *dev, struct ib_pd *pd,
+ err_create:
+ 	rdma_restrack_put(&qp->res);
+ 	xa_destroy(&qp->comp_cntrs);
++	xa_destroy(&qp->attached_mrs);
+ 	kfree(qp);
+ 	return ERR_PTR(ret);
+ 
+@@ -2216,6 +2218,7 @@ int ib_destroy_qp_user(struct ib_qp *qp, struct ib_udata *udata)
+ 	struct ib_qp_security *sec;
+ 	struct ib_comp_cntr *cc;
+ 	unsigned long index;
++	struct ib_mr *mr;
+ 	int ret;
+ 
+ 	WARN_ON_ONCE(qp->mrs_used > 0);
+@@ -2253,6 +2256,15 @@ int ib_destroy_qp_user(struct ib_qp *qp, struct ib_udata *udata)
+ 		atomic_dec(&cc->usecnt);
+ 	xa_destroy(&qp->comp_cntrs);
+ 
++	/* the driver ended the bindings with the QP, release the regions */
++	xa_for_each(&qp->attached_mrs, index, mr) {
++		WRITE_ONCE(mr->attached_qp, NULL);
++		/* once usecnt reads zero the MR can be freed under us */
++		smp_mb__before_atomic();
++		atomic_dec(&mr->usecnt);
++	}
++	xa_destroy(&qp->attached_mrs);
++
+ 	ib_qp_usecnt_dec(qp);
+ 	if (sec)
+ 		ib_destroy_qp_security_end(sec);
 diff --git a/include/rdma/ib_verbs.h b/include/rdma/ib_verbs.h
-index dcb895bcc642..4676102a74d0 100644
+index b9d426938418..4c9155aa291f 100644
 --- a/include/rdma/ib_verbs.h
 +++ b/include/rdma/ib_verbs.h
-@@ -1243,6 +1243,9 @@ enum ib_qp_create_flags {
-  * callback to destroy the passed in QP.
-  */
+@@ -2004,6 +2004,8 @@ struct ib_qp {
+ 	struct list_head	xrcd_list;
+ 	struct xarray		comp_cntrs; /* op_mask -> comp_cntr */
+ 	u32			comp_cntr_op_mask;
++	/* regions attached to this QP, each held until detach or destroy */
++	struct xarray		attached_mrs;
  
-+struct ib_jkey;
-+struct ib_qp_semantics;
-+
- struct ib_qp_init_attr {
- 	/* This callback occurs in workqueue context */
- 	void                  (*event_handler)(struct ib_event *, void *);
-@@ -1263,6 +1266,15 @@ struct ib_qp_init_attr {
- 	u32			port_num;
- 	struct ib_rwq_ind_table *rwq_ind_tbl;
- 	u32			source_qpn;
-+
-+	/* The initiator ID this QP sends with, the caller's rank in its job.
-+	 * UET lets the caller choose it; the JobID is what is trusted.
+ 	/* count times opened, mcast attaches, flow attaches */
+ 	atomic_t		usecnt;
+@@ -2095,8 +2097,11 @@ struct ib_mr {
+ 	struct ib_jkey	  *jkey;
+ 	/* the region this one was derived from, NULL if registered fresh */
+ 	struct ib_mr	  *parent;
+-	/* regions derived from this one that are still registered */
++	/* regions derived from this one, and an attachment, that hold it */
+ 	atomic_t	   usecnt;
++	/* the QP this region is attached to, NULL if none */
++	struct ib_qp	  *attached_qp;
++	u32		   attach_id; /* index in attached_qp->attached_mrs */
+ 
+ 	struct ib_dm      *dm;
+ 	struct ib_sig_attrs *sig_attrs; /* only for IB_MR_TYPE_INTEGRITY MRs */
+@@ -2867,6 +2872,12 @@ struct ib_device_ops {
+ 					struct ib_mr_ex_attr *attr,
+ 					struct ib_udata *udata);
+ 	int (*dereg_mr)(struct ib_mr *mr, struct ib_udata *udata);
++	/* attach/detach a region so it is bound to single QP (restricted).
++	 * destroy_qp ends the QP's bindings, then core releases the regions.
++	 * Both are called in process context and may sleep.
 +	 */
-+	u32			src_id;
-+	/* the job this QP belongs to */
-+	struct ib_jkey		*jkey;
-+	/* what the caller asked the QP to guarantee, NULL if it didn't ask */
-+	struct ib_qp_semantics	*qp_semantics;
- };
- 
- struct ib_qp_open_attr {
-@@ -2010,6 +2022,8 @@ struct ib_qp {
- 	enum ib_qp_type		qp_type;
- 	struct ib_rwq_ind_table *rwq_ind_tbl;
- 	struct ib_qp_security  *qp_sec;
-+	/* the job key this pair was created within, NULL if none */
-+	struct ib_jkey	       *jkey;
- 	u32			port;
- 
- 	bool			integrity_en;
-@@ -2753,6 +2767,13 @@ struct ib_device_ops {
- 			  struct ib_udata *udata);
- 	int (*query_srq)(struct ib_srq *srq, struct ib_srq_attr *srq_attr);
- 	int (*destroy_srq)(struct ib_srq *srq, struct ib_udata *udata);
-+	/* For an RU QP, the core checks only that a jkey is of the PD; the
-+	 * driver validates a source_qpn and the jkey's job for its transport.
-+	 * qp_semantics is valid only during the call, and a plain ordering
-+	 * bit in it comes with its RDMA_ and ATOMIC_ bits. A field it doesn't
-+	 * select gets the driver's default, for usage_flags IMM_DATA_RQ if
-+	 * the device reports it.
-+	 */
- 	int (*create_qp)(struct ib_qp *qp, struct ib_qp_init_attr *qp_init_attr,
- 			 struct ib_udata *udata);
- 	int (*modify_qp)(struct ib_qp *qp, struct ib_qp_attr *qp_attr,
++	int (*qp_attach_mr)(struct ib_qp *qp, struct ib_mr *mr);
++	int (*qp_detach_mr)(struct ib_qp *qp, struct ib_mr *mr);
+ 	/* Report what a QP of the type guarantees, setting comp_mask for each
+ 	 * field filled in. Called in process context and may sleep. The core
+ 	 * keeps only the fields and bits it knows, and drops an ordering bit
 diff --git a/include/uapi/rdma/ib_user_ioctl_cmds.h b/include/uapi/rdma/ib_user_ioctl_cmds.h
-index 711bff330448..539919a70e75 100644
+index 5afb010a61af..ef1569694209 100644
 --- a/include/uapi/rdma/ib_user_ioctl_cmds.h
 +++ b/include/uapi/rdma/ib_user_ioctl_cmds.h
-@@ -184,6 +184,9 @@ enum uverbs_attrs_create_qp_cmd_attr_ids {
- 	UVERBS_ATTR_CREATE_QP_BUF_UMEM,
- 	UVERBS_ATTR_CREATE_QP_RQ_BUF_UMEM,
- 	UVERBS_ATTR_CREATE_QP_SQ_BUF_UMEM,
-+	UVERBS_ATTR_CREATE_QP_SRC_ID,
-+	UVERBS_ATTR_CREATE_QP_SEMANTICS,
-+	UVERBS_ATTR_CREATE_QP_JOB_KEY,
- 	UVERBS_ATTR_CREATE_QP_ATTR,
+@@ -205,6 +205,18 @@ enum uverbs_methods_qp {
+ 	UVERBS_METHOD_QP_CREATE,
+ 	UVERBS_METHOD_QP_DESTROY,
+ 	UVERBS_METHOD_QP_ATTACH_COMP_CNTR,
++	UVERBS_METHOD_QP_ATTACH_MR,
++	UVERBS_METHOD_QP_DETACH_MR,
++};
++
++enum uverbs_attrs_qp_attach_mr_cmd_attr_ids {
++	UVERBS_ATTR_QP_ATTACH_MR_QP_HANDLE,
++	UVERBS_ATTR_QP_ATTACH_MR_MR_HANDLE,
++};
++
++enum uverbs_attrs_qp_detach_mr_cmd_attr_ids {
++	UVERBS_ATTR_QP_DETACH_MR_QP_HANDLE,
++	UVERBS_ATTR_QP_DETACH_MR_MR_HANDLE,
  };
  
-diff --git a/include/uapi/rdma/ib_user_ioctl_verbs.h b/include/uapi/rdma/ib_user_ioctl_verbs.h
-index 260626160ba9..222f126ff22a 100644
---- a/include/uapi/rdma/ib_user_ioctl_verbs.h
-+++ b/include/uapi/rdma/ib_user_ioctl_verbs.h
-@@ -371,7 +371,10 @@ enum ib_uverbs_qp_msg_order {
- };
- 
- /* How an RDMA write with immediate is received. The query reports every
-- * mode the device supports. A send always consumes a posted receive.
-+ * mode the device supports. A QP is created with at most one, and with
-+ * neither it consumes a posted receive. A create that doesn't select
-+ * usage_flags gets that mode if the device reports it, else the one it
-+ * reports. A send always consumes one.
-  */
- enum ib_uverbs_qp_usage_flags {
- 	/* an RDMA write with immediate consumes a posted receive */
+ enum uverbs_attrs_create_srq_cmd_attr_ids {
 
 -- 
 2.56.1
