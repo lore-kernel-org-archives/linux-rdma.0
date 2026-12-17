@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551302;
-	b=S1uQ0HKfvNm/9z2L5qm90Av/cXgUTQwXonCBqjazOdSSao49dPxZnYXgvTRJYi1sllXr
-	 RwFI6ghrQTXTA45N3FjqW+NqZDrHEvk4jBmL091k78AeLbMd303Up6hv2PXhsxCIfWCFG
-	 a+KnHUDjgs5ZDSpMn3SDk23uLJ4cgO995aFPP8CyMc+HxZLaLhIPSfLdhecyfpw7zXSFm
-	 PDiQJFpqvwU6iBr7Dtx1Oj5SjC8x0YHT/zIQI4FvdfUzMsOtPEWsO3nyjM9aMVcvdAwge
-	 CmndvYyIMd9s0uhzKfXTMc18rr6c+E6MNOsa2QxSKODWqLCOr7ctfbx8vGu3TTCFGyg==
+	t=1797551298;
+	b=wya0Po2MFaijFjFJHPbroBIdY1Xx7jKLXig5w/Z5CWLN4lgQKKswLyvJ9rpFBjOVOpp3
+	 ewpxIP/AGQjz4xu7cRxYY7Ic0UL7Lqw67kJHTgGYx/tKLwIOGOi7O6Inw31SS6vTZXC5I
+	 0M+4cdrM0HDJWndPUKYRxPk/a4wj3KKsClWGpDEop9iSKFDc1KgAkwcEH/mAche/6YCPv
+	 IAz0vM/rofpnS3ggRArILEb+GWEPmSUXG36h/zmkuM5zPJFoEJKBVEthTwdEz8wvRdBnm
+	 NO1irFEC+u+xkCOiO047XQqC65ME4QA8ZRIQvEiScaZ+xX9l8uOEczZYgdMBl2Z3bTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551298;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version;
-	bh=LUaqJJnuOU7Qb0yFk/+d8WnF66isPUrGHbIQ8hpaw2w=;
-	b=RDrrBIM3q2Z2toMrQ2dd1tnnwZI8PWQHgVrekVXSIul7Im8KY9J0goptMkbmsv6TLLpf
-	 ug6n0+AKwVOqoffxmUTw6obxE1KA6EegCVXEfzo8GeUzHsA0g6xxlrR+aVglMf/NxfFLL
-	 hVD3m7eHC7bUfYIb/6ThYGKZJcyEsAvA/xJ7YRt5WCHrX5UX82Kj36n3pvyXTF0+JrFZm
-	 /+eelYOWCW8poQJcGnJdXSksDnDgFoabcCYf3ECeBFGZLKLEAAckOAZw99KAZI5tzmZfx
-	 7A+aiWKeAPeSQh4oNqqXugfaOUVHz27vaoBtsjqHNRhwGOxfyH9zpvuh6OUweN9yFAg==
+	bh=zNT8lE+MpCB8AWDrOOvIhfNVTzAsgOSM0LhSDQSTUuc=;
+	b=LdAg70jCUtwdQKjgH3YnsfWM6gtqJmlWByzdUBZhlGeS9+UCghcvLlxBzuWuSmo+2bA9
+	 WUmsePLLAhSUnwJ+XRa9fyJhVNX6SkCbV9yluvEA4tbZcsB9Kl2JwD+cWZtQMYtHyoPW+
+	 adAuuDwmUatKcnS8iWMJo4MIN5CvECzG14tRsKAzQBOxxCaXc+fWiXG/mB0dgM9fsEkeO
+	 2j270R77Lp7La/9v4TEqSvoaSa0v6St/aL0IKh8/2eqdbXjx27W4TCEcUA355xIYJxtEk
+	 zYAz7DJT1933GSKXSGfmqHYdpP6hnnQRMu42OiJg4tNpIEpMcwdCAkofle59mxII3oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=jDUA37cQ;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=D8A6hh5I;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C08A606A6B7;
-	Thu, 17 Dec 2026 23:48:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C08A606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83289606A338;
+	Thu, 17 Dec 2026 23:48:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83289606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=jDUA37cQ
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHMMU8n450724;
-	Thu, 17 Dec 2026 15:48:00 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=D8A6hh5I
+Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHMMXId1847388;
+	Thu, 17 Dec 2026 15:47:44 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=LUaqJJnuOU7Qb0yFk/+d8WnF66isPUrGHbIQ8
-	hpaw2w=; b=jDUA37cQ2TWQcqwSPrnQD4fy57E3FAii2De4rvF5+62xjAAJatOr3
-	Gz3lVw8aKBlH2FolZQo6uv7ZlK8NFRaV1mBOzZQ8Srpqoat+eGSC+vRUmT6Rd+ql
-	uzGHGQnFCaT1Eti7+n5lLVUE1nc20ty8rgvLI8B9Er6vjJUGfNhGmPdaxxdQl16i
-	jpzREP0WwdDL3a7uB4Q+H8FVdz6rcGAqkUrfkPTZwIVFhfx6gJIm6diObKCsyDbc
-	5CKl4OKSfliPP+OAHnpP+5gbPzgPRZ/Glek72AN0uo+CwBivhpiHttSGVq49Aiut
-	DaHrX+z/faElopE+4whoAAS6jVPgTahsQ==
+	pps82601-s2048-2026-q3; bh=zNT8lE+MpCB8AWDrOOvIhfNVTzAsgOSM0LhSD
+	QSTUuc=; b=D8A6hh5IL8rNikQVxPf1QqKF1BblQfSO72BUukdvl8/TCqfGMfW/7
+	9XIwpSuxlt+pFtKbGRPZ/Vk21iJ1BGqGkvez9Ivod0+fDwAW/HxS3nr2Z4+0lKkr
+	7eX2udUQClGplX0TK4gpSlh4ghmOAn3IDAX+Jfmqv/awI2X2j0WI8IcWk9GP3D+5
+	SmvmoVqd0+n/beAXB8DIWcoiPmlCTIaszJ8N12RWKFREbFzNYWHQ7tXPLcEPeqY8
+	A4DOm5eXrKDRZl9CiuITdFu4lkLDYc6zTD2A1ZsrKTTHCjaeWwxxxcslN8mZ9PmH
+	EoVVvT8UvyPiUjGbgRr0nkKrXI7v1yrAQ==
 Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jmcncdkc1-1
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkyav2fvd-2
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 17 Dec 2026 15:47:59 -0800 (PST)
-Received: from localhost (2620:10d:c0a9:76::238a) by mail.thefacebook.com
- (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
+	Thu, 17 Dec 2026 15:47:43 -0800 (PST)
+Received: from localhost (2620:10d:c0a9:76::dac1) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Thu, 17 Dec
- 2026 23:47:59 +0000
+ 2026 23:47:43 +0000
 From: Todd Freed <toddfreed@meta.com>
 To: <netdev@vger.kernel.org>
 CC: "David S. Miller" <davem@davemloft.net>,
@@ -104,9 +104,9 @@ CC: "David S. Miller" <davem@davemloft.net>,
         Hangbin Liu
 	<hangbin.liu@linux.dev>,
         Alexandre Cassen <acassen@corp.free.fr>
-Subject: [PATCH net-next v5 11/12] selftests: drv-net: psp: test socket-less associations
-Date: Thu, 17 Dec 2026 15:47:17 -0800
-Message-ID: <20261217234735.3362754-11-toddfreed@meta.com>
+Subject: [PATCH net-next v5 06/12] net/sched: limit PSP offload to opted-in drivers
+Date: Thu, 17 Dec 2026 15:47:12 -0800
+Message-ID: <20261217234735.3362754-6-toddfreed@meta.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
 References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
@@ -121,170 +121,464 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfXzcADmOl3oeUU
- 5hzJ6MdDOtCS7CO9A7JpnSR+POkCFqKMcmozA7LXcGomhz0F+KkP2tyQRyD0DN0nV4Shojk0Zkc
- TvxZLENbcrWBMPnyflR/CAiCKgES0koz4b6kuWYZbRoVdnZx+QGRtoJ76vajW4RU3vNJV4uVw2g
- WE0Y34owrYyF5vI//hZ4uSXCrh7ri/PfrNkDuCc6qEPfKlDvFJxSzZkvZ5KmBA9Iv03MGZ7NXvE
- yjuBsdBNpDUvnVSNsZ/EgWuzlt5+YRZhlU/uTR0/q1MeQQB1Cl6Wo3ygUKy7Yq81y+L1sTHskz1
- OmTelSsKcVKKmsk/AoIj4FtzOwLDFOm6vBdujsv1hk7qjCfmdYfUMUX2GNo2cMuHwYLP3ItG4qM
- MNYvQ8qbMTHwTM1qTLs4A0P7hNaGxW5DsDKKs2Kz1yi/VYXS+ZWndw4xv5mm1NPJ+0MkM05y7GE
- +2GsNGvIzO8YvmWt5CQ==
-X-Proofpoint-GUID: N4EuD-h37rtDQSDSI8-59VFW-EOcTZqV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfX/zmhUxgYGvFz
- 2cpDsk07EndYolv+tnhVRRNek8j3Hyzl/JtJHZonjqGPfoY6hrXhfnTc28j6cb69bAPSuZnxpPz
- 32x6K35nUor4E3sl9uRjRXhT9paZpTo=
-X-Proofpoint-ORIG-GUID: N4EuD-h37rtDQSDSI8-59VFW-EOcTZqV
-X-Authority-Analysis: v=2.4 cv=GfaCDgXL c=1 sm=1 tr=0 ts=6b2474b0 cx=c_pps
+X-Proofpoint-ORIG-GUID: -f8LarBd7vPsvJ0n6lYsqLpkWHAoK_Ub
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfXw9CIwdHPqGkJ
+ 468B2J2Sfi3+mEYfbXx2BoZHF++6QOSBy7xn8WKrdjasQrny+WzxJaIKn+Jm6DPjcMGJ2mzlOxS
+ VnPoFuHsjw/ykPVRd32ao7f0pwSNbBq/sW8S1jX/KD7e1+pRPmP9MLrNvoMjjMnoXjb4ozYWF+v
+ zZ47I088NdUpgp9v/FxKLrKA3xFanKWeDIFNzhUzBHjF4PhFupUPNwx69MvJuvsvEJuGr6SyhjD
+ VNcuRYXqrjnZyUg1fwjcB6AVGYmUSFoqRwHD+9dJH+ROeOd1aFC2NJDD4UTpc/9anN7LHMdTJkp
+ vpljx6UZdYz6k8R/qL4zItJsPNva3J9Xf1pC/NmKCHs+AYbHB4F7HAMmv2rAPor8Jx7FgCXNcrM
+ lfdUSeSubwIt+Dn18z32Su641HotVg2RYhZsi4it/Ilz3tpxC9vQAnHkNkSMgtNyCwyUm2dQ4/G
+ vLKdySRPVqay+KdK/8Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfXz3/kHUvSDaV5
+ m09UFUiiIcxj7WjA8GwSVQZILXpvohU/31aJFjGwyJ1aG/wCh6AsJE0rxyZsh5x7OCO/C3Q3e69
+ 5UbKBrZdbc0v/n+yBQiyk3Z4MA6S050=
+X-Proofpoint-GUID: -f8LarBd7vPsvJ0n6lYsqLpkWHAoK_Ub
+X-Authority-Analysis: v=2.4 cv=APblVvzv c=1 sm=1 tr=0 ts=6b24749f cx=c_pps
  a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=kkcUborcUVj0H7zxAXTl:22 a=VabnemYjAAAA:8 a=BXZmcRn5WBKURdvvFbsA:9
+ a=PAz_-FQ8hEVmOPYdF0yf:22 a=VabnemYjAAAA:8 a=ftUvXSiwVGT2JbwRVjsA:9
  a=gKebqoRLp9LExxC7YDUY:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
 
-Test the netlink commands of socket-less PSP, on netdevsim or a PSP
-capable device:
+Some drivers offload rules without checking which keys they use, or
+skip actions they don't know. Such drivers would offload a rule with
+PSP matches or actions incorrectly, e.g. implement a rule with psp
+encap as a plain redirect and send packets in clear text.
 
-  assoc_sockless_basic      rx-spi-alloc returns an SPI and key and the
-                            key rotations, and keeps no state; assoc-add
-                            adds a Tx association, which assoc-get
-                            reports, without its key; assoc-del deletes
-                            it
-  assoc_sockless_rotations  rx-spi-alloc reports each key rotation, and
-                            Tx associations don't become stale
-  assoc_sockless_bad        a PSP device which doesn't exist, a key of
-                            the wrong size for the version, and a missing
-                            key are rejected
+Make PSP support opt-in. Today no drivers offload rules with PSP matches
+or actions, so there's no backwards compatibility concern. To opt in, a
+driver which handles the PSP matches and actions, offloading them or
+rejecting the rule, sets psp_offload in the flow_block_offload when it
+binds a block.
+
+Right after the driver's call, the core records psp_offload on the
+callbacks which the driver added (flow_block_cb.psp_ok), and resets it,
+since the drivers of an indirect block share it. This includes an
+indirect driver which registers after the block was created
+(existing_qdiscs_register()).
+
+A rule which uses PSP is only given to the callbacks with psp_ok. With
+skip_sw, it is rejected if the block has any callback without psp_ok;
+tc_setup_cb_add() now takes an extack to say why. When a block's rules
+are replayed to a callback which binds or unbinds, rules which use PSP
+are skipped for a callback without psp_ok, and with skip_sw, the bind
+fails.
+
+Flower passes whether a rule has PSP matches; the other classifiers
+have none and pass false. The psp action is added to that check by the
+patch which makes it offloadable. No driver opts in yet, so rules with
+PSP matches behave as before: with skip_sw they are rejected, otherwise
+they run in software.
 
 Signed-off-by: Todd Freed <toddfreed@meta.com>
 ---
- tools/testing/selftests/drivers/net/psp.py | 112 +++++++++++++++++++++
- 1 file changed, 112 insertions(+)
+ include/net/flow_offload.h |  8 ++++++
+ include/net/pkt_cls.h      |  5 ++--
+ include/net/sch_generic.h  |  1 +
+ net/core/flow_offload.c    | 21 ++++++++++++++
+ net/sched/cls_api.c        | 56 ++++++++++++++++++++++++++++++++------
+ net/sched/cls_bpf.c        |  7 +++--
+ net/sched/cls_flower.c     | 24 ++++++++--------
+ net/sched/cls_matchall.c   |  6 ++--
+ net/sched/cls_u32.c        |  4 +--
+ 9 files changed, 103 insertions(+), 29 deletions(-)
 
-diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
-index 36645b06c996..5a39fc911270 100755
---- a/tools/testing/selftests/drivers/net/psp.py
-+++ b/tools/testing/selftests/drivers/net/psp.py
-@@ -1636,6 +1636,118 @@ def _setup_psp_attributes(cfg):
+diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
+index 70a02ee14308..84478b158221 100644
+--- a/include/net/flow_offload.h
++++ b/include/net/flow_offload.h
+@@ -592,6 +592,11 @@ struct flow_block_offload {
+ 	enum flow_block_binder_type binder_type;
+ 	bool block_shared;
+ 	bool unlocked_driver_cb;
++	/* Set by a driver which handles the PSP matches and actions, when it
++	 * binds a block: it offloads them, or rejects the rule. Rules which use
++	 * them are only given to its callbacks (flow_block_cb.psp_ok).
++	 */
++	bool psp_offload;
+ 	struct net *net;
+ 	struct flow_block *block;
+ 	struct list_head cb_list;
+@@ -626,6 +631,7 @@ struct flow_block_cb {
+ 	void			(*release)(void *cb_priv);
+ 	struct flow_block_indr	indr;
+ 	unsigned int		refcnt;
++	bool			psp_ok;	/* its driver set psp_offload */
+ };
  
+ struct flow_block_cb *flow_block_cb_alloc(flow_setup_cb_t *cb,
+@@ -640,6 +646,8 @@ struct flow_block_cb *flow_indr_block_cb_alloc(flow_setup_cb_t *cb,
+ 					       void *indr_cb_priv,
+ 					       void (*cleanup)(struct flow_block_cb *block_cb));
+ void flow_block_cb_free(struct flow_block_cb *block_cb);
++void flow_block_cb_psp_ok(struct flow_block_offload *bo,
++			  struct list_head *prev);
  
+ struct flow_block_cb *flow_block_cb_lookup(struct flow_block *block,
+ 					   flow_setup_cb_t *cb, void *cb_ident);
+diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
+index 9382405b2bab..94ea06b37f68 100644
+--- a/include/net/pkt_cls.h
++++ b/include/net/pkt_cls.h
+@@ -606,7 +606,8 @@ int tc_setup_cb_call(struct tcf_block *block, enum tc_setup_type type,
+ 		     void *type_data, bool err_stop, bool rtnl_held);
+ int tc_setup_cb_add(struct tcf_block *block, struct tcf_proto *tp,
+ 		    enum tc_setup_type type, void *type_data, bool err_stop,
+-		    u32 *flags, unsigned int *in_hw_count, bool rtnl_held);
++		    bool psp, u32 *flags, unsigned int *in_hw_count,
++		    bool rtnl_held, struct netlink_ext_ack *extack);
+ int tc_setup_cb_replace(struct tcf_block *block, struct tcf_proto *tp,
+ 			enum tc_setup_type type, void *type_data, bool err_stop,
+ 			u32 *old_flags, unsigned int *old_in_hw_count,
+@@ -616,7 +617,7 @@ int tc_setup_cb_destroy(struct tcf_block *block, struct tcf_proto *tp,
+ 			enum tc_setup_type type, void *type_data, bool err_stop,
+ 			u32 *flags, unsigned int *in_hw_count, bool rtnl_held);
+ int tc_setup_cb_reoffload(struct tcf_block *block, struct tcf_proto *tp,
+-			  bool add, flow_setup_cb_t *cb,
++			  bool add, bool psp, flow_setup_cb_t *cb,
+ 			  enum tc_setup_type type, void *type_data,
+ 			  void *cb_priv, u32 *flags, unsigned int *in_hw_count);
+ unsigned int tcf_exts_num_actions(struct tcf_exts *exts);
+diff --git a/include/net/sch_generic.h b/include/net/sch_generic.h
+index 1acaadb3e2cf..672aff4e37a1 100644
+--- a/include/net/sch_generic.h
++++ b/include/net/sch_generic.h
+@@ -503,6 +503,7 @@ struct tcf_block {
+ 	atomic_t offloadcnt; /* Number of oddloaded filters */
+ 	unsigned int nooffloaddevcnt; /* Number of devs unable to do offload */
+ 	unsigned int lockeddevcnt; /* Number of devs that require rtnl lock. */
++	bool playback_psp_ok; /* psp_ok of the callback being replayed to */
+ 	struct {
+ 		struct tcf_chain *chain;
+ 		struct list_head filter_chain_list;
+diff --git a/net/core/flow_offload.c b/net/core/flow_offload.c
+index 5071d7fe6ce2..45a8354fd956 100644
+--- a/net/core/flow_offload.c
++++ b/net/core/flow_offload.c
+@@ -284,6 +284,22 @@ void flow_block_cb_free(struct flow_block_cb *block_cb)
+ }
+ EXPORT_SYMBOL(flow_block_cb_free);
  
-+#
-+# Socket-less associations
-+#
++/* Records on the callbacks which a driver added to @bo after @prev, when it
++ * bound a block, whether it handles PSP. Resets @bo->psp_offload: the drivers
++ * of an indirect block share @bo.
++ */
++void flow_block_cb_psp_ok(struct flow_block_offload *bo,
++			  struct list_head *prev)
++{
++	struct flow_block_cb *block_cb;
 +
-+def _assoc_del(cfg, assoc_id):
-+    """ Delete a socket-less assoc, unless the test already did """
-+    try:
-+        cfg.pspnl.assoc_del({"id": assoc_id})
-+    except NlError as e:
-+        if e.nl_msg.error != -errno.ENOENT:
-+            raise
++	block_cb = list_entry(prev, struct flow_block_cb, list);
++	if (bo->command == FLOW_BLOCK_BIND)
++		list_for_each_entry_continue(block_cb, &bo->cb_list, list)
++			block_cb->psp_ok = bo->psp_offload;
++	bo->psp_offload = false;
++}
 +
-+
-+def _sockless_assocs(cfg, version=0):
-+    """ Allocate an Rx SPI and add a Tx assoc with its key """
-+    rx = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
-+                                 "version": version})
-+    tx = cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id,
-+                              "version": version,
-+                              "tx-key": rx['rx-key']})
-+    defer(_assoc_del, cfg, tx['id'])
-+    return rx, tx
-+
-+
-+def assoc_sockless_basic(cfg):
-+    """ Test socket-less Rx SPIs and Tx associations """
-+    _init_psp_dev(cfg)
-+    _require_version(cfg, 0)
-+
-+    before = [x['id'] for x in cfg.pspnl.assoc_get({}, dump=True)]
-+    rx, tx = _sockless_assocs(cfg)
-+    ksft_eq(rx['dev-id'], cfg.psp_dev_id)
-+    ksft_gt(rx['rx-key']['spi'], 0)
-+    ksft_eq(len(rx['rx-key']['key']), 16)
-+    ksft_eq(rx['key-rotations'], _get_stat(cfg, 'key-rotations'))
-+    ksft_eq(tx['dev-id'], cfg.psp_dev_id)
-+    # The kernel keeps no state for an Rx SPI: only the Tx assoc is new
-+    ids = [x['id'] for x in cfg.pspnl.assoc_get({}, dump=True)]
-+    ksft_eq(sorted(ids), sorted(before + [tx['id']]))
-+
-+    # Only the SPI is ever reported, never the key
-+    version = cfg.pspnl.consts["version"].entries_by_val[0].name
-+    assoc = cfg.pspnl.assoc_get({"id": tx['id']})
-+    ksft_eq(assoc['dev-id'], cfg.psp_dev_id)
-+    ksft_eq(assoc['version'], version)
-+    ksft_eq(assoc['tx-key'], {'spi': rx['rx-key']['spi']})
-+    ksft_true('rx-key' not in assoc)
-+
-+    cfg.pspnl.assoc_del({"id": tx['id']})
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.assoc_get({"id": tx['id']})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.ENOENT)
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.assoc_del({"id": tx['id']})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.ENOENT)
-+
-+
-+def assoc_sockless_rotations(cfg):
-+    """ Test rx-spi-alloc reports the key rotations, Tx assocs survive them """
-+    _init_psp_dev(cfg)
-+    _require_version(cfg, 0)
-+
-+    # Make the associations left by earlier tests (e.g. of time-wait
-+    # sockets) stale, so that stale-events only counts ours below
-+    for _ in range(2):
-+        cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
-+
-+    rx, tx = _sockless_assocs(cfg)
-+    rotations = _get_stat(cfg, 'key-rotations')
-+    stales = _get_stat(cfg, 'stale-events')
-+    ksft_eq(rx['key-rotations'], rotations)
-+    for i in range(2):
-+        cfg.pspnl.key_rotate({"id": cfg.psp_dev_id})
-+        new = cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id,
-+                                      "version": 0})
-+        ksft_eq(new['key-rotations'], rotations + i + 1)
-+    # A Tx assoc holds the peer's key, which the device key rotation
-+    # doesn't affect: it doesn't become stale
-+    ksft_eq(_get_stat(cfg, 'stale-events'), stales)
-+    assoc = cfg.pspnl.assoc_get({"id": tx['id']})
-+    ksft_eq(assoc['tx-key'], {'spi': rx['rx-key']['spi']})
-+
-+
-+def assoc_sockless_bad(cfg):
-+    """ Test socket-less associations with bad arguments """
-+    _init_psp_dev(cfg)
-+    _require_version(cfg, 0)
-+
-+    # PSP device IDs are 16 bit: this one can't exist
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.rx_spi_alloc({"dev-id": cfg.psp_dev_id + 1234567,
-+                                "version": 0})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.ENODEV)
-+
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id + 1234567,
-+                             "version": 0,
-+                             "tx-key": {"spi": 1, "key": b'\0' * 16}})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.ENODEV)
-+
-+    # Key of the wrong size for the version
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id,
-+                             "version": 0,
-+                             "tx-key": {"spi": 1, "key": b'\0' * 32}})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.EINVAL)
-+
-+    with ksft_raises(NlError) as cm:
-+        cfg.pspnl.assoc_add({"dev-id": cfg.psp_dev_id, "version": 0})
-+    ksft_eq(cm.exception.nl_msg.error, -errno.EINVAL)
-+
-+
- def main() -> None:
-     """ Ksft boiler plate main """
+ struct flow_block_cb *flow_block_cb_lookup(struct flow_block *block,
+ 					   flow_setup_cb_t *cb, void *cb_ident)
+ {
+@@ -423,6 +439,7 @@ static void existing_qdiscs_register(flow_indr_block_bind_cb_t *cb, void *cb_pri
+ 		bo.binder_type = cur->binder_type;
+ 		INIT_LIST_HEAD(&bo.cb_list);
+ 		cb(cur->dev, cur->sch, cb_priv, cur->type, &bo, cur->data, cur->cleanup);
++		flow_block_cb_psp_ok(&bo, &bo.cb_list);
+ 		list_splice(&bo.cb_list, cur->cb_list);
+ 	}
+ }
+@@ -618,9 +635,13 @@ int flow_indr_dev_setup_offload(struct net_device *dev,	struct Qdisc *sch,
+ 	}
  
+ 	list_for_each_entry(this, &flow_block_indr_dev_list, list) {
++		struct list_head *prev = bo ? bo->cb_list.prev : NULL;
++
+ 		err = this->cb(dev, sch, this->cb_priv, type, bo, data, cleanup);
+ 		if (!err)
+ 			count++;
++		if (bo)
++			flow_block_cb_psp_ok(bo, prev);
+ 	}
+ 
+ 	mutex_unlock(&flow_indr_block_lock);
+diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
+index deea46ff4ad1..1805f80e9855 100644
+--- a/net/sched/cls_api.c
++++ b/net/sched/cls_api.c
+@@ -856,6 +856,7 @@ static int tcf_block_offload_cmd(struct tcf_block *block,
+ 				NL_SET_ERR_MSG(extack, "Driver ndo_setup_tc failed");
+ 			return err;
+ 		}
++		flow_block_cb_psp_ok(&bo, &bo.cb_list);
+ 
+ 		return tcf_block_setup(block, &bo);
+ 	}
+@@ -1647,6 +1648,7 @@ static int tcf_block_bind(struct tcf_block *block,
+ 	lockdep_assert_held(&block->cb_lock);
+ 
+ 	list_for_each_entry(block_cb, &bo->cb_list, list) {
++		block->playback_psp_ok = block_cb->psp_ok;
+ 		err = tcf_block_playback_offloads(block, block_cb->cb,
+ 						  block_cb->cb_priv, true,
+ 						  tcf_block_offload_in_use(block),
+@@ -1667,6 +1669,7 @@ static int tcf_block_bind(struct tcf_block *block,
+ 		list_del(&block_cb->driver_list);
+ 		if (i-- > 0) {
+ 			list_del(&block_cb->list);
++			block->playback_psp_ok = block_cb->psp_ok;
+ 			tcf_block_playback_offloads(block, block_cb->cb,
+ 						    block_cb->cb_priv, false,
+ 						    tcf_block_offload_in_use(block),
+@@ -1688,6 +1691,7 @@ static void tcf_block_unbind(struct tcf_block *block,
+ 	lockdep_assert_held(&block->cb_lock);
+ 
+ 	list_for_each_entry_safe(block_cb, next, &bo->cb_list, list) {
++		block->playback_psp_ok = block_cb->psp_ok;
+ 		tcf_block_playback_offloads(block, block_cb->cb,
+ 					    block_cb->cb_priv, false,
+ 					    tcf_block_offload_in_use(block),
+@@ -3654,15 +3658,32 @@ tc_cls_offload_cnt_reset(struct tcf_block *block, struct tcf_proto *tp,
+ 	spin_unlock(&tp->lock);
+ }
+ 
++/* All the callbacks of @block are of drivers which handle PSP */
++static bool tcf_block_psp_ok(struct tcf_block *block)
++{
++	struct flow_block_cb *block_cb;
++
++	list_for_each_entry(block_cb, &block->flow_block.cb_list, list)
++		if (!block_cb->psp_ok)
++			return false;
++	return true;
++}
++
+ static int
+ __tc_setup_cb_call(struct tcf_block *block, enum tc_setup_type type,
+-		   void *type_data, bool err_stop)
++		   void *type_data, bool err_stop, bool psp)
+ {
+ 	struct flow_block_cb *block_cb;
+ 	int ok_count = 0;
+ 	int err;
+ 
+ 	list_for_each_entry(block_cb, &block->flow_block.cb_list, list) {
++		/* Some drivers offload a rule without the matches and actions
++		 * they don't know: a rule which uses PSP only goes to those
++		 * which handle it
++		 */
++		if (psp && !block_cb->psp_ok)
++			continue;
+ 		err = block_cb->cb(type, type_data, block_cb->cb_priv);
+ 		if (err) {
+ 			if (err_stop)
+@@ -3694,7 +3715,7 @@ int tc_setup_cb_call(struct tcf_block *block, enum tc_setup_type type,
+ 		goto retry;
+ 	}
+ 
+-	ok_count = __tc_setup_cb_call(block, type, type_data, err_stop);
++	ok_count = __tc_setup_cb_call(block, type, type_data, err_stop, false);
+ 
+ 	up_read(&block->cb_lock);
+ 	if (take_rtnl)
+@@ -3711,7 +3732,8 @@ EXPORT_SYMBOL(tc_setup_cb_call);
+ 
+ int tc_setup_cb_add(struct tcf_block *block, struct tcf_proto *tp,
+ 		    enum tc_setup_type type, void *type_data, bool err_stop,
+-		    u32 *flags, unsigned int *in_hw_count, bool rtnl_held)
++		    bool psp, u32 *flags, unsigned int *in_hw_count,
++		    bool rtnl_held, struct netlink_ext_ack *extack)
+ {
+ 	bool take_rtnl = READ_ONCE(block->lockeddevcnt) && !rtnl_held;
+ 	int ok_count;
+@@ -3736,7 +3758,15 @@ int tc_setup_cb_add(struct tcf_block *block, struct tcf_proto *tp,
+ 		goto err_unlock;
+ 	}
+ 
+-	ok_count = __tc_setup_cb_call(block, type, type_data, err_stop);
++	/* With skip_sw, all the drivers of the block must take the rule */
++	if (psp && err_stop && !tcf_block_psp_ok(block)) {
++		NL_SET_ERR_MSG(extack,
++			       "PSP can't be offloaded to all the drivers of this block");
++		ok_count = -EOPNOTSUPP;
++		goto err_unlock;
++	}
++
++	ok_count = __tc_setup_cb_call(block, type, type_data, err_stop, psp);
+ 	if (ok_count < 0)
+ 		goto err_unlock;
+ 
+@@ -3792,7 +3822,7 @@ int tc_setup_cb_replace(struct tcf_block *block, struct tcf_proto *tp,
+ 	if (tp->ops->hw_del)
+ 		tp->ops->hw_del(tp, type_data);
+ 
+-	ok_count = __tc_setup_cb_call(block, type, type_data, err_stop);
++	ok_count = __tc_setup_cb_call(block, type, type_data, err_stop, false);
+ 	if (ok_count < 0)
+ 		goto err_unlock;
+ 
+@@ -3834,7 +3864,7 @@ int tc_setup_cb_destroy(struct tcf_block *block, struct tcf_proto *tp,
+ 		goto retry;
+ 	}
+ 
+-	ok_count = __tc_setup_cb_call(block, type, type_data, err_stop);
++	ok_count = __tc_setup_cb_call(block, type, type_data, err_stop, false);
+ 
+ 	tc_cls_offload_cnt_reset(block, tp, in_hw_count, flags);
+ 	if (tp->ops->hw_del)
+@@ -3848,11 +3878,21 @@ int tc_setup_cb_destroy(struct tcf_block *block, struct tcf_proto *tp,
+ EXPORT_SYMBOL(tc_setup_cb_destroy);
+ 
+ int tc_setup_cb_reoffload(struct tcf_block *block, struct tcf_proto *tp,
+-			  bool add, flow_setup_cb_t *cb,
++			  bool add, bool psp, flow_setup_cb_t *cb,
+ 			  enum tc_setup_type type, void *type_data,
+ 			  void *cb_priv, u32 *flags, unsigned int *in_hw_count)
+ {
+-	int err = cb(type, type_data, cb_priv);
++	int err;
++
++	/* A rule which uses PSP is never given to the callback of a driver
++	 * which doesn't handle PSP, nor removed from it: the playback which
++	 * calls this sets the callback's psp_ok. With skip_sw, that callback
++	 * can't join the block.
++	 */
++	if (psp && !block->playback_psp_ok)
++		return add && tc_skip_sw(*flags) ? -EOPNOTSUPP : 0;
++
++	err = cb(type, type_data, cb_priv);
+ 
+ 	if (err) {
+ 		if (add && tc_skip_sw(*flags))
+diff --git a/net/sched/cls_bpf.c b/net/sched/cls_bpf.c
+index 3aa9978bd050..09adcdedb0d1 100644
+--- a/net/sched/cls_bpf.c
++++ b/net/sched/cls_bpf.c
+@@ -170,8 +170,8 @@ static int cls_bpf_offload_cmd(struct tcf_proto *tp, struct cls_bpf_prog *prog,
+ 					  true);
+ 	else if (prog)
+ 		err = tc_setup_cb_add(block, tp, TC_SETUP_CLSBPF, &cls_bpf,
+-				      skip_sw, &prog->gen_flags,
+-				      &prog->in_hw_count, true);
++				      skip_sw, false, &prog->gen_flags,
++				      &prog->in_hw_count, true, extack);
+ 	else
+ 		err = tc_setup_cb_destroy(block, tp, TC_SETUP_CLSBPF, &cls_bpf,
+ 					  skip_sw, &oldprog->gen_flags,
+@@ -706,7 +706,8 @@ static int cls_bpf_reoffload(struct tcf_proto *tp, bool add, flow_setup_cb_t *cb
+ 		cls_bpf.name = prog->bpf_name;
+ 		cls_bpf.exts_integrated = prog->exts_integrated;
+ 
+-		err = tc_setup_cb_reoffload(block, tp, add, cb, TC_SETUP_CLSBPF,
++		err = tc_setup_cb_reoffload(block, tp, add, false, cb,
++					    TC_SETUP_CLSBPF,
+ 					    &cls_bpf, cb_priv, &prog->gen_flags,
+ 					    &prog->in_hw_count);
+ 		if (err)
+diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+index 744efd01e77f..deab65ffcb4f 100644
+--- a/net/sched/cls_flower.c
++++ b/net/sched/cls_flower.c
+@@ -459,6 +459,12 @@ static void fl_hw_destroy_filter(struct tcf_proto *tp, struct cls_fl_filter *f,
+ 
+ }
+ 
++/* Whether a rule needs drivers which handle PSP to be offloaded */
++static bool fl_rule_uses_psp(const struct flow_rule *rule)
++{
++	return flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_PSP);
++}
++
+ static int fl_hw_replace_filter(struct tcf_proto *tp,
+ 				struct cls_fl_filter *f, bool rtnl_held,
+ 				struct netlink_ext_ack *extack)
+@@ -467,16 +473,7 @@ static int fl_hw_replace_filter(struct tcf_proto *tp,
+ 	struct flow_cls_offload cls_flower = {};
+ 	bool skip_sw = tc_skip_sw(f->flags);
+ 	int err = 0;
+-
+-	/* No driver offloads the PSP matches yet, and some offload a rule
+-	 * without checking which keys it uses: it would match without them
+-	 */
+-	if (dissector_uses_key(&f->mask->dissector, FLOW_DISSECTOR_KEY_PSP)) {
+-		if (!skip_sw)
+-			return 0;
+-		NL_SET_ERR_MSG_MOD(extack, "PSP matches can't be offloaded");
+-		return -EOPNOTSUPP;
+-	}
++	bool psp;
+ 
+ 	cls_flower.rule = flow_rule_alloc(tcf_exts_num_actions(&f->exts));
+ 	if (!cls_flower.rule)
+@@ -498,8 +495,10 @@ static int fl_hw_replace_filter(struct tcf_proto *tp,
+ 		return skip_sw ? err : 0;
+ 	}
+ 
++	psp = fl_rule_uses_psp(cls_flower.rule);
+ 	err = tc_setup_cb_add(block, tp, TC_SETUP_CLSFLOWER, &cls_flower,
+-			      skip_sw, &f->flags, &f->in_hw_count, rtnl_held);
++			      skip_sw, psp, &f->flags, &f->in_hw_count,
++			      rtnl_held, extack);
+ 	tc_cleanup_offload_action(&cls_flower.rule->action);
+ 	kfree(cls_flower.rule);
+ 
+@@ -2813,7 +2812,8 @@ static int fl_reoffload(struct tcf_proto *tp, bool add, flow_setup_cb_t *cb,
+ 
+ 		cls_flower.classid = f->res.classid;
+ 
+-		err = tc_setup_cb_reoffload(block, tp, add, cb,
++		err = tc_setup_cb_reoffload(block, tp, add,
++					    fl_rule_uses_psp(cls_flower.rule), cb,
+ 					    TC_SETUP_CLSFLOWER, &cls_flower,
+ 					    cb_priv, &f->flags,
+ 					    &f->in_hw_count);
+diff --git a/net/sched/cls_matchall.c b/net/sched/cls_matchall.c
+index 52be7660b682..b0ad1c4017e7 100644
+--- a/net/sched/cls_matchall.c
++++ b/net/sched/cls_matchall.c
+@@ -109,7 +109,8 @@ static int mall_replace_hw_filter(struct tcf_proto *tp,
+ 	}
+ 
+ 	err = tc_setup_cb_add(block, tp, TC_SETUP_CLSMATCHALL, &cls_mall,
+-			      skip_sw, &head->flags, &head->in_hw_count, true);
++			      skip_sw, false, &head->flags, &head->in_hw_count,
++			      true, extack);
+ 	tc_cleanup_offload_action(&cls_mall.rule->action);
+ 	kfree(cls_mall.rule);
+ 
+@@ -300,7 +301,8 @@ static int mall_reoffload(struct tcf_proto *tp, bool add, flow_setup_cb_t *cb,
+ 		return add && tc_skip_sw(head->flags) ? err : 0;
+ 	}
+ 
+-	err = tc_setup_cb_reoffload(block, tp, add, cb, TC_SETUP_CLSMATCHALL,
++	err = tc_setup_cb_reoffload(block, tp, add, false, cb,
++				    TC_SETUP_CLSMATCHALL,
+ 				    &cls_mall, cb_priv, &head->flags,
+ 				    &head->in_hw_count);
+ 	tc_cleanup_offload_action(&cls_mall.rule->action);
+diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
+index 2c1dd926f6c0..4b464b0ae16a 100644
+--- a/net/sched/cls_u32.c
++++ b/net/sched/cls_u32.c
+@@ -575,7 +575,7 @@ static int u32_replace_hw_knode(struct tcf_proto *tp, struct tc_u_knode *n,
+ 		cls_u32.knode.link_handle = ht->handle;
+ 
+ 	err = tc_setup_cb_add(block, tp, TC_SETUP_CLSU32, &cls_u32, skip_sw,
+-			      &n->flags, &n->in_hw_count, true);
++			      false, &n->flags, &n->in_hw_count, true, extack);
+ 	if (err) {
+ 		if (new_handle)
+ 			u32_remove_hw_knode(tp, n, NULL);
+@@ -1318,7 +1318,7 @@ static int u32_reoffload_knode(struct tcf_proto *tp, struct tc_u_knode *n,
+ 			cls_u32.knode.link_handle = ht->handle;
+ 	}
+ 
+-	return tc_setup_cb_reoffload(block, tp, add, cb, TC_SETUP_CLSU32,
++	return tc_setup_cb_reoffload(block, tp, add, false, cb, TC_SETUP_CLSU32,
+ 				     &cls_u32, cb_priv, &n->flags,
+ 				     &n->in_hw_count);
+ }
 -- 
 2.53.1-Meta
 
