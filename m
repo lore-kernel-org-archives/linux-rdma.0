@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797494982;
-	b=d9VNyoHw51D3e8Jqk85bhNx0wYwp4LPOSkaE+HsXT4dTmJVhwDcIp2OxwIJGZPNP0/7u
-	 m4bSL3ZvA1Z8e9MREs0GoeC61601K//1ysnjnFNsqDb+qTmp9LKjzXfFX9vtAA9i07nGe
-	 qEN0ikiPS7FMqBjWOE8qZgo0FFjBoExAD3Ifrkpu9uBWCjbW3nbHfCj9fVcsaqmEoDggM
-	 KvoNtcqddjQDt0DOXbp2IQVOKu8osR9QTHTJXCslNtzS4ajAm+YzQ4Ua1HzBdsEYQgU1o
-	 huCZvQ6iDzuUNK32IE2Rh9LIJU+dQnHoWCW3ivw3negUjmcZaoUySksxJtzggFEBaXA==
+	t=1797495935;
+	b=VR8Y74nKj1a2Ne8LTobzp0tmKfsGCQIynFer9wcP17M0Mdf717wVdTnu4m+I9+Mheo9D
+	 eNZ/B2/9BqUqxPIoZuZgJYzqr8X+yJ+XdvXBPJ7xDgJQu+JvYIjM4qeNmiAj0qGhf0yyg
+	 3blBFJY15BWrwLFpbHEPMLP31Xs2hzk3aHnmvaY24e6raekCWQWDFpXS6K8mfuIWtbivd
+	 jnrLzYKn25ZDvszxGZW7X3hf3XhLOLBONl4BkTewA3Zm/ef++AwLudmPkZIZsKm35GUc8
+	 iZv8CzVFdnMKLz15zXFg/REKGmCtFkn0fFMod4lfTejs/Xhbwfm5QWlOf9dTGka6hZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495935;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
@@ -27,35 +27,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mWDShkd59acv6in/P8n/mrb2uP7fDDT77oMEwm+eWfg=;
-	b=xFuRntQ2zdkRkn1JsT0e/2mUUbSUJnbqOAKlcLJnL8xXKyyfiCiR9SKA4wQbeeEYhvML
-	 s6qhdaRXpJ8r85uUwUMfPRIX3oRETQUvqSZ98V7j2TbWnINCK202sh87K3oKd7n31KJUc
-	 hEuiy5GP44pDmLW3nfh8aXbrP0oDKaeMCXzRepvXwv9ywpV+HEvkxhOzb5q/Aw3f+DjyA
-	 0t1iz3Ta8NJz2WIm2Y0lazN3lYDp0k0QQ4XVJntCLxFbkkyO+dK+eNQdmm9EbLETEm0Ir
-	 oBmVI7Ja9tUIgKqzpDgBekImquh7RSCWCM1lN4ARQQgooelsY6shyZckW2V7do/4NUQ==
+	bh=8wbyqd21l/LT14Pc7w4+HoldTUZUUi6d2X8jqqO2dQI=;
+	b=EicdgSIEmyeaeV6SV/BgB9kbylF8R5f+50UZ/BH41MbPuLo4nm649wlY9WVaoD3sbuUU
+	 J2dCS7rRm+BDsWD6i7hAJqCXHD1RLjDut5c+IIIq5CRazzTJGLHUsV6DNQCloKqCHuuT8
+	 zacqTvbPP7HRj5klEKWvPKVbBtBDXBsnvaFmXhb6efkKXRumCAsLtOKCi3KRzgHilGnvr
+	 qPevlf24+UIpUFtFLyAxIJFGGWHyPLPa7ynXYxVQwU2jBnp/nJb/ZzKCVEtTwLEjxrc6c
+	 v6f4cxreM/xS0bS2vX+b9Htq6UQi1v59fMbLyCAUoUHCavzQJaT0gxFzl3vGsnFXBMA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LgTyVwE3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.52
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010052.outbound.protection.outlook.com [52.101.201.52])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iX357GJz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.41
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012041.outbound.protection.outlook.com [40.107.209.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F690606A31D;
-	Thu, 17 Dec 2026 08:09:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F690606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024F8606A31D;
+	Thu, 17 Dec 2026 08:25:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 024F8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LgTyVwE3
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iX357GJz
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vWEFvX31tf4wtwz5D4HjXtgCGwG0UoQTArzEasTQQZlW7ecoeWIUek3Pn1JHup4lJHBfEKKXuntjwGfPu+ELCrInEpblurTEMeCkJmww5QgBzbTmIZBWrjdsfR6WBn0mlxtbSyk65Bo+cllYLHybkuecvr2ZziEdlGS7s/SWY+t3s21DM0otOCiE2ySj0+nHI5R+xKhhathays5e8E+pWmJLS7vdM3JYLz/G5FdNOuCEWOlJQSYhxZjLVnq0ydpybxjeb7yilbGVAlpdtslR6BiSgrOxvfN8RWmFCA5HC7UriDDAEgr+rjWTq2SgTP3jB4rYr6wHLDZQaIOvpGuKag==
+ b=RzZkHdrpMaZrYaHtlW+E8GppqLOT84uN6R6kbv/kQ84OigFfYrMbgtV64YhfpsJU6OriByEwUCfFBWqwITVjYdU+98drKYuzsb3IeUgB3a/EFv6wpD+DK/mGBuex3dCIGBZajn3LQO6c+tUodnNBfvlLx11Hs2zFMrrbMhNch13hF6jEOhbtkPDY6ISy5dMtBYW6EztESIdl5pnfope4e3WO3K5V2dzRBRAvOkPvTjicUhULIyZ9VKDhSMehXQd/BGjNHnIDKtXP0eQSCkFMpzBSohxahtbvL7NKA9q2/EUaVEus60Ae2i9gKG7zq8qbcnA+y6rVvDBsb/f8c7E7oA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mWDShkd59acv6in/P8n/mrb2uP7fDDT77oMEwm+eWfg=;
- b=eTk7R1pSlDt+QuyTKtmgMwiMbwNRB+yEJ2VHYbHZat7BClNNbhLiQ6l5KzY6j67r+4fU77c/5pERfQ53d+kFk9yG4+MJ5RV/4J1zd/H+pwh3ZFQ+HR4pc/pDsDag1bnICjStf3GqZH1zJUrUXWhezvN14LaxGD2kqhK51mwQdLH7K3H7vo8RcoWrJ/snJXGzjqHB4etzra/rM2y/KE+ZP1+wYoRG2O2NicvsRnO8lzsVQXQrNYkndWf52iEMXmTNq8+89POZstcch/rH+vyKJ+8jTWZDS44yJRurUMw9MEAeLTgNcdYNV6HOlW8Kpc9fe2Hf+00u+MdrMGNA3DJ2JQ==
+ bh=8wbyqd21l/LT14Pc7w4+HoldTUZUUi6d2X8jqqO2dQI=;
+ b=dhX+Q+MK80cEEft+rkQ1cXi7+LOtUd5YgxLC37wBpXh3eB2hot+HcqSgvcyY3f3oaAPtOBR+/bEgN/fNm1FlT6S5YGENVFRO8fKmLts1pCZm/AeTuHhHHsSX3gofTx9AvV5GvTx+fbgmxNhoy1L1DSTT3XPJTLj4tQ8LcCdrmkvEbgnLYMJgOzj+dJ5Ait9wvqw/Z54tP2RQXPpAMtbYXC7X4OYqCPw5eYQYaoVLOXOuO96YQDbsi1U8nnbEWH5wazVP3LsnzgTbdXIyaD5S86xpfplA1JjcDXa/4/T015HFgLnyfr7Btc63+IQZqpMh6657vrFB8GsuR8iFVSoFYg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -63,18 +63,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mWDShkd59acv6in/P8n/mrb2uP7fDDT77oMEwm+eWfg=;
- b=LgTyVwE31NbSLIadpJswNH0a+hyG3g5ZqoUDZyzA0ODJA0w8UgiTBximfQPmIbcdHpbdy2lj+kF8ljXTX1h1INGW100UJcAUEps54ytqdSofchf+dUJhM862CqclmrO7H/bIp2rHDHzIiyQ37l1K7ClD6QiDH9kAL9LehAacGHkfAdP7ImJ0c7vMR99BAK2kbk51wEH7+PiY8asFo/S5ZB6eDrcDI94ER7P/xQ04le+mTCUC+bywNn7lOhvRQ2diGs0qCYOLMhrz4J6AvJTbktgJFC0kVjQo+WHpWk9CvJ4/OMMZvJHIx+/M76J7rkp3W5gkZXKEu1gcRqiOQTO/6Q==
-Received: from CY5PR15CA0202.namprd15.prod.outlook.com (2603:10b6:930:82::17)
- by MN6PR12MB8489.namprd12.prod.outlook.com (2603:10b6:208:474::10) with
+ bh=8wbyqd21l/LT14Pc7w4+HoldTUZUUi6d2X8jqqO2dQI=;
+ b=iX357GJzWrPKOX8s8eu/W3qtMTiAwE4bAdZzXr7TBQwAAXt2J91NehaKkjqo0y/V3/qBP7cnfRvh0IzwLsQHJgGrBDNH/NMUEIMRldu8/UnYY3mOcEU64hCPLKSel7HDTcBVpsYnMca7QQScvMamx1FC3JvDSiUvNHzWeri6iIPJifMn5aKy4PZCJrRaKJ3DhdhsAhX8DBbRIS5Of9EWeOhoCwYE//d0EEzA/hnmJxOrsfNMFBTprxBDtNFP1LDdqGCLlMvfZo198CqsoX/j4DVbjLeg1oAko08D6flAYuUJKdBMSYdKzGKXzZxKH9j/TqbcQZWtyM7n7J6+B+6InQ==
+Received: from CH5P222CA0017.NAMP222.PROD.OUTLOOK.COM (2603:10b6:610:1ee::21)
+ by SN7PR12MB7321.namprd12.prod.outlook.com (2603:10b6:806:298::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Thu, 17 Dec
- 2026 08:09:35 +0000
-Received: from CY7PEPF000000F1.namprd05.prod.outlook.com
- (2603:10b6:930:82:cafe::2b) by CY5PR15CA0202.outlook.office365.com
- (2603:10b6:930:82::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 08:25:27 +0000
+Received: from LV8PEPF00000060.namprd02.prod.outlook.com
+ (2603:10b6:610:1ee:cafe::1a) by CH5P222CA0017.outlook.office365.com
+ (2603:10b6:610:1ee::21) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 08:09:35 +0000
+ 17 Dec 2026 08:25:26 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -82,19 +82,19 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.160 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.160) by
- CY7PEPF000000F1.mail.protection.outlook.com (10.167.247.149) with Microsoft
+ LV8PEPF00000060.mail.protection.outlook.com (10.167.245.139) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 08:09:35 +0000
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 08:25:26 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 00:09:15 -0800
+ 2026 00:25:05 -0800
 Received: from [10.221.134.146] (10.126.230.37) by rnnvmail201.nvidia.com
  (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 00:09:09 -0800
-Message-ID: <558d5cd1-3bda-4710-bd5f-165ff50fb956@nvidia.com>
-Date: Thu, 17 Dec 2026 10:09:01 +0200
+ 2026 00:24:59 -0800
+Message-ID: <9c251e7d-116b-4a13-bed5-10f68683ef86@nvidia.com>
+Date: Thu, 17 Dec 2026 10:24:54 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -105,49 +105,49 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 1/4] net/mlx5: SD, track the eth binding and adev
- per device
+Subject: Re: [PATCH net-next 2/4] net/mlx5: SD, set up the group from
+ mlx5_load()/mlx5_unload()
 To: <netdev-bot+sashiko@kernel.org>, <tariqt@nvidia.com>
 CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
 	<kuba@kernel.org>, <netdev@vger.kernel.org>, <pabeni@redhat.com>,
 	<willemb@google.com>, <agoldberger@nvidia.com>, <gal@nvidia.com>,
 	<leon@kernel.org>, <linux-rdma@vger.kernel.org>, <mbloch@nvidia.com>,
 	<saeedm@nvidia.com>
-References: <20261214185738.523873-2-tariqt@nvidia.com>
- <179744746747.3136.465865396988092727@kernel.org>
+References: <20261214185738.523873-3-tariqt@nvidia.com>
+ <179744746892.3136.16289035603757198573@kernel.org>
 Content-Language: en-US
 From: Shay Drori <shayd@nvidia.com>
-In-Reply-To: <179744746747.3136.465865396988092727@kernel.org>
+In-Reply-To: <179744746892.3136.16289035603757198573@kernel.org>
 Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000F1:EE_|MN6PR12MB8489:EE_
-X-MS-Office365-Filtering-Correlation-Id: a8ef9f7f-42c2-436d-c8f9-08df5c1516dc
+X-MS-TrafficTypeDiagnostic: LV8PEPF00000060:EE_|SN7PR12MB7321:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7d1f7be0-3229-4d12-9505-08df5c174d86
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|7416014|22082099003|18002099003|260925022911599003|261021121427099003|10067099003|260925021311599003|261028144727099003|260925021911599003|261026121527099003|261026140227099003|261022105027099003|261102123227099003|261022075727099003|261021123027099003|261009223027099003|4143699003|56012099006|11063799006|13003099007;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|7416014|18002099003|22082099003|10067099003|261021121427099003|261021135927099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|6133799003|56012099006|5023799004|11063799006|4143699003|13003099007|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	x9Elus0TwxG7PbYzAuqS4AkuXU6z3itpjl0oU9eoEoNyWFllX/W6nbh1lCZ/+i/ylpLl3kx3MHGjgAc6fnFaPn/dPm6NyoNW+PezIZdzyZSQ3XGYG2As7S/7XDhlI30PLTWDurwGarMakduyJRDz3nYxc+Q/IJZ4bfBY5xzFF9TtB5Jd02XhZikPH+oBLfZ9XbEQ0zNaH+1a/uaen8qhABBYokmihMWD1QSXxKkm+SguLLRYQT5St+dYIQyBXXXFqt0VisxIJSsoupm+ilAwm5bRrrYquZr7846K6hn9gcMq6y8SoS0gQsnc6N/J8KY/Ev5cmqJZZsZF+Lyhh00eNFdwlcRKXfXWmTHFu5rh6ePg9Ebe8Qan1rU70pUhpTTUxPqCDr9SwtSyop1JpBud+yUbnsyppAjX1H4jg92HUqba1WL1L7skOLov+tzgrHho1yGC660owpvLEn4anqnTGU6lDkw3apMVRoPl6KCwEVwHyE0/vW2MdhAjs87bktoI4qqeNgGceZPgRdBRPKK617BEuhBvbooqDXKxcxrjAIKrz/dOlLZwTueE+nzngT+kbF+q5NROdGXXk50/2CRR6xYGcrYT7fd6jticWVnuySR/XKWlnjtm51zR/t5nBMXTskN78FjHf8lMvTq7fRd73Cvep87aMed8eF/7fYJtyEFXToVuBV5ZnLO1PQ/KvIDsUkGDCcOD+Ef5JbbyFJWrAw==
+	1PrOLUXwp1KCWZHCBYa8UF5pmyRBPLAco30zb87MIZpgosq35HvdEZRn383Ly0U0g45g8ir5L/Wh52sXUJxNxo/z5Z9dk4I+Na2m9DAfOXLI3Wzfd20xd7dElPrzCLia3KWQyuudQQNYrd1euFCXM/vdHBbTem9ynO8Umg5ay4sFoXR4Qj9rn2t25ksE00gORbvqbGIXRkM6NyAcGfOAYmLbxe8xI6FFDYF5HlhJnOH1h5X+X+RAzVLYmQ8LWUe+TGCDVpDGJwXk+0aK77qE6gCE8YIoM8HZ3QYXxzoftC1GDJCLBP4IaBvxNwJRHV7eumTRD4pZyVMWeAmz3PRK8fIgVbBcrsNrbeEBYCcRWH+b+VbX3XwVsGJoxcyjvzGaQEHPNPw9T7JPs0lGWyktFL6JS5gpR+x1BLgvrht0s1J1UGi/SJk2ucPVdofLPHbBmtzO77J05KrjJHdV/pkysbMaBmvZCUdsqciBbYzEF3C/8zDMdIrwzyE3wfC3DCOsLkLWkl3LZXzBMq7gAoZQbtPPc1McJ5/u3xvuGnDiBrlW0zG6/8iUI8SajcUGCc1ImsklmtcGatEwAmAD9bXRFATV03Mgly4G5vDb6z4pnh6pLb1LO7qFPNX+ae24b101aBJaZhHFYEtCsvuSVMG3gDvrai5B6y9lNHc1O0FgFyuMmhhudErUloEImxkkI//kTTN9kuzXBp+7XOBicd0e/A==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(18002099003)(260925022911599003)(261021121427099003)(10067099003)(260925021311599003)(261028144727099003)(260925021911599003)(261026121527099003)(261026140227099003)(261022105027099003)(261102123227099003)(261022075727099003)(261021123027099003)(261009223027099003)(4143699003)(56012099006)(11063799006)(13003099007);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021135927099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(6133799003)(56012099006)(5023799004)(11063799006)(4143699003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	kKJYpMC7l/bxMq452Rn01A6pxOADOp7rsYLkXaCCP2vQUBAuztuLbsd57B3+Ssdob+B/+8DQH+hOv4qULcWIUTyfkgm+22MD9L0FZKuVFR3Rt7qkyRc6PLFB+/pIW+HRk8Wd52GYuo0wA1TUwd2wrzK77c6Nl75lZP0ZM98z87YOtoi+QM2cHhcF7ISPJf95Cbqp6VMiVhr9HMgNeUo9wRXgkjMlWSM8a6JvWXdb0UvJBwLdawARJihj1baOJiapdnhaW+wy3772CFyq2ojnHcUpc9vJvCQXgTzFVa6VdfQtKvw6mxGZbEkQlBU3SJTCyVw6LILSLwdAwXs/v2l/0TXfD9le2yZBOHoz3iM6BDo+AzaSoP61jQu+0KVm4O5Vt/D85a4fVeGDM3ffaV3S5qFXZfa89mx2ep9PxytDzKeojgPzZ5IT9aE/UXFRmx/P
+	7jgukBlHzKgQQ6Np8YHzikCqXWS9dWvmT4+Uq0hyFVlT4XAifY1pPDKTVeYPy/zJ4iJSMtAgjEFtSARR20QviXpkYV4VxCX3XvLFEHQeYJzw1BRTL/3B4LCyFqADj3GO5M9U+JuV/xGTGSb9kD9z7xHo+e44XYFJ857vn2Yd0Mq7iN3GBgWeO91QZbtc2V1s1giTXlU6vO82+ulwTg8uesmPFZNvHo7Ba4Ho0WvSKP90lxfv7e12RmeIgi/KVGH4pp7qeZNEfRPRJLy6s5WkK++ZgjkXdPTjqEr91ILHwRW05y+ksfg0XlRf2Vhv9vdOmp3wSGjh9ms+6pk37eGICndvWj/xIJtZPuPGS3IkksoPTwYKQeqnLxooa6MGw7ClFr20Rlfy5BCAM/Ajk8P8+KJ4431vjGf5pyWyldVXpOAl5UPNet8MUuvT+cdp3HyP
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:09:35.6795
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:25:26.2691
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a8ef9f7f-42c2-436d-c8f9-08df5c1516dc
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7d1f7be0-3229-4d12-9505-08df5c174d86
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY7PEPF000000F1.namprd05.prod.outlook.com
+	LV8PEPF00000060.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR12MB8489
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7321
 
 
 
@@ -158,7 +158,7 @@ On 16/12/2026 20:57, netdev-bot+sashiko@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issue(s) to consider.
 > 
-> Critical: 0 · High: 1 (2) · Medium: 0 · Low: 1
+> Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
 > 
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -166,271 +166,221 @@ On 16/12/2026 20:57, netdev-bot+sashiko@kernel.org wrote:
 > know by including "pw-bot: cr" as a separate line at the end of your reply
 > (one such reply per series is enough).
 > 
-> - [High] Concurrent eth probes of the SD primary P and secondary S can
->    both run _mlx5e_probe() on P's eth adev.
-> - [Low] This patch fixes a real NULL pointer dereference but has no
->    Fixes: tag and never says the old code oopses.
+> - [High] Moving mlx5_sd_init()/mlx5_sd_cleanup() into
+>    mlx5_load()/mlx5_unload() drops the serialization that the LAG MPESW…
+> - [Medium] In mlx5_load()
+>    (drivers/net/ethernet/mellanox/mlx5/core/main.c:1335-1339), any…
 > 
 > Pre-existing issues:
-> - [High] Readiness means only 'every member eth_bound', not 'the combined
->    netdev exists'.
-> - [High] mlx5_sd_get_adev() reads `primary_adev =
->    mlx5_get_sd(primary)->eth_adev` under the SD devcom, takes a…
+> - [High] This problem wasn't introduced by this patch, but the patch
+>    keeps the same assumption in mlx5e_remove(): a NULL actual_adev is…
 > 
 > --
 > 
-> net/mlx5: SD, track the eth binding and adev per device
+> net/mlx5: SD, set up the group from mlx5_load()/mlx5_unload()
 > 
-> This patch adds per-device eth_bound and eth_adev tracking to the SD
-> state. The mlx5e probe/remove/suspend/resume paths set it through
-> mlx5_sd_eth_bind() and mlx5_sd_eth_unbind(). mlx5_sd_get_adev() now
-> requires every group member to be bound, and takes the primary's eth adev
-> from the SD state instead of from primary->priv.adev[idx].
+> This patch moves SD group setup and teardown out of the mlx5e
+> probe/resume/suspend/remove callbacks and into mlx5_load()/mlx5_unload().
+> The group now follows the core device lifetime, and mlx5e only tracks its
+> own eth binding. An SD init error now fails mlx5_load() instead of only the
+> eth auxiliary device probe.
 > 
 >> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
->> index 8be8810659596..213f15d285327 100644
+>> index 213f15d285327..9cb108abffeba 100644
 >> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 >> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 > 
 > [ ... ]
 > 
->> @@ -7081,8 +7083,9 @@ static int mlx5e_probe(struct auxiliary_device *adev,
->>        err = mlx5_sd_init(mdev);
->>        if (err)
->>                return err;
->> +     mlx5_sd_eth_bind(mdev, adev);
->>
->> -     actual_adev = mlx5_sd_get_adev(mdev, adev, edev->idx);
->> +     actual_adev = mlx5_sd_get_adev(mdev, adev);
->>        if (actual_adev) {
->>                err = _mlx5e_probe(actual_adev);
->>                if (err)
-> 
-> [Severity: High]
-> Can concurrent eth probes of the primary P and the secondary S both run
-> _mlx5e_probe() on P's eth adev?
-> 
-> mlx5_sd_eth_bind() and mlx5_sd_get_adev() run in separate SD devcom
-> critical sections. The only thing serialising each member's probe is its
-> own device_lock. If both members are bound before P calls
-> mlx5_sd_get_adev():
-> 
-> P: mlx5e_probe()  [driver core holds device_lock(P adev)]
->     mlx5_sd_eth_bind(P)
->     mlx5_sd_get_adev(P) -> all bound, dev == primary, returns P adev
->     _mlx5e_probe(P adev)
-> 
-> S: mlx5e_probe()
->     mlx5_sd_eth_bind(S)
->     mlx5_sd_get_adev(S)
->       primary_adev = mlx5_get_sd(primary)->eth_adev;
->       device_lock(&primary_adev->dev);   <- waits for P's probe
-> 
-> When P's probe finishes, eth_bound is still true for both members. The
-> re-check in mlx5_sd_get_adev(S) therefore passes:
-> 
->          ready = mlx5_sd_eth_ready(dev);
-> 
-> and mlx5e_probe(S) calls _mlx5e_probe(P adev) a second time.
-> 
-> _mlx5e_resume() checks netif_device_present(), but _mlx5e_probe() has no
-> equivalent guard. The second call:
-> 
-> - creates a new devlink/mlx5e_dev and overwrites drvdata through
->    auxiliary_set_drvdata()
-> - re-runs mlx5e_create_mdev_resources() for every SD member, on top of the
->    mdev->mlx5e_res state the first netdev is still using
-> - registers a second netdev and overwrites the uplink netdev
-> 
-> A later _mlx5e_remove() tears down only the instance that drvdata points
-> to. The first netdev then stays registered over destroyed mdev resources.
-> If the second probe fails partway, its error path frees the new mlx5e_dev
-> while drvdata still points to it.
-> 
-> The commit message describes this exact scenario ("A secondary probing at
-> the same time, e.g. with async probe, can find the group ready ..."). The
-> NULL dereference is gone, but S now waits on P's device lock and then
-> repeats the combined probe. The re-check comment covers only the case where
-> the primary has completed remove.
-> 
-> This can happen with async probe, with concurrent sysfs bind of the two
-> eth adevs, or with concurrent devlink reload/rescan of both PFs. The
-> follow-up "net/mlx5: SD, set up the group from mlx5_load()/mlx5_unload()"
-> keeps the same bind/get_adev structure.
-> 
-> Could the choice of which member creates the combined netdev be made
-> atomically, for example by having the bind report that it completed the
-> group? Alternatively, could the re-check detect that the combined netdev
-> already exists?
-
-This is a pre-existing issue. A fix is in internall review
-
-> 
-> [ ... ]
-> 
->> @@ -7142,10 +7146,11 @@ static void mlx5e_remove(struct auxiliary_device *adev)
->>        struct mlx5_core_dev *mdev = edev->mdev;
->>        struct auxiliary_device *actual_adev;
->>
->> -     actual_adev = mlx5_sd_get_adev(mdev, adev, edev->idx);
->> +     actual_adev = mlx5_sd_get_adev(mdev, adev);
->>        if (actual_adev)
+>> @@ -7151,7 +7143,6 @@ static void mlx5e_remove(struct auxiliary_device *adev)
 >>                _mlx5e_remove(actual_adev);
-> 
-> [Severity: High]
-> This isn't a bug introduced by this patch, but can mlx5e_remove() call
-> _mlx5e_remove() on a primary adev that was never combined-probed?
-> 
-> mlx5_sd_eth_ready() checks only that every member is eth_bound. It does
-> not check that the combined netdev exists. Consider:
-> 
-> P: mlx5e_probe() while S is unbound
->     mlx5_sd_get_adev(P) returns NULL, _mlx5e_probe() never runs,
->     drvdata(P adev) stays NULL
-> 
-> S: mlx5e_probe()
->     mlx5_sd_eth_bind(S)                  <- group is now ready
->     mlx5_sd_get_adev(S)
->       device_lock(&primary_adev->dev)    <- blocks
-> 
-> P: unbind  [driver core holds device_lock(P adev)]
->     mlx5e_remove(P)
->       mlx5_sd_get_adev(P) -> all bound, dev == primary, returns P adev
->       _mlx5e_remove(P adev)
->         mlx5e_dev = auxiliary_get_drvdata(adev);   <- NULL
->         netdev = mlx5e_dev->netdev;
-> 
-> mlx5e_suspend() has the same problem through
-> _mlx5e_suspend(actual_adev, false), which also dereferences drvdata
-> without a check. mlx5_detach_device() does not take P's device_lock, so
-> the suspend path does not serialise against S's probe at all.
-> 
-> The baseline devcom readiness check had the same window, and the code is
-> unchanged at the end of the series.
-> 
 >>
->> +     mlx5_sd_eth_unbind(mdev);
->>        mlx5_sd_cleanup(mdev);
+>>        mlx5_sd_eth_unbind(mdev);
+>> -     mlx5_sd_cleanup(mdev);
 >>        if (actual_adev)
 >>                mlx5_sd_put_adev(actual_adev, adev);
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
->> index f843efbca660c..39cd0777adb1c 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
-> 
-> [ ... ]
-> 
->> @@ -919,48 +921,96 @@ void mlx5_sd_cleanup(struct mlx5_core_dev *dev)
-> 
-> [ ... ]
-> 
->>        primary = mlx5_sd_get_primary(dev);
->> -     if (!primary || dev == primary) {
->> +     if (dev == primary) {
->>                mlx5_devcom_comp_unlock(sd->devcom);
->>                return adev;
->>        }
->>
->> -     primary_adev = primary->priv.adev[idx];
->> -     get_device(&primary_adev->adev.dev);
->> +     primary_adev = mlx5_get_sd(primary)->eth_adev;
->> +     get_device(&primary_adev->dev);
-> 
-> [Severity: Low]
-> This change appears to fix a real NULL pointer dereference. The removed
-> code did:
-> 
->          primary_adev = primary->priv.adev[idx];
->          get_device(&primary_adev->adev.dev);
->          ...
->          device_lock(&primary_adev->adev.dev);
-> 
-> priv->adev[i] is assigned only after add_adev() returns in
-> mlx5_rescan_drivers_locked()/mlx5_attach_device():
-> 
->          priv->adev[i] = add_adev(dev, i);
-> 
-> add_adev() runs the primary's synchronous eth probe inside
-> auxiliary_device_add(). A secondary probing concurrently, for example
-> during devlink reloads of both PFs, can therefore see a NULL slot. Since
-> adev and dev are both at offset 0, device_lock() dereferences NULL->mutex.
-> 
-> The code came from d466ddda5500 ("net/mlx5e: SD, Fix race condition in
-> secondary device probe/remove"), which carries Fixes: 381978d28317.
-> 
-> Should this have a Fixes tag, such as:
-> 
->    Fixes: d466ddda5500 ("net/mlx5e: SD, Fix race condition in secondary device probe/remove")
-> 
-> Could the fix also be split from the eth_bound readiness change? That
-> change exists only to support the follow-up "net/mlx5: SD, set up the
-> group from mlx5_load()/mlx5_unload()". The subject reads as preparation
-> and does not mention the oops, so stable backporters may not pick it up.
-> 
->>        mlx5_devcom_comp_unlock(sd->devcom);
->>
->> -     device_lock(&primary_adev->adev.dev);
->> +     device_lock(&primary_adev->dev);
->>        /* Primary may have completed remove between dropping devcom and
->>         * acquiring device_lock; recheck.
->>         */
->> -     if (!mlx5_devcom_comp_is_ready(sd->devcom)) {
->> -             device_unlock(&primary_adev->adev.dev);
->> -             put_device(&primary_adev->adev.dev);
->> +     mlx5_devcom_comp_lock(sd->devcom);
->> +     ready = mlx5_sd_eth_ready(dev);
->> +     mlx5_devcom_comp_unlock(sd->devcom);
->> +     if (!ready) {
->> +             device_unlock(&primary_adev->dev);
->> +             put_device(&primary_adev->dev);
->>                return NULL;
->>        }
->> -     return &primary_adev->adev;
->> +     return primary_adev;
+>>   }
 > 
 > [Severity: High]
-> This is a pre-existing issue, but can primary_adev be stale by the time
-> the re-check passes?
+> This isn't a bug introduced by this patch, but mlx5e_remove() still treats
+> a NULL return from mlx5_sd_get_adev() as "nothing to tear down". Can this
+> leak the primary's registered netdev?
 > 
-> primary_adev is read under the SD devcom, and the lock is then dropped
-> across the sleeping device_lock(). The re-check asks only whether every
-> member is still bound. It does not check that
-> mlx5_get_sd(primary)->eth_adev is still primary_adev:
+> Take a combined group with primary P and secondary S. S goes through PCI PM
+> suspend, which is the only caller that passes suspend=true:
 > 
-> S: mlx5e_remove(S)
->     mlx5_sd_get_adev(S)
->       primary_adev = A (P's eth adev), get_device(A)
->       device_lock(&A->dev)                 <- blocks
+> mlx5_suspend(S)
+>    mlx5_unload_one(S, true)
+>      mlx5_detach_device(S)
+>        mlx5e_suspend(S adev)
+>          mlx5_sd_get_adev() redirects to P's adev
+>          _mlx5e_suspend(P adev, false)
+>            mlx5e_detach_netdev(priv)   <- P's netdev stays registered
+>      mlx5_unload(S)
+>        mlx5_sd_cleanup(S)              <- SD devcom marked not ready
 > 
-> P: devlink reload_down
->     mlx5_detach_device(suspend=false) -> del_adev(A)
->       mlx5e_remove(P) destroys the combined netdev,
->       mlx5_sd_eth_unbind(P)
->       A is deleted, only S's reference keeps it in memory
->     reload_up -> add_adev() -> new adev B
->       mlx5e_probe(B): mlx5_sd_eth_bind(P, B), combined netdev on B
+> Suppose S's resume in mlx5_load_one() then fails. With this patch, that
+> failure can also come from mlx5_sd_init(). The group stays not ready, and a
+> later removal of P goes:
 > 
-> S: acquires device_lock(&A->dev)
->     mlx5_sd_eth_ready(S) -> true (P and S are both bound)
->     returns A
->     _mlx5e_remove(A) -> NULL drvdata dereference
+> mlx5_uninit_one(P)
+>    mlx5_unregister_device(P)
+>      mlx5e_remove(P adev)
+>        mlx5_sd_get_adev(P)
+>          mlx5_sd_eth_ready(P)
+>            mlx5_sd_get_primary(P) returns NULL
+>          returns NULL
 > 
-> If S was probing or resuming instead, it would build a second combined
-> netdev on the deleted A, over B's mdevs.
+> In that case _mlx5e_remove() is skipped. For P, unregister_netdev(),
+> profile->cleanup(), mlx5e_destroy_netdev(), mlx5e_devlink_port_unregister()
+> and mlx5e_destroy_devlink() never run.
 > 
-> The re-check already re-takes the devcom. Would comparing
-> mlx5_get_sd(mlx5_sd_get_primary(dev))->eth_adev with primary_adev there
-> close this window?
+> Would P's netdev then stay registered after P's mlx5_core_dev is freed?
+> After rmmod, its netdev_ops would also point into unloaded module text.
 > 
-> The baseline priv.adev[idx] lookup had the same readiness-only re-check,
-> and the code is unchanged at the end of the series.
+> Before this patch, mlx5e_suspend() called mlx5_sd_cleanup() itself, and
+> mlx5e_remove() had the same NULL handling.
 > 
->>   }
->>
->>   #ifdef CONFIG_MLX5_ESWITCH
+>> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+>> index 6e9c4fb2f85d9..cc334dba4d6dc 100644
+>> --- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
+>> +++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
 > 
 > [ ... ]
+> 
+>> @@ -1331,6 +1332,12 @@ static int mlx5_load(struct mlx5_core_dev *dev)
+>>                goto err_sriov;
+>>        }
+>>
+>> +     err = mlx5_sd_init(dev);
+>> +     if (err) {
+>> +             mlx5_core_err(dev, "SD init failed %d\n", err);
+>> +             goto err_sd;
+>> +     }
+>> +
+> 
+> [Severity: Medium]
+> The commit message says:
+> 
+>      SD init fails only on a FW command or a memory allocation error, which
+>      the other mlx5_load() steps treat as fatal as well.
+> 
+> Is that accurate? Some of the failure sources here don't fit that
+> description.
+> 
+> mlx5_init_once() treats a devcom registration failure as non-fatal:
+> 
+>      dev->priv.devc = mlx5_devcom_register_device(dev);
+>      if (!dev->priv.devc)
+>          mlx5_core_warn(dev, "failed to register devcom device\n");
+> 
+> With devc left NULL, sd_register() returns:
+> 
+>      if (!devcom)
+>          return -EINVAL;
+> 
+> On an SD-capable PF, wouldn't a single tolerated allocation failure at init
+> then make every later mlx5_load() fail?
+> 
+> mlx5_sd_init() also sends FW commands to peer functions:
+> 
+> - When the loading PF is the last to register, it calls
+>    sd_cmd_set_primary(primary, ...) and sd_cmd_set_secondary(pos, ...) on
+>    other PFs.
+> - During sd_register(), the devcom handlers sd_handle_fw_silent_check() and
+>    sd_handle_primary_set() call mlx5_fs_cmd_query_l2table_silent() on peers.
+> - sd_cmd_set_primary() returns -EOPNOTSUPP if the primary has no egress
+>    namespace.
+> 
+> Suppose a peer is in internal error state and has not been unloaded yet.
+> Could mlx5_internal_err_ret_value() return -ENOLINK for the peer's command
+> and fail mlx5_load() on a healthy PF? A FW fatal error is usually seen by
+> all PFs of the NIC, and each one recovers independently.
+> 
+> This error path runs at probe and also in devlink reload, FW reset and
+> health recovery through mlx5_load_one_devl_locked(). There, a load failure
+> leaves the device in internal error state and takes down RDMA, the SFs and
+> the other auxiliary devices. Before this patch, in the suspend=false paths,
+> only the eth aux bind failed, because add_adev() doesn't propagate probe
+> errors.
+> 
+> Several other mlx5_load() steps are not fatal on FW or allocation errors:
+> mlx5_fw_tracer_init(), mlx5_rsc_dump_init(), mlx5_sf_dev_table_create()
+> and mlx5_lag_add_mdev(). The comment above sd_lag_init() also describes SD
+> LAG integration as optional.
+> 
+> Should an SD init failure be non-fatal for mlx5_load()? If not, could the
+> commit message describe these cases?
+
+In next version, SD init failure won't fail mlx5_load().
+it's only logged and the PF loads without SD
+
+> 
+> [ ... ]
+> 
+>> @@ -1379,6 +1388,7 @@ static void mlx5_unload(struct mlx5_core_dev *dev)
+>>        mlx5_devlink_traps_unregister(priv_to_devlink(dev));
+>>        mlx5_vhca_event_stop(dev);
+>>        mlx5_sf_dev_table_destroy(dev);
+>> +     mlx5_sd_cleanup(dev);
+>>        mlx5_sriov_detach(dev);
+>>        mlx5_lag_remove_mdev(dev);
+>>        mlx5_ec_cleanup(dev);
+> 
+> [Severity: High]
+> Does moving mlx5_sd_init()/mlx5_sd_cleanup() here drop the serialization
+> the LAG MPESW code relied on?
+> 
+> Before this patch, the core-driven calls came from mlx5e
+> probe/resume/suspend/remove. Those run inside mlx5_register_device(),
+> mlx5_attach_device(), mlx5_detach_device() and mlx5_unregister_device(),
+> and all four hold dev->priv.hca_devcom_comp. mlx5_mpesw_work() takes that
+> same component:
+> 
+>      mlx5_devcom_comp_lock(devcom);
+>      mlx5_mpesw_sd_devcoms_lock(ldev);
+>      mutex_lock(&ldev->lock);
+> 
+> mlx5_mpesw_sd_devcoms_lock() and mlx5_mpesw_sd_devcoms_unlock() walk the
+> ldev port fns without ldev->lock. Each loop calls mlx5_sd_get_devcom()
+> again:
+> 
+>      mlx5_ldev_for_each(i, 0, ldev) {
+>          sd_devcom = mlx5_sd_get_devcom(mlx5_lag_fn(ldev, i)->dev);
+>          if (sd_devcom)
+>              mlx5_devcom_comp_lock(sd_devcom);
+>      }
+> 
+> With this patch, mlx5_load() calls mlx5_lag_add_mdev() before
+> mlx5_sd_init(), and mlx5_unload() calls mlx5_sd_cleanup() before
+> mlx5_lag_remove_mdev(). Neither path holds hca_devcom_comp.
+> 
+> During setup, the lock loop can see PF_A's sd as NULL, and PF_A's
+> mlx5_sd_init() can then set sd->devcom. Would the unlock loop then release
+> a devcom rwsem the worker never took? It could even be one PF_A holds
+> inside sd_register().
+> 
+> During teardown, the worker can read PF_A's sd->devcom just before PF_A's
+> mlx5_sd_cleanup() frees it in sd_unregister()/sd_cleanup(). Could the
+> worker's lock call then touch freed memory? And if the unlock loop sees sd
+> as NULL, would the SD group rwsem stay held and hang the other members?
+> 
+> This looks reachable from the devlink esw_multiport param or an eswitch
+> mode change on PF_B. Either one runs mlx5_devlink_esw_multiport_set() ->
+> mlx5_lag_mpesw_enable()/disable() -> mpesw work. That can race with a
+> devlink reload, PCI probe/remove or health recovery of PF_A, which hold a
+> different devlink lock.
+
+This race isn't new. mlx5e probe and remove also run from a sysfs bind
+and unbind of the eth auxiliary device, which doesn't hold the HCA
+devcom component, so mlx5_sd_init() and mlx5_sd_cleanup() could already
+race with the MPESW work. A follow-up series will fix it: the MPESW lock
+loops will check the fn's SD group membership, which will change only
+under the HCA devcom component, instead of mlx5_sd_get_devcom().
+
 > 
 > --
 > Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214185738.523873-1-tariqt%40nvidia.com
+
+pw-bot: cr
 
