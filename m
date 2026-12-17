@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516736;
-	b=BARi1MR6l6/O/XPEf6Yaq+/hpCDlTC5gm7gfPMe45/WOYDDHmpJcCPHOXWdSM9E+qoS5
-	 0PwMIuQ3n3V9a5uKjXJVveVJglIzdvZrz37AfGmOLetbtp4JMvt14M+P7VZbiacLOeFMw
-	 UekRZ0eKoEpWofZcGQ0nfIo0POQ9gbevTE66qPMRx1yYgKGqDjIeCNWigNMpmYzG3Y2sO
-	 PQNjA/GlX7EEymFpaz8ICMvAw7/xWt8Vr9USx14mAEp0DIheTxgF7YZHhKQ18KcmNAbgp
-	 r6CWBvvQ5m1NqgXyrvsw0pyDTlMnXMEKfiq4AMW8tScOyz1pOzNvoM9+Vjwwtc271Dg==
+	t=1797516874;
+	b=HIkB4VsOPqGerrimaXiEwKt9n7oMsIwon/tthtthyY8Q1sQgV1mV5GQb1TPciXCH5AFJ
+	 WtpsHd7v84k051NT3d1N9G5dUMigeDbgn4qciTuH8ZPwd7VTCUxDKWPycppfUPsGaRsot
+	 d9Y515Ce/okYBRTsAqmQX6cQGzSKNwPnFLpu2wkNsXDKJF/oLRxAEc/ez9XQjTaW3YodD
+	 j2v4/XlmLtaTtCWObe4s+YbsHHbgnFoJhcIbcJWE4dylY0DPX0P6pN4x80hxblwuX40mx
+	 AqSmHiXHqoQH4R4mG4pTd6pewa74YOYGskCINTpTTHwk12bX80kgja5bGeDgz7GnTfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516736;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=xT5fnrtGxbSZ/rocXTyYK2XF08F33zGuq3sRnt1/GpM=;
-	b=Rqo8WmW87GPCn7gLZDVZPI3zLENpc0FQ+xz8mWja2p+3S9MDb54cUmj4N5RBsoAAi1Eo
-	 lLzB0U25MP+hMH5jAxAjPUSbKabdfLqXsCpf9TBHc98rEk1HzWVrzInZ/eb4AdP72eYM8
-	 PDln+CgZHL27+Y/yUVb7PrTzPF2YXCTh4j/xCYpXr0YEnOLymmAkoc9HfbAXfOz2x6MHB
-	 GYhib5mIS2O+IHmaTiVHgvPREYWoecPjmnUfKDNlKN3BgAPEghUVKB3RntiptY4674XDT
-	 Gov9j2dGkAvHnHEeNNusKgsxwipuNK0cze5k/8C4PY4VEJj7yrdmWPNmzFggJ+j+Ltg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516874;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=TeCWKo45FeucnA3GVmIc2ZylC5mE7TuivT2sNhjawS4=;
+	b=z6CtN8ybYerPW8xmEarGn3BzbH232AeiPqxOtgJLsLVI7DbIV+Pzk2+DlBDZMSvy8GHm
+	 ilKVKBoJ5cia0QjrzUa0DeVztP4zrzIUo+Nl/tKkdnps6zxUMB6ajCtlNI2nica/7h0CE
+	 P4+uppbiEis3Di8XHX/cJkrcYqAp4uWeBjsrsNJgbdaJJAJV0UDGPvdB55EUTwS2IzQ6k
+	 psBelPjb/OQrrNi6LTdLq1Uw1EqtxDIhUVlogHpVyoRUhWzQXn04Voo2UCOsCDMb31MuR
+	 iS4poWAD4DtSMGcHPZZbhnmEBjWpz6qud6bQmaNWCrWBgOa2nlQs06nKjqHBInJ7ufg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChCYV6bM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHxufS0l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE23606A31D;
-	Thu, 17 Dec 2026 14:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC1D5606A32C;
+	Thu, 17 Dec 2026 14:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChCYV6bM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F9A1F00936;
-	Thu, 17 Dec 2026 14:12:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHxufS0l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5301F01564;
+	Thu, 17 Dec 2026 14:14:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516736;
-	bh=xT5fnrtGxbSZ/rocXTyYK2XF08F33zGuq3sRnt1/GpM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ChCYV6bM7OoXf7qs50u6ViP7KS8yGD07xRxdIJkhQZwJ6QTxDHfeOOfJuWsnCOOb6
-	 lUez9+GGr7/e1lEWGcq8gx1+j0c/JS/arDwUff99DcsiDX+idKq58SBuKVyrhv6qzp
-	 r50anBH8nGhm4nrDiXTtzej2TIRasFZsHbV7ruGUdiBnSMv37lDnCoNfThkgLaqe8c
-	 xzOwI+S42Y/1Ci609Evo0zvl5ZqmTp0MrSdry3m7Fu+umZ5cAZF3oyM7vVmKCBeWdr
-	 aOdq2blB2Uxe7O4jljBiJjxEO9BAjV28S3iJUabw7fzPj8dLRG6MB3GpD5yt4ikqD/
-	 EPik25e2oWc3A==
+	s=k20260515; t=1797516874;
+	bh=TeCWKo45FeucnA3GVmIc2ZylC5mE7TuivT2sNhjawS4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bHxufS0lmZNaNWRQk76hyxe65fDrIYqHPlHYOrhq1M2yMYEMwXwxVjUtJSb9SjbkG
+	 PvwZEcb3yY9GWzv30kz1O17a35dqxlVFn4Al+f67WUm84tKkhOenZqKYxyDvzQlgn/
+	 k1gl77XYOs9KO7EtpTNQoivJO2I5C/3uLM4J2DrFujBODBnzdnCaHbFygAv2Vk3bqV
+	 F7GUlalX4uLLbqe3cnIzNNiqALotOjh0YiYV4jshlfkpBGDo1A5VUaZVHHYnBDbIUw
+	 qVFkMDUsaehTh3R1/2biUu6KLgIDX0WdRcFiDT4QF1GMJj8jxdDxfAy1UPIzum262S
+	 xptoTBWxEa1JQ==
+Date: Thu, 17 Dec 2026 16:14:31 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: Selvin Xavier <selvin.xavier@broadcom.com>, 
- Kalesh AP <kalesh-anakkur.purayil@broadcom.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Yuansheng Yang <0xbeac@gmail.com>
-Cc: linux-rdma@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261215164609.262618-1-0xbeac@gmail.com>
-References: <20261215164609.262618-1-0xbeac@gmail.com>
-Subject: Re: [PATCH v2] RDMA/bnxt_re: clear sq->swq pointer on error in
- bnxt_re_setup_qp_swqs()
-Message-Id: <179751673226.721860.13081023191614871984.b4-ty@b4>
-Date: Thu, 17 Dec 2026 16:12:12 +0200
+To: Eric Davis <eric.davis@broadcom.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH rdma-next v3 11/13] RDMA/core: extended memory
+ registration
+Message-ID: <20261217141431.GX32164@unreal>
+References: <20261109-uet-ib-core-v3-0-3e7e7ffed2e9@broadcom.com>
+ <20261109-uet-ib-core-v3-11-3e7e7ffed2e9@broadcom.com>
+ <sashiko-outbox-206354@kernel.org>
+ <CAMouMYLdU_5yphFCviPKUUieMDzo+ozVyAs+CJXTkh-0Zq0bYg@mail.gmail.com>
+ <20261116110620.GG11319@unreal>
+ <CAMouMYLBxdDRC4znpsirQFWRVubXvpr+sRa_30srC8Y+u-LQZQ@mail.gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,32 +63,33 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAMouMYLBxdDRC4znpsirQFWRVubXvpr+sRa_30srC8Y+u-LQZQ@mail.gmail.com>
 
-
-On Wed, 16 Dec 2026 00:46:09 +0800, Yuansheng Yang wrote:
-> In bnxt_re_setup_qp_swqs(), which only runs for kernel QPs
-> (!qplqp->is_user; user QPs return early at the top of the function), if
-> rq->swq allocation fails when !qplqp->srq after sq->swq has already been
-> allocated, the error path frees sq->swq via kfree(sq->swq) without
-> resetting sq->swq to NULL.
+On Tue, Dec 15, 2026 at 11:50:30AM -0800, Eric Davis wrote:
+> On Mon, Nov 16, 2026 at 3:06 AM Leon Romanovsky <leon@kernel.org> wrote:
+> > You are adding fields that should be NULL, there is no need to set them
+> > and sashiko is right there.
 > 
-> Both callers, bnxt_qplib_create_qp1() and bnxt_qplib_create_qp(), destroy
-> the firmware QP and propagate the error back to bnxt_re_create_qp(),
-> whose free_hwq unwind label calls bnxt_qplib_free_qp_res(). Because
-> qp->sq.swq is still non-NULL, bnxt_qplib_free_qp_res() calls
-> kfree(qp->sq.swq) a second time on the already-freed buffer.
+> OK, v4 drops ib_mr_init_core_refs() and its callers.
 > 
-> [...]
+> While checking that every driver zeroes its ib_mr, I found that mthca
+> doesn't. mthca_get_dma_mr() and mthca_reg_user_mr() use kmalloc, and
+> ib_dereg_mr_user() already reads mr->dmah, which the write() REG_MR
+> never sets.
+> 
+> I'd like v4 to include a small prep patch switching those to kzalloc with a
+> Fixes tag, and documents in ib_device_ops that a returned ib_mr must be
+> zeroed. Let me know if you disagree. Note I have no way to test this driver.
 
-Applied, thanks!
+Send these patches separately, they are unrelated to your work.
 
-[1/1] RDMA/bnxt_re: clear sq->swq pointer on error in bnxt_re_setup_qp_swqs()
-      https://git.kernel.org/rdma/rdma/c/1802db658a22c8
+Thanks
 
-Best regards,
--- 
-Leon Romanovsky <leon@kernel.org>
+> 
+> Thanks,
+> - eric
+
 
