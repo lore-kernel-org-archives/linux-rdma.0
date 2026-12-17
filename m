@@ -1,100 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797536580;
-	b=ch4BEUf4TG98eL0uS78sUFoVKVo6Uo/WGfYI3t/3vB4vE/TIQo2eFb7+8FhmXtcWQk81
-	 5407CYE+TyDENvM41F0hn+qk6JxUfa4Q/wmZabIfuJhrjup/zbai9TN48oLWiLMH/M7Uy
-	 sZo8ehLGdlp6Q2+mKMLS1DyMOTZgCI2/Oe2u8qRqn9+ZlH++ddV6ur6Y/fBCiv3UDnXMh
-	 eJjwiu4MvKxlf64xEtV5bpSbP0wZy9oPxyukJY8PaHYYjC2Am2FkKMSB3qB5XxBy0B/aa
-	 Fvq5iIJGhJok0448W4L8BTG0SMY5xyhbj2cQ95ux5hgqy7DuWT9z+M5GKQsfp45Q5Xg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536580;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797537248;
+	b=UwkMhhQx1FYJmjZuu9jdLIRPMJH5/6yOF3+HKes8cQm1l72YewvC0UTqS7CT7abjhk6M
+	 oIPLIAtr+gGwz+sMRhXyuzc7XOsDMaQIY9Y1WbVRbIPPSrrmbyc8nvt3B687k3W80RSOU
+	 1zep/ogIcgiJ8qjag3PscMUixroQ9uVKhdXcIFpycFM5maO7dVHoILs7Gp5Is9Gw55w1P
+	 rrx9vq1vKm3QB4MUeuESoi0+EkyXOMtNUZluSAF7bWH+PMFRq0EftPZLX35/GwzVf6yoP
+	 7tfov+GfdDKlbXw03VbUPPO5It+wJk147uBMs78BSkc2+9LOlos1/lQiiouT8VjIhyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537248;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
-	b=T7U4RZJHfnOOzoQj/zzADyq5JZK4+l9vp73y4X36EK2WDwReK6mmhfFW325rpAr+cliG
-	 P6X/VMzaDKxNXWzv4FS6GwJoeRirvR5y8qWqCaC0xRauYahaU8DtNu3lF+SKR+Cy/Zxzz
-	 SxgZZN+BVTbkYS9Wt36FHn16ObW+oy9DO64FwCdYgya8PYXv9O7YZLr+4MTTfIlr1vgwk
-	 BGb9XxHOrGaXhUiAn/g2o0bAmawSKtoN6fwEMJ19L9+vE3A/mxYu2BhA4Lw3TQ1fjvpM9
-	 pvKHia4bLrNOjAszPbEWb9YANTDI8315a2zZ8vMiRfKl4121ZqcDd4N2ylYVwziHFEg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=yiRVeo6uUjl7n+yYKXBuqTLyPAnq7HpHxsvFyNGzh9o=;
+	b=KVCiqv22BKxGw6Talb3TW3nOJrt+6xIalYI5G6N9NM3oWSOWkKrrL1088Jt581LWgN5/
+	 pOi1C6NcaRbcJ2hM3rcF61KHS6pyKNoquKG+Re2xV7/PS18YhCUamWkl91b1T4yC3xw8+
+	 T42Nk3UmNpPcJQyN52Fe0VGR792wu/AaUZsuOu3IjheTvPxKZogGvun8xcvE6pFqXLcmd
+	 NwQMRHZn6EJ9rY9Tpi9d00TJ3JSXRwfsBOxt3jiM5IAdxLtdYTTvn5gt/BScXi1m/M0Lc
+	 7Xol6Mw4haH94yQTPG2EEeNH2sWEIN2cfNCbvjLOO8AeEcmDaNwhIVfzORiMEmmTBGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BBRIyky0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ljciZA5j;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BC9606A32F
-	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 19:43:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91BC9606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B43606A31D
+	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 19:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1B43606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BBRIyky0
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71dfdc6c0a2so743918eaf.2
-        for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 11:43:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797536579; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CU07SFNS5+xn7x0btrwifYYl9SK3cJwWGYenDF+VhvlvAdyuepDgG8xxHrwdbiIVNc
-         sm59NsOy0RmEeYHxsB1VHTfCcn4TC2ystrp/8N2OLTDQjeAGVrVlkwtwouIuiArUkgfH
-         iii6dpHYkvhPa+3I87W3KZ2bIcKyRpbzHbauuYaRwODWjHQV0a8sIytfGLNp/7HSkILk
-         b3ILGTWbqsQICWipST4RGbAC9Ylxllh43S/qA+N3tZPd2W8+k3KGhUqMrNi7WtU/6AVc
-         N4De2hAvJVASb1wakCzBAbzOcjJcyph0+4P0vNKGJx0hI3feEkC1wEZSZC27wAt4wSBI
-         /J0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
-        fh=UUzxEb8B5orO74xgjAjqvruqiFxblP2iHzEABWG0nMg=;
-        b=qT+EMnAYB+1DaGa39Gr4JzGuTCu003MC5PJ/m3VvKCDYJdPYHVLiaArH7JDXUvruZ0
-         OLAHQGwZ4EdY8btGNlkxOn+Lh+VORTfRXoye6sgoKVujexBdOwluFKwoZXfQccKW+96o
-         jMEv7jWipEt8Dq0K3ESXTZQi4bS2GGltbKBBsSvZH2B4FTSv/MYJvUmgBYie3TNUNyZ1
-         5aE8la9xkZsaTyeWf5Y4LQwiGooBXg4T9aHMWBp5z17hNypHmzWhtpuFBgDHV3MMNlPN
-         XndIa1B7O/UOtYo7WRFXYrWjQCnKpRnA4thg58xaoTGiPi44d+7vlDd4V2w1MDnA7ZOw
-         ixgw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ljciZA5j
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9210ad74fdeso19773406d6.0
+        for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 11:54:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797536579; x=1798141379; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797537247; x=1798142047; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
-        b=BBRIyky0BwOKkxlb1j/bGkWE9vBg1Wq84k6TWXg+LJGv3He2O1lv13Sx4lYvK157CQ
-         5E/0fLRcAfdgiSUFOc6be6TYVAX5Q/r9G7B8YWEbhCCAGdy19WFXFaqB4MVupdNbzvHy
-         1l/HTjzLrEqWrOD+vbe2BQ4a7QMp+y5wr3C0B4Yaqh7X+ETaBGDPXju6+IUqpoI2r9k/
-         oqHA/+9OZdFvJL0g5HtoTEEuB/iwp6/29q1GSEYSKX2tbijTq3DCmLWvL5iQfw6KpwlA
-         Lw884Iw8UeKyqtp7oRJsqqAvQkRiFXPhne64panow7wy3XTWkDNq2uxI5WiPxaXxONuf
-         UawQ==
+        bh=yiRVeo6uUjl7n+yYKXBuqTLyPAnq7HpHxsvFyNGzh9o=;
+        b=ljciZA5j9LF5WQPGQgvAk4PheBVH0r+aVDKa2uBNvOj+ZZ8LrHjMuvxvWLCVwwj9Bf
+         5E6VEdCLNQys/5Dn7C/xbZN5MWmIfKt2btiCy8ZTiPayds2ef+srhYFplVx/9ulssLPb
+         6lqbiX6O13YkAHQ544tI885+HXRzvlkaQQnNQnb1lGLS32q3M/jMgyGcyQqQfdJRBBVn
+         rD/v61CkDjde2bUbyrVoSOsjzl+e5/ITWr/0bExri+c7SIg9gYnPBATxeOWiUsRVwme7
+         cAguXqkRndPjdM4hvz93BI2ohDP5D6oXxS7WmflI98jgMUfo0MzMzawh9mLU5bSHZNfu
+         poXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797536579; x=1798141379;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
-        b=wSAfoZVYd4MjJAan7DcVF8Ecvr13zamdacCRSv2mDnu/u5GpqmzVmTMvOqfLO19BV8
-         0YNjl5Pd6OEGfuM0yZ5Rc/4diI6U1ep+aoX5quxBlcoWmEgO8YhwO54e/mg/+yJnfXNc
-         ekYGejvAYKBkU4dSoOK+qXXZtXWj9FSpgwoJxk5P5ADr7hyCk2N6ZO4s64ih3a4rfq3w
-         YmNGfu6lvOZX/zBHT63dQ4FWOJbEJMnqi05sZlT9QRfeH9ZP0Anw95P56anLw//jBsRu
-         2RegGG8r2twgfVFgjHhnZ72ShNlrax3J7CRZe5D84mBnZ+k87DWvubsXgYObXEooH4wq
-         cYTg==
-X-Forwarded-Encrypted: i=1; AL+hErEz/CSK5uWDCY8t9JPxwAkFKGah+BxwGkUw7iM+Z5qqIT/i+ldjCXiPIZ7DuCcY/P9S5m2F0tcZJrdM@vger.kernel.org
-X-Gm-Message-State: AB4q+uEk0pj2xvU9uvot6kuvogeKsVUvpWEHwzUoLtoUXYKJQPUVHSso
-	BjEezXqZjFGQS65yzrEUV2enG0ouwqfGnCgGNBdKGG88jdBQTPI1hswbP915uTL5FQC5QtG8YVp
-	AO+EePadv4wCm83f7fYvd3AkpbAB/aIqYF+fyAIyf
-X-Gm-Gg: AZFdTZfK7Xto/EBlZ6Xlj8omVFB0XimuPB028HmFbB/MFZuXmpXst8znhUs8rPaZJ4+
-	c75DTL03e6YqEOSeYyjQhcFmFgJBUUKx+LhwotpCchNQjH2wi0ujW/57cGVDdzTayM7RkAF5HQd
-	0oSPDxvBahu4YXtMsYo9kSUH6xD4iKNyCAPjwkvq4u/CcOtXTB/w+nHvXn+y1xglkrAEgfg6BZu
-	vaKS/s6DBeLCKd/lurnvecr2BIWrTrNXYbiTop64QuBITpT0GbTacnaXYankVuiNsljzkY+J7l7
-	JgWpLc1nFd3S98GIhfdaWewK4unIcBXgoSFS1c4o2pgi0f4i0ZtNkxaAkZ1bjccZKH530RHWa4r
-	W0XTQNdWI5YQ1onI/0Jkgni0LoHGiAh4jYCdM1AS9pC4rvdtUAu1hWniZAtOxhrU0Yj6Vqk1Wt7
-	/8gGY31OfLPMil8lIhKuurJ8Cr6ZzuXqIhkRdfoqX9bpCUjMvdVCal
-X-Received: by 2002:a05:6820:824:b0:719:1803:3134 with SMTP id
- 006d021491bc7-725d55312a0mr2280538eaf.17.1797536578901; Thu, 17 Dec 2026
- 11:42:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797537247; x=1798142047;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yiRVeo6uUjl7n+yYKXBuqTLyPAnq7HpHxsvFyNGzh9o=;
+        b=VTrTEjsrvdObcMhNnt1hPceAKd+EFdTgV6KoIMk+w2PkkFcjyejXYcfdz/BKz+2WLk
+         uOYKkcqo6lcc+bt2Lc9gKikfE67vIOE3NtMbj5Bpy4sBndXIAZEg5/paGCndaBNNS57A
+         JtRvEAAIIh1tj8N+iCVs5eMKPGTw+/jO1Wn5BWypwg39hMrf2xCGUT9dcI5Cmn6UT9P1
+         nqiomujDedpQVcg9lNMUScUHaUGHlM1Yt5E08kvcXtXal9Uquf61RLmOBGv0xUA5nHvE
+         HKnx2jIvI8RJOfZastYScCuVJtcLBCJC5KV6hgcidZ+rpMha9+CB7rdxr9NwUVlNZ799
+         8ZwQ==
+X-Forwarded-Encrypted: i=1; AL+hErFw3um5sbJcL8aloGm9fbtEDpYwNCdj5BcQ3rE3pS7VRE4Xn2YAWEdfX8iJj1srhqQqzLTUXWc7rdft@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHEAkz2Q+9egDCTn0bbJEUWD4Z9+Q3r3WbMi7LVkyvRJON4P4n
+	MlRW6ZkwjLUbGcNka2yTJDOBR2t2/eSnL6xMdYlflIIYOsaTxoSOdt4xT+JJ0kYDuTyFJFqaSVO
+	oTRc0w247NQ==
+X-Received: from qtrr11-n1.prod.google.com ([2002:a05:622a:a98b:10b0:535:f412:4ba])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:a8c4:10b0:560:4660:c40b
+ with SMTP id d75a77b69052e-56050abb7e3mr39982931cf.31.1797537246563; Thu, 17
+ Dec 2026 11:54:06 -0800 (PST)
+Date: Thu, 17 Dec 2026 14:54:05 -0500
+In-Reply-To: <tencent_EB9E40BE5760B835F40FE3B864216C91C40A@qq.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -103,18 +77,60 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261217130429.2741904-1-sashal@kernel.org>
-In-Reply-To: <20261217130429.2741904-1-sashal@kernel.org>
-From: Jacob Moroni <jmoroni@google.com>
-Date: Thu, 17 Dec 2026 14:42:47 -0500
-X-Gm-Features: Aa3M54pn0ds8hhf571vKn0xLp6lwnYSyEXhMtsJXgiFy3WLbSosK8r_s4wF0_Gs
-Message-ID: <CAHYDg1TcaOi-rw_RhUU3PisSfUUyYQJK71SyzPmBY9PdsxSGMw@mail.gmail.com>
-Subject: Re: [PATCH] RDMA/irdma: Fix ABBA deadlock between qos_mutex and
- ws_mutex on TC change
-To: Sasha Levin <sashal@kernel.org>
-Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+References: <tencent_EB9E40BE5760B835F40FE3B864216C91C40A@qq.com>
+Message-ID: <willemb.1568f79a8ba55@google.com>
+Subject: Re: [PATCH net] tun: reject ARPHRD_INFINIBAND in TUNSETLINK
+From: Willem de Bruijn <willemb@google.com>
+To: Phronus <3036798239@qq.com>, netdev <netdev@vger.kernel.org>
+Cc: "willemdebruijn.kernel" <willemdebruijn.kernel@gmail.com>, jasowangio <jasowangio@gmail.com>, 
+	"andrew+netdev" <andrew+netdev@lunn.ch>, davem <davem@davemloft.net>, 
+	edumazet <edumazet@kernel.org>, kuba <kuba@kernel.org>, pabeni <pabeni@redhat.com>, 
+	jgg <jgg@ziepe.ca>, leon <leon@kernel.org>, linux-rdma <linux-rdma@vger.kernel.org>
+Content-Type: text/plain; charset="utf-8"
 
-Reviewed-by: Jacob Moroni <jmoroni@google.com>
+Phronus wrote:
+> TUNSETLINK allows setting the link type of a TUN device to
+> ARPHRD_INFINIBAND.  The IPoIB rtnetlink handler treats any net_device
+> with that type as an IPoIB device and calls ipoib_priv(), which casts
+> the device private data to struct rdma_netdev and dereferences
+> clnt_priv.
+> 
+> For a TUN device, the private data is struct tun_struct whose first
+> member is the tfiles array.  The queue pointer is either NULL after the
+> queue is detached with TUNSETQUEUE(IFF_DETACH_QUEUE), or points to a
+> struct tun_file whose contents are not a valid struct ipoib_dev_priv.
+> Creating an "ipoib" link with the TUN device as parent therefore causes
+> a NULL pointer dereference in ipoib_new_child_link().
+> 
+> TUN devices cannot function as IPoIB devices.  Reject ARPHRD_INFINIBAND
+> in TUNSETLINK like the other incompatible link types.
+> 
+> Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap device from userspace")
+> Signed-off-by: Phronus <3036798239@qq.com>
+> ---
+>  drivers/net/tun.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+> index 941a6a9c80e..bf374fec2aa 100644
+> --- a/drivers/net/tun.c
+> +++ b/drivers/net/tun.c
+> @@ -3417,7 +3417,8 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+>  		} else if ((unsigned short)arg == ARPHRD_IEEE802154 ||
+>  			   (unsigned short)arg == ARPHRD_IEEE802154_MONITOR ||
+>  			   (unsigned short)arg == ARPHRD_6LOWPAN ||
+> -			   (unsigned short)arg == ARPHRD_MCTP) {
+> +			   (unsigned short)arg == ARPHRD_MCTP ||
+> +			   (unsigned short)arg == ARPHRD_INFINIBAND) {
+>  			ret = -EINVAL;
+>  		} else {
+>  			unsigned char addr_len = tun_get_addr_len(arg);
+> -- 
+> 2.43.0
+> 
+
+This is a duplicate of recently applied commit f6e87caf0e30 ("tun:
+disallow CAIF and InfiniBand link types in TUNSETLINK").
+
+
