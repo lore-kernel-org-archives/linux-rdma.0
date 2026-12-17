@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543436;
-	b=D+VlRx80+LzQO2cMFPyKloKztzh19SdxlY0MS9E6ekroJIRiBW1bHif9mEFgQ+c6WMiU
-	 w6ZWweGc4BnwKlap9lCQ2Hquuq12Qj9wl8DPf80UJ8+3U9lMeCUbTlG8NhOwjkT3Rcmdd
-	 YXksTJ+EaxY/BQ6gz32RskIvI6+cB83+UyWFtd1xUP81QUfVLxKAPUs8pUSJ9uHnxj3Op
-	 dj5SfoRfYN4iovD6bhpKbLdQRHOm8RrShfYr5w1JyDV6lKQmJmlrPPz+qvFz8LM+TuEqd
-	 soN8OdTvwMAJJFHVXZPWG+Yp0gqFN7eCAC5B+Z332ZuxVqwf4NGszqWm0l6gcQp+OyA==
+	t=1797543614;
+	b=N0neR4QbmNrdDN3vaCg4tjeg4gkHpnOg2ZwntPmzncJDsj9YCSDa16wt6HW80OU5/68o
+	 zt0YGxaVE+gARtVLFfLOO21I8VxDEKtZlWfwxb6EUjA0YIESEezE+tfaJq55V94uTUi3V
+	 rktptNd5BMu1HdMKXd6Bt4LxymNZ3bzGY+i1ydNJd7VjiXFDvcEKlhGZ4Mm1IaCEBZl7d
+	 M/LuQvKOqwS0QtmOvqu2CrENTU3CSyBz8rHrFPSbMp2yXur6woO2bp4VUD2OMTS5hr0h8
+	 vpR2LJoseLg44+dX1DXSsbGrUPKZbelHKGQ0HPX90y/7SlKhiZlbUgTXqqNF/teG99A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543436;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1Ro3EuMxOhX77tM7dYnx/kQ0g+CqF4khFkgXokzCFD0=;
-	b=CG2Hb1AXNr7gJ2609GB//LWgyyVj7L566eMGmPZAqwrAbzP4ZoYjpoFUGD3aTc5krHT5
-	 BylIeZETX1kl/PGMGAOQOC51PkQfn6Hf4bhHzm4C2lvtAjjetmMdiMDqeZRSllErn/d/V
-	 6Bq8ajy8VDox1kMNyAdY5ojLXE1Ux8FH4OZSwMCCLlcQ/O+aIwtzF0XjLSWWOZHkLalVi
-	 r1k3gWpq3IRhuHcCdJ+NwL4cO8LkNTuzAoFK2/NMyEK+kX8lSe0pJoQGyLjoGhn6kH8mD
-	 YgPfzOE11MMF0CuGrrqOPxNa2b24qpNggBJfM4nQtDg3me1YwWP/2gvAObPCZDr5RHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543614;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=rvCd4/8MV/SknZjQSsAU34C23LJp2ICb3+xYExFswq0=;
+	b=tTOfOtPv8Lko+lZAf/BDOWdxpcnKPlX8GiIrxoHaW/taUgn7DZvLSN6edCUCI7LQS8Id
+	 7o104f9WHCm4gabRR8prxUsDmwrEFQyVouExQXqir3ZNc5dr+efYZhDN3jcHe+nAx98pL
+	 h3LZ2+FBlVyfwPEqFHpHmfPwqcIbL6PwclZZr4xPKmQIrSaHFzS781xjvYje0D29i83WE
+	 aXkOcT2J/gR41X0eL0d+8R6na4dmRVBKPt0f5BdODFRymIpzRnyYx7j2exlqpyLGHFsEL
+	 1ywWIsl+6UbCrlAFi8zJWIfhU0OAeoEfC5VM0uadnZwaWxc/5MMUs8Ug1J8PY/SlJWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n55roTSz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTD9Gfji;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7804D606A31D
-	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 21:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C445E606A681;
+	Thu, 17 Dec 2026 21:40:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n55roTSz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419E81F000D9;
-	Thu, 17 Dec 2026 21:37:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTD9Gfji
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79C531F000D9;
+	Thu, 17 Dec 2026 21:40:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797543436;
-	bh=1Ro3EuMxOhX77tM7dYnx/kQ0g+CqF4khFkgXokzCFD0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n55roTSzdIKjjH4ex7rATBUZgLEF3FiGVq5N9SeojTZejelFs8UrHSrWvSewSQmcu
-	 EuIxH4ZVu0i7g7/r8fBwRhBeilFoCY5lCLDWlNIKWsc9SUs/e8MUEqMq6WxJgdfeWv
-	 fM4mRDk3pT4dd98To8jevYYC91T9EINA1D5h6uyEN55xya/vcNE1Avgl6GYhpBtySH
-	 L2rDb19vTUAluCUMB1/mQrR6hgLEyG7TcU5fHa8biTJ04e22rG3cHsu1gqm/nVUEAc
-	 pRlUDiWBDv77qvMFkzMr8+1VIdLiyCMPU6HnE9env5hpWIJ8dT4QDVoNstSFI+Tb72
-	 VvqCJw7XiFlFA==
-Message-ID: <sashiko-outbox-276269@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net/mlx5e: IPsec, fix NULL deref on xmit of a
- decrypted packet
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Cassen" <acassen@corp.free.fr>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261217212006.1833772-1-acassen@corp.free.fr>
-References: <20261217212006.1833772-1-acassen@corp.free.fr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797543614;
+	bh=rvCd4/8MV/SknZjQSsAU34C23LJp2ICb3+xYExFswq0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=XTD9GfjiAs4OTzo43s/bu+dyHkqboWoagixPsBv4e3XlboY/Hz1hU3DtsGR3q8bcB
+	 CzQnaAoE0LTE9l/Vv6Cn5C5JyFIKms3Ci14TPPW2KHiMqZ/vdrzwzyR9J9cQafFUbF
+	 OKz5B1s60OhLyc6pOglzSLDtZtps2efvzOcV/XIM4vFf4+jPNkDbQgcexqhun+2Zkc
+	 JygTln6sFKD0Wh5Zcq8aQZnEiZ80nL4k6qy5iCbXSBb3oH4NrG4MZnoX/4H24yJOzP
+	 aNm9D9mr5Ph83sFELE/MqkKz6M+aT4CJXWea3FFzZzZHVx7aql18xUMZ4C/HxEUhya
+	 p/kZmqzH3oQXQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB92380823D;
+	Thu, 17 Dec 2026 21:40:14 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,32 +53,45 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:37:15 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next] mlx5: Propagate data direct notifier
+ registration
+ errors
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179754361299.728182.4204178468454791021.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 21:40:12 +0000
+References: <20261212042819.1872-1-lirongqing@baidu.com>
+In-Reply-To: <20261212042819.1872-1-lirongqing@baidu.com>
+To: lirongqing <lirongqing@baidu.com>
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
 
-> found while running non-regression tests for TC offload with IPsec
-> packet offload. A TC ingress filter that redirects an IPsec decrypted
-> packet in software passes it to xmit with the secpath of its RX SA.
-> The TX data-path takes any secpath for a crypto offload request. It
-> calls sa_entry->set_iv_op, which only a TX crypto offload SA has.
->=20
-> xfrm sets XFRM_XMIT on each packet that the device must encrypt. Handle
-> only these packets as crypto offload on TX. The driver then sends the
-> redirected packet without IPsec offload.
->=20
-> Reproduce with a 2 nodes setup:
-> [node1]
->   ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
->       reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
->       0x000102030405060708090a0b0c0d0e0f10111213 128 \
-> [ ... ]
->    tcf_classify+0x161/0x440
->    tc_run+0x95/0xf0
->=20
-> Fixes: cb01008390bb ("net/mlx5: IPSec, Add support for ESN")
-> Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+Hello:
 
-Sashiko has reviewed this patch and found no issues.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217212006.1833=
-772-1-acassen@corp.free.fr?part=3D1
+On Sat, 12 Dec 2026 12:28:19 +0800 you wrote:
+> From: Li RongQing <lirongqing@baidu.com>
+> 
+> mlx5_data_direct_register() ignores the return value of
+> blocking_notifier_chain_register() and always reports success, hiding a
+> failed registration from mlx5_ib_data_direct_init().
+> 
+> Found by code inspection and only compile-tested.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net-next] mlx5: Propagate data direct notifier registration errors
+    https://git.kernel.org/netdev/net-next/c/055d62948c2a
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
