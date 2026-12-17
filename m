@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533371;
-	b=1+qUDLsnNU5yfhun1p2tkCTvLSxR3VUzGGaXaM8Jhjj74PhjRozpVRmaHyX0t5+Rbtr/
-	 +3ZZ2IHMP/gUQHwoZZ4gTOawLJOyLF8y4yaz5jBL+Z6oSuS01PLTOWh/VIikr+45fj+Wk
-	 QGwNxC4dFCHy5NyX8VCHUOXE3dZDGmCwpRS+/DuvtlLLO0I/56YvwIJtfy6LZT+HtD4WM
-	 F18yM7oGUC3+diVon3InDGV3fQ7nvpeqBAXjMAmWLpG58Eaon4YsxUrKn5ERU0sGQJWDK
-	 xJaOZEA8tFTTKDHhl+TtaqZD++KemnF7JRsr+sd0GcIROnZ929Y6j7tjqtzcMF2J3iA==
+	t=1797533372;
+	b=BZuFZPVz52S2oOIALMQUNRV7cvv0c+Wnh98AL5Kw7/MGny9+0z5JoArKGFm8OzKzsxRQ
+	 sC8fbxzMyP+FGb2QIUY9uVVu/yVlJutsLbn1tbsrhSX5sbIwObPrn51xSFZ2gToMff0OL
+	 8212iR5VoxGbUxNA9CF5m7X3Ni0uldbcsOkDc+31ksidaagH990bSdlo5NHdrAMA4/3HN
+	 wbnYdO4Jlum6Hu64Vl9/wp3kYaIhtElc0rWWEFE9cWgCTDDZMXOqyYwOx+6YZYOc6UUXI
+	 eTOMuHL1Wxpc3At35eJlhr4Aout90DliUJ/vQxslAwVYyY3cfvPo03u+zcjwfvLAUHA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533372;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sPrbZROvBq8Ve5FbwkpN2HKxQpIyzk88uBuurWRu2yo=;
-	b=Z3WTakYFRMIkxn5Gh3H/FPP9ZVAbA7lZE4nAE4TK5S7FE0i7+MzcZH1xDVMM37HqFPdd
-	 r2QmFVrl2v3rjVsDSISKZ3CoRtIvCfk1thQEzj5L1WUP2yiMPNqHZdpc5enGI9A4cocjv
-	 SQmjBl247U19SNKwkVhxeNqdmAJC5lkE09RpchBvvq5p0zHshoOz9EiBgM2zrvOoULZet
-	 SJx2Dow/jwxWBbbqUYZxHX5KuvhccDyPiyFFmWi/SJhM/YjzCP1LBvt7rHWyeGxiLr5PW
-	 S9+mqoTNpgyYZHo4UsfcmuMMjRQY25eDgE8ues6rV3stG29x3Hgp6iN6xsDx7Ic/2XA==
+	bh=Tc0iPKVA8ObOP38dTu7Ak2hTOKs7nGmkv9F9gNari6Y=;
+	b=CSuzUcTEjSYxahfsyJHg0sadCru+Iztjb38oNGoT3j+JoCQpzpo63pZXY446kK4EIFcK
+	 OnXA7YBs5aKSn23i1MKPCNzBOdOj4pzjVqj3EsnuCmgPtR3/2bS/EG6xApKOZvTg28oQK
+	 m94j56fdiyiVVXVLKCguCfMAVDsSJVA5f6ufL97qKWgJchGINyFcYI8xAbZy7wb+OQxR9
+	 4Oo1C1ZWy6d9PbnGpSjrKAm25sPCZMFDYVhZZwMzL0ufNEUEAJfD0WbOGMQroJR1kGIh2
+	 QZxU8Ag7xy0+2wJcqXXQfkaYvINosXkpU6gACLZLUld8TCQ6bNk2iSIi5SKM5TSDwag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I9/54m1b";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnCBRRa2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5A860A2614;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A9E606F3CE;
 	Thu, 17 Dec 2026 18:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9/54m1b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnCBRRa2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797533371;
-	b=lexWw5liEwnWQTddKe6HsorvLkbHF6D6+U1+dB7ivdOdjvhqdh+CPPMeQofitSZpuG4c
-	 wXKYEyOEx0xfRpqZh65Hruhi+QyeSJ2jMrd4sDLb9mJI2Sz6eOxSEypuaLz1dSAlKhJJm
-	 XDfYeTJx2hPNNQ25Md8UIEqpxKR1i7/g8MMO21eBUP1kKyHGqRJx+uqdZwBGXwfwDHJ+r
-	 qNTow68yVMUzdvUXPK43G/LeFCBwuyqBCaH6dAElOrZP0IbupzrRPf6XHI3LoM2gO9Iwv
-	 HN6w1ztdj3MexqY/LbkJi9fKt8C3HVMD37z+XjkUajYX1T4LgfltohjI3gBKZMF+atQ==
+	b=zvQRZd+EnIuIU01gsrTGBJ75OsY2bhJAJFEC+1UiQ+jjikcboluM2hKXgnB616l8cYc9
+	 bLDE7HzOmtSUnXrYDlsTaOAGyKxmD3G2h/eOeyEcfhEHGd7okWxXgqgl6BzzZt+Sbtstv
+	 4rbd7zTDyt65tZYwqhy4pV5WeFeBWdEuqbHLLT5WIZRoOCg7kyyiGAjZD+VlQudTrH7M5
+	 /pdXrO+sitg3pXvFmcfaMmVIog4a6REe1KCXuAUSOUoL/pPdyWt2eetOV2+tVIGKvQe8h
+	 WDIGdyaEvO+9MALOBKwbDnlJF4JiY1hI5c/Ju7bAXmPxB9UqQn11fOoZcMq7LzaR8Ig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797533371;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sPrbZROvBq8Ve5FbwkpN2HKxQpIyzk88uBuurWRu2yo=;
-	b=sGcELVi81hkV6vf483EDoiO1TiQx43PIqezMUfrAtIZrcH/8WWY3qWoLMnGmaQGYm+Fv
-	 urWG+rxGbroFNW97ipZKjNvmbiBYr3fQCZSpwDJmnHz1K0UhDns0HUArxATb0BELKYmoM
-	 AJ8c+kL2Ic3kxwVESo5GTjzQ8xD4p+k2gUOMF6voeh/OXlvVsYLHVBqMdWzpZnI7alDAv
-	 Nrfzscagl2EgLVD5qzsQZ6r3QDVOX8H6+KvDEIUldI4PWcAy/5ebSw4NWPXUJtfp0f/FE
-	 du+CeXWx+HKTjoU/G9nwV3OPDRwceGbeW/Vp+LBY4eNn7aldCRaNAYv+QgbuSSPYFvQ==
+	bh=Tc0iPKVA8ObOP38dTu7Ak2hTOKs7nGmkv9F9gNari6Y=;
+	b=xyuwdi6HjhMxPApFx5K4+VoUMwcqaPlNN18yQYY9TSD6mjxheQyf8jOVB2Sd9NKdP+8b
+	 L1X6GaIBDmvLcTfdE3JCzN6kxJXtqKkzUqCRet7OxbqUgXFB+yhDq2vxF8ebigK9izIAV
+	 mENOTKrdPOxKdLNjKD30t10EjaMWEdShHElt6kvHSp1t1M9LBvnYAEBBmyO3Kbjw690Lt
+	 +0nIz4waPan+y1gjSXsfVdnDI5m/ye5blMoBLJ7XlpiaVxKkaGCe3O3dHdIsgecV/pWmx
+	 RIQPKaK241UDuUIGjWT+AaLpgz931dxggLn/2rjSpBeuhtGDMer+sLAdaOzc97ks4Ng==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B5C3E1F000D9;
-	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 87D8E1F000DA;
+	Thu, 17 Dec 2026 18:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797533371;
-	bh=sPrbZROvBq8Ve5FbwkpN2HKxQpIyzk88uBuurWRu2yo=;
+	bh=Tc0iPKVA8ObOP38dTu7Ak2hTOKs7nGmkv9F9gNari6Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=I9/54m1bMMLe8bke/xCR0TmxXNnQh98conYEsZ8NWvp3fpfDoaQ/Gtu7tOiUUy/rO
-	 zr2O6Y1ixMmxT92UadCCgex981hNtHrgyL5lhuc+tgsgUlzJF3A4cxjTQav96VbhAs
-	 zK6Kw+rnKX/cieOM4HPhVsssMmtRZe8f98IKJfy42jboyCe9MFPeCE4NNGg0aEeChW
-	 tAz2lHR9BZdp01zpIYqivb9Cod5+1p8JQh+JfLYqR9pibl8DCXTyo/8RZFjeAfq0YC
-	 eaVG80rkOQlU5jmI3svalAkW8Sqp1psiIfbAQnh4p/aqt4nA8/maYQOLY3NqNHyx2x
-	 GgRhdb0KdWT/w==
+	b=dnCBRRa2qT5zWx5cCelluVqpZHoUTCFadCmLrncd6wRjZdZO50Rb8Bs5UIw4RrV29
+	 c9Hn3tNb58UL3tJOeyyPst21XdU4FKdSy97ebOllUSkeJ1XKgqQvyHKEBBc03OeVYM
+	 34nHXSYC7ms2ftUmDNCSchOVp5LgfnHKJ7RzNlpsjLxfsxnprUBMS4XOrWgGXpPyh1
+	 8KcRnANVEUJNuQqliH4Um3ehJfdZdJV0cxIBXZ7ZhKZXcQqostwUt2/bfKLb5dgQTS
+	 9QNFjSpzLoEJUVGHaAhq/5A6m0jeSg4GFaJYhHBRnt2is0vYR2fzmBwD9VCuwv9UPK
+	 R1yV5Jrht4Nnw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9CC6B4122B;
-	Thu, 17 Dec 2026 18:49:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8A98041239;
+	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
 From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
-Date: Thu, 17 Dec 2026 10:49:07 -0800
-Subject: [PATCH rdma-next v4 09/14] RDMA/uverbs: factor out the queue pair
- attribute copy
+Date: Thu, 17 Dec 2026 10:49:11 -0800
+Subject: [PATCH rdma-next v4 13/14] RDMA/core: 64-bit memory keys
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -84,18 +83,18 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-uet-ib-core-v4-9-e4e3e9075b44@broadcom.com>
+Message-Id: <20261217-uet-ib-core-v4-13-e4e3e9075b44@broadcom.com>
 References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
 In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
 Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=9500;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=4870;
  i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
- bh=jlvR8tRFHWp6JTUScPiSrPxL7hJyYxJzW0dY/ypdAJU=;
- b=JqcvEwOR84JT0ztMTM8KVfpwj82uOF4ruYhD/kBgN/AR/xwP2KQAd2yo0/YtfNaO34JABQ6oh
- AZQiU81ujN4D/R7TPWC4Tj/o9QzoRoyaGtHyQA5Yu+kCfts2bQXDQDR
+ bh=zxcq8RQM5LoMEeHLREihkm9aC9H+FQxUVFubJo6QjD0=;
+ b=gLJZ+FjLAaiZjkpVmk6YSnXGe/4W2GpuPFSJCJgFUoUfdIKxvgL7bhPRVjZFXjRQuSMHKNQ5G
+ PWB02MxGpBzCvUBZE7CqiHdfC6OFARs3ng8b7CTRQBQsaqb/0yZ07hF
 X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
  pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
 X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
@@ -106,259 +105,139 @@ Content-Transfer-Encoding: 7bit
 
 From: Eric Davis <eric.davis@broadcom.com>
 
-modify_qp() validates a set of attributes that came from userspace and
-copies the ones its mask names into their kernel form. Queue pair
-creation needs the same work for a transport that is ready to send as
-soon as the pair exists, so move it into ib_uverbs_copy_qp_attr().
+A device whose keys are wider than 32 bits has no way to name a region
+through lkey and rkey. Carry the wide pair on the region and return it
+from registration when userspace asks for it.
 
-No functional change.
+The attributes are optional in both directions, so a kernel that does not
+know them ignores the request, and a region without a wide key answers
+zero.
 
 Signed-off-by: Eric Davis <eric.davis@broadcom.com>
 ---
- drivers/infiniband/core/uverbs.h     |   6 ++
- drivers/infiniband/core/uverbs_cmd.c | 189 +++++++++++++++++++----------------
- 2 files changed, 110 insertions(+), 85 deletions(-)
+ drivers/infiniband/core/uverbs_std_types_mr.c | 40 +++++++++++++++++++++++++--
+ include/rdma/ib_verbs.h                       |  6 ++++
+ include/uapi/rdma/ib_user_ioctl_cmds.h        |  4 +++
+ 3 files changed, 48 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/infiniband/core/uverbs.h b/drivers/infiniband/core/uverbs.h
-index 1fe3520b597d..c8bd4f547ce4 100644
---- a/drivers/infiniband/core/uverbs.h
-+++ b/drivers/infiniband/core/uverbs.h
-@@ -319,6 +319,12 @@ struct ib_uverbs_flow_spec {
- 	};
- };
+diff --git a/drivers/infiniband/core/uverbs_std_types_mr.c b/drivers/infiniband/core/uverbs_std_types_mr.c
+index 265e74dc4d28..a285455f7f80 100644
+--- a/drivers/infiniband/core/uverbs_std_types_mr.c
++++ b/drivers/infiniband/core/uverbs_std_types_mr.c
+@@ -184,6 +184,16 @@ static int UVERBS_HANDLER(UVERBS_METHOD_QUERY_MR)(
  
-+int ib_uverbs_copy_qp_attr(struct uverbs_attr_bundle *attrs,
-+			   struct ib_device *device,
-+			   struct ib_qp_attr *attr,
-+			   const struct ib_uverbs_ex_modify_qp *src,
-+			   u32 mask);
+ 	ret = uverbs_copy_to(attrs, UVERBS_ATTR_QUERY_MR_RESP_IOVA,
+ 			     &mr->iova, sizeof(mr->iova));
++	if (IS_UVERBS_COPY_ERR(ret))
++		return ret;
 +
- int ib_uverbs_kern_spec_to_ib_spec_filter(enum ib_flow_spec_type type,
- 					  const void *kern_spec_mask,
- 					  const void *kern_spec_val,
-diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
-index 994a73e8239f..a00a584006e4 100644
---- a/drivers/infiniband/core/uverbs_cmd.c
-+++ b/drivers/infiniband/core/uverbs_cmd.c
-@@ -1784,7 +1784,7 @@ int copy_ah_attr_from_uverbs_ah(struct ib_device *dev,
++	ret = uverbs_copy_to(attrs, UVERBS_ATTR_QUERY_MR_RESP_LKEY64,
++			     &mr->lkey64, sizeof(mr->lkey64));
++	if (IS_UVERBS_COPY_ERR(ret))
++		return ret;
++
++	ret = uverbs_copy_to(attrs, UVERBS_ATTR_QUERY_MR_RESP_RKEY64,
++			     &mr->rkey64, sizeof(mr->rkey64));
  
- static void copy_ah_attr_from_uverbs(struct ib_device *dev,
- 				     struct rdma_ah_attr *rdma_attr,
--				     struct ib_uverbs_qp_dest *uverb_attr)
-+				     const struct ib_uverbs_qp_dest *uverb_attr)
- {
- 	rdma_attr->type = rdma_ah_find_type(dev, uverb_attr->port_num);
- 	if (uverb_attr->is_global) {
-@@ -1805,6 +1805,106 @@ static void copy_ah_attr_from_uverbs(struct ib_device *dev,
- 	rdma_ah_set_make_grd(rdma_attr, false);
+ 	return IS_UVERBS_COPY_ERR(ret) ? ret : 0;
+ }
+@@ -276,7 +286,10 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_DMABUF_MR)(
+ 	return ret;
  }
  
-+/* Validate a set of QP attributes that came from userspace and copy the ones
-+ * the mask names into their kernel form. Shared by the modify command, and by
-+ * queue pair creation which takes the same set of attributes for a transport
-+ * that is ready to send as soon as the QP is created.
-+ *
-+ * Only the fields the mask names are written, so the caller passes attr
-+ * zeroed. The caller limits the mask to the fields its command carries, and
-+ * applies its own rules for IB_QP_AV and IB_QP_PORT. The mask check here is
-+ * the one a caller without its own relies on.
+-/* Attributes that an extended MR registration uses. */
++/* Attributes that an extended MR registration uses. The wide key
++ * responses are not in the list, as an ordinary registration can return
++ * them too.
 + */
-+int ib_uverbs_copy_qp_attr(struct uverbs_attr_bundle *attrs,
-+			   struct ib_device *device,
-+			   struct ib_qp_attr *attr,
-+			   const struct ib_uverbs_ex_modify_qp *src,
-+			   u32 mask)
-+{
-+	/* Last bit is reserved for extending the attr_mask by using
-+	 * another field.
-+	 */
-+	if (mask & ~(IB_QP_ATTR_STANDARD_BITS | IB_QP_RATE_LIMIT))
-+		return -EOPNOTSUPP;
-+
-+	if ((mask & IB_QP_PORT) &&
-+	    !rdma_is_port_valid(device, src->base.port_num))
-+		return -EINVAL;
-+
-+	if ((mask & IB_QP_AV) &&
-+	    !rdma_is_port_valid(device, src->base.dest.port_num))
-+		return -EINVAL;
-+
-+	if ((mask & IB_QP_ALT_PATH) &&
-+	    (!rdma_is_port_valid(device, src->base.alt_port_num) ||
-+	     !rdma_is_port_valid(device, src->base.alt_dest.port_num) ||
-+	     src->base.alt_port_num != src->base.alt_dest.port_num))
-+		return -EINVAL;
-+
-+	if (((mask & IB_QP_CUR_STATE) && src->base.cur_qp_state > IB_QPS_ERR) ||
-+	    ((mask & IB_QP_STATE) && src->base.qp_state > IB_QPS_ERR))
-+		return -EINVAL;
-+
-+	if (mask & IB_QP_STATE)
-+		attr->qp_state = src->base.qp_state;
-+	if (mask & IB_QP_CUR_STATE)
-+		attr->cur_qp_state = src->base.cur_qp_state;
-+	if (mask & IB_QP_PATH_MTU)
-+		attr->path_mtu = src->base.path_mtu;
-+	if (mask & IB_QP_PATH_MIG_STATE)
-+		attr->path_mig_state = src->base.path_mig_state;
-+	if (mask & IB_QP_QKEY) {
-+		if (src->base.qkey & IB_QP_SET_QKEY &&
-+		    !(rdma_nl_get_privileged_qkey() ||
-+		      rdma_uattrs_has_raw_cap(attrs)))
-+			return -EPERM;
-+		attr->qkey = src->base.qkey;
-+	}
-+	if (mask & IB_QP_RQ_PSN)
-+		attr->rq_psn = src->base.rq_psn;
-+	if (mask & IB_QP_SQ_PSN)
-+		attr->sq_psn = src->base.sq_psn;
-+	if (mask & IB_QP_DEST_QPN)
-+		attr->dest_qp_num = src->base.dest_qp_num;
-+	if (mask & IB_QP_ACCESS_FLAGS)
-+		attr->qp_access_flags = src->base.qp_access_flags;
-+	if (mask & IB_QP_PKEY_INDEX)
-+		attr->pkey_index = src->base.pkey_index;
-+	if (mask & IB_QP_EN_SQD_ASYNC_NOTIFY)
-+		attr->en_sqd_async_notify = src->base.en_sqd_async_notify;
-+	if (mask & IB_QP_MAX_QP_RD_ATOMIC)
-+		attr->max_rd_atomic = src->base.max_rd_atomic;
-+	if (mask & IB_QP_MAX_DEST_RD_ATOMIC)
-+		attr->max_dest_rd_atomic = src->base.max_dest_rd_atomic;
-+	if (mask & IB_QP_MIN_RNR_TIMER)
-+		attr->min_rnr_timer = src->base.min_rnr_timer;
-+	if (mask & IB_QP_PORT)
-+		attr->port_num = src->base.port_num;
-+	if (mask & IB_QP_TIMEOUT)
-+		attr->timeout = src->base.timeout;
-+	if (mask & IB_QP_RETRY_CNT)
-+		attr->retry_cnt = src->base.retry_cnt;
-+	if (mask & IB_QP_RNR_RETRY)
-+		attr->rnr_retry = src->base.rnr_retry;
-+	if (mask & IB_QP_ALT_PATH) {
-+		attr->alt_port_num = src->base.alt_port_num;
-+		attr->alt_timeout = src->base.alt_timeout;
-+		attr->alt_pkey_index = src->base.alt_pkey_index;
-+	}
-+	if (mask & IB_QP_RATE_LIMIT)
-+		attr->rate_limit = src->rate_limit;
-+
-+	if (mask & IB_QP_AV)
-+		copy_ah_attr_from_uverbs(device, &attr->ah_attr,
-+					 &src->base.dest);
-+
-+	if (mask & IB_QP_ALT_PATH)
-+		copy_ah_attr_from_uverbs(device, &attr->alt_ah_attr,
-+					 &src->base.alt_dest);
-+
-+	return 0;
-+}
-+
- static int modify_qp(struct uverbs_attr_bundle *attrs,
- 		     struct ib_uverbs_ex_modify_qp *cmd)
- {
-@@ -1823,18 +1923,7 @@ static int modify_qp(struct uverbs_attr_bundle *attrs,
- 		goto out;
- 	}
+ static const u16 reg_mr_ext_attrs[] = {
+ 	UVERBS_ATTR_REG_MR_FLAGS,
+ 	UVERBS_ATTR_REG_MR_JKEY_HANDLE,
+@@ -559,7 +572,18 @@ static int UVERBS_HANDLER(UVERBS_METHOD_REG_MR)(
  
--	if ((cmd->base.attr_mask & IB_QP_PORT) &&
--	    !rdma_is_port_valid(qp->device, cmd->base.port_num)) {
--		ret = -EINVAL;
--		goto release_qp;
--	}
--
- 	if ((cmd->base.attr_mask & IB_QP_AV)) {
--		if (!rdma_is_port_valid(qp->device, cmd->base.dest.port_num)) {
--			ret = -EINVAL;
--			goto release_qp;
--		}
--
- 		if (cmd->base.attr_mask & IB_QP_STATE &&
- 		    cmd->base.qp_state == IB_QPS_RTR) {
- 		/* We are in INIT->RTR TRANSITION (if we are not,
-@@ -1883,80 +1972,10 @@ static int modify_qp(struct uverbs_attr_bundle *attrs,
- 		}
- 	}
- 
--	if ((cmd->base.attr_mask & IB_QP_ALT_PATH) &&
--	    (!rdma_is_port_valid(qp->device, cmd->base.alt_port_num) ||
--	    !rdma_is_port_valid(qp->device, cmd->base.alt_dest.port_num) ||
--	    cmd->base.alt_port_num != cmd->base.alt_dest.port_num)) {
--		ret = -EINVAL;
--		goto release_qp;
--	}
--
--	if ((cmd->base.attr_mask & IB_QP_CUR_STATE &&
--	    cmd->base.cur_qp_state > IB_QPS_ERR) ||
--	    (cmd->base.attr_mask & IB_QP_STATE &&
--	    cmd->base.qp_state > IB_QPS_ERR)) {
--		ret = -EINVAL;
-+	ret = ib_uverbs_copy_qp_attr(attrs, qp->device, attr, cmd,
-+				     cmd->base.attr_mask);
+ 	ret = uverbs_copy_to(attrs, UVERBS_ATTR_REG_MR_RESP_RKEY,
+ 			     &mr->rkey, sizeof(mr->rkey));
+-	return ret;
 +	if (ret)
- 		goto release_qp;
--	}
--
--	if (cmd->base.attr_mask & IB_QP_STATE)
--		attr->qp_state = cmd->base.qp_state;
--	if (cmd->base.attr_mask & IB_QP_CUR_STATE)
--		attr->cur_qp_state = cmd->base.cur_qp_state;
--	if (cmd->base.attr_mask & IB_QP_PATH_MTU)
--		attr->path_mtu = cmd->base.path_mtu;
--	if (cmd->base.attr_mask & IB_QP_PATH_MIG_STATE)
--		attr->path_mig_state = cmd->base.path_mig_state;
--	if (cmd->base.attr_mask & IB_QP_QKEY) {
--		if (cmd->base.qkey & IB_QP_SET_QKEY &&
--		    !(rdma_nl_get_privileged_qkey() ||
--		      rdma_uattrs_has_raw_cap(attrs))) {
--			ret = -EPERM;
--			goto release_qp;
--		}
--		attr->qkey = cmd->base.qkey;
--	}
--	if (cmd->base.attr_mask & IB_QP_RQ_PSN)
--		attr->rq_psn = cmd->base.rq_psn;
--	if (cmd->base.attr_mask & IB_QP_SQ_PSN)
--		attr->sq_psn = cmd->base.sq_psn;
--	if (cmd->base.attr_mask & IB_QP_DEST_QPN)
--		attr->dest_qp_num = cmd->base.dest_qp_num;
--	if (cmd->base.attr_mask & IB_QP_ACCESS_FLAGS)
--		attr->qp_access_flags = cmd->base.qp_access_flags;
--	if (cmd->base.attr_mask & IB_QP_PKEY_INDEX)
--		attr->pkey_index = cmd->base.pkey_index;
--	if (cmd->base.attr_mask & IB_QP_EN_SQD_ASYNC_NOTIFY)
--		attr->en_sqd_async_notify = cmd->base.en_sqd_async_notify;
--	if (cmd->base.attr_mask & IB_QP_MAX_QP_RD_ATOMIC)
--		attr->max_rd_atomic = cmd->base.max_rd_atomic;
--	if (cmd->base.attr_mask & IB_QP_MAX_DEST_RD_ATOMIC)
--		attr->max_dest_rd_atomic = cmd->base.max_dest_rd_atomic;
--	if (cmd->base.attr_mask & IB_QP_MIN_RNR_TIMER)
--		attr->min_rnr_timer = cmd->base.min_rnr_timer;
--	if (cmd->base.attr_mask & IB_QP_PORT)
--		attr->port_num = cmd->base.port_num;
--	if (cmd->base.attr_mask & IB_QP_TIMEOUT)
--		attr->timeout = cmd->base.timeout;
--	if (cmd->base.attr_mask & IB_QP_RETRY_CNT)
--		attr->retry_cnt = cmd->base.retry_cnt;
--	if (cmd->base.attr_mask & IB_QP_RNR_RETRY)
--		attr->rnr_retry = cmd->base.rnr_retry;
--	if (cmd->base.attr_mask & IB_QP_ALT_PATH) {
--		attr->alt_port_num = cmd->base.alt_port_num;
--		attr->alt_timeout = cmd->base.alt_timeout;
--		attr->alt_pkey_index = cmd->base.alt_pkey_index;
--	}
--	if (cmd->base.attr_mask & IB_QP_RATE_LIMIT)
--		attr->rate_limit = cmd->rate_limit;
--
--	if (cmd->base.attr_mask & IB_QP_AV)
--		copy_ah_attr_from_uverbs(qp->device, &attr->ah_attr,
--					 &cmd->base.dest);
--
--	if (cmd->base.attr_mask & IB_QP_ALT_PATH)
--		copy_ah_attr_from_uverbs(qp->device, &attr->alt_ah_attr,
--					 &cmd->base.alt_dest);
++		return ret;
++
++	ret = uverbs_copy_to(attrs, UVERBS_ATTR_REG_MR_RESP_LKEY64,
++			     &mr->lkey64, sizeof(mr->lkey64));
++	if (IS_UVERBS_COPY_ERR(ret))
++		return ret;
++
++	ret = uverbs_copy_to(attrs, UVERBS_ATTR_REG_MR_RESP_RKEY64,
++			     &mr->rkey64, sizeof(mr->rkey64));
++
++	return IS_UVERBS_COPY_ERR(ret) ? ret : 0;
+ }
  
- 	ret = ib_modify_qp_with_udata(qp, attr,
- 				      modify_qp_mask(qp->qp_type,
+ DECLARE_UVERBS_NAMED_METHOD(
+@@ -595,6 +619,12 @@ DECLARE_UVERBS_NAMED_METHOD(
+ 			    UVERBS_ATTR_TYPE(u64),
+ 			    UA_MANDATORY),
+ 	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_QUERY_MR_RESP_IOVA,
++			    UVERBS_ATTR_TYPE(u64),
++			    UA_OPTIONAL),
++	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_QUERY_MR_RESP_LKEY64,
++			    UVERBS_ATTR_TYPE(u64),
++			    UA_OPTIONAL),
++	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_QUERY_MR_RESP_RKEY64,
+ 			    UVERBS_ATTR_TYPE(u64),
+ 			    UA_OPTIONAL));
+ 
+@@ -712,6 +742,12 @@ DECLARE_UVERBS_NAMED_METHOD(
+ 	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_REG_MR_REQ_RKEY64,
+ 			   UVERBS_ATTR_TYPE(u64),
+ 			   UA_OPTIONAL),
++	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_REG_MR_RESP_LKEY64,
++			    UVERBS_ATTR_TYPE(u64),
++			    UA_OPTIONAL),
++	UVERBS_ATTR_PTR_OUT(UVERBS_ATTR_REG_MR_RESP_RKEY64,
++			    UVERBS_ATTR_TYPE(u64),
++			    UA_OPTIONAL),
+ 	UVERBS_ATTR_UHW());
+ 
+ DECLARE_UVERBS_NAMED_METHOD_DESTROY(
+diff --git a/include/rdma/ib_verbs.h b/include/rdma/ib_verbs.h
+index 6f664c28b8ae..b9d426938418 100644
+--- a/include/rdma/ib_verbs.h
++++ b/include/rdma/ib_verbs.h
+@@ -2085,6 +2085,12 @@ struct ib_mr {
+ 		struct list_head	qp_entry;	/* FR */
+ 	};
+ 
++	/* 64b keys, set by a driver reporting IB_DEVICE_KEY64, else zero. The
++	 * driver sets them on every registration path, rereg_user_mr included,
++	 * where it also keeps a caller-chosen rkey or fails.
++	 */
++	u64		   lkey64;
++	u64		   rkey64;
+ 	/* the job this region is restricted to, NULL if it is unrestricted */
+ 	struct ib_jkey	  *jkey;
+ 	/* the region this one was derived from, NULL if registered fresh */
+diff --git a/include/uapi/rdma/ib_user_ioctl_cmds.h b/include/uapi/rdma/ib_user_ioctl_cmds.h
+index 0b3a8d5b63da..5afb010a61af 100644
+--- a/include/uapi/rdma/ib_user_ioctl_cmds.h
++++ b/include/uapi/rdma/ib_user_ioctl_cmds.h
+@@ -348,6 +348,8 @@ enum uverbs_attrs_query_mr_cmd_attr_ids {
+ 	UVERBS_ATTR_QUERY_MR_RESP_RKEY,
+ 	UVERBS_ATTR_QUERY_MR_RESP_LENGTH,
+ 	UVERBS_ATTR_QUERY_MR_RESP_IOVA,
++	UVERBS_ATTR_QUERY_MR_RESP_LKEY64,
++	UVERBS_ATTR_QUERY_MR_RESP_RKEY64,
+ };
+ 
+ enum uverbs_attrs_reg_dmabuf_mr_cmd_attr_ids {
+@@ -379,6 +381,8 @@ enum uverbs_attrs_reg_mr_cmd_attr_ids {
+ 	UVERBS_ATTR_REG_MR_PARENT_MR_HANDLE,
+ 	UVERBS_ATTR_REG_MR_DERIVE_CNT,
+ 	UVERBS_ATTR_REG_MR_REQ_RKEY64,
++	UVERBS_ATTR_REG_MR_RESP_LKEY64,
++	UVERBS_ATTR_REG_MR_RESP_RKEY64,
+ };
+ 
+ enum uverbs_attrs_create_counters_cmd_attr_ids {
 
 -- 
 2.56.1
