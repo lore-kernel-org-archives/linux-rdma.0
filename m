@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.92.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503955;
-	b=uOodVNVuBz8GrvWRlFRtrijwza/qT1Uoo+N6K78Ic6K4nLDNarkCuisaqrudbP9WZALd
-	 w0raly5dzLJxqdptHWLoHhQj4MxJFSn+vG+VtyiMvCvsWuMKOtJRcirs2gn5fKIUSHAYG
-	 pb9IFb0YpZBAsTWVwTADmMUKDKPJCiQLE4JKUlN/eBrvcSkQ9/AAFX5mpA3hnE6eFRpCZ
-	 /zT2AbZSQwXVDdeCGLiwTVRGrLulnhvAVPh5nAl2GlPK4wggX/X4apC9DvLLw77x/pO47
-	 q2lIbj9eY0vZjE1YyvJ6FFFV34XDz/p/v99frajOolQl5rOAUFk6DE+lMg9aJdPAMTg==
+	t=1797504166;
+	b=V8ZZVGpyL9e5usMuVdJ1VLyOLE743WJiw1uN9ZuttCTngDoVWTiuE1VMR/MK4MYnwx5x
+	 FXNqIn0LwwoZhjRKF9RTIkOFKSJOBdYfAcyizZIFl5rxpsDfOSWiN8fPvs6Jax5PwqjYO
+	 B1oel5DvIuMd/HZw/lmhDfQDxClTMHtSa7UMRssC9aN4LwQ8R+7VEiT4j8CsghoRZquF9
+	 N1jDboDLr7ouyNCSN+Me5ihspVgy8bI2xAz5UYhmkcO2QDJ1mMPqIdJemc2Z4leMfCcsh
+	 E2lXxc9MlB5KCbQqYj12hGhhJ4GCtjGklDT0KOmIZ4FuoNLrBQg9hLxWFXtlYNnHdNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503955;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer;
-	bh=IU48S9A6wF3BKLiG8P54JjWf0FZxDZGQx8YKSH2YR0Y=;
-	b=b6wv+Y9HIhdFykOflP/drQH5UZHxtMo3SBy2WdjFMDmbt73+EauhEV08WFAxYdaFtOFq
-	 8Y8aIMN8RDGFGWZoMtPHQ+Z92GffvI5sNttVEYb2wl9JIdnsjQdOHSXcgAAbm4CgWuyHm
-	 SThfDzHrak5nmTs0AgFnZJIT0sYzOCslMHf8CMOaxS1kP1YqDm7hf6DpXPHz2DFNksECF
-	 Lf6fqT9f3FkBIpmAUzX1+qOjJeetGvmxPLnZFdt3l3lN+9SJ6kv8NtEKObEaW61WNpQDw
-	 tjBmxv2JaaPBAKLmlC1Aloy7c0ck2GnFWnu7N8A4RAkD5E6+3V6/vrJ2b+A2jQR92+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504166;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EvABh7+ge9IHkfNu0gAVGgOVUseic8iLJOmGdd5pdu0=;
+	b=wNa+SXMsw72fvXBkns5WDAzMdACS9EC/xiSjDPs0wc1jH4dZpoagRbGBL5cwgoThTQAr
+	 CdvVJnuYoMdbVCOVtQ2W++e3vwUjeVYFFj0ApPDKQTebjTFpGH2pS3A8ySTJY/Y+uLmVq
+	 5EeIPfjxFR9IgHqFhNUa6n+Og0gdPG3sUqHmN0kTEgJGIPQeZeYXWlGWmCpBDSoQdJvPo
+	 0Ncx/rKLWXozidC8uhWNXYB1xXSnI/ZwzyHxrXv7gEZEAxHXxi6OgD+Gy38B57Zit0ljI
+	 Rt+oeof1Y3u661gHQPsMggyM7/eWExZkEKZz0Ht3RRK9SgqKzhS0NVB5wOtBkBiBm5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=distanz.ch;
-	spf=pass smtp.mailfrom=distanz.ch;
-	arc=none smtp.remote-ip=178.63.92.236
-Received: from sym2.noone.org (sym.noone.org [178.63.92.236])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jn9ysA13;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F062D606A31D;
-	Thu, 17 Dec 2026 10:39:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F062D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=distanz.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=distanz.ch
-Received: by sym2.noone.org (Postfix, from userid 1002)
-	id 4jqnMf4clCz2Ftjw; Thu, 17 Dec 2026 11:39:10 +0100 (CET)
-From: Tobias Klauser <tklauser@distanz.ch>
-To: Tariq Toukan <tariqt@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: [PATCH net-next] net/mlx4: omit unnecessary memset of netdev private data
-Date: Thu, 17 Dec 2026 11:39:02 +0100
-Message-Id: <20261217103902.16832-1-tklauser@distanz.ch>
-X-Mailer: git-send-email 2.11.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E9D606A31D
+	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 10:42:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jn9ysA13
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1BC91F00936;
+	Thu, 17 Dec 2026 10:42:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797504166;
+	bh=EvABh7+ge9IHkfNu0gAVGgOVUseic8iLJOmGdd5pdu0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Jn9ysA13PpVYXt9No8C64Uj/Hfyk7NSIWLGGaGfc+GMVs5MA7zEY6NK62CMBOG8Ws
+	 moS1zPC0JBu3gErrqJrK/5xs3UUUbhb0/l1DCJ5vTfUp+Ajmi8PPGXSa4bwECG6uBq
+	 aJLgh6zvSwl5TA8Sp0pebbxgXI6BnMEbjzGDytWMvs4SpUm+u7inay7W5nUxcjJkny
+	 vItVF8pd+tJsmC2kZ01TVOEu3MbqYY9Z7dHfGiaEtd2eTflzYK61g5tq5rRTC2C11C
+	 GvN51KvUsGcsxFR+SnayuSQlCv1oHp4KmnaxNfIC2ibbg1EZppAahssHJdzcywZNxs
+	 vTHu7hP6dBG/g==
+Message-ID: <sashiko-outbox-275070@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next] net/mlx4: omit unnecessary memset of netdev
+ private data
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tobias Klauser" <tklauser@distanz.ch>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261217103902.16832-1-tklauser@distanz.ch>
+References: <20261217103902.16832-1-tklauser@distanz.ch>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -50,28 +59,17 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 10:42:44 +0000
 
-alloc_etherdev_mqs() zeroes the netdev private data when it allocates
-the device, so there is no need to zero it again in
-mlx4_en_init_netdev().
+> alloc_etherdev_mqs() zeroes the netdev private data when it allocates
+> the device, so there is no need to zero it again in
+> mlx4_en_init_netdev().
+>=20
+> Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
 
-Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
----
- drivers/net/ethernet/mellanox/mlx4/en_netdev.c | 1 -
- 1 file changed, 1 deletion(-)
+Sashiko has reviewed this patch and found no issues.
 
-diff --git a/drivers/net/ethernet/mellanox/mlx4/en_netdev.c b/drivers/net/ethernet/mellanox/mlx4/en_netdev.c
-index 68f1eb57c32a..bb33f4bdd5f5 100644
---- a/drivers/net/ethernet/mellanox/mlx4/en_netdev.c
-+++ b/drivers/net/ethernet/mellanox/mlx4/en_netdev.c
-@@ -3182,7 +3182,6 @@ int mlx4_en_init_netdev(struct mlx4_en_dev *mdev, int port,
- 	 */
- 
- 	priv = netdev_priv(dev);
--	memset(priv, 0, sizeof(struct mlx4_en_priv));
- 	priv->counter_index = MLX4_SINK_COUNTER_INDEX(mdev->dev);
- 	spin_lock_init(&priv->stats_lock);
- 	INIT_WORK(&priv->rx_mode_task, mlx4_en_do_set_rx_mode);
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217103902.1683=
+2-1-tklauser@distanz.ch?part=3D1
