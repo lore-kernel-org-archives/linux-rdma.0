@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505839;
-	b=uEB4k6muGseev+B7lki15fDFRLP3dTd/ZlOaWmv5C7XpJrLTknl29weKzOD9KZC4K5h9
-	 y6qWTpN1QTK7A7dsnZD6u7ZByeIevEgCpyNj0Xp7ii47arAupHiPs8595xXdKGRGqkSWW
-	 EGmFES4IsSXKu1e+85Qtdq2901OXqVgWl98/WtD3FfwUx7WqcdJytjJyUkrfB1RyfY0su
-	 1Vr2lMFLK5F2XJB9wrR/0KoLxKEtuSPeaxkWu7WxoDcvnqOalvYiOij+CVEvGXESN6TfM
-	 pMPbxEwvuqWivR6HObOn87QPFuF5LET5vMC/K5qoo/sffkjNTfGAXrGtTlFXbczs67Q==
+	t=1797506196;
+	b=nXa5heAJv82tDlLrA2UQ2koSxnjDs8OxZht5tzdu/mkmemqPKjAkx3j8pijdqbNEFgHu
+	 ETemas0Lp6znTYTy/xysoAEbV54bFMCJHSSnIsbnqRnpYY2l6VQ2HQqpVV9nBukZDaZAW
+	 jZlQLUsDA9/LNT79u8kYejhyBEasZWYqrfIzRtaVi3GC+WN6Z0TkVVncxebt6i4T4TNzR
+	 NWHQ/y3+JsUlGO/pGQa9Gi3P8dXJy1TM7X11m9naxhExcMAYY8/7iUmvR7t3kSHUTUkvq
+	 CAXZqArM9tUBwlTgnxb9dG85FQBQpZmeRp8q4DmnmIgwe6A7ZUsMBKAAqnVF0b0Kf+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505839;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=a2i+aEUy1Nb2tO4IMH+3NcURyaJ7snyA/Y/xV2NPBDE=;
-	b=grV8WyGLhuI93uqWAXAnaL5M/Y04V0iU9cJYFxhEhIpTeqfHLtTNDj06V/9ewnx+4p0s
-	 WYnweVEymGKMLn0LUSS7zg6/5ahEDSYhFijmYZuJPVifGpr4Egdol6WFd+zEgzw7Rrffv
-	 ZtqY4JLaVWKyuc9eHfhNQIMMQ1yFn0VUmFSVKlGbIp6a49t/2/q3BR2BEjqqvHRvwY37J
-	 AMB4e1+X7IlCEYRpypz8stoS0s2dzRO59rYGU02ZUJxODtRz55Lo/YdRWXt/CIvrsigyH
-	 oRD4U/EF2QZWQucuvEev8s7S2/uMdIH+VqSIcwBxniyk5OtaUk4dE6VoWPml5iVO7QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506196;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=ddKviIM7quaAFw0sFSx54s5TbjtqwmVDlVgYsn30spU=;
+	b=ZIJgKqyOFwsONiVbxi39+fC2M9QAkrKU3b3bNlKBcK65aVUSL5dGSxuw6rrNay+W3w3o
+	 4yzmUtpt9WuyfJZdPTQmTmbSojStrigLCR2/Yq2j0CqVKY7/hw629CyZN0PJ//8kLNagL
+	 96Cxit4dAAlZM10wRlDEs0bm8myXVk3qqTQkFz2xm+yip5MTL8+olNW5k6LjrISv/OUe8
+	 93c7ohxusk6d8o4KYr3HHIE+r0u/SMnGE+xEop7J33y5E621Csy9Cv16/jnLbBrSkxXiH
+	 5ibtX/H3CWyEmDhtoCtgZ2FdsUK0/7OBS+pJqY2K5XbRZvccT7SgYGRb2tiJsIH/7XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5ADEd+U;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.73
+Received: from mail-oa2-f9.google.com (mail-oa2-f9.google.com [74.125.231.73])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 739FC606A31D;
-	Thu, 17 Dec 2026 11:10:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 739FC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5ADEd+U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=a2
-	i+aEUy1Nb2tO4IMH+3NcURyaJ7snyA/Y/xV2NPBDE=; b=p5ADEd+UUvzFstw1NM
-	J4Ue4I4hApFgRnvt8sOroDmFMmv4zKEcZJwhU33/O4eoEQgYOsQM0DD+TtY4vqhL
-	29/iJyCrKkr72MGMmg7mqODuKlsJEZnnyeredyiILsx6Ux3stbf4/iRqE6HgqbEp
-	QUaYbIeYdmooSrXJ/aKy7e5Zw=
-Received: from asif-Lenovo-Legion-Y7000-1060.taile08325.ts.net (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD30w8JwyNr_fF6PQ--.43304S2;
-	Thu, 17 Dec 2026 19:10:02 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: saeedm@nvidia.com,
-	leon@kernel.org,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: shayd@nvidia.com,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH net-next v2] net/mlx5: Destroy the completion EQ if xa_store() fails
-Date: Thu, 17 Dec 2026 19:10:01 +0800
-Message-Id: <20261217111001.3839958-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCAF606A32E
+	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 11:16:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FCAF606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f9.google.com with SMTP id 586e51a60fabf-4abbe52a747so236651fac.1
+        for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 03:16:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797506195; x=1798110995;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ddKviIM7quaAFw0sFSx54s5TbjtqwmVDlVgYsn30spU=;
+        b=seeHZyigLX4BNkF8y3GWNMDx3c+JU8kzDfp8QEbJQK2ocmZ3ml2R/LrmZ8I48bp54V
+         wZcuc22qPDktvl++9ZxTsrjEDXaVaov/VXl6kyzeJ/1UjcmCBCO8ZAK+KxAE63GMk1/w
+         XLTGOkkrMBs6cU7amN2wgowvDl4z9O8P+VSqtUq9g6TR3RQBgUFwDP42655aK2DTfIY/
+         EfIFayoWAI4jtkaqx0bPZZ/IMGm7tAWcV37HUiym4ShkBI2pnGTboUgGGXxnxZ803mzs
+         YViSQZS/i98vHVCrJ3Xw/4uzhtH0xm0XQwW/OKzhLudgkLM6QMRNxNo6OYAvJ5T/qCKD
+         6SAg==
+X-Forwarded-Encrypted: i=1; AL+hErFDBuV54wNerk3RqHdS5CF91LFyNlBKxbw7TxEWsMlCWtnCEv60+pSh3m16qHGVYYRBjq26AbVXMVP1@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgsmhyffFHllG2/UGFUYezNwp4KLNIWbcmdCN0Qhwb6adAmzr5
+	O8GZZqpo6BvO1Uwtqez1dphnZP4oTFUfpGT9RW2lnxNxCymmcrfs+fiFqgemU/wcA3M8OVqUed+
+	lcS3lxKDZAdqc3Q+2kW/djdWjazY1KeB5E3SlFEPztJAgdDQ2qtk/9aLOhe0=
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -69,59 +58,229 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD30w8JwyNr_fF6PQ--.43304S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WryxXFykZF1fAr47tFW8JFb_yoW8Ar43pr
-	47Ga4UtFykX3yxWa1DXa18Z34rCa1ktayxWryftwn3Jr1kJa1UWFnYgF9I9a12yrW5tr9I
-	qr13Aa47Z398JrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0ziE4EtUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7gqWNmsjwwpYSQAA3U
+X-Received: by 2002:a05:6808:1495:b0:580:4fb8:28db with SMTP id
+ 5614622812f47-58271d2a655mr792116b6e.49.1797506195172; Thu, 17 Dec 2026
+ 03:16:35 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:16:35 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b23c493.24c498d1.e8363.000a.GAE@google.com>
+Subject: [syzbot] [rdma?] memory leak in inet6_create (4)
+From: syzbot <syzbot+80e8d5d60759b3ec53a6@syzkaller.appspotmail.com>
+To: davem@davemloft.net, dsahern@kernel.org, edumazet@kernel.org, 
+	fmancera@suse.de, horms@kernel.org, kuba@kernel.org, kuniyu@google.com, 
+	leon@kernel.org, linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org, 
+	netdev@vger.kernel.org, pabeni@redhat.com, syzkaller-bugs@googlegroups.com, 
+	willemb@google.com, yanjun.zhu@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-If xa_store() fails, the completion EQ is not added to table->comp_eqs.
-Therefore mlx5_eq_table_destroy() cannot find it, leaving the EQ in
-firmware and leaking its buffer.
+Hello,
 
-Call destroy_unmap_eq() under a common destroy_eq label if either
-mlx5_eq_enable() or xa_store() fails.
+syzbot found the following issue on:
 
-Found it by a self-developed static analysis tool and compile-test passed.
+HEAD commit:    741be8d29b7e Merge tag 'for_linus' of git://git.kernel.org..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=1167336d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=c3c9cea54f5b25da
+dashboard link: https://syzkaller.appspot.com/bug?extid=80e8d5d60759b3ec53a6
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1382e111580000
 
-Fixes: e3e56775e913 ("net/mlx5: Implement single completion EQ create/destroy methods")
-Reviewed-by: Shay Drori <shayd@nvidia.com>
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/13897f7d3e4d/disk-741be8d2.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/32941ac9a92e/vmlinux-741be8d2.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/5b56bee71676/bzImage-741be8d2.xz
+
+The issue was bisected by AI to:
+
+commit f1327abd6abed031ae4146825c6b28bdd1456474
+Author: Zhu Yanjun <yanjun.zhu@linux.dev>
+Date:   Fri Mar 13 02:30:57 2026 +0000
+
+    RDMA/rxe: Support RDMA link creation and destruction per net namespace
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=cd8a2453-39bb-446d-aba9-9c180b9782c5
+
+AI-generated root cause summary:
+Soft-RoCE (RXE) leaks per-netns IPv4/IPv6 UDP tunnel sockets (and their attached
+LSM blobs and udp_prod_queue allocations) due to two defects in socket lifecycle
+management. First, rxe_newlink() in drivers/infiniband/sw/rxe/rxe.c calls
+rxe_net_init() before rxe_net_add(), but returns directly without releasing or
+putting the per-netns sockets if rxe_net_add() fails. Second, SK_REF_FOR_TUNNEL
+in drivers/infiniband/sw/rxe/rxe_net.c is defined as 2 instead of 1
+(udp_sock_create() initializes sk->sk_refcnt to 1), so when two references exist
+and rxe_sock_put() runs, it prematurely clears the per-netns socket pointer and
+calls udp_tunnel_sock_release(), dropping sk_refcnt from 2 to 1 and leaving the
+socket permanently unreferenced and unfreed.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=80e8d5d60759b3ec53a6
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+80e8d5d60759b3ec53a6@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: f1327abd6abe ("RDMA/rxe: Support RDMA link creation and destruction per net namespace")
+
+BUG: memory leak
+unreferenced object 0xffff88810a046600 (size 1536):
+  comm "syz.0.17", pid 6031, jiffies 4294950481
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 b7 12 2c 0b 00 00 00 00  ..........,.....
+    0a 00 07 20 00 00 00 00 00 00 00 00 00 00 00 00  ... ............
+  backtrace (crc 132c15c4):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4733 [inline]
+    slab_alloc_node mm/slub.c:5033 [inline]
+    kmem_cache_alloc_noprof+0x35b/0x3e0 mm/slub.c:5047
+    sk_prot_alloc+0x3e/0x1b0 net/core/sock.c:2277
+    sk_alloc+0x36/0x3e0 net/core/sock.c:2339
+    inet6_create net/ipv6/af_inet6.c:178 [inline]
+    inet6_create+0x163/0x540 net/ipv6/af_inet6.c:105
+    __sock_create+0x1a9/0x2d0 net/socket.c:1677
+    udp_sock_create6+0x6b/0x300 net/ipv6/ip6_udp_tunnel.c:24
+    udp_sock_create include/net/udp_tunnel.h:66 [inline]
+    rxe_setup_udp_tunnel.constprop.0+0x11a/0x130 drivers/infiniband/sw/rxe/rxe_net.c:277
+    rxe_net_ipv6_init drivers/infiniband/sw/rxe/rxe_net.c:848 [inline]
+    rxe_net_init+0x162/0x210 drivers/infiniband/sw/rxe/rxe_net.c:895
+    rxe_newlink+0x52/0x140 drivers/infiniband/sw/rxe/rxe.c:239
+    nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1860
+    rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
+    rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
+    netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+    netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1368
+    netlink_sendmsg+0x36f/0x710 net/netlink/af_netlink.c:1927
+    sock_sendmsg_nosec net/socket.c:798 [inline]
+    __sock_sendmsg net/socket.c:816 [inline]
+    ____sys_sendmsg+0x54a/0x580 net/socket.c:2711
+    ___sys_sendmsg+0x12c/0x160 net/socket.c:2768
+
+BUG: memory leak
+unreferenced object 0xffff8881276104c0 (size 32):
+  comm "syz.0.17", pid 6031, jiffies 4294950481
+  hex dump (first 32 bytes):
+    f8 a4 0a 00 81 88 ff ff 00 00 00 00 00 00 00 00  ................
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 9c2d16df):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4733 [inline]
+    slab_alloc_node mm/slub.c:5033 [inline]
+    __do_kmalloc_node mm/slub.c:5530 [inline]
+    __kmalloc_noprof+0x3ce/0x510 mm/slub.c:5556
+    _kmalloc_noprof include/linux/slab.h:995 [inline]
+    _kzalloc_noprof include/linux/slab.h:1312 [inline]
+    lsm_blob_alloc+0x4d/0x80 security/security.c:219
+    lsm_sock_alloc security/security.c:4565 [inline]
+    security_sk_alloc+0x2d/0x290 security/security.c:4581
+    sk_prot_alloc+0x8f/0x1b0 net/core/sock.c:2286
+    sk_alloc+0x36/0x3e0 net/core/sock.c:2339
+    inet6_create net/ipv6/af_inet6.c:178 [inline]
+    inet6_create+0x163/0x540 net/ipv6/af_inet6.c:105
+    __sock_create+0x1a9/0x2d0 net/socket.c:1677
+    udp_sock_create6+0x6b/0x300 net/ipv6/ip6_udp_tunnel.c:24
+    udp_sock_create include/net/udp_tunnel.h:66 [inline]
+    rxe_setup_udp_tunnel.constprop.0+0x11a/0x130 drivers/infiniband/sw/rxe/rxe_net.c:277
+    rxe_net_ipv6_init drivers/infiniband/sw/rxe/rxe_net.c:848 [inline]
+    rxe_net_init+0x162/0x210 drivers/infiniband/sw/rxe/rxe_net.c:895
+    rxe_newlink+0x52/0x140 drivers/infiniband/sw/rxe/rxe.c:239
+    nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1860
+    rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
+    rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
+    netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+    netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1368
+    netlink_sendmsg+0x36f/0x710 net/netlink/af_netlink.c:1927
+
+BUG: memory leak
+unreferenced object 0xffff888111ed7480 (size 128):
+  comm "syz.0.17", pid 6031, jiffies 4294950481
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 0):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4733 [inline]
+    slab_alloc_node mm/slub.c:5033 [inline]
+    __do_kmalloc_node mm/slub.c:5530 [inline]
+    __kmalloc_noprof+0x3ce/0x510 mm/slub.c:5556
+    _kmalloc_noprof include/linux/slab.h:995 [inline]
+    _kzalloc_noprof include/linux/slab.h:1312 [inline]
+    udp_lib_init_sock include/net/udp.h:295 [inline]
+    udpv6_init_sock+0x88/0x120 net/ipv6/udp.c:70
+    inet6_create net/ipv6/af_inet6.c:244 [inline]
+    inet6_create+0x377/0x540 net/ipv6/af_inet6.c:105
+    __sock_create+0x1a9/0x2d0 net/socket.c:1677
+    udp_sock_create6+0x6b/0x300 net/ipv6/ip6_udp_tunnel.c:24
+    udp_sock_create include/net/udp_tunnel.h:66 [inline]
+    rxe_setup_udp_tunnel.constprop.0+0x11a/0x130 drivers/infiniband/sw/rxe/rxe_net.c:277
+    rxe_net_ipv6_init drivers/infiniband/sw/rxe/rxe_net.c:848 [inline]
+    rxe_net_init+0x162/0x210 drivers/infiniband/sw/rxe/rxe_net.c:895
+    rxe_newlink+0x52/0x140 drivers/infiniband/sw/rxe/rxe.c:239
+    nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1860
+    rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
+    rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
+    netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+    netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1368
+    netlink_sendmsg+0x36f/0x710 net/netlink/af_netlink.c:1927
+    sock_sendmsg_nosec net/socket.c:798 [inline]
+    __sock_sendmsg net/socket.c:816 [inline]
+    ____sys_sendmsg+0x54a/0x580 net/socket.c:2711
+    ___sys_sendmsg+0x12c/0x160 net/socket.c:2768
+    __sys_sendmsg+0xd5/0x150 net/socket.c:2800
+
+BUG: memory leak
+unreferenced object 0xffff88810a0db700 (size 1408):
+  comm "syz.2.19", pid 6054, jiffies 4294950499
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 b7 12 17 7a 00 00 00 00  ...........z....
+    02 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 615e9db5):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4733 [inline]
+    slab_alloc_node mm/slub.c:5033 [inline]
+    kmem_cache_alloc_noprof+0x35b/0x3e0 mm/slub.c:5047
+    sk_prot_alloc+0x3e/0x1b0 net/core/sock.c:2277
+    sk_alloc+0x36/0x3e0 net/core/sock.c:2339
+    inet_create net/ipv4/af_inet.c:334 [inline]
+    inet_create+0x168/0x4b0 net/ipv4/af_inet.c:260
+    __sock_create+0x1a9/0x2d0 net/socket.c:1677
+    udp_sock_create4+0x5a/0x1e0 net/ipv4/udp_tunnel_core.c:19
+    udp_sock_create include/net/udp_tunnel.h:63 [inline]
+    rxe_setup_udp_tunnel.constprop.0+0x86/0x130 drivers/infiniband/sw/rxe/rxe_net.c:277
+    rxe_net_ipv4_init drivers/infiniband/sw/rxe/rxe_net.c:826 [inline]
+    rxe_net_init+0x11b/0x210 drivers/infiniband/sw/rxe/rxe_net.c:891
+    rxe_newlink+0x52/0x140 drivers/infiniband/sw/rxe/rxe.c:239
+    nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1860
+    rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
+    rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
+    netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+    netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1368
+    netlink_sendmsg+0x36f/0x710 net/netlink/af_netlink.c:1927
+    sock_sendmsg_nosec net/socket.c:798 [inline]
+    __sock_sendmsg net/socket.c:816 [inline]
+    ____sys_sendmsg+0x54a/0x580 net/socket.c:2711
+    ___sys_sendmsg+0x12c/0x160 net/socket.c:2768
+
+connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
+
+
 ---
-Changes in v2:
- - Use the Fixes tag suggested by Shay Drori. Thanks, Shay!
----
- drivers/net/ethernet/mellanox/mlx5/core/eq.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eq.c b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
-index d11ec263d53c..9a4cf27e3024 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/eq.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
-@@ -1025,10 +1025,8 @@ static int create_comp_eq(struct mlx5_core_dev *dev, u16 vecidx)
- 	if (err)
- 		goto clean_eq;
- 	err = mlx5_eq_enable(dev, &eq->core, &eq->irq_nb);
--	if (err) {
--		destroy_unmap_eq(dev, &eq->core);
--		goto clean_eq;
--	}
-+	if (err)
-+		goto destroy_eq;
- 
- 	mlx5_core_dbg(dev, "allocated completion EQN %d\n", eq->core.eqn);
- 	err = xa_err(xa_store(&table->comp_eqs, vecidx, eq, GFP_KERNEL));
-@@ -1040,6 +1038,8 @@ static int create_comp_eq(struct mlx5_core_dev *dev, u16 vecidx)
- 
- disable_eq:
- 	mlx5_eq_disable(dev, &eq->core, &eq->irq_nb);
-+destroy_eq:
-+	destroy_unmap_eq(dev, &eq->core);
- clean_eq:
- 	kfree(eq);
- clean_irq:
--- 
-2.25.1
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
