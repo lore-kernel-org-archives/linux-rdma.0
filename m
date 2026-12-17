@@ -1,76 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543863;
-	b=ekYCq43RL5lHPg1wvj2vhFxk0sCwdoLz+bgf+U7lEmmBp7PQgpRKTRjcMdS6ePYRLIK0
-	 aeu6gNj8C6n30bRJu6+/vF3p/PB3QQ4lyFCDKrcc6sjVv+LQjhJxz6eA/NWQewD4VkCB7
-	 Zq9iuChAWUTZPzrTNpOXs8U4aeg8TqYWnwfQenXE9bKi9Hg32wmLsnlZb/bOTmvOiRVDz
-	 6MlR/4+PHULVf5TsadNSzK35z4A2eFsFdzV+vQviblafjmYjoO/zii4n3Sf32VZiQMte6
-	 JdxBbQtGJspi+Cucb9IPiJ7vvLU0+Hv9VYru6QZD8YGZs9e/tA/2YDmKHRoLc3avgfQ==
+	t=1797545833;
+	b=RPhnL6tJPuj8I95CixquRN5Byaho/SEp3vOOdcRG4viSNTeUMniUTjSCoqAmBzptqmeM
+	 vOJI8aie3q4quNdNozsKGdrkVrsvcCMsbEqRRp96kL48AK47q02o6e2b2qjp+MS3Wq7bH
+	 peWMnWXzPLVldhkxf+AbWv/oc7MAWdmj2DwGqIrRd+YidcjvcPILzhOXVmT8abz1BgvS/
+	 sFBezHy6K4wVlStxQhXpNEh3qzFO88b4tn5YAedltv4Tly3KOdSSZDaMb0z63xAXWxDmn
+	 7jW/WNi5Xin0bCuLAFt2Ol+EmtnP5kpQKwS5Ffh89SWTkg5wXI9v+VlVGbxZxSq5d+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543863;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iFpXa+x0e6OTIb83i1JHmids7PkZJD9rXshmED7pPvU=;
-	b=UWjYbVtMFN5LOqGFUscMW1FMMJDWJkRYyHIXaE2Hqpp1+HHWWSTjKAy1UUHmyNiYW4HW
-	 nJCHxveEKsEjB16WM7aHx8UqxFtQEfSS0wWKc1OoaAyPZ+BgCOM1p+pIllDH2OWxCgU0M
-	 C5u+PbaGIwp00CJf5YTJIcZ/fJvz/E2OEIntQCqNXF0/Enycw9wMw9/0QOY1P8PjkYl7P
-	 YsLm13mDAK5xvrq64oR/90HEzoFxapz6AXCvTLuhEnH1QkQr4U4mimPwmkbc0NipAICc4
-	 YwvLkpsTYcMp8CTcFoBvZR9snnt/4gFRulK0KfJaD7jK8ZwbaFUPCw/lYtRXCtc/nwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XzPTh3d8muAk0fuGaPUppKACQAv3IsHuwoCjE5w8shA=;
+	b=Tq3/z7kwHbMEF7pLyetTzeYFCyy+wQg5hjXwEoGAozkPVSPKiWyGIzkrn8DlN+FxLmPq
+	 MCHGYsvz/MNdBd0PqifXQMOvC04+A49HBE82D0O++mxonx70RlQPEZfKcmIBVOxmJfHWC
+	 bJzndeUY/x8qiGxYXH6QPCRutuD97BSiKJ4EhBknAOKqkeeKSAW+wh7PVxS9xpZT4L90h
+	 JYfkKZr+Wn4QgE4Izp1HvkkQYwZLvWzCI+q/evgOKNB/KmN+3f94pPR0AfHekc5Wg+sBW
+	 gsKAzz98d336A5J2tjyXJWHqhk+1LWDW9hgTO54g52do26mvqrE5WnvTRUFzvJnW4kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=fBlfImSH;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8tFTkYh;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662AC606A334;
-	Thu, 17 Dec 2026 21:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 662AC606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA12606A31D
+	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 22:17:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA12606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=fBlfImSH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797543860; bh=+WCiajsTbBkOZXhELWBT7F8Ne5eoScxmFDkuRiO9eQM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=fBlfImSHjjRqb5DXsHsRmHL/ch0+tx0jWrS5xq4uvMCflUjtfP/oubd0DIf3HQEJP
-	 Gqj/tGojOh9takZj+G5GWsGj5t5hskCa8UdZTIDjCKYh4ekXRkU2rg2EgMPAX+0t9Y
-	 ascXw+9qMTU8+BLOEPw6jnwhDDCevsUasC9f2YMhKMgXnXDtrhW+31JAOVtK310R4a
-	 8x7Wz5R9n5LCCYL6JvBuOqEFfFXMBLRoQW50weHSm7rTpjQxq8P4T/mqIOP1I2fgqw
-	 MPmYTzI465k6unkB679xqh+LPfCX0b6/C1bDkvVyRa0CG1q+xSpZVam6IMzE7b0xoE
-	 5QE+7GjKX8oEw==
-Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 9B6B744C0320;
-	Thu, 17 Dec 2026 22:44:20 +0100 (CET)
-From: Alexandre Cassen <acassen@corp.free.fr>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Boris Pismenny <borisp@nvidia.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	netdev@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8tFTkYh
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1aea1b463so132569a12.1
+        for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 14:17:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797545833; x=1798150633; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XzPTh3d8muAk0fuGaPUppKACQAv3IsHuwoCjE5w8shA=;
+        b=S8tFTkYhTeXmyo2G8JzPK4pBQXWWdtp3Uv+YljkTulLmZP7OBOLpdY4B3UXzf0XYF7
+         djNLeo280ApMN4ttekZ68FKmLruznsfqZpJp/PyrQ8EHG2lqUZW+rly4/R4YUMHcV5cd
+         P8Gjs0Gg38tEld+vxLhoJkYTHMflzixyZro37G2pB22/4NivCXNkmWsxDRbm+OeA+SmB
+         xu3gjVblAd/r/kYlR7DSMa/5HrGRe+v4du3cgQdhOUA3UFHx84XjvQj713kEMDSwM2mM
+         3DuYAXMp6AVGfE19DL5YBCXaQBvECfamlsomSejjMPgkytwjV7Tka+gwRXz96VubF+1m
+         3Pfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797545833; x=1798150633;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XzPTh3d8muAk0fuGaPUppKACQAv3IsHuwoCjE5w8shA=;
+        b=EwW96S75Vb+ET6SnQCDOaNyyDB1LkEC/7NT4K/Q4ocNhrt27xYktPrjiN86rAsT9gN
+         B6ZbaLx9qNn0ziXQ6qyS6rXvgx4m0E/8i+TKb94kxPfjAEe2SettM2auafOha4HzekSE
+         xIoWPNTmP0wV6sgZSu0j9l71SU0R6fCrxWPWZv8qdzmgith/jTdfoA2EgAeTz3qpGSWX
+         WDusiTYRMszjJV176UhbODSk8yIoEbfm8DrUfBy1GFSfxd7IzvF+duiKd4KlIcEys4sV
+         SZIxXUczdUgGZb2/yPxWhga7TFpdix4Neo+Xx5jgHrq7EIyluJk5MwPLghrhmXeLw2+r
+         lWiQ==
+X-Forwarded-Encrypted: i=1; AL+hErGqTVANA4FwRTsL1+CsKIKvpKQbJyHbeULLlHGy/ol93+smVcwiab5LO+fpX3R8FuRbDzM4LADyM5Xw@vger.kernel.org
+X-Gm-Message-State: AB4q+uGE/NuNtUW1QTUKibx9gFmnA/pVDY4k3s6ZFhRg2+DzYSlJnitH
+	xEVOYsBwGZyW8vI2N1et9quk9AHZY/Zj0YS7FqhbGDPsv5DOia6/wuw3rxwPyacbJN8=
+X-Gm-Gg: AZFdTZcEqQSRm2XsPK75U6GjNbhdhmS2HiJW217iS3y6Hx3IKc/W+ga78RXHYcS7n9G
+	e5WUUd5ff449fdfhg13b/Tw+Vr9CBbQDatPR+KhCjE6sRXVX2N79kDKwxhuEgQIq9YnMPQxyggn
+	K1wiAJGzcp+itaVQUSMo7rzZn7iTOsEq+9Q4qeqTE4MFKHXp2EiUfh0d9ixJdfAzBR5A3dSNKnX
+	86NCICKozLNcTSDGgSLlsjIw4KGew3Nv/Ec9OH2IfVO2lhUoZaK7rjc7cUtL/MomuJ3z78WmFXw
+	zZVgDcNQyrgxPlgUw7bnrWWhZsHEkF1sIOMe00wxikbxw/Xjp/vqMsGNbJ1UobnlYFRpq72V3Lr
+	LkeD+9fqkHQxSDEdVCZ8RSQXihldt7lklyqIa0Ph3ucFQ57306zw9rWibrV+E8QWpUsO/PxrBMA
+	/2gUjlZMAD1X+pNkpKzuKmgf8/JCNzCJo9p2KwVRlcwEwpis1U906ddytk9e63ZVUuLyqNyTpV6
+	WbloKhAPn/dd+0GojYajeadX5DB9IKGcyUtFPVVBTyD1cuR71CAGWxsajpWcwR7wl+STnD838on
+	ilAZCkQ4JLOdGngNX0Ji+QIOyZQ+uOmkoD3uKPMs+OBsDY0IOWbsjnLOVE3AUQlHajkNbjvDDJI
+	QT7TB1qSL0vPjbvCCeCOhd6N01Xfck1cm6dTsOKpiCBjv1tDJv6jnRnl/iwfolRebcs5FDxvd/s
+	vFxQ==
+X-Received: by 2002:a17:90b:3b45:b0:3ac:9c37:9422 with SMTP id 98e67ed59e1d1-3b96f5b0d0amr4573702a91.2.1797545832532;
+        Thu, 17 Dec 2026 14:17:12 -0800 (PST)
+Received: from localhost.localdomain ([114.205.61.184])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbbe5esm18468484a91.16.2026.12.17.14.17.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 14:17:10 -0800 (PST)
+From: Sanghyun Park <z2ad0nam@gmail.com>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
 	linux-rdma@vger.kernel.org
-Subject: [PATCH net-next v2 4/4] net/mlx5e: TC, allow filters with IPsec tunnel mode packet offload
-Date: Thu, 17 Dec 2026 22:44:11 +0100
-Message-ID: <20261217214412.1857499-5-acassen@corp.free.fr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217214412.1857499-1-acassen@corp.free.fr>
-References: <20261217214412.1857499-1-acassen@corp.free.fr>
+Subject: [PATCH rdma-rc v2] RDMA/ipoib: Check that a new child's parent is an IPoIB device
+Date: Fri, 18 Dec 2026 07:16:56 +0900
+Message-ID: <20261217221656.129049-1-z2ad0nam@gmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
+In-Reply-To: <20261217125121.GW32164@unreal>
+References: <20261217125121.GW32164@unreal>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -82,352 +101,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-TC offload and IPsec offload are mutually exclusive on a netdev. In
-software, the inner packet of a tunnel mode SA goes back to TC ingress
-at chain 0. In NIC mode, HW now sends this packet to chain 0 too.
+ipoib_new_child_link() only checks that the IFLA_LINK device has type
+ARPHRD_INFINIBAND before it treats the device's private data as struct
+ipoib_dev_priv. The type alone does not identify an IPoIB device: a TUN
+device can be given any link type with TUNSETLINK, and a bonding master
+takes the type of its slaves.
 
-Let the tunnel mode SA and the policies of IPsec packet offload coexist
-with TC filters. A filter with goto, ct or mark stays mutually
-exclusive with IPsec offload. It uses reg_b, reg_c_2 or the flow_tag of
-the decrypted packet. The other filters hold a flow_tag of 0. HW does
-not write this value. Transport mode SA and inbound crypto offload SA
-stay mutually exclusive with TC offload.
+An unprivileged user can create a TUN device in a new user and network
+namespace, set its type to ARPHRD_INFINIBAND and request an "ipoib" link
+on top of it; rtnetlink loads ib_ipoib on demand for that. ipoib_priv()
+then returns a pointer read from the TUN device's private data, and the
+ca and port fields behind it are passed to ipoib_intf_init(). On
+mainline at commit 36727e33dc6a ("myri10ge: fix arm64 build error"),
+with KASAN and run as uid 1000, this ends in a general protection fault
+in rdma_init_netdev():
 
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+  Oops: general protection fault, probably for non-canonical address
+  0xdffffc0000000019: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x00000000000000c8-0x00000000000000cf]
+  CPU: 1 UID: 1000 PID: 105 Comm: python3 Not tainted
+  RIP: 0010:rdma_init_netdev+0xa2/0x140
+  Call Trace:
+   ipoib_intf_init+0xa8/0xe70
+   ipoib_new_child_link+0x265/0x4f0
+   rtnl_newlink+0x1194/0x1f30
+   rtnetlink_rcv_msg+0x732/0x9e0
+   netlink_rcv_skb+0x11d/0x350
+   netlink_unicast+0x68f/0x940
+   netlink_sendmsg+0x815/0xf50
+   __sys_sendto+0x33a/0x390
+
+Also require the parent to use the IPoIB rtnl_link_ops. ipoib_add_port()
+sets them on every IPoIB parent before registering it, and child
+interfaces have them as well, so the IPOIB_FLAG_SUBINTERFACE check that
+follows still sees child devices. With this change the request above
+fails with -ENODEV.
+
+The problem was found, and this patch and its description were written,
+with the help of an AI coding assistant (Claude, claude-opus-5-5). It
+was tested in QEMU (x86_64, KASAN, CONFIG_INFINIBAND_IPOIB=y, no
+InfiniBand hardware) with a reproducer that runs as an unprivileged
+user: without the patch it triggers the Oops above, with the patch the
+request fails with -ENODEV and RTNL stays usable. Creating a child on a
+real IPoIB parent was not tested.
+
+Fixes: 9baa0b036410 ("IB/ipoib: Add rtnl_link_ops support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
 ---
- .../ethernet/mellanox/mlx5/core/en/tc_priv.h  |  1 +
- .../mellanox/mlx5/core/en_accel/en_accel.h    | 34 ++++++++++---
- .../mellanox/mlx5/core/en_accel/ipsec_fs.c    | 27 +++++++---
- .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 49 +++++++++++++++----
- include/linux/mlx5/driver.h                   | 11 ++++-
- 5 files changed, 99 insertions(+), 23 deletions(-)
+Changes in v2:
+- Fix the Signed-off-by line, which was malformed in v1. No code change.
+- v1: https://lore.kernel.org/linux-rdma/CAJ3pJaXDzGoEMJ_0YTjzo42Ka3vMrjU4Bzavcg8no4=HUi-FhQ@mail.gmail.com/
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h
-index 1ceebab4ce08..462abd1587d9 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_priv.h
-@@ -116,6 +116,7 @@ struct mlx5e_tc_flow {
- 	struct mlx5_flow_attr *extra_split_attr;
- 	struct list_head attrs;
- 	u32 chain_mapping;
-+	enum mlx5_offload_class offload_class;
- };
+Notes:
+    The reproducer is a short Python script. I have not posted it here; I
+    can send it to the maintainers privately on request.
+    
+    Refusing ARPHRD_INFINIBAND in TUNSETLINK, as was done for the IEEE
+    802.15.4, 6LoWPAN and MCTP types, would also stop this particular
+    reproducer. I went with the IPoIB side because the parent check also
+    covers devices that get the type some other way, such as a bonding
+    master.
+
+ drivers/infiniband/ulp/ipoib/ipoib_netlink.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/ulp/ipoib/ipoib_netlink.c b/drivers/infiniband/ulp/ipoib/ipoib_netlink.c
+index 53db7c8191e3..ba53845b2c15 100644
+--- a/drivers/infiniband/ulp/ipoib/ipoib_netlink.c
++++ b/drivers/infiniband/ulp/ipoib/ipoib_netlink.c
+@@ -113,7 +113,8 @@ static int ipoib_new_child_link(struct net_device *dev,
+ 		return -EINVAL;
  
- struct mlx5_flow_handle *
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-index 799e67d746a3..ff0b205ddad6 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-@@ -225,28 +225,50 @@ mlx5e_accel_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
- 	       mlx5e_ktls_shampo_can_merge(skb, cqe);
- }
+ 	pdev = __dev_get_by_index(link_net, nla_get_u32(tb[IFLA_LINK]));
+-	if (!pdev || pdev->type != ARPHRD_INFINIBAND)
++	if (!pdev || pdev->type != ARPHRD_INFINIBAND ||
++	    pdev->rtnl_link_ops != ipoib_get_link_ops())
+ 		return -ENODEV;
  
--static inline int mlx5e_accel_block_tc_offload(struct mlx5_core_dev *mdev)
-+static inline bool mlx5e_offload_blocked(const u64 *num_block,
-+					 enum mlx5_offload_class class)
-+{
-+	return num_block[MLX5_OFFLOAD_EXCL] ||
-+	       (class != MLX5_OFFLOAD_COEXIST &&
-+		num_block[MLX5_OFFLOAD_COEXIST]);
-+}
-+
-+static inline int
-+__mlx5e_accel_block_tc_offload(struct mlx5_core_dev *mdev,
-+			       enum mlx5_offload_class class)
- {
- 	int ret = 0;
- 
- 	spin_lock_bh(&mdev->offload_block.lock);
--	if (mdev->offload_block.num_block_accel)
-+	if (mlx5e_offload_blocked(mdev->offload_block.num_block_accel, class))
- 		ret = -EBUSY;
- 	else
--		mdev->offload_block.num_block_tc++;
-+		mdev->offload_block.num_block_tc[class]++;
- 	spin_unlock_bh(&mdev->offload_block.lock);
- 
- 	return ret;
- }
- 
--static inline void mlx5e_accel_unblock_tc_offload(struct mlx5_core_dev *mdev)
-+static inline int mlx5e_accel_block_tc_offload(struct mlx5_core_dev *mdev)
-+{
-+	return __mlx5e_accel_block_tc_offload(mdev, MLX5_OFFLOAD_EXCL);
-+}
-+
-+static inline void
-+__mlx5e_accel_unblock_tc_offload(struct mlx5_core_dev *mdev,
-+				 enum mlx5_offload_class class)
- {
- 	spin_lock_bh(&mdev->offload_block.lock);
--	if (!WARN_ON_ONCE(!mdev->offload_block.num_block_tc))
--		mdev->offload_block.num_block_tc--;
-+	if (!WARN_ON_ONCE(!mdev->offload_block.num_block_tc[class]))
-+		mdev->offload_block.num_block_tc[class]--;
- 	spin_unlock_bh(&mdev->offload_block.lock);
- }
- 
-+static inline void mlx5e_accel_unblock_tc_offload(struct mlx5_core_dev *mdev)
-+{
-+	__mlx5e_accel_unblock_tc_offload(mdev, MLX5_OFFLOAD_EXCL);
-+}
-+
- static inline int mlx5e_accel_init_rx(struct mlx5e_priv *priv)
- {
- 	return mlx5e_ktls_init_rx(priv);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-index 7e26758c128b..a6798700b066 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-@@ -2589,13 +2589,24 @@ static bool accel_ipsec_should_block_tc(struct mlx5e_ipsec_sa_entry *sa_entry)
- 		sa_entry->attrs.dir == XFRM_DEV_OFFLOAD_IN;
- }
- 
-+/* In SW, the inner packet of a tunnel mode SA goes back to TC ingress */
-+static enum mlx5_offload_class
-+accel_ipsec_offload_class(struct mlx5e_ipsec_sa_entry *sa_entry)
-+{
-+	return sa_entry->attrs.type == XFRM_DEV_OFFLOAD_PACKET &&
-+	       sa_entry->attrs.mode == XFRM_MODE_TUNNEL ?
-+	       MLX5_OFFLOAD_COEXIST : MLX5_OFFLOAD_EXCL;
-+}
-+
- int mlx5e_accel_ipsec_fs_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
- {
-+	enum mlx5_offload_class class = accel_ipsec_offload_class(sa_entry);
- 	bool block_tc = accel_ipsec_should_block_tc(sa_entry);
- 	int err;
- 
- 	if (block_tc) {
--		err = mlx5e_accel_block_tc_offload(sa_entry->ipsec->mdev);
-+		err = __mlx5e_accel_block_tc_offload(sa_entry->ipsec->mdev,
-+						     class);
- 		if (err)
- 			return err;
- 	}
-@@ -2612,12 +2623,13 @@ int mlx5e_accel_ipsec_fs_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
- 
- err_out:
- 	if (block_tc)
--		mlx5e_accel_unblock_tc_offload(sa_entry->ipsec->mdev);
-+		__mlx5e_accel_unblock_tc_offload(sa_entry->ipsec->mdev, class);
- 	return err;
- }
- 
- void mlx5e_accel_ipsec_fs_del_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
- {
-+	enum mlx5_offload_class class = accel_ipsec_offload_class(sa_entry);
- 	struct mlx5e_ipsec_rule *ipsec_rule = &sa_entry->ipsec_rule;
- 	struct mlx5_core_dev *mdev = mlx5e_ipsec_sa2dev(sa_entry);
- 
-@@ -2626,7 +2638,7 @@ void mlx5e_accel_ipsec_fs_del_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
- 		mlx5_packet_reformat_dealloc(mdev, ipsec_rule->pkt_reformat);
- 
- 	if (accel_ipsec_should_block_tc(sa_entry))
--		mlx5e_accel_unblock_tc_offload(mdev);
-+		__mlx5e_accel_unblock_tc_offload(mdev, class);
- 
- 	if (sa_entry->attrs.dir == XFRM_DEV_OFFLOAD_OUT) {
- 		tx_ft_put(sa_entry->ipsec, sa_entry->attrs.type);
-@@ -2683,7 +2695,8 @@ int mlx5e_accel_ipsec_fs_add_pol(struct mlx5e_ipsec_pol_entry *pol_entry)
- {
- 	int err;
- 
--	err = mlx5e_accel_block_tc_offload(pol_entry->ipsec->mdev);
-+	err = __mlx5e_accel_block_tc_offload(pol_entry->ipsec->mdev,
-+					     MLX5_OFFLOAD_COEXIST);
- 	if (err)
- 		return err;
- 
-@@ -2698,7 +2711,8 @@ int mlx5e_accel_ipsec_fs_add_pol(struct mlx5e_ipsec_pol_entry *pol_entry)
- 	return 0;
- 
- err_out:
--	mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev);
-+	__mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev,
-+					 MLX5_OFFLOAD_COEXIST);
- 	return err;
- }
- 
-@@ -2709,7 +2723,8 @@ void mlx5e_accel_ipsec_fs_del_pol(struct mlx5e_ipsec_pol_entry *pol_entry)
- 
- 	mlx5_del_flow_rules(ipsec_rule->rule);
- 
--	mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev);
-+	__mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev,
-+					 MLX5_OFFLOAD_COEXIST);
- 
- 	if (pol_entry->attrs.dir == XFRM_DEV_OFFLOAD_IN) {
- 		rx_ft_put_policy(pol_entry->ipsec,
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index cc99d3d9fb7d..5cde13e4802f 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -46,6 +46,7 @@
- #include <net/dst_metadata.h>
- #include "devlink.h"
- #include "en.h"
-+#include "en_accel/en_accel.h"
- #include "en_accel/ipsec.h"
- #include "en/tc/post_act.h"
- #include "en/tc/act_stats.h"
-@@ -4938,6 +4939,8 @@ static bool is_flow_rule_duplicate_allowed(struct net_device *dev,
-  * same interface.
-  * Additionally, as IPsec and TC order is not aligned between software and
-  * hardware-offload, only one is allowed for a specific interface.
-+ * A filter without goto, ct or mark coexists with IPsec tunnel mode packet
-+ * offload. In SW and HW, chain 0 also matches the decrypted inner packet.
-  */
- static bool is_tc_accel_check_needed(struct net_device *filter,
- 				     struct mlx5e_priv *priv)
-@@ -4951,8 +4954,30 @@ static bool is_tc_accel_check_needed(struct net_device *filter,
- 	return true;
- }
- 
-+/* goto, ct and mark write reg_b or the flow_tag. A ct match reads reg_c_2. */
-+static enum mlx5_offload_class
-+mlx5e_tc_offload_class(struct mlx5e_priv *priv, struct flow_cls_offload *f)
-+{
-+	struct flow_rule *rule = flow_cls_offload_flow_rule(f);
-+	struct flow_action_entry *act;
-+	int i;
-+
-+	if (!mlx5e_tc_postdecrypt_get_ft(priv->fs) ||
-+	    flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_CT))
-+		return MLX5_OFFLOAD_EXCL;
-+
-+	flow_action_for_each(i, act, &rule->action) {
-+		if (act->id == FLOW_ACTION_GOTO || act->id == FLOW_ACTION_CT ||
-+		    act->id == FLOW_ACTION_MARK)
-+			return MLX5_OFFLOAD_EXCL;
-+	}
-+
-+	return MLX5_OFFLOAD_COEXIST;
-+}
-+
- static int mlx5e_tc_block_accel_offload(struct net_device *filter,
--					struct mlx5e_priv *priv)
-+					struct mlx5e_priv *priv,
-+					enum mlx5_offload_class class)
- {
- 	struct mlx5_core_dev *mdev = priv->mdev;
- 	int ret = 0;
-@@ -4961,30 +4986,32 @@ static int mlx5e_tc_block_accel_offload(struct net_device *filter,
- 		return 0;
- 
- 	spin_lock_bh(&mdev->offload_block.lock);
--	if (mdev->offload_block.num_block_tc)
-+	if (mlx5e_offload_blocked(mdev->offload_block.num_block_tc, class))
- 		ret = -EBUSY;
- 	else
--		mdev->offload_block.num_block_accel++;
-+		mdev->offload_block.num_block_accel[class]++;
- 	spin_unlock_bh(&mdev->offload_block.lock);
- 
- 	return ret;
- }
- 
- static void mlx5e_tc_unblock_accel_offload(struct net_device *filter,
--					   struct mlx5e_priv *priv)
-+					   struct mlx5e_priv *priv,
-+					   enum mlx5_offload_class class)
- {
- 	if (!is_tc_accel_check_needed(filter, priv))
- 		return;
- 
- 	spin_lock_bh(&priv->mdev->offload_block.lock);
--	if (!WARN_ON_ONCE(!priv->mdev->offload_block.num_block_accel))
--		priv->mdev->offload_block.num_block_accel--;
-+	if (!WARN_ON_ONCE(!priv->mdev->offload_block.num_block_accel[class]))
-+		priv->mdev->offload_block.num_block_accel[class]--;
- 	spin_unlock_bh(&priv->mdev->offload_block.lock);
- }
- 
- int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
- 			   struct flow_cls_offload *f, unsigned long flags)
- {
-+	enum mlx5_offload_class class = mlx5e_tc_offload_class(priv, f);
- 	struct netlink_ext_ack *extack = f->common.extack;
- 	struct rhashtable *tc_ht = get_tc_ht(priv, flags);
- 	struct mlx5e_rep_priv *rpriv = priv->ppriv;
-@@ -4994,7 +5021,7 @@ int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
- 	if (!mlx5_esw_hold(priv->mdev))
- 		return -EBUSY;
- 
--	err = mlx5e_tc_block_accel_offload(dev, priv);
-+	err = mlx5e_tc_block_accel_offload(dev, priv, class);
- 	if (err)
- 		goto esw_release;
- 
-@@ -5027,6 +5054,8 @@ int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
- 	if (err)
- 		goto out;
- 
-+	flow->offload_class = class;
-+
- 	/* Flow rule offloaded to non-uplink representor sharing tc block,
- 	 * set the flow's owner dev.
- 	 */
-@@ -5043,7 +5072,7 @@ int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
- err_free:
- 	mlx5e_flow_put(priv, flow);
- out:
--	mlx5e_tc_unblock_accel_offload(dev, priv);
-+	mlx5e_tc_unblock_accel_offload(dev, priv, class);
- 	mlx5_esw_put(priv->mdev);
- esw_release:
- 	mlx5_esw_release(priv->mdev);
-@@ -5063,6 +5092,7 @@ int mlx5e_delete_flower(struct net_device *dev, struct mlx5e_priv *priv,
- 			struct flow_cls_offload *f, unsigned long flags)
- {
- 	struct rhashtable *tc_ht = get_tc_ht(priv, flags);
-+	enum mlx5_offload_class class;
- 	struct mlx5e_tc_flow *flow;
- 	int err;
- 
-@@ -5083,10 +5113,11 @@ int mlx5e_delete_flower(struct net_device *dev, struct mlx5e_priv *priv,
- 	rhashtable_remove_fast(tc_ht, &flow->node, tc_ht_params);
- 	rcu_read_unlock();
- 
-+	class = flow->offload_class;
- 	trace_mlx5e_delete_flower(f);
- 	mlx5e_flow_put(priv, flow);
- 
--	mlx5e_tc_unblock_accel_offload(dev, priv);
-+	mlx5e_tc_unblock_accel_offload(dev, priv, class);
- 	mlx5_esw_put(priv->mdev);
- 	return 0;
- 
-diff --git a/include/linux/mlx5/driver.h b/include/linux/mlx5/driver.h
-index 5e934ac18cc0..b4db412bd6d9 100644
---- a/include/linux/mlx5/driver.h
-+++ b/include/linux/mlx5/driver.h
-@@ -737,6 +737,13 @@ enum mlx5_wc_state {
- 	MLX5_WC_STATE_SUPPORTED,
- };
- 
-+/* TC filters only coexist with IPsec tunnel mode packet offload */
-+enum mlx5_offload_class {
-+	MLX5_OFFLOAD_EXCL,
-+	MLX5_OFFLOAD_COEXIST,
-+	MLX5_OFFLOAD_CLASS_NUM,
-+};
-+
- struct mlx5_core_dev {
- 	struct device *device;
- 	enum mlx5_coredev_type coredev_type;
-@@ -791,9 +798,9 @@ struct mlx5_core_dev {
- 		/* Protects the fields below. */
- 		spinlock_t lock;
- 		/* Counts accel users/rules which block TC. */
--		u64 num_block_tc;
-+		u64 num_block_tc[MLX5_OFFLOAD_CLASS_NUM];
- 		/* Counts TC flows which block accel protocols. */
--		u64 num_block_accel;
-+		u64 num_block_accel[MLX5_OFFLOAD_CLASS_NUM];
- 	} offload_block;
- #ifdef CONFIG_MLX5_MACSEC
- 	struct mlx5_macsec_fs *macsec_fs;
+ 	ppriv = ipoib_priv(pdev);
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 -- 
-2.43.0
+2.47.3
 
