@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518425;
-	b=aC6ta8n62SVGvunkGVLgoynhOsW+mz26V+wGuuFcVTPcjX9nC+XbEu4Zej4S3eJ4P7vi
-	 e6wNm24oNlOKKuU/Dr0sequEUYngKMoBqhTMrQUP/Dvsqxtv8Gm5lfnlGyFMSokDV7k6D
-	 ZNSQ7aS8kkftXot9O71Gik+7CfKSqsMY9yIBd28v2puRs35+o/apsR/le82FFkMJk9pZM
-	 APWk+6eXcqceqxE8pnd080V+6vqqkbGz6x6n6HNPvOqEaxpBUUR+Do6PdpLnIoW+1ai2D
-	 00/2SsmRfu9sHY9x8vtRCkBmovTSED0ZJWCDbZx9PxvsYq6gzCymPmKhWK/DmI3VkeQ==
+	t=1797518429;
+	b=HQ0WFgJ2sT5WpTpIU0qhbnXQpX5Et+KzcnLzAT9Qq7RJt44plbvpkov/pY9WrTy0wFym
+	 TEyGL1Df1Grhpyb/4qGsQhi53tz+WvLhxgLobi5Kfep9icQzhy2kifVrPjQ3EE4y5u5XW
+	 7nuSMO9rFCtpdU0oqRNlmO9+DPfsaLqdosn+nxCH8CsfmOrtL4NCwz6iGNL5GEKfJb27c
+	 XANeFA301j6ktDTVBKiLhpYVAT4zvn/PD1/P92GU+SL3+ACAnUuZg6Dqa7baDjPSQwBg1
+	 GwNuXBBdsqhOVwJ2xtdzr0LJ2jImqlgSgnLbg1qYJbvZhHGYP5VdspSGMQu5uWB7n2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518429;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=gdPVKCL8OTTGWvq44IeO0egkeFQOvr/FdcrlK60CJ3M=;
-	b=HQPtfBLtgCbsyfNwY+dAfTcLlrbMMXA7BJHK4Vu5HCFOdcxQvvSyISJWNagPANg5STOS
-	 Y2FB85L+3rDQhl8x65twsGOZPWNBXkmZ9h5/RKMC6LZ0ksKKl7QGLM19eHomLkt8wWamn
-	 kVgvNBjTO1/kxFIjsI5u9LfZFN07EuALFD1pVN35rI2ORGvOUTgwPbf6F40Iup/xrUVMw
-	 4Og3rVrY5neS9n1E+E1BMgSZIMvaddlExvrh/AFwC7jeDoWYKqMVNLpcR9GNB3qk3hKQO
-	 urdRKLou9p21nbvT1E4kPrf2oOgRuj/POJHcS+y07HrIR5s3H4FzXCOkNdU4rKN6H3Q==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=/LlQI7mHb3YNdW84ZZ+tXelTYRILz3hphjUn/ZEC22c=;
+	b=KSHXkKiCBPCTtfwJaUWsZt3LBytGXals9OspDrIP1Fr7Km9+y+fHDd+ggYo4U5JH0CyS
+	 vDyPEk6FA+B06HcGH3JHSMKY+GgM9jztTrJ/i98CLgxzBMOw/XIjtLB1ORmwNdbek35Kp
+	 1W9Fvl6lnWQwW230Q1hmVSuzGYupWhZNMW+/B+TFfAkkDPI4dKK0L0VclGXw9LQN/fJFc
+	 SWs1lxqeZH+P+BB1jEI8/J2xB7fxhlW8R9ZjuX1n+5pEOrc2W57ScMGrBHaTc0LZkiIDQ
+	 Eb0RlIDocJVCXnQYjPlkqtE6RzLOOftBnjgUSKTiiCgKPuL7gszLwE/Gxu/hoiyw9fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=R4v2pNoA;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NH+fPOLG;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D663F606A323;
-	Thu, 17 Dec 2026 14:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D663F606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E60F606A32C;
+	Thu, 17 Dec 2026 14:40:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E60F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=R4v2pNoA
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NH+fPOLG
 Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 6431720B716C;
-	Thu, 17 Dec 2026 06:40:22 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6431720B716C
+	by linux.microsoft.com (Postfix) with ESMTPSA id D7D1220B7171;
+	Thu, 17 Dec 2026 06:40:25 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D7D1220B7171
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797518423;
-	bh=gdPVKCL8OTTGWvq44IeO0egkeFQOvr/FdcrlK60CJ3M=;
-	h=From:To:Cc:Subject:Date:From;
-	b=R4v2pNoAz57Zge5e57T1e8krCFf5fmzbEyU79udiiqWOs16ja2qPVdybP7JZrahdt
-	 0iRrTAaxPCDlSSBV2ylZZfuTsxHvXlOqTZowkjrUMKWwqAILc5SNKZR8KXCd6NPqJs
-	 3BzxBtdX8St2+lb4hbbUC8FATlsODlMUstIkFMTI=
+	s=default; t=1797518426;
+	bh=/LlQI7mHb3YNdW84ZZ+tXelTYRILz3hphjUn/ZEC22c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=NH+fPOLGm9yLZbetx777TrBoHjn0Jck3AcvTEpRwVSeGZ1uNK9j7+u0kxm0436Q1B
+	 t/VLKYj4eDXHxoJ9Elgo8Nl58USHr4SPLbgc7naC98jDH//QXHtCLXBpwRRdyHT+gA
+	 yHJQF+wbjCvfjZvB+9g9zO9MKizJAGiV/MN1GItM=
 From: Wei Hu <weh@linux.microsoft.com>
 To: longli@kernel.org,
 	kotaranov@microsoft.com,
@@ -63,10 +63,12 @@ Cc: netdev@vger.kernel.org,
 	linux-hyperv@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	weh@microsoft.com
-Subject: [PATCH net-next v17 0/4] net: mana: concurrent HWC requests
-Date: Thu, 17 Dec 2026 14:40:16 +0000
-Message-ID: <hwc-v17.47d894491436d81db492091cf21791e8.0@linux.microsoft.com>
+Subject: [PATCH net-next v17 2/4] net: mana: give each HWC message slot its own completion state
+Date: Thu, 17 Dec 2026 14:40:18 +0000
+Message-ID: <hwc-v17.47d894491436d81db492091cf21791e8.2@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <hwc-v17.47d894491436d81db492091cf21791e8.0@linux.microsoft.com>
+References: <hwc-v17.47d894491436d81db492091cf21791e8.0@linux.microsoft.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -78,79 +80,379 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MANA hardware channel currently operates at queue depth 1 even when
-the PF advertises a larger depth. Reinitialize the HWC at the reported
-depth and allow callers to submit HWC requests concurrently without
-waiting for prior replies.
+From: Long Li <longli@microsoft.com>
 
-Changes since v16:
-- Patch 1: Have mana_gd_deregister_eq_irq() report whether it already
-  completed an RCU grace period, collapse HWC teardown in
-  mana_hwc_destroy_channel() to a single synchronize_rcu() (running a
-  fallback grace period only if EQ IRQ deregistration did not already
-  run one), and tighten the teardown comment and commit message so they
-  do not claim synchronize_rcu() covers an early-return EQ unlink
-  failure.
-- Patch 2: Clarify the commit message to distinguish timeout handling
-  (which still accepts a racing reply) from post failure (which
-  withdraws the caller buffer and returns the transmit error).
-- Patch 3: Keep healthy FIFO slot waiters waiting unboundedly
-  (schedule()) while hwc->abandoned_msgs == 0 instead of failing with
-  -EBUSY after a single hwc_timeout window, avoiding spurious -EBUSY
-  under normal contention and after late-reply recovery when
-  hwc_timeout has been reduced to 1 ms. Wake all queued waiters when
-  abandoned_msgs transitions from 0 to non-zero so they switch
-  immediately to bounded schedule_timeout() (-ETIMEDOUT), and return to
-  unbounded waiting if a late reply brings abandoned_msgs back to 0.
-  Have mana_hwc_set_timeout() return whether the timeout was actually
-  updated so mana_gd_verify_vf_version() logs dev_dbg() only when the
-  value changed.
-- Patch 4: Reuse Patch 1's single-RCU teardown path in
-  mana_hwc_teardown_queues(). Guard mana_ib_gd_create_dma_region()
-  against a PF-reported max_req_msg_size smaller than a single-page
-  CREATE_DMA_REGION or ADD_DMA_REGION_PAGES request header so unsigned
-  subtraction cannot underflow.
-- Rebase onto current net-next (e88a6476165f).
+In preparation for supporting multiple concurrent HWC requests, track
+per-slot completion state and reference counts in struct hwc_caller_ctx,
+serialized by inflight_msg_res.lock.
 
-Built all four commits across the MANA Ethernet (gdma_core, mana,
-mana_cdx) and RDMA (mana_ib) modules with GCC 13.3.0 and Clang 18.1.3
-(W=1, full modpost, zero warnings), verified strict 80-column checkpatch
-(0 errors, 0 warnings, 0 checks) and KBUILD_EXTRA_WARN=2
-scripts/misc-check (0 MANA warnings across all four commits). Bounded
-host ASan/UBSan tests (14 suites on both GCC and Clang) covered SMC
-ownership/teardown, single-RCU EQ/CQ teardown, per-slot completion,
-concurrent FIFO handoff (including unbounded healthy waits across long
-contention and after late-reply recovery at hwc_timeout == 1, immediate
-transition to bounded -ETIMEDOUT on abandonment, and return to
-unbounded waiting on late reply), mana_hwc_set_timeout() update
-reporting, RX WQE setup/post lock serialization, deferred EQ IRQ
-registration and init-event gating, doorbell bounds, omitted-size
-normalization, depth-1 fallback recovery and timeout preservation, and
-mana_ib_gd_create_dma_region() minimum-size underflow rejection. No new
-hardware or performance testing is claimed.
+Allocate hwc->caller_ctx together with inflight_msg_res in
+mana_hwc_init_inflight_msg() before registering the HWC EQ so any
+completion callback observes valid slot storage. In
+mana_hwc_handle_resp(), copy the response from the DMA buffer into the
+caller buffer under inflight_msg_res.lock before reading status from
+the copied buffer, then repost the RX WQE, signal comp_event, and drop
+the response reference outside the lock. On post failure or timeout,
+withdraw the caller buffer under the lock so a late response cannot
+write into freed caller memory; on timeout, still accept a reply that
+already won the lock race, while post failure returns the transmit
+error.
 
-Previous revision:
-https://lore.kernel.org/all/hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.0@linux.microsoft.com/
+Signed-off-by: Long Li <longli@microsoft.com>
+Signed-off-by: Wei Hu <weh@microsoft.com>
+---
+ .../net/ethernet/microsoft/mana/hw_channel.c  | 178 ++++++++++++++----
+ include/net/mana/hw_channel.h                 |   7 +
+ 2 files changed, 145 insertions(+), 40 deletions(-)
 
-Long Li (4):
-  net: mana: track when the HWC has been handed to the PF
-  net: mana: give each HWC message slot its own completion state
-  net: mana: support concurrent HWC requests
-  net: mana: add dynamic HWC queue depth with reinit path
-
- drivers/infiniband/hw/mana/main.c             |   16 +-
- .../net/ethernet/microsoft/mana/gdma_cdx.c    |    2 +
- .../net/ethernet/microsoft/mana/gdma_main.c   |  204 +++-
- .../net/ethernet/microsoft/mana/gdma_pci.c    |   10 +-
- .../net/ethernet/microsoft/mana/hw_channel.c  | 1008 ++++++++++++++---
- .../net/ethernet/microsoft/mana/shm_channel.c |   25 +-
- include/net/mana/gdma.h                       |   11 +
- include/net/mana/hw_channel.h                 |   35 +-
- include/net/mana/shm_channel.h                |    2 +-
- 9 files changed, 1075 insertions(+), 238 deletions(-)
-
-
-base-commit: e88a6476165f448f65b13e6a849fe1ff71779c40
+diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+index dd77773a60d3..aedb1dcba7db 100644
+--- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
++++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+@@ -9,6 +9,7 @@
+ static int mana_hwc_get_msg_index(struct hw_channel_context *hwc, u16 *msg_id)
+ {
+ 	struct gdma_resource *r = &hwc->inflight_msg_res;
++	struct hwc_caller_ctx *ctx;
+ 	unsigned long flags;
+ 	u32 index;
+ 
+@@ -16,10 +17,18 @@ static int mana_hwc_get_msg_index(struct hw_channel_context *hwc, u16 *msg_id)
+ 
+ 	spin_lock_irqsave(&r->lock, flags);
+ 
+-	index = find_first_zero_bit(hwc->inflight_msg_res.map,
+-				    hwc->inflight_msg_res.size);
++	index = find_first_zero_bit(r->map, r->size);
++	bitmap_set(r->map, index, 1);
+ 
+-	bitmap_set(hwc->inflight_msg_res.map, index, 1);
++	ctx = hwc->caller_ctx + index;
++	ctx->msg_id = index;
++	ctx->output_buf = NULL;
++	ctx->output_buflen = 0;
++	ctx->error = 0;
++	ctx->status_code = 0;
++	ctx->responded = false;
++	ctx->resp_pending = false;
++	refcount_set(&ctx->refcnt, 1);
+ 
+ 	spin_unlock_irqrestore(&r->lock, flags);
+ 
+@@ -34,16 +43,26 @@ static void mana_hwc_put_msg_index(struct hw_channel_context *hwc, u16 msg_id)
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&r->lock, flags);
+-	bitmap_clear(hwc->inflight_msg_res.map, msg_id, 1);
++	bitmap_clear(r->map, msg_id, 1);
+ 	spin_unlock_irqrestore(&r->lock, flags);
+ 
+ 	up(&hwc->sema);
+ }
+ 
++static void hwc_ctx_put(struct hw_channel_context *hwc,
++			struct hwc_caller_ctx *ctx)
++{
++	if (refcount_dec_and_test(&ctx->refcnt))
++		mana_hwc_put_msg_index(hwc, ctx->msg_id);
++}
++
+ static int mana_hwc_verify_resp_msg(const struct hwc_caller_ctx *caller_ctx,
+ 				    const struct gdma_resp_hdr *resp_msg,
+ 				    u32 resp_len)
+ {
++	if (!caller_ctx->output_buf)
++		return -EPROTO;
++
+ 	if (resp_len < sizeof(*resp_msg))
+ 		return -EPROTO;
+ 
+@@ -80,32 +99,59 @@ static void mana_hwc_handle_resp(struct hw_channel_context *hwc, u32 resp_len,
+ 				 struct hwc_work_request *rx_req, u16 msg_id)
+ {
+ 	const struct gdma_resp_hdr *resp_msg = rx_req->buf_va;
++	struct gdma_resource *r = &hwc->inflight_msg_res;
++	const struct gdma_resp_hdr *out;
+ 	struct hwc_caller_ctx *ctx;
++	bool do_complete = false;
++	bool do_release = false;
++	unsigned long flags;
+ 	int err;
+ 
+-	if (!test_bit(msg_id, hwc->inflight_msg_res.map)) {
++	spin_lock_irqsave(&r->lock, flags);
++
++	if (msg_id >= r->size || !test_bit(msg_id, r->map)) {
++		spin_unlock_irqrestore(&r->lock, flags);
+ 		dev_err(hwc->dev, "hwc_rx: invalid msg_id = %u\n", msg_id);
+ 		mana_hwc_post_rx_wqe(hwc->rxq, rx_req);
+ 		return;
+ 	}
+ 
+ 	ctx = hwc->caller_ctx + msg_id;
+-	err = mana_hwc_verify_resp_msg(ctx, resp_msg, resp_len);
+-	if (err)
+-		goto out;
++	if (!ctx->resp_pending) {
++		spin_unlock_irqrestore(&r->lock, flags);
++		dev_err(hwc->dev, "hwc_rx: unexpected reply for msg_id = %u\n",
++			msg_id);
++		mana_hwc_post_rx_wqe(hwc->rxq, rx_req);
++		return;
++	}
+ 
+-	ctx->status_code = resp_msg->status;
++	ctx->resp_pending = false;
++	do_release = true;
+ 
+-	memcpy(ctx->output_buf, resp_msg, resp_len);
+-out:
+-	ctx->error = err;
++	if (!ctx->responded) {
++		ctx->responded = true;
++		err = mana_hwc_verify_resp_msg(ctx, resp_msg, resp_len);
++		if (!err) {
++			memcpy(ctx->output_buf, resp_msg, resp_len);
++			out = ctx->output_buf;
++			ctx->status_code = out->status;
++		}
++		ctx->error = err;
++		do_complete = true;
++	}
++
++	spin_unlock_irqrestore(&r->lock, flags);
+ 
+ 	/* Must post rx wqe before complete(), otherwise the next rx may
+ 	 * hit no_wqe error.
+ 	 */
+ 	mana_hwc_post_rx_wqe(hwc->rxq, rx_req);
+ 
+-	complete(&ctx->comp_event);
++	if (do_complete)
++		complete(&ctx->comp_event);
++
++	if (do_release)
++		hwc_ctx_put(hwc, ctx);
+ }
+ 
+ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
+@@ -630,14 +676,31 @@ static int mana_hwc_post_tx_wqe(const struct hwc_wq *hwc_txq,
+ static int mana_hwc_init_inflight_msg(struct hw_channel_context *hwc,
+ 				      u16 num_msg)
+ {
++	struct hwc_caller_ctx *ctx;
+ 	int err;
++	int i;
+ 
+ 	sema_init(&hwc->sema, num_msg);
+ 
+ 	err = mana_gd_alloc_res_map(num_msg, &hwc->inflight_msg_res);
+-	if (err)
++	if (err) {
+ 		dev_err(hwc->dev, "Failed to init inflight_msg_res: %d\n", err);
+-	return err;
++		return err;
++	}
++
++	ctx = kzalloc_objs(*ctx, num_msg);
++	if (!ctx) {
++		mana_gd_free_res_map(&hwc->inflight_msg_res);
++		return -ENOMEM;
++	}
++
++	for (i = 0; i < num_msg; i++)
++		init_completion(&ctx[i].comp_event);
++
++	hwc->caller_ctx = ctx;
++	hwc->num_inflight_msg = num_msg;
++
++	return 0;
+ }
+ 
+ static int mana_hwc_test_channel(struct hw_channel_context *hwc, u16 q_depth,
+@@ -646,7 +709,6 @@ static int mana_hwc_test_channel(struct hw_channel_context *hwc, u16 q_depth,
+ 	struct gdma_context *gc = hwc->gdma_dev->gdma_context;
+ 	struct hwc_wq *hwc_rxq = hwc->rxq;
+ 	struct hwc_work_request *req;
+-	struct hwc_caller_ctx *ctx;
+ 	int err;
+ 	int i;
+ 
+@@ -658,15 +720,6 @@ static int mana_hwc_test_channel(struct hw_channel_context *hwc, u16 q_depth,
+ 			return err;
+ 	}
+ 
+-	ctx = kzalloc_objs(*ctx, q_depth);
+-	if (!ctx)
+-		return -ENOMEM;
+-
+-	for (i = 0; i < q_depth; ++i)
+-		init_completion(&ctx[i].comp_event);
+-
+-	hwc->caller_ctx = ctx;
+-
+ 	return mana_gd_test_eq(gc, hwc->cq->gdma_eq);
+ }
+ 
+@@ -765,7 +818,6 @@ static int mana_hwc_init_queues(struct hw_channel_context *hwc, u16 q_depth,
+ 		goto out;
+ 	}
+ 
+-	hwc->num_inflight_msg = q_depth;
+ 	hwc->max_req_msg_size = max_req_msg_size;
+ 
+ 	return 0;
+@@ -904,18 +956,23 @@ void mana_hwc_destroy_channel(struct gdma_context *gc)
+ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
+ 			  const void *req, u32 resp_len, void *resp)
+ {
++	struct gdma_resource *r = &hwc->inflight_msg_res;
+ 	struct hwc_work_request *tx_wr;
+ 	struct hwc_wq *txq = hwc->txq;
+ 	struct gdma_req_hdr *req_msg;
+ 	struct hwc_caller_ctx *ctx;
++	bool drop_resp = false;
++	unsigned long flags;
+ 	u32 dest_vrcq;
+ 	u32 dest_vrq;
+ 	u32 command;
++	u32 timeout;
+ 	u16 msg_id;
+ 	int err;
+ 
+ 	mana_hwc_get_msg_index(hwc, &msg_id);
+ 
++	ctx = hwc->caller_ctx + msg_id;
+ 	tx_wr = &txq->msg_buf->reqs[msg_id];
+ 
+ 	if (req_len > tx_wr->buf_len) {
+@@ -925,10 +982,6 @@ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
+ 		goto out;
+ 	}
+ 
+-	ctx = hwc->caller_ctx + msg_id;
+-	ctx->output_buf = resp;
+-	ctx->output_buflen = resp_len;
+-
+ 	req_msg = (struct gdma_req_hdr *)tx_wr->buf_va;
+ 	if (req)
+ 		memcpy(req_msg, req, req_len);
+@@ -938,6 +991,17 @@ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
+ 	tx_wr->msg_size = req_len;
+ 	command = req_msg->req.msg_type;
+ 
++	spin_lock_irqsave(&r->lock, flags);
++	reinit_completion(&ctx->comp_event);
++	ctx->output_buf = resp;
++	ctx->output_buflen = resp_len;
++	ctx->error = 0;
++	ctx->status_code = 0;
++	ctx->responded = false;
++	ctx->resp_pending = true;
++	refcount_inc(&ctx->refcnt);
++	spin_unlock_irqrestore(&r->lock, flags);
++
+ 	/* The hardware reports the HWC destination queues through
+ 	 * HWC_INIT_DATA_DEST_RQ_ID and HWC_INIT_DATA_DEST_CQ_ID, and
+ 	 * always supplies values that are valid for this function, so no
+@@ -949,21 +1013,55 @@ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
+ 	err = mana_hwc_post_tx_wqe(txq, tx_wr, dest_vrq, dest_vrcq, false);
+ 	if (err) {
+ 		dev_err(hwc->dev, "HWC: Failed to post send WQE: %d\n", err);
++		spin_lock_irqsave(&r->lock, flags);
++		if (!ctx->responded) {
++			ctx->output_buf = NULL;
++			ctx->output_buflen = 0;
++			ctx->responded = true;
++			drop_resp = ctx->resp_pending;
++			ctx->resp_pending = false;
++		}
++		spin_unlock_irqrestore(&r->lock, flags);
++
++		if (drop_resp)
++			hwc_ctx_put(hwc, ctx);
+ 		goto out;
+ 	}
+ 
++	timeout = READ_ONCE(hwc->hwc_timeout);
+ 	if (!wait_for_completion_timeout(&ctx->comp_event,
+-					 (msecs_to_jiffies(hwc->hwc_timeout)))) {
+-		if (hwc->hwc_timeout != 0)
+-			dev_err(hwc->dev, "Command 0x%x timed out: %u ms\n",
+-				command, hwc->hwc_timeout);
++					 msecs_to_jiffies(timeout))) {
++		bool timed_out = false;
++
++		spin_lock_irqsave(&r->lock, flags);
++		if (!ctx->responded) {
++			ctx->output_buf = NULL;
++			ctx->output_buflen = 0;
++			ctx->responded = true;
++			drop_resp = ctx->resp_pending;
++			ctx->resp_pending = false;
++			timed_out = true;
++		}
++		spin_unlock_irqrestore(&r->lock, flags);
+ 
+-		/* Reduce further waiting if HWC no response */
+-		if (hwc->hwc_timeout > 1)
+-			hwc->hwc_timeout = 1;
++		if (timed_out) {
++			if (timeout != 0)
++				dev_err(hwc->dev,
++					"Command 0x%x timed out: %u ms\n",
++					command, timeout);
+ 
+-		err = -ETIMEDOUT;
+-		goto out;
++			/* Reduce further waiting if HWC no response */
++			if (READ_ONCE(hwc->hwc_timeout) > 1)
++				WRITE_ONCE(hwc->hwc_timeout, 1);
++
++			if (drop_resp)
++				hwc_ctx_put(hwc, ctx);
++
++			err = -ETIMEDOUT;
++			goto out;
++		}
++
++		wait_for_completion(&ctx->comp_event);
+ 	}
+ 
+ 	if (ctx->error) {
+@@ -983,6 +1081,6 @@ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
+ 		goto out;
+ 	}
+ out:
+-	mana_hwc_put_msg_index(hwc, msg_id);
++	hwc_ctx_put(hwc, ctx);
+ 	return err;
+ }
+diff --git a/include/net/mana/hw_channel.h b/include/net/mana/hw_channel.h
+index 1738219d8108..d152d9a7040c 100644
+--- a/include/net/mana/hw_channel.h
++++ b/include/net/mana/hw_channel.h
+@@ -4,6 +4,8 @@
+ #ifndef _HW_CHANNEL_H
+ #define _HW_CHANNEL_H
+ 
++#include <linux/refcount.h>
++
+ #define DEFAULT_LOG2_THROTTLING_FOR_ERROR_EQ  4
+ 
+ #define HW_CHANNEL_MAX_REQUEST_SIZE  0x1000
+@@ -173,6 +175,11 @@ struct hwc_caller_ctx {
+ 
+ 	u32 error; /* Linux error code */
+ 	u32 status_code;
++
++	refcount_t refcnt;
++	u16 msg_id;
++	bool responded;
++	bool resp_pending;
+ };
+ 
+ struct hw_channel_context {
 -- 
 2.43.0
 
