@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517124;
-	b=R+/jqShKRCUWSdgLDt/ViAaeVTQP0q8fIp/HDd3MzdozFqiigFpTJmaenYYhn8YgqhKY
-	 hvsCSaBdnXV+irQUPANKyGqyOx9g4zZCaT8U+OOCSWWl0XhhEphTz7jtSDlPQvgp4Kxfg
-	 d0sf6cLC7BEmsGYZgYBhLbyczQMUOuj2Q/x0i7bn7dzKAPnVlTUGvoROkfUePFIM4RMDc
-	 3mCnVuRf1T8if7QZJmc9zpN1PnOXIa2crOlNVmNV54NE63ENT4a07d9bDo2qAtPfi1XpG
-	 7cVgsC4XVobib9+zTjeSe1EiosB0kzWyQHEqGOdiV2hqzoCi1uO8S52h5fqweSY9NXw==
+	t=1797517264;
+	b=01vT9+VkXJvpmgD8U0ZTRz3Ox8pQGMT1qMXjAR+0P8/GDjE8jbFQ7yfqSE4ssdKCHHu6
+	 qG4yK+nbxo8ojzCzmNv/Rh9h8snYYCSkOreXzhPgdEoFQSBsgtyA6PZK7v+IHrgSq4Lv/
+	 GRFcwTkLBfznEYzjqHK5GbcqbQ7sS4eMwq8xwEdcfu3s8YN3v2iy4Jkke9PgbpJvbw62o
+	 r7NK0Xzgr0eXw/o1pe3qnax6YDzeRQKRjMa5xdQdsQikkDlbLa4qExOMUp4jySC289WKz
+	 Nd8Jf+vBpzFgr8VmZ3x87etTR6dWHaAN+g7vxqeQid0jBWfot9CarvQlfEe9xImHMHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517264;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vCIZ9Ggl90BPYnYec8Rr8FzgC6HEJb5vo4iYkn1wAKc=;
-	b=hSq7B8SJXBhwOaLe1TrNwc5MqXVPlGKjzwUjjFsaHyWDMGAxgrnOj2ZCbOHhLYIP97tx
-	 61cQT9kWsbTxq9cyLr6Q4Ja7vXyNoAwSGYnOALPDC+uplslB1gW+nYzElewFiiFo4Hn8I
-	 NjMFrxzu+wkKUNFjIrHTLxQbbSZTFpd2JogpIiH/SXSIi+CY2HrEKACI37lDYCM4bc11+
-	 Jc8qKlwCwJ2E1ZuFdng54mBPxKMCamTHJitd3uwPBTf1JLKwP7v7Kbq5LPYGthFtNPT8M
-	 ux6c4rcMcl/LqsXBzwiBOUXCDmOKJNS3trN5hLThJiF9lihALWwIY3gnVz2n6dFpmXA==
+	bh=jpIF0gtcZ35qk5wT8ClG7YYFmD+xI1kUktvdn17YBCY=;
+	b=UqLnxyDibxUdHZ3XkOLJ4vjK1RKAmLsXPy8dN1mwAF03d93lG20ZPXKgZTmjdRMUlF6H
+	 aFvfs4A4FXyrZvhWnTOCkxxl9P965MlSlohiyAFflmb0Vt2MMuW3zR5eUjhDTj7heWCL4
+	 EOY/7r5u3Sgbn3BYW7rFI8ed98M8wyaX3hHE/JK84IGQDe4ZSUtOkD5GlSn2uaP50XFL3
+	 JuDAldzLLHEHQM4Nu83ZWv3HUH+d3n+AomhZkw+5avDOpPkQ3oBNrlWOEkdWEG72GIIv1
+	 PTqMCpSp0KLhX7mwIG8tVvG2L2zEdxoEpAv/aLdaRmrxtt/eGihze7HmbK4PLT2ySQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUKLtiuU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEwIv5CY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04AC1606A31D;
-	Thu, 17 Dec 2026 14:18:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDAF606A31D;
+	Thu, 17 Dec 2026 14:21:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUKLtiuU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE5F51F00936;
-	Thu, 17 Dec 2026 14:18:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEwIv5CY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3B811F01564;
+	Thu, 17 Dec 2026 14:21:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517123;
-	bh=vCIZ9Ggl90BPYnYec8Rr8FzgC6HEJb5vo4iYkn1wAKc=;
+	s=k20260515; t=1797517264;
+	bh=jpIF0gtcZ35qk5wT8ClG7YYFmD+xI1kUktvdn17YBCY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PUKLtiuUEzs4SPrPKKd9pHpKgBtiY7ZBkT4K0DQcAUAiT+cw8gPFT0XbzBlVqJlA3
-	 PLvQSpycDLirWkr9h2sSFJHqgaICh93YBqvaWhqvTW8P6sfUtpAzXN3kdo6xnFgq/F
-	 njXvgdSWimyxUa8j4u+HR56dfVwhAiSTPhdF5x6n2d2wh/avmhE8TDexCvaA0YhP1e
-	 L+H2twClOioRKYuZmpLcy5Y4/ft1t/7K9GYOL8y4jaEFpIutMzGXeTSd6osx/KvRqr
-	 Zc0onAOobeHV7r3SPkZkAYq9Gg8hdrGz4zVZiS2phPsvXmDYfvqX+61ZXN0jEFfiE0
-	 xCZU4nJMfi74A==
-Date: Thu, 17 Dec 2026 16:18:39 +0200
+	b=QEwIv5CYdRDSO8gITBLPjMrHBLVCQ6wQIAyV0v5MHjnTxEXEjz9ukLNx/orxXZfh3
+	 kCoRzxaTdlmJ/wdKskG//8xBx32cHYjUhR4szdU3tg99pW8CUW83rkBZjktPuJKTBl
+	 01+HcWc6RLanRvnL/F7WiOQ4qMQJ3X8pqQSPnLgWu+HHig1nc4ffPj/iizlH+5mKrt
+	 gU5pt/SdNk3k4R5eyJyAHSy0b4VK5qOmGu4iQNZoWNiAvSzagAlsTdY42W7Li+n7c2
+	 i8XljECoSbX+UI0J8F+6cPGEmGj7ed/yvql+THSp/KgFyNvlo8vvKpfkHDMc+7x2Ao
+	 pwvE5OPQBH2gA==
+Date: Thu, 17 Dec 2026 16:21:00 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: Tim Menninger <tmenninger@everpuredata.com>
-Cc: sashiko-bot@kernel.org, linux-rdma@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH rdma-next v3] RDMA/core: Use the CM source port in IP
- route lookups
-Message-ID: <20261217141839.GY32164@unreal>
-References: <sashiko-outbox-263554@kernel.org>
- <20261215224521.3840657-1-tmenninger@everpuredata.com>
+To: Jacob Moroni <jmoroni@google.com>
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com, netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, jgg@ziepe.ca,
+	tatyana.e.nikolova@intel.com, emil.s.tantilov@intel.com,
+	jay.bhat@intel.com, joshua.a.hay@intel.com, madhu.chittim@intel.com,
+	brianvv@google.com
+Subject: Re: [PATCH iwl-net v3 0/3] idpf, RDMA/irdma: Wait for device reset
+ before releasing memory
+Message-ID: <20261217142100.GZ32164@unreal>
+References: <20261214234204.3449583-1-jmoroni@google.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,41 +65,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215224521.3840657-1-tmenninger@everpuredata.com>
+In-Reply-To: <20261214234204.3449583-1-jmoroni@google.com>
 
-On Tue, Dec 15, 2026 at 10:45:21PM +0000, Tim Menninger wrote:
-> > - [High] RDMA/core: addr6_resolve() breaks IPv6 nexthop-group RoCE
-> >   resolution
+On Mon, Dec 14, 2026 at 11:42:01PM +0000, Jacob Moroni wrote:
+> When irdma requests a function reset (for example, after a CQP
+> timeout), idpf removes the RDMA aux devices before it triggers the
+> HW reset. irdma rejects all CQP commands once a reset is pending,
+> so the destroy calls made during device removal either fail, which
+> leaks pinned pages, or free memory that the hardware may still be
+> using.
 > 
-> This is the IPv6 source address selection problem raised on v2. Ido
-> confirmed it has always been broken and will fix it in net-next as a
-> follow-up to his nexthop series.
+> Patch 1 changes idpf to trigger the reset and wait for it to
+> complete before the core is deinitialized, and adds an AFTER_RESET
+> event to notify irdma once the hardware has been reset. It also
+> adds a WARN_REMOVE event that is sent during remove/shutdown so
+> that irdma does not wait for an event that can never come.
 > 
->     https://lore.kernel.org/all/20261208144734.GA1087364@shredder/
+> Patches 2 and 3 use the events in irdma:
+>  - Patch 2 waits for AFTER_RESET when a destroy command fails
+>    because of a reset so that memory is only released after the
+>    hardware has stopped.
+>  - Patch 3 does the same when a dma-buf revoke fails.
 > 
-> > - [Medium] RDMA/core: sport in addr4/6_resolve() diverges from iWARP
-> >   ECMP lookups
+> Patches 2 and 3 depend on the events added in patch 1, so I think it
+> makes sense for the whole series to go through iwl-net, but please
+> let me know if another approach is preferred.
 > 
-> This is the iWARP route lookup mismatch raised on v1. The drivers'
-> lookups already disagreed with rdma_cm per destination before this
-> patch. Leon agreed to handle it separately, and I've reported it.
+> The wait only applies to idpf. ice and i40e do not send the events
+> and are unchanged by this series. They will be addressed
+> separately.
 > 
->     https://lore.kernel.org/all/20261203201026.GB31440@unreal/
->     https://lore.kernel.org/all/20261206205415.1018938-1-tmenninger@everpuredata.com/
+> The series relies on "idpf: wait for the reset completed state in
+> idpf_check_reset_complete()", which is in dev-queue. Without it,
+> idpf_check_reset_complete() can return while the function still
+> reads as active, and AFTER_RESET would be sent before the reset has
+> taken effect.
 > 
-> Both are described in the commit message and the v3 notes.
+> These issues were hit in production when an unrelated device error
+> caused a CQP timeout, which then caused irdma to request a reset,
+> resulting in the IB device being deregistered while in use. This
+> resulted in the IB core warnings being triggered. After digging
+> into it (manually), the potential DMA-after-unpin scenario was
+> proven with a focused test (all on GEN3 HW).
 > 
-> Leon, Jason, I'd ask that you consider this patch despite both
-> findings. They are existing bugs that are known and tracked, and this
-> patch doubled RDMA read throughput in our testing with ECMP across two
-> ports. If you'd prefer IPv4 only until Ido's fix lands, I can resend.
+> Tested on an idpf VF (GEN3 HW) with resets requested through a
+> debug hook that simulates a CQP timeout, with the whole series
+> applied. The details are in each patch.
+> 
+> Changes in v3:
+>  - Call idpf_ptp_release() before triggering the reset so PTP MMIO
+>    accesses and the PTP aux worker do not keep running across reset or
+>    after a reset timeout (Sashiko).
+>  - Document the device_lock() trade-off for a manual unbind of irdma
+>    during a reset in the commit messages of patches 1 and 2, and the
+>    dependency on "idpf: wait for the reset completed state in
+>    idpf_check_reset_complete()" in patch 1.
+>  - Rebased onto the current dev-queue.
+> 
+> Changes in v2:
+>  - idpf sends WARN_REMOVE from idpf_remove() and idpf_shutdown(),
+>    and irdma stops waiting when it arrives. This removes a 30 second
+>    stall during idpf removal (Sashiko).
+>  - ig3rdma_core_remove() only cancels the wait if idpf has not
+>    started a reset. If irdma is unbound or unloaded during a reset,
+>    the removal now waits for the timeout instead of releasing memory
+>    while the hardware may still be running (Sashiko).
+>  - Rebased onto the current dev-queue.
+> 
+> v2: https://lore.kernel.org/r/20261212022755.747945-1-jmoroni@google.com
+> v1: https://lore.kernel.org/r/20261209030522.1257086-1-jmoroni@google.com
+> 
+> Jacob Moroni (3):
+>   idpf: reset the device before removing the RDMA aux devices
+>   RDMA/irdma: Wait for reset completion before releasing memory
+>   RDMA/irdma: Wait for the reset when a dma-buf revoke fails
 
-Given the number of AI findings, I'm not comfortable accepting this patch
-so close to the merge window.
+Please don't target RDMA patches or series at mailing lists outside the RDMA
+lists. CC them or add them to the To line instead.
 
 Thanks
-
-> 
-> Thanks,
-> Tim
-> 
