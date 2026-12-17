@@ -1,74 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797473779;
-	b=cF65tjZ2dLkOWysBspRl++6isrPJQBXok/Afts2ZmQQhcY4XZsgf5KUfchbIv/fylnlh
-	 dheGVc3SjZ+ahZKIO9lbhTO8uNV58pz5vosJERFZPS79GxlCZh2k9+mzXIwZ+eRV5rX/5
-	 2S5EUKZSJqTm7xB1Be7UGzty1+TuRW5s6/mFZ97IX6rAOnuPQOc0gvHUqMbfT+etlq+yV
-	 Yky+w5Og/E0LMTTjnH2MkaaClVot0HtmwtiNpWIv+mNCbDeESr1YCAc/hE4ZyBS+ljuJv
-	 MRvYNB/jL515ltYi55KVr8O9dU3jfBDY5bhLumX3A2Une6Ny0cUdzaj9GrcaHEiorMQ==
+	t=1797480925;
+	b=uzyJGIopOw7TwWgeG2bo6LGKJQzMmhXsQbjA5RvVX2MXk4y62FP0E9Wit3qO+u0uW4wb
+	 zxnQyx+l+f9f9B1ix/H5x7yxYLASEDV9fdi+QYu1hTNmgH1XevAAKpDNKPsKed0ml13vV
+	 h/M4kkEf8DBQYaqQbp2YwEZixhcuDLBwgVZZfwJ0AiTHER+1+0dxEbtc+2+zlQbF5E6OR
+	 KPxHpcOBmQu0M+HA4UtGIZGd2POBcZiFmOklV9yDjz60LXkFmjibjh/W0O4ASf5qONY8A
+	 hVxvkIfAb2S0IzTXzh51pRWBofcvj7EzL4wxYHiJsLiAmToFG1V7OjHcM6//CSjEiIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797473779;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=o3HygVthy0GnDkIrFfrxed7wblWG2os9oPwILpZZCQ0=;
-	b=CwjwieCKMLUfp/syovCSNe05G9dX6fGevIfX00g1CVbXqLIAGKY468SJLm33FHcKRDi/
-	 tRTtt3uRmNUD+vCbdBjxfG3m3qakJnaomqgv9cmwTXqcZhQHlnE6liqq5jyafRtP9127h
-	 tBEkj1mOv33dWBekqzMEjRX40gqe3DSKToXgLFddGNkHy5QgSdi0E33Bs1A/qqhk+32c0
-	 sABTGjCXlkDwl0D0Id4JZ1+6NuT6GweQU4RQgoxEe43iE78FLKvJA49rb34jVBeCDN9JH
-	 5jDZ+PAuqwZMdhOT3wnNlZI9wOQpRkgC1udiFRTEDw/40it+kzNEciCAiPCO+eDGmfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480925;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=Akxr1sV4bYDgRSRQd0yb96v0MbwWz4GFZ6rcgXVUDOE=;
+	b=qydQgUFVt5eEFtc60A9L4d9H81sZzA33lgQfZlTVvRMtOiwwXBOvCuL+JxmQGyw6NFbf
+	 MuoJWKe5fRGk5hOEnsJO4adGyrBLytCNfHbUGol9qZ8OicjwDgPqol/7AdKo2FFI6qNgg
+	 WvCOZYmu+Gspuwybc6EjjbyHF9EwlDaLwk3CDXocpQxIhSUyUSPMFe8GqL78d3y2z9C5e
+	 H3sepxxzfLq52xpME1FQoqT6+7BmpBYo0O5jgQ7CUhdYHSzTMWxDbtObDyOkr2HHZaP6v
+	 jIEbnvqKGLXnAoPuNWb7ceFXyNSgB15sCAxi+R8ia1Lfzz4K23pO2+0Hkp1F+VINkKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FLkYShGe;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA71D606A320
-	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 02:16:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA71D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eQpoqbzO;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CB59606A322;
+	Thu, 17 Dec 2026 04:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB59606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FLkYShGe
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55e8d663d7aso6785091cf.0
-        for <linux-rdma@vger.kernel.org>; Wed, 16 Dec 2026 18:16:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797473778; x=1798078578; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o3HygVthy0GnDkIrFfrxed7wblWG2os9oPwILpZZCQ0=;
-        b=FLkYShGeA6Fi/4kYeoiEU5AxblnQcYlzNI45BwaYXnZGJ5/WCpkVSqqK0w2ddKQxST
-         VS1hn9m16RWsj0x3cPsfFrTY3b22MMPUYwKQDCXSYbq9LhOqzst9JZnVavIfcpctM0U0
-         P3aDAEBS7Kle09UikKJU0ZFtF1UUmn8xmaUgBh9Hq+M4TF3wRghCB2ykQA1otx7VmEAJ
-         k74CImQ5lyfBcrgma++vhfk74x01Xo0HlwAqjKLpO0D8n93VUBqdaSJQg21yi7dmq5cJ
-         /1v0E0xN1JN/mn9RtZbuYBFZnYWvpoER0WHFK51VVBDeg2MUSQbHhxsuc2XOaRNKdHuz
-         xqVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797473778; x=1798078578;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o3HygVthy0GnDkIrFfrxed7wblWG2os9oPwILpZZCQ0=;
-        b=nC854cXxgx+/0/tsbETz3hZlsgmD5kc76VYL0vDrPmsC1+JcY1iI1diWDiIo1kQm5y
-         j3KXiKMNwoCwPlStuTakVTk4GMjTEGdkTKadS6wH5F3VJTuqwUGYnB0umVqaZsMz7PbF
-         GN5Csp8uKwqTowRG3tglRSdL5oyFnj9bcVUvR/yxTAw47y/mqaB3MyMRJtmqEz2GwL87
-         R2rPb+gE8hN8mLuO84umLLB5jgfeEnb5d5vNJRniMQcwhnj6rNAqWL7HpAiY3c6qYUPB
-         VpjeVyaDHlJn4Cbpph319ZRRAjXHFgdJMP1QMn1Br/nAx5J4dmKkRIcdL3WEsvZBhBhV
-         LTMQ==
-X-Forwarded-Encrypted: i=1; AL+hErEd9V9fYTb6vgatokfWqTrZJocbansyDLG3BwgEd6OLW+caxRdSAVME0eVeg0kKubXdelsWxzjCFOjq@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJ5K+zLiNSlc0Iy6tA1Xh+qYW94BKGOV/9g01qdigQD+QHWRS/
-	XByqKwKBNj5I9A33xT5fLLBWdVYdVlFSwf0e0nH61/xBMPpUGv+rYcpZas/1yhtWC0O/1vSvcho
-	OGfir8+UePg==
-X-Received: from qtqt2.prod.google.com ([2002:ac8:7602:0:b0:54e:b49:7e28])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5d0a:0:b0:536:35e1:b5
- with SMTP id d75a77b69052e-560508ed562mr3373511cf.1.1797473777555; Wed, 16
- Dec 2026 18:16:17 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:16:16 -0500
-In-Reply-To: <autogen-java-8fd83f72-7f69-4fc7-939c-834f4481f127@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eQpoqbzO
+Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 3352720B7169;
+	Wed, 16 Dec 2026 20:15:23 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3352720B7169
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797480924;
+	bh=Akxr1sV4bYDgRSRQd0yb96v0MbwWz4GFZ6rcgXVUDOE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=eQpoqbzOmTfmROpOfBHi3+YmmI+0xAbppF3EHHqLca+G9by87RypcaSZzHggF6v5B
+	 gPgf4iWNsk2hVfpO+cCZ3G4ciVX2JGnIg72C7zgXaqbjm8sck0AR1r3ETylLesy7kM
+	 v0AjkcNHpDWYmVoNcVKgPJedNWxxLcJEClNPrKLw=
+From: Wei Hu <weh@linux.microsoft.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: longli@kernel.org,
+	kotaranov@microsoft.com,
+	kuba@kernel.org,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	andrew+netdev@lunn.ch,
+	willemb@google.com,
+	jgg@ziepe.ca,
+	leon@kernel.org,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	shradhagupta@linux.microsoft.com,
+	horms@kernel.org,
+	ernis@linux.microsoft.com,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	weh@microsoft.com
+Subject: Re: [PATCH net-next v16 1/4] net: mana: track when the HWC has been handed to the PF
+Date: Thu, 17 Dec 2026 04:15:12 +0000
+Message-ID: <hwc-v16-sashiko-reply.e9f756a59a4d122febe8e801c2e5a622.p1@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179741781623.3136.14799115143441588271@kernel.org>
+References: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.1@linux.microsoft.com> <179741781623.3136.14799115143441588271@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -77,80 +80,51 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <autogen-java-8fd83f72-7f69-4fc7-939c-834f4481f127@google.com>
-Message-ID: <willemb.2521fe1592ab1@google.com>
-Subject: Re: [PATCH net v6] net/smc: serialize clcsock release against CDC
- receive path
-From: Willem de Bruijn <willemb@google.com>
-To: Qican Ma <goonsomeway@gmail.com>, sashiko-bot@kernel.org
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, 
-	sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com, 
-	guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com, 
-	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
-	netdev@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Qican Ma wrote:
-> Hi,
-> 
-> Thank you for the careful review. The re-queue window you describe is
-> real, and the code facts are accurate: smc_cdc_msg_validate() neither
-> checks conn->freed nor holds bh_lock_sock(&smc->sk), and
-> smc_lgr_unregister_conn() runs after the cancel_work_sync() inside
-> smc_conn_free(), so the connection remains discoverable throughout the
-> cancel.
-> 
-> I would argue, however, that this is exactly the pre-existing deadlock
-> pattern the commit message already disclaims, rather than a regression
-> introduced by this patch:
-> 
-> " The pre-existing deadlock pattern in the remaining smc_conn_free()
->    callers is unchanged by this patch and deserves its own fix."
-> 
-> In unpatched mainline, every smc_conn_free() caller (smc_close.c:159,
-> smc_close.c:171, smc_close.c:454, af_smc.c:1020) runs cancel_work_sync(
-> while holding lock_sock(), and a peer can re-queue abort_work through
-> the failover validation path at any time while the connection is still
-> registered. The resulting lock_sock()-vs-cancel_work_sync() deadlock
-> exists identically with or without this patch; nothing in v5/v6 widens
-> that window.
-> 
-> The scope of the cancel added in __smc_release() is narrower and
-> specific: v4 moved smc_conn_free() ahead of the clcsock release, which
-> removed the lock-drop window that previously allowed an *already
-> queued* abort_work to make progress and complete before the cancel.
-> Canceling first with the lock dropped restores that pre-v4 timing for
-> work that was queued before release. It does not claim to close the
-> re-queue race, which is a separate, older problem.
-> 
-> It is also worth noting that the suggested partial fixes do not fully
-> close the window either: gating smc_cdc_msg_validate() on
-> READ_ONCE(conn->freed) still leaves the small race between re-acquiring
-> lock_sock() and conn->freed being set at the top of smc_conn_free(),
-> during which a re-queued work can start and block on the lock. A
-> complete fix requires structural changes - unregistering the connection
-> from lgr->conns_all before canceling, and reworking the lookup lifetime
-> so that in-flight handlers cannot reference a connection that is being
-> torn down. That is precisely the direction of Mahanta Jambigi's
-> net-next series ("net/smc: fix clcsock lifetime vs asynchronous
-> paths"), and merging a partial version of it into this stable-targeted
-> fix would both expand the patch beyond the minimal stable scope and
-> collide with that work.
-> 
-> If there is interest, I am happy to follow up with a separate patch
-> for the re-queue/unregister ordering once the dust settles on the
-> net-next lifetime rework, since that is where the durable fix belongs.
-> 
-> Thanks,
-> Qican Ma
+Thanks for the review.
 
-This response predates the clashiko thread, which has a few unanswered
-findings.
+> Does the "even if EQ IRQ deregistration exits early" part of this
+> comment hold?
 
-https://lore.kernel.org/all/sashiko-outbox-257817@kernel.org/
+Agreed -- the comment and commit message overstated what the added
+synchronize_rcu() covers. If mana_gd_deregister_irq() returns early
+without unlinking the EQ (for example, in the pre-existing
+mana_gd_query_max_resources() failure path when num_msix_usable becomes
+0), a grace period before teardown cannot prevent a later interrupt on
+the still-linked EQ from reaching freed memory.
 
-Also, minor point, but as you can see there the response is not to the
-actual review email.
+In v17, we will tighten the comment and commit message to state only
+what the grace period guarantees (draining EQ completion and throttle
+readers after unpublishing gc->cq_table and detaching the HWC CQ), and
+collapse teardown into a single synchronize_rcu() by having
+mana_gd_deregister_eq_irq() report whether it already waited for an RCU
+grace period (running a fallback synchronize_rcu() only if it did not).
+The pre-existing num_msix_usable == 0 teardown bug is outside this
+series and will be addressed separately.
 
+> Does teardown actually run in the timeout case?
+
+Keeping hwc->setup_active set when mana_smc_read_response() times out or
+sees an invalid header is intentional. If the PF remains wedged,
+teardown does pay an extra SMC poll wait, which we will note in the
+commit message in v17. If the PF finishes processing a delayed
+ESTABLISH_HWC and releases the SMC aperture before or during teardown,
+however, attempting DESTROY_HWC gives the PF a chance to cleanly tear
+down the HWC instead of skipping teardown silently.
+
+As noted, freeing the DMA rings after a failed DESTROY_HWC is
+pre-existing driver behavior; changing that broader teardown/DMA
+retention policy is out of scope for this series and will be considered
+separately.
+
+> Should this patch carry Fixes: tags?
+
+This patch prepares HWC ownership tracking and teardown ordering for the
+net-next concurrent-HWC and dynamic-depth reinitialization series rather
+than targeting net/stable as separate standalone backports. Keeping it
+intact in net-next avoids splitting tightly coupled prerequisites.
+
+Regards,
+Wei
