@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511886;
-	b=sF5iBvuC/3jqJCwsOpxx9oGm7Y7cxeyYuF3Uu0/i2wZGmJ2adt/ZvCY5ynmqC+BbwTXq
-	 wEywYmBp8ig47dbvW74oUgB75nXPuQk1L/5JudZ6T4YDPZJcshZmqBKIbDhPQz4FYEzzI
-	 kYGyiVSQ3NC7grMccpLNZp5K8dB1mNDuJIk2xWl0LOwTRgOFVtZRiePtTtQ2DMkSpfBqw
-	 WaClF0UCOJ+vyqwBu/+6N7ql98eYGOYmAZAWe4DmaL66eX5SRSHh5RYSuiOsGB3VJ1Ndg
-	 Gw1zebkOtWXQCRyAtm1+R4QFc64DXXgV9YB1wJV1t71+EMztM1zH+rKJwTxBY7hbatQ==
+	t=1797512671;
+	b=JnG+K5O2IlKc3b6Z2lZlklm2EcwfM+c0bZOZUDrJyVQcf6FwN0gQelCrYuoW6d78BtiM
+	 s8OLMfc380Z8Wn35GqgMdPoDbId4AiHWLAx2dOVUaTVx7wJk/KpIlbr4wI57srjz4mYcF
+	 KIhGVDBHswAQtijxrKdDMrg1sEsKTZILDx6+LHxZTYUMSluj3suLXhL+oRt62DDUtfa6p
+	 4mtRaoz7R7P4xfpsRDeIXmruetMCa/rBfD1p2WK0/GkMw6484W63onfAALJwiZ7UByU1u
+	 NjRuDRoExi4ArAkqquZJYexWosMDlnzDqdLGa5u8qI0BwRsWbxGanUFOEm7D+uo7stA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511886;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wOd1TELwBdbVb2/WWLldmaErjehTZbSg/vzDMJYOOhw=;
-	b=vqjLn/FpYWKTDvahKgY2z1L98MAc8IVjZltSzSoO0oLX3/1BFuwezHFsasXFsxGdistf
-	 xMX4f6xeG1ZG/TjmxsxHiZ27c139P8kwcbT4t7s73Num7pJ3xuE0x/h+DKN9/0WCcQqVw
-	 In+DVeutzb8KhzKPj02GPVajctDEE9otpxMeDVcvFjG3QVD6aSDB4AX3yyXOPwYVWNkDe
-	 lhqvmPMZBWk9PXSlAx0D/ey4ScNe5mA1hxLBdRAdW5Ta57+5UCG4kFXyE4dmfTKsrLlF0
-	 Lu95xPWwettMJum4bTU8+s99TLQWlsx82VVfwyDjcxpEQxZb1hxt/Lp36IlFY97l9mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512671;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gqbTvrjlWfEXirU9eAWdwe4aFe7IB1Bkd4wwCILkNP0=;
+	b=L8fvz8YU1NVrlU3LqJyhWFiaLg7mQ0tnq7/xq9vdwE6mQfi30neV9nMi7XVTbob0zh1U
+	 gjLyZuNQlkWqM1tJ6jhq5xN49RrNpaS22IRI5ibC7hDijpmSEs9ReVjH5NymBks0Px4rY
+	 WDaqYj8HrG0YV9fx+ILq7g5VmeMbdKO5ZIROMoQUWmZLc0b/odXKJuYA9UJc9PV1yMeLM
+	 WAyeTYnpCHnOlt6/hsmCbpQwNOBBRS3IOpmKTfXGDXV7CDdXUBSJmM5KtxEfcDo3FVMb4
+	 8fSYin6L8vRrRzvKrnc3daSI+KWqIlWlRd5Y+cukuISCYveHcTtOAtXsmwpwytGUNtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzM75LRp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwd+3beS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CDD606A69D
-	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 12:51:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140FE606A323
+	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 13:04:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzM75LRp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3531F01569;
-	Thu, 17 Dec 2026 12:51:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwd+3beS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FB821F00936;
+	Thu, 17 Dec 2026 13:04:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797511885;
-	bh=wOd1TELwBdbVb2/WWLldmaErjehTZbSg/vzDMJYOOhw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dzM75LRp95uQCaEqtiuDD/gznuV12TFXQI7kgHSqKVQtoAgeEl91ZWOlWh9nUDWGX
-	 Vb5kg3tyWH4VxVUFt+paCoS1mbTmAlwh2yc+ffNfQ4QA8yot1ct8Qe01aPWua24Ius
-	 7QnxQB0jipAY/kRB3Bh2VnNuuebaA+cY0DLcEuX6X+VYGg23g+g9rv6t4onHZQUJZX
-	 7xzBxetQJ6MQsRC19IRoteXrhiu9kPsy/zPqEzvcNlLZKiTIeqzKCAzZwhzX8cWKZY
-	 57sNhBt8+xPM07eJNd2VotwjNQuWB26GWwtXyfvhSSEM5iYOJSIkO1I93fgCvNyG2Q
-	 DwZRklaElazxg==
-Date: Thu, 17 Dec 2026 14:51:21 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Sanghyun Park <z2ad0nam@gmail.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH rdma-rc v2] RDMA/ipoib: Check that a new child's parent
- is an IPoIB device
-Message-ID: <20261217125121.GW32164@unreal>
-References: <CAJ3pJaUWWGZ2FLHNDDm2i=nbsV_XJh4LHobgUKvidnDEThkP2A@mail.gmail.com>
- <20261215013039.46454-1-z2ad0nam@gmail.com>
+	s=k20260515; t=1797512670;
+	bh=gqbTvrjlWfEXirU9eAWdwe4aFe7IB1Bkd4wwCILkNP0=;
+	h=From:To:Cc:Subject:Date;
+	b=Bwd+3beSt3ljLYCYR7ansfV4WsocjGEst5h9fCI0urfMBNiFXuNG9aEhHQDR3cmqH
+	 1alN9zLx5mU6NiYZLVQKhceXlRV3N/nXXSjI/oBDU8wJb/uw+HRp42KJm9Q0MkhcsT
+	 3Gk41nOiQTd/d3EISnCntPe2JDVa7d4zVBhhrQXPaRuKhTFXkhFbgGYgENeusub8/x
+	 wYy8r7EWuNBoHpc2FuF4sNH4WY82BDC2hjl3gT9FO95G65AQCc+BSzNWpgy9KlBkSO
+	 f+NgJ4h3e9UfTqK4gz6gAlVEQm8ZjMbmhusoFhA56ljxQH9J3Dd9Ub5ehBxPcmzCJ5
+	 OnRQoK8yRZnSg==
+From: Sasha Levin <sashal@kernel.org>
+To: Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org
+Subject: [PATCH] RDMA/irdma: Fix ABBA deadlock between qos_mutex and ws_mutex on TC change
+Date: Thu, 17 Dec 2026 08:04:29 -0500
+Message-ID: <20261217130429.2741904-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -57,20 +58,138 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215013039.46454-1-z2ad0nam@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 10:30:39AM +0900, Sanghyun Park wrote:
-> Hi Jason, Leon,
-> 
-> Gentle ping on this patch. Could you let me know if it looks OK to
-> take, or if you would like anything changed?
+On E810 (GEN_2), a DCB traffic class change can deadlock against a QP
+being destroyed, or against a RoCE QP whose address vector is being
+set, when both involve the same user priority.
 
-Yes, please send the patch as plain text in the email, not as an attachment.
+After the TC change, irdma_sc_suspend_resume_qps() walks the QP list of
+each user priority with that priority's qos_mutex held and calls
+irdma_ws_add() for every QP, which takes dev->ws_mutex.
+irdma_ws_remove(), called from irdma_free_qp_rsrc() and from
+irdma_modify_qp_roce(), takes ws_mutex and then the same qos_mutex in
+irdma_tc_in_use(). A destroy that takes ws_mutex while the resume walk
+holds qos_mutex blocks on qos_mutex, and the walk's next irdma_ws_add()
+blocks on ws_mutex. The QP destroy hangs, and so does the TC change
+event, which ice delivers with RTNL held, plus its tc_mutex when the
+change comes through dcbnl, so network configuration on the host stops
+as well.
 
-Thanks
+A TC change comes from the administrator through dcbnl or the ethtool
+LLDP agent flag, or from a software LLDP agent applying the link
+partner's DCBX settings. Any user allowed to use the RDMA device can
+create, connect and destroy QPs.
 
-> 
-> Thanks,
-> Sanghyun
+Take ws_mutex around the resume walk, before the qos_mutexes as
+irdma_ws_remove() does, and have the walk call __irdma_ws_add(), which
+is irdma_ws_add() without the locking. ws_mutex is then always taken
+before qos_mutex. The walk still checks the work scheduler node for
+each QP and keeps its error handling.
+
+Found with slockdep.
+
+Fixes: 3ae331c75128 ("RDMA/irdma: Add QoS definitions")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/infiniband/hw/irdma/ctrl.c |  6 ++++--
+ drivers/infiniband/hw/irdma/ws.c   | 21 ++++++++++++++++++---
+ drivers/infiniband/hw/irdma/ws.h   |  1 +
+ 3 files changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/infiniband/hw/irdma/ctrl.c b/drivers/infiniband/hw/irdma/ctrl.c
+index ef8627f070ce7..5e1074292b39f 100644
+--- a/drivers/infiniband/hw/irdma/ctrl.c
++++ b/drivers/infiniband/hw/irdma/ctrl.c
+@@ -42,6 +42,7 @@ struct irdma_sc_qp *irdma_get_qp_from_list(struct list_head *head,
+  */
+ void irdma_sc_suspend_resume_qps(struct irdma_sc_vsi *vsi, u8 op)
+ {
++	bool ws_tree = vsi->dev->hw_attrs.uk_attrs.hw_rev == IRDMA_GEN_2;
+ 	struct irdma_sc_qp *qp = NULL;
+ 	u8 i;
+ 
+@@ -50,7 +51,7 @@ void irdma_sc_suspend_resume_qps(struct irdma_sc_vsi *vsi, u8 op)
+ 		qp = irdma_get_qp_from_list(&vsi->qos[i].qplist, qp);
+ 		while (qp) {
+ 			if (op == IRDMA_OP_RESUME) {
+-				if (!qp->dev->ws_add(vsi, i)) {
++				if (!ws_tree || !__irdma_ws_add(vsi, i)) {
+ 					qp->qs_handle =
+ 						vsi->qos[qp->user_pri].qs_handle;
+ 					irdma_cqp_qp_suspend_resume(qp, op);
+@@ -121,7 +122,8 @@ void irdma_change_l2params(struct irdma_sc_vsi *vsi,
+ 
+ 	vsi->tc_change_pending = false;
+ 	irdma_set_qos_info(vsi, l2params);
+-	irdma_sc_suspend_resume_qps(vsi, IRDMA_OP_RESUME);
++	scoped_guard(mutex, &vsi->dev->ws_mutex)
++		irdma_sc_suspend_resume_qps(vsi, IRDMA_OP_RESUME);
+ }
+ 
+ /**
+diff --git a/drivers/infiniband/hw/irdma/ws.c b/drivers/infiniband/hw/irdma/ws.c
+index 542bc0b1bb03c..84afd431898fb 100644
+--- a/drivers/infiniband/hw/irdma/ws.c
++++ b/drivers/infiniband/hw/irdma/ws.c
+@@ -229,11 +229,11 @@ static void irdma_remove_leaf(struct irdma_sc_vsi *vsi, u8 user_pri)
+ }
+ 
+ /**
+- * irdma_ws_add - Build work scheduler tree, set RDMA qs_handle
++ * __irdma_ws_add - Build work scheduler tree, set RDMA qs_handle
+  * @vsi: vsi pointer
+  * @user_pri: user priority
+  */
+-int irdma_ws_add(struct irdma_sc_vsi *vsi, u8 user_pri)
++int __irdma_ws_add(struct irdma_sc_vsi *vsi, u8 user_pri)
+ {
+ 	struct irdma_ws_node *ws_tree_root;
+ 	struct irdma_ws_node *vsi_node;
+@@ -242,7 +242,7 @@ int irdma_ws_add(struct irdma_sc_vsi *vsi, u8 user_pri)
+ 	int ret = 0;
+ 	int i;
+ 
+-	mutex_lock(&vsi->dev->ws_mutex);
++	lockdep_assert_held(&vsi->dev->ws_mutex);
+ 	if (vsi->tc_change_pending) {
+ 		ret = -EBUSY;
+ 		goto exit;
+@@ -372,7 +372,22 @@ int irdma_ws_add(struct irdma_sc_vsi *vsi, u8 user_pri)
+ 	}
+ 
+ exit:
++	return ret;
++}
++
++/**
++ * irdma_ws_add - Build work scheduler tree, set RDMA qs_handle
++ * @vsi: vsi pointer
++ * @user_pri: user priority
++ */
++int irdma_ws_add(struct irdma_sc_vsi *vsi, u8 user_pri)
++{
++	int ret;
++
++	mutex_lock(&vsi->dev->ws_mutex);
++	ret = __irdma_ws_add(vsi, user_pri);
+ 	mutex_unlock(&vsi->dev->ws_mutex);
++
+ 	return ret;
+ }
+ 
+diff --git a/drivers/infiniband/hw/irdma/ws.h b/drivers/infiniband/hw/irdma/ws.h
+index 45490031a3891..0f88d20303c0d 100644
+--- a/drivers/infiniband/hw/irdma/ws.h
++++ b/drivers/infiniband/hw/irdma/ws.h
+@@ -34,6 +34,7 @@ struct irdma_ws_node {
+ };
+ 
+ struct irdma_sc_vsi;
++int __irdma_ws_add(struct irdma_sc_vsi *vsi, u8 user_pri);
+ int irdma_ws_add(struct irdma_sc_vsi *vsi, u8 user_pri);
+ void irdma_ws_remove(struct irdma_sc_vsi *vsi, u8 user_pri);
+ void irdma_ws_reset(struct irdma_sc_vsi *vsi);
+-- 
+2.53.0
+
