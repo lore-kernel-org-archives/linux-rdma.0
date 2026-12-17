@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500192;
-	b=e3lGXSGoQUTEs1VNG3xGCTLxwQRdmWwhg2aA/CWVtQtL46M8Bln1dZ2RqLgKxgbbX5Aw
-	 GRRoh5Pz1pocv+aXcnMtePM1f/PBXNQ3WHtL4ocftjwI194osK7eZS4iLaePjrW8Sh/XX
-	 I1MdN5PadvUo2zx/gn9c0a+ueya+b4T67c8A1dvt7g35phUGS8xveA4hlv1zG2fbljGSi
-	 5Z0lHKkirKd/uBqWQf8F49zfoIoAdd/5wYR9vwHkGT67V1ZFCh+gR+XQFA7Dn6ylzuNyt
-	 quucY0WkjEZG9MXCtWFZDyYKypVvF4qGinCjk6KYEMie9V5jsCpQL5SKiTWdY7JZl5Q==
+	t=1797500404;
+	b=sY4kUADsc56PYy950YKyUEo7kPlm0KilNKxPFpwQPs10nxfGqsrsHYvbf1HoxnQwGNzf
+	 w2fc9frM7HJ0JnhghuARjVSEeEaZgAYfTiDimI1l2Ekkzqt3e+N2vsI7wnygdFQ2CxM5b
+	 HKezpVX7sU3A7jmuL7TQwfFG7UDMk4PPOO0FC+GbHyTaB4wZxy6hYRU0nb/JbyQR9etGJ
+	 aurLI4KPj+6KT0dhks4nTk7Yz5QGqaceEihyVNiHBWRCfS4bTHdy8z6tdnmrCoj6SA9AO
+	 srXYbNiTQU0Fwa2RdF3eadvGC8oCyRYl7LVkrvZt0pvjvHGURi9Op2p3h8k8B8reENg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500404;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=LtWLoqtZNtPhLj47hSqBacrJxXrKlcae3HJX9Isw3NY=;
-	b=rDyO0j4Ssuax7Y/NLQZd3a8doD+E8FDqYFpdgoYd7LWvnsMpu9yt4wLZI6tgneupYwsk
-	 mpYlcVDixM+e2JNpYKvERLrpXp7BKve8imoqfl8B7tz6smiSugemNZ7ChRAIbLieW6UFd
-	 OfxOqgw8cqbAtyy9t7DVnEJEh1iN2AeDkAAANQc0ue0xCv5+31m+wJQPcYaUcH2DO6EkG
-	 8CWz853juJFAs5Lz8UbwduZ0lJpZdDMyv0qMvmdCzdsrOijuGZKBbOX4YovOulzkywV5s
-	 HaJv9h7/ze54ZlWuQkchZVvLT4/2Z92moQpnlXl5XVD8LpsvqtgB6E3mP/iQKdXsICQ==
+	bh=Uwmzdp63ruQH4bJggDPmrdvszudE+A0KOu2VoAH8Fa4=;
+	b=dcBLlD/pM729d2nwJ2BswzMFt+05igqpPxsy8aKxKeEezUYI+gU7WU2Z03c3/G4rAiVq
+	 JedpMt16t9yR2s4Mr0H3McjwXV/VUNUdv7cR+JWS7Q162lczXmWymwhhPu8Jz9hVwQhF6
+	 KGDen0+R4z0W2XVexDyyISIv+fPGgB+mx5AQPKbdEalU1t6cPck1jkDax/yWP6j0fP9RQ
+	 /LF5CcUfI58dyM+8Z/K+R3o+yfH6ACOPs9zSYrVMugq715hfztOMg/SDOZvcldbg5t1Wx
+	 mw/2j7c/hxQ8reCVCigcmtQV86QV0ANVTZ9pb7i938Pk35VrL0q9XwuxI9D0Mtjzkqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=cb5sQGLh;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b="mK7xi/CE";
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B18B606A329;
-	Thu, 17 Dec 2026 09:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B18B606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E66606A31D;
+	Thu, 17 Dec 2026 09:40:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88E66606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=cb5sQGLh
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=mK7xi/CE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797500190; bh=PwALUzoN2VFXa1YZA6ptYE6knrw0I/iIrJuws3pWwKA=;
+	t=1797500402; bh=bNOfLS9OLhCTDNH1g2OUP5ECQrhVwvmJKX9EMChhiBk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cb5sQGLhK+6nHabTGR3JX5N0ZB9SSB0tQP1TGe9tYfAhR1wCTuDvLgwhLOINKM6qq
-	 vCFdAildIRCYX3+Rku+BeeUMelnIse7i7j+WjCFF9DF+2lrfyqnwYNazUzwH4QsjHE
-	 N/AQ9VR60oPov9bq37FiiMITejDF46EqallmBSnEIQeFARkb5EkkEJs2mJ1cS0Pyjj
-	 BX0zqc9iLku5lzuG+1kkYFTjGyxn8mReWFFuaw5G03Aump2f25jRHUekd39ylKEdyq
-	 yRVTyDzXqdGVaQ7hbDw3jTmIJ8oY7PHIw6zdnr0CTFqkMjGIHCzcqeEInGti5UDZTC
-	 QAUMTmRb7Vx8g==
+	b=mK7xi/CEGtrCHV6V8klBGq9swBTpEpGCiua1RTKyyCfMXg8bVFUlmxOtmWhg4/sED
+	 zfvNsJLrsgxOS49c/pHW3xS8jcPKgbFKBtZCs/UD8AaRksMFG1TJuT1CM5qei2tXHk
+	 21nS02xOpVqSN1FhfxXtir2QyBYAaGIs241NtyOLn45rxYxVw46tS366shFOuIEXSW
+	 Ex4xAiy9LBHjCrVyCh2WenfukrkF9P2tqKcD+pYG6sbWN7cknNTgUyhhk848ePKaR1
+	 ZwQJtqN0v2N7/sRyq5ilpzNXEzD5YTouq7D3PlaxB0NsP2XT1NteGG7NqQ08caleP2
+	 Hl4xFmJfZTdjQ==
 Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 779B144C5A1B;
-	Thu, 17 Dec 2026 10:36:28 +0100 (CET)
-Message-ID: <080e0eba-c63d-4fc7-bc0f-ada0247205d3@corp.free.fr>
-Date: Thu, 17 Dec 2026 10:36:27 +0100
+	by rcs.proxad.net (Postfix) with ESMTPSA id 5531F44C007E;
+	Thu, 17 Dec 2026 10:40:00 +0100 (CET)
+Message-ID: <baf230ee-5fc0-4d35-b6f4-af3bafe33221@corp.free.fr>
+Date: Thu, 17 Dec 2026 10:39:59 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -57,7 +57,8 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 2/6] net: flow_dissector: add a GTP-U TEID key
+Subject: Re: [PATCH net-next v5 3/6] net/sched: cls_flower: match the GTP-U
+ TEID
 Content-Language: en-US
 To: netdev-bot+sashiko@kernel.org
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
@@ -68,51 +69,71 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
  shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261214180145.1290933-3-acassen@corp.free.fr>
- <179746571930.3147.11158875256040973287@kernel.org>
+References: <20261214180145.1290933-4-acassen@corp.free.fr>
+ <179746572129.3147.14909368961286671677@kernel.org>
 From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <179746571930.3147.11158875256040973287@kernel.org>
+In-Reply-To: <179746572129.3147.14909368961286671677@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/17/26 1:01 AM, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> __skb_flow_dissect_gtpu() pulls 16 bytes, the UDP header plus the
-> mandatory part of the GTPv1 header, but never looks at hdr->udp.len.
-> Can a truncated datagram be classified here using bytes that are not
-> part of it?
+On 12/17/26 1:02 AM, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Low]
+> Is the port 2152 requirement enough to tell a parsed TEID of 0 apart from
+> a packet where no GTPv1-U header was parsed?
 > 
-> On TC ingress, flower runs the dissector from sch_handle_ingress().
-> That happens before ip_rcv_core() trims the skb to iph->tot_len, and
-> before __udp4_lib_rcv() or __udp6_lib_rcv() trim it to the UDP
-> length. __skb_flow_dissect() does not clamp hlen to the IP length
-> either.
+> fl_classify() zeroes the skb key before dissection. For UDP,
+> __skb_flow_dissect_gtpu() in net/core/flow_dissector.c then returns
+> without writing key_gtpu->teid in these cases:
 > 
-> Take a UDP datagram to port 2152 with a length between 8 and 15, sent
-> in a minimum size 60 byte Ethernet frame. It still has enough bytes
-> after nhoff for __skb_header_pointer() to succeed. The GTP flags and
-> TEID are then read from the Ethernet padding, or from trailing bytes
-> past the datagram, and key_gtpu->teid is filled from them.
+> net/core/flow_dissector.c:__skb_flow_dissect_gtpu() {
+>      ...
+> 	hdr = __skb_header_pointer(skb, nhoff, sizeof(_hdr), data, hlen, &_hdr);
+> 	if (!hdr || hdr->udp.dest != htons(GTP1U_PORT) ||
+> 	    (hdr->gtp.flags >> 5) != GTP_V1)
+> 		return;
+>      ...
+> }
 > 
-> __skb_header_pointer() keeps the read inside the skb, so this is not a
-> memory safety problem. It does mean flower can match a TEID that the
-> GTP driver would never see, since gtp1u_udp_encap_recv() only gets the
-> trimmed datagram. __skb_flow_dissect_tcp() already refuses a header
-> whose doff is smaller than struct tcphdr.
+> So a UDP packet to port 2152 with fewer than 8 bytes of payload, or with
+> GTP version bits other than 1 (GTPv0, GTPv2, GTP' or garbage), still
+> passes the required dst_port match and is classified with TEID 0.
 > 
-> Would checking ntohs(hdr->udp.len) >= sizeof(_hdr) be enough here?
+> When a BPF flow dissector is attached, __skb_flow_dissect() returns after
+> __skb_flow_bpf_to_target(). That never fills FLOW_DISSECTOR_KEY_GTPU, so
+> in that case every UDP/2152 packet reads TEID 0.
+> 
+> Any rule whose TEID/mask block contains 0, such as gtpu_teid 0/0xf00,
+> would then match these packets. Flower has no "GTP-U header present"
+> indicator, so userspace can't exclude them.
+> 
+> The commit message says:
+> 
+>    "It requires UDP destination port 2152, as spi requires ESP or AH. Any
+>     other packet reads a TEID of zero and would match a block holding
+>     zero."
+> 
+> This seems to cover only packets on other ports. Packets on port 2152
+> without a valid GTPv1 header behave the same way.
+> 
+> The companion commit "net: flow_dissector: add a GTP-U TEID key" says
+> that a header with another GTP version is "ignored". For a block that
+> contains 0, wouldn't such headers match it instead?
+> 
+> The selftest in "selftests: forwarding: tc_flower: test the GTP-U TEID
+> key" checks the other-version case only against block 256/0xf00. That
+> block doesn't contain 0, so the test would not catch this.
+> 
+> Could the commit messages describe this, or could the key record whether
+> a GTPv1-U header was actually parsed?
 
-yes it can, as with every other key... The flow dissector checks no IP 
-or UDP length. flower even matches dst_port on an IP packet without a 
-UDP header when the Ethernet padding holds the ports. I will not add a 
-length check for this key alone.
 
-The check would not protect anything. A sender can put any TEID in a 
-valid header. The GTP driver still drops the short datagram.
+v6 will record it. The GTP version is now part of the key. It reads zero 
+without a GTP-U header, and flower asks for version 1. A packet with 
+another version or without a header no longer matches a block holding 
+zero. The selftest sends both and checks such a block.
 
-v6 will make the GTP version part of the key. An empty datagram with 
-zero padding then no longer matches TEID 0. Only a datagram that starts 
-like a GTPv1 header still does.
+A BPF flow dissector does not fill the key. A TEID rule then matches no 
+packet.
 
