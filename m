@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501473;
-	b=bw4CRdJMcvb+mZm/PGzZFwRkSebemEqzXcjL+Lsjw7g/PZmOEvLJS7fCznDeAokHqYPB
-	 zqWv8/UWaB4DeeEixfnFNxVEHAUvcSVdAM/EOwb5iEcdMUHABwXLRXm9EtonPh8HU9fGC
-	 54rq1iwuUSCnHOfCwp6ERD1/hTi6ZGuGQ0Ti54HdWxR3dzDvHCgLI47A+eItCWxF/b8TS
-	 VfPIYOAv9PK/9PRcE6G+MrXik/lFbyHaOiQmXtUJ8Z/kXMz7eTDYQ5lgx46wPHp9kp1fA
-	 DEclroafvRY8JyvSrAETFviNM4MoKg8SeqAqS9GZvIpk6vD2iyMsDP4KVuGeL3zpn/A==
+	t=1797501624;
+	b=W3kiX0ZYIlLRA+n2ZpJdodJzTzzN/t/2jiLh8BnaKPMxti8EkNn6LAobaAQJxBMMwQb3
+	 qWblvof8OYJ5t0ZiIcmDAQUyMxbZXtcH2DLMHCx4ocgaIDhNhPjDXtO1TmMtnq87WNmKL
+	 sBYXseO0qgCuD8O7TQCQWMrJLtNeqTohPXR+uF/6Rm1yOhvZu64i3X7xRd6euMIxwLtYQ
+	 5BIHUnUiVtzWZsF+OCBIaxpNEiTUKslZq4wg3xZZO8ofnZTfJWZo36LB7xI2vhJInvLqh
+	 i3F7DOGMsAgo1WgStycL/03PYqrH4g1euueR0hUNBsKmw9XwXaO6TNoQQ1MUvau8sXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501473;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zTgIcQbG4nVRqI2I/7tPsIAVRx6Cb2wZtQr3X9oyPOE=;
-	b=xsgupmnWNlZpuEm6dEChLuKLCh4qQvOLXV5WdRtt5UQ7dyYiCApzxwwCYFGME5/RpfFV
-	 QEX7yLlLPgdI4orxpgsWn79wWsrCrutcXVZyXJRGmrdPzkl1Dcg0W/iSUJfx9GmOXvf32
-	 EQfiMnmbk4MNoT/niExmPJkJ7quB75sAbLMK5kckHgHiNX5eeyoydCspZ0+ocAqShHzM7
-	 Sh3EzDflKkd3EObCAecvxw9xQAQSInHzl2ldGlYhAvF96LrTX9aD1jO76gu120Jp6P0x3
-	 mIkv706UYUBrPhlaxZrMNgcVGWXNmsA9CZzIZvZX/BZs2iHIRVCMTIyMWW/KKFzxVgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501624;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=grOrmCv/aotwfJd5Jeo9McqFThYqWCClB+kipyulLyM=;
+	b=BjvSWy+aNz6jydoputf3SZDCc48JBSISPI/wbGqD49eY9msgFjw6ZcD6rCbaBrrrKHTc
+	 slzT5ZL1tH9DXYskNFRnwTtADO1pkinUOegawFu1QHGrjc5d/PmgxcdcLxDXBbHnnQAcc
+	 1RFun2LWPc6yUe403dFcvNCrD3k+y8N8FkAvumRyTvxc9wnNE0VNJLhFL2NBiTJdN8g8c
+	 UARSp6w30DsQejnfxotNo/TW7s1cQq+plfK4CeC99VMYSDXxzePXUKHL5TYQWoWyZu44j
+	 HyH9HK36h7OYEs9u6jRjiZTHmzCPdJpPFXLhFhHfb15QYd2YDZw1ijItSeTLpFQ+0jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=UlWZE5ee;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kS6llRdX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11512606A32C;
-	Thu, 17 Dec 2026 09:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11512606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC40606A33D;
+	Thu, 17 Dec 2026 10:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=UlWZE5ee
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797501471; bh=WsZUQmaIY0eOHAxXM6y5GV4wTVBZwUy8S8NQOZF9xbg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=UlWZE5eebXGw3RsDkHXvP19Ep4FnRoySLx905I6X8mHgl3LWSiwg+2pmVF8GnWj17
-	 uAdoYQY5mjkU+oFcLZiHlppdBtatjX8fqAXNwyZC+qgM1A5hqfJ6q+eEusSZH4WIdv
-	 adDpqvw1dStxBEhrUmOMC2nt9lZ3JCX0pNaAmFHAhnL8MFvWYvblVvTf6skaol1GWa
-	 1bEnQqxDn/pez9QkB6ttALYRcdZ35e43WkvY5m336gCHzLq9aqgLMOi0+vSJkUD3sy
-	 J+UfqEWWK6YiyOBcfbis//nItYskZQutbDqPlWPCBbuq6R1O0pKv7aHFYG6zD2pxzp
-	 c6JlHRqUhHyVA==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id C41EB44C0EE7;
-	Thu, 17 Dec 2026 10:57:49 +0100 (CET)
-Message-ID: <091228b1-0ab8-4421-ae0d-7b2a9bfbe8f7@corp.free.fr>
-Date: Thu, 17 Dec 2026 10:57:49 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kS6llRdX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9001F0156B;
+	Thu, 17 Dec 2026 10:00:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797501624;
+	bh=grOrmCv/aotwfJd5Jeo9McqFThYqWCClB+kipyulLyM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=kS6llRdXdb7LMpvFvfHnWhDGsIwZBgl7cRN9yIbT4rHTib0do373KWXZB+PRO2VkX
+	 ThvLeQ2Myan93MeDgosUGY6iOqKPLVayRtK/VBVK/DOKwr0LLlgDwwIxUowWsnvuwQ
+	 7rCSCN+yfP5gsP/k51+fKLxQLisWJ7Ydeg7eOlTt/DmsVcuyLEIA+q6ua3s4s/XC5a
+	 vaMrTUsFDDAVt6mBDourZI+jn+kn2lXoIL0fSbOdBybrevmGppz37xnlU/zN9PJ5Bm
+	 hKHaJXSYE+MtPvMaK0clz6pRGeXbydr8ZKKIfasMeWN1+79vZBB6Wj19r7+DOqGoaK
+	 kPnojgdTtKqzg==
+From: Leon Romanovsky <leon@kernel.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>, Yi Lu <cod2643377464@163.com>
+Cc: Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>, 
+ Cong Wu <cnacwu@whu.edu.cn>, Ruichao Liang <ruichao.liang@ntu.edu.sg>, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261213074643.395-1-cod2643377464@163.com>
+References: <20261213074643.395-1-cod2643377464@163.com>
+Subject: Re: [PATCH] RDMA/mthca: Release AV entry when host memory
+ allocation fails
+Message-Id: <179750162113.547094.1200510182726231875.b4-ty@b4>
+Date: Thu, 17 Dec 2026 12:00:21 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -56,65 +60,31 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 6/6] docs: networking: describe GTP-U TEID
- partitioning in TC queue filtering
-Content-Language: en-US
-To: netdev-bot+sashiko@kernel.org
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
- donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
- shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261214180145.1290933-7-acassen@corp.free.fr>
- <179746572519.3147.11250434692377343016@kernel.org>
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <179746572519.3147.11250434692377343016@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
 
 
+On Sun, 13 Dec 2026 15:46:43 +0800, Yi Lu wrote:
+> On non-memfree HCAs with visible DDR, mthca_create_ah() allocates an
+> on-HCA address vector slot (index) from dev->av_table.alloc via
+> mthca_alloc() and then allocates a temporary host buffer via
+> kmalloc_obj(*av, GFP_ATOMIC).
+> 
+> If kmalloc_obj() fails, execution jumps to on_hca_fail to fall back to
+> dev->av_table.pool (MTHCA_AH_PCI_POOL) without returning index to
+> dev->av_table.alloc. Because ah->type remains MTHCA_AH_PCI_POOL,
+> mthca_destroy_ah() only frees from the DMA pool, permanently leaking the
+> on-HCA AV table entry until the table is exhausted.
+> 
+> [...]
 
-On 12/17/26 1:02 AM, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Low]
-> Should this paragraph also say that mlx5 does not check the GTP version
-> when it matches gtpu_teid?
-> 
-> In software, __skb_flow_dissect_gtpu() in net/core/flow_dissector.c fills
-> the TEID key only for GTPv1:
-> 
->      if (!hdr || hdr->udp.dest != htons(GTP1U_PORT) ||
->          (hdr->gtp.flags >> 5) != GTP_V1)
->          return;
-> 
-> For any other version the TEID key stays 0.
-> 
-> In hardware, the FLOW_DISSECTOR_KEY_GTPU block of __parse_cls_flower() in
-> drivers/net/ethernet/mellanox/mlx5/core/en_tc.c programs only gtpu_teid:
-> 
->      MLX5_SET(fte_match_set_misc3, misc_c_3, gtpu_teid,
->               be32_to_cpu(match.mask->teid));
->      MLX5_SET(fte_match_set_misc3, misc_v_3, gtpu_teid,
->               be32_to_cpu(match.key->teid));
-> 
-> It does not match on the version or the flags.
-> 
-> Take a packet on UDP/2152 whose GTP version is not 1. mlx5 would match it
-> on its raw TEID bytes, while software would treat its TEID as 0. A skip_sw
-> rule like the example above could then steer such packets differently from
-> what flower's software semantics describe.
-> 
-> The earlier commit 7ff9a219ecc8 ("net/mlx5e: TC, match the GTP-U TEID in
-> NIC flows") already says "Unlike software, the card does not check the GTP
-> version."
-> 
-> Could a sentence about this be added here, next to the other mlx5 offload
-> limits?
+Applied, thanks!
 
+[1/1] RDMA/mthca: Release AV entry when host memory allocation fails
+      https://git.kernel.org/rdma/rdma/c/19208b68a07acd
 
-v6 removes this limit instead. mlx5e matches the GTP version next to the 
-TEID (as sw does)
+Best regards,
+-- 
+Leon Romanovsky <leon@kernel.org>
 
