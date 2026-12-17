@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528015;
-	b=xu9RCG6Ve6gDmSy+U2HbNcNrY0clLtx85XAyr7Czmpjz1LRsyiMv5JVKxSCnQ7Lc/c6f
-	 PjJfw2UJCDU9QMX9tnBbJ/RL6qdgPPfOL4tomanaSJFJkOXwEQpQgZpaIbQdZIIe3+LQR
-	 s8r93JfAyc4FiUra7Ve/X9lWBDY3sckf2wxmdbe1FIX6f6uEsailsrCXd/5sxG8KgQkLA
-	 5GlCgSpPgB10BM55ox2kqcCIgygz2cI5t9fk6KwNDBlCAb+jbWvDulCjgvayESqQB/p2O
-	 G63U+BkCPI9/cF0Y1WqjCYWQhwnUyLgCi7U8V5Flj8+aN8cRNpwnhCuHjOhJ5gW04mg==
+	t=1797528774;
+	b=sHFpjQo9BksrcEoK21/AXxq92QvA7nP8g7altgrDy3ZG7iM7rrGwGE10u0aVxcx3DIMX
+	 RHi7D/WHeGrk5LRuzdxISXsEXrYganJjxz7Uym12ah30krRVuF6b2/2aB4ElFi5+yDhcg
+	 /BQLiZQ3Aa4xN+CFG7JSReEp7CIgoUpQDjjS6YRZNzcfggHobXc59dQ10zEW0fOcmeAQr
+	 /F2n7Fg3TxW2mrfAC2A0yCMl+bPaUExpZAeHjtizMKoHCxfyT7BWT1aRP9+2inNZYZYTa
+	 P6hVh/5LeC6dAlJXsZkNQUGHCpCTV3w9JvHFEm1fWgWgXb1xpXORrHYYIk7RbLPNOoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528015;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=ianiLk1LG7N2Jxjo+9kTG8XyMsOdfLdnt7ZcsrVIQ4uSoj6OQXlRJGGX54t3s6soU5x/
-	 /a6lJrDpY0dPK7r7aPnO1L+SuYkosnfBmSQHBiRT0+2yhWRaEVjBWvDQIx/7kk6sgbqD4
-	 fE+tRURYEwfWDsS2+vXK7DJ6L3rEgerNYs1jh5zANCL1wnYMspK6lsBX6Az/ujWrr3vH9
-	 xTAzYvnj7SLxM3f2njyraxLNIlQmZkiCqLMbI/dh/vp/0k3GcuA3OpxtGNoAtsCmn1cFz
-	 iWMwFDH5eXyAbi3L5i+aFAHslCRLRcC4w22eMrXiymz2k0iDXRUTw5EQQIkktegja+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528774;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=yn9Csul2Xk35u4RL1MR8EPSiTSyUHZwaCbVDDTCrc/s=;
+	b=C9/6MWnh/C/pbCpSpoLLyieOp78mbzKPNn6ItJk85nmH9mUp4dMBuzNMeAh9VdYqtXdK
+	 +emSVeTTNDHCWb1f/qteh7xMhHgVL5ew0FQMXM4ZuXc5n1fR6htvOO9Cyb/UpZmaEkor/
+	 qtksv6XHvCt/2xfLCy2Tao4i273jnh7H5DOKRvvFzP1asf/57Pjd5Tk0VnAzOcLUFjLtJ
+	 gNJIf2kLy3to+jnx+fPPt+Pji2WrFV+ImaFldrGBXk/IOdX0hue4pEGUZA3JnVOTiHeKK
+	 iHe0XutBVo6LveUqSwyeFPhOwg3qm6FswkBtbk997ngbQmC20DfSZTDVbypn3xxU2Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4FzDdTp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHRC0+d+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F26606A32F;
-	Thu, 17 Dec 2026 17:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 512B1606A323
+	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 17:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4FzDdTp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13EC11F000D9;
-	Thu, 17 Dec 2026 17:20:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHRC0+d+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE7FB1F000D9;
+	Thu, 17 Dec 2026 17:32:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797528014;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C4FzDdTpp/dt9tZ/KBDhPTXAtyD808xzbrJyFhjXKRGyOAHTAIIZRfQqwJnHmYnKF
-	 sHh8fISi50Wwu495EYABMtLLIKeNDmZcnFOFFYg/yxW1b68aEVpi3G4xxdGGbmyj4E
-	 0adwdMSAO5oD20P/AgHGQl17M81JRG56eo1VUba1tocOfJ3k27S39NWegOIFd4oVOV
-	 4R1jEcNnOYFG5mp5hvONkmmhk2r/cS0O6R7NSNTOwykMQAclRZwXC1l4JierBrKJjK
-	 4OEW8wcda4cCnKIPTydVnDzQg9S3ofJB4Yf3VP9DleP0/SVtpZFFvTY90k0ff2KeS3
-	 8QeC6knk7aWMA==
-From: netdev-bot+sinfo@kernel.org
-To: Phronus <3036798239@qq.com>
-Cc: netdev <netdev@vger.kernel.org>,
- "willemdebruijn.kernel" <willemdebruijn.kernel@gmail.com>,
- jasowangio <jasowangio@gmail.com>, andrew+netdev <andrew+netdev@lunn.ch>,
- davem <davem@davemloft.net>, edumazet <edumazet@kernel.org>,
- kuba <kuba@kernel.org>, pabeni <pabeni@redhat.com>, jgg <jgg@ziepe.ca>,
- leon <leon@kernel.org>, linux-rdma <linux-rdma@vger.kernel.org>
+	s=k20260515; t=1797528773;
+	bh=yn9Csul2Xk35u4RL1MR8EPSiTSyUHZwaCbVDDTCrc/s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IHRC0+d+SSSunVA059AMn13ERgbxlV8k9+zRn+B+QUfjgmxToXJHp/mk2c3nopLvK
+	 lC+SYt3MFo1nHrrBQdg3s+5N+iVew6hJ5i2xdmGGZNzgbNu3dejo1ILloPzre79/Ym
+	 xNpYkHKY4wAo1sCfozLin1tXHgEW+6T7Bo+8luwrbwoxt4Nr2b/d+fvMp79hJsTduZ
+	 xrkJY+nto9WS9aiGINTSpTUd/wjw9f358SsDYZ41Iej0gzCP3iXHORQqA122EXQW6Y
+	 4Ivol9l3LobbVCbvEI3jCa2VtZEqzLImS5mGV7hgK2SU7rE1RDuNxkHfLNeee+tVng
+	 /lmBNDLP9Z1iA==
+Message-ID: <sashiko-outbox-275780@kernel.org>
+From: sashiko-bot@kernel.org
 Subject: Re: [PATCH net] tun: reject ARPHRD_INFINIBAND in TUNSETLINK
-Date: Thu, 17 Dec 2026 17:20:13 +0000
-Message-ID: <179752801354.3303.4164013324666580150@kernel.org>
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Phronus <3036798239@qq.com>
+Cc: linux-rdma <linux-rdma@vger.kernel.org>
 In-Reply-To: <tencent_EB9E40BE5760B835F40FE3B864216C91C40A@qq.com>
 References: <tencent_EB9E40BE5760B835F40FE3B864216C91C40A@qq.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,26 +59,30 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 17:32:53 +0000
 
-Hi!
+> TUNSETLINK allows setting the link type of a TUN device to
+> ARPHRD_INFINIBAND.  The IPoIB rtnetlink handler treats any net_device
+> with that type as an IPoIB device and calls ipoib_priv(), which casts
+> the device private data to struct rdma_netdev and dereferences
+> clnt_priv.
+>=20
+> For a TUN device, the private data is struct tun_struct whose first
+> member is the tfiles array.  The queue pointer is either NULL after the
+> queue is detached with TUNSETQUEUE(IFF_DETACH_QUEUE), or points to a
+> struct tun_file whose contents are not a valid struct ipoib_dev_priv.
+> Creating an "ipoib" link with the TUN device as parent therefore causes
+> a NULL pointer dereference in ipoib_new_child_link().
+>=20
+> TUN devices cannot function as IPoIB devices.  Reject ARPHRD_INFINIBAND
+> in TUNSETLINK like the other incompatible link types.
+>=20
+> Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap dev=
+ice from userspace")
+> Signed-off-by: Phronus <3036798239@qq.com>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Sashiko has reviewed this patch and found no issues.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_EB9E40BE576=
+0B835F40FE3B864216C91C40A@qq.com?part=3D1
