@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527701;
-	b=n/PYYTUB5odyxiAQvfa2Tv/Fsat2qX6kxRn/l8/Q0AHcjtlNN4r2rSzv9DT/0odAnG9X
-	 5nFzOf3SGmIXcRUdjn2IUf+4v28wL3fOl49Acc/T+cLcPjWq41vts0zep9rN19LYUptft
-	 8eSoD1lPOZJViAmMefM20cT/grJXQawZbRtrYJuOCq5GkIvoz7UEMeYsJBqOWTeDReB/p
-	 3K6g/saYmEdHHm92ke0Uz6NKyxICvCzM+x+P+j8KbzHeVHf7Q76kbcpF/M0MeNdEGnN/A
-	 0FcA2GA6mAV46EjFy9uWSKIi05duv4ZJuBc+WZLPfW3Oo8W9K5olBGm5yRbyap3E2Lg==
+	t=1797528015;
+	b=xu9RCG6Ve6gDmSy+U2HbNcNrY0clLtx85XAyr7Czmpjz1LRsyiMv5JVKxSCnQ7Lc/c6f
+	 PjJfw2UJCDU9QMX9tnBbJ/RL6qdgPPfOL4tomanaSJFJkOXwEQpQgZpaIbQdZIIe3+LQR
+	 s8r93JfAyc4FiUra7Ve/X9lWBDY3sckf2wxmdbe1FIX6f6uEsailsrCXd/5sxG8KgQkLA
+	 5GlCgSpPgB10BM55ox2kqcCIgygz2cI5t9fk6KwNDBlCAb+jbWvDulCjgvayESqQB/p2O
+	 G63U+BkCPI9/cF0Y1WqjCYWQhwnUyLgCi7U8V5Flj8+aN8cRNpwnhCuHjOhJ5gW04mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527701;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
-	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:X-QQ-mid;
-	bh=ysA+5RQfVqbAb+SJIxDgwvC6GZ/2FSWmDUqYpvwkehI=;
-	b=uwAIu/LGLhRjmrPODjXBQ6BYJgDmvCKZPhL0fcd1dfDpUSl6oydzcFNUDS++vOmsh43G
-	 QPb160oU4vIU4nqmKvgkaHWHxVPs3q0Q+t6P0ttXrkue7P7htPsV1TDdfAnEDOAMmhhxK
-	 vDxXAI8dIavnBop9GED3r+DR9zykdFQtpr+WPcqPFVFQ7nIpONE/ziVQdImEJyKt7RcGo
-	 rqIJB/l2znJUAIlnb451fwqKZ4k1UlE2E6ecoc9SGAtYZerGL7dfVQeYKLdRlttQulCZx
-	 ZqROZQirn9SpJWOMexi/n0m0NhyngdLvpSqwMeDduVN1C42ll0/fR2E18Mb/xokwFjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528015;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=ianiLk1LG7N2Jxjo+9kTG8XyMsOdfLdnt7ZcsrVIQ4uSoj6OQXlRJGGX54t3s6soU5x/
+	 /a6lJrDpY0dPK7r7aPnO1L+SuYkosnfBmSQHBiRT0+2yhWRaEVjBWvDQIx/7kk6sgbqD4
+	 fE+tRURYEwfWDsS2+vXK7DJ6L3rEgerNYs1jh5zANCL1wnYMspK6lsBX6Az/ujWrr3vH9
+	 xTAzYvnj7SLxM3f2njyraxLNIlQmZkiCqLMbI/dh/vp/0k3GcuA3OpxtGNoAtsCmn1cFz
+	 iWMwFDH5eXyAbi3L5i+aFAHslCRLRcC4w22eMrXiymz2k0iDXRUTw5EQQIkktegja+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="Jh/ZrM5y";
-	arc=none smtp.remote-ip=43.163.128.43
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4FzDdTp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D4C606AB25
-	for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 17:14:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15D4C606AB25
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F26606A32F;
+	Thu, 17 Dec 2026 17:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Jh/ZrM5y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797527687; bh=ysA+5RQfVqbAb+SJIxDgwvC6GZ/2FSWmDUqYpvwkehI=;
-	h=From:To:Cc:Subject:Date;
-	b=Jh/ZrM5ynfGS9W8N6veCrMgDgt4nrNjfAyfVm13mUducmw+2PAqbSGZ9PhAk5XFxj
-	 Kw8OAA4pdQv/85NUJyIn+dejpEL75uVm+q+D2/1LcntxJ2CT/Z4+DxgUMGgUVWMAub
-	 S/Hf0BCrP7SI5s2uzkKInYvBhVqTDKLdPdqFOyCc=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-XMAILINFO: NOCVdBo066pNYCyV5k99QQfeAPLvscP8QFAmYvYikey6Hjob3ibnl+yLahkXDy
-	 8cShLMRD4vsqjYOG5WWcA8lyFgpvl1l9xGJd9m8TVCaj7+mHt/H5ucIGt8LG3+w2GRiP0qgr8K0WN
-	 4JtwsAPTsX31btgydZkf/qZv2nZJb54/2bu18/hjqXvG6JQOwvYJg0K8jWE+HuFqPGZPnyMkdPA88
-	 RW7HyHTYKJEeTbk2m1gRfW7vU+HVplCZ6TwGqf8XFioWPeTa0DQvVYfytwB/WvYf9uLGBuRGnkz7H
-	 64DdKpJ4z81vq1zO7cI7OBgsP5XfHnigHuqWoulP/bRbsT7YM8rm501amGHqpwCrDFR0LLzNvoN9x
-	 0EcTfZt74Ix431XhSyDZxQv+8lsRZSyc0/fQo2gT5wyIhpzh2KGS/zhDAnw+8ve8E3bk52gw11tta
-	 raaP1UeKvGUedKHxAsiQU4WwwPAZEgY9/BbnzmYrPl+QR9+PJoejzon5YSUtZxGhxCk3/TcFmh9e/
-	 aX8J1B0rNh1p1WG0WI9n1VhuLwEU5JCKLCMb5nFq9dxzTmdRlLttnm5f4hohQXyYf6vysjAAOYAYK
-	 PDL8dGr0ztwyyQdM8DKIoYemU4XtLxfiyIEndqNbffRqiY9OmDd88ka8z0XRlCYC5osTTRpbWAAkg
-	 FpVh2wedUPwVmRp4FkKbVnqxBnWP9zGow0m6sQgQ8oBJ7jW/x1Oc8oLa++H1ZeeOoxILER2b7muLS
-	 N993POQWxg/Nb2zrxnnaI1CtvUa9dINq66rFMPUVVlNtzv2MUW3pvjEb25FACtajwxdSy+8fVq0fY
-	 LQwvIE7/5kMTnkthoC0t71s6gRcQj6KxKDurgQgJFqElyOrY+3FxfPmTei1Ay/xlayGhpsC3UCuJE
-	 vYhWtT7Mpunke7z9n4nVWjZ8F3uw3LAnVW3XbOfsoRKwjjOqbBfrCNtoV4IqRGYaEoXum7D0vZ+gP
-	 xdeMdvR5yE8V6mT05bhatX0QiNsZp2MC9UzXwFbdmbFhc+RWc2LrNs8nnoWsoCIrFLODS9/ltXjDj
-	 v2tr3
-From: "=?utf-8?B?UGhyb251cw==?=" <3036798239@qq.com>
-To: "=?utf-8?B?bmV0ZGV2?=" <netdev@vger.kernel.org>
-Cc: "=?utf-8?B?d2lsbGVtZGVicnVpam4ua2VybmVs?=" <willemdebruijn.kernel@gmail.com>, "=?utf-8?B?amFzb3dhbmdpbw==?=" <jasowangio@gmail.com>, "=?utf-8?B?YW5kcmV3K25ldGRldg==?=" <andrew+netdev@lunn.ch>, "=?utf-8?B?ZGF2ZW0=?=" <davem@davemloft.net>, "=?utf-8?B?ZWR1bWF6ZXQ=?=" <edumazet@kernel.org>, "=?utf-8?B?a3ViYQ==?=" <kuba@kernel.org>, "=?utf-8?B?cGFiZW5p?=" <pabeni@redhat.com>, "=?utf-8?B?amdn?=" <jgg@ziepe.ca>, "=?utf-8?B?bGVvbg==?=" <leon@kernel.org>, "=?utf-8?B?bGludXgtcmRtYQ==?=" <linux-rdma@vger.kernel.org>
-Subject: [PATCH net] tun: reject ARPHRD_INFINIBAND in TUNSETLINK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4FzDdTp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13EC11F000D9;
+	Thu, 17 Dec 2026 17:20:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797528014;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=C4FzDdTpp/dt9tZ/KBDhPTXAtyD808xzbrJyFhjXKRGyOAHTAIIZRfQqwJnHmYnKF
+	 sHh8fISi50Wwu495EYABMtLLIKeNDmZcnFOFFYg/yxW1b68aEVpi3G4xxdGGbmyj4E
+	 0adwdMSAO5oD20P/AgHGQl17M81JRG56eo1VUba1tocOfJ3k27S39NWegOIFd4oVOV
+	 4R1jEcNnOYFG5mp5hvONkmmhk2r/cS0O6R7NSNTOwykMQAclRZwXC1l4JierBrKJjK
+	 4OEW8wcda4cCnKIPTydVnDzQg9S3ofJB4Yf3VP9DleP0/SVtpZFFvTY90k0ff2KeS3
+	 8QeC6knk7aWMA==
+From: netdev-bot+sinfo@kernel.org
+To: Phronus <3036798239@qq.com>
+Cc: netdev <netdev@vger.kernel.org>,
+ "willemdebruijn.kernel" <willemdebruijn.kernel@gmail.com>,
+ jasowangio <jasowangio@gmail.com>, andrew+netdev <andrew+netdev@lunn.ch>,
+ davem <davem@davemloft.net>, edumazet <edumazet@kernel.org>,
+ kuba <kuba@kernel.org>, pabeni <pabeni@redhat.com>, jgg <jgg@ziepe.ca>,
+ leon <leon@kernel.org>, linux-rdma <linux-rdma@vger.kernel.org>
+Subject: Re: [PATCH net] tun: reject ARPHRD_INFINIBAND in TUNSETLINK
+Date: Thu, 17 Dec 2026 17:20:13 +0000
+Message-ID: <179752801354.3303.4164013324666580150@kernel.org>
+In-Reply-To: <tencent_EB9E40BE5760B835F40FE3B864216C91C40A@qq.com>
+References: <tencent_EB9E40BE5760B835F40FE3B864216C91C40A@qq.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -66,47 +64,27 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Fri, 18 Dec 2026 01:14:45 +0800
-X-Priority: 3
-Message-ID: <tencent_EB9E40BE5760B835F40FE3B864216C91C40A@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-X-QQ-mid: xmsezb41-0t1797527685t4ux8amle
+MIME-Version: 1.0
 
-VFVOU0VUTElOSyBhbGxvd3Mgc2V0dGluZyB0aGUgbGluayB0eXBlIG9mIGEgVFVOIGRldmlj
-ZSB0bwpBUlBIUkRfSU5GSU5JQkFORC4gIFRoZSBJUG9JQiBydG5ldGxpbmsgaGFuZGxlciB0
-cmVhdHMgYW55IG5ldF9kZXZpY2UKd2l0aCB0aGF0IHR5cGUgYXMgYW4gSVBvSUIgZGV2aWNl
-IGFuZCBjYWxscyBpcG9pYl9wcml2KCksIHdoaWNoIGNhc3RzCnRoZSBkZXZpY2UgcHJpdmF0
-ZSBkYXRhIHRvIHN0cnVjdCByZG1hX25ldGRldiBhbmQgZGVyZWZlcmVuY2VzCmNsbnRfcHJp
-di4KCkZvciBhIFRVTiBkZXZpY2UsIHRoZSBwcml2YXRlIGRhdGEgaXMgc3RydWN0IHR1bl9z
-dHJ1Y3Qgd2hvc2UgZmlyc3QKbWVtYmVyIGlzIHRoZSB0ZmlsZXMgYXJyYXkuICBUaGUgcXVl
-dWUgcG9pbnRlciBpcyBlaXRoZXIgTlVMTCBhZnRlciB0aGUKcXVldWUgaXMgZGV0YWNoZWQg
-d2l0aCBUVU5TRVRRVUVVRShJRkZfREVUQUNIX1FVRVVFKSwgb3IgcG9pbnRzIHRvIGEKc3Ry
-dWN0IHR1bl9maWxlIHdob3NlIGNvbnRlbnRzIGFyZSBub3QgYSB2YWxpZCBzdHJ1Y3QgaXBv
-aWJfZGV2X3ByaXYuCkNyZWF0aW5nIGFuICJpcG9pYiIgbGluayB3aXRoIHRoZSBUVU4gZGV2
-aWNlIGFzIHBhcmVudCB0aGVyZWZvcmUgY2F1c2VzCmEgTlVMTCBwb2ludGVyIGRlcmVmZXJl
-bmNlIGluIGlwb2liX25ld19jaGlsZF9saW5rKCkuCgpUVU4gZGV2aWNlcyBjYW5ub3QgZnVu
-Y3Rpb24gYXMgSVBvSUIgZGV2aWNlcy4gIFJlamVjdCBBUlBIUkRfSU5GSU5JQkFORAppbiBU
-VU5TRVRMSU5LIGxpa2UgdGhlIG90aGVyIGluY29tcGF0aWJsZSBsaW5rIHR5cGVzLgoKRml4
-ZXM6IGZmNGNjM2FjOTNlMSAoIltUVU5UQVBdOiBBbGxvdyBzZXR0aW5nIHRoZSBsaW5rdHlw
-ZSBvZiB0aGUgdGFwIGRldmljZSBmcm9tIHVzZXJzcGFjZSIpClNpZ25lZC1vZmYtYnk6IFBo
-cm9udXMgPDMwMzY3OTgyMzlAcXEuY29tPgotLS0KIGRyaXZlcnMvbmV0L3R1bi5jIHwgMyAr
-Ky0KIDEgZmlsZSBjaGFuZ2VkLCAyIGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKCmRp
-ZmYgLS1naXQgYS9kcml2ZXJzL25ldC90dW4uYyBiL2RyaXZlcnMvbmV0L3R1bi5jCmluZGV4
-IDk0MWE2YTljODBlLi5iZjM3NGZlYzJhYSAxMDA2NDQKLS0tIGEvZHJpdmVycy9uZXQvdHVu
-LmMKKysrIGIvZHJpdmVycy9uZXQvdHVuLmMKQEAgLTM0MTcsNyArMzQxNyw4IEBAIHN0YXRp
-YyBsb25nIF9fdHVuX2Nocl9pb2N0bChzdHJ1Y3QgZmlsZSAqZmlsZSwgdW5zaWduZWQgaW50
-IGNtZCwKIAkJfSBlbHNlIGlmICgodW5zaWduZWQgc2hvcnQpYXJnID09IEFSUEhSRF9JRUVF
-ODAyMTU0IHx8CiAJCQkgICAodW5zaWduZWQgc2hvcnQpYXJnID09IEFSUEhSRF9JRUVFODAy
-MTU0X01PTklUT1IgfHwKIAkJCSAgICh1bnNpZ25lZCBzaG9ydClhcmcgPT0gQVJQSFJEXzZM
-T1dQQU4gfHwKLQkJCSAgICh1bnNpZ25lZCBzaG9ydClhcmcgPT0gQVJQSFJEX01DVFApIHsK
-KwkJCSAgICh1bnNpZ25lZCBzaG9ydClhcmcgPT0gQVJQSFJEX01DVFAgfHwKKwkJCSAgICh1
-bnNpZ25lZCBzaG9ydClhcmcgPT0gQVJQSFJEX0lORklOSUJBTkQpIHsKIAkJCXJldCA9IC1F
-SU5WQUw7CiAJCX0gZWxzZSB7CiAJCQl1bnNpZ25lZCBjaGFyIGFkZHJfbGVuID0gdHVuX2dl
-dF9hZGRyX2xlbihhcmcpOwotLSAKMi40My4wCgo=
+Hi!
 
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
+
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
+
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
