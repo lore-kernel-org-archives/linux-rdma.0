@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797543862;
-	b=SyZz5GDHUem46t005q4V4mz/lUYpdjLq5j04VSndHdrTohVcy74mpYXFDcrby3CiS5BR
-	 RcfTU/ka3jsUxlPaDT3v2eEND9rNXs/hxdPJqco6nTEk+AeZOzp5gouNeiOtWun74yzwB
-	 LuDWl6rG9hBF/yqIf7eBJbaBkZz8tSn/0uvaTb6Yzvkmqsnz2eQdDQTsar4yLDIRs50pb
-	 VCJ1a+kLe59NNpJ/9vb/z6wzW16+ibmYEk89Mnj7vN7iZbwuOtmk+uxGWbiFCoq7PlEDL
-	 VKV8t1k1QucvZs+/zj55GZE5NvBbhIr8Br13gfE9+0CcNzUOSaf51MX6XRMehaxGGBw==
+	b=4SkpImqUiMQ1OLqM6YLLo9UeCIzRFVZl2n55uo8bQ93bm7iVRnjUoZsFxJSnaSmYaXGJ
+	 IkUI3kXcXQIAymsQX5ChTeyEGhMD7j7tZo44Stm0FqLCX0BnV8TPgjun0ZAvL1x+GwIzg
+	 fESUK6RYRoiYSRqLK/2Sr3XLP5iytQ5Oiqdw9WoEyOOSdmXc+7E7fr/S2vbwHRzHiR6Xh
+	 tsGygbd249jbYZgzp5pRVwfrU5sHlxuCRA1Y1T69imENwPFBwCgPopvf9W+yEo2MpKP8X
+	 CVJQenRRGOqL8fMaLoTUV5VQrZ3VngzGf1htUdioefN9QAgZSZyIpvw3qtOFSGKoshg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797543862;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qw+p+cyVPd5t2BTigMOL3eGESW41y3t0DIzBN4lFRBw=;
-	b=fky+JUkj9hkXdXqtYflkOlnp0glgHxrEIM7w4ZB76ZBq3u4JRb6EqM4LKymw3T+L2DI2
-	 u4XUo98GEImvwBG1OjbjkRClH0h4vthEp0utzPbRDhxc+M23B3Yzr1As0N6vZbq0WoNmf
-	 PQfDUiYKtQTuhFualaLTSXMIjcrIW1drUSWxKY4+UeGi39agq3wx9JSDtWUTRd5REZlkO
-	 O58VTtkSHCGhai/6e1JDWU0XD8bv0F97HKtrahAg+oRixzjBBvrMIPq/Jd4OHXiOFLNxi
-	 A9xASWRAjGow5Iq6w+mhKZiRp4AoZOtfE6Z5D1h8bLMI0jvsJWBOoqMeUDzhw8jsCAA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MTSMKP72swpJPFfZhUOepNnFBeJaISOC70PFCKQrTG8=;
+	b=OoeR/5f/UbGbPysZtdRW42ko7wzW694rtCPpXtUiL+RKDX0AMkUTAp8cfUIFLig3McRj
+	 FVKwa7a0ayvMYfbnMDGI0ysQt6hY22pZ0wSrHe6PS2RvLo37lg8DZuzmk4RXJv9wCVhL8
+	 /wUiaUekuuehUYSHtEhAJb5y6m+HU81ixIk6LDIhROKdaH+Zqru6KJFAQSMADBb3nz6q8
+	 grmQ4fn/Xxuet0PYCyNuGhs0EMQgjh+90LF9OBENn/4O8T6l1tvY/CKcLZz+Cx5iUQ739
+	 pR6kjFB+u7qCbqCxfnY3kycIUcsDUsdi0T3Z6VHF+mPNsQlI8FypbogV6aa4LtMR9Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MgX72qAt;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Q5aaUkEE;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2435D606A32C;
-	Thu, 17 Dec 2026 21:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2435D606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B07606A323;
+	Thu, 17 Dec 2026 21:44:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57B07606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MgX72qAt
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Q5aaUkEE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797543860; bh=NaRSYvkljCKLNAb5zgdRHn9/fHSI7VRjAe11LYkaRTo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=MgX72qAto6ZnQn25sAGuMsPeK8JPJBW5Ad0RPgnjKdqAPmzYnNqa1wSknNe+Syma/
-	 2e2K42KL437gu6t4oF5dOLpDbInev2NXVc2FPNxPZzSJH2w0cdtUw7lJfp5nGAFg9d
-	 wUSyTwJoe3GQicvOCcDog6SKXoOXWOOf0TNmT4yNvUdsrHaHIvuN9DiDGtZ1SjCwpR
-	 ImHWRdqKJ32SS390uGggHm7lXm8+/QnzoNJYb18cPqLfM98K1XyJbnP5hR/wsYlZLE
-	 E62KbhLjrjjtDVDcuRQZVuU4layz/lK7VmR5oc7hVD2MnQQ4nybNtxLyTMT0WMptAf
-	 l4xoGDa4xO6CA==
+	t=1797543859; bh=4UhblwPVG8HVi2kV1JkDkooPHGe7Wcp9qdR1/qdlMWY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Q5aaUkEEffYY0kVVkCgTJnWEvzQ4wxn8KM+98xVciuL5uan0et3FeGiYozK45pf9o
+	 V0gT8gvFPN2qzdtECHgE9FFNDsEX+iIjca83cElrsx6IsdBLX58oKzoBzYfTpGTQgq
+	 yZMSPf55TuncohVOAJ0ADGWKUHbRy4KhMY683fRq4ED2nVaojoprhrGTh1z5tCYZu3
+	 ecXpz83hY3m2EaqhXzyshUiRp3t/oQ29SmboGAAYBhepCkpxAFEacnIeS4oMMf7ueL
+	 CuIyjDwtbikv/vpMx98Ksqa/hc5p9uzwrVTPoT4TKeyXyWqwhS05oa5a65K9LIQHrw
+	 vtV3cNBcF2jvA==
 Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 405DE44C02FA;
-	Thu, 17 Dec 2026 22:44:20 +0100 (CET)
+	by rcs.proxad.net (Postfix) with ESMTPSA id 19B0044C000C;
+	Thu, 17 Dec 2026 22:44:19 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Saeed Mahameed <saeedm@nvidia.com>,
 	Leon Romanovsky <leon@kernel.org>,
@@ -65,12 +64,10 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Sabrina Dubroca <sd@queasysnail.net>,
 	netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org
-Subject: [PATCH net-next v2 3/4] net/mlx5e: IPsec, check the eswitch users only in switchdev mode
-Date: Thu, 17 Dec 2026 22:44:10 +0100
-Message-ID: <20261217214412.1857499-4-acassen@corp.free.fr>
+Subject: [PATCH net-next v2 0/4] net/mlx5e: TC offload with IPsec packet offload in NIC mode
+Date: Thu, 17 Dec 2026 22:44:07 +0100
+Message-ID: <20261217214412.1857499-1-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217214412.1857499-1-acassen@corp.free.fr>
-References: <20261217214412.1857499-1-acassen@corp.free.fr>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -82,42 +79,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The first IPsec SA or policy creates the IPsec tables. The creation is
-refused while the eswitch has users. Each offloaded TC filter is a
-user.
+TC offload and IPsec offload are mutually exclusive on a mlx5 netdev.
+In NIC mode, this series lets TC filters run with IPsec packet offload
+in tunnel mode. In switchdev mode, TC offload and IPsec packet offload
+stay mutually exclusive.
 
-In NIC mode, the offload_block counters already keep TC offload and
-IPsec offload mutually exclusive. Check the eswitch users only in
-switchdev mode. In NIC mode, a crypto offload outbound SA is no longer
-refused after a TC filter. The reverse order is already accepted.
+In software, xfrm_input() passes the inner packet of a tunnel mode SA
+back to the receive path. TC ingress then matches it at chain 0. The
+series gives HW the same order (Jianbo req [1]). A chain 0 filter
+matches the packet before and after IPsec decryption. With IPsec packet
+offload, a filter that is not in HW only matches the packet after
+decryption (as today).
 
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
----
- drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Example, in NIC mode, of a filter that matches the inner packet:
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-index 9fdaece133d9..7e26758c128b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-@@ -1138,7 +1138,7 @@ static int rx_get(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
- 	if (rx->ft.refcnt)
- 		goto skip;
- 
--	err = mlx5_eswitch_block_mode(mdev, true);
-+	err = mlx5_eswitch_block_mode(mdev, ipsec->is_uplink_rep);
- 	if (err)
- 		return err;
- 
-@@ -1431,7 +1431,7 @@ static int tx_get(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
- 	if (tx->ft.refcnt)
- 		goto skip;
- 
--	err = mlx5_eswitch_block_mode(mdev, true);
-+	err = mlx5_eswitch_block_mode(mdev, ipsec->is_uplink_rep);
- 	if (err)
- 		return err;
- 
+  tc filter add dev p0 ingress pref 1 protocol ip flower \
+      dst_ip 198.51.100.50 action mirred egress redirect dev p1
+
+. Patch 1 keeps the SA handle in reg_b on a chain 0 miss.
+. Patch 2 sends IPsec decrypted packets to chain 0.
+. Patches 3 and 4 let TC filters coexist with the tunnel mode SA and the
+  policies of IPsec packet offload.
+
+A filter with goto, ct or mark stays mutually exclusive with IPsec
+offload. Transport mode SA and inbound crypto offload SA stay mutually
+exclusive with TC offload. Nothing depends on skip_sw (Cosmin req [2]).
+
+Tested on ConnectX-7 with firmware 28.48.1000. In NIC mode, inbound
+traffic of tunnel mode SA ran with drop, pass and redirect filters, in
+IPv4 and in IPv6. Outbound traffic ran with a redirect filter up to the
+IPsec TX counters of the device. Without filter, inbound traffic of
+transport mode SA and crypto offload SA ran too. ESN and PSP did not run.
+
+v2:
+- Drop the devlink param and its TC chain (Jianbo)
+- Tunnel mode SA only (Jianbo)
+- No eswitch change.
+
+v1: https://lore.kernel.org/netdev/20261214195423.1399212-1-acassen@corp.free.fr/
+[1] https://lore.kernel.org/netdev/2f8b8157-fb99-42fc-b7b0-358ab083008d@nvidia.com/
+[2] https://lore.kernel.org/netdev/64935ec449f56b584c3c0a968b13fd019291b51c.camel@nvidia.com/
+
+Alexandre Cassen (4):
+  net/mlx5: fs_chains: keep reg_b on a chain 0 miss in NIC RX
+  net/mlx5e: TC, add a table for IPsec decrypted packets
+  net/mlx5e: IPsec, check the eswitch users only in switchdev mode
+  net/mlx5e: TC, allow filters with IPsec tunnel mode packet offload
+
+ .../ethernet/mellanox/mlx5/core/en/tc_priv.h  |   1 +
+ .../mellanox/mlx5/core/en_accel/en_accel.h    |  34 +++-
+ .../mellanox/mlx5/core/en_accel/ipsec_fs.c    |  45 ++++--
+ .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 152 ++++++++++++++++--
+ .../net/ethernet/mellanox/mlx5/core/en_tc.h   |   5 +
+ .../mellanox/mlx5/core/lib/fs_chains.c        |  10 +-
+ include/linux/mlx5/driver.h                   |  11 +-
+ 7 files changed, 224 insertions(+), 34 deletions(-)
+
 -- 
 2.43.0
 
