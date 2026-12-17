@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533363;
-	b=KHvNZLOmrq547jsOHDKaoB01djY9y6MWv8cwH4g23X7PnW9FEK1s5WFgMQrjIt+pYQBF
-	 lFjnOwzFAzGljDqZNVo9GD1Wvu8HPo1RToXP9n7FvhpEasgBdc8G8a0dOX45Xr1d24wVb
-	 3X2CnrH2LLa6Aw0O5AC3E/L2sAINGs4Qpv3zUJW6UYoKGHHEZ2+pOJ7X3+Zd+OUg6J1qv
-	 JB/nGSnwYKFyDE3z7XSqyaKI88/qsGtmhlIUTeIcoy9v3JjVNnSTvgNcq+eysUGiH3MJM
-	 jOUAsa3Ysr+QhRvpfiLWlgUYaxYqNwXwZcAK0fFGiadegsIrjBo1eK9x18yDxLMy9xA==
+	t=1797533366;
+	b=YI7xgvX/VZ6dqZOPlhyV03j9ZzP1cLR3hQv2eX3IXLORu+OLsynOA9XNXIbvY9ZWhONh
+	 HL9C7aEicpnVDICar+Xx4DzUfBsERvvDwQZtzGtT3rJ1+x4U4n05GzpioUfNKlK0lGjhp
+	 23kPZ83Q5Lxd3sj7GHfFrvgRqzBOiriZ06Ey2ZQ6YobGDUYE7C9OrPf+V8LVHk3/c9Jv1
+	 1YcE5EFROBJ46/jNtOiijaEMnYAB4R/cBhXhfhvpVg0lH5VSimfWqg8UELiDhgvAsAp0U
+	 gS+CWsXLlz2TGQMmBXBQcFl3hXSggAOrE12v7RbsiM0ZjdqZbEoopYeOkcwu7GKfZ7g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533363;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=4bt9S7JPRV7qDvZLL3/PFexwUHwW8ZukAjnJ4H2Kocc=;
-	b=h+kWKW3rzfeWyairL6Nu9AMmLAy78nIfdEw3XXkHVJ7uMyGspK3JehX4zWDeVHS5phV9
-	 X83Cdlws3pVYo58NgKmZ5kxK0CTVoZmrxEyBSRMBpSHJbKyw+ZI5JGGWAFmhuLcev1vhi
-	 P6MtUY8aSzEy+lLCkEYc1hE9twzwFsWkzUKuPfnmeaMR+YCSJutPtKsfoWowtLxPMFniA
-	 uw364iVYiypG+GIogEHo6YeeOfkzRBA+Yz5kKPskD8uR1yqg/YuWib4VloJn56OXGaek0
-	 ASdJ+qPN1bCZS0xsvItPiK5q9DQxGz2lLtADI3U4D4xwtHSuDhgraOtKezm3ksdpkBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533366;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JkChheJfPyTsoM4rg8Qp3iR1/l45EQBtwgZ6L8YX0no=;
+	b=TeGsddQk+OuFAMky0PzOaLVJZZnE2Zw4ZBuW7yAwkXZrb49kuV+GGLeA0SlKS6TSH+M8
+	 u7f7o6tpP5PADa0pZ52KMkAHTYSTpLfTHFNtVibJAiaPp7fWy/MKgQu0Hy/5yTsjmGzJG
+	 tUe9dCA91a8FQXuv6d271DzTSwdWBmRo7OGXyi5w49PWi+kA1eGf6jAPi+u+QJvIcEL74
+	 dFn/b5qEu83CO+flzFZJbtFfLZ8oeIjz030o5S3IWPvqfHMMpbVxIwc9CQuInINbJc16V
+	 UloVGnPSUcbRPzqWxLfdl7pTtcZdUOPunBxQBcs3fx9/+iqXGvnUaPbfjTTFjGrOB/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g++8f1Vi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HK1iksrA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D4C606B7BD;
-	Thu, 17 Dec 2026 18:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5755A60A6F59;
+	Thu, 17 Dec 2026 18:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g++8f1Vi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HK1iksrA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797533363;
-	b=qDnngYy6oYFygKzwD5X04SJR3ahwxAVfbCzbo6nZA3q4qTrAbpkFqgGWuq6kIPQrO7gw
-	 2fmojMhh4L4g/od7gsB3lcXnJNEKzSlmwpKXsC8DtuMMLHsEdWTEJrZxMtxArq3BmY0WF
-	 Mm5NMa78e/YSlvU4g4dqkjJmtWrYUPcDhe5WRUM0D0fyiuSjv74o3hLWLfBa2l/lx6Z9y
-	 lqpL5BD0m9CYRN6jW99MmSKPfffGlvory2n0WezRQR5kEM3NAu67oaqS5MYnLfYsX1gue
-	 TLRZuOyT7J0NhN8um+HDlXI6AShUQ0rXFtC7bGsOJMmYAbQcI+zOcRAIS4bwmfgdigQ==
+	t=1797533365;
+	b=CG2ekrzJIUyCuLBsgLG+8e51fmb2JFaZjQJY8kc/eI70hRuqURTYWhnNVhlQvxEAZEB0
+	 qIS6/phjsul6W6xaJrii3HhSvnHoKSJm1cimnyta57ztMg63yIbqNY1yPtg9DiCeqXxhq
+	 2KdQesIHSVR133spIrnPB+VQ4k4a6iCh/gHtVjKvzE4Z+P8DawqfBgr9TnXKEFKwKvtGo
+	 eQOBtmsWti1u5M3EUxd0Gg1Jm0td6JQUZYSIp6sSg53joVD3YRkxACYOVpuFGyQ5v+J9Y
+	 p8ABfR8JrYF8O1vMNqMF5rsZkQZTddDEixKkbNHqNBnWViLvO3IDZAZG2VJUSDpjuIQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533363;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=4bt9S7JPRV7qDvZLL3/PFexwUHwW8ZukAjnJ4H2Kocc=;
-	b=TQpX4ZgT/fiJv4P/TXe4bPJEbx9YvpfL56sit5crGMvEKhmm5DAIxInLjUFLOdb0dObB
-	 hUynGVfhqNiLU9EP5TsHoRz24Y/bJEudV09JFTyV5GKaHylzcuu5T0IzFEFNwpwzS4FQ6
-	 tIcDxF0q/E21owHV0PRhtasm/qo/ly41fWQRL76l40/bKyUGv5O8fXZDdq2SUkYEffIgQ
-	 +ZauPbch+Jtc2sT/TIL3+AfRfxSWiR/1cxuoMvTxYaH7/DtWEqK2S8lswKhls0yHwMyCC
-	 hERVMXPKKpARoloE4pf3M5OOF3yodlxaxJHXI6QUnNcWvKAFSowKJynhglZPrgc47bg==
+	c=relaxed/relaxed; t=1797533365;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JkChheJfPyTsoM4rg8Qp3iR1/l45EQBtwgZ6L8YX0no=;
+	b=c8/8zgC3MjMLMgGlsnPi6nrwNIguwjgOYFkymzHWqCDpn4VMVTMsw3dkQVXid9PVY+p9
+	 4w0jjV+N/X6yv6vbD6cczkFbbI5jWi3kGbX49teul9xv5rnKd8+LoYCT4m4zdxaTLlREt
+	 5K5ByIGTSSvG78r2WoT83uL/jZyT3GjJtLmq0/QGE3WeDG/aL8huWt0cG9iRIaiSCEDF1
+	 Lg/YtT7EDmAySZnFc3kroVMmp1BfC+g2PcXK7YkVYbiRblShN/rthKIVtLtXOIDnMQaek
+	 0UCzKgyT0GNT0Mx6ofa/XIBuU2oN++eZjFvPFDKPLoGTqC+OtywOuHYGusJt3nGvcgA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E98F01F000DA;
-	Thu, 17 Dec 2026 18:49:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 856271F000E7;
+	Thu, 17 Dec 2026 18:49:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533363;
-	bh=4bt9S7JPRV7qDvZLL3/PFexwUHwW8ZukAjnJ4H2Kocc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=g++8f1Vim0hj70d1nPi2h+aXZpvgomzwq5P4T+J4G56wCRbQRBmpA5x2kvmEj2bbJ
-	 GiJOZ/3PafWGYXZuBRlkDvQoVEASYsOGoyj/+ElotFtpe62FF4N3MR+ER++/5XCaHX
-	 2dD6ed5kh/U/aBIXlDtGbqNomgi4w4AGwFxO6DROO/DZu3AobvfjH8C/WDmrIsWpAv
-	 69L7nf+FXdA6rFpuAZX3I9q4lq7iwfVSV6W9wUypSjxcet1uuVHz057rxNTVh+Ob2X
-	 UHwYm6Th+s6OBbmrqYzKT76cwvO3o7fSBlz4fk3gK+wdz/0yspb61ygq5hL62VXB/s
-	 NqS1H6eiVPnLA==
+	s=k20260515; t=1797533365;
+	bh=JkChheJfPyTsoM4rg8Qp3iR1/l45EQBtwgZ6L8YX0no=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HK1iksrACj8RFASDTqUo9yO5dAC34HXSlPpHWl3T5Rm6r0dGnT5zWlqwL7QFQop0v
+	 rLZ0HDs4+Qa+U/cUgu4ONE1+KakysUyZO7DxRlaw+mPosQKfwQh+OZ7CajfYSz9uPh
+	 3xLbZ2Yz0V3FuhRVm5ZHHw2EJ5HuaT30ggY/VmgL540Hd/ldG/K2Iphv/qVu/2KaUU
+	 bkOp5pofHLaJuMH3yLLiLCavUoWy7Q07r2LmT1XJMsd8GLP5yNo3+tOi7H2Bo+NXCd
+	 MA8/vFEgoxWeUTCU5Lcn8CJ6bdIZHZbyauV8BxkxSZkOG7A5ku/Ii3fuJCf174uuLY
+	 4Mkj6CgoC0pBg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 460774120C;
-	Thu, 17 Dec 2026 18:49:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D1E8541220;
+	Thu, 17 Dec 2026 18:49:20 +0000 (UTC)
 From: Eric Davis via B4 Relay <devnull+eric.davis.broadcom.com@kernel.org>
-Subject: [PATCH rdma-next v4 00/14] RDMA/core: Ultra Ethernet transport
- verbs
-Date: Thu, 17 Dec 2026 10:48:58 -0800
-Message-Id: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
+Date: Thu, 17 Dec 2026 10:49:04 -0800
+Subject: [PATCH rdma-next v4 06/14] RDMA/core: extended address handle
+ attributes
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -85,237 +84,480 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23PTQ7CIBAF4KsY1mIY6K8r72FctGWwmLQYaElN0
- 7tLcaFtXLCYDN97MBOHVqMj58NMLHrttOnDkBwPpGmr/o5UyzATznjGSl7SEQeqa9oYi1QWHMs
- EVIopJ0E8LSo9xbQrsbKraI/TQG6flRvrBzbDmrZebrUbjH3FZg+RrCXAINmUeKCMVgyzsIMcQ
- FxqayrZmO4UTgz3/Jdv3+h54EUtszRRPBU5+8PFlwPbcRG4wBxzpVCG7+74sixvwGTTMUQBAAA
- =
-X-Change-ID: 20260929-uet-ib-core-d82e941f5e52
+Message-Id: <20261217-uet-ib-core-v4-6-e4e3e9075b44@broadcom.com>
+References: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
+In-Reply-To: <20261217-uet-ib-core-v4-0-e4e3e9075b44@broadcom.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
 Cc: Michael Margolin <mrgolin@amazon.com>, linux-rdma@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Eric Davis <eric.davis@broadcom.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=10888;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533358; l=16418;
  i=eric.davis@broadcom.com; s=20261014; h=from:subject:message-id;
- bh=miTdqCqHKtp5bCxC60hNepifGxucdGuAeX2qYCclQlM=;
- b=fU4JLddWMTzNkY1+a+U7jrwCDXbmraKYOmc+aiLMMPPUgAjL6M/EaU3SaWqP+FrBzL2j4wZup
- wmnXrc5iT/7ARdg6fPI31M73wOC74q/OghMSa2EFeOVIadHHL8u//tF
+ bh=AXhEf1+6LWzI8GsznvYJbcSgNSlR/7XIZkujNC9vusQ=;
+ b=Yrhc7j+qeI4tp2HWsVnsvJcLsu0r0Ojy+gLwfIySZr9YrqLI9BjOaNz4/gyHFXS/NibSOQ06o
+ ZF/gWzIlKqgAkHdv0Ah5H58IsVgUrCo4uVmpcHIYGQ0gFuPFkTZcjM0
 X-Developer-Key: i=eric.davis@broadcom.com; a=ed25519;
  pk=uy3oCTOYBipIPjryXGMynBmtPvbO6qN2FOrduzpiI4A=
 X-Endpoint-Received: by B4 Relay for eric.davis@broadcom.com/20261014 with
  auth_id=1186
 X-Original-From: Eric Davis <eric.davis@broadcom.com>
 Reply-To: eric.davis@broadcom.com
+Content-Transfer-Encoding: 7bit
 
-Ultra Ethernet defines a reliable unconnected transport. A queue pair
-sends to any peer in its job without a connection, incoming traffic is
-demultiplexed on a JobID rather than on a connection, and what a device
-orders is far weaker than IB or RoCE and varies between devices. None of
-that has a home in the current uverbs ABI.
+From: Eric Davis <eric.davis@broadcom.com>
 
-This series adds the generic half. The objects, methods, and attributes
-any UET device implements. No driver is part of it, though two already
-exist against this ABI. A reference device model that implements all of
-it, and HPE's Slingshot driver implementing a large subset. That is the
-argument for ib_core carrying this. What is device specific should come
-from private interfaces per vendor.
+The write() create-AH command has no room for additional attributes.
+Add an ioctl method that creates an address handle from the same
+attributes and can carry more. The first is an optional remote queue pair
+number, for a reliable unconnected queue pair whose address handle names
+a peer's queue pair as well as its address. A device without that
+transport refuses it. Add rdma_ah_attr_ex to carry it to the driver
+through rdma_ah_init_attr.
 
-The reliable unconnected (RU) queue pair type is not specific to UET.
-EFA's SRD is another such transport, and was prototyped on v3. Jobs, job
-keys and the UET queue pair number layout are UET's, on top of the QP
-type. A device without jobs leaves out the job ops and reports
-max_job_ids as 0, and a driver validates the queue pair numbers its
-transport defines.
-
-Patch 1 fixes mthca, whose memory regions are not zeroed although core
-already relies on that.
-
-Patch 2 widens the uverbs object key. The three new core objects would
-otherwise leave drivers fewer object keys than mlx5 alone uses.
-
-Patches 3-5 expose the transport. The two UET encapsulations as GID
-types, the capabilities and limits a device advertises, and IB_QPT_RU
-with its 32-bit queue pair number. Queue pairs in different jobs may
-share a relative number, so restrack tracks an RU queue pair under an
-ID of its own.
-
-Patch 6 adds an ioctl to create an address handle, since the write()
-command can't grow. Its first new attribute is an optional remote queue
-pair number, for an RU peer named by both a network address and a queue
-pair number. A device whose address handle is only the network address
-can take the queue pair number per work request instead, which needs no
-kernel change.
-
-Patch 7 adds a query for what a queue pair type actually orders,
-including completion order, and how it receives an RDMA write with
-immediate.
-
-Patch 8 adds jobs and job keys, the objects an unconnected transport
-demultiplexes and authorizes on. A job is set up outside verbs. A
-privileged launcher allocates it and exports it to a file descriptor,
-which the job's unprivileged processes import.
-
-Patches 9-11 let a queue pair be created ready to send, since a
-transport with nothing to negotiate gains nothing from the modify
-sequence. Patch 9 is a no-functional-change refactor pulling the
-attribute copy out of modify_qp. Patch 10 lets create take those
-attributes for any queue pair type a driver supports it for. Patch 11
-adds the attributes a reliable unconnected transport needs.
-
-Patches 12-14 cover memory registration with a job binding, a chosen
-key, derived regions, 64-bit keys for devices whose keys do not fit
-in 32 bits, and attaching a region to one queue pair so the network
-reaches it only over that QP.
-
-New attributes are optional, so existing userspace is unaffected and a
-device without a feature reports it absent rather than failing. The
-attributes that restrict access are sent mandatory by userspace, so a
-kernel that does not know one refuses the request rather than creating
-an object with less protection than was asked for.
-
-Tested against a reference device implementing the ABI, and against rxe
-to confirm nothing already upstream regressed. The userspace half is a
-matching rdma-core series.
+rdma_create_user_ah() now takes the init attributes rather than the
+address alone, so callers pass the wider set.
 
 Signed-off-by: Eric Davis <eric.davis@broadcom.com>
 ---
-Changes in v4:
-- Rebase on rdma for-next
-- New patch 1, zeroing mthca's memory regions
-- Drop the NULL sets of the new ib_mr fields, and document that a driver
-  returns a zeroed ib_mr (12, 13, 14)
-- Report jobs by max_job_ids alone, IB_UVERBS_DEVICE_RU is the QP type
-  (4)
-- Track an RU QP under an allocated restrack ID, above the device's
-  SMI/GSI IDs, so QPs in different jobs may share a relative QPN. Look
-  up an LQPN among them too, returning -ENOTUNIQ if it isn't unique, and
-  list them one by one in an SRQ dump (5)
-- Move the UET QPN layout checks from core to the driver (5, 6, 8, 11)
-- Replace AH_EX_CREATE with a generic AH_CREATE taking the remote QPN as
-  an optional attribute and refusing reserved bytes, and move
-  ib_uverbs_ah_attr_ex to the job patch (6, 8)
-- Report send and receive completion order (7)
-- Report the RDMA_ and ATOMIC_ order a plain order bit covers, keeping
-  ATOMIC_ when its size is 0, and check a create against what the query
-  reports (7, 11)
-- Report the receive modes of an RDMA write with immediate, including
-  completing without a posted receive, and let create select one (7, 11)
-- Create any QP type ready to send when given the attributes, and refuse
-  it where the driver can't. Without them a QP starts in RESET, RU
-  included (10)
-- Take Q_Key, SQ PSN and RNR retry in an RU QP's attributes, and refuse
-  the current state in any QP's create attributes (10)
-- Apply modify's address vector and port rules, and its mask filter, to
-  the create attributes (10)
-- Give a QP not selecting an immediate data mode the device's default,
-  and refuse the receive-consuming mode where the device lacks it (11)
-- Pass the receive-consuming mode to the driver as IMM_DATA_RQ, however
-  it was asked for (11)
-- Check the ordering a QP ends up with, taking the advertised value for
-  a field not selected (11)
-- Refuse a requested MR key of 0 from the patch that adds it (12)
-- Require a driver attaching an MR to a QP to detach it too (14)
-- Link to v3: https://patch.msgid.link/20261109-uet-ib-core-v3-0-3e7e7ffed2e9@broadcom.com
+ drivers/infiniband/core/user_mad.c         |  4 +-
+ drivers/infiniband/core/uverbs.h           |  3 ++
+ drivers/infiniband/core/uverbs_cmd.c       | 60 ++++++++++++++---------
+ drivers/infiniband/core/uverbs_std_types.c | 78 +++++++++++++++++++++++++++++-
+ drivers/infiniband/core/verbs.c            | 43 +++++++++-------
+ include/rdma/ib_verbs.h                    | 23 +++++++--
+ include/uapi/rdma/ib_user_ioctl_cmds.h     |  8 +++
+ 7 files changed, 172 insertions(+), 47 deletions(-)
 
-Changes in v3:
-- Rebase on rdma for-next
-- Never default RDMA-CM to a UET GID type (2)
-- Refuse an RU QP whose number another QP on the device already has,
-  until restrack keys RU QPs by more than their number (4)
-- Call uverbs_finalize_uobj_create() in AH_EX_CREATE (5), JOB_ALLOC
-  and JOB_IMPORT (7)
-- Refuse reserved bits in a remote QPN (5, 7)
-- Report only the semantics fields and bits uverbs defines, and refuse
-  the driver QP type (6)
-- Keep a job's address entries on its port, and refuse an import once
-  the exporting context is gone (7)
-- Release a queried address entry's sgid_attr when the query fails (7)
-- Keep the early attr_mask check in ex_modify_qp (8)
-- Refuse an RU QP on a device without RU support before any attribute
-  is read, and test only the QP type in the create helpers (9, 10)
-- Limit a modify of an RU QP to its create attributes, and auto-bind
-  its counter on create (9)
-- Check and copy only the QP semantics fields comp_mask selects (10)
-- Refuse an ordering whose data-ordering size is given as 0 (10)
-- Keep a derived region in its parent's job, and refuse a negative
-  dma-buf fd (11)
-- Order the attached MR's usecnt decrement after clearing attached_qp
-  on QP destroy (13)
-- Order the attach and detach usecnt updates before the MR's lock is
-  released (13)
-- Document driver duties for job lifetime, sgid_attr, JobID uniqueness,
-  derived regions, rereg of 64-bit keys, unattached regions and QPN
-  assignment (3, 4, 7, 11, 12, 13)
-- Link to v2: https://patch.msgid.link/20261019-uet-ib-core-v2-0-8bd654f25370@broadcom.com
+diff --git a/drivers/infiniband/core/user_mad.c b/drivers/infiniband/core/user_mad.c
+index c3ef9f85c7eb..05e2898f0a6a 100644
+--- a/drivers/infiniband/core/user_mad.c
++++ b/drivers/infiniband/core/user_mad.c
+@@ -512,6 +512,7 @@ static ssize_t ib_umad_write(struct file *filp, const char __user *buf,
+ 	struct ib_umad_packet *packet;
+ 	struct ib_mad_agent *agent;
+ 	struct rdma_ah_attr ah_attr;
++	struct rdma_ah_init_attr init_attr = {};
+ 	struct ib_ah *ah;
+ 	__be64 *tid;
+ 	int ret, hdr_len, copy_offset, rmpp_active;
+@@ -569,7 +570,8 @@ static ssize_t ib_umad_write(struct file *filp, const char __user *buf,
+ 		rdma_ah_set_dgid_raw(&ah_attr, packet->mad.hdr.gid);
+ 	}
+ 
+-	ah = rdma_create_user_ah(agent->qp->pd, &ah_attr, NULL);
++	init_attr.ah_attr = &ah_attr;
++	ah = rdma_create_user_ah(agent->qp->pd, &init_attr, NULL);
+ 	if (IS_ERR(ah)) {
+ 		ret = PTR_ERR(ah);
+ 		goto err_up;
+diff --git a/drivers/infiniband/core/uverbs.h b/drivers/infiniband/core/uverbs.h
+index 728e09b41992..6aaac1c309f0 100644
+--- a/drivers/infiniband/core/uverbs.h
++++ b/drivers/infiniband/core/uverbs.h
+@@ -236,6 +236,9 @@ int ib_uverbs_dealloc_xrcd(struct ib_uobject *uobject, struct ib_xrcd *xrcd,
+ int uverbs_dealloc_mw(struct ib_mw *mw);
+ void ib_uverbs_detach_umcast(struct ib_qp *qp,
+ 			     struct ib_uqp_object *uobj);
++int copy_ah_attr_from_uverbs_ah(struct ib_device *dev,
++				struct rdma_ah_attr *rdma_attr,
++				const struct ib_uverbs_ah_attr *uverb_attr);
+ 
+ struct bundle_alloc_head {
+ 	struct_group_tagged(bundle_alloc_head_hdr, hdr,
+diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
+index c35c5a3069ea..994a73e8239f 100644
+--- a/drivers/infiniband/core/uverbs_cmd.c
++++ b/drivers/infiniband/core/uverbs_cmd.c
+@@ -1751,6 +1751,37 @@ static int modify_qp_mask(enum ib_qp_type qp_type, int mask)
+ 	}
+ }
+ 
++/* The ib_uverbs_ah_attr counterpart of copy_ah_attr_from_uverbs() below,
++ * which takes the modify QP layout. This one also rejects an invalid port.
++ */
++int copy_ah_attr_from_uverbs_ah(struct ib_device *dev,
++				struct rdma_ah_attr *rdma_attr,
++				const struct ib_uverbs_ah_attr *uverb_attr)
++{
++	if (!rdma_is_port_valid(dev, uverb_attr->port_num))
++		return -EINVAL;
++
++	rdma_attr->type = rdma_ah_find_type(dev, uverb_attr->port_num);
++	rdma_ah_set_make_grd(rdma_attr, false);
++	rdma_ah_set_dlid(rdma_attr, uverb_attr->dlid);
++	rdma_ah_set_sl(rdma_attr, uverb_attr->sl);
++	rdma_ah_set_path_bits(rdma_attr, uverb_attr->src_path_bits);
++	rdma_ah_set_static_rate(rdma_attr, uverb_attr->static_rate);
++	rdma_ah_set_port_num(rdma_attr, uverb_attr->port_num);
++
++	if (uverb_attr->is_global) {
++		rdma_ah_set_grh(rdma_attr, NULL, uverb_attr->grh.flow_label,
++				uverb_attr->grh.sgid_index,
++				uverb_attr->grh.hop_limit,
++				uverb_attr->grh.traffic_class);
++		rdma_ah_set_dgid_raw(rdma_attr, uverb_attr->grh.dgid);
++	} else {
++		rdma_ah_set_ah_flags(rdma_attr, 0);
++	}
++
++	return 0;
++}
++
+ static void copy_ah_attr_from_uverbs(struct ib_device *dev,
+ 				     struct rdma_ah_attr *rdma_attr,
+ 				     struct ib_uverbs_qp_dest *uverb_attr)
+@@ -2440,6 +2471,7 @@ static int ib_uverbs_create_ah(struct uverbs_attr_bundle *attrs)
+ 	struct ib_pd			*pd;
+ 	struct ib_ah			*ah;
+ 	struct rdma_ah_attr		attr = {};
++	struct rdma_ah_init_attr	init_attr = {};
+ 	int ret;
+ 	struct ib_device *ib_dev;
+ 
+@@ -2451,36 +2483,18 @@ static int ib_uverbs_create_ah(struct uverbs_attr_bundle *attrs)
+ 	if (IS_ERR(uobj))
+ 		return PTR_ERR(uobj);
+ 
+-	if (!rdma_is_port_valid(ib_dev, cmd.attr.port_num)) {
+-		ret = -EINVAL;
+-		goto err;
+-	}
+-
+ 	pd = uobj_get_obj_read(pd, UVERBS_OBJECT_PD, cmd.pd_handle, attrs);
+ 	if (IS_ERR(pd)) {
+ 		ret = PTR_ERR(pd);
+ 		goto err;
+ 	}
+ 
+-	attr.type = rdma_ah_find_type(ib_dev, cmd.attr.port_num);
+-	rdma_ah_set_make_grd(&attr, false);
+-	rdma_ah_set_dlid(&attr, cmd.attr.dlid);
+-	rdma_ah_set_sl(&attr, cmd.attr.sl);
+-	rdma_ah_set_path_bits(&attr, cmd.attr.src_path_bits);
+-	rdma_ah_set_static_rate(&attr, cmd.attr.static_rate);
+-	rdma_ah_set_port_num(&attr, cmd.attr.port_num);
+-
+-	if (cmd.attr.is_global) {
+-		rdma_ah_set_grh(&attr, NULL, cmd.attr.grh.flow_label,
+-				cmd.attr.grh.sgid_index,
+-				cmd.attr.grh.hop_limit,
+-				cmd.attr.grh.traffic_class);
+-		rdma_ah_set_dgid_raw(&attr, cmd.attr.grh.dgid);
+-	} else {
+-		rdma_ah_set_ah_flags(&attr, 0);
+-	}
++	ret = copy_ah_attr_from_uverbs_ah(ib_dev, &attr, &cmd.attr);
++	if (ret)
++		goto err_put;
+ 
+-	ah = rdma_create_user_ah(pd, &attr, &attrs->driver_udata);
++	init_attr.ah_attr = &attr;
++	ah = rdma_create_user_ah(pd, &init_attr, &attrs->driver_udata);
+ 	if (IS_ERR(ah)) {
+ 		ret = PTR_ERR(ah);
+ 		goto err_put;
+diff --git a/drivers/infiniband/core/uverbs_std_types.c b/drivers/infiniband/core/uverbs_std_types.c
+index e160786e1df1..fb2cdca0b192 100644
+--- a/drivers/infiniband/core/uverbs_std_types.c
++++ b/drivers/infiniband/core/uverbs_std_types.c
+@@ -184,6 +184,81 @@ DECLARE_UVERBS_NAMED_OBJECT(UVERBS_OBJECT_MW,
+ 			    UVERBS_TYPE_ALLOC_IDR(uverbs_free_mw),
+ 			    &UVERBS_METHOD(UVERBS_METHOD_MW_DESTROY));
+ 
++/* Creating an address handle is still a write() command whose request
++ * struct cannot grow. Here it is also an ioctl method, which can carry
++ * further attributes, such as the remote QP number an address handle of a
++ * reliable unconnected QP may name.
++ */
++static int UVERBS_HANDLER(UVERBS_METHOD_AH_CREATE)(
++	struct uverbs_attr_bundle *attrs)
++{
++	struct ib_uobject *uobj = uverbs_attr_get_uobject(
++		attrs, UVERBS_ATTR_CREATE_AH_HANDLE);
++	struct ib_pd *pd =
++		uverbs_attr_get_obj(attrs, UVERBS_ATTR_CREATE_AH_PD_HANDLE);
++	struct ib_device *ib_dev = attrs->context->device;
++	struct rdma_ah_init_attr init_attr = {};
++	struct rdma_ah_attr_ex attr = {};
++	struct ib_uverbs_ah_attr uah;
++	struct ib_ah *ah;
++	int ret;
++
++	ret = uverbs_copy_from(&uah, attrs, UVERBS_ATTR_CREATE_AH_ATTR);
++	if (ret)
++		return ret;
++
++	/* the method is new, keep its reserved fields for later use */
++	if (uah.reserved || uah.grh.reserved)
++		return -EINVAL;
++
++	ret = copy_ah_attr_from_uverbs_ah(ib_dev, &attr.ah_attr, &uah);
++	if (ret)
++		return ret;
++
++	init_attr.ah_attr = &attr.ah_attr;
++
++	/* QP number 0 is valid, so the attribute being present is what counts */
++	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_CREATE_AH_REMOTE_QPN)) {
++		if (!(ib_dev->attrs.device_cap_flags & IB_DEVICE_RU))
++			return -EOPNOTSUPP;
++
++		ret = uverbs_copy_from(&attr.remote_qpn, attrs,
++				       UVERBS_ATTR_CREATE_AH_REMOTE_QPN);
++		if (ret)
++			return ret;
++
++		init_attr.ah_attr_ex = &attr;
++	}
++
++	ah = rdma_create_user_ah(pd, &init_attr, &attrs->driver_udata);
++	if (IS_ERR(ah))
++		return PTR_ERR(ah);
++
++	ah->uobject = uobj;
++	uobj->object = ah;
++	uverbs_finalize_uobj_create(attrs, UVERBS_ATTR_CREATE_AH_HANDLE);
++
++	return 0;
++}
++
++DECLARE_UVERBS_NAMED_METHOD(
++	UVERBS_METHOD_AH_CREATE,
++	UVERBS_ATTR_IDR(UVERBS_ATTR_CREATE_AH_HANDLE,
++			UVERBS_OBJECT_AH,
++			UVERBS_ACCESS_NEW,
++			UA_MANDATORY),
++	UVERBS_ATTR_IDR(UVERBS_ATTR_CREATE_AH_PD_HANDLE,
++			UVERBS_OBJECT_PD,
++			UVERBS_ACCESS_READ,
++			UA_MANDATORY),
++	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_CREATE_AH_ATTR,
++			   UVERBS_ATTR_TYPE(struct ib_uverbs_ah_attr),
++			   UA_MANDATORY),
++	UVERBS_ATTR_PTR_IN(UVERBS_ATTR_CREATE_AH_REMOTE_QPN,
++			   UVERBS_ATTR_TYPE(u32),
++			   UA_OPTIONAL),
++	UVERBS_ATTR_UHW());
++
+ DECLARE_UVERBS_NAMED_METHOD_DESTROY(
+ 	UVERBS_METHOD_AH_DESTROY,
+ 	UVERBS_ATTR_IDR(UVERBS_ATTR_DESTROY_AH_HANDLE,
+@@ -193,7 +268,8 @@ DECLARE_UVERBS_NAMED_METHOD_DESTROY(
+ 
+ DECLARE_UVERBS_NAMED_OBJECT(UVERBS_OBJECT_AH,
+ 			    UVERBS_TYPE_ALLOC_IDR(uverbs_free_ah),
+-			    &UVERBS_METHOD(UVERBS_METHOD_AH_DESTROY));
++			    &UVERBS_METHOD(UVERBS_METHOD_AH_DESTROY),
++			    &UVERBS_METHOD(UVERBS_METHOD_AH_CREATE));
+ 
+ DECLARE_UVERBS_NAMED_METHOD_DESTROY(
+ 	UVERBS_METHOD_FLOW_DESTROY,
+diff --git a/drivers/infiniband/core/verbs.c b/drivers/infiniband/core/verbs.c
+index 482c786341d9..fc9d20f3451c 100644
+--- a/drivers/infiniband/core/verbs.c
++++ b/drivers/infiniband/core/verbs.c
+@@ -561,24 +561,23 @@ rdma_update_sgid_attr(struct rdma_ah_attr *ah_attr,
+ }
+ 
+ static struct ib_ah *_rdma_create_ah(struct ib_pd *pd,
+-				     struct rdma_ah_attr *ah_attr,
+-				     u32 flags,
+-				     struct ib_udata *udata,
+-				     struct net_device *xmit_slave)
++				     struct rdma_ah_init_attr *init_attr,
++				     struct ib_udata *udata)
+ {
+-	struct rdma_ah_init_attr init_attr = {};
++	struct rdma_ah_attr *ah_attr = init_attr->ah_attr;
+ 	struct ib_device *device = pd->device;
+ 	struct ib_ah *ah;
+ 	int ret;
+ 
+-	might_sleep_if(flags & RDMA_CREATE_AH_SLEEPABLE);
++	might_sleep_if(init_attr->flags & RDMA_CREATE_AH_SLEEPABLE);
+ 
+ 	if (!udata && !device->ops.create_ah)
+ 		return ERR_PTR(-EOPNOTSUPP);
+ 
+ 	ah = rdma_zalloc_drv_obj_gfp(
+ 		device, ib_ah,
+-		(flags & RDMA_CREATE_AH_SLEEPABLE) ? GFP_KERNEL : GFP_ATOMIC);
++		(init_attr->flags & RDMA_CREATE_AH_SLEEPABLE) ? GFP_KERNEL :
++								GFP_ATOMIC);
+ 	if (!ah)
+ 		return ERR_PTR(-ENOMEM);
+ 
+@@ -586,14 +585,12 @@ static struct ib_ah *_rdma_create_ah(struct ib_pd *pd,
+ 	ah->pd = pd;
+ 	ah->type = ah_attr->type;
+ 	ah->sgid_attr = rdma_update_sgid_attr(ah_attr, NULL);
+-	init_attr.ah_attr = ah_attr;
+-	init_attr.flags = flags;
+-	init_attr.xmit_slave = xmit_slave;
+ 
+ 	if (udata)
+-		ret = device->ops.create_user_ah(ah, &init_attr, udata);
++		ret = device->ops.create_user_ah(ah, init_attr, udata);
+ 	else
+-		ret = device->ops.create_ah(ah, &init_attr, NULL);
++		ret = device->ops.create_ah(ah, init_attr, NULL);
++
+ 	if (ret) {
+ 		if (ah->sgid_attr)
+ 			rdma_put_gid_attr(ah->sgid_attr);
+@@ -619,6 +616,7 @@ static struct ib_ah *_rdma_create_ah(struct ib_pd *pd,
+ struct ib_ah *rdma_create_ah(struct ib_pd *pd, struct rdma_ah_attr *ah_attr,
+ 			     u32 flags)
+ {
++	struct rdma_ah_init_attr init_attr = {};
+ 	const struct ib_gid_attr *old_sgid_attr;
+ 	struct net_device *slave;
+ 	struct ib_ah *ah;
+@@ -634,7 +632,12 @@ struct ib_ah *rdma_create_ah(struct ib_pd *pd, struct rdma_ah_attr *ah_attr,
+ 		rdma_unfill_sgid_attr(ah_attr, old_sgid_attr);
+ 		return ERR_CAST(slave);
+ 	}
+-	ah = _rdma_create_ah(pd, ah_attr, flags, NULL, slave);
++
++	init_attr.ah_attr = ah_attr;
++	init_attr.flags = flags;
++	init_attr.xmit_slave = slave;
++
++	ah = _rdma_create_ah(pd, &init_attr, NULL);
+ 	rdma_lag_put_ah_roce_slave(slave);
+ 	rdma_unfill_sgid_attr(ah_attr, old_sgid_attr);
+ 	return ah;
+@@ -646,18 +649,21 @@ EXPORT_SYMBOL(rdma_create_ah);
+  * given address vector.
+  * It resolves destination mac address for ah attribute of RoCE type.
+  * @pd: The protection domain associated with the address handle.
+- * @ah_attr: The attributes of the address vector.
++ * @init_attr: The address vector, and for an extended handle the
++ *             attributes beyond it.
+  * @udata: pointer to user's input output buffer information need by
+  *         provider driver.
+  *
+- * It returns 0 on success and returns appropriate error code on error.
+  * The address handle is used to reference a local or global destination
+  * in all UD QP post sends.
++ *
++ * Return: the address handle, or an ERR_PTR on error.
+  */
+ struct ib_ah *rdma_create_user_ah(struct ib_pd *pd,
+-				  struct rdma_ah_attr *ah_attr,
++				  struct rdma_ah_init_attr *init_attr,
+ 				  struct ib_udata *udata)
+ {
++	struct rdma_ah_attr *ah_attr = init_attr->ah_attr;
+ 	const struct ib_gid_attr *old_sgid_attr;
+ 	struct ib_ah *ah;
+ 	int err;
+@@ -674,8 +680,9 @@ struct ib_ah *rdma_create_user_ah(struct ib_pd *pd,
+ 		}
+ 	}
+ 
+-	ah = _rdma_create_ah(pd, ah_attr, RDMA_CREATE_AH_SLEEPABLE,
+-			     udata, NULL);
++	init_attr->flags |= RDMA_CREATE_AH_SLEEPABLE;
++
++	ah = _rdma_create_ah(pd, init_attr, udata);
+ 
+ out:
+ 	rdma_unfill_sgid_attr(ah_attr, old_sgid_attr);
+diff --git a/include/rdma/ib_verbs.h b/include/rdma/ib_verbs.h
+index 18cbb7a44eb1..3b3008f2be81 100644
+--- a/include/rdma/ib_verbs.h
++++ b/include/rdma/ib_verbs.h
+@@ -974,10 +974,14 @@ struct ib_mr_status {
+  */
+ __attribute_const__ enum ib_rate mult_to_ib_rate(int mult);
+ 
++struct rdma_ah_attr_ex;
++
+ struct rdma_ah_init_attr {
+ 	struct rdma_ah_attr *ah_attr;
+ 	u32 flags;
+ 	struct net_device *xmit_slave;
++	/* set when the handle also names a remote QP */
++	struct rdma_ah_attr_ex *ah_attr_ex;
+ };
+ 
+ enum rdma_ah_attr_type {
+@@ -1016,6 +1020,11 @@ struct rdma_ah_attr {
+ 	};
+ };
+ 
++struct rdma_ah_attr_ex {
++	struct rdma_ah_attr	ah_attr;
++	u32			remote_qpn;
++};
++
+ enum ib_wc_status {
+ 	IB_WC_SUCCESS,
+ 	IB_WC_LOC_LEN_ERR,
+@@ -2679,6 +2688,9 @@ struct ib_device_ops {
+ 	int (*dealloc_pd)(struct ib_pd *pd, struct ib_udata *udata);
+ 	int (*create_ah)(struct ib_ah *ah, struct rdma_ah_init_attr *attr,
+ 			 struct ib_udata *udata);
++	/* A remote QPN in attr->ah_attr_ex reaches the driver unchecked; the
++	 * driver validates it for its transport.
++	 */
+ 	int (*create_user_ah)(struct ib_ah *ah, struct rdma_ah_init_attr *attr,
+ 			      struct ib_udata *udata);
+ 	int (*modify_ah)(struct ib_ah *ah, struct rdma_ah_attr *ah_attr);
+@@ -3897,16 +3909,18 @@ struct ib_ah *rdma_create_ah(struct ib_pd *pd, struct rdma_ah_attr *ah_attr,
+  * rdma_create_user_ah - Creates an address handle for the given address vector.
+  * It resolves destination mac address for ah attribute of RoCE type.
+  * @pd: The protection domain associated with the address handle.
+- * @ah_attr: The attributes of the address vector.
++ * @init_attr: The address vector, and for an extended handle the
++ *             attributes beyond it.
+  * @udata: pointer to user's input output buffer information need by
+  *         provider driver.
+  *
+- * It returns 0 on success and returns appropriate error code on error.
+  * The address handle is used to reference a local or global destination
+  * in all UD QP post sends.
++ *
++ * Return: the address handle, or an ERR_PTR on error.
+  */
+ struct ib_ah *rdma_create_user_ah(struct ib_pd *pd,
+-				  struct rdma_ah_attr *ah_attr,
++				  struct rdma_ah_init_attr *init_attr,
+ 				  struct ib_udata *udata);
+ /**
+  * ib_get_gids_from_rdma_hdr - Get sgid and dgid from GRH or IPv4 header
+@@ -4985,7 +4999,8 @@ static inline struct ib_global_route
+ 	return &attr->grh;
+ }
+ 
+-static inline void rdma_ah_set_dgid_raw(struct rdma_ah_attr *attr, void *dgid)
++static inline void rdma_ah_set_dgid_raw(struct rdma_ah_attr *attr,
++					const void *dgid)
+ {
+ 	struct ib_global_route *grh = rdma_ah_retrieve_grh(attr);
+ 
+diff --git a/include/uapi/rdma/ib_user_ioctl_cmds.h b/include/uapi/rdma/ib_user_ioctl_cmds.h
+index 3e482a4338f9..81bdde2c324f 100644
+--- a/include/uapi/rdma/ib_user_ioctl_cmds.h
++++ b/include/uapi/rdma/ib_user_ioctl_cmds.h
+@@ -415,6 +415,14 @@ enum uverbs_attrs_xrcd_destroy_ids {
+ 
+ enum uverbs_methods_ah {
+ 	UVERBS_METHOD_AH_DESTROY,
++	UVERBS_METHOD_AH_CREATE,
++};
++
++enum uverbs_attrs_create_ah_cmd_attr_ids {
++	UVERBS_ATTR_CREATE_AH_HANDLE,
++	UVERBS_ATTR_CREATE_AH_PD_HANDLE,
++	UVERBS_ATTR_CREATE_AH_ATTR,
++	UVERBS_ATTR_CREATE_AH_REMOTE_QPN,
+ };
+ 
+ enum uverbs_attrs_ah_destroy_ids {
 
-Changes in v2:
-- Rebase on rdma for-next
-- Refuse the write post_send and post_recv commands on an RU QP (4)
-- Read the extended AH attribute with uverbs_copy_from_or_zero() (5, 7)
-- Export a job as a uverbs FD object, import it through a raw fd, and
-  drop the job revoke on device removal (7)
-- Drop the job and job key flags attributes, none was defined (7)
-- Require the address table size at job allocation and check each
-  index against it (7)
-- Use uverbs_finalize_uobj_create() in JKEY_CREATE and
-  uverbs_copy_to_struct_or_zero() in JOB_ADDR_QUERY (7)
-- Drop IS_ERR() checks on mandatory handles (5, 7)
-- Simplify the REG_MR optional attribute handling (11, 12)
-- Reword the commit messages of patches 1 and 6
-- Link to v1: https://patch.msgid.link/20261014-uet-ib-core-v1-0-a0e626117113@broadcom.com
-
----
-Eric Davis (14):
-      RDMA/mthca: zero the MR allocations
-      RDMA/core: widen the uverbs object key
-      RDMA/core: add the UET GID types
-      RDMA/core: report the reliable unconnected device capabilities
-      RDMA/core: add the reliable unconnected queue pair type
-      RDMA/core: extended address handle attributes
-      RDMA/core: query the semantics a queue pair type guarantees
-      RDMA/core: job and job key objects
-      RDMA/uverbs: factor out the queue pair attribute copy
-      RDMA/core: create a queue pair ready to send
-      RDMA/core: queue pair attributes for unconnected transports
-      RDMA/core: extended memory registration
-      RDMA/core: 64-bit memory keys
-      RDMA/core: attach a memory region to a queue pair
-
- drivers/infiniband/core/Makefile                  |   3 +-
- drivers/infiniband/core/cache.c                   |  12 +-
- drivers/infiniband/core/cma.c                     |  12 +-
- drivers/infiniband/core/counters.c                |  27 +-
- drivers/infiniband/core/device.c                  |  16 +-
- drivers/infiniband/core/nldev.c                   |  63 ++-
- drivers/infiniband/core/rdma_core.h               |   2 +
- drivers/infiniband/core/restrack.c                | 104 ++++
- drivers/infiniband/core/restrack.h                |   6 +
- drivers/infiniband/core/roce_gid_mgmt.c           |   6 +-
- drivers/infiniband/core/user_mad.c                |   4 +-
- drivers/infiniband/core/uverbs.h                  |  98 ++++
- drivers/infiniband/core/uverbs_cmd.c              | 272 +++++----
- drivers/infiniband/core/uverbs_std_types.c        |  78 ++-
- drivers/infiniband/core/uverbs_std_types_device.c |  77 ++-
- drivers/infiniband/core/uverbs_std_types_job.c    | 645 ++++++++++++++++++++++
- drivers/infiniband/core/uverbs_std_types_mr.c     | 229 +++++++-
- drivers/infiniband/core/uverbs_std_types_qp.c     | 393 ++++++++++++-
- drivers/infiniband/core/uverbs_uapi.c             |   2 +
- drivers/infiniband/core/verbs.c                   | 115 +++-
- drivers/infiniband/hw/mthca/mthca_provider.c      |   4 +-
- include/rdma/ib_verbs.h                           | 247 ++++++++-
- include/rdma/restrack.h                           |   8 +
- include/rdma/uverbs_ioctl.h                       |   6 +-
- include/uapi/rdma/ib_user_ioctl_cmds.h            | 116 ++++
- include/uapi/rdma/ib_user_ioctl_verbs.h           | 119 ++++
- include/uapi/rdma/ib_user_verbs.h                 |  27 +
- 27 files changed, 2519 insertions(+), 172 deletions(-)
----
-base-commit: 54d968ac9ab784aa537ba93b7732b1010904700e
-change-id: 20260929-uet-ib-core-d82e941f5e52
-
-Best regards,
---  
-Eric Davis <eric.davis@broadcom.com>
+-- 
+2.56.1
 
 
