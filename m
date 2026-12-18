@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624352;
-	b=TYtcuDLqj7wOjjaqoIn6ehJQ7aAl04fMEKXYJvqOFy6UIYCRym3ZnKresBmmog3QuK6/
-	 lQKPYo0VaMRlxy6MArpdiMLA5rWX0FI3ncI0zebI0/0neiJQKbxS/W74wc2bOb8mKHDGp
-	 7KKXcITl+Ytm0jN6+igAwy4frHkTyuT+FmigKQqOxWSlaUQIDdABvQTqRkeYqagtgUiMD
-	 bY4CVpVJ65e9s0Labs52H7PFYJENBdzZyh1RL6No97Tj8nlGHEuLRiPIVmTGGIvA10YIi
-	 yRgAixlro2O0dZCQ8yLiFkdlJmZGUz4YmN7YozEI5yU+b27XQHKn9rR4hk4ii+Rso/w==
+	t=1797624358;
+	b=fj8yv5UlAHFIkdIA9lHysP8x1CzbgGq/Ea0YE0h4ZGNHWMgJsE2tl3P4SxGvHPFJ701o
+	 CN+KVejinxCVaLao7sGarVXTjyrXHstCmlko7G4lPAbKD/y+rtITR9nRBLz4rcTIJ6sVK
+	 VLp4tSSo7cT/DXNm8Zj+U+fOZyXUqNtlL6+HSCZuJFGTnrG84sHnNbcrJ4kaazGshAb6W
+	 CPtIBgpOFMTKIPKo0btL7VLqzLlqVpMj5GT0opKy8/4agb0qXgG1jAa2AaPww9ag+YntY
+	 M2ylykDigF3z9B/c5/W6pBmIIpdeGOV23fXjMsb0RLLQ+q+kihhj3asNubVhZycbI9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624358;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=nkhSaz28Q1iNAPsbyA3Y+EZIEUvATmFvUaATSrfarEU=;
-	b=J3K5BgVhoVgKACwv7Xbm/GaccUmqr5KymNXYAJDop1GN0ZJ9VvNjxNQrmPjSPgP2T5yJ
-	 j4vPV4FQO3q8xu2igHu2ivIdZx3mae4a/bp/vXesX7QCtUG7dBa6IhZJ0dyOhuNWjN1Oi
-	 tFPliul4BQCPcwOBdha7Hdq+LnAwWVuf3aebokX/Fvg/NdAlrEhlwUig0d5B/gRoZCEzM
-	 /sMGvK9fcIMRH6MHRHOtSwq31F35ypLxUCi/erqRGMTSC6Dz3BwISmvRvYmdir0h5Kk1n
-	 1LBm6Xkab4VF/XXnC8q5YSnkyE7AYg+7POFZ99r1NVLIG/r8s+kUuB71gMm6Ddc/p1A==
+	bh=X8dH0FCYnQFPYUVxY5JfoIXrCEiSln9inLAsUoEUGH0=;
+	b=VeL67xi/Z84Ck+oAgsiPlTIlsAe0RFJFKwWg7F0U9kRLm2+CT7WR7xaav1KmL/qJB11L
+	 RSLU99mZS0pNm6YnB7K5r9IQydJYwJJRo1SKdxgSNqwwlmTrKLlrEK56QVYB9aT6/JMi2
+	 fLVRBP/AZOUxK09ycC/qle2THjIisiqRnvyijWIyLySsK4KKvquUw4CqC/2G/GMzBqVGX
+	 MOVKFjlkd/0VkMrBEeh9IvRTDvRkqCaYWd2QOa8BgRrficVgkdhLxjRLi0UCuTlzMZCR0
+	 r67Fjd3vJ9F2JB8uEZRz01sNAp/s6JkoUzMVvpMkXn0vkqITxLHC6a0FCLtsILjPqJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HENr3t6b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Msr5Ol++;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 404E7606A32D;
-	Fri, 18 Dec 2026 20:05:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC48606A32D;
+	Fri, 18 Dec 2026 20:05:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HENr3t6b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14EDB1F000D9;
-	Fri, 18 Dec 2026 20:05:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Msr5Ol++
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9852E1F000DC;
+	Fri, 18 Dec 2026 20:05:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624351;
-	bh=nkhSaz28Q1iNAPsbyA3Y+EZIEUvATmFvUaATSrfarEU=;
+	s=k20260515; t=1797624358;
+	bh=X8dH0FCYnQFPYUVxY5JfoIXrCEiSln9inLAsUoEUGH0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HENr3t6bbnUIxW3a7n2itOP+0KkejhBbqSirMLdKwwZYyrQsLPrrnrQ1CwAEw/C4t
-	 wO7y56e0FI3O/f/Mc7Ex/XYKjCi537NhGe4bA3vJrksryQQnEHVvDgX0NLUZKs9Oux
-	 gL1ChWjLe96VP1AxulXqBIvcp7OOS08nNSDd0cx4mYumFiK8GMvMpfKgm8osePQEjK
-	 5bqgSXCpfOKqG07f/VcR5gCbyN1W0TMv/8fLF83/XsGpV9NNj7C8up1EyAD5zIg8se
-	 InWZinRHTVeqk2JzZPi6j1JYCyWphWayV0f59opmfPtTY3qu8ZEIXK4yDDzAU9hoya
-	 2DDR8/97tAlDA==
-Message-ID: <sashiko-outbox-278611@kernel.org>
+	b=Msr5Ol++pcBJnaLPWqcKKDJMhG47xSbe82gLcYIR4kJMhMgzgOgZEH9ifvhybb3Am
+	 HQ2M2KEPp3N/Vte1SCdKrOfbjpJCZAlKJqqWuhlS0QtqZ4ffZNC0szm2JdqI2qtkf+
+	 T6YIgJy+vikEJhP6xTRjmuYVIz5HA7Mv5etWbJA34brUOLrgmXRC+7R9bI5MhwZ8HS
+	 +bqnYaQ0ZdI0ZKnqP8OxQYl4mX5qdQMuiiLmxWEwJ4INLayeGpGOWfC4x44+9mnQUn
+	 Y+HULBPd/zhAVHlnVUHOontUhSXQxZaN+besEMpHBC7qohoHC0HC03HSJ3CQWcyF6H
+	 ZZ1lzI3peeZJg==
+Message-ID: <sashiko-outbox-278612@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 82/83] selftests/pipe: test splicing big replies
- into /dev/fuse
+Subject: Re: [PATCH RFC 76/83] selftests/pipe: test using a pipe while a
+ splice() waits
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +54,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-82-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-76-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-82-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-76-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,104 +68,305 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:05:50 +0000
+Date: Fri, 18 Dec 2026 20:05:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [Low] selftests/pipe: under-aligned buffers in queue_reply() can
-  deadlock test
-- [Low] selftests/pipe: /tmp dir leak on SKIP in
-  dev_splice_wakes_writer()
-- [Low] selftests/pipe: /tmp dir leak on error in mount_fuse_dev()
+- [Medium] selftests/pipe: F_SETPIPE_SZ doubling fails with EPERM on 64K
+  kernels
+- [Medium] selftests/pipe: RWF_NOWAIT tests run on O_NONBLOCK pipe
+  descriptors
+- [Medium] selftests/pipe: pipe_util.h helpers added after splice_sink.c
+  uses them
+- [Medium] selftests/pipe: freeze_task() fails with EBUSY in cgroupns
+  and leaks cgroup
+- [Medium] selftests/pipe: wasted FIXTURE_SETUP() sleeps risk 45s
+  kselftest timeout
+- [Low] selftests/pipe: memfd_create() ENOSYS fails tests instead of
+  skipping
+- [Low] selftests/pipe: short write tests hardcode splice_read_slots()
+  reserve
+- [Low] selftests/pipe: FIXTURE_TEARDOWN(users) kills reaped
+  self->holder PID
+- [Low] selftests/pipe: short_fill() leaks 5-page mmap() mapping on
+  every return
+- [Low] selftests/pipe: orphaned SOCK_DGRAM splicer child and fd leaks
+  on abort
 --
 
-commit 9e437618a05249d1d49e5ecfa5a8260f1e8e639f
+commit db55c3f8c3dc5d8b5e4a17d17f5a786b15381370
 Author: Christian Brauner <brauner@kernel.org>
 
-selftests/pipe: test splicing big replies into /dev/fuse
+selftests/pipe: test using a pipe while a splice() waits
 
-This commit adds selftests in pipe_fuse.c verifying that splicing a
-multi-buffer reply into /dev/fuse consumes the reply as a whole, rejects
-short pipes with EINVAL without losing data, wakes waiting writers, and
-keeps remaining buffers claimed across rounds when splicing to a file.
+This commit adds the pipe_splice_users selftest to verify that pipes remain
+usable while a splice() or sendfile() waits on its source or sink, and moves
+shared test helpers into pipe_util.h.
 
-> diff --git a/tools/testing/selftests/pipe/pipe_fuse.c b/tools/testing/sel=
-ftests/pipe/pipe_fuse.c
-> index ce460c40c049b..c3027aea94504 100644
-> --- a/tools/testing/selftests/pipe/pipe_fuse.c
-> +++ b/tools/testing/selftests/pipe/pipe_fuse.c
-
-[ ... ]
-
-> +static ssize_t queue_reply(int wr, uint64_t unique, int nr)
-> +{
-> +	static struct fuse_out_header oh;
-> +	static uint64_t data[REPLY_BUFS];
-> +	struct iovec iov =3D { .iov_base =3D &oh, .iov_len =3D sizeof(oh) };
-
-[Severity: Low]
-Can oh or an element of data[] straddle a page boundary and deadlock
-dev_splice_wakes_writer() in vmsplice()?
-
-oh is 16 bytes with natural 8-byte alignment (4-byte on 32-bit x86), and
-data[] has 4-byte alignment on 32-bit x86.  When an iovec crosses a page
-boundary, vmsplice_to_pipe() splits it into two pipe_buffer slots instead
-of one.
-
-dev_splice_wakes_writer() sizes nr assuming oh and each data[i] take one
-slot on a blocking pipe with no reader until queue_reply() returns, so an
-extra slot blocks the final vmsplice() until timeout.  Aligning oh to 16
-bytes and data to 8 bytes prevents page straddling.
+> diff --git a/tools/testing/selftests/pipe/pipe_splice_users.c b/tools/tes=
+ting/selftests/pipe/pipe_splice_users.c
+> new file mode 100644
+> index 0000000000000..0912040b31e47
+> --- /dev/null
+> +++ b/tools/testing/selftests/pipe/pipe_splice_users.c
 
 [ ... ]
 
-> +/* Mount a FUSE device that we serve ourselves, see mount_fuse_dev(). */
-> +static int mount_own_fuse_dev(char *dir)
+> +	if (variant->drains) {
+> +		/* Something to drain and a sink that doesn't take it. */
+> +		memset(page, 'd', sizeof(page));
+> +		ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
+> +		fill_fd(sv[0]);
+> +	}
+
+[ ... ]
+
+> +	ASSERT_EQ(wait_parked(self->holder, ready[0]), 0);
+> +	close(ready[0]);
+> +}
+
+[Severity: Medium]
+Can running FIXTURE_SETUP(users) unconditionally for all 192 fixture
+invocations push pipe_splice_users past the 45-second default kselftest
+timeout?
+
+All 16 reserved_* tests create their own splicer pipe and never use self,
+and 42 of the 64 draining invocations immediately call SKIP().  Every setup
+still forks a holder, sleeps at least 20 ms in wait_parked(), and runs
+fill_fd() (100-150+ ms) on draining variants, adding over 25 seconds of
+sleep floor before forks, cgroup freeze cycles, or debug-kernel overhead.
+Because tools/testing/selftests/pipe/ has no settings file, runner.sh
+enforces kselftest_default_timeout=3D45.  Moving the self-independent
+reserved_* tests to a lightweight non-draining fixture and adding a
+settings file would avoid spurious timeouts.
+
+> +FIXTURE_TEARDOWN(users)
 > +{
-> +	if (become_mounter())
-> +		return -1;
-> +	/* Keep the mount to ourselves. */
-> +	mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL);
-> +	return mount_fuse_dev(dir);
+> +	kill(self->holder, SIGKILL);
+> +	waitpid(self->holder, NULL, 0);
+> +	close(self->rd);
+> +	close(self->wr);
+> +	close(self->src);
+> +	close(self->peer);
 > +}
 
 [Severity: Low]
-Does mount_fuse_dev() leak the temporary directory in /tmp when open() or
-mount() fails?
+Can FIXTURE_TEARDOWN(users) send SIGKILL to a recycled PID?
 
-mount_fuse_dev() creates dir with mkdtemp() and returns -1 without
-calling rmdir(dir) if opening /dev/fuse or mounting FUSE fails.
-dev_splice_short() and dev_splice_wakes_writer() then skip without
-removing dir, leaving an empty directory behind in /tmp.
+Six tests (resumes, room_made_later, room_never_made, reader_gone,
+claim_sigio_poll, and claim_sigio_unseen) reap self->holder via waitpid()
+or wait_exit() without clearing self->holder to 0.  If that PID is reused
+before teardown runs, kill(self->holder, SIGKILL) will kill an unrelated
+process, which is hazardous when running as root.  Clearing self->holder
+after reaping and guarding kill()/waitpid() with if (self->holder > 0), as
+stop_splicer() already does, avoids this.
 
 [ ... ]
 
-> +TEST(dev_splice_wakes_writer)
+> +static int op_read_nowait(void *p)
 > +{
-> +	char dir[] =3D "/tmp/pipe-fuse-dev-XXXXXX";
-> +	pid_t getter, writer;
-> +	uint64_t unique;
-> +	int p[2], dev, nr;
-> +	ssize_t len;
+> +	struct op_arg *arg =3D p;
+> +	struct iovec iov;
+> +	char c;
 > +
-> +	dev =3D mount_own_fuse_dev(dir);
-> +	if (dev < 0)
-> +		SKIP(return, "can't mount a FUSE filesystem");
-> +	ASSERT_EQ(pipe(p), 0);
-> +	/* The header and the words of the reply fill the pipe. */
-> +	nr =3D fcntl(p[1], F_GETPIPE_SZ) / CHUNK - 1;
-> +	if (nr < 1)
-> +		SKIP(return, "pipe too small");
+> +	iov.iov_base =3D &c;
+> +	iov.iov_len =3D 1;
+> +	if (preadv2(arg->rd, &iov, 1, -1, RWF_NOWAIT) !=3D -1 || errno !=3D EAG=
+AIN)
+> +		return 1;
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Do op_read_nowait(), op_write_nowait(), and reserved_room() actually
+exercise RWF_NOWAIT when the pipe descriptors already have O_NONBLOCK set?
+
+Both FIXTURE_SETUP(users) and splicer_pipe() create the pipes with
+pipe2(..., O_NONBLOCK), and anon_pipe_read()/anon_pipe_write() check
+(filp->f_flags & O_NONBLOCK) || (iocb->ki_flags & IOCB_NOWAIT).  Because
+O_NONBLOCK short-circuits the check, these tests would still pass even if
+IOCB_NOWAIT handling were broken; clearing O_NONBLOCK or opening a
+blocking descriptor would test RWF_NOWAIT independently.
+
+[ ... ]
+
+> +	size =3D fcntl(self->wr, F_GETPIPE_SZ);
+> +	ASSERT_GT(size, 0);
+> +	ASSERT_EQ(fcntl(self->wr, F_SETPIPE_SZ, 2 * size), 2 * size);
+
+[Severity: Medium]
+Will doubling the default pipe size here (and in reserved_resize and
+freezable) fail with EPERM on 64 KiB page-size kernels when run without
+CAP_SYS_RESOURCE?
+
+A default 16-slot pipe on a 64 KiB page-size architecture is already 1 MiB,
+which equals the default fs.pipe-max-size.  Growing it to 2 MiB then hits
+the pipe_max_size check in pipe_set_size() and returns -EPERM for
+unprivileged runners.  Shrinking the pipe before testing growth, or
+capping the growth to pipe-max-size, would keep these tests passing on
+64 KiB kernels.
+
+[ ... ]
+
+> +	sp->pid =3D fork();
+> +	if (sp->pid < 0)
+> +		return -1;
+> +	if (!sp->pid) {
+> +		int out =3D open(sp->wr_path, O_WRONLY);
+> +
+> +		if (out < 0)
+> +			_exit(EXIT_OTHER);
+> +		catch_sigusr1();
+> +		close(sp->rd);
+> +		close(sp->wr);
+> +		close(sp->peer);
+> +		if (!is_sendfile)
+> +			_exit(exit_code(splice(sp->src, NULL, out, NULL, len, flags)));
+> +		if (flags & SPLICE_F_NONBLOCK)
+> +			fcntl(out, F_SETFL, O_NONBLOCK);
+> +		_exit(exit_code(sendfile(out, sp->src, NULL, len)));
+> +	}
+> +	return parks ? wait_asleep(sp->pid) : 0;
+> +}
 
 [Severity: Low]
-Does this early return leave dir behind in /tmp when the pipe is too
-small?
+Does start_splicer() leak sp->src and sp->peer if fork() fails, and leave
+sp->pid running if wait_asleep() fails?
 
-When fs.pipe-max-size is a single page for an unprivileged user, nr is 0
-and the test skips after mount_own_fuse_dev() has already created dir
-with mkdtemp().  Creating the pipe and checking nr before
-mount_own_fuse_dev(), as dev_splice_short() does, avoids leaking dir.
+In addition, if an assertion aborts FIXTURE_SETUP(users) at wait_parked()
+or aborts any reserved_* test, the kselftest harness does not run teardown
+or kill the process group on SIGABRT.  For HOLDER_SPLICE_FROM_DGRAM,
+closing the peer socket when the test exits does not wake a blocked
+AF_UNIX SOCK_DGRAM reader in unix_release_sock(), leaving the orphaned
+child stuck in splice() indefinitely unless PR_SET_PDEATHSIG is set.
+
+[ ... ]
+
+> +TEST(fill_tells_nobody)
+> +{
+> +	struct epoll_event ev =3D { .events =3D EPOLLOUT | EPOLLET };
+> +	char page[page_size];
+> +	int p[2], file, ep, i;
+> +	loff_t off;
+> +	off_t pos;
+> +
+> +	file =3D memfd_create("pipe_splice_users", 0);
+> +	ASSERT_GE(file, 0);
+
+[Severity: Low]
+Should fill_tells_nobody(), short_fill(), and own_setup() skip when
+memfd_create() fails with ENOSYS?
+
+On kernels built without CONFIG_MEMFD_CREATE, these callers currently fail
+with ASSERT_GE/ASSERT_EQ instead of calling SKIP() with a reason.  In this
+patch, tools/testing/selftests/pipe/config also omits CONFIG_USERFAULTFD=3Dy
+and CONFIG_TMPFS=3Dy, though later commits "selftests/pipe: test page faults
+on the memory used for pipe I/O" and "selftests/pipe: test data integrity
+with concurrent users" add them.
+
+[ ... ]
+
+> +	/* Use whole pages. vmsplice() needs a slot for each one it touches. */
+> +	pages =3D mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANO=
+NYMOUS, -1, 0);
+> +	if (pages =3D=3D MAP_FAILED)
+> +		return -1;
+
+[ ... ]
+
+> +	if (p[0] >=3D 0) {
+> +		close(p[0]);
+> +		close(p[1]);
+> +	}
+> +	return n;
+> +}
+
+[Severity: Low]
+Does short_fill() leak the 5-page mmap() mapping on every return?
+
+Calling munmap(pages, len) before returning avoids leaking 25 pages across
+the 5-iteration loops in reserved_end_tells_short and
+reserved_read_tells_short, and is safe for SHORT_VMSPLICE because
+vmsplice() holds page references in the pipe buffers.
+
+[ ... ]
+
+> +		ASSERT_EQ(short_fill(how, &sp), 2 * page_size) {
+> +			TH_LOG("way %d", how);
+> +		}
+
+[Severity: Low]
+Does asserting an exact 2 * page_size return here (and in
+reserved_read_tells_short) couple the test to the current internal
+heuristic in splice_read_slots()?
+
+short_setup() leaves 5 slots free and splices 1 page from a socket or PTY,
+so expecting 2 pages relies on splice_read_slots() reserving 3 slots
+(including an unaligned-offset slot and a /dev/fuse header slot).  Checking
+that short_fill() returns a strictly short count (greater than 0 and less
+than 5 * page_size) would test the observable contract without breaking if
+splice_read_slots() is tightened later.
+
+> diff --git a/tools/testing/selftests/pipe/pipe_util.h b/tools/testing/sel=
+ftests/pipe/pipe_util.h
+> index 99f55274c4258..f64caf05de953 100644
+> --- a/tools/testing/selftests/pipe/pipe_util.h
+> +++ b/tools/testing/selftests/pipe/pipe_util.h
+
+[ ... ]
+
+> +/* Wait for @pid to exit. Returns its exit status or -1 if it takes too =
+long. */
+> +static inline int wait_exit(pid_t pid)
+> +{
+> +	long long end =3D now_ms() + TASK_WAIT_MS;
+> +	int status;
+> +
+> +	while (now_ms() < end) {
+> +		if (waitpid(pid, &status, WNOHANG) =3D=3D pid)
+> +			return WIFEXITED(status) ? WEXITSTATUS(status) : -2;
+> +		usleep(1000);
+> +	}
+> +	return -1;
+> +}
+
+[Severity: Medium]
+Does adding wait_exit(), nr_signals, and count_signal() in this commit
+leave the preceding commit unbuildable?
+
+Commit "selftests/splice: test splice() out of a pipe, tee() and
+vmsplice()" adds tools/testing/selftests/splice/splice_sink.c, which
+already calls wait_exit() and uses nr_signals and count_signal() from
+pipe_util.h.  Moving those three definitions into that preceding commit
+would keep the series bisectable.
+
+[ ... ]
+
+> +	snprintf(dir, sizeof(dir), "%s/pipe-%d", root, getpid());
+> +	if (mkdir(dir, 0755))
+> +		goto out_umount;
+
+[ ... ]
+
+> +out_move:
+> +	snprintf(buf, sizeof(buf), "%d", pid);
+> +	snprintf(path, sizeof(path), "%s/cgroup.procs", root);
+> +	write_file(path, buf);
+> +out_rmcg:
+> +	rmdir(dir);
+
+[Severity: Medium]
+Can freeze_task() fail to move pid back out and leak the cgroup directory
+when run inside a cgroup namespace with domain controllers enabled?
+
+In a non-root cgroup namespace with subtree_control set, writing pid to
+root/cgroup.procs hits the no-internal-process constraint in
+cgroup_migrate_vet_dst() and fails with -EBUSY, so rmdir(dir) also fails.
+In TEST_F(users, freezable), the second freeze_task() call from the same
+process then fails mkdir(dir, 0755) with EEXIST because dir reuses the
+fixed pipe-<getpid()> name.  Saving and restoring pid's original cgroup
+from /proc/<pid>/cgroup would avoid both the leak and the EEXIST failure.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D82
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D76
