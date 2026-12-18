@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624432;
-	b=BjhdrNMXyXWq6GnsjAsXo7WXjgdqcsHQT6E9ZxzqVw/x0oQ6yEGjkju01W4qNH7dWXx6
-	 0T5P1OHAFDiL/010BGO5wppc5zsWboHbtwZjt+EXIl1NSwdsqRXv3Jz+ZWSgpnGjuQeK7
-	 xITFXUwFkZf9zjDCcTaXAcy5FAm2yNO6oo73RemZWTUogmEL13knruU6k3vh8D8tspHci
-	 hxFTYK8FiV7mW+HYRi6asE0R0ppEHGByNX2k96scGhSVTuS4az+G83pYgzRJyiR4z/XvG
-	 R35iqhqUeBJhvtADcYKtyWquy1Hx3LYO/j17B8h06xzQ3OkbJPWvoghNsENueZrs8hA==
+	t=1797624454;
+	b=iPcwC3IgQAVA/blXAoZhFomf4uXzpOL0CqiXz0oUNTIpXoV6w9yru7OjKZYyXXZRdpCg
+	 Op0dkm0qFZJvtlIfTU1oqC1NrO0tdq0EYz5B6CTeDJry2beSiQV6wJCMYBRJ8FCoeH87J
+	 kyFfNXKIwd6UT11Dv3wvcixiNBkEL0eKifLlljHbgMHy4O+0RFWkV0qFiJLXho7n3DXEW
+	 LBCrEFyyKgIbHMKTVnFC35P5L1SBrxqRhP60COzJQcO98vqBG0brhdSQqCvN2lBPKO//+
+	 9Zq8BJ4tnKx44mZCWshqG7GoWZBtJSZUBJVln0wSMJJZWqVDdhSMy/eHcjM9uMm9zuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624454;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+IQkJbxJKVeiehYG2io9qLHwNWBgNDV216jk0VufML8=;
-	b=QtSprWQYje064REW3us8c6qABk5NrL5gvY8tBA1bVocqjvVjR4klaghmRwiFcAc2k103
-	 4FLuDzdbQaN7KF/OcomTcHA8USZri7sio42et9YbLEfAZdujV/3p6447qw1xYoT3K4ADv
-	 MiL0UCm/aYoLlWDdhgHWfLf1oFaFoGrT8falsIdEFcAG8p8q/+U2bEzKqPbekoFMlTZRc
-	 QsA3sQHVXper7ADLRrVxxuJU+kBl6bD6FIJyhol0W13UpXnixjTdfHN8ll/lorsa26oJR
-	 1OlDwFmpOcNdwUpasB6IJO0CUaTRfwaW9wrt5b/shYWgYMLTMXoedcsc3+jBj9u7iKQ==
+	bh=8Pf+U1qr9bhl/C1hEvZdvuH0zyFfVTLWFY7xZ0CfXGI=;
+	b=NFxSM4EGs4j41q0bLwrzuagYtHc7O8x8Kyu1ILY41a8VCzE2RVCpVThb8uhcsJJirnuW
+	 7OarSkzdv1hu+g5m2sd6VHRgLcAPhRg1mOgi88gkBMT5FVX5uVnWAqLKSYAx9OlhjJusE
+	 vjz/kma6xT1IroQIMkVlGp3ZZi+2dmx/KHyxiYYK3SxFI49rdmPqBCmw0wlkV5SvNQxmb
+	 +siDqdujhK1oq/UkVgxnVPVI1BUP+NDEXtL67egfd4l+pp2/1E3METfm9LdzYKKVL0lI0
+	 ue1aR9Ih6ltnQ2OmPAhYHX3g6rSrHu0mCz+M5M0A2mNP9GnQsC+xZzl8g53RxCm6H4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lurafdLm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2AMldeq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599FE606A336;
-	Fri, 18 Dec 2026 20:07:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0676606A332;
+	Fri, 18 Dec 2026 20:07:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lurafdLm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A5E1F000D9;
-	Fri, 18 Dec 2026 20:07:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2AMldeq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07461F000DB;
+	Fri, 18 Dec 2026 20:07:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624431;
-	bh=+IQkJbxJKVeiehYG2io9qLHwNWBgNDV216jk0VufML8=;
+	s=k20260515; t=1797624454;
+	bh=8Pf+U1qr9bhl/C1hEvZdvuH0zyFfVTLWFY7xZ0CfXGI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lurafdLmossnZbv0y7nQA+agTCisYjYd0wLqxcVeR3FL758ll35pjJVZ0R7Ka8weA
-	 b1k3GUko9awBpbyN5jmRyCK8mKpNYaDsLi/3GIn99enQP27VTu8yeNKyL/brzk084R
-	 1cYx5ZqF34sbikT3IkAXu0VVmiGW0GM/kL+wBpQX7fDMD0+PwRfYXXqnSUZ3wwzl+z
-	 tdpB7TiGNjFDPyncMk6oBNnZbq9fJqI11CC2o9x8e5iFyTJr6KOobhB8bKkSZdcFS1
-	 9NaCaDeslYQo4OsC0n72aOAKFrg3XNJRfyYVClG2+hIPe6ISXiC04dslX9b9wEc7eu
-	 v8DF/Pq9HY2DA==
-Message-ID: <sashiko-outbox-278616@kernel.org>
+	b=N2AMldeqGsfJAWh2VFIPRF04jo/8HVBrpR3Agdsc2O4yrVG9y3Fhnp3ukpImTg42Q
+	 I3ZrycO1oEItcjpeDZS+gB8VIhDuaIvsfbWmkc0jSU98j6gQpDyvBQ2gqHjlTpnmN0
+	 g9VM4lpeo7pbVPGLrOWw8w5d9A6uGgzXe/rxIa1TBGVmAVKwcbFFNUOS6bgUMjOLw6
+	 +quK7hqicvuNBoPkXoJ9jZxq5STu+sBII9osMbFjq9nS1yesHOHMcKsqXY632o1Lde
+	 aoSvTCw8uWViyBpzOO8K2AxvuAt+IDrejYXkY0d1d4TIMyM8oU859nCb1teNEniWbr
+	 KQVP3wU0W6UcA==
+Message-ID: <sashiko-outbox-278619@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 80/83] selftests/pipe: test the limits on the pipes
- of a user
+Subject: Re: [PATCH RFC 77/83] selftests/pipe: test page faults on the
+ memory used for pipe I/O
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +54,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-80-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-77-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-80-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-77-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,190 +68,241 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:07:10 +0000
+Date: Fri, 18 Dec 2026 20:07:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [Medium] selftests/pipe: hardcoded PIPE_PAGES ignores fs.pipe-max-size
-  clamping
-- [Medium] selftests/pipe: child-side FIXTURE_TEARDOWN leaves global
-  sysctls altered
-- [Medium] selftests/pipe: predictable /tmp opens as root allow
-  symlink/fchmod clobber
-- [Low] selftests/pipe: hardcoded TEST_UID 54321 assumes zero existing
-  host pipes
-- [Low] selftests/pipe: missing fchmod() on self->in fails under
-  restrictive umask
-- [Low] selftests/pipe: FIXTURE_SETUP(limits) misses sysctl write and
-  UID checks
-- [Low] selftests/pipe: write_limit() and getpagesize() duplicate
-  pipe_util.h
-- [Low] selftests/pipe: FIXTURE_SETUP(limits) leaks /tmp files on
-  assertion failure
+- [Medium] selftests/pipe: hardcoded NR_UPDATES fails watch_queue_loss()
+  on >4K pages
+- [Medium] selftests/pipe: unguarded F_SETPIPE_SZ fails unprivileged on
+  64 KiB pages
+- [Medium] selftests/pipe: SKIP() masks failure in
+  read_waiter_loses_tail_once()
+- [Medium] selftests/pipe: uffd race in write_faults_wake_reader() &
+  write_merge_whole()
+- [Low] selftests/pipe: watch_queue_loss() fails without
+  CONFIG_KEY_NOTIFICATIONS
+- [Low] selftests/pipe: duplicate wait_sigio() as got_sigio() in
+  pipe_fault.c
+- [Low] selftests/pipe: blocking userfaultfd defeats poll() timeout in
+  pipe_fault.c
+- [Low] selftests/pipe: stack test fails on STACK_GROWSUP and narrow
+  stack gaps
+- [Low] selftests/pipe: forked children can deadlock as orphans on
+  ASSERT failure
 --
 
-commit f0c3786d38f93d6c1a1600f31b1216a0780c1f73
+commit 8569f1bdb0f7a0d7df7cc2affce8e744dad1b2a0
 Author: Christian Brauner <brauner@kernel.org>
 
-selftests/pipe: test the limits on the pipes of a user
+selftests/pipe: test page faults on the memory used for pipe I/O
 
-This commit adds the pipe_user_limits selftest to verify that a task's
-internal splice pipe is not charged against fs.pipe-user-pages-hard or
-fs.pipe-user-pages-soft when splicing or calling sendfile() as an
-unprivileged user.
+Add a new pipe_fault selftest covering read(), write(), and vmsplice()
+on pipes with unfaulted, unmapped, read-only, or userfaultfd-stalled
+user memory, along with packet pipes and watch queues.
 
-> diff --git a/tools/testing/selftests/pipe/pipe_user_limits.c b/tools/test=
-ing/selftests/pipe/pipe_user_limits.c
+> diff --git a/tools/testing/selftests/pipe/pipe_fault.c b/tools/testing/se=
+lftests/pipe/pipe_fault.c
 > new file mode 100644
-> index 0000000000000..a05763e24f9b6
+> index 0000000000000..22d02e73327c6
 > --- /dev/null
-> +++ b/tools/testing/selftests/pipe/pipe_user_limits.c
-> @@ -0,0 +1,257 @@
+> +++ b/tools/testing/selftests/pipe/pipe_fault.c
 
 [ ... ]
 
-> +/* A user that has no pipes. */
-> +#define TEST_UID	54321
-
-[Severity: Low]
-Can this fail spuriously if UID 54321 already holds open pipes on the host?
-
-All three tests assume user->pipe_bufs starts at zero for TEST_UID, so any
-existing pipe owned by UID 54321 causes pipe() to fail with ENFILE in the
-hard-limit tests or breaks the F_GETPIPE_SZ assertions in soft_budget().
-Selecting an unused UID at runtime or checking for a zero baseline would
-avoid depending on an undocumented hardcoded UID.
-
-> +#define FILE_SIZE	100
-> +/* A pipe has 16 buffers, or 2 once its user is above the soft limit. */
-> +#define PIPE_PAGES	16
-> +#define PIPE_MIN_PAGES	2
+> +	for (i =3D 0; i < 4; i++) {
+> +		size =3D i < 2 ? def : 4 * def;
+> +		ASSERT_EQ(fcntl(self->wr, F_SETPIPE_SZ, size), size);
 
 [Severity: Medium]
-Does hardcoding PIPE_PAGES to 16 break when fs.pipe-max-size clamps
-unprivileged pipes below 16 pages?
+Can this F_SETPIPE_SZ call fail with EPERM when run unprivileged on
+kernels with 64 KiB pages?
 
-In fs/pipe.c:__alloc_pipe_info(), unprivileged pipes are clamped to
-pipe_max_size >> PAGE_SHIFT.  Because pipe_max_size defaults to 1 MiB
-regardless of page size, a CONFIG_PAGE_SIZE_256KB kernel clamps default
-pipes to 4 pages even with default sysctls (and the same happens on any
-architecture if fs.pipe-max-size is lowered).
-
-When pipes get fewer than 16 pages, hard_into_pipe() and soft_budget()
-fail, while hard_into_pipe_twice() and hard_between_files() leave headroom
-under the 16-page limit and can pass silently.  Deriving the effective
-default pipe page count from fs.pipe-max-size (or an initial unprivileged
-pipe's F_GETPIPE_SZ) and skipping if it cannot be distinguished from
-PIPE_MIN_PAGES would avoid this.
+On 64 KiB page systems the default pipe size is 1 MiB, which equals the
+default fs.pipe-max-size limit in pipe_set_size(), so growing the pipe
+to 4 * def (4 MiB) requires CAP_SYS_RESOURCE.  write_fresh_big() has the
+same unguarded F_SETPIPE_SZ of 64 * page_size.  Skipping on failure, as
+read_batches_let_waiters_sleep() already does, would avoid breaking
+unprivileged test runs on 64 KiB page targets.
 
 [ ... ]
 
-> +static int write_limit(const char *path, const char *val)
-> +{
-> +	ssize_t n;
-> +	int fd;
+> +	ASSERT_EQ(wait_asleep(pid), 0);
 > +
-> +	fd =3D open(path, O_WRONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +	n =3D write(fd, val, strlen(val));
-> +	close(fd);
-> +	return n =3D=3D (ssize_t)strlen(val) ? 0 : -1;
-> +}
+> +	ASSERT_EQ(kill(pid, SIGKILL), 0);
 
 [Severity: Low]
-Could this test include pipe_util.h and reuse write_file() instead of
-duplicating it as write_limit()?  The same header also provides page_size
-initialized via sysconf(_SC_PAGESIZE), which soft_budget() could use in
-place of getpagesize().
+If wait_asleep(pid) fails here, does the forked child remain alive and
+blocked forever on its own unresolved userfaultfd?
+
+A failed ASSERT_* aborts the test process with SIGABRT, and
+__wait_for_test() in kselftest_harness.h only kills the process group on
+timeout, so kill(pid, SIGKILL) is never reached.  The forked children in
+read_full_pipe() and read_signal_behind_fault() can similarly deadlock
+as orphans on parent assertion failures because they keep self->rd and
+self->wr open respectively.
 
 [ ... ]
 
-> +FIXTURE_SETUP(limits)
-> +{
-> +	char data[FILE_SIZE];
-> +	int fd;
-> +
-> +	if (geteuid())
-> +		SKIP(return, "needs root");
-> +	if (read_limit(HARD_LIMIT, self->hard, sizeof(self->hard)) ||
-> +	    read_limit(SOFT_LIMIT, self->soft, sizeof(self->soft)))
-> +		SKIP(return, "no pipe-user-pages limits");
-> +	self->saved =3D true;
+> +	uffd =3D syscall(SYS_userfaultfd, O_CLOEXEC);
+> +	if (uffd < 0 || ioctl(uffd, UFFDIO_API, &api))
+> +		SKIP(return, "no userfaultfd");
+
+[ ... ]
+
+> +	ASSERT_EQ(pthread_create(&writer, NULL, vmsplice_thread, &call), 0);
+> +	pfd.fd =3D uffd;
+> +	ASSERT_EQ(poll(&pfd, 1, 10000), 1);
+> +	ASSERT_EQ(read(uffd, &msg, sizeof(msg)), sizeof(msg));
 
 [Severity: Low]
-Should FIXTURE_SETUP(limits) also check write access to the sysctls and
-whether switching to TEST_UID works?
+Does opening uffd without O_NONBLOCK defeat the 10-second poll() timeout
+here?
 
-Both pipe-user-pages sysctls are mode 0644, so inside a container with
-read-only /proc/sys or an unprivileged user namespace where geteuid() is 0,
-read_limit() succeeds and the tests later fail on write_limit() with EACCES
-or EROFS instead of skipping.  Similarly, if TEST_UID is unmapped or
-setgroups is denied in a user namespace, as_user() exits with 100 and fails
-the test instead of skipping.
+userfaultfd_poll() returns EPOLLERR immediately whenever O_NONBLOCK is
+not set, and pfd.revents is not checked for POLLIN, so poll() returns 1
+right away and falls into an unbounded blocking read().  stall_range()
+and release_fault() have the same issue across their callers; adding
+O_NONBLOCK to stall_range() would also require read_signal_behind_fault()
+to poll before calling read(uffd, ...).
 
+[ ... ]
+
+> +	ASSERT_EQ(pthread_create(&writer, NULL, write_thread, &call), 0);
 > +
-> +	snprintf(self->in, sizeof(self->in), "/tmp/pipe_user_limits.in.%d", get=
-pid());
-> +	snprintf(self->out, sizeof(self->out), "/tmp/pipe_user_limits.out.%d", =
-getpid());
-> +	memset(data, 'l', sizeof(data));
-> +	fd =3D open(self->in, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-> +	ASSERT_GE(fd, 0);
-> +	ASSERT_EQ(write(fd, data, sizeof(data)), sizeof(data));
-> +	close(fd);
-> +	fd =3D open(self->out, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-> +	ASSERT_GE(fd, 0);
-> +	ASSERT_EQ(fchmod(fd, 0666), 0);
-> +	close(fd);
+> +	/*
+> +	 * The reader empties the pipe and sleeps. A kernel that takes the
+> +	 * fault with the pipe locked keeps it out until the write is done.
+> +	 */
+> +	drain.want =3D (slots + 1) * page_size;
+> +	ASSERT_EQ(pthread_create(&reader, NULL, drain_thread, &drain), 0);
 
 [Severity: Medium]
-Are these predictable /tmp opens as root safe against symlink attacks?
+Can reader drain the pipe before writer enters anon_pipe_write(),
+allowing this test to pass without exercising the two-iteration wakeup
+path?
 
-With upstream's default fs.protected_symlinks =3D 0, a local user can
-pre-create /tmp/pipe_user_limits.out.<pid> as a symlink to a root-owned
-file, causing root to truncate it and make it world-writable via
-fchmod(fd, 0666).  Creating a private directory with mkdtemp() (as the
-sibling pipe selftests do) and avoiding mode 0666, for example by
-fchown()ing self->out to TEST_UID with mode 0600, would close this.
+Nothing waits for writer to hit its first userfaultfd fault before
+spawning reader:
 
-[Severity: Low]
-Does self->in also need fchmod(fd, 0644) to work under a restrictive umask?
+writer                            reader
+                                  drain_thread()
+                                    read() empties slots - 1 pages
+anon_pipe_write()
+  anon_pipe_write_reserve()
+    pipe_free_slots() >=3D 2        <-- reserves both pages in one batch
 
-Under a umask like 0027 or 0077, open(self->in, ..., 0644) creates a
-root-owned 0640 or 0600 file, so open(in, O_RDONLY) as TEST_UID fails with
-EACCES in all three tests.
+Both pages are then faulted and committed together and reader is woken
+once, so regressions in multi-iteration write wakeups go undetected.
+write_merge_whole() has a similar race with its fixed 100 ms usleep():
+if reader drains the pipe first, anon_pipe_write() sees an empty pipe
+and skips the merge-with-fault path while still passing.  Polling uffd
+for POLLIN before starting reader, as write_room_kept() does, avoids
+both races.
 
-[Severity: Low]
-Will the /tmp files leak if one of the ASSERT_* checks in
-FIXTURE_SETUP(limits) fails?
+[ ... ]
 
-kselftest_harness.h keeps no_teardown set until FIXTURE_SETUP returns, so a
-failure on write(), the second open(), or fchmod() aborts without running
-FIXTURE_TEARDOWN(limits), leaving self->in or self->out behind on disk.
-
-> +}
-> +
-> +FIXTURE_TEARDOWN(limits)
+> +static bool got_sigio(int ms)
 > +{
-> +	if (!self->saved)
-> +		return;
-> +	write_limit(HARD_LIMIT, self->hard);
-> +	write_limit(SOFT_LIMIT, self->soft);
-> +	unlink(self->in);
-> +	unlink(self->out);
+> +	struct timespec ts =3D {
+> +		.tv_sec =3D ms / 1000,
+> +		.tv_nsec =3D (ms % 1000) * 1000000L,
+> +	};
+> +	sigset_t set;
+> +
+> +	sigemptyset(&set);
+> +	sigaddset(&set, SIGIO);
+> +	return sigtimedwait(&set, NULL, &ts) =3D=3D SIGIO;
 > +}
+
+[Severity: Low]
+Can this reuse wait_sigio() from pipe_util.h instead of duplicating the
+sigtimedwait() logic?
+
+[ ... ]
+
+> +	EXPECT_EQ(row[0].buf[0], 'a');
+> +	if (row[1].buf[0] !=3D 'b')
+> +		SKIP(return, "the waiter got to the tail first");
 
 [Severity: Medium]
-Should this use FIXTURE_TEARDOWN_PARENT(limits) so host-wide sysctls are
-still restored if the test child dies from a signal?
+Can SKIP() here mask a real failure from EXPECT_EQ(row[0].buf[0], 'a')?
 
-With FIXTURE_TEARDOWN, teardown runs only inside the test child.  If the
-child is killed by a signal after modifying the sysctls, the parent skips
-teardown and leaves fs.pipe-user-pages-hard at 16 pages (causing host-wide
-ENFILE for unprivileged users) or at 0 (disabling the limit), along with
-the /tmp files.
+If waiter erroneously consumes page 'a' so row[0] gets 'b' and row[1]
+gets 'c', EXPECT_EQ() records KSFT_FAIL and continues, and SKIP() then
+unconditionally overwrites _metadata->exit_code with KSFT_SKIP.  Using
+ASSERT_EQ(row[0].buf[0], 'a') would preserve the failure.
+
+[ ... ]
+
+> +static char *below_stack(void)
+> +{
+> +	unsigned long start, below, gap =3D 256UL << 10;
+> +	struct rlimit rl;
+> +
+> +	if (stack_bounds(&start, &below) || getrlimit(RLIMIT_STACK, &rl))
+> +		return NULL;
+> +	/* Stay clear of the limit and of whatever is mapped below. */
+> +	if (rl.rlim_cur !=3D RLIM_INFINITY && rl.rlim_cur < (8UL << 20))
+> +		return NULL;
+> +	if (start - below < (64UL << 20))
+> +		return NULL;
+> +	return (char *)(start - gap);
+> +}
+
+[ ... ]
+
+> +	p =3D below_stack();
+> +	ASSERT_NE(p, NULL);
+
+[Severity: Low]
+Does below_stack() fail with EFAULT on CONFIG_STACK_GROWSUP
+architectures like PA-RISC?
+
+It unconditionally returns start - gap below the [stack] VMA, where
+vma_expand_down() always returns -EFAULT when the stack grows upward.
+
+In addition, TEST_F(fault, stack) calls below_stack() three times while
+growing the stack downward by 256 KiB each time, but only skips on NULL
+for the first call.  If the initial gap is just over 64 MiB, the second
+or third call returns NULL and fails ASSERT_NE(p, NULL) instead of
+skipping.
+
+[ ... ]
+
+> +#define NR_UPDATES	40
+
+[ ... ]
+
+> +	/* Space for less than what is going to happen. */
+> +	ASSERT_EQ(ioctl(p[0], IOC_WATCH_QUEUE_SET_SIZE, 8), 0);
+
+[Severity: Medium]
+Does hardcoding NR_UPDATES to 40 cause watch_queue_loss() to fail on
+kernels with PAGE_SIZE > 4096?
+
+watch_queue_set_size() rounds nr_notes up to a full page of
+PAGE_SIZE / 128 notes (64 on 8 KiB pages, 128 on 16 KiB, 512 on 64 KiB).
+All 40 updates then fit without overflowing, so seen equals NR_UPDATES,
+lost stays 0, and the final assertions fail.  Scaling the update count
+with page_size / 128 (for example, page_size / 128 + 8) would trigger
+overflow on any page size.
+
+> +	key =3D syscall(SYS_add_key, "user", "pipe_fault", "x", 1,
+> +		      KEY_SPEC_PROCESS_KEYRING);
+> +	if (key < 0)
+> +		SKIP(return, "no keys");
+> +	ASSERT_EQ(syscall(SYS_keyctl, KEYCTL_WATCH_KEY, key, p[0], 1), 0);
+
+[Severity: Low]
+Should this skip when KEYCTL_WATCH_KEY fails with EOPNOTSUPP instead of
+asserting?
+
+When CONFIG_WATCH_QUEUE and CONFIG_KEYS are enabled but
+CONFIG_KEY_NOTIFICATIONS is disabled, pipe2() and add_key() succeed
+while keyctl_watch_key() returns -EOPNOTSUPP, causing the test to fail
+instead of skipping with a reason string.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D80
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D77
