@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622511;
-	b=ViwQzNddS90rX/5Qyy3UKSLEA7dhErKsx0HxEapkkWGMXaVGsHYcq+XHke6PmEwsxsD5
-	 3YEeNEHGgc/zqhdt+c8qmCwCLfKr+824cWh59/1+hUnmkjLxc8BDyJhxAMUGPuEgOrZ1+
-	 uc0okBr5eAQfF9hF4kQ+fBAX0bwDMw+uJyN0S9iG4+We/agEEtj3cBqsQ30FrjNGy9Jt1
-	 bR+459Ysfo631IpFTVDKUlfbxasvL3//sEqKRHSI7WuW9h7fae8+9ttYbByfi5HOV297T
-	 1oNSo+vCkzT/nswaSOhQsSy/AlzWHdcMt1Pk0ax5WgTz67wsZZBaKCnIf3njcDlffhQ==
+	t=1797622624;
+	b=FNO1oSLXkFDffDsiCjGccygh7cEddUTS4yjdOowscKc5wbCvt88G5AZstwlx7XObfldY
+	 PfHex87Tfx+nBKGMHgUkx99TPkaIorOdr3Jfe/nJPBXFq6Zo/GQjSFL4kgD0ybOFcHAO9
+	 gxyXpF++mRpYMemKVBzzfTGf+jgHGILlmQ4XbFu+ioy95QYIRLIn+3FXTxIARG00OENYi
+	 JF6zHeVg7SEt/6pKQ+EhLKafhfmAzseO6JD8AuVLuZmuXU3fKjaYIFe0KfvnQeX0U4h45
+	 EOD4zKpBYjTb5ZVLxQmwogstFHHPmy/JlSlkSrozNwh1nEb9TXoZKaOJK7ce1ApF9Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622624;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HjrNao48yuUUG+DKR2wqfYpHZALJMaZR9ezw5qoVcN0=;
-	b=Q173IpCrU/ZhBJCQpLF3KsrJllTmvJ4PaHOf4KfIOdEuYcJlvlSV9li2V+zXaAZODWN6
-	 DJh7DOIdjHHs+Qi0+V35aC0qY6z5kWr27JbNGPqkxUJcAXb//AdNfJim4W+iVvP+huJOU
-	 W3YtketlhFQW1XiOqWOgXWwHsYub01WsFFuQZ1frYJai6RLfFzY3rqHo65BlVzRQjkt4o
-	 rKu6rwVxIzVAuAVto0uGRJAIcVcLkhiBYmPET5E6BHxcVwbxuA8/K48/f3ZdPcjkWjwAj
-	 AuOST6aQLZGY0GvakShTiQ6h0GvsP5hUOzgv0Y9qlqYBy3T1aGh3vUVeedEEBoNU0hQ==
+	bh=6878yhs/Zd9hp/1S+cmqrkW2aPBj1XQJkbWM2xlk3sU=;
+	b=xmFuNb1zieXivbETth5p+pVMD7Aec69HWlF133i10XdNm+Q14pWvtAVH62xyh6ep+Th+
+	 MW16jjspcYOAO0XrUC0ZF5g2bC0sIsQar6szLl5t6bGGlKR79ggKpbePYDE2Xf0KGrhxc
+	 VxenXA53Y1BS0RRLsL0gB4MfwDpiU5DIykiaWEIDJ15/3MbXo10Wo4phb+VYj/wmUwTbk
+	 qgsyWgiBX5CNdquIFe1lcskbkOfAYkyCWgM6NGcCGkKmhbsuf1+VRr5Tw0e5tehDiEbSa
+	 w0sIrKDwF8iJngVIWx/PxMyFqoxhDqwC6Q7DGqbDbADqUFjBkvEeRY0n7z/ZLRYocVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBEPEJaz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3WFjUke;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65609606A32D;
-	Fri, 18 Dec 2026 19:35:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CB6606A32D;
+	Fri, 18 Dec 2026 19:37:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBEPEJaz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6FDC1F000D9;
-	Fri, 18 Dec 2026 19:35:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3WFjUke
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2CDC1F000D9;
+	Fri, 18 Dec 2026 19:37:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622510;
-	bh=HjrNao48yuUUG+DKR2wqfYpHZALJMaZR9ezw5qoVcN0=;
+	s=k20260515; t=1797622623;
+	bh=6878yhs/Zd9hp/1S+cmqrkW2aPBj1XQJkbWM2xlk3sU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RBEPEJaz5TF7+hpx3U+HR5ppXlqZXJuv2QPPSoaBhKNlgN7HaQ8qzRfuqeVjNgbml
-	 RUA1c5wwOmmnpSG965qfftr0upHCFS/BPYcF++i9zTuZRNJoPYbstfigVstTjMqFeH
-	 9Ux/6uxBpcaWn0uplTDlyy3bLkbxZxdNrSmcar6rB2Kkjv75ufLGbxOC+9t0VGBp6D
-	 DVC7V2McagD0GkA/Wdg8zszvzS1umkSohAKx+gM9PVre41CFNIPPeryAoLTMTMHkRd
-	 IEJGDGx+Tbbsrvdc+53ahQ7Z6hMRnIwcRsKkEuz8zuJYBx6fjEROYIoaPBnz19uiQi
-	 XdZVoez4zvSAQ==
-Message-ID: <sashiko-outbox-278531@kernel.org>
+	b=Y3WFjUke60HpPrPj5hQqQxiU7JIutsgr5z9oqy4RehaSBBOfddah0jwPQgaZLUqhX
+	 JxjIEJG87MU/sYXEe9QIfS82MQVLopaWH+eTs7sqtBdY9T+125fa1+Ae8ZSUn3nX9F
+	 mNkCUvEFOo3fV7nPrcLVKgMjPh5BAFCMBsQNYguigdMP76W/bDByMbDmxc3NYtxVXk
+	 94pFnp0qIyKtOHQIgkbFioN0cf6B2abJvebDqLfUE4eTCsxV/+aIrldW5JUjV9hz8u
+	 pS+UkqWfQ6ynULHTXOjfMk+NF0KKdpdytccRpI4PcQOvj1RXgA38ybA5r5RJ7aaXK1
+	 Xx566HNtCdQWw==
+Message-ID: <sashiko-outbox-278536@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 13/83] pipe: don't request a full page when less is
- left to copy
+Subject: Re: [PATCH RFC 08/83] pipe: add pipe_is_{empty,full}_lockless()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +53,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-13-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-8-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-13-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-8-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,75 +67,73 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:35:09 +0000
+Date: Fri, 18 Dec 2026 19:37:02 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] pipe: anon_pipe_write() works around copy_page_from_iter() loop
-  exit
+- [Low] pipe: pipe_readable() and pipe_writable() duplicate new lockless
+  helpers
 --
 
-commit 6f4818fd96cd44e6ad2df6ce63f7afee33a81129
+commit 5514917e790634511e6b96bb9aa4c418f4cc26b6
 Author: Christian Brauner <brauner@kernel.org>
 
-pipe: don't request a full page when less is left to copy
+pipe: add pipe_is_{empty,full}_lockless()
 
-This commit clamps the byte count passed to copy_page_from_iter() in
-anon_pipe_write() to min_t(size_t, PAGE_SIZE, iov_iter_count(from)) so it
-does not trigger a redundant second loop iteration when fewer than
-PAGE_SIZE bytes remain.
+This commit adds pipe_is_empty_lockless() and pipe_is_full_lockless() to
+atomically read pipe head and tail without holding the pipe lock, and
+uses them in ipipe_prep() and opipe_prep().
 
-> diff --git a/fs/pipe.c b/fs/pipe.c
-> index d0903aa16a840..1517cc492381c 100644
-> --- a/fs/pipe.c
-> +++ b/fs/pipe.c
-> @@ -543,6 +543,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *=
-from)
->  		if (!pipe_full(head, pipe->tail, pipe->max_usage)) {
->  			struct pipe_buffer *buf;
->  			struct page *page;
-> +			size_t len;
->  			int copied;
+> diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+> index 95f6236c5c5b9..e56d8f264c15d 100644
+> --- a/include/linux/pipe_fs_i.h
+> +++ b/include/linux/pipe_fs_i.h
+> @@ -213,6 +213,32 @@ static inline bool pipe_is_empty(const struct pipe_i=
+node_info *pipe)
+>  	return pipe_empty(pipe->head, pipe->tail);
+>  }
 > =20
->  			page =3D anon_pipe_get_page(pipe);
-> @@ -552,7 +553,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *=
-from)
->  				break;
->  			}
-> =20
-> -			copied =3D copy_page_from_iter(page, 0, PAGE_SIZE, from);
-> +			len =3D min_t(size_t, PAGE_SIZE, iov_iter_count(from));
-> +			copied =3D copy_page_from_iter(page, 0, len, from);
+> +/**
+> + * pipe_is_empty_lockless - Check if the pipe is empty without the pipe =
+lock
+> + * @pipe: the pipe
+> + *
+> + * Head and tail are read in one go. The answer may be stale.
+> + */
+> +static inline bool pipe_is_empty_lockless(const struct pipe_inode_info *=
+pipe)
+> +{
+> +	union pipe_index idx =3D { .head_tail =3D READ_ONCE(pipe->head_tail) };
+> +
+> +	return pipe_empty(idx.head, idx.tail);
+> +}
+> +
+> +/**
+> + * pipe_is_full_lockless - Check if the pipe is full without the pipe lo=
+ck
+> + * @pipe: the pipe
+> + *
+> + * See pipe_is_empty_lockless().
+> + */
+> +static inline bool pipe_is_full_lockless(const struct pipe_inode_info *p=
+ipe)
+> +{
+> +	union pipe_index idx =3D { .head_tail =3D READ_ONCE(pipe->head_tail) };
+> +
+> +	return pipe_full(idx.head, idx.tail, READ_ONCE(pipe->max_usage));
+> +}
 
 [Severity: Low]
-Should this redundant loop iteration be fixed in copy_page_from_iter()
-instead of working around it in anon_pipe_write()?
+Can pipe_readable() and pipe_writable() in fs/pipe.c be converted to use
+pipe_is_empty_lockless() and pipe_is_full_lockless()?
 
-copy_page_from_iter() overwrites the requested chunk size with the return
-value of _copy_from_iter() and only breaks on !bytes || !n:
-
-lib/iov_iter.c:copy_page_from_iter() {
-	...
-		size_t n =3D min(bytes, (size_t)PAGE_SIZE - offset);
-		n =3D _copy_from_iter(kaddr + offset, n, i);
-		kunmap_local(kaddr);
-		res +=3D n;
-		bytes -=3D n;
-		if (!bytes || !n)
-			break;
-	...
-}
-
-Whenever _copy_from_iter() returns fewer bytes than requested, whether
-because the iterator is exhausted or because of a partial fault, both
-bytes and n remain non-zero and force a second kmap_local_page() and
-_copy_from_iter() call.
-
-Preserving the requested chunk size and breaking on !bytes || n !=3D wanted
-avoids adding min_t() overhead to every full page in anon_pipe_write(),
-drops the extra iteration on partial faults, and also fixes other callers
-passing PAGE_SIZE directly such as fuse_do_ioctl().
+Both currently open-code the same READ_ONCE(pipe->head_tail) and
+pipe_empty()/pipe_full() checks.  A later patch in this series, commit
+"pipe: let a splice reserve slots in a pipe", converts pipe_writable() to
+pipe_is_full_lockless(), while pipe_readable() remains open-coded even
+though it can call !pipe_is_empty_lockless(pipe) ||
+!READ_ONCE(pipe->writers) directly.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D13
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D8
