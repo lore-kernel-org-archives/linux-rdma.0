@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624475;
-	b=kJYIJ4HGgV8Yn5aMcYsaGgLY+QhfAE+jJmO1o9pltg4RJLy2d8LVhduXB9iFBt+olUny
-	 UaaVKPF3C0yBZLQuYWm5qpqUXusHIAITWv4Go4NQbemx8/krdCqu5hO/W+D25x3HmT/ur
-	 KNqpXTE45tanznoSED0+b0dLDCjl97PITrCPP0wahdK97ewKwBe2Odf2OoXOnsizvVwsm
-	 GPVyeGJPDOTIuNCLJ7IICAzc/JhG7vVSBFu7m2rk/U1KLWxyMpyAofKDGaNd+uBPvVhro
-	 D2fOz9oH8hQHYwIl/HJDImhpbQtJPmE594tiS9cJkTqu2hAuA7kSzEROl4xtFr/w3vA==
+	t=1797624592;
+	b=QfxyydI1eqmNwUWVOR2BOJybAGOKt8z7w+A4fBCQsecA89JUm1oKUai7G5lJ0doOOxIg
+	 ZbSMZPmDuKgJJLkQr4aRlvB4Ke3eCeja6R/tvz40E0jni+Xv8k2dJ3BmYbpyGiKt13ntU
+	 aurFUBTbCuL+7ASPoXZnHiLRgYb1zv88zhn65ccX7jR8BesujGP0Zb4+HDNMBpvSCwlb9
+	 Wslgc4An2dGXTtBKPSPnLyC4rDYhtaHSJxhy8nzjq5OCZFNgVx5iwTldG+X2rDS3EBMEx
+	 ZR27EeWGaLah9P6IBX5wMKoK1tE4mxy4dy4hyytfbzAJ8Un7r+/ZukpaGQjClevO3kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624592;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ScbQ8ydRmSBZwqCe3cSPGAgZRrs7n4Z6kKTeJRUjstU=;
-	b=f+5m2tf7GzEWc4JwEHz5RHK6sgFDyNP07OBZMrvmApQdBIMZrP5nv21uGnEpzZk32rkx
-	 DytSfLjTH75g0iZYex+Os8oe/F+M1fFr+0S9OT1a/xXT2zr+FKL3EzYp+OI0O+I9odsSA
-	 2ctVZqFXCsFBLFH6Rvg73X7OtkgGFmD3xzdnJaIfccfeH6QnqX+UYr/+r1qvMp2sSwqfP
-	 /GnQpxnLX3AR/LIZwxaAboSt/sx1dKKnT+Mt5Owh7y3rtcI7mrlrLxtEYAcNfgFk1I7pK
-	 pUfhV/Sb+dHMflifB4g2ny8D5F38yRBgRcYfcmJcvFggRItOeWbq179j8t3osH79sJg==
+	bh=ixl2DHc1OAusJh2ghKFa/WazPbEMYzUgPqOvzJHM/oQ=;
+	b=XDWvlQZYrPWxD6ccF7fPuyOnZK368uMbFRrUgTs0jE8g3hrpOUMtIZbh7FqIeh+RD2E1
+	 sDuoNkihZBEdUQ1OQ8r3mZFxgrYEknKNEE6PPIModdGQvstriYUQevtcwLi2BiuG854mf
+	 AVnpfac/NmEvI3HxFm5Xb/YOKaqMrJ9OWLFnVXXypCwKxPykBVDZr77vknUKkw9Dncxsm
+	 uCRw8WLs417xO8XSplavxprE+HtNMU+Fi6Z9/wwo55yHG6/iLhEutwrmBV51g1sOWMcM8
+	 z4Uj0PFNkcRGaGAsCFj/P9DlSpcNJ2rLv8zkxzMJj7rRvbsEJlJUZ8eWIyOcnjc10iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIAYg6sU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UOisf5FW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546B0606A32E;
-	Fri, 18 Dec 2026 20:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD35606A32D;
+	Fri, 18 Dec 2026 20:09:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIAYg6sU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11CA01F000D9;
-	Fri, 18 Dec 2026 20:07:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UOisf5FW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 948881F000DA;
+	Fri, 18 Dec 2026 20:09:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624474;
-	bh=ScbQ8ydRmSBZwqCe3cSPGAgZRrs7n4Z6kKTeJRUjstU=;
+	s=k20260515; t=1797624592;
+	bh=ixl2DHc1OAusJh2ghKFa/WazPbEMYzUgPqOvzJHM/oQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cIAYg6sU5mSf9tzR7DPej/Gsp6/dfz021lIYyKrzxDnDY32HKrmy+kP5/xTo15qIH
-	 qfy/7/7nsBcr3Fwq3Whr2IZtJFY7l1PP8fnxpCGBNbucfmjzoGVB07VSNkU5IPpQIQ
-	 ccnsU34zkiv/4OIb/cn0bDTYHdHxnkZ1USYBIjeG2rd81xhJvWqzefrKwO/mvdfkD+
-	 JDknojOLpZuJndyemZfpOa379GRJwuGtyicKQxf8Q3DkWJ3VY89D9YsHXY/NLL1F4g
-	 o2TzBdu9UOytYacOl0wJwJ9RVZh6VPwnj05xfvfirD73+1AqgDGh9coAonCe0IlOJj
-	 Kh9bNlQZTRiuw==
-Message-ID: <sashiko-outbox-278620@kernel.org>
+	b=UOisf5FWcv+IzTVCtK6B9XnMddZZF0SaeB9tOZ8l9A4ybs4HJWxdCCTnr+S6SOZPQ
+	 A7yf+ulZZPm8gQDj+6+wXeniADF0GpA9I1BayonkI6neN1p57FZadVsvtdQpvU7G3V
+	 5TTBJFftfqemsdYG1VP7CgT8Uge0ATrWVCQT8E5QERnVcSrx/BAZCPxzIfCwtXip0v
+	 0ibxIEeOvI+bOYcREkrtIIVEKPMLTXlbrdaQT1XRfE0Fuq5XwlaUm/B2luT/cfDapI
+	 MUNjI2aPAprwXhJZLSrANVVzydVM4FjfsApLChNDxiQAznwkBjh5HAACuf3ysaoVtT
+	 MZgjMsT35IVRQ==
+Message-ID: <sashiko-outbox-278621@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 78/83] selftests/pipe: test data integrity with
- concurrent users
+Subject: Re: [PATCH RFC 83/83] selftests/pipe: test a write() whose page
+ allocations fail
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +54,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-78-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-83-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-78-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-83-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,255 +68,272 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:07:53 +0000
+Date: Fri, 18 Dec 2026 20:09:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] selftests/pipe: start_resizer() leaks infinite-loop child on
-  ASSERT failure
-- [Low] selftests/pipe: missing SKIP() for optional config prerequisites
-  in pipe_integrity
-- [Low] selftests/pipe: start_resizer() leaves fds 1 and 2 open in
-  close_range()
-- [Low] selftests/pipe: resizer holds write end open causing error-path
-  hang
-- [Low] selftests/pipe: contended.fill spins forever on early filler
-  exit
-- [Low] selftests/pipe: resizer holds read end open causing write hang
-- [Low] selftests/pipe: splice_chain feeder leaks open socketpair
-  descriptors
-- [Low] selftests/pipe: missing settings file caps pipe_integrity at 45s
-  timeout
-- [Low] selftests/pipe: stream setup allocates unused 16 MiB memfd for
-  anon tests
+- [Medium] selftests/pipe: reused pipe deadlock after short write in
+  write_whole()
+- [Medium] selftests/pipe: probability restored before times/space in
+  alloc_fail teardown
+- [Medium] selftests/pipe: write deadlock in stream_in_order() if
+  stream_reader() exits
+- [Low] selftests/pipe: duplicate pipe_util.h and pipe_hold.c helpers
+- [Low] selftests/pipe: incomplete fail_page_alloc setup isolation in
+  pipe_alloc_fail
+- [Low] selftests/pipe: global fail_page_alloc knobs leak on setup fail
+  or child crash
+- [Low] selftests/pipe: knob_read() probes debugfs read-only before
+  write assert
 --
 
-commit b49edf158452aa12bd97d2680cd75d99b13a6252
+commit f2e091a08f10eb82a0690d24c40e8dad0f62003b
 Author: Christian Brauner <brauner@kernel.org>
 
-selftests/pipe: test data integrity with concurrent users
+selftests/pipe: test a write() whose page allocations fail
 
-This commit adds the pipe_integrity selftest to verify that data sent
-through a pipe arrives once, complete, and in order under concurrent
-readers, writers, splice/vmsplice users, page faults, and pipe resizing.
+This commit adds the pipe_alloc_fail selftest, which uses fail_page_alloc
+fault injection to fail non-sleeping page allocations during pipe write()
+and verify stream ordering, whole-write visibility, and tail-buffer
+merging.
 
-> diff --git a/tools/testing/selftests/pipe/pipe_integrity.c b/tools/testin=
-g/selftests/pipe/pipe_integrity.c
+> diff --git a/tools/testing/selftests/pipe/pipe_alloc_fail.c b/tools/testi=
+ng/selftests/pipe/pipe_alloc_fail.c
 > new file mode 100644
-> index 0000000000000..ff4715729f371
+> index 0000000000000..0960acb7adca5
 > --- /dev/null
-> +++ b/tools/testing/selftests/pipe/pipe_integrity.c
+> +++ b/tools/testing/selftests/pipe/pipe_alloc_fail.c
 
 [ ... ]
 
-> +/* Keep changing the size of the pipe until killed. */
-> +static pid_t start_resizer(int fd)
+> +static int knob_write(const char *name, const char *val)
 > +{
-> +	static const int sizes[] =3D { 1 << 16, 1 << 20, 1 << 17, 1 << 18 };
-> +	unsigned int i =3D 0;
-> +	pid_t pid;
+> +	char path[128];
+> +	ssize_t n;
+> +	int fd;
 > +
-> +	pid =3D fork();
-> +	if (pid)
-> +		return pid;
-> +	/* Hold on to nothing else. Others wait for EOF on what we inherited. */
-> +	if (dup2(fd, 0) < 0 || syscall(SYS_close_range, 3, ~0U, 0))
-> +		_exit(1);
+> +	snprintf(path, sizeof(path), KNOBS "%s", name);
+> +	fd =3D open(path, O_WRONLY);
+> +	if (fd < 0)
+> +		return -1;
+> +	n =3D write(fd, val, strlen(val));
+> +	close(fd);
+> +	return n =3D=3D (ssize_t)strlen(val) ? 0 : -1;
+> +}
+
+[ ... ]
+
+> +static int make_me_fail(int on)
+> +{
+> +	int fd, ret;
+> +
+> +	fd =3D open("/proc/thread-self/make-it-fail", O_WRONLY);
+> +	if (fd < 0)
+> +		return -1;
+> +	ret =3D write(fd, on ? "1" : "0", 1) =3D=3D 1 ? 0 : -1;
+> +	close(fd);
+> +	return ret;
+> +}
 
 [Severity: Low]
-Should close_range start at fd 1 instead of 3 here?  The resizer only uses
-fd 0, and if the test is invoked with stdin and stderr closed, pipe() in
-two_readers can assign p[1] to fd 2, leaving the write end pinned open in
-the resizer so the readers never see EOF.
+Can knob_write() and make_me_fail() reuse write_file() from pipe_util.h?
+pipe_util.h is already included here and implements the same open, write,
+close, and length check.
 
-> +	for (;;) {
-> +		/* Fails if what is in the pipe doesn't fit which is fine. */
-> +		fcntl(0, F_SETPIPE_SZ, sizes[i++ % ARRAY_SIZE(sizes)]);
-> +		usleep(500);
+Similarly, write_merges() can use set_nonblock() from pipe_util.h instead
+of fcntl(p[1], F_SETFL, O_NONBLOCK).  stream_fill(), struct sampler, and
+fionread_sampler() are also copied verbatim from pipe_hold.c, and
+write_whole() / write_merges() closely mirror write_past_pool_whole() /
+write_past_pool_merges() there; factoring the shared helpers into
+pipe_util.h or adding these as variants in pipe_hold.c would avoid the
+duplication.
+
+[ ... ]
+
+> +FIXTURE_SETUP(alloc_fail)
+> +{
+> +	char times[32];
+> +	unsigned int i;
+> +
+> +	/*
+> +	 * A write() copies up to 64 KiB with the pipe locked. The pool has
+> +	 * enough pages for that, unless they are small.
+> +	 */
+> +	if (page_size > 4096)
+> +		SKIP(return, "the pool has every page that is needed with the pipe loc=
+ked");
+> +	for (i =3D 0; i < NR_KNOBS; i++) {
+> +		if (knob_read(knobs[i], self->old[i], sizeof(self->old[i])))
+> +			SKIP(return, "no " KNOBS "%s", knobs[i]);
 > +	}
+> +	if (make_me_fail(0))
+> +		SKIP(return, "no /proc/thread-self/make-it-fail");
+
+[Severity: Low]
+Will this fail instead of skipping when /sys/kernel/debug is mounted
+read-only or writes are denied by an LSM?
+
+knob_read() opens the debugfs files with O_RDONLY, which succeeds on a
+read-only mount, so setup passes the probe and then hits ASSERT_EQ on the
+first knob_write() instead of calling SKIP().  Probing the knobs with
+O_RDWR (or checking write access before arming) would keep this a skip.
+
+> +	snprintf(times, sizeof(times), "%ld", FAIL_TIMES);
+> +	self->armed =3D 1;
+> +	/*
+> +	 * Only fail allocations of tasks that request it and only allocations
+> +	 * that must not sleep. The pages of a pipe are single highmem pages.
+> +	 * Both are left alone by default.
+> +	 */
+> +	ASSERT_EQ(knob_write("task-filter", "Y"), 0);
+> +	ASSERT_EQ(knob_write("ignore-gfp-wait", "Y"), 0);
+> +	ASSERT_EQ(knob_write("ignore-gfp-highmem", "N"), 0);
+> +	ASSERT_EQ(knob_write("min-order", "0"), 0);
+> +	ASSERT_EQ(knob_write("interval", "1"), 0);
+> +	ASSERT_EQ(knob_write("space", "0"), 0);
+> +	ASSERT_EQ(knob_write("verbose", "0"), 0);
+> +	ASSERT_EQ(knob_write("times", times), 0);
+> +	ASSERT_EQ(knob_write("probability", variant->probability), 0);
+> +}
+
+[Severity: Low]
+Should setup write probability=3D0 before modifying the other fail_page_all=
+oc
+knobs?  If fail_page_alloc already had a non-zero probability, updating
+ignore-gfp-highmem, min-order, interval, space, and times first transiently
+runs with a mixed old-probability and new-parameter configuration.
+
+Also, when CONFIG_FAULT_INJECTION_STACKTRACE_FILTER is enabled,
+fail_page_alloc exposes stacktrace-depth, require-start, require-end,
+reject-start, and reject-end.  If any pre-existing stacktrace filter is
+set, fault injection will be suppressed during the test unless those knobs
+are saved, cleared, and restored when present.
+
+> +FIXTURE_TEARDOWN(alloc_fail)
+> +{
+> +	unsigned int i;
+> +
+> +	if (!self->armed)
+> +		return;
+
+[Severity: Low]
+Does setting self->armed =3D 1 before the ASSERT_EQ(knob_write(...), 0) cal=
+ls
+actually restore modified knobs if setup fails mid-way?
+
+In kselftest_harness.h, __TEST_F_IMPL keeps *_metadata->no_teardown =3D true
+until fixture_name##_setup() returns, so an ASSERT_EQ failure during setup
+skips alloc_fail_teardown() and leaves earlier knobs modified.  Using
+FIXTURE_TEARDOWN_PARENT(alloc_fail) would also restore the global
+fail_page_alloc knobs from the parent wrapper if the test child dies from a
+signal after setup completes.
+
+> +	make_me_fail(0);
+> +	/* The probability first so nothing fails while the rest is put back. */
+> +	knob_write("probability", "0");
+> +	for (i =3D 0; i < NR_KNOBS; i++)
+> +		knob_write(knobs[i], self->old[i]);
 > +}
 
 [Severity: Medium]
-Does this leak an infinite-loop child process whenever an ASSERT_* fails
-after start_resizer()?
+Can restoring knobs[] in declaration order re-arm system-wide page
+allocation failures before times and space are put back?
 
-In kselftest_harness.h, __wait_for_test() only kills the process group on
-timeout, not when a test child aborts via ASSERT_*.  Since resizer is a
-local variable with no teardown cleanup, an assertion failure in
-atomic.many_writers, two_readers, or splice_chain orphans it permanently.
-
-The orphaned resizer keeps stdout, stderr, and the pipe open, which can
-hang test runners waiting for output EOF.  Setting PR_SET_PDEATHSIG with a
-getppid() check (or tracking resizer in fixture teardown) would prevent
-this.
+In knobs[], probability sits after task-filter and ignore-gfp-wait but
+before times and space.  If the pre-existing state had probability > 0 with
+times =3D=3D 0 or space > 0, restoring probability while times is still near
+FAIL_TIMES and space is 0 immediately arms system-wide allocation failures
+and can cause knob_write("times", ...) itself to fail.  Restoring
+probability last (or moving it to the end of knobs[]) avoids this.
 
 [ ... ]
 
-> +	resizer =3D start_resizer(self->wr);
-> +	ASSERT_GT(resizer, 0);
-> +	close(self->wr);
-> +	self->wr =3D -1;
-> +
-> +	for (i =3D 0; i < NR_WRITERS * NR_RECORDS; i++) {
-> +		ret =3D read_full(self->rd, rec, variant->record);
-> +		ASSERT_EQ(ret, 1);
-
-[Severity: Low]
-Can holding self->wr open in the resizer turn a writer failure or dropped
-record into a timeout hang?  If any atomic_writer exits early, read_full()
-blocks waiting for more records instead of seeing EOF and letting
-wait_all() report the failing writer.  Passing self->rd to start_resizer()
-instead, as two_readers and splice_chain do, avoids pinning the write end.
-
-[ ... ]
-
-> +	/* Through the read end so that the readers get to see EOF. */
-> +	resizer =3D start_resizer(p[0]);
-> +	ASSERT_GT(resizer, 0);
-> +	close(p[0]);
-> +
-> +	for (i =3D 0; i < NR_RECORDS; i++) {
-> +		record_fill(rec, PIPE_BUF, 0, i);
-> +		ASSERT_EQ(write(p[1], rec, PIPE_BUF), PIPE_BUF);
-> +	}
-
-[Severity: Low]
-What happens here if both counting_reader children exit early on error?
-Because resizer still holds p[0] open, pipe->readers stays non-zero, so
-once the pipe fills (the loop writes 8 MiB into at most a 1 MiB pipe)
-write() blocks until the harness timeout instead of getting EPIPE/SIGPIPE
-and letting wait_all() report the reader exit status.
-
-[ ... ]
-
-> +TEST(splice_chain)
+> +static void *stream_reader(void *arg)
 > +{
-> +	pid_t feeder, drainer, resizer;
-> +	unsigned char *map, buf[65536];
-> +	int file, p[2], sv[2];
-> +	size_t got =3D 0, i;
+> +	struct reader *r =3D arg;
+> +	uint64_t *buf =3D malloc(PIPE_BYTES);
 > +	ssize_t n;
-> +	int status;
-> +
-> +	file =3D memfd_create("pipe_integrity", 0);
-> +	ASSERT_GE(file, 0);
-> +	ASSERT_EQ(ftruncate(file, CHAIN_SIZE), 0);
-> +	map =3D mmap(NULL, CHAIN_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED, file=
-, 0);
-> +	ASSERT_NE(map, MAP_FAILED);
-> +	for (i =3D 0; i < CHAIN_SIZE; i++)
-> +		map[i] =3D chain_byte(i);
-> +	ASSERT_EQ(pipe(p), 0);
-> +	ASSERT_EQ(socketpair(AF_UNIX, SOCK_STREAM, 0, sv), 0);
-
-[Severity: Low]
-Should missing optional kernel features call SKIP() with a reason string
-instead of failing with ASSERT_*?
-
-On kernels without CONFIG_MEMFD_CREATE or CONFIG_UNIX, memfd_create()
-returns ENOSYS and socketpair(AF_UNIX, ...) returns EAFNOSUPPORT or
-EPROTONOSUPPORT.  FIXTURE_SETUP(contended) and FIXTURE_SETUP(stream) have
-the same missing ENOSYS skip.
-
-In atomic.many_writers, memfd_create() is only called in the forked
-writers, so without CONFIG_MEMFD_CREATE all writers exit immediately while
-the resizer holds self->wr open and the parent blocks until timeout.
-
-> +
-> +	feeder =3D fork();
-> +	ASSERT_GE(feeder, 0);
-> +	if (!feeder) {
-> +		size_t left =3D CHAIN_SIZE;
-> +
-> +		close(p[0]);
-> +		while (left) {
-> +			n =3D splice(file, NULL, p[1], NULL, left, 0);
-> +			if (n <=3D 0)
-> +				_exit(1);
-> +			left -=3D n;
-> +		}
-> +		_exit(0);
-> +	}
-
-[Severity: Low]
-Does feeder leak sv[0] and sv[1] open after fork()?  If drainer exits early
-on a splice() error, resizer keeps p[0] open so feeder blocks once the pipe
-fills while still holding sv[0], causing the parent's read(sv[1], ...) to
-hang until timeout instead of seeing EOF.  Closing sv[0] and sv[1] in
-feeder (or creating the socketpair after forking feeder) avoids this.
-
-[ ... ]
-
-> +			for (;;) {
-> +				if (write(self->p[1], out, sizeof(out)) < 0)
-> +					_exit(0);
-> +			}
-> +		}
-> +	}
-> +	close(self->p[1]);
-> +
-> +	while (got < FILL_SIZE) {
-> +		n =3D read(self->p[0], buf, sizeof(buf));
-> +		ASSERT_GT(n, 0);
-> +		for (i =3D 0; i < (size_t)n; i++) {
-> +			if (buf[i] =3D=3D 'w')
-> +				continue;
-> +			if (buf[i] !=3D fill_byte(got))
-> +				break;
-> +			got++;
-> +		}
-> +		ASSERT_EQ(i, n);
-> +	}
-> +
-> +	ASSERT_EQ(waitpid(filler, &status, 0), filler);
-
-[Severity: Low]
-Can this loop spin forever if filler exits early or trailing bytes are
-lost?  Because the competing writers keep feeding 'w' bytes into self->p[1]
-indefinitely, read() never returns EOF and the parent never reaches
-waitpid(filler, ...) until the harness timeout kills the test.
-
-[ ... ]
-
-> +FIXTURE_SETUP(stream)
-> +{
-> +	unsigned char *map;
 > +	size_t i;
 > +
-> +	self->memfd =3D memfd_create("pipe_stream", 0);
-> +	ASSERT_GE(self->memfd, 0);
-> +	ASSERT_EQ(ftruncate(self->memfd, STREAM_SIZE), 0);
-> +	map =3D mmap(NULL, STREAM_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED, sel=
-f->memfd, 0);
-> +	ASSERT_NE(map, MAP_FAILED);
-> +	for (i =3D 0; i < STREAM_SIZE; i++)
-> +		map[i] =3D stream_byte(i);
-> +	munmap(map, STREAM_SIZE);
-> +}
-> +
-> +FIXTURE_TEARDOWN(stream)
-> +{
-> +	close(self->memfd);
-> +}
+> +	if (!buf) {
+> +		r->torn =3D -1;
+> +		return NULL;
+> +	}
+> +	while ((n =3D read(r->fd, buf, PIPE_BYTES)) > 0) {
+> +		if (n % sizeof(*buf)) {
+> +			r->torn++;
+> +			break;
+> +		}
 
-[Severity: Low]
-Does FIXTURE_SETUP(stream) need to allocate and populate the 16 MiB memfd
-when variant->file is false?  For anon_64k_4k and anon_100k_64k,
-stream_producer() is passed -1 and self->memfd is never used, so guarding
-the setup and teardown with if (variant->file) avoids the wasted memory and
-fill loop (and lets the anonymous variants run without CONFIG_MEMFD_CREATE).
+[Severity: Medium]
+Does exiting stream_reader() on a misaligned read or malloc() failure
+deadlock stream_in_order()?
+
+stream_in_order() keeps p[0] open until after pthread_join() while writing
+32 MiB to p[1] in blocking mode.  Once stream_reader() exits early without
+draining to EOF, the 64 KiB pipe fills and write() hangs until the harness
+timeout kills the process group with SIGKILL, which also skips
+FIXTURE_TEARDOWN and leaves fail_page_alloc armed.  Continuing to drain
+until EOF on misaligned reads (as long_reader() in pipe_hold.c does) avoids
+the hang.
 
 [ ... ]
 
-> +TEST_F_TIMEOUT(stream, pipeline, 120)
+> +TEST_F(alloc_fail, write_whole)
+> +{
+> +	const size_t sizes[] =3D { 9 * page_size, 16 * page_size };
+> +	unsigned int i;
+> +	char *buf;
+> +	int p[2];
+> +
+> +	ASSERT_EQ(pipe(p), 0);
+> +	ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, PIPE_BYTES), PIPE_BYTES);
+> +	buf =3D malloc(PIPE_BYTES);
+> +	ASSERT_NE(buf, NULL);
+> +	memset(buf, 'w', PIPE_BYTES);
+> +
+> +	for (i =3D 0; i < sizeof(sizes) / sizeof(sizes[0]); i++) {
+> +		struct sampler s =3D { .fd =3D p[0], .step =3D sizes[i] };
+> +		int rounds =3D page_rounds(10000), bad =3D 0;
+> +		pthread_t th;
+> +		size_t left;
+> +		ssize_t n;
+> +
+> +		ASSERT_EQ(pthread_create(&th, NULL, fionread_sampler, &s), 0);
+> +		ASSERT_EQ(make_me_fail(1), 0);
+> +		while (rounds-- && !bad) {
+> +			__atomic_add_fetch(&s.seq, 1, __ATOMIC_RELEASE);
+> +			n =3D write(p[1], buf, sizes[i]);
+> +			__atomic_add_fetch(&s.seq, 1, __ATOMIC_RELEASE);
+> +			if (n !=3D (ssize_t)sizes[i])
+> +				bad =3D 1;
+> +			for (left =3D sizes[i]; left && !bad; left -=3D n) {
+> +				n =3D read(p[0], buf, left);
+> +				if (n <=3D 0)
+> +					bad =3D 1;
+> +			}
+> +		}
+> +		ASSERT_EQ(make_me_fail(0), 0);
+> +		__atomic_store_n(&s.stop, 1, __ATOMIC_RELAXED);
+> +		pthread_join(th, NULL);
+> +
+> +		EXPECT_EQ(bad, 0);
+> +		EXPECT_GT(s.seen, 0);
+> +		EXPECT_EQ(s.odd, 0);
+> +	}
 
-[Severity: Low]
-Does tools/testing/selftests/pipe/ need a settings file with a higher
-timeout?  Without one, tools/testing/selftests/kselftest/runner.sh caps the
-entire pipe_integrity binary at kselftest_default_timeout (45 seconds),
-which defeats the 120-second per-variant timeout requested here on slower
-or debug kernels under make run_tests.
+[Severity: Medium]
+Can a short write in the first iteration deadlock the second iteration of
+write_whole()?
+
+If the 9-page write returns a short positive count, bad =3D 1 skips the dra=
+in
+loop and leaves unread bytes in p.  EXPECT_EQ(bad, 0) does not stop the
+loop, so the 16-page iteration reuses the non-empty pipe and blocks forever
+in write(p[1], buf, PIPE_BYTES) until the harness timeout sends SIGKILL,
+skipping FIXTURE_TEARDOWN and leaving fail_page_alloc armed.  Creating and
+closing p[2] per iteration or using ASSERT_EQ(bad, 0) avoids this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D78
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D83
