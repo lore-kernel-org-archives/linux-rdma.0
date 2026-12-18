@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637717;
-	b=kI22e95QGTeQyiWarb/JpyHoJXEkqRJoVchxBlwXkLKS6S7Gdat1q1EbWBwDErXv55Hw
-	 fns/N+7j5f2dR3/6O15R9/82OPRc9AJNR13O9zNN0q2LzPTMNHgo5u85xNZPNvmQSTwrO
-	 bkuHWYpLo0BUDzQiYQIEt22WDQfZt5LqtWezwpNZvESYrdnzmiAPTWuILqpooIAaJut7c
-	 KayInlpTy86EgqorPNG0LyOghXv8CNTbV8d6c9Q0LSMQFB/41MTBSFghvfOnT7PT2YqNt
-	 foG2oTSDYZCi2wg7XMz3RPqn29pjNnBFqBDQ4V+mFjzVQYPJEr0PFyFdSvdN9hfpT6w==
+	t=1797637915;
+	b=T3mdKblDo8uXBTziKIBe7oyd6mWdP8ELc6WFLQsbHZyqZ8gDXlZplcLdI/wVxlXj0iPB
+	 eE68Qapn8dFbSEU/BimZzZVoXRR9++5Ahz90w/zfBk5xE+GaAPXwvqG+GYuWoYJZro3Az
+	 v9Iv9vIqh9LMEZNQoXsb62X0bPVPC84TEeb2ceL5neC9kuv2I5+BRXirBPwYWtaIyVpic
+	 pDbUkzOeKnPLwHKiNEex/iSN82e+jzEI0+pADz2tM70mRXCHjUa/zlVWexcPSt0j8cd2g
+	 oE0gKf2d3wgZTxpTLT/Pzls4PMB1/WHiqve2sSbop99xwPoMrTUtRwWVV/DzBbse6tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637717;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=g57f9/MqK35k58xlmYndpt2IrqVVKU+fIEeSuTc6k6I=;
-	b=zHLU+P5IZKIjbvXTuW5RZ6BzUkUBumQS6/j65LBRq2FMwvlppAVJzAYw8EqMLwmP3rqP
-	 H7itUZjkla7AT8tXvH2142XTDyQkkMW3h/Hh14MVImzpjMKBTgCXzQP6q4fWnZ/oJCQ+D
-	 f6Qk2YZYKtDBi1+zI+/KJeecZjFLPePb862aUINpkpEazj8jKS/N+paDChDxOWp2BMWr9
-	 DmoI9XgF9RqDPmEJ0plEL8poUXEGIjx+sDbbpjXP3JtKDAqWrBP/ozWdnAbrFLNypw9kN
-	 ryW+/6KA6GzMVvWt58W4zlkACdbFPRZmbparQjNUFfRqtw57JVXgP2uc1EW3VpAXidQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637915;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iqD9n+kawuwm7/SPYDs7DKwmz+fUxIMbiZ5pnOBZL5k=;
+	b=IQ1oJuxCLG4Soxg115RlOQNgNvuNI5gqiXES4VJxaLpqNwBs2/fonelrzSAA/yChJvus
+	 0MBE97zPt/PBLI9HVDzvsTcZNBe5KbIvHZJqKfKG0J5eeTCjD5Ng87t7WftCaDluFydRq
+	 /QrHVaKJIuWYgHK7/MY0cPzyMFpiiEMO9B+xj7IFAn89HtvcFVQVD9dJsuZ/6OkRiIEka
+	 gXAOAjSYSv9ycBa32BEQkT/+k9LtshDeg+UW99I8PoaG4lvCOq/7Jlf5qvkliNMiuMQEK
+	 WFxbt/GrPhc86Lsla4WZkrjGtUlAa4OAVQ/1ceUEmjFANOqDttDQXdpACy/lL5VDwYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hhwzidh+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhGnNgjg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B002B606A32D
-	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 23:48:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EDE4606A32D;
+	Fri, 18 Dec 2026 23:51:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hhwzidh+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7D51F000D9;
-	Fri, 18 Dec 2026 23:48:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhGnNgjg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E72A1F008B0;
+	Fri, 18 Dec 2026 23:51:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637717;
-	bh=g57f9/MqK35k58xlmYndpt2IrqVVKU+fIEeSuTc6k6I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hhwzidh+eZiSjhznvoj9aq8sLlFywbBt1smq2E1uyoV9A98w0OgzXIFvlTSDN7BSV
-	 BLI3nbk5MllhmPHMbUnEs+7KbCT1cMQpi87HH+YI6EwJBoow0RLz6xz0IoQFhq3LW2
-	 0O9J9ONCS1RY1lJr/hXesYwqv/izQfHL56qr+HNKaAA9F9NkALfiqDnE42iB3ydm+L
-	 KZ3w0AX6gp75GwXrqtgaureGOF/2ifc+YANChKoKxPDKSxnn7/k/7r6sIgSgWDqJK+
-	 phzwx42uQvIMn/2MZk6fHod2s1TXyVmMUztnKf0aZTeKBGQsXTyej5S5vziCrA3ecQ
-	 nseZ7a/h/DcYw==
-Message-ID: <sashiko-outbox-278840@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 00/12] psp: socket-less associations and
- tunnel mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Todd Freed" <toddfreed@meta.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
-References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797637914;
+	bh=iqD9n+kawuwm7/SPYDs7DKwmz+fUxIMbiZ5pnOBZL5k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hhGnNgjgxca19FijAXxA2PtITPkkeLm38lLXlQn5ve7oOqXRhOh/dG2ERZMde5C5O
+	 TcN5bK/c7iMTCqYAEGjfnmI+c2gTixteMLJdRYe2B+TIvF3vLoV5OUmDtXS/E8arKD
+	 tBecWxmaCN/E30ktLclf3rdgNYVneTDg8oeQu5yXUEco+o4QIVv6nmeCHlLz5XwnwD
+	 PDsRLF68X6rS3oDzUoTYsjr5IHyH1fhfcK+E0OMV261okzAAluInyRoGXsMAVK/jsE
+	 H6cpDPeKXi2eVBRXwMf9gn1pcu5eGPUrcBHBSMpkNilBnHF9XmfH603pI0mmV9rBan
+	 nZ+O2eAT2wgaw==
+Date: Fri, 18 Dec 2026 15:51:53 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Hamza Mahfooz <hamza@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>, netdev-bot+sashiko@kernel.org,
+ hamzamahfooz@linux.microsoft.com, netdev@vger.kernel.org,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, weh@microsoft.com, kotaranov@microsoft.com,
+ horms@kernel.org, linux-hyperv@vger.kernel.org, linux-rdma@vger.kernel.org
+Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload
+ support
+Message-ID: <20261218155153.7ffb7eec@kernel.org>
+In-Reply-To: <5a5c8ab8-a2d2-46dc-90d4-7609b2526e25-hamza@kernel.org>
+References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
+	<179633972649.3146.6197822221634880833@kernel.org>
+	<axLEffyjtC1WK3H3@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+	<willemb.26f7b5c35a3c1@google.com>
+	<5a5c8ab8-a2d2-46dc-90d4-7609b2526e25-hamza@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,31 +67,20 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:48:36 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Sashiko has finished reviewing this 12-patch series:
+On Fri, 18 Dec 2026 17:49:47 -0500 Hamza Mahfooz wrote:
+> The prerequisite fix is in the net tree now (i.e. commit 288e79bb9b33
+> ("net: mana: use software GSO for skbs that the hardware can't segment")).
+> 
+> Hamza
+> 
+> pw-bot: new
 
-- Patches 1, 7, 11, and 12: no issues found.
-- Patch 2 ("psp: add support for socket-less psp associations"): 2
-  potential issues (2 Low)
-- Patch 3 ("psp: add a psp tunnel device"): 3 potential issues (2
-  Medium, 1 Low)
-- Patch 4 ("net/sched: add act_psp for psp tunnel mode"): 1 potential
-  issue (1 Low)
-- Patch 5 ("net/sched: flower: add psp_spi, psp_ver, and psp_dev..."): 1
-  potential issue (1 Medium)
-- Patch 6 ("net/sched: limit PSP offload to opted-in drivers"): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 8 ("net/sched: act_psp: add hardware offload"): 1 potential
-  issue (1 Medium)
-- Patch 9 ("net/sched: act_psp: report hardware stats"): 1 potential
-  issue (1 Low)
-- Patch 10 ("selftests: tc-testing: add tests for the psp action"): 2
-  potential issues (1 Medium, 1 Low)
+Not how it works. You need to repost, and in this case after new year
+once net-next is open again.
 
-Detailed reviews have been sent as separate replies to patches 2-6 and
-8-10.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-psp-sockle=
-ss-v5-0-toddfreed@meta.com
+Prrety sure you don't have pw-bot: new permissions so if you revived
+this patch in patchwork manually please be advised that if you ever
+do that again you'll get a ban. Please read the docs. 
