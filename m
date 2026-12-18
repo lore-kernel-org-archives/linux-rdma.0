@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797636014;
-	b=Bcv+cazDZmopXDO5adJNzY7jMLLokfUym5HGIlKFVfyF1BaBORY5qzKGSviq3rAgjnLD
-	 wQYCvkKehhdIs7x1oTwqyaMeI5cOggBySPmxy1lD7/H/HibJ6e1LTeTZX6CE+GDBNMAhf
-	 j34KBJJEURo3NAW1vVSqNLLgB6nP4T3Je72NEePpugBobUWQGTj5nO++owJFYnM6HbYCo
-	 6pHYNpTAZ/M+Rl7MIVAiS0JG9F1jcdOF0Rs+nMV5KBslM0UKEZrs0qMg5DLC+sv22Zi0Z
-	 nvx9LYOWS23whjOZRC1yCwfsZBKlk2WCXqFOn24d0AWIGt6hQYk8AQ1FJCWEb5Ei7oA==
+	t=1797637713;
+	b=MGHAiK4tlJMgpsLJH61fSVEo+bkkYz0aPvpRngJtKvOQIzVFuqypQA1ufD/mIX3VreyF
+	 LOhqauz5IBjDYckPA+ZDVTNGTvpTB5B/eBaeZqIr8Mo4lslxr/XM20lCLVvhj57OYvw7R
+	 EjJp82DZ5xExOgPP7We8+0Hhm6BN2GLSBLvQb9WSn7kT72CHXONb4KKjzhkWWH4SBg8a1
+	 yVnFGNVwdNPBAWD1FVkhQczyU5oi153Wesbk01dCMosZ2Rmn0I57qN8SiyGDPzDd3NGLz
+	 iesavqjwJMM9wMYWwM4sam/ApiTt1NCrrp1xUSA3FJO0OVnVOGcvLkjdJ0lZiTWjPLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797636014;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=wkRCTRQOHO8hDKqYtCCNvF3e6sINQCA/ieInpdRo/W4=;
-	b=Y+wI87Zg4QAIqoB3AdZJ6k3AXumJyDmLvbHpitZ/rZP/qSIrNqjftBdlYgbBr0B5htPN
-	 3RJzZ/H23yNZkpU7KfP3PqqCwmLXtTUx1oWEV1IlcP+BMH7IQGV/nlYZ1qlXEIT1caEx2
-	 kVL6M0KlJJkpED8H8PJ0NKH2oAMFmDYht73knNYjQm01qSWLLPmiFi03pbjUDAr65+EHx
-	 O1L54NWDdRYvH/QdC/9eRc0nCTJOeXUyZzXlX9huccyqTQFCWT4qF+a3OylA8Rem2m//W
-	 8rD54MFapg141BBQvkCvxwCxIlXWpUq2BhqCB6HHwdzELCnviOUO3dRzKdqvEMnj8xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637713;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0Qyh/CsBBUsRdAWLqj75sZnKckICOvoNSUseoO1m0Vk=;
+	b=KsgSPpaAAvlQpU1j9gJz3M25TEYnUbMO75CtZYKvgx7GfDKHodRmkhgDNnpg3N03hC/F
+	 NtOtrrZgx5wwU9MJOsNFoa+oeCrGnR3uyReuh/Rf/1bdrhMbUMtYaNjM4xORhVxFAF/5r
+	 SvsunkFoLeQ1d3QzVXF5INUK3PsphmjK2YnGoj13lH3VhehgBrK3CEkqMJVY8fWbdstHh
+	 T+G8+fb+80wyM0BPCJkId+zPeT/EClfKf8rUjPfacG9u1voaSs06KEPXqIflGJ7jbKvQh
+	 AhfFJnXstkrC1BDOFUH8RPtAzfyy9f/m+CSONBsgWse4Yv2fKXksYKsq7+enFEXbKxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvQUAkQV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0CXdEny;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2843E606A6A1;
-	Fri, 18 Dec 2026 23:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F98F606A32D
+	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 23:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvQUAkQV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00DDF1F000DC;
-	Fri, 18 Dec 2026 23:20:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0CXdEny
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDDA81F000D9;
+	Fri, 18 Dec 2026 23:48:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797636014;
-	bh=wkRCTRQOHO8hDKqYtCCNvF3e6sINQCA/ieInpdRo/W4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=EvQUAkQV4dT1TmoVdzOTrIDbmYUYxrn84Fj3JpPQmAGaT6Lg1UTwQ/naBcZV3oRcR
-	 V7NlUcME+aMQ2bpnzW1eyakfxOtTNlHWwgiNqMAV5e8NPlRwxB8m/5y9BufzRU1Dk5
-	 FLgl8wQVxOHJa2jU3HBCp3TYdmLYq4SjIkhZx3sAR1gqNS5z2pYNQJtmIyZ3vD58QG
-	 +CyNC6ymiLstzDki6QGUHtwLYfreROHB5rB2GH8dEDEXNxncYQ4qYDwnW//ji+pjEA
-	 PasE08cJTZ5NK4vwyAKFbUjPxl4pW9Wz1c0iRgy6atnQB/zKQZz6N+Zo69XQMfXxZI
-	 Z/pbzHOEAb4wA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9CC6392ED76;
-	Fri, 18 Dec 2026 23:20:13 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797637712;
+	bh=0Qyh/CsBBUsRdAWLqj75sZnKckICOvoNSUseoO1m0Vk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l0CXdEnybdeinHhbltJQLZKiWnQZZvirk5d/S9AfkG1XziWisbyc8IUvZ+V+FSmBm
+	 jH3t+6N8PUqV7fyzEIpm+RKsR+2J1CMc+HmehkM67bkrPuB8NOSV2BEEv9EGDfELXt
+	 1XjOTpfy7t91DsrFrXS5frfXI8x4gjKPnj4pbHPuISW+zEh2+Wl9Tl+8FvqTj2In3A
+	 23G0ktBVD4bY3ua0qfGHNibWBg8HVHnmu0nPduEMWMWe1V3IbQd7L/zP9XE7xKTsjn
+	 MIctigheBJEOuidFNnKwti/u5mnE1TbI5UqeqLZy4ksl/mr53RwYp4nM9jHvDzqpXg
+	 IBXRPSf00A3Bw==
+Message-ID: <sashiko-outbox-278829@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v5 02/12] psp: add support for socket-less psp
+ associations
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Todd Freed" <toddfreed@meta.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261217234735.3362754-2-toddfreed@meta.com>
+References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
+ <20261217234735.3362754-2-toddfreed@meta.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -53,48 +61,108 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net/smc: kill the SMC-D receive tasklet when
- terminating a link group
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179763601249.2024598.14267376934479586464.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 23:20:12 +0000
-References: <20261214075303.39352-2-mjambigi@linux.ibm.com>
-In-Reply-To: <20261214075303.39352-2-mjambigi@linux.ibm.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- tonylu@linux.alibaba.com, guwen@linux.alibaba.com, horms@kernel.org,
- ubraun@linux.ibm.com, kgraul@linux.ibm.com, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, netdev@vger.kernel.org, hidayath@linux.ibm.com,
- pasic@linux.ibm.com, stable@vger.kernel.org
+Date: Fri, 18 Dec 2026 23:48:32 +0000
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] psp: concurrent assoc-del returns success instead of -ENOENT
+- [Low] psp: failed psp_nl_assoc_add_doit() leaves assoc on
+  psd->active_assocs
+--
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+commit 1cce623b05d53938bd3bd59d97d6bed78c2bcf9b
+Author: Todd Freed <toddfreed@meta.com>
 
-On Mon, 14 Dec 2026 13:23:04 +0530 you wrote:
-> smc_conn_kill() waits for the SMC-D receive tasklet with
-> tasklet_unlock_wait() when a link group is terminated immediately, for
-> example when an ISM device is removed. That only waits for a running
-> tasklet and leaves a scheduled one pending. The connection is then
-> unregistered, which clears alert_token_local, so the later
-> smc_conn_free() on socket release skips tasklet_kill(). If the pending
-> tasklet runs after the socket has been released, it reads conn->killed
-> from freed memory.
-> 
-> [...]
+psp: add support for socket-less psp associations
 
-Here is the summary with links:
-  - [net,v2] net/smc: kill the SMC-D receive tasklet when terminating a link group
-    https://git.kernel.org/netdev/net-next/c/5ddb3125d457
+This commit adds socket-less PSP Tx associations indexed by ID in an
+xarray and exposes netlink commands (rx-spi-alloc, assoc-add, assoc-del,
+and assoc-get) to allocate Rx SPIs and manage these Tx associations.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/net/psp/psp_nl.c b/net/psp/psp_nl.c
+> index cdfc2d72fb390..ad22ba7ca85d0 100644
+> --- a/net/psp/psp_nl.c
+> +++ b/net/psp/psp_nl.c
 
+[ ... ]
 
+> @@ -900,6 +914,236 @@ int psp_nl_tx_assoc_doit(struct sk_buff *skb, struc=
+t genl_info *info)
+
+[ ... ]
+
+> +int psp_nl_assoc_add_doit(struct sk_buff *skb, struct genl_info *info)
+> +{
+
+[ ... ]
+
+> +	pas =3D psp_assoc_create(psd);
+> +	if (!pas) {
+> +		err =3D -ENOMEM;
+> +		goto err_free_rsp;
+> +	}
+> +	pas->version =3D version;
+> +
+> +	err =3D psp_assoc_set_tx(psd, pas, &key, info->extack);
+> +	if (err)
+> +		goto err_put_pas;
+> +	/* Off the lists of socket associations, which key rotation walks:
+> +	 * the peer's key isn't affected by the rotation of the device key
+> +	 */
+> +	list_move_tail(&pas->assocs_list, &psd->sockless_assocs);
+
+[Severity: Low]
+Can a failed psp_assoc_set_tx() leave pas on psd->active_assocs long
+enough to skew psd->stats.stales?
+
+psp_assoc_create() links pas onto psd->active_assocs, and on error
+psp_assoc_put() defers unlinking it to call_rcu() and psp_assoc_free().
+Two key rotations before psp_assoc_free() runs will move pas through
+psd->prev_assocs and increment psd->stats.stales.
+
+Moving list_move_tail() before psp_assoc_set_tx() avoids exposing failed
+socket-less associations to key rotation.
+
+[ ... ]
+
+> +int psp_nl_assoc_del_doit(struct sk_buff *skb, struct genl_info *info)
+> +{
+> +	struct psp_assoc *pas;
+> +	struct sk_buff *rsp;
+> +
+> +	if (GENL_REQ_ATTR_CHECK(info, PSP_A_ASSOC_ID))
+> +		return -EINVAL;
+> +
+> +	pas =3D psp_assoc_get_by_id(genl_info_net(info),
+> +				  nla_get_u32(info->attrs[PSP_A_ASSOC_ID]));
+> +	if (!pas) {
+> +		NL_SET_BAD_ATTR(info->extack, info->attrs[PSP_A_ASSOC_ID]);
+> +		return -ENOENT;
+> +	}
+> +
+> +	rsp =3D psp_nl_reply_new(info);
+> +	if (!rsp) {
+> +		psp_assoc_put(pas);
+> +		return -ENOMEM;
+> +	}
+> +
+> +	psp_assoc_unpublish(pas);
+> +	psp_assoc_put(pas);
+> +
+> +	return psp_nl_reply_send(rsp, info);
+> +}
+
+[Severity: Low]
+Should a losing concurrent assoc-del return -ENOENT instead of success?
+
+Because psp_nl_family sets parallel_ops and PSP_CMD_ASSOC_DEL has no
+pre_doit lock, two concurrent callers can both resolve pas via
+psp_assoc_get_by_id().  Since psp_assoc_unpublish() discards the
+xa_cmpxchg() result, the losing caller still replies with success.
+
+Returning bool from psp_assoc_unpublish() would let this handler free
+rsp and return -ENOENT when pas was already removed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-psp-sockle=
+ss-v5-0-toddfreed@meta.com?part=3D2
