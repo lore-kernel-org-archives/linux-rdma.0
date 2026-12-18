@@ -1,103 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797607718;
-	b=LqycOy59Fh+HGmcc2jBpOQnJ+E9FencOb7CeeRKYNbCyD+xorBh3hJeic/BSN3X6zq5o
-	 L0xz9Rk8noc+Sz9dw2ms26OHdMYer6KcfEA+4oKRp9R7zeGgnyF4QFvAuBlYPDQsoBIeh
-	 ZgIGshx2ZCm0MaDQVJ6yJS9cM2mp3bxbvmsOttlJM3vyfGfPD0vzo0edsHOPFy42wrzs+
-	 yxE2fuK08ZSOtWtMxDto7cLZanJ3+MMpBo+Z6Y2OoG0difZOtOQek/HD2qdk2RZVDFfc+
-	 z8ybsJFMdjs/MltfVYMQBsypgURAPDMvztW4Iq1SDT91XKEu2Xc8+ogF5ulUOjqHm4Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607718;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-	b=benCKDyYhCjy6U7EuejswIPOrig4mebtO/PxiImWjlGEIaukmZc9Th698AWzfm+f4i8Y
-	 lK3j1rJ12vVp9ovT6Y5AV3wg1GCfDwRQZF9gfKChrpKzUsR7EErlolddSBYkqxAqC0HA3
-	 0KdWHb5vxgUSoV9aDOHroNc2wqTp6gVd6fauILH0YTkKfX7tdCuwa3bLJL0O3m8yGLsPE
-	 diqn2vcnp9tEcKoRCbcifxOCXfpc8XBKQTeAOUe70afp96jHq6lq09mY8RdYClvyQXjzn
-	 mf77fp4fDdqYmNHTD1vzX2UvDCwe7IacIyL43N7NWf3dXVzBF+8Q5vxQQrcXDMCjsNQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cer2G9Og;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797608136;
+	b=BpjQuAb3V8/urt0FHeAFzhbrd4F33XOiHZioFWjDXCLHOCglqRpKytsu5tfAnuHhlhwI
+	 vJetSFUuxFYa+x+x+827BxUrCT3/qCSYIFRhnoX1TTGL6jvLvb202keNSXCxXZmmhHSzA
+	 juD6ALLTIF8l1xKNj1TyeldLTklq1kmjNvQA9C66tZip9MR73xPXPmWcrY7+hjsMjehLi
+	 5qP46E05ah0gzyCO1IoCxqUHiBq1OsHk9K8PrpZv8tgGYf+bmMZ4h8HHwCg9jYjNarIXg
+	 /LkAzMVwfSDC73IkISL2z04dHG8TRu/H/kfEN/YmZvk1mNz2b3RpFSX27TO76TqKCKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608136;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=TPSX5KKP2Nw2h3Nb9PL20xBmTjJNpZVilgTRCe4W/N8=;
+	b=H4fxHI0FboQkbu7CRLS5v8acMS/bShJeCF8lLjGY2XCteSTq1FkA/sCTA/VmKCzEhE6R
+	 M5hQX6l6qWWbwOORwbQzNiu4R48eTRWLj/2OaBi8QSjcZRoev27hR6ZFBnEJ7QpQdSpTv
+	 AU1FZTUTqttsDyAVm2CnQ6nOBpqDPGt+zgulvVZUJESNXFq4pVQ+niOiIllBHCUA0dyqq
+	 g8NcH/7DhrcUn8J0485uYRjpCo26uvEGRpm0fQD53E4EI16WacSVXdo0CGzexPZ4Dzdd0
+	 PMKZwZoUj3GruTyHGWXPzF0QGFD8SraQRbwEVmw6tyQC4WjLr0YxmHM6eiXEMb45BUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nl7Cc81k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19769606A688
-	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 15:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19769606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B496606A32E
+	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 15:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cer2G9Og
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921d556c05dso8904726d6.0
-        for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 07:28:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797607717; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OhvJUcvJ8ST4+d/KP4ss8TkfOWRi080LOBrRLD3VjtX7XFRQvZZiihezBfwvBmDP5M
-         z/TzPWQoovtSi2VFYluODh1XKqAMY2Bwt4IbKBquzadXt4nyQuRn35s8dWngVAhHjBQj
-         G92s1Bp2/WKNrELKTno1yC/2UbdcuuBE95cY2SchyztNagTP7hm+f/QczUrJOl9VLzJ0
-         hvNgpA+uLjpEqOy5u/NMy0bUvlFfWRZ5XMaVt6GkWycXRhrQHa91oi/mKVteinhbJSKC
-         vqs42vIRjCpggU87SqBj2B2O3RSyceO5QHF7Z3m3bhvBftJz57sqjSCQI0B2ioyH7sZX
-         /neA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-        fh=3VYrzx72rqLrww+qRJvS0pEoDNrH0NMyAzJMmsFihTc=;
-        b=o0DvpBjmbQru+TsZUznE0OHbwwFHUQHVxcfADXTKE+n/38OsDPIJZqW4mqWukMAFIq
-         U0bSeZNGy/GEJOq9uBaH09sJg26HlKi+BMMPbqN4md0F8x7tlHb/cLFz8VdIwOYUzOFK
-         dTTzkyTrbsPUezw3TXn6MqGVCZk+kDMW9YVaq2PcE5DDnUbj6kD/vzAm7AEV6EVL5+Kn
-         MeUyyyrzWZD2XKMH41/QoZEtV8nWXmRrElJ2z80usEkyGWODoLfVepwGXuCIhZGS6Mc2
-         7apzsLb3F+uAQW4r0NSQYshRnXb9QOjd0BGscKMYZXD9sXfFwDtuyQpX6aGYsdlyCGTu
-         bAyA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797607717; x=1798212517; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-        b=cer2G9OgJVQ6FN1RPZBDf7RFM+uWjhBzj07Wb+HyR3DYqImT+qm4hBgLTn9h2XnOeS
-         ujsoySIoOMWGoG2gtN5xRKy6bmjalxSzeReUDcat3s6Cp2ucd94lqyILJsyW1POz2nTR
-         6wLNKU338593Ycrj9X08ox7rWoW0SELiR+dZMdefv0uLsrrhBMp+DSGZzob5XOW1OO9q
-         zl5ys71fQTbXWCgO5/Gw/WdK1V3Nb9bKatUHOGXNY00vf3dv7BQ7IJQMvKrdMgZ8JaYl
-         t7iishn17sUTPX2n9QDN6UoXohLWOBaT8pFqehALO/CPdsAB+EN2gUU68pQ93h8Mzr4S
-         JOaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797607717; x=1798212517;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-        b=Z8GZCVj29ZdA+zgOyrS42JCtywAoV9tiFMft3nCUiyhv6Nthr58AmiyfSyy1FfcmCv
-         kcFlDcj2VqoKpqtj0u7ACLie9bDFvPL93YTsBqYIqJkrjTWOqyiKV+BU7zVgsFoesL0A
-         ltxYuA8D/Z89oxjRY6G9LhF7onaeXxNpRBtLnv/3l1NRvewpaY2BotzPFqkNtz5qRx9y
-         NlVqZenbk5NEsn7x02z4orlhvXgFdOVb5dwDcP6I1EumZABPkwFWFXLuPePYgBBGBq/5
-         zb5LDd7Pr+roY+MxHlxeJjGnpvJKzA6QBdBVemK9eQjVh2T2tqV56NMQOJqQzFWmPho3
-         7tfg==
-X-Forwarded-Encrypted: i=1; AL+hErGE8CWfggyNa4LccQn6xbwqBmlss1VXCfrULJV76y2PDJlvSch/iyIz0BQMxEjaLdahFnkFjJn5Wp8m@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlEpIYye2P3Ijh8Ys/TbtZmE0gT/fKP84w5q4Uw0Px/XlNhsaV
-	/ypMN1cnkancz9HyJF5QpstIfnvr66aeHrQWDj2qUOxjIz5ZbjpFD+EQCLSPq4jasSmrYP7bBiw
-	cz0Ve/+RwxZ5j+fr6ksahISKT1c2M2MY=
-X-Gm-Gg: AZFdTZcgjspggk4CSyPKhS+QXKqI1WB/G8g6wOdoT9i6906OR/oMLrd1V3eJMSR3/E5
-	J5qgxnSF4xLp6K/skvUPRWMcoeP3GnTE8+4nrgWONqVaVCOJK7MQm7fGmKMhXuQdqdAvyt7mLUG
-	l2KAgj4CoSqpRTsjJ5pOOvpcS3c4ntgIUGfQ7nZny403kaXzHy/kFzU9o0EG6FK2kF12NK92Jgv
-	51NOfg0x2jMS+WDqXz6wmMtnpJheGgH4xSX7IMgYejFZPOre7X7DNVKpI3qiAnvqEDDlXNWnaW7
-	P8HJiS3DlEdNbStGj5+yYJYJeuYKO6mWEjpn+FIKyWk3+o9QQJEtgVzIAkKGNbrxlBHOpRlvWtP
-	tltNHL1JRzPfzTs+Rkr6e/gfAZxohEXSlDsVvwlK/afJW8oUlvSF0QG9NjXg=
-X-Received: by 2002:a05:6214:f64:b0:923:c1b3:f9bc with SMTP id
- 6a1803df08f44-92469a0b0aemr4140706d6.19.1797607717072; Fri, 18 Dec 2026
- 07:28:37 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 18 Dec 2026 07:28:35 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 18 Dec 2026 07:28:18 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nl7Cc81k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDF61F000DB;
+	Fri, 18 Dec 2026 15:35:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797608136;
+	bh=TPSX5KKP2Nw2h3Nb9PL20xBmTjJNpZVilgTRCe4W/N8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Nl7Cc81kCyYMBBpS4jrQFN9vQ4BhRztL+/G8+ZyNpz7fqkXgm12UkbJxafB7Pn0j1
+	 xBbzb+jIGBcFHUy2hFIZvW7ugqtG4hay6SYNYDRF7QfcLjGu9XubWlxSz2f6Z+69Bc
+	 e52j78H6HcEVndEabKHwdwXH3Cj9DC2GzmcJFPxTpsLBSL3sC/bzd32xFXNOSYrW6p
+	 u06NbBVZK8v1TSbS7Z+Id/hq/dg3IpDU9geLAUGIZmo7Emj300kVKSuNhd4jdJuUPH
+	 uaXl1NdS5bIU+c64qhLk3WoHkH5R8hLeb4V6AIsfMB/eRSxtKUxYqLc6G2LTPqDE9P
+	 j2mKyt4Ujt0JQ==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id B1B08F4006C;
+	Fri, 18 Dec 2026 10:35:34 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Fri, 18 Dec 2026 10:35:34 -0500
+X-ME-Sender: <xms:xlIla8bpG2fu3KRxEDnNe3tU_9ivvXLEeS9Tt4HPYqSYSJD0yiBxkg>
+    <xme:xlIlayNBAQ1tRj78I0fJkFrqmexBy58O5JBqkkYHkHJ-VoJZUDp_IVzreS2hF7MHx
+    in8kW8TM8HY5JIV366PdB1rrcxCIckgATmC4c7WgPZz314TpG7ED5K5>
+X-ME-Proxy-Cause: dmFkZTEQVMuSlsPazkYn0htA97xZvZgPb2KwayudwvIcb1JeNh8zQdBL8FpunWPD0dNcu2
+    rm+hlJt1T8B0y0achdjEkCG4h1Ud6Mz3NHTQhhLouTwZDBFO9DGs7HXIcpNUsuna2l0T3G
+    TIfM9Nbut4/m2AdnLGgcYrFwWQgOsGaMzi7Sey8eMP+2HaFqFPobUcnetQD5xG95Pv5uEH
+    9CUGj9OgVVzy86mov1KQ8QMgSRTaZx8fjbqFmAw/BiGd7VB6Rkrcwr0zVkP8scaptRVXsU
+    TZmvYEikTPwjHWUNtY53LzfymaD9aqhcqDZutxElvo6KxrWxcb7S9o4b1pue5A17X5UtWr
+    5TwQJ416e63ei5d3jbCLCotbLOS/NlLEfIn31WuUZegSsZLsFLRD3rG1ooQLetDZuSaxpk
+    iB/Yqi24HI9uE+gNdBTnBs9LILMP4GOrSWJKBAOAB5U5yQSer2QVMt4acLxn/VOpLyqSet
+    Kg4ueRVpU+DLLH1altqMeenPlC4tR+jp2j2WDckrqOiFJCfIHa7FHz/mmBa7SNIUA36kjA
+    cukyFjGXRnOwXQrc1URsNLvRWWmJjIDkuE7u96HGueAlY09l9abEY1ZKKIbzaflPZTTn+M
+    D/YL9a+7oPGj27oD38csHvdsRfICdVVbwv7f2t5QfMR+7nTeO2Yi9HOjiNow
+X-ME-Proxy: <xmx:xlIla5H7x4GrDzzdrh2sHDCnaN1U7jGTf-wBOh6TUuFPCZOAtNZBZg>
+    <xmx:xlIla0Xa2G5CSvtpyoG9-E11oKb5N-f3q2puHVNK9OMms_oid2XQ9w>
+    <xmx:xlIla19Wy6fIGRFRndM9QFes-F3jZppViRfnBT5sLuRsVLviB6GFPw>
+    <xmx:xlIlax4xM-XMnOdvjLtt-dyTDKlqfE4pM2ZPtHwiJTwblbf6Ezf43w>
+    <xmx:xlIla-mfD2oMlQ8halCWkDjVEdw6VlOuPrcK819HWH6DjtC4WmxfYjou>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 80DE5780075; Fri, 18 Dec 2026 10:35:34 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -107,50 +77,195 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Fri, 18 Dec 2026 07:28:02 -0800
-In-Reply-To: <179756854528.3144.17912419392224309999@kernel.org>
-References: <20261216151816.29692-3-samsun1006219@gmail.com> <179756854528.3144.17912419392224309999@kernel.org>
-From: Yue Sun <samsun1006219@gmail.com>
-Date: Fri, 18 Dec 2026 07:28:35 -0800
-X-Gm-Features: Aa3M54q0D0IBacdCTCqoN03vF-KGh9zoBau-kVQwHEOq2Aj7dUjgkZQC1_OwJCw
-Message-ID: <CAEkJfYNexwUD9ckjtSgas0yeqJOj64j3Yt6_0ptM2J=bSPnrrQ@mail.gmail.com>
-Subject: Re: [RFC net 2/4] net: rtnetlink: Check request credentials in
- cross-netns newlink/changelink
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch, 
-	netdev@vger.kernel.org, linux-rdma@vger.kernel.org, linux-can@vger.kernel.org, 
-	bpf@vger.kernel.org, bridge@lists.linux.dev, ipsec@lists.linux.dev, 
-	jgg@ziepe.ca, leon@kernel.org, jv@jvosburgh.net, mkl@pengutronix.de, 
-	mailhol@kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com, 
-	sean.tranchetti@oss.qualcomm.com, sd@queasysnail.net, daniel@iogearbox.net, 
-	razor@blackwall.org, idosch@nvidia.com, olteanv@gmail.com, dsahern@kernel.org, 
-	steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	maoyixie.tju@gmail.com, xmei5@asu.edu
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: AcO1TXBsOcus
+Date: Fri, 18 Dec 2026 10:35:14 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Shawn Shao" <shawnq1@163.com>
+Cc: "Trond Myklebust" <trondmy@kernel.org>,
+ "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org
+Message-Id: <5d2bbda1-94d8-4403-8794-535c31eb69d3@app.fastmail.com>
+In-Reply-To: <20261218074234.141022-1-shawnq1@163.com>
+References: <20261218074234.141022-1-shawnq1@163.com>
+Subject: Re: [PATCH] svcrdma: bound Read chunk allocations
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-> Could the skb be passed through do_set_master() to the rmnet callbacks?
 
-Passing the skb to do_set_master() alone wouldn't be enough. Neither
-ndo_add_slave nor ndo_del_slave takes an skb.
 
-> If not, could the commit message, and the new comment above
-> rtnl_dev_link_net_capable(), describe these NULL callers as reachable from
-> userspace rather than as in-kernel callers?
+On Fri, Dec 18, 2026, at 2:42 AM, Shawn Shao wrote:
+> The RPC/RDMA Read-list decoder allocates each distinct-position chunk with
+> capacity for every segment in the list. A peer can therefore trigger
+> quadratic retained memory and repeated position-list scans with a small
+> transport header, before the generic RPC layer validates credentials.
+>
+> Sort decoded Read segments by position and original wire order, then allocate
+> each chunk for only its own segments. This preserves the existing chunk and
+> segment ordering while bounding retained chunk memory to linear in the Read
+> list size.
+>
+> Fixes: 78147ca8b4a9 ("svcrdma: Add a \"parsed chunk list\" data structure")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+>
+> ---
+> Tested: current-HEAD baseline and patched QEMU Soft-RoCE request at the
+>         default 4 KiB limit; both kernels returned the same RPC 
+> authentication
+>         error, with test-only instrumentation measuring 684,032 versus 
+> 10,688
+>         retained bytes for the parsed chunks. The patched run also used 
+> 4,032
+>         bytes of temporary descriptor storage. The 64 KiB patched 
+> transport
+>         case did not return a reply and is not claimed as passing. 
+> Earlier
+>         exact-HEAD KUnit allocator tests passed 3/3 on baseline and 
+> patched
+>         kernels; W=1 object build, full patched-kernel build,
+>         git apply --check, and strict checkpatch passed.
+> Reproduction material: 
+> https://gist.github.com/shaos26/d5ec75794c8db61f05b9e3afa78b489b
+>
+>  net/sunrpc/xprtrdma/svc_rdma_pcl.c | 83 +++++++++++++++++++++++++++-----------
+>  1 file changed, 59 insertions(+), 24 deletions(-)
+>
+> diff --git a/net/sunrpc/xprtrdma/svc_rdma_pcl.c 
+> b/net/sunrpc/xprtrdma/svc_rdma_pcl.c
+> index 8623722790f21..5d99b12e28c2e 100644
+> --- a/net/sunrpc/xprtrdma/svc_rdma_pcl.c
+> +++ b/net/sunrpc/xprtrdma/svc_rdma_pcl.c
+> @@ -5,6 +5,7 @@
+> 
+>  #include <linux/sunrpc/svc_rdma.h>
+>  #include <linux/sunrpc/rpc_rdma.h>
+> +#include <linux/sort.h>
+> 
+>  #include "xprt_rdma.h"
+>  #include <trace/events/rpcrdma.h>
+> @@ -40,16 +41,24 @@ static struct svc_rdma_chunk *pcl_alloc_chunk(u32 
+> segcount, u32 position)
+>  	return chunk;
+>  }
+> 
+> -static struct svc_rdma_chunk *
+> -pcl_lookup_position(struct svc_rdma_pcl *pcl, u32 position)
+> +struct svc_rdma_read_segment {
+> +	u32	position;
+> +	u32	handle;
+> +	u32	length;
+> +	u32	order;
+> +	u64	offset;
+> +};
+> +
+> +static int pcl_read_segment_cmp(const void *a, const void *b)
+>  {
+> -	struct svc_rdma_chunk *pos;
+> +	const struct svc_rdma_read_segment *seg_a = a;
+> +	const struct svc_rdma_read_segment *seg_b = b;
+> 
+> -	pcl_for_each_chunk(pos, pcl) {
+> -		if (pos->ch_position == position)
+> -			return pos;
+> -	}
+> -	return NULL;
+> +	if (seg_a->position != seg_b->position)
+> +		return seg_a->position < seg_b->position ? -1 : 1;
+> +	if (seg_a->order != seg_b->order)
+> +		return seg_a->order < seg_b->order ? -1 : 1;
+> +	return 0;
+>  }
+> 
+>  static void pcl_insert_position(struct svc_rdma_pcl *pcl,
+> @@ -153,32 +162,58 @@ bool pcl_alloc_call(struct svc_rdma_recv_ctxt 
+> *rctxt, __be32 *p)
+>  bool pcl_alloc_read(struct svc_rdma_recv_ctxt *rctxt, __be32 *p)
+>  {
+>  	struct svc_rdma_pcl *pcl = &rctxt->rc_read_pcl;
+> -	unsigned int i, segcount = pcl->cl_count;
+> +	struct svc_rdma_read_segment *segments;
+> +	unsigned int i, j, nsegments = 0, segcount = pcl->cl_count;
+> 
+>  	pcl->cl_count = 0;
+> +	if (!segcount)
+> +		return true;
+> +
+> +	segments = kvmalloc_array(segcount, sizeof(*segments), GFP_KERNEL);
+> +	if (!segments)
+> +		return false;
+> +
+>  	for (i = 0; i < segcount; i++) {
+> -		struct svc_rdma_chunk *chunk;
+> -		u32 position, handle, length;
+> -		u64 offset;
+> +		struct svc_rdma_read_segment *segment = &segments[nsegments];
+> 
+>  		p++;	/* skip the list discriminator */
+> -		p = xdr_decode_read_segment(p, &position, &handle,
+> -					    &length, &offset);
+> -		if (position == 0)
+> +		p = xdr_decode_read_segment(p, &segment->position,
+> +					    &segment->handle, &segment->length,
+> +					    &segment->offset);
+> +		if (!segment->position)
+>  			continue;
+> 
+> -		chunk = pcl_lookup_position(pcl, position);
+> -		if (!chunk) {
+> -			chunk = pcl_alloc_chunk(segcount, position);
+> -			if (!chunk)
+> -				return false;
+> -			pcl_insert_position(pcl, chunk);
+> -		}
+> -
+> -		pcl_set_read_segment(rctxt, chunk, handle, length, offset);
+> +		segment->order = i;
+> +		nsegments++;
+>  	}
+> 
+> +	sort(segments, nsegments, sizeof(*segments), pcl_read_segment_cmp, NULL);
+> +	for (i = 0; i < nsegments; i = j) {
+> +		struct svc_rdma_read_segment *segment = &segments[i];
+> +		struct svc_rdma_chunk *chunk;
+> +
+> +		for (j = i + 1; j < nsegments; j++)
+> +			if (segments[j].position != segment->position)
+> +				break;
+> +
+> +		chunk = pcl_alloc_chunk(j - i, segment->position);
+> +		if (!chunk)
+> +			goto out_free_segments;
+> +
+> +		list_add_tail(&chunk->ch_list, &pcl->cl_chunks);
+> +		pcl->cl_count++;
+> +		for (; i < j; i++) {
+> +			segment = &segments[i];
+> +			pcl_set_read_segment(rctxt, chunk, segment->handle,
+> +					     segment->length, segment->offset);
+> +		}
+> +	}
+> +	kvfree(segments);
+>  	return true;
+> +
+> +out_free_segments:
+> +	kvfree(segments);
+> +	return false;
+>  }
+> 
+>  /**
 
-Yes. Userspace can reach the RMNET bridge callbacks via IFLA_MASTER.
-A NULL skb only tells us that the callback lacks the request context.
-I'll clarify this in the commit message and the helper comment.
+Thanks for the report.
 
-This series leaves the existing RMNET bridge checks in place. The
-tests described in the cover letter didn't exercise those callbacks.
+I have unposted work in progress that changes pcl_alloc_read(), and this
+patch conflicts with it.
 
-I'd prefer to handle the slave callbacks in a separate follow-up to
-keep this series focused on rtnl_link_ops. Would that split work for
-the maintainers?
+At the default inline size a peer can already pin more memory than this
+with a single Read segment, so I don't believe this is urgent or that it
+will be necessary to backport a fix to LTS.
 
-Thanks,
-Yue
+I'll look at folding a similar fix into my WIP series.
 
-pw-bot: cr
+
+-- 
+Chuck Lever
