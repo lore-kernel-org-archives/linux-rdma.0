@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621586;
-	b=UBxrly3NJ4l8V9emYWzo1snXSDqKEzQk+Fmi7IlAERbp+wAULbGuxVSJDcquVOofCZA8
-	 Fhx3xVOAdMp6Pr466uVlNbjuPv7wZoZjlndYFQakKCjuLx9veOPGhDZiBsBEbaLgDH26f
-	 yhxtFhX/WSHy9WH0KdTmOa9AFP9+bUyk6ei3Za8YsVAIaUZ0++Ft/SOKDz4/qwMyyd2Ny
-	 Kbv7aSHwvFLjmyzRa7jGya5cVq93SVW7PXRVKzLtKGyFVi+I3XteY6s2DiZvhUKaf5Q9t
-	 P205y5iVuUe5NUakyBZJsgfQVMvGtC1KTe+uggAfRQQesiaZiogI9A53rNMhMYKjqzA==
+	t=1797621596;
+	b=d5upjjcKfNhX+2PMTGs4aKE15nzhCmsJeQYEo/A0C3NnbK4G4WfQth27wFxOs5q5qk6T
+	 XA2jmtFiHwGmmlBdx73E3z12CJU2Ko1ib9BiR/fipFTKb4qedobbQaBMWlEcJj3MOEQ3n
+	 XwqMxcK4Citigt1FXtoeeVjd8ddgUE7WJY1+/6jZgDF73S5tWiOICGkn41q84Y7lHs62V
+	 JY79cRcZjpVO8Mlm5m6n438Snwc1d0nfHZjTnS2gQNZLOyiuOgO2Wdgl1bGnISFZtLYaE
+	 b8O4RAcsSUEYTXFT8H1J34M04mKMp27aBuvXF8QrUJ32W3vPVcyc6T0pGC4baZoQLfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621596;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fdVW+zm7kjV2TtnnPbrzzNkuc6Z14dUoBAoUfpNZYLo=;
-	b=nHju2ptqmvYzblErS3MtXiTFJcrgQ68gYulENxwweFocPCbd1V7LqtKfe0YVTOdw7Er1
-	 qi1QgXi4ul0IoAnuDbyF6ySAsyvlPTdKOWLXaqtee+64Flt+nwiscp4lgAMxOZi4M98Af
-	 0gDcCubSPpEXehkf89L4jI+18UOCj4h351zkleddk13zCDK8V7lZ2y9DxJ60NA7A25NtD
-	 JZc602KwaPVbmrBxzXFrmr2tb1y5Rr47Ju6fFf2svo6eiZEAmUVYPGxn4sj6jvDalWtaY
-	 u105yWI4ZS8xsK07HyEtSUPkKbioFt5vfCAwfDI3bW7ZFFGFUebStj4HhNSHeEgFCgg==
+	bh=jtISghKPy6dErKL5rKAK4PctBKiI1TiZUVHSNxtzc9s=;
+	b=FEhhmrh5yIh7XOnX2AEfqwdw9W1tMJ5W+tRaWLGxuzfwOv2Gcn5u5zZXd8HgpAG+MMWa
+	 GF3tuYbpUOTRtMDO9OXml6TFygEF4ODWPRSaMCsNeED99XLpfhCFCNUWADG+Sg39IOQh1
+	 tEC69eqw7PsANl9EGY694gpQ5VqMHw+O7EPgufnNR5pIyHU9mHCo4JrhitF9pnwY8dZdz
+	 +MDLJrG0vHt80JZcKFiBtHD7mO4N1JHlnq+8kkqThhuaOd7tq1odIURxzsc3996kvufWf
+	 XLSVMwtYcqKVCTNUym/4W0khYb9DbQJD7h3NrT0SqeOqIDzDAnbk9z0lNRG7Cuw1qUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVAUeKGs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZHsRoiZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6FD606A32E;
-	Fri, 18 Dec 2026 19:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231C8606A33A;
+	Fri, 18 Dec 2026 19:19:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVAUeKGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67E991F000DD;
-	Fri, 18 Dec 2026 19:19:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZHsRoiZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9A21F000DB;
+	Fri, 18 Dec 2026 19:19:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621586;
-	bh=fdVW+zm7kjV2TtnnPbrzzNkuc6Z14dUoBAoUfpNZYLo=;
+	s=k20260515; t=1797621596;
+	bh=jtISghKPy6dErKL5rKAK4PctBKiI1TiZUVHSNxtzc9s=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JVAUeKGsXKLY6Qo9Od5/08E3+atEethvMVdQ1YeIvrviQ2XMmowYqKbRSp3OFRSVi
-	 pTCmi/FEuqpjacLBSnQbMOfZmkG0xzTJGvvuUu7Im1fNH0+kMZkj4YJNCK9aKCHKUE
-	 aT/4tB4DNTZU1AB3FmxvKEdYhrOSSRfsdClqEWLL+hypeGqc3bBKkn3jQCrU9fq1W7
-	 Mz+qEtF5ojfj3vRHsW1WANhY31Rf+c37ASrCxBsHIk8iQrzOMGU/cBWsfaP9pcGWEK
-	 ekFEOHcVzAV0UAH2nN737UXohuApatube+vw7XyD/xqrz4fr+BBJr7t6xCX+cVh9Mh
-	 ce4rqzAXnrUuw==
+	b=jZHsRoiZQg19otfAwaZweJkB/JofqhJa3Qal+07RlWXJ1IP0WEaiw0LLZA4hZVMR9
+	 59oDOXXSeZghvWJKmVvV0fXS06q/dIbvc4DTLcP+Mx8y9zvk/Q2/WYX21VSHZyW7YP
+	 r5YmwwqZFggc9bp0bkZvSSzjccTBdrFlMDqDN8wWBazItGKMHhpP+u8Pugk33Fubid
+	 t5JtHWC4UUsSczFE/yBFaxsersYynhkxURc6Htsl4YbTjJYXi+3gT0Md924HknN7+H
+	 o/kEtbKgBbcPskqKP+69YpfzgLNn9KD6BmBXzItYUGq1pUUIvRr/p9cmH+U2GkGJ6g
+	 pc0EW3YKpQHUw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:05 +0100
-Subject: [PATCH RFC 07/83] fuse: wake up writers after taking a reply out
- of the pipe
+Date: Fri, 18 Dec 2026 20:16:07 +0100
+Subject: [PATCH RFC 09/83] virtio_console: don't wait for the host with the
+ pipe locked
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-7-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-9-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,82 +71,71 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2105; i=brauner@kernel.org;
- h=from:subject:message-id; bh=rmyVGtVdT1ghP5Q2dqiQctG/lv9OclC+Slwg4/vBQK0=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYaoPX7SlrC8ebP5ouni4aculooLdKLEsgeC4
- wZGUQIv0/GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGqAAKCRCOsFbVPuyx
- LdheD/9omwoXCcrTZW14fA6p5Yovpocamhz84exQ/0rj9QLrkm28DOizd9+UcUsbLZIlMrCXN0A
- M0sIuu9Mh6dJLZ5N5F6zCNW5xdSt06PA8V5IAASdqB9bPUnFiTsB7qwLoUhpITzta/4iIMMIkR8
- MnrH1wOUQBDyNxYwB9UWNHr7j39+Zy7yaoDrvQwTYSbnYTL2g1Dmu82InFpgKRrBOEXY6ec2aS0
- MBkH50SmHL/vBX/2aAjg3aZGXB86hKMoRozSTbtmjClDERAjT6ROk364IaLZ4xdZ6lLgniUC3M2
- smpf+FMC3gLngdeXiDdavIWQR1njQKUgGhj8JWCKIgGvoRt0tcmC8I7tmkgkMF6LOzlJOjU0OzE
- CjF9rrdQ0w+p3fVhQfh/sh6A2w2wbvVq+/JlKn3AyuNkGYaxWo2lJtMuf6nVR/tSYeUdAwWinqf
- jZKuV3mvlTj/m9ZBXH1Z6tZV1wYlylSN22iMtO2ZTRdqqcWokhM8e2120j1Hf+G1I9Ed0qc70qT
- qr2OhCec8bBNediaScDWuAvCQf7FdNnLhAfq4ISZPvGXHKeS1Y83/Z6Y4koKRCOEPeA1kRQcCCV
- w091JqUX9TBwsF0SK2iyVqgovl1/UWugdmPalkYfSx4LXm6uRnEjoBVmJ4HjqVgYV9mt0iUrBm5
- oOGbGHQSdTpZqUQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1692; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=dOaHQeYxQmkXcQQ+T9TIYS6I1SQkNQBi0PHVQHqU2RE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYasQilM6OpnnItlU1KgnIBOKEeSL3O7OiihU
+ BNuM6HS2oGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGrAAKCRCOsFbVPuyx
+ LbHKD/kBWyEjMe/+qhOOA37DHi7m8hAFMN5c2TuXpLEIOh6PgGrY6VTf+H4DkKDtd5SPbejMDLZ
+ eBw0dSlBsW/bjVd9cmGb1icQN42Z+SqDB2u9Nv+OdkTKpqbAsvJ97PqE0tdz16VM5BPCxncKKMe
+ F/6HjMZgITPBir0eRTkIV4DoeD+/CZWBuniM2sGhvieYBTTVoDXtU+o+zIN79oFZ3cJ94mxhi0U
+ 4TV1K1fMzN9bP4uOCP/nanuV+bADg9g2GMoTRts9fG5VlmcAk9jdSXXk0UGkaewpO7+07mJjoK9
+ fzll5Qr9qePCauCf8E80r5F1dq8wBALTYc2R/w0ErkTU8kw0abUBwdpxBqqKqCOu6qbGmRmI5FN
+ YJ997/zE2J3D4tr7f2EnPphOUmOSWmrP6u4HpztYMfdCkzYS0Vun5Xty/ZkCS4KmXS8GEOhJdEs
+ Y7Pj4BWz+u1V0fWmwkIaaHjfHWI4cftlBR4q9p8VYfydvGlmBM2igoJnNsQ2oT2hQUq42xnSw43
+ G2ufeHU6Joyee3W3I2ekkfJHRW+3KovW31QN11p6wrw6wXPi10FpfdLVqQMEa4u0gwmdua5ktNJ
+ 37Hp9SbNdulcbwV0b9weMlOn8QghYipcr6O5H89Q6vRVk3/SQ6egQzXUBbHEE2LJav8EDL+xg+9
+ on72hF61rq7mOMg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-fuse_dev_splice_write() takes the buffers of a reply out of the pipe but
-never tells the writers about it. A task that waits for space in a full
-pipe keeps sleeping until someone else reads from the pipe or a signal
-comes in. If splice() into /dev/fuse is the only thing that takes data
-out of the pipe the task is never woken.
+port_fops_splice_write() takes the pipe lock and then waits for the port
+to become writable. If the host doesn't read from the port that takes
+forever and so does everything else that wants the pipe. Reads, writes,
+opens of a fifo and even close() all sleep on the pipe lock and none of
+them can be killed.
 
-Do what read() does. When buffers were taken out of the pipe wake up
-the writers if it was full and send SIGIO.
+Wait for the port first and only then take the pipe lock. The pipe may
+have been emptied in the meantime so check again. Other writers could
+always fill the port between the wait and the write so nothing changes
+there.
 
-Fixes: dd3bb14f44a6 ("fuse: support splice() writing to fuse device")
+Fixes: eb5e89fc70bb ("virtio/console: Add splice_write support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/fuse/dev.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/char/virtio_console.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-index b198cc729cba..432f9c15499c 100644
---- a/fs/fuse/dev.c
-+++ b/fs/fuse/dev.c
-@@ -1896,6 +1896,7 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
- 	struct pipe_buffer *bufs;
- 	struct fuse_copy_state cs;
- 	struct fuse_dev *fud = __fuse_get_dev(out);
-+	bool was_full, taken = false;
- 	size_t rem;
- 	ssize_t ret;
+diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+index 69046ae583ba..36588f8cefd8 100644
+--- a/drivers/char/virtio_console.c
++++ b/drivers/char/virtio_console.c
+@@ -944,13 +944,21 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
+ 	if (is_rproc_serial(port->out_vq->vdev))
+ 		return -EINVAL;
  
-@@ -1907,6 +1908,8 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
- 	head = pipe->head;
- 	tail = pipe->tail;
- 	count = pipe_occupancy(head, tail);
-+	/* Writers only wait for space if the pipe is full. */
-+	was_full = pipe_full(head, tail, pipe->max_usage);
+-	pipe_lock(pipe);
+-	ret = 0;
+-	if (pipe_is_empty(pipe))
+-		goto error_out;
++	/* This is speculative and checked again with the pipe locked. */
++	if (pipe_is_empty_lockless(pipe))
++		return 0;
  
- 	bufs = kvmalloc_objs(struct pipe_buffer, count);
- 	if (!bufs) {
-@@ -1939,6 +1942,7 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
- 			ibuf->ops = NULL;
- 			tail++;
- 			pipe->tail = tail;
-+			taken = true;
- 		} else {
- 			if (!pipe_buf_get(pipe, ibuf))
- 				goto out_free;
-@@ -1970,6 +1974,13 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
- 	}
- 	pipe_unlock(pipe);
- 
-+	/* Like a read(), tell the writers about the buffers that were taken out. */
-+	if (taken) {
-+		if (was_full)
-+			wake_up_interruptible_sync_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM);
-+		kill_fasync(&pipe->fasync_writers, SIGIO, POLL_OUT);
-+	}
++	/*
++	 * The host may never make space. Don't wait for it with the pipe
++	 * locked.
++	 */
+ 	ret = wait_port_writable(port, filp->f_flags & O_NONBLOCK);
+ 	if (ret < 0)
++		return ret;
 +
- 	kvfree(bufs);
- 	return ret;
- }
++	pipe_lock(pipe);
++	ret = 0;
++	if (pipe_is_empty(pipe))
+ 		goto error_out;
+ 
+ 	occupancy = pipe_buf_usage(pipe);
 
 -- 
 2.53.0
