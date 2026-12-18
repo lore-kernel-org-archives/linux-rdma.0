@@ -1,46 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797560627;
-	b=C4baJKF9sZ9z7gd0ARKOgvTsqWrHmbB+FI1VlB7D77ROm7Xpawqcld/Vl7NyJJ/MYy9P
-	 ythg9C2mwdVwkErNa44uA1NJXCNApKKQ0zeRN0F60sY1fUjzdHlWN+byBZPFmkEbUKYTC
-	 bo8CTbvyaXwMYNKOy+8CkgFR/N33CS76hqDB0k4dZM1dh/d9cuE22SmirBCyyN1TpIeJp
-	 eg//qV+hQppmzDEc8O6jkOWAS4vqhrufHVqFOX2mISI20pez1aCF5XalNv0WInq2/Lb7k
-	 iBA82WmGz71XLxTLKd0CjzGDWBx7kVjsK4R9nEVu65hle7/Pk0+I5ZDay6Y1xBDfmcQ==
+	b=VJldN7dd6fSs3KmlZ2lSlu/vX9UHjgpBAuNGY8UMaR7YBNOuBvukNE+Z9KIdtzUNESrN
+	 aw9yyGLEK4Ix1dL90Ef21WKe0E2+cH2WdbbXcdydPPdBzE+q7t0eu0y14LX+iVXtPZNA9
+	 miNc5V0W9q2vMyn7aINme2wYdj3/eH3MTsY95a+ildsf3fmPcBnELZfOAPRa+LUUb6/Ut
+	 GvxNXGR51rerDaXVZjFsO3Fk0pyvdmxBCZIBlnKrxoS9lnyWj6FmOTx+tVeszYPdU5p4B
+	 89vYOBQOPGLuWs45liHgOf3R0+i47jaN7nnT0hHewVEl/X/9ldaRlvXhq9zjhZM8P9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797560627;
 	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=5H3yxFwmax9gTJPYDZy0ahPs/DRR5atX8GjPTbKHlV8=;
-	b=0v1AbGrFwXkNY5YVaq+LPx20whipqSMFTA6WOtPJ836Omknf6BAMVOcjTZQyKdbC0/Se
-	 QCIBXzrkWWh+4IPMP08tbnjA59d1qiQyhYUtm91UMl21c1bd7i9zW96CU3artmkK439fT
-	 X0Xp8jRmiPNKwFFrXxXhDQ3NFaZACMIhRIs4qsfQ0Uv2ZDqA/GKlEKFmzEcUXHzjiSS5Y
-	 OHRLffXN6AZxm6Y9sqMhd6QVwNiupGluXPiFBBavk96htIVbGa88qQj9UbY8i7MdtoY4Z
-	 d+/LNJAt9QVJW2FYegaa1fP6p4mzw3fmKT+hpUvVKSqp/By5BGkQhB7UrHDwrRZ9uGg==
+	bh=FmPITs1BI5QXWn55RDLzX753xAWB2mQnNiU6D3ug/1A=;
+	b=SaUcFpubILizELg/c5eIFS13m7ZGj4EDpLmfB7NYcX/hVT6P7GgT/eCdWP+hT/lXI987
+	 2mWz1GsVCe2/3nuul17J3VsxmcUcgWh41tDpARLehByipVfAQKhLuERNK6aBWBaaZa5sQ
+	 VmqqDN3u1dVlH+Zw6qzP4KPiOG6gJIBzNUhXEBOHR4jcsezkbiuQJjudXZFr6kVQqD8CN
+	 OyeoGSWS8A4LIV0N7lO1d4L47kijDsvtk9THnxjK81+wWDUa/LCK6Rg49b4rYOd+rMz3s
+	 BJPxkuhYZmk+uxUXp9kdaL6QzKcDI4us34los4aj4iJTiQ/YbMX6oza4d5QyHL9Y+BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hisilicon.com;
 	spf=pass smtp.mailfrom=hisilicon.com;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	arc=none smtp.remote-ip=113.46.200.226
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F1D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2567606A32C
 	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 02:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5F1D606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2567606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hisilicon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hisilicon.com
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jrBHX363HzpSv1;
-	Fri, 18 Dec 2026 10:22:00 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jrBHh1jjXzKm4y;
+	Fri, 18 Dec 2026 10:22:08 +0800 (CST)
 Received: from dggpemr100017.china.huawei.com (unknown [7.185.36.90])
-	by mail.maildlp.com (Postfix) with ESMTPS id 426EA4058C;
+	by mail.maildlp.com (Postfix) with ESMTPS id 10B3D40578;
 	Fri, 18 Dec 2026 10:23:43 +0800 (CST)
 Received: from kwepemq100001.china.huawei.com (7.202.195.43) by
  dggpemr100017.china.huawei.com (7.185.36.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 10:23:43 +0800
+ 15.2.2562.56; Fri, 18 Dec 2026 10:23:42 +0800
 Received: from localhost.localdomain (10.50.163.32) by
  kwepemq100001.china.huawei.com (7.202.195.43) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
@@ -49,9 +49,9 @@ From: Junxian Huang <huangjunxian6@hisilicon.com>
 To: <jgg@ziepe.ca>, <leon@kernel.org>, <linux-rdma@vger.kernel.org>
 CC: <tangchengchang@huawei.com>, <huangjunxian6@hisilicon.com>,
 	<linuxarm@huawei.com>
-Subject: [PATCH for-rc 3/4] RDMA/hns: Fix potential buffer overflow in tracepoints
-Date: Fri, 18 Dec 2026 10:23:40 +0800
-Message-ID: <20261218022341.2029344-4-huangjunxian6@hisilicon.com>
+Subject: [PATCH for-rc 2/4] RDMA/hns: Exit rereg_mr directly when MPT destroy fails
+Date: Fri, 18 Dec 2026 10:23:39 +0800
+Message-ID: <20261218022341.2029344-3-huangjunxian6@hisilicon.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261218022341.2029344-1-huangjunxian6@hisilicon.com>
 References: <20261218022341.2029344-1-huangjunxian6@hisilicon.com>
@@ -69,33 +69,41 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
  kwepemq100001.china.huawei.com (7.202.195.43)
 
-From: Jiantao Shen <shenjiantao@huawei.com>
+The rereg_mr() flow doesn't stop even if the MPT destroy failed.
+In this case the MPT entry is still alive in HW. If the following
+rereg_write_mtpt() fails and then the user still use this MR, HW will
+access the stale MPT entry and lead to a HW UAF.
 
-The wqe trace event copies the dump buffer into a fixed-size array
-without bounding the length. Use min_t() to clamp the length to the
-array size, avoiding out-of-bounds writes.
+Exit rereg_mr() with the error directly when the MPT destroy fails.
+The MR keeps its old and fully usable state and can be reused safely.
 
-Fixes: 6c98c8670806 ("RDMA/hns: Add trace for WQE dumping")
-Signed-off-by: Jiantao Shen <shenjiantao@huawei.com>
+This also ensure that if any step fails after the MPT destroy,
+the MPT entry in HW has become invalid, and reusing this MR will only
+lead to an error CQE but not UAF, which is a safe result.
+
+Fixes: a2c80b7b4119 ("RDMA/hns: Add rereg mr support for hip08")
 Signed-off-by: Junxian Huang <huangjunxian6@hisilicon.com>
 ---
- drivers/infiniband/hw/hns/hns_roce_trace.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/infiniband/hw/hns/hns_roce_mr.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/infiniband/hw/hns/hns_roce_trace.h b/drivers/infiniband/hw/hns/hns_roce_trace.h
-index 59ceb591b3a1..b5c1830f3f51 100644
---- a/drivers/infiniband/hw/hns/hns_roce_trace.h
-+++ b/drivers/infiniband/hw/hns/hns_roce_trace.h
-@@ -62,7 +62,8 @@ DECLARE_EVENT_CLASS(wqe_template,
- 		    TP_fast_assign(__entry->qpn = qpn;
- 				   __entry->idx = idx;
- 				   __entry->id = id;
--				   __entry->len = len / sizeof(__le32);
-+				   __entry->len = min_t(u32, len / sizeof(__le32),
-+							ARRAY_SIZE(__entry->wqe));
- 				   __entry->type = type;
- 				   for (int i = 0; i < __entry->len; i++)
- 					__entry->wqe[i] = le32_to_cpu(((__le32 *)wqe)[i]);
+diff --git a/drivers/infiniband/hw/hns/hns_roce_mr.c b/drivers/infiniband/hw/hns/hns_roce_mr.c
+index 4799f667eeda..8b02359d1847 100644
+--- a/drivers/infiniband/hw/hns/hns_roce_mr.c
++++ b/drivers/infiniband/hw/hns/hns_roce_mr.c
+@@ -318,8 +318,10 @@ struct ib_mr *hns_roce_rereg_user_mr(struct ib_mr *ibmr, int flags, u64 start,
+ 
+ 	ret = hns_roce_destroy_hw_ctx(hr_dev, HNS_ROCE_CMD_DESTROY_MPT,
+ 				      mtpt_idx);
+-	if (ret)
+-		ibdev_warn_ratelimited(ib_dev, "failed to destroy MPT, ret = %d.\n", ret);
++	if (ret) {
++		ibdev_err_ratelimited(ib_dev, "failed to destroy MPT, ret = %d.\n", ret);
++		goto free_cmd_mbox;
++	}
+ 
+ 	mr->enabled = 0;
+ 	mr->iova = virt_addr;
 -- 
 2.33.0
 
