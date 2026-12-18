@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621872;
-	b=pqYQ+noqzQkhVJOSkAUJIJrPAhluH24zmnHKDJeoYoq+WM3XAYFGg8xdi+rgRyt6cBCb
-	 u242WLrf+CxjJylYL64HCZphGNbvggX94rcEXTasUlBFaStuWRiB4bqn7kxPdwOWIp/d6
-	 2ucUIZ07MXU+XG/AR94SUF84OhY4auZnKsQIKuDWsMRgx7IqXkOq4pKC56A1fTUAye31c
-	 CuFXGzTJzIeQTfXntd49FfYxMqmIpPE++e4hUcrOd9WuAIID3HmG7gCH1Wo9DY8MviW5l
-	 p87lFIukS60QNK7Ugb1NlTz4qeypEtlLgIQYeOOlUCIebtj2/dT/MedHJWN11rHc6lw==
+	t=1797621882;
+	b=mZhCEq9Xtix+bFvtdndHVFYsXRLUctZpHj28o0alonfs/wS6yyWD0NCZ4HiWxFtjFo0Y
+	 w1qgZTwhC2V26C+20E0x0u3tYiWte7ZLdaOa2YM81RPmXvnwP0gvUj+keaQ2+bxpC/SMO
+	 uP8wYtldyfjbUb7DzAN60Bgi1eYuUG7xEvUnBX2LiSV+yTlR5cTixs7+spdIxHuAPmrjK
+	 DhYLFkZUTSkbOtOP0Zqwz+MgLyMDOL/vrvh8HklYMYGyEgq1/5JfeWv5ToI0LIMA6x4bO
+	 6i8DpPmbnVk7VDbbDFYwaSxng9CXKItjCKQNTyzRvtM+8TvLajvbY6mKtsuHnoY77ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621882;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ny2PdpPAMXoZ232GXI2ppSYU3xQRD6ONE9imRhj+dvg=;
-	b=KVY0eKmiXyZ/7mXyhA17rknInL7bnH+I/Za4XkNcrOSPEuD9DfGeNI5Lc0rwRJgZ6f7U
-	 IWHEf5tH1Pyq+cVwtNzVTDZtfiYd5uw/f6qmBVq4PYl7n6HbAc/KDdxIkazwEWxI9QruM
-	 nz2rihwfdNnDaXg9PVWe89ZD7Bo/v84wnSdx5sBdkEnG2Oxp/ytFS6MOITzr+5bSOx8aN
-	 kbWSOQMfkUE2ISCr44waazzLBRTgyhWfB/ufQQbY6A8CbJRfYmfEETsTmP1jZ/VY0zIt9
-	 XZPUjFJ0MrstfceFBW/ZrpLyYE/csS4ITVgMXprQtaLjafQZF/mziN2RxKyF2+nimMw==
+	bh=qA34m6K1xF4COeDh8hslZa4QNAMlmyIN1tesH93MWMI=;
+	b=Cp7w/nPDzl7xq4MMr2Afb7Db5dcyEW+OexOr0e9dLi7ZkAH2OgBN3WIIA+nt6yqUTIz7
+	 w2Rueo1YKTr337f05jHJ1n6HV6pCLW6qLbFgRspCsJvfqG8EcaZw9b7NPDRjBavmPPBqK
+	 apHpRY4pD0YEO4zNA4EADhC9wbqT7M47Ib3VMloGO+ciGwPuzk+tI8xGRiY/AfUloW1EE
+	 b39VL/HtmIvHUV7lV6xlR7EtvlsK6dA2LrRtUUVXDRcpLVcrMfgNPBct14IWprBcJHutq
+	 6/rHhl/TZYZdHVkcMb9M8fLxAiiVd1gwC/AFtxLmyxyH1kodwjB3+B3nkLevxuD2Fuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhAkQY31;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsyQrghQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C22BD606BF5F;
-	Fri, 18 Dec 2026 19:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B52D60720A8;
+	Fri, 18 Dec 2026 19:24:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhAkQY31
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F91A1F000D9;
-	Fri, 18 Dec 2026 19:24:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsyQrghQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB6F41F000DA;
+	Fri, 18 Dec 2026 19:24:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621872;
-	bh=ny2PdpPAMXoZ232GXI2ppSYU3xQRD6ONE9imRhj+dvg=;
+	s=k20260515; t=1797621882;
+	bh=qA34m6K1xF4COeDh8hslZa4QNAMlmyIN1tesH93MWMI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hhAkQY310LajEEe65SkfRiA2HXJlkW8vGumd0FXi6aZL8ZZgNf32LJQfaBf6wcQwg
-	 nrn/p9uTvi5n48innhE6rsqyMN+GXGFabPeB+Wpde/zpltD13RRieUxOMfwOTxaZcH
-	 oBlnMrpGWkvHUXQ44SpUDsbap4OMwE396qXATWoKMzVVs3aO4iojT971Iy55GtCmoO
-	 1k0OQBplmGBdi5NNTH+zJaWk53IOkRa2vCj+Jdf75F/RMaBWg1o1VaHr5Gc0JKOQug
-	 7yfixivxxAizlsu7t4vtUCtOjQB7djn57o4H+5FtNDeFVDasMYTd4uSaim9J7QLdYM
-	 8VpEEVYuq6ZLw==
+	b=nsyQrghQFw8+OSdrWlsxIrtZaszIcb3wamiEsnAg3k3hMUIOhu04gvWybngJE0WaQ
+	 KUXFgadJ6pyiZo/ADyOA6ZClxfHHGUtdenf+npYKj9tgc0uGUAhq5+EUlbEEqsm9Qm
+	 XSthkoPws5LdxEiUYYvHiHMuokZSYIHtXMJS41shKZ5fG7hv56jzIHWZl2O4fg58zZ
+	 7io7HpovMpVYtiaUOOiBhigO1+LOwhyf6Itj8njVB0Ek6OO6mzHlNgotLwhLnbv9eq
+	 OLVQ4WbJXnX6XLGEFBh+jgokwHY9sdHvX8NxDDFMhDFsxDc8+0FFt6YGNT2Ce7+ZqC
+	 QKppyxuBahxAw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:05 +0100
-Subject: [PATCH RFC 67/83] pipe: turn the pipe lock into a spinlock
+Date: Fri, 18 Dec 2026 20:17:07 +0100
+Subject: [PATCH RFC 69/83] pipe: reorder struct pipe_inode_info for the
+ spinlock
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-67-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-69-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -70,157 +71,205 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5274; i=brauner@kernel.org;
- h=from:subject:message-id; bh=JnpOfRFR5g9Vwqhvx0FIeHtoC3okiFUbjZpjkBl/9bo=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcKrkNDg3XFj1Vt0Mj133BIldrnFNzAmyCKU
- hDu6kvm1CKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHCgAKCRCOsFbVPuyx
- LXSdEACsRpMAlymDv1NFfZPw9YYOsVAV1vMyKRyJN4N18YaWBAR7dOjA7rX+JnfKeSKBGhpSh3+
- 5qa10dIGGPi+1Xfy4pWzwqhmT768HkRZICIMIW8OHIRcDIf3d2PhA4bSnFHXI6uEZ9ljdyGoFF7
- YYlSiwHIgpaYVkzVgj6dAYY09Tiar/E/Ye59KAuZh7b4+pTgDSxdyZcnfb3JXoot7nQMGAKZF8e
- RohXCim2paomYPxLFT9cnrjLW25xSPFoleh1T67wht2yEE1/JeCO/CmgFYD7sPTlswISpL4Mu1j
- BQK45658nTeKHlUXQZ1tGpja37Ok9XJNZu4nlGL9SEDNSWn+U6yvTKUPHRgTEluICZpACOIpzw/
- HkAtq2jGTpqVMOZScUe9M5JYCH10qHUPVQoFqCkqLB6TMWiQyIxu4uSybbDbUHw9mANsshDPCFe
- hz9EVWB79+atUuX23kNoTvA3PqBtaKOgyJmETXv1Cyf2kXZSO0FsYNLUfYV0QckCsVPx2AQo7eK
- gI/w6nMaCUKK1zVN6KtVKOZZ/iB1GA28xSqkELxw3/4juPvjmmUQghrnjo9qngdSaJaI8PuS15S
- 04AudhxsFOjM/F5ArDUlU6GivG9eSxq0KKwwnzQ/CrqIW0i7CkoXwb9J2GrSaTd8wuB/AFHA0y+
- 36VWnOspYO7W4Rg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7760; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=9/3XhOOd6JTch941KuvCC8LpTYKgR0PpMJVFFQNnDE0=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcOdtl+janSaIROQ/tNrWi4WUWCLhGEh5jvE
+ XefxbXN6lGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHDgAKCRCOsFbVPuyx
+ LU4PD/9zrFz9lpXYp7ZLCKfdjpIFyrxrVvJbxbjsyXyeP4qD+rKgvhsVRUZ7ulgDarDpZ95eU3O
+ Xgv7CAklZdSpZjB6A2psfMM9/xUOvATKOENgcWM+fL5ALyfPl4fCVxRm1qo0fj1xpa4uCiQChwJ
+ rHM1u21OJglF+CVVi+cBml2wG7zOkJz+SG6v8vmAkO/ijV49VEWrIMPfM7ITqTQNS3u2Fh0Urbs
+ kgtPCchTy12TMSP7sskbvWrToo1rF6hzdZx1Ikv0KxwTqXBb2KSKf2156s5vXezvYSrywZo9hym
+ RzCD3i9YK0xsNgg8gHl7kTuHQFshvACafpTraqYQT/sxAns/LNZFE6yvpPyTcFnS99JlJUNMQjg
+ FK85LV620xzMwbeeu8p/lgfaOGE6RK5nByGuMoONkXiMXVyZVCi0gAIJSIHQkZ/1gm0GCbgKX9F
+ Qayrig/PNJtlIWDP9KnchRgtjAS8mC6kExdKUIVYRz1LqKmLlTGwHm9m3nAXR3n8IxlW+ku+6PD
+ vMM1e9P0+jsoyXDU9X8Z9/rZ80tPM0uT/ItgaY4hdZs2/5MVw9KjQAGOtb2b1X8lMUMcGeKupRW
+ TNOPqC4HLZS89fYiKfqiwGjekJa+QA5T60XS6tzTI7EP1rVVifE/r/NNZxwGnBR7jiFL+niD9er
+ 8Rea6zMrKJPALuA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Nothing sleeps with the pipe locked anymore. Page faults, waiting in
-pipe_buf_confirm() and allocations that may enter reclaim all happen
-without the pipe lock now and ->release() can't sleep. A write() still
-allocates pages with the pipe locked if the pool runs out but that
-doesn't sleep. And what one lock hold copies and walks is bounded. So
-turn pipe->mutex into the spinlock pipe->lock.
+The pipe lock is the first member of struct pipe_inode_info and as a
+spinlock it is 16 bytes smaller. All members behind it moved up and
+head and tail are on the cacheline of the lock now. Readers write to
+tail and writers to head with the pipe lock held and every task that
+spins on the lock reads that cacheline. That's pointless cacheline
+ping-pong.
 
-The notifications of a watch queue are still posted with only
-pipe->rd_wait.lock held. The next patch moves them under the pipe lock.
+So we group the members by who uses them:
+
+- The lock and the wait queues. pipe->user fills what is left of their
+  cacheline. It is only used when a pipe is allocated, when its size is
+  changed and when it is freed.
+- What a read or a write looks at or changes with the pipe locked. This
+  starts a cacheline of its own. The count of the page pool is behind it
+  on the same cacheline, where it was before. A read or a write changes
+  head or tail and takes a page from the pool or puts one back.
+- What every read and write looks at and only fcntl() and ioctl()
+  change. These are pipe->bufs, the fasync pointers and the watch queue.
+- nr_accounted, r_counter and w_counter. Reads and writes don't use
+  them.
+
+pipe->wake_pending and pipe->note_loss would fit into the hole behind
+the lock. But then the task that holds the lock writes to the cacheline
+that all other tasks spin on. So we keep them behind pipe->flags.
+
+pipe_struct_check() checks at build time that the members stay in their
+groups like tcp_struct_check() does it for struct tcp_sock.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c                 | 22 +++++++++++-----------
- include/linux/pipe_fs_i.h |  4 ++--
- kernel/watch_queue.c      |  2 +-
- 3 files changed, 14 insertions(+), 14 deletions(-)
+ fs/pipe.c                 | 49 ++++++++++++++++++++++++++++++++++++++++++++++-
+ include/linux/pipe_fs_i.h | 33 +++++++++++++++++++++++++------
+ 2 files changed, 75 insertions(+), 7 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index f481670e2edc..d569ee250813 100644
+index 3ce7a79ab4e4..a3156a4c43e1 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -95,7 +95,7 @@ static int pipe_lock_cmp_fn(const struct lockdep_map *a,
- /* pipe_lock() for a pipe that has files. */
- static __always_inline void __pipe_lock(struct pipe_inode_info *pipe)
+@@ -2685,10 +2685,57 @@ static const struct ctl_table fs_pipe_sysctls[] = {
+ };
+ #endif
+ 
++/*
++ * The fields of struct pipe_inode_info are grouped by who uses them, see there.
++ * If you move one you have to say so here.
++ */
++static void __init pipe_struct_check(void)
++{
++	/* The lock and the wait queues. */
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_wait, lock);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_wait, rd_wait);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_wait, wr_wait);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_wait, user);
++
++	/* What a read or a write looks at or changes with the pipe locked. */
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, head_tail);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, max_usage);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, ring_size);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, readers);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, writers);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, files);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, claimed);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, reserved);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, space_waiters);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, flags);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, wake_pending);
++#ifdef CONFIG_WATCH_QUEUE
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, note_loss);
++#endif
++	CACHELINE_ASSERT_GROUP_SIZE(struct pipe_inode_info, pipe_rw, 50);
++
++	/* Read by every read and write, changed by fcntl() and ioctl() only. */
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_read_mostly, fasync_readers);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_read_mostly, fasync_writers);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_read_mostly, bufs);
++#ifdef CONFIG_WATCH_QUEUE
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_read_mostly, watch_queue);
++#endif
++	CACHELINE_ASSERT_GROUP_SIZE(struct pipe_inode_info, pipe_read_mostly, 32);
++
++	/* Reads and writes don't use these. */
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_cold, nr_accounted);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_cold, r_counter);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_cold, w_counter);
++	CACHELINE_ASSERT_GROUP_SIZE(struct pipe_inode_info, pipe_cold, 12);
++}
++
+ static int __init init_pipe_fs(void)
  {
--	mutex_lock(&pipe->mutex);
-+	spin_lock(&pipe->lock);
- }
+-	int err = register_filesystem(&pipe_fs_type);
++	int err;
  
- void pipe_lock(struct pipe_inode_info *pipe)
-@@ -141,7 +141,7 @@ static noinline void __pipe_unlock_wake(struct pipe_inode_info *pipe)
- 				wake &= ~PIPE_WAKE_SIGIO;
- 		}
- 	}
--	mutex_unlock(&pipe->mutex);
-+	spin_unlock(&pipe->lock);
- 
- 	if (wake & PIPE_WAKE_READERS)
- 		wake_up_all(&pipe->rd_wait);
-@@ -165,7 +165,7 @@ static __always_inline void __pipe_unlock(struct pipe_inode_info *pipe)
- 	if (unlikely(pipe->wake_pending))
- 		__pipe_unlock_wake(pipe);
- 	else
--		mutex_unlock(&pipe->mutex);
-+		spin_unlock(&pipe->lock);
- }
- 
- void pipe_unlock(struct pipe_inode_info *pipe)
-@@ -216,7 +216,7 @@ static bool anon_pipe_prealloc_push(struct anon_pipe_prealloc *prealloc,
- }
- 
- /*
-- * Top up the pipe's own pool, then take pipe->mutex and return with it held.
-+ * Top up the pipe's own pool, then take the pipe lock and return with it held.
-  * With the pipe locked a write takes its pages from the pool first so this is
-  * where we allocate them, before the lock is taken. What the pool is missing
-  * then is allocated with the pipe locked, without sleeping.
-@@ -258,8 +258,8 @@ static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t len)
- }
- 
- /*
-- * Called with pipe->mutex held. Trim the pool down to PIPE_PREALLOC_KEEP under
-- * the lock, drop it, then free the excess outside the critical section.
-+ * Called with the pipe lock held. Trim the pool down to PIPE_PREALLOC_KEEP
-+ * under the lock, drop it, then free the excess outside the critical section.
-  *
-  * We don't trim the pool while a task sleeps for space. A writer that sleeps
-  * for space is woken up next and takes the pages that a read has put into the
-@@ -842,8 +842,8 @@ static inline unsigned int pipe_update_tail(struct pipe_inode_info *pipe,
- 
- 	/*
- 	 * If the pipe has a watch_queue, we need additional protection
--	 * by the spinlock because notifications get posted with only
--	 * this spinlock, no mutex
-+	 * by pipe->rd_wait.lock because notifications get posted with only
-+	 * that lock, not the pipe lock
- 	 */
- 	if (pipe_has_watch_queue(pipe)) {
- 		spin_lock_irq(&pipe->rd_wait.lock);
-@@ -858,7 +858,7 @@ static inline unsigned int pipe_update_tail(struct pipe_inode_info *pipe,
- 
- 	/*
- 	 * Without a watch_queue, we can simply increment the tail
--	 * without the spinlock - the mutex is enough.
-+	 * without it - the pipe lock is enough.
- 	 */
- 	pipe->tail = ++tail;
- 	return tail;
-@@ -1886,8 +1886,8 @@ static struct pipe_inode_info *__alloc_pipe_info(struct user_struct *user)
- 		pipe->ring_size = pipe_bufs;
- 		pipe->nr_accounted = user ? pipe_bufs : 0;
- 		pipe->user = user;
--		mutex_init(&pipe->mutex);
--		lock_set_cmp_fn(&pipe->mutex, pipe_lock_cmp_fn, NULL);
-+		spin_lock_init(&pipe->lock);
-+		lock_set_cmp_fn(&pipe->lock, pipe_lock_cmp_fn, NULL);
- 		return pipe;
- 	}
- 
++	pipe_struct_check();
++	err = register_filesystem(&pipe_fs_type);
+ 	if (!err) {
+ 		pipe_mnt = kern_mount(&pipe_fs_type);
+ 		if (IS_ERR(pipe_mnt)) {
 diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index 90cc8481a335..95c04ec2a508 100644
+index 95c04ec2a508..ecb72b86958a 100644
 --- a/include/linux/pipe_fs_i.h
 +++ b/include/linux/pipe_fs_i.h
-@@ -96,7 +96,7 @@ enum pipe_flags {
- 
- /**
-  *	struct pipe_inode_info - a linux kernel pipe
-- *	@mutex: mutex protecting the whole thing
-+ *	@lock: spinlock protecting the whole thing
+@@ -99,6 +99,7 @@ enum pipe_flags {
+  *	@lock: spinlock protecting the whole thing
   *	@rd_wait: reader wait point in case of empty pipe
   *	@wr_wait: writer wait point in case of full pipe
++ *	@user: the user who created this pipe
   *	@pipe_index: the pipe indeces
-@@ -123,7 +123,7 @@ enum pipe_flags {
+  *	@note_loss: The next read() should insert a data-lost message
+  *	@max_usage: The maximum number of slots that may be used in the ring,
+@@ -112,46 +113,66 @@ enum pipe_flags {
+  *	@claimed: number of buffers at the tail that a consumer has claimed
+  *	@reserved: number of free slots that are reserved
+  *	@space_waiters: number of tasks that sleep for space
++ *	@flags: PIPE_* bits, see enum pipe_flags
+  *	@wake_pending: wakeups to perform when the pipe is unlocked
+  *	@r_counter: reader counter
+  *	@w_counter: writer counter
+- *	@flags: PIPE_* bits, see enum pipe_flags
+  *	@fasync_readers: reader side fasync
+  *	@fasync_writers: writer side fasync
+  *	@bufs: the circular array of pipe buffers
+- *	@user: the user who created this pipe
   *	@watch_queue: If this pipe is a watch_queue, this is the stuff for that
   **/
  struct pipe_inode_info {
--	struct mutex mutex;
-+	spinlock_t lock;
++	/* The lock and the wait queues. */
++	__cacheline_group_begin(pipe_wait);
+ 	spinlock_t lock;
  	wait_queue_head_t rd_wait, wr_wait;
++	/* Cold. It fills what is left of the cacheline of the lock. */
++	struct user_struct *user;
++	__cacheline_group_end(pipe_wait);
  
++	/*
++	 * What a read or a write looks at or changes with the pipe locked. It
++	 * starts its own cacheline so head and tail aren't on the cacheline of
++	 * the lock.
++	 */
++	__cacheline_group_begin(pipe_rw) ____cacheline_aligned;
  	union pipe_index;
-diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
-index 9ed5e47c5fb6..7629a65e0514 100644
---- a/kernel/watch_queue.c
-+++ b/kernel/watch_queue.c
-@@ -400,7 +400,7 @@ long watch_queue_set_filter(struct pipe_inode_info *pipe,
- set:
- 	pipe_lock(pipe);
- 	wfilter = rcu_replace_pointer(wqueue->filter, wfilter,
--				      lockdep_is_held(&pipe->mutex));
-+				      lockdep_is_held(&pipe->lock));
- 	pipe_unlock(pipe);
- 	if (wfilter)
- 		kfree_rcu(wfilter, rcu);
+ 
+ 	unsigned int max_usage;
+ 	unsigned int ring_size;
+-	unsigned int nr_accounted;
+ 	unsigned int readers;
+ 	unsigned int writers;
+ 	unsigned int files;
+ 	unsigned int claimed;
+ 	unsigned int reserved;
+ 	unsigned int space_waiters;
+-	unsigned int r_counter;
+-	unsigned int w_counter;
+ 	unsigned long flags;
+ 	u8 wake_pending;
+ #ifdef CONFIG_WATCH_QUEUE
+ 	bool note_loss;
+ #endif
++	__cacheline_group_end(pipe_rw);
++
++	/* Its count is on the cacheline of head and tail. */
+ 	struct anon_pipe_prealloc prealloc;
++
++	/* Read by every read and write, changed by fcntl() and ioctl() only. */
++	__cacheline_group_begin(pipe_read_mostly);
+ 	struct fasync_struct *fasync_readers;
+ 	struct fasync_struct *fasync_writers;
+ 	struct pipe_buffer *bufs;
+-	struct user_struct *user;
+ #ifdef CONFIG_WATCH_QUEUE
+ 	struct watch_queue *watch_queue;
+ #endif
++	__cacheline_group_end(pipe_read_mostly);
++
++	/* Reads and writes don't use these. */
++	__cacheline_group_begin(pipe_cold);
++	unsigned int nr_accounted;
++	unsigned int r_counter;
++	unsigned int w_counter;
++	__cacheline_group_end(pipe_cold);
+ };
+ 
+ struct pipe_buf_operations {
 
 -- 
 2.53.0
