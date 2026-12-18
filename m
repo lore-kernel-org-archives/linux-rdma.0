@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621844;
-	b=AU1AqP8Hd4PcuGzE5bnDtBh0LMNKycOgKGETxbWWMLsHDT24EAQmwDo5XRbSAjzP12Sf
-	 ivorUmDtuMHpEfJBmAk2qddWPyE65JlebK/0Nniw654xZJ9fYUc2ra6JO1arXQtFsvIzj
-	 288wD0ED+LzUSEaRmSAuV4vOpihq6zt9k1CD36dI80Hx2yXzfyqAuwUWlitXrZKeBKOg7
-	 zz+0Z34wweAglGaekY2bOcYneRsrFaGxJ9Yxqb1MSuFBSXyFH/O9NYMDTZiOkuXnTW6Rw
-	 fyAK7fe5oZmrW5A8r/ZHaHy43r0ZZjhv3HWrYjsmenl95OG6cMUc1GXBFWjuAqzBL5Q==
+	t=1797621834;
+	b=U1QjEMMzC+KPXq7WeLfS0XjC6aEGPosrjMhh/1GvFRAmMdSbiZU2xiKjBQjbLpUJCtEy
+	 lfWfQjs8e62ucTcpZWJCJWP2VsQ6fGx+unRKkdSfC8x+WqnPzXyIEU1Gko2+Jwmy3u4n0
+	 MukoJRBK9PulUMj8RuXAd+WGv4Bed4XidcK3b/eHnrkQ+PX+l8nskKf2eI064tCbwLhgY
+	 dOqlmg0pE9Yh85c41qQkEbqGfq/qm3B3d/LRbaZRYGnPPg0hE7kszngikvJeEqiIu7Rbu
+	 H6bz+QLZNYND28Ad6BW/IAmSnJPhnOJfpvcBo+DI6vTCFFDZSz1aFgnNBcm8ZqUuG8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621834;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1PNeTKEGawwhyxAYOnlRfgBJ10mYoeSFzUAbC9stqFY=;
-	b=zRowcFxgtBnCrWzhmbgGV3tfojYVM06oi+VEl0fmIbjkvHr8ne0qP0CRQL+5o1cxoUF1
-	 i7IiWoyYwy/RTQh1wvry/JhRI2Wb072PmWztnjo4zjqMq+RVR7fdljAp8g07Bhjyf69Xr
-	 hawCRmJ4Xfa1aePlXMWnTrYuV8g/PK1SxRCxRforx4uaz44V+bs6VBKvhD6jkPiJflDLI
-	 LQF13VI5v7arVZT6ZVm/xE770sAH0fnWEs0awr0NZiGQtzTkR6CdRuXqL6eRXQZzoFRTE
-	 qG4Wwk0XCP9dPmwIENxmcLBIrzp4k5e+geJaif3cKLsrQZs0HaXK+HxdJZh7jVI7VMQ==
+	bh=CLVqSvt2+HQxEzixg9oKroLCHQ+AUJ9AOmx/deXmUxQ=;
+	b=qsbyXiip+4T1YkdAP5BIoMQrzUsJpkssLZ0ttGkaAm6NzCW6RZjYVfgiyE8lU3INLrye
+	 jeYYJO0ovGwJ4iU6VLNHULnFNqladcRj8hp1RKixEoGimXipmRDRcY4rwdCTRcnSH6wUf
+	 XnRg1fsUXi/ZyFInykJeV18Hw4feiA2WakSh97EITF1coA7eMuBoouxogjB5CRHz1PXw5
+	 yPGRL2f4Lv5uJ+G7FN7RUcDqsyMmN/H5kOtckDc7dTm0rAczI7TgEQ3/412UNUB9v68UJ
+	 7wxGuIDWeIWLbbH+p8XjITGZXRnzkV+sEvMv7B3qb8g/SFGUeIGeQ95jurSBFQNDuYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/Sdikgl";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtvfXPuc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8918D606B26E;
-	Fri, 18 Dec 2026 19:24:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B5CC606A33C;
+	Fri, 18 Dec 2026 19:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/Sdikgl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F851F000D9;
-	Fri, 18 Dec 2026 19:23:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtvfXPuc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B4011F000D9;
+	Fri, 18 Dec 2026 19:23:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621844;
-	bh=1PNeTKEGawwhyxAYOnlRfgBJ10mYoeSFzUAbC9stqFY=;
+	s=k20260515; t=1797621834;
+	bh=CLVqSvt2+HQxEzixg9oKroLCHQ+AUJ9AOmx/deXmUxQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=V/SdikglnYUR7vg6W9xOu8e8xIaNudLRcCLYLtjzjMa47dsdj0tK4Z2Tk67r4WlGB
-	 BYuDaTyB70twVFTdutPDKrZBp/0zGQZJdpBmzlGPK1OVtNmjTD2o4Bg0b43GPVxDZo
-	 opHBzy3oFvowTEYBSnX6K/rpl3upXbS4FIAd7tk0QdL8SFZr0fBZPzVwEwZtLmbMSR
-	 UBiIDKQJlwRgRLh4lGHy6tuf0sId4k2ML1Wa6BRmbquJej1zjg0gvMPEguSW3uBLhQ
-	 oZenv94feF5poA4HMyHq3J+TlVWnL56lTmtHO9RYOCo5bIP5CYu/XBcJmpdL8QS1d6
-	 NXPm9v1KI55jw==
+	b=OtvfXPucFEDKloQGNaYP+9O6BD6mADfDCG6jS8jwwoQ0x/ipOidRR/RKhFaErq888
+	 LOtGEnrmXOuLtgY6yh4awmoVg1vpxlccK5S9J8NlcJSbmgob00HXKmj9XlxsfyH+7S
+	 iGei2YPxWNH+qSO1fKDNjnc4GlsO7m7F0kr2D3kxYTH7JacW5s2Odjk7yt14Y1jE53
+	 YRGp/FQCd+PRTQQUyhcrEkoWz5a+Q5IUq0U0hnqneXpBqATY5CYqsTfw7HmO8q7AyO
+	 l7ezg5GNNgnrm0D4vYi8VRbkdErb4xdQd2rwu9O1t+y6GMQLPChiXWkDlW7QKf4tr9
+	 JX7BE1RNqDdWQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:59 +0100
-Subject: [PATCH RFC 61/83] virtio_console: allocate before the pipe is
- locked in splice_write
+Date: Fri, 18 Dec 2026 20:16:57 +0100
+Subject: [PATCH RFC 59/83] splice: don't grow iter_file_splice_write()'s
+ vector
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-61-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-59-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,131 +71,110 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3166; i=brauner@kernel.org;
- h=from:subject:message-id; bh=vkYNwX57C8uW/49jMInBAuaqpW1ML1qC31/63zXLOdA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcAbT9rhjHe6Qec/ZSuNzcFL6jcPH5f3Xy/I
- KkHrfw9+kyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHAAAKCRCOsFbVPuyx
- LYZLEADI2d88x76dOQFbMd8FOonjNZyV7YWbB3yej/hT17ot2kAP0FKFDAjeJxUdIiNDOTHtdkb
- WJuGakb7KGiKeLIfII/93IiiH7mzy0MUcxnkzxl4qzLnKJuc5pJ5x6JP0cxBxuKKx4DmHnX/ep9
- mtz0M00kiYqEOl1hYPUaj7iJIndc7nPdhHQMANnBA02T9R1tZWhmjYVfjK08czfuiLYGvoGBLkV
- D/WQ/dnPzQrhxupRTfq6+ai8eTSjCrS5NMimbQQZW/hWN3141MtsEefxJ5tjJcm9cRo9fcoJnlk
- W4DXWfLqKFWgNGdhQIF4+5Ja/fsNILTTb6QrAGJkhAGa2UvqvYnDkHtrqkD2CQecn7lm3H2fAPE
- VBrShEXqpTkx+rkQ5rFTEl2inmfo8O9gStdCId3j49xUr1Gj8WXkfxY+taqq413VcM1Fi0mlB5U
- eR+LTRUhvfJ+1gACPVOnaoi19Y7LPBCHNkSTU5g1j9QFyuiwCIXWND/PweNQVLaMVg9+vlIS/QR
- +me1zJSz9XKjMkSUD/2nSeyzKjXIz5tRiEddXyzAXgSCm0//zDAHIStmDwUC5vxOZOebiIGW0NI
- oEO41joDB237UKSFGtjJeeX8GTTqR0LD/ZiLwjo90KNUkYqtj8X/nMQorqcUoeZ7g6zFuOiwwfm
- uFfo67vzEhcjGug==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2803; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=KFqNdB5gJEBdHP4/SUUsHQd+u2YRtEubqWbTyI6NBCs=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYb90OcqJBDzTZXueI03qntymMZwAaRSVhDzE
+ BpIu4zy4weJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG/QAKCRCOsFbVPuyx
+ LeIBD/4paVudzi/oRyna2ePALYP061AIdsT5wEqU7LMycqP4Yotb+zUj99ipjho2UgwQtMVG0/0
+ Kkjo035r2iL6WiyyhD3QQLnkXSVz8IUrAUjyTBXJjaTfCkjWPonNEHAa4p2JZQid/dOm/z3i+FI
+ xrCisakRgIoTpaVYZ4LVxIllZmE9sYC/QvhyknRd6+Psvw8LH22mNye7yTCWiRjjw2hQCoLq9am
+ ph35S5//eXQuuj5jbabClgdbQrRz2zF/RjH+hkTeaWtN21TsBd93T1KJck4ZxngeL7fnC4RZo0a
+ hdNBJwStlwSaLruZrHIwPYpRAwzirneSGKpxgHlmlO8Pn9KqX0PQm5PaLYSpeSIVfa9v7nupeH+
+ /xeFm2aRt35mvqOjdr8mCC5NRMmvp+L3yUXmx1gIod0ybSjHmIUqbkLHSvt09enkz2dsC/sICW+
+ wWoSZcp5ven2+lOpOjZwkb9U6NjLJsMmeLE3Z53b+cwrK8rWbujWDkU3RJkf3gCgHD1HZ2DBAH1
+ dKhzp859rDCgod5W+QxK5Lx96Bhzf71IPekFJRRe2zQrTbVdc+0Bx1n5k9S5MRJ56vTaK7rk0DH
+ OaQQwRs12IT26tgIW9KWiL3y5uBZH4tpovPARVVYnxE1YB/dzk7lL2Ftx5RLoLu+zAsWnI7Iyn1
+ S+xO15Nx2plSanA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-port_fops_splice_write() allocates its port_buffer and a page for each
-pipe buffer with the pipe locked. The pages are allocated in
-pipe_to_sg() which runs under __splice_from_pipe(). Allocate both
-beforehand for the buffers that are in the pipe at that point and let
-pipe_to_sg() use the pages that are already in the scatterlist. If more
-buffers showed up in the meantime the splice doesn't take all of them
-which it may do anyway. The pages that weren't used are freed once the
-pipe lock is dropped.
+iter_file_splice_write() allocates a bio_vec for each slot of the pipe.
+If the pipe grew in the meantime it allocates a bigger array with the
+pipe locked.
+
+Instead, size the array once before the pipe is locked. If the pipe
+grows in the meantime the splice takes more than one write. For a pipe
+of the default size we use an array on the stack like the one that
+splice_to_socket() has so we don't need to allocate anymore.
+
+A bigger pipe gets an array of 4 KiB for up to PIPE_HOLD_BUFS buffers.
+This is what the biggest pipe of an unprivileged user has so nothing
+changes up to that size. A splice() out of a bigger pipe needs more than
+one write.
+
+While at it, don't zero the array and only free it once the pipe lock is
+dropped.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- drivers/char/virtio_console.c | 58 ++++++++++++++++++++++++++-----------------
- 1 file changed, 35 insertions(+), 23 deletions(-)
+ fs/splice.c | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index 36588f8cefd8..20a5d309d897 100644
---- a/drivers/char/virtio_console.c
-+++ b/drivers/char/virtio_console.c
-@@ -897,9 +897,8 @@ static int pipe_to_sg(struct pipe_inode_info *pipe, struct pipe_buffer *buf,
- 	if (sgl->n == sgl->size)
- 		return 0;
- 
--	page = alloc_page(GFP_KERNEL);
--	if (!page)
--		return -ENOMEM;
-+	/* Allocated before the pipe was locked. */
-+	page = sg_page(&sgl->sg[sgl->n]);
- 
- 	offset = sd->pos & ~PAGE_MASK;
- 
-@@ -933,7 +932,7 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
+diff --git a/fs/splice.c b/fs/splice.c
+index 20ada9fe6310..8f3120d6f9d8 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -734,16 +734,25 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
  		.pos = *ppos,
- 		.u.data = &sgl,
+ 		.u.file = out,
  	};
--	unsigned int occupancy;
-+	unsigned int occupancy, n;
+-	int nbufs = READ_ONCE(pipe->max_usage);
+-	struct bio_vec *array;
++	/* For a pipe of the usual size. The loop below fills it in. */
++	struct bio_vec stack[PIPE_DEF_BUFFERS] __uninitialized;
++	struct bio_vec *array = stack;
++	/* If the pipe grows in the meantime it takes more than one write. */
++	unsigned int nbufs = READ_ONCE(pipe->ring_size);
+ 	ssize_t ret;
  
- 	/*
- 	 * Rproc_serial does not yet support splice. To support splice
-@@ -956,36 +955,49 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
- 	if (ret < 0)
- 		return ret;
+ 	if (!out->f_op->write_iter)
+ 		return -EINVAL;
  
--	pipe_lock(pipe);
--	ret = 0;
--	if (pipe_is_empty(pipe))
--		goto error_out;
+-	array = kzalloc_objs(struct bio_vec, nbufs);
+-	if (unlikely(!array))
+-		return -ENOMEM;
++	if (nbufs > ARRAY_SIZE(stack)) {
++		/* Only what one lock hold walks. */
++		nbufs = min(nbufs, PIPE_HOLD_BUFS);
++		array = kmalloc_objs(struct bio_vec, nbufs);
++		if (unlikely(!array))
++			return -ENOMEM;
++	} else {
++		nbufs = ARRAY_SIZE(stack);
++	}
+ 
+ 	pipe_lock(pipe);
+ 
+@@ -757,16 +766,6 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 		if (ret <= 0)
+ 			break;
+ 
+-		if (unlikely(nbufs < pipe->max_usage)) {
+-			kfree(array);
+-			nbufs = pipe->max_usage;
+-			array = kzalloc_objs(struct bio_vec, nbufs);
+-			if (!array) {
+-				ret = -ENOMEM;
+-				break;
+-			}
+-		}
 -
--	occupancy = pipe_buf_usage(pipe);
-+	/*
-+	 * Allocate a page for each buffer that is in the pipe now, without the
-+	 * pipe lock.
-+	 */
-+	occupancy = pipe_buf_usage_lockless(pipe);
-+	if (!occupancy)
-+		return 0;
- 	buf = alloc_buf(port->portdev->vdev, 0, occupancy, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+	sg_init_table(buf->sg, occupancy);
-+	for (n = 0; n < occupancy; n++) {
-+		struct page *page = alloc_page(GFP_KERNEL);
- 
--	if (!buf) {
-+		if (!page)
-+			break;
-+		sg_set_page(&buf->sg[n], page, 0, 0);
-+	}
-+	if (!n) {
- 		ret = -ENOMEM;
--		goto error_out;
-+		goto out_free;
+ 		/* build the vector */
+ 		splice_batch_fill(pipe, &sd, &b, array, nbufs);
+ 		iov_iter_bvec(&from, ITER_SOURCE, array, b.nr, b.len);
+@@ -805,10 +804,11 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 			sd.need_wakeup = true;
+ 		pipe_unclaim(pipe);
  	}
+-	kfree(array);
+ 	splice_from_pipe_end(pipe, &sd);
  
- 	sgl.n = 0;
- 	sgl.len = 0;
--	sgl.size = occupancy;
-+	sgl.size = n;
- 	sgl.sg = buf->sg;
--	sg_init_table(sgl.sg, sgl.size);
--	ret = __splice_from_pipe(pipe, &sd, pipe_to_sg);
--	pipe_unlock(pipe);
+ 	pipe_unlock(pipe);
++	if (array != stack)
++		kfree(array);
  
--	if (likely(ret > 0))
--		ret = __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
--	else
--		free_buf(buf, true);
-+	pipe_lock(pipe);
-+	if (!pipe_is_empty(pipe))
-+		ret = __splice_from_pipe(pipe, &sd, pipe_to_sg);
-+	pipe_unlock(pipe);
- 
--	return ret;
-+	/* The pages it didn't need. */
-+	for (n = sgl.n; n < sgl.size; n++) {
-+		put_page(sg_page(&buf->sg[n]));
-+		sg_assign_page(&buf->sg[n], NULL);
-+	}
- 
--error_out:
--	pipe_unlock(pipe);
-+	if (likely(ret > 0))
-+		return __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
-+out_free:
-+	free_buf(buf, true);
- 	return ret;
- }
- 
+ 	if (sd.num_spliced)
+ 		ret = sd.num_spliced;
 
 -- 
 2.53.0
