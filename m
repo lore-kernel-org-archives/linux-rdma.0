@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629077;
-	b=MKfy6rj7uHdVgwpfSiBm0xWcYFbsLSkKoxGH/OTy5rGGLtZ8O4g0pPFuWWb2Q+DnM8Ng
-	 weugIhuB76pnGAFbK+xj9dRoF2EGO4bsmkOKZDtAAv/GNNHI/KX24PuBJCleKx/ujVN9q
-	 mBgFqKzkfD84D9/E8b6RLtQ6jtXM3SAvDCapWpjEK7Qbs3zVT1+NN65FU6/L39+Tgl6tI
-	 6cn4ifpG+KdOqQfvkHXYB47kqAJKtwhuoLP49GokjQlgeZKbu1f14pwQ7N2N6NgOdF7rZ
-	 S1tC+NXIzIqjS/ktO0+085q6ZeZ8GYDAJaRvXxZrEAbhKZ+cUxLcW2RvvKI3dG7dusQ==
+	t=1797630269;
+	b=3L0QxLkE3wwVjr2ey0hf77++JiyTIWZKdj/d+WxalI28mUVyjEWcn/BXKO79SEXnwtSH
+	 DX8m0JoVzLh0mR7r7zHN6CIrmFXweoUc5BmNurU8MRNX9+Hdveg0j0fQD45633DSufxnB
+	 gmCt06H/yRLv5RNX45CAlOdmd2SmO9t36OAj9GCiFMIwEDvOYz64WpqeXwyMAJRmAJM9V
+	 q5qgooL6BrL0qW2LarOeuXjXnkah7kIIVcoATvb27hDpu8pGi1NnOF9NCP2Rry2AytgHQ
+	 Hc1wlPBwi3YXfb9Ehjak0z91CtqS7bGIcHkSxKHtqg0ck6ppJs9lbjNfDthDzG5AsMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629077;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+uyIiy1IX+2DG33GUha/vfIAtHZC6vAqOCYOd9ikqLU=;
-	b=qjAVM8bgNc/w27OGbV4KiQQ51GoF84TixS0D7DNExnEOaI8oj1Gc0rNJmI5BknwLkV7w
-	 s5Zuzn1+kjSyLl1vVRdzi/cQpliV95dWSQ52u2EX5MsBi3/qk3waKpb/dwsd6jBF8dd2C
-	 eXsrFPw9l9aB4kwLLbm7I4ATjCdJWR7gZI1U/AmtPK/ih57LROAfWsQBrLK08KFHoJ+/B
-	 H+vSloMV0+QrnEhSCVEoB55vpYQP5hhIoQbs3QsbzIrk7GqJ8lojCVnVfOzlZy6Impezk
-	 7xn58f8Mw9It96Wc+vBX+OpcMIpsWnMzJbvXyi06KCtHRy/gRe8Ktd/it3LQGXFagUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630269;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gU3uY9jC+ZSaH2GCg+05wLrLBtlogObtIY/tbfj1FXI=;
+	b=G22z/z15tsNUHjOxFNBfA5dxkPA25rYTnmiC8QRg1H39mhBG5qtClB9ygL+TvwcHHIO0
+	 xcBTnadYYeJlqbaoRs4lpTA4/6QbP9hwixlqwJVmHjI1nd3NQpAjiADbnrI3YLpYMNav/
+	 fJNQu4KiYqFl7bQ/yikM/bmRzGcyFRUf9cD6Tm/aA+5LVqoIvYiNaMu3gdpjFAu1uPc0D
+	 cwAY1qrVNgl8yMA7MYi9ZTCxgGaswQ6J34enlhYujtftztPJFcExKB05TorxqNubvskzg
+	 WK10xCgtPJBujEQKM64mOLFHAzGeANAKHOsHfUxJgdRkbDWV40SI1P3nl4tqRsLan2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=R3ZVvfnz;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luEJ8CfC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904EF606A332
-	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 21:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904EF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 483F3606A32D
+	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 21:44:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=R3ZVvfnz
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5235be7be9so345034266b.2
-        for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 13:24:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797629075; x=1798233875; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+uyIiy1IX+2DG33GUha/vfIAtHZC6vAqOCYOd9ikqLU=;
-        b=R3ZVvfnzO8qAdsDwYtQLOCKmepXLXuxppSujctg9C2vt4l+RGKkWKcx7DGZky1Vyk+
-         u479fpcylMFOePyYaL6ouwEF5J+v5Fjk3tQBVrF8DjtmDSc9laUlrzMi8qaDPx3CK6N3
-         C3q9gu/JyrmCa4n1iMTu5DA09mbMC3a97kAT0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797629075; x=1798233875;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+uyIiy1IX+2DG33GUha/vfIAtHZC6vAqOCYOd9ikqLU=;
-        b=XzWfr06IqICGJJV8mSIno7QVT1VefsaMEsz6X7kYukkvGxAcZrOcwhVVFCZ9Wpzw4O
-         4kUjwa64zRs54tpYkBNjpY2nmY9Y8TS4ImvwjhSnBBNzs/5/IXiT0PjreRPLf+6LsoMx
-         Xa0GnzPY0fAWUKsp3cruVTmGTEHIB79epTZz4T9NpfnGUobhgW116iQWi6xACX0VM3QA
-         UhA/iu+bIG9E7WfQojqXazo7MeNtYqS0G+7NsAVWOwZnKrVEaxxjzduZT7o/SpN++qXr
-         6AgZ51wxIaQDkrMSL3Z40UGI+cgq8s4exHAvbfRqb2dDQxOLbVdulse3LeQTOApHL9+f
-         O6Sg==
-X-Forwarded-Encrypted: i=1; AL+hErECUhfTBynX6vaeY8H8xGVaRbO1abQjJzoB/N19dtZ3AewkLZiDfp+06BuI7kn4ZKOFEpCyKPSxLA4R@vger.kernel.org
-X-Gm-Message-State: AB4q+uF233jOqChHdg17xhmljfctg9dM40bRWnyJVQIl6p4e8NrlfXaN
-	dgdCECj+eD38SFnApkLA9u9e9Juc0uvBehUj8EiHKU2r+wuLNr4lQxKZmacYaA3bXe8oRsdoesl
-	zriZfKfM=
-X-Gm-Gg: AZFdTZdFj5umQaY5Mm7ZO8c+vkL9V0xwS1l++947tQUYw2wpB8yOXlNObZ7k7cuCsAB
-	j1S1kATB/6oseO2J/XPNzfN8PFojwl9hsYZc0D+UozT4ImmjivkCYzxuD/I4EA9ZNR+fZMD5K99
-	1T0WGAOfBpg9sCiFeSCp/hZArvCRNTKQU/BCYwInWkhm4qniHei3uIrYtt+lj2Ut6fmQdn+ZefV
-	VgnkhWkWv+mefwlqX9FzvRY7+S1LFZw8TozrexfToSAw1M8vwIa5r38a9HivqGa6+F0RyOa0Xgu
-	9/3Eqhpm6QzRMDR97ziY12yYmkKDqPMDwjpunVZKqcHWLSbSDJR7ge7bf92LrP2Py5iif5a9Six
-	us36O25hoIAf8qn7jYnVz214VSDbyJMc/BSz+VIwzl7yMUiGY7mOsTe8ImgOZR9e7eUdQdwW1S4
-	JhJX5Xw5Fqn+3DsYe1hHJhro4oNJwhn1v0rZnWXAZoczggMf1/cI9GzoCIyWY46YclhcvSMSp/r
-	wKFJj9VG87IQw4smQeN+r3ePVN1icCUIfdqtp9IKTRuZdJimri1mz+aTFTUBVjv1qE8bSJ1kdSZ
-	nun0fFFWLdfnpctmP8aUivV9pPUTdc2e1ZeU2wHbjKwluDl6t+Edx4l4gvy5Hbku9fCtGklOdj9
-	WKuZ386AwLyI7hB/F9ZEgLsYy
-X-Received: by 2002:a17:907:3f92:b0:c55:e796:e1d0 with SMTP id a640c23a62f3a-c56bfb7318fmr240659066b.27.1797629075029;
-        Fri, 18 Dec 2026 13:24:35 -0800 (PST)
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com. [209.85.218.44])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c578e59b47fsm65771166b.32.2026.12.18.13.24.33
-        for <linux-rdma@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 13:24:34 -0800 (PST)
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c50aaad19fbso283067966b.0
-        for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 13:24:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFGdwffzJcGbMl3Wj4Zi0re4/ghqmshAqAaFxnYOb33nvz2dKGGd8aN0oReLdMf7QbnAs/nlzRpQtkm@vger.kernel.org
-X-Received: by 2002:a17:907:6611:b0:c55:8f4d:238a with SMTP id
- a640c23a62f3a-c56bfb6d884mr301170766b.20.1797629073768; Fri, 18 Dec 2026
- 13:24:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luEJ8CfC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD1CF1F000D9;
+	Fri, 18 Dec 2026 21:44:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797630268;
+	bh=gU3uY9jC+ZSaH2GCg+05wLrLBtlogObtIY/tbfj1FXI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=luEJ8CfCK65l6Cwck130XykLJnC+b8ax8doNqIbNMr0nKyCvG0XIcWILesWdR8Pyx
+	 dNHum0LjfkeaWaI9sCswxmhEZ9JpZPo/L5r3OOVGd7SmZle2NcFNmBp9betVPUSGcG
+	 cBV/GHbruiAT+gSJ+YW6gGR+ue8pJJNpzIgWnO46dWLM9Qip6TFifZhedrN8auWQa6
+	 efYOSkPMaGaqR4NCfbQK7R9XNEMwYXPmxSIYjObFuDHpfd0qOyB15VZuW6Vv/WRupV
+	 gCMx9zdKC4iP+VtuPvkZ+MpDjEYI9e02KjeEe2m4Ay3WkKp2BwSYD11KgX1W8xm+Dv
+	 +GqjLNnFlkZkA==
+Message-ID: <sashiko-outbox-278707@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v2 2/4] net/mlx5e: TC, add a table for IPsec
+ decrypted packets
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Cassen" <acassen@corp.free.fr>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261217214412.1857499-3-acassen@corp.free.fr>
+References: <20261217214412.1857499-1-acassen@corp.free.fr>
+ <20261217214412.1857499-3-acassen@corp.free.fr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -94,39 +61,103 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Fri, 18 Dec 2026 13:24:16 -0800
-X-Gmail-Original-Message-ID: <CAHk-=whK4EJaJQ1KbJyA0XcqAaPSOL3K4brea-aaN5Cc=AXQrQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oq-DiUr7NryTE_EqPtk81NjhyN9a2Qm-RbfbKQCzHEVkyxFz70_Zha22o
-Message-ID: <CAHk-=whK4EJaJQ1KbJyA0XcqAaPSOL3K4brea-aaN5Cc=AXQrQ@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, Jeff Layton <jlayton@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
-	David Hildenbrand <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
-	netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-unionfs@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, Jens Axboe <axboe@kernel.dk>, 
-	stable@vger.kernel.org, syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com, 
-	=?UTF-8?Q?Ahelenia_Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>, 
-	Kir Kolyshkin <kolyshkin@gmail.com>, syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 18 Dec 2026 21:44:28 +0000
 
-On Fri, 18 Dec 2026 at 11:19, Christian Brauner <brauner@kernel.org> wrote:
->
-> But anyway, I'm really done burning my fingers on this and I think it's
-> at least worth throwing it out there.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net/mlx5e: race on tc->t and tc->postdecrypt.rule in flower
+  add/del
+--
 
-Me likey.
+commit 38a718967da7136b5dbebe8dd16af64c7fc0c30a
+Author: Alexandre Cassen <acassen@corp.free.fr>
 
-I noticed one small oddity, but even that was minimal. I obviously
-like the pipe lock being a spinlock (as discussed earlier), and that
-nicely cleans up the watch_queue side too.
+net/mlx5e: TC, add a table for IPsec decrypted packets
 
-So I'm all for this.
+This commit adds a NIC TC postdecrypt flow table for IPsec decrypted
+packets that forwards them to the TC chain 0 root table while offloaded
+filters exist, and to the TTC table otherwise.
 
-            Linus
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/ne=
+t/ethernet/mellanox/mlx5/core/en_tc.c
+> index 6fff9a16b28ce..cc99d3d9fb7d7 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+
+[ ... ]
+
+> @@ -1310,6 +1395,16 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *pr=
+iv,
+>  			rule =3D ERR_CAST(tc->t);
+>  			goto err_ft_get;
+>  		}
+> +
+> +		err =3D mlx5e_tc_postdecrypt_set_dest(tc, tc->t);
+> +		if (err) {
+> +			mlx5_chains_put_table(nic_chains, 0, 1,
+> +					      MLX5E_TC_FT_LEVEL);
+> +			tc->t =3D NULL;
+> +			mutex_unlock(&tc->t_lock);
+> +			rule =3D ERR_PTR(err);
+> +			goto err_ft_get;
+> +		}
+>  	}
+>  	mutex_unlock(&tc->t_lock);
+
+[ ... ]
+
+> @@ -1443,7 +1539,8 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv=
+ *priv,
+>  	 */
+>  	mutex_lock(&tc->t_lock);
+>  	if (!mlx5e_tc_num_filters(priv, MLX5_TC_FLAG(NIC_OFFLOAD)) &&
+> -	    !IS_ERR_OR_NULL(tc->t)) {
+> +	    !IS_ERR_OR_NULL(tc->t) &&
+> +	    !mlx5e_tc_postdecrypt_set_dest(tc, mlx5_get_ttc_flow_table(ttc))) {
+>  		mlx5_chains_put_table(mlx5e_nic_chains(tc), 0, 1, MLX5E_TC_FT_LEVEL);
+>  		tc->t =3D NULL;
+>  	}
+
+[Severity: Medium]
+Can concurrent flower additions and deletions race on tc->t and leave
+tc->postdecrypt.rule pointing to the TTC table while an offloaded filter
+is active?
+
+mlx5e_setup_tc() sets unlocked_driver_cb =3D true, so
+mlx5e_configure_flower() and mlx5e_delete_flower() run concurrently
+without rtnl_lock().
+
+mlx5e_configure_flower() checks tc->t before inserting into tc->ht,
+while mlx5e_delete_flower() removes from tc->ht before
+mlx5e_tc_del_nic_flow() checks mlx5e_tc_num_filters():
+
+CPU0 (add filter B)               CPU1 (delete filter A)
+                                  mlx5e_delete_flower()
+                                    rhashtable_remove_fast() /* nelems=3D0 =
+*/
+mlx5e_configure_flower()
+  mlx5e_add_offloaded_nic_rule()
+    mutex_lock(&tc->t_lock)
+    /* tc->t !=3D NULL, skip set_dest */
+    mutex_unlock(&tc->t_lock)
+    mlx5_add_flow_rules()
+                                    mlx5e_tc_del_nic_flow()
+                                      mutex_lock(&tc->t_lock)
+                                      /* num_filters() =3D=3D 0 */
+                                      mlx5e_tc_postdecrypt_set_dest(ttc)
+                                      mlx5_chains_put_table(...)
+                                      tc->t =3D NULL
+                                      mutex_unlock(&tc->t_lock)
+  rhashtable_lookup_insert_fast() <-- filter B active, postdecrypt -> TTC
+
+Decrypted IPsec packets then bypass active offloaded TC filter B until
+another filter is added.
+
+In the reverse direction, mlx5e_tc_del_nic_flow() clears tc->t before
+mlx5_tc_ct_delete_flow() unregisters CT offload callbacks, so a
+concurrent CT offload work item in mlx5e_add_offloaded_nic_rule() can
+recreate tc->t and point tc->postdecrypt.rule back to it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217214412.1857=
+499-1-acassen@corp.free.fr?part=3D2
