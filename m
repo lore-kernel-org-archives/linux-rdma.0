@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637714;
-	b=edaXo1Olm3sQTXt5xZPnKcRPJJKbGr0MZtYq9X4Z7NRMnnLVyExbDPcdRqDFJQmpf2k7
-	 X1+u+LjT+ytg/QckV7/Fvq/gF+MzWMSR8bdClYgTiwiSelFCh0l0KZWq7TLc/c80Qo7BI
-	 AWsrgi975NXui+X94SdIQ2ECp9TWAMvAAOEP0PpA9vKGdsuJ6cE+RPS8gIgtRGp/++7n5
-	 lDFk34dCk/G+6DEW4h1u4TEDsO4zsubpDpTSqA5t5nmCNeh69mxRvq7O4i+4Cpi35rmqu
-	 Crfb4O8LV6JJqfNArk3pgZxfwqCDgXVxL70ek/ZB/vWgVQVs8P/WAhn8qAMXCo8HTig==
+	t=1797637715;
+	b=2EoOEFRk2I8U9liDk27s2q0UjnaPXODAZjIVt8t65ZNxXcT2YbRLwpny3Od7tkLJfQah
+	 9IVgAkKhyt/0W/dvZEFCWGMrEY782GwCCQxNnnJZd/FFaVl+c/Oi9yfontg+M0Q+NDzpW
+	 QOvoezkGNORXVYcbf/J7juJymhgzEHwWtfreNYlFh9CUQdTko5PrhOnHYE+K0Kbb5/yGP
+	 aXI760CBdjBIk3V6UcPrKgC9OyRSUlbFvflqIjnt8QnHdPOrX3+zXili+b+ixIxEGf683
+	 AYicjPGqGPXV4qIt5gQ/V4GAbSHOjBJhiRvtfz9a2xC6yo+EExk74plwobzQ3xab95A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637715;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xB6ccXpCz4Edb01LMmP07cDKVjtXdg/2+MAJ10GBdxw=;
-	b=om8A37XwZXwyJhiiLnDNgtNW45SAjseFpk9eSx5ggcICv3Hr8IFh/wz6SogNBDUpCO4T
-	 jng8SUAed69Nm3Fje0YPDUG1fM0+CEcumsu0O+9NUMlH+cPNIe8rTv5sDNuq5/PMVZw8h
-	 6L/ycCdcri32ExaRH4EY3/wPhNrfg50E+TwMEcJZYtZ88JKDCzkh1gbmr8usOrn8fZHYX
-	 +IEJSjXPx2+b1UZyRFi4j6iluTE5mHg1HFqeqBHSRcgvCv8/ZiYi6O6ZNvWSyeg7drbgt
-	 zvLhLYIxIHxcBjNA5CWTjbbRjBmls2ys5OVeKpOXQXqkSA5G0aRfaTiCJC/BFbupHYw==
+	bh=cD2bxQIDWyD/LMRGIWjMgMlZwbIbDvPwsmDcwcVS3pw=;
+	b=h67y2CMGKVjCTKHKiY8HCB1w4DJI0eC81xxxno5VQHRcbJIyQHF5+WuuarvpCanCrHNB
+	 w7IVo0qm17GImV3fRDfCkqK+B45QrZtUZgZdlG5OYTPZKiQPMB6tcuIQrmrpGlsLg8UVK
+	 0VvjRQyZKBDvqj6cP4QIY+V/3HmH40vHI3OhI9lN130jqKPBx3a7HHJO6DprP62Ec7CN0
+	 f2sTvlANorAyBQL9IDdV12gV3Khg8HjjxLX4odCac3JBMC0cduf9uc/0GKjtN4KicV8AY
+	 adtydTYJF/6Z0bvv5hhgUoSJtvlDvBKlb4wr/5OHd4n6PMzpxtG3pnJQJr+cTvIFyiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR4Pp6oZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiFXPaVy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A683A606A339
-	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 23:48:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32A99606A32F
+	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 23:48:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR4Pp6oZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724941F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiFXPaVy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2BC91F000D9;
 	Fri, 18 Dec 2026 23:48:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637714;
-	bh=xB6ccXpCz4Edb01LMmP07cDKVjtXdg/2+MAJ10GBdxw=;
+	s=k20260515; t=1797637715;
+	bh=cD2bxQIDWyD/LMRGIWjMgMlZwbIbDvPwsmDcwcVS3pw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZR4Pp6oZbAki1c2nF/cltijgO55LumrnAgJrD+nEE/XZ0WH5xa4nFP2qAxSzofrqb
-	 DN0yIbF7KepOhvfMsRm1Lvmu2CJoV2aBTjeY3s+Rznk3+ieuE9UxwtXYRz/pYJCLVS
-	 a+nJhfMa0IBbvbvSnzYWIgUFfG1ZbN4Skkh1YVOfXahOk8dKDez11P6m02VwvPXSaW
-	 3ykjOVEA29uM0Wrnd4Z6UB820Q+GKQHUgmlaXfllmXgk0iKf5myM3lAiAqNF91m3n7
-	 b+oXnlH40bJsL3VLOK2hu1rgQvCrYCZIjMHhnp0PCM1Y3fi2pYSYsI+bHd7B9hIH6e
-	 sIAVuBbQhWPgg==
-Message-ID: <sashiko-outbox-278832@kernel.org>
+	b=eiFXPaVyhs5i+9oLDk8VDUlPA8nQD6KXmYS9Wg+OD+4BNGCPmO2rzD9xsKhpFUVSe
+	 vk2/PY2Uqqh5EfF17XzQ7Naigr30/ja4uL5XSisUIwkUAmOJxhIWOdjf8AuWzi8XQl
+	 H1Xlor7jxeaclPkURJ+0NcMRqGo0TiYcz3N0GT8M8oROS+kHNr9h/Wg0i3V3zKW5rf
+	 iiJTUynLo4uLNfAGLDxaDpZGyIIBbg09B6l96tAGKp3e6Kf800PSG82HJ6PNIgZWgB
+	 mHy1GYwRE+2Z0qXDut16UQ9YZpCgxjAJcZ2jT3H6fJ8Jp08f6O7meFCWgV7igVIlLb
+	 NuM5a6rCFUUqA==
+Message-ID: <sashiko-outbox-278833@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 05/12] net/sched: flower: add psp_spi,
- psp_ver, and psp_dev matches
+Subject: Re: [PATCH net-next v5 06/12] net/sched: limit PSP offload to
+ opted-in drivers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Todd Freed" <toddfreed@meta.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261217234735.3362754-5-toddfreed@meta.com>
+In-Reply-To: <20261217234735.3362754-6-toddfreed@meta.com>
 References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
- <20261217234735.3362754-5-toddfreed@meta.com>
+ <20261217234735.3362754-6-toddfreed@meta.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -63,62 +63,104 @@ Precedence: list
 MIME-Version: 1.0
 Date: Fri, 18 Dec 2026 23:48:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net/sched: flower: PSP templates still offloaded by
-  fl_hw_*_tmplt()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] net/sched: cls_u32 and cls_bpf pass psp=3Dfalse despite raw
+  act_psp exts
+- [Low] net/sched: tc_setup_cb_destroy() and tc_setup_cb_call() ignore
+  psp gating
 --
 
-commit c00255602b1cfc5a9c63162e9bfba3861c303585
+commit 2a5c544d6c9a44d0e7878c7d7c8cba5d9a0d359f
 Author: Todd Freed <toddfreed@meta.com>
 
-net/sched: flower: add psp_spi, psp_ver, and psp_dev matches
+net/sched: limit PSP offload to opted-in drivers
 
-This commit adds a FLOW_DISSECTOR_KEY_PSP dissector key populated from
-SKB_EXT_PSP and corresponding flower classifier matches for PSP SPI,
-version, and device ID, while blocking hardware offload of rules using
-the new key.
-
-> diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
-> index 23eba4a00a947..744efd01e77fe 100644
-> --- a/net/sched/cls_flower.c
-> +++ b/net/sched/cls_flower.c
+This commit adds a psp_offload opt-in flag to struct flow_block_offload
+and records it on flow_block_cb so that PSP rules are only dispatched to
+drivers that explicitly opt in.  It updates tc_setup_cb_add() and
+tc_setup_cb_reoffload() to gate PSP rules on this flag and updates
+cls_flower to pass whether a rule matches on PSP.
 
 [ ... ]
 
-> @@ -465,6 +468,16 @@ static int fl_hw_replace_filter(struct tcf_proto *tp,
->  	bool skip_sw =3D tc_skip_sw(f->flags);
->  	int err =3D 0;
+> diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
+> index deea46ff4ad16..1805f80e98555 100644
+> --- a/net/sched/cls_api.c
+> +++ b/net/sched/cls_api.c
+
+[ ... ]
+
+> @@ -3694,7 +3715,7 @@ int tc_setup_cb_call(struct tcf_block *block, enum =
+tc_setup_type type,
+>  		goto retry;
+>  	}
 > =20
-> +	/* No driver offloads the PSP matches yet, and some offload a rule
-> +	 * without checking which keys it uses: it would match without them
-> +	 */
-> +	if (dissector_uses_key(&f->mask->dissector, FLOW_DISSECTOR_KEY_PSP)) {
-> +		if (!skip_sw)
-> +			return 0;
-> +		NL_SET_ERR_MSG_MOD(extack, "PSP matches can't be offloaded");
-> +		return -EOPNOTSUPP;
-> +	}
-> +
->  	cls_flower.rule =3D flow_rule_alloc(tcf_exts_num_actions(&f->exts));
->  	if (!cls_flower.rule)
->  		return -ENOMEM;
+> -	ok_count =3D __tc_setup_cb_call(block, type, type_data, err_stop);
+> +	ok_count =3D __tc_setup_cb_call(block, type, type_data, err_stop, false=
+);
+> =20
+>  	up_read(&block->cb_lock);
+>  	if (take_rtnl)
+
+[ ... ]
+
+> @@ -3834,7 +3864,7 @@ int tc_setup_cb_destroy(struct tcf_block *block, st=
+ruct tcf_proto *tp,
+>  		goto retry;
+>  	}
+> =20
+> -	ok_count =3D __tc_setup_cb_call(block, type, type_data, err_stop);
+> +	ok_count =3D __tc_setup_cb_call(block, type, type_data, err_stop, false=
+);
+> =20
+>  	tc_cls_offload_cnt_reset(block, tp, in_hw_count, flags);
+>  	if (tp->ops->hw_del)
+
+[Severity: Low]
+Should tc_setup_cb_destroy() and tc_setup_cb_call() also take a psp flag
+instead of passing false to __tc_setup_cb_call()?
+
+The comment in tc_setup_cb_reoffload() says a PSP rule is never given to
+or removed from a driver that does not handle PSP.  Deleting or dumping a
+PSP flower rule still sends FLOW_CLS_DESTROY and FLOW_CLS_STATS to every
+non-psp_ok callback on the block.
+
+Drivers that never installed the rule then log spurious errors or pollute
+extack on a successful delete, such as otx2_tc_del_flow() logging a
+netdev_err or efx_tc_flower_destroy() setting extack.
+
+[ ... ]
+
+> diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
+> index 2c1dd926f6c0c..4b464b0ae16a2 100644
+> --- a/net/sched/cls_u32.c
+> +++ b/net/sched/cls_u32.c
+> @@ -575,7 +575,7 @@ static int u32_replace_hw_knode(struct tcf_proto *tp,=
+ struct tc_u_knode *n,
+>  		cls_u32.knode.link_handle =3D ht->handle;
+> =20
+>  	err =3D tc_setup_cb_add(block, tp, TC_SETUP_CLSU32, &cls_u32, skip_sw,
+> -			      &n->flags, &n->in_hw_count, true);
+> +			      false, &n->flags, &n->in_hw_count, true, extack);
+>  	if (err) {
+>  		if (new_handle)
+>  			u32_remove_hw_knode(tp, n, NULL);
 
 [Severity: Medium]
-Should fl_hw_create_tmplt(), fl_hw_destroy_tmplt(), and
-fl_tmplt_reoffload() also skip offloading templates that use
-FLOW_DISSECTOR_KEY_PSP?
+Can cls_u32 and cls_bpf filters carrying an act_psp action still be
+offloaded to drivers that did not opt in?
 
-fl_tmplt_create() calls fl_set_key() and fl_init_dissector(), so chain
-templates with PSP attributes set FLOW_DISSECTOR_KEY_PSP in
-tmplt->dissector.  The template offload paths still dispatch
-FLOW_CLS_TMPLT_CREATE and FLOW_CLS_TMPLT_DESTROY to drivers.
+Unlike cls_flower and cls_matchall, cls_u32 and cls_bpf pass raw tcf_exts
+to drivers and hardcode psp=3Dfalse in u32_replace_hw_knode(),
+u32_reoffload_knode(), cls_bpf_offload_cmd(), and cls_bpf_reoffload().
+tc_setup_cb_replace() also passes false without checking tcf_block_psp_ok().
 
-On mlxsw, mlxsw_sp_flower_tmplt_create() rejects FLOW_DISSECTOR_KEY_PSP
-before taking a ruleset reference, and fl_hw_create_tmplt() ignores the
-error.  On teardown, mlxsw_sp_flower_tmplt_destroy() then puts the
-ruleset twice, causing a refcount underflow and use-after-free.
+In-tree drivers such as ixgbe (parse_tc_actions()) return 0 on the first
+recognized action and ignore trailing ones, so a cls_u32 rule with a
+redirect followed by act_psp can be offloaded without PSP and forward
+packets in clear text.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-psp-sockle=
-ss-v5-0-toddfreed@meta.com?part=3D5
+ss-v5-0-toddfreed@meta.com?part=3D6
