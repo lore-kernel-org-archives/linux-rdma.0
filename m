@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608539;
-	b=tGetCimH9+yJJtnTEYGVcJ/HFdsehvjZF4jUtAvW/IA6Ax9Cinkys200U4LMKuoDeqpK
-	 ILtdAEhRTTV5DkJRf6tEoU4Q91foZ8LQwnto+55wNatc3Z6XfKugGZhi58GKx3GA6Diwn
-	 aw0DUOREiiOInab9yvLU+6fbFXRs8FkhwqdrVnPqNaJHrKponrJUAK+zhwhxflWKfIon/
-	 /9L7diYXNwwdYsgZd7J9qbKL0jtLevn8txyUO1Bv/gLIdzq5Myv8XJNqRmrK+7LMyEZmm
-	 +4LRXqrYjOyqiKCTQ/mEb5rAqPUpKpBPOwWLokpUwkDoFlFtuYxB7uKkCdhUYsJFMog==
+	t=1797608693;
+	b=m5LfiyqJOueTQZRrWpBywtxGg//py4t4kV8LAn+SD5li3PPqvBVQphU2JJPMycjcE84Q
+	 RiDtPJhc8+0ul0bsq3kgWgkJL7NPw9CLs+Z+OzAsEJt6NTxsnvWuiR8p/du0X+e1UkTFc
+	 vJUEUg1Ymhy/kvNbFzuf3uzywkrVTcP1is7ZTi2jL1iFOn73mK7hymEeyyJ6D+gQ6O7Yo
+	 h04hnlK9l1g9kYlqqyQfVelgRloWoWKu0IuvW5lgyS1sVRj9ro64vZT/EULYFjZC9sb4x
+	 iL2n39catz1KVcis4Ml0Bcf2RyuczkY55T74V+29/B+x8R6R1mnCA/YdFn1NByEfhHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608693;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=ErlWw3cmPjRXSz7Pl0J0IVVvSjkCYPQzMJboDhx+Qro=;
-	b=29ELgk/k8J51OmDPxf/utO16AGfX36zrUqCaVR158NCofalGBWKnm2OVTiMhOwND3/Yi
-	 +pN7n10wFWuiwXF0zFJYNl6IMKJM6pWHOcascCYaZywDRuvESKWPhugADkTRa9BKtCBLW
-	 vYa07iBEm80zpkHJtbG2fe0q3a9VLVIu99YPY8cl3xnvv24o0icoQDAGzOrpqQJKtqnjO
-	 Xnk8a9l3UK6Yx4qI1eeY/h6nNeUGulHJK85oXr9KJv3YEadXNT9qJ/ZNfUVVhcT/z2K6h
-	 M25TRwGeymLg8QtclJCFZDrpKuJzpkytTahVe9t6EJx+kdxfEkE+yhbxEz+vfsrHzWA==
+	bh=DtZt77iJR32lTzJqvU89WFRAOT4RMeM3IuujKl+Pn5Y=;
+	b=zTKx+l/DrM5ZlK04m7UwDJJla5vfdvjc7tmwa6KrZMECgeNiS9twhF6j/QPJeaNVtR7B
+	 j9haFxJJILOVdVut9G/FFvRDS/pVNtx9U2/BHyhHd68z5DkbvsuemXM2XLhEogRTVx3o0
+	 Mdrkj7OCkH/zhYHivtnqoFP8LV07Skcgcowck0L6V4UpAU2JDOZHIi57k2u9Di/F/mDN3
+	 2crd5SGBwbiw6OS6LkLgCbJaxvjfAEnUq+pkIfecZcUQQVt3eP63UKGbThY1nJ5ckV1+w
+	 QtaMLVLbjSnp3OEDJg0RKWyhJwvcHZDBUGXY3KqFLx24ser2oKmhCw75fN/KUMMY3PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=KYJ18qWF;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Mk7LLQ+n;
 	arc=none smtp.remote-ip=216.40.44.15
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46001606A32D;
-	Fri, 18 Dec 2026 15:42:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46001606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A18606A32D;
+	Fri, 18 Dec 2026 15:44:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A18606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=KYJ18qWF
-Received: from omf13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id F12BE1A0867;
-	Fri, 18 Dec 2026 15:42:15 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf13.hostedemail.com (Postfix) with ESMTPA id 8A0A82000E;
-	Fri, 18 Dec 2026 15:42:13 +0000 (UTC)
-Date: Fri, 18 Dec 2026 10:42:12 -0500
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Mk7LLQ+n
+Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 81D12807EC;
+	Fri, 18 Dec 2026 15:44:51 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id BB0E82000E;
+	Fri, 18 Dec 2026 15:44:49 +0000 (UTC)
+Date: Fri, 18 Dec 2026 10:44:48 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: Torra Sowmya <sowmyatorra@gmail.com>
 Cc: dennis.dalessandro@cornelisnetworks.com, jgg@ziepe.ca, leon@kernel.org,
- linux-rdma@vger.kernel.org, kaike.wan@intel.com,
- mike.marciniszyn@cornelisnetworks.com, dledford@redhat.com,
- mitko.haralanov@intel.com, jubin.john@intel.com, dean.luick@intel.com,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH] IB/hfi1: Remove unused trace events
-Message-ID: <20261218104212.0d438fc0@gandalf.local.home>
-In-Reply-To: <20261218063927.5062-1-sowmyatorra@gmail.com>
-References: <20261218063927.5062-1-sowmyatorra@gmail.com>
+ linux-rdma@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH] IB/hfi1: Guard SDMA sequence trace events
+Message-ID: <20261218104448.110fddb3@gandalf.local.home>
+In-Reply-To: <20261218064908.5448-1-sowmyatorra@gmail.com>
+References: <20261218064908.5448-1-sowmyatorra@gmail.com>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -64,34 +61,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: 8A0A82000E
-X-Stat-Signature: zzubb3bymariu3tpyg968gumx86bcxus
+X-Rspamd-Queue-Id: BB0E82000E
+X-Stat-Signature: xfkp7kr4ue45nuqj5ffktehiprujykwh
+X-Rspamd-Server: rspamout03
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19I3m1qCkbyL03/haDN9vE6Y3YKMDcXeqo=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ErlWw3cmPjRXSz7Pl0J0IVVvSjkCYPQzMJboDhx+Qro=; b=KYJ18qWF6RDpp3ee4y1sBgs6tLr0yKs4siu1Q9CRMlC/JcgFuWJLJ0uTUu0msiBACCEk8FkZo1XGeATLofvIHKx1fojBRq6MdqOP4kCkKl280YfvCyGaSS1VR3j+Xo92MfdZ8jv7zDYKx5FYaPw2Avx96bo/AjYYIhK4IXqo9q4=
-X-HE-Tag: 1797608533-588490
-X-HE-Meta: U2FsdGVkX18q6DU90hDS+nZ3Okgi0dglzTYJBdaG/9wkoFDQ80uTQ1kbpa0XBEV0ZBF4KRncLJdoi9lMTnYjsHyiRYFXe1ngivncbZAJU/DsL64Rn8vEXJJi0qcxhyyeTZYvaOoxHpdgkxGxSlXJ85gtGiQVR8x+CE7gUZJCcjuiB2coGeCo12jmLnHmRmltyKCWTpkLB10gl6Uk1SAL0BnbjXQ8zx19aWLUBJ9212eglC24nEzeJFT4Jf/ihTipVRIVUWVSzW/wX/u3Y/RkNIk/z6zHN6lz9+OxC2Ki++7T22o5yVjek5ZuRfLBxZgSSc/lrk4JDsqAQT84X6xRGdRlITk7hNW0v0aocCfwlqpp9T0w/YtiUGBgIa6a9nyzcYiuS+IXZ/wu/cd8WZRNPg==
+X-Session-ID: U2FsdGVkX18ACAIIBxTlCNZu+hjRQcQ9s9qk96BUCWs=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=DtZt77iJR32lTzJqvU89WFRAOT4RMeM3IuujKl+Pn5Y=; b=Mk7LLQ+nN9IkJp3EnYDV25uW0Twy1BmdRXsTrYS5uHengH/tyg8rJvXlpNGaKU4/iD1Alms4noKYmTEvXmq+7x3yrJifcMKqWpqj6P2FV3MTrjR5K+8m0/hZF7rRoiR1q+VbY+ZIEYBUyKTIJ5O7Hzk0VMLfZtfkx4EjQr+xjq4=
+X-HE-Tag: 1797608689-919376
+X-HE-Meta: U2FsdGVkX19lNhSmlbcN6iwvYGlGcqyBs+pWUyq4JTMXsckMM/PSHDk34a04QrtF0cvPQwBBVNjPmk56j09bU6bEsDxyEimpzhClY8KLLbsQSTwvh17JxHbjZD4oDZP1ZPjuHEeKL4EWDNslMdk8rkiUIOU3HG7eOPtr2ftzG1y7DXEdzl/NinfIt9yK/zytJ7KDABoH8KpoBUHRIhDT54ediN+nCmfKkK4giZCAhluXdnAumQV4P56/sGwYRHbKkWuNVK0Clxhl1nBJjsqeDZ0wp8BdlXmE+CPeDbza8iVzlFGZjLoSydN4mcA8Bgsp20s18bjuK/l5neaR+VoEYLpQKefKr9y28wnycQa7dbvHc3xFKxn2I2CVZojoj+Nh+zDrvUBlQarSsnYU/B7PnQ==
 
-On Fri, 18 Dec 2026 12:09:27 +0530
+On Fri, 18 Dec 2026 12:19:08 +0530
 Torra Sowmya <sowmyatorra@gmail.com> wrote:
 
-> Commit 4bd00b55c978 ("IB/hfi1: Add AIP tx traces") introduced
-> hfi1_txq_xmit_stopped, which has no callers.
+> Commit 7724105686e7 ("IB/hfi1: add driver files") added the SDMA
+> sequence trace events without the CONFIG_HFI1_DEBUG_SDMA_ORDER guard
+> used by their callers. This leaves the events defined when the option
+> is disabled.
 > 
-> Commit 06e0ffa69312 ("IB/hfi1: Re-factor MMU notification code")
-> removed the caller of hfi1_mmu_invalidate, leaving that event unused.
-> 
-> Remove both unused events.
+> Guard the event class and its two instances with the same option.
 > 
 > With the tested x86-64 configuration and
 > CONFIG_HFI1_DEBUG_SDMA_ORDER disabled, size reports a reduction of
-> 2522 bytes in trace.o: 1386 bytes in text and 1136 bytes in data.
+> 2425 bytes in trace.o: 1449 bytes in text and 976 bytes in data.
 > 
-> Fixes: 4bd00b55c978 ("IB/hfi1: Add AIP tx traces")
-> Fixes: 06e0ffa69312 ("IB/hfi1: Re-factor MMU notification code")
-> Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
+> Fixes: 7724105686e7 ("IB/hfi1: add driver files")
 
 Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
 
 -- Steve
+
+> Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
+> ---
