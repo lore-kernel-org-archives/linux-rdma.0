@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623852;
-	b=oRCx9ocg0D9fsenYsx6fAxs3hM8YaRQ5+GQL2wG78mpRLv65JG0lwYrfVmD3SHXHgzKG
-	 hc9TDyg3iTMFIfLb+nLwHCt5Ts9GfEFXWVkxkbwRzoCfhyxCwRj0g3Vhb5IrRmblh7cx1
-	 D548NV0y5mY7A2WocIhUnvzZU/6uuVaWAOTqb3luKHsPQICx4rLQoi33BHdB8oiWoIx/M
-	 RrwvzerRQWsVeVWO0H5MAX/PbC8s9sXEXATG1fb0lhNhHl2je//usDSspt1LW0F295Q0G
-	 ZEEVNa2cCGzd5oSYHk87PrWWzffYpP+SiVmWOeLAjjitQ6qhwiAof/J5RhgS7ySWXkA==
+	t=1797623859;
+	b=mX0jwY8O7zUrrBcwcoFiwcUSjGr35XuPIis/xnu00WlnL40iOosPOQcz6c+C8dZ1qkTb
+	 W+Dp2LBH0nIPcfIUMhiupRUpVlvRzWxgDbgir4t5gYmTljT3GgLzvL4C43Mpi2B8mN5Jr
+	 ezVu4miYFNIAGuhIHnU1vQT2CjDe0hTFu8PALOmhNpUvzU6EUJ824UR+3KLLZfTrJx3it
+	 vmzmI6T8UNS/9lQmlJJbYbXOLuQtqvwv7duszByVwsntVaB1NV2sNEULq1O0jqyBDVZV5
+	 M6qguePIxrIYvxgevVAE82FxayK8yxg5VcmeAoo+eO8sxastqsbTwZXQYjqLSrOl8WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623859;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+91Nx3oScJPdpbvY2exGXW4eRAh8GEuBCTyg0YsVV3c=;
-	b=Lml5CM+OPFVJ4BSp+V4UaQyawnj9dJJHHBmsr10Gsqgcqaxbp6CSrO17vhVOLGfJ70ZD
-	 e6MgQF61/OX0KXhDhwHTG7/NgKS/iY+t8lYs0ezQxXfhfsXoE28Yg4Crlhij5hY8AQ3Q+
-	 smYh/GN4h9zswtc8mo+XN6pCt/bjkg5w6Ne27GXKb/Lp6861XhKfD67GqEB0QXiONyEfv
-	 LDXNbKJlQv2+nRmDUoVnQBD/AIp9X6iU/a4QVxtx0LUIMcZabjOq0QoYdrTNqJ2THBHD6
-	 ZF7e1bE9bHssHPHn/wAD6TndmQBLEDl9PYXWbsZRZlYha2NXHNZ3lwbBeFVukXhjvrQ==
+	bh=Vf93KcNVYXNrn5DkubNOBeSo4RuJlwTO0BIdfi2g/cc=;
+	b=T4Iwna5Q84dc0MKMU+jMpgEaEyZ7JAZQUHCarSzcNdkdB8fmwIT1OqWAXjYjVQ/sUzpR
+	 oy8W4z2xqU6bf6kGGPFJli5yIC63LnNArXYlme2Ran2vmYNdFrTUM03PW9SHMRl7gafs+
+	 +VRh5kNghDdEio8k+PB5ytBgb0ovGoBdAeHxV6hG6Fk8VQ+gfhJ9CRJBLyitlZHG5TOqt
+	 LnJ0R9QUvpyVjKTOQwMVNH0XGVo8DcnBlx1g0wLfaobf9UPY1nFpr5C5/q2Dzb85L4v6e
+	 7uwNszGzI8wQxuj7K+uJNBzTsxQO4qVWX52qnvJXzvhOfea3G868mri+yaVMJzT2Spg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hq+tLLQ1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWRhc81I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD3F606A32E;
-	Fri, 18 Dec 2026 19:57:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84AB5606A33B;
+	Fri, 18 Dec 2026 19:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hq+tLLQ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC61A1F000D9;
-	Fri, 18 Dec 2026 19:57:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWRhc81I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34DE51F000D9;
+	Fri, 18 Dec 2026 19:57:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623851;
-	bh=+91Nx3oScJPdpbvY2exGXW4eRAh8GEuBCTyg0YsVV3c=;
+	s=k20260515; t=1797623859;
+	bh=Vf93KcNVYXNrn5DkubNOBeSo4RuJlwTO0BIdfi2g/cc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hq+tLLQ1oZw6gX7ojggJd4La+nJRAtsCNbn21gXDRGEiIw/a68YpfDX/vvqlr+MUE
-	 LZew2uJTiKbueqOijAHLmRxNeJazuZoY4lRLoyI+1OZm7J9I1FwSJzY57zR4sHpeLS
-	 kw4K7+0PFs006kwvBxUEou3GGVOek8tCorMktl70xxKg6UAbcpzPaHhIazpkmFYFqw
-	 9T+ySvTcFZ7P5/kZMeY9sSEzS+NR77h1cOFODJz/5HDrOWuwzwUXAVyt58fDs0Rert
-	 T/L3N4jzYnCfzYTf5IdPZq0lrIBPECSPh2DNK1EZWXOmXxW5pTr2/11W0OUUrzNHFT
-	 /1SstaY/uhZPQ==
-Message-ID: <sashiko-outbox-278599@kernel.org>
+	b=mWRhc81ISFiRtTrK/SnJvegV3lZV/r182rm6SxgQz0tfyGbfNowVTVxiUTzz3bpwK
+	 3uvhsCcWEiZmcFJCQdWZZ3ARCJpM9GFfWGLxL+vjrR9HdW2TLi4d07kGTgkXvWfKoW
+	 kjOUTljP0BeGiDGCCmlUiOknBbWmois+H6Wly3JsxFixIpZQ/u9cOsHcM21Q1K2ksx
+	 ERMHjR9G2EhiwxjxZmNsN23L4JQuBoxCsnVO+soEa7+XczopKahGen5xo5VqK48PzD
+	 V6FCf8Z3ckkXAcyMBTKkmv8ftotLiHzHV7NB+P6mmrC2+IZQ6Qz1r4rvhzU7ChpHzo
+	 tW29Tp7RlWAGA==
+Message-ID: <sashiko-outbox-278600@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 38/83] splice: don't hold the pipe lock across
- ->write_iter()
+Subject: Re: [PATCH RFC 51/83] pipe: don't take page faults with the pipe
+ locked when writing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
  Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
  Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
  Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
- Axboe" <axboe@kernel.dk>, syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
+ Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-51-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-51-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,70 +68,61 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:57:30 +0000
+Date: Fri, 18 Dec 2026 19:57:37 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] pipe: 16-bit index wraparound aliasing in pipe_end() on 32-bit
+- [Medium] pipe: anon_pipe_write() bypasses signal_pending() when pipe
+  stays non-full
 --
 
-commit fec4009a2c3d58ca1586b08f59c2eb45479ca216
+commit e0d844cd08bf7d2d4099570672b96abeb6456568
 Author: Christian Brauner <brauner@kernel.org>
 
-splice: don't hold the pipe lock across ->write_iter()
+pipe: don't take page faults with the pipe locked when writing
 
-This commit drops the pipe lock across ->write_iter() in
-iter_file_splice_write() by claiming the buffers being written and
-recording the initial pipe head in sd->end, adding pipe_end() to stop
-multi-iteration splices at that snapshot.
+This commit changes anon_pipe_write() to copy from user memory with page
+faults disabled while holding pipe->mutex, falling back to reserving pipe
+slots and copying without the lock when a fault or allocation is needed.
 
-> diff --git a/fs/pipe.h b/fs/pipe.h
-> index d04068436bc1a..007fe521b988c 100644
-> --- a/fs/pipe.h
-> +++ b/fs/pipe.h
-> @@ -39,6 +39,26 @@ static inline bool pipe_has_data(struct pipe_inode_inf=
-o *pipe)
->  	return !pipe_is_empty_lockless(pipe) && !pipe_claimed(pipe);
->  }
-> =20
-> +/*
-> + * A consumer that drops the lock of @pipe only takes what the pipe held=
- when it
-> + * started to take. It remembers the head at that point as @end and ends=
- there.
-> + * Head and tail only count up so that is still the same place later. Re=
-turns it
-> + * for @pipe, which is locked, or the tail if another task took what was=
- left
-> + * while the pipe wasn't locked.
-> + */
-> +static inline unsigned int pipe_end(const struct pipe_inode_info *pipe,
-> +				    unsigned int end)
-> +{
-> +	/*
-> +	 * READ_ONCE() as a watch queue adds to its pipe without the pipe lock.
-> +	 */
-> +	unsigned int head =3D READ_ONCE(pipe->head), tail =3D pipe->tail;
-> +
-> +	if (pipe_occupancy(end, tail) > pipe_occupancy(head, tail))
-> +		return tail;
-> +	return end;
-> +}
+> diff --git a/fs/pipe.c b/fs/pipe.c
+> index ac388526c8ed9..ced7239ca1bc4 100644
+> --- a/fs/pipe.c
+> +++ b/fs/pipe.c
 
-[Severity: Low]
-Can pipe_end() alias a stale end on 32-bit kernels when the pipe lock is
-dropped without pipe_claim()?
+[ ... ]
 
-On !CONFIG_64BIT, pipe_index_t is unsigned short, so pipe_occupancy() wraps
-every 65536 buffers.  If a consumer drops pipe_lock without claiming the
-tail, concurrent tasks can cycle 65536 buffers while it is unlocked so the
-saved end lands back inside (tail, head] modulo 65536.
+> @@ -1231,60 +1511,27 @@ anon_pipe_write(struct kiocb *iocb, struct iov_it=
+er *from)
 
-This happens later in the series in commit "pipe: bound how many buffers
-one lock hold walks", where splice_from_pipe_feed() unlocks without
-claiming.  pipe_end() then returns the stale end instead of tail, so the
-consumer keeps taking newer buffers instead of stopping at its snapshot.
+[ ... ]
+
+> +		if (unlikely(!anon_pipe_write_locked(&wr, mbuf, merge)))
+> +			error =3D anon_pipe_write_unlocked(&wr, merge);
+> +		mbuf =3D NULL;
+> +		merge =3D 0;
+> +		if (error || !iov_iter_count(from))
+> +			break;
+> +		/* Readers can make space while a write copies without the lock. */
+> +		if (!pipe_is_full(pipe))
+>  			continue;
+
+[Severity: Medium]
+Can this continue skip signal_pending() checks for the entire write?
+
+Before this patch, anon_pipe_write() held pipe->mutex until the pipe filled,
+so signal_pending(current) below ran at least every pipe->max_usage pages.
+Because anon_pipe_write_unlocked() drops pipe->mutex while copying, a reader
+can drain the pipe so !pipe_is_full(pipe) stays true after every batch.
+
+For a large write (up to MAX_RW_COUNT) from faulting memory such as a
+disk-backed or FUSE mmap, the loop then bypasses signal_pending(current) for
+the whole write instead of returning a partial write.  Kernel-mode faults in
+copy_page_from_iter() ignore non-fatal signals in fault_signal_pending().
+
+Checking signal_pending(current) before continuing when !pipe_is_full(pipe)
+would preserve the previous interruptibility.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D38
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D51
