@@ -1,44 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602152;
-	b=3qGd/ZPe/t35Pp/qJhdTeZdRFGauLSSqSyJ3Ei1rXgbOcOxPnFknqjkbERgvUf/CmYNV
-	 3804+0PS49KETRqeSAYOQ06kPyMVz1YOnrgJ/q5RuPpnJXwz4SthKXHGGUhllSfdP3Cu3
-	 tT7Ke4/jgowNtioNe45FatVjWFSr5Wtdi5+jsM6NGCuMJT4BKe8RrzisKTcgPJCJzB/v2
-	 MOh1m79tdM7kSd5L85GX9YvQAdaxSYqbmZ9pPnurdU2o8TWlhOC2i0zme/0FdD/x5unzb
-	 v/wY2L3N7K4eQnvkT5B0Mz8bI3goUXr2KjBQzrIfQ4L0Cg7yvewSgdZrh4awNSPditA==
+	t=1797602476;
+	b=d/RzTpnJYWM9PNTQaQIRS0I624I5PGHEeSe6StsrC72XKSBJM0pFLwORah28bgNUrmnc
+	 TydMy4pPfF7Y8Xw76vNCfv8GEvPaSx3VrnFGwaazBgdlppM0i8lAAWLa4BvknwBcOpcHZ
+	 XLZ1O83gzQZ+ZPW32jBEzkFTe1c9LIjHI6qhW7pmw+ycXEjThlsC6GK0TJjpZUYyi2K0O
+	 0j09fuxbmEhMXj2hHoeVjDXlyI+qmlYLmH6eICxzwr0vZxWIv+GPbOnmSPtBshHNQKoE0
+	 Qn9BXXwtdoX5wzFd6xo2mGWK8/94DZ4RGAHDnqP3dAhpZDsJjgunu5KpUTcgGsjdvaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602152;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oCILTt/O5UO69fXNybCx+dg3UBXNeU3IFta3QSoD50E=;
-	b=fGz9WhcqCPUbUQxvPfekxfsq1zuSVrBi/qcrBCQ6S1+FEQxrViUtfa2m0afkzjN6tYbS
-	 REfhlvdezw3sVVaY3/+UWzQC7nEmHXlNpdSbVBf/eGDtY7WZnBd68OB0hX/kjUyjxCjKy
-	 TxiXlzOjVaoFBeugXvTJqSEg9V6wkOBFXVVhqIF8Byit67AXCJMQr7Z/V3jngRtUSUzct
-	 3COWXS3HILzLNcv0TJuicCk7Imv0PEtNZn+N6T6CaPHH+a7aOtPm5eLPW5ZSF4GMjU5wB
-	 AUq0/LyhKNxCCAjFDwy5jBWf6LENQ8VcRAHTApb+txDD9K1HagiFEnF7f6VD/1SLs0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602476;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iCOifIOHsu9Lt6xgt2VPP7NNWECfErVrMcoIdR43N6A=;
+	b=bduXNg2XIqg2RaVGfSdsHX3ypFOqLqHVnXCcN/OSKKmvwU3OBuVjwgN9a2F1FnRqlLEB
+	 BOsBxtgvaTgbFf3gtPHWVETZGU8y1ACL4tIRg7+sSuO99CiFUIS8YmQTkZFbP424o7dN8
+	 ljFZXQjfKftT+uOcRohzEcjRSv7ohRHO/KbEAWJ5Y8Zt4hXvFJStE70n1oBPoS2X+tG32
+	 lHXqlO6ZkGt9tuHtSMbZQHvI43b94SjulelgFn6/7MS/ru/HmBGhlVMLB0LYYfx7WEliZ
+	 XaRFr10UaxICmF2VLZIEuVOZV2HQwBuSXcqtUfFI5jBkxzdgaOXqvfFYlTQ0ZwYah2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chelsio.com;
-	spf=pass smtp.mailfrom=chelsio.com;
-	arc=none smtp.remote-ip=12.32.117.8
-Received: from stargate.chelsio.com (unknown [12.32.117.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZkaV30a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E469606A32D
-	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 13:55:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E469606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
-Received: from t7qa4.blr.asicdesigners.com (t7qa4.blr.asicdesigners.com [10.193.80.218])
-	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6BIDtXim010919;
-	Fri, 18 Dec 2026 05:55:34 -0800
-From: Showrya M N <showrya@chelsio.com>
-To: jgg@ziepe.ca, leon@kernel.org, linux-rdma@vger.kernel.org
-Cc: bharat@chelsio.com, showrya@chelsio.com,
-        Anumula Murali Mohan Reddy <anumula@chelsio.com>
-Subject: [PATCH] RDMA/cxgb4: Fix use-after-free of ep via iw_cm_id->provider_data
-Date: Fri, 18 Dec 2026 19:23:24 +0530
-Message-ID: <20261218135324.6286-1-showrya@chelsio.com>
-X-Mailer: git-send-email 2.52.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96DA606A32D;
+	Fri, 18 Dec 2026 14:01:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZkaV30a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394101F000DB;
+	Fri, 18 Dec 2026 14:01:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797602476;
+	bh=iCOifIOHsu9Lt6xgt2VPP7NNWECfErVrMcoIdR43N6A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nZkaV30aNhPgqbNY0zWotEg9IiqKlB3AYNdcTpro6n+sJMgP5zAYfIjbsK+2U/V53
+	 lXB601Kw+Kq4pmuUaW2UhqKdwwycigbT/PANIeoH4Vt8BTeb/iejQo4a8FCfgoyfPW
+	 IgO9EYy61+etmDE4f1Z5+RulkmRYrbp1GmB8Y9s8+g5WuQN7qJGBcnSYDLyts2sd0P
+	 5hP6QdUMUiBaAwCadpSVU6jMSfQCM/PIHkVjsS+4CO7cmCOlJ2Ji9fpusMXzYTBift
+	 43Wwokm8KUoABN1x7WKOLdGytNogku2hY3xtW+XtHui66Xp0DAASfFsj9N8FAOjtJg
+	 PxhJbhFDDjuMg==
+Message-ID: <sashiko-outbox-277831@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net/mlx5e: Keep rx_page_size when reopening
+ channels
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: bpf@vger.kernel.org, linux-rdma@vger.kernel.org
+In-Reply-To: <87h5gcovkv.fsf@all.your.base.are.belong.to.us>
+References: <20261216114211.1482684-1-bjorn@kernel.org>
+ <179751066351.3147.2428024595471394487@kernel.org>
+ <87h5gcovkv.fsf@all.your.base.are.belong.to.us>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -48,174 +62,50 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 14:01:15 +0000
 
-From: Anumula Murali Mohan Reddy <anumula@chelsio.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] net/mlx5e: commit message is missing mandatory Signed-off-by
+  trailer
+- [Medium] net/mlx5e: commit subject and body contradict diff due to
+  unstripped reply
+--
 
-Dumping cm_ids with "rdma res show cm_id" can crash in
-c4iw_fill_res_cm_id_entry():
+commit ce18a1212e992f157b26c2154c96ac38d447659b
+Author: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
 
- BUG: unable to handle page fault for address: 00007ffc37c14f4c
- #PF: supervisor read access in kernel mode
- #PF: error_code(0x0000) - not-present page
- Oops: 0000 [#1] PREEMPT SMP PTI
- RIP: 0010:__mutex_lock.constprop.0+0x209/0x6a0
- Call Trace:
-  c4iw_fill_res_cm_id_entry+0x94/0x280 [iw_cxgb4]
-  res_get_common_dumpit+0x2ca/0x4a0 [ib_core]
-  netlink_dump+0x19f/0x3d0
-  netlink_recvmsg+0x1cf/0x290
+> net/mlx5e: Keep rx_page_size when reopening channels
+>
+> netdev-bot+sashiko@kernel.org writes:
 
-iw_cxgb4 stores the ep in iw_cm_id->provider_data and never clears it,
-but the iw_cm_id outlives the ep: after the connection is closed or a
-connect request is rejected, it stays until the ULP destroys the cm_id.
-A dump in that window uses the freed ep. Above, its memory had been
-reused and mutex_lock() faulted on a garbage owner pointer.
+[ ... ]
 
-Clear provider_data before the ep is released: in deref_cm_id(), and in
-c4iw_accept_cr() and c4iw_reject_cr(), which drop the ep reference taken
-for the connect request upcall without calling deref_cm_id().
+> --8<--
+> From: =3D?UTF-8?q?Bj=3DC3=3DB6rn=3D20T=3DC3=3DB6pel?=3D <bjorn@kernel.org>
+> Subject: [PATCH net] net/mlx5e: Refuse port timestamps and HTB offload wi=
+th a
+>  memory provider
 
-The dump runs in parallel with the CM, so it can still read
-provider_data just before it is cleared and use the ep after the last
-c4iw_put_ep() frees it. To close that race, free the ep with kfree_rcu()
-and, in the dump, read provider_data and take an ep reference with
-kref_get_unless_zero() under rcu_read_lock(). An ep that is being freed
-has a zero refcount and is skipped; otherwise the reference keeps it
-alive while it is copied. provider_data is now cleared and read
-concurrently, so use WRITE_ONCE() and READ_ONCE().
+[Severity: Medium]
+The commit subject and leading text are an unstripped mailing-list reply
+describing a different patch (modifying mlx5e_open_channels() to preserve
+rx_page_size), while the diff implements the patch below the --8<--
+scissors line (adding mlx5e_mp_bound() and -EBUSY checks for HTB and PTP).
 
-Fixes: 116aeb887371 ("iw_cxgb4: provide detailed provider-specific CM_ID information")
-Signed-off-by: Anumula Murali Mohan Reddy <anumula@chelsio.com>
-Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
-Signed-off-by: Showrya M N <showrya@chelsio.com>
----
- drivers/infiniband/hw/cxgb4/cm.c       | 11 ++++++++++-
- drivers/infiniband/hw/cxgb4/iw_cxgb4.h |  1 +
- drivers/infiniband/hw/cxgb4/restrack.c | 24 +++++++++++++++++++++---
- 3 files changed, 32 insertions(+), 4 deletions(-)
+The reply above the scissors line and the embedded From/Subject headers
+should be stripped so the commit subject and changelog match the diff.
 
-diff --git a/drivers/infiniband/hw/cxgb4/cm.c b/drivers/infiniband/hw/cxgb4/cm.c
-index a6f520f49d59..8bad18a9f71c 100644
---- a/drivers/infiniband/hw/cxgb4/cm.c
-+++ b/drivers/infiniband/hw/cxgb4/cm.c
-@@ -149,6 +149,11 @@ static DEFINE_SPINLOCK(timeout_lock);
- 
- static void deref_cm_id(struct c4iw_ep_common *epc)
- {
-+	/*
-+	 * Hide the ep from c4iw_fill_res_cm_id_entry(). Do it before
-+	 * rem_ref(), which may free the cm_id.
-+	 */
-+	WRITE_ONCE(epc->cm_id->provider_data, NULL);
- 	epc->cm_id->rem_ref(epc->cm_id);
- 	epc->cm_id = NULL;
- 	set_bit(CM_ID_DEREFED, &epc->history);
-@@ -411,7 +416,8 @@ void _c4iw_free_ep(struct kref *kref)
- 	if (!skb_queue_empty(&ep->com.ep_skb_list))
- 		skb_queue_purge(&ep->com.ep_skb_list);
- 	c4iw_put_wr_wait(ep->com.wr_waitp);
--	kfree(ep);
-+	/* c4iw_fill_res_cm_id_entry() may still read the kref under RCU */
-+	kfree_rcu(ep, com.rcu);
- }
- 
- static void release_ep_resources(struct c4iw_ep *ep)
-@@ -3101,6 +3107,7 @@ int c4iw_reject_cr(struct iw_cm_id *cm_id, const void *pdata, u8 pdata_len)
- 	mutex_lock(&ep->com.mutex);
- 	if (ep->com.state != MPA_REQ_RCVD) {
- 		mutex_unlock(&ep->com.mutex);
-+		WRITE_ONCE(cm_id->provider_data, NULL);
- 		c4iw_put_ep(&ep->com);
- 		return -ECONNRESET;
- 	}
-@@ -3113,6 +3120,7 @@ int c4iw_reject_cr(struct iw_cm_id *cm_id, const void *pdata, u8 pdata_len)
- 
- 	stop_ep_timer(ep);
- 	c4iw_ep_disconnect(ep, abort != 0, GFP_KERNEL);
-+	WRITE_ONCE(cm_id->provider_data, NULL);
- 	c4iw_put_ep(&ep->com);
- 	return 0;
- }
-@@ -3228,6 +3236,7 @@ int c4iw_accept_cr(struct iw_cm_id *cm_id, struct iw_cm_conn_param *conn_param)
- 	mutex_unlock(&ep->com.mutex);
- 	if (abort)
- 		c4iw_ep_disconnect(ep, 1, GFP_KERNEL);
-+	WRITE_ONCE(cm_id->provider_data, NULL);
- 	c4iw_put_ep(&ep->com);
- 	return err;
- }
-diff --git a/drivers/infiniband/hw/cxgb4/iw_cxgb4.h b/drivers/infiniband/hw/cxgb4/iw_cxgb4.h
-index e17c1252536b..6dd38934a326 100644
---- a/drivers/infiniband/hw/cxgb4/iw_cxgb4.h
-+++ b/drivers/infiniband/hw/cxgb4/iw_cxgb4.h
-@@ -887,6 +887,7 @@ struct c4iw_ep_common {
- 	struct c4iw_wr_wait *wr_waitp;
- 	unsigned long flags;
- 	unsigned long history;
-+	struct rcu_head rcu;
- };
- 
- struct c4iw_listen_ep {
-diff --git a/drivers/infiniband/hw/cxgb4/restrack.c b/drivers/infiniband/hw/cxgb4/restrack.c
-index 4f45d961d913..a5d6f4f6e5cd 100644
---- a/drivers/infiniband/hw/cxgb4/restrack.c
-+++ b/drivers/infiniband/hw/cxgb4/restrack.c
-@@ -206,12 +206,25 @@ int c4iw_fill_res_cm_id_entry(struct sk_buff *msg,
- 	iw_cm_id = rdma_iw_cm_id(cm_id);
- 	if (!iw_cm_id)
- 		return 0;
--	epcp = (struct c4iw_ep_common *)iw_cm_id->provider_data;
--	if (!epcp)
-+
-+	/*
-+	 * The ep may be freed concurrently: provider_data is cleared before
-+	 * the ep is released and the ep is freed via kfree_rcu(), so only
-+	 * use it if a reference can be taken under RCU.
-+	 */
-+	rcu_read_lock();
-+	epcp = READ_ONCE(iw_cm_id->provider_data);
-+	if (!epcp || !kref_get_unless_zero(&epcp->kref)) {
-+		rcu_read_unlock();
- 		return 0;
-+	}
-+	rcu_read_unlock();
-+
- 	uep = kzalloc_obj(*uep);
--	if (!uep)
-+	if (!uep) {
-+		c4iw_put_ep(epcp);
- 		return 0;
-+	}
- 
- 	table_attr = nla_nest_start_noflag(msg, RDMA_NLDEV_ATTR_DRIVER);
- 	if (!table_attr)
-@@ -222,11 +235,13 @@ int c4iw_fill_res_cm_id_entry(struct sk_buff *msg,
- 	if (epcp->state == LISTEN) {
- 		uep->lep = *(struct c4iw_listen_ep *)epcp;
- 		mutex_unlock(&epcp->mutex);
-+		c4iw_put_ep(epcp);
- 		listen_ep = &uep->lep;
- 		epcp = &listen_ep->com;
- 	} else {
- 		uep->ep = *(struct c4iw_ep *)epcp;
- 		mutex_unlock(&epcp->mutex);
-+		c4iw_put_ep(epcp);
- 		ep = &uep->ep;
- 		epcp = &ep->com;
- 	}
-@@ -263,8 +278,11 @@ int c4iw_fill_res_cm_id_entry(struct sk_buff *msg,
- 
- err_cancel_table:
- 	nla_nest_cancel(msg, table_attr);
-+	kfree(uep);
-+	return -EMSGSIZE;
- err_free_uep:
- 	kfree(uep);
-+	c4iw_put_ep(epcp);
- 	return -EMSGSIZE;
- }
- 
--- 
-2.52.0
+[ ... ]
 
+> Fixes: b2588ea40ec9 ("net/mlx5e: Implement queue mgmt ops and single chan=
+nel swap")
+
+[Severity: High]
+This commit is missing a mandatory Signed-off-by trailer, which is
+required under Documentation/process/submitting-patches.rst before the
+patch can be applied.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87h5gcovkv.fsf@all.=
+your.base.are.belong.to.us?part=3D1
