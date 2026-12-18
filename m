@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601217;
-	b=yNlWMVIgpw2BgzWrTwVTCxpjK41P51YcW3HkReyK3We+7jyu1PxQOaO107Q3I4vlD0s1
-	 cqFVB7hYyvdKZpNxiCbgONfYYtYyx+sYWzi04LkHGoZAHmEg2ukKY2mjtLAzLZf5FzAHB
-	 yRbeweVbUsJzhGKvpakngs8n2qBWfI49+IDp4kA5BT0mc6a1KpyXzWNvC1ppkawaZaHp9
-	 YJ3+jT8+RUnlZ/JHqSp/e+4zZA/O7m+llhhzf6+YZNAmAHLO4WKUIsQCl9i31QJosMeZT
-	 f4vbHs6YzEzIV3prKNtHpJy+K4TXxRQAhvBj7x4E3hvcSav99+fCReXLLKKMIBGYiQw==
+	t=1797601227;
+	b=ZfUe4uJFvbHnXrxFzOwRWZSTs51HGyIIbLm/prBYnYJwgQuMbBHbJeBx+xTvvZbcAE6v
+	 KZelrDMsubw9c5r21k7WtDbQ7Ar0uQHNAsB5ICRUkNY+34U8IByZdHau3UY8HwwFvqOW3
+	 OZdaFUA43Q2aohw/+TSo09oacYfMo77imYGU3TLDsbNlZIAtXErZoHm/BGK0Mo7OhT4YJ
+	 0NseKhDckqy6s+0M8J4N0HLA/Cjv0ZfYF38QAg5x8U7TXbQvTRgZI3UYWNt4jaSjxJD8z
+	 mrAkl3JGYv3NSUWQVvzLUoc680dyu/P+0TzNZEVTO5DTmpBP+q44H2AUdPhHqs1BHmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601227;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DgkBc9s0hR5kfl2cvIl+Gvy9tVHgcEAFDBuhFBWc1L8=;
-	b=yS06qSS9KBXwu/F+AbxNTPtZeItCAPLkr3kU0b69TKJqv1NwiWz2OKKgzY3k705/pEEo
-	 lBaxiTFpa6z5mJpCbQzi/neKcKZ03EmHM1DE46GH+U74wl8Ci7Uk73usgQiD/TfO6zEwn
-	 KBPS/XhBGtfmhsMW0Px4zE6e9G3n34bRo0/zvua4fPR8X6r5bjB333G1Q60ZyHhpCZZW+
-	 Aw7gWM04z9JuOjOK0vJ0ky5l/JTMSUz7BEeg3MWfMspBOZUcDYqIwtlctotDMP1D730NN
-	 xkC9kPqX2mcAybCgcKrRuxnXyxX5Owvy+sAXXrztJ3LbDLU2I5nOvKdk2juStH2EdoQ==
+	bh=nrepAEmmjr0muJbP+T6JxFZx+IEEs3BaMnDKWrtiBZw=;
+	b=D4D+VhCQKGYAtnSWhPmihhUJEs1mPfvmKXDZB2C1lkuiHpLoAXZ4/j61ULG9JW3Dh+Rj
+	 Gk+QmK6J2LS8yUGT1DFCVKnKB4riqTyWtfsUQRi42IprIkAVaEA0m81ClGkW/zLjKGNzp
+	 McWuyJB/54ZQqVcUGwVcPBN7F+t7UBsE4DNEB25uykDt3MvgWKORR1nZxnIDAM5hC44GJ
+	 Lb0dUhm0HhbEWyMhuY44F332pie6jSui4Hvt9ZiPCOPbxcwzdTzehaXyqUaEuD29gGViq
+	 Hd2PLHybTp7IBK/Blqn+Kq8l/twSps+lI73QRC9Sw0clTkhGAUGLklp6IHgU5RsfWcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpqUFuaX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dB7yI2PC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC8CE606A6A2;
-	Fri, 18 Dec 2026 13:40:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D53606A32E;
+	Fri, 18 Dec 2026 13:40:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpqUFuaX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC4D1F000DB;
-	Fri, 18 Dec 2026 13:40:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dB7yI2PC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D11E91F000E8;
+	Fri, 18 Dec 2026 13:40:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601217;
-	bh=DgkBc9s0hR5kfl2cvIl+Gvy9tVHgcEAFDBuhFBWc1L8=;
+	s=k20260515; t=1797601226;
+	bh=nrepAEmmjr0muJbP+T6JxFZx+IEEs3BaMnDKWrtiBZw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fpqUFuaX2DUW7mPJuTJlC/Vg2mQTFdi138vMLtV4k5BtxA7q568j919mxQbrY3Rzw
-	 wUcTw0AMG8tSg+Z5p725zNiwaBZ0kUyGXQrp0UZaic1z92FZNnY64OGqTKYK5qrzrk
-	 fNa8zTTxrQTLvHf9yLZg//wOYEoH/gxaivz7JyLi3v4XRa/aUfquDdgafLUBwNsAdv
-	 WWg53TW23KD8vPx7rV9N6Q+OD00AdMXEHAIgGrthBJHHcsOWqlHYJ2sRZtmT9AQnNZ
-	 uDrZ+48RzMVjhaWgoWDQGMHtO0qSm1i8ll23qLpEQP391vCvQQ/dASZ4d2ciqXa8qJ
-	 FochCNNyry4bw==
+	b=dB7yI2PCyEBLluFv1C31e7KS6xheiz46F9kByjH9PewJCV8b6dqh32oN69H1LhLy+
+	 A2zcf3hGhrt1G7v4D0BsCz6DkJPHSlO06VhWQ2nW1zWL5nwW+rXSVA54ffRU/AZzvE
+	 CUJJf/fYBsQGIl+kBp3LB5mufarLPEkrI2ebYUmBOexsSt50gOaUDNfzoWVuykfaoe
+	 QCsO0k2VaT3OVUS0ZliHWhOxsl8xxcaNk96uTl+5u4jbmoBnrkouHPpjoamg9fSaGt
+	 Cd3TXqUVmiWCXpRVuZ092Pox0ryZcJcq305g5iyu+m7btR8Shox7gIQZTQZlDM9HOb
+	 biz28Hp13S+Ug==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -90,9 +90,9 @@ Cc: Stuart Clark <stuclar@meta.com>,
 	linux-kernel@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v3 03/15] page_pool: Let memory providers take back net_iovs
-Date: Fri, 18 Dec 2026 14:38:28 +0100
-Message-ID: <20261218133846.1145413-4-bjorn@kernel.org>
+Subject: [PATCH net-next v3 04/15] xdp: Run programs on AF_XDP provider buffers
+Date: Fri, 18 Dec 2026 14:38:29 +0100
+Message-ID: <20261218133846.1145413-5-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218133846.1145413-1-bjorn@kernel.org>
 References: <20261218133846.1145413-1-bjorn@kernel.org>
@@ -108,199 +108,311 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, a provider learns of the last put of a net_iov only through
-its release hook, which takes the net_iov out of its page pool. The
-AF_XDP provider later in this series must see that put, as it returns
-a chunk to userspace only once the device is done with it too.
+The AF_XDP provider needs native XDP to steer packets and for the RX
+metadata kfuncs. XDP reads its UMEM chunks through the kernel mapping,
+but userspace may write them at any time. Currently, multi-buffer
+shared info, XDP_TX and redirect frames, and XDP_PASS skbs live in the
+buffer.
 
-Let a provider mark a net_iov so that its last put goes to the
-provider's new hand_off() instead of the page pool cache. It may
-decline, never runs in hard IRQ context, and for a pool of an AF_XDP
-memory provider runs in the one context that uses the queue's buffers.
-The net_iovs that a pool still caches when it goes away reach the
-release hook instead.
+Run programs on such AF_XDP provider buffers, but keep kernel
+structures out of them.
 
-Let a provider also count net_iovs off their page pool and back on in
-bulk, keeping their page pool info, so that net_iovs in userspace pin
-no pool.
+The core tells such a head by its address, with one range check under
+a static key, so other buffers pay nothing while no provider is bound.
+Such a buffer keeps its shared info in the provider. Registering such
+a page pool without its RX queue fails with -EOPNOTSUPP.
+
+The core turns XDP_TX and XDP_PASS of these buffers into XDP_DROP, so
+drivers need no checks. Frame and skb construction refuse these
+buffers, so devmap and cpumap drop them.
+
+The kernel takes bounds only from its own fields, and a helper that
+reads bytes twice must check a copy.
 
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
 Changes in v3:
-- The kernel-doc of struct net_iov describes mp_hand_off and mp_state
-  (Sashiko).
+- The comment of the static key says that it is on while an AF_XDP
+  provider is bound (Sashiko).
+- Find the AF_XDP provider of a page pool through XSK, not through a
+  provider flag and the start of mp_priv, and rename the buffer flag
+  to XDP_FLAGS_XSK_UMEM (Mina).
+- xdp_build_skb_from_buff() tests the XDP_FLAGS_XSK_UMEM flag together
+  with the frags flag, so that drivers that build every skb there pay nothing
+  more per packet.
+- Test the provider type of net_iov frags only while an AF_XDP
+  provider is bound, so devmem and io_uring zcrx frags skip it.
 - Rename XDP-only to AF_XDP memory provider, see Mina's review of v2
-  02/15.
+  02/15. Rename from "xdp: Run programs on XDP-only buffers".
+- Drop the comments on the flags update, the shared info and the queue
+  info.
 
- include/net/netmem.h                    | 16 +++++++
- include/net/page_pool/memory_provider.h |  3 ++
- net/core/page_pool.c                    | 55 ++++++++++++++++++++++++-
- 3 files changed, 72 insertions(+), 2 deletions(-)
+ include/net/page_pool/types.h |  6 ++--
+ include/net/xdp.h             | 65 +++++++++++++++++++++++++++++++++--
+ include/net/xsk_mp.h          |  9 +++++
+ net/core/xdp.c                | 41 +++++++++++++++++++++-
+ 4 files changed, 115 insertions(+), 6 deletions(-)
 
-diff --git a/include/net/netmem.h b/include/net/netmem.h
-index 2cdfdd8fd6e6..90c62bad9146 100644
---- a/include/net/netmem.h
-+++ b/include/net/netmem.h
-@@ -97,10 +97,15 @@ enum net_iov_type {
-  * @owner:	the net_iov_area this net_iov belongs to, if any.
-  * @type:	the type of the memory.  Different types of net_iovs are
-  *		supported.
-+ * @mp_hand_off: the memory provider takes the net_iov back at its last
-+ *		put, see netmem_mp_hand_off().
-+ * @mp_state:	state of the memory provider.
-  */
- struct net_iov {
- 	struct netmem_desc desc;
- 	enum net_iov_type type;
-+	u8 mp_hand_off;
-+	u8 mp_state;
- 	struct net_iov_area *owner;
+diff --git a/include/net/page_pool/types.h b/include/net/page_pool/types.h
+index f684164a4829..51d9a6d3762a 100644
+--- a/include/net/page_pool/types.h
++++ b/include/net/page_pool/types.h
+@@ -34,9 +34,9 @@
+ /*
+  * Allow the AF_XDP memory provider of a queue to back the pool, see
+  * &pp_memory_provider_params.xsk. The driver registers the pool as the
+- * memory model of the RX queue, sets up XDP buffers with xdp_prepare_buff()
+- * at xdp_netmem_address() of their head, and puts heads back by netmem, not
+- * by address.
++ * memory model of the RX queue with xdp_rxq_info_reg_mem_model(), sets up
++ * XDP buffers with xdp_prepare_buff() at xdp_netmem_address() of their head,
++ * and puts heads back by netmem, not by address.
+  *
+  * Such a provider takes no lock, so the driver also lets one context at a
+  * time use the buffers of the queue: its NAPI, or an operation that runs
+diff --git a/include/net/xdp.h b/include/net/xdp.h
+index e2841b40fbe5..9ced40064471 100644
+--- a/include/net/xdp.h
++++ b/include/net/xdp.h
+@@ -66,8 +66,11 @@ struct xdp_rxq_info {
+ 	u32 reg_state;
+ 	struct xdp_mem_info mem;
+ 	u32 frag_size;
++	/* AF_XDP memory provider of the page pool, see xdp_mark_xsk_umem() */
++	struct xsk_mp_area *xsk_area;
+ 	/* Shared info of buffers with %XDP_FLAGS_SINFO_EXT, in the XSk buffer
+-	 * pool, set by xsk_pool_set_rxq_info().
++	 * pool, set by xsk_pool_set_rxq_info(), or where an AF_XDP memory
++	 * provider keeps it, set by xdp_rxq_info_reg_mem_model()
+ 	 */
+ 	struct skb_shared_info *ext_sinfo;
+ } ____cacheline_aligned; /* perf critical, avoid false-sharing */
+@@ -93,6 +96,15 @@ enum xdp_buff_flags {
+ 	 * later must copy what it needs.
+ 	 */
+ 	XDP_FLAGS_SINFO_EXT		= BIT(3),
++	/* UMEM of the AF_XDP socket of the queue, through its memory
++	 * provider. The buffer may only go to that socket. Userspace may
++	 * write it at any time, also while the kernel reads it. So the
++	 * kernel takes bounds only from its own fields, and only the XDP
++	 * program and its helpers read the bytes. A helper that checks bytes
++	 * and reads them again later must check a copy. Nothing builds a
++	 * frame or an skb in the buffer.
++	 */
++	XDP_FLAGS_XSK_UMEM		= BIT(4),
  };
  
-@@ -128,6 +133,8 @@ static inline void net_iov_init(struct net_iov *niov,
- {
- 	niov->owner = owner;
- 	niov->type = type;
-+	niov->mp_hand_off = 0;
-+	niov->mp_state = 0;
+ struct xdp_buff {
+@@ -148,6 +160,14 @@ static __always_inline void xdp_buff_set_frag_unreadable(struct xdp_buff *xdp)
+ 	xdp->flags |= XDP_FLAGS_FRAGS_UNREADABLE;
  }
  
- /* netmem */
-@@ -190,6 +197,15 @@ static inline struct net_iov *netmem_to_net_iov(netmem_ref netmem)
- 	return NULL;
- }
- 
-+/* A provider takes the netmem back at its last put, see
-+ * &memory_provider_ops.hand_off. Never true for pages.
-+ */
-+static inline bool netmem_mp_hand_off(netmem_ref netmem)
++static __always_inline bool xdp_buff_is_xsk_umem(const struct xdp_buff *xdp)
 +{
-+	return netmem_is_net_iov(netmem) &&
-+	       netmem_to_net_iov(netmem)->mp_hand_off;
++	return !!(xdp->flags & XDP_FLAGS_XSK_UMEM);
 +}
 +
- static inline netmem_ref net_iov_to_netmem(struct net_iov *niov)
++/* Enabled while an AF_XDP memory provider is bound */
++DECLARE_STATIC_KEY_FALSE(xsk_mp_key);
++
+ static __always_inline u32 xdp_buff_get_skb_flags(const struct xdp_buff *xdp)
  {
- 	return (__force netmem_ref)((unsigned long)niov | NET_IOV);
-diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_pool/memory_provider.h
-index bceb5f7740e2..7ae173751f5e 100644
---- a/include/net/page_pool/memory_provider.h
-+++ b/include/net/page_pool/memory_provider.h
-@@ -22,6 +22,7 @@ struct sk_buff;
- struct memory_provider_ops {
- 	netmem_ref (*alloc_netmems)(struct page_pool *pool, gfp_t gfp);
- 	bool (*release_netmem)(struct page_pool *pool, netmem_ref netmem);
-+	bool (*hand_off)(struct page_pool *pool, netmem_ref netmem);
- 	int (*init)(struct page_pool *pool);
- 	void (*destroy)(struct page_pool *pool);
- 	int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
-@@ -32,6 +33,8 @@ struct memory_provider_ops {
- bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr);
- void net_mp_niov_set_page_pool(struct page_pool *pool, struct net_iov *niov);
- void net_mp_niov_clear_page_pool(struct net_iov *niov);
-+void net_mp_release_page_pool(struct page_pool *pool, u32 nr);
-+void net_mp_hold_page_pool(struct page_pool *pool, u32 nr);
- 
- int netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
- 		      const struct pp_memory_provider_params *p,
-diff --git a/net/core/page_pool.c b/net/core/page_pool.c
-index 1624c3f4f93d..78a1873db406 100644
---- a/net/core/page_pool.c
-+++ b/net/core/page_pool.c
-@@ -836,6 +836,15 @@ static bool __page_pool_page_can_be_recycled(netmem_ref netmem)
- 	return likely(page_ref_count(page) == 1 && !page_is_pfmemalloc(page));
+ 	return xdp->flags;
+@@ -176,6 +196,22 @@ xdp_init_buff(struct xdp_buff *xdp, u32 frame_sz, struct xdp_rxq_info *rxq)
+ #endif
  }
  
-+/* A memory provider takes back a free net_iov it marked, see
-+ * &memory_provider_ops.hand_off
++/* Drivers take the address of a head buffer with xdp_netmem_address(),
++ * which for an AF_XDP memory provider lies in the UMEM of its socket. Mark
++ * such buffers before the driver adds fragments: their shared info lives
++ * in the provider, and they may only go to that socket.
 + */
-+static bool page_pool_hand_off(struct page_pool *pool, netmem_ref netmem)
++static __always_inline void xdp_mark_xsk_umem(struct xdp_buff *xdp)
 +{
-+	return unlikely(netmem_mp_hand_off(netmem)) &&
-+	       pool->mp_ops->hand_off(pool, netmem);
++	const struct xsk_mp_area *xa = xdp->rxq->xsk_area;
++	unsigned long off;
++
++	off = (u8 *)xdp->data_hard_start - (u8 *)xa->vaddr;
++	if (off < xa->vsize)
++		WRITE_ONCE(xdp->flags, xdp->flags | XDP_FLAGS_XSK_UMEM |
++				       XDP_FLAGS_SINFO_EXT);
 +}
 +
- /* If the page refcnt == 1, this will try to recycle the page.
-  * If pool->dma_sync is set, we'll try to sync the DMA area for
-  * the configured size min(dma_sync_size, pool->max_len).
-@@ -848,6 +857,10 @@ __page_pool_put_page(struct page_pool *pool, netmem_ref netmem,
- {
- 	lockdep_assert_no_hardirq();
- 
-+	/* The provider takes the net_iovs it marked */
-+	if (page_pool_hand_off(pool, netmem))
-+		return 0;
-+
- 	/* This allocator is optimized for the XDP mode that uses
- 	 * one-frame-per-page, but have fallbacks that act like the
- 	 * regular page allocator APIs.
-@@ -1047,6 +1060,9 @@ static netmem_ref page_pool_drain_frag(struct page_pool *pool,
- 	if (likely(page_pool_unref_netmem(netmem, drain_count)))
- 		return 0;
- 
-+	if (page_pool_hand_off(pool, netmem))
-+		return 0;
-+
- 	if (__page_pool_page_can_be_recycled(netmem)) {
- 		page_pool_dma_sync_for_device(pool, netmem, -1);
- 		return netmem;
-@@ -1063,7 +1079,8 @@ static void page_pool_free_frag(struct page_pool *pool)
- 
- 	pool->frag_page = 0;
- 
--	if (!netmem || page_pool_unref_netmem(netmem, drain_count))
-+	if (!netmem || page_pool_unref_netmem(netmem, drain_count) ||
-+	    page_pool_hand_off(pool, netmem))
- 		return;
- 
- 	page_pool_return_netmem(pool, netmem);
-@@ -1347,7 +1364,8 @@ bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr)
+ /* XDP reads the net_iovs of an AF_XDP memory provider in the UMEM mapping
+  * of its socket, as classic zero copy reads UMEM through the buffer pool.
+  * XDP code may read and write such a net_iov only through these helpers;
+@@ -217,6 +253,9 @@ static __always_inline void *xdp_frag_address(const skb_frag_t *frag)
+ 	return addr ? addr + skb_frag_off(frag) : NULL;
  }
  
- /* Associate a niov with a page pool. Should follow with a matching
-- * net_mp_niov_clear_page_pool()
-+ * net_mp_niov_clear_page_pool(), or net_mp_release_page_pool() for a niov
-+ * that its provider takes back, see &memory_provider_ops.hand_off
-  */
- void net_mp_niov_set_page_pool(struct page_pool *pool, struct net_iov *niov)
- {
-@@ -1368,3 +1386,36 @@ void net_mp_niov_clear_page_pool(struct net_iov *niov)
- 
- 	page_pool_clear_pp_info(netmem);
++/* Marks AF_XDP provider buffers in @xdp->flags too: call it after
++ * xdp_init_buff(), which clears the flags
++ */
+ static __always_inline void
+ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+ 		 int headroom, int data_len, const bool meta_valid)
+@@ -227,6 +266,10 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+ 	xdp->data = data;
+ 	xdp->data_end = data + data_len;
+ 	xdp->data_meta = meta_valid ? data : data + 1;
++
++	if (static_branch_unlikely(&xsk_mp_key) && xdp->rxq &&
++	    unlikely(xdp->rxq->xsk_area))
++		xdp_mark_xsk_umem(xdp);
  }
+ 
+ /* Reserve memory area at end-of data area.
+@@ -346,8 +389,13 @@ static inline bool xdp_buff_add_frag(struct xdp_buff *xdp, netmem_ref netmem,
+ 
+ 	if (unlikely(netmem_is_pfmemalloc(netmem)))
+ 		xdp_buff_set_frag_pfmemalloc(xdp);
+-	if (unlikely(netmem_is_net_iov(netmem)))
++	if (unlikely(netmem_is_net_iov(netmem))) {
+ 		xdp_buff_set_frag_unreadable(xdp);
++		/* AF_XDP provider memory may only go to its queue's socket */
++		if (static_branch_unlikely(&xsk_mp_key) &&
++		    netmem_to_net_iov(netmem)->type == NET_IOV_XSK)
++			xdp->flags |= XDP_FLAGS_XSK_UMEM;
++	}
+ 
+ 	return true;
+ }
+@@ -476,6 +524,13 @@ int xdp_update_frame_from_buff(const struct xdp_buff *xdp,
+ 		return -ENOSPC;
+ 	}
+ 
++	/* AF_XDP provider buffers go to their socket, or nowhere. They
++	 * exist only while the key is on.
++	 */
++	if (static_branch_unlikely(&xsk_mp_key) &&
++	    xdp_buff_is_xsk_umem(xdp))
++		return -EFAULT;
 +
-+/**
-+ * net_mp_release_page_pool() - account niovs that left their page pool
-+ * @pool: page pool that the niovs were taken from
-+ * @nr: number of niovs
-+ *
-+ * Accounts @nr free niovs that only the provider holds, as a hand-off
-+ * leaves them, as released from @pool, as page_pool_return_netmem() would,
-+ * without calling the provider. They keep their page pool info: the
-+ * provider gives them to a page pool again with net_mp_niov_set_page_pool(),
-+ * or to @pool with net_mp_hold_page_pool(). Not traced per niov.
-+ *
-+ * @pool may go away at once, as the niovs may have been its last.
-+ */
-+void net_mp_release_page_pool(struct page_pool *pool, u32 nr)
+ 	xdp_frame->data = xdp->data;
+ 	xdp_frame->len  = xdp->data_end - xdp->data;
+ 	xdp_frame->headroom = headroom - sizeof(*xdp_frame);
+@@ -756,6 +811,12 @@ static __always_inline u32 bpf_prog_run_xdp(const struct bpf_prog *prog,
+ 	 */
+ 	u32 act = __bpf_prog_run(prog, xdp, BPF_DISPATCHER_FUNC(xdp));
+ 
++	/* AF_XDP provider buffers go only to the socket of their queue */
++	if (static_branch_unlikely(&xsk_mp_key) &&
++	    xdp_buff_is_xsk_umem(xdp) &&
++	    (act == XDP_PASS || act == XDP_TX))
++		act = XDP_DROP;
++
+ 	if (static_branch_unlikely(&bpf_master_redirect_enabled_key)) {
+ 		if (act == XDP_TX && netif_is_bond_slave(xdp->rxq->dev))
+ 			act = xdp_master_redirect(xdp);
+diff --git a/include/net/xsk_mp.h b/include/net/xsk_mp.h
+index 0270545a3ba4..692301c37c86 100644
+--- a/include/net/xsk_mp.h
++++ b/include/net/xsk_mp.h
+@@ -15,6 +15,15 @@ struct xsk_mp_area {
+ 	void *vaddr;
+ 	size_t vsize;
+ 	unsigned int shift;
++	struct skb_shared_info *sinfo;
+ };
+ 
++struct page_pool;
++
++/* No page pool has an AF_XDP memory provider yet */
++static inline struct xsk_mp_area *xsk_mp_pp_area(const struct page_pool *pp)
 +{
-+	atomic_add(nr, &pool->pages_state_release_cnt);
++	return NULL;
 +}
 +
-+/**
-+ * net_mp_hold_page_pool() - account niovs that their page pool takes again
-+ * @pool: page pool whose info the niovs still have
-+ * @nr: number of niovs
-+ *
-+ * Accounts @nr niovs that net_mp_release_page_pool() released from @pool as
-+ * held by @pool again, as net_mp_niov_set_page_pool() would. Called where
-+ * @pool allocates, from &memory_provider_ops.alloc_netmems. Not traced per
-+ * niov.
-+ */
-+void net_mp_hold_page_pool(struct page_pool *pool, u32 nr)
+ #endif /* _NET_XSK_MP_H */
+diff --git a/net/core/xdp.c b/net/core/xdp.c
+index 33a6740b411f..a4e375e17893 100644
+--- a/net/core/xdp.c
++++ b/net/core/xdp.c
+@@ -142,6 +142,10 @@ void xdp_rxq_info_unreg_mem_model(struct xdp_rxq_info *xdp_rxq)
+ 	}
+ 
+ 	xdp_unreg_mem_model(&xdp_rxq->mem);
++	if (xdp_rxq->xsk_area) {
++		xdp_rxq->xsk_area = NULL;
++		xdp_rxq->ext_sinfo = NULL;
++	}
+ }
+ EXPORT_SYMBOL_GPL(xdp_rxq_info_unreg_mem_model);
+ 
+@@ -332,11 +336,23 @@ static struct xdp_mem_allocator *__xdp_reg_mem_model(struct xdp_mem_info *mem,
+ 	return ERR_PTR(errno);
+ }
+ 
++/* The AF_XDP memory provider of the page pool, if it has one */
++static struct xsk_mp_area *xdp_mem_xsk_area(enum xdp_mem_type type,
++					    void *allocator)
 +{
-+	pool->pages_state_hold_cnt += nr;
++	if (type != MEM_TYPE_PAGE_POOL || !allocator)
++		return NULL;
++	return xsk_mp_pp_area(allocator);
 +}
++
+ int xdp_reg_mem_model(struct xdp_mem_info *mem,
+ 		      enum xdp_mem_type type, void *allocator)
+ {
+ 	struct xdp_mem_allocator *xdp_alloc;
+ 
++	if (xdp_mem_xsk_area(type, allocator))
++		return -EOPNOTSUPP;
++
+ 	xdp_alloc = __xdp_reg_mem_model(mem, type, allocator);
+ 	if (IS_ERR(xdp_alloc))
+ 		return PTR_ERR(xdp_alloc);
+@@ -344,10 +360,14 @@ int xdp_reg_mem_model(struct xdp_mem_info *mem,
+ }
+ EXPORT_SYMBOL_GPL(xdp_reg_mem_model);
+ 
++DEFINE_STATIC_KEY_FALSE(xsk_mp_key);
++EXPORT_SYMBOL_GPL(xsk_mp_key);
++
+ int xdp_rxq_info_reg_mem_model(struct xdp_rxq_info *xdp_rxq,
+ 			       enum xdp_mem_type type, void *allocator)
+ {
+ 	struct xdp_mem_allocator *xdp_alloc;
++	struct xsk_mp_area *xa;
+ 
+ 	if (xdp_rxq->reg_state != REG_STATE_REGISTERED) {
+ 		WARN(1, "Missing register, driver bug");
+@@ -361,6 +381,20 @@ int xdp_rxq_info_reg_mem_model(struct xdp_rxq_info *xdp_rxq,
+ 	if (type == MEM_TYPE_XSK_BUFF_POOL && allocator)
+ 		xsk_pool_set_rxq_info(allocator, xdp_rxq);
+ 
++	xa = xdp_mem_xsk_area(type, allocator);
++	xdp_rxq->xsk_area = xa;
++	if (xa) {
++		xdp_rxq->ext_sinfo = xa->sinfo;
++		/* The driver publishes the queue to its buffers after this,
++		 * as mlx5 does when it starts the new channel, and a reader
++		 * of a buffer takes the queue with READ_ONCE(xdp->rxq), as
++		 * xdp_get_shared_info_from_buff() does: order the shared
++		 * info of the queue before the queue reaches a buffer, the
++		 * way xp_set_rxq_info() does for classic zero copy.
++		 */
++		smp_wmb();
++	}
++
+ 	if (trace_mem_connect_enabled() && xdp_alloc)
+ 		trace_mem_connect(xdp_alloc, xdp_rxq);
+ 	return 0;
+@@ -638,7 +672,12 @@ struct sk_buff *xdp_build_skb_from_buff(const struct xdp_buff *xdp)
+ 	u32 nr_frags = 0;
+ 	int metalen;
+ 
+-	if (unlikely(xdp_buff_has_frags(xdp))) {
++	/* AF_XDP provider buffers go to their socket, or nowhere. Some
++	 * drivers build every skb here, so one test covers both flags.
++	 */
++	if (unlikely(xdp->flags & (XDP_FLAGS_HAS_FRAGS | XDP_FLAGS_XSK_UMEM))) {
++		if (xdp_buff_is_xsk_umem(xdp))
++			return NULL;
+ 		sinfo = xdp_get_shared_info_from_buff(xdp);
+ 		nr_frags = sinfo->nr_frags;
+ 	}
 -- 
 2.53.1
 
