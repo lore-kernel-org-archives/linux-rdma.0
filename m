@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623686;
-	b=0yp4Y8kIpl0RGZfL4M4/kKO+UEW+nDKYkWyslQfHwHTzxpd+BbIwPUa7RY24OaA6IFXw
-	 mvyDrr/uC9X9EKjuNCew/kbzbrE0pKRC0et107FC0JRMKTDa5d+YxRAR70sWgY58vRH4S
-	 mETtLunbkmR2yRXu841rN3uzT3TdSSD3iv1q8jUYgcXLAXeN1kPLu1cNeSe2G+Hiy/5BL
-	 SqDxLyaflMbVpk8IyqECy0JsTAxect4liHqwLxYkp9aM9ZxcxNkTQ8t/rMJB/UoaHpfFj
-	 iX+idXId1bKEuBemNhxyR+TnGFZBn9HejAmzYTJ1RdYTolTJBdSHHd6qWuwiwPBs63g==
+	t=1797623709;
+	b=BQgd0H9D06BHfKpFZ1ZEIt0dH6t6XIfJMtBhQRdRs8sxPXm5oJrq1nduGuq72sc6r9KE
+	 LU6reV9p/D5Jwv68C1lW1VmJNpJX8BhutIMH2ORTPmHktD75FTgm1W/IHr6dUJJRl6Nb+
+	 f1mtbiGt23rVp6MSF1AAIZNqN+N7jTKKS9IOsCGPwpNlhu31SN6Uy64xOgPZt0jtFyyeM
+	 glG7EN0tyj4EgRMk5/ddYBCnJan6/me+wlp7yZnANn48mvJgZvU6mboAUYREPLPrw3EjF
+	 mQCpuqNT75UvnJXLs9Np2alFQFS6elkt7rcTByhZ30iuwMTshlYoFiCETI8SHaJfReg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623709;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lHhdzHYKHco7R0W60hy3JX638z32oioaD9JCQ+K+7bQ=;
-	b=x7+gzeRymDNTeqv6rx4pfWC81NDRQLVTOSIIc+cgE6TaOGZbYXJ0quR404pgOt0hnPTe
-	 XuHWImMd9/Lal4XQidjsp/Be1xkuDVFcKZpEf3Vpxki61UnvGzM7shml90YB2I9rCPoiR
-	 k6rqB1ATvWEvgVhnt5BxS09gkDEJ1C1j0DDAlKo4TMvN9vWMGW6dKZAHNoAiriCBhFGSm
-	 x9w3t2bk1QclIqPoTZW3EIF9l7c5fN0SheceP2olI7gKcpxTdxUwTSWKb9uKM1YV4koIe
-	 EZDo4gBhvtPy74N9VPYW308cN1zZo1X1Oc+qiYVqlSYx6UUQG4DXIHeRvcTtylbDr6w==
+	bh=F6Mhmo2FpTVBZztRTvqCy8tGZYUX59Vfk9GccVXMmFM=;
+	b=qozneTqthVbHk0Ixm2QjhCpW9zy4Y9Or09WmK5cMwIUqDydhU4OUT3SP9KeVgRVnS77Y
+	 sfhghJHxEePLb0fXeVZ0gr6cPWGLooACEQz3GTUjkaaCSIr2kvnv4P25cDOFcNklQIrrB
+	 RB1hFg3QuFoxY4R9btwryiuwHEKOWN3GUbstyG+Msca2Ozh/M3/h2zIQ2j97ZUWglA4NA
+	 HKfAVD2bNO+wd97PjGL3gm6bQ4tm2mNxfqQ+f9LtLtPRKyfMnsYiBgnOYGvKWiXwgFxrh
+	 wXJxvXZvGrRn9+9k1ZXsQ2S4KcbWDZQGwMN3ok7SVplpsja+cKV2Wk/KoJLiivtm5RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2KH3I9L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXf8410A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6C7606A32D;
-	Fri, 18 Dec 2026 19:54:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4F8606A32D;
+	Fri, 18 Dec 2026 19:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2KH3I9L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB3F11F000D9;
-	Fri, 18 Dec 2026 19:54:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXf8410A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9CF1F000D9;
+	Fri, 18 Dec 2026 19:55:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623686;
-	bh=lHhdzHYKHco7R0W60hy3JX638z32oioaD9JCQ+K+7bQ=;
+	s=k20260515; t=1797623708;
+	bh=F6Mhmo2FpTVBZztRTvqCy8tGZYUX59Vfk9GccVXMmFM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L2KH3I9L/HkPYMdDdtO5rwt2Ajw80SboMLpsAHlmIpAfvj2QKJnTgabsFlCg8YxOm
-	 AFalApNBeFqP3Kaywflk1d7bS/THRMZsJJ/Yst8iuN5wJsHAw05m6LZLb2TFTbzD29
-	 ocXZtE79JyGDKZ3ndPofoHO44l8ELG3Qeax9HRTUu36bqCGxtLoVgq60P8I/1znGDN
-	 /U2TFgG5cnutu+VpEkK089elewiMYePKm+lbPUAt4jsnei/x/npZKFlgD/o0AVYbjc
-	 dsDiL7fEli0+n3tiT8hiG7/NoCfIY7sXI6KkOklzkVWOHBYCctnZ6zkye9zDcf37Um
-	 F0yAciL8O0dYQ==
-Message-ID: <sashiko-outbox-278587@kernel.org>
+	b=HXf8410AUKsf6CeypHHx2VznZcvgVjUYNPxB8AhKl1KJj22KpLjJ7wndAxlWc6/wI
+	 LhRIHs8dyzzC+Yz5hemCn0fvocFrX+4yPu/2Ng2rtWM3abr26VozAfiq3ISLclugpN
+	 ttzZnZ1f55n2F4yiTWB1ljCiNyl/1FXgJeXQhPmikqre5LE7wVPeTQ2JQ6fqniKcxA
+	 EOoThS/rniQeCT70v/4IisSElV+SzMas2cU0hXuhShH621VVy9HjNEEIQNVv6X2A3R
+	 uQ8wiXI8Z7ADoQ3LpxGg+tmP7bkzRXJkSs+GW/l4BNK2O1WsgOj+gNW8zzIquSbmZ0
+	 BtcUr90Fuus3Q==
+Message-ID: <sashiko-outbox-278589@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 60/83] fuse: allocate the buffers of a splice
- without the pipe lock
+Subject: Re: [PATCH RFC 62/83] watch_queue: allocate before locking the pipe
+ in watch_queue_set_size()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +54,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-60-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-62-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-60-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-62-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,111 +68,104 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:54:45 +0000
+Date: Fri, 18 Dec 2026 19:55:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] fuse: linear retry growth in fuse_dev_splice_write() causes
-  allocator churn
-- [Low] fuse: speculative allocation before pipe_wait_unclaimed() wastes
-  allocs
+- [Medium] watch_queue: allocate buffers before quota checks in
+  watch_queue_set_size()
+- [Low] watch_queue: unmarked write to wqueue->notes races with
+  READ_ONCE()
+- [Low] watch_queue: keep allocating after OOM in watch_queue_set_size()
 --
 
-commit 18492d303ed9d2ade7b3ea037917360d44ba3505
+commit be14f37744484a9ac0754b982a9f72696ec63bda
 Author: Christian Brauner <brauner@kernel.org>
 
-fuse: allocate the buffers of a splice without the pipe lock
+watch_queue: allocate before locking the pipe in watch_queue_set_size()
 
-This commit moves the pipe_buffer array allocation in
-fuse_dev_splice_write() outside pipe_lock(), using a new
-pipe_buf_usage_lockless() helper to estimate the initial size and
-retrying if the pipe grew while unlocked.
+This commit moves the ring, bitmap, and note-page allocations in
+watch_queue_set_size() ahead of acquiring pipe->mutex so that pipe_ioctl()
+no longer holds the pipe lock across allocations.
 
-> diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-> index a93dd7f6fa882..aa67a16c62242 100644
-> --- a/fs/fuse/dev.c
-> +++ b/fs/fuse/dev.c
-> @@ -1903,28 +1903,41 @@ static ssize_t fuse_dev_splice_write(struct pipe_=
-inode_info *pipe,
->  	if (!fud)
->  		return -EPERM;
+> diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
+> index ffb28b9ba69be..9ed5e47c5fb6b 100644
+> --- a/kernel/watch_queue.c
+> +++ b/kernel/watch_queue.c
+
+[ ... ]
+
+> @@ -252,6 +253,33 @@ long watch_queue_set_size(struct pipe_inode_info *pi=
+pe, unsigned int nr_notes)
 > =20
-> -	pipe_lock(pipe);
-> +	/* For what is in the pipe now, allocated without the pipe lock. */
-> +	count =3D pipe_buf_usage_lockless(pipe);
-> +	bufs =3D kvmalloc_objs(struct pipe_buffer, count);
-> =20
-> -	/*
-> -	 * This doesn't wait for data but another task may still be at
-> -	 * the tail.
-> -	 */
-> -	ret =3D pipe_wait_unclaimed(pipe, flags & SPLICE_F_NONBLOCK);
-> -	if (ret)
-> -		return ret;
-> +	for (;;) {
-> +		pipe_lock(pipe);
-> =20
-> -	head =3D pipe->head;
-> -	tail =3D pipe->tail;
-> -	count =3D pipe_occupancy(head, tail);
-> -	/* Writers only wait for space if the pipe is full. */
-> -	was_full =3D pipe_full(head, tail, pipe->max_usage);
-> +		/*
-> +		 * This doesn't wait for data but another task may still be at
-> +		 * the tail.
-> +		 */
-> +		ret =3D pipe_wait_unclaimed(pipe, flags & SPLICE_F_NONBLOCK);
-> +		if (ret)
-> +			goto out_unlocked;
+>  	nr_pages =3D (nr_notes + WATCH_QUEUE_NOTES_PER_PAGE - 1);
+>  	nr_pages /=3D WATCH_QUEUE_NOTES_PER_PAGE;
+> +	nr_notes =3D nr_pages * WATCH_QUEUE_NOTES_PER_PAGE;
+> +
+> +	/*
+> +	 * Allocate without the pipe lock. A failure only counts after the
+> +	 * checks.
+> +	 */
+> +	bufs =3D pipe_alloc_ring(roundup_pow_of_two(nr_notes));
+> +	bitmap =3D bitmap_alloc(nr_notes, GFP_KERNEL);
+> +	pages =3D kzalloc_objs(struct page *, nr_pages);
+> +	for (i =3D 0; pages && i < nr_pages; i++) {
+> +		pages[i] =3D alloc_page(GFP_KERNEL);
+> +		if (!pages[i]) {
+> +			while (--i >=3D 0)
+> +				__free_page(pages[i]);
+> +			kfree(pages);
+> +			pages =3D NULL;
+> +			break;
+> +		}
+> +		pages[i]->private =3D i * WATCH_QUEUE_NOTES_PER_PAGE;
+> +	}
 
 [Severity: Low]
-Does allocating bufs before pipe_wait_unclaimed() waste allocations on
-contended non-blocking splices?
+Should the later allocations be skipped if pipe_alloc_ring() or
+bitmap_alloc() fails?
 
-When the pipe tail is claimed and SPLICE_F_NONBLOCK is set,
-pipe_wait_unclaimed() returns -EAGAIN right away, so every poll pays for
-a full kvmalloc_objs() and kvfree() of the buffer array.
+pipe_alloc_ring() uses GFP_KERNEL_ACCOUNT | __GFP_NOWARN for an order-3
+allocation, so it can fail on memcg limits or fragmentation while the
+unaccounted GFP_KERNEL allocations for bitmap and pages still run, adding
+reclaim churn and possible allocation warnings for buffers that will only
+be freed.  Initializing bitmap and pages to NULL and gating each step on
+the previous one keeps the same -EBUSY and -EPERM precedence.
 
-Also, if this initial kvmalloc_objs() returns NULL under memory pressure,
-the !bufs check below drops the lock and runs a second full GFP_KERNEL
-kvmalloc_objs() even when occupancy has not shrunk, doubling reclaim
-stalls before returning -ENOMEM.
-
-> =20
-> -	bufs =3D kvmalloc_objs(struct pipe_buffer, count);
-> -	if (!bufs) {
-> +		head =3D pipe->head;
-> +		tail =3D pipe->tail;
-> +		if (bufs && pipe_occupancy(head, tail) <=3D count)
-> +			break;
 > +
-> +		/*
-> +		 * It filled up in the meantime so allocate a bigger one and
-> +		 * check again.
-> +		 */
-> +		count =3D pipe_occupancy(head, tail);
->  		pipe_unlock(pipe);
-> -		return -ENOMEM;
-> +		kvfree(bufs);
-> +		bufs =3D kvmalloc_objs(struct pipe_buffer, count);
-> +		if (!bufs)
-> +			return -ENOMEM;
->  	}
+> +	pipe_lock(pipe);
+> +
+> +	ret =3D -EBUSY;
+> +	if (wqueue->notes)
+> +		goto out_unlock;
+> +
+>  	user_bufs =3D account_pipe_buffers(pipe->user, pipe->nr_accounted, nr_p=
+ages);
 
 [Severity: Medium]
-Can linear growth of count here cause excessive lock bouncing and
-allocator churn under concurrent writers?
+Can an unprivileged caller transiently bypass pipe_user_pages_soft and
+pipe_user_pages_hard by issuing IOC_WATCH_QUEUE_SET_SIZE before
+account_pipe_buffers() runs?
 
-If a writer keeps adding buffers while fuse_dev_splice_write() is
-unlocked in kvfree() and kvmalloc_objs(), pipe_occupancy(head, tail) can
-exceed count on every iteration.  That allows up to O(pipe->max_usage)
-lock cycles and O(pipe->max_usage^2) bytes of allocation churn per
-splice(), crossing into vmalloc/vfree above 102 buffers on 64-bit.
+When a user is already over quota, the check fails with -EPERM and leaves
+wqueue->notes NULL, so concurrent threads on one uninitialized
+notification pipe can repeatedly allocate the ring and up to 16
+memcg-unaccounted GFP_KERNEL pages each before being serialized by
+pipe_lock().
 
-Growing count geometrically (capped at pipe->max_usage) or sizing
-retries directly to pipe->max_usage would bound the retries without
-holding pipe_lock() longer.
+[ ... ]
+
+>  	bitmap_fill(bitmap, nr_notes);
+>  	wqueue->notes =3D pages;
+
+[Severity: Low]
+Should this store use WRITE_ONCE(wqueue->notes, pages) to pair with the
+lockless READ_ONCE(wqueue->notes) at the top of watch_queue_set_size()?
+
+Two threads calling IOC_WATCH_QUEUE_SET_SIZE concurrently on the same
+notification pipe can execute this plain store and that unlocked read at
+the same time, which is a data race under KCSAN.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D60
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D62
