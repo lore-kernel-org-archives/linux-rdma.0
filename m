@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.23
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797583988;
-	b=IpIcmXgCyV2wJu8Ntpm+/ulTFJQcFnb0sVtpFJ7ENNLQmUpIKdqaHhvsYgoUFu18Y3wb
-	 trjXb1z6guotXKLewwxwrbD614rWhAmLsXG/v+0pHjW6j102zU+a2QyW5K8YkMygaD0Cr
-	 MljF8ifaQxy2eKDTH/KvN78srgUlh4vt+fms4v8uTYTmqi59CsHof5RuIu0H4lB/IeF5I
-	 f8ocGkJ2zU19DeQ/2enHyi+n3pQtum+Bppjny+omeIwETS4jIv9WhOT1D07w2nKqJxhYJ
-	 1dLIqJBdU7sL+EYyAPDPEM0gOp0iQRGNsI43baERw6zRvFO5zvqVjpQSUoSdeKw7cHA==
+	t=1797584145;
+	b=Zia0iAfL9QR4sOrmx3ubH22mzSFyS2LXLA/ZOYbuqSCydju2pEPjbmDvr4qCwiEQBtQU
+	 JFhQzdRiK771wDlPYYR+bcV4PpQ/bu8gwUN87/Q78b+hIIUeLhFeWTz9kT1AKXOBbrHxT
+	 oGVhbmTTPJs/5zii4/T8yOTQiIJWgp2XRi+vaAf2MdmzfNhsVClDif21iu7QsZrObZTTe
+	 4LCz/9/YVVJNhnNkS0VzZ0kvPLRAW8rQ0qVd2eR6dO91vppT4UBH+I4n9NxKjH3WPP1T/
+	 WP511R2lN/1BT2SgFdnxTjJp++IJO7n1MqHtJ5k3V4c7XQvt9uDi+niTrTMGmyWa+mw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584145;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,72 +24,72 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5e6mJDpAMYsud8cQvZUCjH9wgPk0qKu9kYd0qVWDXiA=;
-	b=urydMWhnHULimwenxO/rK6hnkFyRBioH3Ekg1xGjbaBqa9Lua3SFNDyQZLJjEVCZafnD
-	 ELVXKjq5ZLviub8sdMlLMxtYw2p4EsZR9YizCMzrwrB7JGkSeROwMKSmYidnRVdszsnOJ
-	 IHpikjbzlIU4U0YDjBvglaiL9cAJIOW7rgbiS3dKFkwF7dTX2hL6JR5ag0/Ou7zNglyb4
-	 vAh0i+tK6F5n2NXt6ER5USrZ78lsSqWdfC4xwq13TUc0fO51g7DCs+irN9h504IqVL+vV
-	 YR8mGG7u/x/1RDwr124BjRS3UEMFk+qUYKUNov1cr5HMaKPR0m79aX+S4Gk18xyNc7g==
+	bh=oKXBYBAttjSm5OVIDA0ZVdxmEFqwoAhw2bgZEQh1oXQ=;
+	b=MFJDPSXNSALXnPI7kC1xNMjrMgcOJwfjq3rMj0FvW7r3/KDKL3ABF7hruGIkpODuWPtG
+	 xFdmyBev3eDkoM1ZK/1Zgs6C1bjMpRhuW7DfI70AfhmXot6jkky0/Sv1rAgl3SjuQfi2v
+	 Gcc7hYK1g687I3/McP+IM9OTmxRQ/nWNGjrgsWNvVPbFDNE0rpWk+hfUliShmtg1xRAYy
+	 g/ucULvQSVA8scHKxD6Dsbu185EzD6PwEPoaFKJkc3iltS07ZW/tECKm1SEsp3o4x5l6g
+	 9QJ7uJ17ZJppaRFv3K3anawePb/igQeCaP3K/8J63J0QO7EbR6/3yzFApThLec5GmHQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ghbvEoBV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.23
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012023.outbound.protection.outlook.com [52.101.48.23])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=boiI1RnH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.48
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010048.outbound.protection.outlook.com [40.93.198.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51843606A32D;
-	Fri, 18 Dec 2026 08:53:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51843606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD59606A32F;
+	Fri, 18 Dec 2026 08:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DD59606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ghbvEoBV
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=boiI1RnH
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TOkvMJSDu8IyNwxRpP3ZF6KzgV7AQBo1RhPzpjwA6FsGfxB12wqT2sDL4XPemrttbQSbVkFfBV1yw8RsuCO2CDs4xBWkMr9or/37ykrpx7/YNj5Nlnj+5nOtH5LRCaFBnaNBbopq10RxsMr41JY75GxGqIDHUMs0uZyw5+apvp4TcAmVZeGINuslHeEJcAqClWSYbKv4rO2yVHRybZoOp24zmIaSmwTq5lxYN+C+2H1ffJ3vx0YdLrXKbZUTsiNPHw/qGNYxS6gZ7kUkvaU69h+08KXmzjHJTxBJSOkuqnsdwuWew8/V2CcQauFM1l/TXqlVweSUY0okrHg+AlBIVQ==
+ b=iXr3XVRzIIF4VRDH1xLUrxvRfeVj3cmiFbwMPluMaQl0zfWIxnC61GTQHUssMTh9xwva5oYPj1X6LRRYiARcQ1xYVHM3Z9bU38x5EwrWrlNHN9ZVGxqYrnGp2MmP4nXVKTflM90Lf+mF8ZUlTSEnWQtB7L5rCyg4BPxL1W95IJGT7qgoti5N9vvrKX/vKR68lNgwQRfi+ojqtNOYJ0dwrC9qKtenGYl6abm/Hki7dmnRBVKpmJ9XIHnkgMH6d3EC98NhR/zm3uCQpM8iVvcBNd0gVHfU2FMOWXk4ZxZyOfa55cOU8AN9hneTtskb8ZxFmMB5DhIH6EH+P7LsvTm+HQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5e6mJDpAMYsud8cQvZUCjH9wgPk0qKu9kYd0qVWDXiA=;
- b=q9fmk8LC4w/WpwKBYqA88QjkdYxXiXkQKo5Vg7BGUAbwU6MJ6lqEjgJVnOaAfIvPMWpx8+kAknjBKC79oVjJyygzsGE9srd7I2GdW7AuhxWJDhTcKP3T7ugk7EbHFzIByS5n5qruMUCL0qXra5cjKqWBNZ4orOJqNvMYZDDbIW2hboB5IBSG4yB1Q1R5yLjKG0wCD7KLKBKAz4hLOF/7ShMNDvvGYdY4i1LdSxIcoGszCD6C7GorStS764XbdBIJ8oVkOhSYwMdUVEznH4PEwXc5Uo8TaRs7jJKnPupOFiBaKExjOtmalhJVlugEQNYIBU57lTkJCMIP04hiepXTKQ==
+ bh=oKXBYBAttjSm5OVIDA0ZVdxmEFqwoAhw2bgZEQh1oXQ=;
+ b=wPlShfdSuaqrD5x9Gab1GQXU9cIivkUXv6OZ0NlDxCbgt2hqK2ebcIWHiRp9+QcLu9gcLa9EJJRWW9vH6UCClk39xbiacvN9I6kVho4Jvh+bLbgi3zEx8oh3iv528pFi0cAc/XjUAxZO9vZEqDvMK8Cgic/guTk6sSINDXW0bVJMqIJrkJRrwA+8UwE/qhzwJGxSB4f3ZV4vUr+JWueTemFu7EHBKR1/CAHOsD7Owa1s5Tn4xmx11Ary3niY5dgHfmmoyp4A5Uoj0qlytTyXJObeWv/wJ7E13jRJPvkcV41WT0ZjrYFgwcpDm7g3VuZraL939uym4C5O8qaGigo+dw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5e6mJDpAMYsud8cQvZUCjH9wgPk0qKu9kYd0qVWDXiA=;
- b=ghbvEoBVJ/w7UX7SbJdjiDTkQyAkVzNYMLShbpJklMLKgN2t6ktXW89X6g8vWUUJVnbef71sQoEagnyKsjJeprFzkaww87CXMXx5kwfkjoW2KRZZh+q+YDQpEvNh/mCUhr6NDP64zNiEIwXK9QE2bD74lqvwYmLj5DYnHfZ6LRKeHgGL21BzFqXFOrt6dl/SI1CouZqrmXYIEgAEshw7+y2d7eA70aWn+3GmzyU3aXbAKrBBVAvrsvTmemBA984BFFlxuhLj9nPoNV7xW8Pub54z6sB5YTDZe3tcVmw3Bta/Xzdn1e9ok4BoCY6+vVHFznsE1swg2PVDknMejSHC/w==
+ bh=oKXBYBAttjSm5OVIDA0ZVdxmEFqwoAhw2bgZEQh1oXQ=;
+ b=boiI1RnHQ0kpi7secAKzJpT1H/B442OuYEAhZN47Gf4nj3jv9Uc3FjAlaUU/8X9ZQaQAMMKHaoF/JyqJ+6CtJeGtTx6EtWHbuPKQbvLHwSSBomvQzgqXuT97c3mnLYlr2bj5cab5cfM++gojN60ndAe9yhCoC72upgeeMA7FqxQfL3GF/OPv4LsfsvW23/cYvFBxovFZ691Y5m5Wx3vwowmszamhh7K/mfM8cvRskpypxMFnbUFuvmISZMAX2w86YUQPN2w6nvp1pGx7XuHWUjdax5HzIFF9j1mt7zUXkwLTr6OaFDXjT2Dsr5LIoPvp2jStoQSXmwm5TDnloOXpzA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SAVPR12MB999143.namprd12.prod.outlook.com
  (2603:10b6:806:4e5::21) by CH0PR12MB8508.namprd12.prod.outlook.com
  (2603:10b6:610:18c::10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 08:53:03 +0000
+ 2026 08:55:40 +0000
 Received: from SAVPR12MB999143.namprd12.prod.outlook.com
  ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
  ([fe80::219e:6553:2ec0:3761%4]) with mapi id 15.21.0688.018; Fri, 18 Dec 2026
- 08:53:02 +0000
-Message-ID: <f10fd65f-198f-4044-96d3-ca534472f35b@nvidia.com>
-Date: Fri, 18 Dec 2026 16:52:54 +0800
+ 08:55:40 +0000
+Message-ID: <ff22a1a9-34e0-48e0-b95a-97d0548e7a40@nvidia.com>
+Date: Fri, 18 Dec 2026 16:55:32 +0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 1/2] net/mlx5e: TC, Fix CT label mapping leak in
- NIC flows
+Subject: Re: [PATCH net v2 2/2] net/mlx5e: TC, Use the NIC CT context when
+ deleting a CT action
 To: Wanhui Fu <fuwh1120@163.com>, saeedm@nvidia.com, tariqt@nvidia.com,
  mbloch@nvidia.com, leon@kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
 Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org, stable@vger.kernel.org
 References: <20261217105932.3833168-1-fuwh1120@163.com>
- <20261217105932.3833168-2-fuwh1120@163.com>
+ <20261217105932.3833168-3-fuwh1120@163.com>
 Content-Language: en-US
 From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <20261217105932.3833168-2-fuwh1120@163.com>
+In-Reply-To: <20261217105932.3833168-3-fuwh1120@163.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI2PR02CA0012.apcprd02.prod.outlook.com
- (2603:1096:4:194::7) To SAVPR12MB999143.namprd12.prod.outlook.com
+X-ClientProxiedBy: SI2PR02CA0016.apcprd02.prod.outlook.com
+ (2603:1096:4:194::9) To SAVPR12MB999143.namprd12.prod.outlook.com
  (2603:10b6:806:4e5::21)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -102,99 +102,118 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|CH0PR12MB8508:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5aeb6fdf-d4d1-4e51-c5f5-08df5ce45305
+X-MS-Office365-Filtering-Correlation-Id: caa8170c-9615-44a1-2560-08df5ce4b0e7
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|4143699003|11063799006|56012099006|921020|18002099003|22082099003|261022105027099003|261021135927099003|261026140227099003|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261028144727099003|10067099003;
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|4143699003|11063799006|56012099006|6133799003|921020|18002099003|22082099003|261022105027099003|261022075727099003|261021135927099003|261026140227099003|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	l/3K6nNuZWssel6Ee6szthWVAA7oHRvPp9vgyl9zANjg13YDlul6/P/YcGGBTtDkuoYE/Bn162zQJlwW4dv9RET2/ielqLZEMfTOg2zeDJDgInwYNR5WBU4ZNN7n9Oqqx5k9U3NLRQKkkz1X7DnuCFJGq4gpjO0t9beSk5Ppqy/WX9bVtblcpDCOQiNWbzZsjWG+z3n2f/h0GsRW1+D6KCfF27sWTw0ifVDgUYFeH66KRL7D2h3WqhM1yy2qSAEeY3etHSMO7DdLs38KE2jsPwzaEeXkYw7WfnFuQveN2sp3LGSdBaDN0Nu9X+y1m4eirCsSY3suOU0QW67F2kQhFojhfYko71+o3F0Rpl4AJhZ8g26LHUe3IVIwiVh8TIgjkzcpscU8SaoSxycMlhId8xtrpuOTKwxEy3k7obe3XbS5opJGppsZYXS0PAVeVv1fWKx9BJn66TDOjNr7lj+n04XcMJY+kezDt8mlqI8nB0LL8txhpri3IZk8l5ogbQ69vYAj2/Ctio5xlyKh+rIKpCiWr0xGpKr0wJ/oeuzHW4xGSZgV9+rkkozhwbxX8cClpj/KaDoH2lsr1DWwUgTZtP57e/ejLtef4EHWSd2WjYhRpG9KZGcoh1ir04POmMXjQDLvcd7uOR7CuDxmHX7cirky+Vo82jea0/gVtiQpl0KB1d5DynY1m/hHAA7U3p9GatmvRE/jNGAHrKud4J/YOQ==
+	uE8iEu2rNThDhJgwi/hVWkNYg6sXc1ZToSwVUeVLXDdQbRtLJXTF/J/KdSrkl+B3MnhHJbMeKif9sdSVafbvq4Z/aQZdw2VhNvU3R/DY322Pf66iW1nMoJdHMagBd6Dr/6+hl34S1hoTVwkU9+HEylvnrIDRV9nod4+vqirsiWiqD0Qf8U6OON9ZRrWHl2EOEVQwuhYp/vOgMPd8hE14C544bd+dy3PkWlQ95uU9lwGGVn52C3zni1WyVG7GCnpRLzJHzXO62gQFLepr33hQRuW0EL1B1dbQ6GdTNFuzfC4bosFT+yq3guOfrO/hdDRYcMjUA3S7xwTeyxBqhT2C5HRjKYy5YhlT5ZDDJUijPMnDR2+yjpFGfUOjTeBpcPZE0l+Ep4Ofw3hox/BM2ni368BvjLC5rcrgAgAeUnYbbybgCxZJglcUeJ7QWvxjE/sylZG2u5TY46Ez+1MC7le5jbWK18OV6JzF42T0cYx67DP3IrPz8WDKfrLxI6leUrVUw2PoyR2R5dCyrjbDoF8FT3sP1uyjGwourrP5I4jV1MumGFRPXV66/LN9xGXp7Rr87o3Rid/ptUpDU9KY8j7zYIv0ymAa+Mg6GRcs6t40NiQjxpQTc8M/GJFUa6BaRGoISAaNjP960Ewy9V+hXfIrm9ikT2eProV1lGRVuZT/6yqA8i2t4a8kl42ig6R0/wgPzbw1RT7dKUSzlwco6Y6eUA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(4143699003)(11063799006)(56012099006)(921020)(18002099003)(22082099003)(261022105027099003)(261021135927099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(4143699003)(11063799006)(56012099006)(6133799003)(921020)(18002099003)(22082099003)(261022105027099003)(261022075727099003)(261021135927099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MVhnSnVvcUlvdElSc2szTTB4NlJPclU2QWVXRnBVUGlMK1crUEtIZUh1NkJn?=
- =?utf-8?B?TVFaUmU2aXExR1FlMmpmUTRkbS80KzNteUdzR0VaWWF1Z2hDYkIzTTZMblJD?=
- =?utf-8?B?Mmp3Z1VNUHQ1d0c4VzdpMmRWRVBiYjBrejBKa3pVSVVxMXR1ZG1nTXhRL25o?=
- =?utf-8?B?bS9ZSnJhZGNnUTVSenRkM1loM3VzK0w4QUhtcXZIN1Y2aFdHaTJlSThIUmhk?=
- =?utf-8?B?SW5kS3pPa0Q0eVRoZFoxTlZTRFJxVVlWSU80cnhzbFFEbTZBVU1QODJTSnRK?=
- =?utf-8?B?c2lqN0wzbm1xN20wbi8rbjZNQ01maTdBeWJaQ2o3YjZwdEZiaEVjak90RjZN?=
- =?utf-8?B?ZDM0Ym9XMTdaOUdwTnJyS1R1ZnJYTkdqQnNUeGpuV3VSYWZiRUpad2pJZmk5?=
- =?utf-8?B?S2dVOFZOd3RBdm1QZVptWWt5SmtKOTh3SDY2OEhNdmVBS1FEQ3htSTlxa29K?=
- =?utf-8?B?clVaVThPYlBscFpiOS9TdEFVT05jbElxRGZDbExLMGNHSmRrTEtRdEh5QkFi?=
- =?utf-8?B?UUFQejYxTExvSm1LcDJIOUlycmpmSllkT0tXK0EyWG5DUktQYldFSS9hSzJY?=
- =?utf-8?B?cWRWTmVycGtkd1VLLzc1YU5BT05CdEFiOUUzMGkwL21EbGhqeFFqM1dabDhn?=
- =?utf-8?B?aU5hV1RLZmhOUUNMNnNqdnc2VGdNQ2FDejVUaVVvUVl5czdwZjJ5VGZ6STh0?=
- =?utf-8?B?Ymo3VUZzajNGVklTbFZwem5ScDBPRDJHYVpucFR1N3gwNVo2WU9uaHluQ1FH?=
- =?utf-8?B?N0lCQjk2Z0ZuQWthRUY0cFdnbmFXbitPSnNZQ2hLNFVIeVU5L2g3V0EzVEhW?=
- =?utf-8?B?bEJpU2JralhwOFdyWlB5c2tUTWxYRXg5Q2p0VUYydE1XeTYvdGc5V2cxSGxP?=
- =?utf-8?B?bVZxOGFWMFAvcVF4YnBoTUg2cUFNT0ZRZXkzRUg0dTEyc1hucnJDakI2V1FQ?=
- =?utf-8?B?UjRtbmxIVUllNXJwRkxrNEM5dDZhWjRQY2lSYi8ybmJjcXNvSkIwbGdSQ1Bk?=
- =?utf-8?B?NG96UmhtWC9qem83UzRGL1hPS1ZkaFBsaE5vOHZJU1dFZmJRUldEZVEyQ3RQ?=
- =?utf-8?B?Q05ON2Mweml0TkZvZkdEYVk5WDRDTzd0VElFQ25qdSs1UWJvdlZ0UzNrRzY1?=
- =?utf-8?B?bFhsamw5VmExMTE5aUlEODFEVHlMK1pTMG1BVVFBTlg0azB1TzhhWWJldlFT?=
- =?utf-8?B?RDlFT2lYdW1rbHlqcHArQ2QxVU5TbFRZc3NQamJMOVpheGdXOUtLVVJwSWpE?=
- =?utf-8?B?NldmS2JTTTU1NmoxZHhzN2lmZHFkUUhESXNHSFBhUmVyVXRTd283TWFmdkU2?=
- =?utf-8?B?bzI1Y2xzLzEwSUhNQ3lTcUM5SzlJaDFyMVBkcHkzWU5VeEJOM2kvd3dZdjNP?=
- =?utf-8?B?M3FuWmlNM1E4K1A1YUNISUliQW1zOFpwTDhhZlpkbGxUR2JDVnlmY25tMWFB?=
- =?utf-8?B?eGpSYVRzbnBmYURzVUZ6a0NRUlZFTVhCVkFOZjRWUmg0cE9EbGw4ZG1wV0RK?=
- =?utf-8?B?SERLb0J2ZmlHcHR3MU0rdm5RT1o0YUF3VGlOM3A2TVRMLzkxcGZDNzBRK3Fu?=
- =?utf-8?B?Qlc2bW85WUU4OE94aU1JdUFiVWwxcVhzSjRkeTRaNlk3UnE3VzlyOWVialg0?=
- =?utf-8?B?VUZTRzh4ejdYMjc3a0J4a1dabHJZZWxOWUJ6OTRlK0FsR1JpUjY3SGFBOVlW?=
- =?utf-8?B?RE8xdC85TE5hMTBwQzhZd0hhdzRoZFI1RmNtMGYvV2pDK3pNeVFwTWh2Ynh3?=
- =?utf-8?B?ZHpoWnRyWVgzb1J2Vit0bThaSGFlYkovbFhIZk9MdTFFOWx0U3hLTEZXUzk5?=
- =?utf-8?B?WU50WlhnUDJucjRjRUd3cnd3a2MyN2QwcUxNNjZFT2VuRUhNQjhlSW5ZcExz?=
- =?utf-8?B?c0Jkak1UUTJjVzJ6VkN4LzNubGtzWTdHWHljM0NEbHJKRzVoZFFKOTZrRG5h?=
- =?utf-8?B?Y2NuOWdlRmpDMmY3M1FoY3I2ZFBJZi9RZXFSdkE0R2tDRXpZSXZJMG9xQVpI?=
- =?utf-8?B?SHh2djlGMUNpcjc3MWhncnFScjhkQzBTVWhUckJSbXZxR0prb3FqZ2M5MXVU?=
- =?utf-8?B?N3U1VjNsc1FwcU9BSThzRDVwbmRxNk9WZk9hUDdoZXNDYUpVcHFxNjQvMDNK?=
- =?utf-8?B?V3J0NWUrU0pxeTN1eHpGNWx2N0Q2QTVNOHpFZlErV1NoUStMWkRqdDRSUnZx?=
- =?utf-8?B?RHJ4WjBPOEU3cTV6NFQ5Wmh0NTdWNXNuTHM0R2l4OU16Qk9iYkNYcGIxSHYx?=
- =?utf-8?B?d2FtWEJ2bURZaDk4ajlBd3V1L2F1Nk44M2tnQWpzbW1SZU5uUGIwZXpONEhM?=
- =?utf-8?B?SU5iOGQ4K0xnb3BZYkliNSs1dWtxYWxDU1hhbjdzNXpWMGZIVzdOUT09?=
+	=?utf-8?B?OEVGZWhUbzF6RXYrQlo4SnFoVDk2VzJWUmZTOFhSYXVuQ1FmcXVHbGlBakhX?=
+ =?utf-8?B?UTd1bGcvakJJMlViYzR1LzJjT1pqUTQ1Ulp0UkRzWWt2TTNTNzRBMm94cFY2?=
+ =?utf-8?B?MkdSdCtJM2poZ1NhU09RRjZwdlU1R21wT1I3R1V2aktPaFpMemlONjBxRXR4?=
+ =?utf-8?B?c2xYaUNGRFpXMWFRVVFHWXdua2s2RjM2MzNDL0FMcms4U1pVN3pXRmVpU3ZB?=
+ =?utf-8?B?aEM1djdtTWRCK2F5cGZGSHFuQUlkbDVGZjBjSlU4SGNXTmxFalg0Z2RFaGxI?=
+ =?utf-8?B?am9ORDl3OVhGWW5sUE15cU5FWUt0aGdtc09lenJHVmFkbDZIbXN3TTJST3Fj?=
+ =?utf-8?B?MWZabGFKLzd5bFFiNGI2TFhaQ0FxQzlJM1RsWHA3TUN3Ukw4Mmt6ZHljNk5t?=
+ =?utf-8?B?MDV5aHBFUUlTOEdldEYyTXdXTmswUm5GTm5iT1ZWZzhjTjhKcjFpVms4K1BS?=
+ =?utf-8?B?RFBTSmVqblRXalJnTzBFN0VOSFdjM1ZneTRKNjdqSmxRRERXVWdJOU9BbmpS?=
+ =?utf-8?B?OUdYTFFkb0VlbUlCQ0dDVjN2MlR5dlJZMlNpeEZpaW84ZUpMWm4xL3B3Tk4z?=
+ =?utf-8?B?MFpldVFwUjQvbmJYek4yUklTMFdBbldrQUFpQWM1YkJiYXFGOXhtQW1reTh3?=
+ =?utf-8?B?VlhFZmZHRW0rK0hGdno5YXJGYUd0WnBnVm5GQ0c0TU5admpPVUZZVzhmTTdr?=
+ =?utf-8?B?Z09tVEJ6MktPQnJETDB2L0hzU0JodklPdEpDREpPYS9vMURwWDFmdXpFbWpm?=
+ =?utf-8?B?ZHhBU2tTeGlaQ2dGMEVLV1BTeEk5UVhicFpRNCtockR2dmtXOUpVYmE1cDZW?=
+ =?utf-8?B?NHdYR0I5Ky9tUjYrcVZ3RCtBMTJJSEhURUY3K3hKc1pBc0RNNlNVZmhPTlF3?=
+ =?utf-8?B?dnhRR3Roc1NYcVE1UFF0ekFBR0xTU2FqbGJSSHdCRDl3TjBuc01uMEVJbTlE?=
+ =?utf-8?B?Vzh4dUtPYkNZV1ZJWW1McUZyODdwWXpaMXhLUHhGcVNmZ3JnSHA5WDIrelo5?=
+ =?utf-8?B?N2hrT3ZNVG92Z0JuQklIMXAvdndiZU5NbVZobllrL0xwdG5oS1FrZG1TeGJN?=
+ =?utf-8?B?OEJyT2cvMEFEWndLU0hsbGtPNmhJajBHQUxGN2tSYTgvTHNobmhDZXRISC91?=
+ =?utf-8?B?Q2dNaktRQnpqSXowYnNhSTdJWjFKa0QzL3p4TGZQRmVybnFiS0h5SG9ibnQ3?=
+ =?utf-8?B?VEdxRVVDMk0reXVlVytSNEJBeTkwclB0WHpwa1pjUXFrd1FNM0dCeVpVUXha?=
+ =?utf-8?B?dFNTQjFEdkVIUjYzSW1PTzQzWWptb0t6TUtybVRybllLTkIrQ3o5aUJGQWxj?=
+ =?utf-8?B?Y1hqSGlpMEZGR1FLZ2RnSmpDeDhQNi9EWlBreStMU1BsdndEcWhGWEN2a0d6?=
+ =?utf-8?B?YWEyVlF6bDR0aEtEYVl3dWs2ckRzaVZCTlY1Q0ZJejVnaEpsYUFhQnlDUWFx?=
+ =?utf-8?B?aUVKMHdzRU5LVWZJZENvY0hucThyajdNQTdDNyt5K2xDR0kzSjZLaGtzUDlU?=
+ =?utf-8?B?MlByUUF4STRsN0VSSE81V3g0bE5YOWw4MGZXaUpXOFVBblk2ZEhyYXcwa3lF?=
+ =?utf-8?B?UXdydjczOXZRMzQ2QnlQeHJFVmF0ZERLUUdMSXRVcEhXTHNnWmd4MUVYUTZx?=
+ =?utf-8?B?ek83ZW5RWmEvTWVXTWladThHam14eEJrQkUrUzZVeEF2aXRuTEljYU1hS3Vq?=
+ =?utf-8?B?YWpQMm9SaUZhaW5WS1NZQU56SXQwRXlrOVdSL1pWTmROdTJ0NEY0WjFaOWZi?=
+ =?utf-8?B?SkcxRFVMektXRElIS0R6ZkdOMWNoTkczNjFVMXo4c3J0S2wzSmVkYmlXZVlG?=
+ =?utf-8?B?M2lyTExkOWRUL1RYK3ZZN1g2WEUzT1VEZjlCT0o0OEpaL0hDSUpMS0RGTXJj?=
+ =?utf-8?B?ODlYS2tZdHQyRTBDajFZQytqVVpZSEVkbmVDVitLdWtzeEovSUF2ci9VNmNO?=
+ =?utf-8?B?bG1YbElsc3B5clZZamI1Rlpia1JEd0ZzNHFWd2o2MVFla0l5ZUxRWStzcjJv?=
+ =?utf-8?B?TGVYb1JJNUEzcU5pRzN5YmhtWGIxY1Fzb1UzMmJmZEtJWXgrRnJDZzFEd3lQ?=
+ =?utf-8?B?c3VGQWg2SVFJYTJzUnA2MVg0QUZBSkhoMVl4dzE3NEQ1ZEtmaGJrYTRKbGFE?=
+ =?utf-8?B?SzBHN2JIZmdwU2diNHhjNEtnMS9ZZCtTUDZsR2V6VTJEZ1kxWXlUSUd5ZnJl?=
+ =?utf-8?B?ekZmVEtlUG93UG9NQ0xyOHFxeGF1ZmtuY0RiMjRlWVNpeHczM1BGbjNlcVBt?=
+ =?utf-8?B?cmRrMVNSTGxidjRGVzlrdDZhTVJtaVoyZEJxREFvaTlUMHZtem8xWkovaUlj?=
+ =?utf-8?B?MCtUZVE4NFhLc29jUkI2Q2tnZ3daWG1nZ1owdXorNFFPelk4bmdPUT09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5aeb6fdf-d4d1-4e51-c5f5-08df5ce45305
+X-MS-Exchange-CrossTenant-Network-Message-Id: caa8170c-9615-44a1-2560-08df5ce4b0e7
 X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:53:02.6952
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:55:40.1229
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FaCPXYPve5iCx3EmM4BPiOD8gxxD04qL6C0J7o7E+Dl3Ul9QpLDhd6HIel+CKAkhCSbDa1fyYFsoTd7lD6oyJw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: +O/zoosdHXzyQ81OViYDk3yyylwJBz/4oSuvFFJu+opG4xZWEgUiSQWKKz8N0DUehEuLA10uhhzqKBtYF/Yy7Q==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR12MB8508
 
 
 
 On 12/17/2026 6:59 PM, Wanhui Fu wrote:
-> mlx5_tc_ct_match_add() takes a reference to the label mapping if the
-> masked CT label is nonzero. mlx5e_tc_del_nic_flow() does not drop this
-> reference when the flow is deleted or when flow setup fails.
+> During a switch from legacy to switchdev, get_ct_priv() selects the
+> uplink CT context before it has been initialized. When deleting a NIC
+> CT action with an offloaded flow table, mlx5_tc_ct_delete_flow() can
+> then dereference NULL while taking control_lock.
 > 
-> Call mlx5_tc_ct_match_del() in mlx5e_tc_del_nic_flow() as done in
-> mlx5e_tc_del_fdb_flow().
-> 
-> Found it by a self-developed static analysis tool and compile-test passed.
+> Pass tc->ct to mlx5_tc_ct_delete_flow(). The NIC table keeps this
+> context alive until it has removed all its flows.
 > 
 > Fixes: aedd133d17bc ("net/mlx5e: Support CT offload for tc nic flows")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 > ---
->   drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 1 +
->   1 file changed, 1 insertion(+)
+>   drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 > 
 > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> index 142cccba907e..7810de566564 100644
+> index 7810de566564..ea4cfa791162 100644
 > --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
 > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> @@ -1456,6 +1456,7 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
->   		mlx5e_hairpin_flow_del(priv, flow);
+> @@ -1457,7 +1457,7 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
 >   
 >   	free_flow_post_acts(flow);
-> +	mlx5_tc_ct_match_del(tc->ct, &attr->ct_attr);
->   	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
+>   	mlx5_tc_ct_match_del(tc->ct, &attr->ct_attr);
+> -	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
+> +	mlx5_tc_ct_delete_flow(tc->ct, attr);
 >   
 >   	mlx5e_tc_free_parse_attr(attr);
+>   	kfree(flow->attr);
 
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
+Hi Wanhui,
 
+How did you trigger this issue? AFAICT, mlx5_esw_try_lock() should 
+prevent the mode change while TC rules are offloaded.
+
+See also commit 53110232c95f ("net/mlx5: Don't zero user_count when 
+destroying FDB tables").
+
+I noticed that esw_create_legacy_table() still resets esw->user_count to 
+zero. Installing a NIC rule before enabling SR-IOV could therefore allow 
+the mode change.
+
+Even with this patch, free_flow_post_acts() and 
+mlx5e_tc_action_miss_mapping_put() still rely on the current eswitch 
+mode and could hit similar NULL dereferences.
+
+I think we should fix the user_count accounting to prevent the mode 
+change with NIC rules present.
+
+Thanks,
+Jianbo
