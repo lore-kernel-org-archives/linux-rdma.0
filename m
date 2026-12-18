@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601264;
-	b=KnkBnOEsUE+ZQw9h+N9ekrq290hnMFLFY8y1wW95JrNN1Wqwz0bMmcAVwI1kpDDFNPub
-	 0oTgIFM2CaZbfuV3zDzrmdyNmy/Nbd67HpZuKIpcjVU2Df7tL4+/9+WEBsikwJcG5E9IS
-	 r0U4JHATN0iJZ6CJQdQZvwf4ex9k++mv5O6DslQ1knaOOHSh+iCgg3CM5CXNRuP1JmzB6
-	 S69CAuDerxxI/B/isoRc8/zCMLW/ZUD2gxVs0NhbE8bwk4Scuc5Lt4KXCVsDgTMTC89lT
-	 Gt6KUqic/xwq02djT7KogoYgIuFe4occrAviZs2xc3tlPXVtojYEudHJJ1Tpe61jLqg==
+	t=1797601273;
+	b=v67W1hlzxrKpgb+68CbpTZtml0mmaYHrdg8xDaDZM6swSBCwaxa0KSQgl1qn0pM64l3j
+	 wCg7iluhG9uh18/1Dxu3wpgqu4QbI2TKMjbphx+Z8XFvTF4dbHMmKwp0/uX1Zo4WVZwEu
+	 f3l2HA1fc3e9InlARtVPQKqRhZhpKx01YFaQku92monfRjBJlvJOov0JVaZehko9E8W4e
+	 7uwyp2chKs8+ImfyXTi+wRjworUf3A0wKivn27Vx6FlUrAhggMbyYP0G2eXXkcPhvY+Tc
+	 n3x15Np4N4z0R3m1NKNgGsEw/C1WhZk+rDCqK17qibDl01QTZTB7NPtyRM957xvGm/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601273;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JCp2vNrRO6Pa+5nyw8yycol1/HGQRptWYCVX3GuV4lY=;
-	b=cGdrYkJ5X5QSLCI49uvs4n4f4ihrZ4/PHYNWzr7AqQ42qxpdxIxczWqGi9T4olaGpAfc
-	 OlMmSYJ66zrhlBW+p5cYxOTpwtGvy/pKGbZQJIUdZve4DEDTaVPIjaLd3G2PEXYQUtwjY
-	 Ivzu5PUkCReDmaH2TsMV0ZTXJbWg1NkKJ42+VIQu/eWIiZ0L3+YQNX18YMeVZkNZ/aSep
-	 ZRXdGTQSZIxNouIWqYDe0Tt5DTYclhJPoJ1eutNMSklnBaNrzPyPjss6jDo/Yls07sgFB
-	 xWLwm/+28DFzV0mHJEQAzuFsTV3hb5StWRY34Boa1binr0ZosBUqtirR2hK/z6LOn6g==
+	bh=XYfKXBW9/1GWwso5OQhzrlq9GubkGKHw/CnTLzs9FeY=;
+	b=vZ9vO3Ik/TsThSpDDfvRZijbydVPnVf4H9nRWNxEySuL+6BV5k4aGdeUb37pOPxzhC2V
+	 r7hF0g33MNDyg/cesVCjYQea3MMVvIko95t+IHN9KUjMlU9Iysf4n3hiNfFT2sGhpvMRp
+	 YF7TYg07A7V73milf6NmI6+0C1mDe1HfOEtxMebprX0UD1Wd0/Tm8pPBONqfqDoM2Tt5E
+	 MilWl3l1zIixqU3F/p8JqloUZIl9SwlUox8HXMA4HuIViH5n0FcI76If/ajdNPJtvhM65
+	 iFJUPexCmcwdc5d6BrKMxANVTuCPdz2mqRTXW0STdaQk1+OPJUhbPGsChBhxJaifoRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjOZ9stp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A31BGhm8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8C2606A32D;
-	Fri, 18 Dec 2026 13:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC6B3606A333;
+	Fri, 18 Dec 2026 13:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjOZ9stp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233B81F000DB;
-	Fri, 18 Dec 2026 13:40:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A31BGhm8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7E81F000DD;
+	Fri, 18 Dec 2026 13:41:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601264;
-	bh=JCp2vNrRO6Pa+5nyw8yycol1/HGQRptWYCVX3GuV4lY=;
+	s=k20260515; t=1797601273;
+	bh=XYfKXBW9/1GWwso5OQhzrlq9GubkGKHw/CnTLzs9FeY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DjOZ9stpghhXCZFwX3bUdUXenP0uH+jCq/C4hsrjOLRkcB4pm1BAqR+4MkwqYewzS
-	 iAPUdfqFZs5tp2xXGzkPpAa956vpk3KkPY2fAGXc0hmPu/0FSiTCp8KquPGBRQturm
-	 y+elz6OyIvpvXhj/Jh4Hd+MfqPDGeFuLJLaBEcN5U7ozXchTVlwxa8mtCGCVtvjZ82
-	 2+oSzcaLqG14DN56MS8yzgDMwOYBGYVHqrGfxhh39VNchTuHCLyqOqJnHR61eu4tpK
-	 e8+t6S5RvltDDYAFuxP3dHfTOrgMqLDJy2zh8pWm8APZGh7xrq2T9Oy9vbVXgTRCCh
-	 KzXQpWl5CrQqw==
+	b=A31BGhm8NLqbrlT34CfTFA6vIGtJSHRW1wekmXLPZTs0vec32FX62BuAL5hPHdkS1
+	 K0hZw1V357cfxrQGcr/U6GuwqzhhxUjLwrI1Y01k3kSo8gWHS2jbLsw0/ls7uMX4OZ
+	 BuM8eKm04DCXKassm+YlXLWNG7eJG2vjucJRzDIyIONV+4Ez9F0OOKrRqFa1+gFJe8
+	 5x2xyFDvITodHF5Mx8Y8FUsj0cwRKTMtbaSPtxe547NzpXxd3qGDHxBEaOjso0kmyV
+	 HuWG5Um8+kRnmYtfETJl+gCfiHVRpGd9laSxKFIO2NF4z65bP/o3l7b2HA5snVxHZx
+	 PWHtmUGdwHQbg==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -90,9 +90,9 @@ Cc: Stuart Clark <stuclar@meta.com>,
 	linux-kernel@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v3 08/15] xsk: Drop references of a run of buffers at once
-Date: Fri, 18 Dec 2026 14:38:33 +0100
-Message-ID: <20261218133846.1145413-9-bjorn@kernel.org>
+Subject: [PATCH net-next v3 09/15] eth: fbnic: Receive into AF_XDP memory providers
+Date: Fri, 18 Dec 2026 14:38:34 +0100
+Message-ID: <20261218133846.1145413-10-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218133846.1145413-1-bjorn@kernel.org>
 References: <20261218133846.1145413-1-bjorn@kernel.org>
@@ -108,234 +108,210 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, the AF_XDP provider drops the page pool reference of a
-buffer inside the redirect, before the driver drops its own. A driver
-that lets go of a page after its last buffer still holds the chunk
-then, so the chunk returns later, on an extra empty descriptor. A
-return in the middle of a poll also shows the RX ring and wakes the
-reader.
+fbnic still handles RX heads by page address, so an AF_XDP memory
+provider cannot back its RX pool.
 
-Drop the references of a run of buffers from one chunk together, when
-a buffer comes from another chunk or at the NAPI flush. A chunk that
-this frees returns on the descriptor of the last buffer of the run. A
-return while a run is pending ends the run first. Returns wait for the
-flush of a poll that delivered to the socket, and go out at once
-otherwise.
+Let the header page pool take an AF_XDP memory provider, and handle
+heads as netmem. The payload ring shares that pool rather than take a
+pool of its own as with other providers, so both rings fill from the
+provider, and header-split packets reach the program as multi-buffer
+packets.
 
-Only the queue NAPI delivers, so a run needs no lock and never
-outlives its poll. A receiver that goes during the poll still gets its
-run dropped before its RX ring goes.
+Size the page pool of such a queue in the pages that the rings may
+post, as the provider checks that size against its chunks. A device
+that is down creates no page pool on ring changes, so refuse to grow
+its BDQs with -EBUSY while a queue has such a provider, rather than
+fail the next open. On a running device, the provider checks the new
+pool first.
 
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
+Reviewed-by: Alexander Duyck <alexanderduyck@fb.com>
 ---
 Changes in v3:
-- Reserve RX room for a pending run only when one exists, so that an
-  RX ring of two entries receives (Sashiko).
-- The comments name no driver.
+- Use dev_has_xsk_mp() instead of a copy of its loop (Alexander).
+- Prefetch every head again, as before this patch. Skipping the heads of
+  AF_XDP providers helped only them, and net_prefetch() emits no code on x86.
+- Keep the payload ring on the header pool for a queue with an AF_XDP
+  memory provider, as netif_rxq_has_unreadable_mp() counts that
+  provider.
+- Rename XDP-only to AF_XDP memory provider, see Mina's review of v2
+  02/15. Rename from "eth: fbnic: Receive into XDP-only memory
+  providers".
 
- net/xdp/xsk.c    |  2 +-
- net/xdp/xsk_mp.c | 82 +++++++++++++++++++++++++++++++++++++-----------
- net/xdp/xsk_mp.h |  2 +-
- 3 files changed, 66 insertions(+), 20 deletions(-)
+ .../net/ethernet/meta/fbnic/fbnic_ethtool.c   | 12 +++++++
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.c  | 35 +++++++++++--------
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.h  |  8 +++++
+ 3 files changed, 41 insertions(+), 14 deletions(-)
 
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index ec195a73a820..6941a25d552c 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -470,7 +470,7 @@ static void xsk_flush(struct xdp_sock *xs)
- 	struct xsk_mp *mp = READ_ONCE(xs->pool->mp);
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
+index 9714a89977fa..06a5be598d18 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
+@@ -6,6 +6,7 @@
+ #include <linux/netdevice.h>
+ #include <linux/pci.h>
+ #include <net/ipv6.h>
++#include <net/netdev_queues.h>
  
- 	if (mp)
--		xsk_mp_flush(mp);
-+		xsk_mp_flush(mp, xs);
- 	xskq_prod_submit(xs->rx);
- 	/* The provider releases FILL as it takes it, see xsk_mp_take_fill() */
- 	if (!mp)
-diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
-index fc6c025ade6b..e33d88c7ee86 100644
---- a/net/xdp/xsk_mp.c
-+++ b/net/xdp/xsk_mp.c
-@@ -8,9 +8,11 @@
-  * span chunks. Each buffer of a packet that XDP redirects to the socket
-  * becomes one RX descriptor, at the address the device chose.
-  *
-- * The socket drops the page pool reference of each buffer it takes. A chunk
-- * goes back to userspace once nothing in the kernel uses it, if a buffer of
-- * it reached the socket: the descriptor of the buffer that freed it carries
-+ * The socket drops the page pool references of the buffers it takes, those
-+ * of a run of buffers of one chunk together, once a buffer of another chunk
-+ * comes or the NAPI poll ends. A chunk goes back to userspace once nothing
-+ * in the kernel uses it, if a buffer of it reached the socket: the last
-+ * descriptor of the run that freed it carries
-  * XDP_RX_CHUNK_RETURNED, or, when the device lets go of the chunk later, an
-  * empty descriptor at the chunk does:
-  *
-@@ -84,6 +86,13 @@ struct xsk_mp {
- 	 * file.
- 	 */
- 	struct xsk_queue *fq;
-+	/* Chunk of the last buffers the socket took in this NAPI poll, and
-+	 * their number. Their references are dropped together, see
-+	 * xsk_mp_drop_pend(). Set only from the socket taking a buffer until
-+	 * the flush of that poll, or a return in between.
-+	 */
-+	struct net_iov *pend;
-+	u32 pend_nr;
- 	/* Page pool of the chunks that went back to userspace and still count
- 	 * against it, and their number, see xsk_mp_returned()
- 	 */
-@@ -285,19 +294,24 @@ static void xsk_mp_publish(struct xsk_mp *mp, struct xdp_sock *xs)
- 	xs->sk.sk_data_ready(&xs->sk);
- }
- 
--/* Drops the reference of the buffer of @niov that the socket took at the
-- * last RX descriptor. Only the owner of the queue changes the count of a
-- * chunk that delivers to the socket, so this needs no atomic.
-+/* Drops the references of the buffers the socket took from one chunk. Only
-+ * the owner of the queue changes the count of a chunk that delivers to the
-+ * socket, so this needs no atomic.
-  */
--static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
--			    struct net_iov *niov)
-+static void xsk_mp_drop_pend(struct xsk_mp *mp, struct xdp_sock *xs)
- {
-+	struct net_iov *niov = mp->pend;
- 	struct xdp_rxtx_ring *ring;
- 	atomic_long_t *count;
- 	long left;
- 
-+	if (!niov)
-+		return;
-+
-+	mp->pend = NULL;
- 	count = netmem_get_pp_ref_count_ref(net_iov_to_netmem(niov));
--	left = atomic_long_read(count) - 1;
-+	left = atomic_long_read(count) - mp->pend_nr;
-+	mp->pend_nr = 0;
- 	if (left > 0) {
- 		/* The device still uses it: its last put hands it off, onto
- 		 * a descriptor that the RX ring keeps room for
-@@ -310,8 +324,9 @@ static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
- 		return;
+ #include "fbnic.h"
+ #include "fbnic_netdev.h"
+@@ -386,6 +387,17 @@ fbnic_set_ringparam(struct net_device *netdev, struct ethtool_ringparam *ring,
  	}
  
--	/* Free: back to userspace with this descriptor, with the count of a
--	 * free netmem
-+	/* Free: back to userspace with the last descriptor of the run, with
-+	 * the count of a free netmem. No return comes between a run and its
-+	 * end, see xsk_mp_hand_off(), so that is the last one reserved.
- 	 */
- 	atomic_long_set(count, 1);
- 	mp->owed -= niov->mp_hand_off;
-@@ -324,6 +339,17 @@ static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
- 		XDP_RX_CHUNK_RETURNED;
+ 	if (!netif_running(netdev)) {
++		/* No page pool lets the provider check larger rings before
++		 * the device opens, which would then fail
++		 */
++		if (fbnic_bdq_pages(ring->rx_mini_pending,
++				    ring->rx_jumbo_pending) >
++		    fbnic_bdq_pages(fbn->hpq_size, fbn->ppq_size) &&
++		    dev_has_xsk_mp(netdev)) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Cannot grow the BDQs while the device is down and a queue has an AF_XDP memory provider");
++			return -EBUSY;
++		}
+ 		fbnic_set_rings(fbn, ring, kernel_ring);
+ 		return 0;
+ 	}
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+index 3def51205462..501a5fd5b14f 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+@@ -765,15 +765,14 @@ static void fbnic_page_pool_init(struct fbnic_ring *ring, unsigned int idx,
+ 	rx_buf->netmem = netmem;
  }
  
-+/* The socket takes a buffer of @niov at the next RX descriptor */
-+static void xsk_mp_take_buf(struct xsk_mp *mp, struct xdp_sock *xs,
-+			    struct net_iov *niov)
+-static struct page *
++static netmem_ref
+ fbnic_page_pool_get_head(struct fbnic_q_triad *qt, unsigned int idx)
+ {
+ 	struct fbnic_rx_buf *rx_buf = &qt->sub0.rx_buf[idx];
+ 
+ 	rx_buf->pagecnt_bias--;
+ 
+-	/* sub0 is always fed system pages, from the NAPI-level page_pool */
+-	return netmem_to_page(rx_buf->netmem);
++	return rx_buf->netmem;
+ }
+ 
+ static netmem_ref
+@@ -1002,12 +1001,12 @@ static void fbnic_pkt_prepare(struct fbnic_napi_vector *nv, u64 rcd,
+ 	unsigned int hdr_pg_idx = fbnic_rcd_bd_idx(&qt->sub0, rcd);
+ 	unsigned int frame_sz, hdr_pg_start, hdr_pg_end, headroom;
+ 	unsigned char *hdr_start;
+-	struct page *page;
++	netmem_ref netmem;
+ 
+ 	/* data_hard_start should always be NULL when this is called */
+ 	WARN_ON_ONCE(pkt->buff.data_hard_start);
+ 
+-	page = fbnic_page_pool_get_head(qt, hdr_pg_idx);
++	netmem = fbnic_page_pool_get_head(qt, hdr_pg_idx);
+ 
+ 	/* Short-cut the end calculation if we know page is fully consumed */
+ 	hdr_pg_end = FIELD_GET(FBNIC_RCD_AL_PAGE_FIN, rcd) ?
+@@ -1020,15 +1019,17 @@ static void fbnic_pkt_prepare(struct fbnic_napi_vector *nv, u64 rcd,
+ 	hdr_pg_start += fbnic_rcd_bd_page_offset(&qt->sub0, rcd);
+ 
+ 	/* Sync DMA buffer */
+-	dma_sync_single_range_for_cpu(nv->dev, page_pool_get_dma_addr(page),
++	dma_sync_single_range_for_cpu(nv->dev,
++				      page_pool_get_dma_addr_netmem(netmem),
+ 				      hdr_pg_start, frame_sz,
+ 				      DMA_BIDIRECTIONAL);
+ 
+ 	/* Build frame around buffer */
+-	hdr_start = page_address(page) + hdr_pg_start;
++	hdr_start = xdp_netmem_address(netmem) + hdr_pg_start;
+ 	net_prefetch(hdr_start + headroom);
+ 	xdp_prepare_buff(&pkt->buff, hdr_start, headroom,
+ 			 len - FBNIC_RX_PAD, true);
++	pkt->head = netmem;
+ 
+ 	pkt->hwtstamp = 0;
+ 	pkt->add_frag_failed = false;
+@@ -1072,8 +1073,6 @@ static void fbnic_add_rx_frag(struct fbnic_napi_vector *nv, u64 rcd,
+ static void fbnic_put_pkt_buff(struct fbnic_q_triad *qt,
+ 			       struct fbnic_pkt_buff *pkt, int budget)
+ {
+-	struct page *page;
+-
+ 	if (!pkt->buff.data_hard_start)
+ 		return;
+ 
+@@ -1092,8 +1091,7 @@ static void fbnic_put_pkt_buff(struct fbnic_q_triad *qt,
+ 		}
+ 	}
+ 
+-	page = virt_to_page(pkt->buff.data_hard_start);
+-	page_pool_put_full_page(qt->sub0.page_pool, page, !!budget);
++	page_pool_put_full_netmem(qt->sub0.page_pool, pkt->head, !!budget);
+ }
+ 
+ static struct sk_buff *fbnic_build_skb(struct fbnic_napi_vector *nv,
+@@ -1612,7 +1610,8 @@ fbnic_alloc_qt_page_pools(struct fbnic_net *fbn, struct fbnic_q_triad *qt,
+ 	struct page_pool_params pp_params = {
+ 		.order = 0,
+ 		.flags = PP_FLAG_DMA_MAP |
+-			 PP_FLAG_DMA_SYNC_DEV,
++			 PP_FLAG_DMA_SYNC_DEV |
++			 PP_FLAG_ALLOW_XSK_NETMEM,
+ 		.pool_size = fbn->hpq_size + fbn->ppq_size,
+ 		.nid = NUMA_NO_NODE,
+ 		.dev = fbn->netdev->dev.parent,
+@@ -1632,8 +1631,14 @@ fbnic_alloc_qt_page_pools(struct fbnic_net *fbn, struct fbnic_q_triad *qt,
+ 	 * NAPI_POLL_WEIGHT possibly make more sense? The question is how
+ 	 * may pages do we need to hold in reserve to get the best return
+ 	 * without hogging too much system memory.
++	 *
++	 * An AF_XDP memory provider checks the size against its chunks, so it
++	 * must see every page that the rings may post.
+ 	 */
+-	if (pp_params.pool_size > 32768)
++	if (netif_rxq_has_xsk_mp(fbn->netdev, rxq_idx))
++		pp_params.pool_size = fbnic_bdq_pages(fbn->hpq_size,
++						      fbn->ppq_size);
++	else if (pp_params.pool_size > 32768)
+ 		pp_params.pool_size = 32768;
+ 
+ 	pp = page_pool_create(&pp_params);
+@@ -1641,7 +1646,9 @@ fbnic_alloc_qt_page_pools(struct fbnic_net *fbn, struct fbnic_q_triad *qt,
+ 		return PTR_ERR(pp);
+ 
+ 	qt->sub0.page_pool = pp;
+-	if (netif_rxq_has_unreadable_mp(fbn->netdev, rxq_idx)) {
++	/* An AF_XDP memory provider fills both rings from this pool */
++	if (netif_rxq_has_unreadable_mp(fbn->netdev, rxq_idx) &&
++	    !netif_rxq_has_xsk_mp(fbn->netdev, rxq_idx)) {
+ 		pp_params.order = get_order(rx_page_size);
+ 		pp_params.max_len = rx_page_size;
+ 		pp_params.flags |= PP_FLAG_ALLOW_UNREADABLE_NETMEM;
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
+index a61ac2df7c03..03b668ff8a42 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
+@@ -81,6 +81,7 @@ struct fbnic_net;
+ 
+ struct fbnic_pkt_buff {
+ 	struct xdp_buff buff;
++	netmem_ref head;
+ 	ktime_t hwtstamp;
+ 	bool add_frag_failed;
+ };
+@@ -185,6 +186,13 @@ static inline u16 fbnic_bd_page_count(const struct fbnic_ring *bdq)
+ 	return 1U << bdq->bd_page_shift;
+ }
+ 
++static inline u32 fbnic_bdq_pages(u32 hpq_size, u32 ppq_size)
 +{
-+	if (mp->pend != niov) {
-+		xsk_mp_drop_pend(mp, xs);
-+		mp->pend = niov;
-+	}
-+	mp->pend_nr++;
++	u32 shift = ilog2(PAGE_SIZE / FBNIC_BD_PAGE_SIZE);
++
++	return (hpq_size >> shift) + (ppq_size >> shift);
 +}
 +
- static netmem_ref xsk_mp_alloc_netmems(struct page_pool *pp, gfp_t gfp)
- {
- 	/* The NAPI owns the need_wakeup flags */
-@@ -402,6 +428,7 @@ static bool xsk_mp_hand_off(struct page_pool *pp, netmem_ref netmem)
- {
- 	struct net_iov *niov = netmem_to_net_iov(netmem);
- 	struct xsk_mp *mp = pp->mp_priv;
-+	struct net_iov *pending;
- 	struct xdp_sock *xs;
- 
- 	niov->mp_hand_off = 0;
-@@ -423,8 +450,20 @@ static bool xsk_mp_hand_off(struct page_pool *pp, netmem_ref netmem)
- 		return true;
- 	}
- 
-+	/* A NAPI poll that delivered to the socket shows the descriptor with
-+	 * its flush, as when the driver cleans its rings after its packets
-+	 * or a program drops a packet. A pending run ends first, so that its
-+	 * last descriptor stays the last of the run. A NAPI after its flush,
-+	 * as when the driver reposts buffers, shows the descriptor at once,
-+	 * and so does an owner outside the NAPI, which runs only while the
-+	 * NAPI cannot. Only the NAPI of the queue puts the socket on its
-+	 * flush list.
-+	 */
-+	pending = mp->pend;
-+	xsk_mp_drop_pend(mp, xs);
- 	xsk_mp_return(mp, xs, niov);
--	xsk_mp_publish(mp, xs);
-+	if (!pending && !xs->flush_node.prev)
-+		xsk_mp_publish(mp, xs);
- 	rcu_read_unlock();
- 	return true;
- }
-@@ -793,10 +832,11 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_sock *xs,
- 			goto drop;
- 
- 	/* Room for the packet, and for a return of every chunk that the
--	 * kernel owes after it, so returns never wait: those it owes, and one
--	 * per buffer, as the device may keep the chunk of each
-+	 * kernel owes after it, so returns never wait: those it owes, the
-+	 * pending one if a run is pending, and one per buffer, as each may
-+	 * start a run whose chunk the device keeps
- 	 */
--	k = 2 * n + mp->owed;
-+	k = 2 * n + !!mp->pend + mp->owed;
- 	if (xskq_prod_nb_free(xs->rx, k) < k) {
- 		xs->rx_queue_full++;
- 		return -ENOBUFS;
-@@ -815,9 +855,9 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_sock *xs,
- 			       skb_frag_off(frag);
- 			len = skb_frag_size(frag);
- 		}
-+		xsk_mp_take_buf(mp, xs, niov);
- 		__xskq_prod_reserve_desc(xs->rx, addr, len,
- 					 i + 1 < n ? XDP_PKT_CONTD : 0);
--		xsk_mp_drop_buf(mp, xs, niov);
- 	}
- 
- 	if (!head_desc) {
-@@ -833,13 +873,19 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_sock *xs,
- 
- /**
-  * xsk_mp_flush - give back chunks at the end of a NAPI poll
-- * @mp: provider of a socket that received in this poll
-+ * @mp: provider of @xs
-+ * @xs: socket that received in this poll
-+ *
-+ * @xs comes from the flush list, as the provider may have dropped it as
-+ * its receiving socket during the poll, see xsk_mp_del_sock(). Its RX
-+ * ring stays until the poll ends.
-  *
-  * Context: the queue NAPI, from xdp_do_flush(), before the RX ring is
-  * submitted.
-  */
--void xsk_mp_flush(struct xsk_mp *mp)
-+void xsk_mp_flush(struct xsk_mp *mp, struct xdp_sock *xs)
- {
-+	xsk_mp_drop_pend(mp, xs);
- 	xsk_mp_flush_returned(mp);
- }
- 
-diff --git a/net/xdp/xsk_mp.h b/net/xdp/xsk_mp.h
-index b2e3909f282f..3a83b615396b 100644
---- a/net/xdp/xsk_mp.h
-+++ b/net/xdp/xsk_mp.h
-@@ -13,7 +13,7 @@ int xsk_mp_bind(struct xsk_buff_pool *pool, struct net_device *dev,
- 		u16 queue_id, u16 flags);
- void xsk_mp_unbind(struct xsk_buff_pool *pool);
- int xsk_mp_wakeup(struct xsk_mp *mp);
--void xsk_mp_flush(struct xsk_mp *mp);
-+void xsk_mp_flush(struct xsk_mp *mp, struct xdp_sock *xs);
- void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs);
- void xsk_mp_del_sock(struct xsk_mp *mp, struct xdp_sock *xs);
- bool xsk_mp_rx_taken(struct xsk_mp *mp);
+ netdev_tx_t fbnic_xmit_frame(struct sk_buff *skb, struct net_device *dev);
+ netdev_features_t
+ fbnic_features_check(struct sk_buff *skb, struct net_device *dev,
 -- 
 2.53.1
 
