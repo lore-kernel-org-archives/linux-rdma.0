@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797568545;
-	b=FlMHcbauJjc4SF/3CjXipdyyrRBiYDkzAuv9nYqRJ0pDY2vxathaq+Omi8YESEznaqnL
-	 hhrouW/lo3N6qpRmFFZ56Vrpn2YyATTXytrA4njLLX7pp/QSLTvtuhCiMaKpypNaBGn10
-	 eTgqjUlqnt6BiTn/Lu3mBoz+vKNCCuS9jYf8mhM6OHvPBQyYPAcOW5IVUyjHgT5eZqEvN
-	 U1Uby602EKtFbifwr4UF0F8Pcq7BrLbiBN3yKNjAMqt/HrIG5NimsrrRdgNwG2IGdu5Yu
-	 wpHd/ec2GQ7NVR4JZLGDE74N6y0PHDGiO2mWiWTeEfvSmyDG26WlXxjcm4W/jlancJg==
+	t=1797568547;
+	b=KPfjGYweuKSXx/lQc3iFJDJCBmaN3wBEcxh8EwbwZqSn7hXoqhmccyVjtEGZRvvJQRHF
+	 y33pq93vhW8rEZeCd81YZ5NwXp9qcI8WWb/53yq27epmsZEKPFrddR/Ro2woJTrtsBYJn
+	 bIpuaD1lcUjChR1nSGuCmdS4uYQTY69Cl9Yc0RDAYvQU8jL+92mF1GT5zPgjmSeublXeL
+	 wmLMsmCI35dryez3nOt79IBhWZ68lJRRCXjbAHNX+YCrOVDV7Rp5eoRd8+5wAh68+1oHd
+	 csGnsrPrp0P9GAe20uTjG7V/v+hfhfNogEyzPFqw8Uk8D13jB4Yh+ef+lxiUNWAj3pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797568545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797568547;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=EQSCwwlX9BDZIWdqu2Fkjld7IwL9p90QbT6k1xML8HA=;
-	b=i2MaKmRCrj3wX+qP8r8Mt0oGVeJJI4aYGwZurAviaYdSmQzoOpZ0TaK0Zn9xI/neVTdv
-	 HeaFLqHUNiI7U+YtzyYDCpbBTOWDXNdWuzdiM7Vy5aWV6smpKqnz9PLlHoYOsXAheJbMI
-	 ep/mHD3N5oIo8y07w63lxxQ6Rs4eY+T3LlY6Qy+HZ0PlnaxrWwf6y2C4bbkcERwt+oCRM
-	 d4/fsL0rji/s6WziniDFRfg4JthdLyIRFPUFUWaT82l/O4XWsZAkJzrVBwUiSh+4AVCL2
-	 UUI5x3qkzL8t0L7RotQVwsmm6k2gq3cCf6bKwEvolYNjby6WRg7xEvFnh4LMOzUfe8A==
+	bh=l2dfhEtJJnuHkUUIzmg83HHpSeYjys/cipg4KHf+9IM=;
+	b=IL/leHbKW/lXc/N3Pn2TB4QFfcBxepUCnsS7wlWrJT1R889pOYpU5X0ti4O9Ml/DHpBU
+	 aL+fRYwCROYarVbNIuD+wwPKq6Xkox3iBkNzA9wDN12AXhYUYvlphJN8NWofhTHSGu5Jj
+	 UR3QU+WLfYYQvDtzbR3ZJAHj+gJl9CaemMT24+vyAb1zhfSqUsrhvkKVwhNhC4ayQDoSy
+	 VPw1NVzQQBmPvES/sU4++dFPzBPeo6syPUagD6dDs0lWm51moeVZkNrxwQp9G6cNF8tKu
+	 5cN1Tk7YzRPVbmALBsCNmshk0VVVqLBpJVUq6AKV+PXvMRigBQoSYSn7SfqtLyATnGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JTc/cYWB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RM7YG6Pd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72673606A31D;
-	Fri, 18 Dec 2026 04:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DBA606A32C;
+	Fri, 18 Dec 2026 04:35:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTc/cYWB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A9C1F000DA;
-	Fri, 18 Dec 2026 04:35:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RM7YG6Pd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3FA11F000D9;
+	Fri, 18 Dec 2026 04:35:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797568545;
-	bh=EQSCwwlX9BDZIWdqu2Fkjld7IwL9p90QbT6k1xML8HA=;
+	s=k20260515; t=1797568547;
+	bh=l2dfhEtJJnuHkUUIzmg83HHpSeYjys/cipg4KHf+9IM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JTc/cYWBgn9pViU+sykOgQ5xdGsAgOMx5yO/XknDL4hH3K6SBuv1ST6zfVaSBmiun
-	 iImQFI8kE8ZxgJM531fVkmJQtuXpPh60kQj9RM+57JYHgVnM2FLjxhvWu7jP4AkmMJ
-	 x9J5SdZ8sbft8eAk0CERVguQS7bqiJuZ69tUnCYm74s87lua+j9rH9CtICLHu4/aXO
-	 BpHBHF3GQkjybh40ZI47R0fweIo12q5uOBh+yajHfvlz6lFr1Q3Kjact9l+xTwHCyW
-	 9UF7CCp//EK5YEUawiE5Ld6mbwP9p5wj5WcYbe2WNuebrGci4vrvkUJ3nTdRRISAyR
-	 o76nQsb28MBSA==
-Subject: Re: [RFC net 1/4] net: rtnetlink: Pass the request skb to
- rtnl_link_ops::changelink()
+	b=RM7YG6PdoCCfgmf+hLWL09rpQeyRlWyvqJkG6hzJwf27saZNUsau7/3Uiw2mIIrCV
+	 iX7ytNQqmsA9Bh/HY/1I979QcyEBQji1Y/II+XnLFaijzv446xLOszdy4ckghNvIwL
+	 z0ySRTXvSvMM4rbi8v/CLbM1S4nYRZSCqTJ20sMBWIrMvuq/sNmzcUSBdo/yVzv+Kk
+	 kLA+RlnRqAc5etI6Dv+VFu1ps+2KfpTJgklkq9ONdK/SxbTyK6m8H6DxEmpxSXm6W7
+	 cDkrNZ2KTnumzvDkg4+0hGDJ8+vSiM7suf8VESe/wTwEbJ3kHBkM84IlbjHqz3j8lY
+	 NMu3qOQRTxczQ==
+Subject: Re: [RFC net 2/4] net: rtnetlink: Check request credentials in
+ cross-netns newlink/changelink
 From: netdev-bot+sashiko@kernel.org
 To: samsun1006219@gmail.com
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -54,11 +54,11 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  razor@blackwall.org, idosch@nvidia.com, olteanv@gmail.com, dsahern@kernel.org,
  steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
  maoyixie.tju@gmail.com, xmei5@asu.edu
-Date: Fri, 18 Dec 2026 04:35:43 +0000
-Message-ID: <179756854321.3144.7071581838975162212@kernel.org>
-In-Reply-To: <20261216151816.29692-2-samsun1006219@gmail.com>
-References: <20261216151816.29692-2-samsun1006219@gmail.com>
-X-sashiko-severity: Low
+Date: Fri, 18 Dec 2026 04:35:45 +0000
+Message-ID: <179756854528.3144.17912419392224309999@kernel.org>
+In-Reply-To: <20261216151816.29692-3-samsun1006219@gmail.com>
+References: <20261216151816.29692-3-samsun1006219@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -71,79 +71,91 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] Two kernel-doc entries in include/net/rtnetlink.h now disagree
-  about whether the new changelink skb can be NULL.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This commit hardens rtnl_dev_link_net_capable() so it checks
+  the netlink socket opener as well as the sending task, through…
 
 --
 
-net: rtnetlink: Pass the request skb to rtnl_link_ops::changelink()
+net: rtnetlink: Check request credentials in cross-netns newlink/changelink
 
-This patch adds a const skb argument to rtnl_link_ops::changelink() and an
-skb field to struct rtnl_newlink_params. rtnl_changelink() passes the
-request skb, and newlink implementations that call their changelink
-directly forward params->skb. The params field is left NULL for in-kernel
-creation without a netlink request.
+This commit adds a request skb argument to rtnl_dev_link_net_capable().
+With it, the cross-netns checks in newlink and changelink callbacks use
+netlink_ns_capable(), which tests both the socket opener and the sender.
+Callers without an skb fall back to ns_capable() on the current task, and
+the rmnet ndo_add_slave and ndo_del_slave callbacks pass NULL.
 
-> diff --git a/include/net/rtnetlink.h b/include/net/rtnetlink.h
-> index 2bff41aacc987..58fc8f60ed7e5 100644
-> --- a/include/net/rtnetlink.h
-> +++ b/include/net/rtnetlink.h
-> @@ -72,6 +72,7 @@ static inline int rtnl_msg_family(const struct nlmsghdr *nlh)
->  /**
->   * struct rtnl_newlink_params - parameters of rtnl_link_ops::newlink()
->   *
-> + * @skb: Netlink skb of the request, NULL for in-kernel creation
->   * @src_net: Source netns of rtnetlink socket
->   * @link_net: Link netns by IFLA_LINK_NETNSID, NULL if not specified
->   * @peer_net: Peer netns
+> diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+> index 8158380e7e4d0..93f868755b2f8 100644
+> --- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+> +++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
 
 [ ... ]
 
-> @@ -162,7 +164,8 @@ struct rtnl_link_ops {
->  	int			(*newlink)(struct net_device *dev,
->  					   struct rtnl_newlink_params *params,
->  					   struct netlink_ext_ack *extack);
-> -	int			(*changelink)(struct net_device *dev,
-> +	int			(*changelink)(const struct sk_buff *skb,
-> +					      struct net_device *dev,
->  					      struct nlattr *tb[],
->  					      struct nlattr *data[],
->  					      struct netlink_ext_ack *extack);
+> @@ -446,7 +446,7 @@ int rmnet_add_bridge(struct net_device *rmnet_dev,
+>  	struct rmnet_port *port, *slave_port;
+>  	int err;
+>  
+> -	if (!rtnl_dev_link_net_capable(slave_dev, dev_net(real_dev))) {
+> +	if (!rtnl_dev_link_net_capable(NULL, slave_dev, dev_net(real_dev))) {
 
-[Severity: Low]
-This isn't a bug, but should the @changelink kernel-doc in struct
-rtnl_link_ops also be updated? It still says only:
+[Severity: Medium]
 
- *	@changelink: Function for changing parameters of an existing device
+The commit message says:
 
-and doesn't mention the new skb argument.
+  In-kernel callers without an skb keep the ns_capable() fallback.
 
-The new @skb field in struct rtnl_newlink_params is documented as "NULL
-for in-kernel creation". ipoib_new_child_link(), bond_newlink(),
-vlan_newlink() and br_dev_newlink() pass params->skb straight into their
-changelink implementations, for example:
+and:
 
-	err = br_changelink(params->skb, dev, tb, data, extack);
+  RMNET ndo_add_slave and ndo_del_slave callbacks are outside this series:
+  they have no request skb, pass NULL and retain the existing check.
 
-rtnl_changelink() always passes the real request skb, so skb can only be
-NULL when the call comes through one of these newlink paths.
-wwan_create_default_link() in drivers/net/wwan/wwan_core.c is an existing
-in-kernel initializer that leaves .skb unset. Its newlink doesn't call a
-changelink, though.
+Are rmnet_add_bridge() and rmnet_del_bridge() actually in-kernel callers?
+As far as I can tell, the only way to reach them is a userspace
+RTM_SETLINK or RTM_NEWLINK request that carries IFLA_MASTER:
 
-None of the current changelink implementations dereference skb when it is
-NULL, so nothing breaks today. However, a changelink that called
-netlink_ns_capable(skb, ...) directly, rather than a NULL-tolerant helper,
-would dereference NULL if it were reached this way.
+  do_setlink()->do_set_master()->ops->ndo_add_slave()
+  do_setlink()->do_set_master()->ops->ndo_del_slave()
 
-Could the @changelink kernel-doc say that skb may be NULL when the
-callback is called from ->newlink()?
+The newlink create path also calls do_set_master().
+
+do_setlink() has the request skb in scope, but it doesn't pass it on:
+
+net/core/rtnetlink.c:do_setlink() {
+    ...
+	if (tb[IFLA_MASTER]) {
+		err = do_set_master(dev, nla_get_u32(tb[IFLA_MASTER]), extack);
+    ...
+}
+
+So the skb is only missing here because do_set_master() and the
+ndo_add_slave/ndo_del_slave signatures don't carry it.
+
+Is the same confused-deputy bypass still reachable through rmnet? Suppose
+a privileged task sends on a NETLINK_ROUTE socket that an unprivileged
+process opened. rtnl_dev_link_net_capable(NULL, ...) then checks only
+ns_capable() on current.
+
+In that case the opener could attach or detach an rmnet bridge slave whose
+real_dev is in a netns where the opener lacks CAP_NET_ADMIN. The same
+applies to rmnet_del_bridge(), which also passes NULL. Neither caller
+changes in the later patches of the series (ipvlan, macvlan
+bc_queue_len).
+
+Could the skb be passed through do_set_master() to the rmnet callbacks?
+If not, could the commit message, and the new comment above
+rtnl_dev_link_net_capable(), describe these NULL callers as reachable from
+userspace rather than as in-kernel callers?
 
 [ ... ]
 
