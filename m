@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596672;
-	b=mE7sFNNLbL6m6K6TNgc/23Bn9Yleb/tbT9dRxbay5gEeSZUclFpR2sTE+3raNUJ1CyzE
-	 YuPZq/AYuj43As4V0S4YcgvZZvLiQL1pML/D8+5vH1Y11FTJe6JCBk4vI1rpRtF/gsOUJ
-	 hFAuwoEVT5Qi1LH5ryvpC/dFqzNdFlO+dZM1/+4mVpFXu6CrNLUv7uFSDS91atFYJlCAn
-	 XnvfnEGJ2QyjaqrXCW+ncKsrCbvqdQ99bGMDkqkd0pbpr1LmxXGkI92zsarKRPt//HyYS
-	 jz48TtkvnKu4m0c6i1Or4a+zh9Yk9fCMKiKrB8zWxQR6AGTR/zN5AEGx7Y052X7abpg==
+	t=1797596999;
+	b=nc/n0tXruMz6ax9oIJW2bijhyOrBwkTxeDiDUrVUaKnS4yMJZ3wshAlg5SIHBcxkKuMv
+	 yeCTWEjA8Udkg/Q0YcnC3Vm7lAfNai3KAUqRdmJJr01/FKXG/UKjxmblV8ysfBAnpVrbm
+	 toBq8RK4B/3NXG9JF1LsWYjMq3B41lxc5u72J9q+geTdh19rzzxiro92ws2aoQxB0mvRh
+	 9DK0NzroaszM5FtK82Jm46sUiujR8yUOg7Reu3iIyrjPCWamIEkTcRn51bJMTktKVzwm9
+	 9wKi081IJSzwJLzyg79cdYVXnLNXKF0fwCJJS02EK9S403ky1hjz9oiviQhaULjlGhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596672;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596999;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4rSz8hq/AKsleYkguygFMpakwjyVQAzC7BiLbZQ52jQ=;
-	b=sd+gneSFAVfHWheG43qZK/zm+6u/HeYwcFmgtbd2wN23qVSTNGy27hUnBpNmmkcnl9ao
-	 hNlD9M0Wr3HevqXQGsDwV37ePcRGJCrUqcmJKZnkqWSRSvQMCHCRYY740e3+UDXwswLrQ
-	 nTMjbAyUoLWpQzsptjqfByC9jNij5zzdc/otAHoXqYMOWXKEo5kcJcNHd6H0+QTQdqwAi
-	 N6EDwsSiBMsbCO51WpM7bU3/a25giBuA3aXeA7+8ykaHAAZCVY5TWt5EnKdDXiOi8+/+b
-	 xd7e3kpC0LOa89AdmHsYyCsCBYz4I8HvQbrUV0mIW0pFM3V8PKpDm8n7jdoN7nv4wEA==
+	bh=/YzmrfKP8o4xe1zJZPKYe2+chRCyxu64wKGOvDCj7i8=;
+	b=uhFscmuHMX8wr6kY9N4wW7JX7TyCvWdA+GtyJYLDKTZAQHAZ5btD52duPcJSuk5uEKlC
+	 GiYw6AgkfmCl2qNZwqNP7k+iWG5IZcpdkWvBNnA6zMQuwUnCzfjSGBgfaCCf4E3NS62Ml
+	 A1Ztdj9EFI3qhtgyztLoSmrXbVUlEa9wk20/2QdYFG6VMqlj2I5mstXe27ASuoLcnvIDZ
+	 7JyR+UXo6znFeJd78VqCl6MgEif+yQG33BbfGBScRVARxNEPdz/tZJoiTTLHAAgv/oUlm
+	 XeQdmRHmNFfJ3pBXzaIy2xxqlDmn2bTZfUp5hKVlRCzUE9tBV5rylbxyaHkmMnd+veQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDgHQcpI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvsj2b7h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3AA606A32D;
-	Fri, 18 Dec 2026 12:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A1F606A336;
+	Fri, 18 Dec 2026 12:29:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDgHQcpI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C531F000D9;
-	Fri, 18 Dec 2026 12:24:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvsj2b7h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D976B1F000D9;
+	Fri, 18 Dec 2026 12:29:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596672;
-	bh=4rSz8hq/AKsleYkguygFMpakwjyVQAzC7BiLbZQ52jQ=;
+	s=k20260515; t=1797596999;
+	bh=/YzmrfKP8o4xe1zJZPKYe2+chRCyxu64wKGOvDCj7i8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eDgHQcpIpKCRXSYgHOCinBILt/b+Hbv4cQ72JPCLaMMuj3wJfT47i7mixU8TOAvK3
-	 noKo4r16UJrtINYef5TaX5fM6xu8Xo7+PeGKB8rG1BFxU/yRZ5DyRpYNlZFZyhhdqa
-	 /i3gkIcIUmzvx5+Zynr8OTx5S40vhOHDun6kYap7KbpI5F3gFYCKDWgvMNuQXm9xFH
-	 0TVh1mgrLwPEWP8GokeqKttj3yZo9kgnE6WEHNsWOOJLzdvwflJ13ulZLUiGCGVK4h
-	 ZWDaTdkJMlSeET9atn1vMTEMXs1/i2Ie23yC/Vn0IVGVkMYWmyug379EoP4icbvHE5
-	 FcJ/koQGJWHug==
+	b=nvsj2b7hG7daVUD7jrljTg3IgLeWK+nZRWQGAN0PvtYW8SlNEP/5hLquoEEyw1MGP
+	 TRmT7wyYJn2JpfvpuYo1cb+asm7pSiXPySzKL8ItiumWx0j2v5gHdTfBbpX6/00voT
+	 VrtS9XOotJHfcq3oDyL7DHiYsmjcuYc/YP5a1Cah+a6/jo/LkCvFzREz6+b7eYnZuO
+	 W/61ORdeWoi5FwlGU5PBWKQmTJyLwVEmN5UPl65L2DlDv6OnF4GnUSbvOqFtwyhcAy
+	 JLsWtPVm2+uz0RCSt6xHTgbwvawuxDg/A43qbioc0MeuQsHKGO6YjjJaEMqnnKXy0/
+	 DCg9MT6KScyaw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Stefan Metzmacher <metze@samba.org>,
@@ -51,12 +51,12 @@ Cc: Stefan Metzmacher <metze@samba.org>,
 	samba-technical@lists.samba.org,
 	linux-rdma@vger.kernel.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] smb: smbdirect: don't expose DMA addresses as iova of our MRs
-Date: Fri, 18 Dec 2026 07:24:30 -0500
-Message-ID: <20261218122319.2751859-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] smb: smbdirect: don't expose DMA addresses as iova of our MRs
+Date: Fri, 18 Dec 2026 07:29:56 -0500
+Message-ID: <20261218122853.2783128-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121617-faction-unvisited-bee0@gregkh>
-References: <2026121617-faction-unvisited-bee0@gregkh>
+In-Reply-To: <2026121618-marsupial-gumminess-3231@gregkh>
+References: <2026121618-marsupial-gumminess-3231@gregkh>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -107,14 +107,14 @@ Cc: linux-rdma@vger.kernel.org
 Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Applied the changes to the client's smbd_register_mr() because the shared SMB Direct implementation is absent. ]
+[ sashal: Replaced mr->mr references with smbdirect_mr->mr in smbd_register_mr(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  fs/smb/client/smbdirect.c | 29 +++++++++++++++++++++++++++++
  1 file changed, 29 insertions(+)
 
 diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index e2b20219ba2c7..cdb64f1ac65c0 100644
+index c4c1435e8114f..ed9be718cc198 100644
 --- a/fs/smb/client/smbdirect.c
 +++ b/fs/smb/client/smbdirect.c
 @@ -7,6 +7,7 @@
@@ -122,19 +122,19 @@ index e2b20219ba2c7..cdb64f1ac65c0 100644
  #include <linux/highmem.h>
  #include <linux/folio_queue.h>
 +#include <linux/random.h>
- #define __SMBDIRECT_SOCKET_DISCONNECT(__sc) smbd_disconnect_rdma_connection(__sc)
  #include "../common/smbdirect/smbdirect_pdu.h"
  #include "smbdirect.h"
-@@ -2897,6 +2898,8 @@ struct smbdirect_mr_io *smbd_register_mr(struct smbd_connection *info,
- 	struct smbdirect_mr_io *mr;
- 	int rc, num_pages, num_mapped;
+ #include "cifs_debug.h"
+@@ -2235,6 +2236,8 @@ struct smbd_mr *smbd_register_mr(struct smbd_connection *info,
+ 	int rc, num_pages;
+ 	enum dma_data_direction dir;
  	struct ib_reg_wr *reg_wr;
 +	u64 random_bits, page_offset;
 +	unsigned int shift;
  
- 	num_pages = iov_iter_npages(iter, sp->max_frmr_depth + 1);
- 	if (num_pages > sp->max_frmr_depth) {
-@@ -2941,6 +2944,32 @@ struct smbdirect_mr_io *smbd_register_mr(struct smbd_connection *info,
+ 	num_pages = iov_iter_npages(iter, info->max_frmr_depth + 1);
+ 	if (num_pages > info->max_frmr_depth) {
+@@ -2277,6 +2280,32 @@ struct smbd_mr *smbd_register_mr(struct smbd_connection *info,
  		goto map_mr_error;
  	}
  
@@ -159,14 +159,14 @@ index e2b20219ba2c7..cdb64f1ac65c0 100644
 +	 * which happened with an IOMMU that allocates the first
 +	 * 64-bit IOVA range at the very top.
 +	 */
-+	shift = max_t(unsigned int, 24, ilog2(mr->mr->page_size));
++	shift = max_t(unsigned int, 24, ilog2(smbdirect_mr->mr->page_size));
 +	random_bits = ((u64)get_random_u32() << shift) & GENMASK_ULL(55, 24);
-+	page_offset = mr->mr->iova & (mr->mr->page_size - 1);
-+	mr->mr->iova = random_bits | page_offset;
++	page_offset = smbdirect_mr->mr->iova & (smbdirect_mr->mr->page_size - 1);
++	smbdirect_mr->mr->iova = random_bits | page_offset;
 +
- 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
- 	reg_wr = &mr->wr;
- 	reg_wr->wr.opcode = IB_WR_REG_MR;
+ 	ib_update_fast_reg_key(smbdirect_mr->mr,
+ 		ib_inc_rkey(smbdirect_mr->mr->rkey));
+ 	reg_wr = &smbdirect_mr->wr;
 -- 
 2.53.0
 
