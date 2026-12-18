@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622760;
-	b=h8h/yAD6xHtY0NrYioNGVdVV8D1ZHDhanR9FWgmlBL0g9PokZ9W9pSYUdqI2B3F6WIe5
-	 3jXwhrGBq7k5A1wbEnwCtITscLn5604aIN2mpYcuqYVGKeybPJpXQKDQOJuJHbSJaBdzr
-	 ApxatZTICEK4RAlZd2TKV5tTWmd8npEsro73XoQBLN7uxyl4ufXKbKh64jDZfpnWP1teB
-	 72kmT7i8qjbHlpDQf4VxKRBiswG1pJ4JoLaRVsQhj+DZk/UpZ0D4vxb80mNAgSOj7LMh4
-	 kQMAAZ9o+qIndG9UxXrO7vRxX3Hf1hBK4wQG7A1Y+N86IbKAYDgueC9b095k6SOzgig==
+	t=1797622776;
+	b=UhjL3Nwv/UEY1idnzuGjRRuRyEbujKO9n9DHb/fn5TpA0/pSZQb1D+u61iNsORAirI3z
+	 965OduCIjgKmrzCRdmx8jB01ufsolqqBE4o6JPAoa5ConNSlQ8d3gbGhYp1dNO5OfM+fw
+	 4FSOkvZwu1/w5cySPv+mx5w3Mqkt6lBOclnxq63K1qo9toIr2N81fMI1VqPA12N6nZ++9
+	 sW93mO1uV+Yq+AcXlcrIgKqobB4477YyqzSO+2sJODWq95FBE6h/XfuLM0/THc2AE6pTM
+	 qRRFO/0egeL0QKOpyWzuU0xIYXhRgHZ/M3uMfg6cAegiKMRMtQaYCEZGQ4nKvVN5TqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622776;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OFbZkxtmoPLbEqQa7rsV++AmxGwDKnOS7ojcY6balUI=;
-	b=zKtNij0xiYT620TWKW5IqNgORxfkvF+IAGO0sjpmiiFSgab/2bw3jHzrB+C39xhK+8d7
-	 rLpvPzWmchq7PBEcYdTMojNRZrTrprVkomEl1O8+PY3YRCBq3u5gpvQNjlyeRRFSuuvu/
-	 T1v9/vuWkOGYL6HtaD8hLIvn15cE8FsMyYN3Wk+iY3FBzluTjg+Dftnf97CeHbDQe7qpZ
-	 hNFz6zpqbMWWLY2t7pIoT8jk1mTydzGUGKpvJ4VhoJh5NkIa1oV9xXkfHa4udx4Nw8kaS
-	 ww+VuvZZQ9JHkh8jAknsIUkNnl7pWM76ib7d3SjIBgE+qzqthkrDJoHlPeArd6T9tKg==
+	bh=gLg11xHBWc3Nal1JeTtmWHC7m32Wai+5U9rs0fNJUzY=;
+	b=Do04xQEzjqXSifCgeIUAMzO1nFTUH6MqTY10NE5Ymb2DCniIr/QMAapxNFB/86K6XOzz
+	 4M3qKQ9+30Jv2W4E7YqIxPCuWKe5iVC3j68OcWzZ/9IrbRXLsdRBkfzpUUxUMKRwSVbqq
+	 86P8XDbw3oulIEj/6ylUUhBVhZCea7krw3UA0Xq+AS9oxg3HQB0BizqbC+xwofriwOEcr
+	 ZyqYlwBKIhMMKJ5xs4dHuZz1KEW2ulav/GZacV24SQBEdEe74mZUynv2OmMgLuRSH/erc
+	 ampI9kT+gaepiGB3Qrq0F7JyrpX5yD8PTJhWQ9DF8ofE6CDf7Mh1/EwoNxl13SfhAEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYBKNn2n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hf9x2C/b";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23261606A32E;
-	Fri, 18 Dec 2026 19:39:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF30606A32D;
+	Fri, 18 Dec 2026 19:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYBKNn2n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B37B21F000D9;
-	Fri, 18 Dec 2026 19:39:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hf9x2C/b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1800C1F000D9;
+	Fri, 18 Dec 2026 19:39:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622759;
-	bh=OFbZkxtmoPLbEqQa7rsV++AmxGwDKnOS7ojcY6balUI=;
+	s=k20260515; t=1797622775;
+	bh=gLg11xHBWc3Nal1JeTtmWHC7m32Wai+5U9rs0fNJUzY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XYBKNn2no1sqqxBtnwBMDchtSbZa1VEfykmRaqQ/2elwpzQib/2rGIxeKWqCStsSB
-	 omc8MPNJjD/CdQzULRGd/Uypd1HOmLNowbdtqpZbYDgTvxWA3wNx4F36Gi+wcrAYmD
-	 /KplF2+k7WArM8wDbZdTPNmdnNwBbIprkLe0WalTsQcBAZS/ALkWZu1o6Nu2davQL7
-	 B0pDmRg7/WqjOY78YKLfOrz9hhFeS6Fvf1PQ7wPXKpHJJBqynydsCCKcNHOm61jn+u
-	 yMIZ5jcEoSc9nhmu8ecJDGFgsb9IHR5DV6D2tZgy9lToTvaFpbj5h8chDxRbej8O5v
-	 vWr8n4O3ihRJQ==
-Message-ID: <sashiko-outbox-278544@kernel.org>
+	b=hf9x2C/b0wFQiSJvxSIPPW1gsuYMBne1sinFcaMe+CmavOTk2gt7S+n2oerehPGkZ
+	 EpCdrn8gkTo0WhE9nRetne9xQyVrZAnQ1m/rKlzz7W/Lv7tjZaaGscgPscJsyzD+Hn
+	 PJ2SJ8OPsKgdqrhfe74LVmC0EBANsN9wSRoFI+5NGupISWvYzIWhl3Cu7YdKFvzS2v
+	 TYzc6UwgHM//UBls1UYmgQnM/ySMapnPX/lFuLbjIn5G3LHDc2BzpgAyIDCPK4vcyt
+	 qkQftW5AFAKg6lSrT5aJ/YRppO6M14g583bzWq0Nq8YGTbAMl9tE/+s2/fbPX93YB3
+	 eDM2nvCXApfFw==
+Message-ID: <sashiko-outbox-278547@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 06/83] pipe: annotate racy checks
+Subject: Re: [PATCH RFC 14/83] pipe: top up the page pool when a write has
+ waited for space
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
  Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
  Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
  Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
- Axboe" <axboe@kernel.dk>, syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-6-363587629cf2@kernel.org>
+ Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-14-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-6-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-14-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -67,80 +68,61 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:39:18 +0000
+Date: Fri, 18 Dec 2026 19:39:34 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] pipe: unmarked writes race with READ_ONCE() in pipe_poll() and
-  coredump
+- [Medium] pipe: unconditional page prefill after interrupted or EPIPE
+  write wait
 --
 
-commit 6922deec6a8019f3bf03910fd6d53ba8d425ff86
+commit 4f1153b433bda499962f681057653cf014f9c2af
 Author: Christian Brauner <brauner@kernel.org>
 
-pipe: annotate racy checks
+pipe: top up the page pool when a write has waited for space
 
-This commit wraps lockless reads of pipe->readers, pipe->writers,
-pipe->w_counter, and pipe->max_usage in pipe_poll() and
-wait_for_dump_helpers() with READ_ONCE().
+This commit replaces the plain mutex_lock() after waiting for pipe space
+in anon_pipe_write() with anon_pipe_prefill_and_lock(), so large writes
+refill the per-pipe page pool outside pipe->mutex on subsequent rounds.
 
-Link: https://lore.kernel.org/r/20220308025820.2077261-1-lv.ruyi@zte.com.cn
-
-> diff --git a/fs/coredump.c b/fs/coredump.c
-> index 82ef9d115999a..f3d7f2b584029 100644
-> --- a/fs/coredump.c
-> +++ b/fs/coredump.c
-> @@ -607,7 +607,7 @@ static void wait_for_dump_helpers(struct file *file)
->  	 * We actually want wait_event_freezable() but then we need
->  	 * to clear TIF_SIGPENDING and improve dump_interrupted().
->  	 */
-> -	wait_event_interruptible(pipe->rd_wait, pipe->readers =3D=3D 1);
-> +	wait_event_interruptible(pipe->rd_wait, READ_ONCE(pipe->readers) =3D=3D=
- 1);
-> =20
->  	pipe_lock(pipe);
->  	pipe->readers--;
 > diff --git a/fs/pipe.c b/fs/pipe.c
-> index 4c1122597a3c3..b5eea3a991c9d 100644
+> index 1517cc492381c..ab00d4d822c78 100644
 > --- a/fs/pipe.c
 > +++ b/fs/pipe.c
-> @@ -728,18 +728,19 @@ pipe_poll(struct file *filp, poll_table *wait)
->  	if (filp->f_mode & FMODE_READ) {
->  		if (!pipe_empty(idx.head, idx.tail))
->  			mask |=3D EPOLLIN | EPOLLRDNORM;
-> -		if (!pipe->writers && filp->f_pipe !=3D pipe->w_counter)
-> +		if (!READ_ONCE(pipe->writers) &&
-> +		    filp->f_pipe !=3D READ_ONCE(pipe->w_counter))
->  			mask |=3D EPOLLHUP;
->  	}
-> =20
->  	if (filp->f_mode & FMODE_WRITE) {
-> -		if (!pipe_full(idx.head, idx.tail, pipe->max_usage))
-> +		if (!pipe_full(idx.head, idx.tail, READ_ONCE(pipe->max_usage)))
->  			mask |=3D EPOLLOUT | EPOLLWRNORM;
->  		/*
->  		 * Most Unices do not set EPOLLERR for FIFOs but on Linux they
->  		 * behave exactly like pipes for poll().
->  		 */
-> -		if (!pipe->readers)
-> +		if (!READ_ONCE(pipe->readers))
->  			mask |=3D EPOLLERR;
+
+[ ... ]
+
+> @@ -606,7 +606,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *=
+from)
+>  			wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM=
+);
+>  		kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
+>  		wait_event_interruptible_exclusive(pipe->wr_wait, pipe_writable(pipe));
+> -		mutex_lock(&pipe->mutex);
+> +		/* The read that made space has trimmed the pool. */
+> +		anon_pipe_prefill_and_lock(pipe, iov_iter_count(from));
+>  		was_empty =3D pipe_is_empty(pipe);
+>  		wake_next_writer =3D true;
 >  	}
 
-[Severity: Low]
-Should the concurrent writers to pipe->readers, pipe->writers,
-pipe->w_counter, and pipe->max_usage also be marked with WRITE_ONCE()?
+[Severity: Medium]
+Should anon_pipe_write() skip anon_pipe_prefill_and_lock() when the wait
+wakes due to a signal or a closed reader?
 
-These fields are still updated with unmarked plain writes and compound
-increments/decrements in wait_for_dump_helpers(), pipe_release(),
-fifo_open(), pipe_resize_ring(), and watch_queue_set_size().
+When wait_event_interruptible_exclusive() returns -ERESTARTSYS on a full
+pipe, anon_pipe_prefill_and_lock() still calls alloc_page(GFP_HIGHUSER |
+__GFP_ACCOUNT).  That can stall a signal-interrupted writer in direct
+reclaim or memcg throttling before it aborts on signal_pending(current).
 
-KCSAN does not treat compound plain RMWs (++/--) as atomic, and under
-CONFIG_KCSAN_STRICT=3Dy it still reports data races against these READ_ONCE=
-()
-checks unless the matching writer sites are marked (or the fields use
-__data_racy).
+Similarly, when the last reader closes, pipe_release() wakes all blocked
+writers via wake_up_interruptible_all(&pipe->wr_wait).  Each writer
+allocates up to PIPE_PREALLOC_MAX pages before aborting with -EPIPE,
+leaving PIPE_PREALLOC_KEEP pages pinned in the readerless pipe.
+
+Using mutex_lock(&pipe->mutex) instead of anon_pipe_prefill_and_lock()
+when wait_event_interruptible_exclusive() returns non-zero or
+!READ_ONCE(pipe->readers) would avoid these allocations.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D6
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D14
