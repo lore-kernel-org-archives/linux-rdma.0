@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623833;
-	b=yN7nkMt4be3qa/Dp27Q8Fkfa0PjacyMKn2MUazE5gQcBevO0I8cgLIDueKvZRJpy/ldP
-	 9oMwg22tyttJowtRMmrWLI+bbnpUdzuTA6GxSsIWt5TsY2RJaZDcQ6Ur5XYFc0TzS1tGi
-	 FGitEQm66IpO/oA1ARQey6EuN+3BgBlYDnv15c0I704C4lTdWbAuASs2NOu8JF2rk0zC7
-	 4Ct9lBFsI111tqD0DvIAZFgj3VzFd30gulW4YZtWQgVUUIuIktaOFS9g9yMIzRFn7bEv6
-	 pWKdU+842DWx6cFbS4BUz04MVZiIrN0LIiG9Ot0QZ8D4RQCvt9SP1hcjUOB3Wqux1SA==
+	t=1797623852;
+	b=oRCx9ocg0D9fsenYsx6fAxs3hM8YaRQ5+GQL2wG78mpRLv65JG0lwYrfVmD3SHXHgzKG
+	 hc9TDyg3iTMFIfLb+nLwHCt5Ts9GfEFXWVkxkbwRzoCfhyxCwRj0g3Vhb5IrRmblh7cx1
+	 D548NV0y5mY7A2WocIhUnvzZU/6uuVaWAOTqb3luKHsPQICx4rLQoi33BHdB8oiWoIx/M
+	 RrwvzerRQWsVeVWO0H5MAX/PbC8s9sXEXATG1fb0lhNhHl2je//usDSspt1LW0F295Q0G
+	 ZEEVNa2cCGzd5oSYHk87PrWWzffYpP+SiVmWOeLAjjitQ6qhwiAof/J5RhgS7ySWXkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623852;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gXp3uixcPlwzeIKnj1wfe0qaU249B5ovSpaleWtuIqE=;
-	b=ufqa9AB1uEn/EZIw3+LU5Oj6nmhSiYErzcyaa5JEvLRasiAnSazCueuFrJSOM/CePy3/
-	 u5s7O8bFvpqknYe++xnsdguZbuB5iqcoC4vIsAKbP993Yu4igstaVY9r+jbGC5N4GOy1a
-	 +mn/xMfrLbYG1psm/nY7g8jfHHEhpJUhlLsOd+AXmtUk/5mqRtcvMPuZVqvllAQAJzf0s
-	 uoYJnC7clrn5IUom/czpM73C2wWqZF6n6vSfWSMdHIpa28F0W51Cx/lyY9WYhcgDPGOZj
-	 X4rLf/b8wMszGrJp1lHgrBgz+YL3WFASbtkjgjI9Ca899kTYrSZrCcgv05nH2WmoyfQ==
+	bh=+91Nx3oScJPdpbvY2exGXW4eRAh8GEuBCTyg0YsVV3c=;
+	b=Lml5CM+OPFVJ4BSp+V4UaQyawnj9dJJHHBmsr10Gsqgcqaxbp6CSrO17vhVOLGfJ70ZD
+	 e6MgQF61/OX0KXhDhwHTG7/NgKS/iY+t8lYs0ezQxXfhfsXoE28Yg4Crlhij5hY8AQ3Q+
+	 smYh/GN4h9zswtc8mo+XN6pCt/bjkg5w6Ne27GXKb/Lp6861XhKfD67GqEB0QXiONyEfv
+	 LDXNbKJlQv2+nRmDUoVnQBD/AIp9X6iU/a4QVxtx0LUIMcZabjOq0QoYdrTNqJ2THBHD6
+	 ZF7e1bE9bHssHPHn/wAD6TndmQBLEDl9PYXWbsZRZlYha2NXHNZ3lwbBeFVukXhjvrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJslmpLW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hq+tLLQ1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370E2606A333;
-	Fri, 18 Dec 2026 19:57:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD3F606A32E;
+	Fri, 18 Dec 2026 19:57:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJslmpLW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DE361F000D9;
-	Fri, 18 Dec 2026 19:57:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hq+tLLQ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC61A1F000D9;
+	Fri, 18 Dec 2026 19:57:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623833;
-	bh=gXp3uixcPlwzeIKnj1wfe0qaU249B5ovSpaleWtuIqE=;
+	s=k20260515; t=1797623851;
+	bh=+91Nx3oScJPdpbvY2exGXW4eRAh8GEuBCTyg0YsVV3c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DJslmpLWvZhS5xJCuN92/qV8Ng6X4CKngHEpIN/g4sf1hQNEVZ3y33BQv10B63bZh
-	 K6oGy6T3qV266C8syII2PrQ+tkB7Heq0EzJbphQ7UyBBRPi0QTuA2laPLN4GldE9iO
-	 JPscXQD3GemKRuagVJRmuClCRVBbsMNAo6yhJdNJk7WHmxAYE0+J1oQh5ip+Q+fK84
-	 hkbPn/IKA6Hzf1milfUn9KAcSOvVMCt4uY7T0cCpvuxh2GjVSBb5BSXrU7STPE+hSj
-	 nxQNd7plEbCDzwXftfqvOlfPlTy6h73KUD7VSKfGxg3pLdzKF1IKaGE1IIveC38UgM
-	 hUkwd26n1N1hg==
-Message-ID: <sashiko-outbox-278598@kernel.org>
+	b=Hq+tLLQ1oZw6gX7ojggJd4La+nJRAtsCNbn21gXDRGEiIw/a68YpfDX/vvqlr+MUE
+	 LZew2uJTiKbueqOijAHLmRxNeJazuZoY4lRLoyI+1OZm7J9I1FwSJzY57zR4sHpeLS
+	 kw4K7+0PFs006kwvBxUEou3GGVOek8tCorMktl70xxKg6UAbcpzPaHhIazpkmFYFqw
+	 9T+ySvTcFZ7P5/kZMeY9sSEzS+NR77h1cOFODJz/5HDrOWuwzwUXAVyt58fDs0Rert
+	 T/L3N4jzYnCfzYTf5IdPZq0lrIBPECSPh2DNK1EZWXOmXxW5pTr2/11W0OUUrzNHFT
+	 /1SstaY/uhZPQ==
+Message-ID: <sashiko-outbox-278599@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 63/83] pipe: don't allow ->release() to sleep
+Subject: Re: [PATCH RFC 38/83] splice: don't hold the pipe lock across
+ ->write_iter()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
  Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
  Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
  Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
- Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-63-363587629cf2@kernel.org>
+ Axboe" <axboe@kernel.dk>, syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-63-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -67,63 +68,70 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:57:11 +0000
+Date: Fri, 18 Dec 2026 19:57:30 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] pipe: non_block_start() in __pipe_buf_release_nosleep()
-  breaks PREEMPT_RT
+- [Low] pipe: 16-bit index wraparound aliasing in pipe_end() on 32-bit
 --
 
-commit 9f6173d179e058f57d224ae7c51baf09bbca4f00
+commit fec4009a2c3d58ca1586b08f59c2eb45479ca216
 Author: Christian Brauner <brauner@kernel.org>
 
-pipe: don't allow ->release() to sleep
+splice: don't hold the pipe lock across ->write_iter()
 
-This commit documents that pipe_buf_operations->release() must not sleep
-and wraps its invocation in non_block_start()/non_block_end() when
-CONFIG_DEBUG_ATOMIC_SLEEP is enabled.
+This commit drops the pipe lock across ->write_iter() in
+iter_file_splice_write() by claiming the buffers being written and
+recording the initial pipe head in sd->end, adding pipe_end() to stop
+multi-iteration splices at that snapshot.
 
-> diff --git a/fs/pipe.c b/fs/pipe.c
-> index e91b27c1dc2b1..e5758b750c61b 100644
-> --- a/fs/pipe.c
-> +++ b/fs/pipe.c
-> @@ -329,6 +329,19 @@ void generic_pipe_buf_release(struct pipe_inode_info=
- *pipe,
+> diff --git a/fs/pipe.h b/fs/pipe.h
+> index d04068436bc1a..007fe521b988c 100644
+> --- a/fs/pipe.h
+> +++ b/fs/pipe.h
+> @@ -39,6 +39,26 @@ static inline bool pipe_has_data(struct pipe_inode_inf=
+o *pipe)
+>  	return !pipe_is_empty_lockless(pipe) && !pipe_claimed(pipe);
 >  }
->  EXPORT_SYMBOL(generic_pipe_buf_release);
 > =20
-> +#ifdef CONFIG_DEBUG_ATOMIC_SLEEP
-> +/* What pipe_buf_release() calls to check that ->release() doesn't sleep=
-. */
-> +void __pipe_buf_release_nosleep(struct pipe_inode_info *pipe,
-> +				struct pipe_buffer *buf,
-> +				const struct pipe_buf_operations *ops)
+> +/*
+> + * A consumer that drops the lock of @pipe only takes what the pipe held=
+ when it
+> + * started to take. It remembers the head at that point as @end and ends=
+ there.
+> + * Head and tail only count up so that is still the same place later. Re=
+turns it
+> + * for @pipe, which is locked, or the tail if another task took what was=
+ left
+> + * while the pipe wasn't locked.
+> + */
+> +static inline unsigned int pipe_end(const struct pipe_inode_info *pipe,
+> +				    unsigned int end)
 > +{
-> +	non_block_start();
-> +	ops->release(pipe, buf);
-> +	non_block_end();
+> +	/*
+> +	 * READ_ONCE() as a watch queue adds to its pipe without the pipe lock.
+> +	 */
+> +	unsigned int head =3D READ_ONCE(pipe->head), tail =3D pipe->tail;
+> +
+> +	if (pipe_occupancy(end, tail) > pipe_occupancy(head, tail))
+> +		return tail;
+> +	return end;
 > +}
-> +EXPORT_SYMBOL_GPL(__pipe_buf_release_nosleep);
-> +#endif
 
-[Severity: Medium]
-Does calling non_block_start() around ops->release() break CONFIG_PREEMPT_RT
-kernels with CONFIG_DEBUG_ATOMIC_SLEEP enabled?
+[Severity: Low]
+Can pipe_end() alias a stale end on 32-bit kernels when the pipe lock is
+dropped without pipe_claim()?
 
-On CONFIG_PREEMPT_RT, regular spinlock_t acquisitions call
-rtlock_might_resched() -> __might_resched(), which rejects a non-zero
-current->non_block_count even for RTLOCK_RESCHED_OFFSETS.
+On !CONFIG_64BIT, pipe_index_t is unsigned short, so pipe_occupancy() wraps
+every 65536 buffers.  If a consumer drops pipe_lock without claiming the
+tail, concurrent tasks can cycle 65536 buffers while it is unlocked so the
+saved end lands back inside (tail, head] modulo 65536.
 
-Routine ->release() paths take spinlock_t locks when freeing pages, such as
-anon_pipe_buf_release() -> put_page() -> __folio_put() ->
-free_frozen_pages() -> free_pcppages_bulk() acquiring zone->lock.
-
-Every such release logs "BUG: sleeping function called from invalid context"
-and taints the kernel even when uncontended, and logs "BUG: scheduling in a
-non-blocking section" if contended.  Skipping the non_block_start() check on
-CONFIG_PREEMPT_RT would avoid this.
+This happens later in the series in commit "pipe: bound how many buffers
+one lock hold walks", where splice_from_pipe_feed() unlocks without
+claiming.  pipe_end() then returns the stale end instead of tail, so the
+consumer keeps taking newer buffers instead of stopping at its snapshot.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D63
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D38
