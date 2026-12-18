@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797561027;
-	b=qv/WFKrt0FVtJexyKc+s4mxEhOv0Ot6CLyIk0lumX4zW4YKRlYNMhzZCyJEAlLKFfjMu
-	 vbwrspk7vMiKKCW5z7yRrp7tyaLlZIPx6c6JQH5qqxVJJhCxPeoTN9WojSo4UZhCi7e8S
-	 tZ1Xx0p9Ech1iquPDrM7wDX44VrVUk4ro4StFzLE38ZMdy76dU7xZIaTZ4jfTKoHEr9ag
-	 zwANukoZTsb1NLP5B2IppR5uyHqJ8VEuIEASzkp1z0KOIU/WZ+d9Fqoje9amu6VQKA1tZ
-	 2GcgDTJKGjk/Efa4aAyJ2yDJNMo4e/qZda3Y455kpCZlRQgrDpTRWxqj8otKCuM7fbQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561027;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uRE4j2hVTzN6oWmqr+KYKpTMe2koLyiyIAdoCBJhA+s=;
-	b=GtzcFjT3/AjeKjS/EyIa9fB7pbQYozzDIVs7JbU46Jal58Sos6Q7OlOgdV7p2bX1PFWp
-	 cxBnja3h0sDdrPYLiEQFH4hjV17lBNkytjeBk56jqOeKKs33RkmEQbFy0XM1ulD7O5Njf
-	 4IBMmjvdZGGNiPYjvnivRFdGUh2xi3Yqae2Sj5cMQ5WwPXCRXQ1rPY9vrzkZF/AwjkLpc
-	 5+w4RvF9u0mKJ2nwt3mI1HvEtqPhBbX+RK7+92j4gp0OeJu7zj3NvU9GVcKHNzo2dJ/X9
-	 osnZUrdIH8orVXZ3bzDfjXux+9vrnS+GIQ2xYdNoqvOcUswzQHRVnAyEW6zUIXEAwZw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=RY+B9LW8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797562155;
+	b=3GXLwCC437McP2zss+vk7SUlCc8RzrZhb6t28lopZALB40zjmZDoPAfwTBR8CQUtaf4W
+	 aSAAw5guQro4FnB3U22Jy8Ap7pPV/SZz74jsgWk2CDFMGVPJ1NLhiOwKE95crTBENSMLe
+	 SxqMLPRSElcxicWTMVQuJ4hc/74qLVYWnLCd+EAqSx9YUftn7xV+5zrIPPGmnnkfw7eeb
+	 Uh3l1P5vgfMRf+loyXGDtr9KsO/xGCDO6I/ZDHkxpiouFUNHkdWneIgLJxzJ5JB7TWd5R
+	 VnVo3dXmOyIgvURaMo5mHLWgQD5WFKL4FVr4kvQVvgw1Ss8HTZ7/yl4mdy0LI72sUug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797562155;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dMq7WGfAd7bVdxtQXrgRJsMFBqob/s3u+TP7/Elgh0k=;
+	b=22uSwKZQZquHoULzGshl+adPeek2tgNqUP+ihylCvGzj3N4TFfHgt41oOYimDih6gOv2
+	 9rYXUQ35slmGQ3TJvSXHsAbct2P8GU0lNMSTt+KYWnqhnys4+pAeQnFZ6u3tcPWbs4qVd
+	 oNdPGH3JSdzNe5DjvTIKA3zSJ+Rk9bQtLkWppwY/PSN8DENhSeRELg5odM5lKBgeDVtms
+	 hPIFhfhcpIfMeTGbXBIac6GNC/56ZAkTdp9cM+ZekoXwmFEyv/jNgDkhtOS0kbgt+IcC4
+	 W217wfoO7UBGaXhahlNKWp4n5Ycjqh+l+Np7MMSCDkv52c7eyAlSMshzlBkZFisy3cw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IC095bVj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999A5606A32C
-	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 02:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 999A5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B70606A31D
+	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 02:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=RY+B9LW8
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so2201971a12.2
-        for <linux-rdma@vger.kernel.org>; Thu, 17 Dec 2026 18:30:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797561024; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RzwXcJ8T0Ld3xwVYb7rWVVHj8o6k8VkmAA4aBCTxh3vrzrLHrByidg9Ofeei5xOuIj
-         mjdbBWwUDK8jUpjxwnWk5x++CaCsnDIlbCmy55g9F873UwFbNqeE+2c6xCy6YHjYodDu
-         L001ysg2wMJgjeKAYA3YIC9kYZf0oUzoqPwb5A5TFUVzxO7vH4X+cAIbYJhwmtALrZTp
-         lIIxlBSe1cAWMpPta1IT8sVCKOP3osFhEgb5q+0S1CPk/gCWPzCdXicEnWOuSb9JGBrC
-         UmiRxxmWPIWO9E0h2SD7RhEVhpzeRd0qHX0isRdOPtm9ouJC0IzkmGWKIuuzzm39/Fgo
-         jo0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uRE4j2hVTzN6oWmqr+KYKpTMe2koLyiyIAdoCBJhA+s=;
-        fh=DKRmPkeqKRP8LFDbWn77owSH9H+Yh+9ZmMSeElQ2RLU=;
-        b=UH6bUsH8sistHVe512RyQalDqrtoA0fdiNCYFxQdsGPQzo+SQi5KCwzIGOTi7AfbwF
-         iqzejue7l/TLFVpboZ3fuTFTRw+bZtpjAx+lh8eVSHWeSyKKdFsmKLZhB5Ykk3T7iakn
-         1JzpSCTX8jiUfQXrLEiRJnn1tt4bfaTY1NF6y0I/7VGntnX7z+DPHb/XELZgozHgCcMc
-         okDNwuaBf4OQMXtk+1u8rZNYZUL3IAB+LK1fffNUfXlZEFE+xj6ZwxjIxgDvbuFyuara
-         rNx97/9gVNbutSQcDuQlcSIc1Ss9mYrew4ia8qfl30MUsI04HGv3mqThg6HDUIcy11Jv
-         Zyrg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1797561024; x=1798165824; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uRE4j2hVTzN6oWmqr+KYKpTMe2koLyiyIAdoCBJhA+s=;
-        b=RY+B9LW8wZkr3rEr++gFvbr4mt+/eDC4bUc/X/TaZWaeBwFI8v6+b55255hOHNUR3w
-         mZ1gqHL6gZnE2yKboPdlBcIK949NQ4m8zcKc4k298fzsQTNttL5UMwWmuFGy35J3zQFd
-         nihHr7PPNKAAQEqKSh/9ZyPKqkaYNcQJ2+FkQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797561024; x=1798165824;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uRE4j2hVTzN6oWmqr+KYKpTMe2koLyiyIAdoCBJhA+s=;
-        b=rONbHnsr2cTKGcdaGHvYy2uSL7JZR7PGQ88gjs9bAPopYXS7pA/gDD5em1ISuO+dnO
-         CiAGqBeV95ilDPcrKvPcmXahVZJ7kcntv4s8PomOJLFTZq4l+6w9yhYkBo2Qs7oJKHS9
-         GNF3HT2oMh+veeLKB5U7tjgBTLS9pSRTuWFlio+p2ENr3Y3SnYjObvHpOxITrwCXPw6H
-         pjAE5kRBRQYEQNEi3dtCzlhOnvm1b5PkJUwHg6tU5Y6fxKaze7XPKYWzWIGmb9BKGvhF
-         r50pQcSVmgaLJc/EZC6biqXT9fxW6jYsb9MoY0ndRB4EwOlq4lXmmO0I60P1xNHu3VLO
-         000Q==
-X-Forwarded-Encrypted: i=1; AL+hErFPO6qZa14OsgxXnm3/bnz5HjT87APKWiDi2gPPxUz81i1tCJIZzKfACRp/wrGAHiYLnrSCxaPaJclo@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtfi8ceeecrjQgNvEqGeSvPlQUSLoi2juT2d69GbyQZ8FlX/Fy
-	FrpVqU7k6m0jKNeprxyuDPmAG0QeeFHzvkaUC0RD1vktvCM+jh4P3ILKHhytPhqRQdi7B/OwDkJ
-	WFhuVmXCJmLm+oh9ahhmTmowtc07k0Q2LMxorKwFUGQ==
-X-Gm-Gg: AZFdTZf+YGXYRw8UZHq/2E/Yp8N46cTpqzEV4abkIoalkY+2pZU/U3HoeIGFrSeahu3
-	JJvB/S3+Cj/wE1HTcU9OK5PKhLkJ6qn3/vu1lrOLpBCKuRmJBSRPANM8cPLlGIQ8lXPLOqr9j4X
-	3bDMWq7dK8fJbKQQyiNqvnvDN0l2RYmxnmh2FIRBSXvw1d8lvhrO92/+Iq/T7/hHmcv7GrANI5x
-	c3hapAXuFPCfhxszIbAcSYYIa/w9MHdAEJiumsR6poIEWspOhbu0YwQjPQJMph0kru1pUjqfui9
-	vTAKy2NaBTR52R67Swgd/7fvGDWBpB3rYcazwN6+2DXBin3LlW40+jPhO9bpSpKG6iMugRmE+kG
-	6jA++CJshzC6U+xKy2tvJCgrw4Xo3Ns//+W7c8V+g2SEEMU97vlW5EAjlzoe4m9BwlFu16sFNGx
-	eFoK14XNCXXjwA26XNk0mB30zbxvTcsUEU8HoK0NwqvAETwP330QXTXYGjBcKfHJJydJRpbyb9+
-	UZ/YZAZBLDFJV6UNbhFkGmoJw==
-X-Received: by 2002:a05:6402:f2a:b0:6bb:2a86:1a37 with SMTP id
- 4fb4d7f45d1cf-6ccb0231efbmr200519a12.31.1797561023921; Thu, 17 Dec 2026
- 18:30:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IC095bVj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F00DB1F000D9;
+	Fri, 18 Dec 2026 02:49:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797562155;
+	bh=dMq7WGfAd7bVdxtQXrgRJsMFBqob/s3u+TP7/Elgh0k=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=IC095bVjpZViyDFUkL+rAnP09mVR2eapuQS0Pcob2G98qQviZw/BMkvBxJAoFcZA/
+	 8CDb4PIbQpyzigR/Y/chZvSIkuB7moXJrHvwuIwBnmKp5MBzJMcSJz3xV7gMY1Wzjn
+	 OiP1mgYiayMP+hz9k394S4DL9t9q/XnARiKytT3cuuDgDeb0hO+LcUfWpBuotYALIn
+	 Q6+rwaujPCOdw2kSjQ45B6yrqcQlmulcuf2AwNQvKJuJkwIJT/JPC68pFAuxtgZDmI
+	 BJuUNOaXUmFMhQ4qBE4U2oD62B0kICVsNYMDBDRC/wMcsS4iRG+NOz+r0+kZKPw3av
+	 McnEgIGSUrzSg==
+Message-ID: <sashiko-outbox-276590@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH for-rc 1/4] RDMA/hns: Fix hung task in drain QP flow
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Junxian Huang" <huangjunxian6@hisilicon.com>, linux-rdma@vger.kernel.org
+In-Reply-To: <20261218022341.2029344-2-huangjunxian6@hisilicon.com>
+References: <20261218022341.2029344-1-huangjunxian6@hisilicon.com>
+ <20261218022341.2029344-2-huangjunxian6@hisilicon.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -103,382 +59,298 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208162436.291968-1-piyus@iiitd.ac.in> <a9eac73f68a39731e3b158bd1d5c7f9d6b7bdfcf.camel@kernel.org>
-In-Reply-To: <a9eac73f68a39731e3b158bd1d5c7f9d6b7bdfcf.camel@kernel.org>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Fri, 18 Dec 2026 08:00:11 +0530
-X-Gm-Features: Aa3M54rTpzhy9sP3KytaU-duhD4wLN4jsK4EEwDnk3IADk1OzvWcjLP8kUD22DY
-Message-ID: <CADq=QSyHnrME0pEVLsdWsPKo19khfwYU0xmz7NzRL7O7NtSU5g@mail.gmail.com>
-Subject: Re: [PATCH net v4] net/rds: do not leave ic->i_cm_id pointing at a
- freed cm_id
-To: Allison Henderson <achender@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, 
-	Simon Horman <horms@kernel.org>, rds-devel@oss.oracle.com, 
-	Santosh Shilimkar <ssantosh@kernel.org>, Avinash Repaka <avinash.repaka@oracle.com>, 
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>, 
-	"piyus@presceralabs.ai" <piyus@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 02:49:14 +0000
 
-Hi Allison,
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] RDMA/hns: hns_roce_flush_drain_wr() races with active CQ poll
+  causing UAF
+- [High] RDMA/hns: sw_comp() ignores is_drained causing UAF and tail
+  wraparound
+- [High] RDMA/hns: software drain flush releases DMA buffers while HW QP
+  is active
+- [Medium] RDMA/hns: repeated drain QP stalls 60s per queue when
+  is_drained is set
+- [Medium] RDMA/hns: clear_qp() never resets wq->is_drained on QP reset
+  and reuse
+- [Medium] RDMA/hns: unlocked wq->head/wrid read in
+  hns_roce_flush_drain_wr()
+- [Medium] RDMA/hns: unbounded retry loop in hns_roce_v2_poll_one()
+  under CQ lock
+- [Low] RDMA/hns: unbatched per-WQE CQ lock loop in
+  hns_roce_flush_drain_wr()
+--
 
-Thanks for pointing us to the UEK fix.  We=E2=80=99ve sent v5 based on it:
-https://lore.kernel.org/r/20261218020425.3353819-1-piyus@presceralabs.ai/
+commit fe7dac25c229e393a18f7c0eea49b5e4d961ffe4
+Author: Junxian Huang <huangjunxian6@hisilicon.com>
 
-The shutdown now waits for any RDMA map that is still running, and new
-ones back off once the connection is going down, so they never touch a
-freed QP.  We also added your suggestion to check the MR state first
-in rds_ib_post_inv(). We dropped the other changes from v4, but can
-send the RDS-local ones separately if you still want them.
+RDMA/hns: Fix hung task in drain QP flow
 
-(I've moved to piyus@presceralabs.ai from piyus@iiitd.ac.in.)
+This patch replaces the unbounded wait_for_completion() in the HNS v2 drain
+QP flow with a 60-second timeout and adds a software flush fallback
+(hns_roce_flush_drain_wr()) on timeouts and drain error paths.  It also
+marks drained work queues with wq->is_drained so hns_roce_v2_poll_one()
+skips late hardware CQEs.
 
-Thanks,
-Piyus
+> diff --git a/drivers/infiniband/hw/hns/hns_roce_device.h b/drivers/infini=
+band/hw/hns/hns_roce_device.h
+> index 5890ee69247c2..6f3b3460ae2ea 100644
+> --- a/drivers/infiniband/hw/hns/hns_roce_device.h
+> +++ b/drivers/infiniband/hw/hns/hns_roce_device.h
+> @@ -357,6 +357,7 @@ struct hns_roce_wq {
+>  	u32		tail;
+>  	void __iomem	*db_reg;
+>  	u32		ext_sge_cnt;
+> +	bool is_drained;
+>  };
 
-On Mon, Dec 14, 2026 at 11:38=E2=80=AFAM Allison Henderson <achender@kernel=
-.org> wrote:
->
-> On Tue, 2026-12-08 at 21:54 +0530, Piyus Kedia wrote:
-> > rds_ib_conn_path_shutdown() frees the connection's rdma_cm_id and clear=
-s
-> > ic->i_cm_id only afterwards, so in between the field points at freed
-> > memory.  rds_ib_get_mr(), rds_ib_post_reg_frmr() and rds_ib_post_inv()
-> > read it with nothing that excludes the teardown, and rds_ib_post_inv()'=
-s
-> > NULL test does not catch a dangling pointer:
-> >
-> >   BUG: KASAN: slab-use-after-free in rds_ib_unreg_frmr+0x119/0x860
-> >   Read of size 8 at addr ffff888022d67010
-> >    rds_ib_flush_mr_pool+0x685/0x9f0
-> >    rds_ib_flush_mrs+0x57/0xc0
-> >    rds_release+0xc9/0x220
-> >
-> > Clearing it before the free is not enough on its own: the CM event
-> > handler tells rdma_cm whether to destroy the id by comparing it with
-> > ic->i_cm_id, so a handler running during the teardown would see it
-> > cleared and have rdma_cm destroy the id the teardown destroys too.  Add
-> > rdma_destroy_id_and_clear(), which clears the caller's pointer under th=
-e
-> > id's handler_mutex, in the same hold that stops further callbacks, and =
-use
-> > it wherever RDS destroys ic->i_cm_id.  The FRMR readers take one
-> > READ_ONCE() snapshot, rds_ib_post_reg_frmr() gets the NULL test and
-> > returns -ENODEV like rds_ib_get_mr(), and a new cm_id is published only
-> > after its IS_ERR() test.
-> >
-> > This does not serialise the two sides: a reader that has already loaded=
- a
-> > non-NULL pointer can still be preempted before using it.  Closing that
-> > would mean giving the registration path the exclusion the other users o=
-f
-> > ic->i_cm_id have, which is a larger change than this one.
-> >
-> > This was found with syzkaller driven by an AI agent; the fix and this
-> > changelog were drafted with Claude Code and reviewed and tested by us.
-> >
-> > Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registr=
-ation mode")
-> > Cc: stable@vger.kernel.org
-> > Suggested-by: Allison Henderson <achender@kernel.org>
-> > Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
-> > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> > Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-> > ---
-> > v4: the Sashiko review of v3 - a CM handler running during the teardown
-> > could see ic->i_cm_id cleared and have rdma_cm destroy the id twice.  I=
-t
-> > is now cleared by a new rdma_destroy_id_and_clear(), under the id's
-> > handler_mutex.  One patch for now; I can split out the rdma_cm part.
-> > v3: https://lore.kernel.org/r/20261207121006.2416725-1-piyus@iiitd.ac.i=
-n/
-> > Tested with KASAN and lockdep on rxe: with debug-only delays forcing th=
-e
-> > review's sequence, v3 hit KASAN in _destroy_id() in 2 of 2 runs and v4 =
-in
-> > 0 of 2; v4 also ran the v1 reproducer's 600 s connection-drop loop clea=
-n.
-> >
-> >  drivers/infiniband/core/cma.c | 11 ++++++++++
-> >  include/rdma/rdma_cm.h        | 14 +++++++++++++
-> >  net/rds/ib_cm.c               | 39 ++++++++++++++++++++++-------------
-> >  net/rds/ib_frmr.c             | 20 ++++++++++++++++--
-> >  net/rds/ib_rdma.c             |  7 ++++++-
-> >  5 files changed, 74 insertions(+), 17 deletions(-)
-> >
-> > diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cm=
-a.c
-> > index 337a49d1acf7..d3ced8c4e823 100644
-> > --- a/drivers/infiniband/core/cma.c
-> > +++ b/drivers/infiniband/core/cma.c
-> > @@ -2126,6 +2126,17 @@ void rdma_destroy_id(struct rdma_cm_id *id)
-> >  }
-> >  EXPORT_SYMBOL(rdma_destroy_id);
-> >
-> > +void rdma_destroy_id_and_clear(struct rdma_cm_id **idp)
-> > +{
-> > +     struct rdma_id_private *id_priv =3D
-> > +             container_of(*idp, struct rdma_id_private, id);
-> > +
-> > +     mutex_lock(&id_priv->handler_mutex);
-> > +     WRITE_ONCE(*idp, NULL);
-> > +     destroy_id_handler_unlock(id_priv);
-> > +}
-> > +EXPORT_SYMBOL(rdma_destroy_id_and_clear);
-> > +
->
-> Hi Piyus,
->
-> Thanks for sticking with this.  I missed that clearing ic->i_cm_id
-> before rdma_destroy_id() breaks the ownership check in
-> rds_ib_cm_initiate_connect().  The new helper does fix that, but I'd
-> rather RDS not need a special rdma_destroy_id() variant in the RDMA
-> core, and I think the exclusion work makes the reorder unnecessary
-> anyway.
->
-> If you're still working on the map pending gate for the registration
-> side, I think the invalidate side then only needs a small change in
-> rds_ib_post_inv(): test fr_state before loading ic->i_cm_id instead of
-> after.  Shutdown waits for i_fastreg_inuse_count to reach zero before
-> it destroys anything, so an MR that is still FRMR_IS_INUSE should mean
-> the cm_id is still live, and one that isn't never needs to look at it.
-> I haven't tested that, but your forced-delay setup should be able to
-> confirm it.
->
-> That would shrink this patch down to the RDS-local changes: publishing
-> the cm_id only after the IS_ERR() check in rds_ib_conn_path_connect(),
-> and the checks in rds_ib_get_mr() and rds_ib_post_reg_frmr(), which I
-> think are worth having either way.  The KASAN trace and the
-> Fixes/stable tags would then go with the patches that close the race.
->
-> Thanks!
-> Allison
->
-> pw-bot: cr
->
-> >  static int cma_rep_recv(struct rdma_id_private *id_priv)
-> >  {
-> >       int ret;
-> > diff --git a/include/rdma/rdma_cm.h b/include/rdma/rdma_cm.h
-> > index d639ff889e64..346c7b9b86fc 100644
-> > --- a/include/rdma/rdma_cm.h
-> > +++ b/include/rdma/rdma_cm.h
-> > @@ -168,6 +168,20 @@ struct rdma_cm_id *rdma_create_user_id(rdma_cm_eve=
-nt_handler event_handler,
-> >    */
-> >  void rdma_destroy_id(struct rdma_cm_id *id);
-> >
-> > +/**
-> > + * rdma_destroy_id_and_clear - Destroys an RDMA identifier and clears =
-the
-> > + *   caller's pointer to it.
-> > + *
-> > + * @idp: Where the caller keeps the identifier.
-> > + *
-> > + * *idp is set to NULL under the identifier's handler lock, in the sam=
-e
-> > + * critical section that stops further event callbacks: an event handl=
-er for
-> > + * the identifier has either returned before the pointer is cleared or=
- is
-> > + * not called again.  Code that reads *idp without a lock sees NULL fr=
-om then
-> > + * on rather than a pointer to freed memory.
-> > + */
-> > +void rdma_destroy_id_and_clear(struct rdma_cm_id **idp);
-> > +
-> >  /**
-> >   * rdma_restrict_node_type - Restrict an RDMA identifier to specific
-> >   *   RDMA device node type.
-> > diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> > index 16bfeaaf3b97..8ed802aaa463 100644
-> > --- a/net/rds/ib_cm.c
-> > +++ b/net/rds/ib_cm.c
-> > @@ -901,7 +901,7 @@ int rds_ib_cm_handle_connect(struct rdma_cm_id *cm_=
-id,
-> >       BUG_ON(cm_id->context);
-> >       BUG_ON(ic->i_cm_id);
-> >
-> > -     ic->i_cm_id =3D cm_id;
-> > +     WRITE_ONCE(ic->i_cm_id, cm_id);
-> >       cm_id->context =3D conn;
-> >
-> >       /* We got halfway through setting up the ib_connection, if we
-> > @@ -978,6 +978,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *=
-cp)
-> >       struct sockaddr_storage src, dest;
-> >       rdma_cm_event_handler handler;
-> >       struct rds_ib_connection *ic;
-> > +     struct rdma_cm_id *cm_id;
-> >       int ret;
-> >
-> >       ic =3D conn->c_transport_data;
-> > @@ -990,24 +991,27 @@ int rds_ib_conn_path_connect(struct rds_conn_path=
- *cp)
-> >       else
-> >  #endif
-> >               handler =3D rds_rdma_cm_event_handler;
-> > -     ic->i_cm_id =3D rdma_create_id(&init_net, handler, conn,
-> > -                                  RDMA_PS_TCP, IB_QPT_RC);
-> > -     if (IS_ERR(ic->i_cm_id)) {
-> > -             ret =3D PTR_ERR(ic->i_cm_id);
-> > -             ic->i_cm_id =3D NULL;
-> > +     cm_id =3D rdma_create_id(&init_net, handler, conn,
-> > +                            RDMA_PS_TCP, IB_QPT_RC);
-> > +     if (IS_ERR(cm_id)) {
-> > +             ret =3D PTR_ERR(cm_id);
-> >               rdsdebug("rdma_create_id() failed: %d\n", ret);
-> >               goto out;
-> >       }
-> > +     /* Publish only a valid cm_id: the FRMR paths in ib_rdma.c and
-> > +      * ib_frmr.c read ic->i_cm_id without a lock and test it for NULL
-> > +      * only, so they must never see an error pointer.
-> > +      */
-> > +     WRITE_ONCE(ic->i_cm_id, cm_id);
-> >
-> >       /* rds_ib_laddr_check() only vouched for the local address being
-> >        * on an IB device; the address resolution below picks the device
-> >        * on its own, so restrict it to the same kind.
-> >        */
-> > -     ret =3D rdma_restrict_node_type(ic->i_cm_id, RDMA_NODE_IB_CA);
-> > +     ret =3D rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
-> >       if (ret) {
-> >               rdsdebug("rdma_restrict_node_type() failed: %d\n", ret);
-> > -             rdma_destroy_id(ic->i_cm_id);
-> > -             ic->i_cm_id =3D NULL;
-> > +             rdma_destroy_id_and_clear(&ic->i_cm_id);
-> >               goto out;
-> >       }
-> >
-> > @@ -1045,10 +1049,9 @@ int rds_ib_conn_path_connect(struct rds_conn_pat=
-h *cp)
-> >                               (struct sockaddr *)&dest,
-> >                               RDS_RDMA_RESOLVE_TIMEOUT_MS);
-> >       if (ret) {
-> > -             rdsdebug("addr resolve failed for cm id %p: %d\n", ic->i_=
-cm_id,
-> > +             rdsdebug("addr resolve failed for cm id %p: %d\n", cm_id,
-> >                        ret);
-> > -             rdma_destroy_id(ic->i_cm_id);
-> > -             ic->i_cm_id =3D NULL;
-> > +             rdma_destroy_id_and_clear(&ic->i_cm_id);
-> >       }
-> >
-> >  out:
-> > @@ -1178,7 +1181,16 @@ void rds_ib_conn_path_shutdown(struct rds_conn_p=
-ath *cp)
-> >               if (ic->i_recvs)
-> >                       rds_ib_recv_clear_ring(ic);
-> >
-> > -             rdma_destroy_id(ic->i_cm_id);
-> > +             /* Clear the pointer before freeing what it points at, so=
- a
-> > +              * reader that loads it from here on sees NULL instead of=
- a
-> > +              * dangling pointer.  rds_ib_get_mr(), rds_ib_post_reg_fr=
-mr()
-> > +              * and rds_ib_post_inv() read ic->i_cm_id without holding
-> > +              * anything that excludes this teardown, so a reader that
-> > +              * loaded it just before can still use it after the free.
-> > +              * The CM event handler sees no change: for this id it ru=
-ns
-> > +              * entirely before the clear or not at all.
-> > +              */
-> > +             rdma_destroy_id_and_clear(&ic->i_cm_id);
-> >
-> >               /*
-> >                * Move connection back to the nodev list.
-> > @@ -1186,7 +1198,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pa=
-th *cp)
-> >               if (ic->rds_ibdev)
-> >                       rds_ib_remove_conn(ic->rds_ibdev, conn);
-> >
-> > -             ic->i_cm_id =3D NULL;
-> >               ic->i_pd =3D NULL;
-> >               ic->i_send_cq =3D NULL;
-> >               ic->i_recv_cq =3D NULL;
-> > diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> > index 8397aa4a17ac..358916c07c9c 100644
-> > --- a/net/rds/ib_frmr.c
-> > +++ b/net/rds/ib_frmr.c
-> > @@ -123,6 +123,7 @@ static void rds_ib_free_frmr(struct rds_ib_mr *ibmr=
-, bool drop)
-> >  static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
-> >  {
-> >       struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
-> > +     struct rdma_cm_id *i_cm_id;
-> >       struct ib_reg_wr reg_wr;
-> >       int ret, off =3D 0;
-> >
-> > @@ -164,7 +165,22 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *=
-ibmr)
-> >                       IB_ACCESS_REMOTE_WRITE;
-> >       reg_wr.wr.send_flags =3D IB_SEND_SIGNALED;
-> >
-> > -     ret =3D ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
-> > +     /* Test it the way rds_ib_post_inv() does.  This catches a teardo=
-wn
-> > +      * that has already cleared ic->i_cm_id; it does not exclude one =
-in
-> > +      * progress, which can still destroy the QP or the cm_id under th=
-is
-> > +      * post.  -ENODEV is what rds_ib_get_mr() reports for the same
-> > +      * condition, and __rds_rdma_map() turns that into
-> > +      * rds_conn_connect_if_down() and rds_sendmsg() into -EAGAIN, so =
-the
-> > +      * caller retries once the connection is back.
-> > +      */
-> > +     i_cm_id =3D READ_ONCE(ibmr->ic->i_cm_id);
-> > +     if (!i_cm_id || !i_cm_id->qp) {
-> > +             rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_ST=
-ALE);
-> > +             ret =3D -ENODEV;
-> > +             goto out_inc;
-> > +     }
-> > +
-> > +     ret =3D ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
-> >       if (unlikely(ret)) {
-> >               /* Failure here can be because of -ENOMEM as well */
-> >               rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_ST=
-ALE);
-> > @@ -270,7 +286,7 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
-> >  {
-> >       struct ib_send_wr *s_wr;
-> >       struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
-> > -     struct rdma_cm_id *i_cm_id =3D ibmr->ic->i_cm_id;
-> > +     struct rdma_cm_id *i_cm_id =3D READ_ONCE(ibmr->ic->i_cm_id);
-> >       int ret =3D -EINVAL;
-> >
-> >       if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-> > diff --git a/net/rds/ib_rdma.c b/net/rds/ib_rdma.c
-> > index db7e92e7bd29..b85486734a4b 100644
-> > --- a/net/rds/ib_rdma.c
-> > +++ b/net/rds/ib_rdma.c
-> > @@ -549,6 +549,7 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigne=
-d long nents,
-> >       struct rds_ib_device *rds_ibdev;
-> >       struct rds_ib_mr *ibmr =3D NULL;
-> >       struct rds_ib_connection *ic =3D NULL;
-> > +     struct rdma_cm_id *i_cm_id;
-> >       int ret;
-> >
-> >       rds_ibdev =3D rds_ib_get_device(rs->rs_bound_addr.s6_addr32[3]);
-> > @@ -604,7 +605,11 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsign=
-ed long nents,
-> >
-> >       if (conn) {
-> >               ic =3D conn->c_transport_data;
-> > -             if (!ic || !ic->i_cm_id || !ic->i_cm_id->qp) {
-> > +             /* One snapshot: the teardown can clear ic->i_cm_id betwe=
-en
-> > +              * two loads of it.
-> > +              */
-> > +             i_cm_id =3D ic ? READ_ONCE(ic->i_cm_id) : NULL;
-> > +             if (!i_cm_id || !i_cm_id->qp) {
-> >                       ret =3D -ENODEV;
-> >                       goto out;
-> >               }
->
+[Severity: Medium]
+Is wq->is_drained ever cleared back to false when a QP is reset and reused?
+
+clear_qp() resets rq.head, rq.tail, sq.head, and sq.tail to 0 when a kernel
+QP transitions to IB_QPS_RESET, and modify_qp_reset_to_init() does not clear
+is_drained either.  If a QP has is_drained set (for example, by calling
+ib_drain_qp() while in IB_QPS_RESET, where ib_modify_qp() to IB_QPS_ERR
+returns -EINVAL and enters hns_roce_flush_drain_wr()) and is later brought
+back to RTS, hns_roce_v2_poll_one() will drop every future hardware CQE,
+leaking posted WRs and stalling the queue.
+
+> diff --git a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c b/drivers/infinib=
+and/hw/hns/hns_roce_hw_v2.c
+> index a8f319a57f25a..a703256638e13 100644
+> --- a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
+> +++ b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
+> @@ -915,18 +915,67 @@ static void hns_roce_drain_qp_done(struct ib_cq *cq=
+, struct ib_wc *wc)
+>  	complete(&cqe->done);
+>  }
+> =20
+> +static void hns_roce_flush_drain_wr(struct ib_cq *ibcq,
+> +				    struct hns_roce_qp *hr_qp,
+> +				    struct hns_roce_wq *wq)
+> +{
+> +	struct hns_roce_cq *hr_cq =3D to_hr_cq(ibcq);
+> +	struct ib_wc wc =3D {};
+> +	unsigned long flags;
+> +	u32 head;
+> +
+> +	wc.status =3D IB_WC_WR_FLUSH_ERR;
+> +	wc.vendor_err =3D 0;
+> +	wc.qp =3D &hr_qp->ibqp;
+> +
+> +	spin_lock_irqsave(&hr_cq->lock, flags);
+> +	wq->is_drained =3D true;
+> +	head =3D wq->head;
+> +	spin_unlock_irqrestore(&hr_cq->lock, flags);
+
+[Severity: Medium]
+Can reading wq->head and wq->wrid[] without wq->lock race with concurrent
+WR posting?
+
+hns_roce_v2_post_send() and hns_roce_v2_post_recv() update wq->wrid[] and
+wq->head under wq->lock without hr_cq->lock or a write barrier.  Because
+CQ polling is not quiesced before hns_roce_flush_drain_wr(), an in-flight
+completion callback such as nvme_rdma_recv_done() -> nvme_rdma_post_recv()
+can still post concurrently.  On ARM64, this data race can observe the new
+wq->head before the wq->wrid[] store is visible (invoking cqe->done() on a
+stale pointer), or miss a newly posted WR whose CQE is then dropped because
+wq->is_drained is set.  Taking wq->lock before hr_cq->lock (matching
+hns_roce_wq_overflow()) would serialize this.
+
+> +
+> +	while (true) {
+> +		struct ib_cqe *cqe;
+> +
+> +		spin_lock_irqsave(&hr_cq->lock, flags);
+> +		if (wq->tail =3D=3D head) {
+> +			spin_unlock_irqrestore(&hr_cq->lock, flags);
+> +			return;
+> +		}
+> +		cqe =3D (struct ib_cqe *)wq->wrid[wq->tail & (wq->wqe_cnt - 1)];
+> +		wq->tail++;
+> +		spin_unlock_irqrestore(&hr_cq->lock, flags);
+
+[Severity: High]
+Does sw_comp() also need to check wq->is_drained?
+
+When __hns_roce_hw_v2_uninit_instance() sets hr_dev->state to
+HNS_ROCE_DEVICE_STATE_UNINIT and calls hns_roce_handle_device_err(),
+hns_roce_v2_poll_cq() routes polling to hns_roce_v2_sw_poll_cq() ->
+sw_comp(), which ignores wq->is_drained:
+
+CPU0                                CPU1
+__ib_process_cq()                   hns_roce_flush_drain_wr()
+                                      spin_lock_irqsave(&hr_cq->lock)
+                                      wq->is_drained =3D true
+                                      head =3D wq->head
+                                      ...
+                                      spin_unlock_irqrestore(&hr_cq->lock)
+                                      cqe0->done(ibcq, &wc)
+  hns_roce_v2_poll_cq()
+    spin_lock_irqsave(&hr_cq->lock)
+    sw_comp() // ignores is_drained
+      pops rdrain/sdrain into wcs[]
+      wq->tail =3D head
+    spin_unlock_irqrestore(&hr_cq->lock)
+                                      spin_lock_irqsave(&hr_cq->lock)
+                                      wq->tail =3D=3D head -> returns
+                                      hns_roce_v2_drain_rq() returns
+                                      // rdrain popped off stack
+  wc->wr_cqe->done(cq, wc)  <-- stack use-after-return
+
+This causes a stack use-after-return on rdrain/sdrain and a heap
+use-after-free once the ULP frees its ib_cqe and QP objects.  In addition,
+if wq->head advances after the snapshot and sw_comp() pushes wq->tail past
+head, the exact check wq->tail =3D=3D head misses and loops for ~2^32
+iterations, invoking cqe->done() on stale wrid[] entries.
+
+> +
+> +		if (cqe) {
+> +			wc.wr_cqe =3D cqe;
+> +			cqe->done(ibcq, &wc);
+> +		}
+> +	}
+> +}
+
+[Severity: Low]
+Does this loop need to acquire and release hr_cq->lock for every individual
+WQE?
+
+On a shared CQ, toggling IRQs and bouncing hr_cq->lock once per WQE
+(including NULL wrid slots) contends with healthy QPs sharing the CQ;
+pulling a small local batch per lock acquisition would avoid that overhead.
+
+[ ... ]
+
+> @@ -963,8 +1012,12 @@ static void handle_drain_completion(struct ib_cq *i=
+bcq,
+>  		ibcq->comp_handler(ibcq, ibcq->cq_context);
+> =20
+>  waiting_done:
+> -	if (ibcq->comp_handler)
+> -		wait_for_completion(&drain->done);
+> +	if (ibcq->comp_handler) {
+> +		if (!wait_for_completion_timeout(&drain->done, DRAIN_QP_TMO)) {
+> +			ibdev_err_ratelimited(&hr_dev->ib_dev, "Drain qp timeout!\n");
+> +			hns_roce_flush_drain_wr(ibcq, hr_qp, wq);
+> +		}
+> +	}
+>  }
+
+[Severity: High]
+Can hns_roce_flush_drain_wr() run while __ib_process_cq() is still invoking
+callbacks from cq->wc[]?
+
+Neither handle_drain_completion() on timeout nor the drain error paths
+quiesce active CQ polling (irq_poll_disable(&ibcq->iop) or
+cancel_work_sync(&ibcq->work)) before calling hns_roce_flush_drain_wr().
+__ib_process_cq() polls CQEs and advances wq->tail under hr_cq->lock, then
+releases hr_cq->lock before calling wc->wr_cqe->done():
+
+CPU0                                CPU1
+__ib_process_cq()                   handle_drain_completion()
+  __poll_cq()                         wait_for_completion_timeout() =3D=3D 0
+    spin_lock_irqsave(&hr_cq->lock)
+    polls ULP WRs + rdrain into wc[]
+    wq->tail =3D head
+    spin_unlock_irqrestore(&hr_cq->lock)
+                                      hns_roce_flush_drain_wr()
+                                        spin_lock_irqsave(&hr_cq->lock)
+                                        wq->is_drained =3D true
+                                        wq->tail =3D=3D head -> returns
+                                      hns_roce_v2_drain_rq() returns
+                                      // rdrain popped off stack
+                                      ULP frees QP and ib_cqe objects
+  wc->wr_cqe->done(cq, wc)  <-- stack use-after-return / heap use-after-free
+
+Even when wq->tail !=3D head, invoking cqe->done() in process context while
+__ib_process_cq() is still executing earlier entries in cq->wc[] breaks the
+single-threaded in-order per-CQ contract, causing concurrent/out-of-order
+callback corruption (such as corrupting buf->rb_sc_tail in
+rpcrdma_sendctx_put_locked() or racing on rdma->sc_pending_recvs-- in
+svc_rdma_wc_receive()).
+
+> @@ -983,6 +1036,7 @@ static void hns_roce_v2_drain_rq(struct ib_qp *ibqp)
+>  		ibdev_err_ratelimited(&hr_dev->ib_dev,
+>  				      "failed to modify qp during drain rq, ret =3D %d.\n",
+>  				      ret);
+> +		hns_roce_flush_drain_wr(cq, hr_qp, &hr_qp->rq);
+>  		return;
+>  	}
+
+[Severity: High]
+Is it safe to flush WRs in software here while the hardware QP may still be
+active?
+
+Kernel ULPs rely on ib_drain_qp() as the barrier guaranteeing hardware DMA
+has stopped before unmapping and freeing buffers.  While hr_dev->state <
+HNS_ROCE_DEVICE_STATE_RST_DOWN, calling hns_roce_flush_drain_wr() when
+ib_modify_qp(IB_QPS_ERR) fails (for example, -ENOMEM in
+hns_roce_v2_modify_qp()), when post_recv/post_send fails, or on a timeout
+during slow polling completes all WRs without transitioning the hardware QP
+to IB_QPS_RESET or quiescing in-flight DMA.  Skipping late CQEs in
+hns_roce_v2_poll_one() only suppresses software callbacks, leaving the HCA
+able to DMA into or out of freed ULP memory.
+
+[ ... ]
+
+> @@ -1040,10 +1096,11 @@ static void hns_roce_v2_drain_sq(struct ib_qp *ib=
+qp)
+>  		ibdev_err_ratelimited(&hr_dev->ib_dev,
+>  				      "failed to post send for drain sq, ret =3D %d.\n",
+>  				      ret);
+> +		hns_roce_flush_drain_wr(cq, hr_qp, &hr_qp->sq);
+>  		return;
+>  	}
+> =20
+> -	handle_drain_completion(cq, &sdrain, hr_dev);
+> +	handle_drain_completion(cq, &sdrain, hr_dev, hr_qp, &hr_qp->sq);
+>  }
+
+[Severity: Medium]
+What happens if a ULP calls ib_drain_qp() a second time on a QP whose
+wq->is_drained is already set?
+
+ULPs such as iSER call ib_drain_qp() more than once on the same QP
+(isert_wait_conn() and then isert_free_conn()).  Neither
+hns_roce_v2_drain_sq() nor hns_roce_v2_drain_rq() checks wq->is_drained
+before posting a new drain WR, so hns_roce_v2_poll_one() discards the
+hardware flush CQE for the new drain WR and handle_drain_completion() sleeps
+in TASK_UNINTERRUPTIBLE for the full 60-second DRAIN_QP_TMO per queue (120
+seconds total) even when hardware is healthy.
+
+[ ... ]
+
+> @@ -4228,6 +4285,7 @@ static int hns_roce_v2_poll_one(struct hns_roce_cq =
+*hr_cq,
+>  	u16 wqe_idx;
+>  	int ret;
+> =20
+> +retry:
+>  	cqe =3D get_sw_cqe_v2(hr_cq, hr_cq->cons_index);
+>  	if (!cqe)
+>  		return -EAGAIN;
+> @@ -4247,6 +4305,9 @@ static int hns_roce_v2_poll_one(struct hns_roce_cq =
+*hr_cq,
+> =20
+>  	is_send =3D !hr_reg_read(cqe, CQE_S_R);
+>  	if (is_send) {
+> +		if (unlikely(qp->sq.is_drained))
+> +			goto retry;
+> +
+>  		wq =3D &qp->sq;
+
+[Severity: Medium]
+Can this retry loop hold hr_cq->lock with IRQs disabled for an unbounded
+number of CQEs?
+
+hns_roce_v2_poll_cq() relies on num_entries (such as IB_POLL_BATCH, 16) to
+bound work per call, but jumping back to retry neither accounts for skipped
+CQEs nor drops hr_cq->lock.  On a deep or shared CQ (such as 4096 entries
+from ib_cq_pool_get()), a burst of late hardware CQEs for a drained QP will
+spin inside hns_roce_v2_poll_one() with IRQs disabled, starving healthy QPs
+sharing the CQ and risking softlockups.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218022341.2029=
+344-1-huangjunxian6@hisilicon.com?part=3D1
