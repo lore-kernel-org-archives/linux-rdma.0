@@ -1,106 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797600977;
-	b=FanWTbejEwHzBSIf5hLt2FJ9o6NdZOTA0fVtn1BLwfrWlLcsXOQEyYv+8/yvfr4T8jBb
-	 Shw2YcL0miyfzItBBnRc445FpojkpIBvKiElDfvpNsNwrlPNTyqN8gMlJ7jj26jCp+JKu
-	 P3DORx5KBLofgWjPHBH1+rmZ3AiqELdF+G3M+Ois/eM6mP01+4sZSmOrv02gO2ECi5dZv
-	 DBzNvsWeKLkuT8Ue20lBts8W3+PFqCPatrzMT3KAMBwHoD1s06aIQ5b5EoDdt/Y7NWm8I
-	 5yNweNlLLrkTqbvOc5GyCmyKfCFBeNrhZL1NmJ4Qt9foUH+a14nk9uo6LdljG4DYOfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600977;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nxEZBiu/riOBSIBUA1hfoVNP78XyS/shjtLYBIg2RxI=;
-	b=U6f1A/ppJlMB3XnVDoxh9QbIybgpjzx4y/w9EH2VFlKEpodwhdIgCEUMkcQJ0DpJXUc6
-	 jvvHdE0In6vRX8mu29Q+P2obF8tgsHGWyGsCmdybJAx5HsZiD3G6pMuNrl1ZtsMUwdFxC
-	 fsiE4b7/glVTeeqYHhvrKQvDHoC7Vq/Va83FmTxYAEvrd6ol7aPNsItixZg6M8NAHLJGl
-	 ITXVNIkuiQ+M5rsxqnSOabirZwVEoSDec4dDIvz6fEkq/Id5z/PC0d17UNkLlDt2+jeal
-	 nRRC5oSjL+L2biJwEYaDuW0pwhJHYIisagcv+1OH2IBhn1demxsviOhtTW1Psr3nxqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=asZioyRw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.32
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010032.outbound.protection.outlook.com [52.101.61.32])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797601189;
+	b=IRgOJNyAva+QAvvRB4eLcrVcC67yc1jlxmF10tfbzdexnKzoaE3PGP2tsGc6rVhGZqaz
+	 WWRTd0e4Sjv+hup10sl0jQQeenwXwIjD6/qtnU57LbQ5A5NJPbwaay/AdKj0KlwTnNGiU
+	 HI/8RuaaiboTALjI/nCxA7Nni3UkO9vYTLduXNa8qpCXuCLTu0NW59kusJa+EUdIpRCJX
+	 4JB0FisRfhb6RVWn2/ALOxx1Q/gOf0ukHMz9akBEccZEiMsT0bVR2ctC9Tk1sCdEhxQIm
+	 pyx+nbPlZCzKml/ATn64T7RuNe2MF31Gf8xw8G9GRy04WcPR5LxNOE6xN4HXr4OEIxw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601189;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Lt6Bq8cksi6KyRxwSDvb1MYP/FJkw/EUI1cUvfXoq9w=;
+	b=5FKViCxzaQzonGnT6U9lmB5BuWIFt8D+n6Rq1aYYlthcfrkSZt0XhFGWGYG49GINwq8F
+	 8R5UDR2ppmRW9tz2OarQ/fgp/TL4wPbd93nTWfeT/e5RpKl2R2wlevp4Zyo/vU4X+Yi1q
+	 5mikJD97XMBsKvCj9cF5QzXefUEo/f+gfSdeULAQhAsNvQgcDTj/pJSB+E5PDG+ZFQbYH
+	 cGAa7qN7GbhzN39GtcdB7po+PKd9QztZ5ra2Gt7Z0DcjO78DBaFpfSIPZOpZWlhoiFSpz
+	 VXDNUAGzZ9aUikikA9wsm2UBptj0PTaEudzZUhm+6dd8oGvL8fuf4lnLIm7mpHjSHmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp3Lwl8k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1569606A32D;
-	Fri, 18 Dec 2026 13:36:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1569606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0935606A32D;
+	Fri, 18 Dec 2026 13:39:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=asZioyRw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mvsSfDQbdDlJKcSyJm8on+mvWodtyamYSnQ8giSTBj9CpCZ+Pmny02e2u6OnUA3eYjma13w0I25GddEcKFit6HrghLy8zsiCEqYjFv82vvvHf/7UvLG8qXV/ANbPiD6czn5ARIgUVdu6dAjGe3SPcVDon12pZDH2gy141vuTSVNy2vftC1qoBL/UQ4oVbBCQQ1daafTH0g03vFrTM5TqOWPA0cRN5JyLvgEwLhlz5NnAvdSBQ10OXy53ZucxeNn/hwL3cdNA2piU1gsffvOOR266kmj+qJKc1mXBfztcrcRy7ghmFtGh8tDyL7JXRtifwYGEGb287kpagUu/87KLjA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nxEZBiu/riOBSIBUA1hfoVNP78XyS/shjtLYBIg2RxI=;
- b=Oi3b+EijZ3U46bfzkeu68quVcZooNK2E6IGAdO1ZM3zsRlytBs98EOh16jckOyIA/sWviACseO96XhMCv8ZkR7MqESKjKQ+Q8NE9BdXjZQ55izF0GSp5os/OhgKH02/EtSML82P7+dyRMWuOy7LL0zbvhhxlHMDugrXsMK5zudqcT9viTQz7qHRnSfkvQhVscwnYPBfRGBrmoBypv3KTHl/eQYLct+ATjbEL6ILWw9kKi8aKricu17z4ZcvgyMa24Vio5unaASUCwE3Z/SQ+llM8PFJOvyOSTfblDIBvsVIHdt0F+mzyufdiphHNVMQ8jaA/JVQ9GScXBz0iVnfX+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nxEZBiu/riOBSIBUA1hfoVNP78XyS/shjtLYBIg2RxI=;
- b=asZioyRwv5YOqdod7oTHlBvZwHqHeIR25grVIruX+Jz7RuaAgbTz4jY+EBjzGR+AGn3nR5BRSiFjTc9ZeM/pJU1t8cbI6IcD26FchmkwbWrfmmPIdd4HCopMHsz1nlSKd5wlSVw8nRP2lAGCe6aMaCE6lTokn9Fwss46E1rjZDOJm0T8rVWj5jPzi/5GCzvSBbGutWop2YNwGHLpVPiOAcRVGMMpojROHzBN8Y9BPBoHYY1KzApb3FLCgLPAn03kmAwFIThI2+oAbvMi4+o86Igc+gJ69e9xyJ+pHaSIOeESCLv3/B3pdQMAMY4OxxvMiVS8KiHZfyERYlOgQsa+cw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by CH9PR12MB721654.namprd12.prod.outlook.com
- (2603:10b6:610:339::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 13:36:12 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%4]) with mapi id 15.21.0688.018; Fri, 18 Dec 2026
- 13:36:12 +0000
-Message-ID: <d3e12dd4-6a6c-4e07-b818-73a8ef949f17@nvidia.com>
-Date: Fri, 18 Dec 2026 21:36:00 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 6/7] net/mlx5e: TC, match the GTP-U TEID in
- NIC flows
-To: Alexandre Cassen <acassen@corp.free.fr>,
- Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261217100953.1155893-1-acassen@corp.free.fr>
- <20261217100953.1155893-7-acassen@corp.free.fr>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <20261217100953.1155893-7-acassen@corp.free.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI2PR06CA0001.apcprd06.prod.outlook.com
- (2603:1096:4:186::21) To SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp3Lwl8k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956671F000DB;
+	Fri, 18 Dec 2026 13:39:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797601189;
+	bh=Lt6Bq8cksi6KyRxwSDvb1MYP/FJkw/EUI1cUvfXoq9w=;
+	h=From:To:Cc:Subject:Date;
+	b=Cp3Lwl8kJ1Z+55JFmcciiQrvQQhhEVXJpPky6+Eskk5YmSWN9GP1gqRwo1VbiTtyi
+	 znS2rYJrxlXDqsISV2PcguivyxLual3L6UvgGM2aILC8y/9DfYyBh2tla5Nu+W/Ask
+	 H9cwfQLDWKpCK5HGjRxR94Fk0cq8HtsFL3RyFp0YwH2lraoeoPQCaCgPc1BW1sGSi1
+	 S2fGaN1A7LA3tJfDVxJOghwUO+Sl1BBmLkFlYQ8hHus9RQTGLw9ItVVwUJ9cvTxS0D
+	 YcFgAYh96khhNnPXj+ImITqDhmaMYk/h2P4DqAvYzMdU14N1G7fvYZiODsqekuHY4l
+	 kwLN5ejBt7z/g==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: Stuart Clark <stuclar@meta.com>,
+	Richard Patel <ripatel@wii.dev>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Mina Almasry <almasrymina@google.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	kernel-team@meta.com,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
+	David Wei <dw@davidwei.uk>,
+	Tao Cui <cuitao@kylinos.cn>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net-next v3 00/15] xsk: Return UMEM chunks explicitly
+Date: Fri, 18 Dec 2026 14:38:25 +0100
+Message-ID: <20261218133846.1145413-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -110,158 +102,152 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|CH9PR12MB721654:EE_
-X-MS-Office365-Filtering-Correlation-Id: ac6a3123-1eb0-46b1-ec73-08df5d0be180
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|11063799006|4143699003|56012099006|3023799007|22082099003|18002099003|261102123227099003|261021121427099003|261021135927099003|261009223027099003|10067099003|41080700001|15866825006;
-X-Microsoft-Antispam-Message-Info:
-	4dBlMJc8WPPP2o6Fe5gb4dRSwzuy7olB45fncdJt/0EMyO0avldxI2d4s3Ss0f7E4qX11Yr8gqbVa8/y6XxviCZsvH3o9ShZpgikamWUR4JE03ecd9nuKF7uW08YIWJnXTcc1G3qPuJwGTQDzf9d5elf7G0pG9RFt7YyzS6xWlHzlP4N1r8eb2BFzuhIUYTE1bKSWcbBUnBlyYIABDTFxitg8/+folsTSOgfeCtH2B2gCRURXo4L3cd4/d5C9kw/MStaq5Mdi1OguiWUfqehMiT/oIxwa0e8BX3M36jkZKnf/3XWROYGZsArDy3wQZQDUv4FZZU85SJK4KY53Tl/Ey5IJlGtaaXYtuFCN0+xiCaR2w2g/KrkVGZI8iBbUs82l2R4Hrj57wR/y0hjy4cKO6wyBbCXpNgR6tbu2DOMojF5yF3dUHD8WIiRt07r3ZNI3jEUASJo9/xnPUwRJQrWQuDqbhh5yRrS2Cur/HT038XDxaFrBnTZIW3PPzIk0EmBW7wm2/vQR3BiievoQjBpoj6gWUu+7LPF2rJaw12IqPqrbSRCDaCPh+9Gr0fZyNeQOcTjskL4ud0moAZrZCuhIcdXrfovVW/0Cn5azKZtAnMxOp3hk7T9/dQ+ItWmqK2HQpDQ5OCJRSySwk7zsjnwb8gnnV3zG39MDx8Oqv6ECTXb3TMNQJi6c2zIdM6tVhA/bVZb4qwhYbruUdt8VKmcDLtfGBNbANS2jRAvcHwCbvztXe1eG9PvSEkfHnSsR8cP
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(56012099006)(3023799007)(22082099003)(18002099003)(261102123227099003)(261021121427099003)(261021135927099003)(261009223027099003)(10067099003)(41080700001)(15866825006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RWZzcjdBTFpjQXovWkpISys4OE9VR0hxM3ZzZFpNdHloMjc4S0MxUmVlYWR6?=
- =?utf-8?B?ZWE5VWFNdVgydmZqVzdrODhwQnpCZWNVY1lmNWQzSnd2Z3hBSjlKcFIyR2FJ?=
- =?utf-8?B?OGhOaklkYUp4T0loK0NEUnBzZGlwaTc1YkNFR3NpMFlzbHhWaWtjbCtaT3lP?=
- =?utf-8?B?NkpiQmcrMVBzcUYrb3o1OHJ5S0hwbWx1T09hOWFPVjlxd2pBOWpWeU5qSHVQ?=
- =?utf-8?B?ZEx4TVg2dFlLcnIyZytGeEN1WUo1Vy9sNkJ5bjM5V0FiM1JOeVFnSFhLNWlV?=
- =?utf-8?B?SS9WRzVOVWtWcXNPb0pqQy9rNzdYWlU3SFpMdk9PL0ZZMDFJOTdxbHg3Yk1r?=
- =?utf-8?B?WStDc1dZYWRZZWVNM1VHdWc2TXVRSlltdjE2aGl0dGJKY1VRNExHQkVjQml5?=
- =?utf-8?B?NkVHdHRFY1FJRVJFbHR2WFU0Skp1OGs2NWhNalpGVXNkWmwxc2JIOWZYZEh6?=
- =?utf-8?B?U2VjUkowMURUU1dXRStpcUM2VkUxSG9BYndGZjhvUDVXNTNPZ3g0QmxqR0Q3?=
- =?utf-8?B?dE1BRml2R2pkZFdCMTZBbDVzakxHczFLVklCUmx1WmVLZ2dxVTBJL0JyNFNh?=
- =?utf-8?B?VVJKQWN2cWNMQUwyMDhTQWxUVmkrc0VPbjIySjliQmFFRS8xQVFyOHN0azI1?=
- =?utf-8?B?cHplMlFlRTJ5T0hZcFhxc2RHSWxPM05HSFRadVFwUkFtS0dreGNxZ0xleFMw?=
- =?utf-8?B?aGpQbDlyQWZVdUY2UHhmSWFQNG8rV0dHVVZKNWk0aGZVT2pBNCt2VERqTjM1?=
- =?utf-8?B?SUpXZk5BeGQ3Nkc4SjEwUCt1a2pONnhRd2pmTkRvQzJGK0NWeVNyYmlpdSt4?=
- =?utf-8?B?L0NGNHhUamswSk05UGdaMG1VMUtoNjRFTGxrbGhsZmNobjNxVEtRc0JmU3NR?=
- =?utf-8?B?ejBZN3FoMUhadUFNTFhsUWZiNjRWNXM2Q0xzMlMvTitNeWZzSm52dENUZk9u?=
- =?utf-8?B?a0x1YlA5bmphejRvUGpKZ1hUQitKcXVKdklmak5ZSzkwWW13bmlZdm1SWisy?=
- =?utf-8?B?dWxzOWMzc3U3YSs2U3A3UEVZeU0ydktDaWJhdEtYUWRwcFBYZGp3OEo1MnBz?=
- =?utf-8?B?SkNDVjNSalc1eXp2RWloYU5WNXREcHJuZ21YK2ROMGRSU0YwL1lSZGpudms3?=
- =?utf-8?B?RkJ5MnJySGVONytRRmJZWVlob0tKRE9reVA2ZHJkaFJwSDRsd1h3VGVlQkg4?=
- =?utf-8?B?M0FFeW5lSEhGRTBwY3VXQStVem9NNVBpZUR5QnVXa2ovTEVPZ2hmNWdOekJn?=
- =?utf-8?B?ZzRrWC92azZUa1BqOUlPZXBaL3laSS82ZTVuVEFSbFVHUHg0YjJOQktOWkVX?=
- =?utf-8?B?M2NoczYxRGgxd2FZT1pWcjVJdERoaEp1Z091a3NmZzM2ZTUyQTBOc3QyS0h6?=
- =?utf-8?B?VTFheVBFRDB3VVRVTVl0eFljTFQ4RDhSa1MrZ1dJMDFlaXRJektrQ29Pemt1?=
- =?utf-8?B?TkZIQ1VPSUx3RjhPRXdTaCtTbi9DYm1iQ0R1THJaOEJmaStvWDQzT1ZkOTJk?=
- =?utf-8?B?bGR3WmFHSTliNGMzSXkzR01qOW1iZERzTUlBelFpalBzSFJHeFZoUUw5ZDZr?=
- =?utf-8?B?aHFJUTBDMlZqYk1yYnh4ODhHaSs3bjBzdW1idFBGZGFJK2d0M1RZNnlHcUZ2?=
- =?utf-8?B?RHRwTXVlZDhabnRLN1J3QVJLbUtmalM5WG5zbkN2dU9SVUVTRlBKOUZuT3dP?=
- =?utf-8?B?bjlrd3pxOTRYTmppclRsb1Q5WlZ2WWlFRVVnaGdFRTQ2UFdONmo3MSt6QTdo?=
- =?utf-8?B?QkFFZ2VNOXhJZmtPdURVNDdZbDAyWHlJOXJZdm5jeDV0R0ZkZnFOOUJTaFNz?=
- =?utf-8?B?WTZBZnArek9Zeks1Yk9QZUxjZG9HRWRiS1ErMGdKYlF2Z2ZERm1IUnFKZmQr?=
- =?utf-8?B?aGlWeGNySDVjUWNhc0FRQWtWNkRIRDJRcm1YbXVkRTc5SDNZOHRDeTFlejZG?=
- =?utf-8?B?MldURTRmeGRPdkNITVdLZktPK2Y5MGtHN1lMdEZ3OUlPUnhHSktPckpxK2k0?=
- =?utf-8?B?aHFicHFLN1VuWDhiTWx0azB0SlpoMHFxLytJWVo3SWlYeDAyVlF3T1M4OEwy?=
- =?utf-8?B?L2VBQ2EvZEtyUlhoWTQ4SC9VaXh1NGphR3dmNTBOcHNDUDI3czBWS24vWWZk?=
- =?utf-8?B?azlKQUVzR3EwQnNIT1BXcG9ScFBUTGlHTll0OVJMRVFSMmhrODNrcTdtTG80?=
- =?utf-8?B?QU44SkE3Z1c4SzBzTHQxaFg5bGFwK2Jna3pSdjR6cWFLTVJzQXhOQW1lcVNt?=
- =?utf-8?B?WisrSHpjUWp1WDVvbnY5WVI3MnhqbG9XaE1XY29seDNxSlViandLTHJSZWhO?=
- =?utf-8?B?Qlh3VXhSTVVSekNjRURaczJ2Rzl1RzNyQ0JnVVpTTlQvMk4wRnlGZz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ac6a3123-1eb0-46b1-ec73-08df5d0be180
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:36:12.0423
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +rsys/bsUtJwur/Araf5IMMVs+TTfAEHyfNoK4zIM8y+ir/ptE6KIVK40g2MaWuSJOmP2UcGzz9p7bC17nEChg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR12MB721654
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Nothing brings out the holiday spirit like zero-copy!
+
+AF_XDP zero copy fills one UMEM chunk per buffer, at the UMEM
+headroom, and each RX descriptor gives its chunk back. Drivers carry a
+second RX path for that layout, and cannot use their own buffer sizes
+or pack small packets into a page.
+
+This series adds explicit chunk return. With XDP_UMEM_EXPLICIT_RETURN,
+the device lays out buffers in the chunks as it does in pages, so a
+chunk may hold several buffers and a packet may span chunks. A chunk
+comes back on a descriptor with XDP_RX_CHUNK_RETURNED, or without one
+once the UMEM stops backing the queue.
+
+The chunks back the RX page pools of the bound queue through an AF_XDP
+memory provider, so drivers need no AF_XDP code. fbnic and mlx5 add 41
+and 131 lines to handle buffers as netmem and refuse settings that the
+provider cannot take. A native XDP program redirects packets to the
+socket. The kernel keeps nothing in the chunks, as userspace may write
+them at any time.
+
+The provider takes no lock. The driver uses the buffers of a queue
+from one context at a time, and passes them only to the socket of the
+queue. XDP_PASS and XDP_TX of these buffers need a copy, which a
+follow-up adds. Sockets transmit in copy mode only.
+
+Performance on 50 Gb/s links with preferred busy polling (application
+and NAPI on one CPU), 4 KiB chunks and an untouched payload, against
+net-next with the whole-chunk series. Each value is the mean of 3 runs
+on each of 3 boots (mlx5) or 2 boots (fbnic). Mpps at 66 B, where the
+generator offered 61.0 Mpps:
+
+                    native XDP_DROP   explicit   classic zero copy
+  MTU   NIC         base      v3      return     base      v3
+  1500  mlx5        30.86     30.02   17.31      23.23     23.29
+        fbnic       37.48     37.94   26.68      n/a
+  5000  mlx5        38.02     36.96   18.27      cannot bind
+        fbnic       37.58     37.91   26.91      n/a
+
+Gb/s of frames at 1500 B and 5000 B. The generator offered line rate
+(4.10 Mpps) at 1500 B and 99% of line rate (1.23 Mpps) at 5000 B,
+where packets take two or more buffers. Only native XDP_DROP of v3 on
+mlx5 at 1500 B falls short of the offered load, by 0.5%:
+
+                    native XDP_DROP   explicit   classic zero copy
+  MTU   frame NIC   base      v3      return     base      v3
+  1500  1500  mlx5  49.2      49.0    49.2       49.2      49.2
+              fbnic 49.2      49.2    49.2       n/a
+  5000  5000  mlx5  49.2      49.2    49.2       cannot bind
+              fbnic 49.2      49.2    49.2       n/a
+
+The full branch, with bnxt, zero-copy TX with explicit return and the
+follow-up optimizations, is at
+https://github.com/fb-bjorn/linux/tree/xsk-er-v3-full.
+
+Dependency: "xsk: Give zero-copy multi-buffer pools the whole
+chunk",
+https://lore.kernel.org/netdev/20261218081905.831289-1-bjorn@kernel.org/.
+Without it, XDP_ADJUST_TAIL_GROW with explicit return fails on fbnic.
+
+v2: https://lore.kernel.org/netdev/20261204162723.755897-1-bjorn@kernel.org/
+v1: https://lore.kernel.org/netdev/20261124112707.118678-1-bjorn@kernel.org/
+
+Changes since v2:
+ - after Mina, the provider keeps its own view of the UMEM, and
+   struct net_iov_area and the provider ops stay as they are.
+   "XDP-only" is now "AF_XDP memory provider";
+ - the mlx5 restart patch is split in two and v2 patch 13 is gone
+   (Dragos). Patch 11 follows the new TX SQ drain. The
+   AF_XDP-only PTP, TX port timestamp and HTB checks are gone;
+ - the selftest has a BIND_BUSY case, waits with poll(), and skips
+   the new cases on a kernel without explicit return;
+ - af_xdp.rst is a third shorter;
+ - fixes from Magnus, Alexander, Dragos and a machine review, listed
+   in each patch.
+
+Björn Töpel (15):
+  xdp: Read AF_XDP provider buffers through the socket
+  net: Let AF_XDP memory providers back queues
+  page_pool: Let memory providers take back net_iovs
+  xdp: Run programs on AF_XDP provider buffers
+  xsk: Back a queue's page pools with UMEM chunks
+  xsk: Deliver packets and return chunks explicitly
+  xsk: Receive with explicit chunk return
+  xsk: Drop references of a run of buffers at once
+  eth: fbnic: Receive into AF_XDP memory providers
+  net/mlx5e: Skip AF_XDP provider RQs in the wait for posted WQEs
+  net/mlx5e: Close the old channels first with AF_XDP providers
+  net/mlx5e: Receive into AF_XDP memory providers
+  net/mlx5e: Release AF_XDP provider pages earlier
+  selftests: net: xsk: Test explicit chunk return
+  Documentation: xsk: Describe explicit chunk return
+
+ Documentation/netlink/specs/netdev.yaml       |   8 +
+ Documentation/networking/af_xdp.rst           | 193 +++-
+ Documentation/networking/netmem.rst           |   7 +
+ MAINTAINERS                                   |   1 +
+ drivers/net/ethernet/mellanox/mlx5/core/en.h  |   5 +
+ .../ethernet/mellanox/mlx5/core/en_ethtool.c  |   8 +
+ .../net/ethernet/mellanox/mlx5/core/en_main.c |  81 +-
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   |  49 +-
+ .../net/ethernet/meta/fbnic/fbnic_ethtool.c   |  12 +
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.c  |  35 +-
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.h  |   8 +
+ drivers/net/netkit.c                          |   2 +-
+ include/linux/netdevice.h                     |   2 +
+ include/net/netdev_queues.h                   |   2 +
+ include/net/netdev_rx_queue.h                 |   5 +
+ include/net/netmem.h                          |  22 +-
+ include/net/page_pool/memory_provider.h       |   3 +
+ include/net/page_pool/types.h                 |  32 +-
+ include/net/xdp.h                             | 114 ++-
+ include/net/xdp_sock.h                        |   8 +
+ include/net/xsk_buff_pool.h                   |   3 +
+ include/net/xsk_mp.h                          |  32 +
+ include/uapi/linux/if_xdp.h                   |  21 +-
+ include/uapi/linux/netdev.h                   |   1 +
+ net/core/dev.c                                |  42 +-
+ net/core/filter.c                             |  50 +-
+ net/core/netdev_rx_queue.c                    |  91 +-
+ net/core/page_pool.c                          |  69 +-
+ net/core/xdp.c                                |  41 +-
+ net/ethtool/rings.c                           |   5 +-
+ net/xdp/Kconfig                               |   1 +
+ net/xdp/Makefile                              |   2 +-
+ net/xdp/xdp_umem.c                            |   5 +
+ net/xdp/xsk.c                                 |  90 +-
+ net/xdp/xsk_buff_pool.c                       |  38 +-
+ net/xdp/xsk_mp.c                              | 934 ++++++++++++++++++
+ net/xdp/xsk_mp.h                              |  21 +
+ tools/include/uapi/linux/if_xdp.h             |  21 +-
+ tools/include/uapi/linux/netdev.h             |   1 +
+ tools/testing/selftests/drivers/net/xsk.py    |  51 +-
+ .../testing/selftests/net/lib/xsk/test_xsk.c  | 660 ++++++++++++-
+ .../testing/selftests/net/lib/xsk/test_xsk.h  |  11 +
+ .../selftests/net/lib/xsk/xsk_xdp_progs.bpf.c |  40 +-
+ .../selftests/net/lib/xsk/xskxceiver.c        |  68 +-
+ 44 files changed, 2776 insertions(+), 119 deletions(-)
+ create mode 100644 include/net/xsk_mp.h
+ create mode 100644 net/xdp/xsk_mp.c
+ create mode 100644 net/xdp/xsk_mp.h
 
 
+base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
+-- 
+2.53.1
 
-On 12/17/2026 6:09 PM, Alexandre Cassen wrote:
-> With skbedit queue_mapping, one flower rule on the GTP-U TEID steers a
-> block of sessions to an RX queue:
-> 
->    tc filter add dev <dev> ingress protocol ip flower skip_sw \
->        ip_proto udp dst_port 2152 gtpu_teid <teid>/<mask> \
->        action skbedit queue_mapping <q> skip_sw
-> 
-> Program the TEID and the GTP version in the GTP-U fields of the misc
-> parameters 3. The flex parser reads them.
-> 
-> Only NIC flows take the key. They are the ones offloading queue_mapping.
-> Eswitch flows can follow with a user.
-> 
-> Tested on ConnectX-7 with firmware 28.48.1000 in NIC mode. GTP-U needs
-> flex parser profile 3.
-> 
-> Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
-> ---
->   .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 33 +++++++++++++++++++
->   1 file changed, 33 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> index a9b0cbf3458f..c22309626ff9 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> @@ -40,6 +40,7 @@
->   #include <linux/rhashtable.h>
->   #include <linux/refcount.h>
->   #include <linux/completion.h>
-> +#include <linux/bitfield.h>
->   #include <net/arp.h>
->   #include <net/bareudp.h>
->   #include <net/bonding.h>
-> @@ -75,6 +76,8 @@
->   
->   #define MLX5E_TC_TABLE_NUM_GROUPS 4
->   #define MLX5E_TC_TABLE_MAX_GROUP_SIZE BIT(18)
-> +/* The version leads the first word of the GTP-U header */
-> +#define MLX5E_GTPU_DW_0_VERSION GENMASK(31, 29)
->   
->   struct mlx5e_tc_table {
->   	/* Protects the dynamic assignment of the t parameter
-> @@ -2744,6 +2747,7 @@ static int __parse_cls_flower(struct mlx5e_priv *priv,
->   	      BIT_ULL(FLOW_DISSECTOR_KEY_ETH_ADDRS) |
->   	      BIT_ULL(FLOW_DISSECTOR_KEY_VLAN) |
->   	      BIT_ULL(FLOW_DISSECTOR_KEY_CVLAN) |
-> +	      BIT_ULL(FLOW_DISSECTOR_KEY_GTPU) |
->   	      BIT_ULL(FLOW_DISSECTOR_KEY_IPV4_ADDRS) |
->   	      BIT_ULL(FLOW_DISSECTOR_KEY_IPV6_ADDRS) |
->   	      BIT_ULL(FLOW_DISSECTOR_KEY_PORTS) |
-> @@ -3148,6 +3152,35 @@ static int __parse_cls_flower(struct mlx5e_priv *priv,
->   			spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_3;
->   		}
->   	}
-> +	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_GTPU)) {
-> +		u32 parsers = MLX5_CAP_GEN(priv->mdev, flex_parser_protocols);
-> +		struct flow_match_gtpu match;
-> +
-> +		if (mlx5e_is_eswitch_flow(flow)) {
-> +			NL_SET_ERR_MSG_MOD(extack,
-> +					   "Matching on GTP-U TEID is only supported in NIC flows");
-> +			return -EOPNOTSUPP;
-> +		}
-> +		if (!(parsers & MLX5_FLEX_PARSER_GTPU_DW_0_ENABLED) ||
-> +		    !(parsers & MLX5_FLEX_PARSER_GTPU_TEID_ENABLED)) {
-> +			NL_SET_ERR_MSG_MOD(extack,
-> +					   "Matching on GTP-U TEID is not supported");
-> +			return -EOPNOTSUPP;
-> +		}
-> +
-> +		flow_rule_match_gtpu(rule, &match);
-> +		MLX5_SET(fte_match_set_misc3, misc_c_3, gtpu_dw_0,
-> +			 FIELD_PREP(MLX5E_GTPU_DW_0_VERSION,
-> +				    match.mask->version));
-> +		MLX5_SET(fte_match_set_misc3, misc_v_3, gtpu_dw_0,
-> +			 FIELD_PREP(MLX5E_GTPU_DW_0_VERSION,
-> +				    match.key->version));
-> +		MLX5_SET(fte_match_set_misc3, misc_c_3, gtpu_teid,
-> +			 be32_to_cpu(match.mask->teid));
-> +		MLX5_SET(fte_match_set_misc3, misc_v_3, gtpu_teid,
-> +			 be32_to_cpu(match.key->teid));
-> +		spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_3;
-> +	}
->   	/* Currently supported only for MPLS over UDP */
->   	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_MPLS) &&
->   	    !netif_is_bareudp(filter_dev)) {
-
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
