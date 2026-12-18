@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622885;
-	b=R+0OLonOFND8OOX3nvrmzW9NvkcxQ/c9Ty6zhKhNYTMMcF9MQ07pYOpDVcZM2G52oYlE
-	 jrmkDwbQGzzAGakXmR1+jKZU2EavNzvuqkpBFz4lRnH+gwmmH7gko6WeEDgSSQZ+8W8oV
-	 87KRAf5qUwgQsirBZDbU65pwmyMtGgeN0OsclzItHrA+JBEei+CSI0PeeBxoA8vHDjEVz
-	 XWdmCLNvkppEw8jm2N22Y0Jvjs34dLavqL8Ik1YzmNRUcxgLNnWGvWqgF7JwlPZqGrWC+
-	 xrNQusVqmdsJaHa+wZYp0lmY7H5WZnOSorRs/SPqm0VBjyZzSqiAfL7JLYxO0bet/jg==
+	t=1797622914;
+	b=LGcHVwCoJazHbuNPWXRfrxYADerwQFm9N6ZRwhzw0Va3CFTboGA/9+Vh5prOXSK2Nj2m
+	 o6ITsnJDVjBbTeLderfZUauurXeI+e8AMjpyM+4t3HXJzFpTyJair+Mk+WFLooB7bRMd1
+	 RqOeozxq/FVAjeSoYC14Xhw/JlnITIPYD0zaUbkggV8F2YETEOcyRUmkFv4HQMWNIQQFd
+	 SaGtbHYUj9zV3g1TKxxYIRKrFZqq6eDLBiCyPAYQiJzhMuYky+6wuEkt0U2pnMgisaBLr
+	 i1rRxZOii9tYP3V5lJ5iEYfKlYzDQddcDcZiBIbxzwks2fVatecUQ8/TRUz/bLx+LGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622914;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5tPrl5Kka6I1/0Bo8ACVbMHuwLLZIbngZgoVYL5byFk=;
-	b=3p5cjL/IR/5XCABQi3KslrixvcnUBbHziyRmV5LbNI72qgobVJIEuv7i9W0T7MWLvxoy
-	 /MuoqSaXbDBya2hVzUpVVaIMwHc5wIx0dpsXDWadBodHPzJY4c8v/lzIJfog41f0uePaa
-	 oUsOpj3SL3Gf6AUVRt19YIpOgr5PaDBceIxowxXRcUdtQsxVqELvHj0qtnBGtKOZZugue
-	 5d9CyuM3gShVLRq7Gzl0TXubCSKCbGZ0SEExiU1cs82DnruTUsdOMZBZooUXKw7fd6vYj
-	 NRLc+StsQMpwzrx3CgW6BXEfZ7FYeRksnPOPMrptWPGVxZyiZucMBMndJPfsU1XA5Qg==
+	bh=+NRhqZQI/iR7w6C89gGO4We/e+uf50L931hIiz3V8i8=;
+	b=fvCDxYF7794ffGmmgFphTgmUXdlSdU4NrDQPJscjctIGgOv7mO0fDi10/4FAFzNsr+kY
+	 +uBHNm/S+3GnS7byqpfE2R5+33zFSmk1Uws1trekAXbm4JyvUCUMRW7VNf5Zs3aZ/BRj3
+	 oknXA0eJDhYWhFE/9H0fyNAnBYaKFlQ1FhhIhe2R+UklC+6fcpSfmt/ZJtzsNluAMNT+b
+	 cwaI3Ad+lkUoPyFIXA8PPtEwIOTtXJwNsJZSZGo5uubPbPjIaO5foqi/8WPc593AzpjGY
+	 RasXe2XwWWJBog1wmHKG1r5FSVz8IcZZ+SmiYguMQ1m0rdaLpPIDvTxZM/ijE0yO7VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WxcsVBjE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfwOKkCH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85BB606A32D;
-	Fri, 18 Dec 2026 19:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A564606A32D;
+	Fri, 18 Dec 2026 19:41:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WxcsVBjE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48E1B1F000D9;
-	Fri, 18 Dec 2026 19:41:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfwOKkCH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44AE41F000D9;
+	Fri, 18 Dec 2026 19:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622885;
-	bh=5tPrl5Kka6I1/0Bo8ACVbMHuwLLZIbngZgoVYL5byFk=;
+	s=k20260515; t=1797622914;
+	bh=+NRhqZQI/iR7w6C89gGO4We/e+uf50L931hIiz3V8i8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WxcsVBjESEgmVW3x3dX5KwixCUmbCNebjp62mEhrPAweXBrJwloO6RAy/wqQ5cLu0
-	 A0S1NRnj0h1RIl9q1WC78tScYQOcF6UwZE9/PRNiYLz6ja+YDtxSfuYHJzypyoTvcp
-	 RM24rmuj1Y4yLO7W8CWJyum8LyUkpAAD77GphSst1CV1dbEybHsN1AIP7V3FjC+SpJ
-	 xoHdgD5UQOMw5vRULy+Iuuh1toKFpMwMeE073delyMzzKv2nz8QLuCX3rjLXeEr07w
-	 BXskXxWy2A2BbdbXWn8HVxCQZm3zJJ9M9pcE/1dkMpRjABwR/EkFvog+RAIoU2pZAC
-	 qArTkXlgaqT9A==
-Message-ID: <sashiko-outbox-278552@kernel.org>
+	b=dfwOKkCH2RZ8Qqac8Mh/i6foeLU+djC9jO16PtsNVXB+vJCy0uXfr0ObybbqCjFhF
+	 4221mTjLWKZsWZF2hrj558+apT+w+ZDXYA9KBZ65QFW87nYT+pfm3ECITaC79XpDn/
+	 A91Q0yagUH/+7o30ZzshE7WoF4q6KOOiOcPzd5kQA0TGsJejYSZtcwNgdjs8TVISYg
+	 PZ5zbDlXlwyvLE/XKSSdUdtAJ0AbVe1Zcc+AN1T7OOXdkgiQCC1v3CTKB4fb7dYDuX
+	 v83loHPQ2g3voeH9BSgp9mCQK800V7Yutq0f6ipYFQ3mg523P7jRDYTlAMxwwX9t2f
+	 0fFs2PITHnhyA==
+Message-ID: <sashiko-outbox-278554@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 01/83] net/smc: don't look at the buffers of a
- connection that was freed
+Subject: Re: [PATCH RFC 09/83] virtio_console: don't wait for the host with
+ the pipe locked
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +54,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-1-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-9-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-1-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-9-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,100 +68,156 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:41:22 +0000
+Date: Fri, 18 Dec 2026 19:41:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] net/smc: spin_lock_bh() under non-BH hash read_lock in
-  __smc_diag_dump()
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] virtio_console: hot-unplug NULL deref/UAF in
+  port_fops_splice_write()
+- [Medium] virtio_console: spurious EOF return in
+  port_fops_splice_write()
+- [Low] virtio_console: Fixes tag cites eb5e89fc70bb instead of
+  2b4fbf029dff
+- [Low] virtio_console: lockless empty check races with
+  pipe_resize_ring()
 --
 
-commit 951ecbb5bcf684fdcfa58d6ede4a68d4c42f7383
+commit af98b31ce394bea1e01775f0e30539a3b57c432e
 Author: Christian Brauner <brauner@kernel.org>
 
-net/smc: don't look at the buffers of a connection that was freed
+> virtio_console: don't wait for the host with the pipe locked
+>
+> port_fops_splice_write() takes the pipe lock and then waits for the port
+> to become writable. If the host doesn't read from the port that takes
+> forever and so does everything else that wants the pipe. Reads, writes,
+> opens of a fifo and even close() all sleep on the pipe lock and none of
+> them can be killed.
+>
+> Wait for the port first and only then take the pipe lock. The pipe may
+> have been emptied in the meantime so check again. Other writers could
+> always fill the port between the wait and the write so nothing changes
+> there.
+>
+> Fixes: eb5e89fc70bb ("virtio/console: Add splice_write support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-This commit sets conn->freed under sk->sk_lock.slock in smc_conn_free()
-before releasing connection buffers, and checks conn->freed under the same
-spinlock in smc_cdc_msg_recv() and __smc_diag_dump().
+[Severity: Low]
+Commit eb5e89fc70bb ("virtio/console: Add splice_write support") had
+neither wait_port_writable() nor pipe_lock(pipe).  The lock-held wait was
+introduced later, so should this be:
 
-> diff --git a/net/smc/smc_diag.c b/net/smc/smc_diag.c
-> index 15485a08d9a05..8203cde0dba11 100644
-> --- a/net/smc/smc_diag.c
-> +++ b/net/smc/smc_diag.c
+  Fixes: 2b4fbf029dff ("virtio/console: Add pipe_lock/unlock for splice_wri=
+te")
 
-[ ... ]
-
-> @@ -143,6 +140,16 @@ static int __smc_diag_dump(struct sock *sk, struct s=
-k_buff *skb,
->  			.tx_fin.count =3D conn->tx_curs_fin.count,
->  		};
+> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+> index 69046ae583ba0..36588f8cefd89 100644
+> --- a/drivers/char/virtio_console.c
+> +++ b/drivers/char/virtio_console.c
+> @@ -944,13 +944,21 @@ static ssize_t port_fops_splice_write(struct pipe_i=
+node_info *pipe,
+>  	if (is_rproc_serial(port->out_vq->vdev))
+>  		return -EINVAL;
 > =20
-> +		/* smc_conn_free() gives the buffers back or frees them */
-> +		spin_lock_bh(&sk->sk_lock.slock);
-> +		if (!conn->freed) {
-> +			if (conn->sndbuf_desc)
-> +				cinfo.sndbuf_size =3D conn->sndbuf_desc->len;
-> +			if (conn->rmb_desc)
-> +				cinfo.rmbe_size =3D conn->rmb_desc->len;
-> +		}
-> +		spin_unlock_bh(&sk->sk_lock.slock);
+> -	pipe_lock(pipe);
+> -	ret =3D 0;
+> -	if (pipe_is_empty(pipe))
+> -		goto error_out;
+> +	/* This is speculative and checked again with the pipe locked. */
+> +	if (pipe_is_empty_lockless(pipe))
+> +		return 0;
+
+[Severity: Low]
+Can pipe_is_empty_lockless() race with pipe_resize_ring() and return a
+spurious 0 on a non-empty pipe?
+
+pipe_resize_ring() updates pipe->tail and pipe->head with two separate
+plain stores.  Because this path returns 0 directly instead of taking
+pipe_lock(pipe) to confirm (as ipipe_prep() does), a concurrent resize via
+fcntl(F_SETPIPE_SZ) can expose head =3D=3D tail while data is still buffere=
+d:
+
+CPU0                              CPU1
+pipe_resize_ring()
+  pipe->tail =3D 0
+                                  port_fops_splice_write()
+                                    pipe_is_empty_lockless(pipe)
+                                      reads head =3D=3D tail =3D=3D 0
+                                    return 0  <-- spurious EOF
+  pipe->head =3D n
+
+Later commit "pipe: keep head and tail when the ring is resized" removes
+these stores from pipe_resize_ring(), but standalone stable backports of
+this patch would still be exposed.
+
+> =20
+> +	/*
+> +	 * The host may never make space. Don't wait for it with the pipe
+> +	 * locked.
+> +	 */
+>  	ret =3D wait_port_writable(port, filp->f_flags & O_NONBLOCK);
+>  	if (ret < 0)
+> +		return ret;
 > +
->  		if (nla_put(skb, SMC_DIAG_CONNINFO, sizeof(cinfo), &cinfo) < 0)
->  			goto errout;
->  	}
-> @@ -181,7 +188,10 @@ static int __smc_diag_dump(struct sock *sk, struct s=
-k_buff *skb,
->  		copy_to_smcdgid(&smcd_gid, &smcd->dibs->gid);
->  		dinfo.my_gid =3D smcd_gid.gid;
->  		dinfo.my_gid_ext =3D smcd_gid.gid_ext;
-> -		dinfo.token =3D conn->rmb_desc->token;
-> +		spin_lock_bh(&sk->sk_lock.slock);
-> +		if (!conn->freed)
-> +			dinfo.token =3D conn->rmb_desc->token;
-> +		spin_unlock_bh(&sk->sk_lock.slock);
->  		dinfo.peer_token =3D conn->peer_token;
+> +	pipe_lock(pipe);
+> +	ret =3D 0;
+> +	if (pipe_is_empty(pipe))
+>  		goto error_out;
+
+[Severity: Medium]
+Can port_fops_splice_write() now return a spurious 0 (EOF) while pipe
+writers are still open?
+
+Because wait_port_writable() now runs without pipe_lock(pipe), another
+reader can drain a non-empty pipe while port_fops_splice_write() waits.
+Once the port becomes writable, pipe_is_empty(pipe) succeeds and returns 0
+instead of checking pipe->writers, returning -EAGAIN for SPLICE_F_NONBLOCK,
+or waiting for data like splice_from_pipe_next() does, causing userspace
+splice loops to stop early.
+
+Similarly, pipe_is_empty_lockless() above returns 0 immediately during a
+concurrent pipe_write() without locking the pipe or checking pipe->writers,
+which also contradicts the comment claiming it is checked again with the
+pipe locked.
+
 > =20
->  		if (nla_put(skb, SMC_DIAG_DMBINFO, sizeof(dinfo), &dinfo) < 0)
+>  	occupancy =3D pipe_buf_usage(pipe);
 
 [Severity: High]
-Can calling spin_lock_bh(&sk->sk_lock.slock) inside __smc_diag_dump()
-deadlock on CONFIG_PREEMPT_RT and run softirqs under the global hash read
-lock on non-RT kernels?
+Can a port hot-unplug while blocked on pipe_lock(pipe) cause a NULL
+pointer dereference or use-after-free in alloc_buf()?
 
-smc_diag_dump_proto() holds read_lock(&prot->h.smc_hash->lock) without
-disabling bottom halves, while smc_hash_sk() and smc_unhash_sk() take
-write_lock_bh(&h->lock).  On CONFIG_PREEMPT_RT, this inverts the lock order
-between h->lock and per-CPU softirq_ctrl.lock:
+Previously pipe_lock(pipe) ran before wait_port_writable(), so an unplug
+while waiting on the lock was caught by wait_port_writable() returning
+-ENODEV.  With pipe_lock(pipe) moved after wait_port_writable(),
+port->guest_connected and port->portdev are not re-checked before
+dereferencing port->portdev->vdev in alloc_buf():
 
-smc_diag_dump_proto()
-  read_lock(&h->lock)
-  <preempted on same CPU>
-    smc_unhash_sk()
-      write_lock_bh(&h->lock)
-        local_lock(&softirq_ctrl.lock)
-        rt_write_lock(&h->lock)        <-- blocks on reader
-  <resumed>
-  __smc_diag_dump()
-    spin_lock_bh(&sk->sk_lock.slock)
-      local_lock(&softirq_ctrl.lock)   <-- deadlock
+CPU0                              CPU1
+port_fops_splice_write()
+  wait_port_writable() -> 0
+  pipe_lock(pipe)  [blocks]
+                                  virtcons_remove()
+                                    unplug_port()
+                                      port->guest_connected =3D false
+                                      port->portdev =3D NULL
+                                    kfree(portdev)
+  [acquires pipe_lock]
+  alloc_buf(port->portdev->vdev,
+            ...)  <-- NULL deref / use-after-free
 
-Any unprivileged local user can trigger this via NETLINK_SOCK_DIAG when
-active non-fallback SMC connections exist.
+Even though alloc_buf() ignores vdev when pages > 0, evaluating
+port->portdev->vdev crashes or reads freed memory.  Without re-checking
+port->guest_connected after pipe_lock(pipe), __splice_from_pipe() would
+also drain the pipe before __send_to_port() sees !portdev, discards the
+data, and returns 0 instead of -ENODEV.
 
-On non-RT kernels, each spin_unlock_bh() drops the softirq count to zero
-and runs do_softirq() inline while read_lock(&prot->h.smc_hash->lock) is
-still held, stalling concurrent hash writers across the socket dump.
-Locking sk->sk_lock.slock twice per SMC-D socket also adds unnecessary
-contention with smc_cdc_msg_recv().
-
-Note that commit d7900fa51642 ("net/smc: fix lgr/lnk lifetime vs diag
-reader race") already unhashes sockets before smc_conn_free() on mainline.
-If sk->sk_lock.slock is still needed here (for example for stable
-backports), smc_diag_dump_proto() should use read_lock_bh() /
-read_unlock_bh() and __smc_diag_dump() should use a single bh_lock_sock() /
-bh_unlock_sock() section per socket.
+Later commit "virtio_console: allocate before the pipe is locked in
+splice_write" moves alloc_buf() ahead of pipe_lock(pipe) and commit
+"pipe: turn the pipe lock into a spinlock" changes pipe_lock(), but
+standalone stable backports keep the blocking window and the unsynchronized
+port->portdev->vdev dereference remains.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D1
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D9
