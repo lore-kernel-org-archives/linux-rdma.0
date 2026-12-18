@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601282;
-	b=Kj8z3YKP6ao5SaEjdHqfhrpD8dzev2Ts27EjMvaln+0o4aoFSQMcVVIaOSfdWOj1zSUO
-	 63GjjgC0bRP2BJNiBjiyklc2W9/cx7sb+f+m1dk6boyaViRZy79tYZvB2pmHPjOx242TC
-	 Y9P93Qd31CIz2yoWseWSIrhYV84KbFxbRG7R9KV8yb18Gzvph4F3kw9r4HIX5IaXH29OI
-	 FYFqONuu5JSP+Knxxv+FaqAg1qbX/Y1URLU/lf3EH3vsND17xk+9L/CFb0jYfvAkAct6A
-	 dv5XINJoZYhl1wjA7xJAcO3zcTKRiW8CZJd9xC/A5xsN5rLGRn70KHUmyOeNBZgDmTw==
+	t=1797601292;
+	b=i0GJr8/Ld3QEMLbgZzTdEhobx/b6aIymXOxnmw9Y7/uKdO6h7nSaj3c8uPGyGaEFZ7an
+	 zgf6yZUIc2jaIYIYUPQAKsycmo4zB/Hb/vBRP8j0+JZsoDnRyrtU38xCMiPwm8JBGrNf6
+	 1d+Fsgu51siolwyis91kfXcSyM6mZoE+inHodGsXOD4QglpVRgFBm4DUN8c/yMjkm9161
+	 S/dY4ynbt1f2WxzxNrhReDwQaST4dogqv2Vq+iCeY/uFbZ8+JllJTNEfiD2w9+qWMr/Mm
+	 t8gk13sC6usWnx3vZYVg7q4XNgihGT+xa/E39kXhaYPEynHf1t/EdRx7wqZXLgltlaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601292;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dwE8hKmTfJAeiwC/2rBKNUVCpvlGWEqrMeQmTCU7Fxo=;
-	b=QvxgOrZG2mdwWVJqH8Gtu/KnO2+4FXrgOHJH0G7usBcqg2EsW1gnJ56IGmZ/3Q7ieeT/
-	 QhHaUhO3MpMCw4kUD95mnRpD3pFXvxjnMxxZFaYxZSPOOf67bIm8SYe7MyB3qMfjs7WxF
-	 dkgffzJmBeg9SxcrScyQWMwTUUkQy+yq9/Ca8XrPh6Xs/UwkaT5ffmCS4KUW1so50ZEm0
-	 +NTQO6DXgduKv4AwutqeWJSvylEQRakFdEHK0uVjyx94dVIv0zb5Ah4doCE4uzg2TG52O
-	 WViq9vl+izzux6oibBcCDXyNZDkrK5inA1seedjzBJHplXe1HfB40uh3of7lp7e+O1Q==
+	bh=JhA/XPSpbNKzrJAtqXYhSHGHVn1e80rgm/YwP1dW064=;
+	b=bX7kCjDqbgDg1h9jWrrd3wIamrEKET1grZTVCmCXwfpgy7nLVnp/yAuuxrHvJ2GTHAVR
+	 DDjvJUhUhrBbhYiC/fpJ3wUNd31uQpXtJrQOWkVtwyO62Weu6flw+cbAec9mV+bM+1a9k
+	 RhiY18DdtVV0pD5a3Qg4OQGSxt2vplmRDTHfCxOXPvoMnB/A9L9luJtPiv/quPmcJYHAo
+	 eijnakB521fEUtzHzZ2d7wz5AjRf4LQEXnrkanyHjgb6bCawFEaP+n84MmIKgvCAnInfC
+	 RgmHjbQQCCLQP13JRvXzfCnObfWj448hn1HrOPq2/NMnAZdKZsKGuyCTVxdeAKD48kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3rXs2eZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJWcNp2c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0B7606A32D;
-	Fri, 18 Dec 2026 13:41:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6231E606A32E;
+	Fri, 18 Dec 2026 13:41:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3rXs2eZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0E911F000DB;
-	Fri, 18 Dec 2026 13:41:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJWcNp2c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2113D1F000E4;
+	Fri, 18 Dec 2026 13:41:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601282;
-	bh=dwE8hKmTfJAeiwC/2rBKNUVCpvlGWEqrMeQmTCU7Fxo=;
+	s=k20260515; t=1797601292;
+	bh=JhA/XPSpbNKzrJAtqXYhSHGHVn1e80rgm/YwP1dW064=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J3rXs2eZ5VlHBlAzGdipdEv9LyPxsEVzMggMre+M95Bxn7bNQhiWsEd1ZauOVElzj
-	 /mRAU0F8w7sDIGvn+LZSUZWmgINa981e5xsCJJFK7Ck6FpFGSwlVtFPT0CDPDVuT/p
-	 ZxCMWyF6sutqeWSqzQ+y+ASpu32BF44UjlD/Ej95R27aciQ9QysQtyqXiZwDMq4nfc
-	 tK6KJksrj7Bc9Fk7gQT1JtoREsTaz/UZ3nL3lIU+uSCjS0goK85Pzb8vdzfLqikplC
-	 BUgvUWYxL8XGkFdBGKCfGem1T/7Yxe0FMb9Zil1WvgfqYC7WumLykLUB4kpvk2HVGJ
-	 25Azssq+7Vi8g==
+	b=OJWcNp2cDGhJa0Vu3BNXMpaolbE94AUd3MlwRuMRSleCAixle9LhXVo79P0nMqx8u
+	 ehWxfRSN/AVCtDRERPht3vYT3jsO4+Jj084+0lElAo2+C9GDxQYEELPnLB/sRiLfX9
+	 43fGo6KvIwQITQlFqx/zEqJ8AUFwiNs2PivqrMGZFeOxP7iIgYAx6duuxLaP6yWOIT
+	 bcni9hcvRLdZObfWtdrvzuRUtQ5d3f/3iKgudAqroWN7bM+GTnnOvtVyNOVOQ/eUfX
+	 fBJUQ5OzqtOzfIN1gksL33RLzR2VyfDRY8pELMi6/XQnJAE7iiWpbveFEev1+HJsum
+	 lMvW1nYFdhksQ==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -90,9 +90,9 @@ Cc: Stuart Clark <stuclar@meta.com>,
 	linux-kernel@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v3 10/15] net/mlx5e: Skip AF_XDP provider RQs in the wait for posted WQEs
-Date: Fri, 18 Dec 2026 14:38:35 +0100
-Message-ID: <20261218133846.1145413-11-bjorn@kernel.org>
+Subject: [PATCH net-next v3 11/15] net/mlx5e: Close the old channels first with AF_XDP providers
+Date: Fri, 18 Dec 2026 14:38:36 +0100
+Message-ID: <20261218133846.1145413-12-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218133846.1145413-1-bjorn@kernel.org>
 References: <20261218133846.1145413-1-bjorn@kernel.org>
@@ -108,48 +108,60 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An AF_XDP memory provider backs an RQ with UMEM chunks that come
-back only through that queue. Currently, activating channels waits for
-each regular RQ to post its minimum of WQEs. An RQ of such a provider
-fills from the FILL ring of its socket, which may stay empty until the
-application gives chunks back, so the wait would time out and the
-health reporter could turn off the ICOSQ.
+An AF_XDP memory provider backs an RQ with UMEM chunks that come back
+only through that queue. With tis_tir_td_order, a channel switch drains
+the old TX SQs, activates the new channels, and closes the old ones
+only then, see commit 26db42b8baeb ("net/mlx5e: Drain old TX SQs before
+activating new channels"). The old RQs then hold the chunks that the
+new ones need, and their last puts may overlap the new NAPIs.
 
-Skip such RQs in that wait, as the XSK RQ already is. They post WQEs
-as chunks come in.
+While a queue has such a provider, skip the drain and close the old
+channels before the new ones run, as a switch does when the drain
+times out and as devices without tis_tir_td_order always do. The old
+SQs are then gone before the new ones send, so no packets get
+reordered, which the drain is there to prevent. The traffic pause of a
+channel switch, as for an MTU change, then also covers the close of
+the old channels.
 
-Nothing installs such a provider on mlx5 before the patch after next.
+Nothing installs such a provider on mlx5 before the next patch.
 
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
 Changes in v3:
-- Split out of "net/mlx5e: Handle restarts with XDP-only providers"
-  (Dragos).
+- Use dev_has_xsk_mp() instead of a copy of its loop.
+- The wait for posted WQEs is now a patch of its own, so the subject
+  and the message name this half (Dragos).
+- The message says that the traffic pause of a channel switch also
+  covers the close of the old channels (Sashiko).
 - Rename XDP-only to AF_XDP memory provider, see Mina's review of v2
   02/15.
+- Rebased onto net-next commit 26db42b8baeb ("net/mlx5e: Drain old TX
+  SQs before activating new channels"). With an AF_XDP provider bound,
+  a channel switch skips that drain and closes the old channels first,
+  as after a drain that timed out. Otherwise the drain and the
+  deferred close stay. The capability is still tested before the
+  queues (Sashiko).
 
- drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index fdfa7c5f7f51..c9d9be0ce7b2 100644
+index c9d9be0ce7b2..23e4f440e965 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -3103,6 +3103,14 @@ static int mlx5e_wait_channels_min_rx_wqes(struct mlx5e_channels *chs)
- 		if (test_bit(MLX5E_CHANNEL_STATE_XSK, c->state))
- 			continue;
+@@ -3656,7 +3656,12 @@ static int mlx5e_switch_priv_channels(struct mlx5e_priv *priv,
  
-+		/* An RQ that an AF_XDP memory provider backs fills from the
-+		 * FILL ring of its socket, which stays empty until the socket
-+		 * gets its chunks back, so a queue that restarts under a
-+		 * slow reader would never meet the bound.
-+		 */
-+		if (netif_rxq_has_xsk_mp(c->netdev, c->ix))
-+			continue;
-+
- 		err |= mlx5e_wait_for_min_rx_wqes(&c->rq, timeout);
+ 	mlx5e_set_xdp_feature(priv);
  
- 		/* Don't wait on the XSK RQ, because the newer xdpsock sample
++	/* The new RQs of an AF_XDP memory provider need the chunks that the
++	 * old ones hold, so close the old channels first, as after a drain
++	 * that timed out.
++	 */
+ 	defer_close = MLX5_CAP_GEN(priv->mdev, tis_tir_td_order) &&
++		      !dev_has_xsk_mp(netdev) &&
+ 		      mlx5e_drain_channels_txqsqs(old_chs);
+ 	if (!defer_close)
+ 		mlx5e_close_channels(old_chs);
 -- 
 2.53.1
 
