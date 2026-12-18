@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637713;
-	b=Jha+dl89SxBP3ChZSiSN90m77xAHJGoqAC5KKTRPFt2yWmzmOJz/CAx9y7D2S6y73qGz
-	 ARHg+4VYck4mHQ0mkn5sKi8W0H2u2dpaLgiw5mvXdKTwcN68xI7UYZMmfdVT7NcNcbAOg
-	 V2L9W1oSGTCjKMcJPUZ79lyYlfJZii1Cdr6eGpIsCyVDgojiUgE+RCh4tyMa9sDhDMwfT
-	 TPdkbJvwK22uG9KmRWEy7HxAqg5lfVBEvGneQFBf8EbD8f09iw29l1toHMISRFmDp7vdV
-	 GpDe1lWb81H8VwO5uNkVky5xUVwiv1+MMazyk3h1GghzhuR5yoM6bQDFUWsvsZJh0cw==
+	t=1797637714;
+	b=SMyew7AtxJtpQaAZuvzoSFAK5LbVEdV89m+Vb03UdJ7JyMnQhiiB3lw7HKLyi+mGD++k
+	 EUlJU8BOtC1+p49wkbasr3FERz7o+HwLZA3ORKX4E9h/uvaZhlybG1BHxISHVSWBqsgcw
+	 TuWgyaJfyKU9oGg+ijZaTa4ezOD1xra5J6f0uHJeJDu47mzd0JptQxe+t42AtBP6Yjeoa
+	 vjecuCD9iF82JVJPNDWc+fhCY4bNbNpHz4NS9baCmDmGAfowi71x9OgVsdclP82G7fa3n
+	 OTz+LFPMSlhQ9lSpjgNXkzq+2BIxbzerdkS3X+8lHT695c5zetmyjFuSAAhICSJQigQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637714;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=k1UeQp44x42VC6OaQcq9BSvdECpQnOhgzr3NO0dvwUs=;
-	b=WduE1FUKuIb7XMuoLFjzQ4CcPO0vD+yxKEhMRofyw30/sQoAPw0o3NMp6SQqV81BvUFk
-	 zAEG8pqJKqtbP2Gsa0kN3TJQa40J9tWUf36jTu34fk8qARKRS6hq39Tfy1ORJWAiMWaEK
-	 WkXVaTZEo4qPfgduGFnOu/WkXcbcjcXJRAJsMrXooHYx3wThoj22UqqBJiUQt28wiLjDH
-	 KLG5l7GRpQDxyjoJaH4t1TvlDA31xytytLFNLsxb8gHkgB60mG3H4REz6KQf67hFluPAa
-	 V7FTFz24AKP6a38x6ydDILR+AuBLJ4hylva4fk6awxwYJvcX3Y4fx4TU0K+HriJ3Tig==
+	bh=DGavazWgn/0HTvNwdrUIBlzbHiyeVQ7Eg6R4vU3eIcw=;
+	b=UM1jiqIJ3myhSWYx/uC3YGJ2pDsm2ctLHSyewwLRIL+n94/b0AuAC/y9gKW8qJGTIjAy
+	 iLAOM5gNwRtauHUjG/ZGTtnjJ8PiNe2dGITqd4zq7QSRhR5/UQvkhE6lfgNZQiEERM6Kr
+	 SI7qYE7hmBNaSRdNiRhZk3tf68U+mLDf8JrIEfO1twrYjotKU2EZZQnrAGJ246DOJGaA3
+	 YNBjB7D50oXg5Um6izxMfheWLvTciQK4gZ4WitA5vRkJunsoksujJCxHgpjY5LIXrp72l
+	 TVdFO6qkcqUcf/ywdPT8U0qQhok1PbiSFjc/15Aztu1ttQ92f8o2fB4UzSqcTtV9Blg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUET6aar;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmQ57ZKT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A897606A32F
-	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 23:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A9CC606A32F
+	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 23:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUET6aar
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6243D1F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmQ57ZKT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66DD1F000D9;
 	Fri, 18 Dec 2026 23:48:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637713;
-	bh=k1UeQp44x42VC6OaQcq9BSvdECpQnOhgzr3NO0dvwUs=;
+	s=k20260515; t=1797637714;
+	bh=DGavazWgn/0HTvNwdrUIBlzbHiyeVQ7Eg6R4vU3eIcw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TUET6aarAg1UTVob0KLRCfRq5VeKTeuV3x8hjRBmcFA2+WaN1myEmErJ216kdzVV4
-	 P+wtnkz4DxnXdOMypsXcKIFtaKTxPERx1Ry0ahu2lSJTVU/ZHKVfvXihqKv+Ut89LB
-	 c+2lHcM1/BWWUm9m7XjSZj7tiFAXLcCPH+Zof+Mztf0TDhr+Lsylc+hDSdPQX6wQ1m
-	 bk2jEomND5n/67fR9wXxT6yQYpCNuUDHpYEqGP4ciAUJtXecpgHYSkumtztWew49b6
-	 ttz66wV5TDe2awePvGDJ5bgBwD0L6asmlcxmlAw0I8fGjOrtqzbWnvh+Dt1X1cTGmZ
-	 Lw1oXR57A1esg==
-Message-ID: <sashiko-outbox-278830@kernel.org>
+	b=gmQ57ZKTO9TQExShVzBYURHlky+95U5d45gTPUsMRjpoOkv6k1pOTAOE+WWRIU6FZ
+	 PRvoIV68CjNqJ+ICXUJIpPbamOl5Q8LAu0p/X8Ae/DBryvmSlzGbCL1Ro2aiWyq82Z
+	 7qroLTIi+FcMcV5XslTmvRJrK9iW7XeZkd2KYIk6OE08NIdvdgrobM9UxNLP19eKDL
+	 IzFmiBGewtBEjGywA1WiKin4rkjGAckTiziqHWKGqgWgYKhwdqNhu7GZw1q9PrqRhD
+	 RZS9yuliY6+U8qv9dms4DqNHKhOGGWwgUmuEnk+3L+f391hdbhxOrI2v+wKKyIgKLF
+	 n2/8O9aDzmp4g==
+Message-ID: <sashiko-outbox-278831@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 03/12] psp: add a psp tunnel device
+Subject: Re: [PATCH net-next v5 04/12] net/sched: add act_psp for psp tunnel
+ mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Todd Freed" <toddfreed@meta.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261217234735.3362754-3-toddfreed@meta.com>
+In-Reply-To: <20261217234735.3362754-4-toddfreed@meta.com>
 References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
- <20261217234735.3362754-3-toddfreed@meta.com>
+ <20261217234735.3362754-4-toddfreed@meta.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -62,100 +63,70 @@ Precedence: list
 MIME-Version: 1.0
 Date: Fri, 18 Dec 2026 23:48:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] psp: psp_tun_rcv() mutates ECN bits on cloned skbs in place
-- [Medium] psp: per-device synchronize_net() in psp_tun_uninit() under
-  rtnl_lock()
-- [Low] psp: psp_tun_rcv() misses SKB_EXT_PSP loss in
-  iptunnel_pull_header()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] net/sched: act_psp unnecessarily wired into tc_wrapper.h
+  fast-path dispatch
 --
 
-commit 5d3cbb0875b41bf5ac47ec2cb4bb47f6185ec06e
+commit 0e99be8efa9b9d6f7466ec114f06e63c9095738e
 Author: Todd Freed <toddfreed@meta.com>
 
-psp: add a psp tunnel device
+net/sched: add act_psp for psp tunnel mode
 
-This commit adds a collect_md PSP tunnel device (type "psp", one per netns)
-that receives decrypted IP-in-IP packets via tunnel4/tunnel6 handlers for
-tc ingress processing and drops packets on transmit or after tc ingress.
+This commit adds the act_psp tc action for PSP tunnel mode encap and decap,
+along with its netlink YAML specification and tc_wrapper.h entries.
 
-> diff --git a/net/psp/psp_tunnel.c b/net/psp/psp_tunnel.c
-> new file mode 100644
-> index 0000000000000..35c3e6086a520
-> --- /dev/null
-> +++ b/net/psp/psp_tunnel.c
-> @@ -0,0 +1,361 @@
+> diff --git a/include/net/tc_wrapper.h b/include/net/tc_wrapper.h
+> index 4ebb053bb0dd6..440907ab5f0fb 100644
+> --- a/include/net/tc_wrapper.h
+> +++ b/include/net/tc_wrapper.h
 
 [ ... ]
 
-> +	/* keeps the PSP Rx state and skb->decrypted */
-> +	if (iptunnel_pull_header(skb, 0, inner_proto, false))
-> +		goto drop_dst;
+> @@ -126,6 +127,10 @@ static inline int tc_act(struct sk_buff *skb, const =
+struct tc_action *a,
+>  	if (a->ops->act =3D=3D tcf_sample_act)
+>  		return tcf_sample_act(skb, a, res);
+>  #endif
+> +#if IS_BUILTIN(CONFIG_NET_ACT_PSP)
+> +	if (a->ops->act =3D=3D tcf_psp_act)
+> +		return tcf_psp_act(skb, a, res);
+> +#endif
+> =20
+>  skip:
+>  	return a->ops->act(skb, a, res);
+
+[ ... ]
+
+> @@ -231,7 +236,8 @@ static inline void tc_wrapper_init(void)
+>  		IS_BUILTIN(CONFIG_NET_ACT_VLAN) +
+>  		IS_BUILTIN(CONFIG_NET_ACT_IFE) +
+>  		IS_BUILTIN(CONFIG_NET_ACT_SIMP) +
+> -		IS_BUILTIN(CONFIG_NET_ACT_SAMPLE);
+> +		IS_BUILTIN(CONFIG_NET_ACT_SAMPLE) +
+> +		IS_BUILTIN(CONFIG_NET_ACT_PSP);
+> =20
+>  	if (cpu_feature_enabled(X86_FEATURE_RETPOLINE))
+>  		return;
 
 [Severity: Low]
-Can iptunnel_pull_header() silently strip SKB_EXT_PSP here?
+Does act_psp need to be wired into tc_wrapper.h when it has no software
+fast path?
 
-When another extension (such as TC_SKB_EXT) is present alongside
-SKB_EXT_PSP, skb_scrub_packet() -> skb_ext_scrub() resets extensions and
-re-adds SKB_EXT_PSP via skb_ext_add().  If that GFP_ATOMIC allocation
-fails, SKB_EXT_PSP is dropped while iptunnel_pull_header() still returns 0.
+TCA_PSP_ACT_ENCAP requires skip_sw and never enters tc_act(), while
+TCA_PSP_ACT_DECAP only drops stray un-offloaded packets in tcf_psp_act().
 
-The skb is then passed to netif_rx() and counted in rx stats without
-SKB_EXT_PSP, bypassing flower rules matching psp_spi, psp_ver, or psp_dev
-before falling through to psp_tun_handle_frame().  Checking
-skb_ext_exist(skb, SKB_EXT_PSP) and jumping to drop_dst would prevent this.
+Counting CONFIG_NET_ACT_PSP in cnt_act pushes cnt_act above 1 when built
+alongside a single hot built-in action such as CONFIG_NET_ACT_BPF=3Dy.  That
+enables tc_skip_wrapper_act on non-retpoline x86 CPUs and demotes
+per-packet tc_act() calls from direct calls back to indirect calls.
 
-> +	skb_reset_mac_header(skb);
-> +	skb_reset_network_header(skb);
-> +
-> +	/* An outer CE mark goes to the inner header (RFC 6040), and a not-ECT
-> +	 * inner packet with an outer CE mark is dropped
-> +	 */
-> +	if (inner_proto =3D=3D htons(ETH_P_IP))
-> +		inner_tos =3D ip_hdr(skb)->tos;
-> +	else
-> +		inner_tos =3D ipv6_get_dsfield(ipv6_hdr(skb));
-> +	if (INET_ECN_decapsulate(skb, outer_tos, inner_tos) > 1)
-> +		goto drop_dst;
-
-[Severity: Medium]
-Should the inner IP header be made writable before INET_ECN_decapsulate()
-modifies it?
-
-A non-GSO skb cloned by an AF_PACKET tap on the physical device stays
-cloned here, since iptunnel_pull_header() -> iptunnel_pull_offloads() only
-calls skb_unclone() for GSO skbs.  INET_ECN_decapsulate() overwrites the
-inner IPv4 tos/check or IPv6 traffic class directly in place.
-
-That creates a data race and corrupts the header seen by the tap.  Calling
-skb_unclone() (as xfrm4_remove_tunnel_encap() does) or
-skb_ensure_writable() before INET_ECN_decapsulate() avoids mutating a
-shared buffer.
-
-[ ... ]
-
-> +/* After dev_close() and flush_all_backlogs(): until then, a packet which
-> + * psp_tun_rcv() queued can still be received on the device.
-> + */
-> +static void psp_tun_uninit(struct net_device *dev)
-> +{
-> +	netdev_rx_handler_unregister(dev);
-> +}
-
-[Severity: Medium]
-Does calling netdev_rx_handler_unregister() from ndo_uninit turn batch
-teardown into O(N) synchronize_net() stalls under rtnl_lock()?
-
-unregister_netdevice_many_notify() invokes ndo_uninit() per device between
-two batched synchronize_net() calls, while netdev_rx_handler_unregister()
-calls synchronize_net() unconditionally.
-
-During batch netns exit via default_device_exit_batch(), this stalls
-rtnl_lock() for one RCU grace period per device across all exiting
-namespaces.  Since rx_handler_data is NULL and the caller already runs
-synchronize_net() around ndo_uninit(), the per-device wait is avoidable.
+On retpoline CPUs, the extra check in tc_act() also runs on every fallback
+action call without helping a fast path.  Leaving tcf_psp_act() static and
+omitting CONFIG_NET_ACT_PSP from tc_wrapper.h avoids both costs while
+letting rare software decap drops use the indirect fallback.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-psp-sockle=
-ss-v5-0-toddfreed@meta.com?part=3D3
+ss-v5-0-toddfreed@meta.com?part=3D4
