@@ -1,139 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.160.73.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620278;
-	b=2wciOI8s9Hg9+ZH+5laRQkXBq+7PZau2ynBMp0F56Dwj9b4V0efoOCjLBoBRL8XY6Ipu
-	 7wlHzf3/vByHL7KuWgJNfJ3X8c5ZDe0TirNz5HvL4l9nUc6/12gaGo2KBm3Vgak+7wN80
-	 jV09hsE4kfQLjJO3bj6wCbYNd5FhUsVXZxXlgSGNEOmny7LwfPfCDDVpyiVTCiEnJFvwD
-	 nuBlJZLPjYo5kTRq2r9vVes9EDdXZ7zkcj41Zx5qYHXFLehIaH2KiVKmCJDi/b517RP3c
-	 Y+fPJSytG91F1o0+8vej2GTCNHIa54IVZjSzkC5VBxw0Ik00IPn/WYvtlxGYv04Y6DA==
+	t=1797620868;
+	b=GUsSpZotx3pLzFvOGq/qj6yYFQo+32jZpuxiNaZ02fsKTbVo/h/7sbZD6wouKw0Xs6fm
+	 5UZPg6uT96UQawAz8TEws2ABiCZAnM56zks9vps0YXTdeYzKfOCRS3rmZNG28yS0Yuzwi
+	 VGCfbvAimcofWTIKGRKLyq6mGPAKkRhYnoDDLy/GINgmA2Lgm8ov1JXbtQyKKXF3yAc4m
+	 AfJNatGa2F+G7T/mSvKgpZYDYQyRxQtI/EBencAEwTGpkBo+GyH0KfDd8Kwr88RoY/Amb
+	 3E+UQrkC5nExn1f6HhLXo3nqpUatq5xSK4RJzGcBoBhcb9R/rE8gnYrK5uU/VNAFwyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620278;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
-	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
-	b=eqeUo4rpEOeH+9Tw65uj23x9tQ6cuZfDVyocXrF3a+c4wSClnHnymVpgcLDDnjMWAFio
-	 PtOvT7y6GsQHtWWnQPFEcQuR2SmBxMshNA++jN/0TPWq3fBONy9dubKpPiWpcnPH9YVrm
-	 ZqpFlBqz3AtWEiv5xIrDuMT7BVyYKF2D5/SEB8o9w891vhUuwcYFzqtsOh8eGLt3EiJjz
-	 C+lzJwUxZrUqbmmMIDXsjMzqiSXMhyyfTF043npt5PQT2o3txB+d35I3Rvsz6opqqNQDY
-	 r+qXJZBSCBvk2ikX0ClWx/DFgO4Zg0SQKN3ANghge5y7uGKAfYXZKf5H2s8Juh60Dow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620868;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Gj/Afd3TMh95Anp4mA6sToo16z056Qcr7Owz/5jz67c=;
+	b=d0TcpMHra/KkXgj9Xa9NIzpw4jNfiXWbnunG2rbaKuIfp8XiQBwlZRvQqReei0V2k6bb
+	 nBQFPOsCK1AyDKH5TtTjJfuqnY2OKbWcZ0nT4ZFL9K2IfqyOi97qQUR5CcEaBh8eufBwK
+	 EgVryrzrbuvYO8SEz+pWDpyxI6e7tSY4xE+XY1mmEqcYVcSwSIpvazeMY6+Cpb0+mL9Ds
+	 KnHFK/BKkuYpgZPj2PF3no3GL/5vbke+Coi046qiSz/cBSKlfCCBTYMeuvT/+ex8v05X0
+	 0nby6+Gxu7MwRVtm7GHMebJaKo9DPRPfTPyQ++d0Jh4ZSL6UY5ylau5KVyeeXMPvNQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=narfation.org;
-	spf=pass smtp.mailfrom=narfation.org;
-	dkim=pass header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7;
-	arc=none smtp.remote-ip=213.160.73.56
-Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=SXct0llx;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC266606A32E;
-	Fri, 18 Dec 2026 18:57:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC266606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=narfation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=narfation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5F9606A69F
+	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 19:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C5F9606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7
-Received: by dvalin.narfation.org (Postfix) id 234AB200C5;
-	Fri, 18 Dec 2026 18:57:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1797620268;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
-	b=RXHRquV7bhR+GQ7GUao4UdXSvapJsKDvBQwy56oGnB/lA5Sg9eRITSDucGNWXyuW5bunMm
-	sE5IzGSFSa8BQuk4ZZjcj3TsD5hZVvbFQYZh10JCmA+fuzV0z0K6/+XeD2MAKoQ1HyfubA
-	YnI6vaJqcG+3kkyQMbxe6OOh2nXuJeM=
-From: Sven Eckelmann <sven@narfation.org>
-To: netdev@vger.kernel.org, Fernando Fernandez Mancera <fmancera@suse.de>
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
- pabeni@redhat.com, horms@kernel.org,
- Fernando Fernandez Mancera <fmancera@suse.de>, Chuck Lever <cel@kernel.org>,
- Allison Henderson <achender@kernel.org>, Andy Moreton <andy.moreton@amd.com>,
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
- Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
- Steen Hegelund <Steen.Hegelund@microchip.com>,
- Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
- Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Arend van Spriel <arend.vanspriel@broadcom.com>,
- Miri Korenblit <miriam.rachel.korenblit@intel.com>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>,
- Alexandra Winter <wintera@linux.ibm.com>,
- Aswin Karuvally <aswin@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
- "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
- Marek Lindner <marek.lindner@mailbox.org>,
- Simon Wunderlich <sw@simonwunderlich.de>,
- Antonio Quartulli <antonio@mandelbit.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
- Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
- Jamal Hadi Salim <jhs@mojatatu.com>,
- Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
- Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
- Dust Li <dust.li@linux.alibaba.com>,
- Sidraya Jayagond <sidraya@linux.ibm.com>,
- Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
- Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>,
- Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Qingfang Deng <qingfang.deng@linux.dev>,
- Julian Braha <julianbraha@gmail.com>,
- Ethan Nelson-Moore <enelsonmoore@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>,
- Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
- Martin KaFai Lau <martin.lau@kernel.org>,
- Kuniyuki Iwashima <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>,
- Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org, linux-arm-kernel@lists.infradead.org,
- linux-net-drivers@amd.com, linux-stm32@st-md-mailman.stormreply.com,
- linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
- brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
- linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
- target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org,
- b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- mptcp@lists.linux.dev, lvs-devel@vger.kernel.org, rds-devel@oss.oracle.com,
- linux-sctp@vger.kernel.org, tipc-discussion@lists.sourceforge.net,
- ipsec@lists.linux.dev, linux-security-module@vger.kernel.org
-Subject:
- Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple the
- IPv4 stack
-Date: Fri, 18 Dec 2026 19:57:34 +0100
-Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-References:
- <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=SXct0llx
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a4e434818so910691eec.0
+        for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 11:07:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=purestorage.com; s=google2022; t=1797620861; x=1798225661; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gj/Afd3TMh95Anp4mA6sToo16z056Qcr7Owz/5jz67c=;
+        b=SXct0llxut24iBvsjrfx3/ikeSnsr05LU91d308P3aLaGMuxJcHmwauEKUl4if6plI
+         ACpVlNYL249ElF0sWyV8J5jGTYSaFXR3HJAOsndrQ2g9w7vaWHdEV7bKckRuQwnB2SD2
+         z8ubbOZb36vQ92iEiGLS1MfcIVjqZH1ML+9qqsEdQBd3Ja/jYvTdeIsFV5dlBwOmpmVI
+         zN3YRYWeiW/mNbrR2WQMIbk0pJtjarXqZSEMWzAri0OZxPCUbCcNE1NLiX3PF1+CWuwP
+         QU5GKkA9zO/5RUhrxtfYzBwwsmR+hKdTfSYWm2ha/KpbI99db2ghdc/zh4SxO4CxpG+d
+         lJSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797620861; x=1798225661;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gj/Afd3TMh95Anp4mA6sToo16z056Qcr7Owz/5jz67c=;
+        b=KE2iqEXZ7XUasIRThrG6aeEAT+V4jHZZOvbL2Zetg/se0UM3I86YMbt1KwR8Iq9wzL
+         MSOTU1MMMj57fjaKuuiVeDv7u8xeUSegDGrbb/BaAyk3E9fmaAR40QWon72Q+WgDazzH
+         KyOI3x5FCACExI20pJZuIiAzlO/YgB4s168fZmpuEYjH+VHKLnGNOWPRLzBRHbveL9Mv
+         kmL/ddHm759Xp1gbYYtvRze7QQ4OlVcEMKYX8B9nwDXBbVrcA4QdWX2ErkcMo+BVfQcE
+         r/Bwu8E6fIqbAWNU1pv7tqsWu41xY2uupiznhc5xdsncGuGG1UVO9bCxJEEE2jpVmtb7
+         xZ9g==
+X-Gm-Message-State: AB4q+uEIITyld4MJmysjKui8WchUr9t1GLoIoCgtQMqKZVlLvZaRjtBd
+	O8mqH4B61tRP6OKulO2XOUjftRsT95h0P929h+DOXs16wICEKN0Mtrxdbaj2XLFrKpnabtyql5Y
+	petbcAl0=
+X-Gm-Gg: AZFdTZfmr/Dm4JIxF4q8Q58uOoyBHHGf7OqbOrjjn0fG34OzMqSHUGmKHtnAOvMI/jX
+	o31XZKgdkR7MjMfkEiUbG42ytSmwF1CLIKx5rGVFVCggdpo22wEDw80NvK1Fch6FHNuOHHicKjh
+	prMhFCaJv13zto4BTa13xk0YOmnICFm1/DqHLHI6x8l3nKMcC6DSiJlvDfDS8sj+4bQBUAGS/4m
+	p8ZN3mAObapcjHoYVkNUfv0d/ThlXeKj4NVY/6Td7s6qsDAiQHkUl0aSkouahcFgLC2eQu+shg/
+	6sTBFydxw2NwI5nnxXuaZd3TddJX/+St9AZXXuOdA3Lp3ilYArymDhtvRLtyG5r/zG/gLuXS8oA
+	x9CWmhwFThVZLv0d0Nxpe8DJSCYJ8dFXCAuVOCA12dK3TFTMxI2DjZsJeNyTcv9BX50tj0rdmpH
+	5Ygo4OIQmGO6++hcfv5MQi6vPTYFkK46+PlbKxe6O9Hfarck0lk/Abb/82jBclDy10HK3GhQQ1a
+	W1Gn2yj3VcdQg/ejpL4GpwrJh+rXFgFK+WcGW3S7Ib4RstFhubei11B+da+JG+8B9t3ArZ8tyRP
+	fD7A/yfjo9VHIvf1ki/Hqat9EyPoFVNA8QIBcFfBy+nZqMbtXbAJ6EYBKf0fpYUVC5f8Adw=
+X-Received: by 2002:a05:7300:cd8f:b0:386:1901:d994 with SMTP id 5a478bee46e88-38a9207e8bdmr1280756eec.5.1797620860176;
+        Fri, 18 Dec 2026 11:07:40 -0800 (PST)
+Received: from medusa.lab.kspace.sh ([208.88.152.253])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm34616656eec.27.2026.12.18.11.07.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 11:07:39 -0800 (PST)
+Date: Fri, 18 Dec 2026 11:07:38 -0800
+From: Mohamed Khalfella <mkhalfella@purestorage.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rdma@vger.kernel.org
+Subject: Re: [PATCH] net/mlx5e: Hash aRFS-steered packets like RSS
+Message-ID: <20261218190738.GA3591-mkhalfella@purestorage.com>
+References: <20261215195256.4123856-1-mkhalfella@purestorage.com>
+ <sashiko-outbox-273778@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -143,89 +96,256 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart13802127.O9o76ZdvQC";
- micalg="pgp-sha512"; protocol="application/pgp-signature"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-273778@kernel.org>
 
---nextPart13802127.O9o76ZdvQC
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Sven Eckelmann <sven@narfation.org>
-Date: Fri, 18 Dec 2026 19:57:34 +0100
-Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-MIME-Version: 1.0
-
-On Sunday, 13 December 2026 15:24:06 CET Fernando Fernandez Mancera wrote:
-> Historically the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
+On Wed 2026-12-16 19:53:28 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [High] net/mlx5e: unconditional aRFS TIR allocation in
+>   mlx5e_init_nic_rx()
+> - [High] net/mlx5e: mlx5e_get_pf_num_tirs() over-accounts aRFS TIRs for
+>   reps
+> - [Medium] net/mlx5e: ignored errors from
+>   mlx5e_rx_res_arfs_tirs_update_hash()
+> - [Medium] net/mlx5e: unconditional aRFS TIRs amplify firmware commands
+>   and locks
+> - [Low] net/mlx5e: redundant aRFS TIR updates on unchanged RSS hash
+>   settings
+> --
 > 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
+> commit 22213f525b49754c21871a6da139929cbb4ed322
+> Author: Mohamed Khalfella <mkhalfella@purestorage.com>
 > 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-[...]
-> diff --git a/net/batman-adv/Kconfig b/net/batman-adv/Kconfig
-> index 58c408b7a7d9..5c66122c137c 100644
-> --- a/net/batman-adv/Kconfig
-> +++ b/net/batman-adv/Kconfig
-> @@ -33,7 +33,7 @@ config BATMAN_ADV_BATMAN_V
->  
->  config BATMAN_ADV_BLA
->         bool "Bridge Loop Avoidance"
-> -       depends on BATMAN_ADV && INET
-> +       depends on BATMAN_ADV && INET && IPV4
->         select CRC16
->         select NET_CRC32C
->         default y
-> @@ -46,7 +46,7 @@ config BATMAN_ADV_BLA
->  
->  config BATMAN_ADV_DAT
->         bool "Distributed ARP Table"
-> -       depends on BATMAN_ADV && INET
-> +       depends on BATMAN_ADV && INET && IPV4
->         default y
->         help
->           This option enables DAT (Distributed ARP Table), a DHT based
-> @@ -56,7 +56,7 @@ config BATMAN_ADV_DAT
->  
->  config BATMAN_ADV_MCAST
->         bool "Multicast optimisation"
-> -       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y)
-> +       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y) && IPV4
->         default y
->         help
->           This option enables the multicast optimisation which aims to
+> net/mlx5e: Hash aRFS-steered packets like RSS
+> 
+> This commit adds per-channel, per-traffic-type aRFS TIRs that share each
+> channel's direct RQT while using the default RSS context's hash parameters,
+> and points aRFS flow rules at them so steered packets keep the same hardware
+> flow hash as on the RSS path.
+> 
+> > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+> > index 8520394705448..efba2d1bf53ec 100644
+> > --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+> > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+> 
+> [ ... ]
+> 
+> > @@ -261,8 +328,15 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
+> >  	if (!rss)
+> >  		return -ENOENT;
+> >  
+> > -	return mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
+> > -				  res->rss_rqns, vhca_ids, res->rss_nch);
+> > +	err = mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
+> > +				 res->rss_rqns, vhca_ids, res->rss_nch);
+> > +	if (err || rss_idx != 0 || !(key || hfunc || symmetric))
+> > +		return err;
+> > +
+> > +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
+> > +	for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++)
+> > +		mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
+> > +	return 0;
+> >  }
+> 
+> [Severity: Medium]
+> Should mlx5e_rx_res_rss_set_rxfh() and mlx5e_rx_res_rss_set_hash_fields()
+> propagate errors from mlx5e_rx_res_arfs_tirs_update_hash() instead of
+> returning 0?
+> 
+> mlx5e_rx_res_arfs_tirs_update_hash() returns -ENOMEM without logging a
+> warning when mlx5e_tir_builder_alloc(true) fails, and returns final_err on
+> mlx5e_tir_modify() failures.  Discarding that error reports success to
+> ethtool while leaving aRFS TIRs out of sync with rss[0], silently
+> reintroducing the RSS-vs-aRFS hash mismatch and rule expiration churn.  By
+> contrast, mlx5e_rss_set_hash_fields() reverts rss[0] and returns the error
+> when updating a companion TIR fails, and mlx5e_rx_res_packet_merge_set_param()
+> propagates final_err.
+
+Agreed, I will make the change in v2 such that it propagates the error from
+mlx5e_rx_res_arfs_tirs_update_hash() in both mlx5e_rx_res_rss_set_rxfh()
+and mlx5e_rx_res_rss_set_hash_fields(), and adds a warning when the TIR
+builder cannot be allocated. That is said, I will not update the code to
+revert rss[0] changes when aRFS update fails. A revert issues the same
+MODIFY_TIR commands to the same firmware. The failure that makes update
+fail could make the revert fail too.
 
 
-For the batman-adv part:
+> 
+> [ ... ]
+> 
+> > @@ -292,7 +367,13 @@ int mlx5e_rx_res_rss_set_hash_fields(struct mlx5e_rx_res *res, u32 rss_idx,
+> >  	if (!rss)
+> >  		return -ENOENT;
+> >  
+> > -	return mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
+> > +	err = mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
+> > +	if (err || rss_idx != 0)
+> > +		return err;
+> > +
+> > +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
+> > +	mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
+> > +	return 0;
+> >  }
+> 
+> [Severity: Low]
+> Can mlx5e_rx_res_rss_set_hash_fields() and mlx5e_rx_res_rss_set_rxfh() skip
+> mlx5e_rx_res_arfs_tirs_update_hash() when rss[0]'s effective hash settings
+> did not change?
+> 
+> mlx5e_rss_set_hash_fields() returns 0 immediately without issuing firmware
+> commands when rx_hash_fields is unchanged, and mlx5e_rss_set_rxfh() skips
+> TIR updates when hfunc is unchanged or when key is passed under
+> ETH_RSS_HASH_XOR.  Because these callers do not distinguish a no-op from a
+> real change, idempotent ethtool calls now run max_nch or 4 * max_nch
+> synchronous MODIFY_TIR firmware commands under priv->state_lock.
 
-Acked-by: Sven Eckelmann <sven@narfation.org>
-
----
-Regards,
-	Sven
---nextPart13802127.O9o76ZdvQC
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCayWCHgAKCRBND3cr0xT1
-y0bZAQDwNmZzQ0qYDyqd+BnfX4S2BopY2ueX81qkQ78+6PiCRAEAkyw3deU2nIeR
-EgnXtpflhFaps1ck+zvx+PxaBeIiBwI=
-=vfnj
------END PGP SIGNATURE-----
-
---nextPart13802127.O9o76ZdvQC--
+These are admin-triggered paths, and the ethtool netlink core already
+drops no-op requests before they reach the driver. The aRFS TIRs are
+simply refreshed whenever the key, hash, symmetric settings, or hash
+fields are set. I would rather not add separate change tracking for
+them.
 
 
+> 
+> [ ... ]
+> 
+> > +static int mlx5e_rx_res_arfs_tirs_init(struct mlx5e_rx_res *res)
+> > +{
+> 
+> [ ... ]
+> 
+> > +	for (ix = 0; ix < res->max_nch; ix++) {
+> > +		u32 rqtn = mlx5e_rqt_get_rqtn(&res->channels[ix].direct_rqt);
+> > +		struct mlx5e_tir *tirs = res->channels[ix].arfs_tir;
+> > +
+> > +		for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
+> > +			mlx5e_tir_builder_build_rqt(builder, tdn, rqtn,
+> > +						    inner_ft_support);
+> > +			mlx5e_tir_builder_build_packet_merge(builder, merge);
+> > +			mlx5e_tir_builder_build_self_lb_block(builder,
+> > +							      self_lb_blk,
+> > +							      self_lb_blk);
+> > +			mlx5e_rx_res_arfs_build_rss(res, builder, tt);
+> > +
+> > +			err = mlx5e_tir_init(&tirs[tt], builder, res->mdev,
+> > +					     true);
+> 
+> [Severity: Medium]
+> Should these 4 * max_nch aRFS TIRs be created only when NETIF_F_NTUPLE is
+> enabled rather than unconditionally at probe time?
+> 
+> NETIF_F_NTUPLE is off by default in netdev->features, yet every PF, VF, and
+> SF now issues 4 * max_nch extra synchronous CREATE_TIR and DESTROY_TIR
+> firmware commands on probe, teardown, and suspend/resume (for example,
+> 16,384 extra commands across 64 SFs with 64 channels).
+> 
+> At runtime, maintaining these TIRs adds 4 * max_nch synchronous MODIFY_TIR
+> commands under down_write(&res->pkt_merge_param_sem) in
+> mlx5e_rx_res_packet_merge_set_param() (stalling concurrent kTLS RX TIR
+> creation in mlx5e_rx_res_tls_tir_create()), turns RSS updates under
+> priv->state_lock from O(1) into O(max_nch), and registering them on
+> td.tirs_list multiplies mlx5e_modify_tirs_lb() commands under td.list_lock
+> by 5x per channel.
 
+I will change it to create the aRFS TIRs only when the device can do
+aRFS (mlx5e_fs_has_arfs()), and to not treat a failure to create them
+as fatal: aRFS rules will then use the direct TIRs as before.
+
+They will still be created on aRFS-capable devices while ntuple is off.
+I'd like to keep them tied to the capability. Creating and destroying
+them from set_feature_arfs() means ordering that against the aRFS work
+items and the RSS and packet merge updates, which is more code and
+more states to get wrong.
+
+
+> 
+> [ ... ]
+> 
+> > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> > index cd009097b6d4e..f9b72486a1cb6 100644
+> > --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> > @@ -6313,6 +6313,8 @@ static int mlx5e_init_nic_rx(struct mlx5e_priv *priv)
+> >  		features |= MLX5E_RX_RES_FEATURE_INNER_FT;
+> >  	if (mlx5_get_sd(priv->mdev))
+> >  		features |= MLX5E_RX_RES_FEATURE_MULTI_VHCA;
+> > +	if (IS_ENABLED(CONFIG_MLX5_EN_ARFS))
+> > +		features |= MLX5E_RX_RES_FEATURE_ARFS;
+> >  
+> >  	priv->rx_res = mlx5e_rx_res_create(priv->mdev, features, priv->max_nch, priv->drop_rq.rqn,
+> >  					   &priv->channels.params.packet_merge,
+> 
+> [Severity: High]
+> Can unconditionally setting MLX5E_RX_RES_FEATURE_ARFS here break NIC probe
+> and resume on devices with limited hardware TIRs or without aRFS flow-table
+> support?
+> 
+> mlx5e_build_nic_netdev() only advertises NETIF_F_NTUPLE when the four NIC
+> receive flow-table capabilities are present, and mlx5e_create_flow_steering()
+> gates aRFS on mlx5e_fs_has_arfs(priv->netdev) and degrades by clearing
+> NETIF_F_NTUPLE on error.  Enabling MLX5E_RX_RES_FEATURE_ARFS on
+> IS_ENABLED(CONFIG_MLX5_EN_ARFS) alone allocates 4 * max_nch unusable TIRs
+> when those capabilities are absent.
+> 
+> Because mlx5e_get_max_num_channels() does not cap channels by log_max_tir,
+> NIC TIR demand rises from 21 + max_nch to 21 + 5 * max_nch (341 at 64
+> channels, exceeding log_max_tir = 8, and 661 at 128 channels, exceeding
+> log_max_tir = 9).  Since mlx5e_rx_res_create() treats
+> mlx5e_rx_res_arfs_tirs_init() failure as fatal instead of falling back to
+> direct TIRs, TIR exhaustion aborts device initialization.
+
+
+Agreed. I will change it to set MLX5E_RX_RES_FEATURE_ARFS only when
+mlx5e_fs_has_arfs() is true, so devices without the flow table
+capabilities do not get the aRFS TIRs, and to not treat a failure to
+create them as fatal: mlx5e_rx_res_create() will warn and continue, and
+aRFS rules will then use the direct TIRs as before.
+
+> 
+> [ ... ]
+> 
+> > @@ -6560,11 +6562,17 @@ mlx5e_calc_max_nch(struct mlx5_core_dev *mdev, struct net_device *netdev,
+> >  
+> >  int mlx5e_get_pf_num_tirs(struct mlx5_core_dev *mdev)
+> >  {
+> > -	/* Indirect TIRS: 2 sets of TTCs (inner + outer steering)
+> > -	 * and 1 set of direct TIRS
+> > +	int nch = mlx5e_profile_max_num_channels(mdev, &mlx5e_nic_profile);
+> > +	int tirs_per_ch = 1;
+> > +
+> > +	/* Indirect TIRS: 2 sets of TTCs (inner + outer steering).
+> > +	 * Per channel: 1 direct TIR and, with aRFS, 1 aRFS TIR per aRFS
+> > +	 * traffic type.
+> >  	 */
+> > -	return 2 * MLX5E_NUM_INDIR_TIRS
+> > -		+ mlx5e_profile_max_num_channels(mdev, &mlx5e_nic_profile);
+> > +	if (IS_ENABLED(CONFIG_MLX5_EN_ARFS))
+> > +		tirs_per_ch += MLX5E_RX_RES_NUM_ARFS_TT;
+> > +
+> > +	return 2 * MLX5E_NUM_INDIR_TIRS + tirs_per_ch * nch;
+> >  }
+> 
+> [Severity: High]
+> Does adding aRFS TIRs to mlx5e_get_pf_num_tirs() over-account PF TIRs in
+> switchdev mode and break VF/SF representor creation?
+> 
+> The sole caller of mlx5e_get_pf_num_tirs() is mlx5e_rep_max_nch_limit(),
+> which subtracts it from 1 << log_max_tir to size representor channels.  In
+> switchdev mode, the PF switches to mlx5e_uplink_rep_profile and calls
+> mlx5e_rx_res_create() with features = 0 via mlx5e_init_rep_rx(), so it
+> allocates no aRFS TIRs.
+> 
+> Deducting up to 4 * nch nonexistent TIRs can drive mlx5e_rep_max_nch_limit()
+> to zero or negative (for example, log_max_tir = 10 with nch = 256 gives
+> 1024 - 1300 = -276).  mlx5e_profile_max_num_channels() propagates that value
+> unclamped to mlx5e_get_max_num_rxqs() and mlx5e_get_max_num_txqs(), wrapping
+> negative counts to near UINT_MAX so alloc_etherdev_mqs() fails with -EINVAL
+> and blocks representor creation; even when positive, it shrinks representor
+> max channels.
+
+Okay, mlx4e_get_pf_num_tirs() is only used to size representor
+channels in switchdev mode, where the PF runs the uplink representor
+profile and creates no aRFS TIRs. I will drop this hunk in v2 and leave
+mlx5e_get_pf_num_tirs() unchanged.
