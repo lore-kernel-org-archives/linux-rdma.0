@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621773;
-	b=haDlM9pkLQ+JeqGyB976rj7+ZrC+BVTICOdgXiEPsZAW2ibxNWUObTgZbzHHLpPKa2at
-	 XGw2xtniMtt0RieX9xrnRjIWaXPnMjZvB2plHmrCBXcYRKahAR9yBnbZZylMXVbgHKJy7
-	 VZ3jr7nBprqZ8l9tFutvk8CH/kssem33K+2uRj1e9pzCO55hagQ4RJFe1binQVsuBwMYi
-	 xgpTEAQgQc43498EnlKQTAJUHCF8jKw4XNGcvo/roD8VPtwoGVv50LLSLpUcGaDUC6ljE
-	 +8yOtwwGRpc4u1B9l3v817yR9B2LclmU6pWR6CHFDk8rl1KwOC9viWYioEsMWZ1BWog==
+	t=1797621787;
+	b=bcp1G8uDaQD9N5A1YrNjG9LjGPmkWyliIrrSfryDqHjYTZ+/nl9pzjwcI5Ewf5es1jMl
+	 c4J8FIg5UNJZvYPtyw7d9iXrcuKnRg3HGB4IFjmnsHxlmgvkaILThIIy0rleTgoRBis2I
+	 xEajrRAq//8LGEW4OdmDnw3r8zoaU6d26msh7/u3zka1JXIXU8VFQcQUVaNosHSIotXEQ
+	 HNlwQFyIuG148s080E+d9oSpRdcXUqBiWIfT3cYUKgWSDR7nCg+AGtYwzfb6JksFyFt1T
+	 axGvVMQ7Vf4L2MaXRDlBpPSZULGcUdXLHGWtoBNvRI3Hlzy4izYGFUrvEN+NYmTYXfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621787;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=nwUBONqHdWKsamJSfrPPxH5twjfMajv/uS3BhqxylHs=;
-	b=c6+jrwtxLsGF0IypLBmsWHCHg1PuSBHt/lNbPK4g9nHIbyLdoGm/tilD0tY5zvGO0lCt
-	 p+gNxiIszopvg+mlTQmNRcRTvpwVS5QvQldSob6ndtFhcf9usigjgk5mXLzr4tjGe0MXc
-	 OjAe3zBgCMenhbkYBsPXf9QUn02+TeuitS89qeoZiqAj3ywQcUP5+imxY3sBE0arNQ0q1
-	 8Tvu43LetKs+8thSF7v7dD/qLIZRydvYkB/Bwc3Lj96PqSyUUX1rGVGNE6/Z00AvH2CJl
-	 jzaCiSjlS4t3m/CXkt3nQdd//QNm2q/ZqMQNTh7+cs2FNxq8kQL/TGjLA+pj6m4WCjg==
+	bh=azkQe/yFX1VzdWsALt48bGF+oEgzoucunkzZz/r9BCc=;
+	b=eZknbGfFt4gyEVtPnqV1iUmVucZ0OgkaUTcukxH0JQNfFLhTaaIz0GTk0dZVLra/HBoC
+	 hm6ZiXtiSLjhN84C62C1ooR/EY1fvTLkstqu9TZOZwcdkXRJRiMSDhK2wR3/12bpUGD0L
+	 ECOizT/3nsSGyjnjrMjdbksyESsXHxQTJ76T4yRBfPzGdYdyqY1yK5x849RKtmAx7C6ib
+	 7rNv1isqAzXWUwFzwCOZWbisErfkJANBY5KcV4l9A9HbPaItkldEpu7v+BulYtu5I8kwN
+	 Rjr1+Av4JkLcPECOUwjKWkG5bUL0JNioeJjZ5CvinMl1kjnS8MVd+D+UTxgRX8zURRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DzA2qA8j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GlqKXmSS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2798F606A695;
-	Fri, 18 Dec 2026 19:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E14606B255;
+	Fri, 18 Dec 2026 19:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DzA2qA8j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7499C1F000D9;
-	Fri, 18 Dec 2026 19:22:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GlqKXmSS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A678D1F000DC;
+	Fri, 18 Dec 2026 19:23:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621772;
-	bh=nwUBONqHdWKsamJSfrPPxH5twjfMajv/uS3BhqxylHs=;
+	s=k20260515; t=1797621786;
+	bh=azkQe/yFX1VzdWsALt48bGF+oEgzoucunkzZz/r9BCc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=DzA2qA8jAXEk64Xcif/bXXlXpvUnd9tDEH5vhbv+UT4hE7ecgIHetmBBziFUI+fxq
-	 lFV4bdxn1ehTAT/yxlq2H6ZnGcYiGphY1WG3USGv931k/rjgP5xRVc0QjpKes9ny7Q
-	 BxrcQg6v7G0W6GSYTVgPvnG9meQ5Kx9zUpNcXuwHnhU6/ys03ZDZLmqV7Osmgo7pGg
-	 qOWzEW4iPGJffQlwWmV+ekoOi0vIaY/oIiKm0tD4XSi6srqUYkhA/bWy7F5NUszIYH
-	 9O+kxhjh9Dbqic830seGH6ZA6DYvXwiCRzhMn+932qAaAXwmTwy5rtstweEKdljWvp
-	 IMK63HSRI2RWQ==
+	b=GlqKXmSSjifn5esgJ/i9EfxfShCyHoAMyfvU1TCipuNjhMbqtP3eaWBC6jODVxzB2
+	 Vin0WYTFic8hL8z+8vkOtfGWpy7iixqxnxzlplvDRqT9h5w/VADHWFOgK7nHM6rsuF
+	 xW9yF/Ehih3hlHMyNXC14J1IT5EyML+mABgtQcpnmvCzTzge5CYGNdX2wUYe4POiLw
+	 f+ohnPipBwFpvWaufr0ms96ugZaIEA+ffqjmEiAm7DNP+8BiTWUPcHgLvKVmPWKd5U
+	 lOZZoUIY1Nb437CXQ+mf6vj6khwYiYuOlRzV9oBXgAQe33LsP52h7lKk8DamqtB1X5
+	 phws8MEzMzU3g==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:44 +0100
-Subject: [PATCH RFC 46/83] splice: don't fault with the pipe locked in
- vmsplice_to_user()
+Date: Fri, 18 Dec 2026 20:16:47 +0100
+Subject: [PATCH RFC 49/83] pipe: add struct pipe_write_state
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-46-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-49-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,193 +70,213 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5570; i=brauner@kernel.org;
- h=from:subject:message-id; bh=FygxvO4cMdlODPGbGDYk7sTDp/Vq9DE2Oc3/uZe/U9U=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbowEln7EdNj/VIJeMErK2yYAA65zHHtlKAU
- Qt2qaev8/GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG6AAKCRCOsFbVPuyx
- LcbnEADNhzvCiqwgU3o9UqdWi3tNBxrgySLQ2buvPeTk1efDlde0h7igbF1NJU+oWkYvPJG5kY2
- WFW5OaAHM8We1gaRR4shABd1gFqXa+wjuGuOl12l1F6GcfsNGnfbVuuCaVK5VT0Td0WgTpMe6UF
- gzE3UznaM7LGYSUIazrHKkg8Om9p7E8IEdNZP4oACkj18Tf+DCzgcHEM1u1K0Bz+tTH7eyWgl3A
- mXq4dUDs1XhwF/LpzErY6a5+o/mgQ83f3C7tGQiKZbDdI7qPbZ+m8UGVkP3EdVEAjefG9XxrpMY
- 0vT+b2h+9xWGrNzreaXrL39jqkHr0EwxgU9LHrUcgJUpQD6RwL5pm2hU6VS6lwMkAQIdjIH+sy2
- 6KtMXuKX4Ouy9oW9laHc2v8sjyt3G8I8In31JT5Q706nNbdX5gV7IO1gHO4VURUJQxrmAzz9kQ6
- wlhuiRM+vQb1wxOXWny/hgV2mtd83JlGPeINqCJycyN/r13SXWu8hDW68MuVpUKWhoKXYCA046v
- R6pa5ebNOKyyuWl0gPX5DHWAxYTiG1CkTlog0ZqgmlSJz8vxAPwbF7tZoyxRlyKb+KLyQ1H/aKb
- I0Ulk9eCkAmHwZ+msl0ce7cLbzIt+QIaExy2YZ62iDcFIOTVY3tWMcFNCLKu14Aqa0qxxw34x0D
- Uul9mB5YLFXR07g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5959; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=YxTO/Fv8LwbnTEGOH5Ox+i6lQ0aMivYVOWhsgz3q1JU=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbthSTkwtre9bsTRajCadCn0JAlNM+z8Ldkj
+ l2j9E3+6gGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG7QAKCRCOsFbVPuyx
+ LSHTD/9//mPJV6Hbi5SfHQ1KLZAFRPDbNP10iCBxd2UVRKxcdIzWMxm3AC7hC0Q7EdijQxSznKx
+ f8xH53jP6ye9s6/dmaJarpJV0MJthQqYwI1f+wPp/jXyV+62JHrX1GmKOpV8xHtJucZWEB/R2aA
+ t+sUBY/gJsnz+Pw0rrtxOlpZSyR4mbPnPYJO0++CRFahFBFlhgKYtHALMB0Xkcmj1/IL6/XwjWc
+ FeGEZw7b2PZmdjmOdP1jVE2BwOtwrUi0Jn2S4PomP48HRc0Nb6k9T4wfJ0EvuXMJLBBslcLDp1C
+ Y7s27IwzE/ZeIGI1aSh0OxzdnQacUqTwQqw647F+P6k2Zbd53ChKmJMZnl1h2y8U89ULBP2Ol5A
+ ZB6yayekKl+SNPkd2vjCwJMaPeVEUXZ3LQ/D/3hkiGD/qDl/DLosYsQHsPrD/IgCoIvXqGZkW3C
+ FJsgLD6M8vW7H3O3y7cZW+fA8xQabq9iKlwJeK2LnrHlZBtzVtwl31Az5ug2qH1Qx+iSJLRjf7M
+ NH5y9ltrWCkJ7HJXAevfChMGRgXPx7ccPL2FjsVv2i4eTaxOMdKMe/CNJd7622aWB8M3NaDB8FM
+ EMfbIAoP1fNrO8KvJyA+zcnI9drVG+J0Swlq/PuOea+bBGif2pMvmPQ7rpJhCPKLmdEreTs6MiP
+ Lv0u43grTbiwqgg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-vmsplice() on the read end of a pipe copies to user memory with the pipe
-locked just like read() did. Do what read() does now. Copy with page
-faults disabled and if that comes up short claim a batch of buffers with
-pipe_claim_tail() and copy them without the pipe lock. Like for read()
-we tell the writers about the space that was made so far before we
-drop the pipe lock and the call doesn't return more than what was in
-the pipe when it ran into the page fault.
+anon_pipe_write() keeps what it has written so far and the wakeups that
+are due in local variables. Move them into a struct like the one that
+anon_pipe_read() has. The next patches split helpers out of
+anon_pipe_write() that need all of them.
 
-An actor of __splice_from_pipe() can't drop the pipe lock. The caller
-holds on to the buffer and that may be in a new ring afterwards. So give
-vmsplice() its own loop.
-
-Update the comment of __splice_from_pipe() while at it. None of the
-actors that it names exists anymore.
+No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 116 +++++++++++++++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 108 insertions(+), 8 deletions(-)
+ fs/pipe.c | 71 ++++++++++++++++++++++++++++++++++++---------------------------
+ 1 file changed, 41 insertions(+), 30 deletions(-)
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 7d080567a45a..90455a090d34 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -563,8 +563,7 @@ static void splice_from_pipe_end(struct pipe_inode_info *pipe, struct splice_des
-  * Description:
-  *    This function does little more than loop over the pipe and call
-  *    @actor to do the actual moving of a single struct pipe_buffer to
-- *    the desired destination. See pipe_to_file, pipe_to_sendmsg, or
-- *    pipe_to_user.
-+ *    the desired destination. See pipe_to_null or pipe_to_sg.
-  *
-  */
- ssize_t __splice_from_pipe(struct pipe_inode_info *pipe, struct splice_desc *sd,
-@@ -1701,11 +1700,101 @@ static size_t vmsplice_link_pages(struct pipe_inode_info *pipe,
- 	return total;
+diff --git a/fs/pipe.c b/fs/pipe.c
+index 10ff77395a3d..c94fedcd1d67 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -1127,6 +1127,15 @@ static inline bool pipe_writable(const struct pipe_inode_info *pipe)
+ 	return !pipe_is_full_lockless(pipe) || !READ_ONCE(pipe->readers);
  }
  
--static int pipe_to_user(struct pipe_inode_info *pipe, struct pipe_buffer *buf,
--			struct splice_desc *sd)
-+static bool vmsplice_feed_user_consume(struct pipe_inode_info *pipe,
-+				       struct splice_desc *sd, size_t len)
- {
--	int n = copy_page_to_iter(buf->page, buf->offset, sd->len, sd->u.data);
--	return n == sd->len ? n : -EFAULT;
-+	struct pipe_buffer *buf = pipe_buf(pipe, pipe->tail);
++struct pipe_write_state {
++	struct pipe_inode_info *pipe;
++	struct file *filp;
++	struct iov_iter *from;
++	ssize_t ret;		/* what it has written, or an error */
++	bool was_empty;		/* the pipe was empty when it took the lock */
++	bool wake_next_writer;	/* it was woken up exclusively */
++};
 +
-+	buf->offset += len;
-+	buf->len -= len;
-+
-+	sd->num_spliced += len;
-+	sd->pos += len;
-+	sd->total_len -= len;
-+
-+	if (buf->len)
-+		return false;
-+	pipe_buf_release(pipe, buf);
-+	pipe->tail++;
-+	sd->need_wakeup = true;
-+	return true;
-+}
-+
-+/* Copy a batch without the pipe lock. Returns like vmsplice_feed_user(). */
-+static noinline int vmsplice_feed_user_unlocked(struct pipe_inode_info *pipe,
-+						struct splice_desc *sd)
-+{
-+	struct pipe_buffer bufs[PIPE_DEF_BUFFERS] __uninitialized;
-+	unsigned int copied, nr, i;
-+
-+	nr = pipe_claim_tail(pipe, sd->total_len, sd->end, bufs);
-+	/* Wake the writers for the space made so far like read() does. */
-+	pipe_unlock(pipe);
-+	if (sd->need_wakeup) {
-+		pipe_wake_writers(pipe);
-+		sd->need_wakeup = false;
-+	}
-+	copied = pipe_copy_claimed(bufs, nr, sd->u.data);
-+	pipe_lock(pipe);
-+
-+	/* The ring may be a different one now. */
-+	for (i = 0; i < copied; i++) {
-+		/* Only the last buffer of a batch can have data left. */
-+		if (!vmsplice_feed_user_consume(pipe, sd, bufs[i].len) &&
-+		    WARN_ON_ONCE(i + 1 < copied))
-+			break;
-+	}
-+	pipe_unclaim(pipe);
-+	if (copied < nr)
-+		return -EFAULT;
-+	return sd->total_len ? 1 : 0;
-+}
-+
-+/*
-+ * splice_from_pipe_feed() for user memory. A page fault there is taken
-+ * without the pipe lock.
-+ */
-+static int vmsplice_feed_user(struct pipe_inode_info *pipe,
-+			      struct splice_desc *sd)
-+{
-+	bool unlocked = false;
-+
-+	/* Up to where the pipe ended when the splice started to take. */
-+	while (!pipe_empty(sd->end, pipe->tail)) {
-+		struct pipe_buffer *buf = pipe_buf(pipe, pipe->tail);
-+		size_t len = min_t(size_t, buf->len, sd->total_len);
-+		size_t copied = 0;
-+		int ret;
-+
-+		if (!len)
-+			return 0;
-+
-+		ret = pipe_buf_confirm(pipe, buf);
-+		if (unlikely(ret)) {
-+			if (ret == -ENODATA)
-+				ret = 0;
-+			return ret;
-+		}
-+
-+		/* Memory that needed a page fault once likely needs more. */
-+		if (likely(!unlocked))
-+			copied = pipe_buf_copy_nofault(buf, len, sd->u.data);
-+		if (unlikely(copied < len)) {
-+			/* Copy this buffer and more without the pipe lock. */
-+			iov_iter_revert(sd->u.data, copied);
-+			unlocked = true;
-+			ret = vmsplice_feed_user_unlocked(pipe, sd);
-+			if (ret <= 0)
-+				return ret;
-+			continue;
-+		}
-+
-+		vmsplice_feed_user_consume(pipe, sd, len);
-+		if (!sd->total_len)
-+			return 0;
-+	}
-+
-+	return 1;
- }
- 
  /*
-@@ -1730,8 +1819,18 @@ static ssize_t vmsplice_to_user(struct file *file, struct iov_iter *iter,
+  * A write to a pipe without readers gets SIGPIPE unless the caller opted out.
+  */
+@@ -1158,12 +1167,14 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ {
+ 	struct file *filp = iocb->ki_filp;
+ 	struct pipe_inode_info *pipe = filp->private_data;
++	struct pipe_write_state wr = {
++		.pipe	= pipe,
++		.filp	= filp,
++		.from	= from,
++	};
+ 	unsigned int head;
+-	ssize_t ret = 0;
+ 	size_t total_len = iov_iter_count(from);
+ 	ssize_t chars;
+-	bool was_empty = false;
+-	bool wake_next_writer = false;
  
- 	if (sd.total_len) {
- 		pipe_lock(pipe);
--		ret = __splice_from_pipe(pipe, &sd, pipe_to_user);
-+
-+		splice_from_pipe_begin(&sd);
-+		do {
-+			ret = splice_from_pipe_next(pipe, &sd);
-+			if (ret > 0)
-+				ret = vmsplice_feed_user(pipe, &sd);
-+		} while (ret > 0);
-+		splice_from_pipe_end(pipe, &sd);
- 		pipe_unlock(pipe);
-+
-+		if (sd.num_spliced)
-+			ret = sd.num_spliced;
+ 	/*
+ 	 * Reject writing to watch queue pipes before the point where we lock
+@@ -1195,7 +1206,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 	 * space for.
+ 	 */
+ 	if (anon_pipe_no_readers(pipe, iocb)) {
+-		ret = -EPIPE;
++		wr.ret = -EPIPE;
+ 		goto out;
  	}
  
- 	if (ret > 0)
-@@ -1834,7 +1933,8 @@ static ssize_t vmsplice_to_pipe(struct file *file, struct iov_iter *iter,
-  *	- Lots of nasty vm tricks, that are neither fast nor flexible (it
-  *	  has restriction limitations on both ends of the pipe).
-  *
-- * Currently we punt and implement it as a normal copy, see pipe_to_user().
-+ * Currently we punt and implement it as a normal copy, see
-+ * vmsplice_feed_user().
-  *
-  */
- SYSCALL_DEFINE4(vmsplice, int, fd, const struct iovec __user *, uiov,
+@@ -1207,25 +1218,25 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 	 * page-aligns the rest of the writes for large writes
+ 	 * spanning multiple pages.
+ 	 */
+-	was_empty = pipe_empty(head, pipe->tail);
++	wr.was_empty = pipe_empty(head, pipe->tail);
+ 	chars = total_len & (PAGE_SIZE-1);
+-	if (chars && !was_empty) {
++	if (chars && !wr.was_empty) {
+ 		struct pipe_buffer *buf = pipe_buf(pipe, head - 1);
+ 		int offset = buf->offset + buf->len;
+ 
+ 		if ((buf->flags & PIPE_BUF_FLAG_CAN_MERGE) &&
+ 		    offset + chars <= PAGE_SIZE) {
+-			ret = pipe_buf_confirm(pipe, buf);
+-			if (ret)
++			wr.ret = pipe_buf_confirm(pipe, buf);
++			if (wr.ret)
+ 				goto out;
+ 
+-			ret = copy_page_from_iter(buf->page, offset, chars, from);
+-			if (unlikely(ret < chars)) {
+-				ret = -EFAULT;
++			wr.ret = copy_page_from_iter(buf->page, offset, chars, from);
++			if (unlikely(wr.ret < chars)) {
++				wr.ret = -EFAULT;
+ 				goto out;
+ 			}
+ 
+-			buf->len += ret;
++			buf->len += wr.ret;
+ 			if (!iov_iter_count(from))
+ 				goto out;
+ 		}
+@@ -1239,8 +1250,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 
+ 			page = anon_pipe_get_page(pipe);
+ 			if (unlikely(!page)) {
+-				if (!ret)
+-					ret = -ENOMEM;
++				if (!wr.ret)
++					wr.ret = -ENOMEM;
+ 				break;
+ 			}
+ 
+@@ -1248,14 +1259,14 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 			copied = copy_page_from_iter(page, 0, len, from);
+ 			if (unlikely(copied < PAGE_SIZE && iov_iter_count(from))) {
+ 				anon_pipe_put_page(pipe, page);
+-				if (!ret)
+-					ret = -EFAULT;
++				if (!wr.ret)
++					wr.ret = -EFAULT;
+ 				break;
+ 			}
+ 
+ 			anon_pipe_buf_init(pipe_buf(pipe, head), filp, page, copied);
+ 			head++;
+-			ret += copied;
++			wr.ret += copied;
+ 
+ 			if (!iov_iter_count(from))
+ 				break;
+@@ -1270,13 +1281,13 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 		if ((filp->f_flags & O_NONBLOCK) ||
+ 		    (iocb->ki_flags & IOCB_NOWAIT)) {
+ 			pipe_set_nospace(pipe);
+-			if (!ret)
+-				ret = -EAGAIN;
++			if (!wr.ret)
++				wr.ret = -EAGAIN;
+ 			break;
+ 		}
+ 		if (signal_pending(current)) {
+-			if (!ret)
+-				ret = -ERESTARTSYS;
++			if (!wr.ret)
++				wr.ret = -ERESTARTSYS;
+ 			break;
+ 		}
+ 
+@@ -1288,7 +1299,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 		 */
+ 		pipe->space_waiters++;
+ 		__pipe_unlock(pipe);
+-		if (was_empty)
++		if (wr.was_empty)
+ 			wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
+ 		kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
+ 		wait_event_interruptible_exclusive(pipe->wr_wait, pipe_writable(pipe));
+@@ -1296,11 +1307,11 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 		anon_pipe_prefill_and_lock(pipe, iov_iter_count(from));
+ 		pipe->space_waiters--;
+ 		head = pipe->head;
+-		was_empty = pipe_empty(head, pipe->tail);
+-		wake_next_writer = true;
++		wr.was_empty = pipe_empty(head, pipe->tail);
++		wr.wake_next_writer = true;
+ 		if (anon_pipe_no_readers(pipe, iocb)) {
+-			if (!ret)
+-				ret = -EPIPE;
++			if (!wr.ret)
++				wr.ret = -EPIPE;
+ 			break;
+ 		}
+ 	}
+@@ -1312,7 +1323,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 	if (head != pipe->head)
+ 		pipe->head = head;
+ 	if (pipe_is_full(pipe))
+-		wake_next_writer = false;
++		wr.wake_next_writer = false;
+ 	anon_pipe_trim_and_unlock(pipe);
+ 
+ 	/*
+@@ -1326,12 +1337,12 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 	 *
+ 	 * PIPE_PSEUDO_EDGETRIGGER enables per-write wakeups, see pipe_poll()
+ 	 */
+-	if (was_empty || test_bit(PIPE_PSEUDO_EDGETRIGGER, &pipe->flags))
++	if (wr.was_empty || test_bit(PIPE_PSEUDO_EDGETRIGGER, &pipe->flags))
+ 		wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
+ 	kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
+-	if (wake_next_writer)
++	if (wr.wake_next_writer)
+ 		wake_up_interruptible_sync_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM);
+-	return ret;
++	return wr.ret;
+ }
+ 
+ static ssize_t
 
 -- 
 2.53.0
