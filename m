@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623709;
-	b=BQgd0H9D06BHfKpFZ1ZEIt0dH6t6XIfJMtBhQRdRs8sxPXm5oJrq1nduGuq72sc6r9KE
-	 LU6reV9p/D5Jwv68C1lW1VmJNpJX8BhutIMH2ORTPmHktD75FTgm1W/IHr6dUJJRl6Nb+
-	 f1mtbiGt23rVp6MSF1AAIZNqN+N7jTKKS9IOsCGPwpNlhu31SN6Uy64xOgPZt0jtFyyeM
-	 glG7EN0tyj4EgRMk5/ddYBCnJan6/me+wlp7yZnANn48mvJgZvU6mboAUYREPLPrw3EjF
-	 mQCpuqNT75UvnJXLs9Np2alFQFS6elkt7rcTByhZ30iuwMTshlYoFiCETI8SHaJfReg==
+	t=1797623741;
+	b=vzQkVcOEmcm2zaADha/tteO9fqj5EoHpYTN+XOQJxi/bKaZ7tPBoaOUJzL30aoZOylqQ
+	 WZMmTvSuP+GyqXQk+n6rJSv9mCobw6xbb4WrjhHK9t+gX2nfrYP5g68fk4+jw6Fu0k61O
+	 qGxmNc9Lpbr2WVpZTJwRdXu/S9Vlm0n6oMU/5cX/L6/kDvaskt6K9IkFwkEuPb4GzGThV
+	 bml/KoGcwg3NdPGfAuPJU91L8rYCjry1zKOp8GDfu14q1kF4x5C85Pe0aNgjNn7l+FaW8
+	 jhCzfgYxEEHN0nXUg/RLtP/SYlCMZzWhuQWnz+B8gfIrxaRq9pQNSzh1KTab5rRL68w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623741;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=F6Mhmo2FpTVBZztRTvqCy8tGZYUX59Vfk9GccVXMmFM=;
-	b=qozneTqthVbHk0Ixm2QjhCpW9zy4Y9Or09WmK5cMwIUqDydhU4OUT3SP9KeVgRVnS77Y
-	 sfhghJHxEePLb0fXeVZ0gr6cPWGLooACEQz3GTUjkaaCSIr2kvnv4P25cDOFcNklQIrrB
-	 RB1hFg3QuFoxY4R9btwryiuwHEKOWN3GUbstyG+Msca2Ozh/M3/h2zIQ2j97ZUWglA4NA
-	 HKfAVD2bNO+wd97PjGL3gm6bQ4tm2mNxfqQ+f9LtLtPRKyfMnsYiBgnOYGvKWiXwgFxrh
-	 wXJxvXZvGrRn9+9k1ZXsQ2S4KcbWDZQGwMN3ok7SVplpsja+cKV2Wk/KoJLiivtm5RA==
+	bh=xIEP6X2USGKyGuNu6NlRPpWdcK6ma8KoUYTP38+UdB4=;
+	b=1aq863nmuvL20dNrkN3iNVMkUFHDvJS57LhUIUyqbeF806oshwWHDhroXiAffVbRjWSG
+	 cSIJLE0pmA5NFn3KitjdB0bbUHhuGmOXONvaX271PkTLrYWawLmOqSCQINBDDYcUj2Dzg
+	 5YFi3nj9A9sctRY+qV4ewIYfHjs0gidwkSbDYxWIYhFLtxZc7Aw32PJMFbS1yRbpzkqTV
+	 XkVeCayo+nBNfTIIoguBjEIqsqyFZtVYFXxTs15zaEoUhljS+12SdM7C4ZI5O3L4LtrWR
+	 bPVIx7+V6AYRCTzAOI29jl9JBtvXSIP51un6xwmDhD+QRybCOMykK9F9neAhRB2djKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXf8410A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkuV5NmR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4F8606A32D;
-	Fri, 18 Dec 2026 19:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91130606A32D;
+	Fri, 18 Dec 2026 19:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXf8410A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9CF1F000D9;
-	Fri, 18 Dec 2026 19:55:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkuV5NmR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B1B71F000D9;
+	Fri, 18 Dec 2026 19:55:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623708;
-	bh=F6Mhmo2FpTVBZztRTvqCy8tGZYUX59Vfk9GccVXMmFM=;
+	s=k20260515; t=1797623741;
+	bh=xIEP6X2USGKyGuNu6NlRPpWdcK6ma8KoUYTP38+UdB4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HXf8410AUKsf6CeypHHx2VznZcvgVjUYNPxB8AhKl1KJj22KpLjJ7wndAxlWc6/wI
-	 LhRIHs8dyzzC+Yz5hemCn0fvocFrX+4yPu/2Ng2rtWM3abr26VozAfiq3ISLclugpN
-	 ttzZnZ1f55n2F4yiTWB1ljCiNyl/1FXgJeXQhPmikqre5LE7wVPeTQ2JQ6fqniKcxA
-	 EOoThS/rniQeCT70v/4IisSElV+SzMas2cU0hXuhShH621VVy9HjNEEIQNVv6X2A3R
-	 uQ8wiXI8Z7ADoQ3LpxGg+tmP7bkzRXJkSs+GW/l4BNK2O1WsgOj+gNW8zzIquSbmZ0
-	 BtcUr90Fuus3Q==
-Message-ID: <sashiko-outbox-278589@kernel.org>
+	b=hkuV5NmRhuC9Ym6WOBEXO9l1wChbblMPB2RbRux8Rdt2/4+tVdsgrPFTJXgYkR9gw
+	 U+fk8Rtz8Uw+sO6WXNC14AArcqxiEq0/LAZseiJ48Y5R/BRFCKT2JZueEVuQCNnsm9
+	 lBm4841lGy3SLyevyoJd0FDq0EVLEvvK7fEiC1xtINiX1EpO0iqvFyhS1Psfk9VjhX
+	 hfhHANnq2mxiqA+PWekZg/UYDHqrKuCAuqQeDaaTZlD+gAxcpH0mMYhHySxF+Pn1v5
+	 fHrw4dsh7OPS0ITV2krPRgUbrORK+5f2E31B9HVNrxtqBlAr6zxuuOq+tG72ck6M+o
+	 4R8XbcHQS1CBw==
+Message-ID: <sashiko-outbox-278590@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 62/83] watch_queue: allocate before locking the pipe
- in watch_queue_set_size()
+Subject: Re: [PATCH RFC 58/83] pipe: serialize pipe_fasync() with the inode
+ lock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +54,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-62-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-58-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-62-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-58-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,104 +68,70 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:55:07 +0000
+Date: Fri, 18 Dec 2026 19:55:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] watch_queue: allocate buffers before quota checks in
-  watch_queue_set_size()
-- [Low] watch_queue: unmarked write to wqueue->notes races with
-  READ_ONCE()
-- [Low] watch_queue: keep allocating after OOM in watch_queue_set_size()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pipe: inode_lock() in pipe_fasync() causes FIFO stall and
+  teardown hangs
 --
 
-commit be14f37744484a9ac0754b982a9f72696ec63bda
+commit a75ce7f901a0926e6ccb751adec4378ff9656418
 Author: Christian Brauner <brauner@kernel.org>
 
-watch_queue: allocate before locking the pipe in watch_queue_set_size()
+pipe: serialize pipe_fasync() with the inode lock
 
-This commit moves the ring, bitmap, and note-page allocations in
-watch_queue_set_size() ahead of acquiring pipe->mutex so that pipe_ioctl()
-no longer holds the pipe lock across allocations.
+This commit switches pipe_fasync() from locking the pipe to taking the
+inode lock so that fasync_helper() allocations do not block pipe readers
+and writers.
 
-> diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
-> index ffb28b9ba69be..9ed5e47c5fb6b 100644
-> --- a/kernel/watch_queue.c
-> +++ b/kernel/watch_queue.c
-
-[ ... ]
-
-> @@ -252,6 +253,33 @@ long watch_queue_set_size(struct pipe_inode_info *pi=
-pe, unsigned int nr_notes)
+> diff --git a/fs/pipe.c b/fs/pipe.c
+> index b0dc3e2360e6e..8d60b0af080d6 100644
+> --- a/fs/pipe.c
+> +++ b/fs/pipe.c
+> @@ -1781,9 +1781,14 @@ static int
+>  pipe_fasync(int fd, struct file *filp, int on)
+>  {
+>  	struct pipe_inode_info *pipe =3D filp->private_data;
+> +	struct inode *inode =3D file_inode(filp);
+>  	int retval =3D 0;
 > =20
->  	nr_pages =3D (nr_notes + WATCH_QUEUE_NOTES_PER_PAGE - 1);
->  	nr_pages /=3D WATCH_QUEUE_NOTES_PER_PAGE;
-> +	nr_notes =3D nr_pages * WATCH_QUEUE_NOTES_PER_PAGE;
-> +
+> -	__pipe_lock(pipe);
 > +	/*
-> +	 * Allocate without the pipe lock. A failure only counts after the
-> +	 * checks.
+> +	 * fasync_helper() allocates so we use the inode lock to keep both lists
+> +	 * in sync.
 > +	 */
-> +	bufs =3D pipe_alloc_ring(roundup_pow_of_two(nr_notes));
-> +	bitmap =3D bitmap_alloc(nr_notes, GFP_KERNEL);
-> +	pages =3D kzalloc_objs(struct page *, nr_pages);
-> +	for (i =3D 0; pages && i < nr_pages; i++) {
-> +		pages[i] =3D alloc_page(GFP_KERNEL);
-> +		if (!pages[i]) {
-> +			while (--i >=3D 0)
-> +				__free_page(pages[i]);
-> +			kfree(pages);
-> +			pages =3D NULL;
-> +			break;
-> +		}
-> +		pages[i]->private =3D i * WATCH_QUEUE_NOTES_PER_PAGE;
-> +	}
-
-[Severity: Low]
-Should the later allocations be skipped if pipe_alloc_ring() or
-bitmap_alloc() fails?
-
-pipe_alloc_ring() uses GFP_KERNEL_ACCOUNT | __GFP_NOWARN for an order-3
-allocation, so it can fail on memcg limits or fragmentation while the
-unaccounted GFP_KERNEL allocations for bitmap and pages still run, adding
-reclaim churn and possible allocation warnings for buffers that will only
-be freed.  Initializing bitmap and pages to NULL and gating each step on
-the previous one keeps the same -EBUSY and -EPERM precedence.
-
-> +
-> +	pipe_lock(pipe);
-> +
-> +	ret =3D -EBUSY;
-> +	if (wqueue->notes)
-> +		goto out_unlock;
-> +
->  	user_bufs =3D account_pipe_buffers(pipe->user, pipe->nr_accounted, nr_p=
-ages);
+> +	inode_lock(inode);
+>  	if (filp->f_mode & FMODE_READ)
+>  		retval =3D fasync_helper(fd, filp, on, &pipe->fasync_readers);
+>  	if ((filp->f_mode & FMODE_WRITE) && retval >=3D 0) {
+> @@ -1794,7 +1799,7 @@ pipe_fasync(int fd, struct file *filp, int on)
+>  		if (retval < 0 && read_ret > 0)
+>  			fasync_helper(-1, filp, 0, &pipe->fasync_readers);
+>  	}
+> -	__pipe_unlock(pipe);
+> +	inode_unlock(inode);
+>  	return retval;
+>  }
 
 [Severity: Medium]
-Can an unprivileged caller transiently bypass pipe_user_pages_soft and
-pipe_user_pages_hard by issuing IOC_WATCH_QUEUE_SET_SIZE before
-account_pipe_buffers() runs?
+Can taking inode_lock(inode) here let named pipes stall filesystem metadata
+operations and block FIFO teardown on remote or FUSE filesystems?
 
-When a user is already over quota, the check fails with -EPERM and leaves
-wqueue->notes NULL, so concurrent threads on one uninitialized
-notification pipe can repeatedly allocate the ring and up to 16
-memcg-unaccounted GFP_KERNEL pages each before being serialized by
-pipe_lock().
+For a FIFO, pipefifo_fops uses the underlying filesystem inode, and toggling
+FASYNC requires no inode ownership.  Because fasync_cache is SLAB_ACCOUNT, a
+reader or writer over memory.high can throttle in try_charge_memcg() under
+inode_lock(inode), stalling vfs_unlink() while it holds the parent dir lock.
 
-[ ... ]
+In the reverse direction, vfs_unlink() and notify_change() hold
+inode_lock(inode) across FUSE or NFS RPCs.  Since __fput() calls
+pipe_fasync(-1, file, 0) for O_ASYNC files, close() and delayed_fput_work
+can block uninterruptibly on a stalled filesystem RPC.
 
->  	bitmap_fill(bitmap, nr_notes);
->  	wqueue->notes =3D pages;
-
-[Severity: Low]
-Should this store use WRITE_ONCE(wqueue->notes, pages) to pair with the
-lockless READ_ONCE(wqueue->notes) at the top of watch_queue_set_size()?
-
-Two threads calling IOC_WATCH_QUEUE_SET_SIZE concurrently on the same
-notification pipe can execute this plain store and that unlocked read at
-the same time, which is a data race under KCSAN.
+Pre-allocating with fasync_alloc() outside the lock and updating the lists
+via fasync_insert_entry()/fasync_remove_entry() (or using a pipe-private
+lock) would avoid taking the filesystem inode lock here.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D62
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D58
