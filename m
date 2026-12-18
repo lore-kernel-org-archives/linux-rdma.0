@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621825;
-	b=oxTlAXiJ2gzGkrgbYRkvrA3DTDV6mtgVAv6PA4hka/XVpkA4Q+7Jrk8vSJvGM6j3Nhw4
-	 TbXnjINPI2TvnMtVoi2GhV0HU6enxdYGuyxlSVkl4YLaZnHMf3X9bQ2DGh3qrVFoxeWXc
-	 O5jWbkFacZniMpumF3I/slw51BwimPzg3mD+DsvoZEzr4zov1LFfxZ4RWgXikoJav6Fr/
-	 kwfHqXCgl+DtSihAAXUdwWGDjEuhhuvpsLboouW2Qb+vM/q5D17X3F3/IbjJjV8Y5U1sC
-	 fAjajWQaUVgC042h8pgm/9m+wzANT34LqgsLvU9FgVAEtAz+oSlfJ8eh9V3Ldns7FGw==
+	t=1797621844;
+	b=AU1AqP8Hd4PcuGzE5bnDtBh0LMNKycOgKGETxbWWMLsHDT24EAQmwDo5XRbSAjzP12Sf
+	 ivorUmDtuMHpEfJBmAk2qddWPyE65JlebK/0Nniw654xZJ9fYUc2ra6JO1arXQtFsvIzj
+	 288wD0ED+LzUSEaRmSAuV4vOpihq6zt9k1CD36dI80Hx2yXzfyqAuwUWlitXrZKeBKOg7
+	 zz+0Z34wweAglGaekY2bOcYneRsrFaGxJ9Yxqb1MSuFBSXyFH/O9NYMDTZiOkuXnTW6Rw
+	 fyAK7fe5oZmrW5A8r/ZHaHy43r0ZZjhv3HWrYjsmenl95OG6cMUc1GXBFWjuAqzBL5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621844;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=pZjUKDwMdgsqrUvNeBWf4yuv5fKOu/3ZDfvHQU366z8=;
-	b=xfLYS88y54/ZUfX7tX6LMvrPlAX6pxNKOJZG1Bu1O3JIeP7bZwTw1HU22Q62A6oJHaLd
-	 4OX7x+D/kSc/V+AVLaETPVUmpxnG3w3RmJAdO9xKN1/Qg7j+PZ8S/QLor8P6u8VZSy9l/
-	 vlPE69oEvDHhjSxIM825SYzKNZd2jQLNhjJjhPmLKW/Jyc8X5k98CJZVyw4GpYe7OxnAG
-	 EP7/zscTF7Z00dEgVHOczzwun3dlOWsMULsDmy0Cdwyc9Wrsw5ySfEl5l8/BvzZ/uyEl5
-	 QQ2q6LmOr2n64aWc6qXA51Wotahshv539afJwXh1W9Ph2CLQlgBp3oO02aafAjAx70Q==
+	bh=1PNeTKEGawwhyxAYOnlRfgBJ10mYoeSFzUAbC9stqFY=;
+	b=zRowcFxgtBnCrWzhmbgGV3tfojYVM06oi+VEl0fmIbjkvHr8ne0qP0CRQL+5o1cxoUF1
+	 i7IiWoyYwy/RTQh1wvry/JhRI2Wb072PmWztnjo4zjqMq+RVR7fdljAp8g07Bhjyf69Xr
+	 hawCRmJ4Xfa1aePlXMWnTrYuV8g/PK1SxRCxRforx4uaz44V+bs6VBKvhD6jkPiJflDLI
+	 LQF13VI5v7arVZT6ZVm/xE770sAH0fnWEs0awr0NZiGQtzTkR6CdRuXqL6eRXQZzoFRTE
+	 qG4Wwk0XCP9dPmwIENxmcLBIrzp4k5e+geJaif3cKLsrQZs0HaXK+HxdJZh7jVI7VMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=babdZWOd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/Sdikgl";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3233E606B9C2;
-	Fri, 18 Dec 2026 19:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8918D606B26E;
+	Fri, 18 Dec 2026 19:24:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=babdZWOd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39E51F000D9;
-	Fri, 18 Dec 2026 19:23:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/Sdikgl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F851F000D9;
+	Fri, 18 Dec 2026 19:23:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621825;
-	bh=pZjUKDwMdgsqrUvNeBWf4yuv5fKOu/3ZDfvHQU366z8=;
+	s=k20260515; t=1797621844;
+	bh=1PNeTKEGawwhyxAYOnlRfgBJ10mYoeSFzUAbC9stqFY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=babdZWOdWOyQ+4uKKwueX1zKaeIcp2kfIe2eDecwN4Wiy7DzelbczIADOBBK+GMZf
-	 874djJghVxVFeYwrYRGqRNActn+fpk8UZJuWf0vyxm9HBIJhvAUONam4hsBDJNXLpL
-	 9gAvowtlJr+1LZDv+gx+hmxedE4nBaAATVoXGiw52g4v5SX1AaHpzzTHMz3wO0MWGh
-	 ojP90Ue2rYGmFLqK3IoqmMkXcJKr3ta4+ylEhgavqcBhAyqGX6v8ya30GPs8ewDWZ7
-	 i88hLXNvgA1ugL4J2zrzmpeI+MiRBA9gObNCSX9aEXPLXlmkiBldl9fjj4l++8NDRh
-	 0pVPnmJZOCB0Q==
+	b=V/SdikglnYUR7vg6W9xOu8e8xIaNudLRcCLYLtjzjMa47dsdj0tK4Z2Tk67r4WlGB
+	 BYuDaTyB70twVFTdutPDKrZBp/0zGQZJdpBmzlGPK1OVtNmjTD2o4Bg0b43GPVxDZo
+	 opHBzy3oFvowTEYBSnX6K/rpl3upXbS4FIAd7tk0QdL8SFZr0fBZPzVwEwZtLmbMSR
+	 UBiIDKQJlwRgRLh4lGHy6tuf0sId4k2ML1Wa6BRmbquJej1zjg0gvMPEguSW3uBLhQ
+	 oZenv94feF5poA4HMyHq3J+TlVWnL56lTmtHO9RYOCo5bIP5CYu/XBcJmpdL8QS1d6
+	 NXPm9v1KI55jw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:55 +0100
-Subject: [PATCH RFC 57/83] pipe: allocate the ring of F_SETPIPE_SZ without
- the pipe lock
+Date: Fri, 18 Dec 2026 20:16:59 +0100
+Subject: [PATCH RFC 61/83] virtio_console: allocate before the pipe is
+ locked in splice_write
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-57-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-61-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,261 +71,130 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8844; i=brauner@kernel.org;
- h=from:subject:message-id; bh=mBu84YUVp6UbMniG+DYFLEaSjBexXmdkpqaVOaV1KoE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYb6CsEjiKCW9QLQolfTItQ2I/4zjuNjvTUAx
- Ho4UvSqnA2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG+gAKCRCOsFbVPuyx
- LVRAEADKoLr0cXcPGu4R//0/0awEYg3ezYQM0pAfH8SinNDtiTEppnV1johxwfH/T3TNBBOdN1K
- o23mnQrh4FqHWYwpckwvDqKIHvYCC1zYtHUuEFSBPdcXOQQ+eGdbzeH4cLnSqc5JGFX7J0AR10W
- IGs7RClq9qMa9Ee5v3lwtgDSax0Ze7jbHY+4NSGbgJn9Wv8AhtKgFKhcYJHMiaNyLs554Br1ENC
- sadvZJMQ7R5SHNbaZtjro5JlxdrqFF/U5Dogd+ozoA6OyjZH8Qx6736EAtHw3+GD0ZVbxedp1At
- OHQctL2/3d1aBpXl3s5tPSRCcWp7PQpBoYS3WsgMRQcd3QZkF/tZcV0zoxNMowuuN17sl6ZRi5c
- MMBYTOq2l0bFP0HflxN55dphM+gZFrYLCTREVMe6JT2cZ/bVDo27T/TKqDnx42H19obZjxZepME
- w9NZK6Mf0t3g589ZRG+dbNWr8JuAiHKpFQc4dX7qPK/UtmAyYqj4QqpRDYMVod4IVTc0Pu2msbr
- RUGnx/granG4vkKjk5zzG2YGqpfUu7HfW/61Pvl2bzz4yvsfJGrAVyQCJR3ve4Mzq3JSymfttoU
- ki0m+RAs6/QBAZizCjF/jD55ALbOgCyEIGGEgqStj4hSHBP6KwlA7UFiPUDj2RnGtI3klm1GWt/
- MzDtawYMMyPdACQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3166; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=vkYNwX57C8uW/49jMInBAuaqpW1ML1qC31/63zXLOdA=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcAbT9rhjHe6Qec/ZSuNzcFL6jcPH5f3Xy/I
+ KkHrfw9+kyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHAAAKCRCOsFbVPuyx
+ LYZLEADI2d88x76dOQFbMd8FOonjNZyV7YWbB3yej/hT17ot2kAP0FKFDAjeJxUdIiNDOTHtdkb
+ WJuGakb7KGiKeLIfII/93IiiH7mzy0MUcxnkzxl4qzLnKJuc5pJ5x6JP0cxBxuKKx4DmHnX/ep9
+ mtz0M00kiYqEOl1hYPUaj7iJIndc7nPdhHQMANnBA02T9R1tZWhmjYVfjK08czfuiLYGvoGBLkV
+ D/WQ/dnPzQrhxupRTfq6+ai8eTSjCrS5NMimbQQZW/hWN3141MtsEefxJ5tjJcm9cRo9fcoJnlk
+ W4DXWfLqKFWgNGdhQIF4+5Ja/fsNILTTb6QrAGJkhAGa2UvqvYnDkHtrqkD2CQecn7lm3H2fAPE
+ VBrShEXqpTkx+rkQ5rFTEl2inmfo8O9gStdCId3j49xUr1Gj8WXkfxY+taqq413VcM1Fi0mlB5U
+ eR+LTRUhvfJ+1gACPVOnaoi19Y7LPBCHNkSTU5g1j9QFyuiwCIXWND/PweNQVLaMVg9+vlIS/QR
+ +me1zJSz9XKjMkSUD/2nSeyzKjXIz5tRiEddXyzAXgSCm0//zDAHIStmDwUC5vxOZOebiIGW0NI
+ oEO41joDB237UKSFGtjJeeX8GTTqR0LD/ZiLwjo90KNUkYqtj8X/nMQorqcUoeZ7g6zFuOiwwfm
+ uFfo67vzEhcjGug==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-F_SETPIPE_SZ allocates the new ring with the pipe locked. A big one is
-charged to the memory cgroup in one go and a cgroup that is over its
-memory.high throttles the task right there for seconds while all other
-tasks that want the pipe wait behind it:
-
-  __mem_cgroup_handle_over_high+0x57a/0x7c0
-  try_charge_memcg+0xb87/0x1100
-  __memcg_kmem_charge_page+0x1dd/0x610
-  __kmalloc_noprof+0x592/0x7c0
-  pipe_resize_ring+0x31/0x550
-  pipe_fcntl+0x742/0xc00
-  do_fcntl+0xd69/0x1640
-
-So we look at the request with the pipe locked as before. If it may go
-ahead but there's no ring for it yet then we give the user back what it
-was charged, drop the pipe lock, allocate the ring and look again. The
-pipe may look different at that point. We remember what capable()
-returned the first time so it's called when and as often as before.
-pipe_resize_ring() takes the ring from its caller for that and hands
-back the old one which is freed once the pipe lock is dropped.
-
-Note that capable() is still called with the pipe locked. That's fine
-when the pipe lock becomes a spinlock later on. ipcperms() calls
-ns_capable() under rcu_read_lock() as well.
+port_fops_splice_write() allocates its port_buffer and a page for each
+pipe buffer with the pipe locked. The pages are allocated in
+pipe_to_sg() which runs under __splice_from_pipe(). Allocate both
+beforehand for the buffers that are in the pipe at that point and let
+pipe_to_sg() use the pages that are already in the scatterlist. If more
+buffers showed up in the meantime the splice doesn't take all of them
+which it may do anyway. The pages that weren't used are freed once the
+pipe lock is dropped.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c                 | 82 +++++++++++++++++++++++++++++++++++------------
- include/linux/pipe_fs_i.h |  4 ++-
- kernel/watch_queue.c      |  7 +++-
- 3 files changed, 71 insertions(+), 22 deletions(-)
+ drivers/char/virtio_console.c | 58 ++++++++++++++++++++++++++-----------------
+ 1 file changed, 35 insertions(+), 23 deletions(-)
 
-diff --git a/fs/pipe.c b/fs/pipe.c
-index 347524ae012a..b0dc3e2360e6 100644
---- a/fs/pipe.c
-+++ b/fs/pipe.c
-@@ -2363,25 +2363,33 @@ unsigned int round_pipe_size(unsigned int size)
- 	return roundup_pow_of_two(size);
- }
+diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+index 36588f8cefd8..20a5d309d897 100644
+--- a/drivers/char/virtio_console.c
++++ b/drivers/char/virtio_console.c
+@@ -897,9 +897,8 @@ static int pipe_to_sg(struct pipe_inode_info *pipe, struct pipe_buffer *buf,
+ 	if (sgl->n == sgl->size)
+ 		return 0;
  
-+struct pipe_buffer *pipe_alloc_ring(unsigned int nr_slots)
-+{
-+	return kzalloc_objs(struct pipe_buffer, nr_slots,
-+			    GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
-+}
-+
- /*
-- * Resize the pipe ring to a number of slots.
-+ * Resize the pipe ring to a number of slots, with a ring of that many from
-+ * pipe_alloc_ring() in *@ring. On success *@ring is the old ring, which the
-+ * caller frees once the pipe is unlocked. Without a ring it returns 0 if the
-+ * size is possible and the caller allocates it without the pipe lock.
-  *
-  * Note the pipe can be reduced in capacity, but only if the current
-  * occupancy and what is reserved don't exceed nr_slots; if they do, EBUSY
-  * will be returned instead.
-  */
--int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
-+int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots,
-+		     struct pipe_buffer **ring)
- {
--	struct pipe_buffer *bufs;
-+	struct pipe_buffer *bufs = *ring;
- 	unsigned int head, tail, mask, n;
- 
- 	/* nr_slots larger than limits of pipe->{head,tail} */
- 	if (unlikely(nr_slots > (pipe_index_t)-1u))
- 		return -EINVAL;
--
--	bufs = kzalloc_objs(*bufs, nr_slots, GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
--	if (unlikely(!bufs))
+-	page = alloc_page(GFP_KERNEL);
+-	if (!page)
 -		return -ENOMEM;
-+	if (!bufs)
++	/* Allocated before the pipe was locked. */
++	page = sg_page(&sgl->sg[sgl->n]);
+ 
+ 	offset = sd->pos & ~PAGE_MASK;
+ 
+@@ -933,7 +932,7 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
+ 		.pos = *ppos,
+ 		.u.data = &sgl,
+ 	};
+-	unsigned int occupancy;
++	unsigned int occupancy, n;
+ 
+ 	/*
+ 	 * Rproc_serial does not yet support splice. To support splice
+@@ -956,36 +955,49 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	pipe_lock(pipe);
+-	ret = 0;
+-	if (pipe_is_empty(pipe))
+-		goto error_out;
+-
+-	occupancy = pipe_buf_usage(pipe);
++	/*
++	 * Allocate a page for each buffer that is in the pipe now, without the
++	 * pipe lock.
++	 */
++	occupancy = pipe_buf_usage_lockless(pipe);
++	if (!occupancy)
 +		return 0;
+ 	buf = alloc_buf(port->portdev->vdev, 0, occupancy, GFP_KERNEL);
++	if (!buf)
++		return -ENOMEM;
++	sg_init_table(buf->sg, occupancy);
++	for (n = 0; n < occupancy; n++) {
++		struct page *page = alloc_page(GFP_KERNEL);
  
- 	spin_lock_irq(&pipe->rd_wait.lock);
- 	mask = pipe->ring_size - 1;
-@@ -2391,7 +2399,6 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
- 	n = pipe_occupancy(head, tail);
- 	if (nr_slots < n + pipe->reserved) {
- 		spin_unlock_irq(&pipe->rd_wait.lock);
--		kfree(bufs);
- 		return -EBUSY;
+-	if (!buf) {
++		if (!page)
++			break;
++		sg_set_page(&buf->sg[n], page, 0, 0);
++	}
++	if (!n) {
+ 		ret = -ENOMEM;
+-		goto error_out;
++		goto out_free;
  	}
  
-@@ -2399,7 +2406,7 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
- 	for (; n; n--, tail++)
- 		bufs[tail & (nr_slots - 1)] = pipe->bufs[tail & mask];
+ 	sgl.n = 0;
+ 	sgl.len = 0;
+-	sgl.size = occupancy;
++	sgl.size = n;
+ 	sgl.sg = buf->sg;
+-	sg_init_table(sgl.sg, sgl.size);
+-	ret = __splice_from_pipe(pipe, &sd, pipe_to_sg);
+-	pipe_unlock(pipe);
  
--	kfree(pipe->bufs);
-+	*ring = pipe->bufs;
- 	pipe->bufs = bufs;
- 	pipe->ring_size = nr_slots;
- 	if (pipe->max_usage > nr_slots)
-@@ -2417,11 +2424,31 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
- 	return 0;
- }
+-	if (likely(ret > 0))
+-		ret = __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
+-	else
+-		free_buf(buf, true);
++	pipe_lock(pipe);
++	if (!pipe_is_empty(pipe))
++		ret = __splice_from_pipe(pipe, &sd, pipe_to_sg);
++	pipe_unlock(pipe);
  
-+/* F_SETPIPE_SZ allocates the ring without the pipe lock and then looks again. */
-+struct pipe_resize {
-+	struct pipe_buffer *bufs;	/* the new ring, then the old one */
-+	int sys_resource, sys_admin;	/* what capable() said, -1 if not asked */
-+};
-+
-+/*
-+ * What capable() said before the ring was allocated holds after it. This way we
-+ * call it just when and as often as if we had looked at the pipe once.
-+ */
-+static bool pipe_resize_capable(struct pipe_resize *rs, int cap)
-+{
-+	int *granted = cap == CAP_SYS_ADMIN ? &rs->sys_admin : &rs->sys_resource;
-+
-+	if (*granted < 0)
-+		*granted = capable(cap);
-+	return *granted;
-+}
-+
- /*
-- * Allocate a new array of pipe buffers and copy the info over. Returns the
-- * pipe size if successful, or return -ERROR on error.
-+ * Move the buffers to a ring of @arg bytes. Returns the pipe size if
-+ * successful, 0 if it may but @rs has no ring yet, or -ERROR on error.
-  */
--static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
-+static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg,
-+			  struct pipe_resize *rs)
- {
- 	unsigned long user_bufs;
- 	unsigned int nr_slots, size;
-@@ -2444,7 +2471,8 @@ static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
- 	 * if the user is currently over a limit.
- 	 */
- 	if (nr_slots > pipe_slots(pipe) &&
--			size > pipe_max_size && !capable(CAP_SYS_RESOURCE))
-+			size > pipe_max_size &&
-+			!pipe_resize_capable(rs, CAP_SYS_RESOURCE))
- 		return -EPERM;
+-	return ret;
++	/* The pages it didn't need. */
++	for (n = sgl.n; n < sgl.size; n++) {
++		put_page(sg_page(&buf->sg[n]));
++		sg_assign_page(&buf->sg[n], NULL);
++	}
  
- 	user_bufs = account_pipe_buffers(pipe->user, pipe->nr_accounted, nr_slots);
-@@ -2452,13 +2480,14 @@ static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
- 	if (nr_slots > pipe_slots(pipe) &&
- 			(too_many_pipe_buffers_hard(user_bufs) ||
- 			 too_many_pipe_buffers_soft(user_bufs)) &&
--			pipe_is_unprivileged_user()) {
-+			!pipe_resize_capable(rs, CAP_SYS_RESOURCE) &&
-+			!pipe_resize_capable(rs, CAP_SYS_ADMIN)) {
- 		ret = -EPERM;
- 		goto out_revert_acct;
- 	}
- 
--	ret = pipe_resize_ring(pipe, nr_slots);
--	if (ret < 0)
-+	ret = pipe_resize_ring(pipe, nr_slots, &rs->bufs);
-+	if (ret < 0 || !rs->bufs)
- 		goto out_revert_acct;
- 
- 	return pipe_slots(pipe) * PAGE_SIZE;
-@@ -2530,6 +2559,7 @@ static int pipe_shrink_wait(struct pipe_inode_info *pipe, unsigned int arg,
- 
- long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
- {
-+	struct pipe_resize rs = { .sys_resource = -1, .sys_admin = -1 };
- 	struct pipe_inode_info *pipe;
- 	long ret;
- 
-@@ -2541,10 +2571,19 @@ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
- 
- 	switch (cmd) {
- 	case F_SETPIPE_SZ:
--		ret = pipe_shrink_wait(pipe, arg, file->f_flags & O_NONBLOCK);
--		if (ret)
--			return ret;
--		ret = pipe_set_size(pipe, arg);
-+		for (;;) {
-+			ret = pipe_shrink_wait(pipe, arg, file->f_flags & O_NONBLOCK);
-+			if (ret)
-+				goto out;
-+			ret = pipe_set_size(pipe, arg, &rs);
-+			if (ret || rs.bufs)
-+				break;
-+			__pipe_unlock(pipe);
-+			rs.bufs = pipe_alloc_ring(round_pipe_size(arg) >> PAGE_SHIFT);
-+			if (!rs.bufs)
-+				return -ENOMEM;
-+			__pipe_lock(pipe);
-+		}
- 		break;
- 	case F_GETPIPE_SZ:
- 		ret = pipe_slots(pipe) * PAGE_SIZE;
-@@ -2555,6 +2594,9 @@ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
- 	}
- 
- 	__pipe_unlock(pipe);
-+out:
-+	/* The old ring, or one that wasn't needed after all. */
-+	kfree(rs.bufs);
+-error_out:
+-	pipe_unlock(pipe);
++	if (likely(ret > 0))
++		return __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
++out_free:
++	free_buf(buf, true);
  	return ret;
  }
- 
-diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index 269efb73a831..556c8b3a88f8 100644
---- a/include/linux/pipe_fs_i.h
-+++ b/include/linux/pipe_fs_i.h
-@@ -388,7 +388,9 @@ bool too_many_pipe_buffers_hard(unsigned long user_bufs);
- bool pipe_is_unprivileged_user(void);
- 
- /* for F_SETPIPE_SZ and F_GETPIPE_SZ */
--int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots);
-+struct pipe_buffer *pipe_alloc_ring(unsigned int nr_slots);
-+int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots,
-+		     struct pipe_buffer **ring);
- long pipe_fcntl(struct file *, unsigned int, unsigned int arg);
- struct pipe_inode_info *get_pipe_info(struct file *file, bool for_splice);
- 
-diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
-index e2bdd5fb0db1..ffb28b9ba69b 100644
---- a/kernel/watch_queue.c
-+++ b/kernel/watch_queue.c
-@@ -237,6 +237,7 @@ long watch_queue_set_size(struct pipe_inode_info *pipe, unsigned int nr_notes)
- 	struct watch_queue *wqueue = pipe->watch_queue;
- 	struct page **pages;
- 	unsigned long *bitmap;
-+	struct pipe_buffer *bufs;
- 	unsigned long user_bufs;
- 	int ret, i, nr_pages;
- 
-@@ -262,7 +263,11 @@ long watch_queue_set_size(struct pipe_inode_info *pipe, unsigned int nr_notes)
- 	}
- 
- 	nr_notes = nr_pages * WATCH_QUEUE_NOTES_PER_PAGE;
--	ret = pipe_resize_ring(pipe, roundup_pow_of_two(nr_notes));
-+	ret = -ENOMEM;
-+	bufs = pipe_alloc_ring(roundup_pow_of_two(nr_notes));
-+	if (bufs)
-+		ret = pipe_resize_ring(pipe, roundup_pow_of_two(nr_notes), &bufs);
-+	kfree(bufs);
- 	if (ret < 0)
- 		goto error;
  
 
 -- 
