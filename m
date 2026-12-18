@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637715;
-	b=0TJ6ulUjM/+qSLNfz9Enwo80aTQw30E6EuBvUf9Le6YPTzJTDuJw6FdCQVKtC/ppoE5A
-	 fhT0UpZzRGzxcXSUJJ48JjlurgMdOlOBnKBqyWQuA6Zr9KMKIlog7fcdIXlmZJYziZLGc
-	 XvLVAb8RrVj7Br1W1FBgfoLA6ZXRNAbz32ZyoEDOQxMKmuSNBQMWNGcWRJbt0V7WksvEa
-	 Vqy5pyrCvoiBFUw3bCbL5iSm8TWJK+95GopSmbAmVKT3eSLR1BsYyiD/BNC5Nh8+4da4q
-	 1gbfp8cy5gr4QXWkcn0Qw3AGYZeie1fSZVpUUeHseUbORAp/F0sxePxBbiuL7qGunUA==
+	t=1797637716;
+	b=W42AbtyPhwIo03OOeXRipfR4vmeYnBvw6pc57vlX9NgRFPpljiHIfY9saB7CdNKGItrT
+	 6te+hGXVlbwH5cFEZ4D0kBE84T4x0LdrZG/sUDZZUX3qlCa44QxXF8u3Kkpn6oP3SV5qZ
+	 2uOywrIJnc8J1vPPLdYJLxvx+YSaXIetrIIDRUi3a7qIP7DxAKALBmH/QOAB3kItfC5s4
+	 7kATOony5MB2RZvfA2IonRyEtA3DHAgD55aijxXwkHU3BvqY9B8Y9cHK+/Yttt7rvx9D/
+	 0ThMgAGGxJ2TNGg2wnqViQcaZ1NAZX+K+IF3QyDNue7inWIxgVmZ+ygxxXnyOGomICA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637716;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7+vUny232YVa4a0RvsdaRKhEliIQQ63cYH6UF2Xtjkw=;
-	b=w+yhT3q213VLKzpeoyAKkCifHhGPiWpmIC5yl9vQ5feBoDtfdCXSbUpYYhojW7X+gebx
-	 RBJ4Hrf9Mst3PvqsqJhpbJmGusHTNCRhSnlclO3JSM0fW4ZI8WIyKojiyJH6ZoHhmuB8d
-	 nyKk1udpaM8ElzWJ+xhUxOgE6cI9uKJMX9RlQhfXxkb+EvTNHIrn7st05JjV0CzJe4xVW
-	 sAcMHdDNuORLE0tsMfYfs1lVHrJs53ZBFUM/iSzus7yhXJhA8hk7jZvAFuJWpKggl0lBz
-	 9QclbW3yqGu2lwHJq01lyLF2eliaR6nyHlt3vSQpONflvKwg2S/WT4iJsVlRSLo2xhA==
+	bh=PKWLHLs7b6zTjsb3iqAMF7ATrGDOetbLBjg7ZlVM70I=;
+	b=jqdaImZMrN1T66Z8jGiVO7qQFxTrmqZioMM/OWqGXVDxzFoFqYVCULqFZfDR6tNA3gbN
+	 qOuiubiQCg9CA6C1eE6jh89nZ5swwfXxzoJSEYOa9naJlJCgje4p7w6SSFTLiV1thCiQu
+	 RH3+nPh8cjobG3lwkAYqCfYqrBCEgtYd1RzgJmj2k+RGwRRRp4KATjkAAm0UXU2ptc+zX
+	 ahbsPpWVqlaIn0+7qufFv/5zMISQepANgtrQsYJ5mzJy09wF2s+tsIFGxQTru2aT990dM
+	 VZESIgayE82CRScieE8e4MAMPBN1U7dfCm14Jnx6G5KgmVzTKNv7rhmSzbm7/q3xd8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moaUrgnM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+K7WP5Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC6C606A331
-	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 23:48:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B6ED606A32F
+	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 23:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moaUrgnM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 862971F000DA;
-	Fri, 18 Dec 2026 23:48:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+K7WP5Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16B6B1F000D9;
+	Fri, 18 Dec 2026 23:48:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637715;
-	bh=7+vUny232YVa4a0RvsdaRKhEliIQQ63cYH6UF2Xtjkw=;
+	s=k20260515; t=1797637716;
+	bh=PKWLHLs7b6zTjsb3iqAMF7ATrGDOetbLBjg7ZlVM70I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=moaUrgnM/x5vzQV4mPBL1q5yitm44Dtx5ZYBTayu1U93O3cOa7dtEm5J/cREs6tCv
-	 zuXw44wx07Sdvx8RWNp7doRXBlsJNkjicBf6xTcKIQG1CwAJ7jNiB/6m9XOR+PEdhW
-	 5FTN3LXiHuH+TfssaJXx2NJhQIdUkHIsdrUZHlnkVWbOQMGoB8yqA6bcK1ksYS4UMj
-	 p7am67ZpL9h4OHuQF2UNsv20/E+VsNTLxtRrnPgNx04+kox052hDph1BlFruROszbD
-	 pKb+++CC33NEjirFNu9r9sOSkRPModf5D///lIwKneTJcyT50xvMzWlHEA202ExsEd
-	 +x2H+Doyx9fcA==
-Message-ID: <sashiko-outbox-278835@kernel.org>
+	b=i+K7WP5Zp6wpJFVE5HVZBai2VnqJcj5fGByNX3Nx0+fJKA/m+Sq6tqDVa1DjBMakM
+	 5Anyl52PFGWdZv1yChnrZ6w3WkRCKj6WcP6MeYi8U/VMwn8GS9JAYWd8YnG9N3EK50
+	 1CybwBGE4z9GLgDOeSFI6AghzRsee7WlynMY+EYAjkKxfmaVNbZ/27rPE9GNPiXRWL
+	 rdv+P3OcoB+slDAfx6wQJuSxc2aA9zwLPdTqZZ5A97IRIvGzjijFA+784o1cD5hQt8
+	 Tta2fUENM3TqD7hGjuu1Vdy9cYcyTaiJmBAwLjlHcWETUa3aDQV3/7wD63+CdftuOw
+	 5bRfoCey0b4gg==
+Message-ID: <sashiko-outbox-278836@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 08/12] net/sched: act_psp: add hardware
- offload
+Subject: Re: [PATCH net-next v5 09/12] net/sched: act_psp: report hardware
+ stats
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Todd Freed" <toddfreed@meta.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261217234735.3362754-8-toddfreed@meta.com>
+In-Reply-To: <20261217234735.3362754-9-toddfreed@meta.com>
 References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
- <20261217234735.3362754-8-toddfreed@meta.com>
+ <20261217234735.3362754-9-toddfreed@meta.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -65,67 +65,71 @@ Date: Fri, 18 Dec 2026 23:48:35 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] net/sched: non-flower classifiers bypass psp_offload opt-in
-  gate for act_psp
+- [Low] net/sched: act_psp: data race on tm->lastuse in
+  tcf_psp_stats_update()
 --
 
-commit 734a7b1eb3973f387186e87e904776c04f375e93
+commit 2864f51dc13f322379a5bede07fb42b15023d798
 Author: Todd Freed <toddfreed@meta.com>
 
-net/sched: act_psp: add hardware offload
+net/sched: act_psp: report hardware stats
 
-This commit adds FLOW_ACTION_PSP_ENCAP and FLOW_ACTION_PSP_DECAP hardware
-offload support to act_psp and gates cls_flower rules using these actions on
-drivers that opt into PSP offload.
+This commit adds a stats_update callback to act_psp so offloaded psp actions
+report hardware packet, byte, drop, and lastuse counters.
 
 > diff --git a/net/sched/act_psp.c b/net/sched/act_psp.c
-> index 7251fa1179f38..41847e4131255 100644
+> index 41847e4131255..60e96a5377573 100644
 > --- a/net/sched/act_psp.c
 > +++ b/net/sched/act_psp.c
-> @@ -355,6 +355,68 @@ static size_t tcf_psp_get_fill_size(const struct tc_=
+> @@ -355,6 +355,16 @@ static size_t tcf_psp_get_fill_size(const struct tc_=
 action *act)
-[ ... ]
-> +static int tcf_psp_offload_act_setup(struct tc_action *act, void *entry_=
-data,
-> +				     u32 *index_inc, bool bind,
-> +				     struct netlink_ext_ack *extack)
+>  		+ nla_total_size(sizeof(u8)); /* TCA_PSP_ENC_TTL */
+>  }
+> =20
+> +static void tcf_psp_stats_update(struct tc_action *a, u64 bytes, u64 pac=
+kets,
+> +				 u64 drops, u64 lastuse, bool hw)
 > +{
-> +	struct flow_action_entry *entry =3D entry_data;
-> +	struct tcf_psp *p =3D to_psp(act);
-> +	struct tcf_psp_offload *o =3D NULL;
-> +	struct tcf_psp_params *params;
-> +	bool encap;
+> +	struct tcf_psp *p =3D to_psp(a);
+> +	struct tcf_t *tm =3D &p->tcf_tm;
 > +
-> +	/* Only in a filter, which goes to drivers which handle PSP */
-> +	if (!bind) {
-> +		NL_SET_ERR_MSG_MOD(extack, "psp can only be offloaded in a filter");
-> +		return -EOPNOTSUPP;
-> +	}
+> +	tcf_action_update_stats(a, bytes, packets, drops, hw);
+> +	tm->lastuse =3D max_t(u64, tm->lastuse, lastuse);
+> +}
 
-[Severity: Medium]
-Can non-flower filters with act_psp bypass the flow_block_offload.psp_offlo=
-ad
-opt-in gate and reach drivers that do not support PSP?
+[Severity: Low]
+Can this plain read-modify-write on tm->lastuse race with concurrent updates
+and move the timestamp backwards?
 
-Only cls_flower updates its call to tc_setup_cb_add() via fl_rule_uses_psp(=
-).
-cls_matchall (mall_replace_hw_filter() and mall_reoffload()) now emits
-FLOW_ACTION_PSP_ENCAP and FLOW_ACTION_PSP_DECAP via tc_setup_offload_action=
-(),
-yet still passes psp=3Dfalse to tc_setup_cb_add() and tc_setup_cb_reoffload=
-().
+On an unlocked cls_flower ingress/clsact dump, fl_dump() releases tp->lock
+with rtnl_held =3D=3D false before calling fl_hw_update_stats(), which reac=
+hes
+tcf_psp_stats_update() with no lock held.  Meanwhile, tcf_psp_act() updates
+p->tcf_tm.lastuse locklessly via tcf_lastuse_update() in softirq context
+when a decap packet hits the software path, and tcf_psp_dump() reads it
+locklessly via tcf_tm_dump().
 
-cls_u32 (u32_replace_hw_knode()) and cls_bpf (cls_bpf_offload_cmd()) also
-pass psp=3Dfalse (including during reoffload) when exts contains act_psp.
-Drivers such as ixgbe (parse_tc_actions()) return on the first recognized
-action and ignore a trailing act_psp, silently offloading cleartext traffic.
+CPU0 (unlocked dump)              CPU1 (softirq)
+fl_dump()
+  spin_unlock(&tp->lock)
+  fl_hw_update_stats()
+    ...
+      tcf_psp_stats_update()
+        load tm->lastuse (T0)
+                                  tcf_psp_act()
+                                    tcf_lastuse_update()
+                                      WRITE_ONCE(tm->lastuse, T2)
+        tm->lastuse =3D max(T0, T1)  <-- regresses tm->lastuse (T2 > T0, T1)
 
-This bypasses the opt-in gate added in commit "net/sched: limit PSP offload
-to opted-in drivers".  Should cls_matchall pass
-flow_action_has_psp(&cls_mall.rule->action), and cls_u32 and cls_bpf check
-exts for act_psp before calling tc_setup_cb_add() and tc_setup_cb_reoffload=
-()?
+This is a data race on the 64-bit tm->lastuse field (allowing load/store
+tearing on 32-bit architectures).  Because max_t() writes unconditionally
+even when lastuse is older, tm->lastuse can also regress backwards, causing
+stale lastuse values in dumps and allowing tcf_dump_walker() jiffy_since
+filtering to skip an active action.
+
+Updating tm->lastuse with a try_cmpxchg64() loop only when lastuse is newer
+would avoid both the data race and backwards regression.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-psp-sockle=
-ss-v5-0-toddfreed@meta.com?part=3D8
+ss-v5-0-toddfreed@meta.com?part=3D9
