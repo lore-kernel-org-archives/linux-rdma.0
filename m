@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622973;
-	b=1TtvsUOx1oH/jzANkAJyS1F4QqEnAgSITFEyxdatdHLoObgWAiQ3DFyJmd+gHIOpEGHT
-	 gqyZpumzFBw8WjcNLSKDDy2tuGLVGYNbajoJsFD+ovxRWGQttgBgZeWhAScgy84ygxWWf
-	 zP6utEI9bcK76Ro8OPEJRdU9mAj28FKICxNX1QrhCBKNBA3GRAMPaB3JgjCml2D6JxT8n
-	 /rABgv75K13E8/+BFnpPqouBCue9BZFVNmKZveZEV+Utu9KrIlG3ErJHwgug2vHXrOUpg
-	 gfEkXe8Bvq10b6uehCTXKEEw/541++XPTH+7dOJjbkT2jtnHkWZKkkglM2mojYYKwlQ==
+	t=1797623049;
+	b=roiV4V9iqbhC/HCAqlvJdOiulg1vMo2Cxsb9Mmvo/FakeNWVDGPWwwlC/Ongwfrb8RJe
+	 3T5aBTpGn0z0y77o0v9nBdp8OGd0++2aImt0fQrMF9LsaZ/LhylrVoJDo9VjXyyB60cJU
+	 HdWsQ8q1g8mwPwAmu/fW3eq3Z4UUOW5mD2bnDnOWwO3EhbTTMdZMYqKTP/YooN7VVSZvf
+	 Pfg7Hh9FvJ7G0HFr4HG64Pu6++p1i6hPONyBA20PA5tZ73twWTs8za325ambHM2UP8ObJ
+	 URP4Q9tqEEJC04PWv6BfQhQCD3LNANd3k59D1tLVJMu8xgDCy8MAN+HC5CwUVeHyFEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623049;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=akoYwIlKhnsq/nTZm6u7XO7xW9VRXpeK2iOCzOR1L50=;
-	b=u6y15t5gzhZOWObpuyeHFdzGDXhNJR3TjkJ+7jm5a2y+pC2xF6wQKSBGxE0BbJWXmUOk
-	 3ReGxV8B5C7g5NiMLPQIWhzkQh3ue3xuEYEY3mut5/gmHFRbitMys/U7Y8bmV3VtQVkVj
-	 sbM4TrCrHgfhlKYvPHm+MKvDjIX/BlnrsZyzqZVfEHBjyqLTautyXYWOybqH/PTKL3W33
-	 UbCO1l6bozpoDAHmqjA+5uHB9d1CjH+RD1AN8D/ARO5FMyyY4RV52j1fQbH/VQWSvvt93
-	 EevmdsRpA2wqstYNrd4hKzPSbyZbfbr59yvQTg6UVAKvu2oJ8o62KD8AJDYae5uKNUA==
+	bh=OWiKfdxHYawxYin/hbCy7SjAMbSfz1guPxzFq4HL258=;
+	b=qEcecuhmyaB4cYUdQo8PYbEXTBMujYmxDTSU1aYpaUCb33Xw0bc8aGRzXD0Tem89SE1H
+	 w49CQ5gH50dxSlH6vfsL4aNIegdCaOkR4ZgB9q8jXdSgv8WNLtlwbzcpuLgFkeT/dpczY
+	 VByBlHmL6skRwIa8Ay0N8e32SN4T/iIRzyz0PUAeidCZV6Y+LH8/CND0IxeXH3hZhZReu
+	 NxraTLkeYHvU4vdXNhBP396nyPzIERcl4RdZShOSqQrn+av3VBPpkJ7uJ1N9m8DSVj7dp
+	 ywzEHI4Fw5ZMZEDWkDRrMgVaccX1CygMt76AgpxbtwrOMgfpSjrj9nu/sJN1GpTO2dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mmr6dhpQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDTOBz0q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFFD606A33E;
-	Fri, 18 Dec 2026 19:42:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE99606A32D;
+	Fri, 18 Dec 2026 19:44:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mmr6dhpQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2121F000D9;
-	Fri, 18 Dec 2026 19:42:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDTOBz0q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05B911F000D9;
+	Fri, 18 Dec 2026 19:44:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622973;
-	bh=akoYwIlKhnsq/nTZm6u7XO7xW9VRXpeK2iOCzOR1L50=;
+	s=k20260515; t=1797623048;
+	bh=OWiKfdxHYawxYin/hbCy7SjAMbSfz1guPxzFq4HL258=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mmr6dhpQmsWVWxObPP+W98HfREn7OjiqmThTsnXrTJngM6unyspsAmqLDiL96U1TT
-	 x0bFbhxYLpGeMqM6PyWyvVoN7DOl1+2zkB4oP6m0AlM/3hBAEJjrm83a/5xfM4JY9x
-	 jg+eWINkRqGimW00I0Cls5yEu3G69YtmEo2r30Eq27Gmwb8iIg8fT2QCzpA1DpGrVh
-	 9n/gac2h0IkIe+QENvO5HV6iTZXTo+TyrWPwauPLuE6Ye6Fif2/tkUmlkatpp/AxwQ
-	 km6DdQEbLEUAPY4UQUtUdmqzF7CnRzmFFaY2y5eBtGM+f/7Srecmwk7V9lJwzONBcN
-	 QsYFYlWBwLv6A==
-Message-ID: <sashiko-outbox-278560@kernel.org>
+	b=FDTOBz0q3H+KOTnids7XAtzx0iOy9szS09SL4ydNilz0dgeK2pFkBH95pOdbGpU0y
+	 /DipfzywYjRCpJ2mB0p2AbBBsFMu912tvVXAOU3wuW6zV/Xb0cBAAaX8Wzuf/Gv4Ni
+	 lel1E+cugbeh5ULi3Y64VXRpdmA2JVmO1HT3T+SkSUpGwHBGa6I1DIc4XsxowOFXyR
+	 tseVOOZ6rZUoQS7gQ3KufYydclIli0nRuIPXwmkUDWQ5QNbEAATCROSPhhfSDppON9
+	 xDTZWAH3Zftr4NVd8eCLx2NgwREDC9tB7fnR54jn49xzCEuVTChXBvRvIeh6NIP/zt
+	 w8HHV1ZsamCyQ==
+Message-ID: <sashiko-outbox-278566@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 05/83] net/smc: handle spliced data that is released
- out of order
+Subject: Re: [PATCH RFC 30/83] pipe: leave a slot for each task that waits
+ for space
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +54,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-5-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-5-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,107 +68,69 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:42:52 +0000
+Date: Fri, 18 Dec 2026 19:44:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] net/smc: uncoalesced splice_list entries allow uncharged slab
-  exhaustion
-- [Medium] net/smc: smc_rx_consume_spliced() updates consumer cursor per
-  entry
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pipe: pipe_fill_slots() still exhausts free slots and starves
+  space_waiters
 --
 
-commit 3f22b8d74b26af0567b32ac460b42d3ad0d6440e
+commit 61bb643389cadd83baa8624be997b7de8e217f33
 Author: Christian Brauner <brauner@kernel.org>
 
-net/smc: handle spliced data that is released out of order
+pipe: leave a slot for each task that waits for space
 
-This commit tracks spliced receive buffer entries on conn->splice_list in
-splice order so the consumer cursor and conn->splice_pending only advance
-over contiguous released entries at the head of the list.
+This commit tracks tasks sleeping for pipe space in pipe->space_waiters
+and changes pipe_reserve() via pipe_fill_slots() to leave up to half of
+the free slots for those waiters.
 
-> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index 55cb224b9058b..788535872fb2a 100644
-> --- a/net/smc/smc_rx.c
-> +++ b/net/smc/smc_rx.c
-> @@ -109,8 +109,59 @@ static void smc_rx_update_cons(struct smc_sock *smc,=
- size_t len)
-
-[ ... ]
-
-> +static bool smc_rx_consume_spliced(struct smc_sock *smc)
+> diff --git a/fs/pipe.c b/fs/pipe.c
+> index cc459c682aa6f..8f2702de11c01 100644
+> --- a/fs/pipe.c
+> +++ b/fs/pipe.c
+> @@ -336,10 +336,25 @@ static unsigned int __pipe_reserve(struct pipe_inod=
+e_info *pipe, unsigned int nr
+>  	return nr;
+>  }
+> =20
+> +/*
+> + * Returns how many of the free slots of @pipe, which is locked, a fill =
+may
+> + * take. We leave a slot for each task that sleeps for space, up to half=
+ of
+> + * them.
+> + */
+> +static unsigned int pipe_fill_slots(const struct pipe_inode_info *pipe)
 > +{
-> +	struct smc_connection *conn =3D &smc->conn;
-> +	struct smc_spd_priv *priv, *next;
-> +	size_t len =3D 0;
+> +	unsigned int free =3D pipe_free_slots(pipe);
+> +	unsigned int sleepers =3D pipe->space_waiters;
 > +
-> +	list_for_each_entry_safe(priv, next, &conn->splice_list, list) {
-> +		if (!priv->released)
-> +			break;
-> +		smc_rx_update_cons(smc, priv->len);
-> +		len +=3D priv->len;
-> +		list_del(&priv->list);
-> +		kfree(priv);
-> +	}
-> +	/*
-> +	 * smc_rx_recvmsg() adds splice_pending to the cursor to find where the
-> +	 * next splice starts so the two have to change under the same lock
-> +	 * hold.
-> +	 */
-> +	return len && atomic_sub_and_test(len, &conn->splice_pending);
+> +	if (unlikely(sleepers))
+> +		free -=3D min(sleepers, free / 2);
+> +	return free;
 > +}
+> +
+>  /* Reserve up to @nr free slots of @pipe, which is locked. */
+>  unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr)
+>  {
+> -	return __pipe_reserve(pipe, min(nr, pipe_free_slots(pipe)));
+> +	return __pipe_reserve(pipe, min(nr, pipe_fill_slots(pipe)));
+>  }
 
 [Severity: Medium]
-Could smc_rx_update_cons() be called once after the loop with the accumulat=
-ed
-len instead of on every entry?
+Can pipe_fill_slots() still exhaust all free slots and starve tasks in
+pipe->space_waiters?
 
-Calling smc_rx_update_cons() per entry under lock_sock(sk) triggers
-smc_tx_consumer_update() repeatedly as the drained prefix crosses
-conn->rmbe_update_limit (10% of the RMB size), sending redundant CDC updates
-instead of one batched update.
+When free is 1, free / 2 truncates to 0, so pipe_fill_slots() returns 1
+and pipe_reserve() lowers pipe->max_usage to leave 0 free slots.  When a
+reader drains a full pipe one page at a time, a looping splice() can take
+that sole slot before a woken writer relocks, sending it back to sleep.
 
-If smc_cdc_get_slot_and_msg_send() fails without advancing rx_curs_confirme=
-d,
-every remaining entry in the loop retries CDC transmission (which on SMC-R
-can wait on link->wr_tx_wait for up to SMC_WR_TX_WAIT_FREE_SLOT_TIME) while
-holding the socket lock.
-
-[ ... ]
-
-> @@ -122,21 +173,18 @@ static void smc_rx_pipe_buf_release(struct pipe_ino=
-de_info *pipe,
-
-[ ... ]
-
-> +	priv->released =3D true;
-> +	wake =3D smc_rx_consume_spliced(smc);
->  	release_sock(sk);
-
-[Severity: High]
-Does leaving released entries uncoalesced on conn->splice_list allow an
-unprivileged user to exhaust uncharged slab memory?
-
-If a user splices 1 byte into one pipe without reading it, then repeatedly
-splices 1 byte into a second pipe and reads it, the second pipe frees its
-slot on each read while the unreleased head entry stops
-smc_rx_consume_spliced() from freeing the trailing entries.
-
-Because smc_rx_splice() allocates struct smc_spd_priv with plain GFP_KERNEL,
-this bypasses pipe-user-pages, socket, and memcg limits and pins one
-kmalloc-64 object per byte of the receive buffer (4 MiB per socket at defau=
-lt
-net.smc.rmem, or up to 64 MiB per 1 MiB SMC-D socket via per-netns rmem).
-
-When the head entry is finally released or the connection closes,
-smc_rx_consume_spliced() or smc_rx_forget_spliced() also walks all
-accumulated entries under lock_sock(sk) without yielding.
-
-Coalescing adjacent released entries on conn->splice_list in
-smc_rx_pipe_buf_release() would bound the list to at most twice the number =
-of
-live pipe buffers.
+Concurrent pipe_reserve() calls also drive free to 1 and then 0 on any
+pipe size, because each call lowers pipe->max_usage and the next
+recomputes free / 2 against only the remaining free slots.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D5
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D30
