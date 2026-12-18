@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797637714;
-	b=SMyew7AtxJtpQaAZuvzoSFAK5LbVEdV89m+Vb03UdJ7JyMnQhiiB3lw7HKLyi+mGD++k
-	 EUlJU8BOtC1+p49wkbasr3FERz7o+HwLZA3ORKX4E9h/uvaZhlybG1BHxISHVSWBqsgcw
-	 TuWgyaJfyKU9oGg+ijZaTa4ezOD1xra5J6f0uHJeJDu47mzd0JptQxe+t42AtBP6Yjeoa
-	 vjecuCD9iF82JVJPNDWc+fhCY4bNbNpHz4NS9baCmDmGAfowi71x9OgVsdclP82G7fa3n
-	 OTz+LFPMSlhQ9lSpjgNXkzq+2BIxbzerdkS3X+8lHT695c5zetmyjFuSAAhICSJQigQ==
+	b=edaXo1Olm3sQTXt5xZPnKcRPJJKbGr0MZtYq9X4Z7NRMnnLVyExbDPcdRqDFJQmpf2k7
+	 X1+u+LjT+ytg/QckV7/Fvq/gF+MzWMSR8bdClYgTiwiSelFCh0l0KZWq7TLc/c80Qo7BI
+	 AWsrgi975NXui+X94SdIQ2ECp9TWAMvAAOEP0PpA9vKGdsuJ6cE+RPS8gIgtRGp/++7n5
+	 lDFk34dCk/G+6DEW4h1u4TEDsO4zsubpDpTSqA5t5nmCNeh69mxRvq7O4i+4Cpi35rmqu
+	 Crfb4O8LV6JJqfNArk3pgZxfwqCDgXVxL70ek/ZB/vWgVQVs8P/WAhn8qAMXCo8HTig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797637714;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DGavazWgn/0HTvNwdrUIBlzbHiyeVQ7Eg6R4vU3eIcw=;
-	b=UM1jiqIJ3myhSWYx/uC3YGJ2pDsm2ctLHSyewwLRIL+n94/b0AuAC/y9gKW8qJGTIjAy
-	 iLAOM5gNwRtauHUjG/ZGTtnjJ8PiNe2dGITqd4zq7QSRhR5/UQvkhE6lfgNZQiEERM6Kr
-	 SI7qYE7hmBNaSRdNiRhZk3tf68U+mLDf8JrIEfO1twrYjotKU2EZZQnrAGJ246DOJGaA3
-	 YNBjB7D50oXg5Um6izxMfheWLvTciQK4gZ4WitA5vRkJunsoksujJCxHgpjY5LIXrp72l
-	 TVdFO6qkcqUcf/ywdPT8U0qQhok1PbiSFjc/15Aztu1ttQ92f8o2fB4UzSqcTtV9Blg==
+	bh=xB6ccXpCz4Edb01LMmP07cDKVjtXdg/2+MAJ10GBdxw=;
+	b=om8A37XwZXwyJhiiLnDNgtNW45SAjseFpk9eSx5ggcICv3Hr8IFh/wz6SogNBDUpCO4T
+	 jng8SUAed69Nm3Fje0YPDUG1fM0+CEcumsu0O+9NUMlH+cPNIe8rTv5sDNuq5/PMVZw8h
+	 6L/ycCdcri32ExaRH4EY3/wPhNrfg50E+TwMEcJZYtZ88JKDCzkh1gbmr8usOrn8fZHYX
+	 +IEJSjXPx2+b1UZyRFi4j6iluTE5mHg1HFqeqBHSRcgvCv8/ZiYi6O6ZNvWSyeg7drbgt
+	 zvLhLYIxIHxcBjNA5CWTjbbRjBmls2ys5OVeKpOXQXqkSA5G0aRfaTiCJC/BFbupHYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmQ57ZKT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR4Pp6oZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A9CC606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A683A606A339
 	for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 23:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmQ57ZKT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66DD1F000D9;
-	Fri, 18 Dec 2026 23:48:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR4Pp6oZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724941F000DA;
+	Fri, 18 Dec 2026 23:48:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797637714;
-	bh=DGavazWgn/0HTvNwdrUIBlzbHiyeVQ7Eg6R4vU3eIcw=;
+	bh=xB6ccXpCz4Edb01LMmP07cDKVjtXdg/2+MAJ10GBdxw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gmQ57ZKTO9TQExShVzBYURHlky+95U5d45gTPUsMRjpoOkv6k1pOTAOE+WWRIU6FZ
-	 PRvoIV68CjNqJ+ICXUJIpPbamOl5Q8LAu0p/X8Ae/DBryvmSlzGbCL1Ro2aiWyq82Z
-	 7qroLTIi+FcMcV5XslTmvRJrK9iW7XeZkd2KYIk6OE08NIdvdgrobM9UxNLP19eKDL
-	 IzFmiBGewtBEjGywA1WiKin4rkjGAckTiziqHWKGqgWgYKhwdqNhu7GZw1q9PrqRhD
-	 RZS9yuliY6+U8qv9dms4DqNHKhOGGWwgUmuEnk+3L+f391hdbhxOrI2v+wKKyIgKLF
-	 n2/8O9aDzmp4g==
-Message-ID: <sashiko-outbox-278831@kernel.org>
+	b=ZR4Pp6oZbAki1c2nF/cltijgO55LumrnAgJrD+nEE/XZ0WH5xa4nFP2qAxSzofrqb
+	 DN0yIbF7KepOhvfMsRm1Lvmu2CJoV2aBTjeY3s+Rznk3+ieuE9UxwtXYRz/pYJCLVS
+	 a+nJhfMa0IBbvbvSnzYWIgUFfG1ZbN4Skkh1YVOfXahOk8dKDez11P6m02VwvPXSaW
+	 3ykjOVEA29uM0Wrnd4Z6UB820Q+GKQHUgmlaXfllmXgk0iKf5myM3lAiAqNF91m3n7
+	 b+oXnlH40bJsL3VLOK2hu1rgQvCrYCZIjMHhnp0PCM1Y3fi2pYSYsI+bHd7B9hIH6e
+	 sIAVuBbQhWPgg==
+Message-ID: <sashiko-outbox-278832@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 04/12] net/sched: add act_psp for psp tunnel
- mode
+Subject: Re: [PATCH net-next v5 05/12] net/sched: flower: add psp_spi,
+ psp_ver, and psp_dev matches
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Todd Freed" <toddfreed@meta.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261217234735.3362754-4-toddfreed@meta.com>
+In-Reply-To: <20261217234735.3362754-5-toddfreed@meta.com>
 References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
- <20261217234735.3362754-4-toddfreed@meta.com>
+ <20261217234735.3362754-5-toddfreed@meta.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -61,72 +61,64 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:48:33 +0000
+Date: Fri, 18 Dec 2026 23:48:34 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] net/sched: act_psp unnecessarily wired into tc_wrapper.h
-  fast-path dispatch
+- [Medium] net/sched: flower: PSP templates still offloaded by
+  fl_hw_*_tmplt()
 --
 
-commit 0e99be8efa9b9d6f7466ec114f06e63c9095738e
+commit c00255602b1cfc5a9c63162e9bfba3861c303585
 Author: Todd Freed <toddfreed@meta.com>
 
-net/sched: add act_psp for psp tunnel mode
+net/sched: flower: add psp_spi, psp_ver, and psp_dev matches
 
-This commit adds the act_psp tc action for PSP tunnel mode encap and decap,
-along with its netlink YAML specification and tc_wrapper.h entries.
+This commit adds a FLOW_DISSECTOR_KEY_PSP dissector key populated from
+SKB_EXT_PSP and corresponding flower classifier matches for PSP SPI,
+version, and device ID, while blocking hardware offload of rules using
+the new key.
 
-> diff --git a/include/net/tc_wrapper.h b/include/net/tc_wrapper.h
-> index 4ebb053bb0dd6..440907ab5f0fb 100644
-> --- a/include/net/tc_wrapper.h
-> +++ b/include/net/tc_wrapper.h
-
-[ ... ]
-
-> @@ -126,6 +127,10 @@ static inline int tc_act(struct sk_buff *skb, const =
-struct tc_action *a,
->  	if (a->ops->act =3D=3D tcf_sample_act)
->  		return tcf_sample_act(skb, a, res);
->  #endif
-> +#if IS_BUILTIN(CONFIG_NET_ACT_PSP)
-> +	if (a->ops->act =3D=3D tcf_psp_act)
-> +		return tcf_psp_act(skb, a, res);
-> +#endif
-> =20
->  skip:
->  	return a->ops->act(skb, a, res);
+> diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+> index 23eba4a00a947..744efd01e77fe 100644
+> --- a/net/sched/cls_flower.c
+> +++ b/net/sched/cls_flower.c
 
 [ ... ]
 
-> @@ -231,7 +236,8 @@ static inline void tc_wrapper_init(void)
->  		IS_BUILTIN(CONFIG_NET_ACT_VLAN) +
->  		IS_BUILTIN(CONFIG_NET_ACT_IFE) +
->  		IS_BUILTIN(CONFIG_NET_ACT_SIMP) +
-> -		IS_BUILTIN(CONFIG_NET_ACT_SAMPLE);
-> +		IS_BUILTIN(CONFIG_NET_ACT_SAMPLE) +
-> +		IS_BUILTIN(CONFIG_NET_ACT_PSP);
+> @@ -465,6 +468,16 @@ static int fl_hw_replace_filter(struct tcf_proto *tp,
+>  	bool skip_sw =3D tc_skip_sw(f->flags);
+>  	int err =3D 0;
 > =20
->  	if (cpu_feature_enabled(X86_FEATURE_RETPOLINE))
->  		return;
+> +	/* No driver offloads the PSP matches yet, and some offload a rule
+> +	 * without checking which keys it uses: it would match without them
+> +	 */
+> +	if (dissector_uses_key(&f->mask->dissector, FLOW_DISSECTOR_KEY_PSP)) {
+> +		if (!skip_sw)
+> +			return 0;
+> +		NL_SET_ERR_MSG_MOD(extack, "PSP matches can't be offloaded");
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+>  	cls_flower.rule =3D flow_rule_alloc(tcf_exts_num_actions(&f->exts));
+>  	if (!cls_flower.rule)
+>  		return -ENOMEM;
 
-[Severity: Low]
-Does act_psp need to be wired into tc_wrapper.h when it has no software
-fast path?
+[Severity: Medium]
+Should fl_hw_create_tmplt(), fl_hw_destroy_tmplt(), and
+fl_tmplt_reoffload() also skip offloading templates that use
+FLOW_DISSECTOR_KEY_PSP?
 
-TCA_PSP_ACT_ENCAP requires skip_sw and never enters tc_act(), while
-TCA_PSP_ACT_DECAP only drops stray un-offloaded packets in tcf_psp_act().
+fl_tmplt_create() calls fl_set_key() and fl_init_dissector(), so chain
+templates with PSP attributes set FLOW_DISSECTOR_KEY_PSP in
+tmplt->dissector.  The template offload paths still dispatch
+FLOW_CLS_TMPLT_CREATE and FLOW_CLS_TMPLT_DESTROY to drivers.
 
-Counting CONFIG_NET_ACT_PSP in cnt_act pushes cnt_act above 1 when built
-alongside a single hot built-in action such as CONFIG_NET_ACT_BPF=3Dy.  That
-enables tc_skip_wrapper_act on non-retpoline x86 CPUs and demotes
-per-packet tc_act() calls from direct calls back to indirect calls.
-
-On retpoline CPUs, the extra check in tc_act() also runs on every fallback
-action call without helping a fast path.  Leaving tcf_psp_act() static and
-omitting CONFIG_NET_ACT_PSP from tc_wrapper.h avoids both costs while
-letting rare software decap drops use the indirect fallback.
+On mlxsw, mlxsw_sp_flower_tmplt_create() rejects FLOW_DISSECTOR_KEY_PSP
+before taking a ruleset reference, and fl_hw_create_tmplt() ignores the
+error.  On teardown, mlxsw_sp_flower_tmplt_destroy() then puts the
+ruleset twice, causing a refcount underflow and use-after-free.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-psp-sockle=
-ss-v5-0-toddfreed@meta.com?part=3D4
+ss-v5-0-toddfreed@meta.com?part=3D5
