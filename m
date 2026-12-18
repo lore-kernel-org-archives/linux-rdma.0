@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624166;
-	b=EUjzQGwkbDWP9BgSH3UNBQ8n1gPPSXyev7Je6O095gRhVk3wJJxG1lPOdEy8w75y7lKX
-	 6e6hMBAM0h7E6Rk6dVv37fXTk0iX6csZKvG1XY9pm9RRnzg3OUwEQd7sOj8fNKlpkQRHW
-	 1P5AGc5VixXJJA/TliJNIYbyWdw/zuXJRcqszpmwiA4hApKTA2/uh6RPjW0VOoKPXc4sZ
-	 /OSwPwulS6yVtCIXSM/tBCjHtxrDTi+JLMNBVBpwDTvq833JYEJWpZmXucgSySOcQlAhB
-	 BhwUDvQ1rhyrJyaJ3ZwSjVRwZyXHrfioJDnHaTwSCP9GITFR34fTHA08Uu79G6JLEYA==
+	t=1797624225;
+	b=R6uxlIEQwtxzL+HqfW2YfOxyRR3JBMC7cS0SSVoIw43AQTZSSVgTl/GeaHfH70JZ50S1
+	 DWV9BOUy0cRpRSU7wkGIKkwvBrAW2O9R4Id5lMBTH/QcxUgyXLvSAvxEwtbkHMPRodh9h
+	 TwcqHRCA0Tzrpcy6T5JJ3556FCKMWHjnDh6DNwTuCl3KbIs6eSLYGU+NagNaRdrpF+R1A
+	 wmePW4CocmOsbI5YXSK+A1F7nCgo2AJ1VfTBE72h7pysUz27df7fnkq1C8LcR/CqnuM7d
+	 LzuARMH1CorH8WWvMwc3rsIMy//pUigf1w7vyGYLEID/BOVIEMEQ8ZjaaY/qS7Dgpuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624225;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=shEBAkZu2ztaVcMu5XSNv5tPiyJC0u+fiVW7cRp3v8U=;
-	b=KuqQipQlpGH4I44Tilb9GXOji0tq9yxyBdczxTgp4lckAQr5oMIPn+aYCEaDNepwsCrj
-	 lunCV+yb9KcqRlL2H64F6V52aq9NyYw/GYmJV/Sl4o9O9DuuluVJw6dZSOqLU8S+ns8vf
-	 KBHBy08MyfGrnrGduNt+CqbvM0REuPhWKg7e+gy4iTdLJw+4yKsQYSs5mI+kd5nAsQSHM
-	 U0WGYFxlqp9cI0AfuUfnRxa4sKRMpOaEuTO3CZ4rKHbekoF/PKbC0hBzxbktQDqZlA8WL
-	 K1ak6NpQenbSE9RfBDcXDw/PO275kjnVjknbHJVvkbtkt+jbXyORL6x7bIbGiwDeK4A==
+	bh=janeWLwTmzZSKkIJYLQ+4hSWErxJYAIu0KW8KWwR7Rs=;
+	b=2YcumQ3cbgIfHB4+xV9EhCOu1q/R29jh2mUxlWIekwDZjvw9o08Ky7PbPEN0gtswhqx3
+	 BY6IesiLE721O05deCl1j1Hx63TgKgWJDP5uXh6amTBEjnpEPqdP3ZH72vCIWxUoq0EJw
+	 ZcW5WrDI/EPJBXid1vlMedVM+dmKX2ZoZUCNnFVGWHQdV/b8ahZ3V7EPXco74xYK2UkZj
+	 XNAsfQBG347IR1wf01pk/u0F7DhEl+1Ydy61PmtcXU/RQMLc30NEZDqEd2Vpql8boKHbI
+	 v5Tf0iV9wDKslpnXc37Zdbzufb9uEWqXEjwF5vjuQ8kWzl0jM+j1KNf/01r8YfV3mvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwCseBPd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJRE8Wnu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7867606A32D;
-	Fri, 18 Dec 2026 20:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFB7606A32D;
+	Fri, 18 Dec 2026 20:03:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwCseBPd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF741F000D9;
-	Fri, 18 Dec 2026 20:02:44 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJRE8Wnu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4776A1F000D9;
+	Fri, 18 Dec 2026 20:03:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624165;
-	bh=shEBAkZu2ztaVcMu5XSNv5tPiyJC0u+fiVW7cRp3v8U=;
+	s=k20260515; t=1797624224;
+	bh=janeWLwTmzZSKkIJYLQ+4hSWErxJYAIu0KW8KWwR7Rs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kwCseBPdXspDZcuwkHbiC9B3UBzZscdgxRJt7UqweLgxUG3uN9dQH4E++MxYOOepx
-	 SEFUC31RbfqT/i6vD2IcnN3hA1VQ3PXDTQvcu1y+4pGbUe2OS19fAjmhQ+T1Md8xqJ
-	 GH8mWRfrnvVb5q5O9NrN2ulEze1WlabYcjEJLKVPzxdxYhZ7/PYZNvdcxzwrpjPLLG
-	 leslkTzTI1Cgbq1ifmlvNLsA2xBR8jZyfalzqnYM1OUrKISPIp9bCDi/4h/bDS1dIv
-	 Q4KDvlYEe6ySkcNcMQ7cndsIzfjrnFE6kkBFUDS8uZgl0hZWDCsJCaeg3brJjgFYMM
-	 N8YGlwFDgNwOw==
-Message-ID: <sashiko-outbox-278607@kernel.org>
+	b=cJRE8WnueUEYwwuiofv1tpZAVYBni/GLxcMSsRxpKXPXdB6KdQph6OqX7gEaBkArl
+	 gp4LvwHKaSWi/MDaEbBNvJulbyjO9rvpswYSnR5a10Fb4PLl2oExBIlVHrCCVZzru2
+	 Xu5lnY38jomI8OAUITKOgUtOBMUFWtuubFMApktP2Rpmh/wKdqphOxpkTWSSTnICba
+	 bvs2rT0SrBSgHrHNPOh8sJcxfkoiMLpNDEPn6hFy7jfzWiLRm02CpesN+eLtgUGUCj
+	 t+51tlFst8qNQCn4HL6It7X6avWmN4xnLTHZAoHLstW4MwOtw4Fek4L/Iz7LlOc57d
+	 DHA1I8N6hE0Gg==
+Message-ID: <sashiko-outbox-278608@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 74/83] selftests/splice: test splice() from a file
- into a pipe
+Subject: Re: [PATCH RFC 75/83] selftests/splice: test splice() out of a
+ pipe, tee() and vmsplice()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
@@ -54,9 +54,9 @@ Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@ker
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-74-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-75-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-74-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-75-363587629cf2@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,271 +68,166 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:02:44 +0000
+Date: Fri, 18 Dec 2026 20:03:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] selftests/splice: predictable /tmp paths allow symlink
-  clobbering as root
-- [Low] selftests/splice: missing -lutil in Makefile for openpty() in
-  splice_file
-- [Low] selftests/splice: missing SKIP for optional PTY, inotify, and
-  pipe resize
-- [Low] selftests/splice: fixed 4 MiB FILE_SIZE breaks on 256 KiB page
-  kernels
-- [Low] selftests/splice: open-coded O_NONBLOCK fcntl instead of
-  set_nonblock()
-- [Low] selftests/splice: unaligned char buffer cast to struct
-  inotify_event *
-- [Low] selftests/splice: blocking FIFO O_WRONLY open before checking rd
-  in fsnotify
-- [Low] selftests/splice: leak global failslab ignore-gfp-wait on ASSERT
-  in no_memory
-- [Low] selftests/splice: leak /tmp FIFO file on ASSERT failure in
-  fsnotify
-- [Low] selftests/splice: leak /tmp backing file when FIXTURE_SETUP()
-  fails
-- [Low] selftests/splice: one-shot setitimer() race hangs tty_signal()
-- [Low] selftests/splice: leak and race on global failslab knob in
-  no_memory()
+- [Medium] selftests/splice: build failure from missing pipe_util.h
+  helpers
+- [Low] selftests/splice: FIXTURE_SETUP() fails instead of skipping
+  missing features
+- [Low] selftests/splice: orphan child processes leaked on ASSERT
+  failure or timeout
+- [Low] selftests/splice: temp file leaked in /tmp on setup failure or
+  test timeout
+- [Low] selftests/splice: predictable /tmp path without O_EXCL or
+  O_NOFOLLOW
 --
 
-commit 5abb2f22b9c244dc01d4ffd1bbb2e31d071a123a
+commit 06a1b41715dc5e2b769fa1b1e55932a3a54e976f
 Author: Christian Brauner <brauner@kernel.org>
 
-selftests/splice: test splice() from a file into a pipe
+selftests/splice: test splice() out of a pipe, tee() and vmsplice()
 
-This patch adds a new splice_file kselftest covering splice() and sendfile()
-from regular files, /dev/zero, and ptys into pipes, including offsets, pipe
-capacity limits, fsnotify events, and slab allocation fault injection.
+This commit adds the splice_sink selftest to exercise splice() from a pipe
+into files, sockets and terminals, along with tee(), pipe-to-pipe splice()
+and vmsplice(), and adds a fill_fd() helper to pipe_util.h.
 
 > diff --git a/tools/testing/selftests/splice/Makefile b/tools/testing/self=
 tests/splice/Makefile
-> index b835c92879229..5012a33030b25 100644
+> index 5012a33030b25..8c2ee7345e4d0 100644
 > --- a/tools/testing/selftests/splice/Makefile
 > +++ b/tools/testing/selftests/splice/Makefile
 > @@ -2,7 +2,7 @@
 >  CFLAGS +=3D -O2 -Wall -pthread $(KHDR_INCLUDES)
 > =20
 >  TEST_PROGS :=3D default_file_splice_read.sh short_splice_read.sh
-> -TEST_GEN_PROGS :=3D splice_socket
-> +TEST_GEN_PROGS :=3D splice_file splice_socket
-
-[Severity: Low]
-Should LDLIBS include -lutil for splice_file?
-
-splice_file.c calls openpty() in TEST_F(file, tty) and TEST_F(file,
-tty_signal), which lives in libutil on glibc < 2.34 and fails to link
-without -lutil on those toolchains.
-
-> diff --git a/tools/testing/selftests/splice/splice_file.c b/tools/testing=
-/selftests/splice/splice_file.c
-> new file mode 100644
-> index 0000000000000..d20e6c15ee225
-> --- /dev/null
-> +++ b/tools/testing/selftests/splice/splice_file.c
-
-[ ... ]
-
-> +#define FILE_SIZE	(4 << 20)
-
-[Severity: Low]
-Does hardcoding FILE_SIZE to 4 MiB break on 256 KiB page kernels?
-
-A default 16-page pipe is 4 MiB under CONFIG_PAGE_SIZE_256KB, which trips
-ASSERT_LT(self->pipe_size, FILE_SIZE) in FIXTURE_SETUP(file) for every test
-case.  TEST_F(file, fill) and TEST_F(file, no_memory) also compute target
-pipe sizes (4 * self->pipe_size and 32 * page) that exceed 4 MiB; sizing the
-backing file dynamically from self->pipe_size and self->page_size would
-avoid this.
-
-[ ... ]
-
-> +	snprintf(self->path, sizeof(self->path), "/tmp/splice_file.%d", getpid(=
-));
-> +	self->fd =3D open(self->path, O_RDWR | O_CREAT | O_TRUNC, 0600);
-> +	ASSERT_GE(self->fd, 0);
-> +	ASSERT_EQ(write(self->fd, self->buf, FILE_SIZE), FILE_SIZE);
+> -TEST_GEN_PROGS :=3D splice_file splice_socket
+> +TEST_GEN_PROGS :=3D splice_file splice_sink splice_socket
+>  TEST_GEN_PROGS_EXTENDED :=3D default_file_splice_read splice_read
+>  LOCAL_HDRS +=3D ../pipe/pipe_util.h
 
 [Severity: Medium]
-Can a local user pre-create /tmp/splice_file.<pid> as a symlink to clobber
-an arbitrary file when this test runs as root?
+Does adding splice_sink here break compilation of the splice selftests at
+this commit?
 
-open() uses O_CREAT | O_TRUNC without O_EXCL or O_NOFOLLOW on a predictable
-PID-based path in world-writable /tmp, and upstream kernels default
-fs.protected_symlinks to 0.  TEST_F(file, fsnotify) also creates a
-predictable /tmp/splice_file.fifo.<pid>; creating temporary files inside a
-private 0700 mkdtemp() directory or with mkstemp() avoids both.
+between_retries() calls wait_exit(), and tee_signal_behind_splice() uses
+nr_signals, count_signal and wait_exit(), none of which are defined in
+pipe_util.h yet.  They are only introduced later in the series by commit
+"selftests/pipe: test using a pipe while a splice() waits", which breaks
+git bisectability.
 
-> +	ASSERT_EQ(lseek(self->fd, 0, SEEK_SET), 0);
-> +	ASSERT_EQ(pipe(self->pipe), 0);
-> +	self->pipe_size =3D fcntl(self->pipe[1], F_GETPIPE_SZ);
-> +	ASSERT_GT(self->pipe_size, 0);
-> +	ASSERT_LT(self->pipe_size, FILE_SIZE);
-> +	self->page_size =3D sysconf(_SC_PAGESIZE);
-> +	self->junk =3D calloc(1, self->page_size);
-> +	ASSERT_NE(self->junk, NULL);
-
-[Severity: Low]
-Does an assertion failure here leak /tmp/splice_file.<pid> on disk?
-
-kselftest_harness.h keeps *_metadata->no_teardown set until
-FIXTURE_SETUP(file) returns normally, so if write() or any later ASSERT_*
-in setup fails, FIXTURE_TEARDOWN(file) does not run and self->path is never
-unlinked.
+> diff --git a/tools/testing/selftests/splice/splice_sink.c b/tools/testing=
+/selftests/splice/splice_sink.c
+> new file mode 100644
+> index 0000000000000..76be893e983d1
+> --- /dev/null
+> +++ b/tools/testing/selftests/splice/splice_sink.c
 
 [ ... ]
 
-> +	fcntl(self->pipe[1], F_SETFL, fcntl(self->pipe[1], F_GETFL) | O_NONBLOC=
-K);
-
-[Severity: Low]
-Can this use set_nonblock() from ../pipe/pipe_util.h, which splice_file.c
-already includes?  The same open-coded fcntl() call also appears in
-TEST_F(file, tty).
-
-[ ... ]
-
-> +TEST_F(file, fsnotify)
+> +FIXTURE_SETUP(sink)
 > +{
-> +	char fifo[PATH_MAX], ev[4096];
-> +	struct inotify_event *event;
-> +	int ino, rd, wr, mask =3D 0;
-> +	ssize_t n, pos;
+> +	int sv[2];
 > +
-> +	snprintf(fifo, sizeof(fifo), "/tmp/splice_file.fifo.%d", getpid());
-> +	ASSERT_EQ(mkfifo(fifo, 0600), 0);
+> +	signal(SIGPIPE, SIG_IGN);
+> +	ASSERT_EQ(pipe(self->pipe), 0);
+> +	self->path[0] =3D 0;
+> +	switch (variant->kind) {
+> +	case SINK_FILE:
+> +		snprintf(self->path, sizeof(self->path), "/tmp/splice_sink.%d", getpid=
+());
+> +		self->out =3D open(self->path, O_RDWR | O_CREAT | O_TRUNC, 0600);
+> +		ASSERT_GE(self->out, 0);
 
 [Severity: Low]
-Does an assertion failure in TEST_F(file, fsnotify) leak
-/tmp/splice_file.fifo.<pid>?
+Can opening a predictable path under /tmp without O_EXCL or O_NOFOLLOW
+truncate an unintended target?
 
-Because fifo is a stack-local path unknown to FIXTURE_TEARDOWN(file), any
-failing ASSERT_* before unlink(fifo) aborts via __bail() and leaves the
-FIFO behind in /tmp.
+With the default kernel sysctls (fs.protected_symlinks=3D0 and
+fs.protected_regular=3D0), a pre-created symlink at /tmp/splice_sink.<pid>
+causes O_TRUNC and splice() to overwrite the symlink target when the test
+runs as root on a multi-user system.  Using mkstemp() or O_TMPFILE reopened
+via /proc/self/fd avoids predictable names and symlink races.
 
-> +	rd =3D open(fifo, O_RDONLY | O_NONBLOCK);
-> +	wr =3D open(fifo, O_WRONLY);
-> +	ASSERT_GE(rd, 0);
-> +	ASSERT_GE(wr, 0);
+> +		self->back =3D open(self->path, O_RDONLY);
+> +		ASSERT_GE(self->back, 0);
+> +		break;
 
 [Severity: Low]
-Can open(fifo, O_WRONLY) hang indefinitely if opening rd fails?
+Does this leak /tmp/splice_sink.<pid> on disk if the second open() fails or
+if a sink.file test times out?
 
-Without O_NONBLOCK and with no open reader, fifo_open() blocks in
-wait_for_partner() until the harness timeout kills the test.  Moving
-ASSERT_GE(rd, 0) before opening wr avoids the hang.
+kselftest_harness suppresses FIXTURE_TEARDOWN(sink) when an assertion fails
+inside FIXTURE_SETUP(sink), and a test timeout kills the test process with
+SIGKILL before teardown runs.  Unlinking self->path right after opening
+self->back (and on error before asserting) or using O_TMPFILE avoids
+leaving the file behind.
 
-[ ... ]
-
-> +	for (pos =3D 0; pos < n; pos +=3D sizeof(*event) + event->len) {
-> +		event =3D (void *)(ev + pos);
-> +		mask |=3D event->mask;
+> +	case SINK_UNIX:
+> +		ASSERT_EQ(socketpair(AF_UNIX, SOCK_STREAM, 0, sv), 0);
+> +		self->out =3D sv[0];
+> +		self->back =3D sv[1];
+> +		break;
+> +	case SINK_TCP:
+> +		ASSERT_EQ(tcp_pair(sv), 0);
+> +		self->out =3D sv[0];
+> +		self->back =3D sv[1];
+> +		break;
+> +	case SINK_TTY: {
+> +		struct termios tio;
+> +
+> +		ASSERT_EQ(openpty(&self->back, &self->out, NULL, NULL, NULL), 0);
+> +		ASSERT_EQ(tcgetattr(self->out, &tio), 0);
+> +		cfmakeraw(&tio);
+> +		ASSERT_EQ(tcsetattr(self->out, TCSANOW, &tio), 0);
+> +		break;
+> +	}
 > +	}
 
 [Severity: Low]
-Is casting the char array ev to struct inotify_event * safe on
-strict-alignment architectures or under UBSan?
+Should missing AF_UNIX, AF_INET/loopback or PTY support skip instead of
+failing with ASSERT_EQ()?
 
-ev only has 1-byte alignment, whereas struct inotify_event contains 32-bit
-fields.  Aligning ev to __alignof__(struct inotify_event) matches the
-inotify(7) requirement.
-
-[ ... ]
-
-> +TEST_F(file, tty)
-> +{
-> +	int master, slave;
-> +	char in[16];
-> +
-> +	ASSERT_EQ(openpty(&master, &slave, NULL, NULL, NULL), 0);
-
-[Severity: Low]
-Should this call SKIP() with a reason instead of ASSERT_EQ() when openpty()
-fails due to missing CONFIG_UNIX98_PTYS or /dev/pts?
-
-The same applies to openpty() in TEST_F(file, tty_signal).  Similarly,
-TEST_F(file, fsnotify) asserts on inotify_init1() instead of skipping on
-ENOSYS (and tools/testing/selftests/splice/config omits
-CONFIG_INOTIFY_USER=3Dy), and TEST_F(file, no_memory) asserts on F_SETPIPE_=
-SZ
-instead of restoring FAILSLAB_GFP_WAIT and skipping as TEST_F(file, fill)
-does (which triggers on 64 KiB page kernels where 32 * page exceeds the
-default 1 MiB pipe_max_size without CAP_SYS_RESOURCE).
+On kernels built without CONFIG_UNIX, CONFIG_INET or CONFIG_UNIX98_PTYS, or
+in minimal environments without loopback or /dev/ptmx, these assertions
+report hard test failures instead of calling SKIP() with a reason as
+splice_socket.c does in FIXTURE_SETUP(sock).  Having tcp_pair() return
+-errno instead of -1 would let setup distinguish missing support from
+unexpected errors.
 
 [ ... ]
 
-> +TEST_F(file, tty_signal)
-> +{
-> +	struct itimerval it =3D { .it_value.tv_usec =3D 100000 };
-> +	struct sigaction sa =3D { .sa_handler =3D sigalrm };
-> +	int master, slave;
-> +
-> +	ASSERT_EQ(openpty(&master, &slave, NULL, NULL, NULL), 0);
-> +	ASSERT_EQ(sigaction(SIGALRM, &sa, NULL), 0);
-> +	ASSERT_EQ(setitimer(ITIMER_REAL, &it, NULL), 0);
-> +	ASSERT_EQ(splice(slave, NULL, self->pipe[1], NULL, 4096, 0), -1);
+> +		if (taker_first) {
+> +			taker =3D start_idle_taker(rd, out, len, use_tee, &one);
+> +			ASSERT_EQ(wait_asleep(taker), 0);
+> +		} else {
+> +			ASSERT_EQ(write(wr, out, len), len);
+> +		}
+> +		/* It waits for the socket with the data in hand or for data. */
+> +		splicer =3D start_retrier(rd, sock, len, &one);
+> +		ASSERT_EQ(wait_asleep(splicer), 0);
+> +		if (taker_first) {
+> +			ASSERT_EQ(write(wr, out, len), len);
+> +		} else {
+> +			taker =3D start_idle_taker(rd, out, len, use_tee, &one);
+> +			ASSERT_GE(taker, 0);
+> +		}
 
 [Severity: Low]
-Can a scheduling delay between setitimer() and splice() lose the one-shot
-SIGALRM and hang TEST_F(file, tty_signal)?
+Can an assertion failure here leave the forked splicer or taker child
+running after the test aborts?
 
-TEST_F(file, tty_signal)
-  setitimer(ITIMER_REAL, ...)
-  <preempted for >=3D 100 ms>
-  <SIGALRM>
-    sigalrm()
-  splice(slave, ...)              <-- blocks indefinitely
+kselftest_harness only kills the test process group on a poll timeout, not
+on SIGABRT from ASSERT_* failures, and the children inherit the fixture
+pipe and socket descriptors without setting PR_SET_PDEATHSIG.  Because an
+orphaned splicer still holds self->back open, closing it in
+FIXTURE_TEARDOWN(sink) never triggers EPIPE and splicer loops on
+SO_SNDTIMEO indefinitely.
 
-Because it_interval is zero and sigalrm() is a no-op, an early timer
-expiration leaves splice() waiting forever until the harness timeout kills
-the test.  Setting a repeating it_interval and disarming the timer after
-splice() returns would avoid this race.
-
-[ ... ]
-
-> +	/* Fault injection ignores allocations that may sleep by default. */
-> +	if (knob(FAILSLAB_GFP_WAIT, &old, "N"))
-> +		SKIP(return, "no fault injection for allocations");
-
-[Severity: Low]
-Can concurrent fault-injection tests race on the global
-/sys/kernel/debug/failslab/ignore-gfp-wait knob?
-
-Task A                            Task B
-knob(FAILSLAB_GFP_WAIT, &old, "N")
-  reads old =3D 'Y', writes 'N'
-                                        knob(FAILSLAB_GFP_WAIT, &old, "N")
-                                          reads old =3D 'N', writes 'N'
-knob(FAILSLAB_GFP_WAIT, NULL, &old)
-  restores 'Y' mid-test
-                                        knob(FAILSLAB_GFP_WAIT, NULL, &old)
-                                          writes 'N'  <-- stuck disabled
-
-failslab.ignore_gfp_reclaim is a single system-wide boolean in
-mm/failslab.c, so unsynchronized read-modify-write across parallel runs can
-restore it mid-test or leave it stuck at N afterward.
-
-[ ... ]
-
-> +	/* The task has spliced before, into a pipe of the usual size. */
-> +	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, page, 0), page);
-> +	ASSERT_EQ(check_pipe(self->pipe[0], self->buf, 0, page), 0);
-> +	ASSERT_EQ(fcntl(self->pipe[1], F_SETPIPE_SZ, big), big);
-> +
-> +	/* The next allocation of this task fails. */
-> +	ASSERT_EQ(pwrite(nth, "1", 1, 0), 1);
-
-[Severity: Low]
-Does a failure in any of these ASSERT_EQ() calls leave global
-failslab/ignore-gfp-wait set to N?
-
-On failure, __bail() runs FIXTURE_TEARDOWN(file) and aborts without
-reaching knob(FAILSLAB_GFP_WAIT, NULL, &old), permanently mutating global
-failslab state for later tests.  Performing the splice and F_SETPIPE_SZ
-setup before toggling FAILSLAB_GFP_WAIT and restoring the knob on failure
-avoids leaking it.
+tee_signal_behind_splice() has the same issue on its assertions and when
+wait_exit(teer) times out and returns -1 before killing teer.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D74
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D75
