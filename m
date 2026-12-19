@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687739;
-	b=N5dyr7cX1ueNel3G3PA4BaqwW8A6SLQ4MtstySlA6s03DMKw1FDz1t1eZOH4ltMpjirk
-	 BD7r/4VTQ5zjqBMylwj4VIWxX6g0pR9e2GUTJfYiXe+Rp1B0c5oAE5islXqTZc61fwZKH
-	 gHHQJ6+LhqcorRA+I4Ko4JH8VgaHJCZr1v8EOGzc1mQgCFxItPrg5MWN7xVj1Kj3NYt7i
-	 Ud836cRuCXSwVx2YxL6v9W32pn52gecXd8BJYBqH3zI8E8no0527Ho2V3Ij6rmRJsUKuo
-	 f0jBU5L19h/kVRLXqzXJZh5QMNXdDNngGXu0NN8Z17Irzc+d3AUNmJhu3g4lrtlsLSw==
+	t=1797687740;
+	b=EdexVi9dwrCaIwXKka9hZtgRrbt2cgEYus/DX8IE+H0EbJNeSlQdjj2tBY4KP7MdKsEc
+	 KJXqXpR58z9TSwHlSvneltcXdR0k14Y4+zxXtnuuMMo7sEzBNi7Etp2LjQUelUdiPGim4
+	 vSIn35ZwRX9K/dkJHuds2TpBkjUrFPYlqRpfIS+5dApXtCP0trHp3MECKpYRPDP+SX/t8
+	 DLXCIR+qum1JnSs/rEL3FBiruaI8LfBd0d3QUrEYA+MefLhV4+qOrXvVT2xAQuJF59oDD
+	 rQaPE5QnPxw6LEt4iGk+pYEx6UpCD5X1RMHEKoDDJltStDEvg0TMAT0iXIky1Aar6mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687740;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CIHfASiQaOExpg8tdXvZ5TzhEtZabe5AsDrDcEIsa9E=;
-	b=X0LpPMVIEVhFtPdgO5t2ol9cF0ax7HA+pVUWSuun1EdwM13zbZCL7fAyNIVkEXVy7ua5
-	 NtT5I3sJ4af7ULpWTgN2uAlg8YGz04VsZaNbhZNWnW9T2HP2Q9R13kCEHbFHdRKqBo0l9
-	 VVYA126k8S7rNi6Fa0G7Tt1pj/IVYt2p/e4DVF6WJWDAHGkN6qrrP469ntg7ApH2Ukcuf
-	 ggL0xnO0GYgIFXzrhDD27g25CDIwLRGIoZqTNLygO4Ic2LWyoxlEyZ0s7HWd+VBWPUjLh
-	 fTYkIVg0teoPzXTqO+k0NMqxUKeBU+3GDndrbAi0prHASAAxrD3AiIUFm9lL6/dfp2Q==
+	bh=6oJWPYjbi3MRTfxezK916lwsrNNYBscLjoHxOWO8Ih8=;
+	b=VjpVVkURMAYrE2ZRXQuCMrvdGnw4dDgoa1xbD/wvoAVHHxzvBGR7GfW6DRni3AAhnyqz
+	 wLQQRRQGaSD8xcZKBHBqqIAPk+DkarPODD6jq8bJXHZfwB0/MUZaZ0CXa0/9IWZTcjzMg
+	 i5SMJN6RJ+TCYmM0yK2sxttPrs+KWS7sBwO3Mhjxw31K679PQd94purB4ZimXFuFoZr7J
+	 y12Ba1t+r+Pb1px9vNCwFYQB4Fu+RFm3qO/+5PUltWj1kjZjPZmxDeMMDDmwxwLEJm6Rs
+	 MftBMv8+a4x8vrqvI1zptO9vCRu3CWYQxD+eblf9lAL7XVEovlclvpuWlre+UJQx9cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLZ4BrEr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SATJYj5r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6046606A68F;
-	Sat, 19 Dec 2026 13:42:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9DB9606A69B;
+	Sat, 19 Dec 2026 13:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLZ4BrEr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62A631F000D9;
-	Sat, 19 Dec 2026 13:42:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SATJYj5r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4831F000DB;
+	Sat, 19 Dec 2026 13:42:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797687739;
-	bh=CIHfASiQaOExpg8tdXvZ5TzhEtZabe5AsDrDcEIsa9E=;
+	s=k20260515; t=1797687740;
+	bh=6oJWPYjbi3MRTfxezK916lwsrNNYBscLjoHxOWO8Ih8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oLZ4BrErbgSjqdqEDzHuOcS1xkOzTSHr9VkZih6nl2+l4Ekne8ls5MkNkiNhsOaN9
-	 83HToGp9m3nqJCBbosNyjJi2JroAarlBylBYb0jJNRX+WNAoJl/XHhECmvJ6BhJCR9
-	 4Zw+GRFGYfoOE5t/Alkx10/0S0Ib/uODRx1MzqS1nLk6T9voIs1L41sHSIncD3nMbM
-	 u910bCBfb/nYE4wY9DKzQMjodkHvZrfAw6DCVr8/bLFZ0k4iUA97xXubYioZK7MooR
-	 FYbGMSAbPwxr85ICFlYOGwUHAywe4jPkkHh+fuba91bUI5vgRKHuE0P/4UyAi5b1BS
-	 9PtTM6X9o6OXg==
-Message-ID: <sashiko-outbox-279495@kernel.org>
+	b=SATJYj5rgzxsg+LJ77Z4SbFZfB/N1kc6wsOk1QrtuaQB8cCzoOyraUnx2WISjHokF
+	 tuecQGF89qBibjfFsXAVC2ai8OJkGPbeJJHsQclJqTsf+nCIhgYFaPIMqZNxHnZvwB
+	 SfqgjxnCUAszE111RwyRJ5KNh1d+LPFXwa7cuxC5VAbHSHtN9MMqkdhLXOgHkBMi0c
+	 a/jgU5w+w2PSWONmKWbJ9820gglBeb4wD+yWCqRL4MqeQcsvyjLj7Azmt+D3WKfRxb
+	 AURul5ab0bXoTIbabGcpyFG16h5PHWU7vKU3RnhmRiwUwYi627Z8AGd8gNEXn3tIpA
+	 hL+f9TDoVrIMA==
+Message-ID: <sashiko-outbox-279499@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 09/15] eth: fbnic: Receive into AF_XDP
- memory providers
+Subject: Re: [PATCH net-next v3 13/15] net/mlx5e: Release AF_XDP provider
+ pages earlier
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, bpf@vger.kernel.org
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261218133846.1145413-10-bjorn@kernel.org>
+In-Reply-To: <20261218133846.1145413-14-bjorn@kernel.org>
 References: <20261218133846.1145413-1-bjorn@kernel.org>
- <20261218133846.1145413-10-bjorn@kernel.org>
+ <20261218133846.1145413-14-bjorn@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -61,108 +61,97 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 13:42:19 +0000
+Date: Sat, 19 Dec 2026 13:42:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] eth: fbnic: stale real_num_rx_queues causes AF_XDP provider UAF
-- [Medium] eth: fbnic: netpoll zero-budget poll refills AF_XDP BDQs out
-  of context
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net/mlx5e: mlx5e_release_provider_page() overflows page_pool
+  cache on drops
 --
 
-commit def213312965156b3b7562ba32984e5f990424b5
+commit 18c68e5319343c3aa8b56d05495a42243ae82653
 Author: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
 
-eth: fbnic: Receive into AF_XDP memory providers
+net/mlx5e: Release AF_XDP provider pages earlier
 
-This commit enables AF_XDP memory providers on fbnic RX page pools by
-handling RX heads as netmem, sharing the header pool with the payload ring,
-and sizing the pool to the pages the BDQs can post.  It also rejects
-growing BDQs while the device is down if any queue has an AF_XDP memory
-provider.
+This patch releases AF_XDP memory provider pages on the linear striding
+RQ path as soon as XDP consumes the buffer in a page's last stride,
+marking the page to be skipped when the WQE is later freed.
 
-> diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/e=
-thernet/meta/fbnic/fbnic_txrx.c
-> index 3def512054627..501a5fd5b14f1 100644
-> --- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-> +++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-
-[ ... ]
-
-> @@ -1612,7 +1610,8 @@ fbnic_alloc_qt_page_pools(struct fbnic_net *fbn, st=
-ruct fbnic_q_triad *qt,
->  	struct page_pool_params pp_params =3D {
->  		.order =3D 0,
->  		.flags =3D PP_FLAG_DMA_MAP |
-> -			 PP_FLAG_DMA_SYNC_DEV,
-> +			 PP_FLAG_DMA_SYNC_DEV |
-> +			 PP_FLAG_ALLOW_XSK_NETMEM,
->  		.pool_size =3D fbn->hpq_size + fbn->ppq_size,
->  		.nid =3D NUMA_NO_NODE,
->  		.dev =3D fbn->netdev->dev.parent,
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/ne=
+t/ethernet/mellanox/mlx5/core/en_rx.c
+> index b561375468137..78c495c911846 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> @@ -2166,6 +2166,26 @@ static void mlx5e_mpwrq_linear_prefetch(struct mlx=
+5e_rq *rq,
+>  		prefetchw(va + SKB_DATA_ALIGN(headroom + cqe_bcnt));
+>  }
+> =20
+> +/* Look up the WQE again from the CQE, so the XDP path keeps nothing
+> + * extra live across the program run.
+> + */
+> +static void mlx5e_release_provider_page(struct mlx5e_rq *rq,
+> +					struct mlx5e_frag_page *frag_page,
+> +					u32 head_offset)
+> +{
+> +	u16 wqe_id =3D be16_to_cpu(rq->mxbuf.cqe->wqe_id);
+> +	struct mlx5e_mpw_info *wi;
+> +
+> +	if (head_offset + BIT(rq->mpwqe.log_stride_sz) <
+> +	    BIT(rq->mpwqe.page_shift))
+> +		return;
+> +
+> +	wi =3D mlx5e_get_mpw_info(rq, wqe_id);
+> +	mlx5e_page_release_fragmented(rq->page_pool, frag_page);
+> +	__set_bit(frag_page - wi->alloc_units.frag_pages,
+> +		  wi->skip_release_bitmap);
+> +}
+> +
+>  static struct sk_buff *
+>  mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *rq, struct mlx5e_mpw_in=
+fo *wi,
+>  				struct mlx5_cqe64 *cqe, u16 cqe_bcnt, u32 head_offset,
+> @@ -2213,6 +2233,15 @@ mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq *r=
+q, struct mlx5e_mpw_info *wi,
+>  		if (mlx5e_xdp_handle(rq, prog, mxbuf)) {
+>  			if (__test_and_clear_bit(MLX5E_RQ_FLAG_XDP_XMIT, rq->flags))
+>  				frag_page->frags++;
+> +			/* The device is done with a provider page after its
+> +			 * last stride. Letting go of it now, before the socket
+> +			 * drops its references, gives the chunk back on the
+> +			 * packet's descriptor rather than an empty one.
+> +			 */
+> +			if (static_branch_unlikely(&xsk_mp_key) &&
+> +			    netmem_is_net_iov(frag_page->netmem))
+> +				mlx5e_release_provider_page(rq, frag_page,
+> +							    head_offset);
+>  			return NULL; /* page/packet was consumed by XDP */
+>  		}
+> =20
 
 [Severity: Medium]
-Can netpoll now trigger AF_XDP page pool refills outside NAPI softirq and
-without netdev->lock?
+Can releasing provider pages when frag_page->frags is zero overflow
+rq->page_pool->alloc.cache on drop-heavy traffic?
 
-With PP_FLAG_ALLOW_XSK_NETMEM set, xsk_mp_alloc_netmems() requires either
-NAPI softirq context or netdev->lock.  When netpoll transmits under
-contention from process or hardirq context, poll_one_napi() calls
-fbnic_poll(napi, 0), which still calls fbnic_clean_rcq(nv, &nv->qt[i], 0).
+When every stride on a page is dropped by XDP, frag_page->frags stays
+zero and the socket holds no references, so early release saves no empty
+descriptor.  Instead, mlx5e_page_release_fragmented() immediately pushes
+the page into alloc.cache during mlx5e_poll_rx_cq().
 
-In fbnic_clean_rcq(), budget =3D=3D 0 skips completions but still runs
-fbnic_fill_bdq() on sub0 and sub1, reaching xsk_mp_alloc_netmems().  That
-triggers lockdep_assert_once() and skips the rx_need_wakeup update when the
-fill ring is empty or refilled.  Skipping fbnic_clean_rcq() in fbnic_poll()
-when !budget would avoid RX refills in netpoll context.
+Normally mlx5e_post_rx_mpwqes() frees and allocates one WQE at a time,
+keeping alloc.count within half of PP_ALLOC_CACHE_SIZE.  Because it only
+runs after the poll budget once missing reaches min_wqe_bulk (two WQEs,
+equal to PP_ALLOC_CACHE_SIZE), continuing into a third WQE fills the cache.
 
-[ ... ]
+Overflowing PP_ALLOC_CACHE_SIZE sends dropped pages to
+page_pool_recycle_in_ring(), taking pool->ring.producer_lock per page on
+the RX NAPI hot path and refilling from pool->ring later.
 
-> @@ -1632,8 +1631,14 @@ fbnic_alloc_qt_page_pools(struct fbnic_net *fbn, s=
-truct fbnic_q_triad *qt,
->  	 * NAPI_POLL_WEIGHT possibly make more sense? The question is how
->  	 * may pages do we need to hold in reserve to get the best return
->  	 * without hogging too much system memory.
-> +	 *
-> +	 * An AF_XDP memory provider checks the size against its chunks, so it
-> +	 * must see every page that the rings may post.
->  	 */
-> -	if (pp_params.pool_size > 32768)
-> +	if (netif_rxq_has_xsk_mp(fbn->netdev, rxq_idx))
-> +		pp_params.pool_size =3D fbnic_bdq_pages(fbn->hpq_size,
-> +						      fbn->ppq_size);
-> +	else if (pp_params.pool_size > 32768)
->  		pp_params.pool_size =3D 32768;
-> =20
->  	pp =3D page_pool_create(&pp_params);
-
-[Severity: High]
-Does fbnic leaving netdev->real_num_rx_queues larger than fbn->num_rx_queues
-while down lead to a use-after-free on struct xsk_mp?
-
-fbnic_netdev_alloc() leaves real_num_rx_queues at FBNIC_MAX_RXQS, and
-fbnic_set_channels() shrinks fbn->num_rx_queues while down without updating
-real_num_rx_queues.  An AF_XDP socket can therefore bind a memory provider
-to a queue_id >=3D fbn->num_rx_queues while the device is down.
-
-Opening the device calls fbnic_set_netif_queues(), which lowers
-real_num_rx_queues below queue_id without clearing mp_params.  Closing the
-socket then hits rxq_idx >=3D dev->real_num_rx_queues in netif_mp_close_rxq=
-(),
-returning -EINVAL with mp_params intact while xsk_mp_unbind() frees xsk_mp.
-
-Later growing channels past queue_id calls page_pool_init() -> xsk_mp_init()
-on the dangling mp_priv pointer.
-
-While a provider is hidden above real_num_rx_queues, dev_has_xsk_mp() also
-returns false, allowing XDP detachment and letting fbnic_set_ringparam()
-grow BDQs while down.
-
-In addition, fbnic_set_channels() and __fbnic_open() call
-fbnic_alloc_resources() before fbnic_set_netif_queues() raises
-real_num_rx_queues, so netif_rxq_has_xsk_mp() returns false and computes
-the non-XSK pool_size even though page_pool_create() attaches the provider.
+Returning early in mlx5e_release_provider_page() when !frag_page->frags
+would keep purely dropped pages on the lockless deferred-free path while
+preserving early release for redirected pages.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218133846.1145=
-413-1-bjorn@kernel.org?part=3D9
+413-1-bjorn@kernel.org?part=3D13
