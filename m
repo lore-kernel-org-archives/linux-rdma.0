@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797684893;
-	b=AHvvAip9EqJmfq8Lkrhbs38V3lVXbfwuf/CczQvcZWvLqZFWn6n2JilFdiDw8Dghgr+p
-	 Z5giANdqgAGtTXMXL5pF7sPlc0RmudBHHPZy/ZjZL/x4eGL8V+5MEh9zNS6KbbEZTS2WE
-	 5eOL+SW8ypikSAfgBUE1tdLtfeUpyrbTLmTDoejgLztWEYtI3PS5iSNyhsvBoAcfwNce6
-	 /diJjn0fG/ugkBIOPyN/PrLf2Ev5lV/42O7V7pDwiRcodTVhGtIQf1hg4+v7KPejcEnS3
-	 603XNT8h3uUloeBi59+RGysDLMTHmOrUDkrlNDvBaC8akGzl+gZtjobaG0bkDhpwSWQ==
+	t=1797684920;
+	b=4F00YcAu/xqtd7NArwHV9Tu7rkGT6pMV6+46NamK8TfzobY6noTbrV95yUfVsbJGbvKK
+	 RWwd9i/a4JjquAZ2FQXjSFsSQep3BhLxDBQ9T0lQiCqAB75V6VlzqE9ExsGptpK7ae8AK
+	 Mskuuot+rvACm+KASxcqxGjyYAMnYnduKMfFcw19P0kjiYkxa0PKxWdL+LiUfzkFDT9Zi
+	 2iIxQTM0t2O1zsKk+KPZBRATsJMxgZ+erTbxSjXGECUFEisMysCe5CHdiwxThCTp2PX2O
+	 41iV/Qi0paRQVq+6GngHcQqGKUckFNzxhrHIFqCPA6ZfiQkt5XyQBkq6XH6uOQS+89Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797684893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684920;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=Mug4mR8wdOcaUqsCItrnySe6coP6YvtNHuvoJmuFIgs=;
-	b=EhqHdYMxbZCugZs7X2XWvSvXBC21r1WCVRVzwa9WnzWJWWcYneSWcSIyw7RmO/DK+o8S
-	 76RSFPrm5Yfiyk6awgoywByTEV00QZdK98YafURWYSQcpWZgrJkelcMR/YFB7by/zSjuo
-	 g4waC4jA7d5ffB25pr74ForU/8E5R4uFJRhFzCHwa3dX1x3TTydZ+3IgJEOYsvXR3swMg
-	 2j33Q6zw0/q5D0saO9CURrmQwO3OBMdpyfISXt82gEpkOnomyD9OA+DVFr2PzI7/DYHo9
-	 8yKgDQDzFITmiudI0Pu+uyZCRlUPHQKS+sQsRiqqayeqRO6+NG6WrNOISMs5SVDMfDw==
+	bh=RBsN/LKMT5Eb/VjfU6qoigWDu7PfVknSODAOL/fLf/w=;
+	b=N01GiD56SpHJQ8wVqQTuyrx8EmL0xcOfL1JXlauO/UqrlSWKnMtaPzSxjQx1sgXhba3p
+	 6CPNjgy7nbc6E1T4rZe93mL3iZOJphuBdUqPJXAfFCw/ev0xzrlZHFEqs45G25nRdxN8E
+	 zxKxc7dqlfkzSJT2GP4dPHg6jur8iu6TthWgh5P7bc3/B9YCt8ZlblbOyn/CIJz8zD/Vp
+	 QnRBTMwPHnjOANth0ZHPOT7g+J1N0hqXZpoi187Gwp+4oK+k9rRe2Kj7q/erNm+D4gFCB
+	 zchKDY9BzA+1JpslSP+ESDmkinmRGhOEavQJfXk+UHolYCldtNj5e1iF9h8evKTmqIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjIU3IMb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OI7Dc6+G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF33606A332;
-	Sat, 19 Dec 2026 12:54:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1AB606A32F;
+	Sat, 19 Dec 2026 12:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjIU3IMb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D38341F000D9;
-	Sat, 19 Dec 2026 12:54:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OI7Dc6+G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6511F1F000D9;
+	Sat, 19 Dec 2026 12:55:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797684893;
-	bh=Mug4mR8wdOcaUqsCItrnySe6coP6YvtNHuvoJmuFIgs=;
+	s=k20260515; t=1797684919;
+	bh=RBsN/LKMT5Eb/VjfU6qoigWDu7PfVknSODAOL/fLf/w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bjIU3IMbSyVYyr290xtU3X3r81EOxCK+rByfi6GpwZVaSJKc3jJZy/yBCI2Jcp4dT
-	 Wn7o8R8BcvOg7OWwgDAUovH+8akkPxMfY86GYnAr6wxbaCJxI+Fyir4MEFE/0Gw2Ry
-	 TRhrBM9rtmPHTfqMU8Ls4QfK75LlBYGmgt1cFA2f1ztQB/JD5uB79ftsm2iM0YxHuy
-	 hk6s/U4O0v4pt79ZpRShAO67/x5h6p1dyLDCEpnx72JiWX9X59FnnO8pgutn8+9vim
-	 uLF3hrGaR6LK3W6pTidL3nwrhe4SWyr01vOuwNnETeBoPcDsUhkP85sb01mLDLny+o
-	 n8EVpioPaSSTg==
+	b=OI7Dc6+GnstcxlxAIBRtW2i2y/cIbLFBgoGXovcDijRtpZvkCtrmpAnpZHmNJabfg
+	 89/LGf5hRbP6a/Fh1P4TLv1Woo4xv6GRoi6B2LXNQ5r9+OrcLZAsBPEz4aU3G+/Lrd
+	 7NnDoglv0qSbzjSn4ThzRhf7l/cObTKqZjP8P+MGbeGN4NIqX8OY71+nqEqloxWljS
+	 o5BnMkkNbIqgxZ+vXQYAbfPoPEb0csv4EPCTXB4nIFxIJ42sjGw79pFXOi04MRYFuX
+	 q6fRS9G288Vkg9Lb5TNsLhV7Ortv4Z7YbHu4gV491aowTvakP1VRIPl/JjrrndADoI
+	 AD0W9TTD8pToQ==
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -62,12 +62,12 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	"Eugenio Perez" <eperezma@redhat.com>
-Subject: Re: [PATCH RFC 04/83] net/smc: account for the first chunk if the second fails
-Date: Sat, 19 Dec 2026 13:54:37 +0100
-Message-ID: <20261219-voraus-siebdruck-erinnern-878673f5cbb4@brauner>
+Subject: Re: [PATCH RFC 05/83] net/smc: handle spliced data that is released out of order
+Date: Sat, 19 Dec 2026 13:55:08 +0100
+Message-ID: <20261219-lektion-ungeteilt-kureinrichtung-cdcd9859d6c7@brauner>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-278538@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-4-363587629cf2@kernel.org> <sashiko-outbox-278538@kernel.org>
+In-Reply-To: <sashiko-outbox-278560@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-5-363587629cf2@kernel.org> <sashiko-outbox-278560@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -77,15 +77,22 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=286; i=brauner@kernel.org; h=from:subject:message-id; bh=Mug4mR8wdOcaUqsCItrnySe6coP6YvtNHuvoJmuFIgs=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJn6O7d9jChDiNNizRrxHOcUExzMNyzflKot84 WjiZlk2KY2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayZ+jgAKCRCOsFbVPuyx LYJgEADHt206igLMgaEVWOh9d5ZrC3DCrrBALL5tgX/PQiPOQwkVzXADIxbLK0kOJjSTZ3d4Ca7 SKdQGzZbMve6dccOnD+Jzj+zFTddrnRHDSKlsbErZlHuufBQnWRG0P0rtXsBf5aeCToYOfUKIXI XnqzcAu8sWAn5HhhgcsuZHHRcCehTDi5vT8GSTHwHc0DuctESNC/OEaGO8QA5PXFKbmWiO+j7RT hDeaKDQ7hVZfdLynoOGKDTx4J/c1N3Z0hwRmZtvl3Sr1Ah4XzETW5fBYyMruwl8BWiMlN2Gkit0 fK1rUmJZ3q0DMoZUYx9jcZEt0ZSbsOF7JAKuXDiPm3/okf4pwOPkhXL5RGC7hmgJK6J79gk4b5Y hPMZKsAiJL3F5lUQySwcrbb34lRwdCDzaoN3hz8LkNoBYCrgfBS/dgeyxrkbvsHoTxG8VbvIDuH k+GLRXfq/xiuJfEwC87ukhsq8nbMRIGj+Rd8eIXaSNVHpGae1jfrwY6MmophagyfpRIxxzjNHcb NN/DWbYCGmafD4hw+4Spb1cr2+t+DoGJkmVNhCP9VRn8ESIkW7Q4Z320yS+UqqkvqR5RC+uPc00 uW8lhhwq22xM2QlAtk4hFmo2eWaS/hr9IrEZJEmMhpXZ9OApJM67svhJKmV2IskmjrnbRk2QoUB jmWxOfGX4SO
- Xbnw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=537; i=brauner@kernel.org; h=from:subject:message-id; bh=RBsN/LKMT5Eb/VjfU6qoigWDu7PfVknSODAOL/fLf/w=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJn6uQ6P6hZiKutOLdDD0y7AhISzxuiLpQHj+C lrtGjHWq0uJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayZ+rgAKCRCOsFbVPuyx LfAgD/4zBXNNRXly4vzfwBEsWR30K7s9kcpg66VJMxSOYIgOODEvxif99tIdI5BCEa6zfwizjYU cW19raClOluSGL5xvR4XZ+/ZDZtituIylZruPuCeWlBmJ39nxc5M1i4UVBtZ5+lQ80Yt9KgLxiI 4zNxqC8HTTqcsquypecKHMrpDRix20iePwVL0JsLgac6zJ80KZIg6x1mpGQgrb9xCRsKhJErVQS 57fwHU2ZN2nxS8KwpKD5dy6w1PQpalu0Uwnq6yfHbS7rWmLu3Oz94mfCuNiUbw8YfhScjuJEdB8 2GxymXp3kGZ6aLZip2ZKUS0BqPu46VPjDKWA/oC78fyq6+NcKtMf4BNIOxMVemH6h3PWjOy9cEP 7sNXs3ARG7/yXoT9fneiS+fMHgDg/muafLwtXpo2wlap9r2tNoXYkA7pz5msIDQEc3BI6HLSmdP RQ4Av1O2bgmG/9whAq5QUUKdQC6+ityhZ61HD3F/Pi5huhmZVw4RrXdqnUYOFqXXNKPGKfxATED 7qGHqavd66cGMM0VaK7zXrlH0E2wiYALHUZ+y1zmWP2F/2IL7SwnZlAG8b0B4AI6479Gm6KRyys e4QGFkgby48qTJ1yEcDJcW08XjyjbNIEFPeLqe9qUoi2CLZh0ZdADa/lTCkQ/FcHag5KVGUBA9n uaPNViy59y/
+ yEWA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 07:37:51PM +0000, sashiko-bot@kernel.org wrote:
+On Fri, Dec 18, 2026 at 07:42:52PM +0000, sashiko-bot@kernel.org wrote:
 > [Severity: Medium]
-> Can breaking out of only the inner loop retry memcpy_to_msg() with an
-> already-advanced msg->msg_iter?
+> Could smc_rx_update_cons() be called once after the loop with the accumulated
+> len instead of on every entry?
 
-Right, a recv() has to return once the first chunk is accounted for.
+That's what mainline does for each released buffer. The number of CDC
+messages is the same.
+
+> [Severity: High]
+> Does leaving released entries uncoalesced on conn->splice_list allow an
+> unprivileged user to exhaust uncharged slab memory?
+
+Yes, a released entry needs to be folded into the one before it.
 Will fix.
