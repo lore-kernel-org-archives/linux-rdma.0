@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797651541;
-	b=G8uwm7sVQIGOBQb2t9gJxce/ewm9PDXTj3v/mIDqyv9n02WK+zEkXFh/uHarrt47rCS2
-	 KZ0u7px0L6PHc3q+Y/MQF7qcCDk1PswwxErYvqXQbusdOOXe6hqjMcugJ126dR9Z5Pgoe
-	 mXn2iqgd7mzKWqSMk0fUiKjciG25xPxjLLXF1LNNjEskp7ek+g4pkYG54Uzl7KDCP+Eng
-	 nIQsfNFJ6SjqYhRi+O/Y3Bs3v91Gwkus67CQMkipz6126HBo0KI8P2irgybAFSWbvQa/t
-	 riRtRh2XyAPEvq9wtuZ1YCSUW8JewMMGxspaulZFmCqACod/JnKMvPLbtN4KDr0rl8Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797651541;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IafUVInd0RnQDFfz9zO9/JNRfSoO1/WjXRGUL61Q0rU=;
-	b=JWu6cbUazxOhal6c6+JyS6Uw/JHuoKFm1OeuJzJqMurm4hHPdqOGq52B3xhLwOZdNFe3
-	 hTkdZ+aeSePujXnzbon1VSXU7jHFMl8XS+lIsZksTihI4xlOs8UjpuTfqYSNTNJU5s9Vw
-	 8SBJorDZTxOwQFupFvQcPizI9bzYUvGypegjd+wd4hW28lv+V+wQD5udEfVwTo8ZR7v/x
-	 YzmX64eUTxAFFHGNrs3i721vT4AOBfYSoeFWy+MbJNDVWKTO9kW+ZBkjlNzx7K8bOYbO9
-	 RkK5Fux4qOcvn+gG25DNLm542e+BGOIrReDaPJObLw14nszbjvPLhI4zpXFryvU6EtA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JMNilarn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797660629;
+	b=bi3uveJrcsKczsO9Hhevz9MbpXIc6N794EqFPas0heEt25NBke/DWzrpkefF+juPhKU9
+	 PRufrbw1k81ZWnUbn3WMusgL4tPqJQhtcnsYY6WdS40dyMHNOE1af1k2e1c02LuH8LrQb
+	 jZsXpN0pHnlnhO2jtgOTOoKpin5lVLh+99CgB+F5uZmRiFmIVllwHMBGNLiMNThBOZ12f
+	 sK0fv50aMTjKw7/upNc3H/3T4H55aojEZmTMvxgLqBo43kA7fraisuYPoeOwjU+MAstmk
+	 x1gBca3YWcK3jvphrwcC5qdOE7jZNLm4vabFDzNB/LqE/HZfXwBDCdfhJ40woqzdb+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797660629;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SlcTw/oG6fS/05WQH++6eoen1oe1MS+OOdD4rQPYUJs=;
+	b=j6JBtiMs/NF+WuRnGA9jrSP8uxXUXN0t+9w9o54ZzwdvqXrVDxFr/ddUsqy2TCHHR8fx
+	 nBoGjPOWu1oVZ0XsvzI+Iu8fExGR3Pgy9idQLv+bmBocvphamFr7820Jz6yQh7CzU9Sfl
+	 MMduQy5HdEnlpnF7Vhp41nDo6alK0hY/ehq2ioF8BCIplhO1ywoU4IbVZ01PV1B8jTUVx
+	 qK8pz84ukQ+4fLDwivdj5YjR0NaijSLc15tYaoe7pWvwSECZ3HmHqU60EBxfvUNzYful7
+	 35flDfeTvwbNGolPhdn1vJoW8TRhUFuX+749EGTATUlilfQhLBTPmz6BdTPM/dyshmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egvoMxxM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2000B606A331
-	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 03:39:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2000B606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F336E606A32D;
+	Sat, 19 Dec 2026 06:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JMNilarn
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8451a619da7so2016510a34.1
-        for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 19:39:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797651540; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eCKvyqFlE9p83ifszAFc1q1jlm22yykNHe514EefBQ8iu/OZnO/rIhswf31zMkLC8f
-         aOgbbd5xaSms7VaffVgxG0esaffrwBBOhQ1x1tr6i2pChN3xAwWGj9xIVq+mxRj4I+ep
-         hxF+rEcQnzZAsXo1qcWvL0kAdBQWA+wiUeoQtYbpxb5HEoPDkfLcpSKTmRz3qblTfd/u
-         hv+pnRpottXpu68PfBeXeKZNpKW613YOLAzpZtXTLM2zV/fEEDeefnZrpPh7gGRQ9gWu
-         pkyqeZ3TgkL0r0Ixuyu8TSfBJSXzSxjoIT987P2V/xmoTG2UW3wxC/HtZbVBcXv3bHeQ
-         SyNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IafUVInd0RnQDFfz9zO9/JNRfSoO1/WjXRGUL61Q0rU=;
-        fh=1f6vEe6hVUpd4WLi+sNtWSvfN7UeNzC5jWo+bl2Wtiw=;
-        b=En7fvEc6lhZ9Ocnq+CyhndM3ldWBGPFjZgATDzyKR/TjNOWTkX3lQbR1442YPdvX9a
-         vu/VdKk4YKkw+TGK4YJtKLBUgkjb82b5ETu1UydlXP0RZ6GaBPqf8JU8o3UF5+Ln42FG
-         PP5rFuNBCO0TvMWbtputG9tb9a3o3SUY4snv/JO/FPL1X2hgZOPJC95EM3anOt+06kb/
-         QPFsPj97vfGX98/dPTehWvBBcbSS7cWai1f4yZdKZj/N/GL6QnzCxQ1Hawvtla/Tp62O
-         eu3S/OMhgEQ6IBImVzdjSiPIetqG13uAFWH2FkhwAI6OFCUj0qRg9l3u8VgYgNEBFDYk
-         c1pw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797651540; x=1798256340; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IafUVInd0RnQDFfz9zO9/JNRfSoO1/WjXRGUL61Q0rU=;
-        b=JMNilarnyLRDXNeRLEFP4ivrPrp/mFODdSWYYJGQzRKAaUr0yzgM6ASSa3gOJbZ8HK
-         Zi2REWEKrnP8QZkLBQciJYTbL6p8vaAyvgNY6OBBMxyZuOfD+7tVXUwV0kyNhwZAo+5e
-         mO1smxhlNAUJMyuMQKqzulRPvzJxUkB3xZy6mInrme6MFrHKAN9pzI40afjDrFrue4F3
-         BN60XY+dD505uMu6pzr5Lr+BiXb54a0GTGOFrSfM0Mg9OCQuVSp1G4fSKcemTV2Uy7TM
-         vjo9qeImjMNHe2d7X65/cG8lS9tKEosEeacuzF4JMZ4Rq7UxDnJ3EB0JjSxYY8pkjf1G
-         9BvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797651540; x=1798256340;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IafUVInd0RnQDFfz9zO9/JNRfSoO1/WjXRGUL61Q0rU=;
-        b=P9/FKVhcnbUdafjInWav6PBcdBd+J13n//b5PS2Gy9PL8nfDsYvH8fAZvksrIAbZci
-         BAc9sbMTcGNQczrqhsPUj4PV/41scw2V93xhNcA+CzV6+WxD3VMfZ4rohExbZYElChzF
-         ape/qmKb+8Bs4cDdKSXcGQdyTL47k/H23mFZ0ZCoBcqOXmncqJE0vHtbvxH3CalrAy2i
-         dUb4jVSnLtvGu4TTPiScJ4vYzkBZqZIupBHa7Nt3+B9tfjAVaAr2nNGUp9rNV8a7o4gF
-         cG3wZcbxQMcvlP0vK3rGA5Lz7Q8p5UelCNctHTLnMydFUsmrJ9vkapvwZLOLN6C16+yR
-         /qjA==
-X-Forwarded-Encrypted: i=1; AL+hErHbssQ51Y/uRnkEpwwBTSmr6Pfkm8RIGy2kZfyQzJfj3To2IfNmpqF2COUuuybDKk3z+6pLPhJIK1do@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgUbwvWt+6Mea/kTsCxHw48hW8DqVrud1GXHmirQOPYXG+g/oz
-	f5eSIfQz8IU0a0DPl3K3KJLPWCt75XstMk6rLrU+T9DgHyur0eod147srmd9vDZYnivnJSbke/C
-	bLXscd6InHbnIo6RjCEffH7Kw/AYZr0I=
-X-Gm-Gg: AZFdTZf/ROwUqnRDXGBYuHPwV9m8AjJTPpRFLbe1FYRvSpz1qoJfnV2OW0bLQ9VPvNC
-	EShCttQOhq2w08qNJzKDUbQKKYHhxBa1POxMDsL45UlYFnjE7o5zNbbysgxMeJvZrix2jXaIv2E
-	kpeJ0xZSqxUvVkOu8lGlOLyp8U4ptOc5xpSrAmYugMUbtzysg78gP8+fGqvHLPse94v6HEvIYAZ
-	p761bDlZvCzgjQ6+hEXlIhFVKhTPVrjK15jobh6gxERyjAUFMT5WrV/WIEISihIuLMbC0rdeNoW
-	rQTDzCzrmpjhgnRWBzj1LgOdpLR2hvwi7LP1QAVT8tHYRBZvWG3VEdx20bxlo0iMHXerZcKco8z
-	SWzcg8MN9VBEQWgMwXZN/tYzZ8H4IG31psLLJa0Oxl+V4o0+aouT6dl+TUSqjcIcNaWOuOLNPLM
-	W6Cwf24Vr+rIjN3kPxtH4H/4wsh6Ipo6+gnNsVL98CQvde+uhc30vgUihU4XYTtLJEBNvu02pL
-X-Received: by 2002:a05:6820:1395:b0:71a:f390:ae50 with SMTP id
- 006d021491bc7-72ecd8aed91mr256482eaf.84.1797651539949; Fri, 18 Dec 2026
- 19:38:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egvoMxxM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BC671F000D9;
+	Sat, 19 Dec 2026 06:10:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797660628;
+	bh=SlcTw/oG6fS/05WQH++6eoen1oe1MS+OOdD4rQPYUJs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=egvoMxxM9BWh7kTRC26lelP/wgS1uzl5JfFYyJkE7RGbTTpyBG+qZmV26+/CIzzna
+	 AufxhUcL52hA/ivw6r5473w5TpFH6DEhwHuM5E3PIcGNOJU/3yxxrXEinkjltPG82g
+	 y2pSNes5N4ABmxSRB8YdcAvsQDyaVq5n1aqh6O0gue0ovRwlli0O87997m8WiA8WSe
+	 FCtCB1q7GWU67kNxUPXI0tT1iGd6L4r17Tz2fP4GYF7zeH+csvdIEninDI8SMotHIK
+	 5P2ch5PPc9Kzy8+Y40G215PATXJ1wQWy9FT8CUkIRdzL2bdTkXU8UXYlEU8u3w2xQk
+	 Ay9jPs3Znuj8A==
+Message-ID: <sashiko-outbox-279084@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net/mlx5e: kTLS, Prevent RX offload from using
+ removed channels
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tariq Toukan" <tariqt@nvidia.com>
+Cc: bpf@vger.kernel.org, linux-rdma@vger.kernel.org
+In-Reply-To: <20261218060934.2262413-1-tariqt@nvidia.com>
+References: <20261218060934.2262413-1-tariqt@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -105,53 +60,84 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218094821.965419-1-bjorn@kernel.org>
-In-Reply-To: <20261218094821.965419-1-bjorn@kernel.org>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Sat, 19 Dec 2026 11:38:22 +0800
-X-Gm-Features: Aa3M54ptYFyhDgOqbiGYh0cF1D9EqBP3fQ1njilowjezmgT6LPhloHfL4IThmzg
-Message-ID: <CAL+tcoAyfMAmCjQOO88FQuYXFuAuxrjj2foBe9dODp=h80hbag@mail.gmail.com>
-Subject: Re: [PATCH net] net/mlx5e: xsk: Don't call virt_to_page() on UMEM
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
-	Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>, 
-	Mark Bloch <mbloch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org, Stanislav Fomichev <sdf@fomichev.me>, Dragos Tatulea <dtatulea@nvidia.com>, 
-	linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 19 Dec 2026 06:10:28 +0000
 
-On Fri, Dec 18, 2026 at 5:48=E2=80=AFPM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel=
-.org> wrote:
->
-> mlx5e_xmit_xdp_buff() calls virt_to_page(xdp->data) before it checks
-> the memory type. On an AF_XDP zero-copy queue, xdp->data points into
-> the UMEM vmap(), where virt_to_page() is invalid. The XSK path never
-> uses the page, but with CONFIG_DEBUG_VIRTUAL=3Dy on x86-64, the
-> translation alone hits the VIRTUAL_BUG_ON() in __phys_addr(). Any XDP
-> program that returns XDP_TX on a zero-copy queue triggers it in NAPI
-> context.
->
-> Sashiko, an AI code review agent, found this while reviewing a similar
-> AF_XDP fix. The AF_XDP selftests have no XDP_TX case, so netdev CI
-> does not hit it.
->
-> Look up the page only on the page_pool path, its only user.
->
-> Fixes: bfc63c979690 ("net/mlx5e: Remove redundant page argument in mlx5e_=
-xmit_xdp_buff()")
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
-> Sashiko report:
-> https://lore.kernel.org/netdev/179754629455.3147.9179560257079764002@kern=
-el.org/
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net/mlx5e: missing memory ordering in
+  mlx5e_ktls_rx_get_channel()
+--
 
-Thanks for the fix.
+commit b0cfd6fc07c32fa42c7aa02864a61d32a9a989e2
+Author: Tariq Toukan <tariqt@nvidia.com>
 
-It would be better to put the above link in the commit message with
-"Closes: ". No need to respin for this, I think.
+net/mlx5e: kTLS, Prevent RX offload from using removed channels
 
-Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
+This commit rejects kTLS RX offload setup when a socket's RX queue exceeds
+the current channel count, looks up the channel under RCU, and blocks
+channel count reductions while kTLS RX offload contexts exist.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c b=
+/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
+> index bca45679e2016..a4ef4143bd8c7 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
+> @@ -630,6 +630,21 @@ static int mlx5e_ktls_sk_get_rxq(struct sock *sk)
+>  	return rxq;
+>  }
+> =20
+> +/* Call under rcu_read_lock(): the channels are replaced or freed only
+> + * after MLX5E_STATE_CHANNELS_ACTIVE is cleared and RCU is synchronized.
+> + */
+> +static struct mlx5e_channel *mlx5e_ktls_rx_get_channel(struct mlx5e_priv=
+ *priv,
+> +						       u32 rxq)
+> +{
+> +	if (!test_bit(MLX5E_STATE_CHANNELS_ACTIVE, &priv->state))
+> +		return NULL;
+> +
+> +	if (unlikely(rxq >=3D priv->channels.num))
+> +		return NULL;
+> +
+> +	return priv->channels.c[rxq];
+> +}
+
+[Severity: Medium]
+Can mlx5e_ktls_rx_get_channel() dereference a stale or freed
+priv->channels.c on weakly-ordered architectures?
+
+test_bit() is a relaxed load with no acquire semantics, and
+priv->channels.num and priv->channels.c are plain loads with only a control
+dependency on priv->state.  On the writer side, mlx5e_switch_priv_channels()
+overwrites priv->channels with a plain struct copy, and
+mlx5e_activate_priv_channels() publishes it with an unordered set_bit().
+
+CPU0                              CPU1
+mlx5e_switch_priv_channels()
+  priv->channels =3D *new_chs
+  mlx5e_close_channels(old_chs)
+                                  mlx5e_ktls_rx_get_channel()
+                                    speculative load of old channels.c
+  mlx5e_activate_priv_channels()
+    set_bit(MLX5E_STATE_CHANNELS_ACTIVE, ...)
+                                    test_bit(MLX5E_STATE_CHANNELS_ACTIVE, .=
+..)
+                                    load new priv->channels.num
+                                    priv->channels.c[rxq] <-- use-after-free
+
+On arm64, powerpc, or riscv, CPU1 can speculatively load the old
+priv->channels.c before observing MLX5E_STATE_CHANNELS_ACTIVE, then pass
+the bounds check against the larger new priv->channels.num and read out of
+bounds or from freed memory.  Pairing an explicit release barrier before
+setting MLX5E_STATE_CHANNELS_ACTIVE with test_bit_acquire() (or smp_rmb())
+and READ_ONCE() on the reader would close this.
+
+The plain priv->channels =3D *new_chs assignment also creates a data race
+with the lockless reads of priv->channels.num and priv->channels.c.
+Similarly, the READ_ONCE(priv->channels.num) check in mlx5e_ktls_add_rx()
+lacks acquire ordering before indexing priv->channel_stats[rxq], unlike
+mlx5e_stats_nch_read().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218060934.2262=
+413-1-tariqt@nvidia.com?part=3D1
