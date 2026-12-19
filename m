@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797650990;
-	b=067Cb50j8aMreZ/VR53M0OYB00cb0vY69l6QXyyVx+kaamm+s+2fk/ghyFn66Xae2DXe
-	 8oINbGnGXDTvyyJNfTpFMyucdEZf5EtrwolIQNhvorLsltLUQUpmkrtoVIpXMw3/QprEY
-	 XpNURZ7TfaFfDZSegBQCLoXnAq6k6DGu16bCd4u4lFY7d296yxb/yelD+3Uwd81J407VL
-	 jKmfgAiMZjRejgtmKx+VGXAyVFp3TbI52ujVLODalsv9l5PBZ9HgBTYldWpOrtwQufbcn
-	 Ne7lGPlWthcwFJcCjiUQiVQT0hYNXszg6j2BqK/3dD522vvnCqrsOo5BJ4Cnv2eHOxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797650990;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=X1EbsgpzmCubLpGkrzJGc9kDD18qlUMucsuVmL7bLgY=;
-	b=UymfjmQOZd4vFSEbUSLixQkhAOV7VBCrWsmsSIdMOqMRiuSF8+5D+peFGMJg79vUasdg
-	 j2YDncy4LpgbhKcg+JHa/K0cRX8zRnzbjXys1tnqHvWV/y0Vrw4maq8RarhV5h2t+0c5S
-	 PopaC1oWGRsVbQwtyq+q0OjmWPc9ec6wokwYSedYYlSUIbfc24sXt0uM8N3Ij/o3dsCdd
-	 15+Mi5eVqarYM4dw84toCLlLFEoUsWE0aDURYlIWjRcrkOTOIyncjSmHVvSdDaArRYbMq
-	 Rag1yCNMcxf1q7iJ1HqOeWyhBJOOBhhoZuOjVusqDDqyG5Sa1lNV6cwAu2Po4tF7MjQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRXNQ3lq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797651541;
+	b=G8uwm7sVQIGOBQb2t9gJxce/ewm9PDXTj3v/mIDqyv9n02WK+zEkXFh/uHarrt47rCS2
+	 KZ0u7px0L6PHc3q+Y/MQF7qcCDk1PswwxErYvqXQbusdOOXe6hqjMcugJ126dR9Z5Pgoe
+	 mXn2iqgd7mzKWqSMk0fUiKjciG25xPxjLLXF1LNNjEskp7ek+g4pkYG54Uzl7KDCP+Eng
+	 nIQsfNFJ6SjqYhRi+O/Y3Bs3v91Gwkus67CQMkipz6126HBo0KI8P2irgybAFSWbvQa/t
+	 riRtRh2XyAPEvq9wtuZ1YCSUW8JewMMGxspaulZFmCqACod/JnKMvPLbtN4KDr0rl8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797651541;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=IafUVInd0RnQDFfz9zO9/JNRfSoO1/WjXRGUL61Q0rU=;
+	b=JWu6cbUazxOhal6c6+JyS6Uw/JHuoKFm1OeuJzJqMurm4hHPdqOGq52B3xhLwOZdNFe3
+	 hTkdZ+aeSePujXnzbon1VSXU7jHFMl8XS+lIsZksTihI4xlOs8UjpuTfqYSNTNJU5s9Vw
+	 8SBJorDZTxOwQFupFvQcPizI9bzYUvGypegjd+wd4hW28lv+V+wQD5udEfVwTo8ZR7v/x
+	 YzmX64eUTxAFFHGNrs3i721vT4AOBfYSoeFWy+MbJNDVWKTO9kW+ZBkjlNzx7K8bOYbO9
+	 RkK5Fux4qOcvn+gG25DNLm542e+BGOIrReDaPJObLw14nszbjvPLhI4zpXFryvU6EtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JMNilarn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15226606A332
-	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 03:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2000B606A331
+	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 03:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2000B606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRXNQ3lq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A2CD1F000D9;
-	Sat, 19 Dec 2026 03:29:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797650989;
-	bh=X1EbsgpzmCubLpGkrzJGc9kDD18qlUMucsuVmL7bLgY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XRXNQ3lq6sHI0DKwLvqpstxZRD3X/0Noh2Ye7Zi0CJm6Is5eSIZZYSFYlu+XmBysD
-	 1iuKvLHKqk12IdUTeF3ZvZF2ipwSVi+KWMaN04LRzTHf7sj5zGs0209B3JG4i1m49X
-	 AIKM0YdVcDJ1PV7+hOLn2zldaOkg9lM9lYYC+tM6jqRbc2him4IWknksgeZQ9idpM3
-	 aphOcAAddu5h3yNczzFsPfiOCnISTp64BcpXdtieADb4a3yc5ugQxE9yX1rww9mcO6
-	 DD+K8JnC1mTTOKRSYbzoV7IVwwCif/UOaXE+ojTtDatuKSdZtAtFqbp300o/ac+z8d
-	 CXtDiw2nkZJaw==
-Message-ID: <sashiko-outbox-278956@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-rc 1/1] RDMA/rxe: fix per-netns UDP socket lifetime
- races
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shirong Zhao" <shxzhaosr@163.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261218032927.18-2-shxzhaosr@163.com>
-References: <20261218032927.18-1-shxzhaosr@163.com>
- <20261218032927.18-2-shxzhaosr@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JMNilarn
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8451a619da7so2016510a34.1
+        for <linux-rdma@vger.kernel.org>; Fri, 18 Dec 2026 19:39:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797651540; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eCKvyqFlE9p83ifszAFc1q1jlm22yykNHe514EefBQ8iu/OZnO/rIhswf31zMkLC8f
+         aOgbbd5xaSms7VaffVgxG0esaffrwBBOhQ1x1tr6i2pChN3xAwWGj9xIVq+mxRj4I+ep
+         hxF+rEcQnzZAsXo1qcWvL0kAdBQWA+wiUeoQtYbpxb5HEoPDkfLcpSKTmRz3qblTfd/u
+         hv+pnRpottXpu68PfBeXeKZNpKW613YOLAzpZtXTLM2zV/fEEDeefnZrpPh7gGRQ9gWu
+         pkyqeZ3TgkL0r0Ixuyu8TSfBJSXzSxjoIT987P2V/xmoTG2UW3wxC/HtZbVBcXv3bHeQ
+         SyNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IafUVInd0RnQDFfz9zO9/JNRfSoO1/WjXRGUL61Q0rU=;
+        fh=1f6vEe6hVUpd4WLi+sNtWSvfN7UeNzC5jWo+bl2Wtiw=;
+        b=En7fvEc6lhZ9Ocnq+CyhndM3ldWBGPFjZgATDzyKR/TjNOWTkX3lQbR1442YPdvX9a
+         vu/VdKk4YKkw+TGK4YJtKLBUgkjb82b5ETu1UydlXP0RZ6GaBPqf8JU8o3UF5+Ln42FG
+         PP5rFuNBCO0TvMWbtputG9tb9a3o3SUY4snv/JO/FPL1X2hgZOPJC95EM3anOt+06kb/
+         QPFsPj97vfGX98/dPTehWvBBcbSS7cWai1f4yZdKZj/N/GL6QnzCxQ1Hawvtla/Tp62O
+         eu3S/OMhgEQ6IBImVzdjSiPIetqG13uAFWH2FkhwAI6OFCUj0qRg9l3u8VgYgNEBFDYk
+         c1pw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797651540; x=1798256340; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IafUVInd0RnQDFfz9zO9/JNRfSoO1/WjXRGUL61Q0rU=;
+        b=JMNilarnyLRDXNeRLEFP4ivrPrp/mFODdSWYYJGQzRKAaUr0yzgM6ASSa3gOJbZ8HK
+         Zi2REWEKrnP8QZkLBQciJYTbL6p8vaAyvgNY6OBBMxyZuOfD+7tVXUwV0kyNhwZAo+5e
+         mO1smxhlNAUJMyuMQKqzulRPvzJxUkB3xZy6mInrme6MFrHKAN9pzI40afjDrFrue4F3
+         BN60XY+dD505uMu6pzr5Lr+BiXb54a0GTGOFrSfM0Mg9OCQuVSp1G4fSKcemTV2Uy7TM
+         vjo9qeImjMNHe2d7X65/cG8lS9tKEosEeacuzF4JMZ4Rq7UxDnJ3EB0JjSxYY8pkjf1G
+         9BvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797651540; x=1798256340;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IafUVInd0RnQDFfz9zO9/JNRfSoO1/WjXRGUL61Q0rU=;
+        b=P9/FKVhcnbUdafjInWav6PBcdBd+J13n//b5PS2Gy9PL8nfDsYvH8fAZvksrIAbZci
+         BAc9sbMTcGNQczrqhsPUj4PV/41scw2V93xhNcA+CzV6+WxD3VMfZ4rohExbZYElChzF
+         ape/qmKb+8Bs4cDdKSXcGQdyTL47k/H23mFZ0ZCoBcqOXmncqJE0vHtbvxH3CalrAy2i
+         dUb4jVSnLtvGu4TTPiScJ4vYzkBZqZIupBHa7Nt3+B9tfjAVaAr2nNGUp9rNV8a7o4gF
+         cG3wZcbxQMcvlP0vK3rGA5Lz7Q8p5UelCNctHTLnMydFUsmrJ9vkapvwZLOLN6C16+yR
+         /qjA==
+X-Forwarded-Encrypted: i=1; AL+hErHbssQ51Y/uRnkEpwwBTSmr6Pfkm8RIGy2kZfyQzJfj3To2IfNmpqF2COUuuybDKk3z+6pLPhJIK1do@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgUbwvWt+6Mea/kTsCxHw48hW8DqVrud1GXHmirQOPYXG+g/oz
+	f5eSIfQz8IU0a0DPl3K3KJLPWCt75XstMk6rLrU+T9DgHyur0eod147srmd9vDZYnivnJSbke/C
+	bLXscd6InHbnIo6RjCEffH7Kw/AYZr0I=
+X-Gm-Gg: AZFdTZf/ROwUqnRDXGBYuHPwV9m8AjJTPpRFLbe1FYRvSpz1qoJfnV2OW0bLQ9VPvNC
+	EShCttQOhq2w08qNJzKDUbQKKYHhxBa1POxMDsL45UlYFnjE7o5zNbbysgxMeJvZrix2jXaIv2E
+	kpeJ0xZSqxUvVkOu8lGlOLyp8U4ptOc5xpSrAmYugMUbtzysg78gP8+fGqvHLPse94v6HEvIYAZ
+	p761bDlZvCzgjQ6+hEXlIhFVKhTPVrjK15jobh6gxERyjAUFMT5WrV/WIEISihIuLMbC0rdeNoW
+	rQTDzCzrmpjhgnRWBzj1LgOdpLR2hvwi7LP1QAVT8tHYRBZvWG3VEdx20bxlo0iMHXerZcKco8z
+	SWzcg8MN9VBEQWgMwXZN/tYzZ8H4IG31psLLJa0Oxl+V4o0+aouT6dl+TUSqjcIcNaWOuOLNPLM
+	W6Cwf24Vr+rIjN3kPxtH4H/4wsh6Ipo6+gnNsVL98CQvde+uhc30vgUihU4XYTtLJEBNvu02pL
+X-Received: by 2002:a05:6820:1395:b0:71a:f390:ae50 with SMTP id
+ 006d021491bc7-72ecd8aed91mr256482eaf.84.1797651539949; Fri, 18 Dec 2026
+ 19:38:59 -0800 (PST)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,154 +105,53 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 03:29:49 +0000
+References: <20261218094821.965419-1-bjorn@kernel.org>
+In-Reply-To: <20261218094821.965419-1-bjorn@kernel.org>
+From: Jason Xing <kerneljasonxing@gmail.com>
+Date: Sat, 19 Dec 2026 11:38:22 +0800
+X-Gm-Features: Aa3M54ptYFyhDgOqbiGYh0cF1D9EqBP3fQ1njilowjezmgT6LPhloHfL4IThmzg
+Message-ID: <CAL+tcoAyfMAmCjQOO88FQuYXFuAuxrjj2foBe9dODp=h80hbag@mail.gmail.com>
+Subject: Re: [PATCH net] net/mlx5e: xsk: Don't call virt_to_page() on UMEM
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>, 
+	Mark Bloch <mbloch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+	bpf@vger.kernel.org, Stanislav Fomichev <sdf@fomichev.me>, Dragos Tatulea <dtatulea@nvidia.com>, 
+	linux-rdma@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] RDMA/rxe: struct net UAF and netns mismatch in
-  rxe_net_add()/rxe_ns_attach()
-- [Medium] RDMA/rxe: global rxe_ns_mutex stalls cleanup_net() and RTNL
-  during teardown
-- [Medium] RDMA/rxe: O(N) synchronize_rcu() on teardown and unnecessary
-  wait without sk6
---
+On Fri, Dec 18, 2026 at 5:48=E2=80=AFPM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel=
+.org> wrote:
+>
+> mlx5e_xmit_xdp_buff() calls virt_to_page(xdp->data) before it checks
+> the memory type. On an AF_XDP zero-copy queue, xdp->data points into
+> the UMEM vmap(), where virt_to_page() is invalid. The XSK path never
+> uses the page, but with CONFIG_DEBUG_VIRTUAL=3Dy on x86-64, the
+> translation alone hits the VIRTUAL_BUG_ON() in __phys_addr(). Any XDP
+> program that returns XDP_TX on a zero-copy queue triggers it in NAPI
+> context.
+>
+> Sashiko, an AI code review agent, found this while reviewing a similar
+> AF_XDP fix. The AF_XDP selftests have no XDP_TX case, so netdev CI
+> does not hit it.
+>
+> Look up the page only on the page_pool path, its only user.
+>
+> Fixes: bfc63c979690 ("net/mlx5e: Remove redundant page argument in mlx5e_=
+xmit_xdp_buff()")
+> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> ---
+> Sashiko report:
+> https://lore.kernel.org/netdev/179754629455.3147.9179560257079764002@kern=
+el.org/
 
-commit 8fb405476e97b16c71ff09f5f91e0091afff8465
-Author: Shirong Zhao <shxzhaosr@163.com>
+Thanks for the fix.
 
-RDMA/rxe: fix per-netns UDP socket lifetime races
+It would be better to put the above link in the commit message with
+"Closes: ". No need to respin for this, I think.
 
-This commit replaces the sk_refcnt-based sharing of per-netns RoCEv2 UDP
-tunnel sockets with an explicit per-namespace device list protected by a
-mutex, and moves rxe_find_route6() socket access inside an RCU read-side
-critical section.
-
-> diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/=
-rxe/rxe_net.c
-> index c572cda8fe18c..20a320722903f 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_net.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_net.c
-[ ... ]
-> @@ -654,50 +646,33 @@ int rxe_net_add(const char *ibdev_name, struct net_=
-device *ndev)
->  	if (!rxe)
->  		return -ENOMEM;
-> =20
-> +	INIT_LIST_HEAD(&rxe->ns_node);
-> +	err =3D rxe_ns_attach(rxe, dev_net(ndev));
-> +	if (err)
-> +		goto err_dealloc;
-> +
->  	ib_mark_name_assigned_by_user(&rxe->ib_dev);
-> =20
->  	err =3D rxe_add(rxe, ndev->mtu, ibdev_name, ndev);
-
-[Severity: Medium]
-Can reading dev_net(ndev) here race with moving ndev to a dying namespace
-and cause a use-after-free on struct net and rxe_ns_sock?
-
-nldev_newlink() calls rxe_net_add() without rtnl_lock() or
-netdev_lock(ndev), so __dev_change_net_namespace() can move ndev to a
-new namespace while rxe_net_add() reads dev_net(ndev) unpinned.
-rxe_ns_attach() then uses net without checking if rxe_ns_exit() ran:
-
-CPU0                              CPU1
-nldev_newlink(net1)
-  dev_get_by_name(net1, ...)
-                                  __dev_change_net_namespace(ndev, net2)
-  rxe_net_add(ndev)
-    net =3D dev_net(ndev) /* net2 */
-                                  cleanup_net(net2)
-                                    rxe_ns_exit(net2)
-                                      mutex_lock(&rxe_ns_mutex)
-                                      /* ns_sk->devs empty */
-                                      mutex_unlock(&rxe_ns_mutex)
-    rxe_ns_attach(rxe, net2)
-      list_add_tail(&rxe->ns_node, ...)
-      rxe->ns_net =3D net2
-                                    ops_free_list() /* frees ns_sk */
-                                    net_free(net2)
-  rxe_ns_detach(rxe)
-    rxe_ns_sk(rxe->ns_net)  <-- use-after-free
-
-If cleanup_net(net2) frees net2 before rxe_ns_attach() runs, rxe_ns_sk()
-hits the use-after-free directly.
-
-Also, because rxe_ns_attach() runs before rxe_add() registers rxe on ndev,
-moving ndev in between causes NETDEV_UNREGISTER to miss rxe, leaving
-rxe->ns_net on the old namespace without sockets in the new one.
-
-[ ... ]
-
-> diff --git a/drivers/infiniband/sw/rxe/rxe_ns.c b/drivers/infiniband/sw/r=
-xe/rxe_ns.c
-> index 64621c89f8bf1..f5122b6e0d28d 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_ns.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_ns.c
-[ ... ]
-> @@ -31,34 +48,52 @@ static int rxe_ns_init(struct net *net)
-[ ... ]
-> +/* Unpublish and release both sockets. Caller holds rxe_ns_mutex. */
-> +static void rxe_ns_release_socks(struct rxe_ns_sock *ns_sk)
-> +{
-> +	struct sock *sk4, *sk6;
-> +
-> +	lockdep_assert_held(&rxe_ns_mutex);
-> +
-> +	sk4 =3D rcu_replace_pointer(ns_sk->rxe_sk4, NULL,
-> +				  lockdep_is_held(&rxe_ns_mutex));
-> +	sk6 =3D rcu_replace_pointer(ns_sk->rxe_sk6, NULL,
-> +				  lockdep_is_held(&rxe_ns_mutex));
-> +	if (!sk4 && !sk6)
-> +		return;
-> +
-> +	/* wait for rcu readers, e.g. rxe_find_route6() */
-> +	synchronize_rcu();
-> +
-> +	if (sk4)
-> +		udp_tunnel_sock_release(sk4);
-> +	if (sk6)
-> +		udp_tunnel_sock_release(sk6);
-> +}
-
-[Severity: Medium]
-Does calling synchronize_rcu() here per namespace regress teardown across
-many namespaces from O(1) to O(N) RCU grace periods?
-
-On rmmod, ib_unregister_driver() calls rxe_dealloc() -> rxe_ns_detach()
-for every device, and batched netns teardown invokes .exit =3D rxe_ns_exit()
-per namespace under pernet_ops_rwsem.  With N namespaces using rxe, both
-paths now wait for N sequential grace periods instead of coalescing them.
-
-In addition, ns_sk->rxe_sk4 has no RCU readers anywhere in rxe, so
-synchronize_rcu() is unnecessary when sk6 is NULL.
-
->  static void rxe_ns_exit(struct net *net)
->  {
-[ ... ]
-> +	mutex_lock(&rxe_ns_mutex);
-> +	list_for_each_entry_safe(rxe, tmp, &ns_sk->devs, ns_node) {
-> +		list_del_init(&rxe->ns_node);
-> +		rxe->ns_net =3D NULL;
->  	}
-> +	rxe_ns_release_socks(ns_sk);
-> +	mutex_unlock(&rxe_ns_mutex);
->  }
-
-[Severity: Medium]
-Will taking a single global rxe_ns_mutex here stall unrelated cleanup_net()
-and rtnl_lock() callers across the host?
-
-rxe_ns_release_socks() holds rxe_ns_mutex across synchronize_rcu() and
-udp_tunnel_sock_release(), and rxe_ns_attach() holds it across
-rxe_setup_udp_tunnel().  Meanwhile rxe_ns_exit() unconditionally takes
-rxe_ns_mutex under pernet_ops_rwsem for every dying netns on the host.
-
-rxe_notify() also calls rxe_net_del() -> rxe_ns_detach() under rtnl_lock(),
-so any namespace releasing its last rxe device blocks unrelated netns
-teardowns and RTNL holders.  Using a per-namespace lock or dropping the
-mutex before synchronize_rcu() and udp_tunnel_sock_release() avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218032927.18-1=
--shxzhaosr@163.com?part=3D1
+Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
