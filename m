@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685571;
-	b=D9wK8KOFgBH7o92aRORb/9DxKN4Z7FVs6I97jh3KWujRTiuZH9J3cYMTkuWlZuQtQkC3
-	 wGOS1sSRWtzdrdkbcEY1rx+I2ykXNXlz7YCpj0B0OZjQDuazo/Yux5ArjSRaZupirKRnO
-	 GuojXh4mJ0EhJtbQohm+bgFLPIrOhsPl9LvwkmvlWY4pqx0OX8QoJ26eFhGe/TPLEOcdL
-	 SXW8iJc+9xNoQQLhFyDeWIe6dJE33i2cZhXSb1+5/UH8/szctOq3FaXdNwc+unHnOyD+F
-	 W87JoFHmI+RWyqdNEzH+opVCBTm5C4E5W9C1vxiaQxxucxwTnH5kYKty4sGXbQfpFIA==
+	t=1797685591;
+	b=TbYuPXqYJ9JnwS50zez/wJ8A7+rmgzPCqDJg1xgQotGdx7Wuhk99CnpzAXGn0assz93r
+	 ffG3XgcZZxMPnlQjTvUPfGGp8gCDG2Osy1+gh2IPof9/QXVTi1HWq502qOxatf079bCA7
+	 WtjS5W/w4rCptPNYvVvXCp3sYezWpUAUiLzW64sHbdRZgn/NJgOIa0rDJPP5W9NC1F/RV
+	 yvUuZqFV2OHFgTfbyit/R5RL2OxImO5GsoYo9TtErIaOZYTV0aakhWiEjqS/dL+FcQ29l
+	 cteSVG1TqyW5uxNIh2MctQFDo++rp+Rf8rPG5DUyE1MqXLEog7+02Tljg4UJ4gKZ2tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685591;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=wMQpuHvH5aUS2gOTtt+r/JjTiDTQvMw8ZOh8JPZXjv8=;
-	b=aV9y/QKhkypoVBZ26v93ZjG+S0VSv7bVWt14RGDv4KijO62678x9S5E5OZFwDUE6P55J
-	 WJxBVe0b0H38Wk9GWgjpRWLJfThozvP/RA9M8Vx8MvmXf+WarvamahPLY834juJcvsw3i
-	 5ju9AzmqAVT53jFTwgEGfQSTjdTukNOq9+T8OwmaVwWTNAlleUavieOHyPA8gkMfsta14
-	 ONxKnAbnJkO/8v0bCMhJzv+QeSgU292b8Qp7L2sO3BUiGxRqVdl4C6ly880DB8ZWFWXWP
-	 sFKpFkZaoxBJwJs9jkl2+8c4gYAFGgpux7IwG2btAfW44WsoZSG7iG927soqcuY8gXw==
+	bh=RDa7E1puLLpfrcCbx9nuGuOmIsJ0dhrGOUqXquoRdYc=;
+	b=nUBuoKjPuMzBghttt+WboSINtqtp1Wf3OHRpYXE1QdbLzXgNv1yEVWzYM0pBKGCLa4da
+	 1GxsfHVdYWPhA7/QjaECdPSMGPRbNOZqMJbHf1tKQox8kOqvyf7SpLn2i+e0cgiNGolCv
+	 ov5TQypBcQmI4O7MDtzJrSDLz1lP8wSqHuufKy7IBjqhfJrrGMB5ysV880ZTUHDqEY8Ej
+	 KtdRpBrmQkyVAI8u8JmG36BDrqTheSrUj1l1/XHCQqAx6Jt5tFgU46brodYbRYWWG9RvK
+	 7MgjKjORcC1Sf0cLMlNwYJNktGg85UFKu4gYFNT7wRZsfj6KBTSQZq7FENZP3yWZTzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HU4PRiRS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sh7Zmhkp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93A9606A32F;
-	Sat, 19 Dec 2026 13:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FD8606A32F;
+	Sat, 19 Dec 2026 13:06:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HU4PRiRS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3C851F000D9;
-	Sat, 19 Dec 2026 13:06:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sh7Zmhkp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC5D81F000D9;
+	Sat, 19 Dec 2026 13:06:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797685571;
-	bh=wMQpuHvH5aUS2gOTtt+r/JjTiDTQvMw8ZOh8JPZXjv8=;
+	s=k20260515; t=1797685591;
+	bh=RDa7E1puLLpfrcCbx9nuGuOmIsJ0dhrGOUqXquoRdYc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HU4PRiRSnUjzOEzXrTLC2sVIFOcWueYp9tUahy8VE+0MuhkhaN06NTpwbR/UeeVxz
-	 vEwEEV2l2PMn77rWX0Bi/bntVcH61iqsgcFQb8uj6U/wXokUzzLtHat05hwZhNaA/F
-	 kNH/Mcn+cIUckgIO3q+IBslbH8qBPUjlcUK4f2Mlj9UzpGxUTPd+RDy79+csRQFQNi
-	 vlEuBQ6C6/tPdtFcCgByInpPoqkagTMRt5uxEcl8r6NlIswjADIUy2uNQsWYBZFjm5
-	 EfOgLshNiW/xCRRJ1PfHBO4YQOM+IGvUVDdeqzr32Ar6439dzhZtlZlTU53GhsdkLI
-	 eXaRRXTFxOp9Q==
+	b=Sh7Zmhkp7ljkIJUYilo1F/TIXbfAvhkOv03hlaqofjym35Y44UKVDG0uKONgUBILc
+	 NDYG60cR4pHAIb29I31eINXH6SgCsSlnT/anxQ9ZkeD7MFQqOU65S6jMpU1GY/yH84
+	 mP8KcgcLFWnxVOfkKs/kE+VjS8ELabKFwof5gG+8fYDGEvNospzlJBQeYEO0/u0XwK
+	 Dwd2rcmWn2WCVLQ2/cWaH5QHJJR548gKdF0vVwGaHVCMGrNx5p3y5mO7twzkbtSEwG
+	 pq5qJ6MglOajd5PNGIRhgA/B8NXbnWV0u7oMl/vWus9hmunJOaAYg1wYE6f0r6KhJR
+	 qX6OppIBCtfMw==
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -56,19 +56,18 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	bpf@vger.kernel.org,
 	linux-mm@kvack.org,
 	"Jens Axboe" <axboe@kernel.dk>,
-	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com,
 	"Heiko Carstens" <hca@linux.ibm.com>,
 	"Vasily Gorbik" <gor@linux.ibm.com>,
 	"Alexander Gordeev" <agordeev@linux.ibm.com>,
 	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	"Eugenio Perez" <eperezma@redhat.com>
-Subject: Re: [PATCH RFC 38/83] splice: don't hold the pipe lock across ->write_iter()
-Date: Sat, 19 Dec 2026 14:05:58 +0100
-Message-ID: <20261219-redlich-worauf-ansporn-e59ad71ccb32@brauner>
+Subject: Re: [PATCH RFC 45/83] pipe: don't take page faults with the pipe locked when reading
+Date: Sat, 19 Dec 2026 14:06:20 +0100
+Message-ID: <20261219-besiedeln-pfoten-huldvoll-8b63cb34ff4a@brauner>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-278599@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org> <sashiko-outbox-278599@kernel.org>
+In-Reply-To: <sashiko-outbox-278597@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-45-363587629cf2@kernel.org> <sashiko-outbox-278597@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -78,15 +77,22 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=343; i=brauner@kernel.org; h=from:subject:message-id; bh=wMQpuHvH5aUS2gOTtt+r/JjTiDTQvMw8ZOh8JPZXjv8=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoE5V+QgsOZ20rd7/4Xcc8MRLy7iQrmuli5mX cGgQlLo2liJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaBOQAKCRCOsFbVPuyx LYjRD/0ZDLhiksfLp59v/DcL1dt0W5fUTXQkmr6rzpzK6Hn4fetwwXyjaPUhWzv+egNbJXot/5x bV54+UL2i1BmNsPDV2ij8UTCc3uvURaeaGQ4dhfGx9dmKHe0lWntDcHPjyMgLZeda6goL0Xgg8M T4VT6wCEb3nfmaBRvudnJK0BwD1pEtmviu7UbSzGdD59ZZXj6Rg6xa7OPfkkwi7XRayY9i9M6Tn j16FkJ/Q35MDPVTc/n3DONCTArEI3FyfcQns5OCdyuqedKRri0ESbaw8Vm4tXLHJ7sz3y8aF48c chWN0BfzzOtkWu1rb366VN2BEU0jqQoiAto/iPeJaAGZB2hOO+U77f5Xhp9ILrAoABJuqF1UuwQ OS7I8XpfWvbG6Wfn3luSsWbQEcVfLkQBLotISuI2ttSNh79gYpMzyc4xN3D8mTxv35Y3aamdA7p BWBKXYxis1pDAUP4JGDYgJgEQM7uMwNQuUKo0ze2qdyCI+AFWbAsT/iy3joxiyvW14bYgTmVvxm YgY4OJ6hpnZH7VHP+WMfQRJpBkDD6AbZgJ0vX79C6bEc93nGAZJomW/8Nk0Gvl8oHvpkqOPcBh9 2bAWKd7xpOuOAqklusR8ck7jjhXe8Cg5AC9GiOL/bOvY74KRs2hAXehv3sc3faleQVasGC0//nP nyjK8YM9ZQL
- 06aQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=608; i=brauner@kernel.org; h=from:subject:message-id; bh=RDa7E1puLLpfrcCbx9nuGuOmIsJ0dhrGOUqXquoRdYc=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoFNn+Ye/paW1E5u+S5yYbaniFGSmiSq+xiwf japmzltP+iJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaBTQAKCRCOsFbVPuyx LRE5EAClN/0A9xR7uduinAR7TWnVFU/N6mIrs50KD4Ty+Koj7OhUa/XAoaN+ndmovTIVI6iX+VU ZvWs9hFvziA5ds2xltDM6aCTpEFNgzb9CanJ4OavBB+xDI8wQvLk/qBxJKK0ZVZazwVvD/iSWWI m+7btjuhbchZibY7wCRhWMiPMx2e2lwzWclygmtXgwzP+/J6cDucXF8iMrdlbLsn0qU9twyxVyx 0MJXUOni+8XhlvMsIF/KkgFz5ASYrTJ/DQ0sefUrg/c8k4WnE0UrPe18MW47Zxqb8IOFTOOKgAh +ZuoEWGUjWZUXgpFJw8HnUyHCXXbY16y58iQoMvTm41u5LdPogqpCwFPs+Uccp9PGX3pusEE4Z+ 3FMBrsplUQOR+fTKKtdBE09R394We51fwurIzln8DgYKHfvXcD+278Ra/ETThDlZq9hZpqaVOay Jxb1dv2QbpPMfDUv2p67Mts1wq0MRCN2s7x4zIofBjt4MgT3rihYab7i47tGvDXYcZob9T/3Bkg BqDVugdn+p7B814zFIA0PyqcZ1sZfALILC2nRZTmv0PF/pBE7DghpO+a6p/S8A58JBKqQHjP8S3 maf/AHYbNIy3ZmjJS7wpVf9HUW9IEouIdsVpdFsSz9KdO5XT5vMccYbGskyQcrLHeqHUpm09cEF zK21Ow/9vDB
+ rHog==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 07:57:30PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Can pipe_end() alias a stale end on 32-bit kernels when the pipe lock is
-> dropped without pipe_claim()?
+On Fri, Dec 18, 2026 at 07:57:08PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can anon_pipe_read_unlocked() keep looping and consume bytes written after
+> the fault when a concurrent writer merges into the last buffer?
 
-Yes, but it's harmless. The end it returns is still between tail and
-head. So the call just takes data that was written after it started.
+Yes, that's intended. It's less than a page and splice() does the same.
+
+> [Severity: Medium]
+> Does skipping pipe_buf_copy_nofault() once rd.unlocked is set cause
+> watch_queue reads to thrash pipe->mutex and pipe->wr_wait.lock on every
+> notification?
+
+That needs a read of notifications that took a page fault. I don't
+think that's worth a special case.
