@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685777;
-	b=IqcsL9Db/mtelBJkv4f7L6jU+1ARW/NZy4LsE2VAoBlmDRDhBowTKcrCTh3WXA8cxTpS
-	 roX7K+L94O2eycTt74UB+UkzLw4mdNdCGEfypE2yRhiO5gDf1O9m4SFihvMXjbNiQT/iQ
-	 J2LuyoGuRls1R/UjYgu1t2pzn7a2XHZ7wkTPng5GqcafpQgRflMEhTca8WtzJMu5pQfSl
-	 lYAMXCH6ZIJVqoKw7IlM53qMXqFfftyHtjfgkrn2C1VNnIV+dGRMpGwv8fcAwNvzPnoXo
-	 l+k5e6dNLXjz2Fi7pOrvDeaqtrQm+JuMmyaAg7dk/RoPDWQvCiNNV/bkmJWzQJPvoYw==
+	t=1797685802;
+	b=xTQ+9audArLcD7Zh03OKLJUJJo+R+kxbQtPYDqmuxsoma8hMKawfzIr8CUuG0vMskD9B
+	 k084E2sAVI3PaOWODX/efOswKdaoiEk7w/dKobjxWW7OgF2kGfiBPgtqpk2sHo6G8Re1t
+	 pnge/uU0g+ugAFXYQiwnRKQg+x1dCPOny9Lz44MdZCzlYusZl50rSFUObL4qXqJAs+/tn
+	 +JXEBck1V/z00UkPNNwha58NwEwbHE6SD9m6CsOIIhoT7EMfBZW1VQy+tMXmV1pkNzvfQ
+	 FiJjOf2GuIQflTnYkJ324BRMUbINxLtsgIONyDFLU9kAwJhN8yKWLZHGNAU92h29Jfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685802;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=eTFQO4zwcCWmRhLqztn3ajPVzb6WtIvqJEC2jiTHQV0=;
-	b=0ggHqw6/a9fmCRmjFNC+pgsrC4SFk+Mos8m4HS30P+bVK8nxicZ4IEspfvlpHdLNeyfh
-	 MZ7ICOh/CSV+AqiTntIhbYjEOjLOay1R3fI+wgJ/y9FFysqayzwfmYSOHCDL8FQToKI0Z
-	 e5kRSBL1xFIWsAYrdIYEIK1ZAeeYtTOcRCsK64smBAvtsOFCrk/TgO/TxGAOe+2rrOGAm
-	 VCUnbisam3pHSeBDBAXsZn4oJKCBfIojpxWXJ/zfsjgR8Zoh+/znzf2bd66iCgRxHZv5x
-	 iA+7g29xKPClVnWgHJr++B5Rqcx5efMdT83LI9ermUwqUYcR/BGTjSb0XYsPmsqkCXw==
+	bh=4XyLrdibdNpi4FUF4ZbT0ioSGJIb0pGTK6TezDOGZ+g=;
+	b=BWgtitiwl0oMhwYaK+jKvQ0EPLocbMEPsMpbqbsS+5VQrm7GLCPnTcJIc8LuxCOo01+O
+	 wfK8ozc8Wxc9tsOTsnMTOat/zXlou8Be5APbLlKlBwRBgp2EgDDxpq4JtsOo/llKBmqlc
+	 dEssnkfyD0KWl1yLlpeiqJslpV4RhSH+4KW+Ae6SNof67RsVZoXxYTScyXYSE4pTOHRft
+	 AMtkDN3K367P08MYFQ4z0f0bpOE2S+vaQ4qwsBtur3uHhRHTjihXYxpjyJPeda5Vofpo7
+	 TTLQyhQsZBEWvvjiO6bjzc06n7iahioF2BOc3l3KrNt1f8r9Mb2KoPJMOh/fUXM/Epg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5XEK3yS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUVvS6qW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F3B606A32F;
-	Sat, 19 Dec 2026 13:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6E1606A32F;
+	Sat, 19 Dec 2026 13:10:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5XEK3yS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D931F000D9;
-	Sat, 19 Dec 2026 13:09:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUVvS6qW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A0EF1F000D9;
+	Sat, 19 Dec 2026 13:09:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797685776;
-	bh=eTFQO4zwcCWmRhLqztn3ajPVzb6WtIvqJEC2jiTHQV0=;
+	s=k20260515; t=1797685801;
+	bh=4XyLrdibdNpi4FUF4ZbT0ioSGJIb0pGTK6TezDOGZ+g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P5XEK3yS6RbzbVpT9E1iOy+E528GiHtKPsEwYe1vWEDU9P+vhtNUqALAepUJEIlED
-	 Y2p+RCPpX8ZJbTPfbPlMMOGXZmyQBioQ/VYDMB+Qy8HQFGD1E8WQz1err3TCAB4rwL
-	 ZWo5zPZQq5KKNykZaMfJin7sj+GtgZ32nu4RT9tx13RWuY930jF4xG/AlyT11iWqTm
-	 q03oPzXPtF6vIIFdzNM2H7fnQu9RI0rvPsMOvj4oAreeTHOAKhM/+Um+CRBGPDNpJ0
-	 jCkg+KET8Haf/n5LdoZuTNhUPLA26BkpBbxslZxodbUExbvF/Bq2a+4E53Gca4b+PH
-	 QEI9wYyI/T7dA==
+	b=gUVvS6qWMTsIrw+Grk4FHGIZOQ7gQ9HPghvDVloyzEgkBqCIKCRXtVKJBQMbd7DE2
+	 JSBoUJXW+VkNNTnzIzBCffhw1L/PDEcnonhiVMQ8drPUL2Tdmp+lJYZv/FcPKfEd4B
+	 Dhko3LUfBVXfnKmtOLe6RplFUV1wSBtfqvOMrRKL95iWYmQtK6YUevgbp2vfo431A3
+	 nFNM7/JbT05m9eZzaeyFyDP2bEezn9kOPJnJAGlDbfY4FbOL5cVvz4pUpS7QKS32ys
+	 LwmLkcBa4B9oQj8pvYU+F9oO5Ye/qerZmwFOx2RVdFttvvYoP8D6s2TBJZ6mNeYlCq
+	 BvyapMgqInFHQ==
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -62,12 +62,12 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	"Eugenio Perez" <eperezma@redhat.com>
-Subject: Re: [PATCH RFC 59/83] splice: don't grow iter_file_splice_write()'s vector
-Date: Sat, 19 Dec 2026 14:09:26 +0100
-Message-ID: <20261219-tonstudio-vorhaben-anfahren-df18349b4360@brauner>
+Subject: Re: [PATCH RFC 60/83] fuse: allocate the buffers of a splice without the pipe lock
+Date: Sat, 19 Dec 2026 14:09:51 +0100
+Message-ID: <20261219-kinowelt-artig-zuspielen-7fc827cee26d@brauner>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-278592@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-59-363587629cf2@kernel.org> <sashiko-outbox-278592@kernel.org>
+In-Reply-To: <sashiko-outbox-278587@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-60-363587629cf2@kernel.org> <sashiko-outbox-278587@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -77,34 +77,21 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=895; i=brauner@kernel.org; h=from:subject:message-id; bh=eTFQO4zwcCWmRhLqztn3ajPVzb6WtIvqJEC2jiTHQV0=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoIHydRaIMHQDz3RjESzqrdEgk/PkshJCg66e 0kw8yQ0EqaJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaCBwAKCRCOsFbVPuyx LZekD/9wTIpA08ajBxVjbmymrHeLJiXgRu3tYuRxFxDSPkPX3RsTwPgvz1fbzzZvstNnEhIx/ik BDD5OOoH2s9bRKcNY3C5kGRImhOUE9nvubI1zuK7igFSh1LM3gdPlH91eDUOKqTv10UGBm5q4fA FAdjyXqF5ySCUSgjSIl30xdMK1QkS2yhzLq05rH5dd6vVZf7hzlqlnavTT36ihA1bt4EU0J5Rju 0aszbVWcrC3oT4XZ2680tUfk0yjs0W30VDzT/LUqxAOQW2tvMfwHs6uKweNAhEUy7K+obbcIAHv U/Vkmko/+Qaw5BwtnDTb17UH3YYzK35Fjfa4U2XmTYKMFhkmLal7PD+Gh9z6TZVRNkNBwYLx84o 8OmUi9hlPUS89ZfmEULEOLEG2neywvd3h0UZ+FNANO9fWuLjdG8KOxw8uwC5E1duI6fhcJFe659 GSl4Pvtcc+DSO+qLqD1TYNbh6TBJr1aymV8LceIW24TaA9j/hmCUFKazyu8ZGx7jB1galulyu2v a/8YJ7xJsy8DKHegERIybqsaX+S5x2XAiIkZsyVWpqo1UJ2AMI8gScwN2BDg5IdA5y3Gqh3Zow0 hsfOdYe8ZuTfs6ClojTN/rjs+2xA8GfktsYZK7KDwKFnG4MRANbnE0xv2SGyTL2MCZR7U11kVWJ vqXKCvPGNcn
- jsJQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=511; i=brauner@kernel.org; h=from:subject:message-id; bh=4XyLrdibdNpi4FUF4ZbT0ioSGJIb0pGTK6TezDOGZ+g=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoIgCPeZnxc8+f02yk6dUi0FeSOpPiEowCepc ursIHYTygKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaCIAAKCRCOsFbVPuyx LVG3D/9NhYj1tzNG8pMOHUeBthnll5UN/HcVC5qdFHWFXaH61QjxzVzzLMos8UrwHWaTKMf84w1 sh6jDA47aX51amrM6WAeiW2av4xAbmEsnHpTzLcWpN2ClLxpymOZROhAZmeFQD2Vfyo6Zrba+EM 51tCBg01Sizgm+MBlRV3QRyuDtq8EB6qXYPzCdFK3SxV3kaZ9GWPWJJLk5ZtfTa5LcOe/KXIp3k RtR7cKNgrxVXEU9F3RnVUUb+NySB2D12ydg3v6O2gDI6h7hRsO+9cSkd7nMD0hbz4g19rrQEZRL KM57zdvAaR2gljPkeHbYsJ9B6jAIRVApFN+FO2XhW2x/7BG1d6fnLDCSN17/9kn2fo2LHqRVCHZ M+yEG5bR1k0/8F/6jITjHLFEYVUC/oOP9WQu+FH/cLmxg8Zrnh2elqjENapJcnwHtYl3pY0ud4m rB77X4L3fIqmDAyLmvplYpu5zd9R4WUsps6NgREEm0smcHi9ydBD157Vv1PM8NBiuHF+S1aHT+H I3SGFbtnv6OkJFwdsEAl+uD+qz8Me8HhdIgq2CdAEbmoED1ugiG2t0zmB1mM5gurEEem+Cn5Rfc lh8dt4etx9dnMGZQrY0PPI7Cy0m/2Cjsfx6kUzPOjpgacT1FDIgn/TVt2nz2B4oB5zLKjqnQeZy AWn3GvSIAPQ
+ ZLMg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 07:55:47PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Does reading pipe->ring_size here defeat the stack fast path for private
-> pipes?
-
-Right, I'll use max_usage for the private pipe.
-
+On Fri, Dec 18, 2026 at 07:54:45PM +0000, sashiko-bot@kernel.org wrote:
 > [Severity: Low]
-> Can this lockless READ_ONCE(pipe->ring_size) race with pipe_resize_ring()?
+> Does allocating bufs before pipe_wait_unclaimed() waste allocations on
+> contended non-blocking splices?
 
-Yes, I'll make the store a WRITE_ONCE().
-
-> [Severity: Medium]
-> Won't capping nbufs to PIPE_HOLD_BUFS multiply O_SYNC flushes and serialize
-> O_DIRECT writes on pipes larger than 1 MiB?
-
-Yes, that's intended. Pipes that big need CAP_SYS_RESOURCE or a raised
-pipe-max-size.
+Only if another thread uses the same pipe at the same time. I don't
+think that's worth caring about.
 
 > [Severity: Medium]
-> Can splitting a splice across multiple write_iter() calls regress O_DIRECT
-> and kernfs/sysctl targets?
+> Can linear growth of count here cause excessive lock bouncing and
+> allocator churn under concurrent writers?
 
-splice() never promised a single ->write_iter() call. And this only
-happens with pipes bigger than 1MB or if the pipe grows during the
-splice.
+That's the server's own reply pipe. So it can only hurt itself.
