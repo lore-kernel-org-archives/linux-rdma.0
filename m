@@ -1,56 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797707816;
-	b=InfebgUaML9xUXz+z2Rokpba6e4BEDrcfx8OacAY5s6f5+xtwy312rHNE8hHiYXN3EQa
-	 nalVr0EdJXhjSgr5ctr4qh3HPFsrHwtdVawEGRMhjIArwPKyFZSnX3oj2h+SsmLUYs6KM
-	 nLshiTxQchlnDikpjjxlv/ickWEmsb8nx3DHQeeVeoeivYgBF0ULC3te0VnlDlVRoCQz1
-	 td8hoQ1g01G1I00OrirPM5AhQoWKyDA4zLcQchIxvfpjQWxLf6HlA6zkCDw25/wSyZM1a
-	 2mKxn6G0YhWhatzSxh2lQB1KfY8D1vd/UBPzbCDz/CuerKYKOfViwa4v65iMzilQxCw==
+	t=1797711178;
+	b=tTQuj08V8K2uKO7SBSoTU8sUdIOK4NT5XTyr6B8YpGTenls++ZQm9rJlwNUZPb/8OZr5
+	 MGxfhvAcc8EpBqi3GJknKja2Zi4Sx3+11FSf+vqrKMmuB5aHqOmUspCIDA2/sMqCdamcU
+	 SFVHxb5Y8o4fatPLNRzm0jTPjcT/D4yJbRIjzzvbd4yiOXiIWpMwiVDKj6zPW/eQlGYAj
+	 VudbpLqb7+SDf4fnF0151sUbl/HWRIBm2jPXt4mx2qRz/iNJBVm7uaq9xDbokGBbmsbC/
+	 df3SbUV42K7RQGWvMo/F9oSlsUA5b/7kwqCjWMyD4h74op2qAN/Z2ui/h1cy59aighw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797707816;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XvPZQf+Zy+fA5JsKQX43iR8JN3YrqdDHKfGYCs03giM=;
-	b=tOHsHs6xAgGs2M1nSJJJqNNPldgnzXuSUCHGvYSjsgn0VmHfLWgeqUraXgrylleE0E66
-	 4bqANuEEkpiJjFgzMyr4rG5ijyfTsSVXlFtw7qgxoNJ8fEm838q3yjqt4nHwQcX+N71t3
-	 hNzUJdMIcd6+fjik5f+0ufH5wfDoMN80smI48jOvNiy8UxT6PHh+dAZyByE1+iu7RL26m
-	 h3PyYS5o2r2UuVZvybzE6Qr+fjzC8BPIdBvE2Avtas3ny84CwuDuipi/UlWmG9HuHEhOw
-	 tfZtqkkhy/qiIE5TfIcw0ILxkdByOixka/ZPZWf34aLtNT/7prPnDcGq4NLZBuQtRVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797711178;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dlh+tnfhCDP/cwfQ1YDuiw1ZZbHX8BjnoZdUJCnAdh8=;
+	b=BlkLfQGqw5n2JdAZiNiDuXeRfk060sgi6CeuS1tGKC+8VpeWcMVTXXBrpCZKc+KCYu/Z
+	 Y3PyxSpaXHVGl+NNqhPLBJ5hUllN0tMMkRV1ztQUUaQg2T8HRPGtXLTP6+sSAeNaFpv1H
+	 AVauYEvx/sgUD1IM2PrC1wE7w+QOBnJ5kUu6H1eBTXHF2OWMFiTy1qV2LqyxVu+eBjS1k
+	 nEZjzOuyz/0bEM7NuRLinFAaIl2SMFdXEFecVBkorKPR1a/3lGqrVd274UosYCUkd+I9a
+	 kiYPStDE3QctrSx1mJWhXquxxn9R4Ssnqlf+Af8xFkhxwriuKbcMFgNctCOUCuIuHYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuveDsQY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=qqUMxD1c;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021FC606A32F
-	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 19:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B130606A32F;
+	Sat, 19 Dec 2026 20:12:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B130606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuveDsQY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A53D1F000D9;
-	Sat, 19 Dec 2026 19:16:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797707815;
-	bh=XvPZQf+Zy+fA5JsKQX43iR8JN3YrqdDHKfGYCs03giM=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=QuveDsQYjHPaw1fMjsTAngktl8sX+gewAU160kywUZQWtub+5UcCFaQ2epdbEWD2Y
-	 3bl60Jypv9v+WfwzVWT00p76bne1vgm1z6JcdUDylzHOhaOVPcJrMhOgNZOpXNryC1
-	 QvKGtfUmPAI9AjiidKUSJz/RZCdSlPdK3+PVTHxOWoa//e5QzrybjFyYsm8yhR/ONm
-	 QMx+KYZqwCz2YIsUI+qMCAmtg8ZQV0bapsKVgmnqGn2lQSeyTWoEdEtlgLHnGobWiE
-	 64EpB8G3mmwWSrm7vS3oB/lRfnpPo6Xd1OVj82fT4ObdNi6+Qog4ZbOTnPKycZPiAc
-	 hrVlDQqxOSOVg==
-Message-ID: <sashiko-outbox-279780@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] RDMA/rxe: Complete over-length SENDs with
- IB_WC_LOC_LEN_ERR
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vangelis Tasoulas" <vangelis@tasoulas.net>, linux-rdma@vger.kernel.org
-In-Reply-To: <20261219190033.1659786-4-vangelis@tasoulas.net>
-References: <20261219190033.1659786-1-vangelis@tasoulas.net>
- <20261219190033.1659786-4-vangelis@tasoulas.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=qqUMxD1c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797711169; bh=lXDY8Z+dTPEBD79bYtVuD+UOFWXbtK3BWuZdl6GUVso=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=qqUMxD1cdAenJReF1mf+LWW47ErYeCF4l3neiMFo2tC/GNKR0H0iJ8fju5yS1TtPa
+	 MM+mBCr7mZzRiFQxb+EwrfSkVb19bDTZtBWdBLpFGzLerSJ/z9oZvpAjNVPAt0I0LU
+	 9RK+7ddslSKtQ4sJ002LyZdO1crbSVF0l4pqkZjYDEW9twiLi4AFRt2UlLwfCch1+G
+	 EBQIgUHlMOG0WqWcnyf4zf8Hnky3kO66NWFArlvtaRzlHmzcgjMVWW603IfXGYHyEY
+	 6TTJDIIw1f3ydKI6CxgHT1lty8PN51h4S7VXwKdDIjECr2VTxgaiw7rIqJ3sRHebFZ
+	 aPW7piUtxIGJg==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 3B49444C032C;
+	Sat, 19 Dec 2026 21:12:48 +0100 (CET)
+Message-ID: <7b514710-fbcb-444b-b9ce-0a11b6504fb8@corp.free.fr>
+Date: Sat, 19 Dec 2026 21:12:47 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,94 +56,56 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 19:16:55 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 0/4] net/mlx5e: TC offload with IPsec packet
+ offload in NIC mode
+Content-Language: en-US
+To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Boris Pismenny <borisp@nvidia.com>,
+ Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+References: <20261217214412.1857499-1-acassen@corp.free.fr>
+ <567846ea-9626-4343-aca0-cc168edc7d44@nvidia.com>
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <567846ea-9626-4343-aca0-cc168edc7d44@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] RDMA/rxe: max msg size check in rxe_requester() breaks UD
-  C10-93.1.1 handling
-- [Medium] RDMA/rxe: rxe_requester() max msg check misses u32 wrap and
-  dma.resid bypass
-- [Medium] RDMA/rxe: length check before rxe_wqe_is_fenced() breaks
-  fence ordering
---
+Hi Jianbo,
 
-commit 2b71a0d2463199d9374261d44ac6014bb3bcdeca
-Author: Vangelis Tasoulas <vangelis@tasoulas.net>
+On 12/19/26 1:58 PM, Jianbo Liu wrote:
+> However, I'm concerned about the complexity introduced by the
+> offload classes in patch 4 and the potential races when updating
+> the post-decryption table destination in patch 2.
+> 
+> Have you considered using an ethtool private flag to enable or disable 
+> this feature?
+> 
+> We could keep the existing behavior by default. When enabled, we
+> could reject incompatible TC filters and use one of the free bits in 
+> reg_c_2 (maybe other) to identify tunnel mode packet offload for now. 
+> The post-decryption table would then have two static rules, sending 
+> tunnel mode packet offload traffic to chain 0 and everything else to 
+> TTC. This could simplify both patches and allow different IPsec offload
+> modes to coexist with TC.
+> 
+> What do you think?
 
-RDMA/rxe: Complete over-length SENDs with IB_WC_LOC_LEN_ERR
 
-This commit adds a check in rxe_requester() to fail send WQEs whose
-dma.length exceeds RXE_PORT_MAX_MSG_SZ with IB_WC_LOC_LEN_ERR and
-transition the QP to the error state.
+agreed, off by default was my initial intention with the devlink param 
+in v1. do you prefer a private flag because the flag is per netdev ?
 
-> diff --git a/drivers/infiniband/sw/rxe/rxe_req.c b/drivers/infiniband/sw/=
-rxe/rxe_req.c
-> index add15708dc29e..5a79c1dd3a496 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_req.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_req.c
-> @@ -782,6 +782,18 @@ int rxe_requester(struct rxe_qp *qp)
->  		goto err;
->  	}
-> =20
-> +	/* A length sum past the port's maximum message size is a Local
-> +	 * Length Error (IBTA spec 11.6.2): complete the wqe with
-> +	 * IB_WC_LOC_LEN_ERR and let the error path place the QP in the
-> +	 * error state, so the wqes behind it flush (Table 83).
-> +	 */
-> +	if (unlikely(wqe->dma.length > RXE_PORT_MAX_MSG_SZ)) {
-> +		rxe_dbg_qp(qp,
-> +			   "message length exceeds the port maximum (local length error)\n");
-> +		wqe->status =3D IB_WC_LOC_LEN_ERR;
-> +		goto err;
-> +	}
+simplicity wins for me, let me investigate properly the impact, but it 
+will reduce code for sure.
 
-[Severity: Medium]
-Does this break IBTA C10-93.1.1 handling for user-space UD QPs?
+will submit when net-next will reopen (sending to you privately before).
 
-Later in rxe_requester(), when payload exceeds the port MTU on an
-IB_QPT_UD QP, the driver intentionally emits no packets and completes
-the WQE with IB_WC_SUCCESS without transitioning the QP to error.
-Because user QPs bypass validate_send_wr() in rxe_post_send(), a UD
-SEND larger than RXE_PORT_MAX_MSG_SZ now hits this check first, fails
-with IB_WC_LOC_LEN_ERR, and moves the QP to IB_QPS_ERR, flushing
-subsequent WQEs.  Should IB_QPT_UD be excluded here?
+pw-bot: cr
 
-[Severity: Medium]
-Is checking only wqe->dma.length sufficient when the WQE comes from a
-user-mapped SQ ring?
-
-In struct rxe_dma_info, length and resid are independent 32-bit fields,
-and downstream code (init_req_packet(), update_wqe_psn(), and
-finish_packet()) consumes wqe->dma.resid rather than wqe->dma.length.
-A user WQE with wqe->dma.length <=3D RXE_PORT_MAX_MSG_SZ and a forged
-wqe->dma.resid near U32_MAX bypasses this check, emits an oversized
-RETH length on RDMA READ, and overflows 32-bit arithmetic in
-update_wqe_psn(), corrupting wqe->last_psn and qp->req.psn.
-
-Multiple SGEs summing to 4 GiB or more can also wrap 32-bit
-wqe->dma.length and evade IB_WC_LOC_LEN_ERR unless the SGE lengths are
-summed in 64-bit arithmetic.  In addition, wqe->dma.resid >
-wqe->dma.length underflows unsigned arithmetic in req_retry() on RC
-RDMA READ retry, corrupting wqe->iova.
-
-> =20
->  	if (rxe_wqe_is_fenced(qp, wqe)) {
->  		qp->req.wait_fence =3D 1;
->  		goto exit;
-
-[Severity: Medium]
-Can placing the length check before rxe_wqe_is_fenced() break fence
-ordering on RC QPs?
-
-If a valid RDMA READ or ATOMIC WQE is still in flight when a fenced
-over-length SEND is fetched, jumping to err: calls rxe_qp_error()
-before the fence clears.  rxe_completer() then discards the pending
-responses and flush_send_queue() completes the earlier valid WQE with
-IB_WC_WR_FLUSH_ERR ahead of the fenced WQE's IB_WC_LOC_LEN_ERR,
-violating IBA 10.8.3.3.  Moving the length check after
-rxe_wqe_is_fenced() would preserve fence ordering.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219190033.1659=
-786-1-vangelis@tasoulas.net?part=3D3
