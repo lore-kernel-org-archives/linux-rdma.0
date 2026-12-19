@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685994;
-	b=UKE8SJU7th5b/JQyXh0z7+XhNusJ0OeCgatJ4TnQujhUItsBhDs8U0zBRzYTMgGwyzl1
-	 w/FPBPBOaXJQ/sJ1ljpvlMHRObakzvQPToHw2bX0aIGmPXaL6n0LooOWB8ojJtk5ThXBn
-	 i0csVogvT4jBnh3sLgoZLL+FeoIKNy8xkeHKMMxKvzRDgGWHd2/zwVHW+jszVS0LjQul9
-	 NHN7R6+HoJz0oSYITteHrQE8MkM7SzAYJF5bSj2fFJJs3/OpPQlcWesAkcS2fCsvfY/jO
-	 CJgPFGJyjxbPiCMEalMZeJUOOqorDzSJMQQYM7SuvYhBq8O9dCxeNYSuSTLnLb6BFiA==
+	t=1797686022;
+	b=O/ERIusXZAk4seadsBXDE0xUZ0aNhlYvB+kPN7D7doP8L/M+k3eRiWCQRtoziFFUmRBU
+	 c16Pbk34FsvdC47OC6CagOMayv1joCQ5hp7aqyvaer4rqGQWCtBo8fKwOgvvymCtAMdqZ
+	 BRgGZa2IYVsSJXeA5WmMANkMBVFduM83laYnUflrMuG7+VSmJEWeWgIf3TIk2E5IrFtC6
+	 Au7GQZO3uHI1mKy1NocmHS47r0hqzttqyZuD5bVISY62OnzTGS7VEjXjTq8A2LH76WC07
+	 7OPcMljP1Ug3ANkgudnXgCg4cCA1HemJEGhWoiWBBrhS6j4oIkcFj9PgjsVUyDNO81Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797686022;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=6lfwhhg8jCUiT8Mo/wnElREGWjwMUDJjemOevDdqc9E=;
-	b=PKYzF6SGs+IgYhG4CnaqfkHuWoiPB0dnXu/4M/E8V6f3g+1TpLY+EYE813E26n32UBWC
-	 8ePd+ZRPD/qRt2rt+slZxLPvGGcNlWTPX5X8zdVhOVRTu+kBR8b1en3p3DeGV9+b60WuS
-	 4dK6wGKQHsOvP7wjs/8szJzW0KUwaoBNgFNFsIjVhZdRcsRr3z95a55tggB+yY0+P+pTY
-	 IAU1Tyqn5tEfMzgVjDF7M6EpEErKmTqm88jkQsIkZ+X3KZHkDKlEKWaf4IRCxbda3WwnW
-	 YeLQTp6RhO2SmDgmhd61bOvd1tdCRFvNGE8Sm+OkppATqt2iiNiHiSIjLjNhQ/ibkOQ==
+	bh=PbO5praPez/HLzJJgFN3z32D0/Q4ep0Pilwh5uyfjd4=;
+	b=hs26njx7ee34oUE+WU8oO/k1wJ6aIaMhS43Ai+2AVjJZnPORyPw3goIS9Hi5Cu1DO/gp
+	 gzQDJPtPL/xNiRjLWRlFThdNK2fHu01oRklTXgkIvF9zfqxiouh7RyxzGNdOtkuuig8Ta
+	 Op9e62Ik+5kIOSEPe3nnuZZfxYX2OOLzUY8hUxHIvkRDIq2HBXI9XbUKWNCbP1bAC/eZ1
+	 YjYZzyRHoA9lsx81eboR/O5x+OvTF6/Bz0AzFpWEEqvZJSIz/fMGca4qqoqzEGhOOnfUl
+	 amdJ4fyMkpcMauoBlTlOY/btonIe5N6BF5y5T+SHxun0V6Xzu0tA/z3Tp87SCDe30sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aSp+/qDS";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itbs27+U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D075606A32F;
-	Sat, 19 Dec 2026 13:13:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774C6606A32F;
+	Sat, 19 Dec 2026 13:13:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSp+/qDS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53AB81F000DC;
-	Sat, 19 Dec 2026 13:13:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itbs27+U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 533551F000D9;
+	Sat, 19 Dec 2026 13:13:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797685993;
-	bh=6lfwhhg8jCUiT8Mo/wnElREGWjwMUDJjemOevDdqc9E=;
+	s=k20260515; t=1797686021;
+	bh=PbO5praPez/HLzJJgFN3z32D0/Q4ep0Pilwh5uyfjd4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aSp+/qDSa10hb0u775qyZs5Xmhl88VoNnXBSXNc78iznWap3ASbkkchFCR2Qof94U
-	 LDFSTBc44y4MvDavL/U17wD+SEijUY3CWPhFjvzp9FZuUM2BfHeRQadUNm4WPTKyne
-	 GrSBD694fzjeANith1x0jQWzx4DtCS6ntJmIvZLdItXkwwiNq4575f6X+MAwhbzDkA
-	 22bVtuRrQWiRBoNkluF/gDbDqVaGmiE7FGMeH1QziQanLtb8koh9tIK5KKZKA1KCKZ
-	 /UyYAIkqoapxqYMmKZDQHfSOTpr0mdXel1LOusTGZqWTOQ48RBvD+wQgbsqHzXX3Qg
-	 1Tx6UZ9x0XsVw==
+	b=itbs27+UNJb7LO9CXV3zoP0hN5GKDfzyAhLkYaYNkdWMIZ+aCNn/DIzhR1dVcWwDY
+	 XlypgNngZFCG1y2lSXqW4D5g6+CEWKL+HTIE7dbSEHV/Q9Bpq3LhJtMvjK9sx2sABw
+	 VshDOKImqR3kr5WzzLa+z9RsnWDZVl6eZ7GIfOFNBmnNPKUCbxKyUMGjbECK1YeHdF
+	 kzNfSsKcQo1z30Q02yP5w29lzqDN8pWNUAwUbsoq+2b97UbabKIy4n+UHON7hBjAeF
+	 VP3YX2u9ut1Cx3cZuOXJEY7UGJ9kIJkSV+qNxWxQbiO1y5+FV/LCWtpKwknL0Wc3NT
+	 G5P5FoG8DXcuQ==
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -62,12 +62,12 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	"Eugenio Perez" <eperezma@redhat.com>
-Subject: Re: [PATCH RFC 72/83] Documentation: document how pipes are locked
-Date: Sat, 19 Dec 2026 14:13:04 +0100
-Message-ID: <20261219-althergebrachten-gerahmt-februar-dd3438e144c4@brauner>
+Subject: Re: [PATCH RFC 73/83] selftests/splice: test splice() from a socket into a pipe
+Date: Sat, 19 Dec 2026 14:13:32 +0100
+Message-ID: <20261219-symbol-geohrfeigt-spotten-06d1de19bd48@brauner>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-278623@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-72-363587629cf2@kernel.org> <sashiko-outbox-278623@kernel.org>
+In-Reply-To: <sashiko-outbox-278617@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-73-363587629cf2@kernel.org> <sashiko-outbox-278617@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -77,32 +77,40 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=883; i=brauner@kernel.org; h=from:subject:message-id; bh=6lfwhhg8jCUiT8Mo/wnElREGWjwMUDJjemOevDdqc9E=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoLg/hAKclTyeDW16E0r4rPd6dZ0HRsGymbju fp22ZoT3EyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaC4AAKCRCOsFbVPuyx LRi1D/0Szl0impDYl71LO8/KM9aU41/zEGH4yYAoVY3QqvkYc6m7+rdqxSSdlHq11fOpNRCPYYN KfA+6IMMFSdrB1k3xrm63CAlcyZtnoPhI0YLzaRekJvI2qFIze8Cvbd25Pd09GfCJmELk6cubQf 05as+M7Psmv+crKzC/5xOJvoSxb9k4UBczfMOuqsbKDDLzmOBoG5/K861YIgqOOdemE6s6PFTU3 zpz42XEDLJq+NRBI++qVbd2sX6NVKborChtV+gr8715gHFA+1EMV+DtE9UlduzZEez5tLELd6xO iQaRZflRmMJW9j9tu40S7CmTrnfkaxqQ8DJi99yJq/0rkwy0MFHP3QuB/BZNwMkG1IaAv2XofVd 4RmG/mEwP0RgC5YgPqRKqFx2/ND/nWu7eOCevPIYZJfTiZe6b/BChE1LuZgUhcWDgFJCXv+gnUz wzwJmEk4jMB1oFVWbJHdNvNqtmMTL5rwJ3JXYh9gfNJ0fnWzlOJpXXqK62NolFlQ8W3CAMzjCgF Y0mtUtyv1Oi8r5TNhTSrpjOkUaUQOnoqEQa5w3Peshmi/nmJjgL1rR41atjz6z+SNP8NJR/35eu pHxa92n+7pTSn6aDrXQY6aGaSpr4caB+Hxu1Vpe9eq9wvpnNns0QG4Z2z0aKYMazJCfyvExLx+U tqtLNgrL0v9
- AtGg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1102; i=brauner@kernel.org; h=from:subject:message-id; bh=etoHJTTeQdRYwy0a12NJnJhOkxwtmu/yhlOvRMcZCB4=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoL8jJ61q/mxKmOYcKKgBKdEo1pWjYK91JbJR cOc6bj8DU6JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaC/AAKCRCOsFbVPuyx LYiQEACMJi1hY+YbITLa0nUmY3XsNsOGN7//3CuYtVIfm+D7YNUUpWodjI9yQgOOeew+c0gc0yh EnGy3tj9zCM2yaIUxaMZ+EpEEyfobikR7WFWvemXMdk82h29os7PUloCNHOVC8ooX/6usZhxbW2 dq7XBABg2vC3k8nNVda3mQc0EQLiovSvsBHQzkDkO3A1T6QXQC3AIytexmyQO44ZOYSPRZTjOGc CYeOoIgL8WA6EF/20JRn9mAqdjezjw4nvLchmJe2+GxVJz20LxXvBq6tiDzj62PwN1Fqz/epvDq NH7OduX6Mua9c8NJws1gdpfh2lclp9gtzgTbRq56Y8oMwQJOy7IKcmDb2RTRL9q3cOi2TFl8wNr /CGiSxJ9wtF9Ejoo08yDZ+zH3ZQDrIWDIz/7R6Q9mqsebME2rYzEGl9p8buW8OE6q4a1OOpns1m /VEXbWf9mBrbLfSALiMeYUWXZopyJ09vPyvJiPUMAndHGKkYh4nUhQKs5SKdFs2DN0fBWvbZUUN 1ZlbTnKZeOAwqosWrfVds3/bnxhXNhKmbzGHpj9ePI6OoXXoNGyJ8sTi7Ks+PBWVKkeZxPOTkMv aYmmUv80tKVQRsWQb8ezzmccnQDOmUpVNSmdt1a7GhC/3AxeHXBoDwLiE/fFQbsF2++iARYOIwF g438FrxrEw
+ 5sb5Q==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 08:13:47PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Does pipe_clear_nospace() actually inspect pipe->space_waiters?
+On Fri, Dec 18, 2026 at 08:07:26PM +0000, sashiko-bot@kernel.org wrote:
+> - [Medium] selftests/splice: SMC UEID leaked globally on setup skip,
+>   fail, or timeout
 
-No, pipe_end_reserve() and pipe_read_made_space() do. I'll fix that up.
+Will fix. It doesn't break the smc variant though. That one works with
+or without the fallback.
 
-> [Severity: Medium]
-> Can anon_pipe_read() and vmsplice_feed_user() release an unbounded number of
-> buffers under pipe->lock when only bytes copied are capped at PIPE_HOLD_BYTES?
+> - [Low] selftests/splice: assert instead of SKIP on pipe size or socket
+>   family limits
 
-Yes, I'll bound the buffers they release too.
+1 MiB is the default pipe-max-size so that works without privileges. And
+INET and UNIX are in the config.
 
-> [Severity: Low]
-> Is this accurate about tee() and pipe-to-pipe splice() returning after
-> PIPE_HOLD_BUFS pages?
+> - [Low] selftests/splice: KCM lower TCP fd self->aux left open in
+>   close_* tests
+> - [Low] selftests/splice: rcvtimeo_second_reader() accepts spurious 0
+>   return
+> - [Low] selftests/splice: leaked fds and mmap on error paths in test
+>   helpers
 
-No, they cap bytes. I'll make them count buffers and fix this line.
+I don't think any of these are worth caring about.
 
-> [Severity: Medium]
-> Because splice_pipe_to_pipe() and link_pipe() only clamp len to
-> PIPE_HOLD_BUFS * PAGE_SIZE, can they hold both pipe spinlocks across far more
-> than PIPE_HOLD_BUFS buffers?
+> - [Low] selftests/splice: orphaned child blocked in splice() on
+>   reader_leaves() fail
+> - [Low] selftests/splice: send_often() stalls 16-18s in
+>   rcvtimeo_second_reader
 
-Yes, see above.
+Will fix.
+
+> - [Low] selftests/splice: unaligned netlink reply buffer in smc_ueid()
+
+The other netlink selftests do the same.
