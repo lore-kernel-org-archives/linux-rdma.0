@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685386;
-	b=pxRW0LUqFgLurPkw6W3yl3hcPs0Sk9tiKejR+NyY/50JZvGAtNskyVOqiRpGde3e2XRO
-	 GSm5T9MlTg+ycmzYeGrlpWsdFaBQGG9i0ox6wKx8uR+1gr6A967YKFnJJApDaGp4ig+8/
-	 HO0tromjIdAetRDL2GQgXlrDIlS14Q16K2nWNNRp6NDzNKizAKebhjd6W+fLidCZzT+j8
-	 0HQbogwXfhcM8X1cHtV+7mYIY+NyKwTovRUYOvbvoEOfAk03ZMRVJqkZV8YMa11qjjTCn
-	 srXF5C9/0RN8cMIMfHxxdqGLVcfyEHU8FRQox5V/TT47MxvXpT954HOKSSC/hbltGtA==
+	t=1797685402;
+	b=wGCHxchzMLa7ZrunFn5N/DlMITbtJstReOC6cEi8uhH0bUo8N/pxmFsXeXxv9QUqRxIC
+	 R4Xf5eoYG2cEkaR+3xHvGGwAOzdcfrOkuWCH7GKKUJzZ/HqTPVf+CwGJD3neFEEXsiK6M
+	 vrqSlviYFLHrOx/4QAwdy0reSfd8kvbsMu5A+If2mC8vOEd6meOUlPr+cyTfLOT/f0Ixp
+	 6zdQ7VxkdNqydPQsa7zZhjgJ7Rd4ZC9xLoh2eIupdZ4ilNGifwLNCYfl99ZDalIJllbmm
+	 0o7mMKpjr967ifa/m6EtYLWH2PL2k7u//vdILjOTGJpddgTZntyySM1a1ti2Fxo+QqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685402;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=hymNjuCuSymf1RQomUHXdXRIVMzE3x3El8ivujUGThs=;
-	b=rEaqAwtFfjNLWlb6dHr/QVJ7RwHzBsJPOXviWJ7QMIbdzNlr9zVidWtd3EBviUVOYGrs
-	 xPZbO4mhy4K5Sc4G4Si4xrcUiqXqtR1KYEtMbmzTZbPMI7tnweiFazGm3OWEkoC9oT52N
-	 rW8ThRiNb3w64Ttp491BgIeRrkYLSuWCoYm469r9Li8wJJtbVCEt9Yy1HqP4hJeT0rXUs
-	 OJhyJAcNwHvjS0sTsIE2Uz7H4yWgDEvBprZkv87xI8HWQO0aW2xV3N2bWw3vtGjgrF6wL
-	 Uw0VmsUrGnpx0kqwmf7XPO2yS388w15O37pYuuLN46Ei7+Yp6oJjr3J7WQMbc/b8dOA==
+	bh=AYmCveKdgxrghLkj1oQarvXyno13qih4ay8F/v+qjW8=;
+	b=UWZDmwLC3oS8UUfrfowg9pG/Bafd6uK27fxdOw/5yKE5bZhGaysEuOwoh6XoO1VTZ38z
+	 Ua/llrP34/Gh927BecNYMf/38kTgU5Bfon0Q82txfPsGaw7MNSCC1GL/Q1cs2Ldu6rNYS
+	 YDb+kcdv+BCVYN7M7fTCBznnA2E7E+bzsAO9TsIqHMVUkCULHT8jdC/uyYXmeiGv0avQS
+	 BnjP1OAVSSN5OPzbOmWyfM69NSOBLSAlEsJruAghvfUPvTrQvQFUJRQNuGwLZau1kf/P7
+	 pVXcZtlEXpW29lOZx/3IEKQ+cSZ4OePS3gL7FEG+JMnbhQp6PrIVt45he7FqGTP2ibA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fux/NtvE";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8ITejOd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9B3606A32F;
-	Sat, 19 Dec 2026 13:03:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4983A606A32F;
+	Sat, 19 Dec 2026 13:03:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fux/NtvE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D499C1F000D9;
-	Sat, 19 Dec 2026 13:03:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8ITejOd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6FFC1F000D9;
+	Sat, 19 Dec 2026 13:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797685386;
-	bh=hymNjuCuSymf1RQomUHXdXRIVMzE3x3El8ivujUGThs=;
+	s=k20260515; t=1797685402;
+	bh=AYmCveKdgxrghLkj1oQarvXyno13qih4ay8F/v+qjW8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fux/NtvEEnhzbYKi91wSjsYYhCRXDZHjVwVzvJMKxiRfX71M6PXozB6nKTlseOFar
-	 MGTtU2AmgHIycNPreTuzTrKLm42rh4NUTbYZhnpWzn1DWYnyedNFtL/69XHVl2qWML
-	 T7Lhx5fs2/4feJsRhyeRv3kI7jyHdWpP0mf3FW6XLvAb8WEG3SxwmycAxPzbt422l1
-	 AUHHrnEC2GzySEd42tWo+hqj0cTBzRHGFMjKXrxvX/famiDly+HIqNxOEzwNJjwjdn
-	 7lp/Ebud+ezwD7SvX2DZ1TywTN7kkVxXPTf03/dkc4dYVIwwzrl8E+A6XN5V2TuS8I
-	 YWCJ87WNU2cag==
+	b=j8ITejOdMMD+W1cTY0EHczjMmaOURgaQycjy0VvCa7gE4wwPlJe9JyrsI8uetOK1/
+	 KGLeGGoa9JOkQorbOTCaUgoUQY6682prlo2zdUj0PZWjFHPeI4IJjql22/mcM3cw4E
+	 fa3Po+ar96p5hOxzYxWBlVCQ4WRIjs1dMIvud7yqAqkCnylDTnmnaHzUPmHXvA4E78
+	 EixZxRkvxlx6DRYz7UrgJm7Ad4MozOLiRoV/uROClQQufWFMXJ9VEWAz5u255f2YsE
+	 FHqswb7KIcalJN5pGolRKy4QljI4JlLA5XouJSZ/yzHDfgGciJ0PgpKFcrNThROmWK
+	 87AD7acXQr5lg==
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -62,12 +62,12 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	"Eugenio Perez" <eperezma@redhat.com>
-Subject: Re: [PATCH RFC 30/83] pipe: leave a slot for each task that waits for space
-Date: Sat, 19 Dec 2026 14:02:55 +0100
-Message-ID: <20261219-haarscharf-senkrecht-teint-ce934183ceeb@brauner>
+Subject: Re: [PATCH RFC 32/83] splice: don't fault with the pipe locked in vmsplice_to_pipe()
+Date: Sat, 19 Dec 2026 14:03:12 +0100
+Message-ID: <20261219-altglas-gehversuche-leidtragend-6216e015a62a@brauner>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-278566@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-30-363587629cf2@kernel.org> <sashiko-outbox-278566@kernel.org>
+In-Reply-To: <sashiko-outbox-278573@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-32-363587629cf2@kernel.org> <sashiko-outbox-278573@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -77,15 +77,15 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=319; i=brauner@kernel.org; h=from:subject:message-id; bh=hymNjuCuSymf1RQomUHXdXRIVMzE3x3El8ivujUGThs=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoCAvI6dUoAwPG5iJ70SlvcPA3msi4MQPqubr tgwY1J+bcCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaAgAAKCRCOsFbVPuyx LRpvEACqybM4+4NW4BgLi9m68xeiINEDthFHeY/gs1q6N1aCYvMe0omg+npTX7YS3zSAnHDre8h HG4er/HPmgGA3vHd3no5W028uT0NuNa66eHN3ZLoxF0d4XKjfIqjTBWdB/MlPvxwHDVPkxl+aJf iQ9+mDYiD9g4JHgc2iVQ2pn6zCjZC0oa1BQfVPV8VVmaWzwQGrFKp1zhSIWnBvNtj+r+b1JfYnf Q8jWmPwV0r7wuPBjpsuisoJV4oVIOAJWR65JoJUukXbpC/cMUQ2zbVBYyHuDhLm8mRtFePvQoHO VrfB4h3ZRP6lC+lSK1gJE8KxY6vpI09FwX1N1uIUJS5ddLYy5IcwGn0A+hwi09VWj/MOQOJT/K3 rI87ha2wf2Q/qmtGYuBWhzZlVwpEhldldZJccK5XJIGGsb6XoM121jdpLkvQTIXxehv6TsjOkv1 H8URyG212k8Z/K89ndz1X7oy/dc2YXsYRWQRJR4cvOJSu45G6+Tn3ejERirnqQhhEFsMLZVJuPi gkIoJjbZYXBU0T45cESEQpmWG2OasytMhC2ZbO7HccdYZKzU+2TncE0s92QcfRksRxBshDkNxKg OM4fpgkDGvuhNQbrLW94cxkkFZZQ7S/gAkY/vuYKuoyanOQCvw0vrTJeUNPql02Mz35Q28n+VH0 HFrXcWKwGoA
- /RDA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=332; i=brauner@kernel.org; h=from:subject:message-id; bh=AYmCveKdgxrghLkj1oQarvXyno13qih4ay8F/v+qjW8=; b=owEBbAKT/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoCRd6mFwAH9bJEhD45F3DiqwH5eph8BsTB2p KbZ1uTEjI+JAjIEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaAkQAKCRCOsFbVPuyx LT9GD/Y7P+o+jTUilmw6NnI9iLyj8Xdb9IkwqI9VDxyrl/fSUp0P1nENnxY0MM85Fxipz9IVt4D M5t38rZZpxve7Im9Tg4/b3K5e55uw8brY/IHiozhrpr7LZvetVm5ZCwTpA0u4sC9YtRSejM9u/1 0ClmRJCgZwq5nEPXVNLEpiEID2DiiOnlvp8Bmc/tVHKZoDuSa8ZGSr+mS3oLUZu0PdFrUcuCxzl XFRywZuCvPySQrzPlhapNrLNup9XZJ8nGQWLXXeBO1vr1U4sDwdmhDoqw2f/XBxMVES66uVa4yU DbmJKyBgQsPjm+xWpn+9fniKJnO9yR854Qpl7krS/0Qos+lk0my3V60FF5RJC8NtB2uCuKuoIea RAYOEUaP4j14SgY6eWRthCh0tlpGrTu+wJ+DC0lQASOUNfd65YhJ4IQc6RvY5hykNzf0nH5zTeS yaP4RZKYT8FgxVtamL8rL3gdLy63K2vAcRHqzt4isLo2eYXLQKQsG7He6V/xOb1M2DBFmLaW/Od vhaqzwSB9NXGAyGDg3i8c37QHzPpEoMT6Y72M1/XMXPJLf9Bhanqj7cxz3O1QLRKS2CWQ+Eakol vh6oJ9lR149TtDf188UKIitV2XihFU8SNkz80Ox/PvbnLPp5K7jGJNKtXcy/mwmwaepTozzyAmd OfXdvbCqFCy
+ lp
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 07:44:07PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can pipe_fill_slots() still exhaust all free slots and starve tasks in
-> pipe->space_waiters?
+On Fri, Dec 18, 2026 at 07:46:54PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Can a leading zero-length iovec segment force vmsplice_to_pipe() onto the
+> slow path even when all pages are resident?
 
-Intentional. The waiters are still woken when there's space again and
-get it if they're faster than the next reservation.
+Yes, and it still gets the same pages into the pipe. I don't think a
+leading empty iovec is worth caring about.
