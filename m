@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797707534;
-	b=EZi4Yo9ogseICkIUBOOqTkA36hNrf0H93Nd2hjB5MjNCKN87wmymgYr+mRBviOnPEkkB
-	 7/AWspePsDonwz+8pQTqd+XBG/AYQYiseupwXF+FwfbbDn3VxgpJrowqWw+NZn+B6Tc4k
-	 98wLfMBRVpEd2hzKMBw11UuJmgMyyYGVNkWQpJpBsjZM4FqY95Op45ESs7+y1O1NJeakf
-	 eAiWYKKrSUE7k3rqZA8m0awFVu2dOyLxUHyEwV+bwq1IHfShaqJwH3JUOk+bXnBwo4FWn
-	 cJdKrYGjJJZHz+74ZJkaqc+lEX5XE2kTs4uaDYaW+i0HiYIzVsVgbV1u1YSL2syCNFw==
+	t=1797707816;
+	b=InfebgUaML9xUXz+z2Rokpba6e4BEDrcfx8OacAY5s6f5+xtwy312rHNE8hHiYXN3EQa
+	 nalVr0EdJXhjSgr5ctr4qh3HPFsrHwtdVawEGRMhjIArwPKyFZSnX3oj2h+SsmLUYs6KM
+	 nLshiTxQchlnDikpjjxlv/ickWEmsb8nx3DHQeeVeoeivYgBF0ULC3te0VnlDlVRoCQz1
+	 td8hoQ1g01G1I00OrirPM5AhQoWKyDA4zLcQchIxvfpjQWxLf6HlA6zkCDw25/wSyZM1a
+	 2mKxn6G0YhWhatzSxh2lQB1KfY8D1vd/UBPzbCDz/CuerKYKOfViwa4v65iMzilQxCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797707534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797707816;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FIbXcZ82sE1+unx+5CdUHrkqTbS9dqnDOw861hTiBbc=;
-	b=f/DdtBsTt3LDLv/zqcczU3ghNirtlv6MhPxDAqTtTu/4Stuxw87gc2sGBeSeYZwPUMhj
-	 x5N7r6ABtOzdu8T6xPGvZoickUjelun2v2OVHm0LYZIAs80y0a+hhsZ84ZeMiGTLiRKdf
-	 GMg5UP3BphcT3uduYT9P+Sp0lx9clarmb6jbyKdbOP3XuApwclWDxdcmC5m28fLjcBplg
-	 +CmqYpqdosAsNknnDuCjrOokD5/e8Rkz30qggF6fSOWWVTeQ96zhMhMGgcti0HHEshHH0
-	 oPhYIyR4wzK+nPSq/QzY5gvglQzyV8urxcuP0ga+XJSaoK9uuLSwnUVVGjlptdQvt8g==
+	bh=XvPZQf+Zy+fA5JsKQX43iR8JN3YrqdDHKfGYCs03giM=;
+	b=tOHsHs6xAgGs2M1nSJJJqNNPldgnzXuSUCHGvYSjsgn0VmHfLWgeqUraXgrylleE0E66
+	 4bqANuEEkpiJjFgzMyr4rG5ijyfTsSVXlFtw7qgxoNJ8fEm838q3yjqt4nHwQcX+N71t3
+	 hNzUJdMIcd6+fjik5f+0ufH5wfDoMN80smI48jOvNiy8UxT6PHh+dAZyByE1+iu7RL26m
+	 h3PyYS5o2r2UuVZvybzE6Qr+fjzC8BPIdBvE2Avtas3ny84CwuDuipi/UlWmG9HuHEhOw
+	 tfZtqkkhy/qiIE5TfIcw0ILxkdByOixka/ZPZWf34aLtNT/7prPnDcGq4NLZBuQtRVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4GLmnbS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuveDsQY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02233606A32F
-	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 19:12:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021FC606A32F
+	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 19:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4GLmnbS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB46F1F000D9;
-	Sat, 19 Dec 2026 19:12:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuveDsQY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A53D1F000D9;
+	Sat, 19 Dec 2026 19:16:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797707533;
-	bh=FIbXcZ82sE1+unx+5CdUHrkqTbS9dqnDOw861hTiBbc=;
+	s=k20260515; t=1797707815;
+	bh=XvPZQf+Zy+fA5JsKQX43iR8JN3YrqdDHKfGYCs03giM=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=G4GLmnbSH4jqHYe5OA5oY8Bto9n8nS+t69Oe+/vhrx8t+6GJ+cmduG0loufsMTNI8
-	 8p34wy02sj+jhyyCa7o8jp9IlhnTjhLsC6nDP13+UoO8FvRuRoD1A2MqR5LLs+YD+a
-	 p8i2XAB+xz7Pc4E50I7xi9yuW+L5w1w2YiyPwY2pIYc4riz87siXjbryBhfvEV9y6P
-	 JICLXZMOpjthsVGaT7FJhYmv3r6+4mCzpKOGPp4xkbjgkYrF2D2zkaCMUem0JyuU+V
-	 GvVl3FXEC38PiJc85yl/N5UO+zfTYsQRtnjLIQIi6n3LWITJFPLEbnVs8xh4QQVIpO
-	 2YedIGToY6TQA==
-Message-ID: <sashiko-outbox-279779@kernel.org>
+	b=QuveDsQYjHPaw1fMjsTAngktl8sX+gewAU160kywUZQWtub+5UcCFaQ2epdbEWD2Y
+	 3bl60Jypv9v+WfwzVWT00p76bne1vgm1z6JcdUDylzHOhaOVPcJrMhOgNZOpXNryC1
+	 QvKGtfUmPAI9AjiidKUSJz/RZCdSlPdK3+PVTHxOWoa//e5QzrybjFyYsm8yhR/ONm
+	 QMx+KYZqwCz2YIsUI+qMCAmtg8ZQV0bapsKVgmnqGn2lQSeyTWoEdEtlgLHnGobWiE
+	 64EpB8G3mmwWSrm7vS3oB/lRfnpPo6Xd1OVj82fT4ObdNi6+Qog4ZbOTnPKycZPiAc
+	 hrVlDQqxOSOVg==
+Message-ID: <sashiko-outbox-279780@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] RDMA/rxe: Respect WC statuses when flushing SEND
- WQEs
+Subject: Re: [PATCH 3/3] RDMA/rxe: Complete over-length SENDs with
+ IB_WC_LOC_LEN_ERR
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vangelis Tasoulas" <vangelis@tasoulas.net>, linux-rdma@vger.kernel.org
-In-Reply-To: <20261219190033.1659786-2-vangelis@tasoulas.net>
+In-Reply-To: <20261219190033.1659786-4-vangelis@tasoulas.net>
 References: <20261219190033.1659786-1-vangelis@tasoulas.net>
- <20261219190033.1659786-2-vangelis@tasoulas.net>
+ <20261219190033.1659786-4-vangelis@tasoulas.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -60,126 +60,94 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 19:12:13 +0000
+Date: Sat, 19 Dec 2026 19:16:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] RDMA/rxe: out-of-order error after WR_FLUSH_ERR in
-  flush_send_queue()
-- [Low] RDMA/rxe: plain double-fetch reads of user SQ ring in
-  flush_send_queue()
-- [Low] RDMA/rxe: commit message and comment contradict
-  flush_send_queue()
-- [Low] RDMA/rxe: missing Fixes trailer for commit 98e891b5e4d9
+- [Medium] RDMA/rxe: max msg size check in rxe_requester() breaks UD
+  C10-93.1.1 handling
+- [Medium] RDMA/rxe: rxe_requester() max msg check misses u32 wrap and
+  dma.resid bypass
+- [Medium] RDMA/rxe: length check before rxe_wqe_is_fenced() breaks
+  fence ordering
 --
 
-commit ed64e4a6264daabb3ed36c6c8fb20e8c286e0e7e
+commit 2b71a0d2463199d9374261d44ac6014bb3bcdeca
 Author: Vangelis Tasoulas <vangelis@tasoulas.net>
 
-> RDMA/rxe: Respect WC statuses when flushing SEND WQEs
->
-> flush_send_wqe() completes every SEND WQE it drains with
-> IB_WC_WR_FLUSH_ERR, including the WQE the error actually occurred
-> in. By the time the flush runs, rxe_requester() has already
-> given that WQE its own status but the flush overwrites it.
->
-> The IBTA spec requires the work request in which a send-queue error
-> occurred to be completed with that error, and only the requests
-> behind it to flush with IB_WC_WR_FLUSH_ERR (IBTA spec 11.6.2,
-> Table 83, C10-142). Keep the status of the first WQE in flush order
-> that carries one, and flush the rest.
->
-> Tested in this patch series: a verbs test that posts
-> a failing SEND WQE (bad LKEY) followed by a second good SEND WQE, now
-> sees the failing WQE complete with the status (IB_WC_LOC_PROT_ERR) the
-> request path gave it rather than IB_WC_WR_FLUSH_ERR, and the QP moves
-> to the error state. The second SEND WQE is flushed with the expected
-> IB_WC_WR_FLUSH_ERR status.
->
-> Signed-off-by: Vangelis Tasoulas <vangelis@tasoulas.net>
+RDMA/rxe: Complete over-length SENDs with IB_WC_LOC_LEN_ERR
 
-[Severity: Low]
-This fixes a regression introduced by commit 98e891b5e4d9 ("RDMA/rxe: Remove
-qp->req.state"), which changed rxe_requester() to transition qp->attr.qp_st=
-ate
-to IB_QPS_ERR directly on error so rxe_completer() began entering
-flush_send_queue() before get_wqe() could report the error status.  Should
-this include:
+This commit adds a check in rxe_requester() to fail send WQEs whose
+dma.length exceeds RXE_PORT_MAX_MSG_SZ with IB_WC_LOC_LEN_ERR and
+transition the QP to the error state.
 
-  Fixes: 98e891b5e4d9 ("RDMA/rxe: Remove qp->req.state")
-
-> diff --git a/drivers/infiniband/sw/rxe/rxe_comp.c b/drivers/infiniband/sw=
-/rxe/rxe_comp.c
-> index 2021e7301c8a9..744baa3154393 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_comp.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_comp.c
-
-[ ... ]
-
-> @@ -664,7 +665,21 @@ static void flush_send_queue(struct rxe_qp *qp, bool=
- notify)
+> diff --git a/drivers/infiniband/sw/rxe/rxe_req.c b/drivers/infiniband/sw/=
+rxe/rxe_req.c
+> index add15708dc29e..5a79c1dd3a496 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_req.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_req.c
+> @@ -782,6 +782,18 @@ int rxe_requester(struct rxe_qp *qp)
+>  		goto err;
+>  	}
 > =20
->  	while ((wqe =3D queue_head(q, q->type))) {
->  		if (notify) {
-> -			err =3D flush_send_wqe(qp, wqe);
-> +			enum ib_wc_status status =3D IB_WC_WR_FLUSH_ERR;
-> +
-> +			/* The wqe the error occurred in keeps the status
-> +			 * the requester wrote it; the wqes behind it flush
-> +			 * with IB_WC_WR_FLUSH_ERR (IBTA spec 11.6.2, Table 83).
-> +			 * Only the requester sets wqe_state_error, and only
-> +			 * after writing the status, so status is trusted
-> +			 * only when state is wqe_state_error.
-> +			 */
-> +			if (wqe->state =3D=3D wqe_state_error &&
-> +			    wqe->status !=3D IB_WC_SUCCESS) {
-> +				status =3D wqe->status;
-> +			}
-> +
-> +			err =3D flush_send_wqe(qp, wqe, status);
+> +	/* A length sum past the port's maximum message size is a Local
+> +	 * Length Error (IBTA spec 11.6.2): complete the wqe with
+> +	 * IB_WC_LOC_LEN_ERR and let the error path place the QP in the
+> +	 * error state, so the wqes behind it flush (Table 83).
+> +	 */
+> +	if (unlikely(wqe->dma.length > RXE_PORT_MAX_MSG_SZ)) {
+> +		rxe_dbg_qp(qp,
+> +			   "message length exceeds the port maximum (local length error)\n");
+> +		wqe->status =3D IB_WC_LOC_LEN_ERR;
+> +		goto err;
+> +	}
 
 [Severity: Medium]
-Can flush_send_queue() emit a non-flush error completion after an earlier
-IB_WC_WR_FLUSH_ERR on a pipelined RC QP?
+Does this break IBTA C10-93.1.1 handling for user-space UD QPs?
 
-When WQE 0 is still in flight in wqe_state_pending and rxe_requester() hits=
- a
-local error on WQE 1 (such as a bad LKEY), rxe_requester() marks WQE 1
-wqe_state_error and calls rxe_qp_error(qp) immediately.  In the same
-rxe_sender() call, rxe_completer() sees IB_QPS_ERR and enters
-flush_send_queue(), bypassing get_wqe() and COMPST_ERROR.
+Later in rxe_requester(), when payload exceeds the port MTU on an
+IB_QPT_UD QP, the driver intentionally emits no packets and completes
+the WQE with IB_WC_SUCCESS without transitioning the QP to error.
+Because user QPs bypass validate_send_wr() in rxe_post_send(), a UD
+SEND larger than RXE_PORT_MAX_MSG_SZ now hits this check first, fails
+with IB_WC_LOC_LEN_ERR, and moves the QP to IB_QPS_ERR, flushing
+subsequent WQEs.  Should IB_QPT_UD be excluded here?
 
-Because flush_send_queue() checks each slot independently from the consumer
-head, WQE 0 completes with IB_WC_WR_FLUSH_ERR followed by WQE 1 completing
-with IB_WC_LOC_PROT_ERR.  That violates the IBTA 11.6.2 completion ordering
-for consumers that treat IB_WC_WR_FLUSH_ERR as terminal.
+[Severity: Medium]
+Is checking only wqe->dma.length sufficient when the WQE comes from a
+user-mapped SQ ring?
 
-[Severity: Low]
-Is there a data race and double-fetch on wqe->state and wqe->status for user
-QPs?
+In struct rxe_dma_info, length and resid are independent 32-bit fields,
+and downstream code (init_req_packet(), update_wqe_psn(), and
+finish_packet()) consumes wqe->dma.resid rather than wqe->dma.length.
+A user WQE with wqe->dma.length <=3D RXE_PORT_MAX_MSG_SZ and a forged
+wqe->dma.resid near U32_MAX bypasses this check, emits an oversized
+RETH length on RDMA READ, and overflows 32-bit arithmetic in
+update_wqe_psn(), corrupting wqe->last_psn and qp->req.psn.
 
-For user QPs, rxe_init_sq() maps qp->sq.queue->buf read-write into userspac=
-e,
-so qp->state_lock does not serialize against userspace writes.  The plain l=
-oad
-of wqe->state lacks smp_load_acquire(), and reading wqe->status twice lets
-userspace change it to IB_WC_SUCCESS between the check and the assignment.
+Multiple SGEs summing to 4 GiB or more can also wrap 32-bit
+wqe->dma.length and evade IB_WC_LOC_LEN_ERR unless the SGE lengths are
+summed in 64-bit arithmetic.  In addition, wqe->dma.resid >
+wqe->dma.length underflows unsigned arithmetic in req_retry() on RC
+RDMA READ retry, corrupting wqe->iova.
 
-Reading wqe->state with smp_load_acquire() and wqe->status once with
-READ_ONCE() into a local variable (or storing the failing status in
-kernel-private QP state) would avoid the double-fetch.
+> =20
+>  	if (rxe_wqe_is_fenced(qp, wqe)) {
+>  		qp->req.wait_fence =3D 1;
+>  		goto exit;
 
-[Severity: Low]
-Do the commit message and this comment match the implementation?
+[Severity: Medium]
+Can placing the length check before rxe_wqe_is_fenced() break fence
+ordering on RC QPs?
 
-The commit message says to keep the status of the first WQE in flush order
-that carries one and flush the rest, but the loop does not track whether an
-error WQE has already been seen.
-
-The comment also says only the requester sets wqe_state_error so wqe->status
-is trusted, which does not hold when qp->sq.queue->buf is mmap'd writable
-into userspace.
+If a valid RDMA READ or ATOMIC WQE is still in flight when a fenced
+over-length SEND is fetched, jumping to err: calls rxe_qp_error()
+before the fence clears.  rxe_completer() then discards the pending
+responses and flush_send_queue() completes the earlier valid WQE with
+IB_WC_WR_FLUSH_ERR ahead of the fenced WQE's IB_WC_LOC_LEN_ERR,
+violating IBA 10.8.3.3.  Moving the length check after
+rxe_wqe_is_fenced() would preserve fence ordering.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219190033.1659=
-786-1-vangelis@tasoulas.net?part=3D1
+786-1-vangelis@tasoulas.net?part=3D3
