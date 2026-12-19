@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.109
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721270;
-	b=X0bTt0XtkJ9ly1hP0x+IvAgIvEDKkFJzWBbZJq5k2mvlTtvxorCI3DcO04IQ27Hgla4d
-	 JnPUyHMJxB8iDqqDvCLIb2Bw/NdLk21+CNgSORB2WESj189f9Gil1ZbKa+gpCzcL+3lEQ
-	 BDHCwf0H3D1W8Yxxgv2KPu7EEwVdmKZkIIlvf5X/f7AfF50mXm+NDoUaAhdBijh9lzOFn
-	 4pCQKKHmHleyF8+XgD3kg+YJ1SSsR7INA/ktwOkx0M6I66amqFruCPtaF3jE9n1nwcHrL
-	 jY3GdFcSpczd9AjMTFG+xXLCVb0KK9dDYp2SZnjpSoqWBysAUZc5HnhQ4Cj6b7l/IWg==
+	t=1797723985;
+	b=T/+Q5cBeHW1JupLJKKcUuxz+/0hm43O0V76HEmPbREONoj3+9YzE0+hJD/TzuHN+EzAX
+	 gQ6bIIq9BlBh2FksYxJwP0PkLvynKuIqz4RQDW0qo1jI88LqTXl1DlIz2Gze8UlOP3bvx
+	 XrznCL2YhtoqMYMiQltgc1XyDcfIl6atIqPZH5yrdNokwOQbiGhucRIbJKdlW1uM4nWCR
+	 lAnqnmM5AnKFydLSXiir+VtF+kr25qYtGXLrhqkLro/p0L8wDMTtXpW/QDV0+yh+7VFd9
+	 OhZHZUpZgg6QRj9v450isXf270DM4wagrx28E0AboWCdxNxLC6OMDukLERhyZuTONtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721270;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7uGC1CAJEmzIzzKQ5GZYW0KYByUAOYqgsvgCu1OiMZM=;
-	b=YzWbllEN0IuTLqKs2EaFk8dGoXq3hmi1CMIdj4NT/d930+bN0sStytbiZ0MYITNyOuRW
-	 Ibm+gqhyfBFzFgz868hD4tCr+mfz3Cib3L6bx0U53bdBkUieQw4MxKAODMsLLY56Ztete
-	 8evURuBH4jgPCeYFeZ5SwSSVyQvzxr2Mh506+7UuUeedU7Fy+FkjloC9iO2A23QWX3PIU
-	 xj5wzVv+/3qC6Jlthhyw0Tum9NKuxSni6pD76zq4dDmCE6wrMxCwXy8qO2I0jR00lamTW
-	 Q5gdzzaQJynNNf2Y3JcVekBTxsPl4QCGITS+oaxOy6xyAmqw7hhMgD7nS2aNiBOLYUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797723985;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cDDBdOpmYF/W81v/278zKMjHbiIyx0oBv3DMPlDVpOU=;
+	b=1n+IWe/MFcElFUCSWGCNAluDtudvAwLMdZaT7+vZdYvQcDJlTlCCqkjsUqg+C4wtHPx2
+	 ChIfNHB/mUlSz0fnrwBMBrPQB0nwjmhMucabSz2ggPawL1BAGKTcvesUo9wjuJW9Or6Dc
+	 XB6ypHJF3A+OIQIV0LPZVCKivix0CWKCzdizLq9ldrnUJJ9VfXIFPpJfpLTXROe4Et9ju
+	 OxuTRxgWDJJ5nADNkAgZ66xY4jwyoNuRRK/0V18ALDRwkS5oj5U+OHYuca6bq2lFwsit3
+	 n+R85xFS2vuSKNYHPmBuY63pn4C65symNeYy+qwDCHMcHC18GPgAWIitVnn3AQpWqLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RC7ASvQ1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rGmWLd8u;
+	arc=none smtp.remote-ip=91.218.175.109
+Received: from mta0.migadu.com (out-109.mta0.migadu.com [91.218.175.109])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0F9606A32F
-	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 23:01:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F27606A32F
+	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 23:46:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F27606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RC7ASvQ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D627F1F000D9;
-	Sat, 19 Dec 2026 23:01:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797721270;
-	bh=7uGC1CAJEmzIzzKQ5GZYW0KYByUAOYqgsvgCu1OiMZM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RC7ASvQ1dbpUaePK9KkDcREYT0a/dJEQKy2qTyUc2y6pDr2wQwFi0iBw6vPfIIxuY
-	 oZCOpfJoeRqPOGdq7rsNfUinbNqpG9KDDUsPlNsWB1VTMykp7F/4BWoSoQsRottJd+
-	 Ly2BtWsv17VTxZAN0ES0DRBiD1ZBrTVq1D7y4zsL4wHm0QfB2ntePaOkimKShwOM1x
-	 APpG80LBLfI2QXE891raUWQ7xXXTsJjnep7a6IbFuNXR7WIEQq4O13VBe1ENa2qV/i
-	 hiJeYJhN+yROxfuBcQ5e8At4VglXYNFnLfhfJ72aguNAa0pVoZsJPwSpEKxpDNJzJR
-	 y9X5qjUXoh+6w==
-Message-ID: <sashiko-outbox-279911@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] RDMA/erdma: fix PCI region leak on BAR mask mismatch in
- erdma_probe_dev()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Maximiliano Hermitte" <davemadmaxxx@gmail.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261219225725.31568-1-davemadmaxxx@gmail.com>
-References: <20261219225725.31568-1-davemadmaxxx@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rGmWLd8u
+X-Envelope-To: linux-rdma@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0K+8FyAuNVD4/MR2feQktI6QJ8cqEx37eS51C5qKqF8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797723981; v=1; x=1798328781;
+ b=rGmWLd8uz5eD75Ak7zlxtHDLw6dCJ1Jw1sGc7Dc2aoLO7a3+gCV0zxOn8PBbIK42yjv/kv5z
+ gRIl5eDqDsSzmGk7cvQ13f8XM1av4W8VesaxJlMQHWuOx25xFNUOgGLrcAkc465nU5HFiwCo/rU
+ T9mjqVw/fAy7y3Nk04AI9/MA=
+X-Envelope-To: linux-rdma@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c5d4693170457420;
+	Sat, 19 Dec 2026 23:46:21 +0000
+X-Mizu-Trace-ID: c5d4693170457420
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <89dc2453-9542-4341-b89e-434ace1acca9@linux.dev>
+Date: Sat, 19 Dec 2026 15:46:17 -0800
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,38 +58,54 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 23:01:09 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] RDMA/rxe: Fix send-queue completion error statuses
+To: Vangelis Tasoulas <vangelis@tasoulas.net>, linux-rdma@vger.kernel.org,
+ "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
+Cc: zyjzyj2000@gmail.com, jgg@ziepe.ca, leon@kernel.org, vangelis@meta.com,
+ wguay@meta.com, dagmoxnes@meta.com
+References: <20261219190033.1659786-1-vangelis@tasoulas.net>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261219190033.1659786-1-vangelis@tasoulas.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] RDMA/erdma: missing Fixes trailer for PCI region leak in
-  erdma_probe_dev()
---
+在 2026/12/19 11:00, Vangelis Tasoulas 写道:
+> This series fixes three send-queue completion behaviors in rdma_rxe to
+> match the IBTA spec 11.6.2 and Table 83.
+> 
+> The flush fix is a prerequisite for the two status fixes: the send-queue
+> flush completed every drained WQE with IB_WC_WR_FLUSH_ERR, including the
+> WQE the error occurred in, overwriting the status rxe_requester() had
+> assigned it. It now keeps that WQE's own status and flushes only the WQEs
+> behind it.
 
-commit ce638cfec10d90e7d431b1d9524d864735c64c3b
-Author: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+I checked IBTA spec 11.6.2 and Table 83, and I agree with the goal of 
+this series to return the proper completion error statuses. The overall 
+direction looks good to me.
 
-> RDMA/erdma: fix PCI region leak on BAR mask mismatch in erdma_probe_dev()
->
-> In erdma_probe_dev(), pci_request_selected_regions() is called before
-> validating that bars =3D=3D ERDMA_BAR_MASK. If pci_request_selected_regio=
-ns()
-> succeeds (err =3D=3D 0) while bars !=3D ERDMA_BAR_MASK, the function jump=
-s to
-> err_ib_device_release, bypassing pci_release_selected_regions() and
-> leaking the requested PCI memory regions.
->
-> Check bars !=3D ERDMA_BAR_MASK before calling pci_request_selected_region=
-s().
->
-> Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Please address the issues reported by Sashiko in the next version.
 
-[Severity: Low]
-This looks like a bug fix for a PCI region leak in erdma_probe_dev().
-Should this include:
+Thanks,
+Yanjun.Zhu
 
-  Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
+> 
+> With that in place: return -EFAULT for an invalid MR lookup in
+> copy_data(), so the request path completes the work request with a
+> Local Protection Error (IB_WC_LOC_PROT_ERR) instead of a
+> Local QP Operation Error (IB_WC_LOC_QP_OP_ERR); and complete a SEND whose
+> data segments sum past the port's maximum message size with a
+> Local Length Error (IB_WC_LOC_LEN_ERR), which rxe_requester() previously
+> did not detect.
+> 
+> Vangelis Tasoulas (3):
+>    RDMA/rxe: Respect WC statuses when flushing SEND WQEs
+>    RDMA/rxe: Return -EFAULT for an invalid MR lookup in copy_data()
+>    RDMA/rxe: Complete over-length SENDs with IB_WC_LOC_LEN_ERR
+> 
+>   drivers/infiniband/sw/rxe/rxe_comp.c | 25 ++++++++++++++++++++-----
+>   drivers/infiniband/sw/rxe/rxe_mr.c   |  9 +++++++--
+>   drivers/infiniband/sw/rxe/rxe_req.c  | 12 ++++++++++++
+>   3 files changed, 39 insertions(+), 7 deletions(-)
+> 
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219225725.3156=
-8-1-davemadmaxxx@gmail.com?part=3D1
