@@ -1,54 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.109
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797723985;
-	b=T/+Q5cBeHW1JupLJKKcUuxz+/0hm43O0V76HEmPbREONoj3+9YzE0+hJD/TzuHN+EzAX
-	 gQ6bIIq9BlBh2FksYxJwP0PkLvynKuIqz4RQDW0qo1jI88LqTXl1DlIz2Gze8UlOP3bvx
-	 XrznCL2YhtoqMYMiQltgc1XyDcfIl6atIqPZH5yrdNokwOQbiGhucRIbJKdlW1uM4nWCR
-	 lAnqnmM5AnKFydLSXiir+VtF+kr25qYtGXLrhqkLro/p0L8wDMTtXpW/QDV0+yh+7VFd9
-	 OhZHZUpZgg6QRj9v450isXf270DM4wagrx28E0AboWCdxNxLC6OMDukLERhyZuTONtw==
+	t=1797724248;
+	b=kZKUPj6k2RIYvVlk3OoprvtTPMYpUdJxZbPTM55YjndNpXHqYiwNXxnKOF6CN052UKlE
+	 Xzs6KTUK6gqHuo7m1fdhzPlWfTKImxCEQspef08aa8E7U/QdbistK766dPN2bE9D9dgKF
+	 9IjeK6SS7e8timFOjV1rR1YK3QdqqymAlypRiGSs+GuJOAAWYjFa4ru0qvCTy4o5W50G7
+	 rWzE4xP9JKzEdJZ8JV9Sx+pct/7gewTn05hdJDxUjLU6uVqXw8c/dPFtb692rfLHL6XR3
+	 wxMm8c6OLpBFnPlZBFUVdB0O9M1odjhtNTeKQ9BRR7sr1t9HVXuyut9QUwEyh7a151A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797723985;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cDDBdOpmYF/W81v/278zKMjHbiIyx0oBv3DMPlDVpOU=;
-	b=1n+IWe/MFcElFUCSWGCNAluDtudvAwLMdZaT7+vZdYvQcDJlTlCCqkjsUqg+C4wtHPx2
-	 ChIfNHB/mUlSz0fnrwBMBrPQB0nwjmhMucabSz2ggPawL1BAGKTcvesUo9wjuJW9Or6Dc
-	 XB6ypHJF3A+OIQIV0LPZVCKivix0CWKCzdizLq9ldrnUJJ9VfXIFPpJfpLTXROe4Et9ju
-	 OxuTRxgWDJJ5nADNkAgZ66xY4jwyoNuRRK/0V18ALDRwkS5oj5U+OHYuca6bq2lFwsit3
-	 n+R85xFS2vuSKNYHPmBuY63pn4C65symNeYy+qwDCHMcHC18GPgAWIitVnn3AQpWqLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797724248;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SsSi6i+hZKk0gAgQ2JLNvX429BhR/Du4eqQrlPBYLno=;
+	b=yUaVROx9uujKKhI48MQ0V/1vh84hX3bBnMzU8W9rtALt0S6/BIGVoSXGZZHoe5mf4ogu
+	 zBAzC7EG/jYm9+YqG+JuM0Sur8V3Qj/glH9kbviWpA+jIh5wINGl2zfP8n6tN1E4HOIZa
+	 JgbecthRNjD8vYaTtWW+sMdYCVpf0wBZlZ6iDh7zQn/sBFivb2qZeUZE1ZgIWt59XuDHg
+	 0pjrC5X9HrvuETYFp8Q66nEB+nQrKJsjQnKBx9+fvX+acoXMPN50EKv/3beCI6WIzKvfW
+	 nyCwnAl1kznNmdMhi4JkAtCqazSpgEAIusZ+/xjAvBUzdJWZSQPQ6bjvE11ikM5FHNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rGmWLd8u;
-	arc=none smtp.remote-ip=91.218.175.109
-Received: from mta0.migadu.com (out-109.mta0.migadu.com [91.218.175.109])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBylBMhK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F27606A32F
-	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 23:46:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F27606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B12606A32F
+	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 23:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rGmWLd8u
-X-Envelope-To: linux-rdma@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0K+8FyAuNVD4/MR2feQktI6QJ8cqEx37eS51C5qKqF8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797723981; v=1; x=1798328781;
- b=rGmWLd8uz5eD75Ak7zlxtHDLw6dCJ1Jw1sGc7Dc2aoLO7a3+gCV0zxOn8PBbIK42yjv/kv5z
- gRIl5eDqDsSzmGk7cvQ13f8XM1av4W8VesaxJlMQHWuOx25xFNUOgGLrcAkc465nU5HFiwCo/rU
- T9mjqVw/fAy7y3Nk04AI9/MA=
-X-Envelope-To: linux-rdma@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c5d4693170457420;
-	Sat, 19 Dec 2026 23:46:21 +0000
-X-Mizu-Trace-ID: c5d4693170457420
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <89dc2453-9542-4341-b89e-434ace1acca9@linux.dev>
-Date: Sat, 19 Dec 2026 15:46:17 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBylBMhK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3311F000D9;
+	Sat, 19 Dec 2026 23:50:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797724247;
+	bh=SsSi6i+hZKk0gAgQ2JLNvX429BhR/Du4eqQrlPBYLno=;
+	h=From:To:Cc:Subject:Date;
+	b=RBylBMhK07KH1k1BPg1QWRJttOOv4iWVn4zmc4czNFJjzpIdDyaAmB8l+/R1pNWV+
+	 mYKkNprjYnNwsZMR+z8fXtEj3TEy1VheT9tApPRYb8yAfjkz0RyZACGkVKb0Q7/9ZZ
+	 we3Cs3zhpc1BI4fMCKQMd4eqtL00r0MKQXciLWVhAvaSfnDJ4fqchUrrb7dyT6pGPs
+	 Ojz2A9EIvmHK+oGZe9Fw7IJ+44F7Z+LdOx2wbysFTVG95Gb2sTZhlLrSAvS6hmCrOR
+	 RfoxJ2wJ2gNleGgq4wlUM9MEBIOUufO6E8kMlsyxDFtRUsjuy8Wdw8eOQqwFXCcWUD
+	 7ltvPaAZqMSQQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Dennis Dalessandro <dennis.dalessandro@cornelisnetworks.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org
+Subject: [PATCH] IB/rdmavt: Fix lock order inversion in rvt_ruc_loopback()
+Date: Sat, 19 Dec 2026 18:50:46 -0500
+Message-ID: <20261219235046.3711200-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,54 +57,133 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] RDMA/rxe: Fix send-queue completion error statuses
-To: Vangelis Tasoulas <vangelis@tasoulas.net>, linux-rdma@vger.kernel.org,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: zyjzyj2000@gmail.com, jgg@ziepe.ca, leon@kernel.org, vangelis@meta.com,
- wguay@meta.com, dagmoxnes@meta.com
-References: <20261219190033.1659786-1-vangelis@tasoulas.net>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261219190033.1659786-1-vangelis@tasoulas.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-在 2026/12/19 11:00, Vangelis Tasoulas 写道:
-> This series fixes three send-queue completion behaviors in rdma_rxe to
-> match the IBTA spec 11.6.2 and Table 83.
-> 
-> The flush fix is a prerequisite for the two status fixes: the send-queue
-> flush completed every drained WQE with IB_WC_WR_FLUSH_ERR, including the
-> WQE the error occurred in, overwriting the status rxe_requester() had
-> assigned it. It now keeps that WQE's own status and flushes only the WQEs
-> behind it.
+rvt_ruc_loopback() takes the sending QP's s_lock and then its r_lock
+around rvt_send_complete() and rvt_error_qp(). rvt_modify_qp(),
+rvt_reset_qp(), rvt_qp_mr_clean() and rvt_rc_timeout() take the same
+two locks in the opposite order. A looped send that completes while
+another thread modifies or destroys the QP, or deregisters an MR of its
+PD, can leave both CPUs spinning with interrupts disabled: a hard
+lockup. On hfi1 this path handles every RC and UC QP whose destination
+is the local port, unless the loopback module parameter is set.
 
-I checked IBTA spec 11.6.2 and Table 83, and I agree with the goal of 
-this series to return the proper completion error statuses. The overall 
-direction looks good to me.
+Take r_lock before s_lock wherever rvt_ruc_loopback() locks the sending
+QP, and keep both held while the send queue is walked and completed, so
+rvt_send_complete() and rvt_error_qp() still run with both locks held.
 
-Please address the issues reported by Sashiko in the next version.
+Found with slockdep.
 
-Thanks,
-Yanjun.Zhu
+Fixes: 22cbc6c2681a ("IB/rdmavt: add missing locks in rvt_ruc_loopback")
+Fixes: 4d809f69695d ("IB/rdmavt: add lock to call to rvt_error_qp to prevent a race condition")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Based on rdma.git for-next; qp.c is the same in mainline.
 
-> 
-> With that in place: return -EFAULT for an invalid MR lookup in
-> copy_data(), so the request path completes the work request with a
-> Local Protection Error (IB_WC_LOC_PROT_ERR) instead of a
-> Local QP Operation Error (IB_WC_LOC_QP_OP_ERR); and complete a SEND whose
-> data segments sum past the port's maximum message size with a
-> Local Length Error (IB_WC_LOC_LEN_ERR), which rxe_requester() previously
-> did not detect.
-> 
-> Vangelis Tasoulas (3):
->    RDMA/rxe: Respect WC statuses when flushing SEND WQEs
->    RDMA/rxe: Return -EFAULT for an invalid MR lookup in copy_data()
->    RDMA/rxe: Complete over-length SENDs with IB_WC_LOC_LEN_ERR
-> 
->   drivers/infiniband/sw/rxe/rxe_comp.c | 25 ++++++++++++++++++++-----
->   drivers/infiniband/sw/rxe/rxe_mr.c   |  9 +++++++--
->   drivers/infiniband/sw/rxe/rxe_req.c  | 12 ++++++++++++
->   3 files changed, 39 insertions(+), 7 deletions(-)
-> 
+This was reported in 2022 ("[BUG] infiniband: sw: rdmavt: possible ABBA
+deadlocks in rvt_ruc_loopback()") and in 2025 ("[BUG] IB/rdmavt: Potential
+deadlocks in function rvt_ruc_loopback()"). The 2025 fix "IB/rdmavt: Fix
+lock dependency in rvt_send/recv_cq" called a plain swap overkill; it was
+not taken and has not been reposted. The current code already takes
+r_lock around every looped completion, so this adds one r_lock
+acquisition per call and one on the RNR retry path. This change adds no
+helper that drops a lock its caller holds. r_lock is now also held while
+the send queue is scanned and while an error-state batch is flushed, so a
+sender in a pair of loopback QPs sending to each other can now also wait
+for the peer's copy at entry, not only at completion.
+
+The hfi2 series posted for for-next (v5) also sends RC and UC traffic to
+the local port through rvt_ruc_loopback(), and its TODO folds rdmavt into
+hfi2 only after hfi2 is accepted, so hfi1 and hfi2 both need this until
+then.
+
+ drivers/infiniband/sw/rdmavt/qp.c | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/infiniband/sw/rdmavt/qp.c b/drivers/infiniband/sw/rdmavt/qp.c
+index 3602b9ff2196a..ba2c496db7bf6 100644
+--- a/drivers/infiniband/sw/rdmavt/qp.c
++++ b/drivers/infiniband/sw/rdmavt/qp.c
+@@ -2922,7 +2922,8 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
+ 	qp = rvt_lookup_qpn(ib_to_rvt(sqp->ibqp.device), rvp,
+ 			    sqp->remote_qpn);
+ 
+-	spin_lock_irqsave(&sqp->s_lock, flags);
++	spin_lock_irqsave(&sqp->r_lock, flags);
++	spin_lock(&sqp->s_lock);
+ 
+ 	/* Return if we are already busy processing a work request. */
+ 	if ((sqp->s_flags & (RVT_S_BUSY | RVT_S_ANY_WAIT)) ||
+@@ -2954,7 +2955,8 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
+ 		if (++sqp->s_cur >= sqp->s_size)
+ 			sqp->s_cur = 0;
+ 	}
+-	spin_unlock_irqrestore(&sqp->s_lock, flags);
++	spin_unlock(&sqp->s_lock);
++	spin_unlock_irqrestore(&sqp->r_lock, flags);
+ 
+ 	if (!qp) {
+ 		send_status = loopback_qp_drop(rvp, sqp);
+@@ -3123,13 +3125,12 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
+ 
+ send_comp:
+ 	spin_unlock_irqrestore(&qp->r_lock, flags);
+-	spin_lock_irqsave(&sqp->s_lock, flags);
++	spin_lock_irqsave(&sqp->r_lock, flags);
++	spin_lock(&sqp->s_lock);
+ 	rvp->n_loop_pkts++;
+ flush_send:
+ 	sqp->s_rnr_retry = sqp->s_rnr_retry_cnt;
+-	spin_lock(&sqp->r_lock);
+ 	rvt_send_complete(sqp, wqe, send_status);
+-	spin_unlock(&sqp->r_lock);
+ 	if (local_ops) {
+ 		atomic_dec(&sqp->local_ops_pending);
+ 		local_ops = 0;
+@@ -3152,7 +3153,8 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
+ 	if (sqp->s_rnr_retry_cnt < 7)
+ 		sqp->s_rnr_retry--;
+ 	spin_unlock_irqrestore(&qp->r_lock, flags);
+-	spin_lock_irqsave(&sqp->s_lock, flags);
++	spin_lock_irqsave(&sqp->r_lock, flags);
++	spin_lock(&sqp->s_lock);
+ 	if (!(ib_rvt_state_ops[sqp->state] & RVT_PROCESS_RECV_OK))
+ 		goto clr_busy;
+ 	rvt_add_rnr_timer(sqp, qp->r_min_rnr_timer <<
+@@ -3182,19 +3184,17 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
+ serr:
+ 	spin_unlock_irqrestore(&qp->r_lock, flags);
+ serr_no_r_lock:
+-	spin_lock_irqsave(&sqp->s_lock, flags);
+-	spin_lock(&sqp->r_lock);
++	spin_lock_irqsave(&sqp->r_lock, flags);
++	spin_lock(&sqp->s_lock);
+ 	rvt_send_complete(sqp, wqe, send_status);
+-	spin_unlock(&sqp->r_lock);
+ 	if (sqp->ibqp.qp_type == IB_QPT_RC) {
+ 		int lastwqe;
+ 
+-		spin_lock(&sqp->r_lock);
+ 		lastwqe = rvt_error_qp(sqp, IB_WC_WR_FLUSH_ERR);
+-		spin_unlock(&sqp->r_lock);
+ 
+ 		sqp->s_flags &= ~RVT_S_BUSY;
+-		spin_unlock_irqrestore(&sqp->s_lock, flags);
++		spin_unlock(&sqp->s_lock);
++		spin_unlock_irqrestore(&sqp->r_lock, flags);
+ 		if (lastwqe) {
+ 			struct ib_event ev;
+ 
+@@ -3208,7 +3208,8 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
+ clr_busy:
+ 	sqp->s_flags &= ~RVT_S_BUSY;
+ unlock:
+-	spin_unlock_irqrestore(&sqp->s_lock, flags);
++	spin_unlock(&sqp->s_lock);
++	spin_unlock_irqrestore(&sqp->r_lock, flags);
+ done:
+ 	rcu_read_unlock();
+ }
+-- 
+2.53.0
 
