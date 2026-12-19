@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797706867;
-	b=ISNvZD9zqCMByC+BH96E0DYeEED1zGfpmkF0Bg8DO0j4/zPEu4RXLVueuPBKChd6GlFL
-	 12pkOcCQKJxl+vlw89NIvYi1jv1Wua3rjXpl2Nn6y4cctniaXTYfxI49P65N2y0IR63Mc
-	 czDrSjvdq0aVXDm3qEYTwdfh1xbvzUHoXhT1nv9/2LFQ1GIV6ZIWCZlH1I1Kng69iJYVl
-	 nnHNOGlQV7OoXKTYE+KnpF43jOTU4du7vTqrhvYFDEPAaWkj6fbTWcrsVox/JXaBdY9Oa
-	 qBytMkC6ejTsyM2hqU4nITejnWl1jiwrKGIp5jGcaEmjpZrCwB7ELNQ93ubP6BybgFg==
+	t=1797706869;
+	b=u51eb1s5YOU9KrQ/eB7Na0Rqifj+71s/SVisEC1Ztw4QveaYZXAduacfjVuuIvhOKj4m
+	 k7sOv6oTPU7X6FxK348+J1czf1ZXXB4Cwho0NIyHUCocomNawjRz2NotP8hLvOKrVWpTN
+	 Q4IqYpFOhux+A+AZMZc4e46uV48VrhvlZHRMO+Gioupl8FmNLRgnT79ljEjtmvxPKw6xn
+	 JDm9+sxkkcVpYXcnkQdx/YsCSVtGwxfDPr2/uHKPQdYGmSsQBLIQJZiCUuFk0sBny8sWl
+	 N6JXLKKo9r4//7uovgMsW8yf1i4WnjJQnM53QP1IYxRBe+ipJHOnBJPL2xCdQVYoMeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797706867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797706869;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Vg5JpgK8E10mynHdyhGd39TiqoV0O8MS4ZvwfqkSw84=;
-	b=NnJJvlIlUE1V492zohI4uFVygfGlLAKsTEgSLtpCKGwnVL6HC/3R1/XmWOgG575yc8A1
-	 /oQ8iedN1D8H65axsE6iDUbyvrmRZ/NMACLLjZJLnk38bMm/YxUrOEc7gUX8R6k6/UJPB
-	 zDAzAGT1NQsZndv6snnn+paEpLXE5lMOETglF+v8vLwffKTcwKBujoffLzDMWJnr00vA0
-	 RseNhVCC2GNNiUlw+Vc3d2BHfggKvulhCDD2qcuZr0MrlHNLDsVc+DOOs8vgQlkOi+N8e
-	 xMhyjS2ThzLWSQz5ci0ElftDMt2yo2AvKmlypex8hA4coRsgnpQs3AweYNs6TNEPFkw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZCLwaJPEgwakLJUsSG4SYLXZTmHpJXOWuImVCmODhYQ=;
+	b=IkGhv7EtePp9E6z7AGraOpqmRprxscrKld2PB03R9oS67Mew4OH0txReeA5G5VFxulbJ
+	 4vz9dHLWGFaatBFfaLWdln1dOiO0yfj0FDYeEmWkfZ11BIreIXBKkRuQMFBfzDRuxIWSS
+	 pPUmEq0/xgz0lDcgQgRLkrIOCFhnEpZLisE8Xj9+0RRouXMKMFyb2bcxA7fz9lAf/8CcB
+	 HOU+yjygU3c5wSn9SB0By5lSoQQeSisVMJDA634j67AwofmSNXZonYOVXYbMyNgL3n8PU
+	 vuobzNm6noQXwNGbU0tIt8bVnT9vbNXTsuE4XEAiImg3zoMMAndxiYWkiZAsgNeTt1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tasoulas.net;
 	spf=none smtp.mailfrom=tasoulas.net;
-	dkim=pass header.d=tasoulas-net.20260707.gappssmtp.com header.i=@tasoulas-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jDkm4bk6;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=tasoulas-net.20260707.gappssmtp.com header.i=@tasoulas-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cB+Yds9B;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756F2606A32F
-	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 19:01:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 756F2606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221EB606A32F
+	for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 19:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 221EB606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tasoulas.net
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tasoulas.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tasoulas-net.20260707.gappssmtp.com header.i=@tasoulas-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jDkm4bk6
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a358881793so1927145f8f.0
-        for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 11:01:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tasoulas-net.20260707.gappssmtp.com header.i=@tasoulas-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cB+Yds9B
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so204611f8f.3
+        for <linux-rdma@vger.kernel.org>; Sat, 19 Dec 2026 11:01:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tasoulas-net.20260707.gappssmtp.com; s=20260707; t=1797706866; x=1798311666; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Vg5JpgK8E10mynHdyhGd39TiqoV0O8MS4ZvwfqkSw84=;
-        b=jDkm4bk62eILAuCZj44C3ATQF2SIuD79dnrTmIiH++gnT9GefUzi796HcfpUo918eu
-         yuIPTD6Vxoar/AL/DC9BLDpMw4EeaWAHcBmh0+z1JOHAb0qnEwwQcF7QbH0bNPYamAsb
-         gnY4NnqaDxVOOTZAmJtOM/dhkFeerItq9WmyS916INgoW7KpeqlPKGibAXXhdGIcTL0O
-         UCBpria5knUSwQ39Ui3ELo8OTG8aKdTimrVMcSL1bZzcYd1ofUk8mlaMyES4CzTlWQCl
-         yo02x5XtARMr/csf7O+aUGE2SJp+U44GGX/XNLhFFK18Fx6p6n6pWyltTCvIYnUw36ud
-         5FEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797706866; x=1798311666;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=tasoulas-net.20260707.gappssmtp.com; s=20260707; t=1797706867; x=1798311667; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Vg5JpgK8E10mynHdyhGd39TiqoV0O8MS4ZvwfqkSw84=;
-        b=ID1YYDmJ6SBF/rGCZI4/0Od6kjkfx4/3XQq051dhFcCy2g+V9Tlvgt73RGfdb9a/a4
-         xghJMqH2qMm7QlMLnWqWs2LWDyb5DOa8pCcrDQKhtM1QY2LHwITbDngXGwnke4HoXvl6
-         7uUKMIYRm1fysMr6fZjpsfwBayvy9ECwJrLhLjp9Ex8IbtZ1HWkP19qb3lErrPx1sU/q
-         8GP43lqrEm4FXQyMAkV5MRDPWVPkI2g+bl75FHN/L0pNcB+sFaFDAEgpM3F2A+GEfEaN
-         0iAsqAkK/nG6Qq6QZz9B0pCth+65yRaNCtstz8JedMRd2RZyXEUwUxusYFTKae+lYNS5
-         nxPg==
-X-Gm-Message-State: AB4q+uEGCAc6Uc5N2OWW20jjjs4OQmPEyKxm6P9OTFddRZoUd0WjyPDf
-	pzv3TYIVLZpX81+UIw5Nc1n+K/0v9se5xxvyUSaxvASk+hGfXjf2mMSjJfKz5T9V949nXebVepV
-	T+yDOb2Jobkn4
-X-Gm-Gg: AZFdTZfh32aC0RSPRgh6irWnn+lp3tZxd5IvR81odMYLUPZi9bubJNibctnPoxbH8fi
-	kl0ggoL1Vb/kNM8nyRylMfdti0g7ThGudR+mbJKpn1AZmjN6UvzxpZtYss7nnN50LNzAxCs1BXs
-	TRKn+m+KjPq7AFwf3CzVKEdy01KWc7U5JaGrGdlq0d1NEYp1RpGoHZi2D+EjMAIj4ZwJFIS+3fF
-	Zfg9vj715gXdvzyMsn+DnN8zWIx4LUkDagPBIYLwmxuvD70QZz3qZRCzTnI36xYFTRd/HeKU25V
-	R1nxM4UxnbUCqFDV7RiA1+boukIenFdQGNYl8SS0DPpPg7bWbPxyMLZq+2NPhZLDXwFJitpcrSC
-	1dvfnRsbCkczrbxLp8b59ILHyS6+TMneL0vHfb+SWAs9R1G+LuC0mIkYeHOj6Jz5HnXtEl8Baye
-	l0ZzXI5RrB8kKZzflCYx3hjYA/HsImzbvifwmTlChp51x74ZF2HWNg8zyUE+HPTqRILcXs2l3uk
-	LxB5x1TXLCMzndsRIUXHROwjtI+6Z3t99JBveJ4ix2I3RzCzmWqGafzCB8ppqZZUbR0kkuF1MoQ
-	EH40MO2lC6/l3+cq1w0bUInPKftj/+/B4D0eD/vcYgyR0nDLIEWo4gjEoLQXVpVpdpGI8ZSzncj
-	tu0UQjJo=
-X-Received: by 2002:a05:6000:451a:20b0:4a2:ee0f:4fa3 with SMTP id ffacd0b85a97d-4eede9a0cf7mr3352233f8f.8.1797706865278;
-        Sat, 19 Dec 2026 11:01:05 -0800 (PST)
+        bh=ZCLwaJPEgwakLJUsSG4SYLXZTmHpJXOWuImVCmODhYQ=;
+        b=cB+Yds9BEPNOruaVfrgjitJmbRGHaXDruFkBwuVgnizz5EYPF3JsvsnTcS6XXKwRtx
+         b0Gr3AX6Gmdqy37nHZ01IYSnVnCn4LqAqhldNLQp1d46gPYWi+eChEqsGZtlIo+3czTd
+         uxlawB7x+XbVt9hmi/l567mqw7Aazwf5POaM+IO7DHRCu/qsf5VbMotoQ53kw4PWfvAT
+         xMvRyMEdbpvSeFpzYLL3Zaoxhv5WGWW+Uu9gCn7aeYx2Sc/nd1aUujgRKd6E9H/5NKE+
+         335iOakiZPCeEka3NxLeA+fStnzsWVTZWVIEUOJ+8tO46+t+E/MK+NqxHyoy0wvr/fb0
+         yKFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797706867; x=1798311667;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZCLwaJPEgwakLJUsSG4SYLXZTmHpJXOWuImVCmODhYQ=;
+        b=Mn1o6ONRhteYBkvazElBMUcjpsfZuEeSqyax9DlQrnNHSasjYL83haCgHS6/47shC4
+         xnrf3PJb82ynQJGXNmo9MIePNQauXj278n0GQ0whG4KVckQTWFvp8YrU5V3uiqcJaavK
+         PBUaZr7VG3UFNWvqYigcN+zi2Ywf68eicTJR65zpTFVbGYfpo+uKOI0iOHsPYO+fxwNI
+         BVXOLpfl+oFqPB18w2vjqicln5kYILwG56t4JTfEVxp02zUkD45XGekL6TUKs3Vt+wnI
+         NbFKAtP+PP2+E2FR3D23Bzp3Hs8iVVRcjZmhjIpmFUT0eSt1DUAoRMVy4cBYVuJA70BJ
+         MUow==
+X-Gm-Message-State: AB4q+uG4YUW5BNWqQeXkwbXAChsx2Clq2P8QRkXJF0fWstpwgwz8e47i
+	fuA3FJRHhWZNqM5BT6HjBWKcnEGfI+l/sFH9K+dD5Elyq0geCWv7YynwttyS57oyauX+1J6MXhR
+	YF97mvPCbdc5w
+X-Gm-Gg: AZFdTZe8ujiiWGD+kr8dgi3PFiLJJ/j9B5UYlcTKn+YrpfDrSw772djTI/TQMyxmHaY
+	qbZymneicNy2AZsuPgrAkHF3Zqdl0QG6C02eWK7/sWW3RGlbwC6ShjniJ212I/vm6X0TutxxQbK
+	Wk+2bMH5KaDyV/80+ocLeeTFUnoqjNgndU3pDF4oAJKlDT+QJNqnQjxxA4iEt/Fq3rbitdM6w6w
+	1qIpYKNrl81sjLHzQSxcutYKF7cu4WeFhi913i/I9MxtuK7XK04rAB8JzyrXdQSevPIVitp7tHY
+	n/F7XGfE4ry3d8NddbbBYLoOuxX+LPqhOBJHUrkdQWgRNCsfnnLzu4kMyT2P/e0s3Ft7qhk4+5E
+	ujEXA3zPIQ4Cxi1kgah7dWJeVviJyM0OTLFGn67cIq6nopcdhEemlZosWZyKwlLE2mY4Zz6WbOO
+	spm1LMSsTA11TzHuYykpk7VfBOccgD/OQglHk8FWYFYNTNkBQgnk7beS2H8dijT5ovUB5BUSePZ
+	XjoxE9c9hKnciTWRmmnrygir+TzTtu8b9dJDE+83Zhczt3xTNR0s9vjpxKf7qAXLZ4ja9So8kJb
+	2FWPBkG11+MBaazZ+JnPw7XE8Np5R5u9QyxH5LulJdNbg8S6xVR8Dp0tbLgcPA==
+X-Received: by 2002:a05:6000:2ad2:b0:48b:1296:52ec with SMTP id ffacd0b85a97d-4eee0f48117mr2713666f8f.18.1797706867560;
+        Sat, 19 Dec 2026 11:01:07 -0800 (PST)
 Received: from aurora.localdomain ([194.154.40.91])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4634bsm5881616f8f.19.2026.12.19.11.01.02
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4634bsm5881616f8f.19.2026.12.19.11.01.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 11:01:03 -0800 (PST)
+        Sat, 19 Dec 2026 11:01:06 -0800 (PST)
 From: Vangelis Tasoulas <vangelis@tasoulas.net>
 To: linux-rdma@vger.kernel.org
 Cc: zyjzyj2000@gmail.com,
@@ -86,10 +87,12 @@ Cc: zyjzyj2000@gmail.com,
 	vangelis@meta.com,
 	wguay@meta.com,
 	dagmoxnes@meta.com
-Subject: [PATCH 0/3] RDMA/rxe: Fix send-queue completion error statuses
-Date: Sat, 19 Dec 2026 21:00:30 +0200
-Message-ID: <20261219190033.1659786-1-vangelis@tasoulas.net>
+Subject: [PATCH 1/3] RDMA/rxe: Respect WC statuses when flushing SEND WQEs
+Date: Sat, 19 Dec 2026 21:00:31 +0200
+Message-ID: <20261219190033.1659786-2-vangelis@tasoulas.net>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219190033.1659786-1-vangelis@tasoulas.net>
+References: <20261219190033.1659786-1-vangelis@tasoulas.net>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -101,33 +104,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes three send-queue completion behaviors in rdma_rxe to
-match the IBTA spec 11.6.2 and Table 83.
+flush_send_wqe() completes every SEND WQE it drains with
+IB_WC_WR_FLUSH_ERR, including the WQE the error actually occurred
+in. By the time the flush runs, rxe_requester() has already
+given that WQE its own status but the flush overwrites it.
 
-The flush fix is a prerequisite for the two status fixes: the send-queue
-flush completed every drained WQE with IB_WC_WR_FLUSH_ERR, including the
-WQE the error occurred in, overwriting the status rxe_requester() had
-assigned it. It now keeps that WQE's own status and flushes only the WQEs
-behind it.
+The IBTA spec requires the work request in which a send-queue error
+occurred to be completed with that error, and only the requests
+behind it to flush with IB_WC_WR_FLUSH_ERR (IBTA spec 11.6.2,
+Table 83, C10-142). Keep the status of the first WQE in flush order
+that carries one, and flush the rest.
 
-With that in place: return -EFAULT for an invalid MR lookup in
-copy_data(), so the request path completes the work request with a
-Local Protection Error (IB_WC_LOC_PROT_ERR) instead of a
-Local QP Operation Error (IB_WC_LOC_QP_OP_ERR); and complete a SEND whose
-data segments sum past the port's maximum message size with a
-Local Length Error (IB_WC_LOC_LEN_ERR), which rxe_requester() previously
-did not detect.
+Tested in this patch series: a verbs test that posts
+a failing SEND WQE (bad LKEY) followed by a second good SEND WQE, now
+sees the failing WQE complete with the status (IB_WC_LOC_PROT_ERR) the
+request path gave it rather than IB_WC_WR_FLUSH_ERR, and the QP moves
+to the error state. The second SEND WQE is flushed with the expected
+IB_WC_WR_FLUSH_ERR status.
 
-Vangelis Tasoulas (3):
-  RDMA/rxe: Respect WC statuses when flushing SEND WQEs
-  RDMA/rxe: Return -EFAULT for an invalid MR lookup in copy_data()
-  RDMA/rxe: Complete over-length SENDs with IB_WC_LOC_LEN_ERR
-
+Signed-off-by: Vangelis Tasoulas <vangelis@tasoulas.net>
+---
  drivers/infiniband/sw/rxe/rxe_comp.c | 25 ++++++++++++++++++++-----
- drivers/infiniband/sw/rxe/rxe_mr.c   |  9 +++++++--
- drivers/infiniband/sw/rxe/rxe_req.c  | 12 ++++++++++++
- 3 files changed, 39 insertions(+), 7 deletions(-)
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
+diff --git a/drivers/infiniband/sw/rxe/rxe_comp.c b/drivers/infiniband/sw/rxe/rxe_comp.c
+index 2021e7301c8a..744baa315439 100644
+--- a/drivers/infiniband/sw/rxe/rxe_comp.c
++++ b/drivers/infiniband/sw/rxe/rxe_comp.c
+@@ -623,8 +623,9 @@ static void drain_resp_pkts(struct rxe_qp *qp)
+ 	}
+ }
+ 
+-/* complete send wqe with flush error */
+-static int flush_send_wqe(struct rxe_qp *qp, struct rxe_send_wqe *wqe)
++/* complete a send wqe during the QP error flush with the given status */
++static int flush_send_wqe(struct rxe_qp *qp, struct rxe_send_wqe *wqe,
++			  enum ib_wc_status status)
+ {
+ 	struct rxe_cqe cqe = {};
+ 	struct ib_wc *wc = &cqe.ibwc;
+@@ -633,11 +634,11 @@ static int flush_send_wqe(struct rxe_qp *qp, struct rxe_send_wqe *wqe)
+ 
+ 	if (qp->is_user) {
+ 		uwc->wr_id = wqe->wr.wr_id;
+-		uwc->status = IB_WC_WR_FLUSH_ERR;
++		uwc->status = status;
+ 		uwc->qp_num = qp->ibqp.qp_num;
+ 	} else {
+ 		wc->wr_id = wqe->wr.wr_id;
+-		wc->status = IB_WC_WR_FLUSH_ERR;
++		wc->status = status;
+ 		wc->qp = &qp->ibqp;
+ 	}
+ 
+@@ -664,7 +665,21 @@ static void flush_send_queue(struct rxe_qp *qp, bool notify)
+ 
+ 	while ((wqe = queue_head(q, q->type))) {
+ 		if (notify) {
+-			err = flush_send_wqe(qp, wqe);
++			enum ib_wc_status status = IB_WC_WR_FLUSH_ERR;
++
++			/* The wqe the error occurred in keeps the status
++			 * the requester wrote it; the wqes behind it flush
++			 * with IB_WC_WR_FLUSH_ERR (IBTA spec 11.6.2, Table 83).
++			 * Only the requester sets wqe_state_error, and only
++			 * after writing the status, so status is trusted
++			 * only when state is wqe_state_error.
++			 */
++			if (wqe->state == wqe_state_error &&
++			    wqe->status != IB_WC_SUCCESS) {
++				status = wqe->status;
++			}
++
++			err = flush_send_wqe(qp, wqe, status);
+ 			if (err)
+ 				notify = 0;
+ 		}
 -- 
 2.43.0
 
