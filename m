@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685476;
-	b=AiNlZJqIEai3Mmv5GGE5jxHCj1bv0G4pA09ySakvkAN7lGFS9xbhjpft2fdcP2Ga9YpT
-	 fGIQlq7zNzeaqkZv9rJuvZqSBqImiN9HEc3astUtV2ZZxje7so0Qb8g2KkPJnITHV88VE
-	 l4q0BPJkc4J/FyNvJDhTakOtitlNQzajmwVah9U7ROt+6GdGhiLohaWJGhELIUucCslk9
-	 pGR+LyWIl4h1SDOAiOQulRTrzXXgMHVs04ooR55CadGxKjWMqfxYVd4RID3v5UetJDPA5
-	 xIBJUdhXJGFfa5gnPnuXPEpgg9iz9Je8zwBXSkzANnl3+9kOGjjtbHQCxgRMS1XrYtg==
+	t=1797685554;
+	b=MpCYu5VY6Zi9Atu9ti5mO8Pzm+/nctXNggS32KssvDSguTJsXMVlqh5V0S8vxGA8jTSo
+	 R4iV717cvPMIk206JbnUDXFsquFxg/rcjZBHVzRUdYzpewUvlfyby6+fsxvIJKpS+OPpd
+	 7M7py5fVzUesWd20FAZ3MCIWDOz69JjxcjXuU/ZHNRg8CzekSBTZ8W1Kb7+wTsWD/MLzR
+	 odtIqMWM/3f6LlK10zE6m/hC74Tx4lF/2lF49HyKH3693Dsb8a89h/5GosCrMAyYL9O50
+	 /pZx1j9sPdWuNuOk9gNH4Ccut2aUUrKVhiSheDI/2xfScTnJufB4V7ySEbE4MxIh/ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=HOBmMrcj6ZiYLD3oOB67WP3juZ7a+37IZ5qT2vamxeU=;
-	b=vGp3Nr44ovT2015qsuCiY5Nc3C2je4moKTI59kysmLctpT572aY4Dog6G1CM+Od0Lh5F
-	 hNh9isWOEkDOogBxg45o+zW5QpGaxD/2bvEUFOQN8q41Hys1gXOv5erWid5VT2ybvpiKD
-	 reXmkJENEX+hexMLoY+E+7yIHFcf4LMkdn1eUiwuQ+OnnE2tj6PRlSSMwklpZn2/QzmwR
-	 t40Z3uPB5zK0Wfr6Boj46HkQjyIUobIlYaC1+pyRl1dmLdOSxXwWSlCjIxvdJyX09RB7O
-	 cKeRoY+BBz8wzdz2IWK8xyALnSaUECD6GnmMlOYGxSf5BYChNTG4lHK4CipzwMhw1ng==
+	bh=ExI8lIChA+fjL61lOIrGSg/MSeQ7dR0lJwBByhu2mtI=;
+	b=CcS8FqeoU3xJe7bpev4loQe9VAssK9W82DfUOCskb7hpUFNZlrq3pinYmceB1i4/pVoW
+	 63Nt6fNihmqKRjeUeXPRsvXjW2edZ/x7fnAeQCeWoV67ixB4V1pwMMnNxI4GH+V9foeXP
+	 0bIeA3WjewrapfoKk+IQfCb07HzGsP5jUV/2HKWFz9wOvXE77irAiVzFKGThnlRlaGs80
+	 +KNqzBnT/vUMMnHRoSk8hYAWFqo1cWkH/ZwUVS1P/c07BHfhOQKACoU1wYrrpDRjd6QkR
+	 09OKFcYOZCWfi2KvdIwsl0V7FMBjO74wZFJgDjFqa5798SvNCKjYbTuIaOuIBqKe8ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoFJ2lkO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSrIzHv7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138BE606A32F;
-	Sat, 19 Dec 2026 13:04:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B5C606A332;
+	Sat, 19 Dec 2026 13:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoFJ2lkO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44E511F000D9;
-	Sat, 19 Dec 2026 13:04:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSrIzHv7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1665F1F000DD;
+	Sat, 19 Dec 2026 13:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797685475;
-	bh=HOBmMrcj6ZiYLD3oOB67WP3juZ7a+37IZ5qT2vamxeU=;
+	s=k20260515; t=1797685554;
+	bh=ExI8lIChA+fjL61lOIrGSg/MSeQ7dR0lJwBByhu2mtI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IoFJ2lkOqCY86BGD2OXhf9kXOXZdz98pN/zmxaeGUXP+3kj3fFLDScvKqHgqk0+2+
-	 ZnQCXgP7hIQs9Yr+I9lSKMRNnf2X+cA9uDuz3UP0Si40tD7ODiHKL3DIaUFLZXmzha
-	 x/eTuH+MOmWCijgmschnlBEaCVNLB1lTHspwPdfq2gaB85rAp1hy9htO8awopimxwt
-	 u/ryMzHM0vT1KNK34SUn9PMtT+NrLeXV2+Ml/TUujlVUjGN48bD83biyckrVEx8qZo
-	 W4Uab/cLBaHm3/v5ePZPR8u/tmiPQU/XvpjwBPUEhznoeTYXUTYlMjeFZBWXla/3Pd
-	 xDDkRF5QQJnbg==
+	b=bSrIzHv7bVosij0v78HEec6J3ublYibR9PxBco6SBsTV9cxUKAYALwZ1eWtczTYyL
+	 hmGNiG+4hdjRnRkVBG/p9w9OtqmWBSzfuenGjK81gXdWgQE+e2hQ6bVxyWyvxjOqs8
+	 at7HEPxq5fVWb5iQWOPCkrFvHo4VgAFXds6eqb69q0eeVWl87kpAASyn3ajk+cZWkD
+	 TTAwG7prePD9lMv8nZKGq0HJiL0QV+6/XptzDIkgSOaTUBOx8QzzJo5ziLzOcBa/sG
+	 zQ8JFiTwD6QC68/719Kx9zEMMSNCq1GWVXjvKyt61cu2DeqNUnRPpHLreM1BhD4Ihe
+	 /h8XlK0IgDNEw==
 From: Christian Brauner <brauner@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -56,20 +56,18 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	bpf@vger.kernel.org,
 	linux-mm@kvack.org,
 	"Jens Axboe" <axboe@kernel.dk>,
-	=?utf-8?b?QWhlbGVuaWEgWmllbWlhxYRza2E=?= <nabijaczleweli@nabijaczleweli.xyz>,
-	"Kir Kolyshkin" <kolyshkin@gmail.com>,
 	"Heiko Carstens" <hca@linux.ibm.com>,
 	"Vasily Gorbik" <gor@linux.ibm.com>,
 	"Alexander Gordeev" <agordeev@linux.ibm.com>,
 	"Christian Borntraeger" <borntraeger@linux.ibm.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	"Eugenio Perez" <eperezma@redhat.com>
-Subject: Re: [PATCH RFC 33/83] splice: read into the private pipe when filling a pipe from a file
-Date: Sat, 19 Dec 2026 14:04:25 +0100
-Message-ID: <20261219-krabben-geknackt-epochal-2285517035a6@brauner>
+Subject: Re: [PATCH RFC 36/83] pipe: let a consumer claim the buffers at the tail
+Date: Sat, 19 Dec 2026 14:05:44 +0100
+Message-ID: <20261219-tauwetter-basen-strapazen-a419bcb94d6f@brauner>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-278577@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-33-363587629cf2@kernel.org> <sashiko-outbox-278577@kernel.org>
+In-Reply-To: <sashiko-outbox-278591@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-36-363587629cf2@kernel.org> <sashiko-outbox-278591@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -79,30 +77,36 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=940; i=brauner@kernel.org; h=from:subject:message-id; bh=HOBmMrcj6ZiYLD3oOB67WP3juZ7a+37IZ5qT2vamxeU=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoDaruO+kK0j/06KJhKgytz+yYplA2YC/phVH okyNTxht+yJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaA2gAKCRCOsFbVPuyx LeNxD/9jd9gnSIihx++hiVpvwvkEXAYkbuh6rECTXgSnab2rVy9URKKMpBrZoqzAKDV3HJ7sljS LuxIg4htMERDKrtTr5Y0Tm1lsepUpjiM6wrgKlDmfzRNqud7bZIKAGoO6apvOmE09TY4FBwb6qG kF4BC9fORPrH6pzX6GSX/6aiofFpqQ+nryorMFFTGIQ4Y+d01HRrt2TvMxDZ9kUBC1X+sFLF2+S tPUyzxWnZEXLCLWQZokR0ZNu/eQIChJNjrVysx1xXLAZbZpslpgk3q3EPC8OEVFgjjwXxUDp6wk e+C8cWV8CY4OE09lroo0DoN328DaTZQM40UOBnRf1eCbm5mJUe2/W8J+YSD/oQU3bu8F2tIyHX2 GN5aA+g2/+4uAm91c7Qp69hwbQA3SwCSwpHnJCLOyL4YMBGjpuQqP8qArE2pUYIoIY21KrOSrKx Kmvzid5M5AZLsO3lS1KDVB6MedmgpU6SoZxK3jm3/+zCopTHRKnD4OHjw8WzLuX836g6tSxx3xk ug/4PQFKVtSSq+3JXh3aczAPihW8lv1V944t3Rmf2Tv31VT+oRsLL+CqyzXwlhO4DzK6ilxaitL c1jPYJWGK7cwAJp93D2SORsEEX4nIScqGrm/rzSDScEKqL9+OH3Yfvg9ip5LL1I8hSdpmuQ89+M vi2WMCoyfDh
- WNgg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=990; i=brauner@kernel.org; h=from:subject:message-id; bh=ExI8lIChA+fjL61lOIrGSg/MSeQ7dR0lJwBByhu2mtI=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoEphiqAl19tEZaTuOjtKE3dOXmCF3msQKIFD 7rlU0Zz4luJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaBKQAKCRCOsFbVPuyx LYEyD/4zRX976WnIYcEHxq5UUtAdfw1NNG770ez+xujEKDYcCNeY+KZKBlh0bediOzu/GMFxttc ViRO37ybkb2ihiRJfdiW42BfHKFsFPiGT1h+KxbMwR6O6B5T2Ms8hxP/dJC2PLiFc/idO5IjygJ RcMgunTsE6lIsaCV0C7+NDFJqgVQbAy+29ohWYP0dMaLsNC6/bRDCKOkkgZnxUSFjBY/I0ET3fB PGBz/NlRuqYESJ/2TcOs4dim96AJvCwvmP03xnFh7batHtiCePsfz14zKoFP9hmjZmPtdbAqd2Q 2BQVfdLB0w/GCCeVpQiCKdn09nawWEPvPAsOBHVeF5/ZrprOSw3228VoWr/M6wQs5aC6AsjU+Yj k7YlVFS/bwNf7ifsifaoloWM9Z4d8lFWTcXvU0sIE1yKSLqS1XSjLzEU+IiH6/zahfysUYUwDaV o2wqfusQU3bom9ZoUgyYBCOux72qkDPcQs/f9Y0fTJ54tBwo0hCt89e40HMgkGI87s4xP2IK9Np Xzvgm9T/QmY3GxdtdgMVEMknWJ5yPPF9JqYGCV5ETO4Tzg2GCDNzgHIlcVFKqrHg5eGEKK0BtPL NWw4DKuhkcsP9gHdTSEplWvj2V/MsAFDeZXUBcRd/WMsfYZujxDQe0yzGXMph3IGH1YFi+ONjbf fqpf513p8qx
+ GQUA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 07:49:53PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Does splice_read_slots() under-reserve slots for /dev/fuse scatter-gather
-> direct I/O writes?
+On Fri, Dec 18, 2026 at 07:55:41PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Can the unconditional set_bit(PIPE_CLAIM_WAITERS, &pipe->flags) bounce a
+> hot cacheline during an active claim?
 
-_Maybe_, for /dev/fuse the number of buffers doesn't follow from len. It could
-use all free slots of the pipe like on mainline. But I hate this FUSE codepath
-with a passion and it should be git rm -rfed.
+That only happens while the tail is claimed and the numbers with 256
+readers look fine.
 
-> [Severity: High]
-> Can the PIPE_HOLD_BUFS (256-slot) cap in __pipe_reserve() break splice()
-> from /dev/fuse on pipes enlarged via F_SETPIPE_SZ?
+> [Severity: Low]
+> Can latching PIPE_WAKE_SIGIO here deliver a spurious SIGIO on an empty
+> pipe?
 
-Indeed. Good catch! /dev/fuse fails instead of returning a short count
-so it can't be capped either. Same fix as above.
+Yes, but SIGIO doesn't mean that there's data. Another reader can always
+take it first.
 
 > [Severity: Medium]
-> Will setting PIPE_NOSPACE right before pipe_end_reserve() unconditionally
-> take wr_wait.lock on every short splice when opipe is not full?
+> Does multiplexing claim waiters onto pipe->rd_wait cause O(N) spinlock
+> scans and spurious wakeups while a claim is held?
 
-Intentional. That wakeup is the EPOLLOUT edge an EPOLLET caller needs
-after a short count.
+Yes, while a claim is held. Nothing is lost.
+
+> [Severity: Medium]
+> Is setting wake_next_reader = true after pipe_wait_unclaimed() redundant
+> with __pipe_unlock_wake()?
+
+No. If the next claim waiter is served __pipe_unlock_wake() doesn't wake
+anyone else on rd_wait. So an exclusive reader that waits for data needs
+this wakeup.
