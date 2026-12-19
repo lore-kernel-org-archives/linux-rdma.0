@@ -1,52 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711332;
-	b=qfpVXz/P9ymoGOpHYZoIjK3onOWEUUinkgJ3sH/c4Hnpgc473ezGpl6LmXT773uzC65i
-	 R+hylcPdtMcukCq2WKI8R5aeQjt2tLIBPlNNPJWlyMiJaheB6bcRzoBksQReyDe7Srbti
-	 ngBH1M7g8fOoUmWi1K8hNdUhXCue28XfIbAUfD1G5eD/+LhMNb6+Ye3M63BqwOclgqy3c
-	 r3meAfS1e6Nb+q3S/owwgYcO9GMlVvWHFSvrKSl+IgOofsMWRjUIZGOILEwTmzkwfJOFw
-	 YvLhTdDVjMe9t1pJgn1GgPsl23Lqm64FRioSVtMfYA7q+Ho+nNBskb/OTAwoZUOV04g==
+	t=1797717008;
+	b=3Cu97qGui6eA1SVGEhVHuMx9agbcRuJM6yAfyV6PjSRKXF94oowJ4ym2UcsRMa2Sl2F2
+	 6LMm+UO/uloAteOjCVq8DHOEp4AfvGeF36jkPEZiP26yZRaYrncxu0032OojXRLblEFYj
+	 6Q9WWe/scorB+tpBwINx4j5UWenswNuvHYBmPGoQHznZHb81vCwXmSexFcu0Y0x2VhwZC
+	 5Sijw41w7xiTiG/8k4UT0WMIdU67HLv44Ns6dVoBTqAk180V3/4fAr6npm4SiOpLnz4yJ
+	 nwxp6hijoArXAy16Y9QkxgR0qDRJTDOefi5LncYlAKOsbI9/QNnLZgtNcZ5INBll3QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711332;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WNSLkZbUGtl3hX+v3Eiwna+855xiOEttLzWKYsa9KZc=;
-	b=Hc3b1YFXtYfGbrPurtgUfK4WacRxNYbSHr6axzDxzVmiznOoryB/V2ElG7wx/kAbINuc
-	 xuoKXEbGZdO0mv9957i51uEqH8sGoKOO5Qf7N3kfBcL0O7LKxu2COmTnszLCYmNulFsj9
-	 ZJ+5LrQA44X1KZBSyqTbPRrr/HHCTVkaqnu0hk1CaARlyU6zBGgOYqORjd2TEvbuLjOkg
-	 1F6dU2ripHE1y/cbLosALiwMETosF3OCh4al/uoEGDCDsSryzgkMzZ2ypd6M/5CqYJU41
-	 7k40I2oDloDRbBRi4JxlUEV8inPqfbMedBVvUzVxKSOZOKt7B3nI6VlI1GqyhJrtMQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797717008;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=qYZBPQAJZBwBh/x6kXPETSofsZ8SnjwNJZoLubQOzo0=;
+	b=RGoFy2if0/G7a955dbfU+lJQzjI5FpPHTJv0s1EwQR88MM5xabh8jDY9YsWmgeWMV8/6
+	 GqWD6i08MQyQG8VfOTHWOcIzPRBTeB6Lf6mmZc6n54pvqDU8DI1ve2sv8VFo0nTwL+uQ+
+	 n9cwvxneBvnI+vbf3eVB+PEiQVbYOanwLnTQGO72okbCpf8c67d0ChVB3jcfbjeN4idz4
+	 UieQFPeMzLvnGKHIi+oDCrn9MNWaf5CdCOyo7IJdx75T5CQeVr+bjO1Ams6Hn+KGu4vYI
+	 F2hjSfal1ZPQt6l/shM4NljU7Dw1aSLCmYpldDpf6dVmo3c5l6YcYBBY0XUvXq6wZcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MewtgzyS;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+GmA2gD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A122606A32F;
-	Sat, 19 Dec 2026 20:15:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A122606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00A5606A32F;
+	Sat, 19 Dec 2026 21:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MewtgzyS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797711330; bh=+QSBibsMcbFpU8eIRMZr4+oqRRUswSr9WpytPQrZm1c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=MewtgzySA5WMNIZuEYpRdeHF4Urr4bGbqQlHBjMv0jAu6FoYfJL3zPNTiUApUUO7L
-	 Zs1jatUunmUDEb2Voy4/ZWrbv/LGKEv06XtLX8OZJGWD5Z7qfZjpm4lCLHAL9s9stz
-	 yaSvrJdbMNI4H8QZfTyfdi/m2AWOSrj7soB3vzw4VM4v+RiY3tOGT1BpA6fnejvgz7
-	 Z8RBwb2nKNFyJ2Gc7kRefK8JCvONQrP2Z5AfVTX0LiQunSfIiMT2ctDRaVtIwWWCZj
-	 Qjsc1vwt5DMA8OVCT22xK+H/JpNYKZ6N56gNLOYCLDSu9/bm2VlpRBgTk1nD5m3FSi
-	 T3PwtEPF8lH0A==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 1231F44C0A4B;
-	Sat, 19 Dec 2026 21:15:29 +0100 (CET)
-Message-ID: <36b51d52-1f80-4e7a-af14-80e623f264d0@corp.free.fr>
-Date: Sat, 19 Dec 2026 21:15:28 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+GmA2gD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF521F000D9;
+	Sat, 19 Dec 2026 21:50:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797717007;
+	bh=qYZBPQAJZBwBh/x6kXPETSofsZ8SnjwNJZoLubQOzo0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=I+GmA2gDUZMMZ44yQ1RBSNHw5NuDwOseD8vt0AmnX4Kgf5Jjoz/DY675nk/CD6wER
+	 tXyGL13t8EVCC2NBGWrCuKyxFMXKA3a8Z7ebH9JsfEF1N6VZSPoXJTIdClufBsY1ME
+	 oKnLzbh0MM58L/7MBb7GQ6pAHMGlb63G32JSrVgkU0BvegRc0wk2T9t3ak50+iXswQ
+	 yhw20cp0OgjjT4k30wKYevbxPnYEkVvyR24yd9zshIvbFmFc7G6io7IoCw8y6sm9LU
+	 22zni2toCaIRc8/EKoFRYhipZszE26ThsxKgiWoTk5t7ozBtQKdQn6WaU9siMMpH+F
+	 Bw85pGzf/zGow==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FBB739D237B;
+	Sat, 19 Dec 2026 21:50:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -56,39 +53,54 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 2/7] net/mlx5e: TC, offload RX queue mapping
- in NIC flows
-Content-Language: en-US
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261217100953.1155893-1-acassen@corp.free.fr>
- <20261217100953.1155893-3-acassen@corp.free.fr>
- <aadc51cf-0d61-4e7e-81f1-377b27e73733@nvidia.com>
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <aadc51cf-0d61-4e7e-81f1-377b27e73733@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next V2 0/2] net/mlx5: Add controller number to SF and
+ VF
+ phys_port_name
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179771700625.2488735.6603020133425725591.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 21:50:06 +0000
+References: <20261215085734.835083-1-tariqt@nvidia.com>
+In-Reply-To: <20261215085734.835083-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, cjubran@nvidia.com, cmi@nvidia.com, cratiu@nvidia.com,
+ gal@nvidia.com, kees+treewide@kernel.org, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@nvidia.com,
+ ohartoov@nvidia.com, parav@nvidia.com, saeedm@nvidia.com, shayd@nvidia.com
 
-On 12/18/26 2:27 PM, Jianbo Liu wrote:
-> What if we have "action skbedit mark 1 drop" before "action skbedit 
-> queue_mapping 1"? And if queue_mapping follows a CT action, how do we 
-> guarantee the packet is delivered to the requested queue on a CT miss?
+Hello:
+
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Tue, 15 Dec 2026 10:57:32 +0200 you wrote:
+> Hi,
 > 
-> So, how about restrict queue_mapping to a single action for now? We can 
-> relax it later if needed.
-agreed, more simple.
+> This series by Chris adds the controller number to the phys_port_name of
+> SF and VF representors on the non-master PCI link of a BlueField-4
+> Socket-Direct topology.
+> 
+> Today the controller number is omitted from phys_port_name when it is 0.
+> In a BlueField-4 Socket-Direct topology there are two PCI links under a
+> single eswitch, and they have duplicate function numbers (pf num) and
+> SF/VF numbers. As a result, SFs/VFs on the two links end up with the
+> same phys_port_name, for example pf0sf0 on both, and cannot be told
+> apart.
+> 
+> [...]
 
-pw-bot: cr
+Here is the summary with links:
+  - [net-next,V2,1/2] net/mlx5: SF, Pass pfnum through the SF hardware-table allocation path
+    https://git.kernel.org/netdev/net-next/c/2a736be426a1
+  - [net-next,V2,2/2] net/mlx5: Add controller number for SF and ECVF phys_port_name
+    https://git.kernel.org/netdev/net-next/c/9ce951ae7a63
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
