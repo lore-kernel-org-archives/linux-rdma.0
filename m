@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638899;
-	b=gaWLxhCIhZ/1wZx691SI6CaU3+pTLjSeiNsGKZAAlUUWDvihPHRAA654AK5+JSukFSn1
-	 JSKkP9bF6zjD5RWIALgEtBOC7TC+ETaOB+WLJr4jl4lm2/GhE+q3W9eAMs+JVwlv5vu1v
-	 GjcYyB+gCngXHkwHfSejo5T5HRPgl5K1prbJjUgoYfq1HNjtT+dwwUq496k2lVWakY4NF
-	 PKNXmClpsdnfEKTe/rzRGVBgLltoUgE7r8ro9qhFCB3YdDvVwEaviRsQC0HUcPLNUPIQQ
-	 kqPxivdWQR6ZbKsOq/lGdSPatXPxUGgFrn/WayIMoASnZNRRYwf/JisqPOMkM9aiUsA==
+	t=1797640392;
+	b=iywbI0uRxn06w+VsnnHiAznJFh9AHE2dc2roLxHcBf3n8fGhrGM9/VUPym7nkpre37SA
+	 rlshntbvGezffBqQEVeZz69Xn/1vhTKYdmmDwBo8gVDQjLt5RIA4ZSNpRtyt31+68xNkk
+	 X7jYcBVzxaN/2hIIPplQywYpwHuVv90VEtt4mqJ3Rgv/8HRxhPnvgjaxUesxWlGmW83BY
+	 OKFYh7lgUOJ7cVh193dQDNi5I3AlV68pXwvJvzaVTorJAL0jW72ObRk2tUI8+Ut2yfF3n
+	 /ISe5CcxLo+OZMacyEUvz9NfpIaNLHtRrKAws39/Prlp6znxe8oOEQDg6UoNW17E9+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797640392;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xKdau+3vlHGcHC2qfBMf0ksYRIuAUj3bUcH//0L3O3w=;
-	b=cXH+M95S5lXlepXwxpuHJykRw1pVSCNO85k8BSfgmaU+WrAJXhKGXFvC4BTtnof6h5yV
-	 kl0X4x0QOFxLDq7455c66Y2w0t2mOgAxrc/0eKT5j3KL0GxaoBv8IUBh3IIiz4c9PT/2T
-	 +NP0u7UuHl6VJ+6zW1zPH2tKUN7ovwFLek5hTUz0yTLjCHiXd15UQdUWpTxa49o3aE2kH
-	 40pVwzaCoeGRthSkcmNuVC+P6MPKxsd9mV8DzIwzSbH2F7MMya71TSgSsoNJEpDSuziNA
-	 JNK1b6HWcR93Jc0FU1OD9LOsMVXtH3JtCzs/XwYA92kVeq3vPGCHzFDInogt6BL0cig==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=f8ZyW9a+9KsQcwxgYlgC9xwcY432Pd2Exr/TYlZ/Jhs=;
+	b=gPpe9vf9nXpqioBlHqltPkTyTCOj3vtQ5CpT/zlEI3/MWPw5K6XTTrMbu/gskkSJhJRH
+	 PnSy2O8gvIVJc7o0rx+pVlRpxfkJwYYuFh+D06LcGOJrjhdnWpwp18B2Uw6O/0LyWmcyt
+	 lZUQpHprbSODMuqMAftAxHM6jTtuWaF8n/9ml/6w8RZ6RiCLBNkasGnvIPWY4HfW0phQ6
+	 /d9dfu+diun12QohXHpp8axTlj4fSewHzsdDEixJJyJM+tOVlWUkgw72flGdxx6hYaaMa
+	 idkq0cKy+Px56iFkSvXEHTUJPOKQTQ0zYacYVfAepI0hBZZLV0O2Yt+tprhsebLHMZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6D29Str;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFgXaqqe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0867606A32D;
-	Sat, 19 Dec 2026 00:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17024606A32D;
+	Sat, 19 Dec 2026 00:33:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6D29Str
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF341F000D9;
-	Sat, 19 Dec 2026 00:08:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFgXaqqe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269341F000D9;
+	Sat, 19 Dec 2026 00:33:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797638899;
-	bh=xKdau+3vlHGcHC2qfBMf0ksYRIuAUj3bUcH//0L3O3w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i6D29StrMGB7rLTpSrUNZ0CafiQ8Nn4avPBNzj3xxH9ziEHFQvLG6OduzqUOEmcYN
-	 LhR6YHWEPefB4fHD4qtSiH38kWSIDtL6WgI9n+9JeIEU+4AnyNYNaHEv7+WmrNJcp+
-	 9bHWqkwNBIB7azBGOlTCqtYefj26LGSGP5fpWeeFrDpg/+XTSSpEAPwarKMGm+vaLj
-	 6GWNc+QN6ClJkm/SuKmgeLG1xd0CFgZV8827oF3t7cK6wnf+PSuCn6JolPaLUCLoW5
-	 b7i1aiOKRwupN+cuNE5U+gnp9hJf7a5HYoWQI17ykAwzlvGm8BBy6vvb5RbjZw3pcI
-	 gilYrfPK7yUMQ==
-Date: Fri, 18 Dec 2026 19:08:17 -0500
-From: Hamza Mahfooz <hamza@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>, netdev-bot+sashiko@kernel.org,
-	hamzamahfooz@linux.microsoft.com, netdev@vger.kernel.org,
-	haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-	pabeni@redhat.com, weh@microsoft.com, kotaranov@microsoft.com,
-	horms@kernel.org, linux-hyperv@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload support
-Message-ID: <032ddd4e-b7be-4ee4-8a98-0aa678c7b22d-hamza@kernel.org>
-References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
- <179633972649.3146.6197822221634880833@kernel.org>
- <axLEffyjtC1WK3H3@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
- <willemb.26f7b5c35a3c1@google.com>
- <5a5c8ab8-a2d2-46dc-90d4-7609b2526e25-hamza@kernel.org>
- <20261218155153.7ffb7eec@kernel.org>
+	s=k20260515; t=1797640391;
+	bh=f8ZyW9a+9KsQcwxgYlgC9xwcY432Pd2Exr/TYlZ/Jhs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=GFgXaqqec5vLe3PUIIVpi1Rj4/CeLdqAAMtGkgYQjoS7GqWwHdfGPtTT41DEKB2u1
+	 9mPtkjLyRLiJ0qg2pxYrpGQxOeOVckt534qFFS1NfzpDSe2KlNNF4PCdcFHRBY7ofh
+	 KwXdHjDZeHEBdiFcJ6MnufSKt4q07eM4TFY3x5c1tkl1ks8/3fS6az2hm+mZMvjas8
+	 UfdVUUCivAzIa1RGvC3Qeiex4eSDLmeY+oxKZMtwffHE1qlyssrY7STRDix3zhST70
+	 wb934s03zkCqC5H4UmfRmn2YNx76BlvP7rm0mHKTap7MBnTXpvJW0j2EuiqH5jAGhS
+	 o/jiEDlKctXHQ==
+Date: Fri, 18 Dec 2026 16:33:10 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Andrew
+ Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Dragos Tatulea <dtatulea@nvidia.com>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Stanislav Fomichev
+ <sdf@fomichev.me>, linux-rdma@vger.kernel.org
+Subject: Re: [PATCH net 0/2] net/mlx5e: Count frags freed by XDP on every
+ path
+Message-ID: <20261218163310.3f1e2778@kernel.org>
+In-Reply-To: <20261210192746.3190572-1-bjorn@kernel.org>
+References: <20261210192746.3190572-1-bjorn@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -66,22 +66,31 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218155153.7ffb7eec@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 03:51:53PM -0800, Jakub Kicinski wrote:
-> On Fri, 18 Dec 2026 17:49:47 -0500 Hamza Mahfooz wrote:
-> > The prerequisite fix is in the net tree now (i.e. commit 288e79bb9b33
-> > ("net: mana: use software GSO for skbs that the hardware can't segment")).
-> > 
-> > Hamza
-> > 
-> > pw-bot: new
-> 
-> Not how it works. You need to repost, and in this case after new year
-> once net-next is open again.
-> 
+On Thu, 10 Dec 2026 20:27:40 +0100 Bj=C3=B6rn T=C3=B6pel wrote:
+> An XDP program that frees frags of a multi-buffer packet, with
+> bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), and then drops the
+> packet or passes it without frags, makes mlx5 drain one page reference
+> too many. This is a sibling of the bug that Dragos fixed for transmit,
+> redirect and pass with frags left, in
+>=20
+>   commit db25c42c2e1f ("net/mlx5e: RX, Fix XDP multi-buf frag counting fo=
+r striding RQ")
+>   commit a6413e6f6c9d ("net/mlx5e: RX, Fix XDP multi-buf frag counting fo=
+r legacy RQ")
+>=20
+> Patch 1 fixes the remaining cases for the striding RQ, patch 2 for the
+> legacy RQ.
+>=20
+> On the legacy RQ the warning comes from NAPI, once per packet. On a
+> host with a serial console, a burst of them stalled RCU into a panic.
+>=20
+> Both were reproduced and tested on ConnectX-7, at MTU 5000, with a
+> program per case, on both RQ types.
 
-Fair enough, was just trying to avoid churn, didn't even realize that
-net-next was closed.
+
+Could you check/ask you argent to figure out why the XDP ksfts=20
+do not cover this? Pretty sure we had a case for trimming
+frags off because it's a common source of bugs..
