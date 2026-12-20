@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.250
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777530;
-	b=P9kxCwoSTpxcdUyOq1vlcj71BBg3lqZmx2op3acVRief/NbAKYIpspBXMEPnPpqsMlpL
-	 AGGY9P4snryhY9vAR58T965KDbL+Zi7HYhqTNB6MZON9r3od7r/W75Aeu9qUMjGrNmPc4
-	 mRxHocqEVCepqW1e4uOcfjtp9W39upVISL13SIQLY0L1gdPHfN3jbAjI2yFMwxj82LYyD
-	 /IMgiJL7kWayLwQyXUR+sUaIoZeX2cdRxqE6DflZMzcyY6rIvLiVwvVj1xFAsPZgLkF+x
-	 VNf8uNToZr8vvaxK8bnS3uvN1z4n62gElQgT+xHj9LAjT5/8iWqegLDjP46yDyQypGw==
+	t=1797777536;
+	b=OLSBbnaUabU8t/FykAjDk3qrKuCUFe5QT73rz5239ALedqw9C3DadO7mYCstnYD0wsV/
+	 QlPpOyI3Y/EKVBvCXUjv5Zpi3zzhfHUm5DEHmjz/HiNC3D8yqmg22UHWzWMNv8svgtKgO
+	 6L7q2ZNd/grNGBqlDMzyQoS3pxZfe8aj4ynfTpR1GYWbGHwhchwM19ssXsIyDJlL/X6qX
+	 s+FU/A/PzMx9WhNk/A4YQCyNT5uQnJF+xLGnoDIMsnztYQwev4gep1cdFkKuJNB8aGJTy
+	 MmtUOIPu1gf0xiB78VQU3e6fAmy6TQNnUwhnPSwYFOhqzG7OLnrIE4xN1dXP3tdOAfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777536;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:X-Launchpad-Message-Rationale:
 	 X-Launchpad-Message-For:X-Launchpad-Notification-Type:
@@ -15,47 +15,47 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Launchpad-Build-Component:X-Launchpad-Build-Arch:
 	 X-Creator-Recipient:X-Launchpad-PPA:To:From:Subject:Message-Id:Date:
 	 Reply-To:Sender:Errors-To:Precedence:X-Generated-By:X-Launchpad-Hash;
-	bh=h+S8JKYjEOHr4fy5TDIA82oNs30WRgrlz+LXujTG3+Q=;
-	b=bNsK0y+KHrbtqyKjLwU08ew/NqoJYA+nUj3yz6YRVHCgJaR4ncZJnf4A/UZqn5NcpU5t
-	 1nnmBs/EuY2vs32XdP8tSoO/EgPcJD5JgppHe9fLWhf92pCDVzzFpZ46AL+pe6ZMJlxNS
-	 8V90He8NiICubv0AEWka4LTCJrvhW5/CoIJKyPn6hjMLtvAulJEn7/NIOuTH88zW96PVC
-	 7EnudQlT9ZGDl3bphdac5nv8i55E38V+Y0TmUTezSt8uWjt9AcaSiWTw7ZDx7saeR8Ke/
-	 /tboQn97yIb3URsT2MM6mLueozz3Yj9AB4arkCEc3yXcO6hWx7IMBIrnisNbVb5+LBA==
+	bh=3NmlpsHUPFtoh3L2muIrGaEc/vWFzyRfQ7+X7Qfm1tI=;
+	b=ao+v0FNcyJXAX9MzJa6nDHt8Rg2uOKECebPaCmFivhHPJoMfWo9N4AEtMS7u/R4cUHag
+	 /ugZhpH2ipNrUnuTgiOqmciUSc7in0R2MKh8s0R23dRdurna06tmN7/InJzgflzfgdtLa
+	 RqTpiruVpOcvkX5XT90d/lVpBaNoijH/HGDDtQgU3Qv7JnX8Ofq9IFH/bjdmgltgKQFF1
+	 0u/qcnW4WnKbalUfPuEcuGB6i5XjwZ1+tlBVCccb8xvOLDAH67Y4aRaEXSQiUmU8KBTnk
+	 28ugQ8cVu/4g95h8zTaE6CoH3Qb/38Q7/1aV4kzn6bBR1B7i3S/NY6QYDtuAfuXoi/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=launchpad.net;
 	spf=pass smtp.mailfrom=launchpad.net;
-	dkim=pass header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=mt7t8ZNR;
-	arc=none smtp.remote-ip=185.125.188.251
-Received: from smtp-relay-services-1.canonical.com (smtp-relay-services-1.canonical.com [185.125.188.251])
+	dkim=pass header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=cdCcjPTS;
+	arc=none smtp.remote-ip=185.125.188.250
+Received: from smtp-relay-services-0.canonical.com (smtp-relay-services-0.canonical.com [185.125.188.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C946606A31A
-	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 14:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C946606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E6F606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 14:38:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00E6F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=launchpad.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=launchpad.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=mt7t8ZNR
+	dkim=pass (2048-bit key) header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=cdCcjPTS
 Received: from juju-98d295-prod-launchpad-51.localdomain (unknown [10.131.215.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-relay-services-1.canonical.com (Postfix) with ESMTPSA id 627B13F4D1
+	by smtp-relay-services-0.canonical.com (Postfix) with ESMTPSA id 110C6401AB
 	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 14:38:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=launchpad.net;
 	s=20210803; t=1797777528;
-	bh=h+S8JKYjEOHr4fy5TDIA82oNs30WRgrlz+LXujTG3+Q=;
+	bh=3NmlpsHUPFtoh3L2muIrGaEc/vWFzyRfQ7+X7Qfm1tI=;
 	h=Content-Type:MIME-Version:To:From:Subject:Message-Id:Date:
 	 Reply-To;
-	b=mt7t8ZNRZizMYWaqQyP3aeWsXQrnfsQRCUFwMM7UXmQw+wLDc903WTuY5gq0QMOZw
-	 KM94OmmfBiVYAGgp1jM0hyHqiej4jVKdhkkAWoK39E9fKsPvciOA8ddg16gL91q3nz
-	 N+POatVM3i1umgxeGK6xCdRx2ouNa1LBtaigXcCeFEwFi2EKpr1PXF6nPb64EX2NWl
-	 QzlmmqZ/0SGi54zNBEy2wW3uDUQmVS0PIE1qVW3PNxlh8l60fK4n9+qwoUP1tAb+sb
-	 ympWB8mHSNaP5aZiKn9V2+VsFkdp0XHdixvoV+5H/mxtPbfcCMRNHyZPJXXeE1rFko
-	 pTtQVvfNszJqg==
+	b=cdCcjPTSksaiuZhZuZG7aYsDUy4KUyDh8iMppHl+5j8NmrnKravFD6nzYMKymQ9Pj
+	 +VYC+vKIvPYGUNsNS6SGQJbrg82gcnSjhjL2LTIe3jrTgfjp3BU5C4z1wg41MstUWN
+	 +lZWJsWFtTwwwcbGG+kmTLwU3MgmO+OU0r5aOf5TdFj34Yj3hSmfpmIKbXZweWaqIb
+	 5XigDQp4rVRXhHDwpjs95V1zMAp8Ptfnk8uaJpw3eqQ5Kzgxy2sFAV7T9pjY2PLH9A
+	 Q/YaaBE3R4Yt0gxHl1H9JapBAj+GDSBIcLWobOH3obs9tIFdyndeqwWl9kYxR4oqYx
+	 rpsYFXSJzBHQw==
 Received: from [10.131.215.15] (localhost [127.0.0.1])
-	by juju-98d295-prod-launchpad-51.localdomain (Postfix) with ESMTP id 4D6BDBD894
+	by juju-98d295-prod-launchpad-51.localdomain (Postfix) with ESMTP id 02529BD894
 	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 14:38:48 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -79,28 +79,28 @@ X-Creator-Recipient: linux-rdma@vger.kernel.org
 X-Launchpad-PPA: linux-rdma-rdma-core-daily
 To: Linux RDMA <linux-rdma@vger.kernel.org>
 From: Launchpad Buildd System <noreply@launchpad.net>
-Subject: [Build #34736383] armhf build of rdma-core 67.0~202612201316+git8d7d5aab1~ubuntu18.04.1 in ubuntu bionic RELEASE [~linux-rdma/ubuntu/rdma-core-daily]
-Message-Id: <179777752828.345879.15870218953435642161.launchpad@juju-98d295-prod-launchpad-51>
-Date: Sun, 20 Dec 2026 14:38:48 -0000
+Subject: [Build #34736389] armhf build of rdma-core 67.0~202612201316+git8d7d5aab1~ubuntu20.04.1 in ubuntu focal RELEASE [~linux-rdma/ubuntu/rdma-core-daily]
+Message-Id: <179777752794.345879.6965610877912181214.launchpad@juju-98d295-prod-launchpad-51>
+Date: Sun, 20 Dec 2026 14:38:47 -0000
 Reply-To: Launchpad Buildd System <noreply@launchpad.net>
 Sender: noreply@launchpad.net
 Errors-To: noreply@launchpad.net
 Precedence: bulk
 X-Generated-By: Launchpad (canonical.com); Revision="44e4c115ebd285b1a699609fb573427d64593d81"; Instance="launchpad-buildd-manager"
-X-Launchpad-Hash: df63b36fb24ef92d724a545295961444cdda60f3
+X-Launchpad-Hash: ec6df55f81f0955dc62e2073c2a33a3a40528db9
 
 
  * Source Package: rdma-core
- * Version: 67.0~202612201316+git8d7d5aab1~ubuntu18.04.1
+ * Version: 67.0~202612201316+git8d7d5aab1~ubuntu20.04.1
  * Architecture: armhf
  * Archive: ~linux-rdma/ubuntu/rdma-core-daily
  * Component: main
  * State: Failed to build
  * Duration: 5 minutes
  * Build Log: https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-d=
-aily/+build/34736383/+files/buildlog_ubuntu-bionic-armhf.rdma-core_67.0~202=
-612201316+git8d7d5aab1~ubuntu18.04.1_BUILDING.txt.gz
- * Builder: https://launchpad.net/builders/bos03-arm64-106
+aily/+build/34736389/+files/buildlog_ubuntu-focal-armhf.rdma-core_67.0~2026=
+12201316+git8d7d5aab1~ubuntu20.04.1_BUILDING.txt.gz
+ * Builder: https://launchpad.net/builders/bos03-arm64-024
  * Source: not available
 
 
@@ -110,10 +110,10 @@ contact us by asking a question on Launchpad
 (https://answers.launchpad.net/launchpad/+addquestion).
 
 --=20
-armhf build of rdma-core 67.0~202612201316+git8d7d5aab1~ubuntu18.04.1 in ub=
-untu bionic RELEASE
+armhf build of rdma-core 67.0~202612201316+git8d7d5aab1~ubuntu20.04.1 in ub=
+untu focal RELEASE
 https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-daily/+build/34=
-736383
+736389
 
 You are receiving this email because you created this version of this
 package.
