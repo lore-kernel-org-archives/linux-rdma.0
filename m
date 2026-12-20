@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727506;
-	b=3ulUqJ7d1jv6xIWXMPaNFCE1QKZvwZvtnTEyjYUM7JstCPAtMZa6dcTIF0pbkt3TLgQ2
-	 vBHxJ59FnTMSFmPeNXe6cGdvye5kqaXrsNM9hzciByleJPVFmE1u1I8YVozAmiCWcigGD
-	 CNm9mr/rRnheKbz05NriQmPth9NNAUDq3erCTHFXE0VNLbD8r67TfeJmCQMVUA5pSWwHk
-	 y9cU5M+LZw9PhVIJb7YTRhlveTXq+Dvvx+2Bl9Lb3b7diFEFndhy1piTqUJnkimOsoI75
-	 7QM58pcts4XHKCjOEaUBi0+t3KPWm1cZocCcji44OdIB7t1ha4bbZNaSmr7Yq+dh3vQ==
+	t=1797727510;
+	b=FBy9m1Wpc/cc1j4VKBb5sB6FXB5FpUU4+6ky+3noTW4a4H+dqvlr3uY7hglayuShkp3M
+	 j+iCpIlbvp4dLFu2LFOCPdXj8SVQRFk7F/sKCbmgIQwsSWVf+GQrZdxmQDFQoT1CNOJ/0
+	 +rEhlVKQJG4EJFAdrqXr0hIMYG6SxvycQvtHPmeq6+nGXZtYbeBYHosE5hrxZ9+6cqnc/
+	 qw7dOghquyUTkW40RjqG/tkR+UElEKP/CeIGRGoNyxIHkwJjFyEELy/cS91Wq9mszYYCN
+	 cb/inGoxb0cfLbDvHPxgbP6D8IQIyXgRtF1MAZ0V41RSV4TG9Gt/B2XHDbt/06rjsrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727510;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2Exoq3I4D/Ek8R2TyNj+yNhAb1bOr5/8W4uW3GjEfpU=;
-	b=0FgxNX/gkrWUHZnIWcsKskYV5JuVUg27BwEpVQFhb4kpecLx8pvW8gVLIbo+J7fBXCV7
-	 y01aIgEfycONVUWzOY5gWJYcK9QrFHJYG6iiIz+FXnVPlhbs8Gbt4BHGNaeBzRptSUNzB
-	 1K8LbQKwAGwuhZPnlRkHgoF1eAi1xCFfEiW7wiLPc7RthkOY0Blv9EMpe8ODiiU5XnU2v
-	 xgqM/gDcOgNlKKrm0KwnQL75CUMgo/G5t6w9R3WAk+CbkCvOgF6dQBjs737t5HmdWtiYk
-	 4Ug1WH7QiMEnTk6WIGUb93zbzQG7wDLSjsEvwa+8pW+jujZXfYKo77/sT8DicX9L3qA==
+	bh=WsWg3tV8pvo1qnY8MLriAWmqPA4xi4YGz6KrL3aLuuM=;
+	b=Xg9PLqWLiG2gkzold0qtLdCbQzqfxjKPXpfBODdAU5AGrsUzzF4AOVplM0t4tzecs5kW
+	 lS7jGpwiI1RZ6MGkbJu34YJ67sX5wHV+sAdGD2bDI2qYGm/REx5sccgBpTNiIAGQFBhLJ
+	 t2njRhMGf65L+D9ySKzXxFh8JNCCJZaShord0gMTMPAjPrOSDvHjK0nP70Kh7QzAvITyL
+	 dwzyDqDXldJVafWa2ymTwq7s8KFuNSajkRvAayvwgSQbIYrSwVoy8gk2h2VC5yLuy/p2L
+	 OWv5X4OrdckiiXAVXtKJSJ5x+Q402cUnXza2w35YBf8iZPmeesbrcFA4SMv8oCMwX/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lj0rTS2X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIhkHN5K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA56606A334;
-	Sun, 20 Dec 2026 00:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7053E606A339;
+	Sun, 20 Dec 2026 00:45:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lj0rTS2X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 878C31F000D9;
-	Sun, 20 Dec 2026 00:45:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIhkHN5K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238E71F000DA;
+	Sun, 20 Dec 2026 00:45:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727506;
-	bh=2Exoq3I4D/Ek8R2TyNj+yNhAb1bOr5/8W4uW3GjEfpU=;
+	s=k20260515; t=1797727510;
+	bh=WsWg3tV8pvo1qnY8MLriAWmqPA4xi4YGz6KrL3aLuuM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Lj0rTS2XDpIwUoeWX89SFU+jkAQmzqzZf2hzO4uHbKQtwjM59V1zlZzEgD6uZpH9A
-	 JIMzcOucgGZ7FTr92oBGTJin8wICHiTDou6Gg0iOtl1AMja5Y8ZtBuHPX2kRRDQpCR
-	 UAffB1dQI3xjjORqRCcsEuUaBYx3Szz/U8E6naGeeG3AUbTiZPNfuggUJ4kt4VIKTr
-	 LhWaCNY9twrAULtntBdlxrIRODMRMVl6mMG38AX4k3p8XKAYkNpvvhVC8SUI3uGj7X
-	 gR7HieLF+eZB7EhVKautaI77rgseTIEddPeE4PAkqkDoRxn8o8vT5K951PJO9DIzyP
-	 +GK6mIJL2J12g==
-Subject: Re: [PATCH net-next v17 1/4] net: mana: track when the HWC has been
- handed to the PF
+	b=RIhkHN5KQgAgjrjN1WE+odf7K6I5nG5MfA6HP4+obzlybmsRdQMEDlvw5xSRmkfDk
+	 mpIGA/cPNYXGlD/lOzousz4wa3efqRVcRcRyoKu0dsdS0D11pYp7qbIES5CpW4mzPR
+	 7WeCLSFqoGiuSzxSIdjtvJDbvGQaqWEc8T8i84E0MTGyjVj1M/WY6XwZiZAp2SppXj
+	 GCZXm5MHrEGyHefEnZeaULdg4mRqtxJypflm6fB6TKz358anIy2s51Vb4Mdl6crZrp
+	 Mue73fa/zQ39R50AdUTrhFO7Z9XCC1F94/RHpQiTQCxpwIBiBQMPGt6W2DWAQjTUmR
+	 FsiQjcCiWBdrA==
+Subject:
+ Re: [PATCH net-next v17 3/4] net: mana: support concurrent HWC requests
 From: netdev-bot+sashiko@kernel.org
 To: weh@linux.microsoft.com
 Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
@@ -51,11 +51,11 @@ Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
  shradhagupta@linux.microsoft.com, horms@kernel.org, ernis@linux.microsoft.com,
  netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, weh@microsoft.com
-Date: Sun, 20 Dec 2026 00:45:05 +0000
-Message-ID: <179772750512.3147.10701443346520722981@kernel.org>
-In-Reply-To: <hwc-v17.47d894491436d81db492091cf21791e8.1@linux.microsoft.com>
-References: <hwc-v17.47d894491436d81db492091cf21791e8.1@linux.microsoft.com>
-X-sashiko-severity: Low
+Date: Sun, 20 Dec 2026 00:45:08 +0000
+Message-ID: <179772750869.3147.12933934920491274036@kernel.org>
+In-Reply-To: <hwc-v17.47d894491436d81db492091cf21791e8.3@linux.microsoft.com>
+References: <hwc-v17.47d894491436d81db492091cf21791e8.3@linux.microsoft.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -68,136 +68,278 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-- [Low] The patch fixes several defects in the MANA HWC code but carries
-  no Fixes: tags and no Cc: stable.
-- [Low] The new comment in mana_hwc_destroy_cq() (hw_channel.c) says the
-  EQ is destroyed before the CQ and comp_buf are freed "so EQ IRQ…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] A timed-out HWC message slot is now held indefinitely, and
+  only a late device reply can free it.
+- [Low] A device-supplied HWC timeout of 0 is now ignored, and the commit
+  message does not mention it.
+- [Low] mana_need_log() (drivers/net/ethernet/microsoft/mana/gdma_main.c)
+  suppresses an error only when err == -ETIMEDOUT and…
+- [Low] A device reset request is dropped while the HWC is live but not
+  yet published.
 
 --
 
-net: mana: track when the HWC has been handed to the PF
+net: mana: support concurrent HWC requests
 
-This patch has mana_smc_setup_hwc() report whether the PF may own the HWC
-and stores that in hwc->setup_active. Teardown now uses setup_active instead
-of gc->max_num_cqs to decide whether to send SMC_MSG_TYPE_DESTROY_HWC. The
-device-reported max_num_cqs and cq_id are staged until gc->cq_table is
-allocated and published, and teardown is reordered so the HWC EQ IRQ is
-deregistered and an RCU grace period runs before cq_table and the HWC
-queues are freed.
+This patch lets multiple callers submit HWC requests concurrently. It
+replaces the HWC semaphore with a FIFO waiter list on
+inflight_msg_res.lock and drains active senders during channel teardown.
+It also delays publishing gc->hwc.driver_data until the HWC test passes,
+and adds locked helpers for timeout cancel/update and max request size.
 
-> mana_hwc_destroy_channel() currently uses gc->max_num_cqs > 0 to decide
-> whether to send SMC_MSG_TYPE_DESTROY_HWC. That conflates PF ownership of
-> the HWC with whether the VF happened to receive the
-> HWC_INIT_DATA_MAX_NUM_CQS event: if establishing the HWC times out or
-> fails before that event arrives, the PF already owns the HWC buffers and
-> doorbells, yet teardown skips SMC_MSG_TYPE_DESTROY_HWC. Conversely, the
-> device-reported max_num_cqs and cq_id are written directly to live GDMA
-> state during IRQ handling before gc->cq_table is allocated.
+> diff --git a/drivers/net/ethernet/microsoft/mana/gdma_main.c b/drivers/net/ethernet/microsoft/mana/gdma_main.c
+> index 98a7511e5fac4..dac1ded811d19 100644
+> --- a/drivers/net/ethernet/microsoft/mana/gdma_main.c
+> +++ b/drivers/net/ethernet/microsoft/mana/gdma_main.c
+> @@ -145,6 +145,8 @@ int mana_gd_init_registers(struct gdma_context *gc)
+>  bool mana_need_log(struct gdma_context *gc, int err)
+>  {
+>  	struct hw_channel_context *hwc;
+> +	bool need_log = true;
+> +	unsigned long flags;
+>  
+>  	if (err != -ETIMEDOUT)
+>  		return true;
+> @@ -152,11 +154,13 @@ bool mana_need_log(struct gdma_context *gc, int err)
+>  	if (!gc)
+>  		return true;
+>  
+> +	spin_lock_irqsave(&gc->hwc_lock, flags);
+>  	hwc = gc->hwc.driver_data;
+> -	if (hwc && hwc->hwc_timeout == 0)
+> -		return false;
+> +	if (hwc && READ_ONCE(hwc->hwc_timeout) == 0)
+> +		need_log = false;
+> +	spin_unlock_irqrestore(&gc->hwc_lock, flags);
+>  
+> -	return true;
+> +	return need_log;
+>  }
+
+[Severity: Low]
+Does this log suppression rule still match the new teardown ordering?
+
+mana_need_log() returns false only for -ETIMEDOUT while
+gc->hwc.driver_data still points at an HWC with hwc_timeout == 0.
+mana_serv_reset()->mana_hwc_cancel_timeout() creates exactly that state.
+
+With this patch, mana_hwc_destroy_channel() clears gc->hwc.driver_data
+first. mana_hwc_stop_channel() then makes queued and in-flight senders
+return -ENODEV. That -ENODEV comes from mana_hwc_get_msg_index(), from the
+channel_up recheck in mana_hwc_send_request(), and from the
+ctx->error = -ENODEV completion. Any later caller gets -ENODEV from the new
+!hwc check in mana_gd_send_request().
+
+mana_need_log() always returns true for -ENODEV. It also returns true for
+-ETIMEDOUT once driver_data is NULL.
+
+Suppose a sender is still active during
+mana_serv_reset()->mana_gd_suspend()->mana_gd_cleanup(). Would callers
+such as mana_gd_destroy_dma_region() or mana_gd_test_eq_common() then
+print dev_err() lines during the reset that mana_hwc_cancel_timeout() is
+meant to keep quiet? This only affects log output.
 
 [ ... ]
 
-> Signed-off-by: Long Li <longli@microsoft.com>
-> Signed-off-by: Wei Hu <weh@microsoft.com>
-
-[Severity: Low]
-The commit message describes several bug fixes. Should it also carry
-Fixes: tags and Cc: stable?
-
-The gc->max_num_cqs > 0 gate that skips SMC_MSG_TYPE_DESTROY_HWC came from
-62ea8b77ed3b ("net: mana: Improve the HWC error handling").
-
-The write to gc->max_num_cqs from mana_hwc_init_event_handler() before
-gc->cq_table is allocated goes back to ca9c54d2d6a5 ("net: mana: Add a
-driver for Microsoft Azure Network Adapter (MANA)"). In that window,
-mana_gd_process_eqe() checks only cq_id >= gc->max_num_cqs before it
-indexes gc->cq_table[cq_id], and the table can still be NULL.
-
-The old teardown order in mana_hwc_destroy_channel() came from
-684603842b78 ("net: mana: Add support to process throttled EQEs"). That
-order frees txq, rxq and comp_buf while the HWC EQ is still on the GIC
-eq_list. During that time, mana_hwc_init_event_handler() can still write
-through hwc->rxq->gdma_wq and hwc->txq->gdma_wq.
-
-684603842b78 is tagged Cc: stable@vger.kernel.org. Without a Fixes: tag
-pointing at it, would stable trees that picked it up keep the old teardown
-order?
-
 > diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-> index fb9f38f65911c..dd77773a60d3c 100644
+> index aedb1dcba7db3..f4ef75a1eb371 100644
 > --- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
 > +++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
 
 [ ... ]
 
-> @@ -384,14 +384,19 @@ static void mana_hwc_comp_event(void *ctx, struct gdma_queue *q_self)
+> @@ -238,7 +374,15 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
 >  
->  static void mana_hwc_destroy_cq(struct gdma_context *gc, struct hwc_cq *hwc_cq)
->  {
-> -	kfree(hwc_cq->comp_buf);
-> -
->  	if (hwc_cq->gdma_cq)
-> -		mana_gd_destroy_queue(gc, hwc_cq->gdma_cq);
-> +		mana_gd_detach_cq(gc, hwc_cq->gdma_cq);
->  
-> +	/* Destroy the EQ before freeing the CQ and comp_buf so EQ IRQ
-> +	 * deregistration drains handlers referencing hwc_cq.
-> +	 */
->  	if (hwc_cq->gdma_eq)
->  		mana_gd_destroy_queue(gc, hwc_cq->gdma_eq);
+>  		switch (type) {
+>  		case HWC_DATA_CFG_HWC_TIMEOUT:
+> -			hwc->hwc_timeout = val;
+> +			if (val) {
+> +				struct gdma_resource *r =
+> +					&hwc->inflight_msg_res;
+> +				unsigned long flags;
+> +
+> +				spin_lock_irqsave(&r->lock, flags);
+> +				mana_hwc_update_timeout_locked(hwc, val);
+> +				spin_unlock_irqrestore(&r->lock, flags);
+> +			}
+>  			break;
 
 [Severity: Low]
-Is this comment accurate on the normal teardown path?
+Is it intended that a device-supplied timeout of 0 is now ignored?
 
-mana_hwc_destroy_channel() deregisters the EQ IRQ before it calls
-mana_hwc_destroy_cq():
+Before this patch, a HWC_DATA_CFG_HWC_TIMEOUT value of 0 was stored
+directly. mana_gd_verify_vf_version() also wrote a
+mana_gd_query_hwc_timeout() result of 0 straight into hwc->hwc_timeout.
 
-    if (hwc->cq && hwc->cq->gdma_eq)
-        synced = mana_gd_deregister_eq_irq(hwc->cq->gdma_eq);
-    ...
-    if (hwc->cq) {
-        mana_hwc_destroy_cq(gc, hwc->cq);
+Now the event handler skips val == 0. mana_hwc_set_timeout() also returns
+early:
 
-That call sets eq.msix_index to INVALID_PCI_MSIX_INDEX. When this function
-then goes through
-mana_gd_destroy_queue()->mana_gd_destroy_eq()->mana_gd_deregister_eq_irq(),
-it takes the new early return:
+	if (!timeout)
+		return false;
 
-    msix_index = queue->eq.msix_index;
-    if (msix_index == INVALID_PCI_MSIX_INDEX)
-        return false;
+On top of that, mana_hwc_update_timeout_locked() refuses every update once
+hwc_timeout is 0:
 
-So this call runs neither list_del_rcu() nor synchronize_rcu(). Freeing the
-CQ and comp_buf is safe only because the caller already waited for a grace
-period.
+	if (!old_timeout)
+		return false;
 
-At this commit, the drain the comment describes happens only on the
-mana_hwc_create_cq() error path.
-
-Later in the series, "net: mana: add dynamic HWC queue depth with reinit
-path" moves HWC EQ IRQ registration into mana_hwc_prepare_channel(). After
-that change the comment is never true. On the create_cq error path the IRQ
-is not registered yet, and on teardown mana_hwc_teardown_queues() has
-already deregistered it.
-
-Could the comment instead say that callers must deregister the EQ IRQ and
-wait for a grace period before calling this? A later change that relies on
-the current wording and moves the caller's deregistration could cause a
-use-after-free of hwc_cq.
-
-> +	if (hwc_cq->gdma_cq)
-> +		mana_gd_destroy_queue(gc, hwc_cq->gdma_cq);
-> +
-> +	kfree(hwc_cq->comp_buf);
->  	kfree(hwc_cq);
->  }
+The commit message only says mana_hwc_set_timeout() now reports whether it
+updated, "so callers do not log a spurious timeout update when the channel
+is absent or already cancelled". Could it also mention that a zero timeout
+from the device is now dropped, when that value used to put the channel
+into fail-fast mode?
 
 [ ... ]
+
+> @@ -862,96 +1107,134 @@ int mana_hwc_create_channel(struct gdma_context *gc)
+>  		goto out;
+>  	}
+>  
+> -	err = mana_hwc_establish_channel(gc, &q_depth_max, &max_req_msg_size,
+> -					 &max_resp_msg_size);
+> +	err = mana_hwc_establish_channel(gc, hwc, &q_depth_max,
+> +					 &max_req_msg_size, &max_resp_msg_size);
+>  	if (err) {
+>  		dev_err(hwc->dev, "Failed to establish HWC: %d\n", err);
+>  		goto out;
+>  	}
+>  
+> -	err = mana_hwc_test_channel(gc->hwc.driver_data,
+> -				    HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
+> +	err = mana_hwc_test_channel(hwc, HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
+>  				    max_req_msg_size, max_resp_msg_size);
+>  	if (err) {
+>  		dev_err(hwc->dev, "Failed to test HWC: %d\n", err);
+>  		goto out;
+>  	}
+>  
+> +	spin_lock_irqsave(&gc->hwc_lock, flags);
+> +	gd->driver_data = hwc;
+> +	spin_unlock_irqrestore(&gc->hwc_lock, flags);
+> +
+>  	return 0;
+
+[Severity: Low]
+What happens to a device reset request that arrives before this
+publication?
+
+The HWC EQ is live from mana_hwc_init_queues() and
+mana_hwc_establish_channel() onwards. gc->hwc.driver_data stays NULL until
+the test passes. GC_PROBE_SUCCEEDED may already be set, for example on
+mana_gd_resume()->mana_gd_setup(). In that case a GDMA_EQE_HWC_RESET_REQUEST
+or GDMA_EQE_HWC_FPGA_RECONFIG makes mana_gd_process_eqe() call
+mana_schedule_serv_work(). mana_serv_reset() then does:
+
+	if (!mana_hwc_cancel_timeout(gc)) {
+		dev_err(&pdev->dev, "MANA service: no HWC\n");
+		goto out;
+	}
+
+That path clears GC_IN_SERVICE and drops the reset request.
+
+Meanwhile nothing cancels the private HWC's mana_gd_test_eq_hwc() request.
+It waits the full HW_CHANNEL_WAIT_RESOURCE_TIMEOUT_MS before
+mana_gd_setup() fails. The resume path does not do the rescan that
+mana_serv_reset() would have done, so the device could stay down.
+
+The probe path defers this case through the GC_PROBE_SUCCEEDED handshake,
+but nothing defers it here. Later in the series the window gets longer,
+because the bootstrap build, rebuild and test all run before publication.
+
+[ ... ]
+
+> @@ -1037,9 +1332,14 @@ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
+>  		if (!ctx->responded) {
+>  			ctx->output_buf = NULL;
+>  			ctx->output_buflen = 0;
+> +			ctx->error = -ETIMEDOUT;
+>  			ctx->responded = true;
+> -			drop_resp = ctx->resp_pending;
+> -			ctx->resp_pending = false;
+> +			if (ctx->resp_pending)
+> +				hwc->abandoned_msgs++;
+> +			/* Reduce further waiting if HWC no response */
+> +			if (hwc->hwc_timeout > 1)
+> +				WRITE_ONCE(hwc->hwc_timeout, 1);
+> +			mana_hwc_wake_slot_waiters_locked(hwc);
+>  			timed_out = true;
+>  		}
+>  		spin_unlock_irqrestore(&r->lock, flags);
+> @@ -1050,13 +1350,6 @@ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
+>  					"Command 0x%x timed out: %u ms\n",
+>  					command, timeout);
+>  
+> -			/* Reduce further waiting if HWC no response */
+> -			if (READ_ONCE(hwc->hwc_timeout) > 1)
+> -				WRITE_ONCE(hwc->hwc_timeout, 1);
+> -
+> -			if (drop_resp)
+> -				hwc_ctx_put(hwc, ctx);
+> -
+>  			err = -ETIMEDOUT;
+>  			goto out;
+>  		}
+
+[Severity: Medium]
+Can this timed-out slot ever be reclaimed if the device never replies to
+this msg_id?
+
+resp_pending stays set and the response reference is not dropped. The
+final hwc_ctx_put() at out: only takes refcnt from 2 to 1, so the bitmap
+bit for msg_id stays set.
+
+Outside of full channel teardown, the only code that frees the slot is
+in mana_hwc_handle_resp():
+
+	} else if (ctx->error == -ETIMEDOUT) {
+		WARN_ON_ONCE(!hwc->abandoned_msgs);
+		if (hwc->abandoned_msgs)
+			hwc->abandoned_msgs--;
+	}
+
+That branch needs a late reply for this exact msg_id.
+
+At this commit HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH is 1, so the pool has a
+single slot. Depth 1 also remains the fallback after "net: mana: add
+dynamic HWC queue depth with reinit path" later in the series.
+
+If the reply never arrives, every later mana_hwc_get_msg_index() call
+queues and sees abandoned_msgs != 0. It waits msecs_to_jiffies(hwc_timeout),
+which is about 1 ms after the clamp above, and then returns -ETIMEDOUT:
+
+		if (timed_wait && !rem && hwc->abandoned_msgs) {
+			list_del_init(&waiter.list);
+			err = -ETIMEDOUT;
+			goto unlock;
+		}
+
+Wouldn't every mana/mana_ib control-path command then fail without being
+sent, including the destroy commands during teardown? That would last
+until a service reset or PM cycle rebuilds the channel. A later
+HWC_DATA_CFG_HWC_TIMEOUT reconfig can't help either, because no request can
+get a slot.
+
+The previous patch in the series, "net: mana: give each HWC message slot
+its own completion state", cleared resp_pending and called hwc_ctx_put()
+on timeout, which freed the slot. That carried the risk of a late reply
+matching a reused msg_id.
+
+The commit message says waiters "fail with -ETIMEDOUT if slots remain
+quarantined". It does not say that the timeout path no longer frees
+abandoned slots. Should there be a fallback for a reply that never
+arrives? For example, the driver could give up on the slot after some
+bound, or escalate to device recovery.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/hwc-v17.47d894491436d81db492091cf21791e8.0%40linux.microsoft.com
