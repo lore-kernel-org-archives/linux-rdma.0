@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797769770;
-	b=RBuICKN6vNild6X5PwcdJ0XER63bM2S6kOSXiWVHkfiXUSX9d7dS1PD5J3AfYfvN4aX4
-	 +acNc38y9IClZSpvHHfIZMslfDNypR73l7mJA5/Euxy3c5Sv0gt25NGAEeWh04VInrUc1
-	 iis+7BZ7dQ2r7J3KtkaaOW6D6Y8JaMLbsaxqGoaUhzhVmI5vvnMqV4qvkOAt1olLdpJ1l
-	 HYYJFHj39XJDYPW+07d8TDfVFKkSimud+o2nb1pgLoh53onc7AEDFVp7GkIeBCQdHCDib
-	 t3CK6SgmGdsAAYjHW/UiET5gBxHy33WrsUExRPNelty0RxO7rrlelU1tQTw5vKBvhPw==
+	b=OwAIG3c2G3/G3mPjZWCBcBwhwh4oOd/Q4GJJgj3aHoBQpJI/Opl/+TDT3b0mN75EzVgc
+	 LsOPix9HXgLpHjLmrvZyG5wQg/34+w+wj28J61vFjEVjCdv4lfgHRLAEsJ4mLLgCvqSOZ
+	 d3BHWyfouRPsGKoJRCevRkfJV35Mnd/ZQYZMu2n872G19goWo4ezR0aAzQSyDz3v2sUMh
+	 bqVyjakDN1VZYym6SQxXUWpDGeu/TBwlMvlVJwnUISac+WKwcme1PKQz4wfxyy91QaKHH
+	 k4AoJE00JslOIkZxe647U2nd3rYnDVQGQDQQ+o7c/yHkfU/KIvtIqpGyCpZrDRNqkVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797769770;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=bxVMOKml5YV6YDt6iBcbN37TJxte6Uhw7kL+XqxvXWA=;
-	b=WG4ioRhTgOVLCNnnEb5B3ALQ0jTwCOc3O6jhGODJyz/o64bg8I5GNBpnqF8E7BrTfxvJ
-	 eLtY5CqrJJHpMFox6Hx8WRdvZTitZNaSyK6y8ydE3K2I/mHXkkM1Cf7QdA9iR7lE2qe0Y
-	 +lYv8i7Td62YYx8QgqIp+8WtKZQPzS3S2jsOb/6yBSqmI4iSUNCliIlwgtAR1K5JRuMdG
-	 holmiC6uPTxYcAQLHaQy94iFf9PTn3QlW/OdJmiHRj0ARNGRv7nuEY/1u+hMQp63wE+xA
-	 x3T2/j3G1wShyNVbfeHuw5LjLJtGLEVjVhTDryurMULjQJv8DYEjhA9ay8Kw03bHzUQ==
+	bh=0jy5o8ovVqcbNVo1dTGLlal/2TWKtuy5dc+edOBTDDo=;
+	b=OqLvvNCMySJNzRvJbRG8sxzTmZU8IsVnX5Q7Tx4qujd28VmSefnLbUzaj3Np5JhwqmUv
+	 mvXa2iNwPIGVtn7mOSZeK0D0s57gpxxIPU0YeVbCQI1/KYg1KCa5ujBZv/tpWf/NJBNJb
+	 wZcGOvpjISx7/NklhAY/18dKA0eWTSzpZnB3HnWATgX80CpXRN1RtbGoyqtLOf2HdPZa6
+	 HTVfJNncXAafw9ms87NkadQj8qx4Y8xg8OFWD9aomrC8CEXTUtm/iwNpcwZuVQ2Z6wlNt
+	 d56DbmMeNzy4PapeHsG5hEdNDW641jcqN/aYIuP/cydgIGYAIFSSdQaJiy5S3b12lQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H746MtPO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JChixY9P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8F6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CF6606A332
 	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 12:29:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H746MtPO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D62C1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JChixY9P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F2271F000DA;
 	Sun, 20 Dec 2026 12:29:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797769770;
-	bh=bxVMOKml5YV6YDt6iBcbN37TJxte6Uhw7kL+XqxvXWA=;
+	bh=0jy5o8ovVqcbNVo1dTGLlal/2TWKtuy5dc+edOBTDDo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H746MtPO1lhTCYk4pgS7Zz+Weg2RdSOelwpWaEHK5+L9Jj81KFlcbou8ubyEAj5uc
-	 FCrn98A8PbZLwq83e2Mmq6PO7l5+wuSKzpnlBoHU6CKWh9LvJy/O3mXS+JOsjeeT5D
-	 LaNlrei/ft/EqCzx7tWQU+CL4B+WPrnKWkbApkkdZV+7X4vFTm0fBtSR8th9gp5aym
-	 FFOmOFXQoToxnHloXFJlcPOrxy96iZ2fWpQNTeyCh8HSnS2yWoqy3LDQ5mnjlUUta8
-	 ZRLR1hZgXXipFqxhhjEBQPQf9Pm0Ij7WV4IjwopQt6UiicbB+ulCHcTw3CvLvDXcha
-	 lf0WZ2tVrunZQ==
-Message-ID: <sashiko-outbox-280340@kernel.org>
+	b=JChixY9P7KQhoCoutCMwOymocGJSab4qq4baWdhn+qNOZ8j5PZ8/Tun+dT1Td2iK9
+	 APcC8njOsQGv5gWXvtXILqjU+x4IISWw3GrmRDDM7mf24bbMjue9aO9tlgWOqi8L0O
+	 bxopLHY0B5UnKz+ZSOjwlUba2FYdVe0eBgX4QC08eWQQtBttL+8jGlraA1+2/2244s
+	 90rBb2ZfZCKdCP2PlejuDYWYiNdLj1cr6MiTOArQIN7SEDczjTARB6w1Tx2AJFnHVw
+	 0o/yNlGDGPiVSoQsSbTPtsm30Pg2Fb+J4fCp3znNcVUvyEYYfl0VqyNRXR/nMq842P
+	 4ruelM9JCZQkw==
+Message-ID: <sashiko-outbox-280341@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] RDMA/erdma: fix PCI region leak on BAR mask mismatch
- in erdma_probe_dev()
+Subject: Re: [PATCH rdma-rc v2] RDMA/iwcm: Prevent re-entry in iw_cm_accept
+ and iw_cm_reject
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Maximiliano Hermitte" <davemadmaxxx@gmail.com>
+To: "Peiyang He" <peiyang_he@smail.nju.edu.cn>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261220122132.4030-1-davemadmaxxx@gmail.com>
-References: <20261220122132.4030-1-davemadmaxxx@gmail.com>
+In-Reply-To: <130365D408FB87E9+20261220121256.1723893-1-peiyang_he@smail.nju.edu.cn>
+References: <130365D408FB87E9+20261220121256.1723893-1-peiyang_he@smail.nju.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -60,24 +60,32 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 12:29:29 +0000
+Date: Sun, 20 Dec 2026 12:29:30 +0000
 
-> In erdma_probe_dev(), pci_request_selected_regions() is called before
-> validating that bars =3D=3D ERDMA_BAR_MASK. If pci_request_selected_regio=
-ns()
-> succeeds (err =3D=3D 0) while bars !=3D ERDMA_BAR_MASK, the function jump=
-s to
-> err_ib_device_release, bypassing pci_release_selected_regions() and
-> leaking the requested PCI memory regions.
+> iw_cm_accept() leaves cm_id_priv->state in IW_CM_STATE_CONN_RECV until
+> cm_conn_est_handler() asynchronously processes IW_CM_EVENT_ESTABLISHED,
+> and both iw_cm_accept() and iw_cm_reject() set IWCM_F_CONNECT_WAIT
+> before taking cm_id_priv->lock without checking whether an accept is
+> already in flight. A second iw_cm_accept() or a subsequent
+> iw_cm_reject() triggered from userspace (via ucma) before ESTABLISHED is
+> handled passes the state check and invokes the provider's iw_accept() or
+> iw_reject() on the already accepted connection. In siw, re-entering
+> siw_accept() or calling siw_reject() after the CEP has moved out of
+> SIW_EPSTATE_RECVD_MPAREQ drops two extra CEP references, causing
+> siw_qp_cm_drop() to free the CEP and then write cep->state, resulting in
+> a slab-use-after-free
+> (found by our research tool built on top of Syzkaller):
 >=20
-> Check bars !=3D ERDMA_BAR_MASK before calling pci_request_selected_region=
-s().
+>   BUG: KASAN: slab-use-after-free in siw_qp_cm_drop+0x589/0x630
+> [ ... ]
+> provider's iw_reject().
 >=20
-> Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
-> Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+> Fixes: 922a8e9fb2e0 ("RDMA: iWARP Connection Manager.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220122132.4030=
--1-davemadmaxxx@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/130365D408FB87E9+20=
+261220121256.1723893-1-peiyang_he@smail.nju.edu.cn?part=3D1
