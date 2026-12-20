@@ -1,56 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728017;
-	b=jbsidV9XZQdG4yJxN8cUOCau1cWD/MIzyo/vfUDss2MA4cUCrji4JxxTAJ2DO5+tWZUi
-	 6mM6OtRchWl3viIw/6ZCxMfpqfOGxzKZBwHh1i4PJ2RMRhImCJ/U21rWixdu4v7XywPuH
-	 hwYFx95IC239vXO5rI8/iQ63LNbt/Pen2AzosBvtBCqCgV8iecdHStx6ZLb8m4sPMvLFE
-	 OEuZ90RB4XxAEYfhKJJ5MKfPww1DbGqbKpdcIL/AkvLv9vqGA7NU+AmwHs5l8V+4rijDN
-	 Xb66EZVPZPl5LjcPCvPYW5EVUQTiDaxpb3nTqW4bT6IwKuUkSsaDhvjtmA+fNTO43MQ==
+	t=1797728167;
+	b=UJaXojwM3+0Jxm9/VY2BlVsprVWp7opHN8pcQkqW8DYcw4ikYi1p77s6v5hqxPX/wZpG
+	 FiSSZ14H7sp9pDCRKQnJ2uxK36hpjA+kR2QZ2YpYiWYrrRsAHAEZ2H/U2l4ne3ZflmBOj
+	 RS8AjwhopH6z5XDxwdXe8cuWJTjQuB746SNFFBXlXPTKtKAWaMdI2A0DkT8h3J/E1Kl3W
+	 1uALeom+g4Fn85E9K02yEtZGpddyf9dEIqnlhH2/zS2Da8ThpYxdRB0F/T9XR8tuXJuwn
+	 QxF21yWSwu5N66+iWnUuvv0H7EsM2qvkIP1QAWGjvi5OmTfWwDoacPgt5F3CCREwBGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728167;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9MF6B/WaYTywpI5U0a3odGyVtdJblhvzbDHmiNORxSo=;
-	b=pUBGnU7iwe7Rng6M6v36JB/6aJ9FErcUyzkNWpcB2CjYXY4qQm7JuZscUuOy6dUj/5ZF
-	 3ntoXgEq1bEYDyvbkBtrNjq4jhtWw2q5qQytoEkMExB0laRBogsBg2svF/29kaGTaFQKA
-	 ZyZ6b0w2QM4eLzXtUTBq4oKafNet0GvlAwoF5MEvqSQkAf0bWGLTjUhVPZLJncneBosEN
-	 0dA/olX2lpfRTJRxUjupTe+clbAn/hHajkpCUD5Ir1LZwACwVp+YPCATX3JUtl5GQoYw5
-	 2hsNFvK2Ajy0Leb/2wrRwiZlcW7XRMpRTl7Tv9M3Ps4LrT5Z7T8DCoAQEKGDZbAUJmg==
+	bh=AE1QITrjaPw92gwUkTEh8YMm9/nD5C3YCZkOAI+Z56U=;
+	b=5fs2Zuav90YHhg+r2TOPkwVC9/v4WlgB2URH4rSYdESbVPvqixBxybDU92K+FYvZ81Vo
+	 u6Z/ApY7XQrKu7Q9yinxtOrZjkYOmK0PshdSquKz8Pux6QcRCjEXHlAgIrVA9bIIen723
+	 xQuUS4j/BMjx922GURUN2fJKdmBCJAEfNCt5+8qoXmNkBy++qsQXtgxCITh4HA++sLi0m
+	 6w3/L2SbB+h+Hzj7+7ivY//uhHekxrZ4jxc4eFMuJ/ytkateTMMIQS7W8KNVeRB2DYRrM
+	 1aCjad2maWeg9BeEIpVg/NxXJEYgbjLIUqnEUXjX/vuNsZV3qSBK5XZTXijpdyslOSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHqVodAG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc673xNn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA25606A332;
-	Sun, 20 Dec 2026 00:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73282606A332;
+	Sun, 20 Dec 2026 00:56:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHqVodAG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90BF31F000DA;
-	Sun, 20 Dec 2026 00:53:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc673xNn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53EFC1F000D9;
+	Sun, 20 Dec 2026 00:56:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728017;
-	bh=9MF6B/WaYTywpI5U0a3odGyVtdJblhvzbDHmiNORxSo=;
+	s=k20260515; t=1797728167;
+	bh=AE1QITrjaPw92gwUkTEh8YMm9/nD5C3YCZkOAI+Z56U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SHqVodAGYK7wSjOdnaPzt2qd8AwCgzTikKMdQP78ao01L6bije3h/GtW25jVRAIaa
-	 Zn/A50Jrq4cnAR+mcHdmJ9lQVonvjrvZlgNyf6NitmOd0q3KZlEI+Iab9Fm9uFLSvg
-	 xAk2l+fVVhI92cswiU2Ly8jrH0W03B4p86YAxmF2Pgt+atkUyyC4GZgN/E+sthTESU
-	 1vuRyWVWm6cyEMYS1p5QL1lJj8RvOyqc2SIhq4R3NZ67UukgXpgYF0qQSE+DTQ1pr3
-	 3LQd1jk3VFX/3qEH84Csl65D9yXicop5V2laP9dzZ4ExO2dFxCQE5nxoEXRMF4/jxk
-	 jV8d3/dy7/LHw==
-Subject: Re: [PATCH net-next v2] net/mlx5e: Hash aRFS-steered packets like RSS
+	b=lc673xNnnXA2s2HCGc4GrE0nPJWAE1ueZrnURYqcCIspwFeewRgrBPhtpVqEwva22
+	 qNrHzZzJi0IMe1V/KTkjzlPZQrSi6UYy4KD9ZYSojjY4ChveiXotETQyOR1qemXbV/
+	 AshKDKXbWJhtKOgrEMFJ/yIFOZACg5wTRH3A3sR9WPM7R2hqQ9qxKMb6IX48juleLb
+	 hhSw6T2K0Y8P9Xzru+HlgWNqY16cS+RgACNr9Ku10mrtx6HXdFd1NeE3yyKza9smSk
+	 e3eiI52CVaYfT9ZvI6HueI/OzawmZ/6Hvwz2688i2QT0RFSJNermhShJuhdM7rNK11
+	 8Tv0Vuphc+ntA==
+Subject: Re: [PATCH net-next v8 1/3] xfrm: make the head private before the
+ output path writes to it
 From: netdev-bot+sashiko@kernel.org
-To: mkhalfella@purestorage.com
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, leon@kernel.org, mbloch@nvidia.com,
- ychemla@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Date: Sun, 20 Dec 2026 00:53:36 +0000
-Message-ID: <179772801613.3147.8369413498959001775@kernel.org>
-In-Reply-To: <20261218220314.1472481-1-mkhalfella@purestorage.com>
-References: <20261218220314.1472481-1-mkhalfella@purestorage.com>
+To: julius@bairaktaris.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
+ ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
+ alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
+ tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me, nhudson@akamai.com,
+ mboone@akamai.com, ameryhung@gmail.com, izaiahsun@gmail.com,
+ zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:56:03 +0000
+Message-ID: <179772816387.3147.8955812501654306965@kernel.org>
+In-Reply-To: <20261218102241.3268842-2-julius@bairaktaris.de>
+References: <20261218102241.3268842-2-julius@bairaktaris.de>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +78,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,128 +89,156 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] When rss[0]'s hash settings change, the RSS indirect TIRs and
-  the new aRFS TIRs are reprogrammed in separate steps.
+- [Medium] The new xfrm_skb_check_space() call in xfrm_output() is meant
+  to make room once, so that xfrm_output_one() does not expand the head…
+- [Medium] The subject promises to make the head private before the
+  output path writes to it, and the commit message says…
+- [Low] The patch fixes a long-standing, user-visible bug, but has no
+  Fixes: tag and no Cc: stable.
 
 --
 
-net/mlx5e: Hash aRFS-steered packets like RSS
+xfrm: make the head private before the output path writes to it
 
-This patch adds aRFS TIRs per channel and per traffic type. Each one points
-at the channel's direct RQT but hashes with the default RSS context's
-parameters, so aRFS-steered packets get the same skb->hash as on the RSS
-path. aRFS rules now use these TIRs, which are updated whenever the RSS
-key, hash function, symmetric setting, hash fields or LRO change.
+This patch changes xfrm_skb_check_space() so that it also expands the head
+when the skb is header-cloned. Before, it expanded the head only when
+headroom or tailroom was short. It also adds a call to
+xfrm_skb_check_space() on the crypto offload GSO path in xfrm_output()
+before SKB_GSO_ESP is ORed into the shared info. The goal is that a clone
+held by a packet socket on an xfrm interface no longer sees headers
+rewritten under it.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-> index 8520394705448..9c9c53f05ffa3 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+>     Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 
-[ ... ]
+[Severity: Low]
+This fixes a user-visible problem that has been around for a while: a
+packet socket clone reads corrupted IPv4/IPv6 headers with a BEET mode SA.
+Should it carry a Fixes: tag, and possibly Cc: stable?
 
-> +/* Re-apply rss[0]'s hash function, key and fields for traffic type @tt to
-> + * that type's aRFS TIR on all channels. No-op if @tt has no aRFS TIRs.
-> + */
-> +static int mlx5e_rx_res_arfs_tirs_update_hash(struct mlx5e_rx_res *res,
-> +					      enum mlx5_traffic_types tt)
-> +{
+The v8 changelog says the patch was rebased onto net-next. Would the net
+or ipsec tree be a better target, so that stable kernels pick up the fix?
 
-[ ... ]
-
-> +	mlx5e_rx_res_arfs_build_rss(res, builder, tt);
-> +
-> +	for (ix = 0; ix < res->max_nch; ix++) {
-> +		struct mlx5e_tir *tir = &res->channels[ix].arfs_tir[tt];
-> +
-> +		err = mlx5e_tir_modify(tir, builder);
-> +		if (err) {
-> +			mlx5_core_warn(res->mdev,
-> +				       "Failed to update hash of aRFS TIR %#x for channel %u, tt %d: err = %d\n",
-> +				       mlx5e_tir_get_tirn(tir), ix, tt, err);
-> +			final_err = final_err ? : err;
-> +		}
-> +	}
-> +
-> +	mlx5e_tir_builder_free(builder);
-> +	return final_err;
-> +}
-
-[ ... ]
-
-> @@ -261,8 +332,17 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
->  	if (!rss)
->  		return -ENOENT;
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index 60ffe9549c094..fc3825b5500a4 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+> @@ -34,12 +34,13 @@ static int xfrm_skb_check_space(struct sk_buff *skb)
+>  		- skb_headroom(skb);
+>  	int ntail = dst->dev->needed_tailroom - skb_tailroom(skb);
 >  
-> -	return mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
-> -				  res->rss_rqns, vhca_ids, res->rss_nch);
-> +	err = mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
-> +				 res->rss_rqns, vhca_ids, res->rss_nch);
-> +	if (err || rss_idx != 0 || !(key || hfunc || symmetric))
-> +		return err;
-> +
-> +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
-> +	for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
-> +		err = mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
-> +		final_err = final_err ? : err;
-> +	}
-> +	return final_err;
->  }
+> -	if (nhead <= 0) {
+> -		if (ntail <= 0)
+> -			return 0;
+> +	if (nhead < 0)
+>  		nhead = 0;
+> -	} else if (ntail < 0)
+> +	if (ntail < 0)
+>  		ntail = 0;
+> +	/* The mode and type outputs write into the head: make it our own. */
+> +	if (!nhead && !ntail && !skb_header_cloned(skb))
+> +		return 0;
 
 [Severity: Medium]
-If one of the two update steps fails, can the RSS TIRs and the aRFS TIRs
-end up hashing differently? Neither step is rolled back when the other one
-fails.
+The commit message says xfrm_skb_check_space() runs "before every mode
+output, type output and offload encapsulation, for every mode, family and
+transform of a bundle". Does that hold for IPTFS?
 
-First case: mlx5e_rss_set_rxfh() in en/rss.c changes rss->hash and then
-ignores the return value of the RSS TIR update:
+IPTFS does its encapsulation in dst->output: iptfs_output_collect() queues
+the skb, and iptfs_output_queued() later runs from a timer. Both run before
+xfrm_output(), so before any xfrm_skb_check_space() call. Nothing in the
+xfrm_iptfs.c output path unclones the skb before it writes to it.
 
-drivers/net/ethernet/mellanox/mlx5/core/en/rss.c:mlx5e_rss_set_rxfh() {
+The head buffer gets written in iptfs_output_prepare_skb():
+
+net/xfrm/xfrm_iptfs.c:iptfs_output_prepare_skb() {
     ...
-	if (changed_hash)
-		mlx5e_rss_update_tirs(rss);
+	h = skb_push(skb, hsz);
+	memset(h, 0, hsz);
     ...
 }
 
-mlx5e_rx_res_arfs_tirs_update_hash() then builds the hash from the software
-copy, mlx5e_rss_get_hash(res->rss[0]). Suppose MODIFY_TIR failed for one of
-the RSS TIRs. The aRFS TIRs for that traffic type get the new
-key/hfunc/symmetric setting, but the RSS TIR keeps the old one. A warning is
-printed and ethtool sees success.
+The shared info gets written in iptfs_output_queued(). There a cloned skb
+only disables frag sharing, and skb2 is then linked into the frag_list of
+the skb_shared_info that the clone also uses:
 
-Wouldn't that bring back the skb->hash mismatch this patch is trying to
-remove?
+net/xfrm/xfrm_iptfs.c:iptfs_output_queued() {
+    ...
+		if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
+			share_ok = false;
+    ...
+				/* Append to the frag_list */
+				*nextp = skb2;
+				nextp = &skb2->next;
+    ...
+		xfrm_output(NULL, skb);
+}
 
-Second case: mlx5e_rx_res_arfs_tirs_update_hash() fails, either in the
-builder allocation or in MODIFY_TIR on some channel. The error goes back to
-ethtool, but rss->hash, the RSS TIRs and the indirection table (if indir
-was passed too) all keep the new values.
+With an IPTFS SA behind an xfrm interface, the skb can be cloned by
+dev_queue_xmit_nit() for a packet socket. Wouldn't the clone then end up
+with a frag_list that its own len and data_len do not account for?
 
-The per-channel loop also continues after a failure. Some channels' aRFS
-TIRs can end up with the new hash while others keep the old one.
+The IPTFS header lands in the clone's headroom, and the appended frag_list
+lies beyond the clone's len. So it is not clear the packet socket reads
+corrupted data. Still, this is the same kind of shared-info write the patch
+closes for the SKB_GSO_ESP gso_type update. Should IPTFS also make the skb
+private before iptfs_output_queued() modifies it?
 
-mlx5e_rx_res_rss_set_hash_fields() has the same problem:
+>  
+>  	return pskb_expand_head(skb, nhead, ntail, GFP_ATOMIC);
+>  }
+> @@ -814,6 +815,14 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>  			if (skb->inner_protocol && x->props.mode == XFRM_MODE_TUNNEL)
+>  				return xfrm_output_gso(net, sk, skb);
+>  
+> +			/*
+> +			 * The GSO type is in the shared info. Make the room
+> +			 * of the first transform as well, so that
+> +			 * xfrm_output_one() need not expand the head again.
+> +			 */
+> +			err = xfrm_skb_check_space(skb);
+> +			if (err)
+> +				goto error;
 
-	err = mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
-	if (err || rss_idx != 0)
-		return err;
+[Severity: Medium]
+Can xfrm_output_one() still expand the head a second time here when the
+output device has needed_tailroom > 0?
 
-	/* aRFS TIRs hash like rss[0]; keep them in sync. */
-	return mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
+In xfrm_skb_check_space(), ntail is computed from skb_tailroom(), which
+always returns 0 for a nonlinear skb:
 
-mlx5e_rss_set_hash_fields() reverts rss->rx_hash_fields[tt] when its own
-TIR update fails. Here, an aRFS failure returns an error and leaves the new
-fields in place.
+include/linux/skbuff.h:skb_tailroom() {
+	return skb_is_nonlinear(skb) ? 0 : skb->end - skb->tail;
+}
 
-When set_rxfh returns an error, the ethtool core does not update
-dev->ethtool->rss_indir_user_size. A user indirection table may still have
-been applied. Could mlx5e_rx_res_rss_update_num_channels() then reset it to
-uniform on a later channel count change?
+GSO skbs are normally nonlinear. This new call does pskb_expand_head(skb,
+nhead, ntail, GFP_ATOMIC), and the skb is still nonlinear afterwards, so
+its tailroom still reads 0. The path then continues:
 
-Would it make sense to roll back rss[0] and the aRFS TIRs that were already
-modified when the aRFS update fails? Another option is to use the
-warn-and-continue policy that mlx5e_rss_set_rxfh() already applies to the
-hash TIR updates, and document that choice.
+xfrm_output()
+  xfrm_output2()
+    xfrm_output_resume(sk, skb, 1)
+      xfrm_output_one()
+        xfrm_skb_check_space()
+          pskb_expand_head(skb, 0, ntail, GFP_ATOMIC)
+
+Here ntail is positive again, so the head is reallocated and copied a
+second time. Truesize also grows twice for skbs without a socket.
+
+Before this patch, each such GSO packet was expanded once. This seems to
+contradict the comment above and the commit message, which says
+"xfrm_output_one() then finds the room made and does not expand the head
+a second time".
+
+xfrm_dev_offload_ok() returns true for an ESP state with type_offload even
+when x->xso.dev is NULL. So this looks like the normal software ESP GSO
+path, not only real hardware offload. The double expansion happens in
+transport or BEET mode, or tunnel mode without inner_protocol, when the
+output device has needed_tailroom set, such as DSA user ports with tail
+tags or VLANs on top of them.
+
+>  			skb_shinfo(skb)->gso_type |= SKB_GSO_ESP;
+>  			goto out;
+>  		}
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218220314.1472481-1-mkhalfella%40purestorage.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218102241.3268842-1-julius%40bairaktaris.de
