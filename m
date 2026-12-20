@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759287;
-	b=L+zW8W95nk4NY17zmdU9UQZ2Ksyd42H9oxACFHaHRs85+7W9XtThbnlnthbQlbnK7n8x
-	 UVHa5+GjcmiF6+ExpDeZACFuwcdKup0/kO/j1ovYiva9Gz9dVlV1YO7V3LVqes22ZjYgG
-	 3PH+4/afuP+ujFA/q/lgeFNT12x4hmodWbbMrgyqgpLDX8qPlWgEeLjC3/IVfI+GbBzsd
-	 0f1EBT4GB5m8msI4BHfC7pmuTPXnV04muhUHS07vxf/nBxWVZludaqfWwv+y/+eqaZ21s
-	 wpsW6HT/aqZktGQRcnsQNsHaqnQGgsua+RVSq8/0eSGMFRoWn2hTNj0P8OCqSYJ9p/Q==
+	t=1797759340;
+	b=pLlt2zRxARwXwpZZxwpbB9bHI8e8Z2tDQ3t0J6YHch9B9qA9vgkrkQVmj9CJhiEgEkKA
+	 BhnRMr06N+4e9vz0Kaaeb98mj7egnvnK3GrjDUgmbd8GhsxKQoZn6W7uHmg3CLi80UYfL
+	 jYJNroEaysIZXAlx1Geixig80aB3dg89DgPG229xtbsOle3MwZliQG7TT0pL1erDEOiuV
+	 RMVV9IX8G8svgWvAnMF73nV59ganuWyh5wupg+YFaO5FjZ0s2qH/C/pP+93V3/asb2Kjg
+	 ZIe1VnnARTYBa+/lVixdXkMkSTkyWtlUFfenTwZ83njf4k92cJ3tYd2Ydgv4tXVHKPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759287;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=G99NCxvobcjKDId6H1Mp7HN6mJ7A5V7RhVCZPZeh4Hk=;
-	b=JdYeTRlzD3zqUqGBItOxiID/vqK4kbCiq3wJoQ0yBHVM8vZ3qce7oiOiBqHMIfLvuN+Q
-	 xpr23BW9j7+JTUw9PeLTqSxSM13ZMIR1o3QlAEAVEl0YcZtg+Bw1exf070UI04lQHy4It
-	 sNIMHH4l3kyy0sxydNeeuwbz/xcXcAEOKt9N5diLqw1N1irByVTrZxH4uqxyx4PlpV1yp
-	 87HpS1kpUQdD6QS/AV+Y4YA6xXB8W2rg7xfvi1UTqzn1hbaFHVmyLL37nL9uaDlMu2mvw
-	 xo5tvmS34Odk/S2mAmuaucCj3Cvy96ZnllAsxnzMma11pD45HuYXGTc9CT8ioVslUZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797759340;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=ST9B64g819ZnjY7e3W8yHuNBB+mwxyR5sRyPyVoxxMI=;
+	b=jYTZfMfT5JQgZllCWZdlexOWE/IwNjN9QwX9476Al+m3DsksZaaRRAx+6b0O4j6gimTA
+	 MoqQ/QZ3qwTHq1D/wZGdQNysw5UBfFN4h8JvTW6lc2CcnMPRjXlaAxYEfC0zlXcfoW39Q
+	 x22FtaiM6aHudSiyMSuOo0a3N3SCdaGOZIgic/yjXDTdMVrE52NYk6HwUWV2SMPZaeJAV
+	 0/lyu2RIJLMhF4UGHzir77CpumPj/1eWyCxpfqsRLpb60FU9cmdF+H6/6ewWIMVgDUYHN
+	 gUCMS35pi4X7ExM1oCoevqEliblLY6I8gyb0bv7ITpyGPqe5/JhT7HnOT6ObvndiHGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaJOSrxW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MMcBVh2T;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34469606A325
-	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 09:34:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962F3606A332;
+	Sun, 20 Dec 2026 09:35:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962F3606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaJOSrxW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A6311F000D9;
-	Sun, 20 Dec 2026 09:34:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797759286;
-	bh=G99NCxvobcjKDId6H1Mp7HN6mJ7A5V7RhVCZPZeh4Hk=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=QaJOSrxWz2OR5HFCPOJUQEB1ZuaiRzaHE4MlhKwstgaddyb8gsTyZdGCMqTQj/rtS
-	 Ss2dpJn5V9q5fHBUFBvjXZxY3dM09hBuf2O60vR7FXtIvVhaz7Fp8/9iK01LrrFYp8
-	 sMPB0PXFyPf8q+NvSUwiLzh56lfGv8hipl6IVkLkvtn5tlrptMfSchgsu1CxZEtFzA
-	 u8ucQM59cd2JRHwhiMTZb9ejsE8j3UMC1JzMdcwlq7uO/LojTSVR4BOekJeKUGyLxG
-	 Bd4UPEMMujgbGLT0kFrJUKltrr8xQ25CiyKCEGE3zWy0DQnom3GgFe0ufr0X+MQYBk
-	 VnUCt1yaSurXw==
-Message-ID: <sashiko-outbox-280223@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v6] net/rds: fix FRMR use-after-free of the QP and
- cm_id at shutdown
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Piyus Kedia" <piyus@presceralabs.ai>, linux-rdma@vger.kernel.org
-In-Reply-To: <20261220091249.1574794-1-piyus@presceralabs.ai>
-References: <20261220091249.1574794-1-piyus@presceralabs.ai>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MMcBVh2T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ST
+	9B64g819ZnjY7e3W8yHuNBB+mwxyR5sRyPyVoxxMI=; b=MMcBVh2T90462xDTxY
+	hKxQRu+9R3zJb89CwWotDyiJ7VoAkUJFxPZ2WYnp3/1VTJMc0+Zwe2OlcnFFcn4H
+	8RXAoHA1fIMspAwQ30AzFzB9699fZs3guHsxwnWi9S0SKz1kOB8ji8GrKy2yajiD
+	GnKxKHvH8oUAG8IG4iqME11yk=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDnz2JPoSdrTWLlPQ--.19308S2;
+	Sun, 20 Dec 2026 17:35:11 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net/mlx5e: save NIC TC table error before unlock
+Date: Sun, 20 Dec 2026 17:35:10 +0800
+Message-ID: <20261220093510.183504-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,32 +69,50 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 09:34:46 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnz2JPoSdrTWLlPQ--.19308S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4DKrykXrWUJw4UAF15XFb_yoW8WF48pF
+	WUGFy7Kr10qr1xXa4kXw4kua4rC398Kayq93Wft3WrZw1DJr17ur18K3y3uFyUCryxWa90
+	yr4UZwn09FZ5JaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWOJ5UUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xAhtGsnoVCxMwAA3h
 
-> The FRMR code uses the connection's QP and cm_id with nothing that makes
-> the connection teardown wait for it, so rds_ib_conn_path_shutdown() can
-> free them while they are in use.  Mapping memory with RDS_CMSG_RDMA_MAP
-> while the connection drops posts the registration to a freed QP:
->=20
->   BUG: KASAN: slab-use-after-free in rxe_post_send.cold+0x2bd/0x385
->    rds_ib_post_reg_frmr+0x401/0x600
->    rds_ib_get_mr+0x189/0x3d0
->    __rds_rdma_map+0x5a0/0xc30
->   Freed by task 13:
->    rdma_destroy_qp+0x97/0x1f0
->    rds_ib_conn_path_shutdown+0x19c/0xaa0
->=20
-> and closing a socket at that time makes the MR pool flush read the freed
-> cm_id in rds_ib_post_inv() (KASAN in rds_ib_unreg_frmr()).  A local user
-> [ ... ]
-> Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
-> Suggested-by: Allison Henderson <achender@kernel.org>
-> Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
+mlx5e_add_offloaded_nic_rule() creates the NIC TC root table while
+holding tc->t_lock. If creation fails, it drops the lock and then
+reads tc->t again to form the error return. mlx5e_setup_tc() sets
+unlocked_driver_cb, and tc_setup_cb_add() skips rtnl_lock() when
+lockeddevcnt is zero, so flower replace can run concurrently. A
+second add can replace the saved error pointer with a valid table,
+and the failed caller then returns that table pointer as a rule
+handle.
 
-Sashiko has reviewed this patch and found no issues.
+Save ERR_CAST(tc->t) before mutex_unlock() and return that value.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220091249.1574=
-794-1-piyus@presceralabs.ai?part=3D1
+Fixes: b6fac0b46a1a ("net/mlx5e: Protect tc flow table with mutex")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
+not tested on real hardware.
+
+ drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+index 1d35c97aea0b..27641a6dded0 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+@@ -1301,10 +1301,10 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
+ 			mlx5_chains_get_table(nic_chains, 0, 1, MLX5E_TC_FT_LEVEL);
+ 
+ 		if (IS_ERR(tc->t)) {
++			rule = ERR_CAST(tc->t);
+ 			mutex_unlock(&tc->t_lock);
+ 			netdev_err(priv->netdev,
+ 				   "Failed to create tc offload table\n");
+-			rule = ERR_CAST(tc->t);
+ 			goto err_ft_get;
+ 		}
+ 	}
+base-commit: a970e67a3d506df5cde346100bfa6a81ff32ca72
+
