@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727508;
-	b=Kay292zYI5WOWhM5DhO+BUpUe8OhBqaXR2SVYIanh0lF0Ea0tfe8TVk8fPBZ3tx64tS1
-	 dYrIvqqcLNja/Pdcg6t750UnXAXmqdO4grV4xziMZGbMKJQuMpoVuKFxCHfwKI8faHN5g
-	 nx1BqlxhyKoEzG4qxYi2sFZ0Zp+feOS/3LrHMkxvmIAmYVMhbbWs3wmZkthdK7u4lE2iP
-	 o/U50S0B8BOj3Ns9O+kgpZTOhGRS4DmPvTLT9plxHVfya6X5v/M7mG0WB/gGL8AgFug4W
-	 28O32fJsfsEzjjet37lt5Zl8h1WOZ7YnqvFe7HRI/6MsBTmDt5lH6fkrpyQTNbfRCMg==
+	t=1797728017;
+	b=jbsidV9XZQdG4yJxN8cUOCau1cWD/MIzyo/vfUDss2MA4cUCrji4JxxTAJ2DO5+tWZUi
+	 6mM6OtRchWl3viIw/6ZCxMfpqfOGxzKZBwHh1i4PJ2RMRhImCJ/U21rWixdu4v7XywPuH
+	 hwYFx95IC239vXO5rI8/iQ63LNbt/Pen2AzosBvtBCqCgV8iecdHStx6ZLb8m4sPMvLFE
+	 OEuZ90RB4XxAEYfhKJJ5MKfPww1DbGqbKpdcIL/AkvLv9vqGA7NU+AmwHs5l8V+4rijDN
+	 Xb66EZVPZPl5LjcPCvPYW5EVUQTiDaxpb3nTqW4bT6IwKuUkSsaDhvjtmA+fNTO43MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728017;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+AaLT2XNtL+D6PR46DBiGrS4rICcrxdkQnNNRce/jrI=;
-	b=GyXVEmLRqFA1bPi5EYTuY0GWpMO6MS9O+pvIQQzBkoUMuYrRfwvCwLGmEVcevlDMjLNr
-	 7XED7kPyInd1pZpnlbdV9akYDKE1xQEhp7wU6jnoYRDL1oOuu2kktVpgS4B8DEFNjt8Rs
-	 4u3hB82toWQCzvt84rKQU/ezvU2cmA2vT5+v6x0tIWfdLptOHhGw+AkVBB1nR9gQMimkN
-	 CLX9e/RE3pqRdjX6jDB8sUa6zxGGef8SYaaQXSZhW+jc9reJ9Aji15NcsphTgSB/7RhJ1
-	 etWfpoyxcaZYD0Xcl56ZGD1ejOHpd7AEJ1aeFBSKjriWBcp8t1a7egkY+auG+lrqlPw==
+	bh=9MF6B/WaYTywpI5U0a3odGyVtdJblhvzbDHmiNORxSo=;
+	b=pUBGnU7iwe7Rng6M6v36JB/6aJ9FErcUyzkNWpcB2CjYXY4qQm7JuZscUuOy6dUj/5ZF
+	 3ntoXgEq1bEYDyvbkBtrNjq4jhtWw2q5qQytoEkMExB0laRBogsBg2svF/29kaGTaFQKA
+	 ZyZ6b0w2QM4eLzXtUTBq4oKafNet0GvlAwoF5MEvqSQkAf0bWGLTjUhVPZLJncneBosEN
+	 0dA/olX2lpfRTJRxUjupTe+clbAn/hHajkpCUD5Ir1LZwACwVp+YPCATX3JUtl5GQoYw5
+	 2hsNFvK2Ajy0Leb/2wrRwiZlcW7XRMpRTl7Tv9M3Ps4LrT5Z7T8DCoAQEKGDZbAUJmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H83twD0a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHqVodAG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A20CA606A336;
-	Sun, 20 Dec 2026 00:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA25606A332;
+	Sun, 20 Dec 2026 00:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H83twD0a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439BD1F000E4;
-	Sun, 20 Dec 2026 00:45:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHqVodAG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90BF31F000DA;
+	Sun, 20 Dec 2026 00:53:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727508;
-	bh=+AaLT2XNtL+D6PR46DBiGrS4rICcrxdkQnNNRce/jrI=;
+	s=k20260515; t=1797728017;
+	bh=9MF6B/WaYTywpI5U0a3odGyVtdJblhvzbDHmiNORxSo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H83twD0aYsdUS1ky3ToJYHcbA5nGHr2Ertv0gJEhrDywXC5fhqkDGhdqpP8u2LC1D
-	 p9UyvCHgp7T3iyRWY21Z8THYGs8TCuUAlVO9fjrpDLrIcLhn9lz90rla2odFySYEww
-	 Xs6oE0C0m3CpFEkpNcGOSKvduYFwOB3SIcUOqOSU5woB++KZ+NRyhyLeRP9Ojr0EaY
-	 Vo4In/cukUu73z3EBdBHCtkb7zeds+6tpEngKhACQ7NTJA7qunXcusqhSnOKL8PBJr
-	 WNH9extrcUs3YF2xnEUSx3FQp17GQmlhJFopRA9qeazouOfSf5pTuHKA2sTh2EkptM
-	 bLjSg+Ji2MCNg==
-Subject: Re: [PATCH net-next v17 2/4] net: mana: give each HWC message slot
- its own completion state
+	b=SHqVodAGYK7wSjOdnaPzt2qd8AwCgzTikKMdQP78ao01L6bije3h/GtW25jVRAIaa
+	 Zn/A50Jrq4cnAR+mcHdmJ9lQVonvjrvZlgNyf6NitmOd0q3KZlEI+Iab9Fm9uFLSvg
+	 xAk2l+fVVhI92cswiU2Ly8jrH0W03B4p86YAxmF2Pgt+atkUyyC4GZgN/E+sthTESU
+	 1vuRyWVWm6cyEMYS1p5QL1lJj8RvOyqc2SIhq4R3NZ67UukgXpgYF0qQSE+DTQ1pr3
+	 3LQd1jk3VFX/3qEH84Csl65D9yXicop5V2laP9dzZ4ExO2dFxCQE5nxoEXRMF4/jxk
+	 jV8d3/dy7/LHw==
+Subject: Re: [PATCH net-next v2] net/mlx5e: Hash aRFS-steered packets like RSS
 From: netdev-bot+sashiko@kernel.org
-To: weh@linux.microsoft.com
-Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
- davem@davemloft.net, pabeni@redhat.com, edumazet@kernel.org,
- andrew+netdev@lunn.ch, willemb@google.com, jgg@ziepe.ca, leon@kernel.org,
- haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- shradhagupta@linux.microsoft.com, horms@kernel.org, ernis@linux.microsoft.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, weh@microsoft.com
-Date: Sun, 20 Dec 2026 00:45:06 +0000
-Message-ID: <179772750679.3147.10467835053543525919@kernel.org>
-In-Reply-To: <hwc-v17.47d894491436d81db492091cf21791e8.2@linux.microsoft.com>
-References: <hwc-v17.47d894491436d81db492091cf21791e8.2@linux.microsoft.com>
+To: mkhalfella@purestorage.com
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, leon@kernel.org, mbloch@nvidia.com,
+ ychemla@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Date: Sun, 20 Dec 2026 00:53:36 +0000
+Message-ID: <179772801613.3147.8369413498959001775@kernel.org>
+In-Reply-To: <20261218220314.1472481-1-mkhalfella@purestorage.com>
+References: <20261218220314.1472481-1-mkhalfella@purestorage.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -79,92 +75,128 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit fixes a memory-safety bug in the existing single-
-  request HWC path, but the message presents it only as preparation for…
+- [Medium] When rss[0]'s hash settings change, the RSS indirect TIRs and
+  the new aRFS TIRs are reprogrammed in separate steps.
 
 --
 
-net: mana: give each HWC message slot its own completion state
+net/mlx5e: Hash aRFS-steered packets like RSS
 
-This commit adds per-slot completion state and reference counts to
-struct hwc_caller_ctx, serialized by inflight_msg_res.lock, as
-preparation for concurrent HWC requests. Responses are now copied under
-that lock in mana_hwc_handle_resp(). On post failure or timeout,
-mana_hwc_send_request() withdraws the caller buffer under the same lock.
+This patch adds aRFS TIRs per channel and per traffic type. Each one points
+at the channel's direct RQT but hashes with the default RSS context's
+parameters, so aRFS-steered packets get the same skb->hash as on the RSS
+path. aRFS rules now use these TIRs, which are updated whenever the RSS
+key, hash function, symmetric setting, hash fields or LRO change.
 
-> In preparation for supporting multiple concurrent HWC requests, track
-> per-slot completion state and reference counts in struct hwc_caller_ctx,
-> serialized by inflight_msg_res.lock.
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+> index 8520394705448..9c9c53f05ffa3 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
 
 [ ... ]
 
-> mana_hwc_handle_resp(), copy the response from the DMA buffer into the
-> caller buffer under inflight_msg_res.lock before reading status from
-> the copied buffer, then repost the RX WQE, signal comp_event, and drop
-> the response reference outside the lock. On post failure or timeout,
-> withdraw the caller buffer under the lock so a late response cannot
-> write into freed caller memory; on timeout, still accept a reply that
-> already won the lock race, while post failure returns the transmit
-> error.
+> +/* Re-apply rss[0]'s hash function, key and fields for traffic type @tt to
+> + * that type's aRFS TIR on all channels. No-op if @tt has no aRFS TIRs.
+> + */
+> +static int mlx5e_rx_res_arfs_tirs_update_hash(struct mlx5e_rx_res *res,
+> +					      enum mlx5_traffic_types tt)
+> +{
+
+[ ... ]
+
+> +	mlx5e_rx_res_arfs_build_rss(res, builder, tt);
+> +
+> +	for (ix = 0; ix < res->max_nch; ix++) {
+> +		struct mlx5e_tir *tir = &res->channels[ix].arfs_tir[tt];
+> +
+> +		err = mlx5e_tir_modify(tir, builder);
+> +		if (err) {
+> +			mlx5_core_warn(res->mdev,
+> +				       "Failed to update hash of aRFS TIR %#x for channel %u, tt %d: err = %d\n",
+> +				       mlx5e_tir_get_tirn(tir), ix, tt, err);
+> +			final_err = final_err ? : err;
+> +		}
+> +	}
+> +
+> +	mlx5e_tir_builder_free(builder);
+> +	return final_err;
+> +}
+
+[ ... ]
+
+> @@ -261,8 +332,17 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
+>  	if (!rss)
+>  		return -ENOENT;
+>  
+> -	return mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
+> -				  res->rss_rqns, vhca_ids, res->rss_nch);
+> +	err = mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
+> +				 res->rss_rqns, vhca_ids, res->rss_nch);
+> +	if (err || rss_idx != 0 || !(key || hfunc || symmetric))
+> +		return err;
+> +
+> +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
+> +	for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
+> +		err = mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
+> +		final_err = final_err ? : err;
+> +	}
+> +	return final_err;
+>  }
 
 [Severity: Medium]
-Is this patch only preparation, or does it also fix a use-after-free in
-the current single-request path?
+If one of the two update steps fails, can the RSS TIRs and the aRFS TIRs
+end up hashing differently? Neither step is rolled back when the other one
+fails.
 
-Before this patch, mana_hwc_handle_resp() checked the bitmap without
-holding inflight_msg_res.lock. It then copied into whatever output_buf
-the slot held at that moment:
+First case: mlx5e_rss_set_rxfh() in en/rss.c changes rss->hash and then
+ignores the return value of the RSS TIR update:
 
-    if (!test_bit(msg_id, hwc->inflight_msg_res.map)) {
-        ...
-    }
-
-    ctx = hwc->caller_ctx + msg_id;
-    err = mana_hwc_verify_resp_msg(ctx, resp_msg, resp_len);
+drivers/net/ethernet/mellanox/mlx5/core/en/rss.c:mlx5e_rss_set_rxfh() {
     ...
-    ctx->status_code = resp_msg->status;
+	if (changed_hash)
+		mlx5e_rss_update_tirs(rss);
+    ...
+}
 
-    memcpy(ctx->output_buf, resp_msg, resp_len);
+mlx5e_rx_res_arfs_tirs_update_hash() then builds the hash from the software
+copy, mlx5e_rss_get_hash(res->rss[0]). Suppose MODIFY_TIR failed for one of
+the RSS TIRs. The aRFS TIRs for that traffic type get the new
+key/hfunc/symmetric setting, but the RSS TIR keeps the old one. A warning is
+printed and ethtool sees success.
 
-On timeout, mana_hwc_send_request() released the slot through
-mana_hwc_put_msg_index() and returned. Callers commonly pass resp on the
-stack.
+Wouldn't that bring back the skb->hash mismatch this patch is trying to
+remove?
 
-The next request set the bit in mana_hwc_get_msg_index() before it
-assigned ctx->output_buf = resp. With the bootstrap queue depth of 1,
-index 0 is handed out again.
+Second case: mlx5e_rx_res_arfs_tirs_update_hash() fails, either in the
+builder allocation or in MODIFY_TIR on some channel. The error goes back to
+ethtool, but rss->hash, the RSS TIRs and the indirection table (if indir
+was passed too) all keep the new values.
 
-A late reply for the timed-out command could pass test_bit() in either
-of two windows:
+The per-channel loop also continues after a failure. Some channels' aRFS
+TIRs can end up with the new hash while others keep the old one.
 
-  - between bitmap_set() and the output_buf assignment in the next
-    request
-  - just before the timed-out caller cleared the bit
+mlx5e_rx_res_rss_set_hash_fields() has the same problem:
 
-In both cases, memcpy() writes into the stack frame of a caller that has
-already returned. After the first timeout, hwc_timeout is clamped to
-1 ms, so later replies are likely to arrive late.
+	err = mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
+	if (err || rss_idx != 0)
+		return err;
 
-The old code also read status directly from the host-writable DMA
-buffer and copied the buffer separately. In a confidential VM, those two
-reads could see different data.
+	/* aRFS TIRs hash like rss[0]; keep them in sync. */
+	return mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
 
-This patch closes both problems:
+mlx5e_rss_set_hash_fields() reverts rss->rx_hash_fields[tt] when its own
+TIR update fails. Here, an aRFS failure returns an error and leaves the new
+fields in place.
 
-  - mana_hwc_get_msg_index() resets output_buf and resp_pending under
-    the lock
-  - mana_hwc_handle_resp() rejects replies when resp_pending is not set
-  - the response is copied under the lock
-  - status is read from the copied buffer
+When set_rxfh returns an error, the ethtool core does not update
+dev->ethtool->rss_indir_user_size. A user indirection table may still have
+been applied. Could mlx5e_rx_res_rss_update_num_channels() then reset it to
+uniform on a later channel count change?
 
-Could the commit message describe the existing memory-safety bug
-directly and carry a tag like the following?
-
-Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
-
-It might also be worth splitting this fix out from the concurrency
-preparation so it can go through the net tree and be picked up for
-stable.
+Would it make sense to roll back rss[0] and the aRFS TIRs that were already
+modified when the aRFS update fails? Another option is to use the
+warn-and-continue policy that mlx5e_rss_set_rxfh() already applies to the
+hash TIR updates, and document that choice.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/hwc-v17.47d894491436d81db492091cf21791e8.0%40linux.microsoft.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218220314.1472481-1-mkhalfella%40purestorage.com
