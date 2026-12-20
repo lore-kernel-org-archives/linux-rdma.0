@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797765667;
-	b=IzBpI4yGNUsG9rZp6KVbHywHDZu0qFr86fudCSSMG/w7DPee8GqVD/tKsdbgidEFG0TB
-	 VxgVSbSjzsXX5igMajGU5GSTCH9DCb3hD+u1BMk41RKzTnlH4RbP8cyv884/vcc3G8bNA
-	 0Q2rPcniSMvb/O/Fqcxo/c4Bqf9FmXgWDVa1VZKM2XaY1UFc/MksFZBSDwADwMfAegdxO
-	 BxJfPusA57ClHoHClTDs2+3cpIlbNsM66SWUcSisfE8Zg/75eoYLQzN7yZ0lbNlQmsdVp
-	 zNBx7HLGtAWMnUdHQlKghV8CAAwK1By8OtpQiHKLsxBj2SfN2dbRZFYhWxW9fsBuu6Q==
+	t=1797765714;
+	b=cWfW30n1TpvSTwyy+L7CRyGJrNWnD2T0Ux3X/a1yqd9B9mscPE86uNx34Dvy7rLXZIji
+	 yxDH5zbkTDCse3GEue4zwxHYBaM09Z68BFoJhX2aA0DVGl4Oc/qCVMrjRcukGx4QXrj7J
+	 Ern2IYwAzljF/DrVKuif5bRZc/Cq2I4Eu52F73ZJ+8oTQTyvdAD/DDn1db0bRTZf02gSJ
+	 s3v/r9nFNBnOsx30hLf05nTzVQFwpobQgDI+n4z+rke3GF655JUA4lia+WL7uzgWVO7GQ
+	 hiyQfLg3z0HnO9GydPpeBVLHkjq6Z4NPwNmKEHZwtuNNL+098nwGs/uREeNBVhaZuWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797765667;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6RNhJyxCU3rCfMW91/YBUMlwXTJ4rOLkSrk8Qp5/BIY=;
-	b=vXgQoVdQnnohDkpCi3Lu66ZgSFStIbAkaWTL5uF7fyyFcjcvhkO60gTEyvrexJv2X76l
-	 Q9gILT5l/qNocR9o2jlomTekrV8Dca+tFemXWF7qWcMOif5oCCXEIBueHUYhqA1imYrME
-	 +SrkFU6obej1pBv8HRG9iNtmCkQVkvVf6ebvV3PeUFrGVY+TQW0tchrazBAw4FUbJF8QM
-	 Q8tbTlGvxiOjPnO0ZwAzBgd5U579OTRw40glSC28j5ovBx9fkVbd+Xw9OkGYPx2rPxoxN
-	 GnxXOBUaoDcWADVJQWnoLLrDI8Xy2crt4t18dnyxToDzxN1i6eM5BgP7Y+Lu2CtgJZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797765714;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Bt78WnMaqIc7OuFJzEaTM1wEX2/80AqwqV2hQUgQijc=;
+	b=cADiXARox6G5/NmBnIisNpuZpJPw9aCdIlHCkgFg0IqpemYCVWkgdg8x/uTu1g6mY2PZ
+	 aApJL6NCANztmoTm9d+OmxAtDJxSHcdItw0vONyky0HX+4dfZuIcL9zvkBaY9iqigqJZE
+	 WkiCmWSQuFLxRg7DDrtgtVjk4MXuIvt7cJ+/usfUUnrwaWkoDLqB+2ZynaPe9Mos4XK9e
+	 jgzR4zGrjXUa3zCNSSko371FrtQQ0JqGM8iuohVfpyicoskAceYTWJ1pu50ydrcOS9LAL
+	 zGcmmLwxu7b5QAt7pBUaQ6COuy7qBswODhI1PSYfB6E+87zRrhyI85PfydYgDVGe3TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAKh6ZjL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HAxL/W6+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F01606A31A;
-	Sun, 20 Dec 2026 11:21:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B96A606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 11:21:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAKh6ZjL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A14781F000D9;
-	Sun, 20 Dec 2026 11:21:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAxL/W6+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A17D31F000D9;
+	Sun, 20 Dec 2026 11:21:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797765667;
-	bh=6RNhJyxCU3rCfMW91/YBUMlwXTJ4rOLkSrk8Qp5/BIY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dAKh6ZjL2e/QeLJ79kH54KrYOh4/tqCJavcqXxYxBBEvlJfm262/glugYlNIMPGl+
-	 XNNL9haZ2t8sSy4AWt7/RdZ6aADxn+inWJR1zFuEtUXf0eSzPz4uqXNmTimvm0zTFQ
-	 /zjoOMq2XTovkqqUJdwV76aVx6ekoyY2nwY2Z4pEhKns9CY0grgcLnMIwQzL5vrG/a
-	 ysEGWlzl+ZSaknd9kkrJol2hB4b4YKH+5l4QxpMSH8HTUiod9pqa2FepZRhb9wsRWJ
-	 lcvOp43YhZFj1gSyP4yVjwrG88RzkMh8s/VCBQQn+xobnGzAuLnuRuXunNAWkTSJYV
-	 refHhYb11l6QQ==
-Date: Sun, 20 Dec 2026 13:21:02 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Jacob Moroni <jmoroni@google.com>
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com, netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, jgg@ziepe.ca,
-	tatyana.e.nikolova@intel.com, emil.s.tantilov@intel.com,
-	jay.bhat@intel.com, joshua.a.hay@intel.com, madhu.chittim@intel.com,
-	brianvv@google.com
-Subject: Re: [PATCH iwl-net v3 0/3] idpf, RDMA/irdma: Wait for device reset
- before releasing memory
-Message-ID: <20261220112102.GE21659@unreal>
-References: <20261214234204.3449583-1-jmoroni@google.com>
- <20261217142100.GZ32164@unreal>
- <CAHYDg1QgmBzVJbaCE7TENoNAMASJTVG8YKwoDc4OnnEbBa6FKQ@mail.gmail.com>
+	s=k20260515; t=1797765713;
+	bh=Bt78WnMaqIc7OuFJzEaTM1wEX2/80AqwqV2hQUgQijc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HAxL/W6+Mg/wO9Zb6S/bWV7FDuWiZYVAJsF+lmazgQCfm/4MQIAXW25fSJeWzrqKJ
+	 xFAr68Psp6IjbLPru+pF6vornxdwKPcBDnOS8RK0wdv9W51kw3V8ZwrMQgEkUTZTII
+	 +NRBdqTxjZoFem+VlK52euif/LOwEVdUcfghljZ0oD2UCkLCoDZloy4m/6qipmUN1f
+	 1fosQo2RYwSYD0V+8eJRcU1NT42gh7SWRho/u7Unls1fpIWrG2yg7Qvl4AIIjfL2DW
+	 QttUgUSJDNgCFre47v6c365zVk91zOOoQyQEI2RlpvUUnnE/hgWE+WW2PaRykjPSNe
+	 KpKNxqbWtV4rQ==
+Message-ID: <sashiko-outbox-280306@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma-next 1/3] RDMA/rxe: create device and QP socket in
+ the netdev netns
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geliang Tang" <geliang@kernel.org>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <88d759024e0240e65687c7087ee5403c486e3409.1797764032.git.geliang@kernel.org>
+References: <cover.1797764032.git.geliang@kernel.org>
+ <88d759024e0240e65687c7087ee5403c486e3409.1797764032.git.geliang@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,41 +61,82 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAHYDg1QgmBzVJbaCE7TENoNAMASJTVG8YKwoDc4OnnEbBa6FKQ@mail.gmail.com>
+Date: Sun, 20 Dec 2026 11:21:51 +0000
 
-On Thu, Dec 17, 2026 at 11:06:02AM -0500, Jacob Moroni wrote:
-> > Please don't target RDMA patches or series at mailing lists outside the RDMA
-> > lists. CC them or add them to the To line instead.
-> >
-> > Thanks
-> 
-> Okay, will do, thanks. I was curious how to handle this since the irdma
-> patches depend on the idpf patch. The idpf patch could go in by itself
-> and would still be an improvement, but the new events it sends would
-> have no consumer until the irdma patches land.
-> 
-> One complication: the idpf patch depends on idpf fixes that are not in
-> the rdma tree yet, so the series does not apply there today.
-> 
-> Just to confirm: should I keep it as one series targeted at linux-rdma
-> with iwl on Cc? Or should I split it, send the idpf patch to iwl-net,
-> and send the irdma patches to linux-rdma once the idpf patch lands
-> there?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] RDMA/rxe: unpinned unlocked dev_net(ndev) passed in
+  rxe_net_add()
+- [Low] RDMA/rxe: commit message misstates modified functions
+--
 
-We can use the same approach as we do for the mlx5 shared code. We choose the
-target tree based on the scope of the feature: either rdma-next or net-next.
-For RDMA patches, we send the entire series, marking the shared patches for
-mlx5-next and the remaining patches for rdma-next. The mlx5-next patches go
-into a separate immutable branch based on a common -rcX, which is then pulled
-into both subsystems. The remaining patches are applied directly by the
-respective subsystems.
+commit 71dba3903605dc1ef0d30bf872176c67bd893a4b
+Author: Geliang Tang <geliang@kernel.org>
 
-I can do the same for you, as long as you clearly ask me to do so :)
+RDMA/rxe: create device and QP socket in the netdev netns
 
-Thanks
+This commit allocates the rxe IB device in the netdev network namespace
+and creates QP send sockets in the IB device network namespace instead
+of init_net.
 
-> 
-> Thanks,
-> Jake
+> In ib_alloc_device_with_net(), allocate the device in the netdev
+> namespace. In rdma_dev_net(), create the QP send socket in the device
+> namespace.
+
+[Severity: Low]
+This paragraph names the called helpers rather than the modified
+functions: the patch changes rxe_net_add() to call
+ib_alloc_device_with_net() and rxe_qp_init_req() to pass
+rdma_dev_net(&rxe->ib_dev) to sock_create_kern().
+
+> diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/=
+rxe/rxe_net.c
+> index 9265e9b29249e..0d8e90b901d39 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_net.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_net.c
+> @@ -650,7 +650,7 @@ int rxe_net_add(const char *ibdev_name, struct net_de=
+vice *ndev)
+>  	int err;
+>  	struct rxe_dev *rxe =3D NULL;
+> =20
+> -	rxe =3D ib_alloc_device(rxe_dev, ib_dev);
+> +	rxe =3D ib_alloc_device_with_net(rxe_dev, ib_dev, dev_net(ndev));
+>  	if (!rxe)
+>  		return -ENOMEM;
+
+[Severity: Medium]
+Can passing an unlocked, unpinned dev_net(ndev) to
+ib_alloc_device_with_net() cause a use-after-free on struct net?
+
+nldev_newlink() calls rxe_newlink() -> rxe_net_add() holding only
+dev_hold(ndev) without rtnl_lock() or netdev_lock(ndev), and pins only
+sock_net(skb->sk).  __dev_change_net_namespace() can move ndev to
+another namespace without waiting for dev_hold() references to drop.
+
+_ib_alloc_device() stores @net unpinned via write_pnet() and requires it
+to stay valid until ib_register_device() completes.  In exclusive RDMA
+netns mode, the device is not visible to rdma_dev_exit_net() until
+assign_name() inserts it into the devices xarray:
+
+CPU0 (nldev_newlink in net1)       CPU1
+dev_get_by_name(net1, ...)
+                                   __dev_change_net_namespace(ndev, net2)
+                                     dev_net_set(ndev, net2)
+rxe_net_add()
+  ib_alloc_device_with_net(...,
+                           net2)
+                                   __dev_change_net_namespace(ndev, ...)
+                                   cleanup_net(net2)
+                                     rdma_dev_exit_net(net2)
+                                     net_free(net2)
+  rxe_add() -> ib_register_device()
+    assign_name() / device_add()   <-- use-after-free on net2
+
+Separately, rxe_newlink() reads dev_net(ndev) twice without
+synchronization (in rxe_net_init() and rxe_net_add()), so a concurrent
+netns move between them can leave the UDP receive sockets and the IB
+device in different namespaces.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797764032.gi=
+t.geliang@kernel.org?part=3D1
