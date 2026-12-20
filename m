@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778453;
-	b=mJJmnrZv1oJjFU3t3sFx1cg6asunbZgbvd9DqIxdZ/FFbyYuJGBLxldeUa580Pv5YuxZ
-	 jYz3BvXS9C+OuXIkQUJ5qPcftMNEgWG/EBzVKqkjvQBhW+JOToIvheBGXo/ze6B2T8411
-	 5QmPEpg44M8EyNYYIrJLptB1wGS3X95LOgrGnh1C/p6kdIoBwH+RlPsRoUAyX7z2+tj3L
-	 Tbk2pOzSDmlHxPnTy4CggziI41Uvb6SWTIgFJtGAgJy+zOLurIdaGgdcjS/ouDLZjx6QT
-	 v+IIm0AmrNiETxrTUpwheOPAur5m3tDrv7DLFRz3U7s+MmYFl1Z63nTEY85yhEotTjw==
+	t=1797778454;
+	b=0UlzWi3ngE2s2Dz/CeODFJWM9EmjPxR8WQFgha7N8mHlOEjm9u4Sewnyk/gsC3fWEWDz
+	 Nh4bhOB9p8bMhZceyb9rim/p4avIvRhhLGFDjXfGmyCw32dsOZcfOhnRxzaIrT8ze262r
+	 AGRXbzQMUq6aD8WeKlOFk+fNzRQQzDt1483QHFipERcHLlzoHDf6zUEc8d/ay5Qxf9v7g
+	 X04Pv9QbGciA7Bln+w5GemUAVNxTGSN/1XnTj5NpTvuIAn2JtB6XHZrzg+NoLFJuWoZUP
+	 NT4jPGUlNlJMFwizfc4Xgjx/kbuteMOrDaH7oPUMga4ptGqVrTur45oo9rZwrH7ASWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778454;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
 	 X-Spam-Checker-Version;
-	bh=wf35gzWii8SJ3A/wULT6P+R6r/+B9+IEARypX30FuNk=;
-	b=Yi8E4d94/GA9+7wkjio9W/M39SaT5THqnPH/8RdkB7SOfZq8uWtJLhtQ4RMzzJJwR3lY
-	 iN4ieyr8hT4wkuqBp+dx7INHdl6LkpIZeV29svaY9pLSAS+8KFFnicBb/xUL2q7FHAv6E
-	 pAiVIY/W0kE8ZiJKZKD1pjtHtiF50S0TMsgnMiuiaVACB//Y9BiH7RC1o5lC+WWGJQpaY
-	 mXGpR20cLd47mebKM6EznnxQXOxFmRMJVr0MXCdCL9f9mtEAUlCkKfOu0Rsf2kQ+VMHz4
-	 9HtbNxmXFKdWKLwC84Rj+bjulc0wN4dO+I3wILN4KJaK+Syy+b0mte87JnonbtogSmw==
+	bh=YEVMo0NZqFz1VRpTGYJc7pcQE5jxWzSxpvyAs5ikwH8=;
+	b=iZNFp4K4yfy8fMOceWYVU01opX5HXsnimgjCpVhKT85JdnPx2dPUAWzojAUeSxcy6Dvr
+	 o10KA3AT/iSrHyQ177PNGB3TQyIKDoj2G//bYVRCk+6IbxLQdA1BQ5+OKPIzRA0dce0Fq
+	 ThrwBfIZuh/cpkTWnAdwPW+xhW1RrRiGXAdGzO2oSkf7CGkpJVqWLF2C2wuoAWAHnovT+
+	 7FOq1JavBUd1ZHZEWkSu37esXTvB46t2ZC4F/BfdQW66DYK0EitwqNE1tDtcV1WP45w9q
+	 /EqaEMMyL3noealTG9U/YNATwN0v2EkifFCf7Yxf7wPSoToYxcrG0XRfTGWjbYqoyFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=o4auIa68;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=GBb0HISW;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58E57606A332;
-	Sun, 20 Dec 2026 14:54:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E57606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32799606A68C;
+	Sun, 20 Dec 2026 14:54:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32799606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=o4auIa68
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=GBb0HISW
 Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 9999020B7166;
-	Sun, 20 Dec 2026 06:54:04 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9999020B7166
+	by linux.microsoft.com (Postfix) with ESMTPSA id DC65120B7168;
+	Sun, 20 Dec 2026 06:54:05 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DC65120B7168
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797778445;
-	bh=wf35gzWii8SJ3A/wULT6P+R6r/+B9+IEARypX30FuNk=;
+	s=default; t=1797778446;
+	bh=YEVMo0NZqFz1VRpTGYJc7pcQE5jxWzSxpvyAs5ikwH8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=o4auIa68MQEvAJCoKvCoTjjEiw80JVEpmS1ZzefJjWKSVfTc5eNGhPrFMMQTqYPDC
-	 1BVjm/brcKfQOsfCLSpK0jwwyMoNzDoehIyTHYMITx6a26G4M6Sv8ibRK6tcSA9R0q
-	 lbza61ftamRoGa4K15mJthDT2hVwVpxVXS/9D/nE=
+	b=GBb0HISW49GjKZrIPinsFQ5nV/zoBqZtqDcPdAApkYnKpGIRzOj0h7rAfxiZPWoH8
+	 ftg7dIi/FqwT3LNg8dxIJNPKF+7UQm0Uf+XYU/Gh/vyl7Ls3wB6RKUMZEQcHStjPbZ
+	 EWpYosTfVoGFXIPMFQW9ze9HSvkNFeHjeqBJ7oPU=
 From: Wei Hu <weh@linux.microsoft.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: longli@kernel.org,
@@ -65,12 +65,12 @@ Cc: longli@kernel.org,
 	linux-hyperv@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	weh@microsoft.com
-Subject: Re: [PATCH net-next v17 1/4] net: mana: track when the HWC has been handed to the PF
-Date: Sun, 20 Dec 2026 14:54:00 +0000
-Message-ID: <hwc-v17-sashiko-reply.2734944c348ad250bc89a6d56bbe5f79.p1@linux.microsoft.com>
+Subject: Re: [PATCH net-next v17 2/4] net: mana: give each HWC message slot its own completion state
+Date: Sun, 20 Dec 2026 14:54:01 +0000
+Message-ID: <hwc-v17-sashiko-reply.2734944c348ad250bc89a6d56bbe5f79.p2@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179772750512.3147.10701443346520722981@kernel.org>
-References: <hwc-v17.47d894491436d81db492091cf21791e8.1@linux.microsoft.com> <179772750512.3147.10701443346520722981@kernel.org>
+In-Reply-To: <179772750679.3147.10467835053543525919@kernel.org>
+References: <hwc-v17.47d894491436d81db492091cf21791e8.2@linux.microsoft.com> <179772750679.3147.10467835053543525919@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -85,26 +85,18 @@ Content-Transfer-Encoding: 8bit
 
 Thanks for the review.
 
-> The commit message describes several bug fixes. Should it also carry
-> Fixes: tags and Cc: stable?
+> Is this patch only preparation, or does it also fix a use-after-free in
+> the current single-request path?
 
-This patch prepares HWC ownership tracking, cq_table staging, and
-teardown ordering for the net-next concurrent-HWC series rather than
-targeting net/stable as separate standalone backports. Keeping it intact
-in net-next avoids splitting tightly coupled prerequisites.
+Agreed -- holding inflight_msg_res.lock across response copy and
+caller-buffer withdrawal (and reading status from the copied caller
+buffer) also closes the existing single-request response-copy/timeout
+and DMA double-fetch races.
 
-> Is this comment accurate on the normal teardown path?
-
-Good catch. On the normal teardown path, mana_hwc_destroy_channel()
-already deregisters the EQ IRQ and completes an RCU grace period before
-calling mana_hwc_destroy_cq(), so the second mana_gd_deregister_eq_irq()
-call inside mana_gd_destroy_eq() returns early.
-
-In v18, we update the comment in mana_hwc_destroy_cq() to state
-concisely that it destroys the parent EQ before freeing the CQ and
-comp_buf, matching both normal teardown (where the caller has already
-deregistered the EQ IRQ and drained RCU) and the mana_hwc_create_cq()
-error path as well as Patch 4's deferred HWC EQ IRQ registration.
+In v18, we update the commit message to state this explicitly, while
+keeping the commit in the net-next series rather than splitting out a
+separate net/stable backport because the per-slot completion and
+reference-counting model is tightly coupled to Patch 3.
 
 Regards,
 Wei
