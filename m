@@ -1,107 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797796528;
-	b=uarM7salYcHD1fZMUqIfD4Jiep4gbdNWrmTm3D9AWRA9SwYKTwm7/SoWaa0ny6W3Myel
-	 Rk8Meoe+00MVKUJfmysBqtBIOBZL2gOs4DzN5pHSoxovNHCOJgeQPtZZ/c36P4YrDA84c
-	 cGAHEMbg/bR4Z4dug77sQY4a8L94T6dBFUZR4i93e+RSojKiVfOMnGYDF/GfYoJS4+xZQ
-	 dfEpGmmAQzdl53QD95FINwZO3iy6Bz1gV7r/3fMho4p7DPQ1DsOrIOtgt8Bd3+aLW3ue2
-	 aoc2JGCzLhY5yhPbdXVaLQpeNPwLW4lpPSY6zL4ePDAWFLIa3KRXfsaiupE4fulIWoQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797796528;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Wf7/DyxJYgyxfuVakkcl7SavttgJd5LK7e3Nn08t8+o=;
-	b=RJg1mw9XGPoiEmNisi1u+IFLAudxbTpxeQue+w12zw9qb+bYB/CP7ZAwss+yxmCHcmue
-	 Bxnf47kU3YnlydyJUZqZ5i88rymh9og7vLorjKBx+Po+hGxpuFwgoLC3BblaPMicjGfmH
-	 JNfUbMbZyAE8zuDkxKfIlC0nm0ok5VNatc5BJb3YsoVG3qWwz33kxS1en6/4VS1IWj676
-	 D63p82NmXGJ4zyscxNH80LZoYOykiD2KSzXfz+cluQ+cp5rIxCJC+FnAmE6gAHZWXYfwd
-	 Q9QKTGIfcqs8PkT++UzPHpSw7Ay5+D6x1OdXoMl6Bvf1mapM7R/0jpzsWDW+9kDIxdw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eUswljHl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.1
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012001.outbound.protection.outlook.com [52.101.48.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797798930;
+	b=OINXjzhD7xSL3n4t6xfxZxkWgVBODe+rgBIU8G6Af1oCMawkFtN5lkCGmLi/pBWfMjyM
+	 oNLumXH7eZnwz2gA9pP7GOniP8mZF7Bg3GEi+nNZpx4QVd9lDz5mwDahZNdvlMl/CLJbj
+	 EUHiI+4EpA2eKMPpeNWhOlgHp2GVzVnJAJT2sjfI1bHWLVuGImRV1PMs8WAeZf+XaSLkt
+	 Fvm/gTRWppufEF3BcoQVXQ3J+NQSxOrzPe6fv5TFpA5B6EgMzYoAkE2xbu/W5wzPsRHWq
+	 b4/5JvThzx1LEefzAG4fQK3yGst3B8glKVtxwL+ejeRi6dF2TLXdYyFsf+hzOr6Dj9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797798930;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Yw0xkAGcfRwSMSFCIqKVnJqYOLNc/RhPjxfUwT7MjUM=;
+	b=oHhV5OZyMxJyv5mlxx63jz/cBvjaUzYfHXW6PeqvCAr9dhnyYCDlimw6KSB2aiHs2qdb
+	 U5kyCdEd3HZFxYydgNFtqgptulNS6hISl4wXGBYbIfFQfrCR3o6PZ8eZFhQ1mz1sKTLNp
+	 9Ct4dUOeOU2AeO/vz4jWvMO4bkU90Vwzc+srbuqRZbcDyVoAVmDIvNDokAnTqEEYeyR6W
+	 8+HC4dDdwcLgj2ZbaAXzMDSXoqKTY5nuFoLanaLwfApHmOHZFUlDXZYZ3zT6sgOc2JGYu
+	 Y/+n3nx8OXoTa5q8zGazGiOARXi9Dj1aHlGzZ1IRb6PepjQxRaHTtXPBFcrAsex9dDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cjHu1XGu;
+	arc=none smtp.remote-ip=209.85.221.171
+Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A01606A31A;
-	Sun, 20 Dec 2026 19:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7A01606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 715C8606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 20:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 715C8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eUswljHl
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=a3wqWoReJUgL8kwR0H53w5WT3ztKWkI1pv+nQHk46rK/vyeS4uDxCMBRo2WKfDnJVnNbysCrrs5M0bCK0XVxJpU5cpLi8OyvTsmjwnDgUwgbhbEoEJXC/+0qER/iGqr2YjnZJvcpJMHPC1GVPb1J7PiT3pVLam5yJ2Pws5V5wNLPZZDtAuSe4M7oDUS4AZFsZMt2sKTswbz3fZOpsM6LcBrnrtEI+wGAA40kr2I8CaCBGh1VOM7w6XUIQqbpsKaRV9NArdli4oUrzo2bF+G0OlXfa8Gyoly290bGILvXTsAT9T7h5Zvs3WSmPgPzIoVB42cXzBTxx6ekS/dJAzsljw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Wf7/DyxJYgyxfuVakkcl7SavttgJd5LK7e3Nn08t8+o=;
- b=Tm6uc97gcu2N+SUx4AJW8IgtOox40bGoT4LNVttb+Cz2Hl9KtxJL3/vfmttdOdBWkOG2PmltJ9OrXW0NGftz//f7noJ7Qk9Upn5XIlX9KZGKSjoSkWaoN2FhXY8obbcjhO3FynL751m22lHFOkg6P7JO+uqzHbM/r1IcbPTC0iZq++u+wOC2F3Lk+2I0lPbxPyvmh2IMZ/x9GX9lki9STe14mbfdd3KL3yCQjBGiBEfZIjX9eHbVl4zoGOC4AhiLY45wtlve/NIlQQtDYWPuKefCytbBnKbnQYRAfm325MHkAK35enbbFtDraqFEHfxJh2jmgUrQ5jhqz2TwH8wqig==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=gmail.com smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Wf7/DyxJYgyxfuVakkcl7SavttgJd5LK7e3Nn08t8+o=;
- b=eUswljHliViVPPSqr+gQGaeXgdUPxr6SRqmUsTZM5ZY2qN+qSS/sCpVOR/GcsyxV4jsDNb5cBGCIznseDcgGzcmf81Xcdlv0j96tdAO3YAZTNA30ss9hoGlwEXEeDe4QOIuVQJcIgwzlfmfqb+B8fpF4qaL1w9vBE7eWeW9dvyJZ5MFvvKa7UJsaSZZ+nfr2/6782h/wcqBwxErwEaRC87vxam7e9GqHipjpdoSVMGLIkg1wTBhJij1QzL+mPkkY0MZn38PFitnVoRWeLP86I2wbj8+ZSmxcidZbSzyojZHzbMy4N34xC6IP+WnxgfUw8WhIOcC3Usa6Vn24vOb8WQ==
-Received: from MW4P222CA0002.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:114::7)
- by MW3PR12MB4394.namprd12.prod.outlook.com (2603:10b6:303:54::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sun, 20 Dec
- 2026 19:55:23 +0000
-Received: from BY1PEPF00026967.namprd05.prod.outlook.com
- (2603:10b6:303:114:cafe::61) by MW4P222CA0002.outlook.office365.com
- (2603:10b6:303:114::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Sun,
- 20 Dec 2026 19:55:23 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BY1PEPF00026967.mail.protection.outlook.com (10.167.244.151) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Sun, 20 Dec 2026 19:55:22 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 20 Dec
- 2026 11:55:11 -0800
-Received: from localhost (10.126.230.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 20 Dec
- 2026 11:55:10 -0800
-Date: Sun, 20 Dec 2026 21:55:07 +0200
-From: Leon Romanovsky <leonro@nvidia.com>
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-CC: <chengyou@linux.alibaba.com>, <kaishen@linux.alibaba.com>,
-	<jgg@nvidia.com>, <linux-rdma@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] RDMA/erdma: fix PCI region leak on BAR mask mismatch
- in erdma_probe_dev()
-Message-ID: <20261220195507.GL21659@unreal>
-References: <20261220122132.4030-1-davemadmaxxx@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cjHu1XGu
+Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5f1cf7d8e5aso740488e0c.3
+        for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 12:35:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797798929; x=1798403729; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Yw0xkAGcfRwSMSFCIqKVnJqYOLNc/RhPjxfUwT7MjUM=;
+        b=cjHu1XGu0xkxRtbYWBxn0Sa2iTpLoGk/Xl7dYnSdxXg4IRvMtyAWgwHcczZdYlX1W9
+         y8EcU0sEW2u/FJM6UX5QnccmXptYEAThaXVoP65YsetAtZvEmnYpdmCxKQlP4GsxY2lL
+         heRch2eUxEYeApVi7JX69BLe9ygXfl3ghO5Y+6UVcAdAp/BYoBKycR6ua8HsASf4vD8q
+         hqzU35HBpQQzAOE8XFIX5odZsjPKYDua4CvSNsW/U9fBm/7sUNva/ANcY8jD8Gt+5SeZ
+         U6rIY4IZ3v/Ry9KqWvnsPxsb/1pUJHXNyZJ6xmW4khtz6AzX1tzrHUkbDPMcis5Hvqog
+         2pqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797798929; x=1798403729;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yw0xkAGcfRwSMSFCIqKVnJqYOLNc/RhPjxfUwT7MjUM=;
+        b=nRevgMEAa21h7ym2lvSfu3MirX7oiIYYy6sH6K3R15VMYP4W3dXhoHkXEET/kxPs53
+         uBv6sVyLhNe6iKhYqFi0JfCQaCa90oV8VQqCUPooF0RSEs+D1IVkOq2dL04aNsVILzFU
+         LucP9DRhvQDp9sqiHkmoYC3irzbQDOzSyV2rU9sSAPNwrV661Lyhh5Mw9mTAWav05BgT
+         a+9Mg3GL3bzfiNTUaqwUUHXSI0F9g8BT9DH7Ut7irYmt+N/f0mro9uK/lSqdxIC6gqT8
+         2msJb3t19HiyNrbde6PGcumaPAtqlM0J3lv4uVAqVYo782p/3y34yiVQp3u8un52A5vd
+         V5LA==
+X-Forwarded-Encrypted: i=1; AL+hErG0vsaHqwE3vNQbhFbWgeXSARdVy2X3VV+jkjbCy/0nB26Udvm0/59kh0MXDUdLjn+6lOa6oGjH4liv@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCe5PIGtDm0F/ejV+8LX/dyXEgRWlP916c+JcezuuvxnU6gotx
+	2jKJoXVEuL/bZolo+657r8MNM2FozRvnPx79tNcEzWiJHNS5dJv7NDDk
+X-Gm-Gg: AZFdTZcNR75eFRoOiOZg93UwbV/V9guSOHLo3DLFktWgS76GXg3puVYF2fUKpzGw+T7
+	tjuUpa1Z1fpPeCcUTS+zAKwc3pirjma6/vHvakFoZmMSc4VUy29YzSeYcm0Z8ONsDigOKfBC0vC
+	No+7qNvGhJgzwF2uzAfCsXbvmOdtdFCx6MvPIM+FQosqfEz+c5nFykpiYQ5LqxKytnA0GRLS1R/
+	K7P3ItZdefaxsxyXbJh55E8RvkeK/ZaUAvwFhcQz2OAQ9UKViJIO8lt5VBcX74VExVE81gJOnWY
+	pFjxcCAeMeDUHpwgT8BgTqWBmtOeDc1pSf+Ft6zl4uA2WEIOmuJSc1pvziJaVTrnC+Nr6heEoIF
+	g9VM6+uee/mNWSZRErUWcavtqwQ8X3GvpMos7xjurJ3Tgq6nxt8vfonPOUOoVNr8HyoI74X6w6c
+	tmy9EW8MlpuKpcu1TGAOu5faCi2F+l28xVvBAlHodXbRV7D55r8sKu82WGG1G9RRY7bTMwlHAcV
+	OAl5ADHJPseJ1cGzEdV+/YC71/Tv2HCzeD5o6PjtaB/aTEwkJaCGfthXbJw/bAYTYx2kbfRFYlf
+	z2V4pcINq29WlVQ4MW7zm0IOptfu0+Q2s0Qe4vYq+pmBk4R49gtdz3r427uNn7hZFAx8fCUgrG1
+	z/sJbAs9xuZe07SmXDol6IM45i8J6fiNaKiEqsYpUnpRQa7jSEwpFTSXgQP3fCQmS4fACBH5lkK
+	CsQhJz97+6O/58uZeIOSb4wg==
+X-Received: by 2002:a05:6122:3281:b0:5f0:4e65:6b14 with SMTP id 71dfb90a1353d-5f1d8945102mr1369542e0c.5.1797798929293;
+        Sun, 20 Dec 2026 12:35:29 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d903cea6sm1345906e0c.14.2026.12.20.12.35.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 12:35:28 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: leonro@nvidia.com
+Cc: chengyou@linux.alibaba.com,
+	kaishen@linux.alibaba.com,
+	jgg@nvidia.com,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: Re: [PATCH v2] RDMA/erdma: fix PCI region leak on BAR mask mismatch in erdma_probe_dev()
+Date: Sun, 20 Dec 2026 20:35:06 +0000
+Message-ID: <20261220203506.46627-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <<LEON_MSG_ID>>
+References: <<LEON_MSG_ID>>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -111,69 +103,31 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261220122132.4030-1-davemadmaxxx@gmail.com>
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF00026967:EE_|MW3PR12MB4394:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6c2b1403-b510-4563-e02c-08df5ed32f10
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|56012099006|11063799006|22082099003|18002099003|261021121427099003|261021123027099003|261102123227099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261009223027099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	NW7wWg+Oq+t5dMQ/36Ts6Nb0k3eiPlY5xeGa7xp8rINWjnIxZJhMDEY9WsQGl2YcgxVIEnseYUIT7lva4G7+dX1Q+TlB4VI7vrp5cH5HUpVDlFFR21we8Sp97LLRiIJhUx83L6rMwWNkLo8UUCo+ReVxoLzoZcof6wszL9Z0KMjBjb9K8gVWF3JOqnUPD53+guK5cXZsAgwcOaxAvtMV/x9B09bfahRgDNDvbjU41pk91l8JMZaLh5X0sETq28V1lZv+JlGXRDpNu5pKTBXxF5ehdTc3abSi/0ZsbsY3YqQWC1BnUmLCH+38EuVqJZNpj3WbbMODaXOH8re2PlZPdRyNb+6c8ucwm/5XZCCNHqnIwz5K+SgOkd9Gnardb5I2s/FxTPP5eaaZjsuLN2GQsJgGav53EXPc+HVQo1CWXzCJHQ4H9mH1jAu341d9g1FHq9VqZtofo+t+4kmqJ8hQnYYY23h54TMHkNd19K3AhhjMvn9HgbDlnQCTXscVMV99zVv1W9SODCJL8eONGw+Mbo1s84/NkyYa7CfAKr5RG1zuzd4df3lNv8s5DpDDF1hmTG3bIh1Qunzb3zb0vASFQLV9N9xNvha4lnLQfoHJ7pTVDfc404gJt0yOyQFTTv3oqXbCYxrOCfmfj69PegqqgDEPKNNLtqhef5yLqbVZ6BiBcfgrEKpRm6UVwUXlsAPhtquxzX1ffBnt0FSAMRew6g==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(22082099003)(18002099003)(261021121427099003)(261021123027099003)(261102123227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261009223027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	IP3b4JtOtFpMe4Oin9ULB/3p1+/Lena91XhJWQmLKVcX+v9+I/OCcqheXsjVejw5eCvVYzCzQ5w2cNh9bTAZ7v/aoI+pjFAKRWyDfFFvnswepcBH/pyP501Fr7/rY96r0BnyaPxvL0mQlSmlfe6wm/7eyovIX4vvTQMfJSf560rVQkEv0uYaoHUEZKhsBK425L9/JNLPkgyg4qatODCSGxfFg5Qw81a0DkHv88vbahqxTD7wOSmJNfs1Ns1TAzwiWwtkIeJ0U0tTMOjc2g0MoquOJU9cMYQ5Lx/FXmoWDrIDNHXd5xqn5lvquQ1T3xDQJsstM0jvb/M5e8sfxj+at9Ew/BWEwTSn0g0e2blnDS3+LXnWUDhVZhSnobtSRPOo4w4TqGL3iHc6qJdz8lnRNHS/WPwK4/+H4zHWZVZXW7YU+yrR0+aI2Ie5ocyR1mLX
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 19:55:22.9939
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6c2b1403-b510-4563-e02c-08df5ed32f10
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BY1PEPF00026967.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4394
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 12:21:32PM +0000, David Maximiliano Hermitte wrote:
-> In erdma_probe_dev(), pci_request_selected_regions() is called before
-> validating that bars == ERDMA_BAR_MASK. If pci_request_selected_regions()
-> succeeds (err == 0) while bars != ERDMA_BAR_MASK, the function jumps to
-> err_ib_device_release, bypassing pci_release_selected_regions() and
-> leaking the requested PCI memory regions.
-> 
-> Check bars != ERDMA_BAR_MASK before calling pci_request_selected_regions().
-> 
-> Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
-> Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-> ---
-> Changes in v2:
-> - Add Fixes tag (suggested by Sashiko AI review).
-> 
-> Found by static analysis; compile-tested only.
-> 
->  drivers/infiniband/hw/erdma/erdma_main.c | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
-> --- a/drivers/infiniband/hw/erdma/erdma_main.c
-> +++ b/drivers/infiniband/hw/erdma/erdma_main.c
-> @@ -263,11 +263,14 @@
->  	dev->pdev = pdev;
->  
->  	bars = pci_select_bars(pdev, IORESOURCE_MEM);
-> +	if (bars != ERDMA_BAR_MASK) {
+Hi Leon,
 
-I'm curious: what are we checking here? Is it possible to get a BAR that
-doesn't exist in the hardware? How can these BARs differ from
-ERDMA_BAR_MASK?
+On Sun, Dec 20, 2026 at 07:55:07PM +0000, Leon Romanovsky wrote:
+> I'm curious: what are we checking here? Is it possible to get a BAR that
+> doesn't exist in the hardware? How can these BARs differ from
+> ERDMA_BAR_MASK?
 
-Thanks
+To be clear, I did not introduce the bars != ERDMA_BAR_MASK check -- it
+was already in erdma_probe_dev(). I only moved it before
+pci_request_selected_regions() so the driver does not leak the requested
+regions if that check fails.
+
+On properly enumerated hardware matching the ERDMA PCI ID,
+pci_select_bars(pdev, IORESOURCE_MEM) should match ERDMA_BAR_MASK. In
+practice it could only differ with an unexpected or malformed PCI
+configuration (e.g. from firmware, a hypervisor/virtual device, or a BAR
+that failed to get assigned with IORESOURCE_MEM during enumeration).
+
+Since the check was already there, validating before requesting the
+regions looked strictly cleaner and avoids a leak on that error path
+without adding complexity. That said, if you and the erdma maintainers
+prefer to drop the check itself or leave the code as is, I am completely
+fine with dropping this patch.
+
+Thanks,
+David
