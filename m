@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797764469;
-	b=w3RHYWxUfAwrOmjCu5a0RmjUeHZVeldQ3Ouxk+hRe/qOaY0WzLYY/C1XRImJOnSaHyyh
-	 7kbOpD0WatRTQuWJjQJp/Az7ROuYKDH+5Vp1BGHs6qKCwfc/o6nW+Tab/LvwF1Q+hyhOP
-	 bOOsPMYUSV8wip5p3p2Fdx2Koq5dFQ+aXzoqfcMAEEE/8sgUz0GiJMDXSnBTNroWU2ADg
-	 zFzljrZ7YkWqmzprT8vr7XAvCmGVJLikUnjWgh8ig9asxfbOrxt+yTEN9bZTeiLeMoPDn
-	 fbYRBz2IZF0e0TLl8UaB7JVW1p1RriqPBGn1yCwuoThOs+8u7NVexIzOA4muCtaOD2g==
+	t=1797764472;
+	b=gwBaqbV/FOqFKvpEvETZBFyJzqy0DuaH0faBD50C3Lljg9ujspHOMDXLPGeNmPTXwC24
+	 3E/RFEQc4mFIOSsaZkvsMRQT9jUCQHALzhzWT6EfTOnS2u9K7QAhnE6CQdiLD1f7dKQ7v
+	 ZXO3GyH7iDJC2g0CnEPk2a7/V/+uyAyr4DRw92nNpgmjAXdCtySdgWhf+T8JbqxUzrAab
+	 /2MPtAxIWPsu8QgIlVA/EPpVdIyNeODJgxbmKFbYoPSAbCWbk36iyFIGrVvxnxGj8bi2N
+	 KtvpOyMQ6R08DpLCRjDOe6juC4fqFKAruhYZJXrzokPOgC/fpS3yazf35t0gHuVexRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797764469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764472;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OcbzIqmk9hJY97scGSHpeJ74TbwLDK+ZBIO37JO8jTU=;
-	b=a8CedLDl41ba6Uz96Rh5/ARUOdvunTkvj8R3CT7quRAMSBwQx/2FJV2WQ3inqWkK92n9
-	 epBNtKYLETaaOo5GTN1pOorQ/Cw1LoCcxA5qDSA9PaYea3pe+wEhbKYXNLujq61je0eFa
-	 D74aaay4Ii/Gv7MoGQEjI1Zs0lBoVpx2Oh5UOd+yKrdUtuVYDfdlG6LiWe8CGN7aTnYiE
-	 8GKFyypyUeJt/9XL9Mupfyb4/W9EJecwTUKhL8MdBPItvQsLLtUALwCM1cFVfJ+K2QQUD
-	 OftJhAc3+3Tde6NeuXOtZMwSVd/cbxCl/rZHsB1TVHqKTA77jk0uD2FcnPX+d7XsIfA==
+	bh=G5A6CEhp/et234doXIzpgmve8wNHGaxTUX3BSK0I48c=;
+	b=Y0bUyaNkDSII0jBtwSBoTGzFvsUVJ3K02e75+722IqUbYXqZ/3OOS8xv43JyKHZKjt6j
+	 0X/0gj4qGZsCMQ34Sc8fMg/82I4leHFS74WwVcv51l4ZpFSVax13BdDiBWAMs2Lax+10c
+	 HCwWHSJ0dnZWK7+jhkAkNT430cPrNzVZSAo95vSAM5j3dtgRdJauiLXHq7WIXKeHGT3Gj
+	 fR1UymSvnIIYesaTbDmSpedzhIdwR4pJ7QnGN8w6ovn9CESQ00FCxl+2RGSKZSPrpnyNa
+	 PM92mLGcbAA/ZB6yB1OMXxZWL9a0D3u8S0Exm0/lsVPhe34G0aHe06ucayQiuGnY79w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UH4mjK6V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BIx0l/Xg";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95268606A31A
-	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 11:01:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE7E606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 11:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UH4mjK6V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF9721F000E4;
-	Sun, 20 Dec 2026 11:01:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIx0l/Xg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C82601F000D9;
+	Sun, 20 Dec 2026 11:01:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797764469;
-	bh=OcbzIqmk9hJY97scGSHpeJ74TbwLDK+ZBIO37JO8jTU=;
+	s=k20260515; t=1797764472;
+	bh=G5A6CEhp/et234doXIzpgmve8wNHGaxTUX3BSK0I48c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UH4mjK6Vcat/A5gyiB++dutVBqILHzWTKZbT7hxyA93lkPnJ4btDiiivXEfc9NU5j
-	 nsXISQ3TF+M/FxTYAivejgmwyrW/IUhencUOuj6xkJ9U9U2K++c7TRlLZrW6QdArzj
-	 3zx0JnWAKtPMOrFy4csmDnvfBQBB9GOEu7EjeGQ+UFlI6IuqpK0HuhrHi4GWorIZtC
-	 vCy1KguBEa1+Qt4NkSIlbSEY+6r/2hzXaOdv0dQUMRTSUrc4djO91TTLleD5+YMlzk
-	 8QaiB1akZkt7bt8k0Au5/y3uI39nnIzKKqaAS74hT7RIEC5ecMF9itNuiAKHBdb0xW
-	 h59oq77moRJpQ==
+	b=BIx0l/XgcyjF48fPsMf1CpnOmvpA1n+TpPBA6e3SFxjUlLJScOmL4WvQbDbcQO0Dl
+	 pleBBG3016JUa8JgRJBnVdB9o3FAay05N433Kejvd+djkDL5uWxkez1LTAcakcSy6o
+	 Zfj9GGvNx7vhL2+i9xnfA4pV7LQwbDAaVbSD7QL6M8WEdSulZi0AriJmVuWB2C5c+X
+	 jAnLMpM2uoBMK0F6OmiZfgAtv8fiw3GcCj6K+ZiXAMfjVAFOQh/If418XQMeB6cFA2
+	 6Lu1ySdGN3YA6VcIE+oxJhFHUKOGDcBTPeDnvaEPAzT38N7okb4SFeSZ+qGd1467jm
+	 Zjqr9TM6zBqnQ==
 From: Geliang Tang <geliang@kernel.org>
 To: Zhu Yanjun <zyjzyj2000@gmail.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
@@ -46,9 +46,9 @@ To: Zhu Yanjun <zyjzyj2000@gmail.com>,
 	Bernard Metzler <bernard.metzler@linux.dev>
 Cc: Geliang Tang <geliang@kernel.org>,
 	linux-rdma@vger.kernel.org
-Subject: [PATCH rdma-next 2/3] RDMA/siw: create device and CM sockets in the netdev netns
-Date: Sun, 20 Dec 2026 19:00:42 +0800
-Message-ID: <043d9b3ca3ab1653776648d1eb78e760c3b95efd.1797764032.git.geliang@kernel.org>
+Subject: [PATCH rdma-next 3/3] selftests: rdma: check rxe device netns in rping test
+Date: Sun, 20 Dec 2026 19:00:43 +0800
+Message-ID: <75ea27704af33c1aa0a5d74d25dd6c901bde881a.1797764032.git.geliang@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797764032.git.geliang@kernel.org>
 References: <cover.1797764032.git.geliang@kernel.org>
@@ -63,59 +63,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-siw allocates the IB device in init_net, ignoring the netdev namespace.
-It creates the CM sockets in the caller's namespace. This is wrong when
-the caller runs in a different namespace than the device, for example a
-workqueue or a configfs writer.
+The rxe_rping_between_netns test runs in the default shared netns mode.
+All RDMA devices are visible in all namespaces there. The test can not
+detect whether the rxe device belongs to the right namespace.
 
-In ib_alloc_device_with_net(), allocate the device in the netdev namespace.
-In sock_create_kern(), create the CM connect and listen sockets in the
-device namespace.
+Switch the RDMA netns mode to exclusive before creating the links. Skip
+the test if this mode is not supported. Check that rxe0 is visible in the
+namespace and not visible in init_net. This verifies that rxe allocates
+the device in the netdev namespace.
+
+Restore the previous netns mode in cleanup. Retry the restore because it
+can fail with -EBUSY until the namespace teardown completes.
 
 Signed-off-by: Geliang Tang <geliang@kernel.org>
 ---
- drivers/infiniband/sw/siw/siw_cm.c   | 7 +++++--
- drivers/infiniband/sw/siw/siw_main.c | 2 +-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ .../selftests/rdma/rxe_rping_between_netns.sh | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/drivers/infiniband/sw/siw/siw_cm.c b/drivers/infiniband/sw/siw/siw_cm.c
-index ed49818793dd..6fd8e2035798 100644
---- a/drivers/infiniband/sw/siw/siw_cm.c
-+++ b/drivers/infiniband/sw/siw/siw_cm.c
-@@ -1442,7 +1442,9 @@ int siw_connect(struct iw_cm_id *id, struct iw_cm_conn_param *params)
- 	siw_dbg_qp(qp, "pd_len %d, laddr %pISp, raddr %pISp\n", pd_len, laddr,
- 		   raddr);
+diff --git a/tools/testing/selftests/rdma/rxe_rping_between_netns.sh b/tools/testing/selftests/rdma/rxe_rping_between_netns.sh
+index e7554fbb8951..f0d95fd5be1b 100755
+--- a/tools/testing/selftests/rdma/rxe_rping_between_netns.sh
++++ b/tools/testing/selftests/rdma/rxe_rping_between_netns.sh
+@@ -19,6 +19,12 @@ cleanup() {
+     ip netns exec "$NS" rdma link del rxe0 2>/dev/null
+     ip link delete "$VETH_B" 2>/dev/null
+     ip netns del "$NS" 2>/dev/null
++    if [ -n "$OLD_MODE" ]; then
++        for _ in $(seq 1 50); do
++            rdma system set netns "$OLD_MODE" >/dev/null 2>&1 && break
++            sleep 0.1
++        done
++    fi
+     modprobe -r rdma_rxe 2>/dev/null
+ }
+ trap cleanup EXIT
+@@ -36,6 +42,16 @@ fi
  
--	rv = sock_create(v4 ? AF_INET : AF_INET6, SOCK_STREAM, IPPROTO_TCP, &s);
-+	rv = sock_create_kern(rdma_dev_net(&sdev->base_dev),
-+			      v4 ? AF_INET : AF_INET6, SOCK_STREAM, IPPROTO_TCP,
-+			      &s);
- 	if (rv < 0)
- 		goto error;
- 	siw_reclassify_socket(s);
-@@ -1821,7 +1823,8 @@ int siw_create_listen(struct iw_cm_id *id, int backlog)
- 	if (addr_family != AF_INET && addr_family != AF_INET6)
- 		return -EAFNOSUPPORT;
+ modprobe rdma_rxe || { echo "Failed to load rdma_rxe"; exit 1; }
  
--	rv = sock_create(addr_family, SOCK_STREAM, IPPROTO_TCP, &s);
-+	rv = sock_create_kern(rdma_dev_net(&sdev->base_dev), addr_family,
-+			      SOCK_STREAM, IPPROTO_TCP, &s);
- 	if (rv < 0)
- 		return rv;
- 	siw_reclassify_socket(s);
-diff --git a/drivers/infiniband/sw/siw/siw_main.c b/drivers/infiniband/sw/siw/siw_main.c
-index c08796e4262a..90442e4adb12 100644
---- a/drivers/infiniband/sw/siw/siw_main.c
-+++ b/drivers/infiniband/sw/siw/siw_main.c
-@@ -284,7 +284,7 @@ static struct siw_device *siw_device_create(struct net_device *netdev)
- 	struct ib_device *base_dev;
- 	int rv;
++OLD_MODE=$(rdma system show 2>/dev/null | sed -n 's/.*netns \([^ ]*\).*/\1/p')
++if [ -z "$OLD_MODE" ]; then
++    echo "SKIP: cannot read RDMA netns mode" >&2
++    exit $KSFT_SKIP
++fi
++if ! rdma system set netns exclusive >/dev/null 2>&1; then
++    echo "SKIP: rdma netns exclusive not supported" >&2
++    exit $KSFT_SKIP
++fi
++
+ # --- Setup Network Topology ---
+ echo "Setting up network namespace and veth pair..."
+ ip netns add "$NS"
+@@ -55,6 +71,14 @@ ip link set "$VETH_B" up
+ echo "Creating RDMA links..."
+ ip netns exec "$NS" rdma link add rxe0 type rxe netdev "$VETH_A"
+ rdma link add rxe1 type rxe netdev "$VETH_B"
++if ! ip netns exec "$NS" rdma dev show rxe0 >/dev/null 2>&1; then
++    echo "FAILURE: rxe0 not in namespace" >&2
++    exit 1
++fi
++if rdma dev show rxe0 >/dev/null 2>&1; then
++    echo "FAILURE: rxe0 visible in init_net" >&2
++    exit 1
++fi
  
--	sdev = ib_alloc_device(siw_device, base_dev);
-+	sdev = ib_alloc_device_with_net(siw_device, base_dev, dev_net(netdev));
- 	if (!sdev)
- 		return NULL;
- 
+ # Verify UDP 4791 is listening
+ check_port() {
 -- 
 2.55.0
 
