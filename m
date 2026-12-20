@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778454;
-	b=0UlzWi3ngE2s2Dz/CeODFJWM9EmjPxR8WQFgha7N8mHlOEjm9u4Sewnyk/gsC3fWEWDz
-	 Nh4bhOB9p8bMhZceyb9rim/p4avIvRhhLGFDjXfGmyCw32dsOZcfOhnRxzaIrT8ze262r
-	 AGRXbzQMUq6aD8WeKlOFk+fNzRQQzDt1483QHFipERcHLlzoHDf6zUEc8d/ay5Qxf9v7g
-	 X04Pv9QbGciA7Bln+w5GemUAVNxTGSN/1XnTj5NpTvuIAn2JtB6XHZrzg+NoLFJuWoZUP
-	 NT4jPGUlNlJMFwizfc4Xgjx/kbuteMOrDaH7oPUMga4ptGqVrTur45oo9rZwrH7ASWg==
+	t=1797778457;
+	b=JWl90kl8rnWDIAE8F3UmyttaFNntG0QXaQuLe+/iK92Gryd6LX7XEl/SF4o5EH63RkCf
+	 QG2Xh7vCoUFPWNCxtCRh5HD6TFbJ2VWU/e20DNhX81uNIOB5PZ9i1X1R3WsUKDZUCDZJU
+	 LiJ3zaG/dAE4WZr8jIqzwQ7f9YlDn2OmZpuSq94pHq0P66dTRpQ3w6KMIojGFuDsOrOmW
+	 4kQfOlC8RXyaJyANlB4UR86kpbcAhrBWwFy7sLpVdhT3n8yTl2pkHvjKL1/XaYTu5huwQ
+	 Fh3JyljWV+ov1pdF6CGlr4jUa318mtRusXqSrCqVLz1ud6mmyXthXBF3+IeWk6xK1IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778457;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
 	 X-Spam-Checker-Version;
-	bh=YEVMo0NZqFz1VRpTGYJc7pcQE5jxWzSxpvyAs5ikwH8=;
-	b=iZNFp4K4yfy8fMOceWYVU01opX5HXsnimgjCpVhKT85JdnPx2dPUAWzojAUeSxcy6Dvr
-	 o10KA3AT/iSrHyQ177PNGB3TQyIKDoj2G//bYVRCk+6IbxLQdA1BQ5+OKPIzRA0dce0Fq
-	 ThrwBfIZuh/cpkTWnAdwPW+xhW1RrRiGXAdGzO2oSkf7CGkpJVqWLF2C2wuoAWAHnovT+
-	 7FOq1JavBUd1ZHZEWkSu37esXTvB46t2ZC4F/BfdQW66DYK0EitwqNE1tDtcV1WP45w9q
-	 /EqaEMMyL3noealTG9U/YNATwN0v2EkifFCf7Yxf7wPSoToYxcrG0XRfTGWjbYqoyFw==
+	bh=MaaPwDBQRuazU2/1GaBg8TB8s9m6x+qgJ/gelfThwkI=;
+	b=sWXFfnPAibRoe1zCRdzrK5SOpNZCZD12zI+RKMCsKLuBWQvCV08iki+Cdj1XqC2m0rVO
+	 bInmSJ2jmL5sZId6LoShAEXgQVN3x78+YiM9yH9zsITWVFfNwditXQ8kX98OJKNjPB9Lg
+	 G6BlS8cisaK4PR8x2ad4ZUogw4q38IplgRAeo0sHKiqL/izlRun2sD3BIf/vRUtBwrY8L
+	 vPgOc+u9ZM8q4mQP2m7kS5WYlaL5JiSOCQ3X+ipcSAk0LhIm3XoInnO8IMjvu1p2A9/Q1
+	 qltVZiLcwSyES3ZsZgOUkc9fnbcQSuFvl3PS/Ji7gP83YRwsUCzrrJBMbcx3UXedwAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=GBb0HISW;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=VvPxY6TO;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32799606A68C;
-	Sun, 20 Dec 2026 14:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32799606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2278060A260F;
+	Sun, 20 Dec 2026 14:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2278060A260F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=GBb0HISW
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=VvPxY6TO
 Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id DC65120B7168;
-	Sun, 20 Dec 2026 06:54:05 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DC65120B7168
+	by linux.microsoft.com (Postfix) with ESMTPSA id 851C820B716F;
+	Sun, 20 Dec 2026 06:54:08 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 851C820B716F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797778446;
-	bh=YEVMo0NZqFz1VRpTGYJc7pcQE5jxWzSxpvyAs5ikwH8=;
+	s=default; t=1797778449;
+	bh=MaaPwDBQRuazU2/1GaBg8TB8s9m6x+qgJ/gelfThwkI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GBb0HISW49GjKZrIPinsFQ5nV/zoBqZtqDcPdAApkYnKpGIRzOj0h7rAfxiZPWoH8
-	 ftg7dIi/FqwT3LNg8dxIJNPKF+7UQm0Uf+XYU/Gh/vyl7Ls3wB6RKUMZEQcHStjPbZ
-	 EWpYosTfVoGFXIPMFQW9ze9HSvkNFeHjeqBJ7oPU=
+	b=VvPxY6TO2OEQ1ky4PvcXnfkVPd6U/n7bO4zImBUtZm/DIkHOPPi5ls3+OMxVJsVAS
+	 sgy+BQhwTxCURyh3vabdLwoNCtqCwaq13Xj2Cil+CfQUWFp4S0STDtp/kZqYv7sZtv
+	 A3mhvrNtC1Kkhq4NoYM1G2rC50zjMZzzZGsLhgVA=
 From: Wei Hu <weh@linux.microsoft.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: longli@kernel.org,
@@ -65,12 +65,12 @@ Cc: longli@kernel.org,
 	linux-hyperv@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	weh@microsoft.com
-Subject: Re: [PATCH net-next v17 2/4] net: mana: give each HWC message slot its own completion state
-Date: Sun, 20 Dec 2026 14:54:01 +0000
-Message-ID: <hwc-v17-sashiko-reply.2734944c348ad250bc89a6d56bbe5f79.p2@linux.microsoft.com>
+Subject: Re: [PATCH net-next v17 4/4] net: mana: add dynamic HWC queue depth with reinit path
+Date: Sun, 20 Dec 2026 14:54:03 +0000
+Message-ID: <hwc-v17-sashiko-reply.2734944c348ad250bc89a6d56bbe5f79.p4@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179772750679.3147.10467835053543525919@kernel.org>
-References: <hwc-v17.47d894491436d81db492091cf21791e8.2@linux.microsoft.com> <179772750679.3147.10467835053543525919@kernel.org>
+In-Reply-To: <179772751048.3147.3922437943048142635@kernel.org>
+References: <hwc-v17.47d894491436d81db492091cf21791e8.4@linux.microsoft.com> <179772751048.3147.3922437943048142635@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -85,18 +85,54 @@ Content-Transfer-Encoding: 8bit
 
 Thanks for the review.
 
-> Is this patch only preparation, or does it also fix a use-after-free in
-> the current single-request path?
+We will respin the series as v18 to address both Medium findings below.
 
-Agreed -- holding inflight_msg_res.lock across response copy and
-caller-buffer withdrawal (and reading status from the copied caller
-buffer) also closes the existing single-request response-copy/timeout
-and DMA double-fetch races.
+> Before this patch, HWC_INIT_DATA_MAX_REQUEST and HWC_INIT_DATA_MAX_RESPONSE
+> were read but never used.
 
-In v18, we update the commit message to state this explicitly, while
-keeping the commit in the net-next series rather than splitting out a
-separate net/stable backport because the per-slot completion and
-reference-counting model is tightly coupled to Patch 3.
+Good catch. Re-checking the existing callers (mana_gd_create_dma_region(),
+mana_ib_gd_create_dma_region(), and mana_hwc_test_channel()) confirms
+that HWC_INIT_DATA_MAX_REQUEST is the VF->PF request size (SQ) and
+HWC_INIT_DATA_MAX_RESPONSE is the PF->VF response size (RQ); the
+parameter order passed to mana_hwc_create_wq() in mana_hwc_init_queues()
+was pre-existing swapped, and mana_hwc_rx_event_handler() strided by
+max_req_msg_size instead of max_resp_msg_size.
+
+In v18, we fix the pre-existing RQ/SQ swap in mana_hwc_init_queues(),
+track max_resp_msg_size separately, update mana_hwc_rx_event_handler()
+to stride by max_resp_msg_size, and keep the standard 4096-byte
+bootstrap limits (with a warning) if a PF reports non-4096 maxima rather
+than enforcing smaller PF-reported values. With max_req_msg_size kept at
+4096 bytes, the v17 underflow workaround in
+mana_ib_gd_create_dma_region() is no longer needed and is removed in v18.
+
+> This tears down a live, tested bootstrap channel during a normal probe
+> or resume whenever the PF reports a depth above 1 that fits.
+
+Agreed. Because ESTABLISH_HWC passes ring base addresses without sizes,
+the EQ, CQ, RQ, and SQ descriptor rings are already fixed at 4 KiB
+(MANA_MIN_QSIZE, sufficient for up to 8 worst-case SQE slots), so
+tearing down and re-establishing the SMC channel during normal probe or
+resume is unnecessary.
+
+In v18, we replace mana_hwc_rebuild_channel() with in-place host buffer
+resizing (mana_hwc_resize_channel()) immediately after
+GDMA_EQE_HWC_INIT_DONE in mana_hwc_establish_channel() and before
+gc->cq_table publication or any WQE posting. Only the host-side slot
+bitmap, caller_ctx array, CQ completion buffer, and RX/TX message DMA
+buffers are resized; on allocation failure or unsupported PF depth or
+maxima, the bootstrap depth-1 buffers remain intact without tearing down
+or re-establishing the SMC channel.
+
+> The new code here is not wrong. But three changes look like fixes for
+> the existing depth-1 bootstrap path, not for the new rebuild path:
+
+We are keeping doorbell validation, hwc_init_in_progress gating, and
+deferred HWC EQ IRQ registration with Patch 4 in net-next because they
+harden the initialization boundary directly exercised by deferred EQ
+registration and in-place channel resizing.
 
 Regards,
 Wei
+
+pw-bot: cr
