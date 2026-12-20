@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797775742;
-	b=RutkfUb3U1KE1ooZJNR6DuCAYthlFcOAAOA+4hakzUZbHfOWOj58k3bDedrQUPbT8ruH
-	 /XOJwNTOsFLIM4I+ExT0X59pX11AsNh4uV8P1a9aOZ0yOaOC5MBky1Ihhx+C95Q2pABYM
-	 xlGakxUv/938jtU9AXZ7TObTM1Ljx9hA4/lrNg+SWOH5tLQ/ulGc1ZwTJ7NAQ68oez9la
-	 G7lY9bJpYz6G1epCpwMEBlmiltkrm+2Ottzrszd+OI1w20kwwhWc2b3Dw34bEfe1XoeuO
-	 9JWlN7cHbzxeh3LXbyNPWzMpZzIWWEy+VfqiML7ahBsDRZnp3qj4hwEwnrRafGE8sgQ==
+	t=1797775761;
+	b=dssMyX0v3ZJb/j8FUD7muwQ/1WDqwxGn8CsdaceEbzPmcspb4YOLzVWucLOXGEWhUHqc
+	 35CCVhu5BFuwowWPp24mS8cyULSnCxspYnQUM/f4ThYYeAroNG28zqhkGvT9MMeqB2gOU
+	 lGL3YhWrBo01LzoWcMvzDOsUxBwSnybasf+O5NAa1ZWEdXjtzg0DQogJ8yV6CEbhDevOx
+	 A3gE0VAHbAe9fztXPTwsgjK5myW48njL840iEgNlFhxyMieNjW65e1bl3bTOnoDe85ZBR
+	 SYGnFVOgFMEEoXzW98zPrN3aYQ/Z0gLWLKMDfZ+lrFl5bK11tvC97YbT2mVQroxrHsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775761;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=FJOegD/VD54SH+9/vl/2aZNuJnou8Zo6ZDEWOfvv0Pk=;
-	b=Sw8EBESLlW7fEuxKQPf5YyysdvzfA5H262Fd51FXaVD/nmUbsHj3bpdlXDgpK64nRYCg
-	 KkPNm+0RGD9PfxVeWOgtQD/6R+uCqnvzcYzxJOslXmLb6ExIrwkcXfs9fAh4LgfjC7IyW
-	 FYub6hmrznEX+lg1nDdjGb97td1+pIi0QVDp+fyogRAoOcTdFQzeDzaXGpFsfGzSI20b2
-	 Gc1XTI9cBKsj3bRXxgacRM7sa85qqg/3NDdRzLP/TxvAh7UKCT2194wVeF/Bbv7qbkvXy
-	 l4J3lpuhlKcj9BeBfxadmZ6xbRmks7MD+0/xTpwgjNWJazjtaB0T+/o4P/m46q0bSQw==
+	bh=4v4FviocPrdaA5kKNxzG3+Hhj1qKWRDr+UCd12c4Vcs=;
+	b=5UT0Y5t2IODON/xCK5dF3Ra8HwBkx/Gumncd7vYhieuKeemnBOx0rqLzwA/BcXjTr6KJ
+	 B0ENTbr0gXbJni32CXQid0jKutIQHHQJMP+WAkf5LzumjHPqHea5tVN9972y9+VVjMrdY
+	 M67QdZglfn63/7e3w9OUGcGAfLoB0eexzA4XvL1inyhpTnrxR7OCDKFgn3ptLSLxC+7cK
+	 WkJcifq6OzXJrvYIsgxgCiAvx6eLW5VDgeIOjay02WvEtwkWZuKmo/Es1E3mIR7SsWbd9
+	 hMdDQ38wFur4Q7FXFdhpeEC2zX7P5qgwTgRW+D25CDWoNBDb8Na36+HMoEdhLcRnlTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lP2l5qrQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2BphLlh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7EC606A31A;
-	Sun, 20 Dec 2026 14:09:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E62606A325;
+	Sun, 20 Dec 2026 14:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lP2l5qrQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 456981F000D9;
-	Sun, 20 Dec 2026 14:09:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2BphLlh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6931C1F000D9;
+	Sun, 20 Dec 2026 14:09:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797775742;
-	bh=FJOegD/VD54SH+9/vl/2aZNuJnou8Zo6ZDEWOfvv0Pk=;
+	s=k20260515; t=1797775761;
+	bh=4v4FviocPrdaA5kKNxzG3+Hhj1qKWRDr+UCd12c4Vcs=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=lP2l5qrQTOhmZpNyQr2UiNOXsqaw6ZnFOCB5h7dnjD9Bhr2FXfIT8N70ud4gv3/SQ
-	 dLSyHneMd+21NHY5opP+zywMnAk/3nZfPf4A6VrBkvtNffxTDFgcVBnwMUm854EgUY
-	 d5utQS1hOy9A3lOFG3SznTy05LBiF01L3osyF7LuDKpsq6zWpR05dvS2JDzboQBrKG
-	 /wWXAUuN0NutB8HKeOCQkaP7IzSqI4vMxORbKO0hIDDl7GxfERo6+2BCgPUWACSpYQ
-	 Xm6L/HTZBl9yjwZVHfN910Ml58CogDklASriZMMSxQQnWCdmQA/upfAwpRiL6fZcSM
-	 I62fRD5/0c6mw==
+	b=b2BphLlhgMOkoHaZtuebiaEACG+qsiXLoR2Zg+14e1S6PBLseLZInV6bumpXgmuCi
+	 09jbn8M7JZP7XBVYgdgX7UArNoSJegOL1JnF+FG5N0l/kUCIBkOSl66IPh5Wb4JAOi
+	 EUlVtAlux57vxjA7wB6nAR639QMJIDV/CiGita8oYDRZ6TIqEoco1saW3Oark6V6NE
+	 EiqDRAePW/xDg1bubKyhREdjr7PAsKHTB/lgg3fmCSloFsaY2KQn7/aXZhpcg5ESo3
+	 QjVrT92n3jrQUcnP9QtZQ2c6R0A2DZh+A6c//dSeERuGLzFUBGX7a4RHBRYVZD5gs4
+	 zIVZ4FS1ktkWw==
 From: Leon Romanovsky <leon@kernel.org>
 To: dennis.dalessandro@cornelisnetworks.com, jgg@ziepe.ca, 
  linux-rdma@vger.kernel.org, Torra Sowmya <sowmyatorra@gmail.com>
-Cc: kaike.wan@intel.com, mike.marciniszyn@cornelisnetworks.com, 
- dledford@redhat.com, mitko.haralanov@intel.com, jubin.john@intel.com, 
- dean.luick@intel.com, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261218063927.5062-1-sowmyatorra@gmail.com>
-References: <20261218063927.5062-1-sowmyatorra@gmail.com>
-Subject: Re: [PATCH] IB/hfi1: Remove unused trace events
-Message-Id: <179777573848.80567.4981681538095476222.b4-ty@b4>
-Date: Sun, 20 Dec 2026 16:08:58 +0200
+Cc: linux-trace-kernel@vger.kernel.org
+In-Reply-To: <20261218064908.5448-1-sowmyatorra@gmail.com>
+References: <20261218064908.5448-1-sowmyatorra@gmail.com>
+Subject: Re: [PATCH] IB/hfi1: Guard SDMA sequence trace events
+Message-Id: <179777575606.81287.16300313804018655156.b4-ty@b4>
+Date: Sun, 20 Dec 2026 16:09:16 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,21 +63,20 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-d2b70
 
 
-On Fri, 18 Dec 2026 12:09:27 +0530, Torra Sowmya wrote:
-> Commit 4bd00b55c978 ("IB/hfi1: Add AIP tx traces") introduced
-> hfi1_txq_xmit_stopped, which has no callers.
+On Fri, 18 Dec 2026 12:19:08 +0530, Torra Sowmya wrote:
+> Commit 7724105686e7 ("IB/hfi1: add driver files") added the SDMA
+> sequence trace events without the CONFIG_HFI1_DEBUG_SDMA_ORDER guard
+> used by their callers. This leaves the events defined when the option
+> is disabled.
 > 
-> Commit 06e0ffa69312 ("IB/hfi1: Re-factor MMU notification code")
-> removed the caller of hfi1_mmu_invalidate, leaving that event unused.
-> 
-> Remove both unused events.
+> Guard the event class and its two instances with the same option.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] IB/hfi1: Remove unused trace events
-      https://git.kernel.org/rdma/rdma/c/456488ab48ec7a
+[1/1] IB/hfi1: Guard SDMA sequence trace events
+      https://git.kernel.org/rdma/rdma/c/410c0472819dd2
 
 Best regards,
 -- 
