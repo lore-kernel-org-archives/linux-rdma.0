@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758209;
-	b=gpAmPHGGv1n1KPliMda9hdp6iOtRJ7/gdFuUGhnFjyj9WnkPbtSB8FfKXqPF4iQLME7W
-	 cET7wpJj8NL8VzvniF4XKbszmaTJ8Hi121LZwh7sWJSQc9DGxv1Z3Cv6pGqKwmgcw+wlg
-	 FwVBcqyCA4oOUknYOu95vjEbt/x/mCebV6D0kEh8VEYLrLQ1Bw8/+K09KouAyPAdBYc7o
-	 msIGrd02zvn4rpOZD+90jjzMPP+n9zJkDRSG51deO01MsfrDa8OGuqXvhms+jrTpQ/7gO
-	 9tvurpQ2TN1Jo/JpovnZXK01psxpg7n5B7/e/G3j3kW/Q+R55lcbN5zTTO9PxTpAb0Q==
+	t=1797758900;
+	b=ZF/G8oZlUCAs4rmafqmqwlKZCYSRO/tYMeySHOJCwhkCNyQs1NeRMLff6SjN0wqS5XKa
+	 Lv7NfSXk0IwLJQNUYy2s44suOZiJXH06BhzQ9mW8Y0lafdvC1VPPK740DNmpQ+qbRMrC/
+	 m9p/syrKBTDG0ScsXV/wB5sNynoRUNeSu/Zj7ZR1DrqA5EQmzyoMbiJ33W3cjMRx0bb2u
+	 Y0YKxmFbYEFUz67jy4NUwhMjxNqGV/2gH4Let/w7OW1tA6kf29SMUNtI3h8NasA3nQm+k
+	 iUw8y7ORSnLIX98gUMCSaLP07ioBtWLS+9IJaqq+C+g7hmkusnKc4A4neTX0Bb09FZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758209;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=h94F2Fwyd33YSgiF0NEQ5Sws2xuSwAeX1CyAg7nFUtc=;
-	b=phKARBLS4IcBwq3ssqa5sET5PSJZ+yQxTB7ODnOutE8wLS5ksJ8U2aA1EGNYgr9SV+8T
-	 6EmtHKRgWFjUuSmGc3MhCxvKCc5rYPWZ4aOCPs/HHLqocoBwn2HOr3fV18wkle+mKUO5F
-	 IRsAgAvOhYvvWR/Dy3c86SdURnKfVzUhYD0XPP/uvxLe4ECFmsIKgRJ+Qtff8Gqyg9TRw
-	 wzxGMHpQwhdePGLfEzTRIUkD9HFdeaqSvMJ+phjijQB5AwIPoOioCmvSIQ0kXGurZlsn3
-	 ZzCUWW8hjraVeY5VQesMDyVFfRZ75RJj8GfFFFzG6D7YugOxxKJUfXNAjNaUDQdOYpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758900;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Iw7ml5Ze5VI4ILsNfqujTzeKU8rt/GFDA6Dj76Kr7a0=;
+	b=DGhr1nIgSLRNFvBil/dISyeS0BE14HIwk8Emtu5t/JTbd4LH54bOiAuTMPOO2WBTdsmn
+	 bNbtJdvn36Zsj5GUOhlRDSeKyLGQykBP/aZifnwL6hGAaJ9vi6kkptm0CYMxjHOS7Ho4j
+	 S9j8CPT5NgOfAVpwelVLBPwLV+B48sC4wHS4/VYHjzUjqiaoAaU1wvQJohsCNlyYJ3mF+
+	 S0FAWQg+9s/9KJ2gwpjjNmihzN0rNdpDtkTB73inqxhMYHlQkoNjmqxJ6Vnzva8bmfvHo
+	 tPZ+imJ4xSwJTrFzrOPScNuQgIZc8o3FxkHjVjtbm10N6NkGu0OCOJLtPFC0/l0o4dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sdd4BFYA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYNhpow6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E38606A31A
-	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 09:16:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D65606A31A;
+	Sun, 20 Dec 2026 09:28:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sdd4BFYA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7609A1F000D9;
-	Sun, 20 Dec 2026 09:16:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYNhpow6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03BA21F000D9;
+	Sun, 20 Dec 2026 09:28:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797758208;
-	bh=h94F2Fwyd33YSgiF0NEQ5Sws2xuSwAeX1CyAg7nFUtc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Sdd4BFYAepYyQ/txqBE9mcCRyihwhakgyM/EDpEzpWBQxMm5+OWTZdXhSmxdiwGk2
-	 UzVMlTR5yRUJnOWIqyto/4TeBWJI5fq/1Fj5M3QJh+SJDuIQ2WCdR+JqurAqfUOi+N
-	 jXq89t+J3c+AI+Z0sjj4cgRf4e7uNkVaaL6L+41AthELDwdeyGAA42N6cnzMLBngjE
-	 ooi5DlYo4r2FAV0W5pWCqP9/eIMeP4yTv4/AcQKlm4CSC2ZzbWaqs9pqaZNEuRE+3b
-	 jo8kWGsHolOgjvgH5NeA2TIZwl7pLOpQHjs2mi2Q/nhrDWRUBabMe2EfhgEszMkYSp
-	 GDN4nQS9R4G2A==
-Message-ID: <sashiko-outbox-280209@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-rc v2] RDMA/rxe: fix per-netns UDP socket lifetime
- races
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shirong Zhao" <shxzhaosr@163.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261219091620.18-1-shxzhaosr@163.com>
-References: <20261219091620.18-1-shxzhaosr@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797758899;
+	bh=Iw7ml5Ze5VI4ILsNfqujTzeKU8rt/GFDA6Dj76Kr7a0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PYNhpow6PMLM6Zw3pJ+CKvUrkRYmd98UqOjsrEIN8xbh+9C9B5y1Jzapmfhj01aAM
+	 4IheAKl4CBDM+l7OlvCan6bwbor+myA0K2OBZ9flNdaYS/rNXfSO0mEWO+XVSmw0CH
+	 N621jAFQBTJWQf5MVohSKQAn9kAgzsppY1koy2TsAX0bmuLyAcjykgbMgSmni373b7
+	 8ENMBqNKz/lJlzZUEWdAPwQzBBI3Yk59eKPEN0HUD0vCnA3+ZOe0cmObZOYK32n5mV
+	 aM1p831bVncJqJXRD/TbbhoKs8hsGYZAuzdwZh03a5XcJEKn0gBe6HFGFgVOPeukAR
+	 CRp7G/uUCvwkg==
+Date: Sun, 20 Dec 2026 11:28:14 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Abhijit Gangurde <abhijit.gangurde@amd.com>
+Cc: jgg@ziepe.ca, nikhil.agarwal@amd.com, linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [for-next v1 1/1] RDMA/umem: Fix pinned_vm accounting when the
+ IOVA page offset differs
+Message-ID: <20261220092814.GA21659@unreal>
+References: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,288 +57,66 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 09:16:48 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] RDMA/rxe: use-after-free of rxe in rxe_net_add() after
-  rxe_add()
-- [High] RDMA/rxe: per-netns UAF when rxe_ns_detach() races
-  cleanup_net()
-- [Medium] RDMA/rxe: TOCTOU re-attach after detach in rxe_net_add()
-- [Medium] RDMA/rxe: EADDRINUSE race between rxe_ns_detach() and
-  rxe_ns_attach()
-- [Medium] RDMA/rxe: synchronize_rcu() called under rtnl_lock() in
-  rxe_ns_detach()
-- [Medium] RDMA/rxe: O(N) synchronize_rcu() in rxe_ns_exit() and
-  rxe_dealloc()
---
+On Wed, Dec 16, 2026 at 01:54:53PM +0530, Abhijit Gangurde wrote:
+> __ib_umem_get_va() adds the number of pages it pins to mm->pinned_vm and
+> ib_umem_release() subtracts it again. Both take the number from
+> ib_umem_num_pages(), which is computed from umem->iova.
+> 
+> umem->iova starts out as the user address, but ib_umem_find_best_pgsz()
+> replaces it with the IOVA the driver asks for, and does so before it can
+> fail.
 
-commit 0d3353d3c30eb1fb275fde1016f3e654ef4b8ae8
-Author: Shirong Zhao <shxzhaosr@163.com>
+I recall that we decided to set the IOVA there.
 
-RDMA/rxe: fix per-netns UDP socket lifetime races
+> When that IOVA has a different offset into the page than the user
+> address, the range spans a different number of pages, and the number
+> subtracted at release is not the number that was added.
+> 
+> Drivers that need a user buffer to start on a page boundary ask for an
+> IOVA of 0, for example mana_ib_create_queue() and bnxt_re_setup_sginfo().
+> With 4K pages, a buffer of 0x1000 bytes at an address ending in 0x800
+> pins two pages. ib_umem_find_best_pgsz() sets the IOVA to 0 and returns
+> 0, the driver releases the umem, and one page is subtracted. Every such
+> call leaves one page in pinned_vm until the mm is destroyed, so a process
+> can reach RLIMIT_MEMLOCK with nothing pinned. The count can also change
+> when the call succeeds, if the device page size is smaller than
+> PAGE_SIZE, because only the offset into the device page has to match.
+> 
+> ib_umem_num_pages() is for callers that work on CPU pages, and the pages
+> that are pinned are those of the user address range, whichever IOVA the
+> driver picks later. Compute it from umem->address and umem->length
+> again, as it was before ib_umem_num_dma_blocks() was split out of it.
+> 
+> ib_umem_dmabuf_get_with_dma_device() used ib_umem_num_pages() to reject
+> a zero size. 
 
-This commit replaces the sk_refcnt-based sharing of per-netns RoCEv2 UDP
-tunnel sockets with an explicit per-namespace device list protected by
-rxe_ns_mutex.  It also adds a post-registration namespace recheck in
-rxe_net_add() and defers synchronize_rcu() and udp_tunnel_sock_release()
-until after rxe_ns_mutex is dropped.
+Interesting where AI got this idea. It is not supposed to be true.
 
-> diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/=
-rxe/rxe_net.c
-> index c572cda8fe18c..4a1d79db06d6e 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_net.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_net.c
-[ ... ]
-> @@ -654,50 +648,90 @@ int rxe_net_add(const char *ibdev_name, struct net_=
-device *ndev)
-[ ... ]
->  	err =3D rxe_add(rxe, ndev->mtu, ibdev_name, ndev);
->  	if (err) {
-> -		ib_dealloc_device(&rxe->ib_dev);
-> -		return err;
-> +		rxe_ns_detach(rxe);
-> +		put_net(net);
-> +		goto err_dealloc;
->  	}
-> =20
-> +	/*
-> +	 * rxe_add() can call ib_get_eth_speed(), which takes RTNL itself,
-> +	 * so RTNL cannot be held across it.  If ndev was moved before rxe
-> +	 * became visible to the NETDEV_UNREGISTER notifier, the attach
-> +	 * above still refers to the old namespace.  Recheck under RTNL
-> +	 * once the device is registered; if it moved, move the socket
-> +	 * membership to the new namespace.  A move after registration is
-> +	 * handled by rxe_notify() -> rxe_net_del() in the usual way (it
-> +	 * clears rxe->ns_net before this check observes it).  The compare
-> +	 * uses rxe_ns_has_moved() so rxe->ns_net is read under
-> +	 * rxe_ns_mutex; rxe_ns_detach() from the dellink path does not hold
-> +	 * RTNL.
-> +	 */
-> +	rtnl_lock();
-> +	new_net =3D dev_net(ndev);
-> +	if (rxe_ns_has_moved(rxe, new_net)) {
-> +		if (!maybe_get_net(new_net)) {
-> +			rtnl_unlock();
-> +			put_net(net);
-> +			ib_unregister_device_queued(&rxe->ib_dev);
-> +			return -ENODEV;
-> +		}
+> That only worked because umem->iova is still 0 there;
+> counted from the offset, a zero size at an unaligned offset is one page.
+> Check the size directly.
 
-[Severity: High]
-Can this use-after-free rxe once rxe_add() returns?
+Size must be valid from the beginning.
 
-rxe_add() calls ib_register_device(), which drops its own reference via
-ib_device_put() before returning 0, so rxe_net_add() holds no reference on
-rxe->ib_dev while it sleeps on rtnl_lock() and dereferences rxe:
+> 
+> The remaining callers have an IOVA with the same page offset as the
+> address, for which the result does not change.
+> 
+> Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_num_dma_blocks()")
 
-CPU0                              CPU1
-rxe_net_add()
-  rxe_add()
-    ib_register_device()
-      ib_device_put()
-                                  nldev_dellink()
-                                    ib_unregister_device_and_put()
-                                      ib_dealloc_device()
-                                        put_device() -> kfree(rxe)
-  rtnl_lock()
-  rxe_ns_has_moved(rxe, ...)  <-- use-after-free
+Please rewrite the commit message to clearly explain what is broken. Include
+real-world examples showing what failed before this change and how it works
+afterward.
 
-Even before kfree(rxe), ib_unregister_device_queued(&rxe->ib_dev) requires a
-live ib_dev->refcount and will hit WARN_ON(!refcount_read(&ib_dev->refcount=
-))
-if concurrent unregistration already ran disable_device().  Also, on the
-!maybe_get_net(new_net) error branch, put_net(net) runs before rxe is detac=
-hed
-from net, leaving detachment deferred to asynchronous unregistration.
+Thanks
 
-> +		rxe_ns_detach(rxe);
-> +		err =3D rxe_ns_attach(rxe, new_net);
-> +		rtnl_unlock();
-
-[Severity: Medium]
-Can a concurrent nldev_dellink() run between rxe_ns_has_moved() and
-rxe_ns_attach() and leave a torn-down rxe linked onto new_net?
-
-rxe_ns_has_moved() drops rxe_ns_mutex before returning, and nldev_dellink()
-does not hold rtnl_lock():
-
-CPU0                              CPU1
-rxe_net_add() (under RTNL)
-  rxe_ns_has_moved(rxe, new_net)
-    (locks/unlocks rxe_ns_mutex)
-                                  nldev_dellink() (no RTNL)
-                                    rxe_dellink() -> rxe_ns_detach(rxe)
-                                    ib_unregister_device_and_put()
-                                      rxe_dealloc() -> rxe_ns_detach(rxe)
-  rxe_ns_detach(rxe) (no-op)
-  rxe_ns_attach(rxe, new_net)  <-- re-links torn-down rxe
-
-Once rxe_dealloc() has finished, no teardown path remains to detach rxe from
-new_net, leaking new_net's UDP sockets and leaving a dangling entry on
-ns_sk->devs when rxe is freed.  Because rxe_dealloc() runs before
-put_device(), this race persists even if rxe is pinned by an extra device
-reference.
-
-> diff --git a/drivers/infiniband/sw/rxe/rxe_ns.c b/drivers/infiniband/sw/r=
-xe/rxe_ns.c
-> index 64621c89f8bf1..1d09a247f3b5a 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_ns.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_ns.c
-[ ... ]
-> @@ -31,34 +48,73 @@ static int rxe_ns_init(struct net *net)
-[ ... ]
-> +/*
-> + * Unpublish both sockets and hand them back to the caller, which still
-> + * holds rxe_ns_mutex.  Deciding "I am the last user" stays atomic with
-> + * the unpublish, but the caller must drop rxe_ns_mutex before passing
-> + * the result to rxe_ns_finish_release() -- that step can block for a
-> + * full RCU grace period and must not hold a lock that cleanup_net()
-> + * (via rxe_ns_exit(), under pernet_ops_rwsem) or RTNL (via the
-> + * NETDEV_UNREGISTER notifier, via rxe_ns_detach()) may be waiting on.
-> + */
-
-[Severity: Medium]
-Does rxe_ns_detach() still block in synchronize_rcu() while holding
-rtnl_lock()?
-
-rxe_net_add() newly calls rxe_ns_detach() -> rxe_ns_finish_release() ->
-synchronize_rcu() directly under rtnl_lock() when a netdev moves namespaces,
-and also holds both rtnl_lock() and rxe_ns_mutex across UDP tunnel creation=
- in
-rxe_ns_attach().  Likewise, rxe_notify() on NETDEV_UNREGISTER calls
-rxe_net_del() -> rxe_ns_detach() -> synchronize_rcu() under rtnl_lock() for
-each unregistering device inside unregister_netdevice_many_notify().
-
-Blocking on synchronize_rcu() under global rtnl_lock() stalls host-wide
-networking control-plane operations for full RCU grace periods and defeats
-batched netdev teardown under both rtnl_lock() and pernet_ops_rwsem.
-
-[ ... ]
-> +static void rxe_ns_finish_release(struct sock *sk4, struct sock *sk6)
-> +{
-> +	if (!sk4 && !sk6)
-> +		return;
-> +
-> +	if (sk6)
-> +		synchronize_rcu();
-> +
-> +	if (sk4)
-> +		udp_tunnel_sock_release(sk4);
-> +	if (sk6)
-> +		udp_tunnel_sock_release(sk6);
-> +}
-> +
->  static void rxe_ns_exit(struct net *net)
->  {
-[ ... ]
-> +	rxe_ns_finish_release(sk4, sk6);
->  }
-> =20
->  /*
-> @@ -71,45 +127,118 @@ static struct pernet_operations rxe_net_ops =3D {
->  	.size =3D sizeof(struct rxe_ns_sock),
->  };
-
-[Severity: Medium]
-Does this introduce O(N) sequential synchronize_rcu() waits during batched
-netns teardown and module unload?
-
-On CONFIG_IPV6=3Dy kernels, every namespace with an rxe device creates rxe_=
-sk6,
-so skipping synchronize_rcu() when sk6 is absent does not trigger.  Because
-rxe_net_ops uses .exit instead of .exit_batch, ops_exit_list() runs
-rxe_ns_exit() -> synchronize_rcu() once per dying namespace while holding
-pernet_ops_rwsem; similarly, rmmod rdma_rxe calls ib_unregister_driver() ->
-rxe_dealloc() -> rxe_ns_detach() -> synchronize_rcu() per namespace.
-
-Compared to the prior code (which did not call synchronize_rcu() in
-rxe_ns_exit() or rxe_dealloc()), tearing down many namespaces stalls for N
-sequential RCU grace periods under pernet_ops_rwsem.  Using .exit_batch wou=
-ld
-allow unpublishing all dying namespaces before a single synchronize_rcu().
-
-[ ... ]
-> +	if (!list_empty(&ns_sk->devs))
-> +		goto attach;
-> =20
-> -	rcu_read_lock();
-> -	sk =3D rcu_dereference(ns_sk->rxe_sk4);
-> -	rcu_read_unlock();
-> +	sock4 =3D rxe_setup_udp_tunnel(net, htons(ROCE_V2_UDP_DPORT), false);
-
-[Severity: Medium]
-Can a concurrent rxe_ns_attach() fail with -EADDRINUSE while rxe_ns_detach()
-is waiting in synchronize_rcu()?
-
-CPU0                              CPU1
-rxe_ns_detach()
-  mutex_lock(&rxe_ns_mutex)
-  list_del_init(&rxe->ns_node)
-  rxe_ns_unpublish(...)
-  mutex_unlock(&rxe_ns_mutex)
-  rxe_ns_finish_release()
-    synchronize_rcu()
-    (port 4791 still bound)
-                                  rxe_ns_attach()
-                                    mutex_lock(&rxe_ns_mutex)
-                                    list_empty(&ns_sk->devs) =3D=3D true
-                                    rxe_setup_udp_tunnel()  <-- -EADDRINUSE
-    udp_tunnel_sock_release()
-
-Because rxe_ns_detach() unlocks rxe_ns_mutex before closing the sockets, bo=
-th
-sk4 and sk6 remain bound to UDP port 4791 for a full RCU grace period.
-udp_sock_create4() and udp_sock_create6() bind without SO_REUSEADDR or
-SO_REUSEPORT, so a concurrent rdma link add in the same namespace fails with
--EADDRINUSE.
-
-[ ... ]
-> +	ns_sk =3D rxe_ns_sk(rxe->ns_net);
-> +	list_del_init(&rxe->ns_node);
-> +	rxe->ns_net =3D NULL;
-> +	if (list_empty(&ns_sk->devs))
-> +		rxe_ns_unpublish(ns_sk, &sk4, &sk6);
-> +	mutex_unlock(&rxe_ns_mutex);
-> =20
-> -	return sk;
-> +	rxe_ns_finish_release(sk4, sk6);
->  }
-
-[Severity: High]
-Can rxe_ns_finish_release() use-after-free per-netns state if cleanup_net()
-runs concurrently with rxe_ns_detach()?
-
-Kernel UDP tunnel sockets do not hold an active get_net() reference, and
-callers such as rxe_dellink() and rxe_dealloc() do not pin the namespace:
-
-CPU0                              CPU1
-rxe_ns_detach() (e.g. dellink)
-  mutex_lock(&rxe_ns_mutex)
-  rxe_ns_unpublish(ns_sk, ...)
-  mutex_unlock(&rxe_ns_mutex)
-  rxe_ns_finish_release()
-    synchronize_rcu()
-                                  cleanup_net() -> ops_undo_list()
-                                    rxe_ns_exit(net)
-                                      (devs empty, sk4/sk6 NULL; returns)
-                                    udp_pernet_exit(net)
-                                    sock_inuse_exit_net(net)
-                                      free_percpu(net->core.prot_inuse)
-    udp_tunnel_sock_release(sk4)
-      ... -> udp_lib_unhash()
-        sock_prot_inuse_add()  <-- use-after-free
-
-Once rxe_ns_detach() unpublishes the sockets and drops rxe_ns_mutex,
-rxe_ns_exit() returns immediately without waiting for the in-flight release,
-so cleanup_net() frees net->core.prot_inuse (and net->ipv4.udp_table when
-per-netns UDP hash tables are active) before udp_tunnel_sock_release()
-unhashes the sockets.  Tracking in-flight releases so rxe_ns_exit() waits f=
-or
-them (or pinning the namespace across rxe_ns_finish_release()) would avoid
-tearing down the namespace underneath socket release.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219091620.18-1=
--shxzhaosr@163.com?part=3D1
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+> ---
+>  drivers/infiniband/core/umem_dmabuf.c | 5 +----
+>  include/rdma/ib_umem.h                | 8 +++++++-
+>  2 files changed, 8 insertions(+), 5 deletions(-)
