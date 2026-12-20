@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797781486;
-	b=Cg5zo3/ZgB0dBPjgdOg5Zx6/Ou3/KNvbv5S4YicqPCo3Rg5Dqo2qOrYOUGaTxDoff3l7
-	 /deEaDdUbjkMupbVmcOld12lm35o0sgE1RM/4eeInv/zlAmcxAIFXfgpGPOPUye3k6YeU
-	 OB1QBJ7iIl9dcRY07oVoC//1u5LY9L4JPNG9r1EQrLjOaWLCHyBFPGl5Sfxiu+5PaWHxH
-	 NRwN6ZJCLeRAALHw1pRvVP1ytEn2ko7up6Xybo7TIz+iHiz3l+m2voVw6IQt/JsGxSwC0
-	 a0t1eVyDftLFrlXGx+ocdQoBgImYZixigjmmDBNfcO9XcGEmxdTDxOv4yIGaK/V8WzA==
+	t=1797793965;
+	b=BlMwlx6Od/oElzSkVsR1TeYHF8EdX73cwD4MbdQmUFoT4EEa/m/kb1IzYJIhK3B/vdu7
+	 rYc9GlgD7+9jVZhhWrnCmr5Qtj8ZdFIPZJ34wGtDpPbQRZk0t+bGPaYXBnBFYSx8ubqRf
+	 vGv4EAdGiVU24moGDCy+YFPhMUiVdK3q/g4XtwsPMNcWaUSrBLOZElRGpIMJqHuutXKa3
+	 v9W7FQUNgnSQdgKTKNhoot78A6iZMQ6jMi+4oQ5rIreKgxYDP0dwcjJnImPooI0/ia7DI
+	 DzVgxY4HLE4bwkxOElDASlNh4ybRahkwTrcvRB3/k9MP33Y+fLqr6OdDCL6XNQW2Gzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797781486;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=B8xY0zOTW176Y85gUL+bCyDAyk08iAKxSkbVBlsellIgp2Y8NghyGy08JXb7zPBv0CV8
-	 vWZ2w1QxOdf/VeBnBAdYghPU6ear1ifTZOqh2eK+lIkgE+fScakwMS6iWV/6qimXbDr6b
-	 0lo6wxWgNVJj+szf8tMTJw3EXoykGIOvQAt7/AH/XoYQDH3727V/gJpJ5rm/epcv8P6E3
-	 z+Vwf5y/5LzRF88k5U2OFg5muBCuB6fNiw2nc4fbNF8EL9euqZuUvV4mp5nWPfXRHSRlN
-	 d4ahDw5Dr0C5Q6E/0RSxackVkTQlDvj0gQ4n70rpE5s1dSaBIkBGv1s7iTKi7euac2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793965;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=8I8w4Dj1r2M5WdeOy9N9N2i4QwywWiq2A41EgHf2w2U=;
+	b=UTt/irwQ+VHt3Rm0nESempreBGK8mSg1nMzc4mdOyQhZ1RESdQKptP8MiinTi0iDz9nC
+	 2xze8uawXiVZTAgjYbz3AtSTfCOpt2RRu7f6jtgJD+wUt89sh5s0qc9b1EFMf1Z0Iiejl
+	 gAP4dnF3C8UWXv+rGN3NBMp9EdjIjZQcuZIpZ+C1pFQJA1JJFpk4iAJ+bFeppYjzZnQ+c
+	 WDjd8XasKxo++x1jGzeHh+HjDAvwjmWOLO5bUy5AtPIOX6dwZlsPvqDJdc2OauDP/8X55
+	 L+Utp20VHcrcdE37BMkU+BDrRQoqJ241F0lwhQErkZNzYguWHJYJk3JBpFvPevjdGLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwELNm5z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgpSaXPC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B03606A32F;
-	Sun, 20 Dec 2026 15:44:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A548C606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 20 Dec 2026 19:12:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwELNm5z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D365B1F000D9;
-	Sun, 20 Dec 2026 15:44:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgpSaXPC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8264A1F000D9;
+	Sun, 20 Dec 2026 19:12:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797781486;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TwELNm5zm4BnwT7w54N1KIsEBVWxxrSZAPZbZvQ3pOL08cKkSOGgfSL0ojsvQGOMJ
-	 Ux683M2SPtL9NftL73QXoRdkuyNtgmPPORzdUaKwrzct8SjGcysLGuPH4BhRJpjK07
-	 4wQBug65CzY3+RV9f9Gw6kdhOuvyhBJ0JxsJb+kZZVdl31DKLE/JYrG0Wn+V4bQzw0
-	 ngbycE4qxwTUu2P6DMZgqgdGfRjop0t2axJIXOwajKhJnrJ7SVvKb0k9wYmHEdnoo+
-	 0rHdzsOXHH6r1quZn8E7t7If0Ch44k+aYFycrCs1yGnmLV1QXskviirVAsyy5UKKa5
-	 Cu+QwXdwl+/4Q==
-From: netdev-bot+sinfo@kernel.org
-To: Ziyang Yang <1762197443@qq.com>
-Cc: netdev@vger.kernel.org, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leonro@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net] net/mlx5e: TC, Fix sample restore modify_hdr sharing
- across flows
-Date: Sun, 20 Dec 2026 15:44:45 +0000
-Message-ID: <179778148540.382735.1926829444803535759@kernel.org>
-In-Reply-To: <tencent_C808CA81C14084116ED97F156E0303BB4505@qq.com>
-References: <tencent_C808CA81C14084116ED97F156E0303BB4505@qq.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1797793965;
+	bh=8I8w4Dj1r2M5WdeOy9N9N2i4QwywWiq2A41EgHf2w2U=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=QgpSaXPCXFj4nltEpajGPxYrldmKK4FfWEmnDxr1g1W0vQIk0Ha636Yh+JSCWg8aT
+	 kITaoOCrrGBG2FBWP0yY3bvIexLCqGbQnfHdVU5JbbhfPtrBvPFnq1556gZpS6j2KE
+	 4v4mweg0Ft4e58vvxMhlUtycPl9Y8uovGpkqH2Bf39OakeZwOLW1qR53XPDftK38cT
+	 XD/xh9TlQoyiVe4A+yWDhAGk7RwzoCzPYeKlaYgI9Yn4c0PBULHqrqR4FD/rpRRGmb
+	 V9rm737q+9vgYWyPFMRhmfX46emu0nzJkuUnsmeSk5Cv16PleW6k/Ge5UQQWfFl4Io
+	 mEIQp1o5nCkAw==
+From: Leon Romanovsky <leon@kernel.org>
+To: Thomas Fourier <fourier.thomas@gmail.com>
+Cc: Abhijit Gangurde <abhijit.gangurde@amd.com>, 
+ Allen Hubbe <allen.hubbe@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andrew Boyer <andrew.boyer@amd.com>, linux-rdma@vger.kernel.org
+In-Reply-To: <20261216103529.208499-2-fourier.thomas@gmail.com>
+References: <20261216103529.208499-2-fourier.thomas@gmail.com>
+Subject: Re: [PATCH net,v3] RDMA/ionic: sync the page table for the device
+ after filling it
+Message-Id: <179779396000.119901.13613331285035277593.b4-ty@b4>
+Date: Sun, 20 Dec 2026 21:12:40 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -63,30 +60,30 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
 
-Hi!
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On Wed, 16 Dec 2026 11:35:27 +0100, Thomas Fourier wrote:
+> ionic_tbl_buf_alloc() maps the page table buffer with dma_map_single()
+> before it is filled, and ionic_pgtbl_init() then writes the page
+> addresses into it with the CPU (ionic_pgtbl_umem()/ionic_pgtbl_page())
+> without syncing it for the device. The device may read the
+> uninitialized kmalloc() memory.
+> 
+> Split the buf->tbl_buf allocation and DMA mapping to fill buf->tbl_buf
+> before DMA-mapping it. Change the err_unbuf error path as it does not
+> need to unmap buf->tbl_buf.
+> 
+> [...]
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Applied, thanks!
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+[1/1] RDMA/ionic: sync the page table for the device after filling it
+      https://git.kernel.org/rdma/rdma/c/c35caaedc45786
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+Best regards,
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Leon Romanovsky <leon@kernel.org>
+
