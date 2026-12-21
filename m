@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847794;
-	b=wBKxE2orcdeJCRNLi1K9TCgxyBVfXjWxpcRxwswRNExychXzNOVs6MX+Lgi6WMtvXSQ+
-	 GxN72ASsLd2KPkj755N9sfvYMK+YAJ2nmvCkugL7VQXRbY8q4tORi5j65ZxGA19d3dTgT
-	 g1PXRp9Rwh7/6Xx/GE1dPY+ijbtwd6G9P6FXTCGrCM1eJpdfWyWSszyPwaFQCDcIlyFmF
-	 rLP/SAiZuuIMa1PzJIySugE4Lss1pqUcM57CChVZRND4/sYDiLXmUMTkJiZYbQjaB8TRl
-	 NIBZHToreHuM/fDiIVJDxdGWBX9R+YPwj7nl2n0pnOulf5NgOSJODFFWjbPsOXBfs7g==
+	t=1797848003;
+	b=l8vgTSOAnKbLUL5jHS5M+FpWolihd+ysc+UksfoxkWXr3HcMvWa52sXkNOQVTQg+1oD/
+	 diaYLlSKk9iaz7dU6Oibe1ZyklwrY8Vk8OebrsSfcA4g6XEXu+C6fGJoi+kAeSPbnZVQc
+	 pb0E6TnVNiZ1QcYDnianIKN8FHAD4Sfsplk/kfl+H/cHmt9BpV85gqhx6dknOY6OiybM+
+	 e5Tfmbx+Tpf4Odd03A/XeUuI4C26HU4SqRU/4oEu2j33TTDgiM3nJMVIoTymit6NgJkiy
+	 RRXp2Nb/MZ728I5YnY10Fkx5ha+Rx1PUUwi3zTv9KH1YiEy597vCq34eN/D/WkjQK9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847794;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=jnrHPKn3mSiFKAun/FgcDhT0iyjEWWrqnOYreCGj53HbkcUkU7OG382MlG84QEArjy1s
-	 nGBaMIad3ASXGntbpVaxd94RCgEqkHIwmQR7H/4rM+10rSFB5H/Yzvxe374GrmkSUoDja
-	 t6E9QCF+3vdJ3X7KmEE3RdqBHEP7m4si2SSfwQOR3WJ/xf7Wts4cunx1pKf72YgPsy7TB
-	 RVR8IewQ4R/FnMah/PwChzoMWit9rbW+zTvu5nLDsmncRlQBrM2eIo3px9f0cgx+YlxWJ
-	 WQiJfQcQOx+fiBnBtz5zEoNI0EVDqwdP+d89aBz3L+44YDJCXJBvhzcUUZ9oN9hV36Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848003;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5B+2iZZKbKnlceX+qq/0C6Kpz9KVaMTaagR1o1wBMO4=;
+	b=5lOMwLaC1eXw7eGfCxxKep/CFJfgNBA6eYe1/1ofOwMPvcypsUo8JmelMNmxbEunQ2SL
+	 c3HoQIqUKqsct7vaT4rVpK7tb6ao0ITMD8ccV9FP1Ba828wVnj9SvRA/mzeYyt8SyrTS8
+	 MiOGEbR9YHXo3XINRGm/bOxnE0Mr56aUrQbCE1D5M6mlhlKTPIZKxn8Vb5FqOprDClClv
+	 pkOh/dcWrf5KHDE+K5uxHPi9lpQ5MLjDEOqm8vpe4BP3iVbFbPZnBphKOkd0xttaO0bK2
+	 k/rIfwIDMF8Mu0x1lP4LJWWaLZYOBE76G0on982NTwbv0Lw+gU/dDEyJa3LLQrhquHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUL3GAmy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNeEKvjy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F74B606A339;
-	Mon, 21 Dec 2026 10:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AFD9606A31A
+	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 10:13:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUL3GAmy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F3761F000D9;
-	Mon, 21 Dec 2026 10:09:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNeEKvjy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B4D1F000D9;
+	Mon, 21 Dec 2026 10:13:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847794;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aUL3GAmy+jI0Iog1hC3Lvqxma3nHHr6/g1C8OkTNdvOmD0yrSXgSX6D64zuq/mjhW
-	 yVDnL2K1n1joirKzplxGe8Jzy+MMmrBWf2JstPv+bbF2gwUV0rQp9UkY0U886nNjLY
-	 H++NAchdfoq2KHU5wZNkBHxd2wc3B75FsANQ3PDLnHaiJ1nm+lnf8dQemdQ9WOrWTh
-	 A5ncqqHVTzLG5XBdbmVs9oUGH/VzqGfri9cYa83IHHldgaxHom/Nt9l7SYyoCvI6TJ
-	 QzqMeY7zjFGmi2DAZMCzjOVNkkLHkorPHFVRN/5HEGf+ciQQK/vrJvCxUii/QhS4YY
-	 boRjWO/uGPyEw==
-From: netdev-bot+sinfo@kernel.org
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Gal Pressman <gal@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
- Mark Bloch <mbloch@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>
-Subject: Re: [PATCH net] net/mlx5e: Fix check of Socket Direct queue counters
- in ethtool stats
-Date: Mon, 21 Dec 2026 10:09:52 +0000
-Message-ID: <179784779286.382735.7827070398009776860@kernel.org>
+	s=k20260515; t=1797848003;
+	bh=5B+2iZZKbKnlceX+qq/0C6Kpz9KVaMTaagR1o1wBMO4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DNeEKvjy/sCUYySmqYVyRg9UYnhwTL4f9e9zgoo42SPQJjDA2LwmSwNugjuqHo/1G
+	 g5/s6b/iXkD7NkSbgGEff+vxigzwmPCAW2t4UYxutS34FMLS5mXfMFTjaXGjvvzU86
+	 FwQ9zALvmI5YgOgILvlC+Vc1+V+xczq+dpyI5eCjA3FJ0QZmq33NNoVjI3zqJ8K35/
+	 8UJdbsIwv641RXZ87MG3lHj8CMLtdXjmfeqHSAoZUYSeP2AbUtRvp86bxn/BPM/C8z
+	 SIgendWtsZdYoAzpSNWVfqkAHzt/mOQZJn4itt7RTr04tj8vVb73LmiOWbvw+HaYpe
+	 mmyWPWqA0blSw==
+Message-ID: <sashiko-outbox-281434@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net/mlx5e: Fix check of Socket Direct queue
+ counters in ethtool stats
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tariq Toukan" <tariqt@nvidia.com>
+Cc: linux-rdma@vger.kernel.org
 In-Reply-To: <20261221100559.3191430-1-tariqt@nvidia.com>
 References: <20261221100559.3191430-1-tariqt@nvidia.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -67,22 +60,27 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Mon, 21 Dec 2026 10:13:22 +0000
 
-Hi!
+> q_counter_any() increments the device index in the loop body, while
+> mlx5_sd_for_each_dev() already increments it. The check skips every
+> other device, so with Socket Direct the queue counter of the secondary
+> device is never checked. If only the secondary device has a queue
+> counter, rx_out_of_buffer is not reported in ethtool -S.
+>=20
+> Drop the extra increment.
+>=20
+> Tested on a ConnectX-6 Dx Socket Direct netdev of two PFs, in a test
+> build that allocates no queue counter for the primary. Before the fix,
+> rx_out_of_buffer was not reported while packets were dropped for lack
+> of RX buffers. With the fix, it is reported and counts the drops of
+> the secondary.
+>=20
+> Fixes: 7f525acbccdf ("net/mlx5e: Support per-mdev queue counter")
+> Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Sashiko has reviewed this patch and found no issues.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221100559.3191=
+430-1-tariqt@nvidia.com?part=3D1
