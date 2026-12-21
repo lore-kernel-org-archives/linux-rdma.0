@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844365;
-	b=0MEoTNh8Fweh9QCCzQi+rI2u3Sp4hCBw+oOJJ78+/EUhPnnNYDQ671NVnfV/XSwEq9F+
-	 wzyZ6DCAF3AXi4GDGJDDfvY7yyrRBIKfSjnKHcwStXIXdHzGDo9mVXlVHcD0L0JHVOq5B
-	 if0/49AJqeWNZOP7RQcFd1Y7//uZPmE8BEeKAdFuoRFEIP7QQvC6BzwX2lgBWT59Li5mE
-	 gY4YCGvkWpMadk6hgmMV0H4pzlkCGT0sii4ZxkDGZwjcKmUhN/gJ8KRGLcx+2HcStexgQ
-	 OFu6CPEIRyebaszsIbRaNVOi5f+62CSQNzoWP1wqGRQGor08yXldav9ZKsCjlnsMbDQ==
+	t=1797844447;
+	b=Wx2X5J6ylZTt5IIIKRlwFftWTdSeTrM1acPERo+02LLnrEDYDIj+NlBueMMx26Lq39X3
+	 4lRqTc8OiSCjclppDjDDo6T6e4SqxU/5Vw60qBYO+A0KNegqxZD1JU49Va23YGMAe9Q6C
+	 Ek3oKUBw7zOJq4CLVgQtTFTj8+tK/uIJA8SMWJ+9mg26DJpmB5iaSVTYCvWg9iS5DlVq+
+	 mOcOqN8y+upILUDgzboJ/Al1iH5+UiAkvJbKhBF/A4U44cn6ebKt90+0BDCu2bKuPGn2N
+	 TY+I2ARuJ8Jp5gHlMSchNcmQmCkl6q2CJMT/TPTWvi44Mmkfru/ZqN9NwyCuAvWq9TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844447;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G93KUleqZjxbxmYrEHYOu9l/x4i+L9jnj/mA0vC2jcQ=;
-	b=4+qyGrpwF4bGJNmbH75DWaspekdXc2qAa/skjS1n1JoMvlIGKn8IAOgOQQVBj+f+HFSo
-	 Po433P1FOkvy2zOpL/knosE42OqUMcD+JycVI1IdDndEC4Bhq+LblU4a1tabDmRO4PEZG
-	 HLMXNQUXrh24sY6sAw2XzpgfHZS6tWWgbwI2JxubmsFwEOTMFA9lCDgtVDj1sMwrpxNqM
-	 QuO4Fv0Q/Oi1iARCsY5c+TSx1un7Nsjaw9Qj8kEjHcEP5yr/0KXK40pN+JJe3EEjGH4ed
-	 Q4H2Qhe3kL3gyGV3bOTbl/qMxUdLtDJRdmY0splQUYoYEjDlZ53aC7R+j8KWotdUgmA==
+	bh=QF8ejiBB5noh7Oh8kYj3/8D+ve7xbkvv1qUb4d8cUCU=;
+	b=1UJzeCLL3R2opOFbFROikw6wsBE9+ijG5FTXVm3d7RYShFRrupZM3TGSvey1KMJlV4RV
+	 tt+vIFaS7nVTman/g/MYR6rGtUIXLejgkomgSUUsTXtzr9WEry0VCL0fdaDgyHwTDBpFU
+	 k9SPACCF9CiwOzW7MoashNrWG7CAAtujJl3AVQvbjbdcnNzrd5Pu/rQhVUtedq2zY9EV4
+	 nlfJ5fAoPDY5Zt2RrKn3Hta3kFYPTzvwHoprBea+h/f1F/Fpa6C5mqP7Dgq5KwARnWHyD
+	 jyOxRSgeTlCHl5H8JKRUjqIhgh8ZRnDQbqLUstWHRZGDATveM83V33mmjv+arFNBZ8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moQXLLGf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4wHWKyU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06BF606A31A;
-	Mon, 21 Dec 2026 09:12:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3103606A686;
+	Mon, 21 Dec 2026 09:14:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moQXLLGf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA261F000D9;
-	Mon, 21 Dec 2026 09:12:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4wHWKyU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3998F1F000E4;
+	Mon, 21 Dec 2026 09:14:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797844364;
-	bh=G93KUleqZjxbxmYrEHYOu9l/x4i+L9jnj/mA0vC2jcQ=;
+	s=k20260515; t=1797844446;
+	bh=QF8ejiBB5noh7Oh8kYj3/8D+ve7xbkvv1qUb4d8cUCU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=moQXLLGflIcRP8+DXHMMN9HLiicWK1tctN+x7z7z48BaMZvNppwwk7N46GQgFXDy7
-	 vZVwpqubuhZXW4pK5VZSFC+D2iU82NSZnEEuGzbZlFFEJsbrYHD3m7+azuZqxI/Svo
-	 iDIV0NFi/mFLKwxRq4tN8XrzmRWOBRQXIJzK8gAI+NQgPoICxZHi/S+uyVOXNxNtGm
-	 sYju7xAVp/KBUt6SXjEr6VPr/4SqgLew6GVtakuJjH1C7fd9aZt8U+QTYCGjqu0O4r
-	 /lACST0WL5T7Ei3rdlrtAep3MmTVJG5YWIKd7sGzDPdUk+lrtHS8j81cD1gKA/WNZ7
-	 fHQSU1zocxNoA==
-Date: Mon, 21 Dec 2026 11:12:40 +0200
+	b=j4wHWKyUQpLhaaXoa8LTImmF4MPITleeT1r+w9CrZ2m7Gphbo9fii2OhIjQOgVop1
+	 hSyjQUer73snaRCCsPRdJi1VFkkvcgbxGDrRGaPp+GNOZutyi67QrLT/rHWWFDB/75
+	 ktValqA0N2UooxyK6Gu2kkhcmahmWzFpl5dlXmUKv/zyjTGy+1/YkgXcjt58LvQIpb
+	 Fo9tqXjSP0K/TxuaUST7ZjOgASAatXUJHdfWrRiX8UCSYCJsaKaN/lKB5p/nheam2H
+	 /dAhbyg1duXc0rDufyPS3uasMpkjmHvr9FKijl5FQGH8k6no1pJKoU07GoXlA53gBX
+	 9AtC7a/b1SNsA==
+Date: Mon, 21 Dec 2026 11:14:03 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+011761c424a36ac49794@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: Re: [PATCH] RDMA/mad: Wait for the CQ work before destroying the MAD
- QPs
-Message-ID: <20261221091240.GE15982@unreal>
-References: <20261214170657.977974-1-zhangjiayi1014@gmail.com>
- <20261217123922.GU32164@unreal>
- <20261221062547.894540-1-zhangjiayi1014@gmail.com>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Jiri Pirko <jiri@resnulli.us>,
+	Etienne AUJAMES <eaujames@ddn.com>, Parav Pandit <parav@nvidia.com>,
+	zhenwei pi <zhenwei.pi@linux.dev>, Rosen Penev <rosenp@gmail.com>,
+	linux-rdma@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH rdma-rc] RDMA/core: keep the GID table alive for GID
+ entry references
+Message-ID: <20261221091403.GF15982@unreal>
+References: <20261216105522.79998-2-mjambigi@linux.ibm.com>
+ <20261220095639.GB21659@unreal>
+ <e8363609-9903-4459-98fd-428909e487b5@linux.ibm.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -63,56 +63,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221062547.894540-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <e8363609-9903-4459-98fd-428909e487b5@linux.ibm.com>
 
-On Mon, Dec 21, 2026 at 06:25:47AM +0000, Jiayi Zhang wrote:
-> On Thu, Dec 17, 2026 at 02:39:22PM +0200, Leon Romanovsky wrote:
-> > On Mon, Dec 14, 2026 at 05:06:57PM +0000, Jiayi Zhang wrote:
-> > > When an RDMA device is removed, ib_mad_port_close() destroys the MAD
-> > > QPs before it frees the CQ. The CQ work is only stopped in ib_free_cq(),
-> > > so a receive completion can still be handled in ib_mad_recv_done() at
-> > > that point.
-> [...]
-> > Why is this a MAD-layer fix rather than an RXE fix? RXE was expected to stop all
-> > activity at that point.
+On Mon, Dec 21, 2026 at 12:14:09PM +0530, Mahanta Jambigi wrote:
 > 
-> rxe does stop new work: rxe_flush_qps() moves the QPs to the error
-> state when the netdev goes away. The problem is a receive completion
-> that was polled before that. ib_mad_recv_done() handles it in the
-> core's CQ work, and at the end it reposts the receive buffer with
-> ib_post_recv() on the same QP. ib_mad_port_close() can destroy that QP
-> at the same time:
 > 
->   CQ work                         ib_mad_port_close()
->   ib_mad_recv_done()
->     (successful completion)
->                                   destroy_mad_qp()   /* frees the QP */
->     ib_mad_post_receive_mads()
->       ib_post_recv()              /* uses the freed QP */
->                                   ib_free_cq()       /* stops the CQ work */
+> On 20/12/26 3:26 pm, Leon Romanovsky wrote:
+> > On Wed, Dec 16, 2026 at 04:25:23PM +0530, Mahanta Jambigi wrote:
+> >> free_gid_work() re-derives the GID table from
+> >> device->port_data[port].cache.gid. A client can hold a GID attribute
+> >> reference (rdma_get_gid_attr()/rdma_hold_gid_attr()) past device
+> >> unregistration; release_gid_table() warns about the entry and frees the
+> >> table, and gid_table_release_one() then clears cache.gid. When the
+> >> client later drops its reference, the delayed free_gid_work() runs
+> >> without a table and dereferences NULL in mutex_lock(), panicking the
+> >> kernel.
+> >>
+> >> Give the table a reference count, store it in the GID entry and take a
+> >> reference for every entry. release_gid_table() drops the owner reference
+> >> and the table is freed when the last entry is freed, after the table
+> >> lock is dropped in the work path. The release-time leak scan runs under
+> >> table->lock so it cannot race a concurrent entry free, and the work uses
+> >> entry->table instead of looking it up through port_data. The dev_dbg()
+> >> in the free path is dropped: it dereferences the device, which may
+> >> already be freed when the delayed free runs.
+> >>
+> >> Found by code inspection; reproduced by holding a GID attribute
+> >> reference across device removal: the release reports the GID entry ref
+> >> leak and the delayed free oopses in mutex_lock().
+> > 
+> > So WARN_ON() did its job and caught a bug in the caller?
 > 
-> The flushed completions are not a problem, because ib_mad_recv_done()
-> returns early for them.
+> In that reproducer, yes: the test module holds the attribute across
+> unregister on purpose. The patch does not silence the warning, it still
+> fires. What changes is that the table then lives as long as the leaked
+> reference, so a caller that never drops it leaks the table instead of
+> oopsing. I agree that is masking the consequence of caller misuse, and I
+> do not want that either.
 > 
-> This is not specific to rxe. ib_destroy_qp_user() frees the ib_qp in
-> the core, so the same handler uses freed memory with any driver. On
-> rxe, WARN_ON_ONCE(!qp->valid) in rxe_post_recv() only makes it
-> visible. Commit 770b7d96cfff ("IB/mad: Fix use-after-free in ib mad
-> completion handling") fixed the same ordering problem for the PD in
-> 2019. Its KASAN report, on mlx4, was also in
-> ib_mad_post_receive_mads(): CQ work was still running when the PD was
-> freed.
+> > 
+> > You're adding code that masks bugs in the caller, as your reproducer
+> > demonstrated.
 > 
-> ib_free_cq() cannot simply be moved before destroy_mad_qp(), because it
-> warns and returns while QPs still use the CQ. So the patch cancels the
-> CQ work before the QPs are destroyed. If a helper in cq.c is preferred
-> over using cq->work in mad.c, a v2 can add one.
+> The reference I was targeting is the core's own: del_gid() queues the
+> entry free through the kref, and the table can be released while that
+> work is still pending, so free_gid_work() runs against a freed table
+> with no caller involved. The original oops came from a syzbot rxe run,
+> not from the synthetic holder, though I have not proven that the held
+> reference there was the pending work rather than a client.
+> 
+> Two ways forward:
+> 
+> 1. Drop this patch and chase the caller from the original oops instead.
+> 2. Rework it to drain the pending entry work before releasing the table,
+> so the internal case is fixed and a genuine caller leak still fails loudly.
+> 
+> Which do you prefer?
 
-Your AI got it wrong, MAD can't hit these WARN_ON_ONCE() in ib_free_cq().
+Drop it, please.
 
 Thanks
-
-> 
-> thanks,
-> Jiayi
-> 
