@@ -1,90 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.61
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797895653;
-	b=NRsFMJ4o8sP+fJvrmFB54qCnaj0N5objh+lLddFZa0m7HLkM8WZpgGHKH2DEE+19hhMU
-	 Wokq9+CfhlLjPYeRCQGm+ZWQdFIU6oI7IBafqJLX1QmIwrmLm7SBwQSU//ucJds+MTdYo
-	 NC/VhLEisha3XpM1EQeEXfyAyg9MdptcLNJr3eIC3WI+QfmNdRZTn/LpQHA3BposLE4IO
-	 I/5caDMk23o0CaXiQBM2wG8I8FrXAUUpmiF2AG1UW+jvw9rZMpGkuiPrJfRoGR2UZD/7+
-	 0ZaC7/AXrkYbfMeIKRYVGuh5JkJt8tzi+zruR6n/ZWmotwyFveJF4NdeXl1XcXk9crQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895653;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Content-Type:Content-Disposition:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cEh7hNafBhUYn01b3oKj2r0EtPFTCIMM/MhOw6lgB24=;
-	b=0z5YYmBEYwBCCLfPPVv1mdPCWUjj/MvQZOSJ+Nnj9ONkaYTbxPpk69XBLRIQaunu9URH
-	 0uBwKqfi3wA8zm/3L4RL/IN9w+e/FXYTyi15Ls5gIMOQ1Tl0PClwdbPQxsMyt3qpuWpqR
-	 whF5+FHDAnBlpatPt9pygEgvXzel1R0kuHW7SPFNGpSgmUp5QwVkmZHcCJducwLbCavsg
-	 cw+yovjjnFK2cIOD/NKsw01xSn9YEOPfGCn6VztMga/9BNa5qpkWzBu9nW0Lt0reRCT1D
-	 h/LD2n7h1bSfPy1NWx6/VkY2wiSm8wQkFtvLj5Wunp+rpyhcuI+CuN7z/K19Zu7Zb2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JckfDpEx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.61
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011061.outbound.protection.outlook.com [52.101.52.61])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797897422;
+	b=L5a99DsNYtJdDv4u0dnSEiMdN46FUAvkyj14K0AKGxlQbbf3eJFgNtj+9TskJ688CJ6t
+	 FjXA2RnZ4eF9MhqX1l2yIZGWVfc/heXD6JLImlA0yyO0LyFSGhAyFxgYtLJTNpFDxbqAj
+	 bWzhb50pvMRKUjRR41aTwythfYlz8H9RxhCpH+IwGJY3421hYgb9VaZnG1HJGDjeWdfEl
+	 7/jVQ0/GMb4AGkhUPEDYXkwtulxqVvDjawIj9uO2VFIcf0Q9yPswi0LUNWx5o1THUNnzE
+	 jUpd3QVeywb8dNuDKHfv8Yuc4AQrOSjO8AGO8UZA61s8E/UGtJp5mKkcR8hloWVnjwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897422;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=91lHZmDFaMlopm7M705XwoChelcSOabO2ylk2Ni8Gso=;
+	b=fYrk95UJfpq/1ZZYhuyJF92w61W0tLo1C5GznsMW8+FSjwieuOxWE5qzGH6Fh0jIAGkq
+	 3KFIgZPU3Y/G3LNniv3pvydBPYuXkMZNWVazaD47e/pkNJNMzSCxxisty6cS2YoPooD+P
+	 PNLqrKcdEfbhtd130Fbw5Tk+xaK+TFG9oQNExzlfleBHrdl+z+tjeyryi3rfoWmbPC/XK
+	 REXDi6LdhouWLBxegT/BndochJrgmfj0cp9wnskyp4kfRzTri58lG/IF01Wb2sqOuVvyL
+	 pUa6MovDEeuBEbFeqTabHzs7jlI4RHgXA0+os+adhR/ekiBZIioATzHgzHEPMlcKaTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLOhMMDi;
+	arc=none smtp.remote-ip=209.85.160.51
+Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193EE606A31A;
-	Mon, 21 Dec 2026 23:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 193EE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A44D606A336
+	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 23:57:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A44D606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JckfDpEx
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=syp+6ao4VxXpNQ5k4pr/SYrKd10YWnZjm33BU6AaojjASqjVz2p3Eihe/sI9c+PEw1+c/D6uk1F2uFrcTU/WmzopvP2jdZnZFaLFPZozJOnkOoSbB/AzHmTv3+BCB0VSn9pMMlY8Gwg6B7tjTVaETICBbdWirMOFR1+Sv/qW718g61CzQFiHvhXCRtau19KB7DPQo7QVk98DO9Z759AXLrGWGuDjcZStWjVwC7fQk4DNzzjWRM9oxyWcgfyhuMqXyJPC1ON9EJ4lgSilUkQl3QjYKcnxQcN6dcIQdsEy1Xx/exOxxik5dwvIN01wG9PM3+hIEMHRyOaumgPGn9cC9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cEh7hNafBhUYn01b3oKj2r0EtPFTCIMM/MhOw6lgB24=;
- b=FJiiXdzKwzSODisMInCvIA5LW1NcWEo/wRTCpaod3BBvepaBkG5x9NRRDTODKFESiCot0RnXq7HrWWNtWbEYLsKSs9X/Vg/vPTT4+mmqWim/XOEfPHwxLt+My4JzQATbqhweNVCZ92nTVBryJXR8wWrrCzoM6vpnu6KRClU2Vu3AcbJ9qlf5nu2PTmaCFi8Wljvfwk3k6Fv50M6H+Wisk7PSsy2xvwlVZhyXfSSZex7FZGRazkEqbLe0sYsM69rzlcn1aXmaWOhj41dQkMjkCYJ7bti6yUi3u5yDbnvbCbPe9AXlNcnPo4gWl4JGzLhv92iQmtKSF01+q0v1obNzDw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cEh7hNafBhUYn01b3oKj2r0EtPFTCIMM/MhOw6lgB24=;
- b=JckfDpEx0LuuMI1+a1krSlyTqKzYi4U1ClGxA1yV8SVxVRK+HG4WzjbWNiIw6meOPJqXgX3fB2KGIy/kBJ4f3WV+AjJQqaYrsd2ZFouQojHgQ+4WqbLkRONyq0P7PKUfikNHF1jmmhSgRkrmZRvARzje0PO02LUQ+FiVcBWuS4ADqcW6yKCm3v8Oh2afPiKOIvr9P+YeBcixIm7mKIKC5IEXeO4A9f4geSYB4ZOL7HG8bOK4cteBNTav0/LHT+5c1nmB9oGBcIfLtti4U4FF28B0mEHFEF10d8CQnSI4I3utJla7tKZ/silBFdFWzXl1Vr3oRZVofs1bfXAExPPdYw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by MN0PR12MB6029.namprd12.prod.outlook.com
- (2603:10b6:208:3cf::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 23:27:29 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 23:27:29 +0000
-Date: Mon, 21 Dec 2026 19:27:28 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-rdma@vger.kernel.org, linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Dave Jiang <dave.jiang@intel.com>,
-	Saeed Mahameed <saeedm@nvidia.com>
-Subject: [GIT PULL] Please pull FWCTL subsystem changes
-Message-ID: <20261221232728.GA400981@nvidia.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="DSGcbGdPB4EXUmlv"
-Content-Disposition: inline
-X-ClientProxiedBy: YT1PR01CA0050.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:2e::19) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLOhMMDi
+Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-509e025aae0so483778fac.1
+        for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 15:57:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797897421; x=1798502221; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=91lHZmDFaMlopm7M705XwoChelcSOabO2ylk2Ni8Gso=;
+        b=dLOhMMDiHf9Asy6rKRf5eNrtRQMUbn4k0zqd+G8EUU/ahi9xbG8QKhs3WkwbJkHDjw
+         AmCyKwBaYYUp3ZfTahNoHXyQs7TLnh77lJ4za4Z8NScxlgd7BEZn6HdQrrCKC035AE2w
+         ek82RD4h5+NsaAE8hHYHNgGbAR63za8dblmBolcfcnVtcqshRBnPRf5Fff73gQuBn6+Y
+         pMmtSpQ4riT6uTl0h1750stdWchLsGd8SI5/L8jmEr+R8C3bzigoAg5iYrBYMJnkTxMu
+         BK6a/zrNcz5Z68ERB/OBtzEtd7lGK5nZi9eDjUNHdZ0Swh5OqkCf4j7irRsxQOhz6kEt
+         msXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797897421; x=1798502221;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=91lHZmDFaMlopm7M705XwoChelcSOabO2ylk2Ni8Gso=;
+        b=SFW5ASF2l1Gp2OHBMWMRrxjb+YH9gCkv2/d2vIQnAAawsMhunKpIcr3fDy8yx4b5Q3
+         VnZ6Ve8wR2D9MmuOEwkCIM+67xPflAmdlumNFmWkr3U1mtJN+JSXrqFmjPTpsdf88+vx
+         UYbmwk/r/0sU1qFUfxVSs0MdBgsSZvp35/e8gI7NM8lQHt3ax5gEGzSiDgfdzSLxFlt3
+         +22QYU3QIurKJwDI4Vh7jhpgGwGGT6xSlQPaZaelf8qDNhr4906YHmE3Wk/TmJhpgqHy
+         bTIQgrN3SuNO1jCJENoiGwbJJoLsqKbvZYVRa3i7hhQN7IN51Y5fXqH6VtCYt8tngqFC
+         hS7Q==
+X-Forwarded-Encrypted: i=1; AL+hErG4K5W+MexpaMTjvm7dNbL9DE9mQ4V/LzXAQQTyD+Qrkdr79FjYkBhAAXcuwFvUZpN6MbObRYv6xide@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVufu96TcCjDvPVmlXJuM68sJV1HqiwuvpPwI4B6B2o17+oWgO
+	sUY6OodGPz+bkUedz3bjCR/8XhhozPkWZYQGaILum0feJlE1sYgo/61hF71VphTK
+X-Gm-Gg: AZFdTZdrc7l84ajAUGKSYQ35R6Z/t7xYMYj5RDoqIeHsweD/MOsI3eJ3PBHG3qO7Pue
+	Eii5zOO/JY80xpFMb8U8O0LHmxTc74pYPyNv+oq4wyxXHqPqQHzb3TbVdYRlziGVjaRgKCEn15R
+	ZxiANL6ykuXTk/MNSL8b6trwvkFFZf1CewBvwctzKbCkGp0rAOCQM7mMyAtGqW+Fj/RZDKqIgg0
+	PePkH1eGkBNgkrNR8By5ZbXWH0j2NPieizNtHqJEfRvoogWuXKKuCodTrephA8rJOAyKYOxkSLD
+	d82VnGRVp6nNfJTuoRK+DqSpywlUqIJ3Xzsrg3IqgHoAqc3xlRxZbbFi/2AzuwQ5/HvjZbTHQJ9
+	XDdxwVMRPl71Yr/So5cyS2mDgdoiOzPs7Ijg5vour/b8ShecV/NETrib7Z9aq59r0P6RVlTLPoh
+	cVE6s/UuC7kInfyOV6NyiiqIDrr5xcoPBWZPGJpL4EXAc9yRy8pTF9Bp4d+0VojUFUqMvB45OJV
+	x8zT9qb8j1LyZ5tp/gX/hgSd2wl2pVkf/vAquWs2pz8cut1FqJ9/6GLtatf+ygZgih3PWaK+oVK
+	iTkvONTtsc9m9xgawygIeL5vuxpGlJbElpqjLuoU18IWxs22NqpVL4McKjt94hDzyEwTezVNeJt
+	lvf0uobvrUOK5AtTlyeXr3dkzIs/8/7iqd+Kdffk=
+X-Received: by 2002:a05:6808:c10f:b0:4fb:c2dd:c7a5 with SMTP id 5614622812f47-589a396f4f0mr235210b6e.31.1797897421088;
+        Mon, 21 Dec 2026 15:57:01 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-589c14881c7sm47918b6e.7.2026.12.21.15.56.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:57:00 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Michael Guralnik <michaelgur@nvidia.com>,
+	Simon Horman <horms@kernel.org>,
+	Shay Drori <shayd@nvidia.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Jesse Brandeburg <jbrandeb@kernel.org>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Cc: netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net/mlx5e: Fix unbalanced fmsg binary nest on dump create error
+Date: Mon, 21 Dec 2026 23:56:57 +0000
+Message-ID: <20261221235657.1021300-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -94,106 +110,101 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MN0PR12MB6029:EE_
-X-MS-Office365-Filtering-Correlation-Id: 916f28d9-ec4c-4e9b-ca4a-08df5fb9fb15
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|10067099003|261009223027099003|261021121427099003|261026140227099003|261022105027099003|261102123227099003|261028144727099003|11063799006|5023799004|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	NX+37yUO97Y6uyb91JeB4Ml920yOvxiAOkXlL/va8QwxKfnenLrEGTxzC+y/7FzSAwn9ka8mZc2q/s44gbDBL+xT+RlgtD9wPxvorN9jHdcAupNjrkiRGLqzlRTDrB+oxx5uf9nIlxGH/ixiByVd+Hx1WMlNSEbueUeU4yHKIHMHFCxp1g95L8tlOnID4xArbQ7f4x/qC8FHsYbmMp1HAuYqO6Iu6/PSWwSzEXfFdjuarvTequQ7vSIyfX+FmjV4pdWP9wd+dM2LW5w7s/FGJ16QOtqWX01P8/+x9+5e9QLwVG7E5BXu7rAQu5zUok+XvhNLxutwdwK54yIj4Pk//qzSUaHQ3SKS4c+hwfYkXcHNqH3kL/H/DSDAr+wok0SNn3m4tFbUcViow1OBVd8aDLQ3O8yuYHdHfHtihy5tlIA57f+pGBBgCj2gIVWL+pfakW+qUqCl8W4MVAVzaqoKue2wR9u9zk5ZMg7/618VKir62spaT1jDh4U8NzW7q6FyL+Fb07R6HehPd1AX0UR6VjnTCVxpDi08rLebwlVeuQ2WDLFuaVtH7Xn8Zx3H+Dw0fqGWVc/NSMiTEjVqGU7iRzE2ODKHLyRWr3N2CJ+XX1wLuuKMZC0FooBOstDUffRYbuozz0wgZyWoOQ+L7TKm8z/i7egmvXajqtDyp5HBJWU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(10067099003)(261009223027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261102123227099003)(261028144727099003)(11063799006)(5023799004)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Gr8Xfb5Qt1kFWGEQJ2fkYW9pJouBb55DpQJ8dcZIbxuchMvt/Ir5To2Zf0jZ?=
- =?us-ascii?Q?Jd+DMxJ4bV30fsdVoKSVyhL4kodz4EmVHONvpKae+qmfcLO6+CDUXXfC82s6?=
- =?us-ascii?Q?z5IPF0nMgm4h92ZW/dXJ7W93+XCWT0w10j5JGpER9XXBAW0qU9JvBjaubpHg?=
- =?us-ascii?Q?N7HYcET+QawyAV0kuIQQuCeE0tFnNbWFI0uUyXrjevU0VLYZTymkp1s6r8z1?=
- =?us-ascii?Q?P3Dpr7l+DnZMlnqAYpK3qol9LbyenUtwZNRFtzDgjFVxSVbh4Mn4m/0Xnm+2?=
- =?us-ascii?Q?I4COVNOQEns6RLTZia787vDAovXWXUbf2JJsR9MVj6Moo2cg7navVXHQ7D9s?=
- =?us-ascii?Q?nS8LGcvyCs3Tt1k3awkbmbxkD9vCKjE8dwmJouDLqC2pTLs/pbW5yXOyBA+h?=
- =?us-ascii?Q?43yQBtpifTkogkmJCuFCoNYq1zuq22u5IAhpfv9i/QlD3SR8SX+3QQB3aglJ?=
- =?us-ascii?Q?FvvnThLKANGj+MegspLQIfTlitmgNGl/9TyBhn2IrEm+K+KnOjdVcJHKBG/P?=
- =?us-ascii?Q?k1bxPNm/XQHCFIbNpXQAuIfhKC/i/AXgh0+rO/nnT4T7TCAsmyvzUJr+XpUN?=
- =?us-ascii?Q?aBuWcEw2S3lJ2KCy3NAywRxspq3ij/SB/qXnCVDpTKzOH2DELzbSeeAeaEws?=
- =?us-ascii?Q?pQgTF81p26lUO8gUkpQSpddUc6K4vU4GGOQ15DHa3VCUZehDDTqPs3bhP97x?=
- =?us-ascii?Q?lm+c3x2moQ9E/TDBbxdOWxDPyZx+cwmztqsA8pQ/A9lsm5ZC8UeBCLINWX+K?=
- =?us-ascii?Q?F7lLe8UNqqt1KYU9t/wUY2zViStVvJnUMIFSRpRiWsrWNzxJqN2xQIzm2Lfq?=
- =?us-ascii?Q?w19mBegd6M2bFV7pYrWqX3u1oTA6XKQwaHZQvajITPGSUeHqaK3gh2oEidvE?=
- =?us-ascii?Q?EN03H/6EdXIHomiteKJ7iuLpLLug1bdXfN3pgNtFs/xU6eWMdS//upSxgpkj?=
- =?us-ascii?Q?BYdg6nlThtrLpkrAsgS/eV/rw4czYxh4nwC+DLySNa/Wui91fIh1UnbGRPpg?=
- =?us-ascii?Q?lgoQBDy7G83a31pXO9B+o1KBx+GYuHDNhCSsP5gNbgDe6jbojrbdvHUZ6Yxc?=
- =?us-ascii?Q?T/IWgBkaQjWnfAu/zj55ukskXLZMkE8Lt03QU5VP6P4UXOc7uYG9HcyM+HMM?=
- =?us-ascii?Q?Sq8Yos5GQsdl3ctCiRUBk1K0LBbogKvWXc8uhQwVuoMP/4RgdoPB6QYxMa8E?=
- =?us-ascii?Q?h2h7ZUuHSQZ65SkS9JN3xRGiOYyY4zZBm5dA6Uxo64JkejprWBVnFIJLiI+d?=
- =?us-ascii?Q?t0RdsOMlFtl7IBhlDp+FfbWBFdpgs+4S6RFP5TgGFYPLvqQm9ELFU+4va1kW?=
- =?us-ascii?Q?prSqUFIoUbJuZq4dX3vDyVynU7IRGHttTGIdh57qhuWfgu8i06MuDgDqSLZL?=
- =?us-ascii?Q?Gq/b1dM1wC8SP3IZsGLQwZ6jyjlNo/ha8KjMj+8dZB5JzxmyosLXXni5MsX3?=
- =?us-ascii?Q?QHTi74LVaMq50RBOGGZOAbzujLHURWrGPlWs3pwuMGvYOSxogNfSiAi33QI0?=
- =?us-ascii?Q?ETJobIfqVQZvQbP6NJyX57N3oZReU99x9n6A0T+FkTa9tXsvpOGg0+FYbsDJ?=
- =?us-ascii?Q?M6Ly0FYW+z/yAx7oGgIPfydIA4lhvvSOwUzh+LZYq0hMwQZrd5KKu7+84JAO?=
- =?us-ascii?Q?Se99V5mtVnGoSAXiU3YMTPC7c3IMZ1lEeghPJl7eAZ0OyTn4ZZWrW38kh3g5?=
- =?us-ascii?Q?aXsuNj/fl/RUcHwLV2nG0HTu3PF4BKOATdlntXbe2NHrPBCX?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 916f28d9-ec4c-4e9b-ca4a-08df5fb9fb15
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 23:27:29.6929
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lpdLgR3qnI/a1GtK9XYQg73YwFWbyiQ2CXCeE6fCgMxagu8UL7YtdzN9cUaBeSTs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6029
+Content-Transfer-Encoding: 8bit
 
---DSGcbGdPB4EXUmlv
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+mlx5e_health_rsc_fmsg_dump() starts a binary pair nest with
+devlink_fmsg_binary_pair_nest_start() and then creates the resource
+dump command. If mlx5_rsc_dump_cmd_create() fails, with -EOPNOTSUPP
+when the resource dump menu of the firmware does not list the requested
+segment type or with -ENOMEM, the code jumps to free_page and skips
+devlink_fmsg_binary_pair_nest_end().
 
-Hi Linus,
+fmsg->putting_binary then stays set. Since commit d17f98bf7cc9
+("net/mlx5: devlink health: use retained error fmsg API") the callers
+ignore the return value and keep writing to the fmsg (before it they
+returned the error and the dump was abandoned), so the next nest start
+or end records -EINVAL in it and the whole dump of the tx or rx reporter
+fails: "devlink health dump show" returns -EINVAL, and no dump is stored
+when an error is reported. The other failures in this function do not do
+that. Without resource dump support it returns before the nest is
+started, and when mlx5_rsc_dump_next() fails the nest is ended, so in
+both cases the rest of the dump is still produced.
 
-One small bugfix this cycle and nothing on the radar for fwctl right
-now.
+Start the binary nest only after the dump command has been created, so
+that every path that starts the nest also ends it.
 
-Ttanks,
-Jason
+This was found with an experimental script that looks for error gotos
+that skip the release of something the function has already acquired.
+We wrote it for a research project that turns review feedback on
+earlier kernel patches into search rules. The hit was then checked by an
+AI code review agent, and I confirmed it by reading the code.
 
-The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+I have no mlx5 adapter. I tested in a QEMU guest on
+v7.4-rc7-58-gdb76e4b3b62c with a test module that registers a devlink
+instance with a "tx" and an "rx" health reporter whose dump callbacks
+are the unmodified mlx5e_tx_reporter_dump() and
+mlx5e_rx_reporter_dump(), on a hand-built struct mlx5e_priv with one
+channel and a struct mlx5_core_dev whose resource dump context is
+zeroed and so knows no segment type, so that mlx5_rsc_dump_cmd_create()
+returns -EOPNOTSUPP. For each of the two reporters a dump of all queues
+was requested over netlink (DEVLINK_CMD_HEALTH_REPORTER_DUMP_GET), and
+an error on one queue was reported with devlink_health_report() and the
+driver's dump callback for that queue (mlx5e_tx_reporter_dump_sq(),
+mlx5e_rx_reporter_dump_rq()). Without this patch all 4 fail: the
+netlink requests return -EINVAL and no dump is stored for the reported
+errors. With this patch all 4 produce a dump, in which the resource
+dump sections are present without a "data" field. Only the
+-EOPNOTSUPP failure was run; the success path was not, there is no
+device to answer the command. Not tested on real hardware.
 
-  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
 
-are available in the Git repository at:
+Fixes: d17f98bf7cc9 ("net/mlx5: devlink health: use retained error fmsg API")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+---
+ drivers/net/ethernet/mellanox/mlx5/core/en/health.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/fwctl/fwctl.git tags/for-linus-fwctl
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
 
-for you to fetch changes up to 3ed98027846bf3fdb2053c626d70cde8e33ae9dd:
+About the Fixes tag: the skipped nest end is as old as the function
+(5f29458b77d5 "net/mlx5e: Support dump callback in TX reporter"), but
+until d17f98bf7cc9 the callers returned the error and the dump was
+abandoned with -EOPNOTSUPP, so the open nest had no further effect. I
+used d17f98bf7cc9 because since then the callers go on writing to the
+fmsg. mlx5_rsc_dump_cmd_create() writes nothing to the fmsg, so moving
+the nest start below it should not change the output of a successful
+command; I could only check that by reading.
 
-  fwctl/pds: Report device information length (2026-11-16 20:24:14 -0400)
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
 
-----------------------------------------------------------------
-fwctl 7.5 pull request
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/health.c b/drivers/net/ethernet/mellanox/mlx5/core/en/health.c
+index 45574f8b10eb..52c52736e408 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/health.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/health.c
+@@ -193,14 +193,14 @@ int mlx5e_health_rsc_fmsg_dump(struct mlx5e_priv *priv, struct mlx5_rsc_key *key
+ 	if (!page)
+ 		return -ENOMEM;
+ 
+-	devlink_fmsg_binary_pair_nest_start(fmsg, "data");
+-
+ 	cmd = mlx5_rsc_dump_cmd_create(mdev, key);
+ 	if (IS_ERR(cmd)) {
+ 		err = PTR_ERR(cmd);
+ 		goto free_page;
+ 	}
+ 
++	devlink_fmsg_binary_pair_nest_start(fmsg, "data");
++
+ 	do {
+ 		cmd_err = mlx5_rsc_dump_next(mdev, cmd, page, &size);
+ 		if (cmd_err < 0) {
 
-- One bug fix for PDS which didn't mark the structure length back to the
-  uAPI, causing confusion in the userspace.
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
 
-----------------------------------------------------------------
-Avi Weiss (1):
-      fwctl/pds: Report device information length
-
- drivers/fwctl/pds/main.c | 1 +
- 1 file changed, 1 insertion(+)
-
---DSGcbGdPB4EXUmlv
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRRRCHOFoQz/8F5bUaFwuHvBreFYQUCaym13QAKCRCFwuHvBreF
-YdH4AP9RgMms8Qnn6x2r5EMJg6NKsYVtFQr9bJ5CMXfaH+ASLgD/U8mvn1HTkxnU
-D9XiFLYjb7qpWITDG/2YaPtAcWJmnA4=
-=8mEl
------END PGP SIGNATURE-----
-
---DSGcbGdPB4EXUmlv--
