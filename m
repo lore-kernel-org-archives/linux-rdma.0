@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829515;
-	b=sEbqRousgjSn6Kgm5ydLfvQMBQ7mLIeN/ew1KjbM4LuRuLIl0gYMcYQVyFLYnMRR+TeH
-	 gPcOEYBa2fNckAZk5U/HCH24ibSFyJLMXJ2L0Mi8AKTessizXyOauFkCggtqj8v015P9r
-	 n0G2f2mxxcY0VBn9OU6EHUQkdENUoVNMfq3292Zpw83S/OIxM3oLp577zn436Vi2ZdHq/
-	 UwDXEFMrez6aR4gUmq2jyhgAyPFjUY0KVMM2r54L/Lkf5h9rw0yMJD9oDyLmtnGx/ZGWK
-	 WnF8cl+HSs2RwyZH3DTSCLtYpzIb6r9NoPl7XKr58I18HHLV5n5pgtWUFBhwjLLdhzg==
+	t=1797829512;
+	b=AAJmbGQcUCUa3htmTbJPZ2eATJkRbL3hY7Rb/Jnm1tWlVWuq/rJ4MsmrYzA5tP6De1uR
+	 67yNo1sX6mwibsH1a/mUuYzp5ZVuDSugHB5y9k0ZH+yDW1a16U5eWSkDewUtlxLdbUfaO
+	 tHrtIGK1Fu2ajK73zJHd55YWlaLloh9vjeamPVu6XmL+jiKpLwwnrEQ/pSD9pFNciu4ox
+	 cZipbCoxz4B34Aa7c5x8dd3WZFgFq3UeVWNcvr5HVudYlFhAGfPeP6gkWykwqVEQ2wXXR
+	 RutQnp2ebGawj23LCDkc7QFrm2B53VzPu6/tPF18nhnf+PBWhv5g0RNXi7exHVL0jEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829512;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=wGGRuDviGowVIRy4vWQD0NvtejEsleSG21obiD2eONg=;
-	b=xNYiUVKADVvD7tIqzQoJtgdZG18cJU7tOhgZEtyx9k/Rh6mVX5RwzZKCM46X/P+5n/sF
-	 Cs7kfrItJvvTNN9ajoPdQJJIoHVKuxnL9irnAByApfMq+t7K074AJBnttaOd8g742ZU8M
-	 5vcyy4eBlf7AYxjgEIUfPeSnDf1q46De86oRyTEZDwc6josc7D9EQUCPbRr1sMCdyG0Pu
-	 oMnoC7IQC3Z+htIDurp6u++YV7hW1a1Rret2mkki+ehdq0XTGhtm0f0OLtyQnhrOOUWDk
-	 RuwjsbHL2kjtdcdpEUWjOyyoKV8rfhXIWC4+x/SrBKEyM30kPNcaMubNe0Q3cr3/ZPA==
+	bh=rcMDLhxoz9tCB5QWrpbLDba6M70AxWRH9ieEjKbIDd0=;
+	b=hIiGe6/P4k7+U3KsfeQmesyBl0CPVz3VtV4qE9EXik9AmZZW8IsBD0aJySK4hPrCbCK1
+	 /1SnJ3y9lpVsDBR6vQE78PuXP7oA6F7ON68+Af86ZBxPpN7YBTSefB3V0CpPR8ZmCZ4KY
+	 B1tb+/t9nKxg7UxXLnmmSSqaxHNtYA5qLu96shjww3ODmsVUXVOHpD/zbbe34R/4kque5
+	 lL6/QvsQ0UW3ebjqY04LbQR8H8Zujme6EoZeZ66saNM5yfODumVsppgEa7QwlzEuvK1WM
+	 9g6Jx/1hQr9Zs0Q4ra8hKd68IY/0p0W+0Gdj9e/SYKn8juxPiWk9VY2T1szubGgBgcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,21 +25,21 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AAAB606A339;
-	Mon, 21 Dec 2026 05:05:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AAAB606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFDC606A333;
+	Mon, 21 Dec 2026 05:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AFDC606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S17;
-	Mon, 21 Dec 2026 13:05:08 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S16;
+	Mon, 21 Dec 2026 13:05:05 +0800 (CST)
 From: wangyang <wangyang25@otcaix.iscas.ac.cn>
 To: Allison Henderson <achender@kernel.org>, linux-rdma@vger.kernel.org
 Cc: rds-devel@oss.oracle.com, netdev@vger.kernel.org
-Subject: [PATCH] RDS: IB: add smp_mb__after_atomic() before waitqueue_active()
- in rds_ib_ring_free()
+Subject: [PATCH] RDS: IB: add smp_mb() before waitqueue_active() in
+ rds_ib_flush_mr_pool()
 Date: Mon, 21 Dec 2026 05:04:29 -0000
-Message-ID: <179782946960.3834726.10799948048744227623@otcaix.iscas.ac.cn>
+Message-ID: <179782946960.3834726.17565211227001155962@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -51,10 +51,10 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowACnCkRdsyhrn4eBAA--.2269S17
-X-Coremail-Antispam: 1UD129KBjvJXoWxJr18Cr47XFyxZr1UAFyDAwb_yoW8XFy3pr
-	42yFyxKrZ5u34vka9YkF18A342grn5A34xCrW0kws5Aay3Aa4Iqryjkw48KryUCrZ8GF40
-	yw43XrZrAry5ArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:zQCowACnCkRdsyhrn4eBAA--.2269S16
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ww13Wr15Wr1kuFykGF13twb_yoW8Gw1kpr
+	4jvr4UWFZaqr1Ikan8Aw1UXa1j93Z5GanrK3y0kw13A3Z3A34ag3W29ryrGry0vrs8GayU
+	WF17J397Cry5ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUPmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
 	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
@@ -71,45 +71,45 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxJr18Cr47XFyxZr1UAFyDAwb_yoW8XFy3pr
 	Xa7IU5mfO3UUUUU==
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Insert `smp_mb__after_atomic()` after `atomic_add(val, &ring->w_free_ctr)` in `rds_ib_ring_free()` (`net/rds/ib_ring.c`).
+Insert `smp_mb()` between `mutex_unlock(&pool->flush_lock)` and `waitqueue_active(&pool->flush_wait)` in `rds_ib_flush_mr_pool()` (`net/rds/ib_rdma.c`).
 
 Affected Location:
 - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-- File: `net/rds/ib_ring.c:123`
+- File: `net/rds/ib_rdma.c:428`
 
 ```c
-void rds_ib_ring_free(struct rds_ib_work_ring *ring, u32 val)
-{
-	ring->w_free_ptr = (ring->w_free_ptr + val) % ring->w_nr;
-	atomic_add(val, &ring->w_free_ctr);
+	atomic_sub(unpinned, &pool->free_pinned);
+	atomic_sub(dirty_to_clean, &pool->dirty_count);
+	atomic_sub(nfreed, &pool->item_count);
 
-	if (__rds_ib_ring_empty(ring) &&
-	    waitqueue_active(&rds_ib_ring_empty_wait))
-		wake_up(&rds_ib_ring_empty_wait);
+out:
+	mutex_unlock(&pool->flush_lock);
+	if (waitqueue_active(&pool->flush_wait))
+		wake_up(&pool->flush_wait);
+out_nolock:
+	return 0;
 }
 
-void rds_ib_ring_unalloc(struct rds_ib_work_ring *ring, u32 val)
-{
-	ring->w_alloc_ptr = (ring->w_alloc_ptr - val) % ring->w_nr;
+struct rds_ib_mr *rds_ib_try_reuse_ibmr(struct rds_ib_mr_pool *pool)
 ```
 
 Analysis:
-missed-wakeup defect in `net/rds/ib_ring.c:120-124` (`rds_ib_ring_free`).
+missed-wakeup defect in `net/rds/ib_rdma.c:422-429` (`rds_ib_flush_mr_pool`).
 
 Verification:
 `herd7 7.58` litmus verification: AArch64 release-only clear before `waitqueue_active()` load yields `Sometimes 1 3` (`0:X2=0 /\ 1:X2=0`, missed wakeup), fixed to `Never 0 3` with `DMB ISH`; RISC-V yields `Sometimes 1 3` without `fence rw,rw` and `Never 0 3` with `fence rw,rw`.
 
 Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 ---
-diff --git a/net/rds/ib_ring.c b/net/rds/ib_ring.c
---- a/net/rds/ib_ring.c
-+++ b/net/rds/ib_ring.c
-@@ -118,6 +118,7 @@
- {
- 	ring->w_free_ptr = (ring->w_free_ptr + val) % ring->w_nr;
- 	atomic_add(val, &ring->w_free_ctr);
-+	smp_mb__after_atomic();
+diff --git a/net/rds/ib_rdma.c b/net/rds/ib_rdma.c
+--- a/net/rds/ib_rdma.c
++++ b/net/rds/ib_rdma.c
+@@ -425,6 +425,7 @@
  
- 	if (__rds_ib_ring_empty(ring) &&
- 	    waitqueue_active(&rds_ib_ring_empty_wait))
+ out:
+ 	mutex_unlock(&pool->flush_lock);
++	smp_mb();
+ 	if (waitqueue_active(&pool->flush_wait))
+ 		wake_up(&pool->flush_wait);
+ out_nolock:
 
