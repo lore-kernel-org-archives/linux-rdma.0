@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.27
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797835056;
-	b=aT/C8+Hoc8gOlStBxz6s+xmKLcI4D6ow8rLLDfm7W7QLxEkwBeQ1/Drxwfj+5eoEwldL
-	 tVdYhMOC+2GoofHZj4rNLDVfAIk5Agcz6MsPkEBpcA3brH0WzpgIrkNcQyPOouqwf8WM6
-	 QKrlfaVeX8d0eQvRBWyJldI9sQROuVGoObY8kDzsGekDy/mWnVtoELx2j7DPLp1TuFeLa
-	 OUczEmKAF/y4DKyNmkEKUb3nhnKnMmLufV8c63t7NRiG9Ynzd8a5RtFjt5A+cwNkxMmF9
-	 Wf30eDJeqaIgcWyKiFYSwsCR4YkWLT2uBx94WCZy1FdLdV0aqYz7TyT8Vnn7WjXWZBg==
+	t=1797835119;
+	b=NvaXdNoWKTpNBuC3b2bZam1OeqzTj8xNZZKVB5ao+kcZcBs/6ajts1xrO9A19fY8zUjf
+	 u/0+tCSMH95f9jqKMa9O6dBJnRHYdjZ/qcwPHP5GNru/CYZm9K55NJK541VnStX/jbMg6
+	 gRmZhrThx8oCeddnBS1TTwgVjV7k6glzH3J/8Lwb1CCzGgYXtsaSAZPEfnX/du2vnMko1
+	 haSgRxadljSFGJXeTUIs4TqrK1v782GH4VAv/Ohu1bIR2+x2WJo81m40ElU+VvWkYta39
+	 OLQg+/AJiT1Cv01/HzUCWyTDAATQK4Olq/eI2AhOUa4Q13jru0iNj0Fvd8ntmBupCUg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835119;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
@@ -26,90 +26,87 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5nywhT917Pp9kAE+dSDIbSHedPeUJN6OxBQZaPbRcPQ=;
-	b=pQNngzTdSUjj/R5eG7ROwy2L+tcre76GUa/YVzTQJ83Pdy/08IH75rsXIlGUZQ4rHVQ8
-	 47W7gG3u+HPn6/XSR1ccBSVvJi/hPGc+NcsnUVMi8PGLFT+2EMkVb8bKnwN8nSNNr+MDY
-	 XByGQK56BvL41CiV/j3MwQtrhJ5TaoFVvPzKndY4yhAn6BjtLmYpCaZ5M6vrgiKyCBRmy
-	 YbHBaM0EBjOuQVZCQYGgC2tfAn87Q89pf6uGKIkU99MgdIafXobHqdWuhExQZV5uFGMTO
-	 n1/Awy7YdhqlUJX99r8BTuUuh08fIruGHp5Tzl+Xda7yu7qBUPGDCMJcGSOljA3ChHA==
+	bh=CiTfAoyPEJzCK/PdUxOUhCfTjotA4mtB0sze8JXULf4=;
+	b=4w3NJA7lwdO5Wn++Td+nLPUbhu1hpKSw5h/cFY3qbxriUf8r04ZtliC6cDrjPNC7xart
+	 E8PNKk1bMB2ktfRr+zvMPGxAFMdqbV7bJbekHORMPyvDqR4qxEy7LTMAioOMeJ2mfSfUr
+	 FZYLFxdWIGrXZEtWb32l2786i6fmdqBZoLd4FtFeX0Axa9vGi5Iut3B8LZu9GrF1dGIVt
+	 R9itQRBKELsCP6h2sz6H254y8FVm1vMMwUdURJpI/5bL7r7iwSF6FprasvwDXsXk2XiCZ
+	 h8M3rFcyu3DbfpY2x5Aq504xpxsCoEalbec0BnTxEtGkL7XrNI3Z8FKRcEz0+lMkxOw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hB0X19Ki;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.48
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013048.outbound.protection.outlook.com [40.93.196.48])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tadxv11a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.27
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012027.outbound.protection.outlook.com [52.101.43.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9177606A31A;
-	Mon, 21 Dec 2026 06:37:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9177606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439A6606A31A;
+	Mon, 21 Dec 2026 06:38:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 439A6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hB0X19Ki
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tadxv11a
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=acdHzZlg+HWWtMcsu1AMkvMz5HrY0d+Dm46ZUdnCQPTtNcsaSUB4CJjjImUl1+aoA7SKszUtbdTaa3un9mpoM5eeme/4RTSegb8sC0JZB/keSF48O4HvUScUE1t1ssvV3uOHky4SOTcjBqwzl73gZyyqiTemFnI2JqHnVW5j4RV99ozd+zoyVvKJaMgS1lWtmk3LWbtf0vyGzlzlTt153T8bQp7moIla5g14wFhE7srv7TAxpPqZH7p4xnOSwIN6poMcvGELMhSN/BozQLhnv5BESe8iVrb4C2xKwzezt/Byi2un17zOE0sC9UJmGD4ARA0O6tCRGuf6eRlKAOjtAw==
+ b=b1hampQ6I9F6aK9Q7bIw03PNdgV1wCHFY+fl2NAwkglpXeO9Q2SP0fx6pJm5bL9O7LkCFeO3iGqPi28z9FHn8rnw+gOBMDxMdyqaotpEf2XAlo7trMWR0zS4AWnQ/eKUZ534UuPZzlicZBOfAGrZ5xk+8kgjacFY49T3r5g5YBwzPMImC/44roniKEZSaDK72MXGf0kUYrmqVOKqwnthkPiQBdpzeqs+VRLJbiPolCZAv50Xs2Qq7Z4ZliT0FLMNXoJYTs7/HGUChHwux7Ery/yu/KOtumSmoNUNBgORbFraNppQ4K9DBldMY6oClUBLztDl05flCV1ZtFYWXpkSIg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5nywhT917Pp9kAE+dSDIbSHedPeUJN6OxBQZaPbRcPQ=;
- b=UuTEyAY6UlTl0ahWptgB9SI2Ik2SeJ5vEz1+caXzf3WppnhycTxyk2yosweMVMeRSmRyAZrvb6SylQRPgOY3sJfkJQOr2wZVbVE5F5Gbcc9zLG18QcGu4L9eKQf/cT4goMMiDz+s7Muf8iu8l3OLQyrbYtLkKESjekbJJvcGKFn7LVwvD+A/NEb7ot1mtL1gTHjR35Vk/Ds2FCEZcdTWvYcwg0D67jVK6w2tFCl5myrfdI8wQkPoXwL4xZOx5shS5aMG4IoMtyACNhvvyhh2uRQ2Wuw7VZFJwYFY22s/KJupwRe0ZdMpf5nMWbCkd4bVFyYF4FPm/4MLHoETxDipIg==
+ bh=CiTfAoyPEJzCK/PdUxOUhCfTjotA4mtB0sze8JXULf4=;
+ b=q4hkFzSUf6D/JwDd0tTrJeuADyWSTcFm5NOuntHmPea/tdbX2Zu6h8oNGhPdw8Pjhfwib2Dti3r5rRKmkGrsB1VkwukocgQmXQgO4MexON6MeHM1UYJ32EuAdRoUBkwrrgJJZG3Rubs1EogVxQYVkRcopoimyUYyBMnsYZ+/yCbjOWQB/X48NEshcvqcJKx+6+52SUWCZh3/NNu8tOWNLLks/vrw7Jowf99coqt3CC4amX2InJPufqfYeXqq3S2k+0HePUI2Vafw3Dd+nzhG6T7uhm2jJeIXATBAhJTRNJVWzcN3KB+Jm4rJ+Zaso/Mh4wwfaMLm28zu3hdAqqmS8A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
+ 216.228.118.233) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5nywhT917Pp9kAE+dSDIbSHedPeUJN6OxBQZaPbRcPQ=;
- b=hB0X19KiEBjJNDF2zTSscxfnn4sU2A37mueJ8eSssVbIEPgbfOueCdyFKfSPQLF9Po8aQ91v1vuU1XwT7MVLA4yIIDObSM+uUTWCz4kmhNkNQBlKIsKaE28l5Ypb5OI/9S4MjlTUqYE/zVqm/R8DOpgNsNXzmg93Gguwz8NOx362PPJTfc5NhQe08F01voiQzqVpJ9QC79eFEMK++uAXo1KlZccp3qi3GejDNG7bhb/odlIW7lqS5jtfZt+sGDWwSppFlL9aYnUckNUVoKVNsmgvHkBCvePNX7zExxKa+8QBKp12XQeHDo6TStGQKPHa4pempvbfuZ+9IqRKUj659Q==
-Received: from CH0PR03CA0316.namprd03.prod.outlook.com (2603:10b6:610:118::23)
- by BY5PR12MB4291.namprd12.prod.outlook.com (2603:10b6:a03:20c::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Mon, 21 Dec
- 2026 06:37:31 +0000
-Received: from CH2PEPF000166C3.namprd04.prod.outlook.com
- (2603:10b6:610:118:cafe::22) by CH0PR03CA0316.outlook.office365.com
- (2603:10b6:610:118::23) with Microsoft SMTP Server (version=TLS1_3,
+ bh=CiTfAoyPEJzCK/PdUxOUhCfTjotA4mtB0sze8JXULf4=;
+ b=tadxv11aSSfe1os393JnJsTviJUmZzvN92o4SssZUnEfVJgLXEJ1CDYNhpTkxtYiZEnbHb5D4k0KLRs0NG/rAgXGpvB65CF9heiBGh/XIUYEyavsg3QDYgxBbWVT2kJqOZDrepqlF2s/3Lw0bTia+KcGTuQmPmD4hULC0VNkruXHP/TrY5/j/YgvMHnO14hbojL1zq+B3P2kU+LSlqEsGfFEX6B1AqjEikGf/D6snmyt9tdVcv2WsaRm24d5fU65KC5DAydVi+oPfMp60UYZqHAAN70kLAMpIxCQUlq53R+pwPwk91Ue/IyfQPU/ZlEDh2ZsqICV5t8C8JjATV31sA==
+Received: from DSZP220CA0017.NAMP220.PROD.OUTLOOK.COM (2603:10b6:5:281::17) by
+ CH3PR12MB9121.namprd12.prod.outlook.com (2603:10b6:610:1a1::8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13; Mon, 21 Dec 2026 06:38:33 +0000
+Received: from CY6PEPF0000004B.namprd03.prod.outlook.com
+ (2603:10b6:5:281:cafe::15) by DSZP220CA0017.outlook.office365.com
+ (2603:10b6:5:281::17) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 21 Dec 2026 06:37:30 +0000
+ 21 Dec 2026 06:38:33 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
 Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- CH2PEPF000166C3.mail.protection.outlook.com (10.167.244.231) with Microsoft
+ 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.118.233) by
+ CY6PEPF0000004B.mail.protection.outlook.com (10.167.247.136) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 06:37:29 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 06:38:32 +0000
+Received: from drhqmail203.nvidia.com (10.126.190.182) by mail.nvidia.com
+ (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 20 Dec
- 2026 22:37:14 -0800
-Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 20 Dec
- 2026 22:37:05 -0800
-Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.6)
- with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Sun, 20
- Dec 2026 22:37:01 -0800
+ 2026 22:38:21 -0800
+Received: from drhqmail201.nvidia.com (10.126.190.180) by
+ drhqmail203.nvidia.com (10.126.190.182) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 20 Dec 2026 22:38:20 -0800
+Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com
+ (10.126.190.180) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
+ Transport; Sun, 20 Dec 2026 22:38:17 -0800
 From: Tariq Toukan <tariqt@nvidia.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
 	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>
-CC: David Ahern <dsahern@kernel.org>, Gal Pressman <gal@nvidia.com>, "Jiri
- Pirko" <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
-	<linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>, "Nikolay
- Aleksandrov" <razor@blackwall.org>, Przemek Kitszel
-	<przemyslaw.kitszel@intel.com>, Ratheesh Kannoth <rkannoth@marvell.com>,
-	Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>, "Tariq
- Toukan" <tariqt@nvidia.com>, Vlad Dumitrescu <vdumitrescu@nvidia.com>
-Subject: [PATCH net] net/mlx5: Fix uninitialized MNVDA buffers in total_vfs set and validate
-Date: Mon, 21 Dec 2026 08:36:55 +0200
-Message-ID: <20261221063655.2990359-1-tariqt@nvidia.com>
+CC: Ben Ben-Ishay <benishay@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
+	"Gal Pressman" <gal@nvidia.com>, Khalid Manaa <khalidm@nvidia.com>, Leon
+ Romanovsky <leon@kernel.org>, <linux-rdma@vger.kernel.org>, Mark Bloch
+	<mbloch@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan
+	<tariqt@nvidia.com>
+Subject: [PATCH net] net/mlx5e: kTLS, Count decrypted packets merged by HW GRO
+Date: Mon, 21 Dec 2026 08:38:12 +0200
+Message-ID: <20261221063812.2993330-1-tariqt@nvidia.com>
 X-Mailer: git-send-email 2.44.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -125,73 +122,69 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF000166C3:EE_|BY5PR12MB4291:EE_
-X-MS-Office365-Filtering-Correlation-Id: 24f75d93-92cd-44ad-0e92-08df5f2ce2ec
+X-MS-TrafficTypeDiagnostic: CY6PEPF0000004B:EE_|CH3PR12MB9121:EE_
+X-MS-Office365-Filtering-Correlation-Id: eec8db96-983d-45fd-9c9e-08df5f2d0885
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|7416014|376014|36860700016|56012099006|11063799006|6133799003|3023799007|18002099003|261021121427099003|261009223027099003|261102123227099003|261022075727099003|261021123027099003|10067099003;
+	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|376014|23010399003|11063799006|56012099006|18002099003|10067099003|261022105027099003|261009223027099003|261021123027099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003;
 X-Microsoft-Antispam-Message-Info:
-	C3eTZZO4La9+QIGlGh4EdnijTWVWILJKcNDB3sfmAsli5pNBUuHEfpvRvIsj8Y7FNc/NCzLV4dtwq6BbCfLRD/hfDvkW70b55ahHGJEcYpWO8qo2wgkPbBXBaHvY8RU2xwUP9CO1DM3/gQcvUiIY3lrgEPBNf2mm0QNSgCLRUbvAqE8508bpqVbzRVquGcMYqUR29wD6e6HOxgQtNZhyGJ2ZiO4KfKqCtPP6PGWaK13uhxBYFEV0hkQwDeRl4dLGmAuPgNvhmh5G+BF7q6BErUw4GceWJH0IXTySfYJvw+EC+B+eqLXupRCqOF2y+9ZbLBTgZWjO3c1NbjDNaj8tRFyws0VYMLj4AoTnjLYsPuYDH1vfco/3pC4JXo1jEcr+Kx3nlE1Y0CDLoXH012cq95jgNCaXlaVPh/LH4G8Zr0j/dpX9wHhuVSfUP4S1invvyqvqOcmn/OswZD34vdPbwEvenOlCx5pU3e3T6ijnWzHzgwg2sjn8ys0tXsdlcfNNqq9gMUOryy7EpqZBhiVo52bO5cHJkfmLaF+WmefnWANxNpnz7dW2Gqc7PTUEi55oIm67348moO4QBzN5zPz2btjNSmYAXJ43lg+SctJn7AEJqakPEw+p/tBparMq4zFCw1Q9RAehC7rYjsyou9RJ/ICg6h5iIT5R7218UmwYs6oQ8YLRzQvjX4F74AHQ3t4uEytIRVKfDelEqk0UL+Tc4Q==
+	RYQngCaaCpDmoi8+3vSAGZ442Iv7yiEeMjnMdRcUl7/GQikFO8Dw/pBJtW0lKOJbEoRJDmlA63FVXLPuw3c9C7/7yrtVvu/AWcdVlhyUZhlesKKN8nQOO4dcFqc1/CqirA/C5dDrBrbYP+rQ65G6ZmXSzS8XaISIvIqGYPW65XgqO3MbHeFLYTnrHb/GeA/0P//s5zpek78Hy1sFUl+7cGVwKsQL3/J4xArQXqj+T/fnFYSeqIgG2MrwAFktlXTnex9iAN6EARaLvSD6f6Y6/piokDUtSRiQfyeOhT8Aw3kcNTsDBJ61erGnGqQKddFqM5Tc/Hg7rTx+q5v5BpxTbZe648+AgvQGK7X4wQD6iJaKa8rV/f2stR+o1Giv65Fwn+6KcSRC6Cd3eUrqhihz5WypBPCT0T037TMRPfJv9zSoo0n1n1NlMTGhjvOkmpLvT7obiqKf9XXzs87C1iPwk8icvr9xtxz7szHz2HJz9It7/n58rNADaePWL1Hkm7sqP/WRBrJrdoJf5WTOW+TxKrz1Kla1M/fZi6/Otve2FZVJJIboKBgTyljzOX20FDrKdFhAp/n5yexw1oydwuB5158pWwSJxOG5iUDpEjxFiiPescJQEn5eLc/iGoK39vEzbyGXrEyuWF2uNtiNI+uom0sjd4eQhYqXx3lH5E54cbnOFryAqRGPc5lzI1+NvWQt8KSZMo2W490zdFEGdl6iyg==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(7416014)(376014)(36860700016)(56012099006)(11063799006)(6133799003)(3023799007)(18002099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022075727099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(376014)(23010399003)(11063799006)(56012099006)(18002099003)(10067099003)(261022105027099003)(261009223027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	1fYV+drTbz6v396ruybv9iHkSXt5yKmrIe/sFFBtMpMoILjjQvUE8CUuFlx/mNwAZpTB40dDGo/UbT4B1h1BU8ZH+eCNcgUHrbNUii82KfV3h+4+yg2N+fc4eawTpT0BkUJ5miUYhYQvTN4BzHjiPMI7Fbv8Z7uNfz00u7DKrGy19/iqvs6GJslukFvlvh5u4MZe/ayYoNxmM0CpBsZuKrUwfjPh0xJtCpWZpcEsd4r1bmJKFJ8oCpR07Mey80B15+BT8LD4Zch2imPvz3gyvOfFlX7zT4RWU91PSbn6uIcXBY1t7VUExZ8Go+nfsqmF1RvNs2i2zq4aBQN7W1bhwogRTAgdx5IeSAT/qx62rJAONAEjyClHKxLXM2/a534vT2GgFJl8PLFCqRpIy7P8f/n5q3BhI4gRGixcn6PIpQsUlZssDKWN0f7Fbwfwf8o5
+	tMxGzeg2wNzbOe90AavCpjaMwzLvejK/NansGbVNXbaFi8b4nGYhkOr4jNrysXNe/PXgra98oZ4A1gJe0PXngjJgV6g/nq60FUXrxbUGdAyX5pL1fKnMIW18JerrF45ANUs8NNw5QReLdCD6d/TI3eCjgPU2ZlvVsEYJ00LXQG/r1ClBA1NDe42u7XvyeEp/ztqzaespOiTtzvMQ5tHP3sELR7ljvZk29yjHcnTUDUgVYHnKfyVsScZogiWJ9AD2ucrdRsbflM7tEVPUs5QPCEXCosSjkzzqGEenA5nqDuuymDCNg2xTBfHRoeYIlIjyCjUi/iYR/OjEpkh3HIB5dYkZZYk/5qtqRoUIbPUGbe1ewza5l/H43Y1kbsXB2/rcUS8CdQ5iaNDClb3ZmG5ysdBH3ShRS7awKV0VtlN0HGMISWTCU2i8vVli9zi4A7WF
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:37:29.8681
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:38:32.9727
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 24f75d93-92cd-44ad-0e92-08df5f2ce2ec
+X-MS-Exchange-CrossTenant-Network-Message-Id: eec8db96-983d-45fd-9c9e-08df5f2d0885
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF000166C3.namprd04.prod.outlook.com
+	CY6PEPF0000004B.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4291
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9121
 
-mlx5_devlink_total_vfs_set() and mlx5_devlink_total_vfs_validate() query
-the global PCI capabilities into an uninitialized on-stack buffer. The
-read helper sets only the type class, parameter index and length of the
-configuration item header, and the buffer is passed to the MNVDA access
-register as both the input and the output. The other header fields,
-e.g. access_mode, are sent to the FW with whatever was on the stack.
+With HW GRO (SHAMPO), mlx5e_build_rx_skb() runs only for the first CQE
+of a session, so mlx5e_ktls_handle_rx_skb() accounts the whole skb as
+one decrypted packet with the bytes of its first packet. The
+rx_tls_decrypted_packets and rx_tls_decrypted_bytes counters then report
+HW-GRO sessions and a small part of the decrypted bytes.
 
-Zero-initialize both buffers, as all the other MNVDA buffers in the file
-are.
+Call mlx5e_ktls_handle_rx_skb() for the CQEs merged into a session as
+well. A merged CQE has the decrypted state of the session and carries
+no resync request or TLS error, so only the counters are updated.
 
-On ConnectX-7 the requests were seen to carry stale stack data, which
-can make the FW reject them, and this patch was verified to fix it.
+Verified on ConnectX-7 that with HW GRO on, the counters match the
+received packets and bytes of a fully offloaded stream.
 
-Fixes: a4c49611cf4f ("net/mlx5: Implement devlink total_vfs parameter")
+Fixes: 92552d3abd32 ("net/mlx5e: HW_GRO cqe handler implementation")
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Vlad Dumitrescu <vdumitrescu@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/lib/nv_param.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_rx.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/nv_param.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/nv_param.c
-index 72cc8da5f119..e801e056a30a 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/nv_param.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/nv_param.c
-@@ -687,7 +687,7 @@ static int mlx5_devlink_total_vfs_set(struct devlink *devlink, u32 id,
- 				      struct netlink_ext_ack *extack)
- {
- 	struct mlx5_core_dev *dev = devlink_priv(devlink);
--	u32 mnvda[MLX5_ST_SZ_DW(mnvda_reg)];
-+	u32 mnvda[MLX5_ST_SZ_DW(mnvda_reg)] = {};
- 	void *data;
- 	int err;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+index 3f6b11da486b..2500ce66e016 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+@@ -1520,8 +1520,12 @@ static bool mlx5e_shampo_complete_rx_cqe(struct mlx5e_rq *rq,
  
-@@ -737,7 +737,7 @@ static int mlx5_devlink_total_vfs_validate(struct devlink *devlink, u32 id,
- 					   struct netlink_ext_ack *extack)
- {
- 	struct mlx5_core_dev *dev = devlink_priv(devlink);
--	u32 cap[MLX5_ST_SZ_DW(mnvda_reg)];
-+	u32 cap[MLX5_ST_SZ_DW(mnvda_reg)] = {};
- 	void *data;
- 	u16 max;
- 	int err;
+ 	stats->packets++;
+ 	stats->bytes += cqe_bcnt;
+-	if (NAPI_GRO_CB(skb)->count != 1)
++	if (NAPI_GRO_CB(skb)->count != 1) {
++		/* Counters only, see mlx5e_ktls_shampo_can_merge() */
++		if (unlikely(get_cqe_tls_offload(cqe)))
++			mlx5e_ktls_handle_rx_skb(rq, skb, cqe, &cqe_bcnt);
+ 		return false;
++	}
+ 
+ 	if (mlx5e_build_rx_skb(cqe, cqe_bcnt, rq, skb))
+ 		return true;
 
 base-commit: 8092f60a2062c617212ef365fc78259a89286a02
 -- 
