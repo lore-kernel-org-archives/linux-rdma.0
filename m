@@ -1,72 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845225;
-	b=Oc1TFMuciD8i12qWMlmfIyXp3WI1G/s8TBA3pK8lh87473MtoPzMf+ZOm8Ku1fZ1EwU8
-	 jZeog7nKNLD/rRC7DsPD20dzgW7nre964bbyO3D9/ieI+6mXEtkk7dvI/qBiFCh+VvYWS
-	 sWONZ4H0wvfywNCHWR9v906SrzlbUaO6NwBEm3sGTAAE6l+Bewv7bVWBkV/ci822PE9Yi
-	 NhxvHyxvDlwWMiI3MidgTFcLsb0ehDdyeIc+SxHTXYHNELXq88gTX/w7C77yHBXJEo0/E
-	 Gzo7OMt50ox4935LjofJL9GCDjD7hvxeShPZaOFEcfWuu7FeHn8DBth1mbrP5Xbaslg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845225;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=URWjcFnTELwvmrx4oCNsb0UqBNslTQX2+s4U1sw/Uqo=;
-	b=Xgp0ccV0s8I7xkiz0XgWN8mJu9X5CwIbgwsEVnjHDneFJbWo1oxHwcd3YgpCP3sHEg3l
-	 r0wKcyIYuIwvP3xwtsbP59qMPjKcU46xO7hzXUiUwP09uBP6rIGyKklxTcS1BAbhEPtHe
-	 G3rR2ZSF9ZB0mtkVDRDmDYR4BjcQw7+oxERFCF9nPCoyBek+n4ujsU0QU8KqjiA5wwEzk
-	 2SAiqNqY4a5YoCSmTPrFvJ/UfOcoYmHZ8RwmY7PCHuosZf0D6EiExHkNkjzMPkQzlZ31W
-	 rCp+Nij6A3kOHb+6lVCxvB5BoMX/eSp2RMyGjoQyrfFde2Ep+q0lOWvYUa6vWN35FrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Wrpz6zfj;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F028606A31A;
-	Mon, 21 Dec 2026 09:27:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F028606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797845837;
+	b=WBRT2Vaa9Q7azi3XnTk/XLzMsYxiviWvrJUIwp0CDH1c9s9XiJVtFpmzrQVQNrTQYq9+
+	 H5LRCiu0bSns9Ftyj7vxAXj5MJOWSjsETytzw986kaMiJHEZegKLDkMGjJyBC5Cpu5rPP
+	 PGE2AJHmz917Jl8gMG9vlKJ0sDKLdPq8XGNjkIuWFkyavaVYRxVyknMaLiEKNa4NfvQP6
+	 OsDac/ka0CtG3GcVixFt2wP+DYZ8GQosfwYpBrlKstZA97cp/kSmGY6HNKAVbc0MCViUb
+	 ZHw+dInGroUlcOhZ9XQduwhoN2UAkLu6HJgnwTKMNoVm7Ap7jD1QmaZ9gKITfLJsQGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845837;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=d6Mw1p60DC9JmO4iw50C56ugi1kUJIfOwmUUXjYx+v0=;
+	b=uenoLinEHJ4Sp1qyPqUYnNbTm1FfIlZC1/wC13j3Rl1JKpHiagcdKrYTbuWMHUbH50/+
+	 pw+5PG15+s4iQy4Vcp20UOf2elfQCvADT+yKq8Vs7bSq3SAws1C/2eFyFUVd/T5t9wn4H
+	 5m1JNKzXr1P5cywMRoZBvJpv2Hl8Eau9TluL+UMwOr8XYnL0u8ZybvwRh7iOoFTFbSGaH
+	 VPTsinb8fUH19TnE8Wg2wS1c1xK8EmA3aaTb4jgC8PX89MTcuk/Wy0y6pY/1l/+SHN513
+	 qYbyQCHwa84oAld5Hih940K/VeynztLI55XBr4JpRzqVGUfoqSgulDyaP6U1VIb037g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AVuVzM4e;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.2
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012002.outbound.protection.outlook.com [40.93.195.2])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B0B606A31A;
+	Mon, 21 Dec 2026 09:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B0B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Wrpz6zfj
-Received: from kali.mshome.net (unknown [4.213.232.19])
-	by linux.microsoft.com (Postfix) with ESMTPSA id C443320B7166;
-	Mon, 21 Dec 2026 01:26:56 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com C443320B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797845221;
-	bh=URWjcFnTELwvmrx4oCNsb0UqBNslTQX2+s4U1sw/Uqo=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Wrpz6zfjm5XK9NTFQB1vCuZIMEgMgFuFZBvDP6fkUcTKwGt4j2OgTa9VkQNwYTYM0
-	 dBQGclTc18XI0l4l7V/ZbopOlGKX+/f0+hTrx63kWS8ARBKB/NEsl4eNWEhyhx2r/9
-	 nsfhGnnuh5QcYBmflLuc0lRl7riiLAyeulmakpOw=
-From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-To: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	kotaranov@microsoft.com,
-	horms@kernel.org,
-	ernis@linux.microsoft.com,
-	gargaditya@linux.microsoft.com,
-	mawasthi@linux.microsoft.com,
-	kees+treewide@kernel.org,
-	schakrabarti@linux.microsoft.com,
-	leitao@debian.org,
-	linux-hyperv@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device reset
-Date: Mon, 21 Dec 2026 03:26:15 -0600
-Message-ID: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AVuVzM4e
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QKww8XEfnfIkK6YZswpuKOlQgGY8mWVdDxSdmP9cOCxPypI/NynQE5FAtu+02IGcy3n5HW/vgQrz9k5M8NrYVZxIO19fXx050fgzx6MZjJT76tM3mRl+fr5eJsgVntGC7l1D2x1VO/dWcoDtqx/Wb97/E2olTFWmOD3QmQ8yZ2u5DeAF+zupSyjFs1MMWxXCWyAZR0BKuxZc+Ue9wE7zLtQzxBgdzRQXvi1COX+onq3mU+e30R9A3F6fOEWWWwiG7NtaaYqzRRWFkrSPI+evD+9KnhZdeGlHbOb5W788LVSDTdU6yUNtkaes9FraX6e2kqHcO5729kUHIfhw5zFXpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=d6Mw1p60DC9JmO4iw50C56ugi1kUJIfOwmUUXjYx+v0=;
+ b=MZVleyzCixOx3HpSEcdrnavVe6O5Lff+5jrHDtO0sNHTiIKHhqTcUsrEqByCBIVQUY2AN+Ya9ZFwxLcgArf9FHMrEKuByfZ+z9yfFGpsM+ldTpSZ7NDdBiT1VzKk6kcOO2AUMT2IWl5J4I9km1KZQ+IIme2ctJBUwKUlhtzkaPIO3hzN1LjLM4kYstAohsGxRYEjK1MkVyjcWY3M+/NXqQY2RTqGrfNTaxt1xR3vKdGH8HFRbqP7XwtVyPwwhkJZ43ORw0aGR8yIQPxAonyWLJK101h5S9VaEB3Wk5PB1QWkoq0EoRY65kVgAvOY+aWnsI4uUzJ8hAYmT+W0qe1Fwg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=d6Mw1p60DC9JmO4iw50C56ugi1kUJIfOwmUUXjYx+v0=;
+ b=AVuVzM4ehuLSBXe6K5+5FsKK7Crphh4eursyfgsejE0FyBAg21+bmsht4n1F8bYlntOr4azuriRpuRPb/1GpfTCh6TrC//EZarZmuoO7hvH5uWDtZPEzGPEtYU1pdG5+sAv+bHeIdBCmcAH8D+AOhdNwc/8dpuHMxASWvrpRfwHQCnNkDAxa2kACcyCzzGalIBj0WAqo5QJCvl+KFJDFJb5ZXW9/685ue4MF8Lc6u4FO1aW8uTeCVC8FEh8+4ZlQu7vIW9iwQSjGRG2wyGWhF0C80HZS04RQhukaIZS1qLZLZavBTN6LNuB+ng3ASWGmJZerfZbgtEdaktGYdCGo7A==
+Received: from CY5PR15CA0123.namprd15.prod.outlook.com (2603:10b6:930:68::14)
+ by CY5PR12MB6036.namprd12.prod.outlook.com (2603:10b6:930:2c::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 09:37:13 +0000
+Received: from CY5PEPF00000E86.namprd05.prod.outlook.com (2603:10b6:930:68::4)
+ by CY5PR15CA0123.outlook.office365.com (2603:10b6:930:68::14) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11
+ via Frontend Transport; Mon, 21 Dec 2026 09:37:13 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CY5PEPF00000E86.mail.protection.outlook.com (10.167.247.186) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 09:37:13 +0000
+Received: from rnnvmail202.nvidia.com (10.129.68.7) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 21 Dec
+ 2026 01:36:59 -0800
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail202.nvidia.com
+ (10.129.68.7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 21 Dec
+ 2026 01:36:57 -0800
+Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.6)
+ with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Mon, 21
+ Dec 2026 01:36:52 -0800
+From: Tariq Toukan <tariqt@nvidia.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+CC: Alex Lazar <alazar@nvidia.com>, Elliot Edmunds <eedmunds@nvidia.com>, "Gal
+ Pressman" <gal@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+	<linux-rdma@vger.kernel.org>, Maher Sanalla <msanalla@nvidia.com>, Mark Bloch
+	<mbloch@nvidia.com>, Moshe Shemesh <moshe@nvidia.com>, Saeed Mahameed
+	<saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>
+Subject: [PATCH net V2] net/mlx5e: Fix shared buffer size underflow
+Date: Mon, 21 Dec 2026 11:36:46 +0200
+Message-ID: <20261221093646.3176788-1-tariqt@nvidia.com>
+X-Mailer: git-send-email 2.44.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -77,482 +117,79 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PEPF00000E86:EE_|CY5PR12MB6036:EE_
+X-MS-Office365-Filtering-Correlation-Id: a7522a67-0a2f-43f6-68ab-08df5f45fe30
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|376014|36860700016|56012099006|11063799006|13003099007|18002099003|260925021311599003|260925021911599003|260925022911599003|261102123227099003|261021121427099003|261021123027099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	DjZRVMEwWagzesJCUgff8fn1t0eeLNrU7FkUOy3FWvRRy0imC+8C52iMmOO0HuT9zl6UB5KLMt9Y8ZGSKcQHjuqi8hyqc6IJ6+LHY80/cjH/KoRoDnIaaNllCLsTZSGKiPJ5zy2fUcdT2gDzfNGuF2eHulRM2b1n8ALx0inQ4YPAPW5qiScz9q7z16JerKAtPxnrIQmmfa9v4Eq/ouxpeHkjfW1AQkiUUYMj02kL3nhFfIxHLXgrZT7HhqVMEkTBUak73VrOYfsqJUI8by5b+wrpvPHOMnxu2Swk4gprNh1hNgQLUkkQGZILskJkFKTOkPEnOkoWjr/86zpSY+S7fMq0mfXn0kcZDLM0PCl6Fze/EAnAlyhMBlEYECt2cBRYCjfQmd5H9nUhJHbrR3UP7t3NT7Hiogo9lyU6EBKpvK0IAl2/vvUIc3+alZtoL69iYdD7yYTblgnr7JeFc8kYlNoydLkfHUji4NdwtjJ+Q03Nk7iYr2Lk6/hMqQvUQIWlmqJXiCG9qe8S6quaprkhDhmp+Zpi7nvNmG2KuFcZhNaiddoXcgEn1jySxJy89sY/jCBuqiVhy5UJm/Jnsc/NKZzxhhC7B5zpOMTeRxaQJl1c6VrIylcLO9PMZiNZCP/yTJSYvjDDCBGmLOFTgqsDUMvngbnu2DpwYZc3dGAJrd4I0WQmKVbf15oW6pE2NaAw3xB3RJ4iLdkRu24PWI3qgA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(376014)(36860700016)(56012099006)(11063799006)(13003099007)(18002099003)(260925021311599003)(260925021911599003)(260925022911599003)(261102123227099003)(261021121427099003)(261021123027099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	6yZP3bu/aag4woW/inllqb+y2EeUc+zKqYoeZxDefayOuBzHp8vOjAB1xVcmeyP24PES9d41N6u1hjnFn0dbJVsmmA8RfhwJCDk8gka4izhwTvMqKqPibZx8Jzegl1jWNzeULjK9pIinljOQWU166o5EWauPsnW9tYN9H3Q3mKgUUsga2ADKsPAr7015YpbFczmqQI1aWkMrAIU8kL7kSu784Dh1LuUFgY27llF2SmK03rm7GpRiz/yfX2sHUUy0CsMmu8KJ7f7LlPRw1XyZ0oHPyPf1ethwkx4PFN3LBgt40YMPp52Kfz8Bmv3/y8nrSFy4NRgUP5cKIFh57n0zSE9ZUuM7d8Jl4GIwfOGghew+4/tEAgFKSJrW+iyenYM1WRFJ7cp2MX7Q014q7GaA/AevWebjBCAJy7GJK1hQdjuC0+RqswsC3cNmORkL4RNF
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 09:37:13.0874
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a7522a67-0a2f-43f6-68ab-08df5f45fe30
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY5PEPF00000E86.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6036
 
-After device reset is issued due to TX drain timeout in
-mana_dealloc_queues(), hardware channel (HWC) state is non-functional.
-However, the driver continues to issue HWC commands (mana_disable_vport_rx,
-mana_fence_rqs, mana_destroy_wq_obj) which will each wait for a
-completion that never arrives.
+From: Elliot Edmunds <eedmunds@nvidia.com>
 
-The first such command (MANA_CONFIG_VPORT_RX) blocks for the full
-hwc_timeout (60s as set by the firmware on the tested system), after
-which the timeout is reduced to 1 ms for subsequent commands. This
-causes the calling thread to hold the RTNL lock for over 180 seconds
-(120s TX drain + 60s HWC timeout), triggering hung task warnings and
-blocking all other networking operations on the system.
+port_update_shared_buffer() computes shared_buffer_size as a u32.
+When the new headroom exceeds the current headroom plus both pools,
+it wraps, passes the "< 4" check, and the wrapped split is written
+to SBPR. mlnx_qos exits 0 with the pools reading 32709/32748 cells.
 
-Fix this by:
-1. Replacing the sleep-based TX drain with CQ polling. Disable NAPI on
-   every TX queue, then poll all the TX CQs on each pass until no sends
-   are outstanding, the HWC is dead, or 5 seconds have passed. The
-   sleep between passes starts at 1 ms and doubles up to 300 ms, so a
-   healthy device drains within a few milliseconds while a stuck one is
-   still checked every 300 ms. All the queues share the one 5 second
-   timeout, so the wait does not grow with the number of queues.
-   Reset the device only if sends are still outstanding after that,
-   then free the uncompleted SKBs. The device is reset at most once per
-   call, and not at all if an earlier reset already marked the HWC
-   dead. The 5 seconds is not based on a hardware limit: in testing
-   under load, the outstanding completions had all arrived within about
-   100 ms.
-2. Setting the hwc_dead flag after a successful device reset. If the
-   reset fails, it is handled same as before this patch. The device
-   may not have been reset and may still access memory, so teardown
-   commands are still posted. In that case RTNL can still be held for
-   the full hwc_timeout: pcie_flr() can wait in pci_dev_wait() before
-   it fails, the first teardown command (MANA_CONFIG_VPORT_RX) waits
-   the full hwc_timeout before mana_hwc_send_request() lowers it to
-   1 ms, and mana_fence_rqs() sleeps 100 ms per RX queue on error.
-3. Checking the hwc_dead flag in mana_hwc_send_request() before taking
-   an HWC message slot and again before posting the WQE, and returning
-   -ETIMEDOUT immediately without submitting commands to hardware that
-   cannot respond. A request that was already posted, or that passed
-   these checks just before hwc_dead was set (for example from the
-   gf_stats worker or mana_ib, which do not hold RTNL), still waits for
-   its own timeout, as before this patch.
-4. Skipping mana_fence_rqs() and the SHM channel teardown handshake
-   once hwc_dead is set.
+Refuse such a request before SBPR and PBMC are written.
 
-Fixes: a7dfeda6fdec ("net: mana: Fix MANA VF unload when hardware is unresponsive")
-Cc: stable@vger.kernel.org
-Co-developed-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
-Signed-off-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
-Signed-off-by: Sahil Chandna <sahilchandna@linux.microsoft.com>
+A request that also changes the priority to buffer mapping may
+already have updated SBCM before this check. That is older than this
+fix, the existing spare buffer check behaves the same way, and it
+will be addressed separately.
+
+Fixes: a440030d8946 ("net/mlx5e: Update shared buffer along with device buffer changes")
+Signed-off-by: Elliot Edmunds <eedmunds@nvidia.com>
+Reviewed-by: Maher Sanalla <msanalla@nvidia.com>
+Reviewed-by: Alex Lazar <alazar@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 ---
-Changes in v6:
-- Disable NAPI on all the TX queues first, then poll all the TX CQs on
-  each pass with one 5 second deadline per call. The sleep between
-  passes starts at 1 ms and doubles up to 300 ms. This replaces up to
-  3 more polls 100 ms apart per queue.
-Link to v5: https://lore.kernel.org/all/20261126093032.816436-1-sahilchandna@linux.microsoft.com/
+ drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Changes in v5:
-- update drain loop and device reset comment: if the reset fails,
-  the teardown commands are still posted and the first one can wait
-  the full hwc_timeout.
-- update commit message that RTNL can be held for the
-  hwc_timeout when the device reset fails.
-- Add Reviewed-by from Haiyang.
-Link to v4: https://lore.kernel.org/all/20261118091436.3985155-1-sahilchandna@linux.microsoft.com/
+V2:
+- Commit message updated.
 
-Changes in v4:
-- Keep netif_napi_del_locked() in mana_destroy_txq() after the WQ
-  object is destroyed; track the dealloc-time disable with
-  txq->napi_disabled.
-- Drop lowering hwc_timeout on reset failure.
-- Fix commit message based on review comments.
-Link to v3: https://lore.kernel.org/all/20261112085226.878780-1-sahilchandna@linux.microsoft.com/
+V1:
+https://lore.kernel.org/all/20261202131331.3445566-1-tariqt@nvidia.com/
 
-Changes in v3:
-- Resolve sashiko comments, poll last 100 ms before device reset.
-- Stop the drain retries once the HWC is dead.
-- Fail fast in mana_hwc_send_request() only when hwc_dead is set, not
-  when hwc_timeout is 0, so requests made after mana_serv_reset() are
-  still posted as before this patch.
-- When the device reset fails, do not set hwc_dead, so teardown
-  commands are still posted, but lower hwc_timeout to 1 ms so they do
-  not each wait the full timeout
-- Read hwc_timeout once with READ_ONCE() and lower it with cmpxchg(),
-  so a concurrent 0 from mana_serv_reset() is not overwritten.
-- Use READ_ONCE() for all hwc_dead reads.
-Link to v2: https://lore.kernel.org/all/20261030125009.3758592-1-sahilchandna@linux.microsoft.com/
-
-Changes in v2:
-- Add bounded wait for late TX completions before deciding that a
-  queue is stuck, poll the CQ up to 3 times, 100 ms apart.
-- check hwc_timeout and hwc_dead before taking an HWC message slot,
-  not only before posting the WQE.
-Link to v1: https://lore.kernel.org/all/20261025072838.1991785-1-sahilchandna@linux.microsoft.com/
-
- .../net/ethernet/microsoft/mana/gdma_main.c   |   6 +-
- .../net/ethernet/microsoft/mana/gdma_pci.c    |   2 +-
- .../net/ethernet/microsoft/mana/hw_channel.c  |  40 ++++-
- drivers/net/ethernet/microsoft/mana/mana_en.c | 138 ++++++++++++++----
- include/net/mana/hw_channel.h                 |   1 +
- include/net/mana/mana.h                       |   3 +
- 6 files changed, 149 insertions(+), 41 deletions(-)
-
-diff --git a/drivers/net/ethernet/microsoft/mana/gdma_main.c b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-index 10be69e97ceb..6e7e78b54465 100644
---- a/drivers/net/ethernet/microsoft/mana/gdma_main.c
-+++ b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-@@ -141,7 +141,7 @@ int mana_gd_init_registers(struct gdma_context *gc)
- 		return mana_gd_init_vf_regs(gc);
- }
-
--/* Suppress logging when we set timeout to zero */
-+/* Suppress logging when we set timeout to zero or HWC is dead */
- bool mana_need_log(struct gdma_context *gc, int err)
- {
- 	struct hw_channel_context *hwc;
-@@ -153,7 +153,9 @@ bool mana_need_log(struct gdma_context *gc, int err)
- 		return true;
-
- 	hwc = gc->hwc.driver_data;
--	if (hwc && hwc->hwc_timeout == 0)
-+	if (hwc &&
-+	    (READ_ONCE(hwc->hwc_timeout) == 0 ||
-+	     READ_ONCE(hwc->hwc_dead)))
- 		return false;
-
- 	return true;
-diff --git a/drivers/net/ethernet/microsoft/mana/gdma_pci.c b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-index edfadfd89829..03d12bfe5053 100644
---- a/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-+++ b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
-@@ -102,7 +102,7 @@ static void mana_serv_reset(struct pci_dev *pdev)
- 	}
-
- 	/* HWC is not responding in this case, so don't wait */
--	hwc->hwc_timeout = 0;
-+	WRITE_ONCE(hwc->hwc_timeout, 0);
-
- 	dev_info(&pdev->dev, "MANA reset cycle start\n");
-
-diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-index fb9f38f65911..1671944684b8 100644
---- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
-+++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-@@ -192,7 +192,7 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
-
- 		switch (type) {
- 		case HWC_DATA_CFG_HWC_TIMEOUT:
--			hwc->hwc_timeout = val;
-+			WRITE_ONCE(hwc->hwc_timeout, val);
- 			break;
-
- 		case HWC_DATA_HW_LINK_CONNECT:
-@@ -816,10 +816,16 @@ void mana_hwc_destroy_channel(struct gdma_context *gc)
- 		return;
-
- 	/* gc->max_num_cqs is set in mana_hwc_init_event_handler(). If it's
--	 * non-zero, the HWC worked and we should tear down the HWC here.
-+	 * non-zero, the HWC worked and we should tear down the HWC here,
-+	 * unless device reset has already marked it dead: the device then
-+	 * no longer holds the HWC state and the handshake would only spin.
- 	 */
- 	if (gc->max_num_cqs > 0) {
--		mana_smc_teardown_hwc(&gc->shm_channel, false);
-+		if (READ_ONCE(hwc->hwc_dead))
-+			dev_warn(hwc->dev,
-+				 "HWC unavailable, skip SHM teardown handshake\n");
-+		else
-+			mana_smc_teardown_hwc(&gc->shm_channel, false);
- 		WRITE_ONCE(gc->max_num_cqs, 0);
- 	}
-
-@@ -867,9 +873,17 @@ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
- 	u32 dest_vrcq;
- 	u32 dest_vrq;
- 	u32 command;
-+	u32 timeout;
- 	u16 msg_id;
- 	int err;
-
-+	/* Fail fast before taking the HWC slot. After a device reset, requests
-+	 * already holding slots will release them once their own timeout
-+	 * expires.
-+	 */
-+	if (READ_ONCE(hwc->hwc_dead))
-+		return -ETIMEDOUT;
-+
- 	mana_hwc_get_msg_index(hwc, &msg_id);
-
- 	tx_wr = &txq->msg_buf->reqs[msg_id];
-@@ -902,21 +916,31 @@ int mana_hwc_send_request(struct hw_channel_context *hwc, u32 req_len,
- 	dest_vrq = hwc->dest_vrq_id;
- 	dest_vrcq = hwc->dest_vrcq_id;
-
-+	/* If the HWC is unavailable after device reset, do not post the WQE:
-+	 * the hardware cannot respond, so fail fast instead of waiting for
-+	 * the full timeout.
-+	 */
-+	if (READ_ONCE(hwc->hwc_dead)) {
-+		err = -ETIMEDOUT;
-+		goto out;
-+	}
-+
- 	err = mana_hwc_post_tx_wqe(txq, tx_wr, dest_vrq, dest_vrcq, false);
- 	if (err) {
- 		dev_err(hwc->dev, "HWC: Failed to post send WQE: %d\n", err);
- 		goto out;
- 	}
-
-+	timeout = READ_ONCE(hwc->hwc_timeout);
- 	if (!wait_for_completion_timeout(&ctx->comp_event,
--					 (msecs_to_jiffies(hwc->hwc_timeout)))) {
--		if (hwc->hwc_timeout != 0)
-+					 (msecs_to_jiffies(timeout)))) {
-+		if (timeout)
- 			dev_err(hwc->dev, "Command 0x%x timed out: %u ms\n",
--				command, hwc->hwc_timeout);
-+				command, timeout);
-
- 		/* Reduce further waiting if HWC no response */
--		if (hwc->hwc_timeout > 1)
--			hwc->hwc_timeout = 1;
-+		if (timeout > 1)
-+			cmpxchg(&hwc->hwc_timeout, timeout, 1);
-
- 		err = -ETIMEDOUT;
- 		goto out;
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3e1a..8c4b0f29fe78 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -2086,7 +2086,9 @@ static void mana_poll_tx_cq(struct mana_cq *cq)
- 	if (atomic_sub_return(pkt_transmitted, &txq->pending_sends) < 0)
- 		WARN_ON_ONCE(1);
-
--	/* Feed DIM with the completion rate observed here, in NAPI context. */
-+	/* Feed DIM with the completion rate observed here, in NAPI context
-+	 * or in the TX drain of mana_dealloc_queues() after NAPI is disabled.
-+	 */
- 	cq->tx_dim_pkts += pkt_transmitted;
- 	cq->tx_dim_bytes += tx_bytes;
-
-@@ -2605,6 +2607,8 @@ static void mana_update_tx_dim(struct mana_cq *cq)
- 	/* cq->tx_dim_pkts/bytes are accumulated in mana_poll_tx_cq(), in the
- 	 * same NAPI context as this read, so they track the hardware
- 	 * completion rate and need no u64_stats_sync protection.
-+	 * The TX drain in mana_dealloc_queues() also adds to them,
-+	 * but only after NAPI is disabled, so not concurrently with this read.
- 	 */
- 	dim_update_sample(READ_ONCE(cq->dim_event_ctr), cq->tx_dim_pkts,
- 			  cq->tx_dim_bytes, &dim_sample);
-@@ -2711,16 +2715,17 @@ static void mana_destroy_txq(struct mana_port_context *apc)
- 		apc->tx_qp[i]->mana_tx_debugfs = NULL;
-
- 		napi = &apc->tx_qp[i]->tx_cq.napi;
--		if (apc->tx_qp[i]->txq.napi_initialized) {
-+		if (apc->tx_qp[i]->txq.napi_initialized &&
-+		    !apc->tx_qp[i]->txq.napi_disabled) {
- 			napi_synchronize(napi);
- 			napi_disable_locked(napi);
- 			cancel_work_sync(&apc->tx_qp[i]->tx_cq.dim.work);
- 		}
-
--		/* Forget the SKBs freed without being completed after a drain
--		 * timeout, now that NAPI can't complete any. Doing it here also
--		 * covers the queues that a lower channel count won't recreate,
--		 * which could otherwise stay stopped.
-+		/* Forget the SKBs freed in mana_dealloc_queues() without
-+		 * completion, now that NAPI can't complete any. Doing it
-+		 * here also covers the queues that a lower channel count
-+		 * won't recreate, which could otherwise stay stopped.
- 		 */
- 		netdev_tx_reset_queue(apc->tx_qp[i]->txq.net_txq);
-
-@@ -2737,6 +2742,7 @@ static void mana_destroy_txq(struct mana_port_context *apc)
- 			mana_gd_detach_cq(gc, apc->tx_qp[i]->tx_cq.gdma_cq);
- 			netif_napi_del_locked(napi);
- 			apc->tx_qp[i]->txq.napi_initialized = false;
-+			apc->tx_qp[i]->txq.napi_disabled = false;
- 		}
-
- 		mana_deinit_cq(apc, &apc->tx_qp[i]->tx_cq);
-@@ -3777,19 +3783,60 @@ int mana_attach(struct net_device *ndev)
- 	return 0;
- }
-
-+#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
-+#define MANA_TX_DRAIN_POLL_MS	300U
-+
-+static int mana_drain_tx_cqs(struct mana_port_context *apc,
-+			     struct hw_channel_context *hwc)
-+{
-+	unsigned long timeout = jiffies + MANA_TX_DRAIN_TIMEOUT;
-+	unsigned int delay_ms = 1;
-+	struct mana_cq *tx_cq;
-+	struct mana_txq *txq;
-+	int i, pending = 0;
-+
-+	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
-+		if (pending) {
-+			fsleep(delay_ms * USEC_PER_MSEC);
-+			delay_ms = min(delay_ms * 2, MANA_TX_DRAIN_POLL_MS);
-+		}
-+
-+		pending = 0;
-+		for (i = 0; i < apc->num_queues; i++) {
-+			txq = &apc->tx_qp[i]->txq;
-+			tx_cq = &apc->tx_qp[i]->tx_cq;
-+
-+			if (txq->napi_disabled) {
-+				do {
-+					tx_cq->work_done = 0;
-+					mana_poll_tx_cq(tx_cq);
-+				} while (tx_cq->work_done);
-+			}
-+
-+			pending += atomic_read(&txq->pending_sends);
-+		}
-+
-+		if (!pending)
-+			break;
-+	}
-+
-+	return pending;
-+}
-+
- static int mana_dealloc_queues(struct net_device *ndev)
- {
- 	struct mana_port_context *apc = netdev_priv(ndev);
--	unsigned long timeout = jiffies + 120 * HZ;
- 	struct gdma_dev *gd = apc->ac->gdma_dev;
-+	struct hw_channel_context *hwc;
- 	struct mana_txq *txq;
- 	struct sk_buff *skb;
--	int i, err;
--	u32 tsleep;
-+	int i, err, pending;
-
- 	if (apc->port_is_up)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+index 4720523813b9..622ea8d9b12a 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+@@ -264,7 +264,7 @@ static int port_update_shared_buffer(struct mlx5_core_dev *mdev,
+ 			    lossless_ipool.size;
+ 	shared_buffer_size = total_buffer_size - new_headroom_size;
+ 
+-	if (shared_buffer_size < 4) {
++	if (new_headroom_size > total_buffer_size || shared_buffer_size < 4) {
+ 		pr_err("Requested port buffer is too large, not enough space left for shared buffer\n");
  		return -EINVAL;
+ 	}
 
-+	hwc = gd->gdma_context->hwc.driver_data;
-+
- 	if (apc->rxqs)
- 		mana_chn_setxdp(apc, NULL);
-
-@@ -3802,34 +3849,64 @@ static int mana_dealloc_queues(struct net_device *ndev)
- 	 * to false, but it doesn't matter since mana_start_xmit() drops any
- 	 * new packets due to apc->port_is_up being false.
- 	 *
--	 * Drain all the in-flight TX packets.
--	 * A timeout of 120 seconds for all the queues is used.
--	 * This will break the while loop when h/w is not responding.
--	 * This value of 120 has been decided here considering max
--	 * number of queues.
-+	 * Drain the in-flight TX completions. TX is already stopped, so
-+	 * pending_sends can no longer grow. Disable NAPI on every TX CQ so
-+	 * it cannot run at the same time as this drain, then poll all the
-+	 * CQs together for up to MANA_TX_DRAIN_TIMEOUT. If sends are still
-+	 * missing after that, the device is not completing them: reset it.
-+	 * Only a successful reset marks the HWC dead so that later
-+	 * HWC commands fail fast. If the reset fails, the teardown
-+	 * commands below are still posted, and the first of them can
-+	 * wait the full hwc_timeout with RTNL held.
- 	 */
-
- 	if (apc->tx_qp) {
- 		for (i = 0; i < apc->num_queues; i++) {
-+			struct napi_struct *napi;
-+			struct mana_cq *tx_cq;
-+
-+			tx_cq = &apc->tx_qp[i]->tx_cq;
- 			txq = &apc->tx_qp[i]->txq;
--			tsleep = 1000;
--			while (atomic_read(&txq->pending_sends) > 0 &&
--			       time_before(jiffies, timeout)) {
--				usleep_range(tsleep, tsleep + 1000);
--				tsleep <<= 1;
--			}
--			if (atomic_read(&txq->pending_sends)) {
--				err = mana_gd_dev_reset(gd->gdma_context);
--				if (err) {
--					netdev_err(ndev, "device reset failed %d with %d pkts pending in txq %u\n",
--						   err,
--					    atomic_read(&txq->pending_sends),
--					    txq->gdma_txq_id);
--				}
--				break;
-+			napi = &tx_cq->napi;
-+
-+			if (txq->napi_initialized) {
-+				/* Stop the NAPI poll so it cannot run
-+				 * concurrently with the synchronous drain.
-+				 */
-+				napi_synchronize(napi);
-+				napi_disable_locked(napi);
-+				cancel_work_sync(&tx_cq->dim.work);
-+				txq->napi_disabled = true;
-+				/* A zero budget makes mana_poll_tx_cq() free
-+				 * the SKBs via the non-NAPI path, which is
-+				 * required outside softirq.
-+				 */
-+				tx_cq->budget = 0;
- 			}
- 		}
-
-+		pending = mana_drain_tx_cqs(apc, hwc);
-+
-+		if (pending && !READ_ONCE(hwc->hwc_dead)) {
-+			/* Completions did not arrive within
-+			 * MANA_TX_DRAIN_TIMEOUT, so reset the device. Mark the
-+			 * HWC dead only if the reset succeeds, so that later
-+			 * HWC commands fail fast. If it fails, the device may
-+			 * still access memory, so the teardown commands are
-+			 * still posted and the first one waits the full
-+			 * hwc_timeout.
-+			 */
-+			netdev_warn(ndev,
-+				    "TX completions missing, %d sends pending, resetting device\n",
-+				    pending);
-+			err = mana_gd_dev_reset(gd->gdma_context);
-+			if (err)
-+				netdev_err(ndev, "device reset failed %d with %d pkts pending\n",
-+					   err, pending);
-+			else
-+				WRITE_ONCE(hwc->hwc_dead, true);
-+		}
-+
- 		for (i = 0; i < apc->num_queues; i++) {
- 			txq = &apc->tx_qp[i]->txq;
- 			while ((skb = skb_dequeue(&txq->pending_skbs))) {
-@@ -3849,7 +3926,8 @@ static int mana_dealloc_queues(struct net_device *ndev)
- 	if (err && mana_en_need_log(apc, err))
- 		netdev_err(ndev, "Failed to disable vPort: %d\n", err);
-
--	mana_fence_rqs(apc);
-+	if (!READ_ONCE(hwc->hwc_dead))
-+		mana_fence_rqs(apc);
-
- 	/* Even in err case, still need to cleanup the vPort */
- 	mana_destroy_rxqs(apc);
-diff --git a/include/net/mana/hw_channel.h b/include/net/mana/hw_channel.h
-index 1ab2d66c891e..0bc222c32244 100644
---- a/include/net/mana/hw_channel.h
-+++ b/include/net/mana/hw_channel.h
-@@ -179,6 +179,7 @@ struct hw_channel_context {
- 	struct gdma_dev *gdma_dev;
- 	struct device *dev;
-
-+	bool hwc_dead;
- 	u16 num_inflight_msg;
- 	u32 max_req_msg_size;
-
-diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
-index 84afc4199e87..317331f70f0e 100644
---- a/include/net/mana/mana.h
-+++ b/include/net/mana/mana.h
-@@ -146,6 +146,7 @@ struct mana_txq {
- 	atomic_t pending_sends;
-
- 	bool napi_initialized;
-+	bool napi_disabled;
-
- 	struct mana_stats_tx stats;
- };
-@@ -347,6 +348,8 @@ struct mana_cq {
- 	/* Cumulative TX completions fed to DIM. Updated and read only in
- 	 * NAPI context (mana_poll_tx_cq() / mana_update_tx_dim()), so they
- 	 * measure the hardware completion rate and need no u64_stats_sync.
-+	 * The TX drain in mana_dealloc_queues() also updates them, but only
-+	 * after NAPI is disabled and the DIM work is cancelled.
- 	 */
- 	u64 tx_dim_pkts;
- 	u64 tx_dim_bytes;
---
-2.53.0
+base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+-- 
+2.44.0
 
