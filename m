@@ -1,47 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829512;
-	b=AAJmbGQcUCUa3htmTbJPZ2eATJkRbL3hY7Rb/Jnm1tWlVWuq/rJ4MsmrYzA5tP6De1uR
-	 67yNo1sX6mwibsH1a/mUuYzp5ZVuDSugHB5y9k0ZH+yDW1a16U5eWSkDewUtlxLdbUfaO
-	 tHrtIGK1Fu2ajK73zJHd55YWlaLloh9vjeamPVu6XmL+jiKpLwwnrEQ/pSD9pFNciu4ox
-	 cZipbCoxz4B34Aa7c5x8dd3WZFgFq3UeVWNcvr5HVudYlFhAGfPeP6gkWykwqVEQ2wXXR
-	 RutQnp2ebGawj23LCDkc7QFrm2B53VzPu6/tPF18nhnf+PBWhv5g0RNXi7exHVL0jEQ==
+	t=1797829806;
+	b=fYIdkyz+futVt1HOuLd4TsraS6zofJVqK6wWMqE22p7QEXQ/GtPdWBauOT+OxZP0V6w6
+	 ZjJtFd7br1NJzDEfCJG5QbDxXPewFLbG3xMO9vLF0yEaZ4y69mG7CGIkrSADgdYdAJRPu
+	 AArAGmZ/qRuFFdmbS8qZRfwS7FSjzGucTJbl8SkSinYm62vB0C5aCdzSm89ozlAIeSiRf
+	 Nf4bfz6ffcqwFUOYK/DhSfwmIXgX6SznhtqaGibCNJVHTxjfFJ3iTJD9GaLRJ3RvnR69e
+	 aHi7q0OnW6nDij0zjl8S2fMSuFdBqiCJXTImnT0RB7Tmv5z2/JHKKXDdcT1cQ6qnHZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829512;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=rcMDLhxoz9tCB5QWrpbLDba6M70AxWRH9ieEjKbIDd0=;
-	b=hIiGe6/P4k7+U3KsfeQmesyBl0CPVz3VtV4qE9EXik9AmZZW8IsBD0aJySK4hPrCbCK1
-	 /1SnJ3y9lpVsDBR6vQE78PuXP7oA6F7ON68+Af86ZBxPpN7YBTSefB3V0CpPR8ZmCZ4KY
-	 B1tb+/t9nKxg7UxXLnmmSSqaxHNtYA5qLu96shjww3ODmsVUXVOHpD/zbbe34R/4kque5
-	 lL6/QvsQ0UW3ebjqY04LbQR8H8Zujme6EoZeZ66saNM5yfODumVsppgEa7QwlzEuvK1WM
-	 9g6Jx/1hQr9Zs0Q4ra8hKd68IY/0p0W+0Gdj9e/SYKn8juxPiWk9VY2T1szubGgBgcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829806;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=rxRBhWv5enYFHdtCNFV+OGAyQbhr8+xmMhhDy/yLnaJ943Hs5L100ZHuauaQ4hjpi6hN
+	 AICVXZirKmxLEpKFSUJNLrtlvtolBXz9lXTNnN4ZUZpe38RUXii1ja1AZ5a5hNZWcncJS
+	 ctZbFovJLqAyh0gCPoUHsXPN4WuO2mYl5v5E/+JfeLJnQ1k/fmcByt06INS9wzSerScEc
+	 3HuVPvoWu8au1t2mXmsbb+SZB/eW+aV5gfsFRWZVnRRMoUA8IMYmkr2MBCalSfFfj/WWP
+	 3eJ/0VJv9VH+b7/or2HQEnm/y8K+FiqFvuL/C3qbnLhAZ/lRO9BEFcFcwevkSuGXe2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A49YVeOC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFDC606A333;
-	Mon, 21 Dec 2026 05:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AFDC606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S16;
-	Mon, 21 Dec 2026 13:05:05 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
-To: Allison Henderson <achender@kernel.org>, linux-rdma@vger.kernel.org
-Cc: rds-devel@oss.oracle.com, netdev@vger.kernel.org
-Subject: [PATCH] RDS: IB: add smp_mb() before waitqueue_active() in
- rds_ib_flush_mr_pool()
-Date: Mon, 21 Dec 2026 05:04:29 -0000
-Message-ID: <179782946960.3834726.17565211227001155962@otcaix.iscas.ac.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75167606A31A;
+	Mon, 21 Dec 2026 05:10:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A49YVeOC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6A921F000D9;
+	Mon, 21 Dec 2026 05:10:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797829806;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=A49YVeOCdsoAbg26+vj4d/KbGeOakjZ0OL+tjiIEn5VgdCEaANN1a8F9pVt3AVav5
+	 34HlKAMgYPrMz+1XlWHbcGjo+7qu3tbz23JKya2UM7Ql4XDu+FtIuJLnX8uR7cMyD5
+	 t4EGPVDRtFneqgG4yf8aYRX3w8YK9oPBslTnCr83RvY3LmFLTapxgVlmvuena2qriY
+	 VcwFoNfOGFmXQqXbPfxE1+6WHcps4v4zD65jeia5XkMRuRHqZDCKuiboEOqtOTYYI5
+	 RLjdiUXrObFas+f5Y1V5GsfKjeuF44ZYKo5PUZxthN07JjB+CEawJyKPWs4SN3SxqU
+	 fZKGnNifstHYQ==
+From: netdev-bot+sinfo@kernel.org
+To: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Cc: Allison Henderson <achender@kernel.org>, linux-rdma@vger.kernel.org,
+ rds-devel@oss.oracle.com, netdev@vger.kernel.org
+Subject: Re: [PATCH] RDS: IB: add smp_mb__after_atomic() before
+ waitqueue_active() in ib_frmr.c
+Date: Mon, 21 Dec 2026 05:10:05 +0000
+Message-ID: <179782980539.382735.8700509052870197337@kernel.org>
+In-Reply-To: <179782946959.3834726.17763956132490940743@otcaix.iscas.ac.cn>
+References: <179782946959.3834726.17763956132490940743@otcaix.iscas.ac.cn>
+Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -51,65 +62,26 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowACnCkRdsyhrn4eBAA--.2269S16
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ww13Wr15Wr1kuFykGF13twb_yoW8Gw1kpr
-	4jvr4UWFZaqr1Ikan8Aw1UXa1j93Z5GanrK3y0kw13A3Z3A34ag3W29ryrGry0vrs8GayU
-	WF17J397Cry5ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2
-	z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07
-	x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15
-	McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2
-	xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E
-	5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAV
-	WUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26ryj6F1UMIIF0xvE2Ix0cI8IcVCY
-	1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
-	v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZE
-	Xa7IU5mfO3UUUUU==
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Insert `smp_mb()` between `mutex_unlock(&pool->flush_lock)` and `waitqueue_active(&pool->flush_wait)` in `rds_ib_flush_mr_pool()` (`net/rds/ib_rdma.c`).
+Hi!
 
-Affected Location:
-- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-- File: `net/rds/ib_rdma.c:428`
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-```c
-	atomic_sub(unpinned, &pool->free_pinned);
-	atomic_sub(dirty_to_clean, &pool->dirty_count);
-	atomic_sub(nfreed, &pool->item_count);
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-out:
-	mutex_unlock(&pool->flush_lock);
-	if (waitqueue_active(&pool->flush_wait))
-		wake_up(&pool->flush_wait);
-out_nolock:
-	return 0;
-}
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-struct rds_ib_mr *rds_ib_try_reuse_ibmr(struct rds_ib_mr_pool *pool)
-```
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Analysis:
-missed-wakeup defect in `net/rds/ib_rdma.c:422-429` (`rds_ib_flush_mr_pool`).
-
-Verification:
-`herd7 7.58` litmus verification: AArch64 release-only clear before `waitqueue_active()` load yields `Sometimes 1 3` (`0:X2=0 /\ 1:X2=0`, missed wakeup), fixed to `Never 0 3` with `DMB ISH`; RISC-V yields `Sometimes 1 3` without `fence rw,rw` and `Never 0 3` with `fence rw,rw`.
-
-Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
----
-diff --git a/net/rds/ib_rdma.c b/net/rds/ib_rdma.c
---- a/net/rds/ib_rdma.c
-+++ b/net/rds/ib_rdma.c
-@@ -425,6 +425,7 @@
- 
- out:
- 	mutex_unlock(&pool->flush_lock);
-+	smp_mb();
- 	if (waitqueue_active(&pool->flush_wait))
- 		wake_up(&pool->flush_wait);
- out_nolock:
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
