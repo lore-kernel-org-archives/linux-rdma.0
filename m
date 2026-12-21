@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797856765;
-	b=dEpM/7pwDZMlBEd7QFOYAtii2BYKKQ+alQNHk3o1Pc6E9bmUNlRQPSVoEyg0yOVZuOT/
-	 RyVKOd0bNzf1BVTJhk7M3cP+2GWfsFIZWVY3XN9JexIUI0mt39ywO2+q4PClblgelCFV1
-	 pxzOtGMfEjEEkgtiR1R02yF/y9KrEydAfzuk7+8ub+oYWzNvSE/XpSn7b5E8fPBybKeTR
-	 mSWYIvZNJoF0smmcYkYb7GK1KiHZi7QE3gx5VqYDeEv0YVpfyqWdf1lRpNUhCu4a9GtSS
-	 1Crrif09Nxaqj75QaZjujMew4L8XRz0nfnqw3N2n7sAV1jgo1kgYxTeH6gk/3utS7Lw==
+	t=1797856763;
+	b=kYdSv+zo++V/9zaLTKe+GODKmKefHnxHasM9P8xjDpCesnCzjvp0AGKgEsYU/MtZcyXQ
+	 9mb+EHnI3HQMhJAhobZZMVlGkkwT7+ghIG21D8+12ovp/RqoFsLaig5R3vZ3q388ciXJ0
+	 U7ywzw5mm81AU/SRo4R5OvyMxYgblfM4ZETXYuoOVGOLWBTVpCY5PZV2Ysz1fbtFRt1aQ
+	 ngNLWoviXtqHeYPFnNPOewBYP+7tcw/BopSKQnXmUXH3TLDSqxC+yjTjinlDFTha6b6Dh
+	 dW0lT94NMcf+ARvkfM7vF63PAEpDYrfljpqE75fPruwFDdojmDjJJqUMN3XNjOXsxLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797856763;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jXxAw80AlgrPrXn3jh+VoIZYwMzIKUGzRAiiEEXdxeY=;
-	b=d0LhStgySAqKSXqHuRYJoby+bbtu6UP5aPPORZXg6bWs7X5LMqohkcbf+AloN1mJsESh
-	 yvt3NnTIqQgpIjdpdsXj+wh16pSy4dVL7bnsOM8zqMFngCP72OniHjwIdf3HxM1G54OKC
-	 iDQX8RXst+Su9C658y4c8bCuS8wPMI21XDfv5S+PSuNNP8D7iEJj7eSU/ysAbE/uvV7df
-	 SERzZN0Qw5r8rzz8jtzYePMp8EIcaMfHWcqKHK5LuW4oxKs8CC3DMsxMuIAO7U1x8uLfL
-	 7flq3BbJ28JPs53vmm+hbscdZ+/ImTAEJqmkI5mylVZRsBSm0kVPX7rMm5ezC4SESrQ==
+	bh=BxTZfupQPsUUAlrYo5uz7Jgo2u7CmAU+MPbNd9K4r5E=;
+	b=0slO7L/maRHR19bXE/iAPjC8/OzU6ifehSBfU2N2/yn5qmlw+FtzX7NJi5KjDaeM48Uq
+	 bE3LRS1PipIcdjNx4RZyBPP4XiCXOl7sJpMPhWHL5PHY0znSfUVJ3Pbzl3AlXTyyXCnh/
+	 XufYrKQvhhQ8kgHuvcvNeq/15omZfpDwzCWw4hUyNe0/c+naSicy/VT4j0mSiLrosR1CA
+	 psz45xFxBa/PGzrGZjwemat3aZMDnRajISuD8yMRZfFwGcbxfIwKJ8QnpFKrfU57632Kq
+	 s1MkiTRnlYVdBBr0BQPaL9JGhlySbPycbv0QdCnVmQwVekcOyiyGd9LR802aopEolCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tu/2OjR4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mpot9il+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A8F606A334;
-	Mon, 21 Dec 2026 12:39:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4ABD606A33B;
+	Mon, 21 Dec 2026 12:39:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tu/2OjR4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3242D1F000D9;
-	Mon, 21 Dec 2026 12:39:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mpot9il+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093E21F000D9;
+	Mon, 21 Dec 2026 12:39:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797856764;
-	bh=jXxAw80AlgrPrXn3jh+VoIZYwMzIKUGzRAiiEEXdxeY=;
+	s=k20260515; t=1797856762;
+	bh=BxTZfupQPsUUAlrYo5uz7Jgo2u7CmAU+MPbNd9K4r5E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Tu/2OjR48XSRKoEZ0drd8f7V2FBQObNWHobYN556BkHXSkA/dDbRLXS7hew7s/OuZ
-	 OMLCnfb7yEzF37O5f/TJQil6PJtO+lAOHPeYQpGvzubgtg5x9pdVD4RimiZTnDgLRu
-	 R2rHhzE38la7CWj7VM4TEqYPL5DIEsHsMIYOgcvBpFopfrUM/lXDktdBwnFaRIjEIU
-	 p59OFkP2ojIvjh6rI1ZyLdkpdtvv84rpUwCRbRgNSuLOUWDrgnNjgTrLHLbKzlxe2F
-	 YbtxP+cXn8NqlozO4xLO3m+A7x4iPh4CatWFNhzikL1BOE5mSIZAWDPJi5bIzEeqDy
-	 ouCuizSk9txbg==
-Subject: Re: [PATCH net-next v6 7/7] docs: networking: describe GTP-U TEID
- partitioning in TC queue filtering
+	b=Mpot9il+OkBPbrtkUS4g+xjeAaY6EgF9uhC5KlufAT33mUNihnhJsncz48JIJULnG
+	 8h1Nx7ZWyAZ4Vsb4JbmLZmJTIbptdJevaAQ9IbtllYaiT1sZIO3WmhGZPJl2Bcy9ZF
+	 jnK9rnmmJeK8Cwc64ZL4/CFvf+rcVc5W1HOg+eKa4PSUTmMJJZsWFDq14zCkMaOj5M
+	 SduLb1rl1dDthNFne7nMZKp61WCGsu1fnMqZid2HTeJio7F/Q7osD/Abp6SsuftNVV
+	 oObe0YjFccvtiUChuH5RCuLfThhtDY0AOHboOtdfQEd8csb22kInsop917nJnzbCGQ
+	 AEkzmOmT+qwzA==
+Subject: Re: [PATCH net-next v6 5/7] selftests: forwarding: tc_flower: test
+ the GTP-U TEID key
 From: netdev-bot+sashiko@kernel.org
 To: acassen@corp.free.fr
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
@@ -52,10 +52,10 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
  shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Mon, 21 Dec 2026 12:39:22 +0000
-Message-ID: <179785676271.3147.2697800755443099604@kernel.org>
-In-Reply-To: <20261217100953.1155893-8-acassen@corp.free.fr>
-References: <20261217100953.1155893-8-acassen@corp.free.fr>
+Date: Mon, 21 Dec 2026 12:39:20 +0000
+Message-ID: <179785676054.3147.17891206958424323338@kernel.org>
+In-Reply-To: <20261217100953.1155893-6-acassen@corp.free.fr>
+References: <20261217100953.1155893-6-acassen@corp.free.fr>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -75,69 +75,133 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch adds an mlx5-specific caveat to the RX `skbedit
-  queue_mapping` item in Documentation/networking/tc-queue-filters.rst,…
+- [Low] In tools/testing/selftests/net/forwarding/tc_flower.sh,
+  match_gtpu_teid_test() is the first test in the script that calls…
+- [Low] In match_gtpu_teid_test()
+  (tools/testing/selftests/net/forwarding/tc_flower.sh), the negative…
 
 --
 
-docs: networking: describe GTP-U TEID partitioning in TC queue filtering
+selftests: forwarding: tc_flower: test the GTP-U TEID key
 
-This commit documents GTP-U TEID partitioning in tc-queue-filters.rst. In
-this scheme a flower filter with a mask on gtpu_teid steers a block of
-sessions to an RX queue. It also adds an mlx5 note: when the channel of an
-RX queue_mapping filter is removed, that filter's traffic is dropped.
+This adds match_gtpu_teid_test() to tc_flower.sh. The test checks that a
+flower filter on a masked GTP-U TEID matches G-PDU frames inside the
+mask, and does not match frames outside it, other GTP versions or short
+packets. It also checks that a TEID filter without UDP destination port
+2152 is refused, and it skips when tc or the kernel lacks the key.
 
-> diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
-> index 6b417092276f6..d33148f8a8ff7 100644
-> --- a/Documentation/networking/tc-queue-filters.rst
-> +++ b/Documentation/networking/tc-queue-filters.rst
-> @@ -35,3 +35,21 @@ queues and/or a single queue are supported as below:
->     devices, TC filter directing traffic to a queue have higher
->     priority over flow director filter assigning a queue. The hash
->     filter has lowest priority.
+> diff --git a/tools/testing/selftests/net/forwarding/tc_flower.sh b/tools/testing/selftests/net/forwarding/tc_flower.sh
+> index b58909a931129..24dbbce84275a 100755
+> --- a/tools/testing/selftests/net/forwarding/tc_flower.sh
+> +++ b/tools/testing/selftests/net/forwarding/tc_flower.sh
+
+[ ... ]
+
+> @@ -280,6 +281,79 @@ match_vlan_test()
+>  	log_test "VLAN match ($tcflags)"
+>  }
+>  
+> +match_gtpu_teid_test()
+> +{
+> +	RET=0
 > +
-> +   On mlx5 devices, removing the channel of a queue drops the traffic
-> +   of its filters until the channel returns.
+> +	# The test only needs the software match
+> +	if [[ $tcflags == "skip_sw" ]]; then
+> +		return 0
+> +	fi
+> +
+> +	# An old tc does not know the key
+> +	tc filter add dev $h2 ingress flower help 2>&1 | grep -q gtpu_teid
+> +	if [[ $? -ne 0 ]]; then
+> +		log_test_skip "GTP-U TEID match ($tcflags)" "tc lacks the key"
+> +		return 0
+> +	fi
 
 [Severity: Low]
-This adds one mlx5 caveat to the receive side skbedit queue_mapping item.
-Should this item also describe two other restrictions that earlier patches
-in this series add to the same action?
+Does this make the whole tc_flower.sh run exit with SKIP on any system
+whose tc does not know gtpu_teid?
 
-The first one is in tcf_skbedit_init() in net/sched/act_skbedit.c. It now
-refuses ingress queue_mapping with any control action other than pipe or
-pass:
+log_test_skip() in tools/testing/selftests/net/lib.sh is:
 
-net/sched/act_skbedit.c:tcf_skbedit_init() {
-    ...
-    if (queue_mapping && is_tcf_skbedit_ingress((*a)->tcfa_flags) &&
-        parm->action != TC_ACT_PIPE && parm->action != TC_ACT_OK) {
-            NL_SET_ERR_MSG_MOD(extack, "\"queue_mapping\" option on receive side only supports \"pipe\" and \"pass\" control actions");
-            err = -EOPNOTSUPP;
-    ...
+log_test_skip()
+{
+	RET=$ksft_skip retmsg= log_test "$@"
 }
 
-A rule such as "action skbedit queue_mapping 1 drop skip_sw" used to be
-accepted and reported in_hw. It now fails with -EOPNOTSUPP.
+log_test() merges RET into EXIT_STATUS with ksft_exit_status_merge(), and
+skip ranks above pass. This check runs in the default skip_hw pass, so it
+is not limited to devices that offload tc.
 
-The second one is in tc_act_can_offload_rx_queue() in the mlx5 driver. It
-refuses a queue_mapping that is not the last action, or that follows a
-terminating action such as ok, goto or mirred:
+The other capability checks this script uses, such as
+check_tc_mpls_support() in forwarding/lib.sh, only print and return:
 
-drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c:tc_act_can_offload_rx_queue() {
-    ...
-    if (!flow_action_is_last_entry(flow_action, act) ||
-        !tc_act_rx_queue_is_reachable(flow_action, act_index)) {
-            NL_SET_ERR_MSG_MOD(extack, "RX queue mapping must be the last action and cannot follow a terminating action");
-    ...
-}
+		echo "SKIP: iproute2 too old; tc is missing MPLS support"
+		return $ksft_skip
 
-The updated text covers the mlx5 channel removal behaviour from that same
-mlx5 commit, but neither of these rules. Could both be added here?
+So before this patch, a clean run of tc_flower.sh exited 0. With this
+patch it exits with ksft_skip (4) even when every other test passes. That
+lasts until iproute2 learns gtpu_teid.
+
+The commit message gives this reason for leaving out the skip_sw pass:
+
+  A skip there would mark the whole script as skipped on every device that
+  offloads tc.
+
+The same whole-script skip still happens in the skip_hw pass with an
+older tc. Could the commit message mention this?
+
+The commit message and the docs patch in the series, which uses gtpu_teid
+in tc examples, also do not name the iproute2 change this test needs.
+Could they name it?
 
 > +
-> +GTP-U TEID partitioning splits the TEID space into blocks. One filter with
-> +a mask on gtpu_teid steers a block to its own queue. This helps with
+> +	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
+> +		$tcflags ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 \
+> +		action drop
+> +	check_err $? "Refused a TEID filter"
+> +
+> +	# An old kernel accepts the filter and drops the key
+> +	tc filter show dev $h2 ingress pref 1 | grep -q gtpu_teid
+> +	if [[ $? -ne 0 && $RET -eq 0 ]]; then
+> +		tc filter del dev $h2 ingress protocol ip pref 1 handle 101 \
+> +			flower
+> +		log_test_skip "GTP-U TEID match ($tcflags)" \
+> +			"the kernel lacks the key"
+> +		return 0
+> +	fi
+> +
+> +	tc filter add dev $h2 ingress protocol ip pref 3 handle 103 flower \
+> +		$tcflags ip_proto udp gtpu_teid 300 action drop 2> /dev/null
+> +	check_fail $? "Accepted a TEID without UDP destination port 2152"
+
+[Severity: Low]
+Is this assertion sure to reach the kernel check?
+
+stderr is thrown away and only the exit status is checked. A refusal from
+the tc parser therefore looks the same as a refusal from the kernel.
+
+iproute2 already refuses spi without ESP/AH and l2tpv3_sid without l2tp
+in userspace. If its gtpu_teid parser does the same here, the request
+never reaches fl_set_key_gtpu() in net/sched/cls_flower.c:
+
+	if (key->basic.ip_proto != IPPROTO_UDP ||
+	    key->tp.dst != htons(GTP1U_PORT) ||
+	    mask->tp.dst != htons(U16_MAX)) {
+		NL_SET_ERR_MSG(extack,
+			       "GTP-U TEID requires UDP destination port 2152");
+
+In that case the test would still pass if the kernel check were removed
+or broken. I could not check the iproute2 side, because the series does
+not name that change.
+
+Would it help to match the extack text, or to use a command line that tc
+accepts and only the kernel refuses?
+
+The full-mask part of the check (mask->tp.dst != htons(U16_MAX)) is also
+not tested. A filter with dst_port 2152/0xff00 would cover it.
+
+> +	tc filter del dev $h2 ingress protocol ip pref 3 handle 103 flower \
+> +		2> /dev/null
 
 [ ... ]
 
