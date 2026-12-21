@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851913;
-	b=pic3W624wyCkB5mEQ/uMg9G4EKOsUg9LmG31qf6ichsPpLHSt70LEQyOQgk7WA7yCq4+
-	 YwIqfQSFMWZ1+UutS1CN/lPTgnxcaIO5+pdM1Szn8ZpscUlsc/7LyArntUzIt/smL75eZ
-	 wu58KwtTe0gYUE7XQ5YMln0Zfjuci7YhVBO/I7rf+8+/4ZpAJQWoze7ndEh/0K4AsKt8l
-	 H43bpxnYrzWI8tqRmMini5+/a71Y3ASHDcN/+CqKhPsAPFa6eGxmO48xjBrVnx61b6Dad
-	 QireiRVhlg0RIgooDYEeg6uN7hzUrtywe3YotH+RLD+taSor70z49ilh46BVzT758rQ==
+	t=1797855653;
+	b=aL453YP/Z9HQiu2WGMPbjL7vbTGP7y69TmnFAEIcgUEV9+M/Cbf9PTV+L29e0pxJTEav
+	 JklBqnSRE0vBzW6Vwr0xbmO+//017RFpxIBX79yeBF5Vv/axi6MBFZR9Zcwl1sNPCHEA/
+	 SFyR/qZiyTy4t/Vd+tpT4p2Lfq5P00MtWkZlMXHH5Dy4qq1OzNvAYZ2JUiJ0Z4Pfmnpds
+	 /2lFPIj97duLlZfdot20tjCkW9DOqdwtmNIp4ddAvbDhywcBidDAAiHmmYmw5HEAm6E5L
+	 OwCTIMJADK3utAemEbzuP+cP3CZ/Fl664q/3e2CM3puuHcwF8oqARuidYpJ2TKa9fBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855653;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZJaehoUjh7bpJIpZpvTwhRv6jwroys4aMkt6lQ7/rxA=;
-	b=qYg9uGWb/zjwDubJwTqTXkUKcnQU4G6z/7GvwdK83jmjuY4mx6LXIxhydb34/eFZf5Vx
-	 Rvd/8X4b0xZsI8QichZfpn1dhYsrnp5IO/LHVfzysoxa71bKaqa7xHrfeuDmnj8RTi41R
-	 he9xK85ZJFlzIDc5FpoaStRb+c/nqqKiVZfDJzbwJovGEzLn0hj6m/83MjQoh9x+QKO5y
-	 Jh7Gu11mNKHefIqVncHe6qR0vZBoNrfRnWdEv7sJGAgC66CEaV/i83YpKDeF71f+pVa9g
-	 vsbWgR4Kx00oBt38nif3dK70GH7ACGu8Y5MK8JKi7mY0KQ+ufkMpCBSBwreh11LoaxA==
+	bh=pPo3Kcw3jPrF0z9BwvMV6b9RUhVf1B1BkelYI4DxW84=;
+	b=4ceTnJr0xO4EqvtOhvTc3nj/Jls1Co0eo7m6Cv/6wUHxPl7RlPx0/2UQz1+bOPmPyslu
+	 +vIafEZlq9ffckW2w9kxd86hmoLiyVMnGrGya9pK3FU/39+lovykky2FGXBvD8Qn0t0T3
+	 J1KF8dAnFMRkd+PKCmNATYz/vsDUeDtImEOPgXPjSdaj44qTTN0/rmGhfalgNCmss6P1r
+	 NGgo+s+CjwWLKgVe9PnArylG2Mf1ktRMVBfm/FIAZDzPx0nAqpeRDkv4vChQm2zhyJXAd
+	 yi5LsXudRD3iSi4GXD5RxA9vkg0chFSFGLAr0FuA256UkIAnyC/8WQs424QFLxhGAQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhKHFfS1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1j65nvP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 122ED606A333;
-	Mon, 21 Dec 2026 11:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A9FE606A31A;
+	Mon, 21 Dec 2026 12:20:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhKHFfS1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE9931F000D9;
-	Mon, 21 Dec 2026 11:18:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1j65nvP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879911F000D9;
+	Mon, 21 Dec 2026 12:20:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797851912;
-	bh=ZJaehoUjh7bpJIpZpvTwhRv6jwroys4aMkt6lQ7/rxA=;
+	s=k20260515; t=1797855653;
+	bh=pPo3Kcw3jPrF0z9BwvMV6b9RUhVf1B1BkelYI4DxW84=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dhKHFfS1KV4w3EHGwzOvlRMiW1esXcFtSDFqpzjPCSD9T3QZrVDMbrOvH71FPdzxh
-	 9TTYWzyJueK2W1NBlbkA5Dny4TD4uezLxPn+GEBpsLeI6IcxxTL9YNqoc1P6LiFjqH
-	 Mzo9YCeKuGkydqa1gsoa8SYuz/yVp76JQ/9XV0A5LBvZxzDwmHHb2erI5sfVs5Cfw9
-	 53i6scwLLSZgxTwKDk/NBYftKDWqp7O20jWGS8tkClSwd7FKMcTOEyGcud/tts0XsP
-	 6eyGuj/kyofJ6NVZ0ESgn0wUjosEDDV9BmTXQfHH2YRchU2PzBc6H9QRD2U/e2XF0Y
-	 amTOaztue55hQ==
-Subject: Re: [PATCH net v2 2/2] net/mlx5e: TC, Use the NIC CT context when
- deleting a CT action
+	b=B1j65nvP7UPu56vh5LWlCOZdIdcwmsd2VOQMdFH4AiLB0FDmITJlEW4yekgfBwerh
+	 Dz8L/14XTy6Iep71LILaNbYKLexXc4+IkcCBi9uWB8kPvBxqlJ503AiQLbGdEwrKXQ
+	 EwVJsrMlwZd5h8S5yQhVz1IbD23sDSf/sLhjR8iJtKpsq/1CK8nMKLUXZfb+AHlPFR
+	 O80UmxyALr5fPoLZlaQcoWVdFU9YurJK+epZEXhcJMdhyCxDoI6Vz38zOBJj5JqglE
+	 K+8hkdqkkbLYcV0Q5HwHWI6gJY9JSiCiN+RcJI/LvrPUPc/7a5GK5+p+v4WSolq46H
+	 C2Toikr2dnZ+Q==
+Subject: Re: [PATCH net] net/mlx5e: IPsec, fix NULL deref on xmit of a
+ decrypted packet
 From: netdev-bot+sashiko@kernel.org
-To: fuwh1120@163.com
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+To: acassen@corp.free.fr
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 21 Dec 2026 11:18:31 +0000
-Message-ID: <179785191151.3147.13010538571083672572@kernel.org>
-In-Reply-To: <20261217105932.3833168-3-fuwh1120@163.com>
-References: <20261217105932.3833168-3-fuwh1120@163.com>
+ kuba@kernel.org, pabeni@redhat.com, steffen.klassert@secunet.com,
+ jhs@mojatatu.com, cratiu@nvidia.com, jianbol@nvidia.com, borisp@nvidia.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+Date: Mon, 21 Dec 2026 12:20:52 +0000
+Message-ID: <179785565209.3147.12363105294561058376@kernel.org>
+In-Reply-To: <20261217212006.1833772-1-acassen@corp.free.fr>
+References: <20261217212006.1833772-1-acassen@corp.free.fr>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +66,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 3 · Medium: 0 · Low: 0
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,185 +77,172 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix covers only one of the paths it is meant to close.
-- [High] net/mlx5e: NULL deref in mlx5e_tc_action_miss_mapping_put() on
-  mode switch
-- [High] net/mlx5e: slab OOB in mlx5_tc_rule_delete() during NIC CT entry
-  flush
+- [High] The fix is incomplete: the same TC mirred redirect mechanism can
+  still make mlx5e_ipsec_handle_tx_skb() call through a bogus sa_entry…
+- [Medium] This is a regression in a narrow, race-dependent case: a TX
+  crypto-offload packet can now leave the NIC unencrypted.
 
 --
 
-net/mlx5e: TC, Use the NIC CT context when deleting a CT action
+net/mlx5e: IPsec, fix NULL deref on xmit of a decrypted packet
 
-This commit changes mlx5e_tc_del_nic_flow() to pass tc->ct to
-mlx5_tc_ct_delete_flow() instead of get_ct_priv(flow->priv). When the
-eswitch switches from legacy to switchdev, get_ct_priv() returns the
-uplink CT context before it has been initialized. Taking control_lock on
-that context then dereferences NULL.
+This patch adds mlx5e_ipsec_skb_is_offload(). The helper treats an skb as
+a TX crypto offload request only when its xfrm_offload has XFRM_XMIT set.
+mlx5e_accel_tx_begin() and mlx5e_accel_tx_eseg() now use it, so a
+decrypted packet that TC redirects with its RX SA secpath is sent without
+IPsec offload, instead of calling a NULL set_iv_op.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> index 7810de566564b..ea4cfa791162c 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> @@ -1457,7 +1457,7 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+> index 554c225f73767..9a439515271c4 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+> @@ -133,7 +133,8 @@ static inline bool mlx5e_accel_tx_begin(struct net_device *dev,
+>  #endif
 >  
->  	free_flow_post_acts(flow);
->  	mlx5_tc_ct_match_del(tc->ct, &attr->ct_attr);
-> -	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
-> +	mlx5_tc_ct_delete_flow(tc->ct, attr);
+>  #ifdef CONFIG_MLX5_EN_IPSEC
+> -	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) && xfrm_offload(skb)) {
+> +	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) &&
+> +	    mlx5e_ipsec_skb_is_offload(skb)) {
+>  		if (unlikely(!mlx5e_ipsec_handle_tx_skb(dev, skb, &state->ipsec)))
+>  			return false;
+>  	}
+> @@ -182,7 +183,7 @@ static inline void mlx5e_accel_tx_eseg(struct mlx5e_priv *priv,
+>  #endif
+>  
+>  #ifdef CONFIG_MLX5_EN_IPSEC
+> -	if (xfrm_offload(skb))
+> +	if (mlx5e_ipsec_skb_is_offload(skb))
+>  		mlx5e_ipsec_tx_build_eseg(priv, skb, eseg);
+>  #endif
 
-[Severity: High]
-There is a second mode-dependent dispatch further into the same call.
-After the miss mapping put, __mlx5_tc_ct_delete_flow() calls
-mlx5_tc_ct_del_ft_cb(). When the last NIC flow using a CT zone is
-removed, the ft refcount drops to zero and the zone's entries are
-flushed:
+[Severity: Medium]
+Can a TX crypto offload packet now leave the NIC unencrypted if it
+reaches mlx5e_xmit() without XFRM_XMIT set?
 
-mlx5_tc_ct_del_ft_cb()
-  rhashtable_free_and_destroy(&ft->ct_entries_ht,
-                              mlx5_tc_ct_flush_ft_entry, ct_priv)
-    mlx5_tc_ct_entry_put()
-      mlx5_tc_ct_entry_del()
-        mlx5_tc_ct_entry_del_rules()
-          mlx5_tc_ct_entry_del_rule()
-            ct_priv->fs_ops->ct_rule_del()
-              mlx5_ct_fs_dmfs_ct_rule_del()
-                mlx5_tc_rule_delete()
+Only esp_xmit() and esp6_xmit() set XFRM_XMIT, and they are called from
+validate_xmit_xfrm(). That function returns early, before the call, when
+the per-CPU xfrm_backlog is not empty:
 
-For the NIC ct_priv (ns_type MLX5_FLOW_NAMESPACE_KERNEL), the entry
-attrs come from mlx5_alloc_flow_attr(MLX5_FLOW_NAMESPACE_KERNEL), so
-the trailing union only has room for struct mlx5_nic_flow_attr.
-
-However, mlx5_tc_rule_delete() chooses between the NIC and eswitch
-paths with is_mdev_switchdev_mode(). That is already true during the
-legacy to switchdev teardown, so it would hand a NIC-sized attr to
-mlx5_eswitch_del_offloaded_rule().
-
-__mlx5_eswitch_del_rule() treats attr->esw_attr as a struct
-mlx5_esw_flow_attr, which leads to several problems:
-
-- It reads split_count and walks dests[].termtbl well past the end of
-  the allocation.
-- It can pass whatever it finds there to mlx5_eswitch_termtbl_put().
-- It runs esw_cleanup_dests() on the same out-of-bounds data.
-- It decrements esw->offloads.num_flows for a rule it never counted.
-- mlx5e_del_offloaded_nic_rule() is skipped entirely, so the NIC chain
-  table references taken for the CT entry rules are leaked.
-
-Before this patch, the NULL dereference on control_lock kept
-mlx5e_tc_del_nic_flow() from reaching this path. With tc->ct passed
-in, it becomes reachable.
-
-Should the CT entry rule deletion use ct_priv->ns_type, or the
-namespace the rule was added in, instead of the live eswitch mode? Or
-would it be better to flush the NIC tc table before esw->mode is
-switched to MLX5_ESWITCH_OFFLOADS, so none of these helpers see the new
-mode while tearing down legacy NIC state?
-
-[Severity: High]
-With tc->ct passed in, mlx5_tc_ct_delete_flow() no longer faults on
-control_lock and continues into __mlx5_tc_ct_delete_flow(). The first
-thing that does is call mlx5e_tc_action_miss_mapping_put(), and that
-helper still picks its behaviour from the live eswitch mode:
-
-    struct mapping_ctx *ctx = mlx5e_get_priv_obj_mapping(priv);
-
-    if (is_mdev_switchdev_mode(priv->mdev))
-        mlx5_del_flow_rules(attr->act_id_restore_rule);
-    mapping_remove(ctx, act_miss_mapping);
-
-On the legacy to switchdev path from the commit message, esw->mode is
-already MLX5_ESWITCH_OFFLOADS by the time mlx5e_tc_nic_cleanup() walks
-tc->ht, so is_mdev_switchdev_mode() returns true.
-
-The NIC flow was offloaded in legacy mode. There,
-mlx5e_tc_action_miss_mapping_get() returns before calling
-esw_add_restore_rule(), so attr->act_id_restore_rule is NULL.
-mlx5_del_flow_rules() dereferences handle->rule[0] without checking
-handle. Doesn't this just move the NULL dereference from control_lock
-into mlx5_del_flow_rules()?
-
-mlx5e_get_priv_obj_mapping() makes the same check and returns
-esw->offloads.reg_c0_obj_pool instead of tc->mapping. The miss mapping
-id was allocated from tc->mapping, so mapping_remove() would look it up
-in the wrong pool and the entry in tc->mapping would be leaked. If
-reg_c0_obj_pool has not been created yet at this point, or has already
-been destroyed, mapping_remove() would also take ctx->lock on a NULL or
-stale pointer.
-
-ct_priv already records its namespace in ct_priv->ns_type. Could
-mlx5e_tc_action_miss_mapping_put() key off that, or off the namespace
-the flow was added with, rather than is_mdev_switchdev_mode()? Without
-something like that, the NIC teardown here still seems to crash during
-the mode switch.
-
-[Severity: High]
-Does this cover every path that can reach the uninitialized uplink
-contexts?
-
-free_flow_post_acts() runs just before the patched line. It calls
-mlx5_free_flow_attr_actions() on each cloned post-act attr of the NIC
-flow, and that function still uses the mode-dependent lookups:
-
-drivers/net/ethernet/mellanox/mlx5/core/en_tc.c:mlx5_free_flow_attr_actions() {
+net/xfrm/xfrm_device.c:validate_xmit_xfrm() {
     ...
-	if (attr->post_act_handle)
-		mlx5e_tc_post_act_del(get_post_action(flow->priv), attr->post_act_handle);
-    ...
-	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
+	err = !skb_queue_empty(&sd->xfrm_backlog);
+	local_irq_restore(flags);
 
-	free_branch_attr(flow, attr->branch_true);
-	free_branch_attr(flow, attr->branch_false);
+	if (err) {
+		*again = true;
+		return skb;
+	}
+    ...
 }
 
-During the mode switch, the teardown path is:
+The qdisc paths requeue when again is set. The noqueue branch of
+__dev_queue_xmit() only checks the returned pointer:
 
-mlx5e_vport_rep_load()
-  mlx5e_vport_uplink_rep_load()
-    mlx5e_netdev_change_profile()
-      mlx5e_detach_netdev()
-        mlx5e_cleanup_nic_rx()
-          mlx5e_tc_nic_cleanup()
-            rhashtable_free_and_destroy(&tc->ht, _mlx5e_tc_del_flow)
-              mlx5e_tc_del_nic_flow()
-
-On this path is_mdev_switchdev_mode() is already true. Also,
-rep->rep_data[REP_ETH].priv already points to the zeroed rpriv. But
-mlx5e_tc_esw_init() has not run yet, so uplink_priv->post_act and
-uplink_priv->ct_priv are both NULL.
-
-parse_tc_actions() splits a NIC flow after any non-clear CT action that
-is not the last action. So a common rule like "ct zone X pipe goto
-chain Y" gets a cloned post-act attr. In legacy mode,
-alloc_flow_post_acts() registers it with
-mlx5e_tc_post_act_add(tc->post_act, attr).
-
-On teardown, would mlx5e_tc_post_act_del() then get a NULL post_act?
-
-drivers/net/ethernet/mellanox/mlx5/core/en/tc/post_act.c:mlx5e_tc_post_act_del() {
-	if (!IS_ERR_OR_NULL(handle->rule))
-		mlx5e_tc_post_act_unoffload(post_act, handle);
-	xa_erase(&post_act->ids, handle->id);
-	kfree(handle);
+net/core/dev.c:__dev_queue_xmit() {
+    ...
+		skb = validate_xmit_skb(skb, dev, &again);
+		if (IS_ERR_OR_NULL(skb)) {
+    ...
 }
 
-That NULL dereference would happen before the line fixed here is reached.
+It then passes the skb to dev_hard_start_xmit()->mlx5e_xmit(). By then
+esp4_gso_encap() has added the ESP header, but set_iv_op never wrote the
+IV. The payload is still plaintext because the hardware was supposed to
+encrypt it.
 
-A later CT action can also end up in a post-act attr, for example with
-"ct zone 1 pipe ct zone 2 pipe goto chain 1". In that case the
-get_ct_priv() call in mlx5_free_flow_attr_actions() passes the NULL
-uplink ct_priv to mlx5_tc_ct_delete_flow(). That function calls
-mutex_lock(&priv->control_lock) without a NULL check, which is the crash
-the commit message describes. Branch attrs freed through
-free_branch_attr() seem to reach the same code.
+Before this patch, mlx5 still treated this skb as a crypto request, so
+the NIC encrypted it. mlx5e_ipsec_remove_trailer() could still mangle
+non-GSO packets.
 
-On the add side, tc_act_post_parse_ct() offloads CT with
-parse_state->ct_priv, which is tc->ct for NIC flows.
+With this patch, mlx5e_ipsec_handle_tx_skb() and
+mlx5e_ipsec_tx_build_eseg() are both skipped. MLX5_ETH_WQE_FT_META_IPSEC
+is never set. Wouldn't the ESP-framed packet then go out with a plaintext
+payload and stale headroom bytes in the IV field?
 
-Could the NIC-owned contexts (tc->ct and tc->post_act) also be passed
-through free_flow_post_acts(), mlx5_free_flow_attr_actions() and
-free_branch_attr() for NIC flows? Another option would be to record the
-owning ct_priv and post_act when the flow is added.
+The noqueue path ignoring again is older core code. The XFRM_XMIT-only
+check is what changes the result from an encrypted, possibly corrupted
+packet to a cleartext one.
+
+Triggering this needs CAP_NET_ADMIN to set a root noqueue qdisc on an
+mlx5 netdev that has a crypto offload TX SA. The xfrm_backlog on the same
+CPU must also be non-empty, for example after xfrm_dev_resume() has
+queued a skb because the TX queue was stopped.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+> index 45b0d19e735cb..12059e9140921 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+> @@ -82,6 +82,14 @@ static inline bool mlx5e_ipsec_eseg_meta(struct mlx5_wqe_eth_seg *eseg)
+>  	return eseg->flow_table_metadata & cpu_to_be32(MLX5_ETH_WQE_FT_META_IPSEC);
+>  }
+>  
+> +/* An IPsec decrypted packet can reach xmit with the secpath of its RX SA */
+> +static inline bool mlx5e_ipsec_skb_is_offload(struct sk_buff *skb)
+> +{
+> +	struct xfrm_offload *xo = xfrm_offload(skb);
+> +
+> +	return xo && (xo->flags & XFRM_XMIT);
+> +}
+
+[Severity: High]
+Does XFRM_XMIT by itself show that the SA is an mlx5 TX SA owned by this
+netdev?
+
+The commit message says:
+
+  xfrm sets XFRM_XMIT on each packet that the device must encrypt.
+
+However, esp_xmit()/esp6_xmit() set XFRM_XMIT only once, on the first
+device where validate_xmit_xfrm() runs. On every later device,
+validate_xmit_xfrm() returns early:
+
+net/xfrm/xfrm_device.c:validate_xmit_xfrm() {
+    ...
+	if (!xo || (xo->flags & XFRM_XMIT))
+		return skb;
+    ...
+}
+
+With bonding IPsec offload, xso.dev is the bond, xso.real_dev is the
+slave, and the slave driver fills offload_handle. Here is one possible
+sequence:
+
+bond (noqueue) validate_xmit_xfrm()
+  esp_xmit()                 <- x->xso.dev == bond, sets XFRM_XMIT
+bond_dev_queue_xmit()
+  dev_queue_xmit(slave)
+    slave tc egress: mirred egress redirect dev <mlx5 port>
+      dev_queue_xmit(mlx5)
+        validate_xmit_xfrm()   <- returns early, XFRM_XMIT is set
+        mlx5e_xmit()
+          mlx5e_accel_tx_begin()
+            mlx5e_ipsec_skb_is_offload()   <- true
+            mlx5e_ipsec_handle_tx_skb()
+
+mlx5e_ipsec_feature_check() and mlx5e_ipsec_handle_tx_skb() only check
+sp->len, x and that offload_handle is non-zero. Then
+mlx5e_ipsec_handle_tx_skb() does:
+
+	sa_entry = (struct mlx5e_ipsec_sa_entry *)x->xso.offload_handle;
+	sa_entry->set_iv_op(skb, x, xo);
+
+For a netdevsim, ixgbe or nfp slave, offload_handle is a small integer
+index, not a pointer. Examples are sa_idx | NSIM_IPSEC_VALID in
+nsim_ipsec_add_sa(), sa_idx + IXGBE_IPSEC_BASE_TX_INDEX in ixgbe, and
+saidx + 1 in nfp.
+
+Can this lead to a wild indirect call in softirq context? That is the
+same kind of crash this patch is meant to fix.
+
+If the slave is a different mlx5 function, the call succeeds, but the
+eseg is built with the other device's ipsec_obj_id.
+
+This uses the same CAP_NET_ADMIN tc mirred redirect mechanism as the
+reproducer in the commit message.
+
+Should the new check also require a TX SA owned by this netdev? For
+example: x->xso.dir == XFRM_DEV_OFFLOAD_OUT and
+(x->xso.dev == netdev || x->xso.real_dev == netdev).
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217105932.3833168-1-fuwh1120%40163.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217212006.1833772-1-acassen%40corp.free.fr
