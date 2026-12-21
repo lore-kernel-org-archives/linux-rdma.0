@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885550;
-	b=KGTXTCNfxLUytT7wM0nM+UmfO5LsRLQaGh33bI+eQRag+tmRvSp5R9v1EnETXOxibBqn
-	 BJkDTlzPe6adcMQRiOoj+pRzTVVryezCmDI/HcAKkI4LWB1ANc0DTnoFl3Q6vq+N0cMrw
-	 VED4OgMsQ08ycEaJWSWmQK7eQ3xG8wlM27mlPe7XjEZlDrawPTC8Cwa6NZTuT+C5bh+8J
-	 ef5P+7YoCJAUwH2HhlKhHBELq6DVA+hUb4niRxe6SjEDfCp8lRzb6HX4jsd/NAwtZodKJ
-	 RO1LL9ZRd5Wmpk+yOs2tEAcyPYCYLmIjq9O09Ji12vmKhau2fZmbyuP5550AkjjBZpA==
+	t=1797885560;
+	b=xavFlgWKzCdXgDVQzlCGRlsyoFVXdBCPlf0dJuZ96ogIIA4WjaSsa+jzo2hwJGiyoE9T
+	 fAzzYzA0QZnEjoHA7U3aUoTokeNC27wysXWEuHamma7GOitoi6CwEZVwtOdhM5WeAip8+
+	 hinILaKQaH4Xvw014ZEGTI7BPt55SwJL3KFrjI7C6n3f3vVDamVpPutInVM7ik5f/ixKt
+	 VuVhnYPfcPigq1mRLW3Fpt9D8MFVedw6VuqqMQ9ibGn93+lf/QQJ165k73ZXUW3HSdFD3
+	 Dh21SUrjDX1RJZLY34TXb2ZmRqgQxeYV3L0URJ8IPtCFo8FOuZuGx8ymtEjc04WdIAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797885560;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=xTEIHSMNK0aSG758Lylo4L/59km84kArA5LsTUWq0SA=;
-	b=WaALXOOSUAh6w0ZpDg2Xa1FOnCTX3RFMCykmU00kXgSOg6atNtD2SHNCWvVG9T247RcK
-	 HQ90Ng7huRYTy/mAmDDd/J3YT8M8K1n8SlLG73Tx9jh7R0juRz7A/JZE78qVULC2spWFQ
-	 PFxjj7sBKu/96lZOsim8EyhkDrWHiSvGzJV4FWZvBKZQfdJlP0t7n2l6ZX+HuY39SMcBV
-	 UKP5Gev9VfOTTc+AH2Wv6Rj//QpwJs3ZQKvq3eCG2A46WNyWEiw2SB0FmXkkC4t7w3cAb
-	 DnDVVMO99B5WsZMmH3e++Hq0Ob7+VA8t4ddyVUou/y1AevDOg8CbHu6wHAqPo2AhqEg==
+	bh=N1S+N4cbpUylcSOBQP9MDaVzbUo60pr35dpe0AxHPMI=;
+	b=2PjvqTqWi2VFaxYlRLvXPu8SYcgf1j/4husREdC1y9++XFZivAbcO0+zQNzZCXySWpNq
+	 JQ2jFjRg9QtmlHAUX2YPegRd4RiFvEOjOxRRur9VADCbS7S1k+bFo6esOwy1JqyzmIpDv
+	 FOBqtH+3PMJI380eK1pMtfrsN6Z6byJknKCKchkDloSnN71Lvi/tQ0mCo/DjW+ZTx4FgZ
+	 rPc2wNjPKcduKI+RPLI5SspeCk8RXBDdz/1OHWzqa+KCxILmve8cxLfsf/4ebCJH6suaw
+	 Pwf4j/X39ni3wtx8Nsp7Wd13s08o48bo9sf9D2CXJetRN1yUdG3jCM+crk9qeOQaVFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD22fOVJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V0R/lVeL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAC3606A338;
-	Mon, 21 Dec 2026 20:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CF5606A695;
+	Mon, 21 Dec 2026 20:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD22fOVJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0ACF1F000D9;
-	Mon, 21 Dec 2026 20:39:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0R/lVeL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDAC81F000E8;
+	Mon, 21 Dec 2026 20:39:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797885549;
-	bh=xTEIHSMNK0aSG758Lylo4L/59km84kArA5LsTUWq0SA=;
+	s=k20260515; t=1797885559;
+	bh=N1S+N4cbpUylcSOBQP9MDaVzbUo60pr35dpe0AxHPMI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oD22fOVJqol9ZjNI387DpHKNdr6w6g13943I/mpL4dmDUVhiz3K+WMWrYG2jDCCiE
-	 C1+7BjqdimTIsqmsqTDRjSHL2nGIBGLNyg91JbX9NJvb2iCZfQ7TFJ9aLOFvbeN5i/
-	 W3FnWowgvLL1csw0jp8SQuCQKPE4NxWVwCWxvL1ceLfb2ypmWoJm5OwFTxC6u6NmO5
-	 OzdDpcX8GATOXswlHALwzmeJ/Zua8IWBT+EwHDAu5TpJa3sZBusemoqZppP5dtbeOy
-	 FG46C/XOt/3jXQWMrdgXD+bBqt0KeHySVr1B/V9q6Kn/Oy/1Gfa4RTFViFvZMa6rLF
-	 mxztN8jf0IkQg==
-Subject: Re: [PATCH net-next v3 07/15] xsk: Receive with explicit chunk return
+	b=V0R/lVeL4XEmgs1t+eLhCQVq0pe1As78/qnIsVaomHXpWfZE9VCEJa7Gqjo1se1xv
+	 cWI5U9lNbRH6xu1MhHY0u23h/IUtzT7QZoemMlf4yZTjhIhcyU72VaFPK6FDCicxgh
+	 tHpTm4aB28uT15C18f13GXh2p8nS8AW44u0Ewiwv0iOpiaDDN2OMkRvxHE4M8E4T7/
+	 U16UxdGV7R0i8cB4UL2GAwlc6uSAd3KFSIh/Oi1jAtAgsAktuqhhm6JQWb77ggOvjE
+	 /PIlRPLoWvRcEiWADdX9GCn2kBJHuCpX3GBeTuvCrg2JvuPyxLuNLzM8c/aEifQ94O
+	 yFFszjNiYQ3ZQ==
+Subject:
+ Re: [PATCH net-next v3 14/15] selftests: net: xsk: Test explicit chunk return
 From: netdev-bot+sashiko@kernel.org
 To: bjorn@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -59,10 +60,10 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Mon, 21 Dec 2026 20:39:06 +0000
-Message-ID: <179788554652.3133.4550513923982764833@kernel.org>
-In-Reply-To: <20261218133846.1145413-8-bjorn@kernel.org>
-References: <20261218133846.1145413-8-bjorn@kernel.org>
+Date: Mon, 21 Dec 2026 20:39:16 +0000
+Message-ID: <179788555641.3133.12554739644946765865@kernel.org>
+In-Reply-To: <20261218133846.1145413-15-bjorn@kernel.org>
+References: <20261218133846.1145413-15-bjorn@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,10 +77,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 8
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -87,204 +88,515 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] xsk: holding RTNL across synchronize_net() in xsk_mp_release()
-- [Medium] net: missing release barrier publishing rxq->napi in
-  netif_queue_set_napi()
-- [Low] The patch adds a lockless RCU reader of netdev_rx_queue.napi in
-  xsk_mp_wakeup().
+- [Medium] selftests: xsk: link-up startup race in
+  validate_rx_full_returns()
+- [Low] The commit message says only that "xsk.py reruns rx cases as
+  er_<case>".
+- [Low] The commit message says "-H checks the headroom", but xsk.py
+  never passes -H to xskxceiver.
+- [Low] Under -D, `__receive_pkts()` takes `addr % frame_size` of the
+  first descriptor of each packet as the device headroom.
+- [Low] The `_get_cases()` docstring in
+  tools/testing/selftests/drivers/net/xsk.py still shows the `xskxceiver…
+- [Low] The comment above the hw_* test arrays in test_xsk.h still says
+  "A hardware run gives that role to its zero-copy endpoint." xsk.py now…
+- [Low] Under -D, `__receive_pkts()` no longer runs `is_offset_correct()`
+  before reading metadata.
+- [Low] selftests: xsk: XDP_USE_SG set on TX sockets in
+  xsk_configure_socket()
+- [Low] selftests: xsk: TEST_SKIP aborts peer in
+  worker_testapp_validate_rx()
 
 --
 
-xsk: Receive with explicit chunk return
+selftests: net: xsk: Test explicit chunk return
 
-This patch lets UMEM registration accept XDP_UMEM_EXPLICIT_RETURN for
-aligned, page-sized chunks with no headroom. Binding a socket with such
-a UMEM installs the memory provider on the queue. Only the first socket
-with an RX ring receives, and wakeups schedule the queue NAPI through
-rxq->napi without the instance lock.
+This adds a -D mode to xskxceiver. In that mode the RX endpoint registers
+its UMEM with XDP_UMEM_EXPLICIT_RETURN, uses page-sized chunks and refills
+only chunks flagged XDP_RX_CHUNK_RETURNED. It also adds the
+RX_RING_FULL_RETURNS and BIND_BUSY cases, has xsk.py rerun every rx-role
+case as er_<case>, and makes cleanup retry an XDP detach that fails with
+EBUSY.
 
-> diff --git a/include/net/netdev_rx_queue.h b/include/net/netdev_rx_queue.h
-> index 9415a94d333dd..c5cc9d10f0c2d 100644
-> --- a/include/net/netdev_rx_queue.h
-> +++ b/include/net/netdev_rx_queue.h
-> @@ -28,6 +28,11 @@ struct netdev_rx_queue {
->  #ifdef CONFIG_XDP_SOCKETS
->  	struct xsk_buff_pool            *pool;
->  #endif
-> +	/* Readers without the instance lock, such as AF_XDP wakeups, use
-> +	 * READ_ONCE() under RCU. Drivers clear it before netif_napi_del(),
-> +	 * and wait for a grace period before they free the NAPI, as they
-> +	 * already must for napi_by_id(), so the NAPI stays valid for them.
-> +	 */
-
-[Severity: Low]
-Does every driver with queue_mgmt_ops follow this rule? The commit
-message says the same thing:
-
-  "Drivers clear it before netif_napi_del() and free the NAPI only after
-  a grace period, as napi_by_id() already needs."
-
-In queue reset modes 2 and 3, netdevsim seems to do it the other way
-around:
-
-drivers/net/netdevsim/netdev.c:nsim_queue_start() {
-    ...
-	if (ns->rq_reset_mode == 2) {
-		netif_napi_del_locked(&ns->rq[idx]->napi);
-		netif_napi_add_config_locked(dev, &qmem->rq->napi, nsim_poll,
-					     idx);
-	} else if (ns->rq_reset_mode == 3) {
-		netif_napi_add_config_locked(dev, &qmem->rq->napi, nsim_poll,
-					     idx);
-		netif_napi_del_locked(&ns->rq[idx]->napi);
-	}
-
-	ns->rq[idx] = qmem->rq;
-	netif_queue_set_napi(dev, idx, NETDEV_QUEUE_TYPE_RX, &ns->rq[idx]->napi);
-    ...
-}
-
-nsim_queue_stop() never clears rxq->napi. That means the old NAPI is
-deleted while rxq->napi still points at it. The grace period inside
-netif_napi_del_locked() then ends before the pointer is replaced.
-
-After that, nsim_queue_mem_free()->nsim_queue_free() frees the old rq,
-including its embedded NAPI, with no further grace period. A lockless
-reader such as xsk_mp_wakeup() could load rxq->napi between the delete
-and netif_queue_set_napi(). Its napi_schedule() would then run on freed
-memory.
-
-This doesn't look reachable today. xsk_mp_bind() requires
-NETDEV_XDP_ACT_REDIRECT, and netdevsim only advertises
-NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_HW_OFFLOAD. The drivers that can
-bind the provider (bnxt, gve, mlx5, fbnic) appear to follow the rule.
-
-Could the comment and the commit message say which drivers the rule
-covers? Alternatively, netdevsim could clear rxq->napi in
-nsim_queue_stop() before the old NAPI is deleted and freed.
-
->  	struct napi_struct		*napi;
->  	struct netdev_queue_config	qcfg;
->  	struct pp_memory_provider_params mp_params;
+> diff --git a/tools/testing/selftests/drivers/net/xsk.py b/tools/testing/selftests/drivers/net/xsk.py
+> index ebde81fa5140b..f56fc8cda3090 100755
+> --- a/tools/testing/selftests/drivers/net/xsk.py
+> +++ b/tools/testing/selftests/drivers/net/xsk.py
 
 [ ... ]
 
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -1645,6 +1660,29 @@ static void xsk_delete_from_maps(struct xdp_sock *xs)
->  	}
+> @@ -134,6 +145,9 @@ def _get_cases(cfg):
+>          for direction in roles.split():
+>              case = Case("zc", direction, int(test_id), name)
+>              ret.append(KsftNamedVariant(f"{direction}_{name}", case))
+> +        if "rx" in roles.split():
+> +            case = Case("er", "rx", int(test_id), name)
+> +            ret.append(KsftNamedVariant(f"er_{name}", case))
+>      return ret
+
+[Severity: Low]
+
+The commit message says "xsk.py reruns rx cases as er_<case>". This adds
+an er_ variant for every rx-role case, but several of them always skip
+under -D.
+
+er_SEND_RECEIVE_2K_FRAME, er_SEND_RECEIVE_UNALIGNED,
+er_SEND_RECEIVE_UNALIGNED_9K_PACKETS and er_UMEM_HEADROOM set a 2K frame
+size, unaligned mode or a frame headroom. explicit_return_umem_ok() rejects
+all of these in __testapp_validate_traffic():
+
+    if (opt_explicit_return &&
+        (!explicit_return_umem_ok(ifobj1) ||
+         (ifobj2 && !explicit_return_umem_ok(ifobj2)))) {
+            ksft_print_msg("-D needs page chunks without headroom\n");
+            return TEST_SKIP;
+    }
+
+xsk.py also still reserves huge pages on both hosts for the two UNALIGNED
+variants, even though they then skip.
+
+er_STAT_FILL_EMPTY, er_XDP_PROG_CLEANUP and er_XDP_SHARED_UMEM always skip
+under -D, through testapp_stats_fill_empty() and skip_second_receiver().
+
+Could these be left out of the er_ matrix? As it stands, every NIC run gets
+about seven skips that can never pass. Real skips, such as a device that
+cannot back the queue with a provider, are easy to miss among them.
+
+Separately, testapp_stats_rx_full() now goes to testapp_rx_full_returns()
+under -D:
+
+    if (opt_explicit_return)
+        return testapp_rx_full_returns(test, DEFAULT_BATCH_SIZE,
+                                       200 * 1000, 0);
+
+So er_STAT_RX_FULL runs a variant of RX_RING_FULL_RETURNS, not the classic
+STAT_RX_FULL check. Could the commit message mention both of these points?
+
+[ ... ]
+
+> @@ -392,12 +426,13 @@ def _test(cfg, case, busy_poll):
+>              "-t", str(case.test_id),
+>              "--udp-port", str(udp_port),
+>              "--max-frags", str(max_frags),
+> -            "--timeout", str(xsk_timeout)]
+> +            "--timeout", str(xsk_timeout),
+> +            *(["-D"] if case.mode == "er" else [])]
+
+[Severity: Low]
+
+The commit message says "-H checks the headroom", but xsk.py only adds -D
+here and never passes -H.
+
+parse_command_line() sets opt_headroom only for -H. In every automated run
+it therefore stays 0, and this check in __receive_pkts() can never be true:
+
+    if (headroom < opt_headroom) {
+
+Is that intended? Right now the er_ cases only print the least headroom
+seen. A regression that delivers RX buffers without the expected headroom
+would not fail any automated case.
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.c b/tools/testing/selftests/net/lib/xsk/test_xsk.c
+> index 2aadb95c61faf..f954d41dbaacd 100644
+> --- a/tools/testing/selftests/net/lib/xsk/test_xsk.c
+> +++ b/tools/testing/selftests/net/lib/xsk/test_xsk.c
+
+[ ... ]
+
+> @@ -1204,48 +1381,108 @@ static int __receive_pkts(struct test_spec *test, struct xsk_socket_info *xsk)
+>  		print_verbose("Rx: addr: %lx len: %u options: %u pkt_nb: %u valid: %u\n",
+>  			      addr, desc->len, desc->options, pkt->pkt_nb, pkt->valid);
+>  
+> -		if (!is_frag_valid(umem, addr, desc->len, pkt->pkt_nb, pkt_len) ||
+> -		    !is_offset_correct(umem, pkt, addr) || (ifobj->use_metadata &&
+> -		    !is_metadata_correct(pkt, umem->buffer, addr)))
+> +		if (opt_explicit_return) {
+> +			/* The device picks offsets; metadata precedes the
+> +			 * head
+> +			 */
+> +			if (!is_frag_valid_drv(umem, addr, desc->len,
+> +					       pkt->pkt_nb, pkt_len,
+> +					       pkt->len, test->adjust_grow) ||
+> +			    (ifobj->use_metadata && !nb_frags &&
+> +			     !is_metadata_correct(pkt, umem->buffer, addr)))
+> +				return TEST_FAILURE;
+
+[Severity: Low]
+
+Before this patch, the short-circuit ran is_offset_correct() before
+is_metadata_correct(). is_metadata_correct() reads sizeof(struct xdp_info)
+bytes in front of addr, which is 32 bytes given aligned(32):
+
+    void *data = xsk_umem__get_data(buffer, addr);
+    struct xdp_info *meta = data - sizeof(struct xdp_info);
+
+    if (meta->count != pkt->pkt_nb) {
+
+With -D, only is_frag_valid_drv() runs first. It only checks that the
+buffer fits in the UMEM and in its chunk.
+
+Suppose the kernel under test posts a first buffer at an in-chunk offset
+below 32 in chunk 0. Can this then read before the start of the UMEM
+mapping and crash xskxceiver, instead of failing the case cleanly?
+
+A similar read happens further down in __receive_pkts():
+
+    if (opt_explicit_return && first_len < PKT_HDR_SIZE)
+        first_len = PKT_HDR_SIZE;
+    if (!is_pkt_valid(pkt, umem->buffer, first_addr, first_len, pkt_len) ||
+
+On a length mismatch, is_pkt_valid() calls pkt_dump(..., true). That reads
+the 12 MAC bytes at first_addr, whatever the real length of the first
+buffer. If a short or empty first buffer sits at the end of the last
+chunk, can that read go past the end of the UMEM mapping?
+
+A correct kernel never takes either path, since xsk_mp_rcv() drops a packet
+when metalen > headroom. They only show up when the kernel or driver under
+test misbehaves.
+
+> +			/* Empty heads are counted on their own */
+> +			if (desc->len)
+> +				count_drv_shared(umem, batch_chunks, batch_n++,
+> +						 addr);
+> +		} else if (!is_frag_valid(umem, addr, desc->len, pkt->pkt_nb,
+> +					  pkt_len) ||
+> +			   !is_offset_correct(umem, pkt, addr) ||
+> +			   (ifobj->use_metadata &&
+> +			    !is_metadata_correct(pkt, umem->buffer, addr))) {
+>  			return TEST_FAILURE;
+> +		}
+>  
+> -		if (!nb_frags++) {
+> +		if (!nb_frags) {
+> +			u32 headroom = addr % umem->frame_size;
+> +
+> +			/* The first buffer keeps the headroom of the
+> +			 * device, as native XDP has it. Its offset in the
+> +			 * chunk bounds that headroom from above: userspace
+> +			 * cannot see where the device starts a buffer.
+> +			 */
+> +			if (opt_explicit_return) {
+> +				if (headroom < drv_rx_headroom)
+> +					drv_rx_headroom = headroom;
+> +				if (headroom < opt_headroom) {
+> +					ksft_print_msg("[%s] headroom %u < %u at %llx\n",
+> +						       __func__, headroom,
+> +						       opt_headroom,
+> +						       (unsigned long long)addr);
+> +					return TEST_FAILURE;
+> +				}
+> +			}
+
+[Severity: Low]
+
+Does the first descriptor of a packet always carry the device headroom
+under -D? xsk_mp_rcv() in net/xdp/xsk_mp.c only posts a head descriptor
+when there is linear data or metadata:
+
+    head_desc = hlen || metalen;
+    n = nr_frags + head_desc;
+
+Take a device that puts every byte in fragments, such as the mlx5
+nonlinear RQ that the commit message names. With a program that sets no
+metadata, such as xsk_def_prog, the first descriptor the socket sees is
+frags[0], at skb_frag_off() within its chunk. That offset carries no
+headroom guarantee.
+
+On such a device, can -H fail a correct kernel? And without -H, does the
+"least headroom" statistic report a fragment offset rather than the device
+headroom?
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.h b/tools/testing/selftests/net/lib/xsk/test_xsk.h
+> index 872e15206b486..383250d6f86a5 100644
+> --- a/tools/testing/selftests/net/lib/xsk/test_xsk.h
+> +++ b/tools/testing/selftests/net/lib/xsk/test_xsk.h
+
+[ ... ]
+
+> @@ -336,6 +344,9 @@ static const struct test_spec hw_rx_tests[] = {
+>  	{.name = "XDP_ADJUST_TAIL_SHRINK_MULTI_BUFF", .test_func = testapp_adjust_tail_shrink_mb},
+>  	{.name = "XDP_ADJUST_TAIL_GROW", .test_func = testapp_adjust_tail_grow},
+>  	{.name = "XDP_ADJUST_TAIL_GROW_MULTI_BUFF", .test_func = testapp_adjust_tail_grow_mb},
+> +	{.name = "RX_RING_FULL_RETURNS",
+> +	 .test_func = testapp_rx_ring_full_returns},
+> +	{.name = "BIND_BUSY", .test_func = testapp_bind_busy},
+>  };
+
+[Severity: Low]
+
+This isn't a bug, but these two entries shift the ID of every hw_tx_tests
+and generic_tests case by two. The docstring of _get_cases() in xsk.py
+still shows the old xskxceiver -l output:
+
+    33: BIDIRECTIONAL
+
+BIDIRECTIONAL is now ID 35. Should the docstring example be updated?
+
+[Severity: Low]
+
+The comment above the hw_* arrays still says "A hardware run gives that
+role to its zero-copy endpoint." xsk.py now also runs every rx-role case
+with an explicit-return drv endpoint as er_*, so that sentence is out of
+date.
+
+Also, RX_RING_FULL_RETURNS is listed as a regular hardware rx case, but
+testapp_rx_ring_full_returns() starts with:
+
+    if (!opt_explicit_return) {
+        ksft_print_msg("Returns take RX slots only with -D\n");
+        return TEST_SKIP;
+    }
+
+xsk.py passes -D only for the er mode, and creates that mode only with a
+NETIF. So rx_RX_RING_FULL_RETURNS on hardware, and the skb and drv
+variants on veth, can only skip. Is that intended, or should those
+variants be left out of the matrix?
+
+[ ... ]
+
+> @@ -325,7 +338,11 @@ int xsk_configure_socket(struct xsk_socket_info *xsk, struct xsk_umem_info *umem
+>  	cfg.bind_flags = ifobject->bind_flags;
+>  	if (shared)
+>  		cfg.bind_flags |= XDP_SHARED_UMEM;
+> -	if (ifobject->mtu > MAX_ETH_PKT_SIZE)
+> +	/* A device with multi-buffer XDP may split any frame, see
+> +	 * XDP_UMEM_EXPLICIT_RETURN
+> +	 */
+> +	if (ifobject->mtu > MAX_ETH_PKT_SIZE ||
+> +	    (opt_explicit_return && ifobj_has_cap(ifobject, XSK_CAP_MBUF)))
+>  		cfg.bind_flags |= XDP_USE_SG;
+>  	if (umem->comp_size)
+>  		cfg.tx_size = umem->comp_size;
+
+[Severity: Low]
+Should this also check ifobject->rx_on? The rest of -D keeps explicit
+return on the receiving side. xsk_configure_umem() sets
+XDP_UMEM_EXPLICIT_RETURN only when rx_on, and test_init() keeps
+XDP_COPY on ifobj_tx. Here, XDP_USE_SG is also set on a standard-MTU TX
+socket whenever the device has XSK_CAP_MBUF. That capability is
+NETDEV_XDP_ACT_RX_SG, a receive capability, and says nothing about what
+the TX side needs.
+
+parse_command_line() only requires drv mode for -D on the rx endpoint,
+so xskxceiver -e tx -m zc -D is accepted. Take a NIC with xsk-zerocopy
+but xdp_zc_max_segs == 1. xp_assign_dev() refuses a zero-copy bind with
+XDP_USE_SG and returns -EOPNOTSUPP. A standard-MTU case that would pass
+without -D then fails at bind time.
+
+xsk.py runs the remote TX endpoint in skb mode, so the automated matrix
+does not hit this. It shows up only when xskxceiver is run by hand.
+Would it be better to set XDP_USE_SG under -D only for the receiving
+socket, or to reject -D together with -m zc on the tx endpoint?
+
+[ ... ]
+
+> @@ -1915,6 +2326,11 @@ int worker_testapp_validate_rx(struct test_spec *test)
+>  	int err;
+>  
+>  	err = testapp_prepare_rx_endpoint(test, ifobject);
+> +	/* A bind the device cannot take is a skip, which main() tells the
+> +	 * peer of
+> +	 */
+> +	if (err == TEST_SKIP)
+> +		return err;
+>  	if (err) {
+>  		ksft_print_msg("RX endpoint setup failed at step %u: %d\n",
+>  			       test->current_step, err);
+
+[Severity: Low]
+This covers a skip from testapp_prepare_rx_endpoint(), but BIND_BUSY can
+also skip from the validation step. Without -D, in the skb, drv and rx
+variants, validate_bind_busy() probes with XDP_UMEM_EXPLICIT_RETURN.
+On a kernel without explicit return, xsk_umem__create() fails with
+-EINVAL. bind_busy() then returns TEST_SKIP, and that comes back
+through testapp_validate_rx_endpoint().
+
+The check after testapp_validate_rx_endpoint() in
+worker_testapp_validate_rx() still treats any nonzero err as a failure.
+It prints "RX endpoint traffic failed at step 1: 2" and calls
+xsk_peer_abort(ctrl_peer). main() then sends xsk_peer_skip() as well,
+so the control channel carries XSK_PEER_ABORT ahead of XSK_PEER_SKIP.
+
+BIND_BUSY is a single step, so the TX peer has usually finished and
+exits without reading the abort. The case then mostly still ends up as
+a skip. But the log shows a traffic failure that did not happen, and a
+peer still reading the control socket would see -ECANCELED instead of a
+skip. worker_testapp_validate_tx() already leaves TEST_SKIP out of its
+error path. Should the traffic step here do the same?
+
+[ ... ]
+
+> @@ -1611,6 +1860,141 @@ static int validate_rx_full(struct ifobject *ifobject)
+>  	return wait_rx_stat(ifobject, false);
 >  }
 >  
-> +/* The pool, and with it the provider, may outlive the socket, see
-> + * xp_put_pool()
+> +/* Explicit return: packets that find the RX ring full are dropped, never a
+> + * return, as the ring keeps room for them. Waits @rx_full_wait_us, and then
+> + * drains one batch every @rx_full_step_us until the ring stays empty. Each
+> + * return must come outside a packet and after a data descriptor of its
+> + * chunk, and carry XDP_RX_CHUNK_RETURNED. At least one chunk must come
+> + * back, and every chunk with data must, but for the few that the device
+> + * still fills. Those come back only once the device lets go of them, or
+> + * without a descriptor once the queue leaves the UMEM, which the test
+> + * cannot see.
 > + */
-> +static void xsk_mp_release(struct xdp_sock *xs)
+> +static u32 rx_full_wait_us, rx_full_step_us;
+> +#define RX_FULL_IDLE_POLLS	100
+> +#define RX_FULL_SLACK		16
+> +
+> +static int validate_rx_full_returns(struct ifobject *ifobject)
 > +{
-> +	struct xsk_buff_pool *pool = READ_ONCE(xs->pool);
-> +	struct net_device *dev;
+> +	u32 i, idx, idx_fq = 0, rcvd, nb_fq, idle = 0, chunk, fills, tries;
+> +	u32 returns = 0, back = 0, outstanding = 0, nr;
+> +	struct xsk_socket_info *xsk = ifobject->xsk;
+> +	struct xsk_umem_info *umem = xsk->umem;
+> +	bool in_pkt = false, ret_only;
+> +	const struct xdp_desc *desc;
+> +	struct xdp_statistics stats;
+> +	int ret = TEST_FAILURE;
+> +	struct pollfd fds = {
+> +		.fd = xsk_socket__fd(xsk->xsk),
+> +		.events = POLLIN,
+> +	};
+> +	__u64 *fill;
+> +	u64 addr;
+> +	u8 *seen;
 > +
-> +	/* Only a socket with an RX ring may be the receiver */
-> +	if (!xs->rx || !pool || !READ_ONCE(pool->mp))
-> +		return;
+> +	nr = umem->num_frames;
+> +	seen = calloc(nr, sizeof(*seen));
+> +	if (!seen)
+> +		return TEST_FAILURE;
 > +
-> +	rtnl_lock();
-> +	dev = pool->netdev;
-> +	if (dev) {
-> +		netdev_lock_ops(dev);
-> +		if (pool->mp)
-> +			xsk_mp_del_sock(pool->mp, xs);
-> +		netdev_unlock_ops(dev);
+> +	/* Lets the sender fill the RX ring on purpose */
+> +	usleep(rx_full_wait_us);
+> +	while (idle < RX_FULL_IDLE_POLLS) {
+> +		if (kick_rx(xsk))
+> +			goto out;
+> +		rcvd = xsk_ring_cons__peek(&xsk->rx, xsk->batch_size, &idx);
+> +		if (!rcvd) {
+> +			idle++;
+> +			if (poll(&fds, 1, 1) < 0)
+> +				goto out;
+> +			continue;
+> +		}
+> +		idle = 0;
+> +
+> +		nb_fq = count_chunk_free(xsk, idx, rcvd);
+> +		tries = 0;
+> +		while (xsk_ring_prod__reserve(&umem->fq, nb_fq, &idx_fq) !=
+> +		       nb_fq) {
+> +			if (++tries > RX_FULL_IDLE_POLLS) {
+> +				ksft_print_msg("[%s] FILL stays full\n",
+> +					       __func__);
+> +				goto out;
+> +			}
+> +			/* The queue takes FILL entries in its NAPI */
+> +			if (kick_rx(xsk))
+> +				goto out;
+> +		}
+> +
+> +		fills = 0;
+> +		for (i = 0; i < rcvd; i++) {
+> +			desc = xsk_ring_cons__rx_desc(&xsk->rx, idx + i);
+> +			addr = xsk_umem__extract_addr(desc->addr);
+> +			if (addr >= umem_size(umem)) {
+> +				ksft_print_msg("[%s] %llx outside the UMEM\n",
+> +					       __func__, desc->addr);
+> +				goto out;
+> +			}
+> +			chunk = addr / umem->frame_size;
+> +			ret_only = !desc->len &&
+> +				   !(desc->options & XDP_PKT_CONTD);
+> +			if (ret_only && (in_pkt || !seen[chunk])) {
+> +				ksft_print_msg("[%s] misplaced return of %u\n",
+> +					       __func__, chunk);
+> +				goto out;
+> +			}
+> +			if (ret_only &&
+> +			    !(desc->options & XDP_RX_CHUNK_RETURNED)) {
+> +				ksft_print_msg("[%s] unflagged return of %u\n",
+> +					       __func__, chunk);
+> +				goto out;
+> +			}
+> +			returns += ret_only;
+> +			if (!ret_only)
+> +				seen[chunk] = 1;
+> +			if (desc->options & XDP_RX_CHUNK_RETURNED) {
+> +				back++;
+> +				seen[chunk] = 0;
+> +				fill = xsk_ring_prod__fill_addr(&umem->fq,
+> +								idx_fq++);
+> +				*fill = addr - addr % umem->frame_size;
+> +				fills++;
+> +			}
+> +			in_pkt = desc->options & XDP_PKT_CONTD;
+> +		}
+> +		xsk_ring_prod__submit(&umem->fq, fills);
+> +		xsk_ring_cons__release(&xsk->rx, rcvd);
+> +		/* Drains slowly on purpose, so that the RX ring stays full */
+> +		usleep(rx_full_step_us);
 > +	}
-> +	rtnl_unlock();
+> +
+> +	if (get_xsk_stats(xsk->xsk, &stats))
+> +		goto out;
+> +	for (i = 0; i < nr; i++)
+> +		outstanding += seen[i];
+> +	print_verbose("rx_ring_full %llu returns %u back %u outstanding %u\n",
+> +		      stats.rx_ring_full, returns, back, outstanding);
+> +	if (!stats.rx_ring_full) {
+> +		ksft_print_msg("[%s] the RX ring never filled\n", __func__);
+> +		goto out;
+> +	}
+> +	/* A kernel that never gives a chunk back leaves only the chunks of
+> +	 * the packets that the ring took outstanding, which the slack can hide
+> +	 */
+> +	if (!back) {
+> +		ksft_print_msg("[%s] no chunk came back\n", __func__);
+> +		goto out;
+> +	}
+> +	if (outstanding > RX_FULL_SLACK) {
+> +		ksft_print_msg("[%s] %u chunks with data did not come back\n",
+> +			       __func__, outstanding);
+> +		goto out;
+> +	}
+> +	ret = TEST_PASS;
+> +out:
+> +	free(seen);
+> +	return ret;
 > +}
 > +
->  static int xsk_release(struct socket *sock)
+>  static int validate_fill_empty(struct ifobject *ifobject)
 >  {
->  	struct sock *sk = sock->sk;
+>  	return wait_rx_stat(ifobject, true);
 
 [Severity: Medium]
-Is WRITE_ONCE() enough here, now that rxq->napi has a lockless reader
-that dereferences it?
+Does this wait long enough for the sender? sync_endpoints() exchanges
+XSK_PEER_READY, and then each host runs wait_link_up() on its own.
+wait_link_up() polls ETHTOOL_GLINK every 100 ms, and there is no
+barrier afterwards. XDP attach and the bind can bounce the link on
+either host. The remote TX endpoint may therefore start sending a few
+link polls after the RX endpoint gets here.
 
-xsk_mp_wakeup() loads rxq->napi with READ_ONCE() under
-rcu_read_lock() and passes it straight to napi_schedule(). That reads
-and updates napi->state and links napi->poll_list into the per-CPU
-poll list.
+The RX stream has nb_valid_entries = 0, so receive_pkts() returns at
+once. RX enters validate_rx_full_returns() right after its own link
+came up. It then sleeps rx_full_wait_us, 50 ms for RX_RING_FULL_RETURNS,
+and leaves the loop after RX_FULL_IDLE_POLLS empty polls of about 1 ms
+each. If TX starts some 150 ms later, RX gives up before the first
+packet arrives and fails with "the RX ring never filled".
 
-The comment added to struct netdev_rx_queue says when the NAPI may be
-freed. It does not say what orders the NAPI's initialization before
-the pointer becomes visible. WRITE_ONCE() only keeps the compiler from
-tearing the store; it does not order earlier stores before it.
+For er_STAT_RX_FULL the sleep is 200 ms, but rx_full_step_us is 0. If
+the sleep ends before traffic starts, RX drains every batch as it
+arrives, and rx_ring_full may never go up.
 
-netif_napi_add_weight_locked() sets NAPI_STATE_SCHED,
-NAPI_STATE_NPSVC and NAPI_STATE_DISABLED with plain set_bit(). The
-release in list_add_rcu() inside netif_napi_dev_list_add() orders
-those stores before the dev->napi_list update. It does not order them
-before a later store to rxq->napi.
-
-Drivers then publish the NAPI with netif_queue_set_napi(), some of
-them before napi_enable(), as bnxt_init_one_rx_ring() does. On arm64,
-powerpc or riscv a waker could see the new pointer while napi->state
-still reads stale, which is zero for a freshly allocated NAPI.
-napi_schedule_prep() would then succeed and queue a NAPI that is not
-set up yet.
-
-A similar question applies to driver state set just before the
-publish. One example is MLX5E_RQ_STATE_ENABLED, set in
-mlx5e_activate_rq() just before mlx5e_activate_channel() calls
-netif_queue_set_napi(). If a wakeup schedules the NAPI before that bit
-is visible, can the refill it asked for be lost?
-
-The window is narrow and needs CAP_NET_ADMIN to set up. Still, this
-patch is what turns the pointer into a lockless publication.
-
-Would smp_store_release() in netif_queue_set_napi() be enough here,
-pairing with the address dependency after the READ_ONCE() in
-xsk_mp_wakeup()? Alternatively, rxq->napi could become __rcu, using
-rcu_assign_pointer() and rcu_dereference(), though that touches every
-reader of the field. Either way, could the comment in struct
-netdev_rx_queue state the ordering rule too?
-
-[Severity: Medium]
-Does this need to wait out the grace period with RTNL and the instance
-lock held?
-
-xsk_mp_release() takes rtnl_lock() and netdev_lock_ops(dev) and then
-calls xsk_mp_del_sock(). That function clears mp->xs and calls
-synchronize_net(). With RTNL held, synchronize_net() takes the
-expedited path:
-
-net/core/dev.c:synchronize_net() {
-	might_sleep();
-	if (from_cleanup_net() || rtnl_is_locked())
-		synchronize_rcu_expedited();
-	else
-		synchronize_rcu();
-}
-
-So every close of a receiving socket on an explicit-return UMEM sends
-expedited grace period IPIs to all CPUs. Meanwhile every other RTNL
-user on the host, and every ops-locked operation on this device, waits.
-
-Right after the locks are dropped, xsk_release() calls
-xsk_unbind_dev(), which calls synchronize_net() again. Each close
-therefore pays for two grace periods back to back.
-
-An application with one socket per queue pays this once per queue on
-exit, serialized on RTNL. With 64 or 128 queues the stall adds up.
-Before this patch, xsk_release() never took RTNL and waited for a
-single normal grace period.
-
-Once mp->xs is NULL, mp->rx_taken stays set, so xsk_mp_add_sock() can
-never install another receiver. Could xsk_mp_del_sock() only clear
-mp->xs under the locks? The wait could then be left to the
-synchronize_net() in xsk_unbind_dev(), which runs after that store and
-before xskq_destroy(xs->rx).
-
-Two cases would still need checking. A socket that the netdev notifier
-already unbound may skip that grace period. And mp->owed = 0 belongs
-to the queue owner. Is mp->owed read at all once mp->xs is NULL?
+The classic validate_rx_full() goes through wait_rx_stat(), which polls
+for the statistic for up to thread_tmout, 20 s on NICs. Could this wait
+within thread_tmout for the first descriptor, or for rx_ring_full,
+before it starts counting idle polls? As it stands, the new cases look
+flaky on NICs whose link takes a few polls to come back.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218133846.1145413-1-bjorn%40kernel.org
