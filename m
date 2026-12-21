@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891560;
-	b=JlWWSxgSEFlQLR35qsO4taJCkBur2ymP2Z24gLztoA0mRCB51mlj8Ruh/8BKSxuW6Cso
-	 L9m6RVFoD8zfzMkl2amJbhWToV+gpLVn5MJ9JLnkhHyryPO80HA42hUJL1qIQO0qrkvIn
-	 w8qM4xMbq/cetYAQuEKvEJSjvJO6w5ez0nKB7ARvoRN/u8bPDFXiyLlKhHd4PVUMqyGev
-	 TgU9Zan+kvOYuqbwRKcWaKs35zssKzfNyHkden4gZd2/XTJ8/cd2XmlZFe9zO9PXLp/y4
-	 Eg7duHNTymtpHC3aSAHsxFrzXk9qvWGBynavahb/vvpRFUnRaYjCet+T5CqMgcaFtFw==
+	t=1797891562;
+	b=OiYl2Rjb/xaTEfySxkS/6nMz8EPwpwHbHNXGlbVdXaTSx+gx9k0Q0V/8c1qjzpNBv4ja
+	 lbs6wLBb4sWZ+b7sHNkW7U0WXCBdWH9Ys0bYd79fBvrhCh2W08/VM503LEkxb265encJf
+	 5dfhm7vIY+PDLFBG1D8FpuiOKEN5/aEXsIsvwL/jlEvO3rdlTI87x/2+pNZUwibNC6hLl
+	 z/s05agZbknoqJjv0TfJowq3b3oH0haOA2dx1L+4ppdslryNaew9UiEx2+patsAvxc+5c
+	 n6gH8qYF6YEwkouYyTYEEEegblsbuUiEg463+I1Waoa70DXOC0DT4JLpXbyvRGV2x6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891562;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yQfdfEWRdmv6a9YvDDlzhC56hAKyXR0nzu/y6kZkXS8=;
-	b=DNA/IJyY76BviSH4+c6LTBQ6A7cOkxxaX25FEkmGyNAiB0DaEZUxQnCzpdnAa46B1UZZ
-	 MmTotDMUi9LHU5OrCNIZ1U3EQ4Ifk7/xSGsigAIld49Y25diD75//0R2IsD+DUHO3Fq6Q
-	 nmtyEkFU76JGJrdEo64M+JVaySocUGh/AqEck+PghryQ2dwz0bbq71IBZLynVvEcwFHG5
-	 J74TPNXrLtmDj+ims+t5EQwOkO5FQXRNerp0DJI1/dznI0JMf/uJAFLtWy1gyyrroSM8j
-	 6E/87o87D7wiwusQkImH6h6UmWCG6Ls4yW0Baf0SPDHHdl4fPVPmIV8aYHGE2mBKggg==
+	bh=rHge4kzu8BibY9gssBhtgDNbmrInraDndCdPs//wDHA=;
+	b=ga8fKe6Zh12VamKNLqYxCn78Rylo2v0n8tfjddetd5jn+goazJ0mYcVAbb+S7rz0h/eu
+	 Bd4tE7wfSslnDGs35TQ+24Vl4s7sT7WwORxzltx7ohigRNwe0GIfMNp+6TnkRMOdNgnNo
+	 gAjMhMIM6AtOWPHrTJ/fKS2IMjE1JcLw9JaMkfXGriFuK8bFWC24PBQ31MCA8S8w5CNlS
+	 +oUZ+dTj+ajRWTB0SktaC0hoKagF+yXIvzPLvphGqIHnFHgTX5u8jCFGgKwtpmdZ/UBft
+	 l8Hvt+wyJAL1qOBTt2uGtUjKt1fwdJ2ybRWqQdBIBi/a7Mha0n1IJDsJGzFrNr9Qb5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvWxIDdj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYmhezLj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92CD2606A31A;
-	Mon, 21 Dec 2026 22:19:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D049606A330;
+	Mon, 21 Dec 2026 22:19:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvWxIDdj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BEE81F000D9;
-	Mon, 21 Dec 2026 22:19:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYmhezLj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB1DE1F000D9;
+	Mon, 21 Dec 2026 22:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797891560;
-	bh=yQfdfEWRdmv6a9YvDDlzhC56hAKyXR0nzu/y6kZkXS8=;
+	s=k20260515; t=1797891561;
+	bh=rHge4kzu8BibY9gssBhtgDNbmrInraDndCdPs//wDHA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RvWxIDdjlCZ7QK5jat4YtucbUqUxaGSlS2Xlymm1V5CrmyQFCEDbaWh2c3kY8Hqie
-	 j0BD4DPoRevL6Q/szMj4GyG42WjCD4SLw8H7Fm9tzYxgy9ujyOUkprJXNdV9S6Fkd9
-	 ZFLZ85pZJLVEFSRERexvH8rSVuKvrSBeUl7xR740uSeLrKISMWxgZ4MofC2tSsP29a
-	 oG2ulybW8nrwZlrNRhHsubZkwmh/z8HwHz63J0T6bxDTEDAEJyWrtnYmBjBlWcCUMA
-	 AkMpFIHYOOoGlLn/UeTO24RwvSOeY2msleIrLHQu9L5z28cm00VpowAY0hzRsQmO3s
-	 c4ZomnS4k9mJg==
-Subject: Re: [PATCH net-next v2 2/4] net/mlx5e: TC, add a table for IPsec
- decrypted packets
+	b=EYmhezLjV8b4B+TdT1cWkzlnybPQboN3X3G0A53QGoTZFuCNEubvuWUT3yR0uXO5I
+	 v5CUH4yTfBmgJE9dHJG7vhZYeJM1xAHxSVnAuYPzGOxd4fUIejTGD+QPtdbNQ9PQUg
+	 9+29REXzXqY+7EHw29Y+6rlU6ixWC/TBka9DhRzRniufB2QId+3qdYmsPClGeHBOD7
+	 y6QACXLFxkH2014h+0LcB5Dr2Y0kFWAJxutrPNVcmIyaYrnz4O0bKqkG7AxskC4jda
+	 5eEbeMNx4PDtHdVpvuEw7K7eWAq11DVTRSmfACcrdiQVwiEpNqJ5EamwWL/DBB3utd
+	 SIjB0pQ1KO9MA==
+Subject: Re: [PATCH net-next v2 3/4] net/mlx5e: IPsec, check the eswitch users
+ only in switchdev mode
 From: netdev-bot+sashiko@kernel.org
 To: acassen@corp.free.fr
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
@@ -50,11 +50,11 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  horms@kernel.org, willemb@google.com, cratiu@nvidia.com, jianbol@nvidia.com,
  borisp@nvidia.com, sd@queasysnail.net, netdev@vger.kernel.org,
  linux-rdma@vger.kernel.org
-Date: Mon, 21 Dec 2026 22:19:18 +0000
-Message-ID: <179789155861.3133.7739032575366039442@kernel.org>
-In-Reply-To: <20261217214412.1857499-3-acassen@corp.free.fr>
-References: <20261217214412.1857499-3-acassen@corp.free.fr>
-X-sashiko-severity: Medium
+Date: Mon, 21 Dec 2026 22:19:20 +0000
+Message-ID: <179789156037.3133.9057078884575210600@kernel.org>
+In-Reply-To: <20261217214412.1857499-4-acassen@corp.free.fr>
+References: <20261217214412.1857499-4-acassen@corp.free.fr>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -67,161 +67,75 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Each side retargets the postdecrypt rule under its own
-  condition, and the delete-side check is not synchronized with rule…
-- [Low] Concern: with TC and IPsec RX offload mutually exclusive, the
-  postdecrypt table can never send decrypted packets to chain 0 in this…
+- [Low] The comment in mlx5_eswitch_block_mode()
+  (drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c:4494) says…
 
 --
 
-net/mlx5e: TC, add a table for IPsec decrypted packets
+net/mlx5e: IPsec, check the eswitch users only in switchdev mode
 
-This adds a one-entry NIC RX table at the TC priority. IPsec decrypted
-packets are steered to it instead of directly to the TTC table. Its rule
-points at the chain 0 root table while NIC TC filters are offloaded, and
-at the TTC table otherwise.
+This patch changes rx_get() and tx_get() to pass ipsec->is_uplink_rep as
+the check_users argument to mlx5_eswitch_block_mode(). With this change
+the eswitch user count is checked only in switchdev mode. In NIC mode
+the offload_block counters keep TC and IPsec offload mutually exclusive.
 
 > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-> index b6b81f1335667..9fdaece133d9f 100644
+> index 9fdaece133d9f..7e26758c128b3 100644
 > --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
 > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-
-[ ... ]
-
-> @@ -587,14 +588,16 @@ static int ipsec_miss_create(struct mlx5_core_dev *mdev,
->  }
+> @@ -1138,7 +1138,7 @@ static int rx_get(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
+>  	if (rx->ft.refcnt)
+>  		goto skip;
 >  
->  static struct mlx5_flow_destination
-> -ipsec_rx_decrypted_pkt_def_dest(struct mlx5_ttc_table *ttc, u32 family)
-> +ipsec_rx_decrypted_pkt_def_dest(struct mlx5e_flow_steering *fs,
-> +				struct mlx5_ttc_table *ttc, u32 family)
->  {
->  	struct mlx5_flow_destination dest;
->  
->  	if (!mlx5_ttc_has_esp_flow_group(ttc))
->  		return mlx5_ttc_get_default_dest(ttc, family2tt(family));
->  
-> -	dest.ft = mlx5_get_ttc_flow_table(ttc);
-> +	dest.ft = mlx5e_tc_postdecrypt_get_ft(fs) ?:
-> +		  mlx5_get_ttc_flow_table(ttc);
->  	dest.type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
+> -	err = mlx5_eswitch_block_mode(mdev, true);
+> +	err = mlx5_eswitch_block_mode(mdev, ipsec->is_uplink_rep);
 
 [Severity: Low]
-This isn't a bug, but can the postdecrypt table forward a decrypted packet
-to chain 0 in this commit alone? TC and IPsec RX offload are still mutually
-exclusive here. That seems to leave only the extra lookup per decrypted
-packet.
+This isn't a bug, but does the comment in mlx5_eswitch_block_mode() still
+match its callers after this change?
 
-The commit message says so:
-
-  "Without filter, an IPsec decrypted packet takes one more table lookup.
-  TC offload and IPsec offload are still mutually exclusive."
-
-The last patch in the series ("net/mlx5e: TC, allow filters with IPsec
-tunnel mode packet offload") removes the exclusion for tunnel mode packet
-offload through MLX5_OFFLOAD_COEXIST in accel_ipsec_offload_class(). That
-makes the chain 0 path reachable by the end of the series.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> index 6fff9a16b28ce..cc99d3d9fb7d7 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-
-[ ... ]
-
-> @@ -1310,6 +1395,16 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
->  			rule = ERR_CAST(tc->t);
->  			goto err_ft_get;
->  		}
-> +
-> +		err = mlx5e_tc_postdecrypt_set_dest(tc, tc->t);
-> +		if (err) {
-> +			mlx5_chains_put_table(nic_chains, 0, 1,
-> +					      MLX5E_TC_FT_LEVEL);
-> +			tc->t = NULL;
-> +			mutex_unlock(&tc->t_lock);
-> +			rule = ERR_PTR(err);
-> +			goto err_ft_get;
-> +		}
->  	}
->  	mutex_unlock(&tc->t_lock);
-
-[ ... ]
-
-> @@ -1443,7 +1539,8 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
->  	 */
->  	mutex_lock(&tc->t_lock);
->  	if (!mlx5e_tc_num_filters(priv, MLX5_TC_FLAG(NIC_OFFLOAD)) &&
-> -	    !IS_ERR_OR_NULL(tc->t)) {
-> +	    !IS_ERR_OR_NULL(tc->t) &&
-> +	    !mlx5e_tc_postdecrypt_set_dest(tc, mlx5_get_ttc_flow_table(ttc))) {
->  		mlx5_chains_put_table(mlx5e_nic_chains(tc), 0, 1, MLX5E_TC_FT_LEVEL);
->  		tc->t = NULL;
->  	}
-
-[Severity: Medium]
-Can this leave an offloaded NIC filter in place while the postdecrypt rule
-points back at the TTC table?
-
-mlx5e_tc_num_filters() just returns atomic_read(&tc_ht->nelems). However,
-mlx5e_configure_flower() adds the flow to tc_ht only after
-mlx5e_tc_add_flow() has installed the HW rule:
-
-mlx5e_configure_flower() {
+drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c:mlx5_eswitch_block_mode() {
     ...
-	err = mlx5e_tc_add_flow(priv, f, flags, dev, &flow);
-    ...
-	err = rhashtable_lookup_insert_fast(tc_ht, &flow->node, tc_ht_params);
+	/* Temporary reservations may reuse tables while TC users exist. */
+	if (check_users)
+		err = mlx5_esw_try_lock(esw);
+	else
+		err = mlx5_esw_lock(esw);
     ...
 }
 
-In mlx5e_add_offloaded_nic_rule(), t_lock only covers creating tc->t and
-retargeting postdecrypt. mlx5_add_flow_rules() runs after the unlock.
+Before this patch, the only callers passing false were
+mlx5e_xfrm_add_state() and mlx5e_xfrm_add_policy(). Both are short
+reservations that call mlx5_eswitch_unblock_mode() before they return,
+which fits the comment.
 
-mlx5 sets f->unlocked_driver_cb = true, so flower add and delete can run
-at the same time:
+In NIC mode, rx_get() and the same change in tx_get() now also pass
+false. These are not temporary reservations that reuse existing tables.
+Each is the long-lived num_block_mode reference taken just before
+rx_create()/tx_create() builds new flow tables. The last rx_put() or
+tx_put() releases it after rx_destroy()/tx_destroy().
 
-CPU0 (delete last filter F1)        CPU1 (add F2)
-mlx5e_delete_flower()
-  rhashtable_remove_fast()
-  /* nelems == 0 */
-                                    mlx5e_add_offloaded_nic_rule()
-                                      /* tc->t != NULL, no retarget */
-                                      mutex_unlock(&tc->t_lock)
-                                      mlx5_add_flow_rules()
-mlx5e_tc_del_nic_flow()
-  mutex_lock(&tc->t_lock)
-  mlx5e_tc_num_filters() == 0
-  mlx5e_tc_postdecrypt_set_dest(TTC)
-  tc->t = NULL
-                                    rhashtable_lookup_insert_fast(F2)
+In NIC mode this also replaces the non-blocking mlx5_esw_try_lock() with
+the blocking mlx5_esw_lock(). The comment does not mention that either.
 
-After this, F2 is still offloaded, but decrypted packets skip chain 0. That
-lasts until a later add finds tc->t NULL and retargets again.
+The reason for skipping the check in NIC mode is that the offload_block
+counters already handle TC/IPsec exclusion. That is only in the commit
+message, not in the tree.
 
-Other callers of mlx5e_add_offloaded_nic_rule() can hit a similar case:
-mlx5_tc_rule_insert() for CT entries and mlx5e_tc_rule_offload() for
-post_act. If one of them recreates tc->t after the last flow is gone,
-postdecrypt keeps pointing at an empty chain 0.
+Could the comment in mlx5_eswitch_block_mode() be updated to cover this
+case? Without that, a later reader could switch rx_get()/tx_get() back
+to true, or add new check_users=false callers on the same assumption.
 
-Before this patch, a NULL tc->t while rules existed did no harm. Now this
-unsynchronized count decides where decrypted packets go in the datapath.
+The later patches in this series do not appear to touch the comment or
+these callers.
 
-The final patch in the series lets COEXIST filters run alongside tunnel
-mode packet offload SAs. With that applied, could installed TC filters,
-such as skip_sw drop or redirect rules, silently miss the decrypted inner
-packets? The later patches in the series don't seem to change this.
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217214412.1857499-1-acassen%40corp.free.fr
