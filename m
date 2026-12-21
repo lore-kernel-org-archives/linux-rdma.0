@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885556;
-	b=D6itR+xrFNaeki3w3nGzOiR7RwdOAgtpbUlsDUaCQRu0ajp5iJkFu+VKPdRnosWJ22Gv
-	 v+dSLnL8Us3za7TCdeAYKjYESraJlPg6uoRzh/B5WXmF3qY/5q/MnZ+VS4tHicgVg1VYZ
-	 HMLSwFLodqY5jGBxH2fPwZACAudngJSNyLkXakNpzAEwq6i4x+e6FmevZu4gH4YgomH0r
-	 b8ECcPf3lLZhfVmJSi++JigVK18eFhCavnVVPPZ1V+tGIM5grl+qf94+eBVFYul7Qb2L2
-	 pl2jG35Czskvxt5pcD5/evP6+Hl116BgqQt+g5wP77bAeEgUQvB8Yq8CngZklBB3Hig==
+	t=1797885550;
+	b=KGTXTCNfxLUytT7wM0nM+UmfO5LsRLQaGh33bI+eQRag+tmRvSp5R9v1EnETXOxibBqn
+	 BJkDTlzPe6adcMQRiOoj+pRzTVVryezCmDI/HcAKkI4LWB1ANc0DTnoFl3Q6vq+N0cMrw
+	 VED4OgMsQ08ycEaJWSWmQK7eQ3xG8wlM27mlPe7XjEZlDrawPTC8Cwa6NZTuT+C5bh+8J
+	 ef5P+7YoCJAUwH2HhlKhHBELq6DVA+hUb4niRxe6SjEDfCp8lRzb6HX4jsd/NAwtZodKJ
+	 RO1LL9ZRd5Wmpk+yOs2tEAcyPYCYLmIjq9O09Ji12vmKhau2fZmbyuP5550AkjjBZpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797885550;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9Z4YlY/LHBj8hc/HL4eLxK5Hv/JlsSvmWM7Al31HVKs=;
-	b=HLjjo77XhR2Qsed5LrAlw7DqawuoCPcD5nGNB3f2IL1kFR6cZfP6kjHZzQEwIOA0soGt
-	 fBVS8FJjNBWCo443pax/p+UOEwbH1kUNIxmY+2fgz62TZT6oIkKpd5gg3FdkhJMDxoXG2
-	 1ntmHFxKi9CwdJD+0fzsf/MTFIu/1QMeUZobugGNzp4c3U7vqrsXPVFFXrw21HMsoD8Ba
-	 GW0HWuG051nwNkEz7adNJ0szgI9p9iYOz6tb/QcRQGT0Cg6z389TQrpf6cORrcck3+qYM
-	 7725inD79NaziMtpzKgC/gV25u9N9MNLujJed7TVrUhTkkBKOs/n8+GbMk1/Xp2RpSw==
+	bh=xTEIHSMNK0aSG758Lylo4L/59km84kArA5LsTUWq0SA=;
+	b=WaALXOOSUAh6w0ZpDg2Xa1FOnCTX3RFMCykmU00kXgSOg6atNtD2SHNCWvVG9T247RcK
+	 HQ90Ng7huRYTy/mAmDDd/J3YT8M8K1n8SlLG73Tx9jh7R0juRz7A/JZE78qVULC2spWFQ
+	 PFxjj7sBKu/96lZOsim8EyhkDrWHiSvGzJV4FWZvBKZQfdJlP0t7n2l6ZX+HuY39SMcBV
+	 UKP5Gev9VfOTTc+AH2Wv6Rj//QpwJs3ZQKvq3eCG2A46WNyWEiw2SB0FmXkkC4t7w3cAb
+	 DnDVVMO99B5WsZMmH3e++Hq0Ob7+VA8t4ddyVUou/y1AevDOg8CbHu6wHAqPo2AhqEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guvl2vVl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD22fOVJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E6F606A685;
-	Mon, 21 Dec 2026 20:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAC3606A338;
+	Mon, 21 Dec 2026 20:39:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guvl2vVl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EB861F008B3;
-	Mon, 21 Dec 2026 20:39:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD22fOVJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0ACF1F000D9;
+	Mon, 21 Dec 2026 20:39:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797885556;
-	bh=9Z4YlY/LHBj8hc/HL4eLxK5Hv/JlsSvmWM7Al31HVKs=;
+	s=k20260515; t=1797885549;
+	bh=xTEIHSMNK0aSG758Lylo4L/59km84kArA5LsTUWq0SA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=guvl2vVlj8XNWmIcC8l4slNApqdkaRVS1vJMyxjxXQmbJtaBX3Q+srRpMCFR04MZL
-	 7u7UpdwkW1lfFbTPs39iHgOiIQA+ZldNjZFCawucBvE0mi+2ltSwJQ3EIH9RnW4w1n
-	 YHw2O9LxzQP/Zorlv0/EXAHEwufntm/gYT9vxayzFl0MVFJZFskdPmfhH4Fl+IencJ
-	 ca+Ma2aH9Zh4eefZzvjndUNYDpbB6IT9lXf77C+RAUOO4EkjlSHsrOYUs/I7q9FlZ1
-	 vD0xbwT7MxdXSidxEwPOe8zPyUtz+AXo7xUXBHrM5jj58+z6f8GnxejEkeM1jSKFUH
-	 JqfnKjlAzkunQ==
-Subject:
- Re: [PATCH net-next v3 12/15] net/mlx5e: Receive into AF_XDP memory providers
+	b=oD22fOVJqol9ZjNI387DpHKNdr6w6g13943I/mpL4dmDUVhiz3K+WMWrYG2jDCCiE
+	 C1+7BjqdimTIsqmsqTDRjSHL2nGIBGLNyg91JbX9NJvb2iCZfQ7TFJ9aLOFvbeN5i/
+	 W3FnWowgvLL1csw0jp8SQuCQKPE4NxWVwCWxvL1ceLfb2ypmWoJm5OwFTxC6u6NmO5
+	 OzdDpcX8GATOXswlHALwzmeJ/Zua8IWBT+EwHDAu5TpJa3sZBusemoqZppP5dtbeOy
+	 FG46C/XOt/3jXQWMrdgXD+bBqt0KeHySVr1B/V9q6Kn/Oy/1Gfa4RTFViFvZMa6rLF
+	 mxztN8jf0IkQg==
+Subject: Re: [PATCH net-next v3 07/15] xsk: Receive with explicit chunk return
 From: netdev-bot+sashiko@kernel.org
 To: bjorn@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -60,11 +59,11 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Mon, 21 Dec 2026 20:39:13 +0000
-Message-ID: <179788555318.3133.5729192796412631236@kernel.org>
-In-Reply-To: <20261218133846.1145413-13-bjorn@kernel.org>
-References: <20261218133846.1145413-13-bjorn@kernel.org>
-X-sashiko-severity: High
+Date: Mon, 21 Dec 2026 20:39:06 +0000
+Message-ID: <179788554652.3133.4550513923982764833@kernel.org>
+In-Reply-To: <20261218133846.1145413-8-bjorn@kernel.org>
+References: <20261218133846.1145413-8-bjorn@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -77,10 +76,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -88,142 +87,204 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] net/mlx5e: devlink eswitch switchdev change causes xsk_mp UAF on
-  unbind
-- [Medium] Once an AF_XDP memory provider is bound to an mlx5 striding
-  RQ, nothing stops the user from turning on PTP RX, TX port timestamps…
+- [Medium] xsk: holding RTNL across synchronize_net() in xsk_mp_release()
+- [Medium] net: missing release barrier publishing rxq->napi in
+  netif_queue_set_napi()
+- [Low] The patch adds a lockless RCU reader of netdev_rx_queue.napi in
+  xsk_mp_wakeup().
 
 --
 
-net/mlx5e: Receive into AF_XDP memory providers
+xsk: Receive with explicit chunk return
 
-This lets mlx5 striding RQs that have an XDP program take AF_XDP memory
-providers, and it allows queue restarts while an XDP program is attached.
-It refuses with -EBUSY two changes while a provider is bound: leaving the
-striding RQ, and growing the RQs of a down device. It also closes a
-refused new channel in mlx5e_queue_mem_free() under state_lock.
+This patch lets UMEM registration accept XDP_UMEM_EXPLICIT_RETURN for
+aligned, page-sized chunks with no headroom. Binding a socket with such
+a UMEM installs the memory provider on the queue. Only the first socket
+with an RX ring receives, and wakeups schedule the queue NAPI through
+rxq->napi without the instance lock.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> index 23e4f440e9651..e3d751c19d4d3 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> diff --git a/include/net/netdev_rx_queue.h b/include/net/netdev_rx_queue.h
+> index 9415a94d333dd..c5cc9d10f0c2d 100644
+> --- a/include/net/netdev_rx_queue.h
+> +++ b/include/net/netdev_rx_queue.h
+> @@ -28,6 +28,11 @@ struct netdev_rx_queue {
+>  #ifdef CONFIG_XDP_SOCKETS
+>  	struct xsk_buff_pool            *pool;
+>  #endif
+> +	/* Readers without the instance lock, such as AF_XDP wakeups, use
+> +	 * READ_ONCE() under RCU. Drivers clear it before netif_napi_del(),
+> +	 * and wait for a grace period before they free the NAPI, as they
+> +	 * already must for napi_by_id(), so the NAPI stays valid for them.
+> +	 */
+
+[Severity: Low]
+Does every driver with queue_mgmt_ops follow this rule? The commit
+message says the same thing:
+
+  "Drivers clear it before netif_napi_del() and free the NAPI only after
+  a grace period, as napi_by_id() already needs."
+
+In queue reset modes 2 and 3, netdevsim seems to do it the other way
+around:
+
+drivers/net/netdevsim/netdev.c:nsim_queue_start() {
+    ...
+	if (ns->rq_reset_mode == 2) {
+		netif_napi_del_locked(&ns->rq[idx]->napi);
+		netif_napi_add_config_locked(dev, &qmem->rq->napi, nsim_poll,
+					     idx);
+	} else if (ns->rq_reset_mode == 3) {
+		netif_napi_add_config_locked(dev, &qmem->rq->napi, nsim_poll,
+					     idx);
+		netif_napi_del_locked(&ns->rq[idx]->napi);
+	}
+
+	ns->rq[idx] = qmem->rq;
+	netif_queue_set_napi(dev, idx, NETDEV_QUEUE_TYPE_RX, &ns->rq[idx]->napi);
+    ...
+}
+
+nsim_queue_stop() never clears rxq->napi. That means the old NAPI is
+deleted while rxq->napi still points at it. The grace period inside
+netif_napi_del_locked() then ends before the pointer is replaced.
+
+After that, nsim_queue_mem_free()->nsim_queue_free() frees the old rq,
+including its embedded NAPI, with no further grace period. A lockless
+reader such as xsk_mp_wakeup() could load rxq->napi between the delete
+and netif_queue_set_napi(). Its napi_schedule() would then run on freed
+memory.
+
+This doesn't look reachable today. xsk_mp_bind() requires
+NETDEV_XDP_ACT_REDIRECT, and netdevsim only advertises
+NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_HW_OFFLOAD. The drivers that can
+bind the provider (bnxt, gve, mlx5, fbnic) appear to follow the rule.
+
+Could the comment and the commit message say which drivers the rule
+covers? Alternatively, netdevsim could clear rxq->napi in
+nsim_queue_stop() before the old NAPI is deleted and freed.
+
+>  	struct napi_struct		*napi;
+>  	struct netdev_queue_config	qcfg;
+>  	struct pp_memory_provider_params mp_params;
 
 [ ... ]
 
-> @@ -5950,10 +6002,9 @@ static int mlx5e_queue_mem_alloc(struct net_device *dev,
->  
->  	if (MLX5E_GET_PFLAG(&chs->params, MLX5E_PFLAG_TX_PORT_TS) ||
->  	    chs->params.ptp_rx   ||
-> -	    chs->params.xdp_prog ||
->  	    priv->htb) {
->  		netdev_err(priv->netdev,
-> -			   "Cloning channels with Port/rx PTP, XDP or HTB is not supported\n");
-> +			   "Cloning channels with Port/rx PTP or HTB is not supported\n");
->  		err = -EOPNOTSUPP;
->  		goto unlock;
+> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+> --- a/net/xdp/xsk.c
+> +++ b/net/xdp/xsk.c
+> @@ -1645,6 +1660,29 @@ static void xsk_delete_from_maps(struct xdp_sock *xs)
 >  	}
-
-[Severity: High]
-The commit message says a devlink eswitch mode change bypasses the
-new checks and leaves the queue on system pages that the socket
-drops. Is that the whole story when the provider is bound on a queue
-other than 0?
-
-mlx5_devlink_eswitch_mode_set() does not look at dev_has_xsk_mp(), so
-a switch to switchdev goes through esw_offloads_start() ->
-mlx5e_vport_uplink_rep_load() -> mlx5e_netdev_change_profile(). The
-uplink rep profile then runs mlx5e_build_rep_params(), which sets
-params->num_channels to MLX5E_REP_PARAMS_DEF_NUM_CHANNELS. After that,
-mlx5e_attach_netdev() -> mlx5e_num_channels_changed() shrinks
-real_num_rx_queues to 1.
-
-Nothing touches dev->_rx[q].mp_params for q >= 1 along the way, so
-mp_priv still points at the struct xsk_mp. Because dev_has_xsk_mp()
-only scans up to real_num_rx_queues, it now returns false. The XDP
-detach and cyclic RQ guards from this patch therefore stop applying
-as well.
-
-When the AF_XDP socket is then closed:
-
-xsk_mp_unbind()
-  netif_mp_close_rxq()  <- WARN_ON_ONCE(rxq_idx >= real_num_rx_queues)
-  netif_close()
-  xsk_mp_detach()
-    xsk_mp_put()
-      xsk_mp_free()
-
-netif_mp_close_rxq() returns -EINVAL before it clears mp_params, but
-xsk_mp_unbind() frees the struct xsk_mp anyway. That leaves
-dev->_rx[q].mp_params.mp_priv dangling.
-
-real_num_rx_queues can later grow back above q, for example through
-ethtool -L or a switch back to legacy mode. Opening queue q with an
-XDP program then reaches page_pool_create() -> xsk_mp_init() with the
-freed mp_priv. Unregistering the netdev reaches
-dev_memory_provider_uninstall() -> xsk_mp_uninstall() ->
-xsk_mp_stop() on the same freed object. Either path is a
-use-after-free.
-
-This needs CAP_NET_ADMIN, but it is a deterministic sequence of
-ordinary admin commands. The result is heap corruption, not just
-dropped packets.
-
-Should mlx5_devlink_eswitch_mode_set() refuse with -EBUSY while a
-provider is bound, the way the other paths in this patch do? Or should
-the core keep the provider from outliving its socket when
-netif_mp_close_rxq() fails on a queue that is now out of range? In
-either case, the commit message's description of the eswitch case
-would need updating.
+>  }
+>  
+> +/* The pool, and with it the provider, may outlive the socket, see
+> + * xp_put_pool()
+> + */
+> +static void xsk_mp_release(struct xdp_sock *xs)
+> +{
+> +	struct xsk_buff_pool *pool = READ_ONCE(xs->pool);
+> +	struct net_device *dev;
+> +
+> +	/* Only a socket with an RX ring may be the receiver */
+> +	if (!xs->rx || !pool || !READ_ONCE(pool->mp))
+> +		return;
+> +
+> +	rtnl_lock();
+> +	dev = pool->netdev;
+> +	if (dev) {
+> +		netdev_lock_ops(dev);
+> +		if (pool->mp)
+> +			xsk_mp_del_sock(pool->mp, xs);
+> +		netdev_unlock_ops(dev);
+> +	}
+> +	rtnl_unlock();
+> +}
+> +
+>  static int xsk_release(struct socket *sock)
+>  {
+>  	struct sock *sk = sock->sk;
 
 [Severity: Medium]
-This check runs on bind, and it also runs on the restart that removes the
-provider when the AF_XDP socket is closed. What happens if PTP RX, TX port
-timestamps or HTB offload is turned on after the bind?
+Is WRITE_ONCE() enough here, now that rxq->napi has a lockless reader
+that dereferences it?
 
-The new mlx5e_xsk_mp_busy() guard is used only in
-set_pflag_rx_striding_rq() and mlx5e_xsk_mp_rq_grows(). I don't see a
-similar check in mlx5e_hwstamp_config_ptp_rx(), set_pflag_tx_port_ts() or
-the HTB setup path. So it looks like these features can be enabled while a
-provider is bound.
+xsk_mp_wakeup() loads rxq->napi with READ_ONCE() under
+rcu_read_lock() and passes it straight to napi_schedule(). That reads
+and updates napi->state and links napi->poll_list into the per-CPU
+poll list.
 
-If the socket is closed after that, the unbind goes through:
+The comment added to struct netdev_rx_queue says when the NAPI may be
+freed. It does not say what orders the NAPI's initialization before
+the pointer becomes visible. WRITE_ONCE() only keeps the compiler from
+tearing the store; it does not order earlier stores before it.
 
-xsk_mp_unbind()
-  netif_mp_close_rxq()
-    __netif_mp_close_rxq()
-      netdev_rx_queue_reconfig()
-        mlx5e_queue_mem_alloc()  <- returns -EOPNOTSUPP
+netif_napi_add_weight_locked() sets NAPI_STATE_SCHED,
+NAPI_STATE_NPSVC and NAPI_STATE_DISABLED with plain set_bit(). The
+release in list_add_rcu() inside netif_napi_dev_list_add() orders
+those stores before the dev->napi_list update. It does not order them
+before a later store to rxq->napi.
 
-__netif_mp_close_rxq() treats only -ENETDOWN as benign:
+Drivers then publish the NAPI with netif_queue_set_napi(), some of
+them before napi_enable(), as bnxt_init_one_rx_ring() does. On arm64,
+powerpc or riscv a waker could see the new pointer while napi->state
+still reads stale, which is zero for a freshly allocated NAPI.
+napi_schedule_prep() would then succeed and queue a NAPI that is not
+set up yet.
 
-	err = netdev_rx_queue_reconfig(dev, rxq_idx, &qcfg[0], &qcfg[1]);
-	if (err == -ENETDOWN)
-		return 0;
-	WARN_ON(err);
-	return err;
+A similar question applies to driver state set just before the
+publish. One example is MLX5E_RQ_STATE_ENABLED, set in
+mlx5e_activate_rq() just before mlx5e_activate_channel() calls
+netif_queue_set_napi(). If a wakeup schedules the NAPI before that bit
+is visible, can the refill it asked for be lost?
 
-xsk_mp_unbind() then takes the whole interface down:
+The window is narrow and needs CAP_NET_ADMIN to set up. Still, this
+patch is what turns the pointer into a lockless publication.
 
-	if (READ_ONCE(mp->rxq) &&
-	    netif_mp_close_rxq(pool->netdev, pool->queue_id, &p))
-		netif_close(pool->netdev);
+Would smp_store_release() in netif_queue_set_napi() be enough here,
+pairing with the address dependency after the READ_ONCE() in
+xsk_mp_wakeup()? Alternatively, rxq->napi could become __rcu, using
+rcu_assign_pointer() and rcu_dereference(), though that touches every
+reader of the field. Either way, could the comment in struct
+netdev_rx_queue state the ordering rule too?
 
-Can a CAP_NET_ADMIN user trigger a WARN and a forced netif_close() this
-way? Two examples would be SIOCSHWTSTAMP enabling PTP RX, or "ethtool
---set-priv-flags tx_port_ts on", run between the bind and closing the
-socket.
+[Severity: Medium]
+Does this need to wait out the grace period with RTNL and the instance
+lock held?
 
-The commit message says:
+xsk_mp_release() takes rtnl_lock() and netdev_lock_ops(dev) and then
+calls xsk_mp_del_sock(). That function clears mp->xs and calls
+synchronize_net(). With RTNL held, synchronize_net() takes the
+expedited path:
 
-    Binds fail with -EOPNOTSUPP while PTP RX, TX port timestamps or HTB
-    offload is on.
+net/core/dev.c:synchronize_net() {
+	might_sleep();
+	if (from_cleanup_net() || rtnl_is_locked())
+		synchronize_rcu_expedited();
+	else
+		synchronize_rcu();
+}
 
-It does not say what happens when these features are enabled after the
-bind. The v3 changelog also notes that the AF_XDP-only PTP, TX port
-timestamp and HTB checks were dropped.
+So every close of a receiving socket on an explicit-return UMEM sends
+expedited grace period IPIs to all CPUs. Meanwhile every other RTNL
+user on the host, and every ops-locked operation on this device, waits.
 
-Should enabling these features also be refused through
-mlx5e_xsk_mp_busy() while a provider is bound?
+Right after the locks are dropped, xsk_release() calls
+xsk_unbind_dev(), which calls synchronize_net() again. Each close
+therefore pays for two grace periods back to back.
+
+An application with one socket per queue pays this once per queue on
+exit, serialized on RTNL. With 64 or 128 queues the stall adds up.
+Before this patch, xsk_release() never took RTNL and waited for a
+single normal grace period.
+
+Once mp->xs is NULL, mp->rx_taken stays set, so xsk_mp_add_sock() can
+never install another receiver. Could xsk_mp_del_sock() only clear
+mp->xs under the locks? The wait could then be left to the
+synchronize_net() in xsk_unbind_dev(), which runs after that store and
+before xskq_destroy(xs->rx).
+
+Two cases would still need checking. A socket that the netdev notifier
+already unbound may skip that grace period. And mp->owed = 0 belongs
+to the queue owner. Is mp->owed read at all once mp->xs is NULL?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218133846.1145413-1-bjorn%40kernel.org
