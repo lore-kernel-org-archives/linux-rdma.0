@@ -1,95 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.55
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797836716;
-	b=3fD2dLHFayvBzCAGtdyNNtaPRpeVFS6ri2lk8Z4v/sbxd3GBrFQPsk2QxbvHZgm+bUB0
-	 fEmSeJZebux6to+bJ14JyZbNVE6h5lltlZ0uutxs/Og7iCk14PJMlSSSYeVlGnqbAsMMC
-	 hwa/PuwcZzhAA3s3M7NVlj44KDwvSwsCxcLdyRtI5hrouAUDu0LjYOJDEZFSFYQ2tMrdE
-	 /G856a1mYBTbQV+Rh9l6nT1v8tLy7/4dP4IU+qIX40QeHwZ35TWVdGJHudH3FBor8eWkr
-	 UOZYRrK0HwkGK1fj6Jwu8b60EqmBpSvKXgxxAxFrDV5qXXQHJzc/gXyJLNOYV7/qOKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797836716;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PLBAhDtlPiXDeo0AituM74EqqbtdHp5juqYW3iDu1ko=;
-	b=YjWcz8boG+wW+zdaVVAgkW97pr2srvWRP1NZSTktLeV3d6DtSvxGp9LHizLg0cG5aa90
-	 wdDXhOG6jPae6BVadVwCzb8k5AVql0Ct/xu2YeE1w9wuwR5G8DuaWCx/fcEs66blruH0Q
-	 RfIgACt1/0PHWHoGZuGKE/59I1VBoEl5l8mDKwf4/2GEeKHXIxJk49SQXsBwq7nk6ZE4U
-	 1fwEwc873e0Ihn3BJjCe6/zIsaFk6nO8TJSPk998KqVKzjsEeNg2GyW2GTWx+S4+cIP2R
-	 6Dhor8142fNHIb0aO5VbOeBarPjEvkiQAxev6HPdKgOe6GY6z46uqL+E5NMS3xS1IsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ua+XvAeE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.55
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010055.outbound.protection.outlook.com [52.101.85.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797837543;
+	b=iJq0Bjvf1qogeAl7pCIgGimxJj3118UPYD+JDy46sq0wbyCJZ6lm4CL4z+pKGkWINfLA
+	 Dl8Bje3Us0/V8SxShFzuX8DjWG2bHihqit01GgpgdrAV0G9elF6hMmP6CBu4TWX0gy68e
+	 H9NfT5rjf6eYwoFY0nbU7I7xzVfZzkc08JLELgX1zfvE5Iw3XY7H7ITqqpsvgupkCF8+7
+	 RaKQdLHVu8StG4/1spUso7qNDCIwyBQ+zkaYOu04iLS8e9SMEaYmJuhTSQF6v56/kKggF
+	 QSxhRUQjAPNR9XjRQM1BxcvJomak2D7k09KnXlkYbrvLIUbgGNFs3NRWtq/qZRr4pKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797837543;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Gg5rMzk/q8maqogXQd+Tat7zoOquYRZ85LX+qOpb8nI=;
+	b=bt2QFItEnJPEqO9KriYk5PmrAGiC97rKJtZYEo/pqYZPsFd77hDLArkIykx22f9YLunD
+	 IAuY6qJjAJT8wB6KrS+n+7mm6HCzNC4qLB5fkI1GDGgMaVW8M/Xq9hVTGsQ+ivHwB/frz
+	 MHN+2+8PzcTvhlF3T7Er3cHXbpdQWdIixDbzriE7pIc93so7kg+zA8wGDyecRl6YXovFS
+	 jOvm0/xhlIzY6WJwhH0PWa+0XJxxA6apRC6mcCnt2zAi+4oynYrAqZ5PKVDg2E+Hmp33g
+	 4k74/edufGZlX+0DxI3B+xxvGxjJNXZ0RV0+F00L99+0hDDrrD60GxATLkufTEqSIpg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QIFWAEVH;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74865606A333;
-	Mon, 21 Dec 2026 07:05:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74865606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4BB606A31A;
+	Mon, 21 Dec 2026 07:19:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4BB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ua+XvAeE
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eORS/XIxw9GJGTw7kP7HLoRXo11Vrahg5eAOxBkAmu/5yUu00BkjD3SPPDxftTQAQ/VBeTtjIkK9hwRqHKx07ttPp0rc4NS3bkNFUDkjp5cXtq2VMr/fCP2vKaU8cAKBzjLhQCiRSo18KnbF2aDaZpowkORSGE8nZmSr5B2yk8hbwFRnz4hRzj4M1HlHMuNFT+p/EOcgGG7V/yWx902AG+WYJVHW6s9mwumK4olP3K9KuBybIDAfgRe5/+ZirdIgXwBwj/beVRAr771ruOiiVnIuJD6xUOAGKXYC4lKIQ11Sicffw9xsthS1Yt08fxSnz6aLoMLA895x0pzEdoyXsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PLBAhDtlPiXDeo0AituM74EqqbtdHp5juqYW3iDu1ko=;
- b=bOKgSlLrpZ/PTdGqDC6KYoZwjnBlA+WTY0MSlXL0G1rybiWvJjTHGSk66uQMOFSRhPtgTzTHKdXfVqhH5Q7ZNzcE6KjIzmbDGtgcQ8KSrGLRcSyKhEZk6N2tqusGogYvA2y5oYXiaqB+S1p197ztq3XIfJ5fOIbeT6iIIEHXwa/agBYc7gGuLbcOoP+9WYhBB3QWJS0/X7yiP4a48VtOOQim3OWiYSuYTgmGKXwKDMJiaGUkifuUvmPYaD9hU1tsQzkhMwtjAfqyzuVtodRsefkiKxOkvvzzzpmjl7OPt5miIh9J5boIIBs4NE8W3LDY9B8xuh1GBm2gB8VO+sFEog==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PLBAhDtlPiXDeo0AituM74EqqbtdHp5juqYW3iDu1ko=;
- b=ua+XvAeEGSc5iY5vQbNWfuHupqj2owVb24XJ/3WqVw5qS0D7NlFeyz0vpLMTyMGlav1wUDilFDAHVgOQjyY4IfO1AaPsEs1pUI9BI9DcLkx9OY4cC9GqGBPZ3PYBcE29tx8Yrk+ui/3JOoDZxx7tqyXWUhm4GBrREScYbVkPMZ4=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DS2PR12MB285917.namprd12.prod.outlook.com (2603:10b6:8:401::20)
- by PH7PR12MB7380.namprd12.prod.outlook.com (2603:10b6:510:20f::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 07:05:12 +0000
-Received: from DS2PR12MB285917.namprd12.prod.outlook.com
- ([fe80::d806:374a:b7:10d9]) by DS2PR12MB285917.namprd12.prod.outlook.com
- ([fe80::d806:374a:b7:10d9%4]) with mapi id 15.21.0731.005; Mon, 21 Dec 2026
- 07:05:11 +0000
-Message-ID: <434cb045-ebb1-fbe8-62b7-5a0260f5ac4a@amd.com>
-Date: Mon, 21 Dec 2026 12:35:04 +0530
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.2.0
-Subject: Re: [for-next v1 1/1] RDMA/umem: Fix pinned_vm accounting when the
- IOVA page offset differs
-Content-Language: en-US
-To: Leon Romanovsky <leon@kernel.org>
-Cc: jgg@ziepe.ca, nikhil.agarwal@amd.com, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
- <20261220092814.GA21659@unreal>
-From: Abhijit Gangurde <abhijit.gangurde@amd.com>
-In-Reply-To: <20261220092814.GA21659@unreal>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA0PR01CA0082.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:ae::12) To DS2PR12MB285917.namprd12.prod.outlook.com
- (2603:10b6:8:401::20)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QIFWAEVH
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50OVx653984;
+	Mon, 21 Dec 2026 07:18:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Gg5rMz
+	k/q8maqogXQd+Tat7zoOquYRZ85LX+qOpb8nI=; b=QIFWAEVH5050C9pDxOS2Rr
+	aV1WFfnwP/bKdZl7/5IHOyjCIdhz2JsuuqfnJt02YtwOBWrOe9Oaoneo8u64M946
+	GO577hRxbKBMuI1HvyEXfX0bZr0bdm7j3S01jRsoh5EHQNeEa+l8WCxREeq2kiVT
+	KS3vfujo5jZSc15r6QTjGkQWNYJvn7PXpB+7ixlyzTrYN48GyFnoX3nGtRNGGK62
+	NlnVEowJAitdI4Gb+vAk0bBouzTCZXmqaOKWY/9WaOHpbWfLBXitV8fhABztWqOO
+	/rqqj9an+0Cunyadykoyk1OvaBjQZaIPu/kt2/gqbkCa03kJzqUKY+PYRuZ0sFZA
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp4yh7y-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 07:18:53 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4aUon2882548;
+	Mon, 21 Dec 2026 07:18:52 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xybjes-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 07:18:52 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL7Htf126280478
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 07:17:56 GMT
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5AC7158059;
+	Mon, 21 Dec 2026 07:18:50 +0000 (GMT)
+Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6973D5805F;
+	Mon, 21 Dec 2026 07:18:44 +0000 (GMT)
+Received: from [9.123.8.4] (unknown [9.123.8.4])
+	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 07:18:44 +0000 (GMT)
+Message-ID: <1bcd9208-ace2-412e-9e22-9812b0ae2cdf@linux.ibm.com>
+Date: Mon, 21 Dec 2026 12:48:42 +0530
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -99,135 +86,93 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PR12MB285917:EE_|PH7PR12MB7380:EE_
-X-MS-Office365-Filtering-Correlation-Id: c271459d-a90b-4e83-38a2-08df5f30c104
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|6133799003|5023799004|56012099006|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	7+QYN8QFyaOygGlcOkygOgrQGcMboTVtVQJ5wQOUyPQYevoQuywCfbXT5o+71fjQh9YJd2z83mCW6tb8EX9a9+6XrSW3oqTGYXIboRDm/K6V/RPxnYGtOVSQ50B9rPK8oXap8kaTd8jm49DLV2oWPvnSDqcqksMnWbpjaqv6xTU6+pmh2kVUMZOZBTWzRldklJ4K7IaITUGWLMDbh9mUIl9l3xxe0vrD1jysB3gtM7k2MuWc9vqKonU+IiVeqySBoko9D1OecTTkTRCyPuNWXLaS8TJSn5f0m9v5r+AR6E+HHFajOnUdGWN23tLX0XC5S8EuqnOo1ND4ZSfimwDe6WZD4zw5DR2fxdUdd+wWYr0Ul9p3EffW6pC4nw552ZPUyVGOWKMOW3D/TmkFJBpDtBQDEdKSY821E0Hj+WKNLN0wAdNAeAl/Mvhd9paQlPY7C1xbKWmhXcajXE8VBh6tMJdhBIe3JHetXhBWrEC9Y5Tsf8/djyCqae5RXf0H6yv6IWUl+3LFj55nNaxI+nflWvhqPDVcqgk0rW9hd5U1iAMxyHr1Me57LJYAXDABhJo16n1pXxSDM2HDdrkwx4h29Gr+S8xjG0dapX927n9W/UbPqk/cz0eyhbqDmxYg/dWViuY7EWsdKtDzuR+MeqRQJERDUbWtcZiMCBVPydjmlpE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS2PR12MB285917.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(6133799003)(5023799004)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cEt2L3JFQms3MXNleGIrK25QWHJ3UU1YcStjdFV2TG1uTC9lVlJIMUd4YjRG?=
- =?utf-8?B?cWNaNHF1VnhIUlJtZFJhaWNxVC8raDByYllKVmVSWFVvalNCUkpENkZna1NO?=
- =?utf-8?B?cWNyRWt6d2lPbllXcloyOFJ6Q2pYcGpoR005N25Fa2paNXVoQWJNbkdYOEIw?=
- =?utf-8?B?eDBFeDNuSmhsMVBPQThvRks3OUJhcDRrRUh6WWhyR250SjJZVkxtZ1Y3Tlp1?=
- =?utf-8?B?dGx2K3hNV1FFc0krUDVqbWZaSXRoMTQ3QmppcXJMQlREcHRhZDJIQ1lsOWhZ?=
- =?utf-8?B?K2x0UHBWa0pFd1doRVo5SXlSdVFZc2dCN0gvYUlFRDlmZWdEc051Y2Vldy9L?=
- =?utf-8?B?NlhMRnNTNmRsV1lxZzJjOXJDNTFXeUNDMGxLcFRJTk1BaCtJaHd6eTk2Tk5I?=
- =?utf-8?B?SS9rUHVDc3hvZjRRcVFOTlpUMGI2NnZ1b1JMTFptZkNpQ0VqZUFGVWh6SnhT?=
- =?utf-8?B?cllZeGR0djhvaHRPamZudWRFWkt2VFc2TGxSdDBkU1ZlT2ZJVW9hdlNLdW5y?=
- =?utf-8?B?WExNTHY2MURIcUJncGxhSTNLc0RyZlRFQ3ZGbjNhQ09MUmpKeUlzVTM1V3Nx?=
- =?utf-8?B?SDNZRDZpYUVuNDlyZ2hwMDdYbVpYTmpDeHdSQ2k1V0M4VjR6cmtMa1BEUFRO?=
- =?utf-8?B?em84bE1uOXhTajgvSExmVkNvdVR0TTQ4SVdycURKVGRlWEI1YVhpVGsvam9t?=
- =?utf-8?B?VW5sdEowdjZlcFprNm5lMDJkYXBIU3duSWpubi91emYyLzQrR3M0UU82cWNk?=
- =?utf-8?B?T3VHQ3R4STZQL3NVQWhpdTlQdnArRktkQW9KNlNSSGdjMGJrMmtjd1pNQ0U3?=
- =?utf-8?B?MWlTN01aVG1EVXZHQVpwb2FNZVlHZlZ0WDA4M280bUkycnVxZ3JCUno4dFRP?=
- =?utf-8?B?alh3SVdlREgwOWR0aW9yTTVYbnVTNmlpU2JVS3I0cEZtUmI2SldtNzVadmJu?=
- =?utf-8?B?SVVrSzRwNXJQNW9yaTBaYTh2NUhyb1BQQnFkTXB0TmxScEtic2U5M05vUTE2?=
- =?utf-8?B?eUlsZHBoVzg0aGwrOGtUdVQ5aThsQUN4Ry9MUnRoc1VqSTA3bFNWYVU0dGM4?=
- =?utf-8?B?OWF5TDlnSzR3bjdFbWd0NURpa0JzaHFkWGpzVG0xOVB2bDlBOVo0eS9xSmJZ?=
- =?utf-8?B?cFhGaCtXeFFDWEVqSXlZaTQzOXNSbmhBWmc3RmRjcFZ4VnlKcnkrTWRYVTlP?=
- =?utf-8?B?eG4wZytadFlGU0FMQ0pZR2ZNa1duZnJvT1ZlYVE5dW9razltd3Vla3JkeW1W?=
- =?utf-8?B?QjRUNXJyU3lyZDNVaWdtN1p4ellwMktNTGdrR2JKUFh1dDUzdk5HSldESTF5?=
- =?utf-8?B?K2tLWVJUWWkwdStYaE83eGFkeDc0TTh5SUxJaU1wREY5VSt0eUpsanFEbmRk?=
- =?utf-8?B?eHYzR3hSZWlmNlFxT05sZWdDKzZ6T3V5eEpOcDFBOUVpRFZWRnlnS1BXdmp4?=
- =?utf-8?B?dy9DVEtuU1RnSFFDRDcrY0Fqb2VFNUpHdTNRZWxod1gwUWhwM28vTHR6S1Jk?=
- =?utf-8?B?dlc3RWVyREF2ZGFleldUL0lMMXYzVlY2cDdjQW5ncndDSFUxUVVsTnQwRloz?=
- =?utf-8?B?Slg3VVhkR1NZL2Y2M1RhazFVWGl3am9EdDVsR0FOU2dHTlh1ODlLa0ZmeElQ?=
- =?utf-8?B?TktReGtKUmxmMU16b3p2SzhNejB3VmNTL0hLZTNySXB4NFRyQUR6MldnRTdW?=
- =?utf-8?B?MnpOUW5ZK3ZzbVlUZ3F3cjRZMXdMMkgxZ3RNcXl0RGVtRWpBTzVSVEJxVlpy?=
- =?utf-8?B?cHp1R3ZGRVpFM2l3bFc0bWtXbDkzc1dSWVU3bUg3VTNYRzFpYXF4SkZJRGFB?=
- =?utf-8?B?dStWTFYvNWpHWHZ2SDNuMC81b1pja0szWTVVWnhFMXUrQm5XekVVK0xtZFRJ?=
- =?utf-8?B?L0NtK2g3NjkzS2hOUTBEaDJTTGhiR1hjTkMyYzNzUS9YTkZxSjh5WnAvNm9k?=
- =?utf-8?B?Q29DK1kyVGJKQTNzb284TlBSblZERVBKVVBTbEcvbldLcklCenpoWG1YR2px?=
- =?utf-8?B?Ym9vNUo3SlU4Z1habEZyNEh1ZWxoQ1BlWjhwZzdqN2hFZTJON2RQLzExNXdy?=
- =?utf-8?B?Y2xaQUZ1TkJHVDVFZFNOMDdiMnk2WFFnYUlZTk8vT1lEVXozU2pJaVh0TFlY?=
- =?utf-8?B?cVg1dVk5MGZ3VFFTc3NMR3NVVC9jeVp0eUh0ajNwS2VpbmVzbVVXbG9Fckl1?=
- =?utf-8?B?bUQzVzlOZ0dBVXk3c3htTUhOK05xT0hkVDBmQWwwSldqM28zTUsrQ1dBOHpi?=
- =?utf-8?B?Uzh6L1M4elJGL3NJRTliNFhtdXlFMlpobXFZcGh1dVhyTEdMaXA3ODZtS3JL?=
- =?utf-8?B?TG0xZmx2eC9DUzJxdC9vTU5XSTlMai9wdExucXhKcGgvd0Y5Y2oyZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c271459d-a90b-4e83-38a2-08df5f30c104
-X-MS-Exchange-CrossTenant-AuthSource: DS2PR12MB285917.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 07:05:11.4363
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZUdQ52w5AntiB4VT5sUSRZSTOZZcGMiSkqOFR9uhyByQO0/ymolAwRMTvRhuZu2cFU/8ITT3g+UDgGL2cXYFcQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7380
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net/smc: validate smc_diag_req length before
+ reading diag_ext
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+        pabeni@redhat.com, alibuda@linux.alibaba.com,
+        dust.li@linux.alibaba.com, sidraya@linux.ibm.com,
+        hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+        tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org
+References: <20261120113708.3950966-1-mjambigi@linux.ibm.com>
+ <20261217165951.3da812f7@kernel.org>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <20261217165951.3da812f7@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXzzrACWyR4RKH
+ NlKoH4UKS9ZHbagNvj6OJeaT+yN9Tlo6e4Vdh/0bcZbDpFz9AWYmjPIZtWDQKpCaggrh5zlcerp
+ hYFut0bNqZcAlhnlBhPt3z6M8zVtMk4=
+X-Proofpoint-GUID: _fkUWu-4NtvI1I5wOScKYXyGg_FTL-E_
+X-Proofpoint-ORIG-GUID: fuvKGdoEP-f7_-uTVw_Nbi6HleYXazME
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b28d2de cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=BCVp5HZkJyts_Nf5aswA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX/ETTU7q+cpy6
+ 5zTBTOBbGonDyhRfqVokBD8tB3KaeBNqddu6KmlBpfU1aCj+o0BNvjA3vN+FlB5ILXWSnhAd+rm
+ gCmg1ae0aSA5Mm+khmUnpdSmHuKcVA4O62v7E3fFlSyUrpqVcn1u3WXkxXym7wudqQi8opo/nZ+
+ 8URkh9q5pNAyUh5eIkyhtOmBj7pC3kizFeqso4NR03gFM+P/1QPMBlOzCD2+XLWAoKJAMqZOhxY
+ 2JvfYQJ9/KdONBHE/IgtVM7hiJH+IonG/gSEgM5Q4O+/GYSFeNWQomlCTIUiZm0PmTDHURl4aQY
+ n2pwxYQJnC4IW+GC29nE4LL0o/sM+40KsXneapf+XJ7SXdiZg8mGfjAcHR1kk4jksesQI1NxuW5
+ DLgTMctynVp5VwPhmWaXQKb7ryVE9jLXZvi5qZ1ided09JgE88GqK5EQRp1LfG1yWwzaGLjGWOD
+ T7Mg+IsccX1wzt79rng==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210019
 
 
-On 12/20/26 14:58, Leon Romanovsky wrote:
-> On Wed, Dec 16, 2026 at 01:54:53PM +0530, Abhijit Gangurde wrote:
->> __ib_umem_get_va() adds the number of pages it pins to mm->pinned_vm and
->> ib_umem_release() subtracts it again. Both take the number from
->> ib_umem_num_pages(), which is computed from umem->iova.
+
+On 18/12/26 6:29 am, Jakub Kicinski wrote:
+> On Fri, 20 Nov 2026 12:37:08 +0100 Mahanta Jambigi wrote:
+>> __sock_diag_cmd() only validates nlmsg_len against sizeof(struct
+>> sock_diag_req) (2 bytes). smc_diag_handler_dump() schedules a dump
+>> without a further check, so the dump path reads diag_ext at offset 3 of
+>> struct smc_diag_req from uninitialised skb tailroom. Add the missing
+>> nlmsg_len guard, matching every other sock_diag handler.
 >>
->> umem->iova starts out as the user address, but ib_umem_find_best_pgsz()
->> replaces it with the IOVA the driver asks for, and does so before it can
->> fail.
-> I recall that we decided to set the IOVA there.
->
->> When that IOVA has a different offset into the page than the user
->> address, the range spans a different number of pages, and the number
->> subtracted at release is not the number that was added.
->>
->> Drivers that need a user buffer to start on a page boundary ask for an
->> IOVA of 0, for example mana_ib_create_queue() and bnxt_re_setup_sginfo().
->> With 4K pages, a buffer of 0x1000 bytes at an address ending in 0x800
->> pins two pages. ib_umem_find_best_pgsz() sets the IOVA to 0 and returns
->> 0, the driver releases the umem, and one page is subtracted. Every such
->> call leaves one page in pinned_vm until the mm is destroyed, so a process
->> can reach RLIMIT_MEMLOCK with nothing pinned. The count can also change
->> when the call succeeds, if the device page size is smaller than
->> PAGE_SIZE, because only the offset into the device page has to match.
->>
->> ib_umem_num_pages() is for callers that work on CPU pages, and the pages
->> that are pinned are those of the user address range, whichever IOVA the
->> driver picks later. Compute it from umem->address and umem->length
->> again, as it was before ib_umem_num_dma_blocks() was split out of it.
->>
->> ib_umem_dmabuf_get_with_dma_device() used ib_umem_num_pages() to reject
->> a zero size.
-> Interesting where AI got this idea. It is not supposed to be true.
-
-This was flagged by a local Sashiko review.
-
->
->> That only worked because umem->iova is still 0 there;
->> counted from the offset, a zero size at an unaligned offset is one page.
->> Check the size directly.
-> Size must be valid from the beginning.
-I did not find another zero length check on that path, so I added !size 
-at the start of the function. I will reword this part of the commit 
-message.
->
->> The remaining callers have an IOVA with the same page offset as the
->> address, for which the result does not change.
->>
->> Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_num_dma_blocks()")
-> Please rewrite the commit message to clearly explain what is broken. Include
-> real-world examples showing what failed before this change and how it works
-> afterward.
-
-Sure. Will send v2.
-
-Thanks,
-Abhijit
-
->
-> Thanks
->
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+>> Fixes: f16a7dd5cf27 ("smc: netlink interface for SMC sockets")
+>> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
 >> ---
->>   drivers/infiniband/core/umem_dmabuf.c | 5 +----
->>   include/rdma/ib_umem.h                | 8 +++++++-
->>   2 files changed, 8 insertions(+), 5 deletions(-)
+>>  net/smc/smc_diag.c | 3 +++
+>>  1 file changed, 3 insertions(+)
+>>
+>> diff --git a/net/smc/smc_diag.c b/net/smc/smc_diag.c
+>> index 15485a08d9a0..ed578279dcd0 100644
+>> --- a/net/smc/smc_diag.c
+>> +++ b/net/smc/smc_diag.c
+>> @@ -245,6 +245,9 @@ static int smc_diag_handler_dump(struct sk_buff *skb, struct nlmsghdr *h)
+>>  {
+>>  	struct net *net = sock_net(skb->sk);
+>>
+>> +	if (nlmsg_len(h) < sizeof(struct smc_diag_req))
+>> +		return -EINVAL;
+> 
+> Apologies for a (very) late review but I think it'd be more idiomatic
+> to switch the code which actually accesses the data from nlmsg_data()
+> to nlmsg_payload() ?
+
+Agreed, thanks. v2 takes the request where it is used:
+
+	const struct smc_diag_req *req;
+
+	req = nlmsg_payload(cb->nlh, sizeof(*req));
+	if (!req)
+		return -EINVAL;
+
+in smc_diag_dump(), and passes it down to __smc_diag_dump() instead of
+re-deriving it with nlmsg_data() in smc_diag_dump_proto(). The separate
+length check in smc_diag_handler_dump() is dropped.
+
