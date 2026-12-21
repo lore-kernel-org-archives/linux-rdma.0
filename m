@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847107;
-	b=vvJAJx+v/wfLAtW3RlvlHD5YyF0SrIHl2Se9WCofUOyr8PfdA3GVGxEW3X2cc65c8yU3
-	 9BZEkEjPRg7jGoXv9lTIYBmXiQ+94CUNl5zjwQRi3eWDQwqsP4P/r5DTX1V2P29AEWuf2
-	 IKG1pyijwF30DQz7+K2O1dQGuKc6dHUVuntVMPx2v/NcTdAYh7qPq6nETsrZ6C20IfRUM
-	 d4T37VAWsAm8uxeEBBZLmT1N3dN7sgKWOaWT7SDW3e+AebGi5Nt3eYGJ2juZrX0EyZUi/
-	 d9Zka3q7RLKKrG8RbMK82eQLvYl7fB1EZRlV9g2Fi/rZxQ8xj3cong4amweVd0W61Cw==
+	t=1797847190;
+	b=3cjodhQTMLe5a7kLYfqqDD4GDNYsHguz7KgL/3yOPd52A0wu9ob9xjoN/yU7AcUTgSzv
+	 wY50RVR1L3yzKpZa6jiP9ZYvM5PIRRgZF4MXZ1tDjNnHFZYcGYbDBq1NdSxm9NzVq0RrS
+	 dM2KXLfqehc4aXBrHLKrD2Hr1vadVpZosLv5T1kzWkjYQYz2ye7i2FPnDB7prbQbt5noB
+	 sHf8jP1DGQ6fgiTUkgc8eZbmDhIEfNNyghXtveKmJtHTLos7cYLlNPxwAw2wPsmNGz3wV
+	 7U7fAZz8HGaryd73PoultBc2zCwvN+9v5NASkDjclCVhYrjsaE3+oYQ+y7jjvEJi7aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847107;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xX/jnr9afMbobRCs9JUwMxL+edGsftdcJEYh/xQcQUA=;
-	b=qEWMLGnXW2HHVf6pobwIuU0DpVVW3s3Wm4qnbkLQxib77yOUKOKQ9trTe4/DSzHumk4q
-	 Qln9pVHbScDNPG0enj4bGkK2p3BAiQ1JUa0vXCBlskAuw49Splua48YzLtgudhx8ZLcdA
-	 +MOnkCleLgLixsbXHP2v7dZxxQT0VJ4sDTQoj8kVeH6uG7IN/o/ceFEZPWKEXOAaYTQ1z
-	 gNEosDB165ehHmyUY1kbHW4WFhi83aRzcJW7zdkCQdhfk1/XDvhTVdtOafOUOqgKySFPR
-	 pgb+2Z0qbkX8xM4JF4a7cMI5XOjykPuhnYe76A8Xf1Jh9c8sStOUj73IhdK2UscvImA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847190;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=k0cY2YsNbJ0WrQ08nXt8FtDoyBTiEuNImb/bygaZMYI4XPR8t2V76dsYBP3kk5Q+AFYk
+	 /TsYiiIU3zFczH0jnGIEtgp6c1hB+sk9xaqFRShs+EzNApmYklT+P1Y2N1kVTrvm7KjK8
+	 Wjpq4DYAPCzfrWFdJUeVpM8FXjwa2jyJK3ipu2B7n01Zk/CPCBYOW6DcNIKDEJjEMRs2E
+	 OvLTbFzXEPgGPUKpr/v9UWioasymPWIyenz+4+gK+OOKNxdu3BWuZwtuLldCJOcePPBgO
+	 cLTLw6gkktvCkoCOpffOzUTeerRlKr1g3glADf4l9TZq4KLcWTvmxHxGSmUVbagfuWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZQ29Iax;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxfSnrPz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C35606A31A
-	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 09:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03172606A335;
+	Mon, 21 Dec 2026 09:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZQ29Iax
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4F171F000D9;
-	Mon, 21 Dec 2026 09:58:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxfSnrPz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85A61F000D9;
+	Mon, 21 Dec 2026 09:59:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847106;
-	bh=xX/jnr9afMbobRCs9JUwMxL+edGsftdcJEYh/xQcQUA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WZQ29IaxJGf2WIrVNj2wy6O8CSbGUosb5XE/vb2VXu1hyOxBvvmbvJ/Xr56W/GgZb
-	 dxDTCDjTjE8QeodbutClbj4tSoUIKGqFVgI++l51vF3mM+FH84h+sha3ohDAyGZKrF
-	 bkK26GyuPW11VEYM5N/c3X0sBz2nxNakvtQQxjgJ7cBCVqmo+Y6XSRYecqw9f1heHz
-	 PxE3gkwL2h9Gm4CKZH76bzRq3R84NLbH+1r5P41Uf9tweWh1JuQ8GRkEDuAsztqlLW
-	 /txazt4h/m1TyAHzowW4T7QAr7pcsee4URZdhLe9yheqyn+oTB7P6KYrDxJWo8sF5z
-	 +vdU8lidW496Q==
-Message-ID: <sashiko-outbox-281391@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 0/2] net/mlx5e: Fix some feature inconsistencies
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tariq Toukan" <tariqt@nvidia.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261221094359.3187621-1-tariqt@nvidia.com>
-References: <20261221094359.3187621-1-tariqt@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797847189;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FxfSnrPzUtCnc+2EDP6zWo0DgEdgzKbv1ElWiXDha8rCRJlFlJYn98/eOIL+BeMov
+	 aS9W48cI2+mqw6jZUJ1MrEgPzo6qIYgcnbtwrgW1VTLmpls1r+YoaZw05glZzJRdEV
+	 ziaXiGMnyPmBgtL0UIJ33VByy/igisxB8UFpACXuWl2i5mEIdxxIj5cRUP5rO2u4kQ
+	 vZfIBTN5dpDT1NaCF/Aop7wIbAJ8SosExfiJKht/O/5Da7cgGFrp3hbCeiojZx+oaH
+	 VcVWje5q488Xgb4kG1jkdf6Y6RtTn3og7GyIoFKCsaU18N80WMDmKeY+HDwKypE1qH
+	 UO5cWjjShIWQA==
+From: netdev-bot+sinfo@kernel.org
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Gal Pressman <gal@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+ Maor Gottlieb <maorg@mellanox.com>, Mark Bloch <mbloch@nvidia.com>,
+ Saeed Mahameed <saeedm@mellanox.com>, Saeed Mahameed <saeedm@nvidia.com>
+Subject: Re: [PATCH net] net/mlx5e: Fix L2 flow table index of ethtool rules
+ with two DMACs
+Date: Mon, 21 Dec 2026 09:59:48 +0000
+Message-ID: <179784718828.382735.11372552325274617746@kernel.org>
+In-Reply-To: <20261221095613.3189079-1-tariqt@nvidia.com>
+References: <20261221095613.3189079-1-tariqt@nvidia.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,10 +68,22 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:58:26 +0000
 
-Sashiko has reviewed this 2-patch series and found no issues.
+Hi!
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221094359.3187=
-621-1-tariqt@nvidia.com
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
+
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
