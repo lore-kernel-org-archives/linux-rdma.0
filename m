@@ -1,61 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797855653;
-	b=aL453YP/Z9HQiu2WGMPbjL7vbTGP7y69TmnFAEIcgUEV9+M/Cbf9PTV+L29e0pxJTEav
-	 JklBqnSRE0vBzW6Vwr0xbmO+//017RFpxIBX79yeBF5Vv/axi6MBFZR9Zcwl1sNPCHEA/
-	 SFyR/qZiyTy4t/Vd+tpT4p2Lfq5P00MtWkZlMXHH5Dy4qq1OzNvAYZ2JUiJ0Z4Pfmnpds
-	 /2lFPIj97duLlZfdot20tjCkW9DOqdwtmNIp4ddAvbDhywcBidDAAiHmmYmw5HEAm6E5L
-	 OwCTIMJADK3utAemEbzuP+cP3CZ/Fl664q/3e2CM3puuHcwF8oqARuidYpJ2TKa9fBQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855653;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=pPo3Kcw3jPrF0z9BwvMV6b9RUhVf1B1BkelYI4DxW84=;
-	b=4ceTnJr0xO4EqvtOhvTc3nj/Jls1Co0eo7m6Cv/6wUHxPl7RlPx0/2UQz1+bOPmPyslu
-	 +vIafEZlq9ffckW2w9kxd86hmoLiyVMnGrGya9pK3FU/39+lovykky2FGXBvD8Qn0t0T3
-	 J1KF8dAnFMRkd+PKCmNATYz/vsDUeDtImEOPgXPjSdaj44qTTN0/rmGhfalgNCmss6P1r
-	 NGgo+s+CjwWLKgVe9PnArylG2Mf1ktRMVBfm/FIAZDzPx0nAqpeRDkv4vChQm2zhyJXAd
-	 yi5LsXudRD3iSi4GXD5RxA9vkg0chFSFGLAr0FuA256UkIAnyC/8WQs424QFLxhGAQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1j65nvP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797856095;
+	b=OtVrGaRIkIjmL8GFKg2XXNlzAzoAOEQhhhLB5/nyXgG2ZJTYj1eKZe2UVsbUJpHiCmuq
+	 1i10TA4Rmq8XhxoCz2R8392TVF78O0K/+NwZ5JjPwpJkLsvWqo+1FgiE1QAScYCiGn1VN
+	 KP3RvG5RSBZeL7NfxaCkOGNFjW//QDEAlL20dCWB345HmF20BjcHUrQ7+gcyz6ODWCdEd
+	 UdpzVgyc/s/LDgibFyPUlv+7bTcsG8F4VAAQgjQqmuGRgeTfLwT/ghEu6QFV79YuJpkJq
+	 mCoSIcTo4y3Mt5mnyuVaFMy+w9/7P8kwWE3VnBFuiX4heKa5Ws5jEZ/yTLWeRnmf47A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797856095;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Sg1EhFP6JEwPiCLRrsgH+skl1/F/PEGgs7VCfZ1SB74=;
+	b=Dcoh7x2Zqqz/P+vOeg1OEGKJT8htlfcM5j0Mb6pYcMNxvQRyyTqbmgpc17p83XDDfJus
+	 RUZCqJKogwxRYotyM87a67VZeuf2PlsXUYtmFRkgum2RDwYKyCMkVELpAH1No9TlGCyqR
+	 mTpLNTF2IMcAOnrLwe+KmlmW1X1Ou9Bl5THHcwyjQGlXzeS1AeoJqe96U58JrFXy/L7TK
+	 RdFujPEaFUY7mUwxtZtf2PK0GXyNIAKBl5n5ibiQdXh2UeekErbrYfv8cofj7G2e0/h8r
+	 Rd0ziBw1OfNP7m3GMTGP4UluORdVpeh3650NbUt1Yx51vK176WBHayNXhpPjgi6r2Dg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=B04olphg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.53
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010053.outbound.protection.outlook.com [52.101.201.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A9FE606A31A;
-	Mon, 21 Dec 2026 12:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F30606A31A;
+	Mon, 21 Dec 2026 12:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57F30606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1j65nvP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879911F000D9;
-	Mon, 21 Dec 2026 12:20:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797855653;
-	bh=pPo3Kcw3jPrF0z9BwvMV6b9RUhVf1B1BkelYI4DxW84=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B1j65nvP7UPu56vh5LWlCOZdIdcwmsd2VOQMdFH4AiLB0FDmITJlEW4yekgfBwerh
-	 Dz8L/14XTy6Iep71LILaNbYKLexXc4+IkcCBi9uWB8kPvBxqlJ503AiQLbGdEwrKXQ
-	 EwVJsrMlwZd5h8S5yQhVz1IbD23sDSf/sLhjR8iJtKpsq/1CK8nMKLUXZfb+AHlPFR
-	 O80UmxyALr5fPoLZlaQcoWVdFU9YurJK+epZEXhcJMdhyCxDoI6Vz38zOBJj5JqglE
-	 K+8hkdqkkbLYcV0Q5HwHWI6gJY9JSiCiN+RcJI/LvrPUPc/7a5GK5+p+v4WSolq46H
-	 C2Toikr2dnZ+Q==
-Subject: Re: [PATCH net] net/mlx5e: IPsec, fix NULL deref on xmit of a
- decrypted packet
-From: netdev-bot+sashiko@kernel.org
-To: acassen@corp.free.fr
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, steffen.klassert@secunet.com,
- jhs@mojatatu.com, cratiu@nvidia.com, jianbol@nvidia.com, borisp@nvidia.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org
-Date: Mon, 21 Dec 2026 12:20:52 +0000
-Message-ID: <179785565209.3147.12363105294561058376@kernel.org>
-In-Reply-To: <20261217212006.1833772-1-acassen@corp.free.fr>
-References: <20261217212006.1833772-1-acassen@corp.free.fr>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=B04olphg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oTurmTs8xPKR1uvoNKX1ryEZ6zhAzk49BzgLcU+2+0ujz8etToFnaVPyiI4E5B8DBu0BVZugO0JFQzsdskV0gFgqfTBE9nYCLBly4yPH5kgM68mc0TRth97N4q26qt4TOR83AXBLjCfML9MewA2o6JgKK3RTx0A9VgzT+Jvtzc6Ru+QF+PM9rOegj28x6rIXMbohuAYghnvKqxNekWQBc8ZLicr6nFQ4DXiRAXdMJT6LtLTHfgU/Zlg3DBJ+wHYHd4/cXfDbeOrtwHyp/OWfBUi5QdfkBqdsZWE1QSpqjWOY/Jw6nmed+NFGrLO/POKZ7Y6nlCGd3e/sbIh1M9Lmyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Sg1EhFP6JEwPiCLRrsgH+skl1/F/PEGgs7VCfZ1SB74=;
+ b=CpbQ/UQvTUgq2sJCxtRRNSnBRzFWUJzU98GvQG1EbyYZVZ+802o0wPF40PI6qKjBivIxor/IQyvnHtFWNX8Kqz6NSA2ePRK2NQhLmFxGipEPUb4wwIi/9QtPARMIguDJ5gmu11xMTXHhHDC/tHY3fdGWX0STUa0Hgks6TamCAYDTnTofbJPmnM5BhCZwzvhZASGipCU7AGzkP/esA4v7hjZXNYx3H+OW0H1IVvzI12pNisdjrHcW2wF6lp42h9jFEitqUCYm6a+nemhFPu6Y2Vir/+gROJhwztjuRgY9QLK2TBtwkgFro0lAMUjFm3lbjMkZlFLI3vb9S/QAeUoEog==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Sg1EhFP6JEwPiCLRrsgH+skl1/F/PEGgs7VCfZ1SB74=;
+ b=B04olphgUxXG5FnKYsV/fRaSAO/2FtlBLwvnyn9KkBXilLruy6Y4zbgP+uE7epEdrE81+GfmvTUFFFWyt3pmJtc+L6b4p72keWDeQxpdpBaTr9avyJ6mrXJPxu8jOSN0ez+4DA3oIQ7xXj/X/H5mBSgwO02X3yeRL3XeZAAAo4c=
+Received: from DSSP221CA0008.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:3d5::14) by
+ IA1PR12MB7616.namprd12.prod.outlook.com (2603:10b6:208:427::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 12:28:05 +0000
+Received: from DS1PEPF00053453.namprd04.prod.outlook.com
+ (2603:10b6:8:3d5:cafe::30) by DSSP221CA0008.outlook.office365.com
+ (2603:10b6:8:3d5::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
+ 21 Dec 2026 12:28:05 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ DS1PEPF00053453.mail.protection.outlook.com (10.167.23.235) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 12:28:05 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
+ 2026 06:28:04 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Mon, 21 Dec
+ 2026 04:28:04 -0800
+Received: from xhdipdslab46.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 21 Dec 2026 06:28:02 -0600
+From: Abhijit Gangurde <abhijit.gangurde@amd.com>
+To: <jgg@ziepe.ca>, <leon@kernel.org>
+CC: <allen.hubbe@amd.com>, <nikhil.agarwal@amd.com>,
+	<linux-rdma@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Abhijit
+ Gangurde" <abhijit.gangurde@amd.com>
+Subject: [for-next v7 0/5] RDMA/ionic: Accept CQ, SQ, and RQ rings as umem attributes
+Date: Mon, 21 Dec 2026 17:57:45 +0530
+Message-ID: <20261221122750.2050493-1-abhijit.gangurde@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,184 +112,99 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS1PEPF00053453:EE_|IA1PR12MB7616:EE_
+X-MS-Office365-Filtering-Correlation-Id: b9071dc1-43f2-4405-506c-08df5f5ddce8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|56012099006|11063799006|13003099007|18002099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261102123227099003|261021135927099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	hZaFhzxzvibT1GAlrGRHVZ6soaEBvZKSmUfXYspwfrqK3kz7hQAOdBbdxBVsUbmRj4n3XuosUFPtYXr77uT3QbxeSGIFu3KyExgteo+RGkH9eRY0tSuEFostJFvAT8UmTEgXMD9IHSIAT4uzXV2WhQ1ZYhSC2je2tN5FzDs77kV1i+F4tCy9GiCNmtpTF/9dtX3mWwttynMfyQ+JZFCVb4iprCb7TlxMJiT7TK0gRDILqSIcDkBiuoYg8+hF4+BgO8JHlm7qNgUWYdARELs0ef9sNb1EKzhq5Hu/nLfD2G2P84suFdylPAkyeFkipi9AeDchMID2dosJs3fdVrlKjHuM1e8oUQXhxrmUWkOT8bWtO6kUqTDz+EGaa92RwpeZbq/ysPNgAm9cYITrWailk/AaxEljoyCdRRLOAjizywRtP5iuRwKkIAonSTLv7/H3EY2KbaYRYdQTgYyvVSQeX8zp1cGmHZE8IZ98i3FRbrMZUHe4ze9tZPpSOGgocjrSqNACtGSvnHSh2kqA+iIqf1n4qyVER3/3b7r7OSH1aLTYqlO0Q6VY/nm1F1JfyJiPwNDWvRRndMPpIzwMc/V+tA9FoSj8W8xR1BnZ+x5SziIGotJZBiUs+s25CtvDgu660MoXvAmZhbj6Z9YfJFAXow==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(56012099006)(11063799006)(13003099007)(18002099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261102123227099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	hRi13ck2H1OT0YegIITeWJNehAcL+oKXN/SHQiIE8rFmSGX7Tnbn4G9fSfufezM301I5B4W/duws/CkGaaERSvgDbPRLK+JbS199Dn4X0D/Se2vvRw36DyBRPXft9J7tWZBdFOk9iCXL5H/B8UUbF0a2R9MB2EfgmaeDiSfXsrbX8s4XMWruoC3C0wOhGpiV8W2k/x1A9pN2gRSqWYlWjt9i7M84YFJLh/CnhaX3uMHingMQZPfnr0hvZI3cnLRkHTcnDD3AKQh8nvc15VWLxJ1MogsyWtkTeDUqF0UchZdlPekc/eR8q0/6yuXLxP907TBzlWsETT8OEzj6XSe4Ebg6VZ3GHVt2dL696MAutiWvbmClDRp5ek53nJkAwCto+PnXvQb7id5e1gS1yWzY4DhiK0COlxdKk0CuXeGT0JrjwNPiyapMRCpW0uHTPZCR
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 12:28:05.1968
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b9071dc1-43f2-4405-506c-08df5f5ddce8
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS1PEPF00053453.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7616
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Let userspace hand ionic queue rings to create_cq and create_qp as
+struct ib_uverbs_buffer_desc, instead of only as a raw address in the
+driver request. A ring may be a virtual address or a page-aligned
+slice of a dma-buf, so several rings can share one dma-buf.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+The get_context bit IONIC_CTX_CMASK_CQ_QP_BUF_UMEM tells userspace it
+may send the descriptors. ionic_cq_req and ionic_qp_req are unchanged,
+so a provider that does not send them still uses the existing write
+path and ib_umem_get_va.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Userspace: https://github.com/linux-rdma/rdma-core/pull/1862
 
-- [High] The fix is incomplete: the same TC mirred redirect mechanism can
-  still make mlx5e_ipsec_handle_tx_skb() call through a bogus sa_entry…
-- [Medium] This is a regression in a narrow, race-dependent case: a TX
-  crypto-offload packet can now leave the NIC unencrypted.
+v7:
+  - Use one helper, ionic_get_user_q_umem(), for CQ, SQ and RQ rings,
+    with a single ib_umem_get_attr_or_va() call
+  - CQ rings pinned from the request address are now mapped
+    DMA_BIDIRECTIONAL instead of DMA_FROM_DEVICE
+  - Patch 3 renamed to "Add a helper to validate and pin user rings"
+  - pinned_vm accounting issue reported on patch 2 is fixed in the umem
+    core, sent separately: https://lore.kernel.org/linux-rdma/20261216082453.1212095-1-abhijit.gangurde@amd.com/
+  - https://lore.kernel.org/linux-rdma/20261211092234.1169845-1-abhijit.gangurde@amd.com/
+v6:
+  - New patch 2: pick ring page size with ib_umem_find_best_pgoff()
+  - Drop ib_umem_offset() checks from ring helpers
+v5:
+  - Reject rings not mappable as PAGE_SIZE blocks
+  - Advertise the capability bit in the QP patch
+  - Reserve comp_mask bits 1-2, drop unused names
+  - Reject RQ attribute on SRQ QPs
+  - https://lore.kernel.org/linux-rdma/20261204114943.3530599-1-abhijit.gangurde@amd.com/
+v4:
+  - New patch 2 moves the alignment check for all user rings
+  - Discarded lookup inside the buffer descriptor
+  - https://lore.kernel.org/linux-rdma/20261203110805.2577721-2-abhijit.gangurde@amd.com/
+v3:
+  - Move IONIC_CTX_CMASK_CQ_QP_BUF_UMEM from bit 1 to bit 3.
+  - Rebased on for-next.
+  - https://lore.kernel.org/linux-rdma/20261127040832.16908-1-abhijit.gangurde@amd.com/
+v2:
+  - Fix sashiko reported comments
+    - New patch 1: bound depth/stride shift counts
+    - Reject non-zero qdesc addr for dma-buf
+    - QP: pin validated descriptor copy
+  - https://lore.kernel.org/linux-rdma/20261126044811.3458258-1-abhijit.gangurde@amd.com/
+v1:
+  - https://lore.kernel.org/linux-rdma/20261118152313.113714-1-abhijit.gangurde@amd.com/
 
---
+Abhijit Gangurde (5):
+  RDMA/ionic: Bound user queue depth and stride before shifting
+  RDMA/ionic: Use ib_umem_find_best_pgoff() for user ring page tables
+  RDMA/ionic: Add a helper to validate and pin user rings
+  RDMA/ionic: Accept CQ ring buffers as ioctl umem attributes
+  RDMA/ionic: Accept QP SQ and RQ rings as ioctl umem attributes
 
-net/mlx5e: IPsec, fix NULL deref on xmit of a decrypted packet
-
-This patch adds mlx5e_ipsec_skb_is_offload(). The helper treats an skb as
-a TX crypto offload request only when its xfrm_offload has XFRM_XMIT set.
-mlx5e_accel_tx_begin() and mlx5e_accel_tx_eseg() now use it, so a
-decrypted packet that TC redirects with its RX SA secpath is sent without
-IPsec offload, instead of calling a NULL set_iv_op.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-> index 554c225f73767..9a439515271c4 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-> @@ -133,7 +133,8 @@ static inline bool mlx5e_accel_tx_begin(struct net_device *dev,
->  #endif
->  
->  #ifdef CONFIG_MLX5_EN_IPSEC
-> -	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) && xfrm_offload(skb)) {
-> +	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) &&
-> +	    mlx5e_ipsec_skb_is_offload(skb)) {
->  		if (unlikely(!mlx5e_ipsec_handle_tx_skb(dev, skb, &state->ipsec)))
->  			return false;
->  	}
-> @@ -182,7 +183,7 @@ static inline void mlx5e_accel_tx_eseg(struct mlx5e_priv *priv,
->  #endif
->  
->  #ifdef CONFIG_MLX5_EN_IPSEC
-> -	if (xfrm_offload(skb))
-> +	if (mlx5e_ipsec_skb_is_offload(skb))
->  		mlx5e_ipsec_tx_build_eseg(priv, skb, eseg);
->  #endif
-
-[Severity: Medium]
-Can a TX crypto offload packet now leave the NIC unencrypted if it
-reaches mlx5e_xmit() without XFRM_XMIT set?
-
-Only esp_xmit() and esp6_xmit() set XFRM_XMIT, and they are called from
-validate_xmit_xfrm(). That function returns early, before the call, when
-the per-CPU xfrm_backlog is not empty:
-
-net/xfrm/xfrm_device.c:validate_xmit_xfrm() {
-    ...
-	err = !skb_queue_empty(&sd->xfrm_backlog);
-	local_irq_restore(flags);
-
-	if (err) {
-		*again = true;
-		return skb;
-	}
-    ...
-}
-
-The qdisc paths requeue when again is set. The noqueue branch of
-__dev_queue_xmit() only checks the returned pointer:
-
-net/core/dev.c:__dev_queue_xmit() {
-    ...
-		skb = validate_xmit_skb(skb, dev, &again);
-		if (IS_ERR_OR_NULL(skb)) {
-    ...
-}
-
-It then passes the skb to dev_hard_start_xmit()->mlx5e_xmit(). By then
-esp4_gso_encap() has added the ESP header, but set_iv_op never wrote the
-IV. The payload is still plaintext because the hardware was supposed to
-encrypt it.
-
-Before this patch, mlx5 still treated this skb as a crypto request, so
-the NIC encrypted it. mlx5e_ipsec_remove_trailer() could still mangle
-non-GSO packets.
-
-With this patch, mlx5e_ipsec_handle_tx_skb() and
-mlx5e_ipsec_tx_build_eseg() are both skipped. MLX5_ETH_WQE_FT_META_IPSEC
-is never set. Wouldn't the ESP-framed packet then go out with a plaintext
-payload and stale headroom bytes in the IV field?
-
-The noqueue path ignoring again is older core code. The XFRM_XMIT-only
-check is what changes the result from an encrypted, possibly corrupted
-packet to a cleartext one.
-
-Triggering this needs CAP_NET_ADMIN to set a root noqueue qdisc on an
-mlx5 netdev that has a crypto offload TX SA. The xfrm_backlog on the same
-CPU must also be non-empty, for example after xfrm_dev_resume() has
-queued a skb because the TX queue was stopped.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-> index 45b0d19e735cb..12059e9140921 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-> @@ -82,6 +82,14 @@ static inline bool mlx5e_ipsec_eseg_meta(struct mlx5_wqe_eth_seg *eseg)
->  	return eseg->flow_table_metadata & cpu_to_be32(MLX5_ETH_WQE_FT_META_IPSEC);
->  }
->  
-> +/* An IPsec decrypted packet can reach xmit with the secpath of its RX SA */
-> +static inline bool mlx5e_ipsec_skb_is_offload(struct sk_buff *skb)
-> +{
-> +	struct xfrm_offload *xo = xfrm_offload(skb);
-> +
-> +	return xo && (xo->flags & XFRM_XMIT);
-> +}
-
-[Severity: High]
-Does XFRM_XMIT by itself show that the SA is an mlx5 TX SA owned by this
-netdev?
-
-The commit message says:
-
-  xfrm sets XFRM_XMIT on each packet that the device must encrypt.
-
-However, esp_xmit()/esp6_xmit() set XFRM_XMIT only once, on the first
-device where validate_xmit_xfrm() runs. On every later device,
-validate_xmit_xfrm() returns early:
-
-net/xfrm/xfrm_device.c:validate_xmit_xfrm() {
-    ...
-	if (!xo || (xo->flags & XFRM_XMIT))
-		return skb;
-    ...
-}
-
-With bonding IPsec offload, xso.dev is the bond, xso.real_dev is the
-slave, and the slave driver fills offload_handle. Here is one possible
-sequence:
-
-bond (noqueue) validate_xmit_xfrm()
-  esp_xmit()                 <- x->xso.dev == bond, sets XFRM_XMIT
-bond_dev_queue_xmit()
-  dev_queue_xmit(slave)
-    slave tc egress: mirred egress redirect dev <mlx5 port>
-      dev_queue_xmit(mlx5)
-        validate_xmit_xfrm()   <- returns early, XFRM_XMIT is set
-        mlx5e_xmit()
-          mlx5e_accel_tx_begin()
-            mlx5e_ipsec_skb_is_offload()   <- true
-            mlx5e_ipsec_handle_tx_skb()
-
-mlx5e_ipsec_feature_check() and mlx5e_ipsec_handle_tx_skb() only check
-sp->len, x and that offload_handle is non-zero. Then
-mlx5e_ipsec_handle_tx_skb() does:
-
-	sa_entry = (struct mlx5e_ipsec_sa_entry *)x->xso.offload_handle;
-	sa_entry->set_iv_op(skb, x, xo);
-
-For a netdevsim, ixgbe or nfp slave, offload_handle is a small integer
-index, not a pointer. Examples are sa_idx | NSIM_IPSEC_VALID in
-nsim_ipsec_add_sa(), sa_idx + IXGBE_IPSEC_BASE_TX_INDEX in ixgbe, and
-saidx + 1 in nfp.
-
-Can this lead to a wild indirect call in softirq context? That is the
-same kind of crash this patch is meant to fix.
-
-If the slave is a different mlx5 function, the call succeeds, but the
-eseg is built with the other device's ipsec_obj_id.
-
-This uses the same CAP_NET_ADMIN tc mirred redirect mechanism as the
-reproducer in the commit message.
-
-Should the new check also require a TX SA owned by this netdev? For
-example: x->xso.dir == XFRM_DEV_OFFLOAD_OUT and
-(x->xso.dev == netdev || x->xso.real_dev == netdev).
+ MAINTAINERS                                   |   1 +
+ drivers/infiniband/hw/ionic/ionic_admin.c     |   2 +-
+ .../infiniband/hw/ionic/ionic_controlpath.c   | 155 +++++++++++++-----
+ drivers/infiniband/hw/ionic/ionic_ibdev.c     |  17 ++
+ drivers/infiniband/hw/ionic/ionic_ibdev.h     |   2 +
+ include/uapi/rdma/ionic-abi.h                 |   2 +
+ include/uapi/rdma/ionic_user_ioctl_cmds.h     |  15 ++
+ 7 files changed, 153 insertions(+), 41 deletions(-)
+ create mode 100644 include/uapi/rdma/ionic_user_ioctl_cmds.h
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217212006.1833772-1-acassen%40corp.free.fr
+2.43.0
+
