@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839652;
-	b=TTttutsSZgZe9GFI45P22FORROeutwDj1LCGuSDY3M9M0Dgv23aUzGfiHnwiNutPMr9i
-	 mWmNkBEoX/bsk+3lwTRj7HamboIv8UbS3Ft7VbkoIyJeWWvvxR2UzdrFFS+Gz+xByR8jw
-	 yHKn+YBojXV8pafQxXXfPsJTGtXb8Vc6k8DPXKQ0tmc2CvxakPse6SPSJ2ag61DzBh9QG
-	 +HQKXJtGmxmC7O3+uxTLPYHYHynd0/a20oTL9s8eye14X125GyCHPh/yZITO5fYSvnPkZ
-	 0B3y9O8ZRvFVFvOhOMzjVrbTzM8BvJ/R337EFZbEAiEtyuX5Jgufe45gYtVdZnmfMMg==
+	t=1797844365;
+	b=0MEoTNh8Fweh9QCCzQi+rI2u3Sp4hCBw+oOJJ78+/EUhPnnNYDQ671NVnfV/XSwEq9F+
+	 wzyZ6DCAF3AXi4GDGJDDfvY7yyrRBIKfSjnKHcwStXIXdHzGDo9mVXlVHcD0L0JHVOq5B
+	 if0/49AJqeWNZOP7RQcFd1Y7//uZPmE8BEeKAdFuoRFEIP7QQvC6BzwX2lgBWT59Li5mE
+	 gY4YCGvkWpMadk6hgmMV0H4pzlkCGT0sii4ZxkDGZwjcKmUhN/gJ8KRGLcx+2HcStexgQ
+	 OFu6CPEIRyebaszsIbRaNVOi5f+62CSQNzoWP1wqGRQGor08yXldav9ZKsCjlnsMbDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844365;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OUQ0+s7zED4/xbApiaM4DjfHy+iJS3m9mIgGx9DZgwo=;
-	b=A0wNOW+42rsMTlcZ4xq3DD7P1pZfNnub2PlyGQ4NIZnrqu8fcx5oNypnd08mcFKPFM9s
-	 RLoBK/umUoYieTSZlWSXSiCCgI5X7rP6YHYIapWuw+1w8i+BBgODwAGsABNirbBvgvNq8
-	 /VnS9mg+R7B9Iky8YYf44RLQZfY8d01VPKMAI12yO9I9328Ltad/5ZmPvxg4xO0zglOLY
-	 eSLYjmBZ1ZsLgMaMo6tWOYnZZtuAmawBgk3dNVkNI0ZSSx7fEzXq2KyGH5pHxqqOZP5EG
-	 b0+hQXV08KxopS048+o+C5DU28GtJ3EHl4OcO3ZywtwAsMaG6z5+teCD8Awt4CBWqpg==
+	bh=G93KUleqZjxbxmYrEHYOu9l/x4i+L9jnj/mA0vC2jcQ=;
+	b=4+qyGrpwF4bGJNmbH75DWaspekdXc2qAa/skjS1n1JoMvlIGKn8IAOgOQQVBj+f+HFSo
+	 Po433P1FOkvy2zOpL/knosE42OqUMcD+JycVI1IdDndEC4Bhq+LblU4a1tabDmRO4PEZG
+	 HLMXNQUXrh24sY6sAw2XzpgfHZS6tWWgbwI2JxubmsFwEOTMFA9lCDgtVDj1sMwrpxNqM
+	 QuO4Fv0Q/Oi1iARCsY5c+TSx1un7Nsjaw9Qj8kEjHcEP5yr/0KXK40pN+JJe3EEjGH4ed
+	 Q4H2Qhe3kL3gyGV3bOTbl/qMxUdLtDJRdmY0splQUYoYEjDlZ53aC7R+j8KWotdUgmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gq2r3+8U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moQXLLGf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0978606A68C
-	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 07:54:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06BF606A31A;
+	Mon, 21 Dec 2026 09:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gq2r3+8U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145E81F000D9;
-	Mon, 21 Dec 2026 07:54:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moQXLLGf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA261F000D9;
+	Mon, 21 Dec 2026 09:12:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839651;
-	bh=OUQ0+s7zED4/xbApiaM4DjfHy+iJS3m9mIgGx9DZgwo=;
+	s=k20260515; t=1797844364;
+	bh=G93KUleqZjxbxmYrEHYOu9l/x4i+L9jnj/mA0vC2jcQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gq2r3+8U0ZJ4F+9hdxJaz5xkyWjCFngveG/UP+8sVVNWdQ2yaGUDv1suWF0jIyI5r
-	 U8X7nrdnbG8Be00tOdafQi+m9R8Je+4PGhNDtYxn8vuNsTUwaPUHQkPwtJE4Fj+Ery
-	 zHsut947r+87eFrI6uZW9rU7RxrEnyB87hmrCqLszb8jq0MMx0o4MhJUWaffzpe2AV
-	 1PM5yP96hJ/gsEqJqqT+lggvHJxWlm5zdwtwqgG9aEk6wVjX6RPqeGvy7XmDK9xcLB
-	 tCNPruKNLvyLcH3ZKG8IZpeWcCfiX2J9lrLKx1Xc81Gkk2Jdo/coB+btYb6/Ro8xd2
-	 CJtVKA/rkwjfw==
-Date: Mon, 21 Dec 2026 09:54:08 +0200
+	b=moQXLLGflIcRP8+DXHMMN9HLiicWK1tctN+x7z7z48BaMZvNppwwk7N46GQgFXDy7
+	 vZVwpqubuhZXW4pK5VZSFC+D2iU82NSZnEEuGzbZlFFEJsbrYHD3m7+azuZqxI/Svo
+	 iDIV0NFi/mFLKwxRq4tN8XrzmRWOBRQXIJzK8gAI+NQgPoICxZHi/S+uyVOXNxNtGm
+	 sYju7xAVp/KBUt6SXjEr6VPr/4SqgLew6GVtakuJjH1C7fd9aZt8U+QTYCGjqu0O4r
+	 /lACST0WL5T7Ei3rdlrtAep3MmTVJG5YWIKd7sGzDPdUk+lrtHS8j81cD1gKA/WNZ7
+	 fHQSU1zocxNoA==
+Date: Mon, 21 Dec 2026 11:12:40 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: wangyang <wangyang25@otcaix.iscas.ac.cn>
-Cc: Dennis Dalessandro <dennis.dalessandro@cornelisnetworks.com>,
-	linux-rdma@vger.kernel.org
-Subject: Re: [PATCH] RDMA/rdmavt: replace orphan smp_mb__before_atomic() with
- smp_mb() in rvt_qp_is_avail()
-Message-ID: <20261221075408.GD15982@unreal>
-References: <179782992657.3852368.3396930963042413174@otcaix.iscas.ac.cn>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+011761c424a36ac49794@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] RDMA/mad: Wait for the CQ work before destroying the MAD
+ QPs
+Message-ID: <20261221091240.GE15982@unreal>
+References: <20261214170657.977974-1-zhangjiayi1014@gmail.com>
+ <20261217123922.GU32164@unreal>
+ <20261221062547.894540-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,57 +63,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179782992657.3852368.3396930963042413174@otcaix.iscas.ac.cn>
+In-Reply-To: <20261221062547.894540-1-zhangjiayi1014@gmail.com>
 
-On Mon, Dec 21, 2026 at 05:12:06AM -0000, wangyang wrote:
-> Replace `smp_mb__before_atomic()` with `smp_mb()` in `rvt_qp_is_avail()` (`drivers/infiniband/sw/rdmavt/qp.c`) because the subsequent `atomic_read(&qp->s_reserved_used)` is not an atomic RMW.
+On Mon, Dec 21, 2026 at 06:25:47AM +0000, Jiayi Zhang wrote:
+> On Thu, Dec 17, 2026 at 02:39:22PM +0200, Leon Romanovsky wrote:
+> > On Mon, Dec 14, 2026 at 05:06:57PM +0000, Jiayi Zhang wrote:
+> > > When an RDMA device is removed, ib_mad_port_close() destroys the MAD
+> > > QPs before it frees the CQ. The CQ work is only stopped in ib_free_cq(),
+> > > so a receive completion can still be handled in ib_mad_recv_done() at
+> > > that point.
+> [...]
+> > Why is this a MAD-layer fix rather than an RXE fix? RXE was expected to stop all
+> > activity at that point.
 > 
-> Affected Location:
-> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-> - File: `drivers/infiniband/sw/rdmavt/qp.c:1914`
+> rxe does stop new work: rxe_flush_qps() moves the QPs to the error
+> state when the netdev goes away. The problem is a receive completion
+> that was polled before that. ib_mad_recv_done() handles it in the
+> core's CQ work, and at the end it reposts the receive buffer with
+> ib_post_recv() on the same QP. ib_mad_port_close() can destroy that QP
+> at the same time:
 > 
-> ```c
-> {
-> 	u32 slast;
-> 	u32 avail;
-> 	u32 reserved_used;
+>   CQ work                         ib_mad_port_close()
+>   ib_mad_recv_done()
+>     (successful completion)
+>                                   destroy_mad_qp()   /* frees the QP */
+>     ib_mad_post_receive_mads()
+>       ib_post_recv()              /* uses the freed QP */
+>                                   ib_free_cq()       /* stops the CQ work */
 > 
-> 	/* see rvt_qp_wqe_unreserve() */
-> 	smp_mb__before_atomic();
-> 	if (unlikely(reserved_op)) {
-> 		/* see rvt_qp_wqe_unreserve() */
-> 		reserved_used = atomic_read(&qp->s_reserved_used);
-> 		if (reserved_used >= rdi->dparms.reserved_operations)
-> 			return -ENOMEM;
-> 		return 0;
-> ```
+> The flushed completions are not a problem, because ib_mad_recv_done()
+> returns early for them.
 > 
-> Analysis:
-> LKMM violation in `drivers/infiniband/sw/rdmavt/qp.c:1914` (`smp_mb__before_atomic()` preceding non-RMW `atomic_read`).
+> This is not specific to rxe. ib_destroy_qp_user() frees the ib_qp in
+> the core, so the same handler uses freed memory with any driver. On
+> rxe, WARN_ON_ONCE(!qp->valid) in rxe_post_recv() only makes it
+> visible. Commit 770b7d96cfff ("IB/mad: Fix use-after-free in ib mad
+> completion handling") fixed the same ordering problem for the PD in
+> 2019. Its KASAN report, on mlx4, was also in
+> ib_mad_post_receive_mads(): CQ work was still running when the PD was
+> freed.
 > 
-> Verification:
-> Verified directly against the target source tree; full project build and hardware test were not executed in this environment.
-> 
-> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
-> ---
+> ib_free_cq() cannot simply be moved before destroy_mad_qp(), because it
+> warns and returns while QPs still use the CQ. So the patch cancels the
+> CQ work before the QPs are destroyed. If a helper in cq.c is preferred
+> over using cq->work in mad.c, a v2 can add one.
 
-Please read Documentation/process/submitting-patches.rst first, address the issues,
-and resubmit the patch with proper description.
+Your AI got it wrong, MAD can't hit these WARN_ON_ONCE() in ib_free_cq().
 
 Thanks
 
-
-> diff --git a/drivers/infiniband/sw/rdmavt/qp.c b/drivers/infiniband/sw/rdmavt/qp.c
-> --- a/drivers/infiniband/sw/rdmavt/qp.c
-> +++ b/drivers/infiniband/sw/rdmavt/qp.c
-> @@ -1911,7 +1911,7 @@
->  	u32 reserved_used;
->  
->  	/* see rvt_qp_wqe_unreserve() */
-> -	smp_mb__before_atomic();
-> +	smp_mb();
->  	if (unlikely(reserved_op)) {
->  		/* see rvt_qp_wqe_unreserve() */
->  		reserved_used = atomic_read(&qp->s_reserved_used);
 > 
+> thanks,
+> Jiayi
 > 
