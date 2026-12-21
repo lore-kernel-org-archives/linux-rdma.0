@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.250
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864817;
-	b=YHtqRt21sSIMFMh8bKzYGWlJOy4HVa2MDfz25uAwM7fiRA+ncRKrn8FhKcfC87NV4zua
-	 sIvlhJ2GyuejO3a1ijsUV68N9jf4j7CdDnzGWoxHRkFAe7B/EaKuh+2r3QLFiD0LRt0Db
-	 LNE3dspxzJzg/3C35nsB1cKprBahBq+afwQ1O2sBZ2TD3uoVgC5zOZmmzFQKqxv5FdD7V
-	 gTX14FTQYWUzKtu9qSM4yVOm6DSM8xj7ChxLJXqzQ4ezNQCDYYkrmmHHyY4HVrnbpysuw
-	 svaIUqvwv7oi0AKorNI/fIFm7HqWBzWAI+UG8MAETxpN8DVQTr4XANEOkvEN8Rz90Ag==
+	t=1797865240;
+	b=bPsxuw4UE/IuO3f2vxGLjqETpnWD3t//efSxHLSpM2bkGfWrSEOD1Pw78gbJS2WeFs9c
+	 0HkjKzxSBFCmYbIBwnLiAXI2wgxywzYMHhoFeo2Ub2aPsWj2b7EEoRJ1BlYQ+8dGsuX+H
+	 W7ucsKF+hAjj18O24NgXGe+fJAywQlcd+ZiuIkIHsfwJxwF8xljn0QPJR80CpvVLVuxTB
+	 0O/7MoWGVzT3q/X38MZTCEpZzex8ZBZIXdX2JAFNy5S9+dPJfWLqi8/22Gs8LG9qrCEkE
+	 xr3KGbIVRghhheyHpOCZ1MyfhNoonF+0oGhFPow1XHUHrdO3VX7fUavFcZIosIJFwlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864817;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FyQsDT7rVZny/ijkYMP74JDBoXz/maWLy+gyVl6m8aU=;
-	b=SsBDHGEEq2cpI7joxWStAcuvUm4pgDlpuGZu6FwsRqzbDiCh73j+pFuJVAjxsl63STdO
-	 WpA0ukswhu80F+cE7tmOscJtYMuxp7PKfTQnZsTCbam4L8GjDram84KV5F5YKUKX6MD7s
-	 +be19QC+RFvo0fNHRSaYKI/1PfCjgSXJGcrDe4ypPPUxfJVW0/WB5HvFgY1WEUo9kBn7E
-	 YzutEaFRGlnRMLKZNZOjqDmzoNtUIC7zPhPXoN/B8PF4s3913/A1x3R58qdDbjHgbn/v4
-	 xss7E93UVAYHWz52blGFaInbXWvIfSDw2wSVJ+TCyDiVEZtA0jPovV6atD2edzFM1VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865240;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:X-Launchpad-Message-Rationale:
+	 X-Launchpad-Message-For:X-Launchpad-Notification-Type:
+	 X-Launchpad-Archive:X-Launchpad-Build-State:
+	 X-Launchpad-Build-Component:X-Launchpad-Build-Arch:
+	 X-Creator-Recipient:X-Launchpad-PPA:To:From:Subject:Message-Id:Date:
+	 Reply-To:Sender:Errors-To:Precedence:X-Generated-By:X-Launchpad-Hash;
+	bh=z4sWSX09TFoojcQo6OQJ/UkydmDFk/q7/1mFtPCowVk=;
+	b=zLoiUydf0l0C0WPlf4DoGetUCEGPyK2RuhPh52pURU1lf4tT4yk48kstOgqbn4GoUfZG
+	 srvpOE8ZepXSm4yh+/ik2ZOlUKc5IB5mFBTm6BLZnj+K9vPPOsu6jjzoDmpbKyOW7eLrB
+	 f7wwgIsvpV3nvAlGebd5S8JHuFegxyhlW1oFu2+1oxm6IivWoi38sruzE7FADdPBuNI9A
+	 0ndCf9wJKVOAsa0+Fv4ZNqz8H+MaVQkbJObB9m7Zz34lNNmmZ2FxaYsq2CHmc95ksXrCI
+	 QxP3DGHRI+aRYc194mE6vjD6Ar4D0gmDn76FgTQkAoQUrinoNcESjMtc3w9pYcO2Ndg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVUfNo9L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=launchpad.net;
+	spf=pass smtp.mailfrom=launchpad.net;
+	dkim=pass header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=j0PAdklb;
+	arc=none smtp.remote-ip=185.125.188.250
+Received: from smtp-relay-services-0.canonical.com (smtp-relay-services-0.canonical.com [185.125.188.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5150F606A33E;
-	Mon, 21 Dec 2026 14:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE4A606A33D
+	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 15:00:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BE4A606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=launchpad.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=launchpad.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVUfNo9L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6408F1F00AE7;
-	Mon, 21 Dec 2026 14:53:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864816;
-	bh=FyQsDT7rVZny/ijkYMP74JDBoXz/maWLy+gyVl6m8aU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=SVUfNo9Lmc1+8YUuQ9p5YYiKAYh+th2WZoLsvpK77GT/7YYAvAR4qmbImYXHtyikv
-	 vO6Z+8D13WmFU5VNWdYQnvhUEsTR/FvRtY2txE+7Z9IenY8+tvIain0mH8Ev+Gk825
-	 TwJQ4zCkx/VxMEmYfb0G23I1PkaJo944Q6aYrqtbXhzXMnHRZow7kYbH+x/9KdXspB
-	 wdczcKz4PZopeRsj5/IcC40m2eznytGqEviVtC3PX7rtx0RQUYs5yLd1jQmxNWrE6s
-	 DY4KjWlhqWCcXuFzA7j851wyqhmIDioJTnACGsa8sRLoh1k5kEX+IaWHmovtemUgKT
-	 dyaMAHMLvzlwA==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Tariq Toukan <tariqt@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
- <willemb@google.com>
-Cc: Alexei Starovoitov <ast@kernel.org>, Alice Mikityanska
- <alice.kernel@fastmail.im>, bpf@vger.kernel.org, Cosmin Ratiu
- <cratiu@nvidia.com>, Daniel Borkmann <daniel@iogearbox.net>, Dragos
- Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>, Jesper
- Dangaard Brouer <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Leon Romanovsky <leon@kernel.org>,
- linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>, Nimrod Oren
- <noren@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Stanislav Fomichev
- <sdf@fomichev.me>, Tariq Toukan <tariqt@nvidia.com>
-Subject: Re: [PATCH net] net/mlx5e: XSK, Set the pool RXQ info when the RQ
- is activated
-In-Reply-To: <20261221100252.3190641-1-tariqt@nvidia.com>
-References: <20261221100252.3190641-1-tariqt@nvidia.com>
-Date: Mon, 21 Dec 2026 15:53:32 +0100
-Message-ID: <87o6aen0r7.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key, unprotected) header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=j0PAdklb
+Received: from juju-98d295-prod-launchpad-51.localdomain (unknown [10.131.215.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-services-0.canonical.com (Postfix) with ESMTPSA id 91F333F7EE
+	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 15:00:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=launchpad.net;
+	s=20210803; t=1797865237;
+	bh=z4sWSX09TFoojcQo6OQJ/UkydmDFk/q7/1mFtPCowVk=;
+	h=Content-Type:MIME-Version:To:From:Subject:Message-Id:Date:
+	 Reply-To;
+	b=j0PAdklbkAuXXJreasw6TmplV3tBlMxY9HUg2PQ409TnrUxxtSvrPHA+Pe+yHeUrL
+	 RuaRFVzBY/f/3oC7qc56J0HFdr+Va53u+zL1S1ceGtJ2Vx+ij+pB8koTd6MdJudMDh
+	 RRUtlGy+zZWyLmzVQPshwu/HR39tNNduwR2S/EiZU9OvLkBNEP7O/9+Et4lQVR0lNo
+	 iFVCnWESC4GA0jTPs3sfsHQTiiKESmWBUbMqkORZvDyMpAOTOMIAd/Hs4OdbDtkRtF
+	 D9ocVX9Xvs+moNjwW+HSzELv7SlnijLBELSOqmGQl5h8Px9IZZ5QFB72WD3SYM6+2k
+	 QeeJJBUpZMXaA==
+Received: from [10.131.215.15] (localhost [127.0.0.1])
+	by juju-98d295-prod-launchpad-51.localdomain (Postfix) with ESMTP id 7E804BD8B1
+	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 15:00:37 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -69,31 +67,54 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-Launchpad-Message-Rationale: Creator @linux-rdma
+X-Launchpad-Message-For: linux-rdma
+X-Launchpad-Notification-Type: package-build-status
+X-Launchpad-Archive: ~linux-rdma/ubuntu/rdma-core-daily
+X-Launchpad-Build-State: FAILEDTOBUILD
+X-Launchpad-Build-Component: main
+X-Launchpad-Build-Arch: armhf
+X-Creator-Recipient: linux-rdma@vger.kernel.org
+X-Launchpad-PPA: linux-rdma-rdma-core-daily
+To: Linux RDMA <linux-rdma@vger.kernel.org>
+From: Launchpad Buildd System <noreply@launchpad.net>
+Subject: [Build #34739987] armhf build of rdma-core 67.0~202612211252+gitf997d6490~ubuntu20.04.1 in ubuntu focal RELEASE [~linux-rdma/ubuntu/rdma-core-daily]
+Message-Id: <179786523742.1791184.1579439320376081479.launchpad@juju-98d295-prod-launchpad-51>
+Date: Mon, 21 Dec 2026 15:00:37 -0000
+Reply-To: Launchpad Buildd System <noreply@launchpad.net>
+Sender: noreply@launchpad.net
+Errors-To: noreply@launchpad.net
+Precedence: bulk
+X-Generated-By: Launchpad (canonical.com); Revision="50bb81c2ac9070fb86e2063f71615542d3cea0fd"; Instance="launchpad-buildd-manager"
+X-Launchpad-Hash: f75111aa215ae38d6a5339f7c53ece996451476b
 
-Tariq Toukan <tariqt@nvidia.com> writes:
 
-> The XSK RQ points the buffers of its pool to its xdp_rxq_info when it
-> is created. On a channels switch, the new channels are created while
-> the old ones still run, so the pool is pointed to the new RQ while the
-> old RQ still receives on it. If the switch then fails, the new
-> channels are closed and freed, and the old RQ goes on receiving into
-> buffers whose rxq points to freed memory.
->
-> Point the pool to the RQ when the RQ is activated instead. A new RQ is
-> activated only after the old one stopped receiving, and is never
-> activated if the switch fails.
->
-> Found by an AI-assisted code review (Claude) of commit ff1ee9cc8993
-> ("net/mlx5e: Fix XSK pool corruption when switching channels").
->
-> The use-after-free was reproduced on ConnectX-7 by making a channels
-> switch fail in a test build, with an AF_XDP socket receiving traffic,
-> and this patch was verified to fix it.
->
-> Fixes: 39d6443c8daf ("mlx5, xsk: Migrate to new MEM_TYPE_XSK_BUFF_POOL")
-> Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-> Reviewed-by: Nimrod Oren <noren@nvidia.com>
+ * Source Package: rdma-core
+ * Version: 67.0~202612211252+gitf997d6490~ubuntu20.04.1
+ * Architecture: armhf
+ * Archive: ~linux-rdma/ubuntu/rdma-core-daily
+ * Component: main
+ * State: Failed to build
+ * Duration: 8 minutes
+ * Build Log: https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-d=
+aily/+build/34739987/+files/buildlog_ubuntu-focal-armhf.rdma-core_67.0~2026=
+12211252+gitf997d6490~ubuntu20.04.1_BUILDING.txt.gz
+ * Builder: https://launchpad.net/builders/bos03-arm64-042
+ * Source: not available
 
-Reviewed-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+
+
+If you want further information about this situation, feel free to
+contact us by asking a question on Launchpad
+(https://answers.launchpad.net/launchpad/+addquestion).
+
+--=20
+armhf build of rdma-core 67.0~202612211252+gitf997d6490~ubuntu20.04.1 in ub=
+untu focal RELEASE
+https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-daily/+build/34=
+739987
+
+You are receiving this email because you created this version of this
+package.
+
