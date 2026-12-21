@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.250
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865317;
-	b=dxkLLx5KXL1/paa8Ra6FS/CtSqe07eEui8rfpm009MC7gC9fHMnEGsD/ti1OHsj+Aujs
-	 4GS/QE+pynNChAlFamt55lJtidAY4ja5Y0c/ABgBRUQrPUp7fod2u1FNm4gfWKqg9Xscs
-	 itRrI43T+m+2kNV++spVZA1fZw8a/eoVGzDLOhVYHsVraBxD7ZMkmY6BDt8sGx5je4dJD
-	 pxALngq6qGlIAS+44uMaKZLy5q5G+pl4VG7Karx3E/BF2lCQQXxlgMYurRssEjc2EEFB6
-	 dy6QvDa0brbGLmPGp+f3rIuYJOfeads+OYon8cCFp447Su9NdaTc6IV7X7SqHcCHM5Q==
+	t=1797867735;
+	b=er/KtcV+nLJlOk4gX2RDCsA0vlLwRRhEXIidY8ODbg2Hr7n3GMkJDbeJ1ZbTTSS/LnHM
+	 OML0FSCUtky+TSaANtjqed1VZzZRabnT0LMrJyknj/at70Fkt8z7nNn3Uj0irseK99jIg
+	 RCkpHZzNMC7p042DKBp2SGVn3qCSOAOZP+hOAPfS0n79klh25fGc7ZOFEYDpLhHgY/S+O
+	 lrLuCRtpYTlMOedagCO/SqCunM5QWrLrZqewvALcn8LYixvtrcsvIC0oIUpBBqy/EUczd
+	 nlEkqoukUfah9f/cSSy/Ve61W4U5nOI441CHVMt+nkkC2FaCuhtgaZiWlV/v/vpKDTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865317;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:X-Launchpad-Message-Rationale:
-	 X-Launchpad-Message-For:X-Launchpad-Notification-Type:
-	 X-Launchpad-Archive:X-Launchpad-Build-State:
-	 X-Launchpad-Build-Component:X-Launchpad-Build-Arch:
-	 X-Creator-Recipient:X-Launchpad-PPA:To:From:Subject:Message-Id:Date:
-	 Reply-To:Sender:Errors-To:Precedence:X-Generated-By:X-Launchpad-Hash;
-	bh=D/iAAD6K8WwZXG5GIduhNmD3ovxFMGa8AH4B3zGIlxs=;
-	b=YVpPlMvHxAzF0HYYqsyygaR1S/s/DpPSxb+lltKRHnfYYEe34uf4bhehA5pQ/NvEVSyX
-	 XhsRva5jJ05egsxN227JhXb86xaGWON8fx5Cj0zzcWUJglVKplGSEQuq3133Rx2sXcol2
-	 S0Civ1IlwDJetIZT4UuwMGgsKkSD+gK4HRZ9+ryJWX/xQky4MA9bhJ96rlwOWVzK2jNEv
-	 1a21WqkN7JW6bGlp103wZP/SWq79uZbUQ0BqCaZKtsxsVYK+VPTIm03POE0wqPaOGtyxN
-	 9+MwADCMAXJ0SkFH5zMbF3dRLORKv3BYjkwFFA+IsDp7snDTsPqxbDisa6CFcBh1XSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867735;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=O31tuZfat1FfEIs3+3I7S3c9bvA551g6uU8Z9Xa3hQA=;
+	b=bly6yBoNxX3oWRcSUNys7q1v9ctLsYSEJf6FZb4ZGMgXST8BxPoR3OdHKYS7ejh/Gd1m
+	 3A2tJsij0wfUDgZ0FSy2LOQAgXEpnLgBNz3cDpvH7DHmtLhOVRTwNQTfkfHu4Sit1KhVo
+	 9Nt9lx+8G+0SDm7mUHA002SrPKAegI6k7VKbKNP/DMk9W2HgtEfLjFGoFNTpKF7gvOHge
+	 353cfTfweUVgt6mQH/S6GShG0/mzmb0YQOYHvdxEAOGlI3DjwiMsfls3fkmZjpOuHp6lU
+	 smUJWbZAQPigeHYsBRzd6oDcNWFPT0crXGcSw/xcc9G2Acdom0GNPhLBYl4MLmskN2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=launchpad.net;
-	spf=pass smtp.mailfrom=launchpad.net;
-	dkim=pass header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=iUrNRfyz;
-	arc=none smtp.remote-ip=185.125.188.250
-Received: from smtp-relay-services-0.canonical.com (smtp-relay-services-0.canonical.com [185.125.188.250])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/rEXFg+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BE8606A31A
-	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 15:01:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56BE8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=launchpad.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=launchpad.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC20606A31A
+	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 15:42:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=iUrNRfyz
-Received: from juju-98d295-prod-launchpad-51.localdomain (unknown [10.131.215.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-services-0.canonical.com (Postfix) with ESMTPSA id 105F73F7EE
-	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 15:01:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=launchpad.net;
-	s=20210803; t=1797865316;
-	bh=D/iAAD6K8WwZXG5GIduhNmD3ovxFMGa8AH4B3zGIlxs=;
-	h=Content-Type:MIME-Version:To:From:Subject:Message-Id:Date:
-	 Reply-To;
-	b=iUrNRfyzD6qsShgmsblnQE1olbtwfMQ8JQptHn+hxzNGLmQ/jxP07kpl7Odrd3GPa
-	 HbTKVn3KHGp67Fn/Nx36/FWPyMH7n6pqtqv8BsQ0XFwuk0/LtD9j5ZxZdK/wm+GZbJ
-	 u6VaZ23qArBpqouMXq2fqJT8ufGAKQZuJC7/STIsGLpmpGHfMeg7wiys8t93AkrscH
-	 +SILjifBFIHmQn6ZUCfvON0jNSvDAwSfYErBPVe9T2cgx3saW43YCF8I+nSKtsep1k
-	 YQeZN8kDRHgYbMhjuUWWLrUZAaaL1h5So96A8LogWU7d/RBX8tzB3KrYLcxM1a9bzn
-	 akuFGQwRNs/kA==
-Received: from [10.131.215.15] (localhost [127.0.0.1])
-	by juju-98d295-prod-launchpad-51.localdomain (Postfix) with ESMTP id DB856BD8B1
-	for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 15:01:55 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/rEXFg+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 277191F000DA;
+	Mon, 21 Dec 2026 15:42:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797867735;
+	bh=O31tuZfat1FfEIs3+3I7S3c9bvA551g6uU8Z9Xa3hQA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U/rEXFg+/XrSlteZDmqQXpMfUEuT+cTCcGQ+aqWx8ur3EYYL6h+ifF9c4Ied6soSm
+	 GkU76AqhCMGZZZCLqx9wdGhT1rjmfSpMBhxEBbY9W/8jijzTfmpUUPhORlpCdVN+oo
+	 GT7hIJGGii77EeLIx5Tt92zEdA4Q4Et4QfdHAsGxpnF7FLu0dH8u01lhTFcDQT2cbq
+	 c6/GCc8iOBfIEpXUDRBhS4BP8wX8RvXS1n1J6b0dzAZR1Zw63nE68dp1fu5TsYKYcJ
+	 +nI/psgKcKSHUM9FUzzUcsqRvnLkj7te/5V8TQfQGOBcMvdFjurSBxFmpGq2lF0Coy
+	 AyNFJV5t/WFmQ==
+Message-ID: <sashiko-outbox-281889@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net/mlx5e: TC, Fix sample restore modify_hdr
+ sharing across flows
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ziyang Yang" <1762197443@qq.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <tencent_C808CA81C14084116ED97F156E0303BB4505@qq.com>
+References: <tencent_C808CA81C14084116ED97F156E0303BB4505@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -67,54 +60,73 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Launchpad-Message-Rationale: Creator @linux-rdma
-X-Launchpad-Message-For: linux-rdma
-X-Launchpad-Notification-Type: package-build-status
-X-Launchpad-Archive: ~linux-rdma/ubuntu/rdma-core-daily
-X-Launchpad-Build-State: FAILEDTOBUILD
-X-Launchpad-Build-Component: main
-X-Launchpad-Build-Arch: armhf
-X-Creator-Recipient: linux-rdma@vger.kernel.org
-X-Launchpad-PPA: linux-rdma-rdma-core-daily
-To: Linux RDMA <linux-rdma@vger.kernel.org>
-From: Launchpad Buildd System <noreply@launchpad.net>
-Subject: [Build #34739993] armhf build of rdma-core 67.0~202612211252+gitf997d6490~ubuntu18.04.1 in ubuntu bionic RELEASE [~linux-rdma/ubuntu/rdma-core-daily]
-Message-Id: <179786531586.1791184.4326641054234531307.launchpad@juju-98d295-prod-launchpad-51>
-Date: Mon, 21 Dec 2026 15:01:55 -0000
-Reply-To: Launchpad Buildd System <noreply@launchpad.net>
-Sender: noreply@launchpad.net
-Errors-To: noreply@launchpad.net
-Precedence: bulk
-X-Generated-By: Launchpad (canonical.com); Revision="50bb81c2ac9070fb86e2063f71615542d3cea0fd"; Instance="launchpad-buildd-manager"
-X-Launchpad-Hash: 23b71c28863fa2fea550af8cc72f25be02c61e1e
+Date: Mon, 21 Dec 2026 15:42:14 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net/mlx5e: unconditional per-flow modify_hdr alloc regresses
+  sample scaling
+--
 
- * Source Package: rdma-core
- * Version: 67.0~202612211252+gitf997d6490~ubuntu18.04.1
- * Architecture: armhf
- * Archive: ~linux-rdma/ubuntu/rdma-core-daily
- * Component: main
- * State: Failed to build
- * Duration: 9 minutes
- * Build Log: https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-d=
-aily/+build/34739993/+files/buildlog_ubuntu-bionic-armhf.rdma-core_67.0~202=
-612211252+gitf997d6490~ubuntu18.04.1_BUILDING.txt.gz
- * Builder: https://launchpad.net/builders/bos03-arm64-113
- * Source: not available
+commit 0ec4a9136e9171f189d386af9ace9185114d49bb
+Author: Ziyang Yang <1762197443@qq.com>
 
+net/mlx5e: TC, Fix sample restore modify_hdr sharing across flows
 
+This commit moves the sample modify_hdr from the shared mlx5e_sample_restore
+object to the per-flow mlx5e_sample_flow struct, allocating and freeing a
+modify_hdr on each offloaded sampled flow while keeping the restore rule
+shared per obj_id.
 
-If you want further information about this situation, feel free to
-contact us by asking a question on Launchpad
-(https://answers.launchpad.net/launchpad/+addquestion).
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c b/dri=
+vers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c
+> index 93c62d3f3e5bd..b6d186d561219 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c
+
+[ ... ]
+
+> @@ -532,12 +519,22 @@ mlx5e_tc_sample_offload(struct mlx5e_tc_psample *tc=
+_psample,
+> =20
+>  	/* Create sample restore context. */
+>  	mod_acts =3D &attr->parse_attr->mod_hdr_acts;
+> -	sample_flow->restore =3D sample_restore_get(tc_psample, obj_id, mod_act=
+s);
+> +	sample_flow->restore =3D sample_restore_get(tc_psample, obj_id);
+>  	if (IS_ERR(sample_flow->restore)) {
+>  		err =3D PTR_ERR(sample_flow->restore);
+>  		goto err_sample_restore;
+>  	}
+> =20
+> +	/* The modify header contains per-flow data (e.g. FTEID_TO_REG post
+> +	 * action id and actions applied before the sample action), so it must
+> +	 * not be shared between flows that reuse the same restore obj_id.
+> +	 */
+> +	sample_flow->modify_hdr =3D sample_modify_hdr_get(esw->dev, obj_id, mod=
+_acts);
+> +	if (IS_ERR(sample_flow->modify_hdr)) {
+> +		err =3D PTR_ERR(sample_flow->modify_hdr);
+> +		goto err_sample_modify_hdr;
+> +	}
+
+[Severity: Medium]
+Does unconditionally allocating a per-flow modify_hdr here regress scaling
+for sampled flows that have no per-flow rewrite or post-action entries?
+
+When sample is the final action or runs on the non-multi-table path,
+mod_acts is empty and the modify header only sets the shared restore
+obj_id.
+
+Calling sample_modify_hdr_get() and mlx5_modify_header_dealloc() for
+every flow replaces one shared context per obj_id with a per-flow
+hardware or firmware modify-header allocation, increasing offload latency
+and risking pool exhaustion at large scale.
+
+Could flows without unique per-flow actions keep sharing a modify_hdr on
+mlx5e_sample_restore or via mlx5e_mod_hdr_attach(), following the pattern
+in mlx5_tc_ct_entry_create_mod_hdr()?
 
 --=20
-armhf build of rdma-core 67.0~202612211252+gitf997d6490~ubuntu18.04.1 in ub=
-untu bionic RELEASE
-https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-daily/+build/34=
-739993
-
-You are receiving this email because you created this version of this
-package.
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_C808CA81C14=
+084116ED97F156E0303BB4505@qq.com?part=3D1
