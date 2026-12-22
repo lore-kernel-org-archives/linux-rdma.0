@@ -1,75 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929478;
-	b=SV6o0uDAIXEWsTq4q6nsQZCCuyYx3iwoK2a3TLHqBnpsb3U6dl2cGtPErOnCNjGcSNyg
-	 kmfj0s3JRsp1RNxvu2961+Nc4uoXweVk6BW+jfVDFigWa0S+jA2FctAHVpxTuB1ADxZCG
-	 rBMCgbwaYPRQLT5gCWnoYdtHxUVAUzKc9nYT1sTleOCLtxJti6ajhApX+Gvp5DBQlWQxS
-	 EKHs4Z1qfY2qZNv3qGFSEZQZRF1WzIUhxc3oS5223pTFNXnatfW6XwTiVY41cNKSbVIUL
-	 v+rRyy9XQOSeLXKGttFfpm4NvrtmNcZ9KRXzoQF8t2gMUYIisHKccVw91gwepLX9RJw==
+	t=1797930805;
+	b=OrCVZux9I3+8OxeRNJXtK1bEQ+GWtSNWmrtqTHkfswl90/cqnT3Yw7yFdXJI0n/NXchY
+	 vOUgl8uZQ6o1Ol4kFWU6sGM1sIJoQ3zco+MoyK77TvVoNPN6nRi9yij2Zj/qyq/JtnaRv
+	 f/oSYea2+2Dp/wldk81DA2lamEZXOIxywXfzb3kbxkHWe57C1jcB5Y5jj2lvT9Wtfpalc
+	 vjK1vsj8+c9eyDWYGOP+rvCJcmhAXbXDt7cJQ/ast1xGKo7blT+//gK2EPNBEgxJGiYxm
+	 by6a9OjBj17wAQyvhJ1cE1qL7XAuMP16hiW4GJF7NKV+v7h4dmgrMsgn63hvOOEMYlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929478;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=AKXgM/g/eTwlQWQRKZ8FQ/Vz+cQjHkBr3Fik3UdxVEA=;
-	b=Hmjwwm9ujzROnj766snRxRU3L9ogkSgU6xakfa92mj5xjq2nPwSzupM4AgYwEdL8yUhN
-	 WohJ0AnA8GOfHkbM/VsJQL6PlvEV+Nap36ll27H+wkxUzvdqD+kf8j7alLptbx4+NhvYP
-	 3yvJ6K004pifYzr3bqBczKFADhzirmFLVVVtOo44vUF5tw8F64vP2rX4RnDZ2Yzx/v3L3
-	 Dk153GQuap0EDJfkgd8JOaPcdpUj+iz/hVWHixy4wrOOAkNVZ1lp8jQe52H9R+OLatP2a
-	 Z7le2T7DHUIhettGOPHXm9oQmDx0OfDTq0+5e2lnNH11lYJIfaNnibJtJ0f/uBEOegQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930805;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GqMvNRyrQ+61imEUCqS38EFYkfqcKCafU4D0EJjwLww=;
+	b=CQVJASDZsfhYNiIqNwdorV0R7glw1Y5lnFXB9xu0CBOncxgyGWRcHu8dDDcQ1MQDqW1k
+	 qjpxEPC4LtQ1p56LH8rW34eQFgCvpadstVmA0qBZxTgu1M+iJMDELhhkcx3f69EGSlCsJ
+	 1174RUkQ2dRP/q56zspvCacK8liqPbAgDbsj07LKkYDJv/znU/4ZfA38CHhcDXN98xAAB
+	 nBvdZvHkmVrD5dzwaLnJwngPBsIykKDr0/dKkQKkp0gXCKv4wl0JN+8ZzIu3vSmbExAXs
+	 guiGRMkZSArcCIx3w2/+V1vX/ccbGDlcODc8wdkiJpjStvlRfRPnfGPymzGx80isf5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="cW8/dsQ2";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PRzl67pn;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E39C606A31A;
-	Tue, 22 Dec 2026 08:51:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E39C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C050606A31A
+	for <linux-rdma@vger.kernel.org>; Tue, 22 Dec 2026 09:13:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C050606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cW8/dsQ2
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=AKXgM/g/eTwlQWQRKZ8FQ/Vz+cQjHkBr3Fik3UdxVEA=; b=cW8/dsQ2WKqOz7h38SvWZ0GUq6
-	G5DWu75P30R2o6HIRuD8b6Xf4Ney1OVRpkdF9gF4Rpl88VfvEtnEPsiT1RVskBTKay7ksXD5P7+1T
-	6sPBKq54+XkHtK4hn2O1ziSJmyeAUYjv1wWAVsjYnZVkDsqYWnkI2hjQpZ8OeqV+NuicYDbnySHAa
-	/RxUcEfp8i6EeOvk6ZBTyMO/5zNtPaR+QAlplld5SbM2blCM2vwE6i788qEZPkXncmg4tXWk3y0p/
-	hBlwbaL42rUF6/F6bnuSBRxaLHsonQhR41PFbJnNw373Poa6r0MKABxi4YLSWc8iwEjTNkqcvXbRm
-	jIYcVYDA==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvaT-0000000A9Jv-3P2G;
-	Tue, 22 Dec 2026 08:51:13 +0000
-Date: Tue, 22 Dec 2026 00:51:13 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Jeff Layton <jlayton@kernel.org>, Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Hildenbrand <david@kernel.org>, linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org, netdev@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-unionfs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org, linux-mm@kvack.org,
-	Jens Axboe <axboe@kernel.dk>, stable@vger.kernel.org,
-	syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com,
-	Ahelenia =?utf-8?Q?Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>,
-	Kir Kolyshkin <kolyshkin@gmail.com>,
-	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>
-Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
-Message-ID: <ayo6Ae6-AHGdb2pY@infradead.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PRzl67pn
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38ace6fc242so41618eec.1
+        for <linux-rdma@vger.kernel.org>; Tue, 22 Dec 2026 01:13:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797930804; x=1798535604; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GqMvNRyrQ+61imEUCqS38EFYkfqcKCafU4D0EJjwLww=;
+        b=PRzl67pn30kDppUhlM2FY7Lu2bXH9NCV4TsW1g9HJqgislTipZb7JFVzbyC4sBlcmF
+         5qBipFiNbdSu2gdVN7B/LjvSGsJmwgjfciCtIAFeOdA/HNAXPyL98iGMcunUBskg3wyu
+         NUhH7ktq1h0/K168lxhDmQX79GYVFkmQ8o4CitMUVkOlxOon1up40BqSP/piDFRqwlAJ
+         8IZkPPC+je5locB6onn+ejW20IhzNsho7mZqvaPO8SaM8Ie+5LURm6aX2AFjHd6vEJNi
+         rhdoGHfxmdaM4WB5+rowHoIpGJUypKvYbUkaLH2DvnPsKvASTbsSbdEtzxY5kUME9AHe
+         IhpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797930804; x=1798535604;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GqMvNRyrQ+61imEUCqS38EFYkfqcKCafU4D0EJjwLww=;
+        b=kzfCE7lQ33nE3ehdxyx8FOcjHFNNvhokTkdJNVmkW3ja1Q5iCNhIRJCp2sNpalh+Mv
+         AafLx5Z8wsLIw8jqtiyOE/mYqQDjUgtUc8BhLh4fSaAfOFggMUyYDXv/aMLkNiB3cDkt
+         6MSUjRVuK/aN1aMImFTBK8yHZqInQ5Yw5WZkap02fp11HyjcPLqGfeRhJuXcSCUAdbfx
+         yyDgY3sblblXsap2iZs7wUs1P/1ygKfvFHXlRg5bD74JqTdueAz10n+2UXtCiqXdz/H2
+         1vK2gRlUnsGNcFXvciAuSh/Vi0EwvzIvGq6mG0JZqFpBIIUfb83hGtMzo4YqzrT+U5HC
+         g4IQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLs6paQbJ2kNL+Q+CaGYKa8ynMNOE4Gd/FwtOil8ng1FoK8vgoV1PIEWKw8n6QTXwJcQY8BQWPRAHh@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8hnfRX2BsWZUUw/xYRtYcnT5yIQrVYhWDgq/yhSqwlJn7fc3D
+	wzZZIyWT+m6TVb4cB1OQA+R5ClXBnNVdX8E801q6hV7tu1OwVTpFX9pq
+X-Gm-Gg: AZFdTZfRXEUGwOWqAyCikzLa8keO3nHeKb61pXQ3S7oSQRuDpWvmyzhoyqMPufoN3Ug
+	cgSySla7xyBS0CA3NtzlKzhTVpFEwxdEEX0skgnQwZhuSFoTHd6+uZ23BVutu/j4cW4j6iygsmu
+	zXNM/txigrewgZm83he5+3lr2v4qGOBVT55OqQgln4MEFJc6QhIWoUoxXkejPfltou2vPIPLj9N
+	jvSagQbKUWwDwVkM6zqgfshQe3yVH/DA6zDsZbndYzVPQN43Djc7eGZVMZy6lkg4UF2W5piy2Az
+	GIhyW0lqiXiaq86CvqkmuIfKwWrTFOB4Wxc3vAzOOmaN5UHCs96o3iJuo8tPH6Ay9tkNYx+fGvJ
+	pk2z0VFXcdksgY3TnHcitykvmVI8m8BIkQI2p+O/5jKqpMDPeXW1wWdwfNPay0jRpVpDa8YBbK0
+	0rVxA6ng8OH48iSyCDONJ9nmtdd5wWul2vOZ+1UzM+mbPSIbCCUxEo1T6AtQ6JIzmcEOny/d0nz
+	5p2G5WueehZpNvQbPNmUrRs6k1LntNz9z5IZ4qcmUqtNhw0S1el2mSPfhcy3Cm32q861uG0kBvg
+	RKB+M9tGtr7wLcXRmPJzN7JxxBhjVr41PPBmB178rvEpZovXFNS9RJ6cXpOCrzOOtMIijjTjEKQ
+	qMg==
+X-Received: by 2002:a05:7301:408c:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38b181e7731mr2276104eec.1.1797930803601;
+        Tue, 22 Dec 2026 01:13:23 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c3413sm32196274eec.29.2026.12.22.01.13.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 01:13:23 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+011761c424a36ac49794@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] RDMA/mad: Wait for the CQ work before destroying the MAD QPs
+Date: Tue, 22 Dec 2026 09:13:11 +0000
+Message-ID: <20261222091311.3184508-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221091240.GE15982@unreal>
+References: <20261214170657.977974-1-zhangjiayi1014@gmail.com> <20261217123922.GU32164@unreal> <20261221062547.894540-1-zhangjiayi1014@gmail.com> <20261221091240.GE15982@unreal>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -79,57 +102,36 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
 
-My brain is not capable of reviewing 80-something series, but I took
-a quick look at the rationale and the end result.
+On Mon, Dec 21, 2026 at 11:12:40AM +0200, Leon Romanovsky wrote:
+> On Mon, Dec 21, 2026 at 06:25:47AM +0000, Jiayi Zhang wrote:
+[...]
+> > ib_free_cq() cannot simply be moved before destroy_mad_qp(), because it
+> > warns and returns while QPs still use the CQ. So the patch cancels the
+> > CQ work before the QPs are destroyed. If a helper in cq.c is preferred
+> > over using cq->work in mad.c, a v2 can add one.
+>
+> Your AI got it wrong, MAD can't hit these WARN_ON_ONCE() in ib_free_cq().
 
-One thing that springs to mind is that the historic reason we require
-a ->splice_write because the pipe_lock contraints were considered a
-blocker due to lock ordering issues with file systems locks, and this
-series fortunately removes this.
+With the current code it can't, because the QPs are destroyed before
+ib_free_cq() is called. That sentence was about a different fix: calling
+ib_free_cq() before destroy_mad_qp(), so that it stops the CQ work
+first. Sorry, that was not clear.
 
-Based on that I did a quick review of non-iter_file_splice_write
-->splice_write instances:
+As a test, ib_free_cq() was moved before destroy_mad_qp() in 7.4-rc6.
+Deleting an rxe device then hits the usecnt check, because the MAD QP
+still uses the CQ, and ib_free_cq() returns before it stops the work:
 
-nullfs_file_splice_writend
-splice_write_null (including the confusing splice_write_zero alias):
+  atomic_read(&cq->usecnt)
+  WARNING: drivers/infiniband/core/cq.c:325 at ib_free_cq
+   ib_mad_port_close
+   ib_mad_remove_device
+   remove_client_context
 
- - these are actually the same, and the only users of splice_from_pipe.
-   They exist as a performance optimization to do slightly less work.
-   Not sure if anyone actually cares about this work-avoidance, but
-   if so the two implementations should probably be merged into
-   splice_from_pipe and the result renamed to null_splice_write
+That is why the patch leaves ib_free_cq() where it is and calls
+cancel_work_sync() in ib_mad_port_close(). Is that fine, or should v2
+add a helper for it in cq.c?
 
-port_fops_splice_write:
-
- - AFAICS this stopped being useful when page stealing went away.
-   Just implementing ->write_iter for virtio_console would make a lot
-   more sense
-
-ntfs_file_splice_write (ntfs3):
-
- - this looks like it has always been bogus
-
-gfs2_file_splice_write:
-
- - sets a write hint, and wants to implement ->splice_write for that,
-   but no correctness issue
-
-fuse_splice_write,
-ovl_splice_write:
-
- - I think those were the locking order problems, and maybe not be
-   required anymore
-
-fuse_dev_splice_write:
-
- - no idea, but doesn't look like correctness
-
-So with this it might be a good time to finally make
-iter_file_splice_write the default fallback and drop all the
-boilerplate.
-
+Thanks,
+Jiayi
