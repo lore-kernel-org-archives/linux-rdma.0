@@ -1,61 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797924588;
-	b=wLtm5SQZSEFenCioBXtQsPjIh65olPBQ0lQoOz8jCcQ0h3k3IE/ZpIXoA6ED0xdzFL4u
-	 HXN+5mgZ7p01ZrKgktnQEZYwUpg20rMu7CMT71II00jNsWuT86pG76S4YjmdGyOEO3du/
-	 BchQQ6qXEEeD3JrrjYIPz5vgdCwgcLu/sTGLBnYgvw/683zn+dOwLeQ4e8VKLobj284hb
-	 eOk0O9E+o08hSUKtFrfwfzc7AvSYdNsS/d++Y48sKzhhAs+A3CwxFxMSIV4zQtYDHhbNT
-	 +yTjqmm7gqazF7Pa/9y8GAwb8u3WJ7VXb0pXLJtMe71hn+Xv0Tg8kNyXNYaJwRE2g2w==
+	t=1797929478;
+	b=SV6o0uDAIXEWsTq4q6nsQZCCuyYx3iwoK2a3TLHqBnpsb3U6dl2cGtPErOnCNjGcSNyg
+	 kmfj0s3JRsp1RNxvu2961+Nc4uoXweVk6BW+jfVDFigWa0S+jA2FctAHVpxTuB1ADxZCG
+	 rBMCgbwaYPRQLT5gCWnoYdtHxUVAUzKc9nYT1sTleOCLtxJti6ajhApX+Gvp5DBQlWQxS
+	 EKHs4Z1qfY2qZNv3qGFSEZQZRF1WzIUhxc3oS5223pTFNXnatfW6XwTiVY41cNKSbVIUL
+	 v+rRyy9XQOSeLXKGttFfpm4NvrtmNcZ9KRXzoQF8t2gMUYIisHKccVw91gwepLX9RJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797924588;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=vo4UTmzz+FAGhwRzPUotVht5UYpJjA8LqmrmNTLfn12TUp1N4DSBYmfB2rNi0/cw476s
-	 e/mK0X7xDIt7dbti7BF/GQ16AIQMmdnb46H6gnU0Xfp5Ot3lTujq9lVkD2aLz32ySqUuM
-	 8+ikeqXjCD3a8pS4LM6RtTxB3p0T+mhIhAAKmMp3kHo4Wt/eOPcUNlsmVl8qA3aOCnpLi
-	 YI2H2vdMJHdFRvafZXdK4e9u+MEPN2XwVhU//PLcf5CcDNL3usQ7v2GmaffrMlmWkcy5Y
-	 qzFic+/vOuf5Jp9CNxxZcz+BCcgjG3X/0IOniabTDghf2Rpd+zx0LBs1lAzR34X/RVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929478;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=AKXgM/g/eTwlQWQRKZ8FQ/Vz+cQjHkBr3Fik3UdxVEA=;
+	b=Hmjwwm9ujzROnj766snRxRU3L9ogkSgU6xakfa92mj5xjq2nPwSzupM4AgYwEdL8yUhN
+	 WohJ0AnA8GOfHkbM/VsJQL6PlvEV+Nap36ll27H+wkxUzvdqD+kf8j7alLptbx4+NhvYP
+	 3yvJ6K004pifYzr3bqBczKFADhzirmFLVVVtOo44vUF5tw8F64vP2rX4RnDZ2Yzx/v3L3
+	 Dk153GQuap0EDJfkgd8JOaPcdpUj+iz/hVWHixy4wrOOAkNVZ1lp8jQe52H9R+OLatP2a
+	 Z7le2T7DHUIhettGOPHXm9oQmDx0OfDTq0+5e2lnNH11lYJIfaNnibJtJ0f/uBEOegQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSp90G4I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="cW8/dsQ2";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D398606A31A;
-	Tue, 22 Dec 2026 07:29:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E39C606A31A;
+	Tue, 22 Dec 2026 08:51:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E39C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSp90G4I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D02A1F000D9;
-	Tue, 22 Dec 2026 07:29:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797924587;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FSp90G4I0DJGZbxI+XW9VLcj//Vzaq76o3Fq7h9mDw0w8gOcQZ2KyM7NpILLblucO
-	 Uhq8RYVVL4D0Si71pScRy7WYM6WRUtuI4RPkfJ7rRPEae9fHoe94AdKDdJWlhOTg7S
-	 lPahAXQelSV6tPAz/89cRIKIM+m9ncJ1ZR0bybZqn5zCPo15TFK07Mx+HS0K4ds4pK
-	 mylzCZzAHMFE5L1YDqgQe0dGgRZDC6QD9Y8p5TrvqMuQVr2hXTBLYyUE83jdNCD8h5
-	 cZRjn3s8dOxRlC896A0GBYCwzbw22Gx8AkiogwBVJn3nSyoQSnt3dW2OfVITjLWZKi
-	 Wy4RwrD5ZlG/A==
-From: netdev-bot+sinfo@kernel.org
-To: Keqin Zhang <2024302183046@whu.edu.cn>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] net/mlx5: SF, drain fw_reset before teardown
-Date: Tue, 22 Dec 2026 07:29:46 +0000
-Message-ID: <179792458659.3287.16719203490603475238@kernel.org>
-In-Reply-To: <179792445089.243262.111644908968744070@whu.edu.cn>
-References: <179792445089.243262.111644908968744070@whu.edu.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cW8/dsQ2
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=AKXgM/g/eTwlQWQRKZ8FQ/Vz+cQjHkBr3Fik3UdxVEA=; b=cW8/dsQ2WKqOz7h38SvWZ0GUq6
+	G5DWu75P30R2o6HIRuD8b6Xf4Ney1OVRpkdF9gF4Rpl88VfvEtnEPsiT1RVskBTKay7ksXD5P7+1T
+	6sPBKq54+XkHtK4hn2O1ziSJmyeAUYjv1wWAVsjYnZVkDsqYWnkI2hjQpZ8OeqV+NuicYDbnySHAa
+	/RxUcEfp8i6EeOvk6ZBTyMO/5zNtPaR+QAlplld5SbM2blCM2vwE6i788qEZPkXncmg4tXWk3y0p/
+	hBlwbaL42rUF6/F6bnuSBRxaLHsonQhR41PFbJnNw373Poa6r0MKABxi4YLSWc8iwEjTNkqcvXbRm
+	jIYcVYDA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfvaT-0000000A9Jv-3P2G;
+	Tue, 22 Dec 2026 08:51:13 +0000
+Date: Tue, 22 Dec 2026 00:51:13 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Jeff Layton <jlayton@kernel.org>, Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	David Hildenbrand <david@kernel.org>, linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org, netdev@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	virtualization@lists.linux.dev, linux-unionfs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org, linux-mm@kvack.org,
+	Jens Axboe <axboe@kernel.dk>, stable@vger.kernel.org,
+	syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com,
+	Ahelenia =?utf-8?Q?Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>,
+	Kir Kolyshkin <kolyshkin@gmail.com>,
+	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>
+Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
+Message-ID: <ayo6Ae6-AHGdb2pY@infradead.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,22 +79,57 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Hi!
+My brain is not capable of reviewing 80-something series, but I took
+a quick look at the rationale and the end result.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+One thing that springs to mind is that the historic reason we require
+a ->splice_write because the pipe_lock contraints were considered a
+blocker due to lock ordering issues with file systems locks, and this
+series fortunately removes this.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Based on that I did a quick review of non-iter_file_splice_write
+->splice_write instances:
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+nullfs_file_splice_writend
+splice_write_null (including the confusing splice_write_zero alias):
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+ - these are actually the same, and the only users of splice_from_pipe.
+   They exist as a performance optimization to do slightly less work.
+   Not sure if anyone actually cares about this work-avoidance, but
+   if so the two implementations should probably be merged into
+   splice_from_pipe and the result renamed to null_splice_write
+
+port_fops_splice_write:
+
+ - AFAICS this stopped being useful when page stealing went away.
+   Just implementing ->write_iter for virtio_console would make a lot
+   more sense
+
+ntfs_file_splice_write (ntfs3):
+
+ - this looks like it has always been bogus
+
+gfs2_file_splice_write:
+
+ - sets a write hint, and wants to implement ->splice_write for that,
+   but no correctness issue
+
+fuse_splice_write,
+ovl_splice_write:
+
+ - I think those were the locking order problems, and maybe not be
+   required anymore
+
+fuse_dev_splice_write:
+
+ - no idea, but doesn't look like correctness
+
+So with this it might be a good time to finally make
+iter_file_splice_write the default fallback and drop all the
+boilerplate.
+
