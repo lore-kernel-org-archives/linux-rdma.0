@@ -1,62 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975860;
-	b=kBgtGz4FDpw6r/K8RaqUK7PvSyMVTh9L44Sv9ZIcf9LC8X/w0eXH791ZG5WgMaRMFr9b
-	 jz4hkG+E8Rspw038zComc/F4jwnpjQWJetUJ5KknactpBIh2ewnLwbBWpRS8t5v1/suQ1
-	 C+txdreBGwnCk+lXbSgJyimd15g2s+z6sSlEKHXCiYat8T1PhHMwoUHzh7Mir1izU0E8T
-	 vXSZY4zaROg8cV8Y6MYuNh0KjuHjWe4WqdGv2O4v8q+9OgV6kJWDdOaz0EoLvzQ5JFdtq
-	 9RrGOIMxRcUNiCK85A+QQo5yEU632tpPt6pQLVPUEUudycFqP088Cy/l2l9CXb6lGfA==
+	t=1797976311;
+	b=NoqLnXP9coIN02bAi+c7Lc1FcqMquYVMe0PjbKoEAKI6qLnrAzfm1TaGqOPJjNFLjDEl
+	 i8C9BZPmLJ4WWrE0893UIsGx6ZWM22NEU0FKgM3BFv7iXaB1UjU3PFW+KPczReKRF0LUn
+	 0IGTOzydpUZRbUZXTWutbKSnEj5OlZhkDu66dHDLuvDyvIC8w1Br788IzG1trkFzBzIdJ
+	 Kx+pAqGVoYyA/3MnJt63geozh7gWVzHvNdeHbH4CxxsPAyz2EOCbf8yk9uysnWZ3UWjxG
+	 IPW0q4FgKlWClh8Q1Xctlo7T1mX61GoUZxuyN3l0u16Rw5wv39Qg8pucrN7f0/JfQfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975860;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=dMO42kGrnFlZ3Xh5JpKK4HIr8cO91FFfnstYjJUpGoU=;
-	b=ZrCshfRaF5UPOIVTxHmJvRZP6xFjYjqUkhFrcseusW+7HJN3Ym0AXH/of2T+PY+Ewk12
-	 LliWNqP7A3jlg6UH/QMW/Fn15LpcKfp4hOYOYfvWM7y4RTAtb3Bka/nBWkWBNU1UvbyDH
-	 bxkx2ENzg3SCVoRDyuLXX0mMsEDi5fLiaJC6MYHPXILM1aWsf0VRLB8hpb1j8ZWzVQ7cy
-	 d/2WmKMVcZyIohqWB/LTeNDvduIy6GZnPTRDGVJSTk+OZLSviNki2uIlKytsNcS8jqCHc
-	 Lq98e6KlbUYGC6HzilRuYOsJQciQ8/XSnm65sA1iIa/jeShwZt+LaHAU1J9zI3myVOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976311;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yCPlcgiP62VIwwvsly/iCGna9VjN3N/0OjQo0bKgLD8=;
+	b=uouZE4h5ujeInTAC4V/SZ+nwbPvqHuBkCx7ZiaUC76W7VpemzBPkkxfbICO8iOzXE6d9
+	 iRDBzZXKX46KfJ3N7SUrowkB3U/MIQQg860DorX6PZqtCdiAWxBmYewlRbEbzM7WCybdG
+	 YIikkhsI14cmV6WPVn75AXUTHqiM0d7mscZddJaYQ4DMWWnGVUAuFFl5aQD3gs+ISLv0/
+	 01Jeb1jI1e2vy1q9BXiPj1z7kMdd79oQx+7hAK3Ln9hldUfZURlXxmg6xeZEngFHgsBPR
+	 CXsuW3dE88ayYwMleCH1KThPmWYrMxjVz00G+//3ORNcWBA9WPz231Ee/g9l+oVbRZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrtQ8QT7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kb0/fYTf";
+	arc=none smtp.remote-ip=209.85.210.44
+Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 637EE606A31A;
-	Tue, 22 Dec 2026 21:44:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B36606A333
+	for <linux-rdma@vger.kernel.org>; Tue, 22 Dec 2026 21:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B36606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrtQ8QT7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CC4A1F000D9;
-	Tue, 22 Dec 2026 21:44:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797975860;
-	bh=dMO42kGrnFlZ3Xh5JpKK4HIr8cO91FFfnstYjJUpGoU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DrtQ8QT71yRzlyylm3XR4SblyUV/HnbnGNpp0Ukb7x1zQuxKf1MDcT7qcDmO/TnMn
-	 WOsHrZSieHpfMmx+vHkU8qQvQfyoR25skaA9SBMj7t7E1Lji68JSf2EmnmNSRHM1p4
-	 jFpIjsPq/tYhYr9GZv3Li4wVqkCnEtj/5iLpy4aeTCWHx1au7vM6+YblOUtXXc2X0M
-	 B5pYXPvwQUJzb/5b9Ir8GnjuhJV+v5Nzhd0sHvkeJ/4Uv5wHVbbqQcs075u2VFg/uV
-	 tfGyfPB/FSu+dvmGkhIbddjqd+xLjRhOBeMpaV/aOXs0B5ERyK3bnhjmFHejaUMDGH
-	 o1obT/q/8sOxw==
-Subject: Re: [PATCH net 2/2] net/mlx5e: Fix features that should survive a
- profile change
-From: netdev-bot+sashiko@kernel.org
-To: tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, bpoirier@nvidia.com, cratiu@nvidia.com,
- dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, mbloch@nvidia.com, roid@nvidia.com,
- saeedm@nvidia.com
-Date: Tue, 22 Dec 2026 21:44:18 +0000
-Message-ID: <179797585873.179043.7900298962082861973@kernel.org>
-In-Reply-To: <20261221094359.3187621-3-tariqt@nvidia.com>
-References: <20261221094359.3187621-3-tariqt@nvidia.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kb0/fYTf
+Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-8665b03d4b5so1121462a34.0
+        for <linux-rdma@vger.kernel.org>; Tue, 22 Dec 2026 13:51:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797976310; x=1798581110; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yCPlcgiP62VIwwvsly/iCGna9VjN3N/0OjQo0bKgLD8=;
+        b=kb0/fYTfFBnBh9YASljkWtjDgVJ7NuR9bugUiYBe1Xf5vl4/SiEizyRFWi8jZcY4Yl
+         YP2CVNuCEmLc2zCKTYUQ1+LP6+QqEZLr+krFANblawpWiAP4GqhEFRLTHVCtGyy6Wkz1
+         21t0sJsHEV+US56UAR4A6fMwAqz3ua0StF03bzQg/vEJworqGzvpPR+Q49NuqCoNbjgz
+         Mypv0N1iw9ExoLZAJTxNZoRnXC23GGEyQ8dtIjD+Eg2dDMh2004/4pgpTmvDywwhj+YI
+         N3uAToWI6mAKFq12/7aQFKDIpcQjOKlSeFVXVbwmqUBRbgxuYYeyZkURiENrVmxBhZ4V
+         PrJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797976310; x=1798581110;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yCPlcgiP62VIwwvsly/iCGna9VjN3N/0OjQo0bKgLD8=;
+        b=LQ64fxeSvBBR//36fWF4E1CD4jV2HLPfDiO2j25W2VVAh9KRvNxfd8QwFsPHCgSSD+
+         B+ebvLLaYO2N2dJR+uSsw8zL27j0zcY9ugtcn0Na5lV392gCza+BkKKhMsQBCcPV771R
+         KiNu5gcMttVz5WIXOlU53EnKDVGcGKrzxrWFa2pT9gAcHStGOIbJem6d2D67LeYtsE0/
+         R+H6P6cZTtPuUvJeDf4a4lTGaHBu5XPY+DQ/duxdJJoRgUa5oqV00gvE9gMdwVgz6BZX
+         4mn5VKN6GG7zCu0gNXM5EBQIgowJY24RxbFD0TwLebUDU99IRoZ3khW1d6OzCAaZkdfp
+         89qw==
+X-Gm-Message-State: AB4q+uGz/wF9ZRa2+OgMSNdb5qfM0TKWC4hbuZwVibFHjObV2i5SZg1z
+	nNxm+VVTiJQ8qJH0RfgOtYZf4H/U1Pbq7rMhzjuCrLJuNK5EtnATnOkG
+X-Gm-Gg: AZFdTZeVrEPHEkw4gMxgAcnalIPLB/yka6Gj5f7IJf0xL6Q4xdTdD2bOSQmQPIq1Sjx
+	lC+jxuUDp2tBcX7Ial5PW7ORRze/zQkbE92xgeajKK/F3LXh11pNwVxVidvrND5flNCwUg1Nsll
+	5kThpBKpqPpO5XnCRScn2JyyT6qPYbXox3FR1jEj7nu8o3q4fE8m0sLrvfsVnRe+QQGTo4loFwU
+	XvY780oM4NLmA5HukPLrK51AdYWFwlM/EuPNBeu4CHCHf2mEpyKTjCxqAceaggHV5RAhY3RSEj3
+	OniwNrv1qiqj9H3t4uTwH6jb2nRcCfpGfgZgwscI3R+IQohvUtc414YLdzLA/XOW+fbPGBovmuK
+	1vSgGMu0FAevpFP89psuaE9bPC3QdGbFvMptTbLev7C/Av2cfbJugFAervqShjXJGZ9U9FzZb6s
+	QmxC+HvAUAzVR/jHN0cokbv6BVbJ1j7Hei0W5qv7bhO+n5PwsahlgdcQDp6nQcrHr9Y5gETaxKu
+	6oT8sm5rzgEMbKPgVxEZUI8niY4ZNZWN9L7hsDyHMElYk9gfomJYoRNV/GunhIOeUfOcOy+hnkj
+	gMgk8TI2cd5koO/zBtbsUxJ1yfq3h2/PsqoKKBdwGVt5SYT1LyIGsg+H32ytQekDOLofO+8pBdH
+	rnx4LYwNIE8N308RzBy5lbNieDEluDE+HXJ8KMZQ=
+X-Received: by 2002:a05:6820:2221:b0:722:d915:6e61 with SMTP id 006d021491bc7-73ac524a3ebmr2056542eaf.25.1797976309727;
+        Tue, 22 Dec 2026 13:51:49 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab918sm12340904a34.6.2026.12.22.13.51.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 13:51:49 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Mustafa Ismail <mustafa.ismail@intel.com>,
+	Shiraz Saleem <shiraz.saleem@intel.com>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] RDMA/irdma: Also close the failed HMC object type on create error
+Date: Tue, 22 Dec 2026 21:51:45 +0000
+Message-ID: <20261222215145.2691323-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -66,168 +99,77 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+irdma_sc_create_hmc_obj() allocates the backing pages for every new SD
+of an object type, marks the SDs valid and then programs them through
+the CQP. If that last step fails (no CQP WQE, or the CQP poll times out
+or reports an error), the error is returned with the pages still
+allocated and the SDs still valid.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1 (1)
+irdma_create_hmc_objs() then unwinds with "while (i) { i--; ... }",
+which closes only the types before the failing index i, never type i
+itself. The error goes up to irdma_ctrl_init_hw(), which never reaches
+HMC_OBJS_CREATED, so irdma_ctrl_deinit_hw() skips
+irdma_del_hmc_objects() and irdma_del_init_mem() frees the SD table but
+not the pages its entries point to. The DMA-coherent backing pages of
+the failed type are leaked on every such probe failure.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Close the failed type as well in the unwind loop, so
+irdma_sc_del_hmc_obj() releases the SDs it set up.
 
-- [High] The fix is incomplete.
-- [Low] The patch suppresses the 'Disabling HW_GRO, not supported in
-  switchdev mode' warning in mlx5e_fix_uplink_rep_features().
+This was found with a static analysis script. The hit was then checked
+by an AI code review agent, and I confirmed it by reading the code.
 
-Pre-existing issues:
-- [Low] Concern: RXFCS has two pieces of hardware state.
+Tested in QEMU without an adapter: a test module calls
+irdma_ctrl_init_hw() for a GEN_1 function against a software model of
+the CQP registers and makes one "update SDs" command fail. Without this
+patch each of 12 failed initialisations leaves between one and nine 2
+MiB backing pages allocated, 39 in total. With it none is left.
 
---
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
 
-net/mlx5e: Fix features that should survive a profile change
+Fixes: 44d9e52977a1 ("RDMA/irdma: Implement device initialization definitions")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+---
+ drivers/infiniband/hw/irdma/hw.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-This commit adds mlx5e_sync_features_with_params(). It aligns the active
-LRO, GRO_HW, RXFCS and HW_VLAN_CTAG_RX bits with priv->channels.params
-after a profile rebuild, so that the feature handlers replay the wanted
-settings. mlx5e_update_features() then calls netdev_change_features() when
-the alignment changed the mask, and netdev_update_features() otherwise.
+The fix, this changelog and the test code were drafted with an AI coding
+assistant and checked by a separate AI review pass; I reviewed the
+analysis and the change before sending. The test code is not part of
+this patch; I can send it if that is useful.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> index 30f1eaba06a11..6600ae9cd74a7 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> @@ -6557,14 +6557,41 @@ mlx5e_create_netdev(struct mlx5_core_dev *mdev, const struct mlx5e_profile *prof
->  	return NULL;
->  }
->  
-> +/* Adjust active feature bits to force feature handlers to restore settings
-> + * lost when profile parameters are rebuilt.
-> + */
-> +static void mlx5e_sync_features_with_params(struct net_device *netdev)
-> +{
-> +	struct mlx5e_priv *priv = netdev_priv(netdev);
-> +	struct mlx5e_params *params = &priv->channels.params;
-> +
-> +	if (params->packet_merge.type != MLX5E_PACKET_MERGE_LRO)
-> +		netdev->features &= ~NETIF_F_LRO;
-> +	if (params->packet_merge.type != MLX5E_PACKET_MERGE_SHAMPO)
-> +		netdev->features &= ~NETIF_F_GRO_HW;
+irdma_create_hmc_objs() also returns the result of
+irdma_sc_static_hmc_pages_allocated() directly, without closing the
+object types it created. That exit is not changed by this patch; I can
+send a follow-up for it if that is wanted.
 
-[Severity: Low]
+diff --git a/drivers/infiniband/hw/irdma/hw.c b/drivers/infiniband/hw/irdma/hw.c
+index 1d57b3c9f490..13ec7ac3676b 100644
+--- a/drivers/infiniband/hw/irdma/hw.c
++++ b/drivers/infiniband/hw/irdma/hw.c
+@@ -965,14 +965,13 @@ static int irdma_create_hmc_objs(struct irdma_pci_f *rf, bool privileged,
+ 		return irdma_sc_static_hmc_pages_allocated(dev->cqp, 0, dev->hmc_fn_id,
+ 							   true, true);
+ 
+-	while (i) {
+-		i--;
+-		/* destroy the hmc objects of a given type */
++	/* destroy the hmc objects of the failed type and all earlier ones */
++	do {
+ 		if (dev->hmc_info->hmc_obj[iw_hmc_obj_types[i]].cnt)
+ 			irdma_close_hmc_objects_type(dev, iw_hmc_obj_types[i],
+ 						     dev->hmc_info, privileged,
+ 						     false);
+-	}
++	} while (i--);
+ 
+ 	return status;
+ }
 
-Can the "Disabling HW_GRO, not supported in switchdev mode" warning still
-fire?
-
-On a legacy -> switchdev transition with HW GRO enabled,
-mlx5e_build_rep_params() leaves packet_merge.type set to something other
-than MLX5E_PACKET_MERGE_SHAMPO. This line then clears NETIF_F_GRO_HW from
-netdev->features before netdev_change_features() reaches
-mlx5e_fix_uplink_rep_features():
-
-	features &= ~NETIF_F_GRO_HW;
-	if (netdev->features & NETIF_F_GRO_HW)
-		netdev_warn(netdev, "Disabling HW_GRO, not supported in switchdev mode\n");
-
-On this path the condition is now always false. The warning no longer
-tells the user that HW GRO was dropped, even though wanted_features still
-requests it.
-
-> +	if (!params->scatter_fcs_en)
-> +		netdev->features &= ~NETIF_F_RXFCS;
-
-[Severity: Low]
-
-This is a pre-existing issue and was not introduced by this patch. RXFCS
-also has port-level state that params do not model.
-
-The PCMR rx_ts_over_crc bit is written only by mlx5e_set_rx_port_ts(),
-which runs as the preactivate step of set_feature_rx_fcs(). The RXALL
-fcs_chk setting is written only by set_feature_rx_all() via
-mlx5_set_port_fcs().
-
-On _mlx5e_resume() -> mlx5e_attach_netdev() -> mlx5e_update_features(),
-params survive with scatter_fcs_en true. NETIF_F_RXFCS therefore stays set
-and there is no feature delta, so neither handler is called.
-
-If the resume follows a firmware or PCI reset that puts PCMR back to its
-defaults, could the port registers stop matching the advertised features?
-The source does not show whether PCMR is actually reset on this path, so
-this may not be reachable. The old netdev_update_features() call behaved
-the same way on resume.
-
-> +	if (params->vlan_strip_disable)
-> +		netdev->features &= ~NETIF_F_HW_VLAN_CTAG_RX;
-> +	else
-> +		netdev->features |= NETIF_F_HW_VLAN_CTAG_RX;
-> +}
-
-[Severity: High]
-
-Does this cover all the RX features whose hardware state is rebuilt on a
-profile change?
-
-NETIF_F_HW_VLAN_CTAG_FILTER and NETIF_F_NTUPLE keep their state in
-priv->fs, not in priv->channels.params. priv->fs is recreated on every NIC
-profile init:
-
-mlx5e_nic_init()
-    fs = mlx5e_fs_init(priv->profile, mdev, false, priv->dfs_root);
-        mlx5e_fs_vlan_alloc()
-            fs->vlan = kvzalloc_obj(*fs->vlan);
-
-That resets cvlan_filter_disabled to false. The rebuilt VLAN table only
-gets the catch-all rule when that flag is set:
-
-mlx5e_fs_add_vlan_rules() {
-    ...
-	if (fs->vlan->cvlan_filter_disabled)
-		mlx5e_fs_add_any_vid_rules(fs);
-    ...
-}
-
-Consider "ethtool -K ethX rx-vlan-filter off" in legacy mode, followed by
-legacy -> switchdev -> legacy. The bit stays clear in both
-netdev->features and wanted_features, so set_feature_cvlan_filter() is
-never called after the rebuild.
-
-The hardware then filters by VID with no VIDs programmed. Because the
-netdev does not advertise CTAG_FILTER, 8021q never calls
-ndo_vlan_rx_add_vid.
-
-Would C-tagged traffic outside promisc mode then be dropped while ethtool
-still reports rx-vlan-filter off? This looks like the same pattern as the
-C-tag stripping case handled above with the |= NETIF_F_HW_VLAN_CTAG_RX.
-
-NETIF_F_NTUPLE has a similar gap. mlx5e_create_flow_steering() recreates
-the aRFS tables, but it builds the TTC with RSS TIR destinations.
-mlx5e_arfs_enable() is only called from set_feature_arfs() and
-mlx5e_ethtool_set_channels().
-
-The commit message mentions a failed switchdev transition for HW GRO. On
-that rollback path NTUPLE stays set in netdev->features, so
-set_feature_arfs() is not replayed when the NIC profile is restored.
-MLX5E_ARFS_STATE_ENABLED is then never set on the new tables, and
-mlx5e_rx_flow_steer() rejects every request:
-
-	if (!test_bit(MLX5E_ARFS_STATE_ENABLED, &arfs->state)) {
-		spin_unlock_bh(&arfs->arfs_lock);
-		return -EPERM;
-	}
-
-Detach/attach on resume looks like it behaves the same way.
-
-Should these two features also be aligned with the rebuilt flow steering
-state, so that set_feature_cvlan_filter() and set_feature_arfs() get
-replayed?
-
-> +
->  static void mlx5e_update_features(struct net_device *netdev)
->  {
-
-[ ... ]
-
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221094359.3187621-1-tariqt%40nvidia.com
+2.43.0
+
