@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923568;
-	b=XN8j5Qev1UxhgJr++QiY4Fc8j52IldPYdJWPEqNDNTgKCOierXycwH9Rnyk0VWNnqh19
-	 UpybNcxIvBUFWBrATAG5gV342CaCR+1ovpRqdaTy1D0oJVr9AaDgh+zH+ghk2qUFRJMIZ
-	 GOy9X0RlOWRSbp0sX5jmrYwC7iaot/FVq3Rv1tAs/Z161EPbf4Q74BRHafZubOAPvyY/y
-	 K1nb/UhV9/RlR1pe3TaTL8aMntZYJ0SvS03Z3Dr29Rho0N+ixEenEDAXJJGw1GN5i5Bv2
-	 hm+HoBrxqWH8romsHZTv7VDFMR3cTMhuGfBHk+NH/wGbzKsik32GIG11zttQNYdB8+g==
+	t=1797924061;
+	b=Esp6pwTqXWYkCrcPvP16NiYYlw5qbrWA+2oGNOU1OXH24aKv48isOxdXCEkRrqs+Lwxe
+	 Uvzar/M37KReHvnHIpO3U7K2a0DfHxDjcBoYFPCh6EqqPTfjp4H8ylIm1nR0aZW3I/gKY
+	 vnzbYZCoCtnvScWpRw72qQZzZrw8kWasVseOstQlKuARGaSPTcZh8NepqNKHePK3mPSuY
+	 jeexW+d04TSe3D1oHNHSHIpteQU1IPgZzXF3aWkwUQxN8cKOhpNST0nNu33/t2U/Y5Xq1
+	 QYmfUTBvwIqpMbxfJHDcjKAT5TpZghkUkEJW8Rc709YUdwv5CrwLUHsTKti+K91oGJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923568;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qXNjQZFxHXwWJ7FBCoCtUMmrPki94H/crbh+AvPr4Ec=;
-	b=wfUvPrLKQbV63GbMpy/bLbK3azlLOEbDMUG94/QCBVXIrFJqwFN20NSTy7QiJm0P0mEz
-	 TJK0cV5pCFTKP348HUxmSD1+XK8okAvR4aHs+qfxMYwLPz8BhmDwkxyuztJ1Dl5ExoEGG
-	 RQ2xpoOsM/cIVWAPMHJSFI8GEvpwnWbpgd0RdJrppRlyyFy3dIr6Td+wkk60zVKRqfc8s
-	 OFST1fXOEcrqvFUEfzSBxoEdgDMtVTtb1H9T071C/xHz8uBn8FVZNf3VxIYMLhFeo4w0/
-	 dmdQbPeuNpwdbXMqfEv2NH1jqGBP1P+wNm5rDKVdO4VDxcgjAQqi035dJktCbS4LT9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797924061;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9pYXq+1Oe32rXgCfw62ZhTobApn8vmovRxdOMhbP5lQ=;
+	b=MHPySG00QKE1wwfK/p5V8N6y1GKdB8S0UdwpJuF0/DoHt0tZKQK0lP7uN+kYLMPFa/jJ
+	 lkDpKMWIeYCfGtz547+wH9M/2SLCBWxxhR9W8CpiXtEJxav6Aqn+joyX1ngXhmOdcHl7M
+	 fVCro1aS/fileT/5Kl8jOPsiofTK/+h/MBlXYhOpUuEkzzMXq+I3gqOSIGPTjfkpv054y
+	 9+VfwVLMNyaMB3GwSodPBRMV9Ol5zvtK6mLGVjBZJGTK/SwpLWdajX4tLySWO+8eFjGNb
+	 V9gLMug8Cb4bCYWwbSQ2VG2lJgttz/uJ8DsmHxU05qyg/RO2Vx3v3TSBdbg2cXxkugQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EexlmhXf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dq5pR6zT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186E3606A31A;
-	Tue, 22 Dec 2026 07:12:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06018606A333;
+	Tue, 22 Dec 2026 07:21:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EexlmhXf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5B61F000DA;
-	Tue, 22 Dec 2026 07:12:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dq5pR6zT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF461F000D9;
+	Tue, 22 Dec 2026 07:21:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797923567;
-	bh=qXNjQZFxHXwWJ7FBCoCtUMmrPki94H/crbh+AvPr4Ec=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=EexlmhXf+vvc4Fr7A7i2ErRdYkwy51UrnRKW/VEZ1Cl2dvwA0vbaL9LhnnXcUC4db
-	 XrzA/JtW9qIgLYe/MMTsAxcWK2Fzqik+ckkas5uPzwJuNRInDtOy+XLOnfR/LLzDYQ
-	 nHFgRJjHH9x/mQfN3XvD+YempY+0jLHuY81FP0iMcI09x1v2z2cVHRHSqrh3EjK7+U
-	 Mc+9n9WKUdcjPFdgYHhr2plTUn2ymivwKuETI3ekjx9kSE9iBDoxUWeUK6SNkTgkuf
-	 RBO8fJZA4JvP7Bbe6kzoZt/8cJXHE5ezzkRvhU8rRJSdFFGlXa9iVb00sIxV5XIkuH
-	 k1UQM+LJVV92A==
-Message-ID: <0efb18cd-f745-48e1-a569-57f84e144bca@kernel.org>
-Date: Tue, 22 Dec 2026 15:12:41 +0800
+	s=k20260515; t=1797924060;
+	bh=9pYXq+1Oe32rXgCfw62ZhTobApn8vmovRxdOMhbP5lQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Dq5pR6zTsGF8WlV/iczJaKONxqmNAjfMYWg1fnxsDjjeokKrXRw1mTYm/QHC/o3iy
+	 wvx0YKHBasSCey/lnh5TKJQGNcGYqzWIryaEOgNznpGwvts2WwsTp4vDK6xT0SWwMo
+	 Pp9/yAXwo8HkjcWhb7ti8WZkVs9OHseVx06QbvhTR3pDsELEVbLr83/9CXpVvM6XMv
+	 vLFzgzzNnIR24DiK0SBfxoygmg+K6Zph3MelnfXl6pER0f3EMSpqfYe5yYTEOIKgfx
+	 v8tBpU5mQfnqvJz/XiZaViQPi+NOsPWojG3Tnwp3HRWyJbyFNih4SDcjXajChDbYuf
+	 Kr0zdbTAcoXVg==
+Message-ID: <sashiko-outbox-283921@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v2] net/smc: validate smc_diag_req length
+ before reading diag_ext
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mahanta Jambigi" <mjambigi@linux.ibm.com>
+Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261221072034.55411-2-mjambigi@linux.ibm.com>
+References: <20261221072034.55411-2-mjambigi@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -51,129 +62,45 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org
-Subject: Re: [syzbot] [rdma?] [f2fs?] memory leak in radix_tree_insert (3)
-To: syzbot <syzbot+d60be66dd00b4490fa96@syzkaller.appspotmail.com>,
- edwards@nvidia.com, hemanth.selam@gmail.com, jaegeuk@kernel.org,
- jgg@ziepe.ca, kartikey406@gmail.com, leon@kernel.org,
- linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- linux-rdma@vger.kernel.org, michael.j.ruhl@intel.com, mrgolin@amazon.com,
- syzkaller-bugs@googlegroups.com, yishaih@nvidia.com
-References: <6aed92ff.a716b02e.a4a62.0000.GAE@google.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <6aed92ff.a716b02e.a4a62.0000.GAE@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 22 Dec 2026 07:21:00 +0000
 
-#syz set subsystems: rdma
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] net/smc: commit message omits netdev bug-fix discovery and
+  testing details
+--
 
-On 11/6/26 16:42, syzbot wrote:
-> syzbot has found a reproducer for the following issue on:
-> 
-> HEAD commit:    d68ce4e71248 Merge tag 'mm-core-7.4-rc2' of git://git.kern..
-> git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-> console output: https://syzkaller.appspot.com/x/log.txt?x=1781772d580000
-> kernel config:  https://syzkaller.appspot.com/x/.config?x=4361b1bb937ae1c4
-> dashboard link: https://syzkaller.appspot.com/bug?extid=d60be66dd00b4490fa96
-> compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=169572fd580000
-> 
-> AI-generated root cause summary:
-> In lib/radix-tree.c:__radix_tree_create(), intermediate radix_tree_node
-> (xa_node) structures are allocated and linked into parent slots as the function
-> descends through tree levels (shift -= RADIX_TREE_MAP_SHIFT). If a subsequent
-> node allocation fails with -ENOMEM before reaching the leaf slot,
-> __radix_tree_create() returns the error immediately without unwinding or
-> deleting the newly allocated empty intermediate nodes. Consequently, slot-based
-> iterators such as radix_tree_for_each_slot() used during cleanup (e.g. in
-> uverbs_destroy_api() -> uapi_remove_range()) never encounter the empty nodes
-> (which have count == 0), causing those radix_tree_node objects to leak when the
-> containing object is destroyed.
-> 
-> full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d60be66dd00b4490fa96
-> 
-> IMPORTANT: if you fix the issue, please add the following tag to the commit:
-> Reported-by: syzbot+d60be66dd00b4490fa96@syzkaller.appspotmail.com
-> 
-> BUG: memory leak
-> unreferenced object 0xffff8881102cb918 (size 576):
->   comm "syz.1.20", pid 6842, jiffies 4294945826
->   hex dump (first 32 bytes):
->     0c 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
->     00 ef c5 11 81 88 ff ff 30 b9 2c 10 81 88 ff ff  ........0.,.....
->   backtrace (crc c4ea6eb8):
->     kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
->     slab_post_alloc_hook mm/slub.c:4733 [inline]
->     slab_alloc_node mm/slub.c:5033 [inline]
->     kmem_cache_alloc_noprof+0x35b/0x3e0 mm/slub.c:5047
->     radix_tree_node_alloc.constprop.0+0x81/0x1a0 lib/radix-tree.c:276
->     __radix_tree_create lib/radix-tree.c:624 [inline]
->     radix_tree_insert+0x140/0x390 lib/radix-tree.c:712
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:27 [inline]
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:16 [inline]
->     uapi_add_get_elm+0x61/0x140 drivers/infiniband/core/uverbs_uapi.c:41
->     uapi_merge_obj_tree drivers/infiniband/core/uverbs_uapi.c:178 [inline]
->     uapi_merge_def+0x4c4/0xb60 drivers/infiniband/core/uverbs_uapi.c:297
->     uapi_merge_def+0xf0/0xb60 drivers/infiniband/core/uverbs_uapi.c:286
->     uverbs_alloc_api+0x85/0xc50 drivers/infiniband/core/uverbs_uapi.c:659
->     ib_uverbs_create_uapi drivers/infiniband/core/uverbs_main.c:1140 [inline]
->     ib_uverbs_add_one+0x1b1/0x350 drivers/infiniband/core/uverbs_main.c:1196
->     add_client_context+0x290/0x480 drivers/infiniband/core/device.c:755
->     enable_device_and_get+0x106/0x250 drivers/infiniband/core/device.c:1375
->     ib_register_device drivers/infiniband/core/device.c:1503 [inline]
->     ib_register_device+0x4fe/0x7f0 drivers/infiniband/core/device.c:1441
->     siw_device_register drivers/infiniband/sw/siw/siw_main.c:71 [inline]
->     siw_newlink drivers/infiniband/sw/siw/siw_main.c:433 [inline]
->     siw_newlink+0x36a/0x3f0 drivers/infiniband/sw/siw/siw_main.c:415
->     nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1859
->     rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
->     rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
->     netlink_unicast_kernel net/netlink/af_netlink.c:1335 [inline]
->     netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1361
-> 
-> BUG: memory leak
-> unreferenced object 0xffff88811021f488 (size 576):
->   comm "syz.1.20", pid 6842, jiffies 4294945826
->   hex dump (first 32 bytes):
->     06 09 00 00 00 00 00 00 18 b9 2c 10 81 88 ff ff  ..........,.....
->     00 ef c5 11 81 88 ff ff a0 f4 21 10 81 88 ff ff  ..........!.....
->   backtrace (crc 8219f7d7):
->     kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
->     slab_post_alloc_hook mm/slub.c:4733 [inline]
->     slab_alloc_node mm/slub.c:5033 [inline]
->     kmem_cache_alloc_noprof+0x35b/0x3e0 mm/slub.c:5047
->     radix_tree_node_alloc.constprop.0+0x81/0x1a0 lib/radix-tree.c:276
->     __radix_tree_create lib/radix-tree.c:624 [inline]
->     radix_tree_insert+0x140/0x390 lib/radix-tree.c:712
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:27 [inline]
->     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:16 [inline]
->     uapi_add_get_elm+0x61/0x140 drivers/infiniband/core/uverbs_uapi.c:41
->     uapi_merge_obj_tree drivers/infiniband/core/uverbs_uapi.c:178 [inline]
->     uapi_merge_def+0x4c4/0xb60 drivers/infiniband/core/uverbs_uapi.c:297
->     uapi_merge_def+0xf0/0xb60 drivers/infiniband/core/uverbs_uapi.c:286
->     uverbs_alloc_api+0x85/0xc50 drivers/infiniband/core/uverbs_uapi.c:659
->     ib_uverbs_create_uapi drivers/infiniband/core/uverbs_main.c:1140 [inline]
->     ib_uverbs_add_one+0x1b1/0x350 drivers/infiniband/core/uverbs_main.c:1196
->     add_client_context+0x290/0x480 drivers/infiniband/core/device.c:755
->     enable_device_and_get+0x106/0x250 drivers/infiniband/core/device.c:1375
->     ib_register_device drivers/infiniband/core/device.c:1503 [inline]
->     ib_register_device+0x4fe/0x7f0 drivers/infiniband/core/device.c:1441
->     siw_device_register drivers/infiniband/sw/siw/siw_main.c:71 [inline]
->     siw_newlink drivers/infiniband/sw/siw/siw_main.c:433 [inline]
->     siw_newlink+0x36a/0x3f0 drivers/infiniband/sw/siw/siw_main.c:415
->     nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1859
->     rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
->     rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
->     netlink_unicast_kernel net/netlink/af_netlink.c:1335 [inline]
->     netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1361
-> 
-> connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
-> 
-> 
-> ---
-> If you want syzbot to run the reproducer, reply with:
-> #syz test: git://repo/address.git branch-or-commit-hash
-> If you attach or paste a git patch, syzbot will apply it before testing.
+commit 9e1facd02bc76eec79c5dc4d744bb557f4928cb7
+Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
+> net/smc: validate smc_diag_req length before reading diag_ext
+>
+> __sock_diag_cmd() only validates nlmsg_len against sizeof(struct
+> sock_diag_req), so smc_diag_handler_dump() starts a dump for a request
+> that does not carry diag_ext. The dump path then reads req->diag_ext
+> from uninitialised skb tailroom.
+>
+> Take the request with nlmsg_payload() in smc_diag_dump(), which returns
+> NULL when the message is too short, and pass the checked pointer down to
+> __smc_diag_dump() instead of re-deriving it with nlmsg_data().
+>
+> Fixes: f16a7dd5cf27 ("smc: netlink interface for SMC sockets")
+> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+
+[Severity: Low]
+As reported by netdev-bot+sinfo@kernel.org on v1 [1], this bug-fix commit
+message omits how the issue was discovered, whether it was triggered at
+runtime, and how the fix was tested, as required by
+Documentation/process/maintainer-netdev.rst.
+
+In the v1 discussion, this was described as a theoretical issue found via
+LLM-assisted code review and static analysis rather than triggered at
+runtime.  Could those discovery, validation, and testing details be added
+to the commit message?
+
+[1] https://lore.kernel.org/r/179517500688.3291.13559881517966104725@kernel=
+.org
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221072034.5541=
+1-2-mjambigi@linux.ibm.com?part=3D1
