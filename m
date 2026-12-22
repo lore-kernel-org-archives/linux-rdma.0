@@ -1,64 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922378;
-	b=mtK2ToI6dQQnoVU8lkZbBEKeSwuGqHhKZSoxgeNlC1JAP0RwusFf2ZHV8AKx/R11rjE0
-	 7hnSSnpkPOq9X4nXXFP+ynjJsN/xqZrjk0mNvZFWakK2hYvl+PWgnxF7h2YGxyJVDCyxb
-	 1VKutGRWbC4jJuzLtV9WOCqpJuaYlV7tO4KW8ezWNOPc3OHMlzlj9mqvL0GR3qhKvKydb
-	 3BnFzp5dU+ubffsDPS2obqQtv3lbuY4giFm3hOzYQOyvcKlv4ht+jXYgY4zdW7CAq3fOe
-	 ZyHXluQHrFBRWm3aB1xek+FEAQW2a8W+W3W3IjL7wNpIaynfh8+LUjn0ExGG6jeyY0w==
+	t=1797923568;
+	b=XN8j5Qev1UxhgJr++QiY4Fc8j52IldPYdJWPEqNDNTgKCOierXycwH9Rnyk0VWNnqh19
+	 UpybNcxIvBUFWBrATAG5gV342CaCR+1ovpRqdaTy1D0oJVr9AaDgh+zH+ghk2qUFRJMIZ
+	 GOy9X0RlOWRSbp0sX5jmrYwC7iaot/FVq3Rv1tAs/Z161EPbf4Q74BRHafZubOAPvyY/y
+	 K1nb/UhV9/RlR1pe3TaTL8aMntZYJ0SvS03Z3Dr29Rho0N+ixEenEDAXJJGw1GN5i5Bv2
+	 hm+HoBrxqWH8romsHZTv7VDFMR3cTMhuGfBHk+NH/wGbzKsik32GIG11zttQNYdB8+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922378;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jQmXf1yfS7T4wOSBALjk6AZGFfaQfZ/KlojtViZS6go=;
-	b=iQECkaMg5W3MalLw0lsYkxiZJZ8NLRn0MQWfdpkGmOo+kiRqcwV9dq7+iimTI+NvAqk2
-	 YQVumI41ISZNk+ZbK5YBa++8+5JD8MWvDI/kt6msH51QwDjM9uGrVAGV7upuR4M3RYf6E
-	 1Ue0Krk31Nk8Nvk/NjIHor0Suge8hRnUmWZTo7tREhzQsfo4NDdpOGPBl0n8fd/f7YWvm
-	 /d8AXRxvIldYc7vRAY31FI9S6Vpzi8E+KfQwD3lyZA42Fon5eEFdQKa6n4THCjURYEhzu
-	 mhFSDdwg7ONHoAiHwieA+1gZmj7gaw9Sm1OfwabGInCdk4gnpAgu3fWpc5hNrv9tkRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923568;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qXNjQZFxHXwWJ7FBCoCtUMmrPki94H/crbh+AvPr4Ec=;
+	b=wfUvPrLKQbV63GbMpy/bLbK3azlLOEbDMUG94/QCBVXIrFJqwFN20NSTy7QiJm0P0mEz
+	 TJK0cV5pCFTKP348HUxmSD1+XK8okAvR4aHs+qfxMYwLPz8BhmDwkxyuztJ1Dl5ExoEGG
+	 RQ2xpoOsM/cIVWAPMHJSFI8GEvpwnWbpgd0RdJrppRlyyFy3dIr6Td+wkk60zVKRqfc8s
+	 OFST1fXOEcrqvFUEfzSBxoEdgDMtVTtb1H9T071C/xHz8uBn8FVZNf3VxIYMLhFeo4w0/
+	 dmdQbPeuNpwdbXMqfEv2NH1jqGBP1P+wNm5rDKVdO4VDxcgjAQqi035dJktCbS4LT9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B4AjoNbU;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54096606A337;
-	Tue, 22 Dec 2026 06:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54096606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EexlmhXf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186E3606A31A;
+	Tue, 22 Dec 2026 07:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B4AjoNbU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=jQmXf1yfS7T4wOSBALjk6
-	AZGFfaQfZ/KlojtViZS6go=; b=B4AjoNbUXWwddoTvWotnYNwUqTSjoaRcdSPdG
-	fN83wSzdXiCybNRBoJo0ClKmE9QJzK1yheRuYgH+9UexkpWdy/f8goTXU7zDSpoC
-	vc1JWBVYxXQoCGWcuAQAqRw+7qj4ZEtcEdOfuVL5Ctt3qMGEDjy537mKbfUQl4W5
-	6zYzlY=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgAH_RdHHipr4mmMAA--.32796S2;
-	Tue, 22 Dec 2026 14:52:55 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S8;
-	Tue, 22 Dec 2026 14:52:53 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: hidayath@linux.ibm.com
-Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>,
- Sidraya Jayagond <sidraya@linux.ibm.com>,
- "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>,
- netdev@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] net/smc: fix abort_work termination in smc_conn_free()
-Date: Tue, 22 Dec 2026 14:51:56 +0800
-Message-ID: <179792231621.288180.17631965260692884054@whu.edu.cn>
-In-Reply-To: <20261006073550.1595003-1-hidayath@linux.ibm.com>
-References: <20261006073550.1595003-1-hidayath@linux.ibm.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EexlmhXf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5B61F000DA;
+	Tue, 22 Dec 2026 07:12:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797923567;
+	bh=qXNjQZFxHXwWJ7FBCoCtUMmrPki94H/crbh+AvPr4Ec=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=EexlmhXf+vvc4Fr7A7i2ErRdYkwy51UrnRKW/VEZ1Cl2dvwA0vbaL9LhnnXcUC4db
+	 XrzA/JtW9qIgLYe/MMTsAxcWK2Fzqik+ckkas5uPzwJuNRInDtOy+XLOnfR/LLzDYQ
+	 nHFgRJjHH9x/mQfN3XvD+YempY+0jLHuY81FP0iMcI09x1v2z2cVHRHSqrh3EjK7+U
+	 Mc+9n9WKUdcjPFdgYHhr2plTUn2ymivwKuETI3ekjx9kSE9iBDoxUWeUK6SNkTgkuf
+	 RBO8fJZA4JvP7Bbe6kzoZt/8cJXHE5ezzkRvhU8rRJSdFFGlXa9iVb00sIxV5XIkuH
+	 k1UQM+LJVV92A==
+Message-ID: <0efb18cd-f745-48e1-a569-57f84e144bca@kernel.org>
+Date: Tue, 22 Dec 2026 15:12:41 +0800
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -68,66 +51,129 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgAH_RdHHipr4mmMAA--.32796S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7tF1rKrWUCry5KF1kXFyUtrb_yoW8Cw4xp3
-	y3W343AayDt34FvFs8J3WkuFykuw1qgF4UCr45Jr1kJ3yrWr1SkrW8Zwn09F4jkwn29rnF
-	vrW8Wr95ua15A3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvvb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE-syl42xK82IY
-	c2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
-	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
-	Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20x
-	vEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv
-	67AKxVW8Jr0_Cr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73Uj
-	IFyTuYvjxUbT5lUUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcJCGspRzUfzAAAsn
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org
+Subject: Re: [syzbot] [rdma?] [f2fs?] memory leak in radix_tree_insert (3)
+To: syzbot <syzbot+d60be66dd00b4490fa96@syzkaller.appspotmail.com>,
+ edwards@nvidia.com, hemanth.selam@gmail.com, jaegeuk@kernel.org,
+ jgg@ziepe.ca, kartikey406@gmail.com, leon@kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org, michael.j.ruhl@intel.com, mrgolin@amazon.com,
+ syzkaller-bugs@googlegroups.com, yishaih@nvidia.com
+References: <6aed92ff.a716b02e.a4a62.0000.GAE@google.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <6aed92ff.a716b02e.a4a62.0000.GAE@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Hidayath,
+#syz set subsystems: rdma
 
-Mahanta suggested sharing these notes from a recent review of
-smc_conn_free() vs smc_conn_abort_work() on v7.4-rc4, in case they are
-helpful for the v3 rework:
-
-1. Why dropping lock_sock(&smc->sk) inside smc_conn_free() is unsafe:
-   - Several handshake abort paths invoke smc_conn_abort() ->
-     smc_conn_free() while holding both lock_sock(&smc->sk) and a
-     pending lgr mutex:
-       * smc_connect_rdma() holds smc_client_lgr_pending across
-         connect_abort -> smc_conn_abort() (net/smc/af_smc.c).
-       * smc_listen_work() holds smc_server_lgr_pending across
-         smc_listen_rdma_init(), smc_find_rdma_v2_device_serv(), and
-         smc_listen_decline() -> smc_conn_abort().
-     Because both functions acquire lock_sock(&smc->sk) before
-     smc_{client,server}_lgr_pending, temporarily releasing and
-     re-acquiring lock_sock() inside smc_conn_free() inverts that lock
-     order.
-   - Dropping lock_sock() after setting conn->freed = 1 but before
-     smc_buf_unuse() and smc_lgr_unregister_conn() also exposes a
-     mid-teardown window where another lock_sock() holder can see a
-     connection still linked in lgr->conns_all with buffers still marked
-     used.
-
-2. Lifetime considerations with non-blocking cancel_work():
-   - If smc_conn_free() uses cancel_work(&conn->abort_work) and
-     smc_conn_abort_work() is already running (waiting on lock_sock()),
-     both the smc_sock (for lock_sock(&smc->sk) and conn->freed) and
-     any lgr/conn state touched before the conn->freed check must remain
-     valid until smc_conn_abort_work() returns, including on handshake
-     abort/retry paths where the socket may proceed to teardown or
-     re-use.
-   - Balancing the sock_hold() reference taken when queueing abort_work
-     whenever cancel_work() returns true (i.e. cancelled before running)
-     is also needed to avoid leaking the socket reference.
-
-Hope this is useful context for v4.
-
-Best regards,
-Keqin Zhang
+On 11/6/26 16:42, syzbot wrote:
+> syzbot has found a reproducer for the following issue on:
+> 
+> HEAD commit:    d68ce4e71248 Merge tag 'mm-core-7.4-rc2' of git://git.kern..
+> git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+> console output: https://syzkaller.appspot.com/x/log.txt?x=1781772d580000
+> kernel config:  https://syzkaller.appspot.com/x/.config?x=4361b1bb937ae1c4
+> dashboard link: https://syzkaller.appspot.com/bug?extid=d60be66dd00b4490fa96
+> compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=169572fd580000
+> 
+> AI-generated root cause summary:
+> In lib/radix-tree.c:__radix_tree_create(), intermediate radix_tree_node
+> (xa_node) structures are allocated and linked into parent slots as the function
+> descends through tree levels (shift -= RADIX_TREE_MAP_SHIFT). If a subsequent
+> node allocation fails with -ENOMEM before reaching the leaf slot,
+> __radix_tree_create() returns the error immediately without unwinding or
+> deleting the newly allocated empty intermediate nodes. Consequently, slot-based
+> iterators such as radix_tree_for_each_slot() used during cleanup (e.g. in
+> uverbs_destroy_api() -> uapi_remove_range()) never encounter the empty nodes
+> (which have count == 0), causing those radix_tree_node objects to leak when the
+> containing object is destroyed.
+> 
+> full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d60be66dd00b4490fa96
+> 
+> IMPORTANT: if you fix the issue, please add the following tag to the commit:
+> Reported-by: syzbot+d60be66dd00b4490fa96@syzkaller.appspotmail.com
+> 
+> BUG: memory leak
+> unreferenced object 0xffff8881102cb918 (size 576):
+>   comm "syz.1.20", pid 6842, jiffies 4294945826
+>   hex dump (first 32 bytes):
+>     0c 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+>     00 ef c5 11 81 88 ff ff 30 b9 2c 10 81 88 ff ff  ........0.,.....
+>   backtrace (crc c4ea6eb8):
+>     kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+>     slab_post_alloc_hook mm/slub.c:4733 [inline]
+>     slab_alloc_node mm/slub.c:5033 [inline]
+>     kmem_cache_alloc_noprof+0x35b/0x3e0 mm/slub.c:5047
+>     radix_tree_node_alloc.constprop.0+0x81/0x1a0 lib/radix-tree.c:276
+>     __radix_tree_create lib/radix-tree.c:624 [inline]
+>     radix_tree_insert+0x140/0x390 lib/radix-tree.c:712
+>     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:27 [inline]
+>     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:16 [inline]
+>     uapi_add_get_elm+0x61/0x140 drivers/infiniband/core/uverbs_uapi.c:41
+>     uapi_merge_obj_tree drivers/infiniband/core/uverbs_uapi.c:178 [inline]
+>     uapi_merge_def+0x4c4/0xb60 drivers/infiniband/core/uverbs_uapi.c:297
+>     uapi_merge_def+0xf0/0xb60 drivers/infiniband/core/uverbs_uapi.c:286
+>     uverbs_alloc_api+0x85/0xc50 drivers/infiniband/core/uverbs_uapi.c:659
+>     ib_uverbs_create_uapi drivers/infiniband/core/uverbs_main.c:1140 [inline]
+>     ib_uverbs_add_one+0x1b1/0x350 drivers/infiniband/core/uverbs_main.c:1196
+>     add_client_context+0x290/0x480 drivers/infiniband/core/device.c:755
+>     enable_device_and_get+0x106/0x250 drivers/infiniband/core/device.c:1375
+>     ib_register_device drivers/infiniband/core/device.c:1503 [inline]
+>     ib_register_device+0x4fe/0x7f0 drivers/infiniband/core/device.c:1441
+>     siw_device_register drivers/infiniband/sw/siw/siw_main.c:71 [inline]
+>     siw_newlink drivers/infiniband/sw/siw/siw_main.c:433 [inline]
+>     siw_newlink+0x36a/0x3f0 drivers/infiniband/sw/siw/siw_main.c:415
+>     nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1859
+>     rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
+>     rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
+>     netlink_unicast_kernel net/netlink/af_netlink.c:1335 [inline]
+>     netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1361
+> 
+> BUG: memory leak
+> unreferenced object 0xffff88811021f488 (size 576):
+>   comm "syz.1.20", pid 6842, jiffies 4294945826
+>   hex dump (first 32 bytes):
+>     06 09 00 00 00 00 00 00 18 b9 2c 10 81 88 ff ff  ..........,.....
+>     00 ef c5 11 81 88 ff ff a0 f4 21 10 81 88 ff ff  ..........!.....
+>   backtrace (crc 8219f7d7):
+>     kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+>     slab_post_alloc_hook mm/slub.c:4733 [inline]
+>     slab_alloc_node mm/slub.c:5033 [inline]
+>     kmem_cache_alloc_noprof+0x35b/0x3e0 mm/slub.c:5047
+>     radix_tree_node_alloc.constprop.0+0x81/0x1a0 lib/radix-tree.c:276
+>     __radix_tree_create lib/radix-tree.c:624 [inline]
+>     radix_tree_insert+0x140/0x390 lib/radix-tree.c:712
+>     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:27 [inline]
+>     uapi_add_elm drivers/infiniband/core/uverbs_uapi.c:16 [inline]
+>     uapi_add_get_elm+0x61/0x140 drivers/infiniband/core/uverbs_uapi.c:41
+>     uapi_merge_obj_tree drivers/infiniband/core/uverbs_uapi.c:178 [inline]
+>     uapi_merge_def+0x4c4/0xb60 drivers/infiniband/core/uverbs_uapi.c:297
+>     uapi_merge_def+0xf0/0xb60 drivers/infiniband/core/uverbs_uapi.c:286
+>     uverbs_alloc_api+0x85/0xc50 drivers/infiniband/core/uverbs_uapi.c:659
+>     ib_uverbs_create_uapi drivers/infiniband/core/uverbs_main.c:1140 [inline]
+>     ib_uverbs_add_one+0x1b1/0x350 drivers/infiniband/core/uverbs_main.c:1196
+>     add_client_context+0x290/0x480 drivers/infiniband/core/device.c:755
+>     enable_device_and_get+0x106/0x250 drivers/infiniband/core/device.c:1375
+>     ib_register_device drivers/infiniband/core/device.c:1503 [inline]
+>     ib_register_device+0x4fe/0x7f0 drivers/infiniband/core/device.c:1441
+>     siw_device_register drivers/infiniband/sw/siw/siw_main.c:71 [inline]
+>     siw_newlink drivers/infiniband/sw/siw/siw_main.c:433 [inline]
+>     siw_newlink+0x36a/0x3f0 drivers/infiniband/sw/siw/siw_main.c:415
+>     nldev_newlink+0x26f/0x3e0 drivers/infiniband/core/nldev.c:1859
+>     rdma_nl_rcv_msg+0x1ad/0x2d0 drivers/infiniband/core/netlink.c:195
+>     rdma_nl_rcv_skb.constprop.0.isra.0+0x175/0x1f0 drivers/infiniband/core/netlink.c:239
+>     netlink_unicast_kernel net/netlink/af_netlink.c:1335 [inline]
+>     netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1361
+> 
+> connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
+> 
+> 
+> ---
+> If you want syzbot to run the reproducer, reply with:
+> #syz test: git://repo/address.git branch-or-commit-hash
+> If you attach or paste a git patch, syzbot will apply it before testing.
 
