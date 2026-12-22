@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797915922;
-	b=ZfWr/UwOhnTSl/EpTXgr9V2q97HHm3ol9G0/xfx5sx8JL77WcYRJI0MEeDxUwUYFYKkY
-	 N20NOc82LMF5vchCD7P8yP1x1hYVVCw48HGUbc/WmvgbiNL9yBK6IjOIDUOVPEq9WWFVH
-	 EROVkdLg5iIovoAPgVq7ySh8hcGM5Y5IY1WeB8I6ur5vz7x78xSZ/O8U4EZfra4BTZlq3
-	 svysU6GFpncyVTGGveIL758qAMyeTz/mxmffgS/pvdrEMKlQPXKopaiz/1oW0LOukFhCZ
-	 z9WZjEGWTXVWo/EU47vnfIE8UD8M3fIhEieGvc6BL7ILV/dh7LLFKusj+zO2RERhJbQ==
+	t=1797916588;
+	b=BASaWcjnRMXSS1ep60piAkqkT9Kh8XMr18Eb6mKwyegSe3sCO5fJ0bwY8OIz5W6uiNXY
+	 Xjnjl/FmhBaEC20Hkh/KW5HITwyY2NxEk9nr+J4G4ju7WFdTt+M5B/MUkDd1B/3JzulI2
+	 FBd1WLxM+OarjOEjrrYHzuSfAwLADmzXRoreqmY3Hs5hb6UE45kyMQMzsQqYH5JjqaDGY
+	 hDhI4ZkfkPkEwe7vHxBnr9FgzQsdFtsdZX2cs8i9l91ztvmYSsMI/HI23diN4rbt5qxEP
+	 htrB7rXQEGQeZmKjh4aduNLVeZaIurOESUxM4xor2phyqnefXUbD+bpXpJGqDm2O+Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797915922;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qDsZdfvi3ecuOVZWnhCTzH3zB/8LCK/pHxklLcAeL9o=;
-	b=b1fCHs2u8btZ2eoi2zT6ufWFT29/J16Nj3a+4Yh3kZEiXtIk7BeeYYtJZdc3Di/aEO3k
-	 R2mqTv426NNk2oyiIBVjvg28riROJH2Ml8YKIwGJeh0hYIvpq3wY6Ze+WX39pIu/Gq8Lu
-	 6ROBQae4xmN1WjGmgYGV9Av4ItA//MyY8o4b7/eEubAvcwRogaasb1BwQP+C3cl2jP6rP
-	 ovAmSV3s91XlNErMfDYTfDNxREfuGdKRpXbNF/bFZP5N6dScc3WdMuIi4jYEvBdN2MRU+
-	 wrzw9++U//7/2VwPM07X7V8ejCYJLZcvMDIkAaRqf+ba+pQX60OUHfArJ1/zjyFbh2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916588;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=no3oQCmrW+v34QP5pLvCswE7EffJK98fYMS07huDInY=;
+	b=LGg2li93SjjiKpA2qUeVeCFfh0yysrADfy07B2fUep/jkcSIwTNrN6DjdnFEqeF5LjYG
+	 jjzggrcoN48U2cPB1+zQZSGJNnPaaF4pHYhPsHULZ+oemFq/zc37GX610j3OKespknUA1
+	 JJ5pMBuoZbX59MKU31QnuKMUrXY8/OgCttZwhB/LUiF6cpiftvC3aISRZpQB2LqgQAvEF
+	 +goi9eMzBce7cnJAEvi0HtYIl2DSmlQlRysrG0lyjRAoZzITICah7G44cIEfzdMhRZziU
+	 5VqMm3eoDV6BwE3t2SCVGtn4Flaj5yQwxaNeyFwmwCp0IAb+CR3/AFRXCB5eUowYiDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1cuAjIk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=smail.nju.edu.cn;
+	spf=pass smtp.mailfrom=smail.nju.edu.cn;
+	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=IvuWjaQv;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949B2606A334
-	for <linux-rdma@vger.kernel.org>; Tue, 22 Dec 2026 05:05:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5722B606A31A;
+	Tue, 22 Dec 2026 05:16:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5722B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1cuAjIk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D701F000D9;
-	Tue, 22 Dec 2026 05:05:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797915922;
-	bh=qDsZdfvi3ecuOVZWnhCTzH3zB/8LCK/pHxklLcAeL9o=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=D1cuAjIkddha/zdbNy70Zh3cgJav3CCLZ3L1Sl1buuWH5hL9YLA4wQtm8XLbji9B1
-	 gegp7Odc5Y4j4mhLEXrWRfnVNaepy6uC5cVCybasdyd47+WNJ4qSQpney/U59SMUTJ
-	 Wm7I2Ja+ClwkyrYRR7Js1zPoKXyL5iUaoWCANjk391uWucJhky8rPKomlzLJ7fsGQ6
-	 gxlfkRyjjCFGscZjd213Z7mFjncK32PJvLoZH40oVfaqqSxXXF8HBrkU2Ll0Ir6NPf
-	 +G/BNU++f9sRGiDm0ZHaBv1j6NvNZia5nkPSwZleb0DU9RQn8rbPV+onqq0NmEK1dn
-	 SyJPP4dECtzPA==
-Message-ID: <sashiko-outbox-283784@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] RDS: IB: add smp_mb__after_atomic() before
- waitqueue_active() in rds_ib_ring_free()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: wangyang <wangyang25@otcaix.iscas.ac.cn>, linux-rdma@vger.kernel.org
-In-Reply-To: <179782946960.3834726.10799948048744227623@otcaix.iscas.ac.cn>
-References: <179782946960.3834726.10799948048744227623@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=IvuWjaQv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+	s=iohv2404; t=1797916511;
+	bh=no3oQCmrW+v34QP5pLvCswE7EffJK98fYMS07huDInY=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=IvuWjaQvkd4DYI+CfT3Vzr/rgETkKuRqFoCIOlDDZsuOjNUQ6noFi+9RhR753YNW4
+	 3QXHbg5ojVS+D4Cw5pwO0l85Yw1ljDQEq8UsnevD8sSlNSOQXREc7kY8Anl8eq4Q8o
+	 AQe9lh7J0aIK3LI/QHtJEmd+14/2vlhMmRQ5T3I0=
+X-QQ-mid: zesmtpgz7t1797916510t499f65a8
+X-QQ-Originating-IP: mbDjg6/WaTSs6oNsGPC1XZ5Mls2PyeflO282u64zB1A=
+Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 22 Dec 2026 13:15:05 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 1454236950665965106
+EX-QQ-RecipientCnt: 8
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	Chiara Meiohas <cmeiohas@nvidia.com>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	linux-kernel@vger.kernel.org,
+	Peiyang He <peiyang_he@smail.nju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH rdma-rc] RDMA/uverbs: Move UCAP FD parsing out of ib_init_ucontext
+Date: Tue, 22 Dec 2026 13:14:42 +0800
+Message-ID: <A668865D983CA06D+20261222051442.2809352-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,65 +72,170 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 05:05:21 +0000
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: Ocns8ug84zPhOMQDmDyOJVswdJZWPK/J2uUxSj7fmDySml5tuWdu5wX8
+	QVL+E1Ci4E8ldA11ARSCQv1bAoetQhK1E2CYXIWlZpCBf7aSqq43GZdhHPgIAFIqLl8t3g8
+	38RqmAm9bzA3oQDmuO/2eji8SUUCN9J0LvXhmsApJheqNjW+35295lCLBEETTh9U6rbAP8u
+	jBsXndy/hBxIr7rrHGnnrEwefcEnCoHCuN7x4M5KOUetjedeKnXdh11nykMnMfwIslMOmCy
+	OF2DZeOgoIHVacpqNzlzEsqn9Q9cHgHfXcpydcVrhTIOroPztbCgO1gK2VSsPKUROcRojyL
+	ab0yLIFuWgsx/7mhR4YLfP6U3xSJNpEiw/fBvSc6ErZN9oy0pIl32MmMYUfdItJ+wRRecO9
+	0HADjZnO5L3F9rg2Y5QlBsyK8gP0qJ3vIkGXONeywStxOlgfFRX8UK4x4Wh1vJsUw/wBJgT
+	NYifaxNkJt7Ayg4bhiRmDp3G86luK2bO6pKGUAdg2kcJ6RGdnUkKGWZyQTwvpfPi5QQwXkw
+	17rqLN/bOnuI+mkYgWs43p+guCr8vGViJLI4GTlXFGx03m5zNE7OFXlJUC8JOiB8zVb2JDd
+	vA+OfAwjpcMfXBe9rSuMjhIhFbEGVLpgJBmjPX7JrPSg7QVF9Kpzn76lD5SC6qbTli5IemQ
+	nHRQ4SoKPjXqu8P2EBMGwo1Ss+xxacCFoIzMaXkY5CvQCeR4QyWkay2A8WcXNvd4F77xO2r
+	cKUuXK1vlGfE342QSDS7R4NX5YYyPtJsMfKQ4V3Njuwz9/XxvMZH7f9YXbj5NFmZwuOeRaU
+	pWe7SkbjxXpLvIzp1lwRaTJF1iA0PWBGt+waJoG3Nky49ml5B7LUmO+Pn67mGud0HuN7E0V
+	CFjigOvsU3rj//eQ7QO/vUX/L5zjH85LPsmOD1M4Um31Fbe1RjNgVrX9YYbWAOrh7R1T0Au
+	up6h6ljIGw717qNWwezEmVZdi+pOKx8oX1sb72kSmzuDwAlDB1fPhTQDKxo+PdDPzpwSvws
+	CQAZuv7Qu1ABxjC9ePjmxRgXP+q1T7a8PTWBPYPw==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] rds: unconditional smp_mb__after_atomic() on hot path in
-  rds_ib_ring_free()
-- [Low] rds: commit message misdescribes atomic_add() as AArch64
-  release-only clear
---
+RDMA uverbs allows userspace to invoke legacy write commands through the
+RDMA_VERBS_IOCTL ioctl using the UVERBS_METHOD_INVOKE_WRITE method. When
+that method is used to call IB_USER_VERBS_CMD_GET_CONTEXT, the kernel is
+supposed to create a legacy ib_ucontext and return async_fd and
+num_comp_vectors via UVERBS_ATTR_CORE_OUT.
 
-commit 6bfb221c7b54910a8caf700f53ebaa824ab60c2c
-Author: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Currently, ib_init_ucontext() is *shared* by both
+UVERBS_METHOD_GET_CONTEXT and ib_uverbs_get_context(). When called
+via UVERBS_METHOD_INVOKE_WRITE, the handler forwards the INVOKE_WRITE
+attribute bundle straight into ib_uverbs_get_context() and then into
+ib_init_ucontext(). Inside ib_init_ucontext(), the kernel checks whether
+UVERBS_ATTR_GET_CONTEXT_FD_ARR is present in the bundle.
 
-RDS: IB: add smp_mb__after_atomic() before waitqueue_active() in rds_ib_rin=
-g_free()
+The problem is that UVERBS_ATTR_WRITE_CMD and
+UVERBS_ATTR_GET_CONTEXT_FD_ARR both have attribute ID 2 in their
+respective enums. Since UVERBS_ATTR_WRITE_CMD is mandatory and always
+present in an INVOKE_WRITE bundle, the check succeeds by mistake.
+ib_init_ucontext() then reads the 8-byte UVERBS_ATTR_WRITE_CMD value,
+which is 0 for IB_USER_VERBS_CMD_GET_CONTEXT, as two 32-bit file
+descriptors {0, 0} and passes them to ib_get_ucaps().
 
-This commit adds smp_mb__after_atomic() after atomic_add() in
-rds_ib_ring_free() to prevent missed wakeups on waitqueue_active().
+In a normal process, fd 0 is stdin rather than a UCAP character device,
+so get_devt_from_fd() fails with -EBADF. As a result, calling
+IB_USER_VERBS_CMD_GET_CONTEXT via UVERBS_METHOD_INVOKE_WRITE fails. Even
+worse, if fd 0 happens to be an open UCAP character device, ib_get_ucaps()
+silently grants that capability even though the caller never asked for it.
 
-> Verification:
-> `herd7 7.58` litmus verification: AArch64 release-only clear before `wait=
-queue_active()` load yields `Sometimes 1 3` (`0:X2=3D0 /\ 1:X2=3D0`, missed=
- wakeup), fixed to `Never 0 3` with `DMB ISH`; RISC-V yields `Sometimes 1 3=
-` without `fence rw,rw` and `Never 0 3` with `fence rw,rw`.
+Move the UVERBS_ATTR_GET_CONTEXT_FD_ARR check and ib_get_ucaps() call out
+of ib_init_ucontext() into UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT). All
+other UVERBS_METHOD_GET_CONTEXT attributes are already handled there.
+Store the resulting bitmask in attrs->context->enabled_caps right after
+ib_alloc_ucontext().
 
-[Severity: Low]
-Is the verification description accurate for rds_ib_ring_free()?
+Fixes: fe9d7822baee ("RDMA/uverbs: Add support for UCAPs in context creation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+---
+We caught this bug while testing IB_USER_VERBS_CMD_GET_CONTEXT via
+UVERBS_METHOD_INVOKE_WRITE on rxe0. Before this fix, the ioctl
+consistently failed with -EBADF; after this fix, it succeeds as expected.
 
-The code precedes waitqueue_active() with atomic_add(), not a release-only
-clear.  On arm64 LSE atomic_add() emits a relaxed stadd with no release
-ordering, and on RISC-V it emits a relaxed amoadd.w.
+ drivers/infiniband/core/uverbs_cmd.c          | 19 -------------------
+ .../infiniband/core/uverbs_std_types_device.c | 19 +++++++++++++++++++
+ 2 files changed, 19 insertions(+), 19 deletions(-)
 
-> diff --git a/net/rds/ib_ring.c b/net/rds/ib_ring.c
-> index 006b2e4414188..1a340e1404403 100644
-> --- a/net/rds/ib_ring.c
-> +++ b/net/rds/ib_ring.c
-> @@ -118,6 +118,7 @@ void rds_ib_ring_free(struct rds_ib_work_ring *ring, =
-u32 val)
->  {
->  	ring->w_free_ptr =3D (ring->w_free_ptr + val) % ring->w_nr;
->  	atomic_add(val, &ring->w_free_ctr);
-> +	smp_mb__after_atomic();
-> =20
->  	if (__rds_ib_ring_empty(ring) &&
->  	    waitqueue_active(&rds_ib_ring_empty_wait))
+diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
+index d5d6fdeee6cc..4e9fc10d99c4 100644
+--- a/drivers/infiniband/core/uverbs_cmd.c
++++ b/drivers/infiniband/core/uverbs_cmd.c
+@@ -42,7 +42,6 @@
+ 
+ #include <rdma/uverbs_types.h>
+ #include <rdma/uverbs_std_types.h>
+-#include <rdma/ib_ucaps.h>
+ #include "rdma_core.h"
+ 
+ #include "uverbs.h"
+@@ -211,8 +210,6 @@ int ib_init_ucontext(struct uverbs_attr_bundle *attrs)
+ {
+ 	struct ib_ucontext *ucontext = attrs->context;
+ 	struct ib_uverbs_file *file = attrs->ufile;
+-	int *fd_array;
+-	int fd_count;
+ 	int ret;
+ 
+ 	if (!down_read_trylock(&file->hw_destroy_rwsem))
+@@ -228,22 +225,6 @@ int ib_init_ucontext(struct uverbs_attr_bundle *attrs)
+ 	if (ret)
+ 		goto err;
+ 
+-	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR)) {
+-		fd_count = uverbs_attr_ptr_get_array_size(attrs,
+-							  UVERBS_ATTR_GET_CONTEXT_FD_ARR,
+-							  sizeof(int));
+-		if (fd_count < 0) {
+-			ret = fd_count;
+-			goto err_uncharge;
+-		}
+-
+-		fd_array = uverbs_attr_get_alloced_ptr(attrs,
+-						       UVERBS_ATTR_GET_CONTEXT_FD_ARR);
+-		ret = ib_get_ucaps(fd_array, fd_count, &ucontext->enabled_caps);
+-		if (ret)
+-			goto err_uncharge;
+-	}
+-
+ 	ret = ucontext->device->ops.alloc_ucontext(ucontext,
+ 						   &attrs->driver_udata);
+ 	if (ret)
+diff --git a/drivers/infiniband/core/uverbs_std_types_device.c b/drivers/infiniband/core/uverbs_std_types_device.c
+index 597213febed8..704e34b6dbab 100644
+--- a/drivers/infiniband/core/uverbs_std_types_device.c
++++ b/drivers/infiniband/core/uverbs_std_types_device.c
+@@ -10,6 +10,7 @@
+ #include <rdma/uverbs_ioctl.h>
+ #include <rdma/opa_addr.h>
+ #include <rdma/ib_cache.h>
++#include <rdma/ib_ucaps.h>
+ 
+ /*
+  * This ioctl method allows calling any defined write or write_ex
+@@ -248,6 +249,7 @@ static int UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT)(
+ 	u32 num_comp = attrs->ufile->device->num_comp_vectors;
+ 	u64 core_support = IB_UVERBS_CORE_SUPPORT_OPTIONAL_MR_ACCESS;
+ 	struct ib_device *ib_dev;
++	u64 enabled_caps = 0;
+ 	u32 ctx_flags;
+ 	int ret;
+ 
+@@ -265,6 +267,22 @@ static int UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT)(
+ 	    !(ctx_flags & UVERBS_ATTR_GET_CONTEXT_FLAG_ADVERSARIAL_SUPPORTED))
+ 		return -EPERM;
+ 
++	if (uverbs_attr_is_valid(attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR)) {
++		int *fd_array;
++		int fd_count;
++
++		fd_count = uverbs_attr_ptr_get_array_size(
++			attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR, sizeof(int));
++		if (fd_count < 0)
++			return fd_count;
++
++		fd_array = uverbs_attr_get_alloced_ptr(
++			attrs, UVERBS_ATTR_GET_CONTEXT_FD_ARR);
++		ret = ib_get_ucaps(fd_array, fd_count, &enabled_caps);
++		if (ret)
++			return ret;
++	}
++
+ 	ret = uverbs_copy_to(attrs, UVERBS_ATTR_GET_CONTEXT_NUM_COMP_VECTORS,
+ 			     &num_comp, sizeof(num_comp));
+ 	if (IS_UVERBS_COPY_ERR(ret))
+@@ -282,6 +300,7 @@ static int UVERBS_HANDLER(UVERBS_METHOD_GET_CONTEXT)(
+ 	ret = ib_alloc_ucontext(attrs);
+ 	if (ret)
+ 		return ret;
++	attrs->context->enabled_caps = enabled_caps;
+ 	ret = ib_init_ucontext(attrs);
+ 	if (ret) {
+ 		rdma_restrack_put(&attrs->context->res);
 
-[Severity: Medium]
-Can smp_mb__after_atomic() be moved inside the __rds_ib_ring_empty(ring)
-check?
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+-- 
+2.43.0
 
-Placing it unconditionally adds a full hardware barrier (dmb(ish) on arm64,
-fence rw,rw on RISC-V) to every completion in rds_ib_recv_cqe_handler() and
-rds_ib_send_cqe_handler().  Under normal traffic, rds_ib_ring_low() refills
-the receive ring at 50%, so it is rarely empty outside teardown.
-
-Moving smp_mb__after_atomic() inside if (__rds_ib_ring_empty(ring)) right
-before waitqueue_active() still orders atomic_add() against the waitqueue
-check while keeping the barrier off the non-empty fast path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179782946960.383472=
-6.10799948048744227623@otcaix.iscas.ac.cn?part=3D1
