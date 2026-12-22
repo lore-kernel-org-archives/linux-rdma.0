@@ -1,81 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946058;
-	b=HVSnkWnXHQGFsykXJpJyJyYXjJ0TWv6xvAdnkZoZ5d+Ai8vWkOAlXtAZn852hN7S7DHR
-	 djt5PShiH+If+lajT/rqKaPxsaopeHRFzUAjRzNAZ8yRaoqVjcN8QYX+6BeNaA0pGZPNi
-	 Lp6H7K//pmVScbGSNEn26JT79Y8T63TSXxI/5aAB32bEwQmf9Dy5gI8yEIMDsb8WPRu5W
-	 9OhBU32QSq/kzRL1SKNCMWbhe869qK0fOk77zamVvRSJo+RbqAd0sJ660t7ra5jXLq4If
-	 eOvjKZO4WCR9WlX/1hO9dUy88rYNI3AZiRSZAIXraJtPfZrXueugSxXuUvgzu1BNwlg==
+	t=1797948784;
+	b=QxH6PITR/jwjTcbW9JB1a7wzx3aDUuNOlwLd28895sCv5IRIm9r+guwEMxIY+ZMnnCMt
+	 tAxAPyFa2kxD3y6k2nj3fAh/wc7fF93t+jLpom+G59RcK3MNnNMxFfU2BhjRo0oaV5VOw
+	 IBnTUgAYFnYnLwpe4lQL9SfEpbaQVmwsCwLbLSgyAirYrujSg9Ch6wlDdTQ6CcZZveWBQ
+	 Cw6v818UJZiDs7UX5NGmguPZYqKB2r95Mc/6mIUobDMM0ovmwq9n7ea3SSSEHPZy+PVps
+	 N6Y6QcXhhFvtNy6nwMpw3sipttW7sHFgvXoEJztBFPYcBCOkTjrnZ+FA00s2nOKwliQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946058;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=n6Hug8W1Vw5uYLntJ5S9c2tXFyhMmSg8cc1cyP2h2ZI=;
-	b=BbNsl96gWrVemHQwDdIZqxAJ3g8oLiQj/Tnf2cg+K4xQlgAYFyAxNU5SBTPPMg3omwkh
-	 pSVm+qSk2kdE4sML6Fd4ksmlDPuFy8mv3IenEfUmtxQsgubHSx2y9UERHJYDKA7EzvwgI
-	 /U3aLxvQWRSACDVXf3mhvZWyZZaFc6DmFomQOQfX3jeqNpN8NH4Q41/K8lmeT0w+k0FDE
-	 SX1onFjBlWgFN3OEgydGuTntBbvKbUNX03O5sPVE6eFQykvp+1PYW0o/2ZtSpeEdSk8Ug
-	 799Uy/8tBoV6fcmlg6cOhZngR7g5yw3G12y1MWg+mmdly9pEU5BOI4Iu494kMUsKvNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948784;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=z/wuqe++BYo7MBXuWwlIV61WFRGetNooMO9zyE75718=;
+	b=UP1MiXOM0u5WqqZK1E3wrCwNwaJ5dO7WYHBcmai0R2lSLVwQg5IxgdLj3o0C0X/w1fRC
+	 3YdoKbfIbpK3xaEcclRA706CXuE9DEiPoEirdVhENJolAnzHChEBpU/OqSzl6dDc6ud9e
+	 tDeLdPQGmTS90zXqfWh3uAgHTCBp4KLhg65HftuP5hpFJ1z6LMpdO+/dTbhhh0y1U2+z9
+	 uWQPuaYMzBCjxvuKf5xv/7rWmGqjTt8hLDaWDbUupckQ/zpZQz0ZNooLhdan8bFxVpi8y
+	 kjBiFfGczzsDBys4Iq6vAUYjRu3wyotOgF2KXUkowhKdBQLUTl66ruIJite5QW9FfSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHi5MAH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D13606A31A;
-	Tue, 22 Dec 2026 13:27:38 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=DZiflGN4;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6BF16606A31A;
+	Tue, 22 Dec 2026 14:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF16606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHi5MAH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3CE11F000D9;
-	Tue, 22 Dec 2026 13:27:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946058;
-	bh=n6Hug8W1Vw5uYLntJ5S9c2tXFyhMmSg8cc1cyP2h2ZI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IwHi5MAHoY/i4RIgdxZ9igO37Cugf3ZQqanIRzGyPF9wG7sp+Ip3PIJv7zFKiB24U
-	 c3Ln71t+2z6aQie8JDkAH0qEMcaHarr2YK2XI6ipB1q1/QzxN42nhfSzhU935L+WLU
-	 5ZsHlEbcooxTOzEX0MSrNduCyPYaiWdE8cKWa8PnAEGuKUMGyv5ODPymgHGNQS0MFc
-	 SjqhDKq5HbfGs6Hym/iIhwlA7DQiF2ItzoivsMVXiDEBuBf1u7dE0fJGAbB1JVUnH6
-	 IfQiS95u3a2KAfqMRiqIgZGg4XTEM3w3r8RQoYeeo4xQM3I4sGdgMkV+KH4BpcaQbZ
-	 HpU6DYcOvI4TA==
-From: Christian Brauner <brauner@kernel.org>
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Hildenbrand <david@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-unionfs@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-mm@kvack.org,
-	Jens Axboe <axboe@kernel.dk>,
-	stable@vger.kernel.org,
-	syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com,
-	Ahelenia =?utf-8?Q?Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>,
-	Kir Kolyshkin <kolyshkin@gmail.com>,
-	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>
-Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
-Date: Tue, 22 Dec 2026 14:27:01 +0100
-Message-ID: <20261222-mundtot-schippen-besoffen-56b61d1756c6@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ayo6Ae6-AHGdb2pY@infradead.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <ayo6Ae6-AHGdb2pY@infradead.org>
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=DZiflGN4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=DZiflGN4RYjCRgxrMKkOlSdDPTmTKxutfeqI0fQHkytSr2VcIbr+TVF2s+l2Ff8GP4s9pggI0Mayw
+	 2OuM+/03ICUGILz7gfDzk8De/ztNvWkv1FAjjzdctGk7vb8CdPnvs5foN0hDukZ7/wxD0y5y6q8MTl
+	 Uzktb/6QJNDE/tlg=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b2a8566288-e8dbd;
+	Tue, 22 Dec 2026 22:12:58 +0800 (CST)
+X-RM-TRANSID:2ee86b2a8566288-e8dbd
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from [198.18.0.210] (unknown[223.64.114.121])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b2a8567b1f-184f8;
+	Tue, 22 Dec 2026 22:12:58 +0800 (CST)
+X-RM-TRANSID:2ee46b2a8567b1f-184f8
+From: Xia Yan <yanxia@cmss.chinamobile.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, cratiu@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, saeedm@nvidia.com,
+ yana06070@163.com
+Subject: Re: [PATCH net] net/mlx5e: Fix check of Socket Direct queue counters
+ in ethtool stats
+In-Reply-To: <20261221100559.3191430-1-tariqt@nvidia.com>
+References: <20261221100559.3191430-1-tariqt@nvidia.com>
+Date: Tue, 22 Dec 2026 22:12:56 +0800
+Message-ID: <20261222141256.42830c7a990ae021.reply@cmss.chinamobile.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -85,36 +74,21 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1188; i=brauner@kernel.org; h=from:subject:message-id; bh=ZK9/XBK8pJVzdIQSCW5xjzDIPWNC1gbZwAbg/DWn3Bk=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKnqmOn253tdP9xO38HFdFAIE5m9oU2cGreHmR jRXXYWjohuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayp6pgAKCRCOsFbVPuyx La8pD/0T/ya1wWdIuyPHruzWtIOKf9mynUU0KZEhziyHR2aEzhb5GvkPOoYq7tcugGxZeY+u2mX 0e6ckbqRdAVLU2V7VuYVZniPd2cw7MUicKVwSEJhL7b9dIy8ho/4R2R06LG1JKf1XRbmKQLf4Qp PiLkcsj4JhR8km4EfnBtLq1vR6DYpMze6sQ3m8PC15+Y0k4A8g117n5ua2SPS5yEJTJO25SNIMO 9ioVQ5It9nC4OcKJp+FG9ydU7BWu8ECTCXYPXvJ2LCzUxlXHge4CUG9Muj1MOcC24ojyJv+aory ZZFU9p3cky4ul9uOj0Hc6QFkANJHBROkQPNbHyXxJCrpLcriUzVoQQM7KnvR+AVTeILP4vTcOFP BAOGGpec7bwH8Cau4vIMuCjc7xRbzLrjo2yri97WDDp4RDQQKpI0BqSpyL9BsbIZqXv57p7hL0m 9alqnbVvJcT09eAT2hwoqExAFIB9foh1BFppg3VFs26pDhPWQpp9Oo6idS3/6k6y6eDvNnFtwLn WrBATJ0Jaip3+NNikZqnzfxG+LfnwB3RlvrHUZldBco3dusvT00tFuNUs6Tuqz5KujsqgGmLo2N 1HyrXmXtQgqGMhYkJvKRkG3Q2gEOuHgeA1+eu4rCx1UrwOzvmhr7K2UbpxlyKIekWHcfLsZSmML KoW2qGZeu7
- 82ujg==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 12:51:13AM -0800, Christoph Hellwig wrote:
-> One thing that springs to mind is that the historic reason we require
-> a ->splice_write because the pipe_lock contraints were considered a
-> blocker due to lock ordering issues with file systems locks, and this
-> series fortunately removes this.
+Hi Tariq,
 
-Yes.
+> -		if (priv->q_counter[i++])
+> +		if (priv->q_counter[i])
 
-> So with this it might be a good time to finally make
-> iter_file_splice_write the default fallback and drop all the
-> boilerplate.
+Ran the qcnt callbacks in a small userspace harness with the firmware
+commands mocked. With the secondary PF's queue counter and the drop
+RQ counter allocated, but no primary PF counter, the old code only
+reported rx_if_down_packets (47). With your patch I got both
+rx_out_of_buffer (23) and rx_if_down_packets (47).
 
-Yes, I already started on this work. It needs care. If we just let
-iter_file_splice_write() be the default fallback then every
-->write_iter() suddently becomes splice-able. That would include a bunch
-of random devices, procfs, kernfs etc. So we need an FOP_* flag to
-opt-in to this.
+Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
 
-The one remaining problem will likely be fuse_dev_splice_write(). A
-reply has to go through fuse_dev_do_write() in one go and
-iter_file_splice_write() writes it out in chunks. I really don't like
-that fuse has splice support.
+Thanks,
+Xia Yan
 
-But fuse_splice_write() and ovl_splice_write() do the same thing as
-their ->write_iter() so we can get rid of them as well.
 
-I deliberately didn't do it on top of this series right away (length and
-all).
