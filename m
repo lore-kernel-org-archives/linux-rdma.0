@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945062;
-	b=0/KFIcUAN9hitxzik+mhdEiYjiC1D0dxH1F53iEsuamHAVYwplWXp1mOc9hSB4SUi+0a
-	 mQG+APcBEmtANehzKpfjEdU1AfLZAI+h6hQkId/nxge+wub8oVbblkluNUErJswW3SP5Q
-	 EH32+Wep/RQFzLz7NemXHORW9P7ua/ZAGsca8zjLHOq+lsliDNB64VphUkovm03yTpnI7
-	 Cokh3xwV33f/6QqKGYtm2qRzPHZS8m1FC8wsVYKxT8OxNFYWfNVq9jAJo97vpc1hTf8rS
-	 b/qaN5U43tLFHdN2MW1WFS3lCkUNGSAoKODfjgYd5n+xv2uIMAb+nRtv5RbupR+D39w==
+	t=1797945305;
+	b=UnsKKtbhTtiMr+g4mN4DNVwBiEiZ5iLB8K+DFCRxZPX7vt9hlpEhHNlQ9fLfJPzOjwqJ
+	 DI3Fq9gmiTP1ibrURcnq6ttXkNPrJ5HF1sHQmfJdM/g5+cHBJiE1CbUxJBf866YfyBIyr
+	 +ncUnT4iTuivY2oH9qoGlvq3/zSlUSpi8ydcCKjNwfvC0ZKAAAimJ9JpCFxWnuF6vnutW
+	 XOdA1GlQ6EFlQfxCUD2ocSRQYOn8urwAjGBCQRMBlRRsu9FQAfLBuyzoJw5MbDJYUw+vx
+	 4bsWCXazdvZwjQMBx77giFf5GTdmwg1mplji0osZUONpK2mWsHnxbN86PzSJoSzBGdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945305;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=eZGEUMQXDU1lc9qLAZPCnwldIrsevuOONFV1xFp4MNs=;
-	b=Td858bynUfpBd2yABtYJjOdZlAp0JccZqZvurcPBKmRb/D5ygrNbP3t206a/cWDnA9fw
-	 8V046BsAqA7n7r2bNEljqzhoBrwsIglhaYlS4o1BticdFcB4lyv5BIz7HC1Z+o9/3niGX
-	 s3YeybGbFr1lnuzhAhOf4B3JWq7pHNNB207FEgwtoohMaL9u3Jwgr4kedMRxIgzRgsmSF
-	 PF+51hmuzZWBE8dt6wLTPrnt5g1DIFW2zxuvg9HY/sPX7uwka5TlrbjgGAS3p5AIyGgIW
-	 WZSrVllZWolrywkdQhcGSWKE+Zwe5Zppp8uqOdXC9NxBxN8el15eZJpqcbv3iJSBaow==
+	bh=Ev5LMwP8cESudifsoKomLmYk1ZShH8Tswg+FFCUyjRk=;
+	b=q1BSuX5tbpxRmO8Ywv6y4kRFgt3RjAkPGsKq0l/HexMC7a1v6Wu304ThwI6HuiORzf5u
+	 qA66Fe0Efzwd1jg6caVzThk2hyAbhMQKvPMj3ETNt/FNMfxq7P0qBRwRF1BPOlFws5Jun
+	 T7jFQZgsNKf9AdDQ19wSuEbmUFPp4zueuuwbueMONhNiGasT4zD0Raio1/3tLQ0LI0MMy
+	 PoNEXF+KWeM58arWoQclcLp9KOY1B5H/MCWE0jGI744FxWeUeNLaBqWuJ4fO0VnGFi7ax
+	 5QVL4vw1keL6lIS/JtVIqHlazXoyB02oBna3Gr76rUZFDdXxL28GVxw9eKOsIhhSDsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXgFwvOI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le281H0F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00575606A33A;
-	Tue, 22 Dec 2026 13:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6F3606A336;
+	Tue, 22 Dec 2026 13:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXgFwvOI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC331F000D9;
-	Tue, 22 Dec 2026 13:11:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le281H0F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2510B1F000D9;
+	Tue, 22 Dec 2026 13:15:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797945061;
-	bh=eZGEUMQXDU1lc9qLAZPCnwldIrsevuOONFV1xFp4MNs=;
+	s=k20260515; t=1797945304;
+	bh=Ev5LMwP8cESudifsoKomLmYk1ZShH8Tswg+FFCUyjRk=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=mXgFwvOI41zwT7nbjgiUa1w7tUv9j+R+6rbqovCjp4AegHC34ZWa+4MsBd6/QURjS
-	 pHRfDXwHLylQCalmlcIAt7SQKSNBOZ1M0xAtzg5pO7Wf1lGRfNOXqgfyxsC22SoO97
-	 qkqBNNYKIaZu+8L5OjMJdi8t6ZThawKo6S4CoLNRSuiwxVpEro5lBeuouzkbpaU7GG
-	 InrXLaX9MIukLWft0O2apsJLhTGboXmE3iNepUveVc6x9vvTzP3jta65stt8V5DPTe
-	 Op4yPoTtz9KVXZ4g6duGsbXssUBih+dhy9beDbQT798QdqOg8RRmP4ry6YhyIG6adP
-	 kHUWi8JN6/JAQ==
+	b=Le281H0FcxyxYYCXohekge17t8/NK3IgnZDZ3ZMdXZ0fKkdtjDuDuZrUcqAyqz6FA
+	 2KDcqaYlClsWLelNINU5IqmvmX5shpvH6ZTTpqUg2WlvrP8F0WkCbGHfRU3pk5f4YT
+	 RShXVI6zi/68xikoPhOhwPrLvjrMi7V1qRBjioMD+O3+1u0OkFReRD3T+AC1DwxIAa
+	 R8N7ulfw9UHsjnA0KzclVydp/d4cu6OaxZWhnH3C8skplaWYdYKh72MOlrQLZYFdaE
+	 KZ2WocAl7XHwyPSg6SLU6zii4JIoOUGE71V2XqAPIzM5DYiS58A8BKRRhtLv81lcNG
+	 5GkJi6aWaLuQw==
 From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -57,12 +57,13 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v3 07/15] xsk: Receive with explicit chunk return
-In-Reply-To: <179788554652.3133.4550513923982764833@kernel.org>
-References: <20261218133846.1145413-8-bjorn@kernel.org>
- <179788554652.3133.4550513923982764833@kernel.org>
-Date: Tue, 22 Dec 2026 14:10:58 +0100
-Message-ID: <87o6adlau5.fsf@all.your.base.are.belong.to.us>
+Subject: Re: [PATCH net-next v3 09/15] eth: fbnic: Receive into AF_XDP
+ memory providers
+In-Reply-To: <179788554971.3133.4930149003914901422@kernel.org>
+References: <20261218133846.1145413-10-bjorn@kernel.org>
+ <179788554971.3133.4930149003914901422@kernel.org>
+Date: Tue, 22 Dec 2026 14:15:02 +0100
+Message-ID: <87jyl1land.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -78,88 +79,94 @@ Content-Transfer-Encoding: quoted-printable
 netdev-bot+sashiko@kernel.org writes:
 
 > [Severity: Medium]
-> Is WRITE_ONCE() enough here, now that rxq->napi has a lockless reader
-> that dereferences it?
+> This flag commits fbnic to refilling the rings only from NAPI softirq
+> context or with the netdev instance lock held, as documented for
+> PP_FLAG_ALLOW_XSK_NETMEM in include/net/page_pool/types.h. Does the
+> netpoll path keep to that?
 >
-> xsk_mp_wakeup() loads rxq->napi with READ_ONCE() under
-> rcu_read_lock() and passes it straight to napi_schedule(). That reads
-> and updates napi->state and links napi->poll_list into the per-CPU
-> poll list.
+> fbnic does not set IFF_DISABLE_NETPOLL, so with netconsole attached,
+> netpoll_send_skb() -> netpoll_poll_dev() -> poll_one_napi() can call
+> fbnic_poll(napi, 0) with interrupts disabled from process or hardirq
+> context, and without netdev->lock.
 >
-> The comment added to struct netdev_rx_queue says when the NAPI may be
-> freed. It does not say what orders the NAPI's initialization before
-> the pointer becomes visible. WRITE_ONCE() only keeps the compiler from
-> tearing the store; it does not order earlier stores before it.
+> fbnic_clean_twq() already skips its page pool work for a zero budget,
+> but fbnic_poll() still calls fbnic_clean_rcq() with budget 0. That
+> skips the completion loop, but then still refills both rings:
 >
-> netif_napi_add_weight_locked() sets NAPI_STATE_SCHED,
-> NAPI_STATE_NPSVC and NAPI_STATE_DISABLED with plain set_bit(). The
-> release in list_add_rcu() inside netif_napi_dev_list_add() orders
-> those stores before the dev->napi_list update. It does not order them
-> before a later store to rxq->napi.
+> 	fbnic_fill_bdq(&qt->sub0);
+> 	...
+> 	fbnic_fill_bdq(&qt->sub1);
 >
-> Drivers then publish the NAPI with netif_queue_set_napi(), some of
-> them before napi_enable(), as bnxt_init_one_rx_ring() does. On arm64,
-> powerpc or riscv a waker could see the new pointer while napi->state
-> still reads stale, which is zero for a freshly allocated NAPI.
-> napi_schedule_prep() would then succeed and queue a NAPI that is not
-> set up yet.
+> When a BDQ has free slots and the pool cache is empty, which is normal
+> once the AF_XDP FILL ring has run dry, fbnic_fill_bdq() ends up in
+> page_pool_dev_alloc_netmems() -> xsk_mp_alloc_netmems(). There napi is
+> in_softirq() && !in_hardirq(), which is false here, and netdev->lock is
+> not held, so the lockdep_assert_once() in xsk_mp_alloc_netmems() fires.
+> That function also skips its rx_need_wakeup update on this path, so
+> the flag userspace sees can be left stale.
 >
-> A similar question applies to driver state set just before the
-> publish. One example is MLX5E_RQ_STATE_ENABLED, set in
-> mlx5e_activate_rq() just before mlx5e_activate_channel() calls
-> netif_queue_set_napi(). If a wakeup schedules the NAPI before that bit
-> is visible, can the refill it asked for be lost?
->
-> The window is narrow and needs CAP_NET_ADMIN to set up. Still, this
-> patch is what turns the pointer into a lockless publication.
->
-> Would smp_store_release() in netif_queue_set_napi() be enough here,
-> pairing with the address dependency after the READ_ONCE() in
-> xsk_mp_wakeup()? Alternatively, rxq->napi could become __rcu, using
-> rcu_assign_pointer() and rcu_dereference(), though that touches every
-> reader of the field. Either way, could the comment in struct
-> netdev_rx_queue state the ordering rule too?
+> netpoll_poll_lock() still serializes this against the regular NAPI
+> poll, so this looks like a lockdep splat and wrong wakeup accounting
+> rather than corruption. Would it be enough to skip
+> fbnic_clean_rcq(), or at least the BDQ refills, when fbnic_poll() runs
+> with a zero budget?
 
-I think so. I'll do that, and add the ordering rule to the comment...
+Ya, and this is an existing issue with zcrx, so I'll send that fix to
+net on its own.
 
-> [Severity: Medium]
-> Does this need to wait out the grace period with RTNL and the instance
-> lock held?
+> [Severity: High]
+> With PP_FLAG_ALLOW_XSK_NETMEM set, an AF_XDP provider can now back an
+> fbnic queue. Can that provider end up on a queue index above
+> dev->real_num_rx_queues?
 >
-> xsk_mp_release() takes rtnl_lock() and netdev_lock_ops(dev) and then
-> calls xsk_mp_del_sock(). That function clears mp->xs and calls
-> synchronize_net(). With RTNL held, synchronize_net() takes the
-> expedited path:
+> While the device is down, fbnic can leave real_num_rx_queues larger
+> than fbn->num_rx_queues. fbnic_netdev_alloc() allocates the netdev
+> with FBNIC_MAX_RXQS queues and calls fbnic_reset_queues() with
+> default_queues, but never calls netif_set_real_num_queues().
+> fbnic_set_channels() on a down device also only updates
+> fbn->num_rx_queues.
 >
-> net/core/dev.c:synchronize_net() {
-> 	might_sleep();
-> 	if (from_cleanup_net() || rtnl_is_locked())
-> 		synchronize_rcu_expedited();
-> 	else
-> 		synchronize_rcu();
-> }
+> xsk_mp_bind() and netif_mp_open_rxq() check queue_id only against
+> dev->real_num_rx_queues. So with a native program attached and the
+> device down, a provider can be bound to a queue_id with
+> fbn->num_rx_queues <=3D queue_id < real_num_rx_queues. The temporary pool
+> built by fbnic_queue_mem_alloc() through fbnic_alloc_qt_page_pools()
+> accepts it, and dev->_rx[queue_id].mp_params is installed. The next
+> fbnic_open() -> __fbnic_open() -> fbnic_set_netif_queues() then shrinks
+> real_num_rx_queues to fbn->num_rx_queues without looking at that queue.
 >
-> So every close of a receiving socket on an explicit-return UMEM sends
-> expedited grace period IPIs to all CPUs. Meanwhile every other RTNL
-> user on the host, and every ops-locked operation on this device, waits.
+> When the socket is closed, xsk_mp_unbind() calls netif_mp_close_rxq(),
+> which returns -EINVAL from this check and leaves mp_params in place:
 >
-> Right after the locks are dropped, xsk_release() calls
-> xsk_unbind_dev(), which calls synchronize_net() again. Each close
-> therefore pays for two grace periods back to back.
+> 	if (WARN_ON_ONCE(rxq_idx >=3D dev->real_num_rx_queues))
+> 		return -EINVAL;
 >
-> An application with one socket per queue pays this once per queue on
-> exit, serialized on RTNL. With 64 or 128 queues the stall adds up.
-> Before this patch, xsk_release() never took RTNL and waited for a
-> single normal grace period.
+> xsk_mp_unbind() still goes on to xsk_mp_detach() -> xsk_mp_put(), which
+> frees the struct xsk_mp. If the channel count is later grown past
+> queue_id, page_pool_create() from fbnic_alloc_qt_page_pools() reaches
+> page_pool_init(), which takes the stale mp_priv from
+> __netif_get_rx_queue() without a real_num_rx_queues check, and
+> xsk_mp_init() reads and refcounts the freed object.
 >
-> Once mp->xs is NULL, mp->rx_taken stays set, so xsk_mp_add_sock() can
-> never install another receiver. Could xsk_mp_del_sock() only clear
-> mp->xs under the locks?
+> Even before the close, the hidden provider defeats the new checks.
+> dev_has_xsk_mp() scans only below real_num_rx_queues, so
+> dev_xdp_attach() lets the native program be detached, and the BDQ
+> growth check in fbnic_set_ringparam() does not fire. In
+> fbnic_set_channels() and __fbnic_open(), fbnic_alloc_resources() also
+> runs before fbnic_set_netif_queues() raises real_num_rx_queues, so
+> netif_rxq_has_xsk_mp() returns false here for such a queue and
+> pool_size is not the fbnic_bdq_pages() value, while page_pool_init()
+> still attaches the provider.
+>
+> Part of this sits in the core, but this patch is what makes it
+> reachable on fbnic. Should fbnic keep real_num_rx_queues in sync with
+> fbn->num_rx_queues while down, or refuse to drop below a queue with a
+> bound provider?
 
-Hmm, yes. Nobody looks at mp->owed once mp->xs is NULL. If the notifier
-already unbound the socket, xsk_mp_stop() has cleared mp->xs and waited.
-
-So I think both the wait and the mp->owed =3D 0 can go.
+The former. This is not new with the series, io_uring zcrx hits it too.
+I have a fbnic fix for it [1] that needs a respin.
 
 
 Bj=C3=B6rn
+
+[1] https://lore.kernel.org/netdev/20261002125617.409447-1-bjorn@kernel.org/
