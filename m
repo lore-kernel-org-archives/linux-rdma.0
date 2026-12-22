@@ -1,58 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908932;
-	b=My3suZkwY3Mw0/7NG1pFNJG7VR8UpKRVZ30rBw994GfBGzZDG87h6Rx2N1zxxdAzAuc1
-	 IAcCXMhRagZCtQpgS5Gx78mWcC6PORDjPnd+D2ce+X237yt/5TvjSHylRnY1zVxeYSRle
-	 e7JS7u2vaYKE/dHvi5r8i+jyHHs/9qJ9S4bAIBqYYHX/KduE1rj0XnI3T/ptmrZA3H8KQ
-	 NULyHDGLFuSHlS4ATroKLGa6JvAu+znZ4Db1KKetSeo7IxrR2fPEKc68V+6TZP8vsG6Cu
-	 c46hm+3Z/u8tqli9TQ4pTexPIr3hH4MRzJQG/+jJihsPKpTITee1qA66sDtsqd269Gg==
+	t=1797911799;
+	b=gmK/UnHSTnmeCM3BuEhdsAP4ISpKWlVnFxJCj1jrOPQPGTtcrCPALWp79oIR/cZL8Xsf
+	 nGdT7nJlW7AY0Zlq62ibtnptqW3ODmrwdahAQpDG1xdFU2GNTNIyrh941l0ys3XZM+mAg
+	 62UwZaotPc3YwxXJOBVVlNE+E2Rj5az06nkdLK8tz5JrlPDj/72RT0U6v5ioPTsq6szjn
+	 3R8VOemz3zw8k71eRDM85XHp0JA/FvUnx0QV2pvqNJ6UBFX6OEH57Dfw2VleWPDRH6Ad+
+	 vfU017PlPGisFc1YR64yCfE4XZjT+4QypsdeFtgFBXv54CXDXZGgf+MGWkL290ZfY0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908932;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gi3Jt4J1oAyk9pTZzUwjstDWis3vIHxcWj2JaPw5k/U=;
-	b=LrUf98DQ7bF3lLbIF8yWPnpvDnwN+szpuiaf4qQWZ1pTzSKLrKy+Amq4JjXFVBPB21N9
-	 NvalvVlr56va6iSMv4lkNuJg0yf0rjg2MfuXKDLG6+m3jbl5VCMwmJDRJ3fuoY9+Dh/Ox
-	 5YAh5IvBysugLjt+BoR8F5eoSSmVfLuvQNJTYUs37a5BZhN54sC9uA1AX8jG7X7+fX3xV
-	 uop+vcr/99tp4OVrYSoEakufHst6Sri8V5JvQvg+suHG73tccz95US7+AI8+a+X52uVT1
-	 jUP3WuQk3jTNWDhUg8hczzILyeI7AdwC+BLvLUa43Y1H/fXAG4B8VOW6yJL0FWz1sIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911799;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=aJvChSmjzSRrpZisEr29+A2U3JNVO96YI7EzBQ6AFzo=;
+	b=acf4Q+JnyifEsN8wMZkZ1+sIhtoyWDm2zEpjBLshcmheByuZb1pGLrwojL2oF4lrCN/3
+	 q7zK4IbbFaBu8DLtScT/Sdp+HYzmjRyvkAflmq9waYX+zyBk6FvfVcquMukTN3swHrONh
+	 W1BGMZ61Wks+zUWm3zyXJw3AdzDmeKOIORBKkaLcMHK+Zh01AHrE784frHPItGUw5Y7/+
+	 Guq1cV+X7Tt3dlIt/oeiSaAwlP4WwDIhxngHem6vf34vhjnaoy9drmn7DAEfGkF+9iF9n
+	 AAQF0mP3TFSqSec//7pgd5yaoRW+DmkrKVEgPbmHe6wuSiwp0YOgfoxoymH1YqBG7lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l/z7ijNC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZiVrmA8s;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4D9606A31A
-	for <linux-rdma@vger.kernel.org>; Tue, 22 Dec 2026 03:08:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBCF606A31A
+	for <linux-rdma@vger.kernel.org>; Tue, 22 Dec 2026 03:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EBCF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/z7ijNC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E9CE1F000D9;
-	Tue, 22 Dec 2026 03:08:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797908931;
-	bh=gi3Jt4J1oAyk9pTZzUwjstDWis3vIHxcWj2JaPw5k/U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l/z7ijNCDcB9a9IoO2Hl0IZfyxmIYVmj5J2Fww3/FlHJBFc2pvA1NOJkhFjqy2CU2
-	 uW+8rB66vER6wFlZIN3j208HzhHDxcalsjMPq4f/7y3eJb7Oz9zCQiuyIJxRCzobq8
-	 Y5rOL9HvWtCnbDcOfHodijHhyJbOVx2NdfBzBu72la5F3Dk2DC4FFct3QOAIS3XS4j
-	 94L4Ogif3iNOk0kT6hvZTVXJV1T/qX634/S7h2zVUEtQ8yWBhC7cGuoDTyBEm66oMc
-	 lTobMqI51GCxv1sRi/3a9VgrsTyvC3QRmbaenG04G8Ueo2suCLU/ZMPRSKHD6PA1B7
-	 iJbbA4nFKmv/Q==
-Message-ID: <sashiko-outbox-283666@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] RDMA/rdmavt: remove redundant
- smp_mb__before_atomic() in rvt_qp_is_avail()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yang Wang" <wangyang25@otcaix.iscas.ac.cn>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <179790806013.1290947.2047155842901001176@otcaix.iscas.ac.cn>
-References: <179782992657.3852368.3396930963042413174@otcaix.iscas.ac.cn>
- <20261221075408.GD15982@unreal>
- <179790806013.1290947.2047155842901001176@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZiVrmA8s
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94b0803169eso32309585a.3
+        for <linux-rdma@vger.kernel.org>; Mon, 21 Dec 2026 19:56:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797911798; x=1798516598; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aJvChSmjzSRrpZisEr29+A2U3JNVO96YI7EzBQ6AFzo=;
+        b=ZiVrmA8sHZjtU6BYGM9vbvfCE68r+0AHKGSdVMWCfpgw7lytWJPZKGjRYeo0rABN+I
+         EPKPJbMHA+p5PKc7IqpQoqUyLi75yMbG+0aNcFuos91xoI/nPyh2XqDlxYE9hbhMIvn4
+         0vUEUuhp8lI0ZwvJftgIJQWVLOTQi02UDpi7IcEuWxVURCNa+cOdckuG3SIPtf2r0o8K
+         l8BmAkko5uiGuKhoDzwwvriJvUmBEup1oy7hGNuk8gnVOs72HDmSiJxVFWCs0+jfq/QP
+         g6xFy2ENXuqFrnaRt1rVJrC19Np+kIlb0NH/ADJk3pJuX5NEemyFhVxk+2wyiFToZDtI
+         GmWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797911798; x=1798516598;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aJvChSmjzSRrpZisEr29+A2U3JNVO96YI7EzBQ6AFzo=;
+        b=1uq9JSbY/L0QXOo9M4bvlTUioWfhHGEZPxHzwcTmjAGQvsNx1grc3ztvZMerUkh9ul
+         ygx9PkdvN+BSV7HoNau8sPt3IrkvYl5rx2wu9ZeV/3EamlKHPGZXTMugeQYVus7PbQCt
+         vxAhncLswNJQBQs7nWIhf1rg9SflbebamAd2p+RKXsfG5fF6P8rMzWPS0ufcXAcoudEL
+         //UPFCD7ETQslaVTAJ4t4abPT/t0gI+T+NymXCsjXryI7KoV0vCeT1oiLv6os9+pZyes
+         X8RXodJdSUewkousNjCKuSJS/Cal1sSuo55oDLvneV4Dmifj8Ckc6JkBRqAaV3kJseTL
+         uHnA==
+X-Gm-Message-State: AB4q+uGDGGfhMYdp5e3HvdkkfIsApUhLyf+MPYa8AzKB+tkKK9Ixjfj8
+	LcZfuJTHVzitXTuGOw2PkfQhXtxW9Ww5ZD2zl6NusColZEmq4uhpiRtf
+X-Gm-Gg: AZFdTZevjOBQEoL6HSlbjJPL/uBGS54eswKIyUjtHyN7wmLYaG/OrXKrDsWPWP8Al7X
+	sNyf/Cb7hmAdU9Ky0pDrKm9vNVctW+DO6wqpqQbJL3Q0tLHrnXB1wWoXZiEu/oPGUv8onAqdDP0
+	io7LqjY4dB2JtVoT/lYdP6eCgEK6T1KajPcwNCP/tXJmwMiR1pU1CQgGvwPNHWtl1+8tB63pZjO
+	CJSez5rCpluO6KGQKPUE5umg5sfVhCtEENYacw4gj95e7JRJFbUb7VTVcZWf08NfGt58DBYahwq
+	/EPd9H1AMbPAmXHevG6SKU1kgXfygcMF3YHejvGlJgYkQ1dEZx1x2/wkGb8dAufqEMyvxWunkqr
+	pMAFMdWtsdz0s0jCOXYWMtcQJD901080+4n0doxPQF5Miv98e6NfTDNmJNTapXJdKGdktyW7ijl
+	nlRRxNLSLSmZ7U+n9LYv7DUpx3pbaAtQTNotsQadZU9z9PFuBrtssC4Lcyq9L9HV5Fj27fZCZf0
+	+RXnOXZOXZ6lQSoJbfDMuY08Gqjd33jaJGnBWpfUIeF8orX4VZ/7LdHWTKBbyIPDyFd+kjugTk7
+	LEOTsAYxGUVGIwIwQRY75dA+ncQVHWk2353MywaI1zjLvUA/PjfS4BjARQpMEB+YcQ83cjKFzh8
+	ff3d3awrzuAYbNSU53F4Sf8QtJy9RVPObClUkTB/FcrInG1T8W+jztmFm1BrXcoybHl/jvlXrQJ
+	ST5jzm5BB8ptoN/maH4A==
+X-Received: by 2002:a05:620a:40cf:b0:952:7539:e425 with SMTP id af79cd13be357-9562b2686ccmr125312885a.28.1797911798182;
+        Mon, 21 Dec 2026 19:56:38 -0800 (PST)
+Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d568sm705280985a.23.2026.12.21.19.56.36
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 19:56:37 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH rdma-next v3] RDMA/core: Use the local IPv4 address for RoCE GIDs
+Date: Mon, 21 Dec 2026 19:56:33 -0800
+Message-Id: <20261222035633.12707-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -62,39 +97,110 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 03:08:50 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] RDMA/rdmavt: commit message inverts smp_mb__before_atomic() arch
-  behavior
---
+roce_gid_mgmt takes the IPv4 address of a GID from ifa_address.  For
+an address with a peer address, ifa_address is the peer and ifa_local
+is the address of the interface:
 
-commit 0c162bffc892c958e61e564151c2328359efc017
-Author: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+  # ip addr add 10.9.0.1 peer 10.9.0.2 dev veth0
+  # cat /sys/class/infiniband/rxe0/ports/1/gids/1
+  0000:0000:0000:0000:0000:ffff:0a09:0002
 
-RDMA/rdmavt: remove redundant smp_mb__before_atomic() in rvt_qp_is_avail()
+The GID table then holds the address of the other host and not the
+local one.  rdma_bind_addr() to the local address fails with -ENODEV
+and rdma_resolve_addr() ends in RDMA_CM_EVENT_ADDR_ERROR.
 
-This commit removes the leading smp_mb__before_atomic() call and its
-comment from rvt_qp_is_avail().
+Use ifa_local, both when the addresses of a net device are listed and
+when an address is added or removed.  Without a peer address the two
+fields are equal.
 
-> On closer inspection, the slow path
-> already provides acquire ordering via smp_load_acquire(&qp->s_last) and
-> the leading smp_mb__before_atomic() precedes non-RMW atomic_read() calls
-> where it has no effect on weakly ordered architectures.
+Several addresses of a net device can have the same local address:
+10.9.0.1/24 and 10.9.0.1/16, and now also 10.9.0.1/24 and 10.9.0.1
+peer 10.9.0.2.  They share one GID, and removing one of them deleted
+it.  Keep the GID until the last of them is removed.  The other
+addresses are looked at only on Ethernet devices, the only ones that
+get these GIDs, and not while the whole in_device is destroyed, when
+every address is removed.
 
-[Severity: Low]
-Is this description of smp_mb__before_atomic() inverted?
+Fixes: 03db3a2d81e6 ("IB/core: Add RoCE GID table management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+v3: walk the address list only for Ethernet devices and not while the
+whole in_device is being destroyed (in_dev->dead). inetdev_destroy()
+removes all addresses under one RTNL hold, and the walk of v2 made
+that quadratic (found by the Sashiko review of v2). Deleting a dummy
+device with 40000 addresses takes 0.6 s on the base and with v3, and
+4.0 s with v2 (x86-64, KVM).
+v2: keep the GID while another address of the net device has the same
+local address. Rebased on for-next (00beefb7c437).
+v2: https://lore.kernel.org/r/20261216205405.60391-1-evanfengff@gmail.com
+v1: https://lore.kernel.org/r/20261216035309.96056-1-evanfengff@gmail.com
 
-In include/asm-generic/barrier.h, __smp_mb__before_atomic() defaults to
-__smp_mb(), so weakly ordered architectures emit a full memory barrier
-even before atomic_read().
+Tested as v2 was, with the same results: in QEMU (arm64, and x86-64
+with KVM) with rxe on a veth pair, 57 steps add and delete addresses
+and compare the IPv4 GIDs with the local addresses. The base is right
+in 19 and v3 in 57, and no step that is right on the base is wrong
+with v3. New: 53 steps with devices that go away (deleted, moved to
+another namespace, an MTU below 68), the address ioctls, addresses
+that expire, a bridge and a bond; v3 is right in all. rping over a
+peer address fails on the base and works with v3. KASAN, lockdep,
+UBSAN and kmemleak: no report.
+The wrong GID and the -ENODEV of rdma_bind_addr() also show on a
+ConnectX-6 Dx (mlx5) with a 5.15 kernel and the mlnx-ofed-kernel 25.10
+modules, which have the same two lines. The patch was not run there.
+The walk remains when a primary address is deleted and takes its
+secondaries with it. fib_del_ifaddr() walks the same list for each of
+them: with 40000 secondaries on a dummy device that takes 4.6 s on
+the base and 7.5 s with v3 (x86-64, KVM), on the loopback device 4.1 s
+and 4.0 s. If that is too much, the check can move into the work item,
+which runs without RTNL.
+On a TUN device, which rxe accepts, the table is filled when the RDMA
+device is registered and address events are ignored, before and after
+this patch: not touched.
+irdma, cxgb4 and usnic read ifa_address in their own code: not touched,
+no hardware here.
+Found and written with the help of an AI coding assistant.
 
-It is strongly ordered architectures like x86 that define
-__smp_mb__before_atomic() as a no-op because their RMW atomics are already
-serializing, which is why it cannot be paired with atomic_read().  In
-addition, INFINIBAND_RDMAVT depends on X86_64.
+ drivers/infiniband/core/roce_gid_mgmt.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179790806013.129094=
-7.2047155842901001176@otcaix.iscas.ac.cn?part=3D1
+diff --git a/drivers/infiniband/core/roce_gid_mgmt.c b/drivers/infiniband/core/roce_gid_mgmt.c
+index 59a504b648d5..dae13f48ebec 100644
+--- a/drivers/infiniband/core/roce_gid_mgmt.c
++++ b/drivers/infiniband/core/roce_gid_mgmt.c
+@@ -398,7 +398,7 @@ static void enum_netdev_ipv4_ips(struct ib_device *ib_dev,
+ 			continue;
+ 
+ 		entry->ip.sin_family = AF_INET;
+-		entry->ip.sin_addr.s_addr = ifa->ifa_address;
++		entry->ip.sin_addr.s_addr = ifa->ifa_local;
+ 		list_add_tail(&entry->list, &sin_list);
+ 	}
+ 
+@@ -921,9 +921,18 @@ static int inetaddr_event(struct notifier_block *this, unsigned long event,
+ 	struct sockaddr_in	in;
+ 	struct net_device	*ndev;
+ 	struct in_ifaddr	*ifa = ptr;
++	struct in_ifaddr	*other;
++
++	if (event == NETDEV_DOWN && !ifa->ifa_dev->dead &&
++	    ifa->ifa_dev->dev->type == ARPHRD_ETHER) {
++		in_dev_for_each_ifa_rtnl(other, ifa->ifa_dev) {
++			if (other->ifa_local == ifa->ifa_local)
++				return NOTIFY_DONE;
++		}
++	}
+ 
+ 	in.sin_family = AF_INET;
+-	in.sin_addr.s_addr = ifa->ifa_address;
++	in.sin_addr.s_addr = ifa->ifa_local;
+ 	ndev = ifa->ifa_dev->dev;
+ 
+ 	return addr_event(this, event, (struct sockaddr *)&in, ndev);
+
+base-commit: 00beefb7c43778cdada3dd1162fa31d86263ade0
+-- 
+2.39.3 (Apple Git-146)
+
