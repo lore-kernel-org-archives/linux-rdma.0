@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945557;
-	b=Ust3cQkO2URNcUrtC/I4KFk/izfSwf569you7hRSSSg0wA13I+JOK2Einvl7IwWxh6eU
-	 HA8EaSCt7BeQMLmZ2WmC4jCZ6xJvvaCOXQcrqpgWsXQx+9XPphLxEb6kUH9ivU2xuwYd1
-	 alUiokdN1YHXWkjHPbP1Mm5iqyJlqbA8YpxwMueghF397G9UVABnVE9SuTgT9mQtAYMrH
-	 MPt3R7iLbO3ZkIQ6nbjiR8LtuvAMTIAeOzFUUQVnQi8tRhepRudxCHhCZkRuYNnkEcTym
-	 b9VfqCVLrwOpTbLIhBUy2N9aDabuRHMRdWAMTJaQSBkmeyYCYSeNBn4lMoTDjZ7OOww==
+	t=1797945642;
+	b=fm1VdmiDYPz5fmcjjTN6HVTrqHy1XtUeFX2DtCjePxVV1zIJnjzcjZrFNNineEBFdjxB
+	 CtEWUGhu9R5ImYzx3gDCvRNUbHL6+kYasLYtPAl0CQrTr9T4xi0gVImMlFycRdXw5JnQk
+	 ypPyS/D/VL5fNh7D7IL6dAn87lMKlU/crnhlls1XRrqcG0CAai70a+c52kCGpTd3RdMTf
+	 O7pUf+vIENmetUJXWJyP5KbeK5eQ4UZnMW4TaYXzOZBfzpXmLCJOzkXSb0SXk8C/XGgNT
+	 rwvjpxauN4I5XQZLOXTxCijpvSEqdPMxsNX+UUiaWrbLBXifHneij0arny7Pd4mhHng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Vv64WcrG41TjtCKW2sP4I1hQD14XhI9lebYx3Tn90yU=;
-	b=zdGpmdt4q194XE+icvTbn9f9eyY9AQp7SbdfIBwF0tNhW4KyxrS7KxSOI7vhsxOjRVsK
-	 Kf/eeuift83GtUQIwvhit9AoOxJxFL5F069sI7/W9e+BklAhlcIT4QrEU2Ydqa274KVCK
-	 7G155/zqPumaxpTxedGjwOSxtYcV+S6Y0dnAKPHYpeqW6yZOrr91x/5puQ0aDZaw7qc5z
-	 NamgooCh8oHnLd46UbgRsDzGbY/Fzj3BI1qm099mev8Izemc2cY/GWd0APmVK2/0K/zK6
-	 vMYxWNorRbz92z24gPdY934Zzg4AGhsN4C2YuRyvxv0IByJHp3xN+EkaOtckYYow+4g==
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=YKxaNYGMIur1heuBvioDGPLXHNwpGqOh1+NmTCzewII=;
+	b=1QrcnuW8XkJfezUR0VykmV/EFkvhdR3aeCzMLHASB7uiiBRwu7Y0oALd0ri+KKyaABsX
+	 QZ4LUVNkJMFRgZcJIiuXxQImzFI1hsCTR7ar9HgxNZZkkWXll7JaUiNhlz8MvLlftNrxc
+	 In4WBt0cZWP8mWaZipAV+IqI339OETD96Wms74mg5yZyB3JD232jyvEzv8YVLratsWEXi
+	 I9VL+gg+gj6ZA/zFxa8fnsPOwqMtB7Gfm7f/WTF0Tz2AUueEVp/DU2qe9P31mN74hKhP3
+	 kBuTGZp6LXluU//+AgKC9vMnDoC0SMRUEjKVRBgP5aGAqhFrT0sDNsBAIEDsVVYvP2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCp6kIcf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ea7jXHX7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC3D606A31A;
-	Tue, 22 Dec 2026 13:19:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10FA606A334;
+	Tue, 22 Dec 2026 13:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCp6kIcf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711EC1F000D9;
-	Tue, 22 Dec 2026 13:19:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ea7jXHX7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2F6B1F000D9;
+	Tue, 22 Dec 2026 13:20:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797945557;
-	bh=Vv64WcrG41TjtCKW2sP4I1hQD14XhI9lebYx3Tn90yU=;
+	s=k20260515; t=1797945642;
+	bh=YKxaNYGMIur1heuBvioDGPLXHNwpGqOh1+NmTCzewII=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=HCp6kIcft3NA5KF+/C9M5YfG2w6VrY7wq1JWU3VLx2rS4oHp8ZDBrsHOIV3/tR2Ry
-	 qeyto5LnDoxrUxwM8K6Qcp4Jc+r4fMs1oeF9JfTS656Y4yQBXa+Cl+okq7fLWMcqnp
-	 Eg0ZztTEpIKJayH4rR4fvieB2OwzR9XbiwDgIzi/piioCnBQQurtWtS7mACrjG6B/h
-	 3+TmkJMuMZqIXYI/vXr9b6ULGo+xd6h080ErW9tkO2QtSlYs1UC0ok/jI1OjmOm6sF
-	 S7r7V+XIoji4OW2giVXb5b1G4gy9XUIleotyr3K9k/MuXXYr7b+vyJlB5AVrul3VPg
-	 WgXAiINVMvQlA==
+	b=ea7jXHX7UOsllVS1jnkjBlIk+gyTCCT7yA+Ed8+AFkw1CM5wj/3EVStUrsCAQgHZH
+	 WawYfK946dAsfAM21yHvRL7g6J45SVOmkMT/ckwi56dL3TFjRFZ4pM5xpQDAu7OGYL
+	 mCe3T6lH0H/1jxAMl3jAAmOjQh+YWPj5bjUN4liArJJVluTmPe324Ws1LjXNl9/p0B
+	 /Vw9ssFXVdibOXBCKzHU0jDxp3enIBEXrHFXsMfzSlPYfYhhj2z/75gVJJVDnQ5Sju
+	 Z+GA0BZDQPfZCERD7FfbhJRFqjurayieULLzweXSvo0XzNi1H2tblw3IM/OfFnyoTB
+	 OWEEBNcTd8X7Q==
 From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -57,13 +57,13 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v3 12/15] net/mlx5e: Receive into AF_XDP memory
- providers
-In-Reply-To: <179788555318.3133.5729192796412631236@kernel.org>
-References: <20261218133846.1145413-13-bjorn@kernel.org>
- <179788555318.3133.5729192796412631236@kernel.org>
-Date: Tue, 22 Dec 2026 14:19:14 +0100
-Message-ID: <87cxqtlagd.fsf@all.your.base.are.belong.to.us>
+Subject: Re: [PATCH net-next v3 14/15] selftests: net: xsk: Test explicit
+ chunk return
+In-Reply-To: <179788555641.3133.12554739644946765865@kernel.org>
+References: <20261218133846.1145413-15-bjorn@kernel.org>
+ <179788555641.3133.12554739644946765865@kernel.org>
+Date: Tue, 22 Dec 2026 14:20:40 +0100
+Message-ID: <878q1hladz.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -73,120 +73,33 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
 netdev-bot+sashiko@kernel.org writes:
 
-> [Severity: High]
-> The commit message says a devlink eswitch mode change bypasses the
-> new checks and leaves the queue on system pages that the socket
-> drops. Is that the whole story when the provider is bound on a queue
-> other than 0?
->
-> mlx5_devlink_eswitch_mode_set() does not look at dev_has_xsk_mp(), so
-> a switch to switchdev goes through esw_offloads_start() ->
-> mlx5e_vport_uplink_rep_load() -> mlx5e_netdev_change_profile(). The
-> uplink rep profile then runs mlx5e_build_rep_params(), which sets
-> params->num_channels to MLX5E_REP_PARAMS_DEF_NUM_CHANNELS. After that,
-> mlx5e_attach_netdev() -> mlx5e_num_channels_changed() shrinks
-> real_num_rx_queues to 1.
->
-> Nothing touches dev->_rx[q].mp_params for q >=3D 1 along the way, so
-> mp_priv still points at the struct xsk_mp. Because dev_has_xsk_mp()
-> only scans up to real_num_rx_queues, it now returns false. The XDP
-> detach and cyclic RQ guards from this patch therefore stop applying
-> as well.
->
-> When the AF_XDP socket is then closed:
->
-> xsk_mp_unbind()
->   netif_mp_close_rxq()  <- WARN_ON_ONCE(rxq_idx >=3D real_num_rx_queues)
->   netif_close()
->   xsk_mp_detach()
->     xsk_mp_put()
->       xsk_mp_free()
->
-> netif_mp_close_rxq() returns -EINVAL before it clears mp_params, but
-> xsk_mp_unbind() frees the struct xsk_mp anyway. That leaves
-> dev->_rx[q].mp_params.mp_priv dangling.
->
-> real_num_rx_queues can later grow back above q, for example through
-> ethtool -L or a switch back to legacy mode. Opening queue q with an
-> XDP program then reaches page_pool_create() -> xsk_mp_init() with the
-> freed mp_priv. Unregistering the netdev reaches
-> dev_memory_provider_uninstall() -> xsk_mp_uninstall() ->
-> xsk_mp_stop() on the same freed object. Either path is a
-> use-after-free.
->
-> This needs CAP_NET_ADMIN, but it is a deterministic sequence of
-> ordinary admin commands. The result is heap corruption, not just
-> dropped packets.
->
-> Should mlx5_devlink_eswitch_mode_set() refuse with -EBUSY while a
-> provider is bound, the way the other paths in this patch do?
-
-I think so, and you're right that the commit message only holds for
-queue 0. I'll fix that. I think devmem and io_uring zcrx have the same
-problem, so this should be a net fix for all providers.
-
-Nvidia/Mellanox folks: would refusing the mode change work for you?
-
 > [Severity: Medium]
-> This check runs on bind, and it also runs on the restart that removes the
-> provider when the AF_XDP socket is closed. What happens if PTP RX, TX port
-> timestamps or HTB offload is turned on after the bind?
+> Does this wait long enough for the sender? sync_endpoints() exchanges
+> XSK_PEER_READY, and then each host runs wait_link_up() on its own.
+> wait_link_up() polls ETHTOOL_GLINK every 100 ms, and there is no
+> barrier afterwards. XDP attach and the bind can bounce the link on
+> either host. The remote TX endpoint may therefore start sending a few
+> link polls after the RX endpoint gets here.
 >
-> The new mlx5e_xsk_mp_busy() guard is used only in
-> set_pflag_rx_striding_rq() and mlx5e_xsk_mp_rq_grows(). I don't see a
-> similar check in mlx5e_hwstamp_config_ptp_rx(), set_pflag_tx_port_ts() or
-> the HTB setup path. So it looks like these features can be enabled while a
-> provider is bound.
+> The RX stream has nb_valid_entries = 0, so receive_pkts() returns at
+> once. RX enters validate_rx_full_returns() right after its own link
+> came up. It then sleeps rx_full_wait_us, 50 ms for RX_RING_FULL_RETURNS,
+> and leaves the loop after RX_FULL_IDLE_POLLS empty polls of about 1 ms
+> each. If TX starts some 150 ms later, RX gives up before the first
+> packet arrives and fails with "the RX ring never filled".
 >
-> If the socket is closed after that, the unbind goes through:
+> For er_STAT_RX_FULL the sleep is 200 ms, but rx_full_step_us is 0. If
+> the sleep ends before traffic starts, RX drains every batch as it
+> arrives, and rx_ring_full may never go up.
 >
-> xsk_mp_unbind()
->   netif_mp_close_rxq()
->     __netif_mp_close_rxq()
->       netdev_rx_queue_reconfig()
->         mlx5e_queue_mem_alloc()  <- returns -EOPNOTSUPP
->
-> __netif_mp_close_rxq() treats only -ENETDOWN as benign:
->
-> 	err =3D netdev_rx_queue_reconfig(dev, rxq_idx, &qcfg[0], &qcfg[1]);
-> 	if (err =3D=3D -ENETDOWN)
-> 		return 0;
-> 	WARN_ON(err);
-> 	return err;
->
-> xsk_mp_unbind() then takes the whole interface down:
->
-> 	if (READ_ONCE(mp->rxq) &&
-> 	    netif_mp_close_rxq(pool->netdev, pool->queue_id, &p))
-> 		netif_close(pool->netdev);
->
-> Can a CAP_NET_ADMIN user trigger a WARN and a forced netif_close() this
-> way? Two examples would be SIOCSHWTSTAMP enabling PTP RX, or "ethtool
-> --set-priv-flags tx_port_ts on", run between the bind and closing the
-> socket.
->
-> The commit message says:
->
->     Binds fail with -EOPNOTSUPP while PTP RX, TX port timestamps or HTB
->     offload is on.
->
-> It does not say what happens when these features are enabled after the
-> bind. The v3 changelog also notes that the AF_XDP-only PTP, TX port
-> timestamp and HTB checks were dropped.
->
-> Should enabling these features also be refused through
-> mlx5e_xsk_mp_busy() while a provider is bound?
+> The classic validate_rx_full() goes through wait_rx_stat(), which polls
+> for the statistic for up to thread_tmout, 20 s on NICs. Could this wait
+> within thread_tmout for the first descriptor, or for rx_ring_full,
+> before it starts counting idle polls? As it stands, the new cases look
+> flaky on NICs whose link takes a few polls to come back.
 
-Refused, yes, but for any provider. devmem has the same problem. I have
-a patch for that [1].
-
-
-Bj=C3=B6rn
-
-[1] https://lore.kernel.org/netdev/87h5gcovkv.fsf@all.your.base.are.belong.=
-to.us/
+Yes. I haven't seen it fail, but the race is there. I'll fix that.
