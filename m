@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944923;
-	b=k1KYFfycDxtuptlCb+gjtrtxXm+MOrxQnUwMmuLgm8fhaMSgiDdDq9GJN/tjQJeZB8pI
-	 pm3NAaHjXtNxBm3TkhZKBe8bdR/KpROd0BvJbHNHTOqQBbIT8gYsSADfT1N0fPHXrKhyl
-	 pWZ1KQMs0FYmGtcTBnnjCZPM2HmoxvyM34Tvn/aefKldksfsYM2iAbnfOK9/eZOGFPLJe
-	 nLfyS7gLAkbVSszmTZ+fLD6ctaZ8n6PwI3WBA7J4LRoI2Jgd0W2/tn7NIof4L+vtn8s/c
-	 jicQd2RMcXm6/9+FiUTrz//bUwufHhshhzLdKOUrKJhxSUm8zQq/9iohoIE+Q5+smAg==
+	t=1797945062;
+	b=0/KFIcUAN9hitxzik+mhdEiYjiC1D0dxH1F53iEsuamHAVYwplWXp1mOc9hSB4SUi+0a
+	 mQG+APcBEmtANehzKpfjEdU1AfLZAI+h6hQkId/nxge+wub8oVbblkluNUErJswW3SP5Q
+	 EH32+Wep/RQFzLz7NemXHORW9P7ua/ZAGsca8zjLHOq+lsliDNB64VphUkovm03yTpnI7
+	 Cokh3xwV33f/6QqKGYtm2qRzPHZS8m1FC8wsVYKxT8OxNFYWfNVq9jAJo97vpc1hTf8rS
+	 b/qaN5U43tLFHdN2MW1WFS3lCkUNGSAoKODfjgYd5n+xv2uIMAb+nRtv5RbupR+D39w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945062;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3kRROiWjQYdSlI/egzWqBks6eLkM2IypRJk6m1CS7jk=;
-	b=rt33xSjhak3b7t/lms5YCsiMZmnQHNVE+jfsz1MjhKwlgf1SfHo0bJzOb8WeGhPDN7lJ
-	 /iVqsRrED9YvESsPzoZKrn+U6A7k0xtV/KMSlVzQCkse4lylJ8yepDIwadNTCCNzASvys
-	 Ne1bCAgpkRBtx+h5VEL322YwudjjX2UVavI6OC4eLmKk189PobY/R57x2iW7j51DLsZ+k
-	 NDMdAr8yewMBq/tJATpFyGLYHoibV98PFLt1a0wBiaKlefIkZSvpilV8p21dFOZFAD9XF
-	 gRJblglTxsuXyQTHh/m7f6/iEGPDjzvicZJXgS4/K60JxQ0+WNEuUDmPkthlSGIvYxQ==
+	bh=eZGEUMQXDU1lc9qLAZPCnwldIrsevuOONFV1xFp4MNs=;
+	b=Td858bynUfpBd2yABtYJjOdZlAp0JccZqZvurcPBKmRb/D5ygrNbP3t206a/cWDnA9fw
+	 8V046BsAqA7n7r2bNEljqzhoBrwsIglhaYlS4o1BticdFcB4lyv5BIz7HC1Z+o9/3niGX
+	 s3YeybGbFr1lnuzhAhOf4B3JWq7pHNNB207FEgwtoohMaL9u3Jwgr4kedMRxIgzRgsmSF
+	 PF+51hmuzZWBE8dt6wLTPrnt5g1DIFW2zxuvg9HY/sPX7uwka5TlrbjgGAS3p5AIyGgIW
+	 WZSrVllZWolrywkdQhcGSWKE+Zwe5Zppp8uqOdXC9NxBxN8el15eZJpqcbv3iJSBaow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0CWTKaY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXgFwvOI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27473606A31A;
-	Tue, 22 Dec 2026 13:08:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00575606A33A;
+	Tue, 22 Dec 2026 13:11:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0CWTKaY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4379B1F000D9;
-	Tue, 22 Dec 2026 13:08:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXgFwvOI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC331F000D9;
+	Tue, 22 Dec 2026 13:11:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797944922;
-	bh=3kRROiWjQYdSlI/egzWqBks6eLkM2IypRJk6m1CS7jk=;
+	s=k20260515; t=1797945061;
+	bh=eZGEUMQXDU1lc9qLAZPCnwldIrsevuOONFV1xFp4MNs=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Z0CWTKaYCYjE1VrI29gld83/TtqKFG4SQUZ16AyPzzCTAvZsizWEaim/eroUl9l4l
-	 u1mK4ciK1iME75Q5EEkHNlKb21XK6NkRCfFWYGHki52oKHzWicjaRWU4Jl+esBdiEx
-	 HvWkZNZvGZTn5EnxZ0h31K2ye8qWAij/d0B6XgDO3/Rs/d1sSqeELQ38Hk2pV6tjUQ
-	 npjKaITw4EhXOo+zKFA0z1zKHQyCaJTassCe7hpXHEWiC7v3j8GkPE7pAoAOMlo9iz
-	 wZ5YQWBkzsiERk/PKgUJ2Yh8bUTrAy7Ba64B1hyu5YLrUvS9arINbyBaOwRUlbI0UV
-	 JeCtLC9HRSQNA==
+	b=mXgFwvOI41zwT7nbjgiUa1w7tUv9j+R+6rbqovCjp4AegHC34ZWa+4MsBd6/QURjS
+	 pHRfDXwHLylQCalmlcIAt7SQKSNBOZ1M0xAtzg5pO7Wf1lGRfNOXqgfyxsC22SoO97
+	 qkqBNNYKIaZu+8L5OjMJdi8t6ZThawKo6S4CoLNRSuiwxVpEro5lBeuouzkbpaU7GG
+	 InrXLaX9MIukLWft0O2apsJLhTGboXmE3iNepUveVc6x9vvTzP3jta65stt8V5DPTe
+	 Op4yPoTtz9KVXZ4g6duGsbXssUBih+dhy9beDbQT798QdqOg8RRmP4ry6YhyIG6adP
+	 kHUWi8JN6/JAQ==
 From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -57,13 +57,12 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v3 05/15] xsk: Back a queue's page pools with
- UMEM chunks
-In-Reply-To: <179788554348.3133.15115888943748036040@kernel.org>
-References: <20261218133846.1145413-6-bjorn@kernel.org>
- <179788554348.3133.15115888943748036040@kernel.org>
-Date: Tue, 22 Dec 2026 14:08:40 +0100
-Message-ID: <87tsk5laxz.fsf@all.your.base.are.belong.to.us>
+Subject: Re: [PATCH net-next v3 07/15] xsk: Receive with explicit chunk return
+In-Reply-To: <179788554652.3133.4550513923982764833@kernel.org>
+References: <20261218133846.1145413-8-bjorn@kernel.org>
+ <179788554652.3133.4550513923982764833@kernel.org>
+Date: Tue, 22 Dec 2026 14:10:58 +0100
+Message-ID: <87o6adlau5.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -79,85 +78,88 @@ Content-Transfer-Encoding: quoted-printable
 netdev-bot+sashiko@kernel.org writes:
 
 > [Severity: Medium]
-> xsk_mp_take_fill() moves up to PP_ALLOC_CACHE_SIZE entries from FILL
-> into pp->alloc.cache. xsk_mp_take_released() then tops up to
-> min(XSK_MP_RESERVE, PP_ALLOC_CACHE_SIZE), which is the whole cache on
-> 16K and 64K page kernels. When xsk_mp_alloc_netmems() then hands out
-> cache[n - 1], pp->alloc.count can be left at PP_ALLOC_CACHE_SIZE - 1.
+> Is WRITE_ONCE() enough here, now that rxq->napi has a lockless reader
+> that dereferences it?
 >
-> The page pool makes the cache twice PP_ALLOC_CACHE_REFILL so that a
-> refill leaves half of it free for direct recycling from NAPI. The
-> other refillers all stop at PP_ALLOC_CACHE_REFILL:
-> __page_pool_refill_alloc_cache(), the slow path, devmem and io_uring
-> zcrx.
+> xsk_mp_wakeup() loads rxq->napi with READ_ONCE() under
+> rcu_read_lock() and passes it straight to napi_schedule(). That reads
+> and updates napi->state and links napi->poll_list into the per-CPU
+> poll list.
 >
-> With the cache filled to the top, page_pool_recycle_in_cache() finds
-> it full after a single recycle. Every further XDP_DROP then goes to
-> the ptr_ring under its producer lock. For this provider that is the
-> hot path, because the core turns every verdict that would build an skb
-> or a frame into a drop.
+> The comment added to struct netdev_rx_queue says when the NAPI may be
+> freed. It does not say what orders the NAPI's initialization before
+> the pointer becomes visible. WRITE_ONCE() only keeps the compiler from
+> tearing the store; it does not order earlier stores before it.
 >
-> It also doubles the burst of dma_sync_single_range_for_device() calls
-> per refill on non-coherent devices.
+> netif_napi_add_weight_locked() sets NAPI_STATE_SCHED,
+> NAPI_STATE_NPSVC and NAPI_STATE_DISABLED with plain set_bit(). The
+> release in list_add_rcu() inside netif_napi_dev_list_add() orders
+> those stores before the dev->napi_list update. It does not order them
+> before a later store to rxq->napi.
 >
-> Was the full cache intended?
+> Drivers then publish the NAPI with netif_queue_set_napi(), some of
+> them before napi_enable(), as bnxt_init_one_rx_ring() does. On arm64,
+> powerpc or riscv a waker could see the new pointer while napi->state
+> still reads stale, which is zero for a freshly allocated NAPI.
+> napi_schedule_prep() would then succeed and queue a NAPI that is not
+> set up yet.
+>
+> A similar question applies to driver state set just before the
+> publish. One example is MLX5E_RQ_STATE_ENABLED, set in
+> mlx5e_activate_rq() just before mlx5e_activate_channel() calls
+> netif_queue_set_napi(). If a wakeup schedules the NAPI before that bit
+> is visible, can the refill it asked for be lost?
+>
+> The window is narrow and needs CAP_NET_ADMIN to set up. Still, this
+> patch is what turns the pointer into a lockless publication.
+>
+> Would smp_store_release() in netif_queue_set_napi() be enough here,
+> pairing with the address dependency after the READ_ONCE() in
+> xsk_mp_wakeup()? Alternatively, rxq->napi could become __rcu, using
+> rcu_assign_pointer() and rcu_dereference(), though that touches every
+> reader of the field. Either way, could the comment in struct
+> netdev_rx_queue state the ordering rule too?
 
-No, it should stop at PP_ALLOC_CACHE_REFILL like the others. I'll change
-it (if the numbers agree).
-
-[...]
-
-> [Severity: Medium]
-> xsk_mp_stop() waits in synchronize_net() every time, and all its
-> callers hold RTNL and the instance lock.
->
-> On unregister, dev_memory_provider_uninstall() calls
-> xsk_mp_uninstall() for each bound queue. That is one grace period per
-> queue, after unregister_netdevice_many_notify() has already waited for
-> one.
->
-> The NETDEV_UNREGISTER notifier then runs xp_clear_dev() and
-> xp_clear_dev_all(). Since xsk_mp_uninstall() leaves pool->mp set,
-> __xp_clear_dev() goes through xsk_mp_unbind() and xsk_mp_detach() into
-> xsk_mp_stop() again. It waits once more, even though mp->rxq and
-> mp->fq are already NULL by then.
->
-> Now put a socket on each queue of a 64 or 256 queue NIC. Unregister
-> holds RTNL across two grace periods per queue. Closing the sockets
-> adds one more per queue in xp_release_deferred(), also under RTNL.
-> devmem, io_uring zcrx and the classic zero-copy teardown do not wait
-> for a grace period on these paths.
->
-> Is the second wait needed only for readers of pool->mp in xsk_wakeup()?
-
-Ya, rxq, fq and xs are already NULL by then. There's no need to wait
-twice. I'll free the provider with RCU instead.
-
-[...]
+I think so. I'll do that, and add the ordering rule to the comment...
 
 > [Severity: Medium]
-> If netif_mp_open_rxq() fails, xsk_mp_detach() undoes the provider and
-> the DMA map. It does not clear the XDP_RING_NEED_WAKEUP bit that
-> xsk_set_rx_need_wakeup(pool) set in pool->fq->ring->flags a few lines
-> up, so that bit stays set.
+> Does this need to wait out the grace period with RTNL and the instance
+> lock held?
 >
-> pool->fq is the socket's fq_tmp. On this error xsk_bind() only
-> destroys xs->pool, which leaves the socket in XSK_READY with its FILL
-> ring still attached.
+> xsk_mp_release() takes rtnl_lock() and netdev_lock_ops(dev) and then
+> calls xsk_mp_del_sock(). That function clears mp->xs and calls
+> synchronize_net(). With RTNL held, synchronize_net() takes the
+> expedited path:
 >
-> Now take a later bind of the same socket, say with a regular UMEM in
-> copy or classic zero-copy mode. It gets a fresh pool with
-> cached_rx_need_wakeup of 0, while the ring still advertises
-> NEED_WAKEUP. xsk_clear_rx_need_wakeup() returns early when
-> cached_rx_need_wakeup is 0, so the stale bit is never cleared. From
-> then on the ring flag and the cached state disagree.
+> net/core/dev.c:synchronize_net() {
+> 	might_sleep();
+> 	if (from_cleanup_net() || rtnl_is_locked())
+> 		synchronize_rcu_expedited();
+> 	else
+> 		synchronize_rcu();
+> }
 >
-> Should this error path call xsk_clear_rx_need_wakeup(pool) before
-> xsk_mp_detach()?
+> So every close of a receiving socket on an explicit-return UMEM sends
+> expedited grace period IPIs to all CPUs. Meanwhile every other RTNL
+> user on the host, and every ops-locked operation on this device, waits.
+>
+> Right after the locks are dropped, xsk_release() calls
+> xsk_unbind_dev(), which calls synchronize_net() again. Each close
+> therefore pays for two grace periods back to back.
+>
+> An application with one socket per queue pays this once per queue on
+> exit, serialized on RTNL. With 64 or 128 queues the stall adds up.
+> Before this patch, xsk_release() never took RTNL and waited for a
+> single normal grace period.
+>
+> Once mp->xs is NULL, mp->rx_taken stays set, so xsk_mp_add_sock() can
+> never install another receiver. Could xsk_mp_del_sock() only clear
+> mp->xs under the locks?
 
-Yes. A socket with its own UMEM can only rebind with explicit return,
-which sets the flag anyway. After a failed shared UMEM bind it can end
-up in copy mode with the flag stuck, though. I'll clear it.
+Hmm, yes. Nobody looks at mp->owed once mp->xs is NULL. If the notifier
+already unbound the socket, xsk_mp_stop() has cleared mp->xs and waited.
+
+So I think both the wait and the mp->owed =3D 0 can go.
 
 
 Bj=C3=B6rn
