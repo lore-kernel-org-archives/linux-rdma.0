@@ -1,49 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985824;
-	b=lfCzHEF0PGdm2tUm621coYjMOsjZx2b54A4ve3RwFIxmflTHeWePNxFZJI7xNDH00yt5
-	 aHzBY8uVCNHw7gy7MdiIxvT1Zm68xAnz1vQaYPcI2bn7S2y7igFpBhaBBdU/rxDwvQY4w
-	 BCFGYDhQ4gWQMBuP3RyM1yYIzwIGcoKQBnSPQmS9uW4yu8vFfzKI/WUS7GJVTxk3vPixc
-	 Pa3LGLpvE9e4AaArxaA4TAXK1v+Y4bJ0OY1HB7XdNI1XBGPss1H22Iqpk7qq4vSiKUStf
-	 ws94ZR9J8lc1nICki7bj/9juXwgFeQxF5DN8rV1WYs6fRa9V8D/A8pGudsnLydshx+w==
+	t=1797994575;
+	b=lAbEnmrY7xIAjlS06DRX9XCR7617Xve9lTRpXB6m8NmTQP62hB531ISYgWgX8l+eAjCe
+	 3tOa3ejdoP3SM4xzHS9ZsBtAnU+53j07PLiqhozH6L3snAABntWMC+tUi+zNXFAq8AFpB
+	 UlVPjG0OCAWoNpDyuE7zMnGtF3lK+AOezPq4pjkmwcT4uambrIOkOPy8hs+ZLBuiDjY49
+	 CPjZmpaHgwkBAF2+gkFSI67OtE9u4OUq+YzXJTjEcxkPjEyYkz5cZGLbv7fGj/9ayTsmh
+	 NWQqd6SxfD55x37xh4T6gIm1QWTPLhhKo3P/8M1kcN6yas+VIKpBLVh3OO56j2Wm8Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985824;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=NbxP2hgXKFQbrmzbvKYQKVF6AV557Owsoi98Y+JcPx0=;
-	b=ZZkfimIe9MmA3GfNnrX4ydF+hvIUoaw7POwHZtWKv15zji35qLQeqK4ReF5J+2jJgQMr
-	 c9crDuvvduw8Imwz34xpJ/baoLwtUsaPTT1J1UUZCytIZxqrcFDHAq9/Ung4BH1AzFAK6
-	 srUj6ovFVWC6wWurR2RfWPg/2oYuOWJeTp+tV0Yc1xDxPw+eNuB402cv0n59vQ5zD5h9p
-	 my1QVDjtxuZ0oEr/Wr3JJjlbavZ17gF7t+kvyBFYMQmaJpBpu4v8zY0AOxmFgnjtPqwxn
-	 AhZDKtjLmbF8fyqFU+SqnBnm20I7xzEVakih2FkjqesbnQ5YdU/gtPJsVStSNQYCs1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994575;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=L/Aeuq4HSGswNLyHvVmYl5173610DmLL/Z4aUeSoO/E=;
+	b=qog7r17fmNSGVWckxF4wdvGAA05sJxnXKnlbpyR4m6UeOJdwCC3sKWbycG/HtXn78Y40
+	 7ldB2AzUN2uhx4ClDSjyse6/nw11sjlDLun5WeJyjg9Fqf/X6J5WpT4tgJOMVm8gCaHEW
+	 JfuqLZ9/OTsAFFL6k7D1CB+6/ZgoaN8MPeKKAneMm4FjZ5ZvYh4uUD9UNBxeU+Vakid46
+	 GzAkbLpRFsoh7syBna5rZE92+F8TLEAxL2vFOn0GQeDTLSAyBVGYCycMD8u0ItV6DzZ5l
+	 WWclEjZfEvzD/Yzyc7HLQ2+1p5R30GaGuKyH0x8X/F2rKLzZI+/GqETM//ynDwngl0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAhjGWf+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B5E606A33B;
-	Wed, 23 Dec 2026 00:30:24 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WPJLO5I7;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 183C1606A31A;
+	Wed, 23 Dec 2026 02:56:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 183C1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAhjGWf+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1F5E1F000D9;
-	Wed, 23 Dec 2026 00:30:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797985824;
-	bh=NbxP2hgXKFQbrmzbvKYQKVF6AV557Owsoi98Y+JcPx0=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DAhjGWf+wFbK7r6LkKx5ba9SvGDse8JcHMMKLqKUwGn/vSdyTrkBaWkeFX/BbRWm6
-	 b55MVMdKmQL1eja5Bh+w6+QPQUf0u1klOdRdHORQUiSuerWgpVV/YYSONErLU4U9MU
-	 eaBThloPQZ3ZSNivDvFR+3+4kZmFCGeoKWjFwbZMoA4dcd2reLCQyEVAiWu6XAasej
-	 TFkxVWxMkIXUJnwlY1MH34rzklLwKQ3uApqft8Yffnyqxg4JPbNxaolzQNpvgSrONc
-	 sSoYKMmxqkAm55exE4fta0g+aPwTNxtsRRkTeCx/On/+sOU4uOVbNyRkc1xJs7SpPM
-	 ICJkl8H964Odg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9DD83808236;
-	Wed, 23 Dec 2026 00:30:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WPJLO5I7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=L/Aeuq4HSGswNLyHvVmYl
+	5173610DmLL/Z4aUeSoO/E=; b=WPJLO5I7aYCx31VjInTXSFFa7uGb3aOse8fvJ
+	wFvgUL1tYaL8xxTyPoNHBN/p73HCJXCUCHGrLU9FJ8j+DfvEL2a4rHGMzMtYS3sv
+	6zekrB6VXNhAHsQqNqn2j9ae6TH1hrHNQFR+CM6dlrSedoN8CU7Gc5iDTPStx9CG
+	tL5864=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgA3KCBFOCtrftTBAA--.2437S2;
+	Wed, 23 Dec 2026 10:56:05 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.96.95])
+	by mtasvr (Coremail) with SMTP id _____wB3f18yOCtrTcIfAQ--.3910S4;
+	Wed, 23 Dec 2026 10:56:04 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: netdev-bot+sinfo@kernel.org
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] net/mlx5: SF, drain fw_reset before teardown
+Date: Wed, 23 Dec 2026 10:55:41 +0800
+Message-ID: <179799454116.30141.7782608108272283824@whu.edu.cn>
+In-Reply-To: <179792458659.3287.16719203490603475238@kernel.org>
+References: <179792445089.243262.111644908968744070@whu.edu.cn>
+ <179792458659.3287.16719203490603475238@kernel.org>
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -53,45 +70,34 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx5e: save NIC TC table error before unlock
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179798582249.1371170.1617531346734834264.git-patchwork-notify@kernel.org>
-Date: Wed, 23 Dec 2026 00:30:22 +0000
-References: <20261220093510.183504-1-junlin_0118@163.com>
-In-Reply-To: <20261220093510.183504-1-junlin_0118@163.com>
-To: Junlin Li <junlin_0118@163.com>
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
+X-CM-TRANSID:Bg4BCgA3KCBFOCtrftTBAA--.2437S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOs7k0a2IF6F4UM7kC6x804xWl1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2
+	x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8
+	Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Av7VCY1x0262k0Y48FwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48J
+	MxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4xMxAqzxv262
+	kKe7AKxVWUAVWUtwCF54CYxVCY1x0262kKe7AKxVWUtVW8ZwCFx2IqxVCFs4IE7xkEbVWU
+	JVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4
+	vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IY
+	x2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26c
+	xKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAF
+	wI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07UOqXdUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUKCGsql+UVvQAAsd
 
-Hello:
+Hi,
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+This patch was found by code inspection on v7.4-rc4 and compile-tested
+only; it has not been tested on real mlx5 hardware (no hardware
+available).
 
-On Sun, 20 Dec 2026 17:35:10 +0800 you wrote:
-> mlx5e_add_offloaded_nic_rule() creates the NIC TC root table while
-> holding tc->t_lock. If creation fails, it drops the lock and then
-> reads tc->t again to form the error return. mlx5e_setup_tc() sets
-> unlocked_driver_cb, and tc_setup_cb_add() skips rtnl_lock() when
-> lockeddevcnt is zero, so flower replace can run concurrently. A
-> second add can replace the saved error pointer with a valid table,
-> and the failed caller then returns that table pointer as a rule
-> handle.
-> 
-> [...]
+Target tree: net.
 
-Here is the summary with links:
-  - [net] net/mlx5e: save NIC TC table error before unlock
-    https://git.kernel.org/netdev/net/c/05077ba4d842
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Best regards,
+Keqin Zhang
 
