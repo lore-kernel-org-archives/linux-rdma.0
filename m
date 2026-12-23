@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984721;
-	b=g+mUe2H6KKm+aQ/rZYSitYIZoqzzKWedCFWt/cvSw35nyvgDQqMf7Yoi3N+3KHjTAIVV
-	 B5M+ifMXAff5wTUF1W9GypFk7QL/Ipoyp9znLFH9nBGsoTkp+JgA/qNm7cOSZsthbm6CS
-	 U38AfolFgd7K7L8QoP/ZX0KpNw7bK4Oy1qRQzrnUKQfecOVy/bLJ2wg/w8ZU8Yb8u+zUM
-	 Z/sJykrXDTK7kRGuJdLBS7sz+DrUedmiG2QUoheJN8K7dTmEg1zB0EsvinCwBfZdONCVf
-	 hlohD4nF0bijzj+CYJmi84lXnv6A5Zkr1jLxlAJY0jxj/Iff2rIulhvuAhQjCNR+BDw==
+	t=1797984767;
+	b=od7ofPMLFN3O3zp5TCfes5kHmeTkkDPL4Hksg98dp8PAEXl/IKopf6+HiJplRG8NnyVw
+	 n/MiHTNNItmPBnKNxmu1gl6kNQuWQKQOkgFPYyD3txw0tc81TzY/yJebas81gAIZ+VXlT
+	 731qS1WfQxEShDdDv0Ek/l+/CEFV4wWYucShkN6sfhvN9q/onmOUlCtHJsxm5QakCy6XM
+	 phZlvDKz1ZI/08Lfm6KF71MuE8s+fxLJoUMYfa0GOS/agvUUmlYGXRygVFpTdggodwACB
+	 OMbOjdzaf9KS04Wt3iCwOIDIFrAHavj4lo0j48QZzRW69PLlu5vCC8rOxUJJhcQJe7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984721;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984767;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lXd78Jn+azz9yNbL7+PMcZZPx2RjKj3v3TPhY1UAHeg=;
-	b=qP4jNYPyL3oklxilXuJSVtX0qtGmFAWD9PJJ32B09mfElf5dViFLkxMRQbxtCzAOhFm0
-	 33c8l32GEgQtAnj9VxSxlB2bGWRLFjikP3CqgYyE90pcVbSqI8MMORxmQoN0yARmxwqOt
-	 HLEcKoLV7aXsRxSxEO4RyJXDBk78AIz/GJd5yUWqdogP+mwiQiO2EsPxV7xXl7z+GhCr7
-	 8njPM9iz9gbdmrAmBkq0NGLGsdirllOwC6+mkUl63Zhc3i0TSOtPfwW0kBybvmoI1Dw44
-	 WcWl1Kq17tuP+JfecwxKummUf+gKDJrFMW8ryLR+lgfudMZreClBMS+hZkOVeqVxXbQ==
+	bh=uyBdlEDTGn9ZSCcVXXURcOF+vRXIHB9tbVmQyUJNUqE=;
+	b=c0KlWTmvkxy8Q3Y7BnvjKsTVpJ2nTCAKyvfllcnQjxWpW4bkDkdteZy2mhuhfH3a9LM4
+	 G5kIPT8QmAZYqlPhIECo88kO1rEefTaX2Zf/kErWNfjT8mpRX670HQraaiV4PKl4kF1sY
+	 3btwoCo4z8h+ttJHEHfaIho2zzaCDqoKudSYlfK154GXw2pBpStHNOiQI2bqNcIVfmuuS
+	 Im5fskYL3xfzOi4yit2FXIWuFjRKGvEVKtX4b4MV+XFjMH0jgl3cUq5XL6IBg/NDbiq1z
+	 IVg/SH6mCSVGeIVDb8Q4tXcbo+1zHenXvMxXMttgrXywkMphp+d1vMNxFQeqWh7CoWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFEZvoBe;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=AC2sO8eW;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D537606A333
-	for <linux-rdma@vger.kernel.org>; Wed, 23 Dec 2026 00:12:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D537606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DE606A31A;
+	Wed, 23 Dec 2026 00:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0DE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFEZvoBe
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f2468a852dso672541b3a.3
-        for <linux-rdma@vger.kernel.org>; Tue, 22 Dec 2026 16:12:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797984721; x=1798589521; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lXd78Jn+azz9yNbL7+PMcZZPx2RjKj3v3TPhY1UAHeg=;
-        b=iFEZvoBeCZm8Dt0hxTxjfMHyCfPkQy3sh6Fo5ruc1BsSpp+UlF/+TapUzcXud8zUE/
-         G50IoxRQiWp3ZZyvDLJTMsAWsim5IwAOzh68sJTPQ6xzTbm9/xQXXx+OpSXwMGgIaBBF
-         XtdDPYpqN56b7RZwMVoGKysy3zFJ6KG2Nlk12K4dCV3rP3CaaBdoN8eI3bZqgOE+y7G6
-         q8Tjf7uGdNMlYIOPYEJoVNgckTv8NnmPHUXCzDyox10yxf/Q0dPrSDygGTga0r/F/lX+
-         d8hyP24lDP0wH3d9Rrbz7PX4p2cGCUDhZhYJHjSdQqTA5meli68j0dfkmdM6FTZNyMc/
-         eVoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797984721; x=1798589521;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lXd78Jn+azz9yNbL7+PMcZZPx2RjKj3v3TPhY1UAHeg=;
-        b=saLaotiprFxppnJkhBjmjrraaaI9LHKAurqsRMs7Juz5yAj0YB+AiacPeIuOb4oqNW
-         sRGSpqyo4e9EOWDNxHw74oSZLvGtoCuSkcNWWJpq1H+LKSgBnZAHZBhjE53IccXH71SC
-         wfvGPfHXs7BL0EET25BpDCc1cAtUVzQZ6VGfNsJCOvhdqFHwgKZ8ab3x6VsK1oHDW2B8
-         ZQ2jSZjulZIoiNzwjTktiEgDANpgPZJRh8RmaKqRe/o0kGLC00g1Rqsd2Le9kQce6bU9
-         ZAPFlliWnGmai3TnyRhZpxQb0UVgw3yQL6lQzgZZr02KMXNhdnLBOokF8mzinUKPUUNb
-         lZYw==
-X-Forwarded-Encrypted: i=1; AL+hErFh9pJ/Mn+XZCAjjl2J8PKDewTe6gJryPZKQTGJEYTN7DP44SOZ3bP2Vn1mNtJKYCUbdHl6HVpArj87@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2zuTsqCtfVHpDhNh4RUVCKtZwWgzn3n5a5VAkYwGb57DutEse
-	z2KxBYuwAYxeQzeghC6Ca5oFsLa2YEKyH8vn148qtQ4Y3N5K5cHQMJpW
-X-Gm-Gg: AZFdTZfKwwjwSvSCBOS/V/dfXymzqNtaBYzmNIrALv4bko0abZWte4DC0oP+g0tAk2l
-	VFlTZOriZI9Z1PKCYwAXR+fAspkRYp/t+q/g+RqIJIi1+XjXDQh3oGQKn5hfXH0yf3Cwt3e9D4e
-	vA5L3lkXF1dmesEKRa191KrgU6ROWbKJ7d+qTugMam4SAHjUbMKtqf8XwESCOHHUT3/vyaI3U5l
-	hR/0iXdOEFxJdUS98oxGT/jGohxoFSkiLAisukb9eKqKW1g5/+1zYsmRSRgb1qSwtNO/0g8QlO+
-	v78UZEOXj7U/yOGOzn14lf++GzzaZ9UJL95j+Hf8X4IO21+1T1801LKzXqVksI3tTfHCO3T5yGf
-	vgNLpTWcPZ7gl1/e2Xi+jVTHKVT6WRGg+aEHSq1Frb09vEJ6SwTEhhu2HfLCyMacKyXUTLS2qlr
-	jhuyGxhqFMOuOkS8jLN0jGMAvPAjVqoIUlzTJws+QfrYSpf2+eJBJxvXw0UDhnKtD5DTm+nVHjs
-	R4SCl9hibocgruBpWQ7dhAzJm0Dt8Puub2RYNCIeJKTMW+SkGwvhKDIFqEQq+UcK89B9P8COI6f
-	BzKhzLori03QwCRMRa8zbFOMlh1feqxtYrEKcx8ebdOiIH+1BZoOJYelX8EBMGs/GJNSjtVpJWu
-	1YWW3BJ7e+HeD+cuvJqyQk4lRticZFN6793MpBKSUEremp0E9wKU6mb3Pfhs5dWWI4AwpLOqCFS
-	kOpwuDL/2HgDQ8ZL65VqbNkQq5zOE=
-X-Received: by 2002:a17:90b:33c9:b0:3bb:730b:45bb with SMTP id 98e67ed59e1d1-3bbbb499e85mr3225566a91.39.1797984720723;
-        Tue, 22 Dec 2026 16:12:00 -0800 (PST)
-Received: from manbing-B360-AORUS-GAMING-3-WIFI.dynamic.kbronet.com.tw (180-177-201-98.dynamic.kbronet.com.tw. [180.177.201.98])
-        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bb6df083f4sm8511065a91.0.2026.12.22.16.11.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:12:00 -0800 (PST)
-From: Eren Chou <manbing3@gmail.com>
-To: netdev@vger.kernel.org
-Cc: "David S . Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=AC2sO8eW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797984764; bh=ZjmlZNXDiGOysFz3IeQ/l/fSplYbNwFSpC+fgtEr15M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=AC2sO8eWLQPpYForbM6h08i/PUnhkhVoG2DtRK+iQ/q79zTBstexv3gzfh4yOzlrB
+	 8zIR7MBQ50CWpePOj6vX8Y9zEfb36PhB3zxVi0dt5+uDS4bDgI5l/6axMAtIUcIndK
+	 UqzJaJJSefucWKr1xFVLTB0V+p8z/SKYLuNS0ro8uEOxyJbkTjfk8CoYf6D6Epgauy
+	 +mI49u6G2VcOW5AEoIR7bmPb95tBLlB3ZU7shAURGWbmLpqAvLVxBCrmmeKfimeXVI
+	 nZNjGT5cuTeyQy9tIYsBHZr1I/fMBS4pkKHjJlcfIxKmB8PsDeUGE9cRdtUYk+8i1V
+	 kkRK50Zxm2bDQ==
+Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
+	by rcs.proxad.net (Postfix) with ESMTPSA id C26A144C0236;
+	Wed, 23 Dec 2026 01:12:43 +0100 (CET)
+From: Alexandre Cassen <acassen@corp.free.fr>
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Boris Pismenny <borisp@nvidia.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Gal Pressman <gal@nvidia.com>,
+	Carolina Jubran <cjubran@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	linux-rdma@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
+	Jarod Wilson <jarod@redhat.com>,
 	Jay Vosburgh <jv@jvosburgh.net>,
-	Doug Ledford <dledford@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	Eren Chou <manbing3@gmail.com>,
-	syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
-Subject: [PATCH net v3] net: annotate data-races around dev->flags
-Date: Wed, 23 Dec 2026 08:11:40 +0800
-Message-Id: <20261223001140.1940787-1-manbing3@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org
+Subject: [PATCH net v2 1/2] net/mlx5e: IPsec, fix NULL deref on xmit of a decrypted packet
+Date: Wed, 23 Dec 2026 01:12:34 +0100
+Message-ID: <20261223001236.2696968-2-acassen@corp.free.fr>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223001236.2696968-1-acassen@corp.free.fr>
+References: <20261223001236.2696968-1-acassen@corp.free.fr>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -111,136 +85,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-syzbot/KCSAN reported a data-race between __dev_open() and
-is_eth_port_of_netdev_filter():
+found while running non-regression tests for TC offload with IPsec
+packet offload. A TC ingress filter that redirects an IPsec decrypted
+packet in software passes it to xmit with the secpath of its RX SA.
+The TX data-path takes any secpath for a crypto offload request. It
+calls sa_entry->set_iv_op, which only a TX crypto offload SA has.
 
-  BUG: KCSAN: data-race in __dev_open / is_eth_port_of_netdev_filter
+validate_xmit_xfrm() returns a packet that carries an RX SA as it is.
+Skip the IPsec TX handlers for such a packet in the same way. The
+driver then sends the redirected packet without IPsec offload.
 
-  read-write to 0xffff8881178020b0 of 4 bytes by task 3644 on cpu 0:
-   __dev_open+0x354/0x550
-   __dev_change_flags+0x1c8/0x490
-   rtnl_configure_link+0x171/0x2a0
-   rtnl_newlink_create+0x219/0x4a0
-   rtnl_newlink+0x1255/0x1510
-   ...
+Reproduce with a 2 nodes setup:
+[node1]
+  ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
+      reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
+      0x000102030405060708090a0b0c0d0e0f10111213 128 \
+      offload packet dev p0 dir in
+  ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir in \
+      tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel \
+      offload packet dev p0
+  tc qdisc add dev p0 ingress
+  tc filter add dev p0 ingress protocol ip flower skip_hw \
+      dst_ip 198.51.100.50 action mirred egress redirect dev p1
 
-  read to 0xffff8881178020b0 of 4 bytes by task 12 on cpu 1:
-   is_eth_port_of_netdev_filter+0x8c/0x1b0
-   ib_enum_roce_netdev+0x117/0x1d0
-   ib_enum_all_roce_netdevs+0x89/0x100
-   netdevice_event_work_handler+0x253/0x3d0
-   ...
+[node2]
+  ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
+      reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
+      0x000102030405060708090a0b0c0d0e0f10111213 128
+  ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir out \
+      tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel
+  ping -c1 -I 203.0.113.1 198.51.100.50
 
-  value changed: 0x00001002 -> 0x00001103
+On node1, following kernel panic is observed (same result with crypto
+offload with GRO off and a filter that matches the outer ESP packet):
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  #PF: supervisor instruction fetch in kernel mode
+  #PF: error_code(0x0010) - not-present page
+  PGD 0
+  Oops: Oops: 0010 [#1] SMP
+  CPU: 9 UID: 0 PID: 0 Comm: swapper/9 Tainted: G        W           7.4.0-rc6+ #1 PREEMPT(full)
+  Tainted: [W]=WARN
+  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
+  RIP: 0010:0x0
+  Code: Unable to access opcode bytes at 0xffffffffffffffd6.
+  RSP: 0018:ff50426100348460 EFLAGS: 00010206
+  RAX: ff3950b6c9aacc00 RBX: ff3950b6c28c1300 RCX: 00000000ffff74c0
+  RDX: ff3950b71522a038 RSI: ff3950b6c7b8a300 RDI: ff3950b6c28c1300
+  RBP: ff504261003484b0 R08: ff3950b71449d04e R09: 0000000000000010
+  R10: 0000000000000000 R11: ff3950b6c53e7e28 R12: ff3950b6c7b8a300
+  R13: ff50426100348500 R14: ff3950b71522a038 R15: ff3950b6e7288000
+  FS:  0000000000000000(0000) GS:ff3950be618a4000(0000) knlGS:0000000000000000
+  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+  CR2: ffffffffffffffd6 CR3: 00000002e723b005 CR4: 0000000000771ef0
+  PKRU: 55555554
+  Call Trace:
+   <IRQ>
+   mlx5e_ipsec_handle_tx_skb+0xe9/0x2e0 [mlx5_core]
+   mlx5e_xmit+0x6d0/0xd80 [mlx5_core]
+   ? mlx5e_tx_skb_update_ts_flags+0x2b/0x60 [mlx5_core]
+   ? validate_xmit_skb+0x284/0x680
+   ? netdev_pick_tx+0x101/0x2e0
+   dev_hard_start_xmit+0x5e/0x1c0
+   sch_direct_xmit+0x157/0x400
+   __dev_queue_xmit+0xf7f/0x1100
+   ? fl_mask_lookup+0x8b/0x1d0
+   ? fib_table_lookup+0x283/0x720
+   dev_queue_xmit+0xb/0x10
+   tcf_dev_queue_xmit+0xd/0x20
+   tcf_mirred_to_dev+0x29b/0x540
+   tcf_mirred_act+0x150/0x740
+   ? __xfrm4_dst_lookup+0x73/0xb0
+   tcf_action_exec+0x7f/0x160
+   fl_classify+0x1e8/0x1f0
+   ? rcu_do_enqueue+0xbe/0x760
+   ? kfree_skbmem+0x69/0x80
+   ? kmem_cache_free+0x2fe/0x3a0
+   ? skb_free_head+0x4d/0x80
+   ? kfree_skbmem+0x69/0x80
+   ? sk_skb_reason_drop+0x59/0x130
+   ? xfrm_output+0x537/0x5a0
+   ? nf_hook_slow+0x40/0xe0
+   ? xfrm4_output+0x52/0x110
+   ? xfrm4_rcv_encap_finish+0x44/0x70
+   tcf_classify+0x161/0x440
+   tc_run+0x95/0xf0
 
-Writers of dev->flags in net/core hold the device instance lock taken
-by netdev_lock_ops_compat(): RTNL for most devices, dev->lock for
-ops-locked devices. __dev_change_flags() asserts this with
-netdev_assert_locked_ops_compat(). Some readers hold neither lock. For
-example, the RoCE GID code reads dev->flags through
-netif_is_bond_master() and netif_is_bond_slave() from a workqueue
-under rcu_read_lock() only.
-
-In net/core, __dev_set_promiscuity() and netif_set_allmulti() already
-update dev->flags with WRITE_ONCE(). Do the same for the remaining
-plain stores in net/core, in netif_set_up() and __dev_change_flags(),
-and use READ_ONCE() in netif_is_bond_master() and
-netif_is_bond_slave().
-
-This patch only converts writers in net/core. Drivers that update
-dev->flags directly are not covered. In particular, the bonding driver
-still uses plain read-modify-writes in bond_master_upper_dev_link(),
-bond_upper_dev_unlink(), bond_setup_by_slave() and bond_ether_setup().
-Those will be handled in a separate patch.
-
-Fixes: 238fdf48f2b5 ("IB/core: Add RoCE table bonding support")
-Reported-by: syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=d74535df2e7569594384
-Signed-off-by: Eren Chou <manbing3@gmail.com>
+Fixes: cb01008390bb ("net/mlx5: IPSec, Add support for ESN")
+Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
+ .../net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h    | 5 +++--
+ .../net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h  | 7 +++++++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-Notes:
-    Compile-tested only; not yet verified against the syzbot reproducer.
-    
-    v3:
-     - use full name in From: and Signed-off-by: (no code change)
-     - rebase on net/main
-    
-    v2: https://lore.kernel.org/all/20261216232740.1787637-1-manbing3@gmail.com/
-     - also use READ_ONCE() in netif_is_bond_slave()
-     - describe writer locking in terms of netdev_lock_ops_compat()
-       instead of RTNL
-     - s/__dev_set_allmulti()/netif_set_allmulti()/
-     - state that only net/core writers are converted; bonding will
-       follow separately
-     - rebase on net/main
-    
-    v1: https://lore.kernel.org/all/20261215152734.1478335-1-manbing3@gmail.com/
-
- include/linux/netdevice.h |  6 ++++--
- net/core/dev.c            | 11 ++++++-----
- net/core/dev.h            |  4 ++--
- 3 files changed, 12 insertions(+), 9 deletions(-)
-
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index e7a91d3febc0..9fb525d10352 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -5656,12 +5656,14 @@ static inline bool netif_is_macvlan_port(const struct net_device *dev)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+index 799e67d746a3..19f3304f5611 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+@@ -133,7 +133,8 @@ static inline bool mlx5e_accel_tx_begin(struct net_device *dev,
+ #endif
  
- static inline bool netif_is_bond_master(const struct net_device *dev)
- {
--	return dev->flags & IFF_MASTER && dev->priv_flags & IFF_BONDING;
-+	return READ_ONCE(dev->flags) & IFF_MASTER &&
-+	       dev->priv_flags & IFF_BONDING;
+ #ifdef CONFIG_MLX5_EN_IPSEC
+-	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) && xfrm_offload(skb)) {
++	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) &&
++	    mlx5e_ipsec_skb_is_offload(skb)) {
+ 		if (unlikely(!mlx5e_ipsec_handle_tx_skb(dev, skb, &state->ipsec)))
+ 			return false;
+ 	}
+@@ -182,7 +183,7 @@ static inline void mlx5e_accel_tx_eseg(struct mlx5e_priv *priv,
+ #endif
+ 
+ #ifdef CONFIG_MLX5_EN_IPSEC
+-	if (xfrm_offload(skb))
++	if (mlx5e_ipsec_skb_is_offload(skb))
+ 		mlx5e_ipsec_tx_build_eseg(priv, skb, eseg);
+ #endif
+ 
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+index 57aabd5e61ec..abdd67f5191d 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+@@ -82,6 +82,13 @@ static inline bool mlx5e_ipsec_eseg_meta(struct mlx5_wqe_eth_seg *eseg)
+ 	return eseg->flow_table_metadata & cpu_to_be32(MLX5_ETH_WQE_FT_META_IPSEC);
  }
  
- static inline bool netif_is_bond_slave(const struct net_device *dev)
- {
--	return dev->flags & IFF_SLAVE && dev->priv_flags & IFF_BONDING;
-+	return READ_ONCE(dev->flags) & IFF_SLAVE &&
-+	       dev->priv_flags & IFF_BONDING;
- }
++/* An IPsec decrypted packet can reach xmit with the secpath of its RX SA */
++static inline bool mlx5e_ipsec_skb_is_offload(struct sk_buff *skb)
++{
++	return xfrm_offload(skb) &&
++	       xfrm_input_state(skb)->xso.dir != XFRM_DEV_OFFLOAD_IN;
++}
++
+ void mlx5e_ipsec_tx_build_eseg(struct mlx5e_priv *priv, struct sk_buff *skb,
+ 			       struct mlx5_wqe_eth_seg *eseg);
  
- static inline bool netif_supports_nofcs(struct net_device *dev)
-diff --git a/net/core/dev.c b/net/core/dev.c
-index c28fc8e415ed..5b73e4c9c984 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -10068,11 +10068,12 @@ int __dev_change_flags(struct net_device *dev, unsigned int flags,
- 	 *	Set the flags on our device.
- 	 */
- 
--	dev->flags = (flags & (IFF_DEBUG | IFF_NOTRAILERS | IFF_NOARP |
--			       IFF_DYNAMIC | IFF_MULTICAST | IFF_PORTSEL |
--			       IFF_AUTOMEDIA)) |
--		     (dev->flags & (IFF_UP | IFF_VOLATILE | IFF_PROMISC |
--				    IFF_ALLMULTI));
-+	WRITE_ONCE(dev->flags,
-+		   (flags & (IFF_DEBUG | IFF_NOTRAILERS | IFF_NOARP |
-+			     IFF_DYNAMIC | IFF_MULTICAST | IFF_PORTSEL |
-+			     IFF_AUTOMEDIA)) |
-+		   (dev->flags & (IFF_UP | IFF_VOLATILE | IFF_PROMISC |
-+				  IFF_ALLMULTI)));
- 
- 	/*
- 	 *	Load in the correct multicast list now the flags have changed.
-diff --git a/net/core/dev.h b/net/core/dev.h
-index 4e9e8cd15697..25f84922d379 100644
---- a/net/core/dev.h
-+++ b/net/core/dev.h
-@@ -200,9 +200,9 @@ void unregister_netdevice_many_notify(struct list_head *head,
- static inline void netif_set_up(struct net_device *dev, bool value)
- {
- 	if (value)
--		dev->flags |= IFF_UP;
-+		WRITE_ONCE(dev->flags, dev->flags | IFF_UP);
- 	else
--		dev->flags &= ~IFF_UP;
-+		WRITE_ONCE(dev->flags, dev->flags & ~IFF_UP);
- 
- 	if (!netdev_need_ops_lock(dev))
- 		netdev_lock(dev);
 -- 
-2.34.1
+2.43.0
 
