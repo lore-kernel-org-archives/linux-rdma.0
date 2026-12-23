@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985820;
-	b=5gyRGWcd37kj2T2gYfVBMw6ex2mjv1n0DG1Gj0TFqCxtDy24HeKYixeDYiNw/jJeoUAH
-	 RB2mvCkvH+6kOkkVy4cF8kInzrW0yaG+ycCE/GzX7y4MeOjEfkDhwDNJl/t8DJplBiCQh
-	 aDzrjnPgTAmnuz5iq9hjv0JED/XfkhM8pijPkk2fSISPO1R2OgObGLlmj7xhOSzozpZPd
-	 5RANdOgTpqlmHleVjRVsJ2+4U5aeg67F9Ma5dEEMApraujzsyO6xXMF4NqcFRHRHzzWq5
-	 4P8BJNh1ZN7x/WsiO/Hros4PwOzVK3HoNV/z5KzWwBgIyg5Lm/yQbBBtmB25HQeFF4A==
+	t=1797985815;
+	b=oGGKvJl72vozTx6zpeokP2q66yyvv2EjqxCfBGmXug7LKSVnF1CKa4rJKGF75nonlI6C
+	 ouOyYnN3NAjN8E+cCg0mTJOaSNrImeH1bEdsCsngHa95JX5HZN7iS8wlGVaSVeJknjEgs
+	 0WKbatzTUQxfCV4oV9sg6C9C9o/HwDCh0yPuEjlVQZyr9SpuShRVfmIQ41c1dFHvvFMdR
+	 XBQem/pwKhm7mgrvP8BlxvfFNkjZT1vhgwQDsT55SBwVx7Ehx+C61q5kib9bgndMSmnAD
+	 XlpV76rp+7S3cGzn10CIwm2DbAN3G4tCUkic0ghRVRJkpMaTa43wTfF9eP8Rcgvltrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985815;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=WOhKrgE4iUxo6d1LYUWmg/GwCQYjeJDrpu3piABuodY=;
-	b=A9MPB4AJtZ+AuuGkf581pUOTNe6Kp2FdZh9Trtlj8UmHeLi4Oo4Uax9epdmHwFqOxcud
-	 G7b+ffvPsvJp4izax/wReXASyepv8S7yicSnnCC+XpLjTLSahsvMJ080dE4uM/8dLX/Yk
-	 hbONlH3A9LMoR0tlJ+BfP9W40Yb5lysEgTj3MKhjLKdJvuRKGocbCiyVU3aNtfiVfKGU0
-	 dmIUyVUONrJfPnIDQy6qE8qBwuVWDO99Xne9MEQY81g7vyXba4r8F/nVVt7SwdJQ0IkdC
-	 wUUBnU5qTu48y/HwlAMZuDT3fUD5jUDuabP+wBGnKXCg3f4nFR6bDZVSI3cyaHiwLAw==
+	bh=wUY2dP2zhHKMj8333vH1nJh9shqBON3c1/CXtUzEPRA=;
+	b=HxWRtVgyIrUFBMmhoW0fQl8JBN949xmYODw+WqTQqrI2W/29cceDiUseNFgjMQDj6f0Z
+	 X09CIQhHT0TCRLhhBUGMxFnUVuvPXl9WJ38/7kICQz9srRhMq6j38rDOEFAsktxJwjz3G
+	 ncV7zNqDjD+5QmgptIaHWHFEcl2F2EvXTIqODj2sSIuOlWQWv+7ymZN47lmRKgF1stAjX
+	 vRYThcwwrAaS6OFAJyDWO+9eE/qp0YOdR4fbxUJqkVD8Wd5tZ8f5xMMZdNsPjsGTQcjlT
+	 eA5rKuPyiZ9Mk5wSD1MwPvvnorecOGg66Kxlyv7w0FYVmMNyaxEw/V+px2uJ9EivSxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0kfT2n9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxE1y9dd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9862606A33D;
-	Wed, 23 Dec 2026 00:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23BA9606A33A;
+	Wed, 23 Dec 2026 00:30:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0kfT2n9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78CDC1F000D9;
-	Wed, 23 Dec 2026 00:30:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxE1y9dd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1FDB1F000DA;
+	Wed, 23 Dec 2026 00:30:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797985819;
-	bh=WOhKrgE4iUxo6d1LYUWmg/GwCQYjeJDrpu3piABuodY=;
+	s=k20260515; t=1797985815;
+	bh=wUY2dP2zhHKMj8333vH1nJh9shqBON3c1/CXtUzEPRA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=B0kfT2n9mxb9ZtesrHd+08iqPDjs3J6/TvbK3C7sHUdGtrlUi7tVkvUzJ3CALNiL3
-	 +IpYjTC/kvrt4iI9ZOjk6eCxFkrQT26ivTIncwIp0Ysdx1/W+Q/dEoki+Yile5PUhY
-	 OyYdZoK97+GXLIVFlyc9YtBxy8L245HKhx9o4+PZbztMW3hFaQhKEgpETM61RGPB02
-	 p11jUj9ABpu1gaFoyAG0810DQc09p1kUlqtBfjpKR4she31sIYzIZcCKtNLU5xCqPy
-	 OYYDoc/lkOLSjIGUb/S+1GQcUnvGeZynJT89kG/1zvKJsDKdhep2XDhSsgAuYwsIMo
-	 D55i/3Z1wetPQ==
+	b=oxE1y9dd97Mir/B/HnOfBhxM+ijM5G60Wb8Na52yax09DXCQ00t7TgEd7jpiaQ6g+
+	 4FsjUj1TJ8ch1R5TVhZj2oB0+44c7Z05jiMCSXxmchPJhv+g4NPykLhOKpAxUh8Qbq
+	 8DmKh5lC0w6b45Xg3nz+ofAKS1aY6cAoNqpWGgBLIzky3E5KuhO1Ko+YpZrLPRKq7K
+	 4RuY/ujs9llo6HrvFHgy+wpdkRjcsKqXSaNgOJ2e5SG0vQkPsJlhllmmntHXAdl/pL
+	 LuBrEbeoaH+zIEu9ZQ+1AAW1HSyFLYFt35mOSWk+r9coRENZ0xdjBrmUhP0gI7uQf1
+	 sheJPoTQiViLw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB523808236;
-	Wed, 23 Dec 2026 00:30:19 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9CA83808236;
+	Wed, 23 Dec 2026 00:30:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -54,41 +54,38 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx5e: XSK,
- Set the pool RXQ info when the RQ is activated
+Subject: Re: [PATCH net V2] net/mlx5e: Fix shared buffer size underflow
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179798581800.1371170.14524138992842961398.git-patchwork-notify@kernel.org>
-Date: Wed, 23 Dec 2026 00:30:18 +0000
-References: <20261221100252.3190641-1-tariqt@nvidia.com>
-In-Reply-To: <20261221100252.3190641-1-tariqt@nvidia.com>
+ <179798581350.1371170.3349348972433797489.git-patchwork-notify@kernel.org>
+Date: Wed, 23 Dec 2026 00:30:13 +0000
+References: <20261221093646.3176788-1-tariqt@nvidia.com>
+In-Reply-To: <20261221093646.3176788-1-tariqt@nvidia.com>
 To: Tariq Toukan <tariqt@nvidia.com>
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, ast@kernel.org, alice.kernel@fastmail.im,
- bjorn@kernel.org, bpf@vger.kernel.org, cratiu@nvidia.com,
- daniel@iogearbox.net, dtatulea@nvidia.com, gal@nvidia.com, hawk@kernel.org,
- john.fastabend@gmail.com, leon@kernel.org, linux-rdma@vger.kernel.org,
- mbloch@nvidia.com, noren@nvidia.com, saeedm@nvidia.com, sdf@fomichev.me
+ willemb@google.com, alazar@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com,
+ leon@kernel.org, linux-rdma@vger.kernel.org, msanalla@nvidia.com,
+ mbloch@nvidia.com, moshe@nvidia.com, saeedm@nvidia.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Mon, 21 Dec 2026 12:02:52 +0200 you wrote:
-> The XSK RQ points the buffers of its pool to its xdp_rxq_info when it
-> is created. On a channels switch, the new channels are created while
-> the old ones still run, so the pool is pointed to the new RQ while the
-> old RQ still receives on it. If the switch then fails, the new
-> channels are closed and freed, and the old RQ goes on receiving into
-> buffers whose rxq points to freed memory.
+On Mon, 21 Dec 2026 11:36:46 +0200 you wrote:
+> From: Elliot Edmunds <eedmunds@nvidia.com>
+> 
+> port_update_shared_buffer() computes shared_buffer_size as a u32.
+> When the new headroom exceeds the current headroom plus both pools,
+> it wraps, passes the "< 4" check, and the wrapped split is written
+> to SBPR. mlnx_qos exits 0 with the pools reading 32709/32748 cells.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net/mlx5e: XSK, Set the pool RXQ info when the RQ is activated
-    https://git.kernel.org/netdev/net/c/acff76c90da9
+  - [net,V2] net/mlx5e: Fix shared buffer size underflow
+    https://git.kernel.org/netdev/net/c/dae0e29a066f
 
 You are awesome, thank you!
 -- 
