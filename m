@@ -1,50 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020571;
-	b=hKTRZQvN8AwXXZSE84ya4VKCo9aSb/Xgth3RDMFF1Ltj0/4qhqRFKhvV9h4oRp31/Cwy
-	 fTY7tic0r/VU0tEOHyN5URfa3lhpfrtvWYza3YUkWS5CbcdtxLBGqB2JY7QeO+8tO8vBj
-	 OLUz+dETg5TLgD1VoD+btSmwQvq83q5NfsttYiVHmbdhjfZmZnz9gL58VNa8tDwAlxxkc
-	 kLddKLWtjLcWBGs6/dJ2FEyomlZgUGXjHmJIFX9bgo3zHQM3goYByLfkfqHVDghCFeOFv
-	 JZxE+gARF8Fzb18Zzvb65W3UPko4kemsQDlYKrqwydh1e45bv3BUrfPZQ9jSeSRGciQ==
+	t=1798025244;
+	b=5Is51Xs3s541sV7Nxz5fNtk1y8BXgVGDxkj+RZVzTpnXLLq2A4B4KZOlOYU8wU/k3f+i
+	 R2T6k4/8WHt4QHQn6fSJ6EWDmru68jmzTAT1SdkwlCsg7QzszAjfQCNd9lT3sQnwN2aJM
+	 r9Gcn/HxZsJ5+B+mDtmJtwWvVU9WT22c6Zhfba9fWZXVzdGdQc+JwxKcM5LgylDHlVos8
+	 UfH37qPKdfRjMHzG6uBTbHMPcWve7S7oMzCofTOy7oMQRyQ5pvpXqU9mcXJy4DRXiS1j1
+	 NYadHuDFY/uGf7gNYIMlQQroI1P7xsh2TiF3QPV1Mt0PhQb+39NjQq+QGq3Lp6fwAjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020571;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GbMbrVHeoavp1gR3WxLi7OFHx/tT8m2dC9UqE28drNo=;
-	b=Mod/JOfhAd24r01s88cwlQeEvBSHjfBkVGHmd5hoUDpEyF5mcDkn3N1H1zMp9en39TS8
-	 Dyx6rso3MLlG2Wfkk0B81hhid7sTnBC7+ppD2v40nfqSUZDIIomMLcojLc1G7zd2s+7zG
-	 dNUVwgLVQgMeiVL8nQghV1NtBLJ9u6ZD+PHb/vFMCOQME3QcS0i10SD8UnngIuUEWFeZp
-	 t5gH9rsarqmFJwxaoNICio4MM5XUTBoPnYtoMYIOoQCVSzBFF5Xn+QyF0S0HzJEQkMlCI
-	 qMSYMxkmEktZApo75h3c6c4vSNP8jbSAlj9bnzhajx0y/Nq6r4RTWiG/Z29Ji6Ufu/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025244;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KoSy5DWOjmQNQb6/xOnjHAYYIVcLu1WTnDHOxrdJUWg=;
+	b=T90ah/1Ih6w11qxRzeTBdXgem+hCaqf1RI3eBXGUP3/1CfBWb6TIblnKMergMtDjbWgt
+	 fvBgmDbpdYMArWt5hcP1SRelgHv2BZEUlmDMvhHQwdQeQMQZ0zPpyCvrFp+9B395GvAJE
+	 x9EOu98nZTJ216OjqX5ySOFO54tVoz6UcVEylPG/TOSzMmhNm+XHPPXlriEOQrP9LnmsG
+	 TK2qR2mSntr3x7MZnm+JvJYNN7HY0QcYVn7uDNPswyVH4r37PB2yopWq/sN6DDCHFuYA2
+	 EGUizWH1ofgeWKTiAMP5mfu/Jxu3jqsSlbKLZ9jhYmKdHfD83pNKz96/TQc7NBZ7hfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sj66d6Gv;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d1PFx/tK";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C950D606A31A
-	for <linux-rdma@vger.kernel.org>; Wed, 23 Dec 2026 10:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C950D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F3C9606A31A;
+	Wed, 23 Dec 2026 11:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sj66d6Gv
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798020568; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=GbMbrVHeoavp1gR3WxLi7OFHx/tT8m2dC9UqE28drNo=;
-	b=sj66d6Gv7p+B689NBnw0lyAAYkdhrd4dNNBpy6BgFsrK3eUU5eVUo4+VDWbVphvthILyWtiLVshGnizY+XSmV9fNcVRRVbr5D4flT+tqPI6RwKBs38p36lLaG71u4PdJG1LRhfNn5KJDLqMSKI22V+oH0xlxHPPRyJhyjsjlgdA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=chengyou@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XIFjScj_1798020567;
-Received: from 30.220.104.166(mailfrom:chengyou@linux.alibaba.com fp:SMTPD_---0XIFjScj_1798020567 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 18:09:27 +0800
-Message-ID: <7a8ef095-3008-4bc1-9a6c-3150d250ffcb@linux.alibaba.com>
-Date: Wed, 23 Dec 2026 18:09:27 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1PFx/tK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 477971F000D9;
+	Wed, 23 Dec 2026 11:27:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798025243;
+	bh=KoSy5DWOjmQNQb6/xOnjHAYYIVcLu1WTnDHOxrdJUWg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d1PFx/tK9V7+XAkD95kYWM1ioRYPpaWBDupUN65BbwiAPXgp5OZmTGxngN5Ob52mF
+	 wj3kzvFaoz4pPkXF/dK9OR0mun+EIUQmfZbcPTcUqLfUVWf7e5MnBwKnCTErAPKFxp
+	 QepZ23hDyHwrz6vHKocPBtmVDNrLf1g1KMNmBjKUMCKVyKx/eCSe5FwxMmeZ5rp+Df
+	 Qj3LrFV6oCGGFlRnoASx8gOn5bQWMZ+uBmMQnesG0pi1JfYYJR7hI0Kz2ju8qABCgz
+	 gG7jYtpgpolfSA67mi18OZneotsAPO2GUmzFb9kjWyOJfd5MhYgWjq2LwkiCqhW+69
+	 75yTXWNMzBWfw==
+Date: Wed, 23 Dec 2026 13:27:20 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Bernard Metzler <bernard.metzler@linux.dev>,
+	Jason Gunthorpe <jgg@ziepe.ca>, linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH rdma-next 1/2] RDMA/siw: Skip zero-length SGEs in
+ transmit work requests
+Message-ID: <20261223112720.GE119829@unreal>
+References: <20261222044323.48920-1-evanfengff@gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -54,70 +58,16 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for-next] RDMA/erdma: Request only the used PCI BARs
-To: Leon Romanovsky <leon@kernel.org>
-Cc: jgg@ziepe.ca, davemadmaxxx@gmail.com, kaishen@linux.alibaba.com,
- linux-rdma@vger.kernel.org
-References: <20261222061517.8246-1-chengyou@linux.alibaba.com>
- <20261223082733.GB119829@unreal>
-Content-Language: en-US
-From: Cheng Xu <chengyou@linux.alibaba.com>
-In-Reply-To: <20261223082733.GB119829@unreal>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222044323.48920-1-evanfengff@gmail.com>
 
+On Mon, Dec 21, 2026 at 08:43:22PM -0800, Yifan Feng wrote:
+> siw_check_sgl_tx() leaves a zero-length SGE without a memory
+> reference, but siw_tx_hdt() still walks it and dereferences the
+> NULL pointer.
 
+IMHO, these zero-length SGEs should not be in the SGL in the first place.
+Why do we need them?
 
-On 12/23/26 4:27 PM, Leon Romanovsky wrote:
-> On Tue, Dec 22, 2026 at 02:15:17PM +0800, Cheng Xu wrote:
->> The driver uses only BAR0 and BAR2. Request just these regions instead
->> of every memory BAR exposed by the device.
->>
->> The exact BAR-mask check is unnecessary for supported devices. It can
->> leave regions reserved when a request succeeds but the check fails.
->> Remove the check to eliminate that error path.
->>
->> Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
->> Reported-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
->> Link: https://lore.kernel.org/r/20261220122132.4030-1-davemadmaxxx@gmail.com
->> Signed-off-by: Cheng Xu <chengyou@linux.alibaba.com>
->> ---
->> Note for reviewers:
->> A local Sashiko review pointed out that this patch could skip a required
->> BAR if it were an I/O BAR. The required BARs are always memory BARs on
->> supported eRDMA devices, so this case cannot occur in practice. I am
->> therefore submitting the patch without an additional check.
->>
->>  drivers/infiniband/hw/erdma/erdma_main.c | 6 ++----
->>  1 file changed, 2 insertions(+), 4 deletions(-)
->>
->> diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
->> index 49dd79e7fe51..c5dfb8109067 100644
->> --- a/drivers/infiniband/hw/erdma/erdma_main.c
->> +++ b/drivers/infiniband/hw/erdma/erdma_main.c
->> @@ -262,12 +262,10 @@ static int erdma_probe_dev(struct pci_dev *pdev)
->>  	pci_set_drvdata(pdev, dev);
->>  	dev->pdev = pdev;
->>  
->> -	bars = pci_select_bars(pdev, IORESOURCE_MEM);
->> +	bars = pci_select_bars(pdev, IORESOURCE_MEM) & ERDMA_BAR_MASK;
-> 
-> Why do you need "& ERDMA_BAR_MASK"?
-> 
-
-Hi Leon,
-
-Sorry, my previous reply went to the mailing list only.
-
-I added the mask to match pci_release_selected_regions(pdev,
-ERDMA_BAR_MASK) in erdma_remove_dev().
-
-In fact, we can drop ERDMA_BAR_MASK from both paths. I will do
-that in v2.
-
-Thanks,
-Cheng Xu
-
-> Thanks
-
+Thanks
