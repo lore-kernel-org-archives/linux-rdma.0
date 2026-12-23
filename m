@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012686;
-	b=nVzvv3/KtgQKxUL1EXRMvduShpg2oO0plZzliIODMvLrb+qZR1SMDUpnOXWJItcSL7YA
-	 e4y7VYtItVXCEsKCmHkPhUx+8e/ZbdHV8xDJy/5zOtFeXBHEUfZYqZ7UWVVo/5be1cNw6
-	 kXgwoZLNZynmgMHa5MbuWS6P3Br7tALNX53JubprJQ4r61kytzV6SnBRVWmotdQzGtLrj
-	 r07vAcYdGw8MQeKtZBUjCVrAkI8HMEqAxULk+mh+gFvwlXi9REQRARi7yDNjFmyfNMF0h
-	 hVo6z/h8tPWVsG2sn1bgir2LxhOHXzdHTSWceeGY9yB2IBcO+eIZOS4U9UCKjLB4fdQ==
+	t=1798014457;
+	b=vMbnWqwx1w+mzzV1+O4XB/PSqNAX6VJpErWubZjelHUgey0Lfpjty1LlLTNTIMGtJTv+
+	 EoB2laFPirJ+EI6aydP7F02CRAaRAK/g3FZynuvApNOlAzlSAO/BcU4bfC3kQJ8TXYZcg
+	 TpNZa/w267ZprGW7SNggbfEq2byK4y/DsqE/4p/7dCreNUGbaxQfmTcV56Zs/lLf7XiWZ
+	 N3zhRwkakfbOh7mIXZNyn+75yxC4x5XpTyt51tr0d1vTWpas5ijjJrF7LxwMnnb+RrA7D
+	 p9eJAlbBUzkw6w7fbmC3OO1zxLQvaeHVp4m4PPJ9vjL6aQO55vd+L1DO8PGF67zhSeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014457;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4EIONLEAuyrgssieGeAwyppX9fDeKGyXeMYw9BucIF4=;
-	b=zyGxDywBMQA1aHYMs3C8fqao8PZJj4TC4v8ynBxx6uuBIsose60n3cuY3WJ5c/8efajq
-	 6byUR5pDdkZyYqb+u6JWGoZAy6ZgiiqSo/f9Vh7nuRYabPa6mY1/4aCRv/aoTLe0u/XAg
-	 G2uCM8W0Q75UG3aa818kHowHY/Di6XMjhuQwU8fLmvqxcSO3DQiTDd19B1gRuU3HAu4Cn
-	 Aake9CYEoGMLnbQAkoM8tfeP/2yDZYGLq+0GDoMT2Nl42zjLAdISkjVpxvT28nVoShSNU
-	 kZ6zdDUE0o508NARb5/tuOSm/pY9uBiGxxstOiAPMMJbBcLV6f5+pAeRhCA+6ebvM9w==
+	bh=BC6vTsdhtRbbEjr+ib+5S6BejJKFYob35ByeprjF4xQ=;
+	b=tzcW7AQg6DuotErFyImS3UiUU3TnVMuGql3UdrfoXlXWn0VtxmSkUIFfWRD7F6MN6xfH
+	 mpV5mqy8qmRIFLEyU6KPtGMSwEmuCEX11H0Ehm/5CKfFgOfq02SLHc+2tNuFFSnr2uC20
+	 cCo1n2j8M4dx8hpXPKEc3P8GxkP1F7oAHrcLlvVzXXbvikAaReit9eBggyIwQcENfI9XL
+	 i4YrUiOWJ1K8bHKbloeijFbgGZcrxhctXmMblpKsccmCXzDEEOQm1iEPNWGdmatOs6Pj1
+	 P98ViffBA/y8GRxh6U34qwAPpUYFYxJPfINZQdRN+yD63OvhD4v+CcHK5ViMjeur43Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmdT11we;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FLCOoPuQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59701606A333;
-	Wed, 23 Dec 2026 07:58:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E719F606A31A
+	for <linux-rdma@vger.kernel.org>; Wed, 23 Dec 2026 08:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmdT11we
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8131F000DA;
-	Wed, 23 Dec 2026 07:58:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FLCOoPuQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F0DD1F000D9;
+	Wed, 23 Dec 2026 08:27:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798012686;
-	bh=4EIONLEAuyrgssieGeAwyppX9fDeKGyXeMYw9BucIF4=;
+	s=k20260515; t=1798014456;
+	bh=BC6vTsdhtRbbEjr+ib+5S6BejJKFYob35ByeprjF4xQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FmdT11wesVdlMJKoJwbH4uI/ssIHBMNvpHgBnZ5WvVSnX9Bgx1y+WDWlt/ZZ2DnVP
-	 C/8XemC2f+H653MDRl+kcwSRYxp3Q4K9VRRbxLlumATolUsY2zR5ghppmS78PmttvF
-	 ZX7NzRzwFd1KftqZC3gAMeouwLfmxwwow7+m/vCNPOUwq/4fK0vkrDEmav9/j3hHsD
-	 CPJFVjaRHcrVhFnOhAsecph/CzdpzQ/HNY1j23FztIzUR8rIhZ4IWavjhkhs6yK+yk
-	 CHrvnAq5MkH9dbdroufWEsFcIOP3AtxBmaxGPMvcTv8XV5DXcpQ+hnsxgs1cY1txn/
-	 GNXxdoPF+CS2Q==
-Date: Wed, 23 Dec 2026 09:58:01 +0200
+	b=FLCOoPuQJ24v3cG8bEXKGG8/zi3RzyufsxhDXNeSPGhSi/7uRlTxB1YWukxCre5Hz
+	 ilCqX3jmYwOpg246A5TeTnoNgyzvh1pLR34zzXVI7lLIhHohY2FxIdJf0VWJHaQL+H
+	 6F8z8APsLphYI8F0sjAsQGoD6eqmYkMTP3R28hHGKy5hXRhBkkRttCHVOT8YXid8Hk
+	 AONY1ssi9DQnQlyw0/yHEOfgrj8uR2Xk/tDITmVvljpZa60SH8ssw8No9DbgXFKGdW
+	 AcmO8svO2V01N5y9dgirX3exvy2qxYm0mKe/AmTyjeH4InY4NJ0u2z0URkxZkGeEQM
+	 RTRAuThcWbYpw==
+Date: Wed, 23 Dec 2026 10:27:33 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Zhu Yanjun <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Bob Pearson <rpearsonhpe@gmail.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Vangelis Tasoulas <vangelis@tasoulas.net>,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH rdma-next 0/3] RDMA/rxe: Fix a read that reports success
- without its data
-Message-ID: <20261223075801.GA119829@unreal>
-References: <20261220234734.16951-1-evanfengff@gmail.com>
- <20261221074355.GB15982@unreal>
- <20261221220347.48906-1-evanfengff@gmail.com>
+To: Cheng Xu <chengyou@linux.alibaba.com>
+Cc: jgg@ziepe.ca, davemadmaxxx@gmail.com, kaishen@linux.alibaba.com,
+	linux-rdma@vger.kernel.org
+Subject: Re: [PATCH for-next] RDMA/erdma: Request only the used PCI BARs
+Message-ID: <20261223082733.GB119829@unreal>
+References: <20261222061517.8246-1-chengyou@linux.alibaba.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -64,20 +58,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221220347.48906-1-evanfengff@gmail.com>
+In-Reply-To: <20261222061517.8246-1-chengyou@linux.alibaba.com>
 
-On Mon, Dec 21, 2026 at 02:03:47PM -0800, Yifan Feng wrote:
-> On Mon, 21 Dec 2026 09:43:55 +0200, Leon Romanovsky wrote:
-> > I don't see these patches in the ML.
+On Tue, Dec 22, 2026 at 02:15:17PM +0800, Cheng Xu wrote:
+> The driver uses only BAR0 and BAR2. Request just these regions instead
+> of every memory BAR exposed by the device.
 > 
-> Sorry about that. The SMTP connection was closed right after the cover
-> letter, so the three patches were not delivered. They are sent now, in
-> this thread.
+> The exact BAR-mask check is unnecessary for supported devices. It can
+> leave regions reserved when a request succeeds but the check fails.
+> Remove the check to eliminate that error path.
+> 
+> Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
+> Reported-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+> Link: https://lore.kernel.org/r/20261220122132.4030-1-davemadmaxxx@gmail.com
+> Signed-off-by: Cheng Xu <chengyou@linux.alibaba.com>
+> ---
+> Note for reviewers:
+> A local Sashiko review pointed out that this patch could skip a required
+> BAR if it were an I/O BAR. The required BARs are always memory BARs on
+> supported eRDMA devices, so this case cannot occur in practice. I am
+> therefore submitting the patch without an additional check.
+> 
+>  drivers/infiniband/hw/erdma/erdma_main.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
+> index 49dd79e7fe51..c5dfb8109067 100644
+> --- a/drivers/infiniband/hw/erdma/erdma_main.c
+> +++ b/drivers/infiniband/hw/erdma/erdma_main.c
+> @@ -262,12 +262,10 @@ static int erdma_probe_dev(struct pci_dev *pdev)
+>  	pci_set_drvdata(pdev, dev);
+>  	dev->pdev = pdev;
+>  
+> -	bars = pci_select_bars(pdev, IORESOURCE_MEM);
+> +	bars = pci_select_bars(pdev, IORESOURCE_MEM) & ERDMA_BAR_MASK;
 
-Please send new thread.
+Why do you need "& ERDMA_BAR_MASK"?
 
 Thanks
-
-> 
-> Thanks,
-> Yifan
