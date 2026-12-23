@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984767;
-	b=5WqWScqj1RomC4c6YLu3zaXG1znHUld52+p7aXrj2QgfLXM0HrOZ+2tBH0iHuOg2YbqI
-	 TeeVVjGJ9ehCrkvF76NfBU6NPe8MSl+dXyZ2NbRx1gFgtAGy3xNyPlOTiDLIMKosSQUIE
-	 4yZb94enyrekpBrbs0Lm012jkV9/yuoMYQLA79VmxPen7CBYYR3UO7+kY8yx4Cpv7qwVM
-	 z/ovD83uY8u314Y5yWmYIsKQXz6F1lgild1EnvpHygv4b7fdyFf+El2byEw9mfQayFDQP
-	 jPR0JADSB8/rav/V6qlahLTzu0CE+yeG4AtS6fNDUGHtD3gE1uMSW1x0d9q0MJy2cOg==
+	t=1797985285;
+	b=GKK2RfkJqXsnLKxkhFwCfCAzr3JzI5aTGwxVDZiIiVgxPrOL6HaAxc1DDehJLN3kVw7V
+	 3ng/oZ8Rh1Rai8o9dCxprs4fMAC5I6ovhndNldmU3pS2oy+ndY9/gPFP6g1MImF9uFiAt
+	 pBR31yx7WqgG5p1xp7eHJHjHjiTwoaF6K2El0ZYcyb8fOi9oA+LELNAQmTcoCUAL0NW4c
+	 dpK4o7lCYMjZAqGtcsJRnsn3M2j9W/wUWWRZ0jGNePEFVpy+XvsjDvrXx5f6RqfLAMI0Q
+	 AJLKLq/Jwx6OgS4WYKkljkwqs9fmsmibD1HNg4io5j1Yt6TjtLm3Aq8Bw1GK6n4h+tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984767;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=swr3HYMMdkl/BfUm9inPt14466uIc/CTTTf0MFCBGtA=;
-	b=g9MIWUcvtb5w6cQSv12ssq81IiOnexY4JOcz5ekusEOfbym7JCaDfbi0GHPn5ODIJijn
-	 G5FKl2WZjXrS6LV8/vFkk1XDwp/6MSsBy/tPYXRYWtRAIqevlvit1tGawgVGZJnmi8GWK
-	 r8YXuSH7YEmlJf1NZ4hKjmTD8UJm0taiqD+29ySqdF6GUj3/Cdhp5utn1vWfCmziI/I3+
-	 CkyIxP+8huQeJ4CSTmOg3jWJBrHcgl9FTdRFXTjtJ0/baxi+snK0vtA7De7rB8YsopHjk
-	 yKSkekzhNikaFQMw6c+NEE4A/2tzRNgT47wClqjWhHPaOt4vQuhYB4yW7Ewojn9uNKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985285;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=FypWg2pR5JgxXSQ2H33Tz3FCFlkqgsXzcrtHFNQIyZA=;
+	b=WJwanvwF1ukJqmPd4ilZKYDG+PbnN+2+Tj/SaMxCNIDD0T9Po2IFxGbrDPYktF4zL3Tq
+	 Qx11/OajRXrlujR9vDxENg/oe65nv1Q7IqdplftNK+cXp9idPzsyQ99Llefpt/aR6w6WT
+	 jmcezVhsH43HK2s25y1qhGjjNAjeWvChpB4bZLtJSWS5vjXYvSSuyg8ZyuqjjWK7K/6JT
+	 h7JEssDRxultlOFTsrEMylNIPYMkEruO7ikxU0tZ9CBbb4qpMZzKfYow+XdakE80L6JgU
+	 iBW55GAThoTVAAP8HCGvuzCfvPEey9HYpGLBDOZX5Y0Rk9Kxzysdf2cEeJ2X75ThvDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b="Q23h/Qxl";
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NZ35dM/1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEF7606A334;
-	Wed, 23 Dec 2026 00:12:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFEF7606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58167606A31A
+	for <linux-rdma@vger.kernel.org>; Wed, 23 Dec 2026 00:21:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Q23h/Qxl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797984764; bh=Rm/2TWpCmNdqw6z674VsY7+M5Fgsp1JUm8Jd3r5dNQY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Q23h/Qxlz5u/LNiOr2cw3495seQO8PRLqPzfDglkVksidP+LazB5hqAXuk9N4HYz9
-	 It2okwuFnrV79QBwuhyoEME5nIUeROBLfa0jrGbUqimiIz3DovoKtd9qrl6tZfGlBM
-	 Un3u388w74tl4Ilyg9A2a65XNzsvYqaaa4FJbftcTkX6Aav4cMx58hcBEvqAG035KC
-	 +adl2CAL5Z8ORoSh4LH0aCRvU01zg3czp9O3EqeP8a882wXEPbcgBt2Xq2SKKsz0oH
-	 4hMq5oNkJrZWijElDk07ykLzdqUE66VAJackTVktvtKeF2VaYG+9XtALUAd09uzDSv
-	 BNb1iNcMDTlEA==
-Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 3124944C025D;
-	Wed, 23 Dec 2026 01:12:44 +0100 (CET)
-From: Alexandre Cassen <acassen@corp.free.fr>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Boris Pismenny <borisp@nvidia.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Gal Pressman <gal@nvidia.com>,
-	Carolina Jubran <cjubran@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jarod Wilson <jarod@redhat.com>,
-	Jay Vosburgh <jv@jvosburgh.net>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: [PATCH net v2 2/2] net/mlx5e: IPsec, fix oops on xmit with the SA of another device
-Date: Wed, 23 Dec 2026 01:12:35 +0100
-Message-ID: <20261223001236.2696968-3-acassen@corp.free.fr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223001236.2696968-1-acassen@corp.free.fr>
-References: <20261223001236.2696968-1-acassen@corp.free.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ35dM/1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F911F000D9;
+	Wed, 23 Dec 2026 00:21:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797985285;
+	bh=FypWg2pR5JgxXSQ2H33Tz3FCFlkqgsXzcrtHFNQIyZA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NZ35dM/1J6Ea7uB20w8fdt4bvr1nGPwHhRrXvuhy28+1Nm54iHdnOQe7iRXBv9+z8
+	 RB7Fdm2/EZxxeDMab3qFkzjFd2M0JoRDM+prBoxx3myak/nReedoIC8n8BkqbcWD3i
+	 dTzTenJjEjv4jMiPYW0hz7cZSc8v+zE9vU41Osd4sS0WBdikgnmulrB1mXkY7thpLW
+	 S6oN59F65/NRzXgnNSEkiLoZaQXR6p/Fx7p8MU7zVCDJ0k0lnGe+NKXg71q6g1HR7l
+	 aOX0aS8pYKNolFf8w+TKLotc4fN+dVzD4MdchCJo8OrZNXkvxf4/ZPCM2vOvFHvpOk
+	 M7SrjniwCCRSw==
+Message-ID: <sashiko-outbox-285167@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3] net: annotate data-races around dev->flags
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Eren Chou" <manbing3@gmail.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261223001140.1940787-1-manbing3@gmail.com>
+References: <20261223001140.1940787-1-manbing3@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -83,216 +59,32 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 00:21:24 +0000
 
-TX data-path casts the handle of the SA in the secpath to an mlx5
-SA entry and calls its set_iv_op. xfrm sets XFRM_XMIT on a packet at
-the bonding device of an offloaded SA. validate_xmit_xfrm() returns a
-packet with this flag as it is, on any device. A TC egress filter of
-the active slave can then redirect the packet to an mlx5 netdev.
-A bonding failover also frees the mlx5 SA entry while the old slave
-can still have packets of this SA in its queue.
+> syzbot/KCSAN reported a data-race between __dev_open() and
+> is_eth_port_of_netdev_filter():
+>=20
+>   BUG: KCSAN: data-race in __dev_open / is_eth_port_of_netdev_filter
+>=20
+>   read-write to 0xffff8881178020b0 of 4 bytes by task 3644 on cpu 0:
+>    __dev_open+0x354/0x550
+>    __dev_change_flags+0x1c8/0x490
+>    rtnl_configure_link+0x171/0x2a0
+>    rtnl_newlink_create+0x219/0x4a0
+>    rtnl_newlink+0x1255/0x1510
+>    ...
+>=20
+>   read to 0xffff8881178020b0 of 4 bytes by task 12 on cpu 1:
+>    is_eth_port_of_netdev_filter+0x8c/0x1b0
+> [ ... ]
+>=20
+> Fixes: 238fdf48f2b5 ("IB/core: Add RoCE table bonding support")
+> Reported-by: syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dd74535df2e7569594384
+> Signed-off-by: Eren Chou <manbing3@gmail.com>
 
-For a TX crypto offload SA, set_iv_op only depends on the ESN flag.
-Test this flag on TX and remove set_iv_op. The device has no SA for
-the redirected packet and sends it without encryption (focus here is
-to fix the oops, a follow-up patch can drop the pkt in that case).
+Sashiko has reviewed this patch and found no issues.
 
-Sashiko review [1] of v1 found the TC redirect case. The failover
-case comes from code inspection.
-
-Reproduce with netdevsim as bonding slave and p0 as mlx5 netdev:
-  modprobe netdevsim
-  echo "1 1" > /sys/bus/netdevsim/new_device
-  ip link set p0 up
-  ip link add bond1 type bond mode active-backup
-  ip link set eni1np1 master bond1
-  ip link set bond1 up
-  ip addr add 192.0.2.1/24 dev bond1
-  ip neigh add 192.0.2.2 lladdr 02:00:00:00:00:02 dev bond1
-  ip xfrm state add src 192.0.2.1 dst 192.0.2.2 proto esp spi 0x1001 \
-      reqid 1 mode transport aead 'rfc4106(gcm(aes))' \
-      0x000102030405060708090a0b0c0d0e0f10111213 128 \
-      offload crypto dev bond1 dir out
-  ip xfrm policy add src 192.0.2.1 dst 192.0.2.2 dir out \
-      tmpl src 192.0.2.1 dst 192.0.2.2 proto esp reqid 1 mode transport
-  tc qdisc add dev eni1np1 clsact
-  tc filter add dev eni1np1 egress matchall \
-      action mirred egress redirect dev p0
-  ping -c1 192.0.2.2
-
-Following kernel panic is observed:
-  BUG: unable to handle page fault for address: 0000000080000120
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  PGD 127a6a067 P4D 0
-  Oops: Oops: 0000 [#1] SMP
-  CPU: 11 UID: 0 PID: 2715 Comm: ping Not tainted 7.4.0-rc7-c0vmfx+ #1 PREEMPT(full)
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
-  RIP: 0010:mlx5e_ipsec_handle_tx_skb+0xe3/0x2e0 [mlx5_core]
-  Code: 0b 66 81 fa 86 dd 0f 85 3b 01 00 00 48 8b 93 c8 00 00 00 8b 8b c0 00 00 00 66 83 7c 0a 04 00 74 75 4c 89 f2 4c 89 e6 48 89 df <ff> 90 20 01 00 00 4d 89 65 08 4d 89 75 00 49 8b 8c 24 30 03 00 00
-  RSP: 0018:ff80775200f32de8 EFLAGS: 00010206
-  RAX: 0000000080000000 RBX: ff46d284c3091600 RCX: 00000000ffffbcbd
-  RDX: ff46d284e7a294b8 RSI: ff46d28516594d00 RDI: ff46d284c3091600
-  RBP: ff80775200f32e30 R08: ff46d284c39e4c90 R09: 0000000000000010
-  R10: 0000000000000000 R11: 0000000000000000 R12: ff46d28516594d00
-  R13: ff80775200f32e80 R14: ff46d284e7a294b8 R15: ff46d284d5ad8000
-  FS:  0000751be6f0fd00(0000) GS:ff46d28c8c3a4000(0000) knlGS:0000000000000000
-  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  CR2: 0000000080000120 CR3: 0000000127a6c004 CR4: 0000000000771ef0
-  PKRU: 55555554
-  Call Trace:
-   <TASK>
-   mlx5e_xmit+0x689/0xd40 [mlx5_core]
-   ? __netif_skb_features+0xd4/0x330
-   ? validate_xmit_skb+0x27d/0x660
-   ? netdev_pick_tx+0x101/0x2e0
-   dev_hard_start_xmit+0x5e/0x1c0
-   sch_direct_xmit+0x157/0x400
-   __dev_queue_xmit+0xf7f/0x1100
-   ? kmem_cache_alloc_noprof+0x2b8/0x3f0
-   ? skb_clone+0x63/0x210
-   dev_queue_xmit+0xb/0x10
-   tcf_dev_queue_xmit+0xd/0x20
-   tcf_mirred_to_dev+0x29b/0x540
-   tcf_mirred_act+0x150/0x740
-   ? _raw_spin_unlock_irqrestore+0xe/0x30
-   tcf_action_exec+0x7f/0x160
-   mall_classify+0x3e/0x50
-   tcf_classify+0x161/0x440
-   tc_run+0x95/0xf0
-   __dev_queue_xmit+0x2a3/0x1100
-   ? esp_xmit+0x256/0x420
-   bond_start_xmit+0x108/0x2d0
-
-Fixes: 18cb261afd7b ("bonding: support hardware encryption offload to slaves")
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217212006.1833772-1-acassen%40corp.free.fr [1]
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
----
- .../mellanox/mlx5/core/en_accel/ipsec.c       | 19 -------------------
- .../mellanox/mlx5/core/en_accel/ipsec.h       |  2 --
- .../mellanox/mlx5/core/en_accel/ipsec_rxtx.c  | 14 +++++++-------
- .../mellanox/mlx5/core/en_accel/ipsec_rxtx.h  |  4 ----
- 4 files changed, 7 insertions(+), 32 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-index d37c1deca307..30109f1994b4 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-@@ -40,7 +40,6 @@
- #include "en.h"
- #include "eswitch.h"
- #include "ipsec.h"
--#include "ipsec_rxtx.h"
- #include "en_rep.h"
- #include "lib/eq.h"
- 
-@@ -678,22 +677,6 @@ static void mlx5e_ipsec_modify_state(struct work_struct *_work)
- 	mlx5_accel_esp_modify_xfrm(sa_entry, attrs);
- }
- 
--static void mlx5e_ipsec_set_esn_ops(struct mlx5e_ipsec_sa_entry *sa_entry)
--{
--	struct xfrm_state *x = sa_entry->x;
--
--	if (x->xso.type != XFRM_DEV_OFFLOAD_CRYPTO ||
--	    x->xso.dir != XFRM_DEV_OFFLOAD_OUT)
--		return;
--
--	if (x->props.flags & XFRM_STATE_ESN) {
--		sa_entry->set_iv_op = mlx5e_ipsec_set_iv_esn;
--		return;
--	}
--
--	sa_entry->set_iv_op = mlx5e_ipsec_set_iv;
--}
--
- static void mlx5e_ipsec_handle_netdev_event(struct work_struct *_work)
- {
- 	struct mlx5e_ipsec_work *work =
-@@ -919,8 +902,6 @@ static int mlx5e_xfrm_add_state(struct net_device *dev,
- 	if (err)
- 		goto err_add_rule;
- 
--	mlx5e_ipsec_set_esn_ops(sa_entry);
--
- 	if (sa_entry->dwork)
- 		queue_delayed_work(ipsec->wq, &sa_entry->dwork->dwork,
- 				   MLX5_IPSEC_RESCHED);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
-index 2e8c6fc216de..b4c06bd40183 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
-@@ -297,8 +297,6 @@ struct mlx5e_ipsec_sa_entry {
- 	struct net_device *dev;
- 	struct mlx5e_ipsec *ipsec;
- 	struct mlx5_accel_esp_xfrm_attrs attrs;
--	void (*set_iv_op)(struct sk_buff *skb, struct xfrm_state *x,
--			  struct xfrm_offload *xo);
- 	u32 ipsec_obj_id;
- 	u32 enc_key_id;
- 	struct mlx5e_ipsec_rule ipsec_rule;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
-index 6056106edcc6..251430a96dd8 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
-@@ -150,8 +150,8 @@ static void mlx5e_ipsec_set_swp(struct sk_buff *skb,
- 
- }
- 
--void mlx5e_ipsec_set_iv_esn(struct sk_buff *skb, struct xfrm_state *x,
--			    struct xfrm_offload *xo)
-+static void mlx5e_ipsec_set_iv_esn(struct sk_buff *skb, struct xfrm_state *x,
-+				   struct xfrm_offload *xo)
- {
- 	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
- 	__u32 oseq = replay_esn->oseq;
-@@ -172,8 +172,7 @@ void mlx5e_ipsec_set_iv_esn(struct sk_buff *skb, struct xfrm_state *x,
- 	skb_store_bits(skb, iv_offset, &seqno, 8);
- }
- 
--void mlx5e_ipsec_set_iv(struct sk_buff *skb, struct xfrm_state *x,
--			struct xfrm_offload *xo)
-+static void mlx5e_ipsec_set_iv(struct sk_buff *skb, struct xfrm_offload *xo)
- {
- 	int iv_offset;
- 	__be64 seqno;
-@@ -264,7 +263,6 @@ bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
- {
- 	struct mlx5e_priv *priv = netdev_priv(netdev);
- 	struct xfrm_offload *xo = xfrm_offload(skb);
--	struct mlx5e_ipsec_sa_entry *sa_entry;
- 	struct xfrm_state *x;
- 	struct sec_path *sp;
- 
-@@ -293,8 +291,10 @@ bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
- 			goto drop;
- 		}
- 
--	sa_entry = (struct mlx5e_ipsec_sa_entry *)x->xso.offload_handle;
--	sa_entry->set_iv_op(skb, x, xo);
-+	if (x->props.flags & XFRM_STATE_ESN)
-+		mlx5e_ipsec_set_iv_esn(skb, x, xo);
-+	else
-+		mlx5e_ipsec_set_iv(skb, xo);
- 	mlx5e_ipsec_set_state(priv, skb, x, xo, ipsec_st);
- 
- 	return true;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-index abdd67f5191d..a2cf05aee184 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-@@ -52,10 +52,6 @@ struct mlx5e_accel_tx_ipsec_state {
- 
- #ifdef CONFIG_MLX5_EN_IPSEC
- 
--void mlx5e_ipsec_set_iv_esn(struct sk_buff *skb, struct xfrm_state *x,
--			    struct xfrm_offload *xo);
--void mlx5e_ipsec_set_iv(struct sk_buff *skb, struct xfrm_state *x,
--			struct xfrm_offload *xo);
- bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
- 			       struct sk_buff *skb,
- 			       struct mlx5e_accel_tx_ipsec_state *ipsec_st);
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223001140.1940=
+787-1-manbing3@gmail.com?part=3D1
