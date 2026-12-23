@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985285;
-	b=GKK2RfkJqXsnLKxkhFwCfCAzr3JzI5aTGwxVDZiIiVgxPrOL6HaAxc1DDehJLN3kVw7V
-	 3ng/oZ8Rh1Rai8o9dCxprs4fMAC5I6ovhndNldmU3pS2oy+ndY9/gPFP6g1MImF9uFiAt
-	 pBR31yx7WqgG5p1xp7eHJHjHjiTwoaF6K2El0ZYcyb8fOi9oA+LELNAQmTcoCUAL0NW4c
-	 dpK4o7lCYMjZAqGtcsJRnsn3M2j9W/wUWWRZ0jGNePEFVpy+XvsjDvrXx5f6RqfLAMI0Q
-	 AJLKLq/Jwx6OgS4WYKkljkwqs9fmsmibD1HNg4io5j1Yt6TjtLm3Aq8Bw1GK6n4h+tQ==
+	t=1797985506;
+	b=uk747qNqssaOjk2EGzZoLNguxvzDTX+0IvyASw1au6/sTkx5VPxbzRyt/k+1cW6suCRG
+	 8GICJany2Q1YXPZsqIOeHzLASc0Y2mWqQ59ekr655GhB2a8vo8hyHOKSxAnWRGYFesTES
+	 DKtuh7duw2JAkzwm5POIvniadunUMJVYSvsr4WdzqoWi/mM5RCAD21eajVkRxHhHkfC8k
+	 +X0xKQf5WBc76S4rVbszN+PvnUHNkT+sWd3kgKSFQHz1cVV19BL7T+Wny44w2hj/+wwOP
+	 Erjvqd9oNbnYBV3yaR2+iO1c+JFCFaZcmq1tpfOW7xgKCK4z7Ot7VhU4Ak1xW5NogKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985285;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FypWg2pR5JgxXSQ2H33Tz3FCFlkqgsXzcrtHFNQIyZA=;
-	b=WJwanvwF1ukJqmPd4ilZKYDG+PbnN+2+Tj/SaMxCNIDD0T9Po2IFxGbrDPYktF4zL3Tq
-	 Qx11/OajRXrlujR9vDxENg/oe65nv1Q7IqdplftNK+cXp9idPzsyQ99Llefpt/aR6w6WT
-	 jmcezVhsH43HK2s25y1qhGjjNAjeWvChpB4bZLtJSWS5vjXYvSSuyg8ZyuqjjWK7K/6JT
-	 h7JEssDRxultlOFTsrEMylNIPYMkEruO7ikxU0tZ9CBbb4qpMZzKfYow+XdakE80L6JgU
-	 iBW55GAThoTVAAP8HCGvuzCfvPEey9HYpGLBDOZX5Y0Rk9Kxzysdf2cEeJ2X75ThvDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985506;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ikxXF+Qjo1JgpkX0/jsY2z3PY+mEorDkH1C22ztOY+Q=;
+	b=IONtYYF9LhMnfTbjg+NanDN4boiG8H4io7hS4y1//s4uA91DoaXL+IRxhKlS6eaAQ0la
+	 FOVVsD8cTVe719sPthz+T7xpDILitisSPO7GWRA4NuraXJYBqi3BWcGnsw4QWXwIaVPb1
+	 37Mr+3Z9GloiUtgMcyOdSgBr9QZSut2PzcEgv0kf3NlBTA6KleRBTlSMH/1TIQvg63K88
+	 cqszibZDh/B3Gb0MDiS1Q9wFdMjNuXEWracDt1Q2NqZ/cSrYmXr6gQHJi/gLGdKKUAOzd
+	 DgQmIFHHK2JfkaDduS5DBP215fMngqYZBdoZAlnEG4NfmdeihtAIiEWHdiMr7b6u5uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NZ35dM/1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8CMvuU7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58167606A31A
-	for <linux-rdma@vger.kernel.org>; Wed, 23 Dec 2026 00:21:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C50606A31A;
+	Wed, 23 Dec 2026 00:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ35dM/1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F911F000D9;
-	Wed, 23 Dec 2026 00:21:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8CMvuU7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64E0E1F000DA;
+	Wed, 23 Dec 2026 00:25:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797985285;
-	bh=FypWg2pR5JgxXSQ2H33Tz3FCFlkqgsXzcrtHFNQIyZA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NZ35dM/1J6Ea7uB20w8fdt4bvr1nGPwHhRrXvuhy28+1Nm54iHdnOQe7iRXBv9+z8
-	 RB7Fdm2/EZxxeDMab3qFkzjFd2M0JoRDM+prBoxx3myak/nReedoIC8n8BkqbcWD3i
-	 dTzTenJjEjv4jMiPYW0hz7cZSc8v+zE9vU41Osd4sS0WBdikgnmulrB1mXkY7thpLW
-	 S6oN59F65/NRzXgnNSEkiLoZaQXR6p/Fx7p8MU7zVCDJ0k0lnGe+NKXg71q6g1HR7l
-	 aOX0aS8pYKNolFf8w+TKLotc4fN+dVzD4MdchCJo8OrZNXkvxf4/ZPCM2vOvFHvpOk
-	 M7SrjniwCCRSw==
-Message-ID: <sashiko-outbox-285167@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3] net: annotate data-races around dev->flags
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eren Chou" <manbing3@gmail.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261223001140.1940787-1-manbing3@gmail.com>
-References: <20261223001140.1940787-1-manbing3@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797985506;
+	bh=ikxXF+Qjo1JgpkX0/jsY2z3PY+mEorDkH1C22ztOY+Q=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=A8CMvuU7c2hRoqkNv3oIsek6l8dX/3EPclWgehd3piq/zWsopktC5MC0ssgU1WfV5
+	 Tuc7k6Tai1j2yYUuUWhZJN6EsLwKH1VL3szOHT0tQRND/fXLzQejWpn2w+22kbFklv
+	 bHa8LpvMAP+i17yW333A1/Z+qznVfOlub3NPC+BHMoYhdCM17fqA7YVeEy3mVAxUT6
+	 aXQHVniYDOcLJLJYcrIPEuF9Y01JsemPT9PgesNl8LK0fshp7fdsawVCYWqbZVpvIj
+	 DsZWJY7pTjUD/KWh9Rgv+YT2/Y/oosFeos73WKHyKnsDV0VAFo3ZtMs/xI8K0SjmAQ
+	 pgh2NfK+WpzAA==
+Date: Tue, 22 Dec 2026 16:25:04 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Carolina Jubran <cjubran@nvidia.com>, Cosmin Ratiu
+ <cratiu@nvidia.com>, Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman
+ <gal@nvidia.com>, "Jiri Pirko" <jiri@nvidia.com>, Jiri Pirko
+ <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>, Leon Romanovsky
+ <leon@kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>, Randy Dunlap
+ <rdunlap@infradead.org>, Saeed Mahameed <saeedm@nvidia.com>, Shuah Khan
+ <skhan@linuxfoundation.org>, Simon Horman <horms@kernel.org>
+Subject: Re: [PATCH net V2 0/3] devlink: Shared devlink locking fixes
+Message-ID: <20261222162504.14528c6f@kernel.org>
+In-Reply-To: <20261218061616.2263829-1-tariqt@nvidia.com>
+References: <20261218061616.2263829-1-tariqt@nvidia.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,32 +67,16 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 00:21:24 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-> syzbot/KCSAN reported a data-race between __dev_open() and
-> is_eth_port_of_netdev_filter():
->=20
->   BUG: KCSAN: data-race in __dev_open / is_eth_port_of_netdev_filter
->=20
->   read-write to 0xffff8881178020b0 of 4 bytes by task 3644 on cpu 0:
->    __dev_open+0x354/0x550
->    __dev_change_flags+0x1c8/0x490
->    rtnl_configure_link+0x171/0x2a0
->    rtnl_newlink_create+0x219/0x4a0
->    rtnl_newlink+0x1255/0x1510
->    ...
->=20
->   read to 0xffff8881178020b0 of 4 bytes by task 12 on cpu 1:
->    is_eth_port_of_netdev_filter+0x8c/0x1b0
-> [ ... ]
->=20
-> Fixes: 238fdf48f2b5 ("IB/core: Add RoCE table bonding support")
-> Reported-by: syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dd74535df2e7569594384
-> Signed-off-by: Eren Chou <manbing3@gmail.com>
+On Fri, 18 Dec 2026 08:16:13 +0200 Tariq Toukan wrote:
+> This patches fix a design flaw in the cross device rate scheduling ([1])
+> which resulted in a deadlock on mlx5.
+> The first patch fixes the code, the 2nd patch the devlink shd docs.
+> The 3rd patch (mlx5) fixes an additional race due to inconsistent lock
+> usage caused by incorrect shd propagation.
 
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223001140.1940=
-787-1-manbing3@gmail.com?part=3D1
+no longer applies, please rebase & repost
+-- 
+pw-bot: cr
