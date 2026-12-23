@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025244;
-	b=5Is51Xs3s541sV7Nxz5fNtk1y8BXgVGDxkj+RZVzTpnXLLq2A4B4KZOlOYU8wU/k3f+i
-	 R2T6k4/8WHt4QHQn6fSJ6EWDmru68jmzTAT1SdkwlCsg7QzszAjfQCNd9lT3sQnwN2aJM
-	 r9Gcn/HxZsJ5+B+mDtmJtwWvVU9WT22c6Zhfba9fWZXVzdGdQc+JwxKcM5LgylDHlVos8
-	 UfH37qPKdfRjMHzG6uBTbHMPcWve7S7oMzCofTOy7oMQRyQ5pvpXqU9mcXJy4DRXiS1j1
-	 NYadHuDFY/uGf7gNYIMlQQroI1P7xsh2TiF3QPV1Mt0PhQb+39NjQq+QGq3Lp6fwAjA==
+	t=1798026255;
+	b=fu5zCea9SeTROamdI/H7/w+Ao9iMzA16z50kCJdl287zecn135Z4qRAS/H6ECC1c22OP
+	 YscE/UP+4FLse8h39EqWsbQwUt2uY6QOa0216z2bKrf87UYAWU0GsFvRCpCg6J1w7+BvZ
+	 LmID1flJPc+uHow3HAmCV4cj+YEY+by/lGg8T0kYiLsBcrgm/0pG9bEhuKwbm0beogrdL
+	 izKmwebiMQLYfbzWJxtmiv0clEJ3IzEw7kIt4r/JB2cN99O1q+EvJgaItzH54/YdF4KI0
+	 InpzHJSMrVQK2nj98/HjGZzMYg/zmZTvX4rnZHcxoJAmQ5VClBlkFEanUXrzIuNIPoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026255;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KoSy5DWOjmQNQb6/xOnjHAYYIVcLu1WTnDHOxrdJUWg=;
-	b=T90ah/1Ih6w11qxRzeTBdXgem+hCaqf1RI3eBXGUP3/1CfBWb6TIblnKMergMtDjbWgt
-	 fvBgmDbpdYMArWt5hcP1SRelgHv2BZEUlmDMvhHQwdQeQMQZ0zPpyCvrFp+9B395GvAJE
-	 x9EOu98nZTJ216OjqX5ySOFO54tVoz6UcVEylPG/TOSzMmhNm+XHPPXlriEOQrP9LnmsG
-	 TK2qR2mSntr3x7MZnm+JvJYNN7HY0QcYVn7uDNPswyVH4r37PB2yopWq/sN6DDCHFuYA2
-	 EGUizWH1ofgeWKTiAMP5mfu/Jxu3jqsSlbKLZ9jhYmKdHfD83pNKz96/TQc7NBZ7hfg==
+	bh=CIplbHPy0B0+CrKuxAZFPLHEI79YRRtCs1r3E2xpMNI=;
+	b=IHvXSTJnx8YAXklQtITPO/XQSq7D1W/DmozoiM49hn/5UjQ+sYfhfQOnb8lKam8q1f6Y
+	 D3dU3LCgajOny9ceFk8eBnzZALdqkYKU0zeOAN/Yq2tdKAlNBkYszGFDD/Tuy5vh1Jlpq
+	 4QASXo/4PGjNfnF+CGXawI+3PU6I+d+eO3m3ji9kUVpZfZRol24FGEKyC94SoO8xyn+QV
+	 r9TBcU+t8fmINNCzldULMEiwAI4JwteTPRIhRhAhVXXGet88XxlF+4vOPxPtFm4rCY460
+	 +Ip9KxyFH1KXAMqt2yBEvnUx1vrQ50Vim/h8SGiiToi3eRf8x7eGKShVb1iiU/qbJXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d1PFx/tK";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hW2jxGcY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F3C9606A31A;
-	Wed, 23 Dec 2026 11:27:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0958F606A31A
+	for <linux-rdma@vger.kernel.org>; Wed, 23 Dec 2026 11:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1PFx/tK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 477971F000D9;
-	Wed, 23 Dec 2026 11:27:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hW2jxGcY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0610E1F000D9;
+	Wed, 23 Dec 2026 11:44:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798025243;
-	bh=KoSy5DWOjmQNQb6/xOnjHAYYIVcLu1WTnDHOxrdJUWg=;
+	s=k20260515; t=1798026254;
+	bh=CIplbHPy0B0+CrKuxAZFPLHEI79YRRtCs1r3E2xpMNI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d1PFx/tK9V7+XAkD95kYWM1ioRYPpaWBDupUN65BbwiAPXgp5OZmTGxngN5Ob52mF
-	 wj3kzvFaoz4pPkXF/dK9OR0mun+EIUQmfZbcPTcUqLfUVWf7e5MnBwKnCTErAPKFxp
-	 QepZ23hDyHwrz6vHKocPBtmVDNrLf1g1KMNmBjKUMCKVyKx/eCSe5FwxMmeZ5rp+Df
-	 Qj3LrFV6oCGGFlRnoASx8gOn5bQWMZ+uBmMQnesG0pi1JfYYJR7hI0Kz2ju8qABCgz
-	 gG7jYtpgpolfSA67mi18OZneotsAPO2GUmzFb9kjWyOJfd5MhYgWjq2LwkiCqhW+69
-	 75yTXWNMzBWfw==
-Date: Wed, 23 Dec 2026 13:27:20 +0200
+	b=hW2jxGcYwCK9og+u7bjn4CUhcaOThH4ed1YRLUsAUVrV0fVtuCiClScl+ettldDqJ
+	 jSuCV00hlmnU924WGUKU7bSLEwM3vtQOVPVYX1LXjMUWbErY2iIKF82sWj4UlspscP
+	 9uNaIXcvl8cvGHEMoyNo3pakwPO1jc9NIHf9gImDWj+o000fj14foI58swaqg4WZhU
+	 9nGyUmarpunCsOJdcTfciWF7s1LyUqtdHtLkZjYv8mBgtQSoyEQv2/NPs/D2PUpdn0
+	 3OT23cuyutvAdQyF2pKDP/MottKQEC7TA6aE3jSReOvrx+ogzIWySRJ0Fa48vWar44
+	 V1wWPAU23oKIg==
+Date: Wed, 23 Dec 2026 13:44:10 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Bernard Metzler <bernard.metzler@linux.dev>,
-	Jason Gunthorpe <jgg@ziepe.ca>, linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH rdma-next 1/2] RDMA/siw: Skip zero-length SGEs in
- transmit work requests
-Message-ID: <20261223112720.GE119829@unreal>
-References: <20261222044323.48920-1-evanfengff@gmail.com>
+To: Cheng Xu <chengyou@linux.alibaba.com>
+Cc: jgg@ziepe.ca, davemadmaxxx@gmail.com, kaishen@linux.alibaba.com,
+	linux-rdma@vger.kernel.org
+Subject: Re: [PATCH for-next] RDMA/erdma: Request only the used PCI BARs
+Message-ID: <20261223114410.GF119829@unreal>
+References: <20261222061517.8246-1-chengyou@linux.alibaba.com>
+ <20261223082733.GB119829@unreal>
+ <7a8ef095-3008-4bc1-9a6c-3150d250ffcb@linux.alibaba.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,14 +60,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222044323.48920-1-evanfengff@gmail.com>
+In-Reply-To: <7a8ef095-3008-4bc1-9a6c-3150d250ffcb@linux.alibaba.com>
 
-On Mon, Dec 21, 2026 at 08:43:22PM -0800, Yifan Feng wrote:
-> siw_check_sgl_tx() leaves a zero-length SGE without a memory
-> reference, but siw_tx_hdt() still walks it and dereferences the
-> NULL pointer.
+On Wed, Dec 23, 2026 at 06:09:27PM +0800, Cheng Xu wrote:
+> 
+> 
+> On 12/23/26 4:27 PM, Leon Romanovsky wrote:
+> > On Tue, Dec 22, 2026 at 02:15:17PM +0800, Cheng Xu wrote:
+> >> The driver uses only BAR0 and BAR2. Request just these regions instead
+> >> of every memory BAR exposed by the device.
+> >>
+> >> The exact BAR-mask check is unnecessary for supported devices. It can
+> >> leave regions reserved when a request succeeds but the check fails.
+> >> Remove the check to eliminate that error path.
+> >>
+> >> Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
+> >> Reported-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+> >> Link: https://lore.kernel.org/r/20261220122132.4030-1-davemadmaxxx@gmail.com
+> >> Signed-off-by: Cheng Xu <chengyou@linux.alibaba.com>
+> >> ---
+> >> Note for reviewers:
+> >> A local Sashiko review pointed out that this patch could skip a required
+> >> BAR if it were an I/O BAR. The required BARs are always memory BARs on
+> >> supported eRDMA devices, so this case cannot occur in practice. I am
+> >> therefore submitting the patch without an additional check.
+> >>
+> >>  drivers/infiniband/hw/erdma/erdma_main.c | 6 ++----
+> >>  1 file changed, 2 insertions(+), 4 deletions(-)
+> >>
+> >> diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
+> >> index 49dd79e7fe51..c5dfb8109067 100644
+> >> --- a/drivers/infiniband/hw/erdma/erdma_main.c
+> >> +++ b/drivers/infiniband/hw/erdma/erdma_main.c
+> >> @@ -262,12 +262,10 @@ static int erdma_probe_dev(struct pci_dev *pdev)
+> >>  	pci_set_drvdata(pdev, dev);
+> >>  	dev->pdev = pdev;
+> >>  
+> >> -	bars = pci_select_bars(pdev, IORESOURCE_MEM);
+> >> +	bars = pci_select_bars(pdev, IORESOURCE_MEM) & ERDMA_BAR_MASK;
+> > 
+> > Why do you need "& ERDMA_BAR_MASK"?
+> > 
+> 
+> Hi Leon,
+> 
+> Sorry, my previous reply went to the mailing list only.
 
-IMHO, these zero-length SGEs should not be in the SGL in the first place.
-Why do we need them?
+No worries, I read ML :)
+
+> 
+> I added the mask to match pci_release_selected_regions(pdev,
+> ERDMA_BAR_MASK) in erdma_remove_dev().
+> 
+> In fact, we can drop ERDMA_BAR_MASK from both paths. I will do
+> that in v2.
 
 Thanks
+
+> 
+> Thanks,
+> Cheng Xu
+> 
+> > Thanks
+> 
+> 
