@@ -1,49 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019549;
-	b=loOUGKCEYZBlKw53iC9UNq9ttLP5ls4xgXLuh9Z6xPZdCsbOlu/1oKPU1l2/C5QqQR22
-	 vS3i15P3rXgoHdACIu5YiYtp7Q6lmG34+/B3twLI5jDd+hSQBo99x+hvxc8DJQ+9LBXLU
-	 G3ujZY2MWHjwkAGskDQSMEvwq/O+Mp28GV7p6xKNn2d9nS4LqQ/OAjM7x/xY5sY9EshmP
-	 /iU6jEAqZUtacMZzr1ROr9thOMwes3TcGApgaOBB3hRBx8DtUnLpOLNwaOkBDIGzd0ZRH
-	 ntwtGBzTa8eWuiLaRJR3At63k4v0RZWZH1/hJRGrIWNgJccvmosFuV8eXbt6uHo8WnA==
+	t=1798020571;
+	b=hKTRZQvN8AwXXZSE84ya4VKCo9aSb/Xgth3RDMFF1Ltj0/4qhqRFKhvV9h4oRp31/Cwy
+	 fTY7tic0r/VU0tEOHyN5URfa3lhpfrtvWYza3YUkWS5CbcdtxLBGqB2JY7QeO+8tO8vBj
+	 OLUz+dETg5TLgD1VoD+btSmwQvq83q5NfsttYiVHmbdhjfZmZnz9gL58VNa8tDwAlxxkc
+	 kLddKLWtjLcWBGs6/dJ2FEyomlZgUGXjHmJIFX9bgo3zHQM3goYByLfkfqHVDghCFeOFv
+	 JZxE+gARF8Fzb18Zzvb65W3UPko4kemsQDlYKrqwydh1e45bv3BUrfPZQ9jSeSRGciQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020571;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OguHi640XKnZ0uHpgKCle9tl9T7iHQYlwWul7NyDBAc=;
-	b=GGUez6Essz7bUib8c8oewfiFIN7/vzMVN8Avq0rlIzB6cLPlABE7ixBU/wNl8XKopelW
-	 R08pPJTORPtuH5sH1/fR9BEDQxagIlu5fkSROaBXxWAm4grorDoUW/qG0ejY5D4GGWyrc
-	 xddmDnWOFcYRJYgBY4gwLyxd3UdB7nSl1DJszrBMzvDnEoFPKPeOcb68DJ/tW89kTzamC
-	 S/yXZvcE0D+CCyhL6UCyBS7fOmuxusl1KGbT4NAf9rbTLOfBBJvydNv+UHXZJeU9Z5mLZ
-	 4G8PhAnFYwQW+XwxQbQSD0z78hMOvDAN9v8oqq2sf6/GKjghXTl3LFqkEz97n7RqG9A==
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GbMbrVHeoavp1gR3WxLi7OFHx/tT8m2dC9UqE28drNo=;
+	b=Mod/JOfhAd24r01s88cwlQeEvBSHjfBkVGHmd5hoUDpEyF5mcDkn3N1H1zMp9en39TS8
+	 Dyx6rso3MLlG2Wfkk0B81hhid7sTnBC7+ppD2v40nfqSUZDIIomMLcojLc1G7zd2s+7zG
+	 dNUVwgLVQgMeiVL8nQghV1NtBLJ9u6ZD+PHb/vFMCOQME3QcS0i10SD8UnngIuUEWFeZp
+	 t5gH9rsarqmFJwxaoNICio4MM5XUTBoPnYtoMYIOoQCVSzBFF5Xn+QyF0S0HzJEQkMlCI
+	 qMSYMxkmEktZApo75h3c6c4vSNP8jbSAlj9bnzhajx0y/Nq6r4RTWiG/Z29Ji6Ufu/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eN4DVdcW;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sj66d6Gv;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC546606A31A
-	for <linux-rdma@vger.kernel.org>; Wed, 23 Dec 2026 09:52:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC546606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C950D606A31A
+	for <linux-rdma@vger.kernel.org>; Wed, 23 Dec 2026 10:09:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C950D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eN4DVdcW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sj66d6Gv
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798019544; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=OguHi640XKnZ0uHpgKCle9tl9T7iHQYlwWul7NyDBAc=;
-	b=eN4DVdcWdenYRaoL0pb4qw/ViQPbUPU6Ts6//TS2a1OtQk46saECaDhJb/Q47a1MgkTdB9Rf/Dh4L++CD2isyJLsBplAfpt4AvHhWo72Lcw74eb1k79ZhyGTIuIkmEcWWCR7rbxAMpfM9OvrkeO7lZZViFUPrW5qaGuUq+Dn448=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R681e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=chengyou@linux.alibaba.com;NM=1;PH=DS;RN=1;SR=0;TI=SMTPD_---0XIFpnW3_1798019543;
-Received: from 30.220.104.166(mailfrom:chengyou@linux.alibaba.com fp:SMTPD_---0XIFpnW3_1798019543 cluster:ay36)
+	t=1798020568; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=GbMbrVHeoavp1gR3WxLi7OFHx/tT8m2dC9UqE28drNo=;
+	b=sj66d6Gv7p+B689NBnw0lyAAYkdhrd4dNNBpy6BgFsrK3eUU5eVUo4+VDWbVphvthILyWtiLVshGnizY+XSmV9fNcVRRVbr5D4flT+tqPI6RwKBs38p36lLaG71u4PdJG1LRhfNn5KJDLqMSKI22V+oH0xlxHPPRyJhyjsjlgdA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=chengyou@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XIFjScj_1798020567;
+Received: from 30.220.104.166(mailfrom:chengyou@linux.alibaba.com fp:SMTPD_---0XIFjScj_1798020567 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 17:52:24 +0800
-Message-ID: <afc4473c-9456-4b92-98b0-1e30e4578616@linux.alibaba.com>
-Date: Wed, 23 Dec 2026 17:52:23 +0800
+          Wed, 23 Dec 2026 18:09:27 +0800
+Message-ID: <7a8ef095-3008-4bc1-9a6c-3150d250ffcb@linux.alibaba.com>
+Date: Wed, 23 Dec 2026 18:09:27 +0800
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -55,7 +56,9 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH for-next] RDMA/erdma: Request only the used PCI BARs
-To: linux-rdma@vger.kernel.org
+To: Leon Romanovsky <leon@kernel.org>
+Cc: jgg@ziepe.ca, davemadmaxxx@gmail.com, kaishen@linux.alibaba.com,
+ linux-rdma@vger.kernel.org
 References: <20261222061517.8246-1-chengyou@linux.alibaba.com>
  <20261223082733.GB119829@unreal>
 Content-Language: en-US
@@ -104,6 +107,8 @@ On 12/23/26 4:27 PM, Leon Romanovsky wrote:
 > 
 
 Hi Leon,
+
+Sorry, my previous reply went to the mailing list only.
 
 I added the mask to match pci_release_selected_regions(pdev,
 ERDMA_BAR_MASK) in erdma_remove_dev().
