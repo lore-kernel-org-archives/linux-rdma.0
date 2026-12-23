@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985816;
-	b=u56dcuF4FkYW96MVvDg57fGh6o1PH0tPxEm0aT4zwTKqFJ9j0xDjniJJRHTjLnC8wjw2
-	 NBPuMoyawXb0hqXFjrdrRvstoRPcvKSlFyyAJwT9S9qJcE0SaYbnSJ6CEH19YKJgzcyOO
-	 XCl/X025T7FTD+mg4T5d2ONqUjMi4raJbCkI7AoIvUmhDZDVWKKvJHkSkPu1MXx9BYrFt
-	 YpWyq3PTje5mcs7d/H0sEavsVmtDfLha8SICplo669ni/lZJ2toOV4tbGx9cmNhnyLIWO
-	 O+1Irn0z/hytOaj1vRJt2Mjum/2G5Ju/Fc6D5E8QBensx/u/jHUk1IHWUCrB21MGN6A==
+	t=1797985824;
+	b=lfCzHEF0PGdm2tUm621coYjMOsjZx2b54A4ve3RwFIxmflTHeWePNxFZJI7xNDH00yt5
+	 aHzBY8uVCNHw7gy7MdiIxvT1Zm68xAnz1vQaYPcI2bn7S2y7igFpBhaBBdU/rxDwvQY4w
+	 BCFGYDhQ4gWQMBuP3RyM1yYIzwIGcoKQBnSPQmS9uW4yu8vFfzKI/WUS7GJVTxk3vPixc
+	 Pa3LGLpvE9e4AaArxaA4TAXK1v+Y4bJ0OY1HB7XdNI1XBGPss1H22Iqpk7qq4vSiKUStf
+	 ws94ZR9J8lc1nICki7bj/9juXwgFeQxF5DN8rV1WYs6fRa9V8D/A8pGudsnLydshx+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985824;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=y4/DHAGcD/ILYD78+ou6Qiyz3HiAolD3ap4jcVOeioE=;
-	b=qw69DqC8o5msiHF3OxKR3twun2LmCmW9trhF9T28drRhgZ8FD5HkWqHdzxOL1dk2EBBT
-	 0oeUNihUtqAUoVWnm7XZi0zTzVSTuH35HBE79/kQNnsAGWFuTtBlIxrlDqa4nXKpUSU2+
-	 cVpblktoIo92/GlelZYQhy0+I+i+Be5hAhKxWb0Z6TnItUiDf2QjVh3kf92yyZYXU2SMN
-	 JJj6eVZ3FI9oJvxqRbZYGih4M3P9gKIG83Oj4SM2pyxPVMfN3z1bWyVaJEH6TvvzetmX5
-	 M0KuJefGljaCiqxMiRAwcrNLqYCUVRiAIsZkKNmr/u577gDvz7Qu+W/5KYfsO+gS7vw==
+	bh=NbxP2hgXKFQbrmzbvKYQKVF6AV557Owsoi98Y+JcPx0=;
+	b=ZZkfimIe9MmA3GfNnrX4ydF+hvIUoaw7POwHZtWKv15zji35qLQeqK4ReF5J+2jJgQMr
+	 c9crDuvvduw8Imwz34xpJ/baoLwtUsaPTT1J1UUZCytIZxqrcFDHAq9/Ung4BH1AzFAK6
+	 srUj6ovFVWC6wWurR2RfWPg/2oYuOWJeTp+tV0Yc1xDxPw+eNuB402cv0n59vQ5zD5h9p
+	 my1QVDjtxuZ0oEr/Wr3JJjlbavZ17gF7t+kvyBFYMQmaJpBpu4v8zY0AOxmFgnjtPqwxn
+	 AhZDKtjLmbF8fyqFU+SqnBnm20I7xzEVakih2FkjqesbnQ5YdU/gtPJsVStSNQYCs1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/jwBrMC";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAhjGWf+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01C6606A334;
-	Wed, 23 Dec 2026 00:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B5E606A33B;
+	Wed, 23 Dec 2026 00:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/jwBrMC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4891F000DC;
-	Wed, 23 Dec 2026 00:30:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAhjGWf+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1F5E1F000D9;
+	Wed, 23 Dec 2026 00:30:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797985816;
-	bh=y4/DHAGcD/ILYD78+ou6Qiyz3HiAolD3ap4jcVOeioE=;
+	s=k20260515; t=1797985824;
+	bh=NbxP2hgXKFQbrmzbvKYQKVF6AV557Owsoi98Y+JcPx0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=K/jwBrMCTAGKO0z+3mo69dS51xJfv+lX81wVJ8fKH27JdD8cl0tNkHYZ1HDz88Dab
-	 uh21vFoAzBU/NjRmn4+qo3WtyYwao9xUrt6649JP3t6b2g7VKOb4Dap6Fy3MIDFJKs
-	 7bjFMeXpnYzT20GT0LlMk1nACjEC/JlkbXkygPGI/03cvc5XuQlRblCePhCXmLT7EC
-	 y/1mGFKSlK129U0zcyu/4OCZsPCRurLBikuBEhjfYOfNAugiFK7VDwaQEznuEsmNBr
-	 cb3fFVjQ90bHCJNMyow8GxkGstVuzdpwVij2pikFllqVfI9aiKH1mHG5BK8JHmUK/o
-	 /y5EgtvNWEVVA==
+	b=DAhjGWf+wFbK7r6LkKx5ba9SvGDse8JcHMMKLqKUwGn/vSdyTrkBaWkeFX/BbRWm6
+	 b55MVMdKmQL1eja5Bh+w6+QPQUf0u1klOdRdHORQUiSuerWgpVV/YYSONErLU4U9MU
+	 eaBThloPQZ3ZSNivDvFR+3+4kZmFCGeoKWjFwbZMoA4dcd2reLCQyEVAiWu6XAasej
+	 TFkxVWxMkIXUJnwlY1MH34rzklLwKQ3uApqft8Yffnyqxg4JPbNxaolzQNpvgSrONc
+	 sSoYKMmxqkAm55exE4fta0g+aPwTNxtsRRkTeCx/On/+sOU4uOVbNyRkc1xJs7SpPM
+	 ICJkl8H964Odg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB493808236;
-	Wed, 23 Dec 2026 00:30:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9DD83808236;
+	Wed, 23 Dec 2026 00:30:23 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
@@ -54,39 +54,40 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx5e: Fix promisc state when the promisc table
- creation fails
+Subject: Re: [PATCH net] net/mlx5e: save NIC TC table error before unlock
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179798581499.1371170.6619200225372149793.git-patchwork-notify@kernel.org>
-Date: Wed, 23 Dec 2026 00:30:14 +0000
-References: <20261221074249.3076978-1-tariqt@nvidia.com>
-In-Reply-To: <20261221074249.3076978-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, ayal@nvidia.com, cratiu@nvidia.com, gal@nvidia.com,
- leon@kernel.org, linux-rdma@vger.kernel.org, maorg@nvidia.com,
- mbloch@nvidia.com, moshe@nvidia.com, saeedm@nvidia.com
+ <179798582249.1371170.1617531346734834264.git-patchwork-notify@kernel.org>
+Date: Wed, 23 Dec 2026 00:30:22 +0000
+References: <20261220093510.183504-1-junlin_0118@163.com>
+In-Reply-To: <20261220093510.183504-1-junlin_0118@163.com>
+To: Junlin Li <junlin_0118@163.com>
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, stable@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Mon, 21 Dec 2026 09:42:49 +0200 you wrote:
-> When mlx5e_create_promisc_table() fails, mlx5e_fs_set_rx_mode_work()
-> clears enable_promisc, which is not used after that point, instead of
-> promisc_enabled. ea->promisc_enabled is then set although there is no
-> promisc table and rule, and the NIC vport context is updated to
-> promiscuous. As the promisc state is considered enabled, the table
-> creation is not retried on later RX mode updates.
+On Sun, 20 Dec 2026 17:35:10 +0800 you wrote:
+> mlx5e_add_offloaded_nic_rule() creates the NIC TC root table while
+> holding tc->t_lock. If creation fails, it drops the lock and then
+> reads tc->t again to form the error return. mlx5e_setup_tc() sets
+> unlocked_driver_cb, and tc_setup_cb_add() skips rtnl_lock() when
+> lockeddevcnt is zero, so flower replace can run concurrently. A
+> second add can replace the saved error pointer with a valid table,
+> and the failed caller then returns that table pointer as a rule
+> handle.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net/mlx5e: Fix promisc state when the promisc table creation fails
-    https://git.kernel.org/netdev/net/c/4bac3f0b62b2
+  - [net] net/mlx5e: save NIC TC table error before unlock
+    https://git.kernel.org/netdev/net/c/05077ba4d842
 
 You are awesome, thank you!
 -- 
