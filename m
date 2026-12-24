@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798125131;
-	b=5m3gEfE5gwuSUZ4iTrOVUMO+PqzfudV+erakyA59DS+Via2BnNKlFmcUapZNpMD08FQn
-	 mDvXfUq52o8eOqj+SC50hB3oAQtak2J+MejvR0BlObmoLHx7cUOpvym9C3Bgt6SamaOo0
-	 qqDxZnpfAUCTyZTylR1j24OhDOXK5hQkrdIBHhLgTYs+glwf5aJOeAMgyxRN/0XiLfX11
-	 hlkJW1UrPB09PoCYaU1dWTUOPkW7scH2VukMyND6LKrUb2uzgXgq2LuZl8HG1rDPFfs0D
-	 l7uKN62kQK+XRoWZpTDs9DcxyViIN24f+hZ7kvjqQ/UMqnACXsDsCUg0QwhzhIfcHGw==
+	t=1798125850;
+	b=0yDwQAJ1EV/g3mmQdkWhfbwIQfI+DoAkIwUJXcptCCXPmnMIUG+0S91MNLKha1T3Br73
+	 NHdZ7UCuPd10A9uLT8QB/rt6d3he/cMjzTGfjx9cflKsESG2u/BSJqMWZbp7mjUQxYaZ+
+	 q3+HKihj3WHHX4oWUSIZpmyO0szB7/UBoXwWCIjRz8lIHJegY0xq8qtfGOEa1k08Vhwk9
+	 CPF81d3PhY6bb8ZzvwFGG2mV4XbMggQtrjOC6EslzV5kFa2KbGqdxPsXxYoMPRJRKikUR
+	 5FBD66RzAsfKBgWBjc4cHeV+r6PbforXfrWxFl+w0AhtfwlsaU0dk4HljWG4BxCXsUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798125131;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ivetbSwBUgwgWzEmuvmrTkro8v2NMHcATSVRJfT3aAw=;
-	b=KyKoXw+0N85hRK6L/tp6ViSbin7Y99f46CyS2iSdzfuxeXbjFEYiGJb/9FidqLVPtNXz
-	 NyBWE5RUSLq65DLT7tXoboiYjlAmjzRQKJADGusEp1RcRCVD7FYVc+gbGVcKpOQXAt2on
-	 40yBBJy8TLjz74YHVjcVMQxlibLE0nrn9JvvFHdQilmdrysB8QHNkctGsRQmfePb5oema
-	 G3fKbke7RYbvxEDgwB3vo5MCAiA9Tz6sE2aPYEAGMB8x2a8zCbb7OVOGSJ2zmu2qd5Xac
-	 ZS1Fs6L9FT4D70lV7vJzeaWieQ9OXFqfTs6jbMg6K8a9HaY4BK+1/yR+oyQPT76vhqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798125850;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XD6bO2LCL+mwAjxkmlkFpTofE6AnIJgHxemrC3dAkCQ=;
+	b=FVFQAnWnF7Vfp67mNGS9XeBzluwJHevalSQtuiklW4A6pa3VhF6AA61YVya/M7mCqaxI
+	 Tj95zt86eks1/9cT/MKhOvw9ihyOwq3DIj8E4aLYET40tqBkGe6RAHi9I8Q67SgGAAR5V
+	 xEJihd4TONpTJzJjquCrLJGet1VqW3DnoSkhDwoOzL4Y4xZ6Q+o/zCz8Xpp2olyCSXBeY
+	 6srp/6H5ZO32uyvj4mD2gIp2IDvEplkPHZ84W8XwATIEPW+E++7AlQ+UMvMaeWE9UGkIr
+	 G4KqIUn8WcZYrd7clu4xhjXZlDTXQhinabksQxh8/gcdOBR84kNhV3CMvXL2DJ1iKkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=LVFksjmy;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pod3m+AY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 613EA606A33E;
-	Thu, 24 Dec 2026 15:12:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 613EA606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB32606A680
+	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 15:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=LVFksjmy
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=ivetbSwBUgwgWzEmuvmrTkro8v2NMHcATSVRJfT3aAw=; b=LVFksjmybsL16o02Z9Yh04Uslk
-	5D4ImqCpy8iIezE7TGT2ArCdvDbcn0cafOVARHznibY5mZxGf+VtL1/SNaNGs6pHVulBofXmVo/4V
-	hkGuGXAu+9VtC2jXGDuJkq/JrMWawLu1twNGPj0PrQi+cn7UCo3XW6CMWE8YoBsYYraQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xgkU7-006vRD-IN; Thu, 24 Dec 2026 16:12:03 +0100
-Date: Thu, 24 Dec 2026 16:12:03 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-Cc: netdev-bot+sinfo@kernel.org, "D. Wythe" <alibuda@linux.alibaba.com>,
-	Dust Li <dust.li@linux.alibaba.com>,
-	Sidraya Jayagond <sidraya@linux.ibm.com>,
-	Mahanta Jambigi <mjambigi@linux.ibm.com>,
-	linux-rdma <linux-rdma@vger.kernel.org>,
-	linux-s390 <linux-s390@vger.kernel.org>,
-	Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>, netdev <netdev@vger.kernel.org>,
-	linux-kernel <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
-Message-ID: <40aba824-b56a-44a8-a7ae-fe230e3853b3@lunn.ch>
-References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
- <179804542085.3287.8006338285816503365@kernel.org>
- <179804598243.14107.13184745656134319779@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pod3m+AY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEBFB1F000DA;
+	Thu, 24 Dec 2026 15:24:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798125850;
+	bh=XD6bO2LCL+mwAjxkmlkFpTofE6AnIJgHxemrC3dAkCQ=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Pod3m+AY0IsZntNVb2b3uA86kIqgU3L0pCh/l2HQx/8rjayX8CsYdaYlkSRGuhxt2
+	 22MyRxDTL2qV3eZYviDdd/cfsuwqerG7SXWzoeRDzqHzmhLj9vOOH6LtWnf5b+tTX/
+	 pfVlzKSC9qJxjuEo+I+zD5aftobYHkkoOL9Mm/XuT88iJ4eBb8c1LDLEFR4FlDcbXo
+	 npf/QRqkLdMJSmN4W3tiZSZJPudN4u5Pgz1pFcQUvVToTrzPixMaw5rHAjfZDjjIXX
+	 GYsePJp7g5n8wLxPo6HnAh9xv2ynQE0Yk7CVDR8pRVgIJlE9tLgJG0Mcn6qiNiTSXz
+	 Sap0QTL209+VA==
+Message-ID: <sashiko-outbox-287465@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v7] net/rds: fix FRMR use-after-free of the QP and
+ cm_id at shutdown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Piyus Kedia" <piyus@presceralabs.ai>, linux-rdma@vger.kernel.org
+In-Reply-To: <20261223152349.2630576-1-piyus@presceralabs.ai>
+References: <20261223152349.2630576-1-piyus@presceralabs.ai>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -70,31 +59,162 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179804598243.14107.13184745656134319779@mail.gmail.com>
+Date: Thu, 24 Dec 2026 15:24:09 +0000
 
-On Thu, Dec 24, 2026 at 01:13:02AM +0800, Ruofan Zhu wrote:
-> Hi,
-> 
-> Thanks for the note. The missing information:
-> 
-> - How it was discovered: found during a source-code audit of net/smc
->   (static review of smc_cdc_msg_validate() and link lifetime handling),
->   not from a production report or syzbot.
-> 
-> - Triggered or theoretical: triggered in a local QEMU/KVM guest on Linux
->   7.4.0-rc7 with KASAN enabled. A custom AF_SMC PoC establishes an SMC-R
->   connection with two links, uses a userspace tap relay to rewrite a
->   link1 TEST_LINK_V2 RoCEv2 packet into a CDC SEND with
->   failover_validation=1/seqno=1/token=2, and closes the victim socket.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] net/rds: NULL ic->i_send_cq deref in rds_ib_send_worker() on
+  shutdown timeout
+- [Medium] net/rds: unconditional cp_rdma_map_pending inc can starve
+  shutdown
+- [Low] net/rds: cp_rdma_map_pending false sharing and redundant
+  smp_mb()
+--
 
-The reason we ask if triggered/theoretical is to determine if it
-bothers anybody and should be submitted to net & stable, or in
-practice never happens and so should be for net-next.
+commit 950df8b77b41a12393dd2295dec085a088c69fc2
+Author: Piyus Kedia <piyus@presceralabs.ai>
 
-Yes, you have triggered it, but it seems like you needed excessive
-hacking, so it moves into theoretical territory. Do you see a way to
-trigger it in normal everyday usage?
+net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
 
-	Andrew
+This commit adds a cp_rdma_map_pending gate between __rds_rdma_map() and
+rds_ib_conn_path_shutdown() so connection teardown waits for in-flight
+FRMR registrations, and updates rds_ib_post_inv() to check fr_state before
+reading i_cm_id and to hold an extra i_fastreg_inuse_count across
+ib_post_send().
+
+Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
+
+[ ... ]
+
+> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> index a580a8c667ca8..d5cfe1c7e0fee 100644
+> --- a/net/rds/ib_cm.c
+> +++ b/net/rds/ib_cm.c
+> @@ -1132,6 +1132,19 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pat=
+h *cp)
+>  				ic->i_cm_id, err);
+>  		}
+> =20
+> +		/* The path is not up now, so no new RDMA map request will
+> +		 * use the QP.  Wait for the ones still using it; see
+> +		 * __rds_rdma_map().  Wait only after rdma_disconnect(): it
+> +		 * moves the QP to the error state, so their work requests
+> +		 * complete even if the send queue was stuck.  They complete
+> +		 * on the send CQ; kick its handler as the wait below does,
+> +		 * in case an event was missed.
+> +		 */
+> +		while (!wait_event_timeout(cp->cp_waitq,
+> +					   !atomic_read(&cp->cp_rdma_map_pending),
+> +					   msecs_to_jiffies(1000)))
+> +			queue_work(system_bh_wq, &ic->i_send_work);
+
+[Severity: High]
+Can this queue_work() call dereference a NULL ic->i_send_cq in
+rds_ib_send_worker()?
+
+rds_ib_conn_alloc() zero-initializes ic->i_send_cq to NULL and
+ic->i_cq_quiesce to 0.  If a first connect fails after
+rds_ib_conn_path_connect() sets ic->i_cm_id but before rds_ib_setup_qp()
+creates ic->i_send_cq, shutdown enters if (ic->i_cm_id) with both at 0.
+
+Because __rds_rdma_map() increments cp->cp_rdma_map_pending before
+checking cp_state, concurrent sendmsg() calls with RDS_CMSG_RDMA_MAP can
+keep it non-zero across the 1000 ms timeout.  rds_ib_send_worker() then
+runs, sees i_cq_quiesce =3D=3D 0, and dereferences NULL ic->i_send_cq.
+
+Guarding the queue_work() call with if (ic->i_send_cq) (or initializing
+i_cq_quiesce to 1 in rds_ib_conn_alloc()) would prevent this.
+
+[ ... ]
+
+> diff --git a/net/rds/rdma.c b/net/rds/rdma.c
+> index 71b57abb96c42..14d2cd6d1e6e8 100644
+> --- a/net/rds/rdma.c
+> +++ b/net/rds/rdma.c
+> @@ -288,6 +288,27 @@ static int __rds_rdma_map(struct rds_sock *rs, struc=
+t rds_get_mr_args *args,
+> =20
+>  		rdsdebug("RDS: trans_private nents is %u\n", nents);
+>  	}
+> +
+> +	/* get_mr() uses the connection's QP, and the connection shutdown
+> +	 * frees that QP.  The shutdown first marks the path down and then
+> +	 * waits until cp_rdma_map_pending is zero; see
+> +	 * rds_ib_conn_path_shutdown().  We do the reverse: count ourselves
+> +	 * first, then check that the path is up.  So either the shutdown
+> +	 * waits for us, or we see the path down and give up without
+> +	 * touching the QP.  An ODP mapping does not use the QP, so it needs
+> +	 * neither.
+> +	 */
+> +	if (cp && !need_odp) {
+> +		atomic_inc(&cp->cp_rdma_map_pending);
+> +		/* The count must be visible before we read the state. */
+> +		smp_mb__after_atomic();
+> +		/* Acquire: if the path is up, its QP is fully set up. */
+> +		if (atomic_read_acquire(&cp->cp_state) !=3D RDS_CONN_UP) {
+> +			trans_private =3D ERR_PTR(-ENODEV);
+> +			goto get_mr_done;
+> +		}
+> +	}
+> +
+>  	/* Obtain a transport specific MR. If this succeeds, the
+>  	 * s/g list is now owned by the MR.
+>  	 * Note that dma_map() implies that pending writes are
+> @@ -296,6 +317,11 @@ static int __rds_rdma_map(struct rds_sock *rs, struc=
+t rds_get_mr_args *args,
+>  		sg, nents, rs, &mr->r_key, cp ? cp->cp_conn : NULL,
+>  		args->vec.addr, args->vec.bytes,
+>  		need_odp ? ODP_ZEROBASED : ODP_NOT_NEEDED);
+> +get_mr_done:
+> +	if (cp && !need_odp &&
+> +	    atomic_dec_and_test(&cp->cp_rdma_map_pending) &&
+> +	    wq_has_sleeper(&cp->cp_waitq))
+> +		wake_up_all(&cp->cp_waitq);
+
+[Severity: Medium]
+Can this unconditional atomic_inc() on cp->cp_rdma_map_pending starve
+rds_ib_conn_path_shutdown()?
+
+When cp_state is RDS_CONN_DISCONNECTING, __rds_rdma_map() returns
+-ENODEV, which rds_cmsg_send() converts to -EAGAIN so userspace callers
+retry sendmsg() with RDS_CMSG_RDMA_MAP.
+
+Because every retry still increments cp->cp_rdma_map_pending and wakes
+cp->cp_waitq, concurrent senders sharing c_path[0] can keep shutdown
+from observing zero and stall teardown, reconnect, and IB device
+removal.
+
+A fast-path check of cp_state !=3D RDS_CONN_UP before the increment (or a
+one-way gate such as a biased atomic_inc_not_zero() or percpu_ref) would
+keep disconnecting retries out of cp_rdma_map_pending.
+
+> diff --git a/net/rds/rds.h b/net/rds/rds.h
+> index f476168c904c7..35cce56d88a39 100644
+> --- a/net/rds/rds.h
+> +++ b/net/rds/rds.h
+> @@ -119,6 +119,7 @@ struct rds_conn_path {
+> =20
+>  	struct workqueue_struct	*cp_wq;
+>  	atomic_t		cp_state;
+> +	atomic_t		cp_rdma_map_pending;
+>  	unsigned long		cp_send_gen;
+>  	unsigned long		cp_flags;
+>  	unsigned long		cp_reconnect_jiffies;
+
+[Severity: Low]
+Does placing cp_rdma_map_pending here introduce cacheline false sharing
+with hot TX/RX fields in struct rds_conn_path?
+
+On 64-bit builds, cp_rdma_map_pending shares a 64-byte cacheline with
+cp_retrans, cp_next_rx_seq, cp_send_gen, cp_transport_data, and
+cp_state.  Because all RDS/IB sockets to a peer share c_path[0], every
+non-ODP RDS_CMSG_RDMA_MAP bounces this line twice via atomic RMWs.
+
+Separately, both __rds_rdma_map() and rds_ib_post_inv() call
+wq_has_sleeper() right after atomic_dec_and_test(), adding a redundant
+smp_mb(); waitqueue_active() suffices after a value-returning atomic
+RMW, as rds_ib_sub_signaled() does.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223152349.2630=
+576-1-piyus@presceralabs.ai?part=3D1
