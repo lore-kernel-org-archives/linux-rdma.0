@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115220;
-	b=v0SJn5WITCKd21Bk/omnm3rkYvHA2umuJUtKAmm2FplLvQKgNrn9SxmM146F+IRPlHgR
-	 8++DGC+TJUOJvFZ4/m4lbM0YQp/xl4wkBT8HvCM/5XErx0T7+H6mNKo4+QH8jjbLNfLCy
-	 xKCxA3ndtQkybOAFDKm1DXohzhFhPlk1dJ10616CCcUvkSFR3fvep1JswqIUtRyw9/H7R
-	 osAOB7QwFOyFU5XsfyITIhrm3QBUhdlmQtJzO3qkmh5j6YUmqAo/xcv8iim224DJ1/M3C
-	 TV2CBJcawdxoU2XvvU8AhVbeJ39PeQ+HLhv7ontfWYCBJHXsZ6RbtLe/UrP1a12thPw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115220;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
-	b=cB8z1dbtwi2tDBk64l9c1LhMHurSnKFJLIsNVjudjzd2tvo3apP262AQJdwkR2CMupV3
-	 I3jVd4NbSd/eLW39g+PPk4IfF96/OR0E2BVeW6xE3Qsod+vXjwWvQPRilytbV+zNtbFPu
-	 DC+5i4Cr/UkIIEtM7YPoLo+G4tkS4+2saJPsfNkUHyPwuUZ3lObTsSB2pFH28/dIT4H7/
-	 dQ9TQNMK51pNz4nyvYb8sqwDPM68zJzB7UEGTsY9sSRlgnRJ1Z/t/o9erxuFZQq1nNEpP
-	 xdI+PBu2mWwW4GbJLsMNrrk1Zsf1a0UsQEdD61054I2/QA7aVuuI66Cu1Uei3y+Argg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798116638;
+	b=r4cBpVamcnEbV+NVKINgx1qB77TcnGAVsg7HrXU016pmQvJ4yyVdzSKXb8QAwN+FfSG4
+	 zE48LD6o6qVQAklp2+omqjG8wdf7wHLmrTgUbYF/Qj8Azq/0AGYjF9taZk7OtBN0Pcss0
+	 h1mvv1MoDLhXg+agc0KWMbWwvWisv2MkoqR8FCCCUqMjyO2Wy3id9TtOqf/Ota5Q+1itl
+	 JXnjbKI69IFCnI5/HRjZsjL3I96wGwIJSxBg4OKPsccH98gRXp3EZhze7lu6Nt0Viw4eb
+	 97zSZoXF3vzSHnuL0TtecHJ9te3DzC1NJ65H8ft0lzSSc11kSIes0cFXTZg4yx3GsXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116638;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GhztGYbLd9XuRoTtKDtDENlofIUbvkWsK3AnOLBjGac=;
+	b=UkDSyxYUjYlg7kwJIszy0cLBpaAPZs8xkIInhdXPZ4dIk3dIfkq3oC58UA3CJCdh+pAI
+	 SBD20dUmcZSxfCdLwCfDN08qZb5GmfhPK4UNoyoSJpjHO1UBYgQTvfEkXNLd6dTdmhiqY
+	 7DeQVbImsygNHdj8jvtE1Vp0IWalO1gc+5ClZSUAV9oD6QrQ3xVMrcJMi007jjCZdhZXK
+	 jM9GBx6e84sERsAzva+whI2Nx39RLOVpGTIMzK0GSYy23qFhFnPQ2v+byN/0Vv4CuLim5
+	 81D9rAY37o9zl2hRzHL7qL+m1g3PyxU9L0gsdmj5MQGDFtFASO4cILWrhfm61PS3HHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6k11mN8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC16606A31A;
-	Thu, 24 Dec 2026 12:27:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E614606A32A;
+	Thu, 24 Dec 2026 12:50:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E101F000D9;
-	Thu, 24 Dec 2026 12:26:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6k11mN8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798116637;
+	b=2g9CJOry/br84rfKoZEXJXkHhD1pdFDVUFuIY7zw5cqP3VXjfJUD7V8WTVkQ7ThadsZ0
+	 ZaHCrk5LwwZs7ifaanCsb+PTFZ75GL++UlQD45Vns6JaCI89FO5HbB8Q86+X8OBHp8X5e
+	 UTzKSS48hMaCBFvW6OjXzt98/J3ub7YN4dJbu66dZpaRGO3tXf7QXT8MidI/PvkgetXfN
+	 CXg3pc/rc49xLuXJQVoRl7v8eybCheA2bCpbZ2u28NtXl8KP/Z67ywwUVHlXmjV/2Ivk7
+	 cwRqzfUqA6of60hl9V2V32IBUV7yX207i/SVajlJ3glvWw6Qgd1JnuL6CnPQaHoAJWw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798116637;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GhztGYbLd9XuRoTtKDtDENlofIUbvkWsK3AnOLBjGac=;
+	b=ekvSGlu8jOqLJNM00NEErb4zgHyhZbKYV3GRdf1mxNd5jrdkjFCMHeIbOuPOqD0kvW4P
+	 cfXPK9S8aCKVFnyMSzV2gUVnevZUsHKRFC3xOhu4BQhjenflpdgQhyqSLwND2fRjC+lcL
+	 ioVcLvaozrPAIqtOPnOkJvnFaa775K8RKgf8+YHzZULgijJA7Rviz5OXddfMUSBs/O4XZ
+	 STUu6Y9YBSbrylw4+etqr0S0SCBTqZmqR/XqJSUUkpwdQe5W038oGIsVd0uCGy83hCfau
+	 EvEPwj+eshrvWQdj2ir4EITyf2jFlgoP+zFCg6mg29ngiXVSol3y90eUktd/roCPqWg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 250941F000DA;
+	Thu, 24 Dec 2026 12:50:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115219;
-	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ULMZ8n0wuALaTPgLlojtBjnq4arzFFHIVwdoqXgW8iLjjOhmZCKXHTGy4+QSELDN3
-	 +Lrg7HA+eb17SJFJJ8RWGnbXsV4M3mA/e8ChcSxFAkZHqKY1gSvBI18V3N4Bu0dhbn
-	 Ne7UlDXm1NNfe0AUplYX2lbre8Os94+LEYX5giqmC4IXed015wSccc5CzZlf3Xelf3
-	 LFIfcmI3BgFIz2Kv6a+EA3mGE+0eCfJDND8oPbK/MNlP41JJY189XhbFudxuPDphbc
-	 HEL2be2lv+kXdq4gUbrSGXChv9mNii3iWvQUhwjL1guDTCC2Gdn99YF8MWyFgFpzog
-	 z75YzpO2vNorQ==
-Subject:
- Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device reset
-From: netdev-bot+sashiko@kernel.org
-To: sahilchandna@linux.microsoft.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com, horms@kernel.org,
- ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
- mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
- schakrabarti@linux.microsoft.com, leitao@debian.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org
-Date: Thu, 24 Dec 2026 12:26:58 +0000
-Message-ID: <179811521840.179043.1554590915872103767@kernel.org>
-In-Reply-To: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798116637;
+	bh=GhztGYbLd9XuRoTtKDtDENlofIUbvkWsK3AnOLBjGac=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=V6k11mN8oGE94yI3EzlyLHE0SXWlwHz6L4G0X0rV+SAKF31YRRrHTjUW8oaB+vlwL
+	 fQStsViXsjTTbgKpI8wnpgcJHDEn0+BheHmtaHHVJcsxfXJvAkmSE/1Gb6QMVIIL8J
+	 c3tGM8RecQPlu/HCAVuUhOwL/R8crPbUpIQgpoX7XmkDQmhQ3cFyPyeg2s9pN3CiVU
+	 muyQDfP+tmhJ9T9wObqdco/7Mj+7fIFupUurdwt6psv+gSt0FXsa0D2MjCmC6X0yDw
+	 htnLRXYv81T1O+EVqe3S20LHpji6VW0TXXLwv/40Zvz7GQMpIVDCZUbNyGlQmDpfOj
+	 sp6WPfRgxABDg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A064857531;
+	Thu, 24 Dec 2026 12:50:36 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Thu, 24 Dec 2026 12:50:31 +0000
+Subject: [PATCH rdma-next 1/2] RDMA/siw: Complete the interrupted message,
+ not the rejected header
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -69,131 +83,97 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-siw-reject-hdr-v1-1-98df58bda6af@jamessawyer.co.uk>
+References: <20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk>
+In-Reply-To: <20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk>
+To: Bernard Metzler <bernard.metzler@linux.dev>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798116635; l=2797;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=5BZcWFPxHzE+D6x/a7l54wzu/sJnPoT15pgvTaImyl8=;
+ b=DNr/YkBsowjK6Vsa0O44p4/nFwBHW5CGCCLujwfNcpSsXsRu33ix4ubQgtlqQZ1gIA4FaDPHY
+ FYmwP73jsOPBaiCDEDFR+PQCFfOEcZ4LVIRlL0/0WqoAQAvtIQPS7h2
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+When siw_get_hdr() rejects a header while a message with more DDP
+segments is unfinished, siw_tcp_rx_data() calls siw_rdmap_complete() to
+complete that message in error. siw_rdmap_complete() takes the WQE from
+qp->rx_fpdu, which still belongs to the unfinished message, but the
+opcode from srx->hdr, which already holds the rejected header.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+A peer can answer an RDMA READ with a first segment without the LAST
+flag, then send a header with opcode SEND and a bad DDP version. The
+READ is then completed through siw_rqe_complete() and its ORQ entry
+stays valid, so siw_sq_flush() completes the same READ again.
 
-- [Medium] mana_drain_tx_cqs()
-  (drivers/net/ethernet/microsoft/mana/mana_en.c) computes `timeout =…
-- [Medium] The patch cuts the TX drain deadline from 120 s to a single 5
-  s window shared by all queues (MANA_TX_DRAIN_TIMEOUT).
+With nvmet-rdma, nvmet_rdma_read_data_done() then runs twice for one
+request. The Connect command data is fetched with a READ, so the peer
+does not need to be an allowed host:
 
---
+  WARNING: drivers/nvme/target/rdma.c:766 at nvmet_rdma_read_data_done+0xc3/0x2a0
+  BUG: KASAN: slab-use-after-free in rdma_rw_ctx_destroy+0x93/0x160
+  BUG: KASAN: double-free in rdma_rw_ctx_destroy+0xf5/0x160
 
-net: mana: Avoid waiting on dead HWC after device reset
+Use srx->rdmap_op, which is only set together with qp->rx_fpdu.
 
-This patch replaces the sleep-based TX drain in mana_dealloc_queues() with
-synchronous TX CQ polling under one shared 5 second deadline. If sends are
-still outstanding after that, the device is reset. A successful reset marks
-the HWC dead, so mana_hwc_send_request() fails fast and mana_fence_rqs()
-and the SHM teardown handshake are skipped.
+The READ is now left to the ORQ flush if the header is rejected after
+its first segment. Drop the reference to the sink memory in that case,
+since nothing else does.
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 735c771a2fb15..9ab441b653089 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+Tested with a raw iWARP peer and nvmet-rdma under KASAN: the reports are
+gone and complete READs still work.
 
-[ ... ]
+This issue was found and the fix written with AI assistance (Claude).
 
-> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
->  	return 0;
->  }
->  
-> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
+Fixes: 8b6a361b8c48 ("rdma/siw: receive path")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+ drivers/infiniband/sw/siw/siw_qp_rx.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-[Severity: Medium]
-Is 5 seconds long enough for a healthy but throttled device to complete
-the sends it already has queued?
-
-The commit message says:
-
-  The 5 seconds is not based on a hardware limit: in testing under
-  load, the outstanding completions had all arrived within about
-  100 ms.
-
-When this deadline expires, mana_dealloc_queues() calls
-mana_gd_dev_reset(). That does a function level reset via pcie_flr(),
-and on success hwc_dead is set.
-
-The driver supports a bandwidth clamp down to 100 Mbps through
-mana_shaper_set()->mana_set_bw_clamp(). Also, mana_start_xmit() leaves
-XDP frames out of BQL (cb->xdp). So an SQ can fill up to tx_queue_size,
-which can be as large as MAX_TX_BUFFERS_PER_QUEUE (16384).
-
-As an example, 16384 frames of 1500 bytes is about 24 MB per queue. At
-12.5 MB/s, a few such queues need well over 5 seconds to drain.
-
-In that case, could a normal ifdown, ethtool -L/-G or MTU change on a
-throttled port reset the whole PCI function? Every vPort and mana_ib
-user on that function would lose its hardware state. Later HWC commands
-would also fail fast until the HWC is recreated.
-
-This depends on the device delaying TX completions to match the clamp,
-which can't be confirmed from the driver source. The previous 120 second
-deadline made this case much less likely.
-
-> +#define MANA_TX_DRAIN_POLL_MS	300U
-> +
-> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
-> +			     struct hw_channel_context *hwc)
-> +{
-> +	unsigned long timeout = jiffies + MANA_TX_DRAIN_TIMEOUT;
-> +	unsigned int delay_ms = 1;
-> +	struct mana_cq *tx_cq;
-> +	struct mana_txq *txq;
-> +	int i, pending = 0;
-> +
-> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
-
-[Severity: Medium]
-Can this loop return 0 without polling the CQs even once?
-
-pending starts at 0, and the deadline is checked before the first pass.
-The task could be preempted, or the guest vCPU stalled (for example
-during host servicing), for more than 5 seconds between computing
-timeout and the first time_before_eq() check. In that case the loop
-body never runs and mana_drain_tx_cqs() returns 0.
-
-mana_dealloc_queues() then treats this as "all sends completed":
-
-    pending = mana_drain_tx_cqs(apc, hwc);
-
-    if (pending && !READ_ONCE(hwc->hwc_dead)) {
-
-As a result, mana_gd_dev_reset() is skipped and hwc_dead is not set.
-The loop that follows still unmaps and frees every SKB on
-txq->pending_skbs and forces pending_sends to 0.
-
-If the device really is stuck here, its TX buffers get unmapped without
-a reset and without any check that the device is idle. The later
-teardown commands, starting with mana_disable_vport_rx(), then wait the
-full hwc_timeout with RTNL held.
-
-The old code checked atomic_read(&txq->pending_sends) again after its
-wait loop, whether or not the timeout had expired. Would a do/while, or
-computing the return value from pending_sends after the loop, close
-this gap?
-
-> +		if (pending) {
-
-[ ... ]
-
-> +		if (!pending)
-> +			break;
-> +	}
-> +
-> +	return pending;
-> +}
-
-[ ... ]
+diff --git a/drivers/infiniband/sw/siw/siw_qp_rx.c b/drivers/infiniband/sw/siw/siw_qp_rx.c
+index 92110132ee56..d4a680322471 100644
+--- a/drivers/infiniband/sw/siw/siw_qp_rx.c
++++ b/drivers/infiniband/sw/siw/siw_qp_rx.c
+@@ -1233,7 +1233,8 @@ static int siw_rdmap_complete(struct siw_qp *qp, int error)
+ 	struct siw_rx_stream *srx = &qp->rx_stream;
+ 	struct siw_wqe *wqe = rx_wqe(qp->rx_fpdu);
+ 	enum siw_wc_status wc_status = wqe->wc_status;
+-	u8 opcode = __rdmap_get_opcode(&srx->hdr.ctrl);
++	/* srx->hdr may already hold a rejected header of the next message */
++	u8 opcode = srx->rdmap_op;
+ 	int rv = 0;
+ 
+ 	switch (opcode) {
+@@ -1284,9 +1285,11 @@ static int siw_rdmap_complete(struct siw_qp *qp, int error)
+ 
+ 		if (error != 0) {
+ 			if ((srx->state == SIW_GET_HDR &&
+-			     qp->rx_fpdu->first_ddp_seg) || error == -ENODATA)
++			     qp->rx_fpdu->first_ddp_seg) || error == -ENODATA) {
+ 				/* possible RREQ in ORQ left untouched */
++				siw_wqe_put_mem(wqe, SIW_OP_READ);
+ 				break;
++			}
+ 
+ 			if (wc_status == SIW_WC_SUCCESS)
+ 				wc_status = SIW_WC_GENERAL_ERR;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221092651.1743799-1-sahilchandna%40linux.microsoft.com
+2.98.0
+
+
