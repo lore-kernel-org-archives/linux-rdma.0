@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798093977;
-	b=w0GINLKtDAjJ1PvnFC2oLrJaHPxsNerD63pTajcbQrtbVEumX/1bLYNE8QYuzpqwl5VB
-	 w003oOZRtIxlxP8Y/aUOL+bwzscsfDVAGtU6PWU636syzPSjzuhKlNiaayDb7yPe3JuZH
-	 kzBw4YNQnHTam/A/IIwqvrnkXZmoQtFoe4r77wycyyuZpf+J/Up5fHOrduA1B1UFbp3/w
-	 iG//j2e6qOmDVHeijK/J98G8RUr1RVK3oqL+v0vxdA3QWaICnZsXzXdn+jZVaexGA99HM
-	 pFDaju0cbeMDaxz+DRvho/zaxdbKGxhRuWFlxXChNkq0tyS8wvWmWzRU6OIsaH0bSjQ==
+	t=1798093974;
+	b=W8xq4Hfi8kxY0+hdT7Sb/GTAreQBZJ+ElDlN7pUDQ7b1d0Gii0H+BVv7kik1hNz6flZx
+	 6mTZF/0KXyVa8Bd5OSI3xCEjMskwLQvgeOmekDkjppOVcf21OQV60nBgnKPDAIwAy9jG2
+	 qd+lSTvEQrDNk1FPanqSrg6+kSMSBBpE+lfc2tPonHo7hFcDVa52/FHMn5oI08PpTR8XC
+	 REM327jFEH7cyz6dprOmdNLwT5jtCP1k4R99K+CRVakB4CUbMBLmMBEfMM0FvfiTxtxta
+	 NAUlG9Hez+V6e5K4z9slek8wCwpqul729fo951xsSPp0IwHSJPBtQs9wEwt5ibXnLqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093974;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=ajhSdbTWrN+t3fRP14ok6Ayyw/OZLfG4787PWnXvly4=;
-	b=E3tJndHjn6bpk2iOkmLfEXCcPBtbF0MkHwZqpHghtxx2qPzhRxYYCHCXCtaJTvLLDxnP
-	 tZoij7tjuGHttLuVs2Ly4KFHMmdKZk6JUfONQelue+sj6w4swXdpaoI6lTesdseoT5y/C
-	 VkoDhuFE9+Czv1ArnhnMqci+cnRUVVBoCr11zDnK4oauEVJ0cn6ux1hnBcbc5u/QK4hpo
-	 ktWlxS66WQiHm41g5rLEeMg8oI9qR0pGytHR3hWs3hiV95T1Gwc8fCbf6HKPmjEyQi8tT
-	 EqgrOrdFsb1cXfM95BRpndrbzXufUBZHJMFeRJ9dw7ixMVz8qd6jIRTdPM8OYd08XiQ==
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IXk+uGIecthJlGtcHGxkFnX9chPcCyOdaqqxM0WlXRA=;
+	b=4iLfkN1pi8v3F8l6uQBnbbsMjc/wRHRBLExaabMlAqcobhwq37fNtU1IDKTHVCd6PNY3
+	 Obyvt7CO3KpNfSEfndy31L1Kz2qBbsfN2ybiBW5K3BsQsULMTfz8d+DCL5UdICsYEp8z7
+	 He+e2kKs4Ueyw5CK9ANWFx1F9hA48AUOi0c9j1AS7SKF6FP2IRQTls1licVTsl/tGfFrD
+	 5IW0xnSJB0n1x5nAaEkQ46u1Mqwi9gETUkNUaPG+mVnJPx5BuNM7ioBggdkW97gzL+ONt
+	 Hrw51K8Ghga59wGMw8oL6rEfYQ+mkT1ktYSiJKDYAU50Dmqs2NyKDGIyhVyAprKctKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iDCAXYBq;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1nJFcCA;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992E5606A339
-	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 06:32:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 992E5606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E374E606A337
+	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 06:32:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E374E606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iDCAXYBq
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3617088c88.1
-        for <linux-rdma@vger.kernel.org>; Wed, 23 Dec 2026 22:32:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1nJFcCA
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso4613593eec.0
+        for <linux-rdma@vger.kernel.org>; Wed, 23 Dec 2026 22:32:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798093977; x=1798698777; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ajhSdbTWrN+t3fRP14ok6Ayyw/OZLfG4787PWnXvly4=;
-        b=iDCAXYBqdl67diCfMMpkHOHuHyaZnBZGU3R8Z82RGugQqgmkSy2KOOCNQ12YH+js2H
-         n1j2xwGylku3yu93Y/NkmI/Fr3JxQWBfOBEDnPp4cOBmMuIQ77dF6MUYwGlkEj5fWRRU
-         VPfcOBBG5v4dtWkq1j8Vw/Oir0kj+FFe1F7FQj9dyIjIX5M77+fi0zdzSdLtn70f2eEe
-         3DyMre12G1afew+tTWNDA3HfhB8tcqAV8ttjRvJzl5m3/EOUdPfYKVNdIJhiwSvbooxb
-         6m/ULy6DA8YcbB/rRi16J3KuDP3yoCLMYhwHFR7XBDeJD+lNZCDFlIT5a/eRmI4Obgif
-         2HvA==
+        d=gmail.com; s=20260707; t=1798093973; x=1798698773; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IXk+uGIecthJlGtcHGxkFnX9chPcCyOdaqqxM0WlXRA=;
+        b=Y1nJFcCAtj5X7yoonuKcUhct8wnaERoc2bfl6WwbKMBKThCYn/2IYCb8NAzNzvKDEi
+         95Wx28qE5hUyditWOUX9sovoYqgvsDpP3Ha04+Ammw1YSfZQjlcbpyzTTo+DQlbgmesf
+         OYxS65DWwi5wmkA0uX/04FbhXgdSxqPj8OUwcdfprSjV68/p4f3esbAVtWWo8i5UhSgm
+         6kPrzswtHG0mDdEDKquC3njgH7I2CFZ/hVaZrZP5jJT1BfZo1J1EHrH7FThFibRKLhAj
+         cMlmVvNYyhwFiFUkD44jet4azh+1SAHUjK8le+IgeMnN3KHR3ttAPUt/KdvKqCn85QHY
+         2jOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798093977; x=1798698777;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ajhSdbTWrN+t3fRP14ok6Ayyw/OZLfG4787PWnXvly4=;
-        b=l21T9Hg3IoNl7BAisT+dSAtM1EKYOu75tlHFccrUmSOghgFVT8VUMJw4bllf1DP9Ft
-         X/STDLFAA18XVNIR0bDAqmzQ56Taam3gVtYDx6ca5+RzwvzA7sjdyqM1OMQL1mJF7GKP
-         XJzdtZHlcQ2dCYh73EGLsnD8Vb0X7vnMQ0FfI3lqebgsnUJdkb24a0htLKGa5zS1+yRV
-         wF35UrT++5h0rz6B4eQmuXTT26azpgGXj7wZ2w+gQhGuZ9FPvdcfTazsEZ78u9VVWSGz
-         Po4WkC2QV8kRP0lPtNwpL5qVK2HV2XHeiukZLOId/iQEcXxNW2k5BK4BEdrRAk8b7XNt
-         iXXg==
-X-Forwarded-Encrypted: i=1; AL+hErH4bQUE/Gq/Exeb5uY5yG2rv3fcyOY/zHo8BBLdEH8cjAAsN/9UtsioTqLUYBRa3YNPClrjN9Xq7wom@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkB6rmrHuM+Wr3rfqldpP4N772eP7dli4UxJAkRbhNBH0XMc85
-	PS9RzLc5UTv6P6lNqkt3c6m8IJbKreBmyPeKJUQWuAKZy2h/AHuYNNquY/NEGd6AEjrXs7H2
-X-Gm-Gg: AZFdTZd/gWvb0Y2qGldd/3uVjwEAc7qImn4u/ePK8UJwS8z4/EWt1n7xFSlmNnQ72sT
-	tbbXNuM/RCbJaWPlf1oBEZgZaTsxvIZywAqBlhhuePlzYV9KKAF2ByeUjh2ngD5hpegtk7pEtch
-	PZJoirxFG6yooWAYBgmQpnOwqYhRZYlPSY58fnp5PKRL6Tw61D5lvsG4wAzdvru9VS7yq+X5+pT
-	LYO3M5hwR7h1lZC4M1dN0rfCqD1VkntLOBLu733iMrTQDoAt8pwzh3FD1A8d3UPbBUzE+vejMEu
-	G1+p2dbm2FDnNeR0jVAOKUndQtP/PyUb5y4DUU5ppRathTP5FBDKEZzfYIBH5Ge7aQQdTSeZYTe
-	EYuGNCZkjHXA9kMHNU2+r9vtdUwDLzLqPfGbu23f78Czeo8m8A9cyy6oT+z+hrHjedpC61gALnV
-	FZHF0yszt8v+1rlRkHDG/Yxrj4PhDb+i8UzOtgQjco0RhdzgS6zBLMqt0n2nX0h03YKG53ZBt85
-	jSJqod2cWKcRAS1PNqexm7nJSSZwSjxdVsGX/1YVZ0Ff/jQyXML81ZY0ewIZxE8nGi6h4Dfj6w1
-	WTjG+SAlklK748D5INHCeAhnIGWYTeAoFqN9EtZTqSqwFW12P4ac9CUPdyXDJJGFEhq7AKK+AUq
-	VhZvos29T/bADYtExFAd0C7OF+iCSE5mlH5n1VUaoMuG73cdEAZDKr2l+YbkLD7UjX7V9EGwIzO
-	1KpwIw+5Q=
-X-Received: by 2002:a05:7023:c9e2:20b0:1a7:7160:ffc8 with SMTP id a92af1059eb24-1c9b6883eedmr7124144c88.10.1798093976706;
-        Wed, 23 Dec 2026 22:32:56 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm37302386c88.2.2026.12.23.22.32.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:32:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798093973; x=1798698773;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IXk+uGIecthJlGtcHGxkFnX9chPcCyOdaqqxM0WlXRA=;
+        b=qBjXrIF7k4emNVYcH7Eg2PXee3weuwQaDIG/8MOKvzhyvtAid3Yc18LsO2P5Zufsoy
+         yc9GhksJNhoeiXdpWCvN8aQc+RFddSyX/cy1H/I7MzcZUEJAJDHJKy/BXctf5O0ULaLC
+         SSRRX0eqzjQEEqii4F8ukL/p8APljwlyVHvkFCWyVJb3UwJdLaMghhdCAXQTv2TFBuPz
+         UY9/iC751ZCyxblmaI8MyUTfvRA81xzwWewbh41JSlJNsG/3o2of0dxeOG7QUIOaUMPV
+         QoSnMtfz4+GyGfmm+Jo1Q8a0Xym5BtU/jXEi6wG+Yipjq8jT6mophmTUyi+NQfHaG5lI
+         ZU3A==
+X-Forwarded-Encrypted: i=1; AL+hErH/rzaothgo+Rje28Y8zDPUcF3Kp7JRO62/LuBA/ytbNtNJXu/CweWa8jeHyuBDuvhHYg7a6e6cCUaA@vger.kernel.org
+X-Gm-Message-State: AB4q+uFp7V3MvnBs9EwsSL4CL7wi0PGhk8A2BZZdjV/3gX5Vn4earuWo
+	6sPT2AZ6RkvsxX8xJStVv1rvzhCBPHY0mKTYPRN1O8FC8d3N5UrlejYB
+X-Gm-Gg: AZFdTZdQg+SkPfRRylpXfMl4O+7S7xRsOHOSzjrSw+u478hz/7EcUihSDnhpTIj6Q60
+	dqvGMFn8/06OjJYrrfn/AIu9PCMDxy/9Ea+H8esJ6b4pL+oVcK0Kz8SoR2rZxz5YQEW+IxYsmaJ
+	YjmWHc3DQWZfg2jxw1Dcgemma3Ar6mqFyAD60hrVHc5SR1bZioCoQxK5k127kwQegTj9J08mT0e
+	817Lv+kuLzK17KN/mxv6clLKdU1XLMAIGEWfhuN0N++LKDyjhEmQiXVY1LTuADENYPgYnMsnXgs
+	uVkLxw7DJf0qiHihRkpG5l1IisnjwGmi7hUrBVlCg/qRtImziiLw5yBWW0DLAnPEhrbvaNitKeH
+	AuOGn3YPmoniBPPwhUpXz8cJrNp3oK2iH18s6NHdYkRMz+MNHSDKY03dtSauLjf5Obg0L97iQAi
+	SMHHlZPn7yA0ydrlpWP2b66pbhyTX1PhC0+zUvGwBIciam/mqDx7CwgGEW2w7AEqXpLq16qZohw
+	0IgMAxhaUhwWvfseyWClgbgBG+f3fm8CTkR7E7Lt+hqW/Jpn3Y2grleXTTdusHQdj7iSZ7IErof
+	ObLgk40cbYFiCY2aIQCERX+T/QMPNVy8Khhk8y2Xi2EpYJPnA6IZ9U9rcuwhwUztnWtb/d97e2q
+	5MwCA6HRpo6auHyw=
+X-Received: by 2002:a05:7301:9f04:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38b180cde9amr11390254eec.1.1798093972717;
+        Wed, 23 Dec 2026 22:32:52 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm48641854eec.14.2026.12.23.22.32.50
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 22:32:52 -0800 (PST)
 From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
 X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: D. Wythe <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>,
- Sidraya Jayagond <sidraya@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
- Wen Gu <guwen@linux.alibaba.com>, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
-In-Reply-To: <20261224055825.5963-2-mjambigi@linux.ibm.com>
-References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
- <20261224055825.5963-2-mjambigi@linux.ibm.com>
-Date: Thu, 24 Dec 2026 14:32:53 +0800
-Message-ID: <179809397342.21664.6694236168616383509@alibaba-inc.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+To: "D . Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org
+Cc: Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] net/smc: update link references in smc_cdc_msg_validate()
+Date: Thu, 24 Dec 2026 14:32:48 +0800
+Message-ID: <20261224063248.21666-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -106,70 +103,147 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Mahanta,
+smc_cdc_msg_validate() overwrites conn->lnk directly when a
+failover-validation CDC arrives with diff < 0 (meaning the peer's
+sequence number is ahead of conn->local_rx_ctrl.seqno, i.e., we missed
+CDC messages). This bypasses the per-link connection count and link
+reference held by the connection, leaving the old link with a leaked
+reference/count and the new link missing both, so the new link can be
+freed while conn->lnk still points to it and later QP completions
+dereference the freed link.
 
-Thanks for the detailed review and for catching both concurrency issues.
+Use smc_switch_link_and_count() under conn->send_lock when switching
+conn->lnk to a different usable link, and serialize all link-reference
+ownership hazards around smc_cdc_msg_validate():
 
-On Thu, Dec 24, 2026 at 11:28:26AM +0530, Mahanta Jambigi wrote:
-> Nit: the received sequence number is not stale. diff < 0 means the
-> peer's seqno is ahead of ours, i.e. we missed CDC messages.
+- Guard against SMC_INIT (and SMC_CLOSED) via
+  smp_load_acquire(&smc->sk.sk_state), pairing with the
+  smp_store_release() transitions to SMC_ACTIVE in smc_connect_rdma()
+  and smc_listen_out_connected(). This ensures smc_conn_create() has
+  taken the connection's link reference and initialized abort_work, and
+  client handshake's unlocked smc_switch_link_and_count() has completed,
+  before smc_cdc_msg_validate() can switch conn->lnk or queue
+  abort_work.
+- Keep read_lock_bh(&lgr->conns_lock) held in smc_cdc_rx_handler()
+  across smc_cdc_msg_validate() (queuing abort_work only after unlock,
+  with sock_hold() taken beforehand). Since smc_conn_free() cannot put
+  conn->lnk until smc_lgr_unregister_conn() has acquired
+  write_lock_bh(&lgr->conns_lock), erased conn from lgr->conns_all, and
+  decremented conn->lnk->conn_cnt, this prevents concurrent
+  smc_conn_free() or smc_conn_kill() from double-putting conn->lnk or
+  miscounting conn_cnt. Nesting conn->send_lock under lgr->conns_lock
+  matches the existing lock order in smc_switch_conns().
+- Check and set conn->out_of_sync under conn->send_lock to serialize
+  concurrent failover-validation RX tasklets across links, and verify
+  smc_link_usable(link) before switching conn->lnk.
 
-Agreed, fixed the commit description in v2.
+Fixes: 20c9398d3309 ("net/smc: Resolve the race between SMC-R link access and clear")
 
-> Please add a Fixes tag. The ref imbalance comes from 20c9398d3309
-> ("net/smc: Resolve the race between SMC-R link access and clear"),
-> which added the per-connection link ref/put, not from b286a0651e44.
-> And since this is a fix, please target net.
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+---
+v1 -> v2:
+- Fix commit description (diff < 0 means missed CDC messages, not stale).
+- Target net tree and add Fixes: 20c9398d3309.
+- Skip SMC_INIT (and SMC_CLOSED) via smp_load_acquire(&smc->sk.sk_state)
+  so smc_cdc_msg_validate() never runs before smc_conn_create() takes
+  the link reference / initializes abort_work or during client handshake
+  link reassignment.
+- Hold read_lock_bh(&lgr->conns_lock) across smc_cdc_msg_validate() to
+  serialize against concurrent smc_lgr_unregister_conn() / smc_conn_free(),
+  queue abort_work after unlock, check conn->out_of_sync under send_lock,
+  and verify smc_link_usable(link) before switching.
 
-Added Fixes: 20c9398d3309 ("net/smc: Resolve the race between SMC-R link
-access and clear") and targeted [PATCH net v2].
+ net/smc/smc_cdc.c | 51 +++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 36 insertions(+), 15 deletions(-)
 
-> smc_lgr_register_conn() publishes the alert token before
-> smc_conn_create() takes the link reference. A failover-validation CDC
-> arriving in that window reaches this path with the socket still in
-> SMC_INIT, and the smcr_link_put() drops a reference the connection does
-> not own. smc_switch_conns() skips SMC_INIT connections for the same
-> reason. Please guard this path too, or take the link reference before
-> the token becomes visible.
+diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+index 32d6d03..057eb3c 100644
+--- a/net/smc/smc_cdc.c
++++ b/net/smc/smc_cdc.c
+@@ -305,26 +305,41 @@ static void smc_cdc_handle_urg_data_arrival(struct smc_sock *smc,
+ 	sk_send_sigurg(&smc->sk);
+ }
+ 
+-static void smc_cdc_msg_validate(struct smc_sock *smc, struct smc_cdc_msg *cdc,
++/* Caller must hold read_lock_bh(&lgr->conns_lock) */
++static bool smc_cdc_msg_validate(struct smc_sock *smc, struct smc_cdc_msg *cdc,
+ 				 struct smc_link *link)
+ {
+ 	struct smc_connection *conn = &smc->conn;
+ 	u16 recv_seq = ntohs(cdc->seqno);
++	u8 state;
+ 	s16 diff;
+ 
++	/* Skip connections still in handshake (where link ref, final link
++	 * assignment, and abort_work may not be settled) or already closed.
++	 */
++	state = smp_load_acquire(&smc->sk.sk_state);
++	if (state == SMC_INIT || state == SMC_CLOSED)
++		return false;
++
+ 	/* check that seqnum was seen before */
+ 	diff = conn->local_rx_ctrl.seqno - recv_seq;
+-	if (diff < 0) { /* diff larger than 0x7fff */
+-		/* drop connection */
+-		conn->out_of_sync = 1;	/* prevent any further receives */
+-		spin_lock_bh(&conn->send_lock);
+-		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
+-		conn->lnk = link;
++	if (diff >= 0)
++		return false;
++
++	/* drop connection */
++	spin_lock_bh(&conn->send_lock);
++	if (conn->out_of_sync) {
+ 		spin_unlock_bh(&conn->send_lock);
+-		sock_hold(&smc->sk); /* sock_put in abort_work */
+-		if (!queue_work(smc_close_wq, &conn->abort_work))
+-			sock_put(&smc->sk);
++		return false;
+ 	}
++	/* prevent any further receives */
++	WRITE_ONCE(conn->out_of_sync, 1);
++	conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
++	if (conn->lnk != link && smc_link_usable(link))
++		smc_switch_link_and_count(conn, link);
++	spin_unlock_bh(&conn->send_lock);
++
++	return true;
+ }
+ 
+ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
+@@ -483,18 +498,24 @@ static void smc_cdc_rx_handler(struct ib_wc *wc, void *buf)
+ 	lgr = smc_get_lgr(link);
+ 	read_lock_bh(&lgr->conns_lock);
+ 	conn = smc_lgr_find_conn(ntohl(cdc->token), lgr);
+-	if (!conn || conn->out_of_sync) {
++	if (!conn || READ_ONCE(conn->out_of_sync)) {
+ 		read_unlock_bh(&lgr->conns_lock);
+ 		return;
+ 	}
+ 	smc = container_of(conn, struct smc_sock, conn);
++	if (cdc->prod_flags.failover_validation) {
++		bool abort = smc_cdc_msg_validate(smc, cdc, link);
++
++		if (abort)
++			sock_hold(&smc->sk); /* sock_put in abort_work */
++		read_unlock_bh(&lgr->conns_lock);
++		if (abort && !queue_work(smc_close_wq, &conn->abort_work))
++			sock_put(&smc->sk);
++		return;
++	}
+ 	sock_hold(&smc->sk);
+ 	read_unlock_bh(&lgr->conns_lock);
+ 
+-	if (cdc->prod_flags.failover_validation) {
+-		smc_cdc_msg_validate(smc, cdc, link);
+-		goto out;
+-	}
+ 	if (smc_cdc_before(ntohs(cdc->seqno),
+ 			   conn->local_rx_ctrl.seqno))
+ 		/* received seqno is old */
+-- 
+2.50.1 (Apple Git-155)
 
-Good catch. In v2, smc_cdc_msg_validate() checks the socket state with
-smp_load_acquire(&smc->sk.sk_state) and skips SMC_INIT (and SMC_CLOSED),
-pairing with smp_store_release(&sk->sk_state, SMC_ACTIVE) at the end of
-handshake in smc_connect_rdma() and smc_listen_out_connected(). Guarding
-SMC_INIT directly also avoids racing with smc_conn_create() before
-abort_work is initialized and with smc_connect_rdma()'s unlocked
-smc_switch_link_and_count() during client handshake.
-
-> Also, the RX handler only holds a socket reference after the lookup. A
-> concurrent smc_conn_free() can drop the connection's link reference
-> between the lookup and smc_cdc_msg_validate(), making this a double
-> put. What serializes these?
-
-Nothing serialized them in v1 -- that was a real race with both
-smc_conn_free() and an earlier smc_conn_kill() unregistering the
-connection and decrementing conn_cnt.
-
-In v2, smc_cdc_rx_handler() keeps read_lock_bh(&lgr->conns_lock) held
-across smc_cdc_msg_validate(), and queues conn->abort_work only after
-dropping conns_lock (taking sock_hold() before unlock when aborting).
-Because smc_conn_free() cannot reach smcr_link_put(conn->lnk) until
-smc_lgr_unregister_conn() has acquired write_lock_bh(&lgr->conns_lock),
-erased conn from lgr->conns_all, and decremented conn->lnk->conn_cnt:
-- if the RX handler wins conns_lock, unregister blocks until
-  smc_cdc_msg_validate() finishes switching conn->lnk, and then
-  unregister/free drop conn_cnt and the link reference on the new link;
-- if unregister wins conns_lock, smc_lgr_find_conn() returns NULL and
-  smc_cdc_msg_validate() is not called.
-
-Inside smc_cdc_msg_validate(), conn->send_lock nests under
-lgr->conns_lock (the same lock order already used by smc_switch_conns()),
-serializing conn->lnk and conn->out_of_sync updates against
-smc_switch_conns(), TX paths, and concurrent RX tasklets on other links,
-and smc_link_usable(link) prevents switching onto a link that has already
-become inactive.
-
-I have just posted [PATCH net v2] with these fixes.
-
-Best regards,
-Ruofan
