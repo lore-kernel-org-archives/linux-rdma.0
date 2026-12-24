@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798135873;
-	b=d/l+eO2helnAWdRGKIY4Nx063QFx935g0Lgs/Jp25hYe50EYeKvD5BQAP81oWAZMNHqV
-	 cK0F2BG0BUuojujwgg30L0rM90IGIm1YQqkonbF1lS+Dxo79xTId4A/ZGuCRlReTjoMvm
-	 NBxVYPwBxjDP3WcCQ2zn0OCyLCYuhEqrRYA4ftZdRoNi/uOYdhfpzurZoD/I3Cdcb5hH1
-	 KBZ4kdfFPS7V6eRACP9bDEWBahqD1YU9JhAdC61k0SuVaF5WaVRyIazVxGV95iSgkZbFf
-	 0kxO1LkTT/UmPNhp1l8Fr66GWXE7Vg+suJmKEn9lAcEgpVsOp3ge63d080gXgpxxDTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135873;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798136202;
+	b=Rm0IB8k3K/bwpidwOAFjd5j/wjz6ZO8j2bzYwxeP/drbMH6d79syHq7KftZKi3o9I76p
+	 3caD+djywneoO0/VhZc4ysC6i5TnLtcehAVqAhjkny4VelwctgtEMwoR92wFGEMnOPCz9
+	 OXfHr1wkz3VNforRJ8StFUIJA6D95nU9rrJqvhlkAK8VtI881fqXhcV+MzR9HTFiFfOcy
+	 hjS4NFbXnW8R0Hibv8C9yCy2HACYHToOXXwHvX4ymX+JvpviNmmI2AGuXt2IAj4HSB447
+	 Kjp8ydzXI587GED8/m3yoAOuk1flg/nd/JzYnZD0+t3SAREDehr9cyzNg2yR/D6fUfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798136202;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-	b=OL9APIEphNmKwSeOpJkOjSoolg6EP0BS9An1AW7NDqxnh2I+1S80rxW8FW9WI74txpRk
-	 LJ2y1KF0X3r7hUe5T0Be0kB3Fo5A7poEvjk6uy6OkVy2OHaTm6YOjYtebZIVYZmFafNpj
-	 cTg8Em3+ZgVPwsnOliZwerTNz3+hou6vy4Oofkx97L/MfY8JSlKvu8R0/780aYI2bGS5a
-	 KsGDtKbpNTJigfab5MfHuNP1j5I/QnljBEEn6Xhjy2jwhRjV1Bmu4BtqHrX7TRHoSVx3E
-	 csJQElaWL+gWHjNiOfHN5k8e4MXJcleVuCbTUJUiBe+5bFvqkJs6R8suNKFC2mjbGLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iL7nv848;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TLOxQS6fYYZNgFqyQsdrA8Ta0jgKQ4Ovy/CgW7y1I7s=;
+	b=O20X0rkUZkAGiobr/rn2HLGHSpxWo7ml+PMpaFnZ5Yjkfexr8VGuC8ckG/e+ZNwLXlIh
+	 5u2/zgRs2yINke79Hfs1B2TwztyXnDIv+dMe5ZJQghCouSNQM+h/oqfO26z/1FxxhatRb
+	 xHXfUxaDeXbakPrCopxbxpySKYFtDniGqYv2KnfWXdgt7sgp9gOOHOyZwaUv0vFKvjDCl
+	 nBsiBz8e1TPa4cFOuXLpbdBTZzHSqfiGlBg+escQW+JMI1qdO/xGle65lMPARDzdg5FQg
+	 g3xj2hAZCoM2bYsJLwQoor6lWmrW5cPNGxLv+fU/x9MBaUJ+Yqp4q2RJIPvjARXFL4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tasoulas.net;
+	spf=none smtp.mailfrom=tasoulas.net;
+	dkim=pass header.d=tasoulas-net.20260707.gappssmtp.com header.i=@tasoulas-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=d9FJDpDL;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF8BF606A321
-	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 18:11:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF8BF606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA21606A31A
+	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 18:16:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCA21606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tasoulas.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tasoulas.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iL7nv848
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b92f9a2d8dso12798327b3.1
-        for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 10:11:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798135872; cv=none;
-        d=google.com; s=arc-20260327;
-        b=leyqd2kmu6xSV7T9LTqB7rypAM/9XCxDZF4rNTPD0FHmX1npOB+3vk2Mor/qKaHzqe
-         H88pWBsdWrKRFuYt3PLRGgHYhHmIzjOUHO32aj0sQsRp1X2d6sUFaoNJZ3OM9O3+o0jp
-         oKIikDtcJFCtLDR5BQUSwQtgOG9PeH6e3HJzC0SEuyucqwvY6ZM0/5QPQ2yM2X+QVFeJ
-         BLbNPyiRQK6vGx0ugF3gfbtL8UaBldQvpC1ZHI8iNqlQMEkGefHSo0c+ngQ5ITcldaY2
-         WHXmbj/C7M7cYcg64UJC5AoYH+M125eop2W1IyOeFUS/jN7KC+1JnW3schWai30O8/mJ
-         G1ZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-        fh=udbc/kROUGUXdzIHmzu626/sGrBT11WNxU11YbWJsEI=;
-        b=TMxpIXiizKmk4ynJni7b4Wo/qRLU7dVarX2nIShSjOH63iS0RCHLaNixo22E4/wom7
-         gC+lAI7XPO2H3Lcwrt6miBM/8Wqn2qsGvOOLYmhmCDmLSw/q1h7cU7JYGXGe2k5D/wM0
-         fZHf4vUDOP4Dk4EJnIoV4tH/QjGpaLTFovF8BMdbpqw1AB5NpeUuiPoZMSbkUZ3JnmTJ
-         jsrFDPtIaoGaKRj52xdCCoqrWKKn+1P5S3mqce1D8xLVQyE8zE26htb0vAtub/w0siW/
-         zhfwV5aiApOJuCnK97sIBF5VgpU52zAMwIYgGp96S72wJ/HUroiAgTw3DeIfdkuQ6+1o
-         CF8g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=tasoulas-net.20260707.gappssmtp.com header.i=@tasoulas-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=d9FJDpDL
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so1905557f8f.0
+        for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 10:16:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798135872; x=1798740672; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-        b=iL7nv848tueVXtia8tjMAJmSYGP4hgAN/HwTVUa95Q663L4Ber/ph6fecsneuxiM3Z
-         OtXWEEUOMTFcOwMkpU7sN350in98CuQQb0nv66TgKbKfTTneTPac1bCIzIc1Tz5uIOAh
-         m3Qys/vaBXBIc6UQUVbNBMStbQ0eV+FexANd2/bl6B/bjecin8nkH5gYLyPxvFtNe8bA
-         rY4gosiqxXDaUIMqu/aYu2QzEAZuVYd6mkI3lrGIP1qK3AHZqHhWmJJ7DEk6gTpr3whK
-         PQYwo2HYjL5grb/9zd71/qNRw7f9YvSl9vzGM+okuN+wOC+zhWNO9evzIFS1aTEWSohU
-         nA8Q==
+        d=tasoulas-net.20260707.gappssmtp.com; s=20260707; t=1798136200; x=1798741000; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TLOxQS6fYYZNgFqyQsdrA8Ta0jgKQ4Ovy/CgW7y1I7s=;
+        b=d9FJDpDLXYTSzD/2GWernvrr0L5rwcTxq9ejSHHgdLhIv9wZv3ljrxvNoD8tFrBpOZ
+         vjyFnli1lgm8JgVwCVMxPxWZ+oTp9OIpZxwjRmi5IfEETZz+Z8N8rdbpPU6JZWIRepPO
+         KQbs30vsYcNAuMImiinCPBhtkiXewXBzGUPQdA9jYjvt9J5mQqDI3SgeN4FFafJvqYCw
+         vpQRUPC+182xeI+BWdtxVpfbBlg+XrFOXNiUnGpa/sAKwpIek66cxvrq4AOM2JJZ1Zvx
+         bbj55hL4CCBFh7IVhgGa26yIo/0gbGyxZ+YF+/ahct+fbgxIuVluZWScz1+9YiBwP9n4
+         MPeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798135872; x=1798740672;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e59a9hQKdEfV8+sn+PQPxfzkfNVYc65ZAsiWHRmuMgk=;
-        b=CMawSmtmllSWWdxVsOgQwMq5hiIFpwpyq04VloXTSPp1sh54sq9botkq7NYAV7oXbs
-         5Ntr0eLbJg2PbWfGRgZv1igPRdiD1g4peP8zIPF33/xSR88ktAMj1cqxchHr5gEP87Km
-         F7md9mgZlgmIpmjl9Xod8PB4ZGHz3GGiCh82jE2bypngkqA1S6jEvpLRXki34B3t5Azp
-         DLxvPvNNlErFp5na9ypyeAvgMxfU/czduzDK1xYb4qwQVGNI8eTerTHESSagd3fywlVy
-         gxFE+5qPidCfSi2l5a2+u/RsQTl+1lBK+/liUjE5a9R9YzBP43GA7QQL2LcCrf0buEca
-         WZCw==
-X-Forwarded-Encrypted: i=1; AL+hErGgXil5OCIlTwwxKwCfjIYhPf8zs7rXcP0RadS4cJsbGjNAZ6Xs25SSg2lMqa/00pvt334JwnJE8msS@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwXYtWKcEgYpXI58EotIyR2HyhnyWx+4oDSosT5fxjxTAoEh21
-	onJ0CpZHvEN6us0lcT5JGBfzI4S55LgwH7GNs+2ucZfwYDbAxBiShkUWQL9S9e5wwYhYEptuvuf
-	EbkL6bJhe6rUX+kuyyqmzmgBTYKaLA1E=
-X-Gm-Gg: AZFdTZcThwz2iyeLlWC/6tb46+/TNWS4v4vM3/xcuXEjCpV2o6nAq9OeBy+Irg84P1+
-	0H1mGk8yjD4QTeQVpljOfDI/9PNjIFhC47fX+VNnwe55qiwHUO/Q4wkCnyIyxpGJs4L1+94Mzn2
-	039SGuK6NyYa8dsevOLLV5QOkvbTztp/oMLnBpYkz4qG9pwaei/uFlUfKzAagzUm2fNrbaDJu8Z
-	LLzJi4BGkgT9tUtmH3oKi5pGQ+sp8yiBmJ4pNin5i0qG/+pALJ/ebZcL65vosWNDwlRTVXIz5te
-	73wwxMEWsyasIkRtaVlFWlXs79Vxx+RWdiwdsadjN6bc59NtYtS3LfO0k74G31NIhkTi/nzfAUn
-	l/9syxdWWKyiagJzuJKikLsEwIW72YOwZzJglzpUAU+0+7rxlPOfXcG18/HI4zsTGVPjDx6eSEM
-	MUYTyFO7K6qxuWK00=
-X-Received: by 2002:a05:690c:3349:b0:8b9:cc9:eb1f with SMTP id
- 00721157ae682-8b911a7829dmr37110537b3.28.1798135871788; Thu, 24 Dec 2026
- 10:11:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798136200; x=1798741000;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TLOxQS6fYYZNgFqyQsdrA8Ta0jgKQ4Ovy/CgW7y1I7s=;
+        b=daKoaNWmiclUFgvr8SxZwZY9gax+7vLjv3K5tIqPNILTDZG/oQnSBVQ0D7cvyn/oAf
+         WzeobKzpWnntbYmv50hMenDV/r8OVp2BFMIH+HR7Quglc+c66Xcz8a0H9/NVnx6Nc1s0
+         seZhCzcVIdqjDxrC7VsXBZjP/YfgIZL5EBzXU7tMyuVDFBWEWIFFHnifqLLWaTdlXkax
+         NXROKdWh+mX75VB+ineQu9vi8Ok33+UJHZdIY5gDT8+2Rd+uQz/k23MYPydgol1Ctn01
+         0VOq73NoojsFu6YvwVRKU4BG5X2vom5/u4p3Ox56sDoWG2/b9N+mR142/tdUlQFeuQzR
+         I7Rw==
+X-Forwarded-Encrypted: i=1; AL+hErGL+1EPZD62tFRF1ye/osudAaigLlxmI2mWz6liDcTUcfu52WdNKO6MMJZjnG88Z2rMyVid8oqZUyi4@vger.kernel.org
+X-Gm-Message-State: AB4q+uHoNjBf/hS3fRefuonJ3DzIpFMJsoII3pRpaRXmLaLSjsbZW7NY
+	+A4RFnHeyufaZVGuCI5de9zfEDoPmfqmqVP+4ZhniSrfofaec26HFP/Q51U23qIwEOJ9nDM5pPv
+	NcXv5
+X-Gm-Gg: AZFdTZfxR4Rci809F6kK/asUMSZrw6AlhIyn6K7ml2vAC5Fgu9tbSZ58HSiw09PjzPT
+	IOcqoGAyykHqWwXbK7z8tdqq099gzdzAI+p6jv/MtLHomZmCwiv58/ihkYg7MRWALXiw+aII5xf
+	Az9AKXBvY/FIkZT6stbCxEXAHKxPPFUmMfYh5aZ4Xz8kJIlDJWPdHmmEWa+1/c7g/P2riM9RwTE
+	+YSDl8DV06K8grADFgQg6bVCIUxH9taE/09hHf4n6+b/kdzZhT7wg5B9YgzXnHTlWGkW/cMIWm9
+	MEE6O2zcvuyWzriXMx7p9jI9k1GE5wvdhqJEvcjugBUp/Izpexj+u4XxIm4Wh2ncKaaJviQ/TLk
+	YkqZB+erPBjcUSgM+8UjHlBUbNdiU59MzNCVE5u64+btJd3bW03XZGRhAO1ljYMfSCGiK0A9lWy
+	APfbHH2vKntVcmyub9W0o72Mn9cwoIwBm/K+QRRU1riVbmTHFoSaH9etYJlzKlXnJSnUKF4gOKL
+	rVIFRH0bzfqldgwQLO2uK2/uyuAcWx4gGS+WoRBjY9lmkY412A/C1jB0IU2shFbdTb+4KSnmi2m
+	RyF/bWfWVPjyAcLCJ0M75UIzhhz4vjSVik/wRHT5K6Ogn6Uqtk8eHm1Qm8WI1eZcmGkVxiM7RUZ
+	UoDjY
+X-Received: by 2002:a05:6000:41de:b0:4ef:21d8:f24b with SMTP id ffacd0b85a97d-4effb7a2484mr18731034f8f.3.1798136199098;
+        Thu, 24 Dec 2026 10:16:39 -0800 (PST)
+Received: from [10.10.100.5] (adsl-36.79.107.38.tellas.gr. [79.107.38.36])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm38693000f8f.57.2026.12.24.10.16.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 10:16:38 -0800 (PST)
+Message-ID: <cc4c5f9e-5b68-49be-986e-a122c838ab1b@tasoulas.net>
+Date: Thu, 24 Dec 2026 20:16:37 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -105,68 +93,171 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223190050.2063989-2-bestswngs@gmail.com> <20261224053439.95347-1-mjambigi@linux.ibm.com>
-In-Reply-To: <20261224053439.95347-1-mjambigi@linux.ibm.com>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Thu, 24 Dec 2026 10:10:35 -0800
-X-Gm-Features: Aa3M54p22imoVNrOfbQUwTkMzv2Zev3m3ym1PmusVRAE_-onK00YXBYJ2lbnR9w
-Message-ID: <CANgPUi3y2Y2wGyhdNnYu0rSTF7z1KL6t3T-jvLmgeVBotgV0YQ@mail.gmail.com>
-Subject: Re: [PATCH net v2] net/smc: reject CDC messages after connection teardown
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, 
-	Sidraya Jayagond <sidraya@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, 
-	Wen Gu <guwen@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org, 
-	linux-s390@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] RDMA/rxe: Respect WC statuses when flushing SEND WQEs
+To: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
+References: <20261219190033.1659786-1-vangelis@tasoulas.net>
+ <20261219190033.1659786-2-vangelis@tasoulas.net>
+ <sashiko-outbox-279779@kernel.org>
+Content-Language: en-US
+From: Vangelis Tasoulas <vangelis@tasoulas.net>
+In-Reply-To: <sashiko-outbox-279779@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 23, 2026 at 9:34=E2=80=AFPM Mahanta Jambigi <mjambigi@linux.ibm=
-.com> wrote:
->
-> On Wed, Dec 23, 2026 at 11:00:51 -0800, Weiming Shi wrote:
-> > diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> > index 32d6d03df321..499a2473b79b 100644
-> > --- a/net/smc/smc_cdc.c
-> > +++ b/net/smc/smc_cdc.c
-> > @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, =
-struct smc_cdc_msg *cdc)
-> >       sock_hold(&smc->sk);
-> >       bh_lock_sock(&smc->sk);
-> > -     smc_cdc_msg_recv_action(smc, cdc);
-> > +     if (!smc->conn.freed)
-> > +             smc_cdc_msg_recv_action(smc, cdc);
-> >       bh_unlock_sock(&smc->sk);
-> >       sock_put(&smc->sk); /* no free sk in softirq-context */
-> >  }
->
-> This closes the reported rmb_desc UAF, but the failover_validation path
-> still bypasses the new guard. smc_cdc_rx_handler() calls
-> smc_cdc_msg_validate() directly for those messages, and that function can
-> queue abort_work without checking conn->freed.
->
-> In the close path, smc_conn_free() holds lock_sock() and calls
-> cancel_work_sync(&conn->abort_work). If smc_cdc_msg_validate() queues the
-> work before the cancel, the work can be cancelled without running, leakin=
-g
-> the sock_hold() taken in smc_cdc_msg_validate(). If it is already running=
-,
-> smc_conn_abort_work() blocks on lock_sock() and cancel_work_sync() waits
-> for it, which deadlocks.
->
-> Can you cover this path too, or clarify that it is out of scope?
+Addressed with a changelog in v2: 
+https://lore.kernel.org/linux-rdma/20261224-b4-rxe-send-queue-errors-v2-1-1f7e227d54ba@tasoulas.net/. 
+Clarifications inline.
 
-It's out of scope here, since checking conn->freed there still wouldn't
-avoid the abort_work deadlock. I'll clarify the scope in v3.
+On 12/19/26 21:12, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] RDMA/rxe: out-of-order error after WR_FLUSH_ERR in
+>    flush_send_queue()
 
->
-> > Reported-by: Xiang Mei <xmei5@asu.edu>
->
-> Please add a Closes: or Link: tag with the report URL here.
+This is a false positive - see below for reasoning
 
-Sorry, there is no public URL.
+> - [Low] RDMA/rxe: plain double-fetch reads of user SQ ring in
+>    flush_send_queue()
 
-Thanks,
-Weiming Shi
+addressed in v2
+
+> - [Low] RDMA/rxe: commit message and comment contradict
+>    flush_send_queue()
+
+addressed in v2
+
+> - [Low] RDMA/rxe: missing Fixes trailer for commit 98e891b5e4d9
+> --
+
+addressed in v2
+
+> 
+> commit ed64e4a6264daabb3ed36c6c8fb20e8c286e0e7e
+> Author: Vangelis Tasoulas <vangelis@tasoulas.net>
+> 
+>> RDMA/rxe: Respect WC statuses when flushing SEND WQEs
+>>
+>> flush_send_wqe() completes every SEND WQE it drains with
+>> IB_WC_WR_FLUSH_ERR, including the WQE the error actually occurred
+>> in. By the time the flush runs, rxe_requester() has already
+>> given that WQE its own status but the flush overwrites it.
+>>
+>> The IBTA spec requires the work request in which a send-queue error
+>> occurred to be completed with that error, and only the requests
+>> behind it to flush with IB_WC_WR_FLUSH_ERR (IBTA spec 11.6.2,
+>> Table 83, C10-142). Keep the status of the first WQE in flush order
+>> that carries one, and flush the rest.
+>>
+>> Tested in this patch series: a verbs test that posts
+>> a failing SEND WQE (bad LKEY) followed by a second good SEND WQE, now
+>> sees the failing WQE complete with the status (IB_WC_LOC_PROT_ERR) the
+>> request path gave it rather than IB_WC_WR_FLUSH_ERR, and the QP moves
+>> to the error state. The second SEND WQE is flushed with the expected
+>> IB_WC_WR_FLUSH_ERR status.
+>>
+>> Signed-off-by: Vangelis Tasoulas <vangelis@tasoulas.net>
+> 
+> [Severity: Low]
+> This fixes a regression introduced by commit 98e891b5e4d9 ("RDMA/rxe: Remove
+> qp->req.state"), which changed rxe_requester() to transition qp->attr.qp_state
+> to IB_QPS_ERR directly on error so rxe_completer() began entering
+> flush_send_queue() before get_wqe() could report the error status.  Should
+> this include:
+> 
+>    Fixes: 98e891b5e4d9 ("RDMA/rxe: Remove qp->req.state")
+> 
+>> diff --git a/drivers/infiniband/sw/rxe/rxe_comp.c b/drivers/infiniband/sw/rxe/rxe_comp.c
+>> index 2021e7301c8a9..744baa3154393 100644
+>> --- a/drivers/infiniband/sw/rxe/rxe_comp.c
+>> +++ b/drivers/infiniband/sw/rxe/rxe_comp.c
+> 
+> [ ... ]
+> 
+>> @@ -664,7 +665,21 @@ static void flush_send_queue(struct rxe_qp *qp, bool notify)
+>>   
+>>   	while ((wqe = queue_head(q, q->type))) {
+>>   		if (notify) {
+>> -			err = flush_send_wqe(qp, wqe);
+>> +			enum ib_wc_status status = IB_WC_WR_FLUSH_ERR;
+>> +
+>> +			/* The wqe the error occurred in keeps the status
+>> +			 * the requester wrote it; the wqes behind it flush
+>> +			 * with IB_WC_WR_FLUSH_ERR (IBTA spec 11.6.2, Table 83).
+>> +			 * Only the requester sets wqe_state_error, and only
+>> +			 * after writing the status, so status is trusted
+>> +			 * only when state is wqe_state_error.
+>> +			 */
+>> +			if (wqe->state == wqe_state_error &&
+>> +			    wqe->status != IB_WC_SUCCESS) {
+>> +				status = wqe->status;
+>> +			}
+>> +
+>> +			err = flush_send_wqe(qp, wqe, status);
+> 
+> [Severity: Medium]
+> Can flush_send_queue() emit a non-flush error completion after an earlier
+> IB_WC_WR_FLUSH_ERR on a pipelined RC QP?
+
+My interpretation from the spec is yes, this is allowed for requester
+class B faults that can be associated with particular WQEs: "the 
+requester shall complete the current WQE in error, transition the Send 
+Queue to the error state and mark any subsequent WQEs posted to the Send 
+Queue as flushed" (C9-214), and "In the case of local send queue errors, 
+any and all Work Requests on the Send Queue in which the error occurred 
+are completed in error" (C10-142).
+
+C9-215 requires that "While the Send Queue is in the error state, it 
+must silently discard any acknowledge messages that arrive". So in the 
+example Sashiko raised, "WQE 0 is still in flight in wqe_state_pending 
+and rxe_requester() hits a local error on WQE 1", WQE 0 cannot complete 
+in SUCCESS if the ACK hasn't arrived by the time the QP transitioned to 
+the error state; the flush error of 11.6.2 is the one that applies to 
+it: "A Work Request was in process or outstanding when the QP 
+transitioned into the Error State".
+
+> 
+> When WQE 0 is still in flight in wqe_state_pending and rxe_requester() hits a
+> local error on WQE 1 (such as a bad LKEY), rxe_requester() marks WQE 1
+> wqe_state_error and calls rxe_qp_error(qp) immediately.  In the same
+> rxe_sender() call, rxe_completer() sees IB_QPS_ERR and enters
+> flush_send_queue(), bypassing get_wqe() and COMPST_ERROR.
+> 
+> Because flush_send_queue() checks each slot independently from the consumer
+> head, WQE 0 completes with IB_WC_WR_FLUSH_ERR followed by WQE 1 completing
+> with IB_WC_LOC_PROT_ERR.  That violates the IBTA 11.6.2 completion ordering
+> for consumers that treat IB_WC_WR_FLUSH_ERR as terminal.
+
+The status of each WQE is determined per WQE: the errored WQE by the 
+error that occurred in it, and every other WQE still uncompleted at the 
+QP transition by the flush definition in 11.6.2. 11.6.2 defines 
+statuses; it does not order them, and nothing in it makes 
+IB_WC_WR_FLUSH_ERR terminal or requires error statuses to precede flush 
+statuses.
+
+> 
+> [Severity: Low]
+> Is there a data race and double-fetch on wqe->state and wqe->status for user
+> QPs?
+> 
+> For user QPs, rxe_init_sq() maps qp->sq.queue->buf read-write into userspace,
+> so qp->state_lock does not serialize against userspace writes.  The plain load
+> of wqe->state lacks smp_load_acquire(), and reading wqe->status twice lets
+> userspace change it to IB_WC_SUCCESS between the check and the assignment.
+> 
+> Reading wqe->state with smp_load_acquire() and wqe->status once with
+> READ_ONCE() into a local variable (or storing the failing status in
+> kernel-private QP state) would avoid the double-fetch.
+> 
+> [Severity: Low]
+> Do the commit message and this comment match the implementation?
+> 
+> The commit message says to keep the status of the first WQE in flush order
+> that carries one and flush the rest, but the loop does not track whether an
+> error WQE has already been seen.
+> 
+> The comment also says only the requester sets wqe_state_error so wqe->status
+> is trusted, which does not hold when qp->sq.queue->buf is mmap'd writable
+> into userspace.
+> 
+
