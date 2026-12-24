@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798071179;
-	b=5EzwnxQXsejrszD9lfxxnSL0C+GRWETrqRLo3/yR4TgZgrNzwPtyD5X5VyL+Q5GuNjOj
-	 Nsq3vkmV93cWLb0n03jH0W83Gr76l8IYsV9mVsCQfTBzugCqi5rUtvF1XftU6ynB1PLxa
-	 DlhSGJ5qpvT7MBRJ+2E0ctNRHpbxaH3Ub/v9zEKHnfb7w80x7IaY3YtZppA+HpWpfG/rR
-	 LAUs4ONNyP6o4yVqwfvOpK0BflsBrB9WQXK1FiBHaQFquOrj5hT15DCzHnYhpCCiemHzE
-	 N6EsPvE9bcN9+xYE1GfPpadrMHwY6cHaUuHlAa1GaePrW7hy8orjQyASwGEuxq3wk0g==
+	b=Lm39WDkiMmVWQzxIQZfXIAMIN2tZASLM4VqhJwp1iLrlvxvB4Sy/QjVRSjAnhEuDWtu2
+	 hMqeOMSHJH2FQ+ZhubKVcALKbVYLe/7zEm156T/g8IOe+b6kfR6fJNDbclzi80KUd0XzY
+	 RWH4fkS4bsDxeCLSLfsT0mTyu2eZOjhjcPyltx5r7o3K2vXAUxnsRmWlitHeeMahA7o8X
+	 BhJ8oB1FTYFFHsphUVv3l4c8X8wuJ2qd5cBLjMzAXEweyksWdxQ16Pv8Vil7LRFZfUPzE
+	 W48WIr3qJSGlDOajntNuHDJvo+LM5q4oVGDJCY4p88om7KugF2QSDjAJ2oeskDz5Gkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798071179;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4Xcw0np98dBt5icA6HOcseqeKMYn65yeHyTAopeSx90=;
-	b=wLDWf2jHwZHXygamsCs4EwJ+Sy2FH6ZiQ0SxOFatxujvHGsiPawgK275IlmwPSqgd4xx
-	 gZ8PlENGJOslXyAE67+z3OIyXtWpwuvk4l7V+j6y75EulgEfywMS2ZmilSpz6rOK16blW
-	 nwrJNRDOkKrfjT/Cg9bVsCIG7mhjMuCGIZG5ui3sXNzsksoWFlbm6zVa7gVu2kRMHnhuj
-	 v7EvAWg4dpkk4Pci2C7PyGm+/OhKO+qNjARXkZA9vVsX+E8JzbsHL6bsuP/MF8wp3N9Yt
-	 P+tAyEaPy5+dKbmtLsZzYx1adlP9XSWX1CLTzPgu41sJLjmk4yQLwHnJI0bCy7qvwxA==
+	bh=bT+Ax6+n3R3SE0urH3iU8/Y18ejtSxeMLAxUWr3meC8=;
+	b=pPuoP9V9qYUHepE1jHdlTaEbaLcfDTqJ4Gb3vMA1tFhPTNZRQWPrpkASgaRXakQ5LbLa
+	 2+MqCAvgl7vCByoeJ4VcEZ9GFftqR8/NK85CsO7+G8zFZz4AWqiXpFS7QTqOLHEy5t61C
+	 hUjoRn/qeQFlAFEkhyem9VNgA+L9Mqyl2E0SflKaHu0jnmRox7EMRursadr+1QbOOKoMv
+	 /EAx8yfiVNrOUQSKwR1fMuWRUd7kUTRlI9B3mX+os99VM8175sZwhdl/Ba1voV8n/4dR8
+	 GNBuchVt2/ygctU136nNj5ZJF3mQLU1ldFv3raIU/bEfEhVPLsWXfxCWmpvCyLaHuKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3DwW61P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzSRsMhs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C21606A31A
-	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 00:12:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57167606A334
+	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 00:12:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3DwW61P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63DF41F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzSRsMhs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7A9E1F000DA;
 	Thu, 24 Dec 2026 00:12:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798071178;
-	bh=4Xcw0np98dBt5icA6HOcseqeKMYn65yeHyTAopeSx90=;
+	s=k20260515; t=1798071179;
+	bh=bT+Ax6+n3R3SE0urH3iU8/Y18ejtSxeMLAxUWr3meC8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C3DwW61PK3Irha0ycRj+qVup87OKr9l3d6YzdmJzSsdjTnJ/cItUpbi7RIz0Ywr5l
-	 gn5FWJ1UppTk7CwFMqHUQ7JtqgMMgxPyrNQ57sxpfbzomy8rghEEgm6eNeFAAROCST
-	 QRh6V1l7MXtup+mNeATPaCZowfDZgDtnh7fYp/7BwOFORE2k57JBzY7Fe5Pxjf7n9+
-	 1Wvaz4KZlYp8u9JzytEKmOmJ36LIiM5G5yjw8AL4ApzpOtmQfm5tp1Dl13zsPQgKy4
-	 kldZfqrAufo1y6f0c8SSvaGxcUfUlfP+x/8q3q2WkEVqJ/NgXm/EVtPiyvNpPeFlsx
-	 t1XF5dPcDI5lw==
-Message-ID: <sashiko-outbox-286663@kernel.org>
+	b=dzSRsMhsMv0mW5yiQuh2KbPGEgI+X3OG1VFq1IzavJ4aL8wD0bpNai7OWrVLweRKU
+	 QfcY/g3gMd4+B+qMr6GMlVQIOBZ6DaxDVuUABEnHzjB+zWD5GxzS/t2KxRgYPUVIGD
+	 GQf+RrsxqPTWdF4vXrxdz6AJfiXyYxv91QnbJdzgaGd4Sw3KOHD5RClHnoRjaGyYKd
+	 E8mEGD2aFT8egihSdKz2wdfSknft+ak6fsQf0OljsxhZW9vBN2b18bVJLXK8/QtxXe
+	 C1gdwgQ6VSi1xBSBNsAQFDrM4L+UehRWnI3eRpadmPtT86BXZYi9SdApgk6OXiYR4L
+	 /yOlv7FS298HQ==
+Message-ID: <sashiko-outbox-286664@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 1/2] net/mlx5e: IPsec, fix NULL deref on xmit of
- a decrypted packet
+Subject: Re: [PATCH net v2 2/2] net/mlx5e: IPsec, fix oops on xmit with the
+ SA of another device
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexandre Cassen" <acassen@corp.free.fr>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261223001236.2696968-2-acassen@corp.free.fr>
+In-Reply-To: <20261223001236.2696968-3-acassen@corp.free.fr>
 References: <20261223001236.2696968-1-acassen@corp.free.fr>
- <20261223001236.2696968-2-acassen@corp.free.fr>
+ <20261223001236.2696968-3-acassen@corp.free.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -61,74 +61,73 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 00:12:57 +0000
+Date: Thu, 24 Dec 2026 00:12:58 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] net/mlx5e: incomplete TX offload check in
-  mlx5e_ipsec_skb_is_offload()
+- [High] net/mlx5e: IPsec TX fails open sending plaintext for
+  foreign/failed-over SAs
 --
 
-commit c0b47af62f7761d02d1009e8fc782e48ac20369d
+commit ea1a24c07a75af89249f089056e7436a2f89f24e
 Author: Alexandre Cassen <acassen@corp.free.fr>
 
-net/mlx5e: IPsec, fix NULL deref on xmit of a decrypted packet
+net/mlx5e: IPsec, fix oops on xmit with the SA of another device
 
-This patch adds mlx5e_ipsec_skb_is_offload() to skip IPsec TX offload
-handling when an skb carries an RX SA secpath, avoiding a NULL pointer
-dereference on sa_entry->set_iv_op during xmit of redirected packets.
+This commit removes the set_iv_op function pointer from
+mlx5e_ipsec_sa_entry and selects mlx5e_ipsec_set_iv_esn() or
+mlx5e_ipsec_set_iv() directly from x->props.flags on TX.
+
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217212006.18=
+33772-1-acassen%40corp.free.fr
 
 > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.=
-h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-> index 57aabd5e61ece..abdd67f5191da 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
-> @@ -82,6 +82,13 @@ static inline bool mlx5e_ipsec_eseg_meta(struct mlx5_w=
-qe_eth_seg *eseg)
->  	return eseg->flow_table_metadata & cpu_to_be32(MLX5_ETH_WQE_FT_META_IPS=
-EC);
->  }
+c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
+> index 6056106edcc64..251430a96dd87 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
+[ ... ]
+> @@ -293,8 +291,10 @@ bool mlx5e_ipsec_handle_tx_skb(struct net_device *ne=
+tdev,
+>  			goto drop;
+>  		}
 > =20
-> +/* An IPsec decrypted packet can reach xmit with the secpath of its RX S=
-A */
-> +static inline bool mlx5e_ipsec_skb_is_offload(struct sk_buff *skb)
-> +{
-> +	return xfrm_offload(skb) &&
-> +	       xfrm_input_state(skb)->xso.dir !=3D XFRM_DEV_OFFLOAD_IN;
-> +}
+> -	sa_entry =3D (struct mlx5e_ipsec_sa_entry *)x->xso.offload_handle;
+> -	sa_entry->set_iv_op(skb, x, xo);
+> +	if (x->props.flags & XFRM_STATE_ESN)
+> +		mlx5e_ipsec_set_iv_esn(skb, x, xo);
+> +	else
+> +		mlx5e_ipsec_set_iv(skb, xo);
+>  	mlx5e_ipsec_set_state(priv, skb, x, xo, ipsec_st);
+> =20
+>  	return true;
 
-[Severity: Medium]
-Should mlx5e_ipsec_skb_is_offload() also exclude XFRM_GRO packets, or check
-for an outbound TX crypto offload SA positively?
+[Severity: High]
+Can this fail open and transmit IPsec ESP payloads in cleartext instead of
+dropping them?
 
-validate_xmit_xfrm() passes packets through unchanged when either
-xo->flags & XFRM_GRO or x->xso.dir =3D=3D XFRM_DEV_OFFLOAD_IN is set, where=
-as
-mlx5e_ipsec_skb_is_offload() only checks xso.dir !=3D XFRM_DEV_OFFLOAD_IN.
+mlx5e_ipsec_handle_tx_skb() accepts any non-zero x->xso.offload_handle
+without checking that the SA belongs to netdev, and tx_create() installs no
+default miss-drop rule on tx->ft.sa for unmatched packets tagged with
+MLX5_ETH_WQE_FT_META_IPSEC.
 
-In esp6_gro_receive(), an IPv6 packet with an extension header before
-UDP-encapsulated ESP makes esp6_nexthdr_esp_offset() return 0 and jump to
-out: without resetting the secpath, leaving XFRM_GRO set on the skb for the
-SA matched by xfrm_input_state_lookup().
+On bonding active-backup failover, bond_ipsec_del_sa_all() clears
+x->xso.real_dev and deletes the old slave's TX rule while leaving
+x->xso.offload_handle set, so queued packets on the old slave (or TC egress
+redirects) go out unencrypted.
 
-When that skb is forwarded or TC-redirected to an mlx5e device,
-mlx5e_ipsec_skb_is_offload() returns true whenever xso.dir is not
-XFRM_DEV_OFFLOAD_IN.  For a software RX SA (xso.dir =3D=3D 0),
-mlx5e_ipsec_handle_tx_skb() then drops the packet instead of sending it.
+Deferring the drop to a follow-up patch leaves this commit and any -stable
+backport leaking plaintext.
 
-For an outbound offloaded SA (xso.dir =3D=3D XFRM_DEV_OFFLOAD_OUT), it runs
-trailer removal, IV overwrite, and IPsec WQE setup on an unauthenticated
-incoming packet that never passed through esp6_xmit().
+Fixing only mlx5e also leaves the bypass in validate_xmit_xfrm() and
+bond_ipsec_del_sa_all() unaddressed, keeping drivers that cast
+x->xso.offload_handle on TX (chcr_ipsec_xmit(), cn10k_ipsec_tx()) exposed to
+the same oops and failover use-after-free.
 
-Commit "net/mlx5e: IPsec, fix oops on xmit with the SA of another device"
-removes the sa_entry->set_iv_op dereference, but leaves
-mlx5e_ipsec_skb_is_offload() unchanged so the drop and corruption remain.
-
-Checking xo->flags & XFRM_XMIT (and !(xo->flags & XFRM_GRO)) together with
-xso.dir =3D=3D XFRM_DEV_OFFLOAD_OUT and xso.type =3D=3D XFRM_DEV_OFFLOAD_CR=
-YPTO
-would restrict this path to actual TX crypto offload packets.
+Should device ownership validation and fail-closed dropping be done together
+here (ideally in validate_xmit_xfrm() and bonding teardown, or at least by
+checking x->xso.dev / x->xso.real_dev against netdev)?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223001236.2696=
-968-1-acassen@corp.free.fr?part=3D1
+968-1-acassen@corp.free.fr?part=3D2
