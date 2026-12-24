@@ -1,87 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798142386;
-	b=MOoEf/L96zGnQbUaDLyJeZ0SvFLLDvjlIKzoV2pTiKZAP4Mp560rd7r8kA1pdz1TpaXp
-	 kjkPArD3MNpvLEd6K6IXmwO3QIaX9wy/oXhmvtnO/6TzEtr5dIrmjjriNd7CT58hlzjbj
-	 uySvrkIwZTHAfwN6E+9KgcjVoBSs3EIMEPrOL9PdhT/i+4N4P20y31xfk2L2dwUzOhVet
-	 FgHAbn+AvN5UhRkNADBhuc8WTWOlBzakeYE/EQUp/68pipP6zeESe+3xIs2oR+2u98VL2
-	 slsEVIFQo4aM6NX1Mg3eG/2i/hmHmteILxQpuzSZqK4OlhPbipI9+czJyi09p6K6NSg==
+	t=1798145652;
+	b=zDRBzdXqssnslTG3UJ0bZ0sWjwPOG79i1WE6kh7AGsJ1RQET4O1eNntiyiDIg71AAt5q
+	 RqT2bm3AyemOLqNhwJku92gejyQ6/3CRS0IfgzcXK3fokauJqNFq9t1Z3cuNEY8aOowpJ
+	 UwesEn2lvRkukP3l/pDUyoNsVa7oILdjjseI36GFpmbN+FWmsSWv6xmS2RWxR+y0nPWpP
+	 6Gw+XuPg0SlG2FE1QRyDetUF1mTArEZxWzMw/eXIey0d9zQ4eldX/wmVyAfNyEjpGGO5P
+	 CVwBDlwq351ZogVXu/WM1j8oEGM3xN+9NLOoSmf8qH3rAme6viwAr4glb9Lsga9gkLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798142386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145652;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+5mG9d2sV9elEnxjgdTu+hfAZhaa6+5P7Tl8jZgW3zM=;
-	b=2wFJNdcUBjx3XfL85fZe0L+FCTcv4rO6vvR8AwZedIS5jQ+41tgF4s9uRBjIDdsjOCsO
-	 ZWNP/1ZjtWSNFW9CBhQnI7g75uDvqnI8A2CQeEyvoDJyqgk+IUOKyCJTHq+SQiWz2K1At
-	 SbUi9J4nRLKP33Az0Kga5CeIoWc808wNd0OYWuKPLqhARHA1VdPzWpU1F9zGyVR1vJsEM
-	 bjQxXDJtDAprRTNJ23GkoFR1wbSJs9Q0mc8R1yzsD6EjyEWxmst4a2nAk89HvEVf/uXk4
-	 0dZ4Yq1eHa5Z8pS2SWfFrh++4JXVlc/xSH/q4yFImgm25VZPQ/wnmmjksI1hBKmQwbA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7nJj7/n0/l5S3bGXVrDaYX3/84IP/xqnXHg5GLY1mNE=;
+	b=bxHICVVorRWA5Ganif/MacfOjBJpFZeulMDZuBSIHIutRi/5j/J9i7sfIyyg/swAyKK2
+	 xvQ/Ei3KwGp9c/P7/bMbTMgFkJuaYBo/Hgbs1epWL3U3W2Yvb5BxMLlnfxtgI+rL9rf8B
+	 H6beVe64WCAq6K2pVqrp/gTvLcEB8+rwqCbuh+niUx+67p+fUc0iQs0n+hCkU3Hrbuehc
+	 HWEUJxaSNw8DfKQa+hmso8G+ctlP7zv8TlTBgu3QZybAObTEeLmDeqjhbhAIj3TYfkgAM
+	 7d/PeFTLT79AkkNntl2HaJvOf0Ue4Y3+YO+u3wpbeCPc70+D65c1uZc/RPzKlAqyfqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tasoulas.net;
-	spf=none smtp.mailfrom=tasoulas.net;
-	dkim=pass header.d=tasoulas-net.20260707.gappssmtp.com header.i=@tasoulas-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=abk6VQX3;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDPg8IJK;
 	arc=none smtp.remote-ip=209.85.128.45
 Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90102606A320
-	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 19:59:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90102606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tasoulas.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tasoulas.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CD6606A31A
+	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 20:54:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63CD6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tasoulas-net.20260707.gappssmtp.com header.i=@tasoulas-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=abk6VQX3
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so18585495e9.3
-        for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 11:59:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDPg8IJK
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so21609065e9.0
+        for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 12:54:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tasoulas-net.20260707.gappssmtp.com; s=20260707; t=1798142384; x=1798747184; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798145651; x=1798750451; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+5mG9d2sV9elEnxjgdTu+hfAZhaa6+5P7Tl8jZgW3zM=;
-        b=abk6VQX32hJf7deCyzxGqCi56TrotTMP4VYIDtgZy6OLoayMamiqZkf3LqrC1iK0mK
-         u2iqEXLMHp8r1L5u8CylbGlNnV28IgUUKLbEvfTBioklmCmz8ZX5jIq381cLtbwteF4x
-         cjEWr2qUqYWwOqbGxcwFvW/t4iMpdA5CaImqUJOuA9L0H7fyLHkyWlffVadT4hz1TvLs
-         4ptjUsacF2XS83T6WOJDAqhLtpBsOVZSW4qSumJyuegJapOr3lvm4BrQxk8s3TLurRls
-         B6PnYIL4S+AKS13a6m3+9lADqPWSfsfmjKHa9HVWrtfbnyKPyetVeGgczP/DnljZKKzL
-         8Lkw==
+        bh=7nJj7/n0/l5S3bGXVrDaYX3/84IP/xqnXHg5GLY1mNE=;
+        b=lDPg8IJKlqeRtjR880w4xAGXJXwFDL+YPkp/I2wp3S/TbSJXYdHnu6XEFi70ALCxdb
+         nq6qgXpbq2HnChhMb6dpGOesMm7yWUCUqcGDGCTc8gu7C0EAgRSA3SRcbviP9kC8pndj
+         ovlG9/tgFooonVRMvxGEYHuVzvKiP6gwG5J0wt+ThroCpyMC2zC7veM+ZsbkLoicu2qh
+         3HLG2MeJZV4vmZeypz+ZydloIn5HBmKI4d1bBcRjJ01Cev4V3dNHRuvITDJp1LIa/P5r
+         Z0S79xb9DAqXROc9mnVdXYEWatFr5h31oBzFOySVQfb+k8yMyObkQCSV2uItnl29OMo5
+         BxCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798142384; x=1798747184;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+5mG9d2sV9elEnxjgdTu+hfAZhaa6+5P7Tl8jZgW3zM=;
-        b=rwX9tc563qjG2wPpfaC8zxyrTDU3VHlxAiqWQpnKXxP31x2Vv4vZip5Ua11ScM46HB
-         kYD58RydPas9m8h19ssTM43twYmxvbDCYdigILLB/wEA0gtIMSGf6ANZhQvxXE0Xb9RF
-         X56ooh7qVSfMtJcCGQhWuMJlpP81LStSanm4JrZz8qmfPJChM1QD11VVcG4Ip/cQlpss
-         iM5SrboPwxSWKczKSOHXuTzN3E7JNDBd7qVRwFe28mVeyhgovKpRx+AAwKfP2Y2YkLmG
-         WQqywo4hXZJEWbgHxcWpByf4tF3bcrTRgTpesdocxsym8kTRZ05rUmSFeVez1uW8dPmY
-         AB8Q==
-X-Gm-Message-State: AB4q+uES91N7Vm8eJ0bv9NNGrwFBK5SGp8AEtzUGNOlrUva56bI+LI3k
-	W6/Z1e7K8cx36kux36NDyox7ZQApYRpxdvJmVBrLxpTKMz4kCKfz6L8ZWCmVucZD3Cs=
-X-Gm-Gg: AZFdTZf07BXqLVj09o4pc7f0gkaXI08eUXPakosrXoVYYLgBTyu2z+1TQDw7FyHE88u
-	3GV1zuupYoeX5Ped3NyEEx3aR64DJ9H7wBOyttXdM7CNY/QHzak/G8DR163QdJyTeP+T3eiPN+B
-	rJ5QHIYkLhLHzVZIsshcu1wAjTw5kpZku5sSUoSOatTqMt3bZ1q85qbZYMzlP26g/K7lmfwoHH2
-	VezR4djwqEAozqfkfEeqSA1c10r9nw+ajQ5GEVnfteQ09PrTMTXmjICvqyFQXTMzJrlLBrQoYZT
-	5JT0Aycw7wSOc+6qKBXZXjQT7QfwL18v1DhYDwrxp5EdHoi6PjmRun7gX+T23UV3eRH42BVXFbF
-	1OtxdyXCMboI3V8Dtzjjow+L+WAMLXKQLnuWVDaBRfp9YkmCuC8ndOqjmm+N3znAG53pmyOX98j
-	YJfCIUw54V5+Yes6U37JkjGHtsqo7rsrI/XnM/P0V70gQQf5oVzVdXuNVfxZDayMS2CSphqv4G8
-	rXYprA8+a63f0rF0CMeOZdhkAR/O+ghw15Oz9fSTFwc1IY/8BwT6UDbJYqlZz+6uRAhvZfCyJoH
-	/crrRgYLq5oZmm8suTLRzGTkpkNUsUfdR8t4IS9Xw/vVGJLQl1IK5yOyp8oaE137CuWocij1LvO
-	JtEC8O3wV9HULjRKe7Gk+TmOngw==
-X-Received: by 2002:a05:600d:4:b0:4bd:df9d:577c with SMTP id 5b1f17b1804b1-4bddf9d58e4mr78197505e9.35.1798142383818;
-        Thu, 24 Dec 2026 11:59:43 -0800 (PST)
-Received: from [10.10.100.5] (adsl-36.79.107.38.tellas.gr. [79.107.38.36])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm581007675e9.8.2026.12.24.11.59.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 11:59:43 -0800 (PST)
-Message-ID: <8c168c27-93c9-4e2d-91d1-51a693cb1d3c@tasoulas.net>
-Date: Thu, 24 Dec 2026 21:59:41 +0200
+        d=1e100.net; s=20260707; t=1798145651; x=1798750451;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7nJj7/n0/l5S3bGXVrDaYX3/84IP/xqnXHg5GLY1mNE=;
+        b=D5Xb8BCcwUGQymSvc0ogfLGI44RU+SC1c19i3mDhgt1IGHE1LKUHocKTi399JTNbLQ
+         +rW5Qi0qHSrWW4lRXdBZRK5DQmdraERMZYTpxOVjc3KvUSIb7u+PbcTR37+mFjfbYOrW
+         2VuiydBgkKb4zPu6UNEzxF7mVdu0MiMcJQhjfVtAcmtkQFh6ZjPhwrm6Yq8H9BfMIsRP
+         ye8GV+iR71D7t1gslZScyiy8DtL2DlLEfFBk58BLYxHNgg4YOrg6kZTvFcpkKJFcSdG7
+         iJvAtHEvK30rZKv9SSWgdBaNihY7oUjw35ry9XiQiU3pZF5qSCYRfe2R4CkJKXBdf58O
+         fzwA==
+X-Forwarded-Encrypted: i=1; AL+hErHtxHsVC6ZeFug9EX5FBeHoDFJARJ/73djGhWds17n58H+/wVgUltgzT0a741tT+gvecEa51EvcaslW@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMH3UnCtURftuRoaH6ohB5HoJZhp/6e+Pa/cHABBQvPYQyej0j
+	nApnmfG79+FJtQ84akOjCLNiuQuRlXLnZxXGoo32wctizH3QSqK0VDhj
+X-Gm-Gg: AZFdTZc2bcwm3yGOixVjiN/DFIQUSLspF3bnHLb3XE/s7so7Czp597VKoNyGv7w/Z1R
+	gquDFAwjhcDC6fb204NO/e0i4iWwVezrgOc6PCagk2w/UvMqTtOxZWTtzimh5SecYcJnRkbIgmS
+	1UOglUN7rrf3jG9VTRWV3tPtbYycW2vJYtWBGMw/EcW5QJnVz9M9GUnqD0qC1jRTL0CCAgD8E4T
+	C9yXRjqsp+rfWvvtWZgYK2kbr2LQGpBgAX1+Wnvn7Sw58IvIWto7FjbMWdf9BNMNLymb/b4eFIi
+	t9KUeZNEURz1Tl3fI/44IlYf30FE6KHiltLzQMXSCjwDQTsLlHLyjPDn6feFzt7k739IhpIoEEZ
+	icvVzid+KLiHdbAV2t6YLKH1nR1bseOrzJ6AXJO4tr6mtoxsa2RmRNaQFZReu+bEDMuSBG2HIUb
+	VbdzDZxTdM9FPuXmGWAAMYyS4YKFqwblFrASeDuqPPXpGyEekhKL14Vcocn7Z8iaXUDI90lKrLV
+	C2WOL4FQzczWQA/es94nXuWc319Pu7mq6tNkXusFMcWFsqRQ+klNbEypRduvWePUrD+mhP3ovZS
+	tSzMPakImvgzFoj+UZOEhKhpyEiYGSsR9J13AxIk+l/KWAoSCg4OeCghCjp6Netsdx4P+Fdl
+X-Received: by 2002:a05:600c:4e08:b0:4bd:8168:edab with SMTP id 5b1f17b1804b1-4bdcf891506mr165513505e9.6.1798145650695;
+        Thu, 24 Dec 2026 12:54:10 -0800 (PST)
+Received: from metepc ([46.197.185.164])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm32792185f8f.1.2026.12.24.12.54.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 12:54:09 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Jiale Yao <yaojiale02@163.com>,
+	Li RongQing <lirongqing@baidu.com>,
+	=?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Ira Weiny <iweiny@kernel.org>,
+	Doug Ledford <dledford@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Sagi Grimberg <sagig@mellanox.com>,
+	Hal Rosenstock <hal@mellanox.com>
+Cc: syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com,
+	linux-rdma@vger.kernel.org
+Subject: [PATCH] IB/mad: Flush the CQ work before destroying the MAD QPs
+Date: Thu, 24 Dec 2026 23:53:19 +0300
+Message-ID: <20261224205340.1878631-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -91,110 +105,48 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] RDMA/rxe: Fix send-queue completion error statuses
-To: Zhu Yanjun <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Bob Pearson <rpearsonhpe@gmail.com>
-Cc: linux-rdma@vger.kernel.org, Vangelis Tasoulas <vangelis@meta.com>,
- Wei Lin Guay <wguay@meta.com>, Dag Moxnes <dagmoxnes@meta.com>
-References: <20261224-b4-rxe-send-queue-errors-v2-0-1f7e227d54ba@tasoulas.net>
-Content-Language: en-US
-From: Vangelis Tasoulas <vangelis@tasoulas.net>
-In-Reply-To: <20261224-b4-rxe-send-queue-errors-v2-0-1f7e227d54ba@tasoulas.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi all,
+The completion handlers return early once the port is off
+ib_mad_port_list, but nothing waits for a handler that has already passed
+that check. ib_mad_port_close() can then destroy the QP, and the handler
+uses it in ib_post_recv().
 
-Sashiko has reviewed v2 (patch 2 is clean; the patch 1 and patch 3 
-reviews are on the thread), but before I push a v3 series I would 
-appreciate a human view on patch 1 before I send the next version:
+This was safe while completions ran on port_priv->wq, as destroying that
+workqueue flushed them. They now run on ib_comp_unbound_wq.
 
-For the Medium item raised by Sashiko, my interpretation of the spec 
-makes it a false positive - I responded to this item in the v1 thread 
-here: 
-https://lore.kernel.org/linux-rdma/cc4c5f9e-5b68-49be-986e-a122c838ab1b@tasoulas.net/.
+Flush the CQ work after taking the port off the list. Any later run sees
+that and doesn't touch the QPs. Do the same when opening the port fails.
 
-For the second item (low severity) Sashiko suggests reading wqe->status 
-with READ_ONCE() in flush_send_queue(), for KCSAN pairing with the 
-WRITE_ONCE() in rxe_req_writeback_wqe(). For correctness the 
-smp_load_acquire() on state already orders visibility, and the status is 
-read once into a local used by both the check and the assignment. 
-However, READ_ONCE() appears exactly once in the whole rxe driver 
-(rxe_req.c sge_offset = READ_ONCE..., and this occurrence was introduced 
-as yet another sashiko-bot review here: 
-https://lore.kernel.org/all/20260930184103.32EF51F00898@smtp.kernel.org/), 
-so adding it here would be a "style break" rather than following local 
-practice.
+Fixes: d53e11fdf053 ("IB/mad: use CQ abstraction")
+Reported-by: syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=dc85416c4f95590b306a
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+ drivers/infiniband/core/mad.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Is READ_ONCE() expected here, or is the single fetch after the acquire 
-acceptable? I will take whichever the maintainers prefer in v3.
-
-For patch 3, I consider removing it from v3, and follow up on this as an 
-independent patch after patch 1 and patch 2 in this series lands.
-
-Last generic question: is there any way to push the patches for Sashiko 
-reviewing and addressing feedback before making global noise?
-
-Thanks,
-Vangelis
-
-
-On 12/24/26 20:03, Vangelis Tasoulas via B4 Relay wrote:
-> This series fixes three send-queue completion behaviors in rdma_rxe to
-> match the IBTA spec 11.6.2 and Table 83.
-> 
-> The flush fix is a prerequisite for the two status fixes: the send-queue
-> flush completed every drained WQE with IB_WC_WR_FLUSH_ERR, including the
-> WQE the error occurred in, overwriting the status rxe_requester() had
-> assigned it. It now keeps that WQE's own status and flushes all other
-> uncompleted WQEs.
-> 
-> With that in place: return -EFAULT for an invalid MR lookup in
-> copy_data(), so the request path completes the work request with a
-> Local Protection Error (IB_WC_LOC_PROT_ERR) instead of a
-> Local QP Operation Error (IB_WC_LOC_QP_OP_ERR); and complete a SEND whose
-> data segments sum past the port's maximum message size with a
-> Local Length Error (IB_WC_LOC_LEN_ERR), which rxe_requester() previously
-> did not detect.
-> 
-> To: Zhu Yanjun <zyjzyj2000@gmail.com>
-> To: Jason Gunthorpe <jgg@ziepe.ca>
-> To: Leon Romanovsky <leon@kernel.org>
-> To: Bob Pearson <rpearsonhpe@gmail.com>
-> Cc: linux-rdma@vger.kernel.org
-> Cc: Vangelis Tasoulas <vangelis@meta.com>
-> Cc: Wei Lin Guay <wguay@meta.com>
-> Cc: Dag Moxnes <dagmoxnes@meta.com>
-> Signed-off-by: Vangelis Tasoulas <vangelis@tasoulas.net>
-> 
-> Changes in v2:
-> - Addressed Sashiko review comments from v1
->    https://lore.kernel.org/linux-rdma/20261219190033.1659786-1-vangelis@tasoulas.net/
-> - Patch 1: keep only the first errored WQE's status by adding a
->    seen_error latch - only the first errored WQE keeps its status;
->    read state with smp_load_acquire(), read status once; Fix the comment.
->    Add 'Fixes: 98e891b5e4d9' in the commit message.
-> - Patch 2: add 'Fixes: c1a411268a4b' in the commit message.
-> - Patch 3: move the length check after the fence check; gate the
->    error check on RC/UC only as required by the IBTA spec; recompute
->    the SGE sum in 64 bits and reject dma.resid past the sum.
-> 
-> ---
-> Vangelis Tasoulas (3):
->        RDMA/rxe: Respect WC statuses when flushing SEND WQEs
->        RDMA/rxe: Return -EFAULT for an invalid MR lookup in copy_data()
->        RDMA/rxe: Complete over-length SENDs with IB_WC_LOC_LEN_ERR
-> 
->   drivers/infiniband/sw/rxe/rxe_comp.c | 37 +++++++++++++++++++++++++++++++-----
->   drivers/infiniband/sw/rxe/rxe_mr.c   |  9 +++++++--
->   drivers/infiniband/sw/rxe/rxe_req.c  | 31 ++++++++++++++++++++++++++++++
->   3 files changed, 70 insertions(+), 7 deletions(-)
-> ---
-> base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
-> change-id: 20261224-b4-rxe-send-queue-errors-cf87bdd8be7f
-> 
-> Best regards,
-> --
-> Vangelis Tasoulas <vangelis@tasoulas.net>
+diff --git a/drivers/infiniband/core/mad.c b/drivers/infiniband/core/mad.c
+index 8124e0b5a87d..928fc3207551 100644
+--- a/drivers/infiniband/core/mad.c
++++ b/drivers/infiniband/core/mad.c
+@@ -3306,6 +3306,7 @@ static int ib_mad_port_open(struct ib_device *device,
+ 	list_del_init(&port_priv->port_list);
+ 	spin_unlock_irqrestore(&ib_mad_port_list_lock, flags);
+ 
++	flush_work(&port_priv->cq->work);
+ 	destroy_workqueue(port_priv->wq);
+ error8:
+ 	destroy_mad_qp(&port_priv->qp_info[1]);
+@@ -3343,6 +3344,7 @@ static int ib_mad_port_close(struct ib_device *device, u32 port_num)
+ 	list_del_init(&port_priv->port_list);
+ 	spin_unlock_irqrestore(&ib_mad_port_list_lock, flags);
+ 
++	flush_work(&port_priv->cq->work);
+ 	destroy_workqueue(port_priv->wq);
+ 	destroy_mad_qp(&port_priv->qp_info[1]);
+ 	destroy_mad_qp(&port_priv->qp_info[0]);
+-- 
+2.56.1
 
