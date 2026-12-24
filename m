@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118355;
-	b=igAUlTlorIcks/IML6GaYg9FjLj/OfwGyrmsqf8le9clkyOKACkfyl7Vs9q0PMJ3/r1f
-	 mBdiHhUNk6Zw3zO2NqGTLrykalDDfjoQERnntyElaE4Vd44xexFH+Y2kay5Tvzb99z18a
-	 dNWE8ayhwTa3bqLL5RWvO6+Y3ZD9m+RFN+kYTJryjJZzEDvJu0BS7VVdZX9Nn5HG4hDXh
-	 oJSKmNCJ4wr0mCDtC2lDq7KLb0NAfxIwk7d7S74BKeuqPlzeMDwHkPcg3onq5JJ7Y1gdD
-	 sWLglJaiGZHSDAB2vFoL7wddLere29zWHCvU6/C/34o9r7MVzSvgj3VMvMEMw6XTXjQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118355;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yDmOcQa2ZoFJ4qOYCiWWuedBnsCPLzNpT0GY350GN24=;
-	b=P/lpCtzVh2G2iglZfnT9pyhl8LMt2ItT1NAqOTsnQZohJ1+A1eHhi7OQhcwnPf2795jZ
-	 vzqPpJzXDhpcJXot2UmmQ1iWmdHuhMhj9x/Qw0mTddkWldYgUygZPAzG2LvxYTLExkLP7
-	 IGbO5hlvcH/U61fbJEyUs9IhgFvddBEwdis/rtHT4zAM+8YGLjguR/HIhsoQuba3UgD7q
-	 Ye6hO+9KvZsUXOZ79WSPCeoxVI80Aq3Ng4cP0eeBeXewr+Uo8KJN/ZgPigePflmVAGVni
-	 hSHbdNOFPmlBfH45hImOAPukJYBctiO0Rvezzr7WbzAMlkn+qhooi3wclxa190Loyyw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHwqWUUG;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798119134;
+	b=qn0slXMTb+kGsDh/oacM82FLU3bIqJ6qe+LNonZt1IBLxnuRW0cURxLkxi6mENalDoUM
+	 BU3UVF/Jso+H2IUHcHjShf5gcbHQnRYSI0YHNjX/pR3d2wHPU/xouxLWjrlAgtuXxlnUA
+	 t8kVXpW9gteW1e1O2t4NNk7gKMQw5Z/FAjt+9/8ryz2HAnzyO7SpQe5r4z0Ceu5g9xWTr
+	 JZaqsGlwZhMNYhHJ9cB8vp27pO7J4NUy2acRSfTtf91NVi5IQjOsIaGPkBj7sF/NX3Nlu
+	 Gl1XpUubdbWnzKsViNno1h0dnkNH5IR3OlVYN8Ep6xJFroJccK5Hm1zMpYW3u1e4/7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119134;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=u8b0LaeP6nvzIBoEx/TmTh5GFM/A3j67uU5GNzAnOto=;
+	b=YNFAjb15ap6LS7AChFCAogwXcCn/F2v948p3O9f2VCx96vGcu7iJFwtCkdSMdhYSwmU2
+	 yATKa4ndfF8TTKKEswrpmaw6/cUrhYdg1V9VH1zQNouBoxAjhpU73w2Ge6lzuIZjhmjjf
+	 vofLTJNOaKiI93/oE7kJpH0RUe77nFc3SxxHqeW6eZHOYMpHpxQJK4b9GIsX+Hw76kCJn
+	 gLQIK7ah+IpKTzF3XIoA/oIrZy4Zavk2OcSy0vf5MqJfXYXE6xo2EqiTfljHjIX64Dl+G
+	 jJOW6oYu8M1NEbYHVPRQ+rtMAh/kVfhG5oqDZt4RTc2SLfQKzWAIoV3tduBugaGDLjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY1C1KzX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C170606A31A;
-	Thu, 24 Dec 2026 13:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16077606A31A;
+	Thu, 24 Dec 2026 13:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHwqWUUG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6881F000D9;
-	Thu, 24 Dec 2026 13:19:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY1C1KzX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798119133;
+	b=LHJd9F+5nF1Byq6LCfOw1jEm1u7KjJOfZuu86ARs8/o36S4z1EnHhmqAf5Jvi40UJXTk
+	 Eo1KGeZ5Rijj9hkzWLAFyZCu+p6qf2uBeqbBiDZjq5T2wB6TZdMRlC6DQ8rdpsLgC1a17
+	 NQq9C0h4XPjG30CXsDnKT9B7xk2rhtyAk7ioI/Hr5HTBm1QGQ8dGIpxq9WdsYFx9CNz2h
+	 2UoOoLNgw0gwtKWSh+KXjQA+D4PgALaProKoZd8ZVPwz+w245/yR1JJNvFMlpmQ9+RPvb
+	 XeA7DVva+MyQGZn43rIZhwk1L41/P93kzZHc6GMeVBnfW6WFzegUsMm2xF7Q1frrMpQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798119133;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=u8b0LaeP6nvzIBoEx/TmTh5GFM/A3j67uU5GNzAnOto=;
+	b=WsXhwmHQoIUgquhVYB0EYRvn6RVIDqGzn+mcDQ7paaZBvAPgqCE3JQRjribqjzc9GUix
+	 b1z/uWd4WGNF03MG5I8BCYcDxQiI7KYR7gwSb4lFQlX5iTRV3aFRwiOmkxkElrRRh1JUm
+	 /i6mnWEtvIafgJGR9YmbTnUMZOBUHwYjwrf6I8G/xoqduHxeQr2r+pfjVa0qUU1Jb/Z60
+	 Es2kD7QdpNvPzxnTC29Lt7WwNwS1V2AHiHShecMsIISCqKOr4/l2Zdh9Ww68O+RxeBYKs
+	 92MqHehMr1IbeSUIDiMF7C/XHh89WRJaPA3DiGVvfAl+MxSNTlbOCP8meet6ZlgM6tg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3F4181F000D9;
+	Thu, 24 Dec 2026 13:32:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798118355;
-	bh=yDmOcQa2ZoFJ4qOYCiWWuedBnsCPLzNpT0GY350GN24=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XHwqWUUGQ7aInRQHAS+HWSemqSsRuHXifZABF7xHzpp5Sa1+gvrGWEA+SRZrJuib1
-	 SxF+oy5kv5V/8lG1cCFLX9e0wySrl2mAujH/vD537NOXMESf8FOyQZzHfgZK71irLp
-	 m0cUW2N7sX5ZBSC81YgfFW8PwDCsqNbjj9RdUBUao1ptTpsFNjdoU0hVIQ70AC87Gs
-	 iiowl9o+YyiFnLTPzdNYg4oe0J53d48orWE3PFHgFWX7jkK1XQ1wuPgGCZXBEcXTKu
-	 7zQHHNXIrBmT26GvPLbD6i49BT/BM+iUICMoPFC7eGwVfoMT0CfY5q7gOnEdZCHfXR
-	 9+v+QMnAyZpeQ==
-Message-ID: <sashiko-outbox-287364@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] scsi: target: iscsi: only reuse the waiting Text
- command for a continuation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Sawyer" <james@jamessawyer.co.uk>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, linux-rdma@vger.kernel.org
-In-Reply-To: <20261224-iscsi-text-double-listadd-v4-1-44dd6962588f@jamessawyer.co.uk>
-References: <20261224-iscsi-text-double-listadd-v4-1-44dd6962588f@jamessawyer.co.uk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798119133;
+	bh=u8b0LaeP6nvzIBoEx/TmTh5GFM/A3j67uU5GNzAnOto=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=IY1C1KzXFRXYHdXk3DoXeovqa420q/mw+BfAX+73s+RHFXtHbetzWo4OIvADas6lk
+	 shO/Z7UzUeQW3lvvNC9lN+0cQAttCiNPjhQ7UDt/worINp0MJYvTvh+9tDc8tzvvCH
+	 vwnf/zgYnS2l9ldbBrlCe+8Oc28uGRHpdnDHgU9I94aIEaXujXOxw+ezlSweKSK+85
+	 mzSAWZ+d6lf5IDR2b+yQFViPJ86nLQt81+M7AeFO6eFdWVwh1aVUTsHGF1lzKtIF/+
+	 3o4Ha7qqnQ0Ipbs5Gdzganb9B0cSgGCub38H5h7/YvxsR0E0qC+knuMBGaUsP2+I5E
+	 uaYJRi2N07ZAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 92A3E5756A;
+	Thu, 24 Dec 2026 13:32:12 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Subject: [PATCH rdma-next 0/2] RDMA/siw: flush all outstanding READs on
+ error and close
+Date: Thu, 24 Dec 2026 13:32:09 +0000
+Message-Id: <20261224-siw-flush-reads-v1-0-b850c41c4194@jamessawyer.co.uk>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,98 +84,68 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:19:14 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAwAf2Xk2cBayhR/RXzo2mSLaJVk08HYv
+ 1vd43HcrWCkQgbnZgWlt5g8SwV3aCCNsQyEkiuDb33nvA9o8kG+zzaiUsyGoeNwbGNiPjmo1Uu
+ JZfkfL6D5EbHQMsF1Vzb3N0rT7wjb9gVh7KjdfgAAAA==
+X-Change-ID: 20261224-siw-flush-reads-46f470acff81
+To: Bernard Metzler <bernard.metzler@linux.dev>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798119132; l=1497;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=odh+fhlG0dDoy4d+hBm3QVXPGVd+KblXoUui9i9SrPM=;
+ b=pE6WO/vN8y0XTnaqhppHRzkC3LETA4BuD32iJdwN72BIcHu0m0QXzEj59P5YJm8qtzL0KBg+k
+ ROuIBFBe3skCQzoC/MDDudbMqPypsO60lRsbPY+HsKTztrlztG7C9/u
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] scsi: target: iscsi: iscsit_find_text_cmd() allows UAF and
-  double-free
---
+An RDMA READ that waits for its response can be left without a completion
+when an earlier READ fails, or when the connection is closed. nvmet-rdma
+then waits forever in nvmet_sq_destroy(). A peer can cause this before it is
+accepted as a host, and one worker is lost per connection.
 
-commit 2ca179655b5721b6a820fa087edade94cb9f87bf
-Author: James Sawyer <james@jamessawyer.co.uk>
+There are two causes, one per patch. Both patches are needed.
 
-scsi: target: iscsi: only reuse the waiting Text command for a continuation
+Tested with a raw iWARP peer and nvmet-rdma on siw. The peer fails one READ
+while a second one is outstanding. All kernels except the Ubuntu one had
+KASAN enabled. Connections that left a stuck worker:
 
-This commit adds iscsit_find_text_cmd() and uses it across iscsi_target,
-isert, and cxgbit so Text continuation PDUs only match a Text command with
-the expected ITT and TTT and an empty, final payload.
+  mainline 82b2a2eebc     3 of 3
+  Ubuntu 7.0.0-56         5 of 5
+  patch 1 only            8 of 20
+  both patches            0 of 20
 
-> diff --git a/drivers/target/iscsi/iscsi_target_util.c b/drivers/target/is=
-csi/iscsi_target_util.c
-> index c1888c42afdd5..e798535088a17 100644
-> --- a/drivers/target/iscsi/iscsi_target_util.c
-> +++ b/drivers/target/iscsi/iscsi_target_util.c
-> @@ -354,6 +354,45 @@ struct iscsit_cmd *iscsit_find_cmd_from_itt(
-[ ... ]
-> +struct iscsit_cmd *iscsit_find_text_cmd(struct iscsit_conn *conn,
-> +					struct iscsi_text *hdr)
-> +{
-> +	struct iscsit_cmd *cmd;
-> +	u32 ttt =3D be32_to_cpu(hdr->ttt);
-> +
-> +	if (ntoh24(hdr->dlength) || !(hdr->flags & ISCSI_FLAG_CMD_FINAL) ||
-> +	    (hdr->flags & ISCSI_FLAG_TEXT_CONTINUE)) {
-> +		pr_err("Text continuation with data or without the F bit, ITT: 0x%08x =
-TTT: 0x%08x\n",
-> +		       hdr->itt, ttt);
-> +		return NULL;
-> +	}
-> +
-> +	spin_lock_bh(&conn->cmd_lock);
-> +	list_for_each_entry(cmd, &conn->conn_cmd_list, i_conn_node) {
-> +		if (cmd->init_task_tag =3D=3D hdr->itt &&
-> +		    cmd->iscsi_opcode =3D=3D ISCSI_OP_TEXT &&
-> +		    cmd->targ_xfer_tag =3D=3D ttt) {
-> +			spin_unlock_bh(&conn->cmd_lock);
-> +			return cmd;
-> +		}
-> +	}
-> +	spin_unlock_bh(&conn->cmd_lock);
+Complete READs still work.
 
-[Severity: Critical]
-Can pipelined Text continuations still cause a double free or use-after-free
-on the returned cmd?
+I found this while testing the series below. The two series are independent
+and apply in either order.
 
-iscsit_find_text_cmd() matches init_task_tag, iscsi_opcode, and
-targ_xfer_tag, then drops conn->cmd_lock without checking cmd->i_state or
-consuming cmd->targ_xfer_tag.
+Link: https://lore.kernel.org/r/20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk
 
-Two pipelined continuations with CmdSN > MaxCmdSN both match cmd and queue
-ISTATE_REMOVE twice in iscsit_sequence_cmd().  iscsit_immediate_queue() then
-calls iscsit_free_cmd(cmd, false) twice, double-freeing cmd->buf_ptr and the
-session tag on an unauthenticated discovery session.
+The reproducer is not posted here. I can send it privately to a maintainer.
 
-Because cmd->i_state and cmd->targ_xfer_tag are not synchronized with TX, a
-pipelined continuation can also race with the previous response:
+---
+James Sawyer (2):
+      RDMA/siw: Advance the ORQ when a READ completes in error
+      RDMA/siw: Flush outstanding work when closing the connection
 
-RX thread                         TX thread
-iscsit_find_text_cmd()
-  returns cmd (unlocked)
-iscsit_setup_text_cmd()
-  cmd->i_state =3D ISTATE_SEND_TEXTRSP
-                                  iscsit_send_text_rsp()
-                                    ...
-                                    cmd->i_state =3D ISTATE_SENT_STATUS
-iscsit_process_text_cmd()
-  iscsit_ack_from_expstatsn()
-    iscsit_free_cmd(cmd, false)
-  iscsit_sequence_cmd(conn, cmd, ...)  <-- use-after-free
+ drivers/infiniband/sw/siw/siw_qp.c    | 4 +++-
+ drivers/infiniband/sw/siw/siw_qp_rx.c | 8 +++++++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+---
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+change-id: 20261224-siw-flush-reads-46f470acff81
 
-iscsit_build_text_rsp() also never resets cmd->targ_xfer_tag to 0xFFFFFFFF
-when completed is true, leaving finished Text commands matchable until
-ExpStatSN acknowledges them.
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
 
-Pipelining an immediate or out-of-order CmdSN continuation with an
-out-of-window CmdSN leaves dangling pointers on conn->response_queue_list or
-sess->sess_ooo_cmdsn_list.  On isert, concurrent reuse also races with
-isert_do_control_comp() and can re-run INIT_WORK() on isert_cmd->comp_work.
 
-Synchronizing cmd->targ_xfer_tag and cmd->i_state under conn->cmd_lock and
-cmd->istate_lock, resetting cmd->targ_xfer_tag to 0xFFFFFFFF once completed,
-and atomically verifying and clearing continuation eligibility in
-iscsit_find_text_cmd() would close these windows.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-iscsi-text=
--double-listadd-v4-1-44dd6962588f@jamessawyer.co.uk?part=3D1
