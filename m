@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798116638;
-	b=r4cBpVamcnEbV+NVKINgx1qB77TcnGAVsg7HrXU016pmQvJ4yyVdzSKXb8QAwN+FfSG4
-	 zE48LD6o6qVQAklp2+omqjG8wdf7wHLmrTgUbYF/Qj8Azq/0AGYjF9taZk7OtBN0Pcss0
-	 h1mvv1MoDLhXg+agc0KWMbWwvWisv2MkoqR8FCCCUqMjyO2Wy3id9TtOqf/Ota5Q+1itl
-	 JXnjbKI69IFCnI5/HRjZsjL3I96wGwIJSxBg4OKPsccH98gRXp3EZhze7lu6Nt0Viw4eb
-	 97zSZoXF3vzSHnuL0TtecHJ9te3DzC1NJ65H8ft0lzSSc11kSIes0cFXTZg4yx3GsXA==
+	b=4BAKUZPHG5AnwM4BSj8DGFIZwRcev3IGzaqwnDP/+Bi1SpyF5bKQEO4VuPkiAnDXSVzJ
+	 KzjB9Cduq3QVnsrElw9oFNUfmqxqiegEBac0ObhfQXZ41WrTQQqVKPL7wI67FSpozdwqH
+	 llE3stPV4tjxCMbjtzUxhN3+GDSDYCjRefVmm+VgmxgZ3o6891BUPxXNcLTojPlqtcItv
+	 8eQ7mZKhRjO6dUVUwU50U/7q0RDaPr+dHeUX9yNwcgHQYGIKdgYWk3/D9KuiIIBzARpKY
+	 WvQ/H0BqSTWfLF+bBVGI7i0f63IQPxjt4qD3kw8nToILG3RIM4WjvKxE1wcjEK6dNDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798116638;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GhztGYbLd9XuRoTtKDtDENlofIUbvkWsK3AnOLBjGac=;
-	b=UkDSyxYUjYlg7kwJIszy0cLBpaAPZs8xkIInhdXPZ4dIk3dIfkq3oC58UA3CJCdh+pAI
-	 SBD20dUmcZSxfCdLwCfDN08qZb5GmfhPK4UNoyoSJpjHO1UBYgQTvfEkXNLd6dTdmhiqY
-	 7DeQVbImsygNHdj8jvtE1Vp0IWalO1gc+5ClZSUAV9oD6QrQ3xVMrcJMi007jjCZdhZXK
-	 jM9GBx6e84sERsAzva+whI2Nx39RLOVpGTIMzK0GSYy23qFhFnPQ2v+byN/0Vv4CuLim5
-	 81D9rAY37o9zl2hRzHL7qL+m1g3PyxU9L0gsdmj5MQGDFtFASO4cILWrhfm61PS3HHQ==
+	bh=j/NTNa/y6nKIFkAClDnK5D0DcLQ2c71nEnO/JdHpma8=;
+	b=PJFASMTX/Nm3RsRfBPvapB/YsUfjnVkXYwDE+m2TtDsYZL53uIoVLFXVPdkR6yI+sow9
+	 uneQsM97bYmVe8DIZSIi9djUorde+QRbS7UfhbkgfdUCiOqQoR7VMLKnqLE88O2Iapjc+
+	 t3qVrdBQIWqsDmqi8IrDvMBcTsVXyQN98HsjY1w+J3zLznq8tut8n24qBvfd6qHfkQ7Kk
+	 o3APMS18G6gjp1Q+c786yf1mI3HapOAsAzO1Z9cyzKg6aBsukEvfbamedRy2X8SY8fXEk
+	 5bWP3lxgDRML4KTv0iktFe/rQ1r19QP2kg908A18/7CJ7QI52R+siNrdycnrqBDhCNw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6k11mN8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmOrNHv0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E614606A32A;
-	Thu, 24 Dec 2026 12:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E5E3606A324;
+	Thu, 24 Dec 2026 12:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6k11mN8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmOrNHv0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798116637;
-	b=2g9CJOry/br84rfKoZEXJXkHhD1pdFDVUFuIY7zw5cqP3VXjfJUD7V8WTVkQ7ThadsZ0
-	 ZaHCrk5LwwZs7ifaanCsb+PTFZ75GL++UlQD45Vns6JaCI89FO5HbB8Q86+X8OBHp8X5e
-	 UTzKSS48hMaCBFvW6OjXzt98/J3ub7YN4dJbu66dZpaRGO3tXf7QXT8MidI/PvkgetXfN
-	 CXg3pc/rc49xLuXJQVoRl7v8eybCheA2bCpbZ2u28NtXl8KP/Z67ywwUVHlXmjV/2Ivk7
-	 cwRqzfUqA6of60hl9V2V32IBUV7yX207i/SVajlJ3glvWw6Qgd1JnuL6CnPQaHoAJWw==
+	b=YLrFoJTEqJCnL/0lroTeND3PRIefOEiDdGntR4lEDd/nF3w8UhjOHcbPpyDVauH5wo9+
+	 bKBqDjtjO3i6r/QPE5z1dHEvMqiDuLravqIh8lc7HzN2JYMMW5vfZogPTCjyoFZ2RU7Q0
+	 f97JL/nYqwIfAcSHfIVXGPrgStdcedHO7SOCWyiJkmEgGUCDjTHh1LItV+y0QZh4UojZM
+	 ryk3VrMFjo4HC/jDFd9hyfwYhICBv83P1K9hiM7YcPTFnWS3b8DF0ir+fnk5ixRQcLEOm
+	 099L3ciO4XI+9dBeNJixw0KD2aAn654vi6k6Phfu4cILpaoPsKbFuaLzW0ZMUGS3lzQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798116637;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GhztGYbLd9XuRoTtKDtDENlofIUbvkWsK3AnOLBjGac=;
-	b=ekvSGlu8jOqLJNM00NEErb4zgHyhZbKYV3GRdf1mxNd5jrdkjFCMHeIbOuPOqD0kvW4P
-	 cfXPK9S8aCKVFnyMSzV2gUVnevZUsHKRFC3xOhu4BQhjenflpdgQhyqSLwND2fRjC+lcL
-	 ioVcLvaozrPAIqtOPnOkJvnFaa775K8RKgf8+YHzZULgijJA7Rviz5OXddfMUSBs/O4XZ
-	 STUu6Y9YBSbrylw4+etqr0S0SCBTqZmqR/XqJSUUkpwdQe5W038oGIsVd0uCGy83hCfau
-	 EvEPwj+eshrvWQdj2ir4EITyf2jFlgoP+zFCg6mg29ngiXVSol3y90eUktd/roCPqWg==
+	bh=j/NTNa/y6nKIFkAClDnK5D0DcLQ2c71nEnO/JdHpma8=;
+	b=vYb3Ox3IZWiwdIkU3qhRACJdVx5PuNIkr9NFOa39ShgYb4gBjj6DSfpyFd7WVsJfEOtQ
+	 9wllP+Nc1N7am4Xlog1ytOgi2Qr/ksG269hgsavsz+OeKE6KrPZT7ebXxD3zseZFGokKy
+	 KC2E1ufrv3BMV8uZHynfLFdMTUyBKFouops7BJuCLnrwNQXbwXf0lq8xVt0Ti+4Nws/Lu
+	 RgERuxm+nx2F4HfYMiRve09ZaujherwcUqka+g8OfUoegcEYP//UtwurUhkjcMtAapp2G
+	 Mlxcrs2sPbhhI18tYzjDL83wVLvH0oznJYkwdDqSb9SmP28y4NA/0ENlwIU1B/l5lTA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 250941F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 63C181F000DD;
 	Thu, 24 Dec 2026 12:50:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798116637;
-	bh=GhztGYbLd9XuRoTtKDtDENlofIUbvkWsK3AnOLBjGac=;
+	bh=j/NTNa/y6nKIFkAClDnK5D0DcLQ2c71nEnO/JdHpma8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=V6k11mN8oGE94yI3EzlyLHE0SXWlwHz6L4G0X0rV+SAKF31YRRrHTjUW8oaB+vlwL
-	 fQStsViXsjTTbgKpI8wnpgcJHDEn0+BheHmtaHHVJcsxfXJvAkmSE/1Gb6QMVIIL8J
-	 c3tGM8RecQPlu/HCAVuUhOwL/R8crPbUpIQgpoX7XmkDQmhQ3cFyPyeg2s9pN3CiVU
-	 muyQDfP+tmhJ9T9wObqdco/7Mj+7fIFupUurdwt6psv+gSt0FXsa0D2MjCmC6X0yDw
-	 htnLRXYv81T1O+EVqe3S20LHpji6VW0TXXLwv/40Zvz7GQMpIVDCZUbNyGlQmDpfOj
-	 sp6WPfRgxABDg==
+	b=JmOrNHv0hJ9nT/ZgCBLo+dKCHjl/QbIDxwcTFJcoiUf89R/+drwLspmYKd1absTl8
+	 eBjyqmcgsC0oD58P0fDGxiyMPkmq03HkrJnaspmnphLmN7UyDQQ/T/aFeDsafDydX5
+	 S5iVPH+CqRRX8xE2njJIu8C7S7ofXW2xqHQML2d6ViglAzFlh9I7E+VnmEhOOQe1aG
+	 Pe1349kDTn26H4h7f6hOJyGnCL5CMAh92qi2WGn/EcmjIuui6FpCdTswzaW1s4pA87
+	 YAmARkcoRbk3kvGbfghVWxg9KJ4NyRoqQkiM8E3fft4Wor0IxC5acLsR5Ac0Ht8eLg
+	 05QWDhIoQmQtA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A064857531;
+	by lkml.kernel.org (Postfix) with ESMTP id E1A885753D;
 	Thu, 24 Dec 2026 12:50:36 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 24 Dec 2026 12:50:31 +0000
-Subject: [PATCH rdma-next 1/2] RDMA/siw: Complete the interrupted message,
- not the rejected header
+Date: Thu, 24 Dec 2026 12:50:32 +0000
+Subject: [PATCH rdma-next 2/2] RDMA/siw: Check mpa_len before switching the
+ receive context
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-siw-reject-hdr-v1-1-98df58bda6af@jamessawyer.co.uk>
+Message-Id: <20261224-siw-reject-hdr-v1-2-98df58bda6af@jamessawyer.co.uk>
 References: <20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk>
 In-Reply-To: <20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk>
 To: Bernard Metzler <bernard.metzler@linux.dev>, 
@@ -93,11 +93,11 @@ Cc: Michael Bommarito <michael.bommarito@gmail.com>,
  linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798116635; l=2797;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798116635; l=3089;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=5BZcWFPxHzE+D6x/a7l54wzu/sJnPoT15pgvTaImyl8=;
- b=DNr/YkBsowjK6Vsa0O44p4/nFwBHW5CGCCLujwfNcpSsXsRu33ix4ubQgtlqQZ1gIA4FaDPHY
- FYmwP73jsOPBaiCDEDFR+PQCFfOEcZ4LVIRlL0/0WqoAQAvtIQPS7h2
+ bh=KcyQoUADkHREuMxZHv6WskfmhxHPYFWIAVip8+rvS6U=;
+ b=K847C3/wwjA+Gr6O9oZJwt7bbSvEM+BQzxU2LYdhJ22QrWAe1EzE+pPKo3+XSJ99wxAJkWRbE
+ 5Q3tk4ij96kC2B5013DXuJ4gu4QUb9K9QjcBoXSgNMcZLVLEqWRa2EQ
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
@@ -108,70 +108,77 @@ Content-Transfer-Encoding: 7bit
 
 From: James Sawyer <james@jamessawyer.co.uk>
 
-When siw_get_hdr() rejects a header while a message with more DDP
-segments is unfinished, siw_tcp_rx_data() calls siw_rdmap_complete() to
-complete that message in error. siw_rdmap_complete() takes the WQE from
-qp->rx_fpdu, which still belongs to the unfinished message, but the
-opcode from srx->hdr, which already holds the rejected header.
+siw_get_hdr() rejects a too short mpa_len after set_rx_fpdu_context()
+but before the check for intersecting messages. An unfinished message
+of the same type is then completed with the opcode of the rejected
+header.
 
-A peer can answer an RDMA READ with a first segment without the LAST
-flag, then send a header with opcode SEND and a bad DDP version. The
-READ is then completed through siw_rqe_complete() and its ORQ entry
-stays valid, so siw_sq_flush() completes the same READ again.
+A peer can complete one RDMA READ, send two WRITE segments without the
+LAST flag to the sink of another READ, then a READ RESPONSE header with
+a short mpa_len. siw_rdmap_complete() handles the WRITE as a READ and
+completes the stale SQE of the first READ again. With nvmet-rdma this
+is a use-after-free and a double free under KASAN, also with the
+previous patch applied.
 
-With nvmet-rdma, nvmet_rdma_read_data_done() then runs twice for one
-request. The Connect command data is fetched with a READ, so the peer
-does not need to be an allowed host:
-
-  WARNING: drivers/nvme/target/rdma.c:766 at nvmet_rdma_read_data_done+0xc3/0x2a0
-  BUG: KASAN: slab-use-after-free in rdma_rw_ctx_destroy+0x93/0x160
-  BUG: KASAN: double-free in rdma_rw_ctx_destroy+0xf5/0x160
-
-Use srx->rdmap_op, which is only set together with qp->rx_fpdu.
-
-The READ is now left to the ORQ flush if the header is rejected after
-its first segment. Drop the reference to the sink memory in that case,
-since nothing else does.
-
-Tested with a raw iWARP peer and nvmet-rdma under KASAN: the reports are
-gone and complete READs still work.
+Do the check with the other header checks, before the receive context
+changes. The opcode and mpa_len are already present at that point.
 
 This issue was found and the fix written with AI assistance (Claude).
 
-Fixes: 8b6a361b8c48 ("rdma/siw: receive path")
+Fixes: 0ce1bc9e46ec ("RDMA/siw: Reject MPA FPDU length underflow before signed receive math")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
- drivers/infiniband/sw/siw/siw_qp_rx.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/infiniband/sw/siw/siw_qp_rx.c | 29 ++++++++++++++---------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/infiniband/sw/siw/siw_qp_rx.c b/drivers/infiniband/sw/siw/siw_qp_rx.c
-index 92110132ee56..d4a680322471 100644
+index d4a680322471..2aba075d70d1 100644
 --- a/drivers/infiniband/sw/siw/siw_qp_rx.c
 +++ b/drivers/infiniband/sw/siw/siw_qp_rx.c
-@@ -1233,7 +1233,8 @@ static int siw_rdmap_complete(struct siw_qp *qp, int error)
- 	struct siw_rx_stream *srx = &qp->rx_stream;
- 	struct siw_wqe *wqe = rx_wqe(qp->rx_fpdu);
- 	enum siw_wc_status wc_status = wqe->wc_status;
--	u8 opcode = __rdmap_get_opcode(&srx->hdr.ctrl);
-+	/* srx->hdr may already hold a rejected header of the next message */
-+	u8 opcode = srx->rdmap_op;
- 	int rv = 0;
+@@ -1072,6 +1072,20 @@ static int siw_get_hdr(struct siw_rx_stream *srx)
+ 					   RDMAP_ECODE_OPCODE, 0);
+ 			return -EINVAL;
+ 		}
++		/*
++		 * Peer-controlled mpa_len must not underflow srx->fpdu_part_rem
++		 * in siw_tcp_rx_data(); a negative value flows as a signed copy
++		 * length into siw_check_mem() and skb_copy_bits().
++		 */
++		if (unlikely(be16_to_cpu(c_hdr->mpa_len) + MPA_HDR_SIZE <
++			     iwarp_pktinfo[opcode].hdr_len)) {
++			pr_warn_ratelimited("siw: short mpa_len %u for opcode %u (hdr_len %u)\n",
++					    be16_to_cpu(c_hdr->mpa_len), opcode,
++					    iwarp_pktinfo[opcode].hdr_len);
++			siw_init_terminate(rx_qp(srx), TERM_ERROR_LAYER_LLP,
++					   LLP_ETYPE_MPA, LLP_ECODE_FPDU_START, 0);
++			return -EINVAL;
++		}
+ 		siw_dbg_qp(rx_qp(srx), "new header, opcode %u\n", opcode);
+ 	} else {
+ 		opcode = __rdmap_get_opcode(c_hdr);
+@@ -1099,21 +1113,6 @@ static int siw_get_hdr(struct siw_rx_stream *srx)
+ 			return -EAGAIN;
+ 	}
  
- 	switch (opcode) {
-@@ -1284,9 +1285,11 @@ static int siw_rdmap_complete(struct siw_qp *qp, int error)
- 
- 		if (error != 0) {
- 			if ((srx->state == SIW_GET_HDR &&
--			     qp->rx_fpdu->first_ddp_seg) || error == -ENODATA)
-+			     qp->rx_fpdu->first_ddp_seg) || error == -ENODATA) {
- 				/* possible RREQ in ORQ left untouched */
-+				siw_wqe_put_mem(wqe, SIW_OP_READ);
- 				break;
-+			}
- 
- 			if (wc_status == SIW_WC_SUCCESS)
- 				wc_status = SIW_WC_GENERAL_ERR;
+-	/*
+-	 * Peer-controlled mpa_len must not underflow srx->fpdu_part_rem
+-	 * in siw_tcp_rx_data(); a negative value flows as a signed copy
+-	 * length into siw_check_mem() and skb_copy_bits().
+-	 */
+-	if (unlikely(be16_to_cpu(c_hdr->mpa_len) + MPA_HDR_SIZE <
+-		     iwarp_pktinfo[opcode].hdr_len)) {
+-		pr_warn_ratelimited("siw: short mpa_len %u for opcode %u (hdr_len %u)\n",
+-				    be16_to_cpu(c_hdr->mpa_len), opcode,
+-				    iwarp_pktinfo[opcode].hdr_len);
+-		siw_init_terminate(rx_qp(srx), TERM_ERROR_LAYER_LLP,
+-				   LLP_ETYPE_MPA, LLP_ECODE_FPDU_START, 0);
+-		return -EINVAL;
+-	}
+-
+ 	/*
+ 	 * DDP/RDMAP header receive completed. Check if the current
+ 	 * DDP segment starts a new RDMAP message or continues a previously
 
 -- 
 2.98.0
