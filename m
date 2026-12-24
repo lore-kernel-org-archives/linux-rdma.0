@@ -1,80 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798116637;
-	b=UUAiL8dcp5vqsj4g6jjFFWv1IY3/4bi1hoIHjzhYca+yT3IGfC2SfdVbDfBUh+/q3wid
-	 A/YfPaxGZQsT4B0blLJv+a0JsdKv47wo6PNXOGhKiBYRxgeSS4I51b2XkHO7C0SyeYp+k
-	 f2hAQAkcEpizOJTHlJBefqsVbKbUlSQFoi2w9uDKdBszWSTcPPUFiK4Nm31kyiE81pf1s
-	 waX6W34K9A1aoKx3uKP+2gut6/qOigxr8bbEDdC1LOHIWB1qpaGVe2t1bICar9Kqlwlf9
-	 RUWUO/THeA+VmFScEM477APJYuNv0ec+BSVwlA+4wDFyNnCnY4VWe4oHlEe4Een4rbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116637;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=nxcVqmSYtw9HhTIYPb66zSip0IBXIZSaSdO5YIE9EZQ=;
-	b=B/zrg0TOBLEyy6JwEPtMuG9GPeG8pvX/MZudfggnhI/b46HL0+1fG9/lO63S8QBqt3nY
-	 zP4ZVoSK+spBe/kzy07Q7pJH3pRUaxAmV/sgRdQrvVCR+i7NJs+6T0yaDuttCte8CU85d
-	 z3OYwnAWsO1c3xknMfK5f6vLAAo3lO9OE1UrXjdao6sg4mlU/FY4iLdLrC5LuE+QP1fSE
-	 7UqR46wc41BIzpVTpn6arM7dPYy/aydVsDT/RSGR9Qrp0kkSQTHSu6e9QCpIfU1Id3mbH
-	 QOR7sInd7DmBVgEpGpqIOuVUPeEqT8Gg2TXXLYhvlaOxtCW+HdHHplFSHjRtHKPN/oQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHUP6NdO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981C1606A327;
-	Thu, 24 Dec 2026 12:50:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHUP6NdO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798116637;
-	b=VBng9r0MCfjR+D+4Kt3YkJCC28yGT8YaUnb98fn57qt2R5nK2PP1j1E1AERC2G1dDVLH
-	 oNGz4iOp9R83xuSt9zoDT4GaiD9+re6vNZp078rECvrYqT5c/0uzseRu4G9xQ2nAT2zoc
-	 IPqIrFiVFyREgnkZq0Onnp5iAL187KTv3yOqftF5QwBGAsF4QOgTPuYMbczu+2srZ9+JE
-	 ksxdU/JwQupCdAIx7W72nxhrPQu+7WHAW4PGz9chezeFnHg2KVM8Iq8KaG4PK/asOU7xJ
-	 jOJX1MOMo8PRCdf0ddP7/SYmX+D4pm1XAeT8bL7puFYXP0dPsaUhYDBP8Jcuv9R1YZA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798116637;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=nxcVqmSYtw9HhTIYPb66zSip0IBXIZSaSdO5YIE9EZQ=;
-	b=JdsUnsfvLi+5TAdmuEehSLSNmrLJJquL1IjlFkouUanAZMmlFZf1PwfQHn6gx30cxAK1
-	 WSKejZciY66uljzsE3sVJ69RQ3nC87ytPpEG3u+n7UavFqDCvC0cKwPaYxyW0PVM/Pug+
-	 7uXLBkeA1sdqiYtk5PH+WtcSDGAUz0COnNV5XMwDt+vDWPN0kbY8AWOnw2osfLr/sEZfK
-	 yiCZM2CtkKUbBnAR4vhb5CI075MXhyR7CNJltAZk1oJfPrxMI/2iE8bfDLRxLbH+LDoUS
-	 FExYB/Ukl+Kp97n2TVWblG91Tbx4C0n1NTwR8b9Erg6Sck2yMYxxtJtlBGilWI8pKKg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798117204;
+	b=pvHwQ4uoslo9VR89syeucNMc4oVNUdTbkClzhSFKp6TJz3SNYtWlLm92eGw4ZPseGXqF
+	 TiPB7IuIaP+pfUBn40oND0ZDrkZiT82n9R9bUPFiD3WbSM+ZYyZIE3nhhBjMvnxjePvLd
+	 cVKmfSEhO41XmmQXbzGo5dR4nxaD6UvwGRWtXJ3tEqBssCWmNQJ67eg/8H0MAoSuUngXA
+	 FMmWlBAAUdHo77t9yMoYVMvfYVjUcL7pWrX2xZFouvktO6cCVIGFK7lI0bkYJ1irk5V1d
+	 p42jkrboswprf3FJcEgpd7zL+5B/GqnN6svG/23+058XqaTh17KucI5CMsAwgH5r1Ww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117204;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G5HwGLSvqzm7wAAT/CB5O3dbLWZlOReWP4FMVuMPsfI=;
+	b=EXG6rR2+aXcvHkN3J6T1K59cu6rhJCM4qjSqfxHJCxbcfl0GkQ+oLm8LIFTo6goPB+xh
+	 06cPj8d5lCg4B5KWfinfw18fS2nO1ZbBHn8keUYgnTlbAdL7qUPLp/Spss5UtlaYtscFT
+	 iaUn0LSUbojmxViEgcdPfYwIrSkugbCi40pge86j0qY0XjYlHam3fxyUUz2pqrP3qcjAG
+	 WWWbVVlrX5GgbCgG0BXFSIMklVLwG0T2l0oZ4lGomS29cjMAVBENHFYNXdeh8R/E14sD6
+	 3tokRJEwILd5HVrh0kDESApxEcQWJjiG+RPIl14DV2q22LI1G4y+eucjN4zxrromx/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Igoao2VW;
+	arc=none smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E8DD81F000DB;
-	Thu, 24 Dec 2026 12:50:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798116637;
-	bh=nxcVqmSYtw9HhTIYPb66zSip0IBXIZSaSdO5YIE9EZQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=MHUP6NdOg7lQGeh6qZ1Zx0/OdMWL9vlYD9dpwLCprCQtmohflkz63AI2Pb/U1nL9p
-	 XzG9EP2zDv5fnPcPOeNu5Yewmf2ZAvdMM1zbkwzD19iCumTK4252+bd/y14O2GzW+I
-	 7VRiS6IKVp277M9yqHqIsmE9mgH6D3wjN7nuAcnTk0ao/aVRjKa6ESnrFLUJHR6hfF
-	 hBZ050L9enBJ1Bz0cqcHUo0cLu942sCvMSLLPtN2ETj0wCChBsTQjZMCixHmkQAlj6
-	 YMJT8heSrHkNRnQgWBRv+0snxtWi22Z3/PzgqBpetd4sXI5IjTKIRXBqnpAm2GMbUb
-	 N0k8oUPlLjdvA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4003357539;
-	Thu, 24 Dec 2026 12:50:36 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Subject: [PATCH rdma-next 0/2] RDMA/siw: do not complete a READ twice after
- a rejected header
-Date: Thu, 24 Dec 2026 12:50:30 +0000
-Message-Id: <20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3621606A320
+	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 13:00:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3621606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Igoao2VW
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b921bd4c31so21567287b3.2
+        for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 05:00:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798117203; x=1798722003; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G5HwGLSvqzm7wAAT/CB5O3dbLWZlOReWP4FMVuMPsfI=;
+        b=Igoao2VWtb13x0hx4cOttgoX5tgKJ+qJPubweZBfJI2oIxialMxVJ1EMrju/QzQCGD
+         6moCdt4YGZhXCGgB0yghrpGY7vjDXFGfTPHALwexnMwdNlCwEhmdJgWXWjZtyErMfxnI
+         OOGaMiyUGBzG4TtQNrYf/yNG+tBgOEDXY4QuDT+clIYSmLHWG3OVYW4JEb31is6Vkxw5
+         W50PpfP8YlOi6pke0ZgPWpFTrFNsmjRHowgGuvVBP0YlExwZFlGUWWs8CoCSfx6KK4sv
+         AnoIApS9BOFbLi9MGQjFKsvidL2GFzpdMuru6fr+U+1XHGoU80mbIqT0qAAOBQpA782/
+         AbzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798117203; x=1798722003;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G5HwGLSvqzm7wAAT/CB5O3dbLWZlOReWP4FMVuMPsfI=;
+        b=IMJluI3a93Jg0KM2ZZZCZMU4YmpnZOIjfMWNqLIt6ystaWaobCFj7Y3VCG5H1rkL9z
+         tJJ/2BH/N73PhAyCdzQejBiAt5iP4XN+METWt7eXNqcXr2ZoE5MoiGlMrTlW5iQIjzk3
+         50iA3dHRvRYWMttLXO2ooUnIdZi9VWB7ly0c1wvUP+SoKJfHtOGBMxkbC5xn/OqYSzhx
+         IO+j5q2UY9xq/upql1Oh8RvMjsg6xYPeEUphU8m3WBtNNPkzFjoxOxhhwRsRl/AlkuYj
+         Pn+SB9rUtc7x6v84A6s26fA5HWsmDRwzWn08drMFTM07K6YG7lIW/O4ee2ZNxDkv07mf
+         QwOg==
+X-Forwarded-Encrypted: i=1; AL+hErEzDVT1LQ9wajFpenQ0pBhLTw01inWUQUD9QnBCdbW3IhTSbHDignpo2bg69VzrSIiShNb2Q2AmjinM@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3esFG24OX9lK+dQnDskKMLJSKTyYRzAHkQdCp4m/ANGaNslAP
+	EMEpNQr6yh1JByMZWinhYxF7rH4nT+zVMzxalLziz+VrQ1JKkmn9FuGG
+X-Gm-Gg: AZFdTZdGeLKmkDj4mEKxccgi9LKyGdkIk5oWuAzfMu2pq6pCZTjeQk7FW9HSItP4AOK
+	b8GJMpoEzcL/vnFC8GfWcHFMGWmY5icqicH7W1603xtsJJ8Cy7slwDjOeC35FYwxzfYAQGtOgFf
+	VF4S9DIUe9ZfaMNs9elIZjNgGi6zOX1Z8ixUxu6zCN4tyUqWckUx+nF5BrXPeS+4angi2EEsaxi
+	De3S+Kc6pvDQtD/+mQQTlenbuZz2u9U/qsjPjlIETitnsoxrA9FM50sh6YFfQPw3vG2put0NSnN
+	8b9ErcQRnXyNVAbkS5WvurA73dWaPGo2psAiJv62V7iUcYJ/zsWA86iqYNyA1BeKHvEXjh5nK04
+	KvyYLKB/ejpN86EdFD6l6LQqWBQda/JFwdmBM63YGF5EK+tfKpV5AEVn9EdTZV/c9ICvO8oFcmC
+	BC9BKSs/kF6wZ1DcEHqS8CfvZYYwR8hMbjL6JBpDKoDS9k9wwIEgtNVOvdLezkHib1ygyxBehvO
+	8blCaOSea8u8bVfzgFRfE3ni/s9WcfzLsP3tQC2xxXd0nf2bbJ14flJDqumBU/b4R7PD1ZKAZkx
+	6gkGopEDEZy/4Xnzc1iv2PtgO06Uuf1jB9mGz4nUJ5H/nLUWNZIa5vhpXrl3OKZ2sP20KOZRAC6
+	mEw==
+X-Received: by 2002:a05:690c:a846:10b0:8b7:cdd3:c691 with SMTP id 00721157ae682-8b9192abc0cmr23496037b3.36.1798117202646;
+        Thu, 24 Dec 2026 05:00:02 -0800 (PST)
+Received: from jdoh-CompSec.. ([141.223.124.60])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b90d8e01cdsm46266437b3.30.2026.12.24.04.59.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 05:00:01 -0800 (PST)
+From: Junwoong Doh <jdoh.kernel@gmail.com>
+To: Zhu Yanjun <zyjzyj2000@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Bob Pearson <rpearsonhpe@gmail.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Junwoong Doh <jdoh.kernel@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] RDMA/rxe: fix rxe_mcg double destroy race in rxe_attach_mcast()
+Date: Thu, 24 Dec 2026 21:59:32 +0900
+Message-Id: <20261224125932.2712512-1-jdoh.kernel@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -84,60 +100,97 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMzQrCQAwGX6XkbMANVcRXEQ/782kjuEpStVD67
- m71OAwzMzlM4XTsZjK81fVRG4RNR3mI9QrW0phkK/sg0rPrhw035JGHYhx6SYeEuIshU4uehot
- Ov+GJrNwjV0wjnf/KX2kt1yEtyxfay+AjfQAAAA==
-X-Change-ID: 20261224-siw-reject-hdr-142b8bea5a1c
-To: Bernard Metzler <bernard.metzler@linux.dev>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798116635; l=1354;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=naZjRQLfbK/j/vdV6H2a1eP7hHlyEzY0An71dWp/cTk=;
- b=zHVCj73eKYXx0F6Dz49059HXZVkSfDhhAp+ldeGdd7N5GaDd9uCAlqCz8cj89mypk3kP1rjm0
- 0h6TxMMCUWyCwa5JQTINXunR7vnaAEKBjJkZxRrgv+Qq8i6/u/iZVyF
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 8bit
 
-A peer can make siw complete one RDMA READ twice by sending a header that
-siw_get_hdr() rejects while another message is unfinished. With nvmet-rdma
-this corrupts memory, and the peer does not need to be an allowed host.
-There are two ways to get there, one per patch.
+Two threads can execute rxe_attach_mcast() concurrently on the same
+mcg object. If both of them fail in rxe_attach_mcg(), mcg->qp_num is never
+incremented and stays zero. Each thread then passes the
+atomic_read(&mcg->qp_num) == 0 check and calls rxe_destroy_mcg().
 
-Tested on mainline commit 82b2a2eebc with KASAN, using a raw iWARP peer and
-nvmet-rdma on siw. Both cases gave a use-after-free and a double free before
-the series and no reports after it. Complete READs still work.
+rxe_destroy_mcg() removes the mcg from the red-black tree and drops the
+tree's reference under mcg_lock. However, the function itself is called by
+each thread, without checking if the mcg is already removed by the other
+thread. This can trigger an over-put of the mcg's refcount, which can lead
+to a use-after-free bug.
 
-The first case was also reproduced between two machines on an Ubuntu 7.0
-kernel. There the peer needs a read depth of 1 and two commands, because
-siw_sq_flush() was only called with a pending transmit before commit
-eac80b6c55ca ("RDMA/siw: Flush the ORQ when CLOSING or TERMINATE moves to
-ERROR").
+Reproduced under KASAN on QEMU with fault injection in rxe_attach_mcg():
 
-The reproducer is not posted here. I can send it privately to a maintainer.
+  BUG: KASAN: slab-use-after-free in refcount_warn_saturate+0xf0/0x110
+  Write of size 4 at addr ffff88802134d798 by task c2_race/9840
+  Call Trace:
+   <TASK>
+   refcount_warn_saturate+0xf0/0x110
+   rxe_attach_mcast+0x71c/0xf40
+   ? __pfx_rxe_attach_mcast+0x10/0x10
+   ? kasan_save_track+0x14/0x40
+   ? __kasan_kmalloc+0xaa/0xb0
+   ? __kmalloc_cache_noprof+0x2f2/0x720
+   ib_attach_mcast+0x269/0x320
+   ib_uverbs_attach_mcast+0x41d/0x630
+   ? __pfx_ib_uverbs_attach_mcast+0x10/0x10
+   ib_uverbs_write+0xad0/0xfe0
+   </TASK>
 
+  Allocated by task 9840:
+   __kmalloc_cache_noprof+0x2f2/0x720
+   rxe_attach_mcast+0x7cf/0xf40
+   ib_attach_mcast+0x269/0x320
+   ib_uverbs_attach_mcast+0x41d/0x630
+   ib_uverbs_write+0xad0/0xfe0
+   vfs_write+0x2b1/0x1140
+   ksys_write+0x1ef/0x240
+   do_syscall_64+0x132/0x7c0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+  Freed by task 9840:
+   kfree+0x2d0/0x6b0
+   __rxe_destroy_mcg+0xb7/0xe0
+   rxe_attach_mcast+0x473/0xf40
+   ib_attach_mcast+0x269/0x320
+   ib_uverbs_attach_mcast+0x41d/0x630
+   ib_uverbs_write+0xad0/0xfe0
+   vfs_write+0x2b1/0x1140
+   ksys_write+0x1ef/0x240
+   do_syscall_64+0x132/0x7c0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  ==================================================================
+  refcount_t: underflow; use-after-free.
+
+Fix this by
+- Clear the node (RB_CLEAR_NODE) after removing it from the tree.
+- Skip the removal and the refcount put if the node is already cleared
+  (RB_EMPTY_NODE).
+
+Fixes: 8a0a5fe0c462 ("RDMA/rxe: Replace pool key by rxe->mcg_tree")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junwoong Doh <jdoh.kernel@gmail.com>
 ---
-James Sawyer (2):
-      RDMA/siw: Complete the interrupted message, not the rejected header
-      RDMA/siw: Check mpa_len before switching the receive context
+ drivers/infiniband/sw/rxe/rxe_mcast.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
- drivers/infiniband/sw/siw/siw_qp_rx.c | 36 ++++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 17 deletions(-)
----
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
-change-id: 20261224-siw-reject-hdr-142b8bea5a1c
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
+diff --git a/drivers/infiniband/sw/rxe/rxe_mcast.c b/drivers/infiniband/sw/rxe/rxe_mcast.c
+index 5ca9211ab33b..8e426db07408 100644
+--- a/drivers/infiniband/sw/rxe/rxe_mcast.c
++++ b/drivers/infiniband/sw/rxe/rxe_mcast.c
+@@ -110,6 +110,7 @@ static void __rxe_insert_mcg(struct rxe_mcg *mcg)
+ static void __rxe_remove_mcg(struct rxe_mcg *mcg)
+ {
+ 	rb_erase(&mcg->node, &mcg->rxe->mcg_tree);
++	RB_CLEAR_NODE(&mcg->node);
+ }
+ 
+ /**
+@@ -297,6 +298,10 @@ static void __rxe_destroy_mcg(struct rxe_mcg *mcg)
+ {
+ 	struct rxe_dev *rxe = mcg->rxe;
+ 
++	/* check if someone else has removed this mcg */
++	if (RB_EMPTY_NODE(&mcg->node))
++		return;
++
+ 	/* remove mcg from red-black tree then drop ref */
+ 	__rxe_remove_mcg(mcg);
+ 	kref_put(&mcg->ref_cnt, rxe_cleanup_mcg);
+-- 
+2.34.1
 
