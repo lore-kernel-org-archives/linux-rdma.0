@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798135418;
-	b=J6/09bEy9+FwFeT2EqQbpmBM0bAfptQTwdZ25CAvTCOOLYf4f9OnrglTtPmkbr9qaqe1
-	 SrhhrSKh5dSzngB6KUDSAqAxxMqa5ehlX7fOJQ5omf2nC0pa8jQLTYZZSzFJfdmrpTWcl
-	 HYgj/kg4ke7dbXZFzMzTrBfJ9+rebKFWNtJdOa0KSLhMhqDC3yK4OWnzHSxHrf5EEzuj1
-	 EagVmW1/63yx2q6U7A3JrdAup+hjnNM7rqW/OrJS4kz9cwPEzQwUBYxxarI/C0ydUUr7n
-	 ZsX66rJQ1VCTziTNnS3TJ1zaFoggfok/eTH+Jyzapw0USerJ+TI6xOyw+fEtULsQx1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135418;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ljt0v4xl4wnaTrO2HHWrGjfSjReLUg8ikqaRg+pm35w=;
-	b=pV7oQqEtWqnWYm3AjlN+n8leed3xIN/HTl3jlubBDsHfiMqNBn1QiTDJdDk+2gH+UgN9
-	 chuLtiySr5l1D8mBeshQ1YkkAhT1SKBAmpEbBSnHjlUmyvM+FcVhFn2qzT0u9B2vyKdjw
-	 +1PJTmtCBo8B/u9ZWMRKzVh2pLRHIKOK3I6VG2wCSS4A4PAaHcyRgb0NCOT8D/cVLHVno
-	 VRWRJvsoMswBscQtcEiP3reFqeBeyigPQ4Yd0y9jYDbNR9hrDA8vPoP5ZHBWReKxeAH8Z
-	 mHugj+KGQeQxNhxDAF1TQfalZlt/nf6LJSNNfaFUf587nkVSCAvebqLe4I/Bwg7mC/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWcc8hlQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0E5606A31A
-	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 18:03:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWcc8hlQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798135418;
-	b=ej74cDj2vj5pJwUExZHiT/M2U9hIXAThaf9XL4IcC6AYESYuDjJ26vP9LryPo91Z4gmA
-	 csArOAsRVLuF7v7tfDAG/R+hH87Knwqdw66XhmM6kUbVWHm19B5KAHm+kx0ChoW3nlXZr
-	 DXao9VGdLqFuXgdcGgwChNoPppUx5ql8MyV6v8dR/iIrK4HsLRlZf9SqKsQqmmo35EXhj
-	 CWz/sLMQln+fGGkbZRHv1Cwc8GK6YGbOwYWknKnZlClFH8uSzXEOechgzU83cZMTXrcLS
-	 WMYpcFAfLI1n1kCT2snf7bbhaZPwStVpk1q5l5WZHnRc4M8Pf+ZaOxekNVIQX5ZENQQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798135418;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ljt0v4xl4wnaTrO2HHWrGjfSjReLUg8ikqaRg+pm35w=;
-	b=iBgBKunh41FwPdmZsg4vuOr0+2lCegdKAW7nI64NrXqyeL7r47PRcxftUX/KKiAde3lL
-	 pfSoHx7vNM+zZ/gfS/sZWPazW0x435Bsx2ep5uJnsILn7DADLfvot9mkMiaR0tyLAjgZS
-	 jAJ8XF+zjX1PPGIYNeaJepMr4ufgqJ0Sq41u873gBPPsDwLwcVD8aE8kYf35uHgmC8CFc
-	 9NyEothd+eGInLa/reOKl8iVEL1tP6gcXSNDCovoJU5SfvQBMy530fg7n+4YMwNSegVsL
-	 nUiaRVbM6Nq6CkanGiwH83q7W4bKqFKQV4wVM3OX1iOo57582iltHYfLP+9cUTVwfTA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798135761;
+	b=yfRIJVLuKa/d6H8iiNFLPfvOgnssVqURDdxJqAQocE3cuqQnQf+bbf6HL9YM/LXn5EAQ
+	 tz2jZD9Il1Vfa73rCHWH/LS1wOtpuC5MmoTPLZ5QVP5/zNj0W+n+i6eHU7KuQB7nsruqg
+	 KCsiMuE5rB1ANeOCb3/TTPAmASqtqBLQS9AzIyOg+SqlrYNHBAZ9TxvFWOjtgeWETF8VU
+	 mw/13sEV3IqKQGwe88GZRG0uHlWJJudXvawgw9/SqsS6U+mE+Nu//xKVsAeNl2O+B6PUk
+	 IwRV0lvdIxZ5n6kkDxSPCtJ6NJWbMzWXzMOe8BgLIniFllUq6GYvY40PcX7SbuCVo8A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135761;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1Okx3lvmI+K2kA0NlVLIzApYMrH4VtDPEglOR08gKZ0=;
+	b=MoNQFrjRV+YNCD/XpNlf7yfTYJ466QZPEs1wP6smH3RDo4j1fyrrsNCiBmRA0DB54EA7
+	 vPNSJ9Y0e8GsihZQvxCAMnmShG1TuwSAJJ2XWfcxcu8qBrXlLyqzVvdhfHM2VQxvE/9SA
+	 EeoqWjKMDtYrSUnLNEPDg6cqYm+e90MogIK6oDTleXL3YBkY20mp7TTeYqgD+Jbfk6kXw
+	 i2Et8+DpKhoh+Od1V3QTY6jKazsu9+pcdZBHsGemhHzVAPmlPQdP0wLSZHY+oJbVu4RFf
+	 Hf7YonthIShnqXgC/PSur9Oos7D+50PBIsJXj4+JIdNzRScxhoeJ4htF//roFJ6uZrQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tasoulas.net;
+	spf=none smtp.mailfrom=tasoulas.net;
+	dkim=pass header.d=tasoulas-net.20260707.gappssmtp.com header.i=@tasoulas-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AKIAfXD0;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 669CC1F000D9;
-	Thu, 24 Dec 2026 18:03:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798135417;
-	bh=ljt0v4xl4wnaTrO2HHWrGjfSjReLUg8ikqaRg+pm35w=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=VWcc8hlQOpS7cvP/eRaZxuvy3dQXIChG5Hnh6Vb/1+rVZjyMlydcco/njyttk2DMa
-	 ftinY8MCClVdcUBoZYy3QL0HNp+Ss9NiT1Tnw2lCNpR9KgHMC0WTjek73oRgxd3eIt
-	 R1Get1EtAV0fe/fLv2RtFhXm/KidS9e7NNE6dv9wHTdzgnpHSGcItkb+BgIifJ40Fb
-	 VQHmU5ziljxr5YZbYZ9e9kkD4O7Qch+RrSf156IZR/5MLAFMtwL2EtXvgQrCV1RaGI
-	 82ddHgdxq/zWvQ4k80SjhynSJmOj2VceGNMSIT8g9y6HMbff+0f2fcfQMnwsKP8GX9
-	 zh8rQgpgLn3/g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B7BA257657;
-	Thu, 24 Dec 2026 18:03:36 +0000 (UTC)
-From: Vangelis Tasoulas via B4 Relay <devnull+vangelis.tasoulas.net@kernel.org>
-Subject: [PATCH v2 0/3] RDMA/rxe: Fix send-queue completion error statuses
-Date: Thu, 24 Dec 2026 20:03:13 +0200
-Message-Id: <20261224-b4-rxe-send-queue-errors-v2-0-1f7e227d54ba@tasoulas.net>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F66606A321
+	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 18:09:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87F66606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tasoulas.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tasoulas.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=tasoulas-net.20260707.gappssmtp.com header.i=@tasoulas-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AKIAfXD0
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so18265135e9.3
+        for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 10:09:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tasoulas-net.20260707.gappssmtp.com; s=20260707; t=1798135759; x=1798740559; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1Okx3lvmI+K2kA0NlVLIzApYMrH4VtDPEglOR08gKZ0=;
+        b=AKIAfXD0rf+K0ylplntCBr32D12909kZVKrUR6+CcWjGLpW7hzWVY1kVyRskaiav3W
+         9ncWW3EOUF+FScc7qcyDX+0d8fanYPbx068tbXXtTS+tFN6/UeQIWa3h1iCcsV+qXIrx
+         p4ae8guT2ZDaGnPJ+9hLaPNjzWoNjv8fA9+uMF1SO3mzBa3XAZkZ/eU3f3hPTt69PBLi
+         +OUut8f8tExPaSTaBtJiy7UUbYA+ESsgZ/M+7IdVlaVQeVnDCrUU3Zr1QNx+TRxmueRp
+         DU/0y2kfljoldNTmnqtxr0Ih2WQA1I0On8qLH2JNFsfLWsTsXLzOUKdmRs/cGA44sG2I
+         hraw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798135759; x=1798740559;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1Okx3lvmI+K2kA0NlVLIzApYMrH4VtDPEglOR08gKZ0=;
+        b=R3k2AU1jeg9jo+lqfXPv15pcPxE4XZwIYTEKa42YTTZm28gnQbteo3vIl1lC4jt/st
+         ZyOW8Ki7wkkkbmin/sGkClbftsYIPAa7+Pq8alqYTRoX2mgwGuVFSaU4rne0CtIRhlyb
+         ypt6VEFXZ5Jy4o+LWb5E5xImT5R2Vz1LG7fOSBR9933AFvqjrIAQgjBwaS4k0yoKunam
+         Zq63Wk+aKaDjr2V0mXtFrcE9e4o0j16cBLDiQfjCG3epBT9YE6cGEKPBkHHacxwdxGP4
+         jw2PQAvAexH/T3dyaHRLeFNsPhCI3eHlXvOTe0KDhcbqKEkTrbTkYReiXZKvXyXDsfz7
+         JBWQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0pWfFp05On2qrODp9Xu/uExDlbirj6r8H3elFpopFUau1YNd2bT5PVuKoCV22+P6UhN39QloIxElJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPGLTMXedrOLkor15Lg+tFsxvYvSn8aWBX6d2NtwQqQcMlL17I
+	4jUwINi8um9Cw0YxKQw+SIfoZALhMDuyc17iAutAHx3WRbe7ghC05Yj7j5SKUaP+SLI=
+X-Gm-Gg: AZFdTZeecDtJLyy/pNTX3m4Spj/FnrunZ0KIREjYE9onodIP1yqtemhDSadLFxCQc+t
+	lXkql4j8ei/n0ifhkOdEYZU+rCEY1ZFozSfcIG1AHx4qOWkF5NPI7IOBwc9XmOSK5V5ENIhv9yp
+	MaDJMhz3SH1igU1pGxLm56DV3EmoXh2aD5efH0sQKQIA2DevnxIZArE6U+9qJ72L8qk5osCgsX/
+	tk5kRwcEmNVb+RbRuKJuKhjoXykJ+1j6shvQN2MlSVgOJ+mIzRBXnM+JOIMLw1IM6BrREJDz25F
+	MiITFduAWjoj3o0094fqLLEW8UGBYR3JDKfHLgX+OhommuxE9wskENu5KYKJaHcYSrEZ0Ylb9mN
+	XZq0purE7JItAcjUhG+guSvEIKXVfjpa9A31PpuxI5JqNa+Xz2vyPXiVBC3ImY/q9yN7Z6OmoeW
+	r8XafOjGJl2Q8t7CISQEhCvUfiW766qqnyNEgBFzHeMh7BNHJGlvZSRgO0JqicTAg99RHcxTAD+
+	UfPl4erotMNgzssRoqExS9Iz9vBYNT7e8aHOA8PP6E74NIVSKwCvO2fq7xtCDudFk96MKaPTXTG
+	xj02OxRCyiWmR21klarlVUjbkiKnoRymNYXjByEKeN6Z4CMa5SQz261tGKVK4NJh00Y6bZwOIlx
+	+h+x4
+X-Received: by 2002:a05:600c:34d3:b0:4bd:c114:f2a6 with SMTP id 5b1f17b1804b1-4bdcf8cc1a8mr169385395e9.16.1798135758684;
+        Thu, 24 Dec 2026 10:09:18 -0800 (PST)
+Received: from [10.10.100.5] (adsl-36.79.107.38.tellas.gr. [79.107.38.36])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm30468925f8f.37.2026.12.24.10.09.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 10:09:17 -0800 (PST)
+Message-ID: <77c57133-9e29-4d8f-93a7-a115fd3fd2fe@tasoulas.net>
+Date: Thu, 24 Dec 2026 20:09:15 +0200
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -83,92 +93,68 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGFeLWsC/x3MQQqDQAxG4atI1g20QVR6leKi4/yj2YyaoAji3
- R1cfov3TnKYwulbnWTY1XXOBfKqaJj+eQRrLCZ5S/MRqTnUbAfYkSOvGzYwzGZzHlLXhhi7gDZ
- RyRdD0uNZ//rrugHhH2wRagAAAA==
-X-Change-ID: 20261224-b4-rxe-send-queue-errors-cf87bdd8be7f
-To: Zhu Yanjun <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Leon Romanovsky <leon@kernel.org>, Bob Pearson <rpearsonhpe@gmail.com>
-Cc: linux-rdma@vger.kernel.org, Vangelis Tasoulas <vangelis@meta.com>, 
- Wei Lin Guay <wguay@meta.com>, Dag Moxnes <dagmoxnes@meta.com>, 
- Vangelis Tasoulas <vangelis@tasoulas.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2552;
- i=vangelis@tasoulas.net; s=DFD13EC46ADDA93B67251F7316E6E1DB52D8B4AF;
- h=from:subject:message-id;
- bh=9TPpgW2Gp7acSfjkhXPfrC9Ayl7ihYztIk7I4Aapfzk=;
- b=owGbwMvMwMUo6mQVvnLGrUTG02pJDNm6cYV396qdXDrxm7hDyZbAi38/aG2pfZJe662dFD8rS
- bXglZlRJ6MxCwMjF4OsmCJLTeOrnbMT7RhOvPxxG2YQKxPIFAYuTgGYSLExB8OEApHdFx9WKqTc
- qfZqqXTcwx5U+S5I7VKk6vdop/jqc56+hQklV29kVWSsOfvRKUjvz4U4gXTJvZ/ebEl5zVJW+/6
- D/ne+uSp77GdJ3eWS/h4Sq/rzm96uhlmv/JgVrjb5B59JttheM3tz6cV1xV9u64Uvr+vnvfK08+
- bD3qym0+ozc8K5k9Pmmfw+9EKWx+j3xIDySOnjv7l+HlJdnS2z3MCjNu7gynT/jsMCHGvPl3T3X
- H7Eukv3d2b9tmf2Xu7Zknen2tjZaXVe6BLY/MsvlV9YR+/wpMsvn+6zzX8jVtFsLrTX7qQy39R/
- LqbluvMC11lpVX2sWx0vkN3UcFwpIWe13hrFueWmOwokAA==
-X-Developer-Key: i=vangelis@tasoulas.net; a=openpgp;
- fpr=DFD13EC46ADDA93B67251F7316E6E1DB52D8B4AF
-X-Endpoint-Received: by B4 Relay for
- vangelis@tasoulas.net/DFD13EC46ADDA93B67251F7316E6E1DB52D8B4AF with
- auth_id=1991
-X-Original-From: Vangelis Tasoulas <vangelis@tasoulas.net>
-Reply-To: vangelis@tasoulas.net
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] RDMA/rxe: Fix send-queue completion error statuses
+To: Zhu Yanjun <yanjun.zhu@linux.dev>, linux-rdma@vger.kernel.org
+Cc: zyjzyj2000@gmail.com, jgg@ziepe.ca, leon@kernel.org, vangelis@meta.com,
+ wguay@meta.com, dagmoxnes@meta.com
+References: <20261219190033.1659786-1-vangelis@tasoulas.net>
+ <89dc2453-9542-4341-b89e-434ace1acca9@linux.dev>
+Content-Language: en-US
+From: Vangelis Tasoulas <vangelis@tasoulas.net>
+In-Reply-To: <89dc2453-9542-4341-b89e-434ace1acca9@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-This series fixes three send-queue completion behaviors in rdma_rxe to
-match the IBTA spec 11.6.2 and Table 83.
+Thanks for the review, Zhu,
 
-The flush fix is a prerequisite for the two status fixes: the send-queue
-flush completed every drained WQE with IB_WC_WR_FLUSH_ERR, including the
-WQE the error occurred in, overwriting the status rxe_requester() had
-assigned it. It now keeps that WQE's own status and flushes all other
-uncompleted WQEs.
+I have sent v2 (change-id 
+20261224-b4-rxe-send-queue-errors-cf87bdd8be7f, 
+https://lore.kernel.org/linux-rdma/20261224-b4-rxe-send-queue-errors-v2-0-1f7e227d54ba@tasoulas.net/), 
+addressing the sashiko-bot comments on the patches. The "Changes in v2" 
+section in the new cover letter summarizes each change.
 
-With that in place: return -EFAULT for an invalid MR lookup in
-copy_data(), so the request path completes the work request with a
-Local Protection Error (IB_WC_LOC_PROT_ERR) instead of a
-Local QP Operation Error (IB_WC_LOC_QP_OP_ERR); and complete a SEND whose
-data segments sum past the port's maximum message size with a
-Local Length Error (IB_WC_LOC_LEN_ERR), which rxe_requester() previously
-did not detect.
+Best,
+Vangelis
 
-To: Zhu Yanjun <zyjzyj2000@gmail.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-To: Leon Romanovsky <leon@kernel.org>
-To: Bob Pearson <rpearsonhpe@gmail.com>
-Cc: linux-rdma@vger.kernel.org
-Cc: Vangelis Tasoulas <vangelis@meta.com>
-Cc: Wei Lin Guay <wguay@meta.com>
-Cc: Dag Moxnes <dagmoxnes@meta.com>
-Signed-off-by: Vangelis Tasoulas <vangelis@tasoulas.net>
-
-Changes in v2:
-- Addressed Sashiko review comments from v1
-  https://lore.kernel.org/linux-rdma/20261219190033.1659786-1-vangelis@tasoulas.net/
-- Patch 1: keep only the first errored WQE's status by adding a
-  seen_error latch - only the first errored WQE keeps its status;
-  read state with smp_load_acquire(), read status once; Fix the comment.
-  Add 'Fixes: 98e891b5e4d9' in the commit message.
-- Patch 2: add 'Fixes: c1a411268a4b' in the commit message.
-- Patch 3: move the length check after the fence check; gate the
-  error check on RC/UC only as required by the IBTA spec; recompute
-  the SGE sum in 64 bits and reject dma.resid past the sum.
-
----
-Vangelis Tasoulas (3):
-      RDMA/rxe: Respect WC statuses when flushing SEND WQEs
-      RDMA/rxe: Return -EFAULT for an invalid MR lookup in copy_data()
-      RDMA/rxe: Complete over-length SENDs with IB_WC_LOC_LEN_ERR
-
- drivers/infiniband/sw/rxe/rxe_comp.c | 37 +++++++++++++++++++++++++++++++-----
- drivers/infiniband/sw/rxe/rxe_mr.c   |  9 +++++++--
- drivers/infiniband/sw/rxe/rxe_req.c  | 31 ++++++++++++++++++++++++++++++
- 3 files changed, 70 insertions(+), 7 deletions(-)
----
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
-change-id: 20261224-b4-rxe-send-queue-errors-cf87bdd8be7f
-
-Best regards,
---  
-Vangelis Tasoulas <vangelis@tasoulas.net>
-
+On 12/20/26 01:46, Zhu Yanjun wrote:
+> 在 2026/12/19 11:00, Vangelis Tasoulas 写道:
+>> This series fixes three send-queue completion behaviors in rdma_rxe to
+>> match the IBTA spec 11.6.2 and Table 83.
+>>
+>> The flush fix is a prerequisite for the two status fixes: the send-queue
+>> flush completed every drained WQE with IB_WC_WR_FLUSH_ERR, including the
+>> WQE the error occurred in, overwriting the status rxe_requester() had
+>> assigned it. It now keeps that WQE's own status and flushes only the WQEs
+>> behind it.
+> 
+> I checked IBTA spec 11.6.2 and Table 83, and I agree with the goal of 
+> this series to return the proper completion error statuses. The overall 
+> direction looks good to me.
+> 
+> Please address the issues reported by Sashiko in the next version.
+> 
+> Thanks,
+> Yanjun.Zhu
+> 
+>>
+>> With that in place: return -EFAULT for an invalid MR lookup in
+>> copy_data(), so the request path completes the work request with a
+>> Local Protection Error (IB_WC_LOC_PROT_ERR) instead of a
+>> Local QP Operation Error (IB_WC_LOC_QP_OP_ERR); and complete a SEND whose
+>> data segments sum past the port's maximum message size with a
+>> Local Length Error (IB_WC_LOC_LEN_ERR), which rxe_requester() previously
+>> did not detect.
+>>
+>> Vangelis Tasoulas (3):
+>>    RDMA/rxe: Respect WC statuses when flushing SEND WQEs
+>>    RDMA/rxe: Return -EFAULT for an invalid MR lookup in copy_data()
+>>    RDMA/rxe: Complete over-length SENDs with IB_WC_LOC_LEN_ERR
+>>
+>>   drivers/infiniband/sw/rxe/rxe_comp.c | 25 ++++++++++++++++++++-----
+>>   drivers/infiniband/sw/rxe/rxe_mr.c   |  9 +++++++--
+>>   drivers/infiniband/sw/rxe/rxe_req.c  | 12 ++++++++++++
+>>   3 files changed, 39 insertions(+), 7 deletions(-)
+>>
+> 
 
