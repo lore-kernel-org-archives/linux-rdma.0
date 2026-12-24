@@ -1,97 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798090497;
-	b=OrsrN81SrTor5ydgM0Q6ebXBYbDPjrd5uwWoIJnXM3OTJMgtMO91Q8anq3bsb2ChJ3mO
-	 j8f+nabUv43yF6qxPcpyFI6g7XBp6zO4TRsj7RFMhUzW/32VS/wrYZQXSQVuw7P/5+hWV
-	 DLEX/6Y+KorKnf+8XufvY98ZNaPjbqLKCZEyoDmPbWsyszdfMOXTHOWFbKXX0wvUwxeOi
-	 VGt9a/xb6/vcGOkgmChvGckdUAgwyTvOwJPHOd6HK0ZipKsM8yjype6YPs3rkXJDI32u+
-	 8c/N7D/2hUHWgOg6p4eKxdAPR0m3My0/LTuy0P3QSGYINIZSfAyyFEc/ebzESKdCgVg==
+	t=1798091918;
+	b=OnOcTkR2mfT8Zlu0dOQ+c6TkSvrju4YlAailcRY7JxGVWe3FcU5X5/J3K3taf9hcrTkE
+	 949Q9ZNPxN9peDlyjyBBqhicvbkvW7qxoQ3Xfrk1D2+iABpKS8Sr0SPEd2m8qWUA03Cj+
+	 U9FO6ZsHvk67ttB79OmqFo3HjDaZ71o4MNsM7tWWbYCJiUekrZ+zggoa+Dsp+DnQEAwxR
+	 A/fktTDQE3WE3DKH7l3jlVdnxJTNEORGYpk0+s3uqePCWotZVvt922BBsh+31iKYhhpIe
+	 MQCg6Lsn2FYvDoKA2AqFNv1Jnk08HjP7PNon17CjuR5j6mMY58kxQJ2YBLbMZmRlTmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798090497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091918;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
 	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
 	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=vrF0Z5ZJGcHZ5BmyGAgfktXxg0aC5fQRGlS7PeVikUg=;
-	b=AlH7kNqkJ9M0dQBqKMZl5qLSlplZI2LwJ10BLcFVuHFUkNj/9BoMusm3dpMFr0MDcqQN
-	 qWKueEPMvZViib/ZDxogZ9utljl9aVgj25tNt8iW/drbnakDuoWmc7art6AVj+BDLkEUa
-	 frlZ40lnFwRQy5IfS2ZNwlg1X37hxD4ModNEOpcpjcuNZKd/zXGHbS8rI9bP2Ttara0Al
-	 LxLlToibd7crcO0qFPyX+hcAOEHdaAiKql5b6KTHb+10VEos9qMGh+ZWGDOtxKjtKO6MF
-	 G0gdEiTnSAcZYlgqo3KjZ2XxCz+wZdzG2QfGZHTuvqztl9i69DpL0KdZl7IA263HTWw==
+	bh=zgk6ZomWe9mTL5kHFmUzKIs6Z9d+kaj6L4b8DuTE6E0=;
+	b=NnRU81AUxIarv892PNpYIdi/OeH1d1w6KylE7I0tzVeDUXVOoQ50tYuIkIu3VtzpY5QT
+	 vAeJa0gfPfKu28ROk5mNV9NIGex8z/hUX42ucE6UfHj6Hwu1uPfox5bMcN0lCRRJg9+a/
+	 le3Id4vOnesjU83yngg1mpkHxulRgDkvR7I+1pXrwKoEA9qmTrJqe/qWqzJmFqBYKnb2O
+	 8jEC5St4y5/khnUMZHXylnyfitHKyuzLVP3Q4UT0oQFYEO08XXAb1NGxVjVmTs29mVDju
+	 n9UiaFb0xZKE+9dLC537m9/x9/2VAzmoH4cwBQ4ajjYjt+M3T6egYfcvH9BFROQb38w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="ZoD/DUbc";
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NibzvSj0;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07906606A31A;
-	Thu, 24 Dec 2026 05:34:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07906606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC5A606A31A;
+	Thu, 24 Dec 2026 05:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FC5A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZoD/DUbc
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NibzvSj0
 Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5ULic1461823;
-	Thu, 24 Dec 2026 05:34:49 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5UaN11462421;
+	Thu, 24 Dec 2026 05:58:33 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=vrF0Z5ZJGcHZ5BmyG
-	AgfktXxg0aC5fQRGlS7PeVikUg=; b=ZoD/DUbcNfDCs/mZ07ImcnyLR+ee1wK2F
-	GXtrbv1PrdkR3+zmeCXc6lSwqFtViCl61E67HExd6zIauHh/9feVTWh/Mt/gc5XT
-	Qsgl/pkaSAlE4e3FzoB/fXM9QMdga0qXdiStk/TehIs0TGMKLSZm/rqMH6EpI+bh
-	nZopNJ8b4HscW2unyeibU/xze/AKhjQY1W9mx8UIvATXlwe5qzY4Lm1sLTNw+4CW
-	dPAFptdTVMlzQFjrbfJIFuFV2miAKR3tjAJS7yJxc9tjOFcCyhHNNUbNXc7KzNX3
-	thyvPtH8yfuApuP+SrDNPis3MYpe7mkEr482Pa/7Z2kiP2eAj8W1A==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkmtqh-1
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=zgk6Zo
+	mWe9mTL5kHFmUzKIs6Z9d+kaj6L4b8DuTE6E0=; b=NibzvSj0Df56s++W20nCCF
+	iiQBpUZImv8hYM4AdNzuvViS9TzGXwAo+e5ljUR6+1nrEVvrf8Lrlcvvrh1rrY8Z
+	GaJxDVRaIIZU12pNQq3I95TTsDb3d+oCkKy17xmH9LipQwmqjonYzwgspTF2SrNX
+	/R2+Z1EgdQ//5TgRMYg9eKPz+3UZ+MrE0mtYBeEeH+8hQ7CUipLh78gkGrz1JIUZ
+	Tw2RqrHfI/yvxzk8WCZ3/K5eBEGzfVX9NVkyB30QltiUNih8fwyoRmcBBKg5QSU7
+	Anxd5dQuw//QfoVKzRit+ERyFEN3HoO/5tzFwQcbz2usqPn6/+vxlcUQPnoO7ktQ
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkmvep-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 05:34:48 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5YTcW2635486;
-	Thu, 24 Dec 2026 05:34:48 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jrctgjwk7-1
+	Thu, 24 Dec 2026 05:58:32 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5YMs62264244;
+	Thu, 24 Dec 2026 05:58:32 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jr40vmdre-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 05:34:48 +0000 (GMT)
+	Thu, 24 Dec 2026 05:58:32 +0000 (GMT)
 Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BO5YmZl14418524
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BO5wVeY8454750
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 24 Dec 2026 05:34:48 GMT
+	Thu, 24 Dec 2026 05:58:31 GMT
 Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E992058058;
-	Thu, 24 Dec 2026 05:34:47 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 633565805B;
+	Thu, 24 Dec 2026 05:58:31 +0000 (GMT)
 Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8E88C5805D;
-	Thu, 24 Dec 2026 05:34:41 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 688E658058;
+	Thu, 24 Dec 2026 05:58:27 +0000 (GMT)
 Received: from mahanta-jambigi.ibm.com (unknown [9.43.108.104])
 	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 24 Dec 2026 05:34:41 +0000 (GMT)
+	Thu, 24 Dec 2026 05:58:27 +0000 (GMT)
 From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: "D. Wythe" <alibuda@linux.alibaba.com>,
+To: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>,
+        Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Cc: "D . Wythe" <alibuda@linux.alibaba.com>,
         Dust Li <dust.li@linux.alibaba.com>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>,
-        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org,
-        linux-s390@vger.kernel.org, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
-        stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net/smc: reject CDC messages after connection teardown
-Date: Thu, 24 Dec 2026 11:04:39 +0530
-Message-ID: <20261224053439.95347-1-mjambigi@linux.ibm.com>
+        Sidraya Jayagond <sidraya@linux.ibm.com>, linux-rdma@vger.kernel.org,
+        linux-s390@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>,
+        Wen Gu <guwen@linux.alibaba.com>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
+Date: Thu, 24 Dec 2026 11:28:26 +0530
+Message-ID: <20261224055825.5963-2-mjambigi@linux.ibm.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261223190050.2063989-2-bestswngs@gmail.com>
-References: <20261223190050.2063989-2-bestswngs@gmail.com>
+In-Reply-To: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
+References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -101,26 +98,28 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: -gfkLRdkT8sYwlbgqLVya62ZFT2x_H7G
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMSBTYWx0ZWRfXxFe+ySSAOBjM
- uuIHW7SfEDC87nxYYvNnL+qZexCZIvQwc95CX+tlmHSdCmvwFXhcHa1phIGqsLEUjlA3OwFUXKx
- ZnGTBAtEGWJQce0bzIF/sgCV3W3OyNA=
-X-Proofpoint-ORIG-GUID: _GzCgUeZa6C8whsE23BoEShA6AOTC7Yy
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2caef9 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=A3MlXXJNmTKIc76MHysA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMSBTYWx0ZWRfX/O+c7MXEPiSv
- aF4HK1ct8C08LU3i0hKTJ7kxKJVH6Q38aLpUQ9Z7gt8q1IzAT0x4qfz1EsM50RlbqPkxbP+goJP
- I35tSq7gC6N+xvm5jRrMQrOMJnNu2Q6UqUWQFWHgRErGNLoh3UjmUkxeHFD9TnWjsOrBXCg3mzk
- lYgGjf0LHC2Z2n7buaguXLLqI+p/8uwZofLFt3kGVONNB6x1/zAV9KkyV3yoZ8YI6jzBUSANRPZ
- twTqmO6PMduvwNRcJTFIv3M4T7rexBwL4sUq80doD+pirP9hPBhgh3HH7iwn5YeDbBN8zHhemfI
- eB5Z4GABVAx1NDMGYT/L17Ch5wlp2maxQyyItSOaxOYs9R+EADm+TU1AdtFGjQIX+m39kYZtGHK
- Sw0qFrhSvkSe2AjolDXOFxAbZJZwqv/D8xmqmO7IGn0wirJZH+7RnZEDxW/fZNnWtm6Ds1TkD1+
- 7g0yUw/FaTTvbAujmkA==
+X-Proofpoint-GUID: gWlM0kxfba3RxRUCVKBnDpY8t7v4g1yQ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMSBTYWx0ZWRfX96Jp4fzXZ/2/
+ m9B78EaQUe/LmCe4sTpjJoW9CQ91RjMFpiDcwJTtSClUJhTeyijBy8Uetx5IuyoDs2G6TmU4BDn
+ l/OFTGfzlA09aP+XiCXUjKGNCuJxamo=
+X-Proofpoint-ORIG-GUID: uia6zOfRK9dP011oqhyiXFeV3Us72cbq
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2cb489 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=V4zo2IF0AAAA:8
+ a=klgZWpffQdsn688EndoA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMSBTYWx0ZWRfX+OAUmQ8YhX7N
+ jHNYkU4r4FSLpom3Zm8eZlFniG0+eWjMBH5WA2iX4BfDfZ4oosBW5XsGKbzhLJzT0XjtiMkDcel
+ ZaVPV84WT9+9uaWw5pvJORs/+MLSu1Znn803XOxjNRDzQu+bBXSHvtbAwgLSsraZshi4E72M7XY
+ oZOnJSO59r7k2IWNdxKe/+5rj14hvkQ8kAfmYWYaU/wTcfx3bFBufToWNmc64oISmVtly8zsHIX
+ hWJzAaCeg05mVgzGnZa+GVhU30qduAtGeoUrr447aQ1Gp9Fk8ZC+gezrLKMRL4jT4EbfLcsRNnS
+ QC6yl+jVW9Ha+4Sgx4K+RsNjjpj6lyVlYTMA6W0L/QJz27vLpNJrxQw86h46LQayCNNMA1KwtIp
+ 18I4AgOOYfdGR0h0E4igZTzZhlFM6ypknS9oUJBTTywulnutB4M/bJ+dqtLozF57QG+Jcw2crXq
+ aoVA1Tpm4qdLK8+P+jA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
@@ -130,35 +129,57 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240021
 
-On Wed, Dec 23, 2026 at 11:00:51 -0800, Weiming Shi wrote:
+On Thu, Dec 24, 2026 at 01:01:45AM +0800, Ruofan Zhu wrote:
+> smc_cdc_msg_validate() overwrites conn->lnk directly when a stale CDC
+> sequence number is received.  This bypasses the per-link connection
+> count and link reference held by the connection, so the link can be
+> freed while conn->lnk still points to it and QP completion then
+> dereferences the freed link.
+
+Nit: the received sequence number is not stale. diff < 0 means the
+peer's seqno is ahead of ours, i.e. we missed CDC messages.
+
+> Use smc_switch_link_and_count() under send_lock, as the connection
+> switch paths do, so the old link reference is dropped and the new link
+> reference and count are taken.
+>
+> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+
+Please add a Fixes tag. The ref imbalance comes from 20c9398d3309
+("net/smc: Resolve the race between SMC-R link access and clear"),
+which added the per-connection link ref/put, not from b286a0651e44.
+And since this is a fix, please target net.
+
+> ---
+>  net/smc/smc_cdc.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
 > diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df321..499a2473b79b 100644
+> index 32d6d03..bb389da 100644
 > --- a/net/smc/smc_cdc.c
 > +++ b/net/smc/smc_cdc.c
-> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
->  	sock_hold(&smc->sk);
->  	bh_lock_sock(&smc->sk);
-> -	smc_cdc_msg_recv_action(smc, cdc);
-> +	if (!smc->conn.freed)
-> +		smc_cdc_msg_recv_action(smc, cdc);
->  	bh_unlock_sock(&smc->sk);
->  	sock_put(&smc->sk); /* no free sk in softirq-context */
->  }
+> @@ -319,7 +319,8 @@ static void smc_cdc_msg_validate(struct smc_sock *smc, struct smc_cdc_msg *cdc,
+>  		conn->out_of_sync = 1;	/* prevent any further receives */
+>  		spin_lock_bh(&conn->send_lock);
+>  		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
+> -		conn->lnk = link;
+> +		if (conn->lnk != link)
+> +			smc_switch_link_and_count(conn, link);
+>  		spin_unlock_bh(&conn->send_lock);
 
-This closes the reported rmb_desc UAF, but the failover_validation path
-still bypasses the new guard. smc_cdc_rx_handler() calls
-smc_cdc_msg_validate() directly for those messages, and that function can
-queue abort_work without checking conn->freed.
+The conn->lnk != link guard is needed, but smc_switch_link_and_count()
+assumes the connection already owns a reference on conn->lnk, which is
+not guaranteed here.
 
-In the close path, smc_conn_free() holds lock_sock() and calls
-cancel_work_sync(&conn->abort_work). If smc_cdc_msg_validate() queues the
-work before the cancel, the work can be cancelled without running, leaking
-the sock_hold() taken in smc_cdc_msg_validate(). If it is already running,
-smc_conn_abort_work() blocks on lock_sock() and cancel_work_sync() waits
-for it, which deadlocks.
+smc_lgr_register_conn() publishes the alert token before
+smc_conn_create() takes the link reference. A failover-validation CDC
+arriving in that window reaches this path with the socket still in
+SMC_INIT, and the smcr_link_put() drops a reference the connection does
+not own. smc_switch_conns() skips SMC_INIT connections for the same
+reason. Please guard this path too, or take the link reference before
+the token becomes visible.
 
-Can you cover this path too, or clarify that it is out of scope?
-
-> Reported-by: Xiang Mei <xmei5@asu.edu>
-
-Please add a Closes: or Link: tag with the report URL here.
+Also, the RX handler only holds a socket reference after the lookup. A
+concurrent smc_conn_free() can drop the connection's link reference
+between the lookup and smc_cdc_msg_validate(), making this a double
+put. What serializes these?
