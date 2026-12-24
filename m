@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798121948;
-	b=hmRAfheu5ZJC78kriVcphRf31Y1akBCqI4nZ/DKUlNis4ZcjvTR6D9jqky9f/H3740UX
-	 Fm+junnaJmAdw21nRdG0IyRKa9uq75CwNcfqDCdtIAYi4x+n7KNODNvhxFDlZMa6craef
-	 4Vm5Jdhp85pIghHc58wlocCYIOukuNDWia0srhYGqWIWqI+VD7XczqCgSDUMeuIeVCARb
-	 Y6xRcGIJJq8FtQrifIPr4vmNNlGTVyK4aDz+i90G09LlE+Zg22bgaj/Byx6YGQ3rdclM+
-	 kHQQTNQpxC0jKVmL6TrXPw7w2/PjWN2MQNLbtkqLmXHCrdQvbnzFFBSMgpFLxCRBiWg==
+	t=1798122319;
+	b=Fg7koYHTU4CnsBmI2QaNHpbxTXOF+a+2Oqo8T6dzDU4NQ4WYsj4ETxhts3TePCAFpOtF
+	 zN8EnWAbeJfTrY+9lLLogkWs4n2IuIIsZaLgR6gSLb03YAwv/dKigEcYfu+xg5tEgOGVe
+	 5U7/rU+kR3HcR8YhxSiEAKt67fCgmcUGe1oDnbBjWraeM1s07VSOeaauR7mMnG6YchZ11
+	 hBhSYZ+lL0eYuAlKXVEjtNkK0jhc4xjX1m3pWyXmP7gpyiJS4Q8AL5nJFWNAQjZX1A++K
+	 vBinMFsiYNRyH4VUn2N1N4P6noQLjby3qEGWpdt0YlC+ON+2ER/ghKdNlBli2E1s0ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798121948;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=VYsjdVLUafbsxg+yEGQ+XUP5zzpx2COw7bIcVozximQ=;
-	b=EdgO0wMH0QQmNdulqdOeZmdegtSEIM7USPnosgsr1oyegIFudsP+rehs/Sfi1NzaqktE
-	 njInU/T4Q3/Rb0GLTOpADPPNHpahEcmMqKZmlofdbBhtAQlT2usrGsMfhiEddLL4GfH7J
-	 sGxVp9/vu7YvR983fA2SamHn6qtvKow0CimGMc6zAk8GNbfeqBQvrV5dvU71qxNPTRW5U
-	 ZtsdEHKjbtJdJaen0ID4Sl8GhCgCDeL2vVYY/4t5JvdqJzHl846OcBx+z7bumj/NLEtk/
-	 sjNW8jAAgTBzcoPYWXgiepZJSh1swv5w42wy9NxtiORQQ9qYWnqFvc4xmykOSHE31gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122319;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=c0iKhIWtcqhj7rO1Spl0Pe9F/CitFNSq9loZZ5/SIXY=;
+	b=4TVkEHlepWheObqA+2Zg/J8i3VELPyJYYfdESSH1tvPyE1Hw1rFNoD2cBk6Dtqny0dG6
+	 MqzBTHlkFUaIAdczcOIFlSG7+P8dEGGfm/LqFBzs/0dJynNzvakp0qqhpiIohkrwMF7+R
+	 5umXVjkRFByQirgDSrLV5mw07ztB3maf6T++nO6naDoezA0oOoQp67pRgp+aP1DTMjJ1o
+	 AM/m3BBv2M87+8rRHIf53nIVLpari7UukH4tJsy9pJnU2Pqwyry2OgkHIOpxeo9luIQWw
+	 zDhIxc3MXvTEZvQ9W37R7w3ONHl9CaFtR7M0Kus7d5NUwFRVmNbVTSyRQsj7kcomHFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PhnCGNWa;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZZAcnyE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC13606A339;
-	Thu, 24 Dec 2026 14:19:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC13606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56716606A31A
+	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 14:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PhnCGNWa
-Received: from lgs.. (unknown [101.76.242.43])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 722467dc8;
-	Thu, 24 Dec 2026 22:19:03 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: leon@kernel.org
-Cc: dennis.dalessandro@cornelisnetworks.com,
-	jgg@ziepe.ca,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dinghao.liu@sdu.edu.cn,
-	guoshanqing@sdu.edu.cn
-Subject: Re: [PATCH] IB/hfi1: Fix potential leaks in IPoIB TX queue initialization
-Date: Thu, 24 Dec 2026 22:19:02 +0800
-Message-ID: <20261224141902.1265744-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261122150246.GF14811@unreal>
-References: <20261111-e5624093d6-rdma-hfi1@mail.sdu.edu.cn> <20261115135524.GE42525@unreal> <APgA2ADdLAK4Fr01jTNuVqo3.3.1795092279897.Hmail.202321181@mail.sdu.edu.cn> <20261122150246.GF14811@unreal>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZZAcnyE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D67A71F000D9;
+	Thu, 24 Dec 2026 14:25:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798122318;
+	bh=c0iKhIWtcqhj7rO1Spl0Pe9F/CitFNSq9loZZ5/SIXY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bZZAcnyEO8cvbw8hWuragIZaFK4sneqCO70zOGNKpPCPtrFeNpRvVzgvgLSbzP2tg
+	 JHPuqkYBJIfRzuV4/3MMkp7bZzNGiXwR839JG9w9Xk6t+LSy+6arNl6VRejkrLLvoX
+	 eL9sHUkb8w6oZTruw2vspW2atcs92lycLO1SGleJzLYFVkRUP97tj6tumYBWHuU4WT
+	 o8izRf/kR0SNJhUenQM3/WdWbRVEFi+Ei07FPWI7X052QmtBdr/sEn5/Ox+mmocTCC
+	 VoMaNAfRlpxqYVwACAw6kTSsG+VccrifuOQ+X/osJcuUUZ51y6wzpCMvrV1yYq0dQm
+	 q1ulKICiPXhkw==
+Message-ID: <sashiko-outbox-287425@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] IB/hfi1: Fix TX ring memory leak on queue
+ initialization failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261224141857.1265719-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261224141857.1265719-1-liguangshuo@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,42 +60,24 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2a86b706703a1kunmc0e54bd81d69e6
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS0MYVkkdHxhDQh1CQxpNHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=PhnCGNWan4jGSzGwB+d/Vk/qvHSEiTjtvZ2lqECokvnXEB9ZPdVXUeOWZeK5lqBNkyCTIkeryYh22bJwvnMtfu1EsY+yaRX2DZZnb5S+LPH4cyhalYwYmsR9cD3fBD1+r71BtI9NgMQw4Zcw5ir9p5NPFSK7OoKE83hzgA6tF44=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=VYsjdVLUafbsxg+yEGQ+XUP5zzpx2COw7bIcVozximQ=;
-	h=date:mime-version:subject:message-id:from;
+Date: Thu, 24 Dec 2026 14:25:18 +0000
 
-Hi Leon,
+> In hfi1_ipoib_txreq_init(), the free_txqs error path starts unwinding at
+> i - 1, skipping the queue whose sdma_hdr allocation failed and leaking
+> its tx_ring.items buffer along with any sdma_hdr entries already
+> allocated for that queue.
+>=20
+> Register TX NAPI before allocating the ring buffer so netif_napi_del()
+> applies uniformly to the failing queue, start the rollback loop at the
+> current queue index i, and skip the sdma_hdr walk when tx_ring.items
+> allocation itself failed.
+>=20
+> Fixes: c874ad879c2f ("IB/hifi1: add a null check of kzalloc_node in hfi1_=
+ipoib_txreq_init")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-On Sun, Nov 22, 2026 at 05:02:46PM +0200, Leon Romanovsky wrote:
-> I think that this will fix it.
->
-> diff --git a/drivers/infiniband/hw/hfi1/ipoib_tx.c b/drivers/infiniband/hw/hfi1/ipoib_tx.c
-> index 8b9cc55db59d8..23c06d86b2921 100644
-> --- a/drivers/infiniband/hw/hfi1/ipoib_tx.c
-> +++ b/drivers/infiniband/hw/hfi1/ipoib_tx.c
-> @@ -752,7 +752,7 @@ int hfi1_ipoib_txreq_init(struct hfi1_ipoib_dev_priv *priv)
->         return 0;
->
->  free_txqs:
-> -       for (i--; i >= 0; i--) {
-> +       for (i; i >= 0; i--) {
->                 struct hfi1_ipoib_txq *txq = &priv->txqs[i];
->
->                 netif_napi_del(&txq->napi);
+Sashiko has reviewed this patch and found no issues.
 
-I have sent a v2 along those lines: it starts the free_txqs loop at the
-current index i, moves netif_napi_add_tx() ahead of the ring allocation
-so netif_napi_del() is always valid for queue i, and skips the sdma_hdr
-loop when tx_ring->items is NULL.
-
-Best regards,
-Guangshuo
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224141857.1265=
+719-1-liguangshuo@mail.sdu.edu.cn?part=3D1
