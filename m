@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798194504;
-	b=r/KVQi5+gj+H9AADO4Sx1yW04rQd64EMdZBmOIQZVwHp9SaGnXuft+e99Kw9Lg3YuY/u
-	 SPQdqSWyJPokeesv2cctrrmsl++k8WhQ3bznZFfrGpCBTOkHYy50i6AQjfIvTfOcICgSD
-	 d1TWjtnGbvUjujRXcRPgfNszaeIfgTpdBo4uRrHYXv7HpY0aQ5P/Jke9ScTBr0JljcILi
-	 H6lHDG4pxpZQHoNPwezjTrrqsLo4QUnmKAEJhhySAQAothtPz3n8OK0sm/pPjnaojEhu/
-	 ENF3SSHcMg5hyXOXf7JOyPL2jXQG1WqwUgU1nNlMMWfQnvpk7H9eNLNLDkvBiBOLwzg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798194504;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=nay9/P9FiJgtwCO3E65UHYOz4wkZ2vV3CNzo3UypjTc=;
-	b=AG9oMUguXZepj57/osdh2A+cr2cvs+FMtMLREpI73qgtdQ/C3F17rUDd98Mp5lrOTCPK
-	 wnFWHX/A42TwCuj910MDDadiMJL5wveGeIk0EhxWpjwrcJwUQSgufAEYDZpHRJOlGWI3A
-	 eQN8wvhuglKeAcLP0WpHhdRNU3vYl5K0Yw5OZBVHVoC+UmYHJeF3eM3cuwtokXpDadDjS
-	 bQZ4ehN5unSzP1S8dWJNNKTegKTKItORhQarD1nobOmItq897xZkAxDve2lTPCciHPIbl
-	 lQE+RYaro+CjNUiizKaY6EEhQ0d+f1Zvd+ERnV8xBTF437N+wnDNbKN7LjB6CiM2yAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtN4R+J9;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798220101;
+	b=KnbkMmrDpIJIcD3f+2Or4nm2+8xryo0w1c6l3gXusQqxZNoyh1kUjlSQ6pkvFyAKXywU
+	 72z9AYMsegnCDD26lEKAmjiJdprQnkiWxD/wWUPU0uVB3Hj0GuDjs39XPRY6PbyTa9hcH
+	 c+YZtBLW7OQL8fnzT6+i4xptkTQzV4cEY4+MwJN8Hemj0cfppgvGVeFMEJBcca8ZCkIVn
+	 TqVZxnHhgx+E6kpRcJmsrYjFC6IFSHq2hUc8Sjgu6K9Oc5aKwC2ZjtnZXRKuzdfvmVDMv
+	 Na7CCHw/I4vQjJejw4hvjKRhfd1O9C4UrHg2DoKjJ9MyxIFUTiN6sGl7SGBbnRP5hlw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220101;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GhztGYbLd9XuRoTtKDtDENlofIUbvkWsK3AnOLBjGac=;
+	b=QWE7dd4ejopldr2TNvQfqn+iyr4XoJ8zjN7CVJ7H3Ict8ZecIADFxK8GHhDXQdZOIfSF
+	 s0yrZYMnivyLlb77ItX1++fEPrd9adnUHnHmMApFGvEHqVCWnTHAJYPaa55+Hq7pKI+qx
+	 u1+iVQxIY8GcBRyd69fA5LNT/FllIuXk8ycw6/w4uzUuYXXdK2a5RAkpzXfOGF4StigPS
+	 iTmBlIXjEpZlF7z+un7UPXEklxREq4UAAPZjlYKf0P8fJ3kfK0qq1skr5xlm9Ec+JVQSh
+	 fUNNcUbPGhdsydwNI4/vBGxk/QvepSUQZIdbjl1r3/b/dJw1Fl7YWqc3qzqPVTnCvdQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bd9n24oT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C16A5606A31A;
-	Fri, 25 Dec 2026 10:28:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34C7606A31F;
+	Fri, 25 Dec 2026 17:35:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtN4R+J9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38991F000D9;
-	Fri, 25 Dec 2026 10:28:23 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bd9n24oT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798220100;
+	b=Uko1pYGr50SVKEL6hX3qijvT8jOTJDM5HpIeF6jOYquz/Ca/JLDvZf7yE+d+lO5y2h/A
+	 3iIepwr4uWVB0o4fHBfPB9nQFY3nBEasL9SqQZyMbCF5OdaVX9+St91GlynAS+/4nIDLn
+	 ztQG1WdWrwxss8v/6X7hjH4Cuz5n+ZpZtZT0hiu+Jlq0qPjGpUAI/sJyejS2qcizmYIwz
+	 Ii5e9I4cwgOtvJwra4//t29lxqz50UU6NMXcyEZ6dMeP+R3sFVTR/eM8voOvrVjtnSEe8
+	 k0GimGVEHl+JKIm1FF8CUDE7smXJ/tZYi6qppMuYU03ETtPdTnaavLL4OJ+KodHKJew==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798220100;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GhztGYbLd9XuRoTtKDtDENlofIUbvkWsK3AnOLBjGac=;
+	b=s3UX3Ppws7gwU/6fkdUAEwCQpyblO3F+H2MZV11fpkwxmnri3SuRqmZvqdBVd7Ww97qN
+	 ISuUH9s0AFzUDE/qor28wHNiX8Vwd3mMs554VcFpHy8gBswpr0RxUkL2h2OefebHcgB3G
+	 4suJ1NI/GTT9yIs8GHhAyAJt1GflpfMfN3yxLslrpiu33UH5W7AW/xlAepVt7mhDQXWZ3
+	 U64vT712qmu3d8jGgYZU1qwN0KJ/I180N2rEEmb2GJQ8cfQfXRCxP5O5E3/Sc/RL9ErMH
+	 +McH2Bo/lcGMPdW5aG0CWpsFf0Md0+fw9YxGOd5FwqkE206SW2Vel44M7Otakzl5JpQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DE0241F000DA;
+	Fri, 25 Dec 2026 17:34:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798194504;
-	bh=nay9/P9FiJgtwCO3E65UHYOz4wkZ2vV3CNzo3UypjTc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XtN4R+J91088FZ8kE80zd0GZ4g2x5ICEG73mZ5UROX7wqiKE9lsGXa2UmYp5dRQu1
-	 I3JNZEDaQBrZIZbFAGVleySaGq21gxx/jxs5qqzqtd/sJMxEGMAPp98oX2o71sI6LO
-	 espGNdK/oYslaUU873irkIYUVz2uC6083rix6mxWGZz47s3TBTjgr/W9FgnuvLgZBA
-	 ewCeBNyaTxSQtr48nuGOO/TO3alpocsqT+dguaOl74FgN+3hqXfgpCdVdGFvb6HAGZ
-	 L3S2/nKf8NWP3gFIAs2sU1RZj/tA99Y8ecaJArrw0g60DQAuf+I2cGmzQ+WCDTVpzr
-	 1zZgx/WvmwmPg==
-Subject: Re: [PATCH] net/mlx5: SF, drain fw_reset before teardown
-From: netdev-bot+sashiko@kernel.org
-To: 2024302183046@whu.edu.cn
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 25 Dec 2026 10:28:23 +0000
-Message-ID: <179819450347.179043.8424749503718818936@kernel.org>
-In-Reply-To: <179792445089.243262.111644908968744070@whu.edu.cn>
-References: <179792445089.243262.111644908968744070@whu.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798220100;
+	bh=GhztGYbLd9XuRoTtKDtDENlofIUbvkWsK3AnOLBjGac=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bd9n24oT04An6v3LFDAPiftK0v7wsSh6QIE2h/u7BIyDYEn13k+BorLGLSOkzcazq
+	 7cyU5rrax7ZJkvzFc0Wksav6y5BqzrfaQF4SdjZX/psoTFy8op2tgGWRFtfTjk9HP5
+	 9v10SSZmrgkj7hNObZt8e9YmWrrFApXzQYIHHhmN0CPSrZHA0lwOWQY/y8WMS0Hdnl
+	 Z8d7MGoyi7XkDcplmKaZj0sLqgNlAtlI4rQCyuVKwFvinRPMZW9qTcm5/hzMzhYfTq
+	 gYHnLmGfMqccBTUPdCU44cWYT7ij7FlKpsfRWyC0Y6oyM+aLjB0zeOJpIoQsPrSa6w
+	 iVSkWob0aAo8A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 694E9579D8;
+	Fri, 25 Dec 2026 17:34:59 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Fri, 25 Dec 2026 17:34:56 +0000
+Subject: [PATCH rdma-next v2 1/4] RDMA/siw: Complete the interrupted
+ message, not the rejected header
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -63,263 +83,97 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-siw-reject-hdr-v2-1-f1aee2357498@jamessawyer.co.uk>
+References: <20261225-siw-reject-hdr-v2-0-f1aee2357498@jamessawyer.co.uk>
+In-Reply-To: <20261225-siw-reject-hdr-v2-0-f1aee2357498@jamessawyer.co.uk>
+To: Bernard Metzler <bernard.metzler@linux.dev>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798220098; l=2797;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=5BZcWFPxHzE+D6x/a7l54wzu/sJnPoT15pgvTaImyl8=;
+ b=0YDbe2EfAKVSiie6i+6TkjmsLUpCN8Ijxkmso55z9AE63FNmKAMN39TbaM3wsPZJwyoPMEbG5
+ Wo3pNv52ksZBdzOnw5TnpnNcgD3vSfmAKvDqPzUsH/I/bvJn7RqHOlX
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-Critical: 0 · High: 2 (1) · Medium: 0 · Low: 1
+When siw_get_hdr() rejects a header while a message with more DDP
+segments is unfinished, siw_tcp_rx_data() calls siw_rdmap_complete() to
+complete that message in error. siw_rdmap_complete() takes the WQE from
+qp->rx_fpdu, which still belongs to the unfinished message, but the
+opcode from srx->hdr, which already holds the rejected header.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+A peer can answer an RDMA READ with a first segment without the LAST
+flag, then send a header with opcode SEND and a bad DDP version. The
+READ is then completed through siw_rqe_complete() and its ORQ entry
+stays valid, so siw_sq_flush() completes the same READ again.
 
-- [High] On a lightweight SF, the newly added mlx5_drain_fw_reset() call
-  in mlx5_sf_dev_remove() and mlx5_sf_dev_shutdown() can write to a…
-- [High] The fix depends on mlx5_drain_fw_reset() leaving fw_reset->wq
-  empty before mlx5_uninit_one() takes devl_lock and intf_state_mutex…
-- [Low] The commit message presents a concrete deadlock and adds Cc:
-  stable.
+With nvmet-rdma, nvmet_rdma_read_data_done() then runs twice for one
+request. The Connect command data is fetched with a READ, so the peer
+does not need to be an allowed host:
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  mlx5_drain_fw_reset(), now also used by the SF remove path, does not…
+  WARNING: drivers/nvme/target/rdma.c:766 at nvmet_rdma_read_data_done+0xc3/0x2a0
+  BUG: KASAN: slab-use-after-free in rdma_rw_ctx_destroy+0x93/0x160
+  BUG: KASAN: double-free in rdma_rw_ctx_destroy+0xf5/0x160
 
---
+Use srx->rdmap_op, which is only set together with qp->rx_fpdu.
 
-net/mlx5: SF, drain fw_reset before teardown
+The READ is now left to the ORQ flush if the header is rejected after
+its first segment. Drop the reference to the sink memory in that case,
+since nothing else does.
 
-This patch adds mlx5_drain_fw_reset() calls to mlx5_sf_dev_remove() and
-mlx5_sf_dev_shutdown(), before mlx5_drain_health_wq(). This matches the PCI
-remove_one() and shutdown() paths. The goal is to avoid a deadlock between
-fw_reset work items and destroy_workqueue(fw_reset->wq) during SF teardown.
+Tested with a raw iWARP peer and nvmet-rdma under KASAN: the reports are
+gone and complete READs still work.
 
-> If a firmware reset work item such as
-> mlx5_sync_reset_reload_work() is running or queued on fw_reset->wq, it
-> attempts to acquire mdev->intf_state_mutex (via mlx5_enter_error_state())
-> and devl_lock(), deadlocking with destroy_workqueue(fw_reset->wq).
+This issue was found and the fix written with AI assistance (Claude).
 
-[Severity: Low]
+Fixes: 8b6a361b8c48 ("rdma/siw: receive path")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+ drivers/infiniband/sw/siw/siw_qp_rx.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Under what conditions does an SF get these work items queued?
-
-fw_reset is only allocated when firmware exposes MFRL:
-
-mlx5_fw_reset_init() {
-	...
-	if (!MLX5_CAP_MCAM_REG(dev, mfrl))
-		return 0;
-	...
-}
-
-So the deadlock depends on firmware exposing MFRL and
-PCI_SYNC_FOR_FW_UPDATE events to SF functions.
-
-The sync reset handlers also act on dev->pdev. For an SF that is the parent
-PF's pci_dev, because mlx5_sf_dev_probe() sets
-mdev->pdev = sf_dev->parent_mdev->pdev. For example:
-
-mlx5_sync_reset_now_event() {
-	...
-	err = mlx5_sync_pci_reset(dev, fw_reset->reset_method);
-	...
-}
-
-fw_live_patch_work is the item most likely to reach an SF, and
-mlx5_fw_live_patch_event() takes neither intf_state_mutex nor devl_lock.
-
-This is tagged for stable, and the note below the cut line says it was found
-by reading the code. Could the commit message state the firmware or
-configuration where an SF receives reset_reload/now/unload work? If that
-isn't known, could it describe the change as a consistency fix that matches
-remove_one() and shutdown()?
-
-The change isn't purely a no-op either; see the lightweight SF comment
-below.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c
-> index 4391ef0bab5df..59bb04f62739f 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/driver.c
-
-[ ... ]
-
-> @@ -96,6 +97,7 @@ static void mlx5_sf_dev_remove(struct auxiliary_device *adev)
->  
->  	devlink = priv_to_devlink(mdev);
->  	set_bit(MLX5_BREAK_FW_WAIT, &mdev->intf_state);
-> +	mlx5_drain_fw_reset(mdev);
-
-[Severity: High]
-
-Can this call touch an already freed dev->priv.fw_reset on a lightweight
-SF?
-
-Local SFs are probed through mlx5_init_one_light(), which never allocates
-fw_reset. A devlink reload (DRIVER_REINIT) of such an SF goes:
-
-mlx5_devlink_reload_up()
-  mlx5_init_one_devl_locked()
-    mlx5_init_once()
-      mlx5_fw_reset_init()
-        dev->priv.fw_reset = fw_reset;
-
-A later step can fail: a later mlx5_init_once() step, mlx5_load(),
-mlx5_register_device(), or devl_params_register() inside
-mlx5_fw_reset_init() itself. On those error paths the struct is freed but
-the pointer is not cleared:
-
-mlx5_fw_reset_cleanup() {
-	...
-	destroy_workqueue(fw_reset->wq);
-	kfree(dev->priv.fw_reset);
-}
-
-mlx5_fw_reset_init() {
-	...
-	if (err) {
-		destroy_workqueue(fw_reset->wq);
-		kfree(fw_reset);
-		return err;
-	}
-	...
-}
-
-In that case the SF also stays lightweight.
-MLX5_PRIV_FLAGS_DISABLE_ALL_ADEV is only cleared by mlx5_register_device(),
-which isn't reached when mlx5_load() fails. On the err_register path,
-mlx5_unregister_device() sets the flag again. The failed reload doesn't
-unbind the auxiliary device.
-
-On a later remove or shutdown, mlx5_drain_fw_reset() gets past its NULL
-check. It then runs set_bit(), six cancel_work_sync() calls, and possibly
-mlx5_sync_reset_clear_reset_requested(), all on freed memory. Before this
-patch, the lightweight branch through mlx5_uninit_one_light() never touched
-fw_reset.
-
-The new call in mlx5_sf_dev_shutdown() has the same problem.
-
-Would it work to set dev->priv.fw_reset = NULL in mlx5_fw_reset_cleanup()
-and in the mlx5_fw_reset_init() error path? Another option is to drain only
-on the non-lightweight branch.
-
-A related read of the same stale pointer already exists on a retried
-reload, through mlx5_devlink_reload_down() -> mlx5_fw_reset_in_progress().
-
-[Severity: High]
-
-Does mlx5_drain_fw_reset() really leave fw_reset->wq empty before
-mlx5_uninit_one() takes devl_lock and intf_state_mutex and reaches
-destroy_workqueue()?
-
-The sync reset poll timer checks the flag and then queues the reload work.
-Nothing serializes the two steps:
-
-poll_sync_reset() {
-	...
-	if (fatal_error) {
-		mlx5_core_warn(dev, "Got Device Reset\n");
-		if (!test_bit(MLX5_FW_RESET_FLAGS_DROP_NEW_REQUESTS, &fw_reset->reset_flags))
-			queue_work(fw_reset->wq, &fw_reset->reset_reload_work);
-	...
-}
-
-mlx5_drain_fw_reset() cancels reset_reload_work before the timer is
-stopped. The timer is only stopped later, through
-mlx5_sync_reset_clear_reset_requested() -> mlx5_stop_sync_reset_poll().
-
-A possible interleaving:
-
-timer (poll_sync_reset)            remove (mlx5_sf_dev_remove)
-test_bit(DROP_NEW_REQUESTS) == 0
-                                   set_bit(DROP_NEW_REQUESTS)
-                                   cancel_work_sync(&reset_reload_work)
-                                     returns, nothing queued yet
-queue_work(reset_reload_work)
-                                   timer_delete_sync(&fw_reset->timer)
-                                   mlx5_uninit_one()
-                                     devl_lock()
-                                     mutex_lock(&dev->intf_state_mutex)
-                                     mlx5_cleanup_once()
-                                       mlx5_fw_reset_cleanup()
-                                         destroy_workqueue()
-
-The late mlx5_sync_reset_reload_work() ignores the -EALREADY from
-mlx5_sync_reset_clear_reset_requested(). It then blocks on intf_state_mutex
-in mlx5_enter_error_state(). If it gets past that, it blocks on devl_lock
-through mlx5_fw_reset_complete_reload() -> mlx5_sync_reset_unload_flow() ->
-mlx5_unload_one().
-
-Isn't this the same deadlock the commit message describes?
-
-fw_reset_event_notifier() has the same test-then-queue window on
-DROP_NEW_REQUESTS for reset_now_work and reset_unload_work.
-
-Would it help to stop the poll timer before
-cancel_work_sync(&reset_reload_work), or to cancel the reload work again
-after the timer is stopped? The PCI remove_one() path shares this helper
-and has the same window.
-
->  	mlx5_drain_health_wq(mdev);
->  	if (mlx5_dev_is_lightweight(mdev))
->  		mlx5_uninit_one_light(mdev);
-> @@ -112,6 +114,7 @@ static void mlx5_sf_dev_shutdown(struct auxiliary_device *adev)
->  	struct mlx5_core_dev *mdev = sf_dev->mdev;
->  
->  	set_bit(MLX5_BREAK_FW_WAIT, &mdev->intf_state);
-> +	mlx5_drain_fw_reset(mdev);
-
-[Severity: High]
-
-This is a pre-existing issue and was not introduced by this patch. Now that
-the SF paths also depend on mlx5_drain_fw_reset(), does it stop every async
-fw_reset user before mlx5_fw_reset_cleanup() frees the struct?
-
-reset_timeout_work runs on system_wq through schedule_delayed_work(). Its
-only cancel is non-sync:
-
-mlx5_sync_reset_clear_reset_requested() {
-	...
-	if (current_work() != &fw_reset->reset_timeout_work.work)
-		cancel_delayed_work(&fw_reset->reset_timeout_work);
-	...
-}
-
-destroy_workqueue(fw_reset->wq) doesn't flush system_wq. If
-mlx5_sync_reset_timeout_work() wins test_and_clear_bit(RESET_REQUESTED),
-the drain skips its clear step and doesn't wait for the timeout work. The
-timeout work can then call mlx5_start_health_poll() after
-mlx5_drain_health_wq() has run. Later it does:
-
-	clear_bit(MLX5_FW_RESET_FLAGS_RESET_IN_PROGRESS, &fw_reset->reset_flags);
-
-and that can happen after kfree(fw_reset).
-
-There is also fw_reset_event_notifier(), which stays registered until
-mlx5_fw_reset_events_stop() in mlx5_unload(). It tests DROP_NEW_REQUESTS
-without a lock before calling queue_work().
-
-A reset_request_work queued just after the drain's cancel_work_sync() can
-win devl_trylock() before mlx5_uninit_one() takes devl_lock, and then runs:
-
-mlx5_sync_reset_request_event()
-  mlx5_sync_reset_set_reset_requested()
-    mlx5_stop_health_poll(dev, true);
-    mlx5_start_sync_reset_poll(dev);
-      add_timer(&fw_reset->timer);
-
-mlx5_fw_reset_cleanup() has no timer_delete_sync() or timer_shutdown_sync()
-for fw_reset->timer. poll_sync_reset() keeps re-arming itself with
-mod_timer() as long as no fatal error is seen.
-
-Can this leave a live timer_list inside the freed struct mlx5_fw_reset?
-
-The PCI remove_one() path is affected as well.
-
->  	mlx5_drain_health_wq(mdev);
->  	mlx5_unload_one(mdev, false);
->  }
+diff --git a/drivers/infiniband/sw/siw/siw_qp_rx.c b/drivers/infiniband/sw/siw/siw_qp_rx.c
+index 92110132ee56..d4a680322471 100644
+--- a/drivers/infiniband/sw/siw/siw_qp_rx.c
++++ b/drivers/infiniband/sw/siw/siw_qp_rx.c
+@@ -1233,7 +1233,8 @@ static int siw_rdmap_complete(struct siw_qp *qp, int error)
+ 	struct siw_rx_stream *srx = &qp->rx_stream;
+ 	struct siw_wqe *wqe = rx_wqe(qp->rx_fpdu);
+ 	enum siw_wc_status wc_status = wqe->wc_status;
+-	u8 opcode = __rdmap_get_opcode(&srx->hdr.ctrl);
++	/* srx->hdr may already hold a rejected header of the next message */
++	u8 opcode = srx->rdmap_op;
+ 	int rv = 0;
+ 
+ 	switch (opcode) {
+@@ -1284,9 +1285,11 @@ static int siw_rdmap_complete(struct siw_qp *qp, int error)
+ 
+ 		if (error != 0) {
+ 			if ((srx->state == SIW_GET_HDR &&
+-			     qp->rx_fpdu->first_ddp_seg) || error == -ENODATA)
++			     qp->rx_fpdu->first_ddp_seg) || error == -ENODATA) {
+ 				/* possible RREQ in ORQ left untouched */
++				siw_wqe_put_mem(wqe, SIW_OP_READ);
+ 				break;
++			}
+ 
+ 			if (wc_status == SIW_WC_SUCCESS)
+ 				wc_status = SIW_WC_GENERAL_ERR;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179792445089.243262.111644908968744070%40whu.edu.cn
+2.98.0
+
+
