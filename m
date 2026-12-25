@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798230999;
-	b=YuPHcRNCKuq+4tFztDoxd8EzY9oqgljyVyldj1bMJdaWORqoQl1qAm9T+bCiCVQozBh6
-	 Juz5eLEytiNmG+IgmjiN5QjSvweAcYIpfLvnCIszlIE13d4amWqZbY25V5B44BQHT5mPX
-	 iMRSoTWsaQHqvHN/Ptevx7F4kA073kkH4dzVngZaigoIG3Ll0m/mSKas5ZMttgPfte7XA
-	 samM9jiOld4SJmFnOBL3VDEKOYA68JU/UCdf3bDP0LkF06rsHx8x6DbgsK5AjcxZIHw0E
-	 /7R4cXSCaWy3tgRe7HSHu6TDR1BlDVzphgu0bnkUh/MiuNBnpOiyaYFZMr3h/bBLhkg==
+	t=1798231009;
+	b=2/xhAAKms6bJ+s3vwgGUE5q4qnpzeaZ+APr1uWIS/qrInB0WvR62qTsZ6YZKGP/bzbW6
+	 z+P2GkHecXqVQ1SBZD79yOULuENDnkJcbYMfMLDtgOmXAUYdVFpM0iOvAiA8Pla9RUDLz
+	 GLdOoUzGLM9yxktKlhAWqBOPkKmOtn8TlLFajAVcSXArGd6o6wlNC7toVq0K0qkIm2h0P
+	 cVUntcFcP1lH9Bln3hoeswGKBELeDJ9hy2oa+WoE8kc2Z5S7B3DO34GdRoglw6x8++Grz
+	 xHqBwEZO9ebMKbzWCzxTSNnWjG0EFAVBdtxBUelsGblTKec2O5YmXJabdfwdtyAWmOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798230999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798231009;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hPN86m2OiM6qgJbO8GSZpkOO+w9l+fs4YX0Esm9n6sE=;
-	b=bu1IIZA9pQUJZ1SrSx+Iu2eTP88Z5umOV/SA+G2aaIjwjC2/44Cn5tkJS3zBF4ZzfWNe
-	 E/rA9y4exZpOn/L0myQ2aohazJccx/giWQHIbTw54OwZFsXsTKkDMfVuavwV2lqtMbt5R
-	 erPC4B1bWQeWQsgFI1bBvvUJ8H4dPHSow00Q7xw1/3g4OBImElKyPsGuQO4x2ttvAE6Q8
-	 Za4gmLLXlMwQdbzodQI1bZy5pOy6+QPbgmt7WzZbcBFseZkqZIeWmL5K4+sThgbzsCWh0
-	 Rvtn3/dAigL4btkdBNmtCER04BkD1eCdjoPWv03oe4pcx7H1nRMkjsYUeULL9YP2L8Q==
+	bh=SwB4wgUzYRu4pXf21kmU/cw+DvbtfAKdV/8m3C/iYEo=;
+	b=M1MZyc0nAsiV4wKhNYPnsV3xNOGe2vIq77jHoaUH8WwsLiX4/ztoFWW4sSSAXWdxHJfY
+	 pOR7GZDCLD6lusw0eaMtyPAE8QDnrEwiEcvSiVhxaRV6weaMWp3b6e6yVO1hTR6nFFvd+
+	 UNMvAGoNYk0q6jh4m5e90RSxC1QrwYLBK4ac/p2dg83M3wUEzftcQ5ICILsrP2br1BlNO
+	 +T+FJnR0WhGe1XTOcG6nX5UtRD66vWH4h0vr9o4SpRqG4ax0l9oUjI9gJw83Q3eOmnCPr
+	 SPx+d0rCc5QTUmDud4j47dJXzYcTQfUnDixcGcNADTbHvaPeViNVWwaz3sXYFDd96Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CklwQ09i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWrQwUeS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1E6606A31A
-	for <linux-rdma@vger.kernel.org>; Fri, 25 Dec 2026 20:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCD7606A334
+	for <linux-rdma@vger.kernel.org>; Fri, 25 Dec 2026 20:36:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CklwQ09i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74101F000D9;
-	Fri, 25 Dec 2026 20:36:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWrQwUeS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 720121F000E4;
+	Fri, 25 Dec 2026 20:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798230999;
-	bh=hPN86m2OiM6qgJbO8GSZpkOO+w9l+fs4YX0Esm9n6sE=;
+	s=k20260515; t=1798231009;
+	bh=SwB4wgUzYRu4pXf21kmU/cw+DvbtfAKdV/8m3C/iYEo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CklwQ09iPoVzHRVAnzXpX1xp49NsWRwfCg8qqVf83r935rgAyhRjrx9NfKsYlpZ+n
-	 N9C3uryShdFKsazaaV25GLQYop5yoIWYSsRDtXx7AWCPS7R+5hFTvEAOqPZZfGq0PD
-	 YmgOQt1kdYbhYdMkAG6JDH1yxOhyh7AbvrTi+ktvEhUfSrImCYatbHmcSuqF+cIoK7
-	 zpEdDiziPxFl7i9TabOk6CE6GjE2vUP1pyKeXdhJMZ4wVTNdogkw/YNQiBLl2P16O3
-	 G6UD6R2E5vyksijdFR99bU1JtKO8yp9hCD8uP+FuhO1cCPK8iHSC/4c0jaj2FPzuVn
-	 zECPdwZ85ZNQA==
-Message-ID: <sashiko-outbox-288442@kernel.org>
+	b=BWrQwUeS+0EzqPdz7SVW3smv/pyZ01tRbkzR5XAWNA8iHabVkwAcqrpBn+2LAJoS+
+	 WvKfF/pdGRNxKEShT57Vdkv+nB+W5PUx+xsf+YFBZyEA5LF3VSvOHKCVTC+588YCVB
+	 KhxaJ0AJnxFwQt4z5iz1y+i5yo14Oao4tru+6h88Gv6w1YsRXhUS6e/YoUSAH16KKo
+	 UmyMKD9tQu4fdaBqmSQ9YgZo42TgTmykuoAbDdyquUiudhkbVD0agG9lT4nhBN+ATD
+	 p7yosDMa6VA17aiI8lo0MDuzZgfFOm6QYOlW48NFaGwE20gnxtyY//Fo8gEP68GDk2
+	 TF5Q0mULCyq4A==
+Message-ID: <sashiko-outbox-288443@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next RESEND 1/3] RDMA/rxe: Restart a read response
- whose first packet was not sent
+Subject: Re: [PATCH rdma-next RESEND 2/3] RDMA/rxe: Do not report success
+ for a read whose data never arrived
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yifan Feng" <evanfengff@gmail.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261225195008.54115-2-evanfengff@gmail.com>
+In-Reply-To: <20261225195008.54115-3-evanfengff@gmail.com>
 References: <20261225195008.54115-1-evanfengff@gmail.com>
- <20261225195008.54115-2-evanfengff@gmail.com>
+ <20261225195008.54115-3-evanfengff@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -61,106 +61,59 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 20:36:38 +0000
+Date: Fri, 25 Dec 2026 20:36:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] RDMA/rxe: duplicated rxe_recheck_mr() lookup in read_reply()
-- [Low] RDMA/rxe: read_reply() opcode check diverges from
-  duplicate_request()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] RDMA/rxe: check_ack() retries instead of failing on non-start
+  response
 --
 
-commit b9b454fd2d6eff9f7a12b7185ca4302367a049a1
+commit 76288e22fee9f4aae8ebc7a98ce139138173c104
 Author: Yifan Feng <yifan.feng@bytedance.com>
 
-RDMA/rxe: Restart a read response whose first packet was not sent
+RDMA/rxe: Do not report success for a read whose data never arrived
 
-This commit separates opcode selection from MR lookup in read_reply(),
-choosing first/only opcodes whenever res->read.resid equals
-res->read.length rather than only in rdatm_res_state_new.  It also skips
-rxe_recheck_mr() on later packets when res->read.length is zero.
+This commit changes check_ack() to return COMPST_ERROR_RETRY instead of
+COMPST_ERROR when a response without RXE_START_MASK arrives while
+qp->comp.opcode is -1.
 
-> diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw=
-/rxe/rxe_resp.c
-> index 1e6622ce21586..b8abbe4e297d5 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_resp.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_resp.c
-> @@ -971,20 +971,26 @@ static enum resp_states read_reply(struct rxe_qp *q=
-p,
->  			if (!mr)
->  				return RESPST_ERR_RKEY_VIOLATION;
->  		}
-> +	} else {
-> +		/* re-lookup mr from rkey on later packets of a non-zero read.
-> +		 * This can fail if someone modifies or destroys the mr
-> +		 * since the first packet.
-> +		 */
-> +		if (res->read.length) {
-> +			mr =3D rxe_recheck_mr(qp, res->read.rkey);
-> +			if (!mr)
-> +				return RESPST_ERR_RKEY_VIOLATION;
-> +		} else {
-> +			mr =3D NULL;
-> +		}
-> +	}
+> diff --git a/drivers/infiniband/sw/rxe/rxe_comp.c b/drivers/infiniband/sw=
+/rxe/rxe_comp.c
+> index 2021e7301c8a9..917963ea7c2b7 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_comp.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_comp.c
+> @@ -293,7 +293,7 @@ static inline enum comp_state check_ack(struct rxe_qp=
+ *qp,
+>  	case -1:
+>  		/* Will catch all *_ONLY cases. */
+>  		if (!(mask & RXE_START_MASK))
+> -			return COMPST_ERROR;
+> +			return COMPST_ERROR_RETRY;
+> =20
+>  		break;
 
-[Severity: Low]
-Can the MR lookup block be simplified now that opcode selection is
-separate?
+[Severity: Medium]
+Should this branch set wqe->status and keep returning COMPST_ERROR instead
+of retrying?
 
-Both branches of the rdatm_res_state_new check now duplicate the
-rxe_recheck_mr(qp, res->read.rkey) call and check zero-length
-differently (qp->resp.length =3D=3D 0 vs res->read.length).
+Only read response middle and last packets lack RXE_START_MASK, and
+check_psn() already drops packets with pkt->psn > qp->comp.psn for read
+WQEs.  A dropped first read response cannot reach this check, so it is
+only hit on a responder protocol violation.
 
-Collapsing this into if (res->state =3D=3D rdatm_res_state_new &&
-!res->replay) to take qp->resp.mr, else if (res->read.length) to call
-rxe_recheck_mr(), else mr =3D NULL removes the duplication and unifies
-the zero-length check.
+Turning that into COMPST_ERROR_RETRY stalls the QP permanently when
+qp->attr.timeout is 0, because retrans_timer is never armed and
+rxe_completer() skips retries once qp->comp.started_retry is set.
 
->
-> +	if (res->read.resid =3D=3D res->read.length) {
->  		if (res->read.resid <=3D mtu)
->  			opcode =3D IB_OPCODE_RC_RDMA_READ_RESPONSE_ONLY;
->  		else
->  			opcode =3D IB_OPCODE_RC_RDMA_READ_RESPONSE_FIRST;
->  	} else {
-> -		/* re-lookup mr from rkey on all later packets.
-> -		 * length will be non-zero. This can fail if someone
-> -		 * modifies or destroys the mr since the first packet.
-> -		 */
-> -		mr =3D rxe_recheck_mr(qp, res->read.rkey);
-> -		if (!mr)
-> -			return RESPST_ERR_RKEY_VIOLATION;
-> -
->  		if (res->read.resid > mtu)
->  			opcode =3D IB_OPCODE_RC_RDMA_READ_RESPONSE_MIDDLE;
->  		else
+It also loops forever when qp->attr.retry_cnt is 7, and retries send or
+write WQEs on a middle/last read response instead of failing them with
+IB_WC_FATAL_ERR like the WQE opcode check does for first/only responses.
 
-[Severity: Low]
-Can checking res->read.resid =3D=3D res->read.length emit the wrong response
-opcode for duplicate RDMA read requests?
-
-duplicate_request() accepts any subset (iova, resid) within the original
-read range and decides whether the replay starts a response sequence by
-PSN, not length:
-
-drivers/infiniband/sw/rxe/rxe_resp.c:duplicate_request() {
-	...
-			res->cur_psn =3D pkt->psn;
-			res->state =3D (pkt->psn =3D=3D res->first_psn) ?
-					rdatm_res_state_new :
-					rdatm_res_state_replay;
-	...
-}
-
-A subset duplicate read at pkt->psn =3D=3D res->first_psn with
-resid < res->read.length now gets a middle or last response at first_psn
-instead of first or only.
-
-Checking res->cur_psn =3D=3D res->first_psn instead would still restart a
-failed first packet (res->cur_psn only advances after rxe_xmit_packet()
-succeeds) while staying consistent with duplicate_request().
+Setting wqe->status (for example IB_WC_FATAL_ERR or IB_WC_BAD_RESP_ERR)
+and returning COMPST_ERROR would prevent the false IB_WC_SUCCESS
+completion without turning a protocol violation into a retry loop.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225195008.5411=
-5-1-evanfengff@gmail.com?part=3D1
+5-1-evanfengff@gmail.com?part=3D2
