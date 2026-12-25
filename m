@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798146498;
-	b=CJCZ0rpfqF4ZX3o/qbGus1Bi282vzsVrhN9OKdVynqxbmDgF1MzePijTIpfDia10Y77K
-	 bgfxTTdXeXc57SEboCHmqMmHf3ADvz5MbuSEnDP8AsL1kLzjK520PsdzayLyO9xeH1inr
-	 jSg84gnLwzbK+aEXbz+ZLMs/Q18OG3cMwuV6FzpW7W+MrBo6YEEBzsFKK78CUUdycQwg8
-	 DecvY3iWqt0jT3sJ07Scu675+72fX6x5zgyXSDGoK52A65bxatgR1lape1ccUnuse+8Jp
-	 Xshgra0O5CJvyii5I2dg7X8c2VU4TTnigiMi1a3T1D46hJ1BXXezRcIgN5ZlxpKxbIQ==
+	t=1798157573;
+	b=1cXewDn7BxG1gKrrIV16J+TEfBmr7+g2USGpjq0ptu66UaT2rxveYuJ8UmaQFJG7DDsz
+	 5nV1psdc2SMJ2SjEwCso5akiBqFy6o1WqyeNhOTtAhTMpnW4nHlwo7/akjmGdAtnwYb99
+	 p0JuhBWUoOhUEZs+eOFLbMAya9UHd4YPX1vRFimpMuAVd39nQMA3llVbsmz2YIar83C4W
+	 YX2jc1ouwVmOsdP3UQ/Ks5JUEzihcWRIgEocwkm5fIhxQfjK6+hJLgY6cE0mEcaMYVP3y
+	 wehFKiK8ZsJ6Ev6wPYhNeuqztC669f9oaK156mni24absmkd63dh5dBTlW2nBxIqViw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798146498;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eXiX9iDYQVrnEL27V01QIvSrCCCA7gfHp/EmJCUl5rg=;
-	b=ZwlooTPqysgn75oyl4LkZdPKJg0gfldhfD4FMS11AZVrcN+Dq+Fe62O6pr9JE7Ky2+A0
-	 JpWecFo3KVwXRi1Hy+A2IbarFqR646TtiUZNOlZzzaGGydYL1ZA2DKOuSx4ctM76GGp75
-	 Bo0ETpV5y8d60FhqV1w3ezgWiXYnG8ueu1IkyRQzGiK4GCJFMCFMiX0CcsWrHZnmzMVlp
-	 BPGyurAM+y33TLYoJxV0LrGNA15pxYsn9QQABDRJt6doBFsUdk8TlMu/4fiI34fW/PfqQ
-	 UiQyO6rEKHfrmiyp3GUeOrHaG7psn3It/frZO4gSibM9Lc+BoubewsfhaU5MaEUV07g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798157573;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YXyLmc68NRgLraUsTGPJBf1ru4t/GWD/+Zw5XMXBhs8=;
+	b=SuJDQKYehvnQzSstkT5IP3V2m1cCAnH0oRTpLVWv2O/JWp9Uqgc4Mdo0GNnVI+j4Yy4G
+	 8jqTdgiDsuRJXO1t6QL6XfhJVKC9Lb7FmFhrbhOgGx4eGtSHqcujXrO4TDdcpTUOQGbzR
+	 9k55H1LtqX+9tKA1z2sxtttsphEkfG8MKvII3PjcgWyiaXcz1C6wq4qgo9SUvuuguQsKH
+	 PHoalS6wwsa3nTew6YH6IbfEs1+pJSYrpF3dAebNoL/0wrbJK5WZm3MYJIByQW+sStZp9
+	 5E755f/SCIwheP/QTR1DF8aEZZnWIDf7HWBzTPFoEYvKEfV6e0TPPytClACKnR46Mtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q852dLbX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+1sYcO6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B78A606A31A
-	for <linux-rdma@vger.kernel.org>; Thu, 24 Dec 2026 21:08:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BB6606A31A;
+	Fri, 25 Dec 2026 00:12:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q852dLbX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A708C1F000D9;
-	Thu, 24 Dec 2026 21:08:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+1sYcO6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33A301F000D9;
+	Fri, 25 Dec 2026 00:12:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798146497;
-	bh=eXiX9iDYQVrnEL27V01QIvSrCCCA7gfHp/EmJCUl5rg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q852dLbXfCla89x/DXw7VmloYUHWJgjQ3cQUd2IHaCOvpsHDf6a6nD5034faiigAz
-	 CGe1trDPj6C2amCbA4wDdeCubf3A3KfDBYSzXA+TBB/wkMbiKNYZDE4qqqB7tROiwZ
-	 1zc9sPd+PH0gMgprgnEDUsoTt0PoQp2Tx4OFQVVSQw3BgDNDQrBTLa41ackZqKULzr
-	 wz9U4Dqkd6jtebaPsdfLzDPGjqbIuGkAyDoJK48RMoesBf9McE+BcdKVQl/RSgM31l
-	 puoK01bAXRlXpPflFWNOcWwZprcxmRNPoUujSRu0woufR86GM2sIo+2U1Mr7Kog0DR
-	 VaCrgteApHlZA==
-Message-ID: <sashiko-outbox-287692@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] IB/mad: Flush the CQ work before destroying the MAD QPs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?w5ZtZXIgTWV0ZSBLYXlh?= <omermetekaya0@gmail.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261224205340.1878631-1-omermetekaya0@gmail.com>
-References: <20261224205340.1878631-1-omermetekaya0@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798157573;
+	bh=YXyLmc68NRgLraUsTGPJBf1ru4t/GWD/+Zw5XMXBhs8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=A+1sYcO6jCe6DC8ZHvYFLrNFj3OwtemrYqzhutQU7LZMG2iJMyHTj2bdLSUOcuEZG
+	 xvgffjho7OEcfpCM9oJ/8kgzyGEP3eVWXvWXqe1hca+eUQK4CZBF+S/LvaHKPABi7p
+	 lVdHHOyG1qhiBJ22LyuC8KMmDqFzIIDxm8xNykxjiwVU1liCQ9OntlWbFvywCn8UOY
+	 QbvNvaAvdmyv055eClMq/oTbd/HY6wvptt3gmlLmUXdhOQbZROCvbblU0GtAOoJbs1
+	 ZDbCdOMva7wyTjtITIm1EiLLlK5GfiLd8E43tuVOLdfM/KRgAJYPGjIH4N3TyD65NE
+	 Z/W4oDG50fBWg==
+Subject: Re: [PATCH net v2 1/2] net/mlx5e: IPsec, fix NULL deref on xmit of a
+ decrypted packet
+From: netdev-bot+sashiko@kernel.org
+To: acassen@corp.free.fr
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, steffen.klassert@secunet.com,
+ jhs@mojatatu.com, cratiu@nvidia.com, jianbol@nvidia.com, borisp@nvidia.com,
+ dtatulea@nvidia.com, gal@nvidia.com, cjubran@nvidia.com, willemb@google.com,
+ jarod@redhat.com, jv@jvosburgh.net, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+Date: Fri, 25 Dec 2026 00:12:51 +0000
+Message-ID: <179815757175.179043.4840716732877203402@kernel.org>
+In-Reply-To: <20261223001236.2696968-2-acassen@corp.free.fr>
+References: <20261223001236.2696968-2-acassen@corp.free.fr>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,97 +67,80 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 21:08:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] IB/mad: missing smp_mb() before flush_work() allows QP and wq
-  UAF
-- [Low] IB/mad: direct access to internal struct ib_cq work field
-  bypasses CQ API
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] net/mlx5e: incomplete TX offload check in
+  mlx5e_ipsec_skb_is_offload()
+
 --
 
-commit 09c9422cd1f84926924d2bd1ee5346d43b619385
-Author: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
-
-IB/mad: Flush the CQ work before destroying the MAD QPs
-
-This commit flushes port_priv->cq->work after removing port_priv from
-ib_mad_port_list in ib_mad_port_open() and ib_mad_port_close(), before
-destroying port_priv->wq and the MAD QPs.
-
-> diff --git a/drivers/infiniband/core/mad.c b/drivers/infiniband/core/mad.c
-> index 8124e0b5a87da..928fc32075513 100644
-> --- a/drivers/infiniband/core/mad.c
-> +++ b/drivers/infiniband/core/mad.c
-> @@ -3306,6 +3306,7 @@ static int ib_mad_port_open(struct ib_device *devic=
-e,
->  	list_del_init(&port_priv->port_list);
->  	spin_unlock_irqrestore(&ib_mad_port_list_lock, flags);
-> =20
-> +	flush_work(&port_priv->cq->work);
->  	destroy_workqueue(port_priv->wq);
->  error8:
->  	destroy_mad_qp(&port_priv->qp_info[1]);
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+> @@ -82,6 +82,13 @@ static inline bool mlx5e_ipsec_eseg_meta(struct mlx5_wqe_eth_seg *eseg)
+>  	return eseg->flow_table_metadata & cpu_to_be32(MLX5_ETH_WQE_FT_META_IPSEC);
+>  }
+>  
+> +/* An IPsec decrypted packet can reach xmit with the secpath of its RX SA */
+> +static inline bool mlx5e_ipsec_skb_is_offload(struct sk_buff *skb)
+> +{
+> +	return xfrm_offload(skb) &&
+> +	       xfrm_input_state(skb)->xso.dir != XFRM_DEV_OFFLOAD_IN;
+> +}
+> +
+>  void mlx5e_ipsec_tx_build_eseg(struct mlx5e_priv *priv, struct sk_buff *skb,
+>  			       struct mlx5_wqe_eth_seg *eseg);
+>  
 
 [Severity: Medium]
-Can flush_work() return without waiting for a concurrent completion
-handler here and in ib_mad_port_close(), leading to a use-after-free of
-qp_info->qp or port_priv->wq?
+Is this check complete? The commit message says the IPsec TX handlers
+are skipped in the same way as validate_xmit_xfrm(), but that function
+returns the skb untouched for two cases:
 
-spin_unlock_irqrestore() only provides release semantics, not a full
-memory barrier.  When work->data is still WORK_OFFQ_POOL_NONE (common on
-the error9 path), flush_work() -> start_flush_work() -> get_work_pool()
-reads work->data with an unlocked atomic_long_read() and returns false.
+    if (xo->flags & XFRM_GRO || x->xso.dir == XFRM_DEV_OFFLOAD_IN)
+        return skb;
 
-CPU0                              CPU1
-ib_mad_port_open() (error9)
-  list_del_init(&port_list)
-  spin_unlock_irqrestore(...)
-                                  process_one_work()
-                                    set_work_pool_and_clear_pending()
-                                      set_work_data(work, ...)
-                                      smp_mb()
-  flush_work(&cq->work)
-    get_work_pool() -> NULL
-    (reordered before stores)
-                                    ib_cq_poll_work()
-                                      ib_mad_recv_done()
-                                        list_empty_careful(&port_list)
-                                          -> false
-  destroy_workqueue(...)
-  destroy_mad_qp(&qp_info[1])
-                                        ...
-                                          ib_post_recv(qp_info->qp, ...)
-                                            <-- use-after-free
+mlx5e_ipsec_skb_is_offload() only covers the second one, so an skb with
+XFRM_GRO set and an SA whose xso.dir is not XFRM_DEV_OFFLOAD_IN is still
+treated as a TX crypto offload request.
 
-Because set_work_pool_and_clear_pending() pairs its work->data store
-with smp_mb(), CPU0 needs an smp_mb() between list_del_init() and
-flush_work() (or a CQ helper using disable_work_sync()) to prevent
-Store-Load reordering from bypassing the flush.
+It looks like such an skb can come out of esp6_gro_receive(). That
+function adds the SA to the secpath and sets XFRM_GRO, and then does
+"goto out" rather than "goto out_reset" when esp6_nexthdr_esp_offset()
+returns 0. This can happen for UDP-encapsulated ESP behind an IPv6
+extension header, since the header walk only looks for NEXTHDR_ESP. The
+secpath and XFRM_GRO then stay on the skb. If it is forwarded or
+redirected by TC to an mlx5e device, validate_xmit_xfrm() lets it
+through and there are two outcomes here:
 
-> @@ -3343,6 +3344,7 @@ static int ib_mad_port_close(struct ib_device *devi=
-ce, u32 port_num)
->  	list_del_init(&port_priv->port_list);
->  	spin_unlock_irqrestore(&ib_mad_port_list_lock, flags);
-> =20
-> +	flush_work(&port_priv->cq->work);
->  	destroy_workqueue(port_priv->wq);
->  	destroy_mad_qp(&port_priv->qp_info[1]);
->  	destroy_mad_qp(&port_priv->qp_info[0]);
+- For a software RX SA (xso.dir == 0, no offload_handle),
+  mlx5e_ipsec_handle_tx_skb() drops the packet and bumps
+  ipsec_tx_drop_not_ip, instead of sending it without IPsec offload.
 
-[Severity: Low]
-Should this go through a CQ helper instead of accessing
-port_priv->cq->work directly here and in ib_mad_port_open()?
+- For an SA created without XFRMA_SA_DIR and offloaded for output, the
+  lookup can match on input as well. mlx5e_ipsec_handle_tx_skb() then
+  trims a trailer based on unauthenticated data and writes an IV into
+  the packet, and mlx5e_ipsec_tx_build_eseg() requests IPsec offload in
+  the WQE. With this patch alone, it can also still reach the NULL
+  sa_entry->set_iv_op call if that SA uses packet offload.
 
-struct ib_cq stores work in an anonymous union with struct irq_poll iop
-whose active member depends on cq->poll_ctx, encapsulated by
-drivers/infiniband/core/cq.c.
+The next patch in the series removes set_iv_op, but it leaves this
+helper as it is, so the drop and the packet corruption remain.
 
-Calling flush_work(&port_priv->cq->work) directly assumes a workqueue
-poll context and leaves cq->work enabled while destroy_mad_qp() runs.
-A poll_ctx-aware helper in cq.c would preserve the CQ abstraction.
+Should the helper at least test XFRM_GRO as validate_xmit_xfrm() does?
+Or would it be more robust to positively identify a TX crypto offload
+request, for example with XFRM_XMIT set in xo->flags, xso.dir ==
+XFRM_DEV_OFFLOAD_OUT and xso.type == XFRM_DEV_OFFLOAD_CRYPTO?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224205340.1878=
-631-1-omermetekaya0@gmail.com?part=3D1
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223001236.2696968-1-acassen%40corp.free.fr
