@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798251995;
-	b=kpUaaOrViGeF2hGRV+x+BiSZ4T8rTblQfq16745b2grTFbfxxQCOA3+3WtJpq0hHiRCZ
-	 HeUjdZ+2lbI0vm9Dxoyxy2vkangn/oqEzvstuDaUVtzXUyajOZQ2s6/NmK9ASkMRMXuZd
-	 T4FROHAV2wpMrEZBl+1Ubl+dNL1UnmWBFo/02OkW2hHvI2QJp/Z8wzsNSSDqre1vEVFR4
-	 ULLYamdXVjprwNxgaWBQAXt4eK+lfzTWKdELVcsPVQm2cCmoDO7g9XrKvZsaWCLP9C3hk
-	 /wWeK5ZWzkAIpQ+ZYpP+PhRH+gSI55RCybtDVvk4DnfzyKVmUUF4fCNIKKnxpn32MUQ==
+	t=1798282974;
+	b=tvbqMJjjOKm4hqyHiR6j2TTj1mMc8D509EIwkSkd8fSp1i1cVyG7H0TuK/PV8c0+4bdy
+	 ic2s0P1I+wtKio1V2Ccyjd0Yun4mUVHkG/jGpwxjnMZI2Sz4JYuX7zNWshpBqDr8R/RGa
+	 hUoDw+5oPxOqXfOLW5XAHFsc2SzWkgqIydhKw6lBXig/WaeDu26gaG+PrDUF3Ch1zEtlj
+	 2+ExqqQVlZp6VWTM5Y0pOSG/kRWhTuOIz+7F/J6GL/PkMYAyWoT3pOE0LXG3EZSaQ4Z+a
+	 8mgCbKFfAHcZYME/RwuGDW+F+yJi6vYOasgerQfTg6ko08Ye9esbszqamLvc9lzMYRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798251995;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4o2XSxzTr+pBpAuWXO0Kf0BgA4FvWPxnn2ZOGCzD024=;
-	b=gSHilUX4pMSPHpC2l9+YpRIbXvdOH309UJ1gq17C+CeWmQOt+xukr0Sn6WMjM2nkY0+9
-	 UH8iv1zb4YHg9xE9CJVQUCrEtlzl8AHTzZZi5SODYVQayAsm/SPK++gGEfyY9T/lxdsPD
-	 gIElCc/w/SWe6VyK/taWEQZUvAnSxdhuzY+pYoa5CuZ981pn0D+xPbkdaU8NrZIS3NoCS
-	 As6xMY79WMWCT6Z4AKO1BpPmmb79YpydKw7V7T4EXdgk3hYbIrv0x2CRaHcIApNnglbRf
-	 ntE8SSvyZomce7+8Bl8y3Y1obnjK8ca2P/V+B83a4NPmL+L47eBlwyXBUglA1OUnLqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798282974;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CJMd+li58P6ZA9n0Mn6mLAVgWv6I/ZhqFrTqH6Qq09w=;
+	b=t143Mwr3R+UidVrx2cbkNblnle40ARaqWoXsLhgvChWKUX+xD42nwdqJ04tdDhWteLqh
+	 LAqjvsUPlEQcXp/UllDdWTaizM8AYIvYuRtuhSwSoY8R8Av8b0EKp5A6jFVnNLmAe4r2c
+	 OAoEZoQ2vsMRDmJvijlbcdoPphNe93GGOVKTVVBQ+u7jMo3WorTM8fOMAg/519MGpDwL0
+	 MFvAiZKk3NZD6+LVKCygMLamO5IGUudojoKHrvQ2bU/ZG26b8Mf0FNb3wXV35tm8MhDBO
+	 ocs+REbsz0L3bXuTJnadwsJFQUYHUPhs6B9SaPvpGBR15NIaLga/FY/Bva7+V2p+Siw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp+1xm19;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7S3pmaK;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87E8606A323
-	for <linux-rdma@vger.kernel.org>; Sat, 26 Dec 2026 02:26:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEAA9606A31A
+	for <linux-rdma@vger.kernel.org>; Sat, 26 Dec 2026 11:02:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEAA9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp+1xm19
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 628601F000D9;
-	Sat, 26 Dec 2026 02:26:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798251995;
-	bh=4o2XSxzTr+pBpAuWXO0Kf0BgA4FvWPxnn2ZOGCzD024=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Cp+1xm19DZJYXznhhkplkECj8dPMh4NdY2HovGcmgmgXXoHCdCTDAuMcWKxKNTWai
-	 fC6nC7EQi1g+0V7JPswgtdvsZiCIq/ZcBNhuh+mQB168rpUUaTpHIj7zdiaLYkl+tK
-	 rmnmz5Ersec/kQ0pfTTzSjBY+OsTbVj5fPmV3dSO1V4dsUM30xxQmMnzPWPfn1AyW5
-	 ChlGALG2ZYuGEq+F6anYuz+fg9duDW73KiPbaALchjV26bUz31GwJSldOR9UA3DoXZ
-	 17i0dg2a+NYloxIIUYxKlc0aMyPci7y0mba0RAXaK3vI9Re8lu4slvMlHYRFdDCbHg
-	 6ABNaNsd/0KVA==
-Message-ID: <sashiko-outbox-288599@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 for-next] RDMA/hns: Fix hung task in drain QP flow
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junxian Huang" <huangjunxian6@hisilicon.com>, linux-rdma@vger.kernel.org
-In-Reply-To: <20261226020124.2074876-1-huangjunxian6@hisilicon.com>
-References: <20261226020124.2074876-1-huangjunxian6@hisilicon.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7S3pmaK
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so5211675eec.1
+        for <linux-rdma@vger.kernel.org>; Sat, 26 Dec 2026 03:02:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798282973; x=1798887773; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CJMd+li58P6ZA9n0Mn6mLAVgWv6I/ZhqFrTqH6Qq09w=;
+        b=x7S3pmaK0ig9sRwxdOcIXA2I4F3L4G8+uTX/pV/K7+aqvrkG/jqxYzrFJ1WholtOq8
+         9Da2u4o1pEylXY/ejFvzC8ygam4RmMV0tiP1I7znid3cvfrOaLPr/KvZYdO3QS1c+a3a
+         lNsy/bK9CPLdVkB4WbwclDgld/Qj1kEdmxQwZdnkF05M0oKToEjbbD8+uKzWCpA1/wrV
+         qVsL/4l9Fn7JjQ2GSI7SZKLf4A6FjURD7y10Iys8duw0MO1tvy2O9V8nF1lwAZCsaTKR
+         nh3nkG9Z4qbr63BBjH7NGc3ka7ExWeCCb8QsujBgLrIjL+AqgHuIIkV4iTDPudQf/kii
+         THaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798282973; x=1798887773;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CJMd+li58P6ZA9n0Mn6mLAVgWv6I/ZhqFrTqH6Qq09w=;
+        b=qEZH8bsCNEX1ztawSNsuU9yCZWDhO9LbfEuXFjnc2dS/zxa/MdGX+WR9+m0g+S9wiL
+         QAinGW+uvvt1582hPKWdf+PFby+O3an2GioV23ywpJ1KNHIENvGhmkB8tVN5jWaJquz/
+         NTZTIQUwQd3A+8AVr9Ba7AbOjGI90MGCFVAZsXLnROwY+cS11EsxK98z+67Yz9CK5Man
+         OT3OwFDDoKXwbtQf8Lk4vIkNGnE+/HiDl/mj5cbnfARDepsEVM7oclP+Z/BocgaIiZiN
+         Kav4IdFfa/o5S9gxrTtWWpRQlZ6ECKmpfHuWfp0Uillt01Wwal7/LL8lcqvNQNIX21zQ
+         1sFg==
+X-Forwarded-Encrypted: i=1; AL+hErEXwk/T1cyqh9hu529Z+MgxjSKmA4XPKC2l7DELZEc52sy1VGWK/4MDaXoEHE2AyJ857ep7pH5Wgd7t@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtJzZuJCuJRNKRtwbl/v6aVSb4M5Oqexwn2xBDaAJRl0BWMsQa
+	kSN0Z7B13HQ6GLdfTNea6lsit72OAIkQfLxOQvda3Y9o35Yq7aEcsiXY
+X-Gm-Gg: AZFdTZfpVu8lvur9au3Qv2+jjSUYFLFh0Op8rOZNNGhmflJTNLkhaMTkJoeZllLSKAW
+	OWoy5pp9EO6hMMQgKuDwaagEOIokYET8zEALkU/nmKFpikbonQ3InLUGk7oCidjtNTOHROF7sse
+	SQbODApTtdMnS6qS2Esd5pP35YCV77O34165y/uKHmFH5mEARVYcu1+9MI9KFZpXmlJFInn0Gv3
+	f9YbeK8X3Sn9X3WDg4BS94eweeb0K4Fp+RFjOZr6rMXSUU30hcnoIHzHz6qdl0aKFsdPOBvXa30
+	TTM7YJtZRenlRLCrb5WD4TExiqZrTCrQfbVHVksDGee2w2Mh2cSnzJo+d6lB5bSP9el6H16hDrG
+	QDHJwBKP4zBRB35oPPk7f9lOmzIIL0jPFp+qGjJfy/4Pu24utLZXtUCz98+nAfSBirXG9nc+xtD
+	rjEKtMS/t/SAbsWs7C6D3OLxbLnu3l4862UYuGYfWGEka8ayTjVNcuohPt7XpQCuI7I2LnOcCvj
+	E9Ts2nz0s9yf7kuY3C5HCLfknvu3O2DDgl76pS+uh8BkHgBAU82Sx0vU+M+n/lU70lqt3mW7wHO
+	+v/YfLT1ZUUcFf3KuhsoaW9848bXIuhUW/4raS3rxux6b8D8WKAe9DD+kczFKcz1iLGqIOo/oxM
+	Duw==
+X-Received: by 2002:a05:7300:7309:b0:386:c4f1:bbdb with SMTP id 5a478bee46e88-38b278cfd7emr20908359eec.21.1798282972686;
+        Sat, 26 Dec 2026 03:02:52 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm20901863eec.22.2026.12.26.03.02.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 03:02:52 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+011761c424a36ac49794@syzkaller.appspotmail.com,
+	syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com,
+	=?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+Subject: [PATCH v2] RDMA/mad: Wait for the CQ work before destroying the MAD QPs
+Date: Sat, 26 Dec 2026 11:02:43 +0000
+Message-ID: <20261226110243.3948476-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,290 +101,107 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 02:26:34 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [High] RDMA/hns: hns_roce_flush_drain_wr() flushes completed
-  unsignaled WRs and CQEs
-- [High] RDMA/hns: IB_POLL_DIRECT race and sw_comp() cause stack UAF
-  during drain
-- [High] RDMA/hns: hns_roce_flush_drain_wr() flushes WRs while HW QP is
-  active
-- [Medium] RDMA/hns: direct cqe->done() call bypasses RDMA core CQ poll
-  context
-- [Medium] RDMA/hns: hns_roce_flush_drain_wr() invokes softirq CQ
-  callbacks with BH on
-- [Medium] RDMA/hns: concurrent irq_poll_disable() on shared CQ risks
-  poller livelock
-- [Medium] RDMA/hns: disable_work_sync() fails to serialize shared
-  workqueue CQ flush
-- [Medium] RDMA/hns: exact wq->tail =3D=3D head check risks 2^32 loop in SW
-  drain flush
-- [Medium] RDMA/hns: unlocked wq->head and wrid read in
-  hns_roce_flush_drain_wr()
---
+When an RDMA device is removed, ib_mad_port_close() can free the MAD QPs
+while a receive handler is still running. The handler then posts a
+receive buffer on the freed QP:
 
-commit ab770b45f2c12b0ac1e67788e14233c471780a85
-Author: Junxian Huang <huangjunxian6@hisilicon.com>
+  CQ work                         ib_mad_port_close()
+  -------                         -------------------
+  ib_mad_recv_done()
+    agent_send_response()
+                                  list_del_init(&port_priv->port_list)
+                                  destroy_mad_qp()
+    ib_mad_post_receive_mads()
+      ib_post_recv()
+                                  ib_free_cq()
+                                    cancel_work_sync(&cq->work)
 
-RDMA/hns: Fix hung task in drain QP flow
+ib_free_cq() waits for the handler, but only after the QPs are gone. The
+handler checks port_list, but only once, at its start. After that it can
+sleep for about a second in agent_send_response(), because on RoCE it
+has to look up the MAC address of the sender.
 
-This commit replaces wait_for_completion() with
-wait_for_completion_timeout() in the drain QP flow and adds a software
-flush fallback on timeout and error paths, skipping late hardware CQEs in
-hns_roce_v2_poll_one().
+This was safe before commit d53e11fdf053 ("IB/mad: use CQ abstraction").
+The handlers ran on port_priv->wq then, and ib_mad_port_close() destroys
+that workqueue before the QPs.
 
-> diff --git a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c b/drivers/infinib=
-and/hw/hns/hns_roce_hw_v2.c
-> index a8f319a57f25a..8280f6ec3cfda 100644
-> --- a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
-> +++ b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
-> @@ -915,18 +915,117 @@ static void hns_roce_drain_qp_done(struct ib_cq *c=
-q, struct ib_wc *wc)
->  	complete(&cqe->done);
->  }
-> =20
-> +static void hns_roce_sw_flush_poll_stop(struct ib_cq *ibcq)
-> +{
-> +	if (ibcq->poll_ctx =3D=3D IB_POLL_DIRECT)
-> +		return;
-> +
-> +	switch (ibcq->poll_ctx) {
-> +	case IB_POLL_SOFTIRQ:
-> +		irq_poll_disable(&ibcq->iop);
-> +		break;
+syzbot reported this bug twice. In the first report, the QP is marked
+invalid but not freed yet, and rxe_post_recv() warns about it. In the
+second report, the QP is already freed. This one has a reproducer:
 
-[Severity: Medium]
-Can concurrent calls to irq_poll_disable(&ibcq->iop) on a shared
-IB_POLL_SOFTIRQ CQ livelock one of the drainers?
+  BUG: KASAN: slab-use-after-free in ib_mad_post_receive_mads
+  Workqueue: ib-comp-unb-wq ib_cq_poll_work
 
-ULPs such as nvme-rdma obtain shared IB_POLL_SOFTIRQ CQs from
-ib_cq_pool_get(), so two QPs on the same CQ can enter
-hns_roce_sw_flush_poll_stop() at the same time.  irq_poll_disable() uses a
-single non-counted IRQ_POLL_F_DISABLE bit that is cleared once the first
-caller acquires IRQ_POLL_F_SCHED:
+This cannot be fixed in rxe. The handler is MAD code, and the RDMA core
+both runs it and frees the QP. Commit 770b7d96cfff ("IB/mad: Fix
+use-after-free in ib mad completion handling") fixed the same kind of
+bug in ib_mad_port_close() for the PD. That one was seen on mlx4.
 
-CPU0 (draining QP1)               CPU1 (draining QP2)
-irq_poll_disable(&ibcq->iop)      irq_poll_disable(&ibcq->iop)
-  set IRQ_POLL_F_DISABLE            set IRQ_POLL_F_DISABLE
-  test_and_set IRQ_POLL_F_SCHED
-  clear IRQ_POLL_F_DISABLE
-                                    loops in msleep(1) (DISABLE is 0)
-  ...
-  hns_roce_sw_flush_poll_start()
-    irq_poll_enable(&ibcq->iop)
-    ibcq->comp_handler()
-      irq_poll_sched(&ibcq->iop)    <-- re-queued while healthy QPs run
+Cancel the CQ work before the QPs are destroyed. cancel_work_sync()
+waits for a handler that is still running. A handler that starts later
+sees that the port is off the list and returns. Do the same in the error
+path of ib_mad_port_open().
 
-With IRQ_POLL_F_DISABLE cleared, active traffic on healthy QPs sharing the
-CQ keeps iop scheduled and stalls CPU1 in msleep(1) until that traffic
-stops.
+Fixes: d53e11fdf053 ("IB/mad: use CQ abstraction")
+Reported-by: syzbot+011761c424a36ac49794@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=011761c424a36ac49794
+Reported-by: syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=dc85416c4f95590b306a
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+Changes in v2:
+- Rewrite the description. It now relies only on the existing code and
+  on the syzbot reports. No code change.
+- Explain in the description why the fix is in the MAD layer and not in
+  rxe.
+- Add the second syzbot report, which has a reproducer.
+v1: https://lore.kernel.org/all/20261214170657.977974-1-zhangjiayi1014@gmail.com/
 
-> +	case IB_POLL_WORKQUEUE:
-> +	case IB_POLL_UNBOUND_WORKQUEUE:
-> +		disable_work_sync(&ibcq->work);
-> +		break;
+Tested in QEMU with syzbot's reproducer on v7.4-rc6, where mad.c is the
+same as in rdma for-next:
+  without this patch: the KASAN report above in 3 of 3 runs, each time
+    at the first device removal
+  with this patch:    3 runs, 60 device removals in total, no reports
 
-[Severity: Medium]
-Does disable_work_sync(&ibcq->work) serialize concurrent drainers on a
-shared IB_POLL_WORKQUEUE or IB_POLL_UNBOUND_WORKQUEUE CQ?
+One related race remains. agent_send_response() uses the port's MAD
+agent without a reference, and ib_agent_port_close() unregisters it
+before ib_mad_port_close() runs. The race exists without this patch and
+needs a separate fix.
 
-disable_work_sync() increments a disable depth counter rather than
-providing mutual exclusion.  When two QPs sharing a CQ from
-ib_cq_pool_get() (for example in nvmet-rdma) enter
-hns_roce_flush_drain_wr() concurrently, the second caller increments the
-disable count and returns immediately, allowing both threads to invoke
-cqe->done(ibcq, &wc) concurrently on the same ib_cq and breaking RDMA
-core's single-poller guarantee.
+A similar patch was sent for the second syzbot report after v1:
+https://lore.kernel.org/all/20261224205340.1878631-1-omermetekaya0@gmail.com/
 
-[ ... ]
+AI tools assisted with the analysis, the code and the changelog.
 
-> +	spin_lock_irqsave(&hr_cq->lock, flags);
-> +	wq->is_drained =3D true;
-> +	head =3D wq->head;
-> +	spin_unlock_irqrestore(&hr_cq->lock, flags);
+ drivers/infiniband/core/mad.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
-[Severity: Medium]
-Is reading wq->head and wq->wrid[] under only hr_cq->lock safe against
-concurrent WR posting?
+diff --git a/drivers/infiniband/core/mad.c b/drivers/infiniband/core/mad.c
+index 8124e0b..79478b2 100644
+--- a/drivers/infiniband/core/mad.c
++++ b/drivers/infiniband/core/mad.c
+@@ -3306,6 +3306,8 @@ error9:
+ 	list_del_init(&port_priv->port_list);
+ 	spin_unlock_irqrestore(&ib_mad_port_list_lock, flags);
+ 
++	cancel_work_sync(&port_priv->cq->work);
++
+ 	destroy_workqueue(port_priv->wq);
+ error8:
+ 	destroy_mad_qp(&port_priv->qp_info[1]);
+@@ -3343,6 +3345,8 @@ static int ib_mad_port_close(struct ib_device *device, u32 port_num)
+ 	list_del_init(&port_priv->port_list);
+ 	spin_unlock_irqrestore(&ib_mad_port_list_lock, flags);
+ 
++	cancel_work_sync(&port_priv->cq->work);
++
+ 	destroy_workqueue(port_priv->wq);
+ 	destroy_mad_qp(&port_priv->qp_info[1]);
+ 	destroy_mad_qp(&port_priv->qp_info[0]);
+-- 
+2.53.0
 
-hns_roce_v2_post_send(), hns_roce_v2_post_recv(), and
-hns_roce_push_drain_wr() update wq->wrid[] and wq->head under wq->lock
-without hr_cq->lock, and without a write barrier between the two stores on
-RQ (and on SQ when HNS_ROCE_QP_CAP_OWNER_DB is unset).  ULPs such as
-ib_srp (from srp_recv_done() on a separate recv_cq) and nvme-rdma (from
-nvme_rdma_queue_rq()) can still post WRs concurrently during ib_drain_qp().
-
-On weakly ordered architectures this allows hns_roce_flush_drain_wr() to
-observe an incremented wq->head before wq->wrid[] is visible and invoke
-cqe->done() on a stale pointer.  Even without reordering, a concurrent post
-that succeeds after head is snapshotted is neither flushed here nor polled
-later once wq->is_drained is set, losing its completion.  Acquiring
-wq->lock before hr_cq->lock when setting wq->is_drained and snapshotting
-wq->head matches the existing lock order in hns_roce_wq_overflow().
-
-> +	while (true) {
-> +		struct ib_cqe *cqe;
-> +
-> +		spin_lock_irqsave(&hr_cq->lock, flags);
-> +		if (wq->tail =3D=3D head) {
-> +			spin_unlock_irqrestore(&hr_cq->lock, flags);
-> +			break;
-> +		}
-
-[Severity: Medium]
-Can the exact wq->tail =3D=3D head check miss termination and wrap across 2=
-^32
-iterations?
-
-Because hr_cq->lock is dropped around cqe->done() and consumed wq->wrid[]
-slots are never cleared, anything that leaves wq->tail ahead of the
-snapshotted head causes ~2^32 iterations invoking cqe->done() on stale
-pointers.  That can happen if a buggy hardware CQE wqe_idx pushes wq->tail
-past wq->head via the unchecked modulo update in hns_roce_v2_poll_one(), or
-if sw_comp() advances wq->tail past head on an unguarded IB_POLL_DIRECT CQ.
-
-Checking (s32)(head - wq->tail) <=3D 0, bounding iterations by wq->wqe_cnt,
-and clearing consumed wq->wrid[] entries would prevent wraparound.
-
-> +		cqe =3D (struct ib_cqe *)wq->wrid[wq->tail & (wq->wqe_cnt - 1)];
-> +		wq->tail++;
-> +		spin_unlock_irqrestore(&hr_cq->lock, flags);
-> +
-> +		if (cqe) {
-> +			wc.wr_cqe =3D cqe;
-> +			cqe->done(ibcq, &wc);
-> +		}
-> +	}
-
-[Severity: High]
-Can this loop flush already-completed unsignaled SQ WRs and discard valid
-unread hardware CQEs?
-
-On IB_SIGNAL_REQ_WR QPs, hardware retires unsignaled SQ WRs without
-generating CQEs, so wq->tail lags behind until a later signaled CQE is
-polled in hns_roce_v2_poll_one().  ULPs such as xprtrdma (frwr_send() ->
-frwr_unmap_sync() / frwr_unmap_async()) and nvme-rdma overwrite and reuse
-wr_cqe objects on later SQ slots once the reply arrives, without waiting
-for sq.tail to advance.  Walking every slot from wq->tail to head invokes
-cqe->done() on those already-retired slots, causing double completions,
-premature wakeups, and use-after-free when frwr_unmap_sync() frees or
-reuses mr before the later slot is flushed.
-
-In addition, when hns_roce_flush_drain_wr() runs on a drain error or
-timeout while valid IB_WC_SUCCESS CQEs are still unread in the CQ ring,
-setting wq->is_drained =3D true causes hns_roce_v2_poll_one() to drop them
-and falsely reports those WRs as IB_WC_WR_FLUSH_ERR.
-
-[Severity: Medium]
-Does calling cqe->done() directly here violate the IB_POLL_SOFTIRQ
-execution-context contract?
-
-hns_roce_flush_drain_wr() runs in process context with bottom halves
-enabled, whereas RDMA core dispatches IB_POLL_SOFTIRQ completions through
-ib_poll_handler() in softirq context with BH disabled.  Any ULP callback
-relying on BH-disabled execution (for example plain spin_lock() paired with
-spin_lock_bh()) risks lockdep softirq-unsafe warnings or same-CPU softirq
-deadlocks.
-
-> +	hns_roce_sw_flush_poll_start(ibcq);
-> +}
-
-[Severity: Medium]
-Should software flush completions be delivered through
-hns_roce_v2_poll_cq() instead of reaching into struct ib_cq poller
-internals and invoking cqe->done() directly?
-
-RDMA core owns ibcq->iop and ibcq->work and dispatches wc->wr_cqe->done()
-exclusively through __ib_process_cq() along with CQ polling tracepoints,
-and hns_roce_hw_v2.c already synthesizes IB_WC_WR_FLUSH_ERR completions in
-sw_comp() / hns_roce_v2_sw_poll_cq().  Bypassing __ib_process_cq()
-duplicates that path, skips CQ tracing, and leads to the poll-context and
-serialization mismatches across IB_POLL_SOFTIRQ, IB_POLL_WORKQUEUE, and
-IB_POLL_DIRECT CQs.
-
-[ ... ]
-
->  	if (ibcq->poll_ctx =3D=3D IB_POLL_DIRECT) {
-> -		while (wait_for_completion_timeout(&drain->done, TIMEOUT) <=3D 0)
-> +		unsigned long end =3D jiffies + DRAIN_QP_TMO;
-> +
-> +		while (wait_for_completion_timeout(&drain->done, TIMEOUT) <=3D 0) {
-> +			if (time_after(jiffies, end)) {
-> +				ibdev_err_ratelimited(&hr_dev->ib_dev,
-> +						      "Drain qp timeout!\n");
-> +				hns_roce_flush_drain_wr(ibcq, hr_qp, wq);
-> +				return;
-> +			}
->  			ib_process_cq_direct(ibcq, -1);
-> +		}
->  		return;
->  	}
-
-[Severity: High]
-Can a concurrent ib_process_cq_direct() cause a stack use-after-return on
-rdrain or sdrain after a drain timeout?
-
-hns_roce_sw_flush_poll_stop() is a no-op for IB_POLL_DIRECT CQs, and
-sw_comp() does not check wq->is_drained when hr_dev->state is
-HNS_ROCE_DEVICE_STATE_UNINIT.  ULPs such as nvme-rdma (nvme_rdma_poll())
-call ib_process_cq_direct() concurrently with ib_drain_qp():
-
-CPU0 (drain timeout)              CPU1 (nvme_rdma_poll)
-                                  ib_process_cq_direct()
-                                    __ib_process_cq()
-                                      hns_roce_v2_poll_cq()
-                                        polls rdrain into wcs[],
-                                        advances wq->tail =3D=3D head,
-                                        unlocks hr_cq->lock
-hns_roce_flush_drain_wr()
-  wq->is_drained =3D true
-  sees wq->tail =3D=3D head, returns
-hns_roce_v2_drain_rq() returns    (rdrain popped off stack)
-                                      wc->wr_cqe->done()
-                                        complete(&cqe->done)  <-- stack UAF
-
-Because __ib_process_cq() invokes wc->wr_cqe->done() after
-hns_roce_v2_poll_cq() releases hr_cq->lock, CPU1 can write into the popped
-stack frame of hns_roce_v2_drain_rq() / hns_roce_v2_drain_sq() and into ULP
-ib_cqe objects already freed after ib_drain_qp() returns.
-
-[ ... ]
-
-> +	if (hr_qp->rq.is_drained) {
-> +		hns_roce_flush_drain_wr(cq, hr_qp, &hr_qp->rq);
-> +		return;
-> +	}
-> +
->  	ret =3D ib_modify_qp(ibqp, &attr, IB_QP_STATE);
->  	if (ret && hr_dev->state < HNS_ROCE_DEVICE_STATE_RST_DOWN) {
->  		ibdev_err_ratelimited(&hr_dev->ib_dev,
->  				      "failed to modify qp during drain rq, ret =3D %d.\n",
->  				      ret);
-> +		hns_roce_flush_drain_wr(cq, hr_qp, &hr_qp->rq);
->  		return;
->  	}
-
-[Severity: High]
-Is it safe to synthesize IB_WC_WR_FLUSH_ERR completions when
-ib_modify_qp(IB_QPS_ERR) fails on a live device (and similarly on
-post_recv/post_send failure, in hns_roce_v2_drain_sq(), and on DRAIN_QP_TMO
-timeout)?
-
-When hns_roce_v2_modify_qp() fails (for example -ENOMEM from
-kvzalloc_obj()), the hardware QPC stays active in RTR/RTS; on
-post_recv/post_send failure or timeout, in-flight hardware DMA may also
-still be running.  Skipping late CQEs in hns_roce_v2_poll_one() only
-suppresses software callbacks and does not stop NIC DMA.
-
-ULP callbacks such as isert_rdma_read_done() and iser_dataout_comp()
-immediately unmap DMA and free buffers before rdma_destroy_qp(), risking
-DMA use-after-free, memory corruption, or IOMMU faults.  Latching
-wq->is_drained =3D true after a failed ib_modify_qp() also causes any later
-ib_drain_qp() retry to take the early is_drained return and never
-transition the QP to IB_QPS_ERR.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226020124.2074=
-876-1-huangjunxian6@hisilicon.com?part=3D1
