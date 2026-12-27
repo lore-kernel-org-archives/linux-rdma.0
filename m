@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798331535;
-	b=3B21s6xn9rsiDNf+AV5UpbDiq0FPXLiSXgMYnt3mdtgecJJ/pTk/fvdEYdAXlz2cWrnZ
-	 o1fALRRrMyLgEpOTpr/ocYP3q12ORWDXAun9bxgczJw0dKNoxBJqM9SZh0dS3iY3hruBa
-	 /ikPPeUPLDaIguvziSZ1W/9qHT5WvzcJo007mWyfm+n/ry9VmWRlJf2468K67lrde1G5r
-	 RMatLHJ0mJnh0angruIomE2Ndlcx1Ly6GnB7lnaCC2foJJUgDQcWed2btCSgDZ9hM8xZr
-	 grXh59+FwZazEeGIBpnIT9UUqGfGoisogjn5sKbwQL5E79YXbUijN+mMiQuBhiCjS4Q==
+	t=1798332749;
+	b=2zVrcxonniXOTG2Sm3P3KoqOcFge/6YtRkr3V4QNXE1JFKOwaPYrJhZ1VkOIZueegTBX
+	 wiQIJfCtkQcRBi2ShMyLQFOUkmlA/tfTjRXIXWTcXkF8+NNMiCv/KyoEGp42rRP3ZFBPW
+	 431c5idgRL/t8AwCtH/7hSCyqfMz4vWKLUcvGaVAdhJXhxE0HM7BkwxKC/mh8M1MQn5Yb
+	 2I2KkosoFaarp7XCWmCEjXyucoZD9thP94g449WXRDwwqB8e4hoGG1wSjxihe2i0OiGlP
+	 m6uvJnmcSt2E02D8WoYvcBsr2GXs1GSxSmFVtn8KKcIgLSR8vUenccB9ClOnoIwpuFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798331535;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=b+BA7v3d/gaKUjVVKZzn1hNFRaUapa/KusxWHQivyX4=;
-	b=063O+qOZ+4WBCDNGtVE2I3L5xkQ5JQ7nyoC3/ILQXaJsx1O2+KbpMOu1QtSpCUA7PDQe
-	 HzxzutX9Fy8zk5YwRewMSVp9Z/mi18L5swP1CatHfkv4E6NHv+a8ufj+2LAD/lNUBzWwm
-	 im9AP1Gl7iLkKtmo4Kcg8ueDy/qL6LxOwAlqmIQv2HLcFnF8h9GhAoRmti1pUCORIJRbM
-	 zjAcnYQCfVsIuY6WV5DQi8GvG7Z0adlRQbuB32bPDJ/9g5kQJDzewdl5SRNtdmY/L98TF
-	 1bsF1eZBGdoPdwNHecfvwaoZW8tZwAFLRTNSkMTjVnMixxIc1ewIoBJ2QNmr8lqf8kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798332749;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=anWetzRcb8AWuYkeEtYQU19HbkKoY9Rqkq2O8XdtzkY=;
+	b=bMJ4sSmWWNdU4Ky/deU7tAOK4fSuGX32J4H16lMPRrONvW7Hh66PhrHgOoGDDRwBBQO8
+	 r88kBF+7Aq4vkAub5KN8GKplPxne5FFRTOfF/PRea+ofGI63D3zXG01hhMvHUZny4yqNO
+	 qpf/ZFJyEPhyDz9ynN1v0nqAvKidxcc/eEJa0T6vInZc9dyToAmNxH7rkb4MYN1SslYzR
+	 jnuXKH6GBVHM3CDdYBUVykk/S2OEo7Yf31tOGv2yOqQuBumqBV2cu0gd6oixHRckLnjYA
+	 PB4elKP3d/ihe3SXOO+NBvJmG5a10nAXk5yWNSMffabyf0Rrpp0hOVRy3Z7te+Jv1dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYsrQArY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=La0fGLQX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997C0606A31A;
-	Sun, 27 Dec 2026 00:32:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8501E606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 00:52:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYsrQArY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 564C61F000D9;
-	Sun, 27 Dec 2026 00:32:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=La0fGLQX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37A71F000DA;
+	Sun, 27 Dec 2026 00:52:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798331535;
-	bh=b+BA7v3d/gaKUjVVKZzn1hNFRaUapa/KusxWHQivyX4=;
+	s=k20260515; t=1798332749;
+	bh=anWetzRcb8AWuYkeEtYQU19HbkKoY9Rqkq2O8XdtzkY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fYsrQArY1evz48O27H0kztYvzTO/o4/imdRbgRjfYB/85MZb9VnFRHqkAMw6VZSXG
-	 p0nnc/aH5FMrm58CEgxH5kcjQVTnq9L3z587wr99dHVlIANWD5i7BBD4mnvExpwHMn
-	 qXzljpVjKZMH6BU8GCVMZYof82Kx6hvWPIq4w7cUlZGwaNZUSu2oJDg2FCassYXQZx
-	 hNxOTYYjrE1Eh89OHy1ygdaw1joeqmw5fu+NDAefjsu27AjDJeBcl/dkStuMNVxUbB
-	 5FTh8EF5pYaFQqS8xOxboQYnToDJdSrex5cSoDpwWO3BaXhHRSy2KbdcF8/rYQvK51
-	 7rz8CFDSv8eQA==
-Subject: Re: [PATCH net v3] net: annotate data-races around dev->flags
-From: netdev-bot+sashiko@kernel.org
-To: manbing3@gmail.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- andrew+netdev@lunn.ch, linux-rdma@vger.kernel.org, jgg@ziepe.ca,
- leon@kernel.org, jv@jvosburgh.net, dledford@redhat.com,
- linux-kernel@vger.kernel.org,
- syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
-Date: Sun, 27 Dec 2026 00:32:13 +0000
-Message-ID: <179833153389.179043.16609227279096761377@kernel.org>
-In-Reply-To: <20261223001140.1940787-1-manbing3@gmail.com>
-References: <20261223001140.1940787-1-manbing3@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	b=La0fGLQXn3L1818gDkOJ7PL9C/slzG7GpzJUhHH92JikxaDg1LnzTttZESVZxQW4V
+	 dNE9Uw1Bacy+8svxa3TbdGldNk2ZS2nf/4fg2qGMMIFlTaNxFZTF2+e+XsOpwnTnsH
+	 n448SnNQvX4c76vGHv15cD+l92xBsx5V+PJ3Yw24y+wcGNNIVykEBO2wwCRdW1rkA5
+	 E2+CuZgWGYRMbyCYs9FLKrNXOY5Hf5X4fu2shLfMAQtsgZ4MQ5F4i9nV1p/YZ92fCE
+	 EzYvX98i4fme57+27wu1oAeag9UjyyoAYEsox5vTldlj5e4TVsyDaitqBJJMMWuotN
+	 d8mHr6JFwE5dw==
+Message-ID: <067c1577766a3b44fde2ab114bc3048e7956a655.camel@kernel.org>
+Subject: Re: [PATCH rdma-next 0/3] RDMA/rxe and siw netns placement
+From: Geliang Tang <geliang@kernel.org>
+To: Zhu Yanjun <yanjun.zhu@linux.dev>, Zhu Yanjun <zyjzyj2000@gmail.com>, 
+ Jason Gunthorpe
+	 <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, Bernard Metzler
+	 <bernard.metzler@linux.dev>
+Cc: linux-rdma@vger.kernel.org
+Date: Sun, 27 Dec 2026 08:52:25 +0800
+In-Reply-To: <61870662-0982-44a3-805a-d2795f3ff219@linux.dev>
+References: <cover.1797764032.git.geliang@kernel.org>
+	 <61870662-0982-44a3-805a-d2795f3ff219@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.56.2-10build1 
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,120 +63,67 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Yanjun,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+On Sun, 2026-12-20 at 11:32 -0800, Zhu Yanjun wrote:
+> 在 2026/12/20 3:00, Geliang Tang 写道:
+> > I found these issues while debugging NVMe over RDMA in a network
+> > namespace. rxe and siw allocate the device in init_net. The QP and CM
+> > sockets are not in the device namespace either. So nvme over rdma fails
+> > there.
+> 
+> Thanks a lot for your efforts in RXE. Please check this link 
+> https://patchwork.kernel.org/project/linux-rdma/cover/20260313023058.13020-1-yanjun.zhu@linux.dev/
+> 
+> Rxe can support net namespace now.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Sorry for the late reply.
 
-- [Medium] After this patch, netif_is_bond_master() and
-  netif_is_bond_slave() in include/linux/netdevice.h read dev->flags…
+Thanks for the pointer. Your series adds the per-net recv sockets and
+dellink cleanup, so rxe works in a namespace in the default shared mode.
 
---
+But the IB device is still allocated in init_net (ib_alloc_device in
+rxe_net_add), and the QP send socket is still created in init_net. In
+exclusive mode this fails:
 
-net: annotate data-races around dev->flags
+  rdma system set netns exclusive
+  ip netns add ns1
+  ip link add veth0 type veth peer name veth1
+  ip link set veth0 netns ns1
+  ip netns exec ns1 rdma link add rxe0 type rxe netdev veth0
+  ip netns exec ns1 rdma dev show rxe0   # not visible, device is in init_net
 
-This patch changes the remaining plain stores to dev->flags in net/core
-(netif_set_up() and __dev_change_flags()) to WRITE_ONCE(). It also makes
-netif_is_bond_master() and netif_is_bond_slave() read dev->flags with
-READ_ONCE(). The goal is to fix a KCSAN report between __dev_open() and
-the RoCE GID code in is_eth_port_of_netdev_filter().
+I hit this while debugging NVMe over RDMA in a namespace. This patch
+allocates the device in the netdev namespace and creates the QP send
+socket in the device namespace, on top of your per-net recv sockets.
+The siw patch does the same for siw, which has no namespace support yet.
 
-Closes: https://syzkaller.appspot.com/bug?extid=d74535df2e7569594384
+I have also read Sashiko's comments. Most of them are valid. I will fix
+them and send a v2.
 
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index e7a91d3febc04..9fb525d103524 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -5656,12 +5656,14 @@ static inline bool netif_is_macvlan_port(const struct net_device *dev)
->  
->  static inline bool netif_is_bond_master(const struct net_device *dev)
->  {
-> -	return dev->flags & IFF_MASTER && dev->priv_flags & IFF_BONDING;
-> +	return READ_ONCE(dev->flags) & IFF_MASTER &&
-> +	       dev->priv_flags & IFF_BONDING;
->  }
->  
->  static inline bool netif_is_bond_slave(const struct net_device *dev)
->  {
-> -	return dev->flags & IFF_SLAVE && dev->priv_flags & IFF_BONDING;
-> +	return READ_ONCE(dev->flags) & IFF_SLAVE &&
-> +	       dev->priv_flags & IFF_BONDING;
->  }
+-Geliang
 
-[Severity: Medium]
-These two helpers only test IFF_MASTER and IFF_SLAVE. The net/core
-writers converted in this patch only change other bits, such as IFF_UP.
-The only code that sets or clears IFF_MASTER and IFF_SLAVE is in the
-bonding driver, and it still uses plain read-modify-writes:
-
-drivers/net/bonding/bond_main.c:bond_master_upper_dev_link() {
-    ...
-	err = netdev_master_upper_dev_link(slave->dev, bond->dev, slave,
-					   &lag_upper_info, extack);
-	if (err)
-		return err;
-
-	slave->dev->flags |= IFF_SLAVE;
-    ...
-}
-
-drivers/net/bonding/bond_main.c:bond_upper_dev_unlink() {
-	netdev_upper_dev_unlink(slave->dev, bond->dev);
-	slave->dev->flags &= ~IFF_SLAVE;
-}
-
-bond_setup_by_slave() and bond_setup() do the same for IFF_MASTER:
-
-	bond_dev->flags |= IFF_MASTER | flags;
-	bond_dev->flags |= IFF_MASTER;
-
-The RoCE GID filters still call these helpers under rcu_read_lock()
-only, for example in is_ndev_for_default_gid_filter():
-
-	res = ((cookie_ndev == rdma_ndev && !netif_is_bond_slave(rdma_ndev)) ||
-	       (netif_is_bond_master(cookie_ndev) &&
-		rdma_is_upper_dev_rcu(rdma_ndev, cookie_ndev)));
-
-is_eth_active_slave_of_bonding_rcu() and bond_preserves_gids() also call
-netif_is_bond_master() this way.
-
-KCSAN does not apply CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC to compound
-accesses. Can a report like "data-race in bond_master_upper_dev_link /
-is_ndev_for_default_gid_filter" still fire on the same field and with the
-same RoCE readers? That race falls under the same Fixes: target
-(238fdf48f2b5).
-
-This pair seems the most likely to race. netdev_master_upper_dev_link()
-emits NETDEV_CHANGEUPPER, which queues the RoCE
-netdevice_event_work_handler. bond_master_upper_dev_link() then sets
-IFF_SLAVE right away:
-
-bond_enslave()
-  bond_master_upper_dev_link()
-    netdev_master_upper_dev_link()  -> NETDEV_CHANGEUPPER, RoCE work queued
-    slave->dev->flags |= IFF_SLAVE  (RTNL only)
-
-netdevice_event_work_handler()
-  ib_enum_all_roce_netdevs()
-    is_ndev_for_default_gid_filter()
-      netif_is_bond_slave(rdma_ndev)  (rcu_read_lock() only)
-
-The commit message says the bonding writers in
-bond_master_upper_dev_link(), bond_upper_dev_unlink(),
-bond_setup_by_slave() and bond_ether_setup() will be handled in a
-separate patch. Nothing in this submission converts them yet. Would it
-make sense to send the bonding conversion together with this patch, so
-the READ_ONCE() readers are paired with marked writers for the bits they
-actually test?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223001140.1940787-1-manbing3%40gmail.com
+> 
+> Yanjun Zhu
+> 
+> > 
+> > This series puts the device in the netdev namespace and the sockets in
+> > the device namespace. The last patch adds a selftest check.
+> > 
+> > The nvme-rdma changes go separately to the nvme list. Based on rdma
+> > for-next (51d3bd983).
+> > 
+> > Geliang Tang (3):
+> >    RDMA/rxe: create device and QP socket in the netdev netns
+> >    RDMA/siw: create device and CM sockets in the netdev netns
+> >    selftests: rdma: check rxe device netns in rping test
+> > 
+> >   drivers/infiniband/sw/rxe/rxe_net.c           |  2 +-
+> >   drivers/infiniband/sw/rxe/rxe_qp.c            |  3 ++-
+> >   drivers/infiniband/sw/siw/siw_cm.c            |  7 ++++--
+> >   drivers/infiniband/sw/siw/siw_main.c          |  2 +-
+> >   .../selftests/rdma/rxe_rping_between_netns.sh | 24 +++++++++++++++++++
+> >   5 files changed, 33 insertions(+), 5 deletions(-)
+> > 
