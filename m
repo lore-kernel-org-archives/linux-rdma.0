@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798356787;
-	b=qjf00uSareDCLsK2FdpzPs5Pfu76XdW2LB5YqbMMysz8lTLInBEVQo+W2GF9p1gG6rvh
-	 sC1oiAMckasBglk+P5jv9NNnFG31pDevgk77nPwTyZYcVarvGi1Qsf+FUaT0pFy5hyKjQ
-	 Yyd1gRsP/nronKBT1FWHZrhudGrdFxTYWszzduuCXgnrWnOOO/uUtpJt3ZGSLEvEbzKyl
-	 UnSOYxRrA1XgqEBOAKGJfIPrzlWtOkh+reAp0KlVjKQC0/p+orDPWa4yEZNb2HOtSXpt7
-	 OwKaizUBcCv4R4vPPPckeEVGO94jyXcC9rTID1SMhu7tM8jLdfY/8izZ6/MVoMeqDhg==
+	t=1798356802;
+	b=gMoCf64cQCztZzcUBXdYtM8a4Xb2ixwGQxYRGSxtH0NuEoY75mg1VCr3RYgUu3fyGc1o
+	 LTtzZpD62VYtrZFcUZz940zV7/qjYPXwW6mExcWfxiTKz5gEuVlqCkvimJYnZaU07DXsa
+	 Jsw7KZvSBeoU5Bhi5tvl+dXuALATzhL8JG6qYpRUpfm3ECdtUwnB+h164ImePR9a1ZzkX
+	 3FoOih4ne1pQfn515e6KpyvQWeHJIdphOXeEhDUzNmMr3NF0yeegqsVjHwIxlJQ6wozKv
+	 ueZXtsK/0YRgFMxzJboxH0luSNcrhHRIuZSMldz4TuvJgre2ui2rrEa3cNnPsuZ38KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798356802;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=i2DKEAofK59+YoWETThSO1hpBZUOhpdAKqcNHY5nIvk=;
-	b=NMspTtwMLQdqp9qEkKRIiB6/nA9slq1LFuHciOSTmf0DeJ02XDTckB6HapdBnKB5rQ30
-	 maYREH7IFfK6XCrETT4UC2UShUjBTkjyNqh3U1t88duvqcWnRkv/UsKaYHi5oKe1lBTK6
-	 RE6UxN9eyJEtntBCaFGpi0SePo5k99HYqcdmKRqvw/POCFZqmg90EAoAqrh1KUxH3cnDW
-	 jyivhU3RnjS5co84k4rJcw4AFceYV0tKxQLkuPdRq0tfD3VCnaMIef3q6mzVxXkeJHNhU
-	 VZw0gyvA6WqEDQjrgX2RzIKJWRW7zzDAYHBlS0kuQCXJdDFMU2pXdkBqr/dnGcRHPQg==
+	bh=X88GehA5zkbS66WWJmi1qjVlnjkuogECqxeP+GLInQQ=;
+	b=J3pM5fDe5GU1sZ9NQNu1UR5Q1R/pN/ISi0b43wihowV2AcOtdfH8Dd1WK6gAoY+YfOyT
+	 rYGwQjibFanbjWUF8fk4XjQeDf/hY5Cfre/tA5geMfvGyowaUWtMnFjxPFZT+u8aVR8mM
+	 Wn3x3fCFINNbcFCqsGyOc+Ur31Qkg4eoWZSp93NEWJlpSJeEPjOf7LdcOlKuZ8ncoQVu6
+	 SduHtikWxY6Ng0SOYBhyESyoI+Li8yJ72Eg47CI0OfUXbesGhaBAYy305t33+/M7/QVVH
+	 wZl6ZWS9l7ILki76pk2PqU2lpEWMnC9hFbgkBUbScpvzmnOCUxLMBFZxpOIeU7sq6Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jaeyeong.cc;
 	spf=pass smtp.mailfrom=jaeyeong.cc;
-	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=hiZxlim5;
-	arc=none smtp.remote-ip=109.224.244.21
-Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=XW47p9JN;
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F382F606A31A;
-	Sun, 27 Dec 2026 07:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F382F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8F6606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 07:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C8F6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=hiZxlim5
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=XW47p9JN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1798356783; x=1798615983;
-	bh=i2DKEAofK59+YoWETThSO1hpBZUOhpdAKqcNHY5nIvk=;
+	s=protonmail2; t=1798356800; x=1798616000;
+	bh=X88GehA5zkbS66WWJmi1qjVlnjkuogECqxeP+GLInQQ=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=hiZxlim5z1JSfwkI2I1gOiQ33OBA+dXfQVLUrtINPCXtUh4jBa7lQ1PnMNT9GEWYL
-	 Ycl4ijQa1lLRbzbAvMigTDBcg2tZUBgDetuEyJSCWHnFVdAE9RU9f2zJ2u7AruSTV+
-	 0LTDEn3nUofuzQDk3Ozu7EI5pGuqiHGe1eLfmeZ8os66KXHkVNduQyM1s5rk7umA3m
-	 uO7L9uoV0yuAIxsSWPnnggYScO0wfCTbJnhqqkgU4XuRVTWSYJ42VXnvTPN119hJHe
-	 jklRhXFiHm5eh++4MEsKrXywmqeqxLaVByeCuysLIcnXBvhrvRPL5+TZ7u3Au+SLU7
-	 xrUCDYAFRdZtQ==
-Date: Sun, 27 Dec 2026 07:32:59 +0000
-To: netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+	b=XW47p9JN6CsCrf7+OdQdOFwi8pb3Aink6MdrLY6kPiRNZffMizYreVY1fBHSdtHIe
+	 f7nklLBqTtnz9UDIrc50kTY4OIMr7lDPhdYTGXHQSQjV4/nhFuHacFo2U4rDVoiaJO
+	 aM78jjb+L30UNtAOlniQEE2oniBmyhx/fv2P8/F2ju9LpncwrwnOVLNqwDq9MDJZb/
+	 MF+TMdBt4niZ8Vyb2DaD5wLdKWGAMO5+epLGTJE8Wunj1rc0K2gzcy/7tOVT/+IImd
+	 ABIUmGOl5j+/X3QeOWFyVfpryCN+2l5C/7zJvkNstS0gchx2UZafS/8T0gCzLrY2Ea
+	 4i3KoJEXkgTeQ==
+Date: Sun, 27 Dec 2026 07:33:18 +0000
+To: linux-rdma@vger.kernel.org
 From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net] net/mlx5: Serialize final devcom component put with lookup
-Message-ID: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
+Cc: Nelson Escobar <neescoba@cisco.com>, Satish Kharat <satishkh@cisco.com>, Jason Gunthorpe <jgg@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>
+Subject: [PATCH] RDMA/usnic: Serialize final PF put with discovery
+Message-ID: <20261227.bug84.82ad9fa4fddab480@jaeyeong.cc>
 Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: 84b6141f3870e3067ae2dabaab7d90d97fcf400d
+X-Pm-Message-ID: 27580646c7e7b50cf4f5a8f4c201decbde509e22
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -64,61 +64,73 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-A devcom component can reach a zero reference count before its release
-callback takes comp_list_lock and removes it from the global list.
-Registration can find that component in the meantime and increment its
-zero reference count. The release callback can subsequently free an
-object that the new registration is using.
+The last VF can drop a PF's vf_cnt to zero before
+usnic_ib_undiscover_pf() acquires usnic_ib_ibdev_list_lock. Concurrent VF
+probe can still discover that PF in the list and increment its zero
+reference count. The release callback then removes and frees the PF
+while the new VF is using it.
 
-Use kref_put_mutex() for both component put sites, including the
-registration allocation-failure path. The final decrement and list
-removal are then serialized with lookup and kref_get() under
-comp_list_lock. The release callback receives the mutex held and
-continues to release it after unlinking the component.
+Use kref_put_mutex() so the final decrement and list removal are
+serialized with discovery. Derive the PF directly from the kref passed
+to the release callback, unlink it with the list mutex held, and release
+the mutex before unregistering and freeing the device.
 
 This issue was found with static analysis.
 
-Fixes: 88d162b47981 ("net/mlx5: Devcom, Infrastructure changes")
+Fixes: e3cf00d0a87f ("IB/usnic: Add Cisco VIC low-level hardware driver")
 Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
 ---
 LLM assistance was used for the patch and commit message.
 
- drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/infiniband/hw/usnic/usnic_ib_main.c | 26 +++++----------------
+ 1 file changed, 6 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c b/drivers=
-/net/ethernet/mellanox/mlx5/core/lib/devcom.c
-index aed9e2a..a70011d 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
-@@ -146,7 +146,6 @@ mlx5_devcom_comp_release(struct kref *ref)
+diff --git a/drivers/infiniband/hw/usnic/usnic_ib_main.c b/drivers/infiniba=
+nd/hw/usnic/usnic_ib_main.c
+index 9336dff..cb609fa 100644
+--- a/drivers/infiniband/hw/usnic/usnic_ib_main.c
++++ b/drivers/infiniband/hw/usnic/usnic_ib_main.c
+@@ -474,27 +474,12 @@ static void usnic_ib_device_remove(struct usnic_ib_de=
+v *us_ibdev)
+=20
+ static void usnic_ib_undiscover_pf(struct kref *kref)
  {
- =09struct mlx5_devcom_comp *comp =3D container_of(ref, struct mlx5_devcom_=
-comp, ref);
+-=09struct usnic_ib_dev *us_ibdev, *tmp;
+-=09struct pci_dev *dev;
+-=09bool found =3D false;
+-
+-=09dev =3D container_of(kref, struct usnic_ib_dev, vf_cnt)->pdev;
+-=09mutex_lock(&usnic_ib_ibdev_list_lock);
+-=09list_for_each_entry_safe(us_ibdev, tmp,
+-=09=09=09=09&usnic_ib_ibdev_list, ib_dev_link) {
+-=09=09if (us_ibdev->pdev =3D=3D dev) {
+-=09=09=09list_del(&us_ibdev->ib_dev_link);
+-=09=09=09found =3D true;
+-=09=09=09break;
+-=09=09}
+-=09}
+-
++=09struct usnic_ib_dev *us_ibdev =3D
++=09=09container_of(kref, struct usnic_ib_dev, vf_cnt);
 =20
--=09mutex_lock(&comp_list_lock);
- =09list_del(&comp->comp_list);
- =09mutex_unlock(&comp_list_lock);
- =09lockdep_unregister_key(&comp->lock_key);
-@@ -189,7 +188,7 @@ devcom_free_comp_dev(struct mlx5_devcom_comp_dev *devco=
-m)
-=20
- =09kref_put(&devcom->devc->ref, mlx5_devcom_dev_release);
- =09kfree(devcom);
--=09kref_put(&comp->ref, mlx5_devcom_comp_release);
-+=09kref_put_mutex(&comp->ref, mlx5_devcom_comp_release, &comp_list_lock);
++=09list_del(&us_ibdev->ib_dev_link);
+ =09mutex_unlock(&usnic_ib_ibdev_list_lock);
+-=09if (found)
+-=09=09usnic_ib_device_remove(us_ibdev);
+-=09else
+-=09=09WARN(1, "Failed to remove PF %s\n", pci_name(dev));
++=09usnic_ib_device_remove(us_ibdev);
  }
 =20
- static bool
-@@ -266,7 +265,8 @@ mlx5_devcom_register_component(struct mlx5_devcom_dev *=
-devc,
+ static struct usnic_ib_dev *usnic_ib_discover_pf(struct usnic_vnic *vnic)
+@@ -636,7 +621,8 @@ static void usnic_ib_pci_remove(struct pci_dev *pdev)
+ =09list_del(&vf->link);
+ =09mutex_unlock(&pf->usdev_lock);
 =20
- =09devcom =3D devcom_alloc_comp_dev(devc, comp, data);
- =09if (!devcom)
--=09=09kref_put(&comp->ref, mlx5_devcom_comp_release);
-+=09=09kref_put_mutex(&comp->ref, mlx5_devcom_comp_release,
-+=09=09=09       &comp_list_lock);
-=20
- =09return devcom;
-=20
+-=09kref_put(&pf->vf_cnt, usnic_ib_undiscover_pf);
++=09kref_put_mutex(&pf->vf_cnt, usnic_ib_undiscover_pf,
++=09=09       &usnic_ib_ibdev_list_lock);
+ =09usnic_vnic_free(vf->vnic);
+ =09pci_set_drvdata(pdev, NULL);
+ =09pci_release_regions(pdev);
 
