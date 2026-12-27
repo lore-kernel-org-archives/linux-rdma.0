@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798365855;
-	b=VDQgYoZ2DfjX6m0GmHCNRu0Pk8je29VITyUaB3o4HP4UbL6kleHLAIUp1VCujpLFLrlc
-	 N+Miy9dOiNrVp5UXyoc5AjSs7vNn7SEBhkUQa346cUDau7mlPUccoMFvdK2WtuJfBatxj
-	 mJD/A+KMrzK9oGnbxYxXYDjaGDwFxE3WagiTKbF5vzKer+O8hsqlA+fnLARy0T5BT0UPt
-	 /OTnnAI/icR43Nx9XgQctQSXZi2kGT7s3tUO7+nmKmNM+N3p4uJp2X3G3vx97zMuC0akP
-	 Q7b7o2rCfC0ydQfTXoQN2eFwaQfaxlNcmN4xlx7Yq+klCUtxUj6WulWx1LkEhgWmzFA==
+	t=1798365981;
+	b=gQ5YgH381Xz3zGizI/TCaTPo2qsqM/ta9o7IlHUM0uAaTS2xq1qvQ4CUsLvcLkCwt+3l
+	 yTiUkhQHHpM5ld9vGuzlQtXL7iS1YeU3B12EbEal56J6zuaSrVkt9YPcl8oBJ191kwpBB
+	 MAWw1baFQnlsjfjnu8Bd5FZCxu00X3LrENSxCnR9Z1PXXLkfX8n6IfywhptvbBhkwYgiK
+	 a/NLHZXlZsjHMsoZLpubKjZlPYp5vZhZhEkejKMbXfK4hqMXHO3ESfhGq+qRQBIVEp8Kj
+	 lwcxvTGIUpyoO4Ew1X/ftmPfs64f7HRzQbf9DtNrdEMhJC7RxR3xGHpTS0SOaNv39Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798365981;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EQEo9yO4pFa27vmbGaW+89FDZrr9zcraty87huZwGOA=;
-	b=EfzOfca/tsDYdC6xQUpX1/SevyN1DrvB1TOfplTSZ/pq5UdgZ8KC5fMGBlJ082t/DFdj
-	 MFHv3NfplNMA2eApxegFTilvgF0V8dYyJw0Qnjk7UT1dKlTdpLCAZ1J3NUVEl6w1Xs9OM
-	 kKNJP1d8sduEIcDYeOPmAA8BMKmXNinn/iKfcplVZh5hEHuUWHo+gkTaYVnIf7oFx4ZVv
-	 sVQ295IPunAWI31bOctmm9IxIMr6kDn3cLB2OFPngDyQ65d94HF1IUWqxYmbqfy9DYpLI
-	 r4cevXgibZqUwdxuO28NsBleZkAYhEB9un47vU3bokvRyk00FjyU9C8kaFUD5DEQnJA==
+	bh=oZdVLLrRxUijeRwRloPgsiO1+699YUq2w3ek5Gzf+aU=;
+	b=zNCcTEjPmsFZwI3JtAe+UipoR/r+MwzpMgmIO3jcAbJMGKhK9QKOh8LcHD04nCK+RjkS
+	 Zl0WU2Ktg1TMbad//b2nxZoX1WnLlU8cZlQTKhLyqjkkodWvLTywC9hXzXZxAFLuQ5gpU
+	 c1dlE5szxRq78Ph7x23Y+/L3Sfyv9xTUs7MW92R9LLSk3bVmUuV/ecIIwQWMJ0CZRJ7co
+	 F7Czoj4GpQuL/T69lR4uFBi/O0lTTo5Cd9dLCRUKtwVHjfA2lzHIPvaJGvd6EGYircluI
+	 4BlDOC80NoobvOmowM+nQ0TDPgD66hZtZZixpnhxtIz9dkh2+mJJq3dVkask/yP8scw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrjqwFBk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0EYt8UW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E069606A326
-	for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 10:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080BE606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 10:06:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrjqwFBk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D6F1F000DE;
-	Sun, 27 Dec 2026 10:04:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0EYt8UW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88F681F000D9;
+	Sun, 27 Dec 2026 10:06:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798365855;
-	bh=EQEo9yO4pFa27vmbGaW+89FDZrr9zcraty87huZwGOA=;
+	s=k20260515; t=1798365980;
+	bh=oZdVLLrRxUijeRwRloPgsiO1+699YUq2w3ek5Gzf+aU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WrjqwFBkI434e/nl5qaOpL//CkH8iPEE4Ok6dq0W4/G/0iv6f3alfPTF2o98QmUBs
-	 tM3ZhLxkekTtFG/51wiBLw1IfKNRWhXXdbiDpuExUmd5TDPnYSeqD9Mb2Oe+vC3vGH
-	 KD9VctENmFN2O82+Xs/TUJM2zaTxDs6m2XM2oTNe8ilngA/2SZlcbLsTq2Xn7oKos0
-	 o8MXr3XM26aH8viBEO6bnFpbyZBQqOpiaSoRmxlRRA6JlqtOFhyb3NcL6LR6I6xX5Y
-	 2h9Bb+JIOOFpVGe6vt6zoOskhYelseuS+jpfnuYXXpNkV+GzgPbZu19f7+leniQdJ7
-	 cNRAsqu4d0BWA==
-Message-ID: <sashiko-outbox-289519@kernel.org>
+	b=g0EYt8UWAx9MoytrYW+hQQAFpG5ln8ST/0vmCAGcBqHeEBB9ZbkK8dFkUt/ocgIea
+	 4KslnUOfEFeoCtACcNCkVWHKP6Tn2fjHX5bvd0J2HPeN75qxmKkq9P99qlTuO/Swes
+	 5ZdQCld3i7uDImCwogSxgMkdCmU8EYOX13pJYWZKas/WodwhvSI2kGl72tpxxtgzO8
+	 OnaJX2LY7r16gm30WlgFeNUZ78BEEOPZPLtwnGH6X3Z262DlEbh2UFrTVq9zoWRoYr
+	 K1OAs46mR1m0ZgVRi4Pzw25TnvSTHT2+fDpWCM7zDdiMklocqwjVfiA7TW0DLNZIJK
+	 VNivbTuYxjUEQ==
+Message-ID: <sashiko-outbox-289520@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net/mlx5e: Bound GENEVE TLV option length to stack
- buffer size
+Subject: Re: [PATCH] RDMA/erdma: Clean up CEP on QP lookup failure in
+ erdma_accept()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ziheng Wei" <zihengw03@163.com>
+To: "Junlin Li" <junlin_0118@163.com>
 Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261227095320.1925769-1-zihengw03@163.com>
-References: <20261227095320.1925769-1-zihengw03@163.com>
+In-Reply-To: <20261227095510.1926162-1-junlin_0118@163.com>
+References: <20261227095510.1926162-1-junlin_0118@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -60,35 +60,35 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 10:04:15 +0000
+Date: Sun, 27 Dec 2026 10:06:20 +0000
 
-> In mlx5e_tc_tun_parse_geneve_options(), opt_data_key and opt_data_mask
-> are 4-byte __be32 stack variables. The function only checks
-> option_key->length against max_tlv_option_data_len (a 5-bit firmware
-> capability allowing up to 31 dwords, or 124 bytes) and does not check
-> option_mask->length at all.
+> erdma_accept() marks the CEP in use with erdma_cep_set_inuse() and
+> drops the IWCM handover reference before looking up the QP via
+> erdma_qp_get_by_qpn(). If a concurrent erdma_destroy_qp() erases the
+> QP from dev->qp_xa in between iw_cm_accept() and erdma_accept(),
+> erdma_qp_get_by_qpn() returns NULL and erdma_accept() returns -ENOENT
+> directly.
 >=20
-> When firmware advertises max_geneve_tlv_option_data_len > 1, a tc
-> flower offload rule with a multi-dword GENEVE option key or mask
-> causes the memcpy() calls into opt_data_key and opt_data_mask to
-> overflow those 4-byte stack buffers, corrupting the kernel stack.
+> Returning early leaves cep->in_use set to 1, leaks the CEP and its
+> associated TCP socket, and causes any subsequent CM worker or device
+> teardown calling erdma_cep_set_inuse() on that CEP to hang
+> indefinitely. In addition, the error path checks qp->cep without
+> verifying qp->cep =3D=3D cep, which could drop the wrong reference if
+> validation fails on a QP already bound to another CEP.
 >=20
-> Reject options whose key or mask data length exceeds
-> sizeof(opt_data_key) or sizeof(opt_data_mask) before creating the TLV
-> option object.
+> Jump to the error path when QP lookup fails, guard QP teardown with
+> if (qp), and only clear qp->cep when it points to cep.
 >=20
 > Found by LLM-assisted static analysis.
-> Tested in QEMU with KASAN by invoking
-> mlx5e_tc_tun_parse_geneve_options() directly; not tested on real
-> hardware.
+> Tested in QEMU with KASAN by invoking erdma_accept() directly with a
+> missing QP; not tested on real hardware.
 >=20
-> Fixes: 9272e3df3023 ("net/mlx5e: Geneve, Add support for encap/decap flow=
-s offload")
+> Fixes: 920d93eac8b9 ("RDMA/erdma: Add connection management (CM) support")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> Signed-off-by: Junlin Li <junlin_0118@163.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227095320.1925=
-769-1-zihengw03@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227095510.1926=
+162-1-junlin_0118@163.com?part=3D1
