@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798357055;
-	b=T0iBcczHNzD3+J7M6galVLBZuSFrfyUhZLX1cGfrD8dCgP/05HZsnP8uzpkGs2ZJzhlG
-	 fRX35aInDAu8M8d5VgGQ/QyeKYsnU7SJ0b+XRcTnrVnqMvnX0olXMHjV3O4tnTLXPj+RM
-	 bLd094nk+yITr5BvDCITspJXLYq2PtfJvZd+5V3z4E54AW5UmI5Jmi8FiXV6mppYsJYqu
-	 eOmAWk8gW+YpbY6RixvHrSaHJkBBF/WylU5LmHJqF/P2CvsI5VmHulN5fY4IKjNWS4CUd
-	 z709YVrf6XBeW/0E4YGLKx8tEHGSc744bjcu1Z48GJ8q+3Oy8RA2mHKIP32k/+bFnjw==
+	t=1798357289;
+	b=WMhyYZRJys98cCxZFnCfvXishAE9IojbMYIpdFRP/o1cYZyHjatbhe8nMQP3UHmaYTjS
+	 Ebg1jJ9DFFLCEY+BdtxqLV8GFNmKe/7MzR48PoIj9mXoxeDABOGnMmC2v+7a3K1EDH+ub
+	 o1AEbcUbYpDIOxE38miIxP/xAKijWK/d+jPrRtVcD6eRuXkMOwxgJKIoe8aDGujfQT/s4
+	 IQ6mDU/cMvt8KHB+EQPhC8ZQpooODHoLUzbPpr/hgVQBEZ8Nz6KL9dZAQwb89e7zod/4y
+	 1LUOvqkFcn9G6wq7clQiQ+YZwvU2cgoTffRAGuFt34S2GzTM3nkAfZaQRIglsiNMpzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798357055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798357289;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1vAfb9ofkWWddpy4i0jc+nUz5gdqzGaQhD61d11gLtQ=;
-	b=oktxCD/EZOHWak/ii/lFu0gpDfBE05F8y3zlzTSDKEnnNDM2rnWvB6CIJBAxCY0plI/E
-	 uyEabykoeq6mQBR/mPtkoCHVeQmxhcv0hyW0Wo4No3Gt8E6W3r1Oo7SztTkdLx72yRW9a
-	 vN/T4W8eJk76pW3SwLiIO2hsRynUGantFkJ1h9JiK4p1GRqOjUgNol39DUuJsInIURzSr
-	 vdAJXUCatcKiASzRh7mRPB7RCwToFoS2BhnGzhdDxSEix4zIKPZdH7huCdW/MjovI0tem
-	 JbFcYA1MhBTclOMB3MyTPGskRAX5XH7xuIKOjwXDt/630Q6WZoI+hFiY3Vzr2j5sPuQ==
+	bh=bAEw+Ky+OD8B+COVamLH3m48bNNrvsQr9H2o3EGcH1E=;
+	b=WxmSxyaSgXwYC+23CDPLZn7VnF2LxzZbPzjXItYhThCiF1OlWHvXYf60KIuPLzfXjNhV
+	 sw/bEiGeNZGkb7qsseA1UomFaAiTD8kTqBxHl9zCJynXYt3MUsjkzwpCwPlv/xROVzljC
+	 qwaz8VFUUk811czjb7VEp7zHPGJnXjx7RtFuSzpRSYAxyyc5TobH+I4LaPzKrbAlHoPf8
+	 2IXUDQ8ZNMW5JwD/FxvlasjyF1bGSg4qkjQn4LD4wswR6tpFn9OBJ/X1+pO4scTfQZ5Hc
+	 LJKTx1wITJO3q1AfCoY4emUe034iaoIW+2MiAPIT+OLu4tUw7J8R22Raa9luPOn2Rww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ye5ffrhk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyDfs9Oe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F882606A31A
-	for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 07:37:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81327606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 07:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ye5ffrhk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8809E1F000D9;
-	Sun, 27 Dec 2026 07:37:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyDfs9Oe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 061191F000D9;
+	Sun, 27 Dec 2026 07:41:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798357054;
-	bh=1vAfb9ofkWWddpy4i0jc+nUz5gdqzGaQhD61d11gLtQ=;
+	s=k20260515; t=1798357289;
+	bh=bAEw+Ky+OD8B+COVamLH3m48bNNrvsQr9H2o3EGcH1E=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Ye5ffrhkqxitE2Jo/pq8HCzOoAJs9IDWTe5+VaQl2qPGzFFUljtVh8k2Bt7YN5nFW
-	 xfeRwI6hQ8uUXTVEsaq+PYVT0fGRBtjfz1VG/nOtciNc+0sDHxjmZFb5PesEEnpAlG
-	 IhsZCfhzQJu6iynLO1I6QuLbklmTZeTnQyJI0IEMBtFE5HPUMrILmySeR4mpOW9Cuq
-	 eXQ2kGcdwg/EvUg9TP1qFzTdq1deEpOd9T2D9JpPLjGdpHnMQhRY2PnrH9HFfOuVVa
-	 Y8SO16XLy+yDKNchEAtqQpe53uE9zBs18r5wSgp9I3zIcPueriHlzZgVk8egUciu04
-	 d0WPg8rX5NTGQ==
-Message-ID: <sashiko-outbox-289463@kernel.org>
+	b=CyDfs9Oe6jMXoiPdHu5aL2cYRv5uk3hTtWpgRwZMPhKx+CxlSp8hY1lb5Z/D9P9pS
+	 sxKiV9PhqM1jD/FqAMceexVzsZWQNaOIXjx/6XZlitcX3lRuBBev75Osvx2YcVk1Aa
+	 2lzTIDto/TB+2LhITyryS3vH0Zk7dRbXFqqU67UFP9Y5sdMveWk62xTpAf7XMUCvhA
+	 3td4p01JpB4troa3Hr3gXXi/OVMQ0zH4Xzv4z9+XJ5J5eIZeQJhQPtGNgE6Z6Yw7Oh
+	 cTPADseDcpxb5owZbm0f5dmUU2LfaalxFi14EZhyg/gV37aL9FY9wcQMvmxp7D8QFU
+	 xx5szL+VkLPkQ==
+Message-ID: <sashiko-outbox-289464@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] RDMA/cma: Include netns in the neighbour update lookup
- key
+Subject: Re: [PATCH net] net/mlx5: Serialize final devcom component put with
+ lookup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jaeyeong Lee" <lee@jaeyeong.cc>, linux-rdma@vger.kernel.org
-In-Reply-To: <20261227.bug106.4c8b28e70acffb41@jaeyeong.cc>
-References: <20261227.bug106.4c8b28e70acffb41@jaeyeong.cc>
+In-Reply-To: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
+References: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -59,43 +59,27 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 07:37:34 +0000
+Date: Sun, 27 Dec 2026 07:41:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] RDMA/cma: missing Signed-off-by trailer in commit message
---
-
-commit fc8529ef934136f1e183965458a621a1edc4754e
-Author: Jaeyeong Lee <lee@jaeyeong.cc>
-
-> RDMA/cma: Include netns in the neighbour update lookup key
->
-> The global id_table groups CM IDs by bound interface index and
-> destination IP address. cma_netevent_callback() uses the same key to find
-> connections affected by a neighbour update. Interface indices and IP
-> addresses can be identical in different network namespaces.
->
-> A neighbour update in one namespace can therefore select CM IDs from
-> another namespace. If the hardware address differs, the callback queues
-> RDMA_CM_EVENT_UNREACHABLE with -ETIMEDOUT for those unrelated IDs.
->
-> Include the namespace cookie in the tree comparison before the
-> interface index and address. Use the CM ID's referenced namespace when
-> inserting and removing entries, and the neighbour device's namespace
-> when handling either IPv4 or IPv6 updates. This keeps IDs from distinct
-> namespaces in separate tree entries even when the other key fields
-> match.
->
+> A devcom component can reach a zero reference count before its release
+> callback takes comp_list_lock and removes it from the global list.
+> Registration can find that component in the meantime and increment its
+> zero reference count. The release callback can subsequently free an
+> object that the new registration is using.
+>=20
+> Use kref_put_mutex() for both component put sites, including the
+> registration allocation-failure path. The final decrement and list
+> removal are then serialized with lookup and kref_get() under
+> comp_list_lock. The release callback receives the mutex held and
+> continues to release it after unlinking the component.
+>=20
 > This issue was found with static analysis.
->
-> Fixes: fc008bdbf1cd ("RDMA/core: Add an rb_tree that stores cm_ids sorted=
- by ifindex and remote IP")
+>=20
+> Fixes: 88d162b47981 ("net/mlx5: Devcom, Infrastructure changes")
+> Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
 
-[Severity: High]
-This patch is missing a Signed-off-by trailer, which is required to
-certify the Developer's Certificate of Origin before it can be merged.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227.bug106.4c8=
-b28e70acffb41@jaeyeong.cc?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227.bug92.c6d2=
+53c8a97bad80@jaeyeong.cc?part=3D1
