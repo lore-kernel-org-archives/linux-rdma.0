@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798385876;
-	b=lSp00poFXrmRL9aKEFQ/85a/A97TM8Le7619DI1GhjGsudLXFUouRVZIlmyH+3ZjNXK6
-	 59/X4kacUXXcfG0ZBeLgSt4EmdbWB8EFHl/OfPmIB6ngzUA3mHs1WIHkqDo4/2zidQoIj
-	 u4bLcSwmUDigzvEJaIbvv8BtZdZI3MeoI7fAAcGXyehgnu69cHv2JYs87jnmIMNNY1UMs
-	 UJTtT//cknn1611GMQdfv2BWNst9GqjqfuGRnCceckxKH4gL91k7t5LymOsshxpxNytsq
-	 RVzxAYLz4z9Rt3hkd/h+Q2/dGfG7eW+X6iHNqvQSyFAXhf85h0cuHlLHDnnVRGVV3Hw==
+	t=1798391502;
+	b=Wt26PA6clhVN+She2gk6vZ/AV6aFjuOfEi5VpX3etDLEOoQCSkNsj8xjWpqw4lPjUAk9
+	 Js5rKm+pHI2D+Wtm70QCV/cbzvAflzoYFqfthbef/4jV9G5I+WL9UcfG4RmERxSOYy2+X
+	 wivQzLxAWjfBLDWnIAC/WtOt7cMEJhQ7w0iz3azn2qn/NQ5fcvnYmmo5sV0FA3Ij5utZn
+	 8blDD8HNOV4IEpQpycThWptg67mGdTlmQP+PPHz91pKtfRMz/0MGvlqgbU26TKCyLHRS6
+	 Os6KAoddUZPRP1hJOystGPlysX58hePpmjavm2N1yUHBDd148QQaSQpWGyHcTR3hEOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798385876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798391502;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=VSBiYqR8CyEVIHMUam+noeeTJvJ8L1ze9YoIdGfX/R0=;
-	b=FNi33CZtGc7/11+yb0mXlStw2O/HZ+z1BS+FLU28Gtk2Vjx5AoGRzFa96Iq5/knhzr36
-	 0ibkhEUQ6P+oYATjwpsg/TRmo1mPYlQlBuLrwqO5IXevNpNjC1/y/jz0ygc8mupP5oi/7
-	 diDHtXgD+8TXJvBfC2KatiCovdVg4ZBdi/emTjXApvJzpJ7o6wjyR4nFfV4V3jshmlKhs
-	 uOcW/TDOiiDrbWx4ygvPrBwX7dfsk3spEuoQltYe6xCjKp6TbN68vuF6gSQdLlRXuQONr
-	 7G9gXbnXjI7uyZlrxGJ9h8UY6T1Gn/Vyku1QUY08HcBV/dvCIdFoM5H7j+x9AD2dr5Q==
+	bh=JbpaeOn1zpGGHgEOphctOLQozHmi4baCugJazswdan0=;
+	b=eEWZH/ajtfkWXTDSG07dblXgs2IF7Fd304THV1RjsRJZ43IhHyT0tRrJvGJ2gv7dLVdP
+	 f3xZMD+kDo2yV0tsQfDcmc2bLYnaY8FM9mJyTjuE+6ziJ9QxmO5uWRWMZqw6CiPHovixV
+	 Mq/kTJ/uFlAp5suBEqNqKCzFrdfyRgLL1txSCc5l0DhyJunVH9MCfaixsrWmdacilWVBe
+	 jLyZvUmle1QTyUtBpW6SRUgU8WLC031RfdFE9EfGKAfWHKKcIslQQNRFQvdG4mJ9qoRs4
+	 kVAtrrLkkDMFNaM3ukM5ITZ/yN6Rp95SIkKSCOT3mDQ0m1H7H8XRDxemJMbVD3Am6eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/4ilfcM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUqa+jx3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F44606A31A;
-	Sun, 27 Dec 2026 15:37:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549F8606A31A;
+	Sun, 27 Dec 2026 17:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/4ilfcM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 399C51F000D9;
-	Sun, 27 Dec 2026 15:37:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUqa+jx3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423921F000D9;
+	Sun, 27 Dec 2026 17:11:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798385876;
-	bh=VSBiYqR8CyEVIHMUam+noeeTJvJ8L1ze9YoIdGfX/R0=;
+	s=k20260515; t=1798391501;
+	bh=JbpaeOn1zpGGHgEOphctOLQozHmi4baCugJazswdan0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=h/4ilfcMA3JsJO0nYQlpx32Ll28bxjI66IEua1CEdMZpDQiMsffzZTSMbH/HHejR1
-	 t+y+RriR4pMgIZvOLiVIdnNWj1AEELEYNm8BB1TPw6BaqRcDo/aJ5uuAk4bTYAVZZT
-	 rm9zXCjVIiiBClCFnYscte6MeRzXz7395u/cy1p4uaST1aFoiWm78oUE8OmvlcPHoj
-	 vYk5GwTcxMbbrdgMtkR/x2pI0x9xbFLiKImJL8eueq8KfGGHDy0LFdApwWmtrMeaq1
-	 jyB93cPOvaRoD0Sb+jbkOCGqJHM9aU9GHlI8suXHHAermQnQaCVWGPe4Y6ko/LWfn8
-	 HomMT+CKDKb/Q==
-Subject: Re: [PATCH net v7] net/rds: fix FRMR use-after-free of the QP and
- cm_id at shutdown
+	b=PUqa+jx3TyPFoO6N3Ao1+l41P5NkaYMWf/+VlWZepfK77IKBXVsu90/AU3Le2rpaH
+	 OStwcwPrsG9TZG8ZOBJwHTXN2HKqqeHs1SBL89oslTHX1WSx5D3vJKpDCUcewnCgP2
+	 Cfyam/r8WOARso42B8qfdp/mRtrWnPwR7oRLjdpKBcffPZaJ3Tq35VTANthhV712Mi
+	 Mhhy1aSfrGIVTPlshYt0hYVOYcBoR5bIpzVP1xzrFsppkBHnLu5ZlMrBmobaZz7DWz
+	 m50suuiBgcQqvZA1GhlMvdJQ1J5UnqVP8TsqgT8RDWoPh0ux6G8Q8NNV1Zbrg6zOCL
+	 63UrdtjrdnLOQ==
+Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
 From: netdev-bot+sashiko@kernel.org
-To: piyus@presceralabs.ai
-Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, horms@kernel.org,
- rds-devel@oss.oracle.com, ssantosh@kernel.org, avinash.repaka@oracle.com,
- linux-kernel@vger.kernel.org, kapil@presceralabs.ai, jgg@ziepe.ca,
- leon@kernel.org
-Date: Sun, 27 Dec 2026 15:37:54 +0000
-Message-ID: <179838587471.179043.1913617289223448032@kernel.org>
-In-Reply-To: <20261223152349.2630576-1-piyus@presceralabs.ai>
-References: <20261223152349.2630576-1-piyus@presceralabs.ai>
-X-sashiko-severity: High
+To: zhuzhuzhuzai@gmail.com
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
+ sidraya@linux.ibm.com, mjambigi@linux.ibm.com, linux-rdma@vger.kernel.org,
+ linux-s390@vger.kernel.org, tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Sun, 27 Dec 2026 17:11:40 +0000
+Message-ID: <179839150078.179043.14658033507774865005@kernel.org>
+In-Reply-To: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
+References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
+X-sashiko-severity: Critical
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -67,10 +64,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 (1) · High: 2 (4) · Medium: 2 (2) · Low: 0 (1)
+Critical: 2 · High: 1 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,480 +75,277 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new wait loop in rds_ib_conn_path_shutdown() queues
-  ic->i_send_work whenever cp_rdma_map_pending is non-zero at the one-…
-- [High] rds_transition_frwr_state() makes the MR reusable with cmpxchg()
-  and only then reads ibmr->ic to decrement i_fastreg_inuse_count.
-- [Medium] The new wait on cp_rdma_map_pending in
-  rds_ib_conn_path_shutdown() assumes rdma_disconnect() has moved the QP…
-- [Medium] net/rds: unconditional cp_rdma_map_pending inc can starve
-  shutdown
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  rds_ib_mr_cqe_handler() keeps using the MR after it has moved fr_state…
-- [High] This problem wasn't introduced by this patch, but
-  rds_ib_post_reg_frmr() returns success when its IB_WR_REG_MR completes…
-- [High] This problem wasn't introduced by this patch, but
-  rds_ib_conn_path_shutdown() waits for i_fastreg_inuse_count to reach…
-- [High] This problem wasn't introduced by this patch, but
-  rds_ib_conn_info_visitor() and rds6_ib_conn_info_visitor() use…
-- [High] This problem wasn't introduced by this patch, but when an
-  IB_WR_LOCAL_INV is flushed or fails to post, the MR becomes…
-- [Medium] This problem wasn't introduced by this patch, but the
-  synchronous rds_ib_flush_mrs() call between the two timed waits in…
-- [Medium] This problem wasn't introduced by this patch, but each
-  successful ODP mapping leaks a reference on struct rds_ib_device.
-- [Low] This problem wasn't introduced by this patch, but the new comment
-  in rds_ib_post_inv() says an MR that is not in use "has nothing to…
+- [Critical] smc_cdc_msg_validate() now drops conn->lnk's reference and
+  connection count without checking that the connection still owns them.
+- [Critical] The new smc_switch_link_and_count() call in
+  smc_cdc_msg_validate() can run on a connection that is still being set…
+- [High] net/smc: smc_cdc_msg_validate() switches conn->lnk to
+  inactive/deleting link
+- [Medium] The commit message says conn->lnk is overwritten "when a stale
+  CDC sequence number is received".
+- [Low] The commit fixes a link reference and connection count imbalance
+  in smc_cdc_msg_validate() that it says leads to a use of a freed link.
 
 --
 
-net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
+net/smc: update link references in smc_cdc_msg_validate()
 
-This commit adds a cp_rdma_map_pending count so that
-rds_ib_conn_path_shutdown() waits for in-flight FRMR registrations before it
-frees the QP and cm_id. It also makes rds_ib_post_inv() check the MR state
-before reading the cm_id, and holds an extra i_fastreg_inuse_count across
-ib_post_send().
+This commit replaces the direct conn->lnk assignment in
+smc_cdc_msg_validate() with smc_switch_link_and_count() under send_lock, so
+that the old link's reference and connection count are dropped and the new
+link's are taken.
 
-Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
-
-> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> index a580a8c667ca8..d5cfe1c7e0fee 100644
-> --- a/net/rds/ib_cm.c
-> +++ b/net/rds/ib_cm.c
-> @@ -1132,6 +1132,19 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
->  				ic->i_cm_id, err);
->  		}
->  
-> +		/* The path is not up now, so no new RDMA map request will
-> +		 * use the QP.  Wait for the ones still using it; see
-> +		 * __rds_rdma_map().  Wait only after rdma_disconnect(): it
-> +		 * moves the QP to the error state, so their work requests
-> +		 * complete even if the send queue was stuck.  They complete
-> +		 * on the send CQ; kick its handler as the wait below does,
-> +		 * in case an event was missed.
-> +		 */
+> smc_cdc_msg_validate() overwrites conn->lnk directly when a stale CDC
+> sequence number is received.  This bypasses the per-link connection
+> count and link reference held by the connection, so the link can be
+> freed while conn->lnk still points to it and QP completion then
+> dereferences the freed link.
 
 [Severity: Medium]
-What happens in rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) if
-rdma_disconnect() fails to move the QP to the error state? The comment relies
-on that transition, but the return value is only printed with rdsdebug().
+Is "stale" the right description of the trigger here? The branch in
+smc_cdc_msg_validate() looks like it handles the opposite case:
 
-rdma_disconnect() in drivers/infiniband/core/cma.c returns early in that case:
+net/smc/smc_cdc.c:smc_cdc_msg_validate() {
+	...
+	diff = conn->local_rx_ctrl.seqno - recv_seq;
+	if (diff < 0) { /* diff larger than 0x7fff */
+		/* drop connection */
+	...
+}
 
-	ret = cma_modify_qp_err(id_priv);
-	if (ret)
-		goto out;
+This is taken when the received sequence number is ahead of
+conn->local_rx_ctrl.seqno, which means CDC messages were lost. With an older
+sequence number diff is positive and the function does nothing.
 
-A provider can fail here before any command reaches the hardware, for example
-__mlx5_ib_modify_qp() returns -ENOMEM when its kzalloc() fails.
+The sender side matches this reading, as smcr_cdc_msg_send_validation() puts
+its last completed transmit, conn->tx_cdc_seq_fin, into the message.
 
-If the send queue is also stalled at that point, which can last indefinitely
-because rds_ib_cm_fill_conn_param() sets rnr_retry_count to 7, the outstanding
-REG_MR work requests are never flushed. The mapping task then stays in
-wait_event(frmr->fr_reg_done, !frmr->fr_reg) and cp_rdma_map_pending never
-reaches zero.
+The function is also only reached from smc_cdc_rx_handler() when
+cdc->prod_flags.failover_validation is set. Old sequence numbers in ordinary
+CDC messages are dropped there by smc_cdc_before() without changing
+conn->lnk.
 
-The once-a-second kick only polls the CQ, so it can't produce a completion
-that the HCA never wrote. Should this loop retry the QP transition, or at
-least warn or have a way out?
+Could the commit message describe the lost message case and mention the
+failover_validation condition?
 
-> +		while (!wait_event_timeout(cp->cp_waitq,
-> +					   !atomic_read(&cp->cp_rdma_map_pending),
-> +					   msecs_to_jiffies(1000)))
-> +			queue_work(system_bh_wq, &ic->i_send_work);
-
-[Severity: High]
-Can this queue_work() in rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) lead to
-a NULL pointer dereference when the send CQ was never created?
-
-During the first connection attempt, rds_ib_conn_path_connect() sets
-ic->i_cm_id well before rds_ib_setup_qp() creates the CQs. If an address or
-route error, or a failing rds_ib_setup_qp(), drops the connection there, the
-shutdown enters this block with ic->i_send_cq == NULL. ic->i_cq_quiesce is
-still 0 from the zeroed allocation.
-
-__rds_rdma_map() raises cp_rdma_map_pending before it checks for RDS_CONN_UP,
-so sendmsg() callers using RDS_CMSG_RDMA_MAP on a path that never came up can
-hold the count non-zero when the one-second timeout is evaluated, for example
-if a task is preempted between the increment and the decrement.
-
-rds_ib_send_worker() then only checks i_cq_quiesce:
-
-	if (atomic_read(&ic->i_cq_quiesce))
-		return;
-
-	poll_scq(ic, ic->i_send_cq, ic->i_send_wc);
-
-and ib_poll_cq() dereferences cq->device in BH context.
-
-Would it make sense to queue the work only when ic->i_send_cq is non-NULL?
-
-> +
->  		/* kick off "flush_worker" for all pools in order to reap
->  		 * all FRMR registrations that are still marked "FRMR_IS_INUSE"
->  		 */
-
-[Severity: Medium]
-This is a pre-existing issue, but can the rds_ib_flush_mrs() call that follows
-this comment in rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) still block
-forever if a send CQ event is missed?
-
-rds_ib_conn_path_shutdown()
-  rds_ib_flush_mrs()
-    rds_ib_flush_mr_pool()
-      rds_ib_unreg_frmr()
-        rds_ib_post_inv()
-          wait_event(frmr->fr_inv_done, frmr->fr_state != FRMR_IS_INUSE);
-
-That wait has no timeout. The new timed loop has already exited and the ring
-wait has not started, so nothing re-queues i_send_work to poll the CQ for the
-LOCAL_INV completion.
-
-Whether an event can really be lost depends on the device, and
-rds_ib_send_worker() does re-poll after re-arming. But since v7 adds
-missed-event recovery for the map wait, should the flush after it be covered
-too?
-
-[Severity: High]
-This is a pre-existing issue, but can the ring wait after this single flush in
-rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) loop for as long as a socket
-holds an MR?
-
-rds_ib_conn_path_shutdown_check_wait() requires i_fastreg_inuse_count to be
-zero. An MR that a socket still holds in rs_rdma_keys is not on any pool list,
-so rds_ib_flush_mrs() can't release it and it stays FRMR_IS_INUSE.
-
-An MR freed after the flush without RDS_RDMA_INVALIDATE has a similar problem.
-rds_ib_free_mr() only adds it to free_list, and flush_worker is queued only
-once the free_pinned or dirty_count threshold is reached.
-
-In both cases the loop re-queues only i_send_work and i_recv_work. The
-connection, which is shared by all sockets on that address pair and ToS, can't
-reconnect until the socket is closed or an unrelated flush happens.
-
-Would calling rds_ib_flush_mrs() inside the loop help with the
-freed-but-not-flushed case? MRs still held by a socket would need separate
-handling.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but there seems to be another user
-of the cm_id that this teardown in rds_ib_conn_path_shutdown() doesn't wait
-for. Can rds_ib_conn_info_visitor() and rds6_ib_conn_info_visitor() in
-net/rds/ib.c read a freed cm_id?
-
-They only do an unsynchronised state check:
-
-	if (rds_conn_state(conn) == RDS_CONN_UP) {
-		...
-		rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
-			       (union ib_gid *)&iinfo->dst_gid);
-
-		rds_ibdev = ic->rds_ibdev;
-		...
-		iinfo->max_send_sge = rds_ibdev->max_sge;
-
-The caller, rds_for_each_conn_info(), holds only rcu_read_lock(). If the path
-drops after the check and the reader is delayed, the shutdown can run
-rdma_destroy_id(), which frees the id without a grace period, and then clear
-ic->rds_ibdev and ic->i_cm_id.
-
-The visitor could then copy GIDs from freed memory to user space, or
-dereference a NULL cm_id or rds_ibdev. This is reachable from getsockopt()
-without a capability check, and cp_rdma_map_pending doesn't cover it.
-
-> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> index b6172d8ca43da..f1add2d272c07 100644
-> --- a/net/rds/ib_frmr.c
-> +++ b/net/rds/ib_frmr.c
-> @@ -278,13 +278,19 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  {
->  	struct ib_send_wr *s_wr;
->  	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
-> -	struct rdma_cm_id *i_cm_id = ibmr->ic->i_cm_id;
-> +	struct rdma_cm_id *i_cm_id;
->  	int ret = -EINVAL;
->  
-> -	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-> +	/* rds_ib_conn_path_shutdown() frees the cm_id and its QP only
-> +	 * after every MR in use has been released.  So read them only if
-> +	 * this MR is in use (an MR not in use has nothing to invalidate).
-> +	 * Acquire: read them only after this check.
-> +	 */
-
-[Severity: High]
-This is a pre-existing issue, but is it accurate to say in rds_ib_post_inv()
-(net/rds/ib_frmr.c) that an MR not in use has nothing to invalidate?
-
-When an IB_WR_LOCAL_INV is flushed or fails to post, the MR becomes
-FRMR_IS_STALE although its rkey was never invalidated in the HCA. During
-shutdown the QP is in the error state, so the LOCAL_INV posted by
-rds_ib_flush_mrs() is flushed rather than executed.
-
-rds_ib_unreg_frmr() then releases the memory before it revokes the key:
-
-	__rds_ib_teardown_mr(ibmr);
-	if (freed < goal || frmr->fr_state == FRMR_IS_STALE) {
-		...
-		if (frmr->mr)
-			ib_dereg_mr(frmr->mr);
-
-rds_ib_setup_qp() uses the device-wide rds_ibdev->pd for every connection. Can
-a peer that was given the rkey, and that has a second live connection on the
-same device, still access the pages between the unmap/unpin and
-ib_dereg_mr()?
-
-Should ib_dereg_mr() come before the unmap and unpin for stale MRs?
-
-> +	if (smp_load_acquire(&frmr->fr_state) != FRMR_IS_INUSE)
->  		goto out;
+> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 
 [Severity: Low]
-This is a pre-existing issue, but the new comment in rds_ib_post_inv()
-(net/rds/ib_frmr.c) presents this case as nothing to do, while ret is still
-the initial -EINVAL.
+Should this have a Fixes: tag? The commit message describes a use of a freed
+link, but does not say when the problem was introduced.
 
-If a flushed REG_MR left the MR FRMR_IS_STALE with sg_dma_len set, a later
-rds_ib_unreg_frmr() treats that return as a failure and prints
-"RDS/IB: rds_ib_unreg_frmr failed (err=-22)".
+The best candidate appears to be:
 
-Should this return 0 for the not-in-use case, or should the comment say that
-it is reported as an error?
+Fixes: 20c9398d3309 ("net/smc: Resolve the race between SMC-R link access and clear")
+
+That commit added the link reference handling in smc_switch_link_and_count()
+and the matching smcr_link_put(conn->lnk) in smc_conn_free(), but did not
+convert the assignment in smc_cdc_msg_validate().
+
+The separate conn_cnt imbalance looks older, from commit 07d51580ff65
+("net/smc: Add connection counters for links").
+
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 32d6d03df3214..bb389dad3c25e 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+> @@ -319,7 +319,8 @@ static void smc_cdc_msg_validate(struct smc_sock *smc, struct smc_cdc_msg *cdc,
+>  		conn->out_of_sync = 1;	/* prevent any further receives */
+>  		spin_lock_bh(&conn->send_lock);
+>  		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
+> -		conn->lnk = link;
+> +		if (conn->lnk != link)
+> +			smc_switch_link_and_count(conn, link);
 
 [Severity: High]
-Is i_fastreg_inuse_count exact enough for this check in rds_ib_post_inv()
-(net/rds/ib_frmr.c) to rely on it? rds_transition_frwr_state() releases the MR
-first and only then reads ibmr->ic:
+Can this move the connection onto a link that is already being taken
+down?
 
-	if (cmpxchg(&ibmr->u.frmr.fr_state,
-		    old_state, new_state) == old_state &&
-	    old_state == FRMR_IS_INUSE) {
-		...
-		smp_mb__before_atomic();
-		atomic_dec(&ibmr->ic->i_fastreg_inuse_count);
+smc_switch_conns() only picks a target that passes smc_link_active(),
+holds it with smc_wr_tx_link_hold(), and skips sockets in SMC_INIT. Here
+the target is whichever link the message arrived on, and none of that is
+checked.
+
+When a link is deleted, the server marks it inactive, moves its
+connections away, and then waits for the peer before clearing it:
+
+net/smc/smc_llc.c:smc_llc_process_srv_delete_link() {
+	...
+	if (smc_link_downing(&lnk_del->state)) {
+		if (smc_switch_conns(lgr, lnk_del, false))
+			smc_wr_tx_wait_no_pending_sends(lnk_del);
 	}
+	...
+	qentry2 = smc_llc_wait(lgr, lnk, SMC_LLC_WAIT_TIME,
+			       SMC_LLC_DELETE_LINK);
+	...
+	smcr_link_clear(lnk_del, true);
+	...
+}
 
-Can the MR be recycled onto another connection between those two steps?
+The QP of lnk_del can still receive during that wait, so a peer can send
+a failover_validation message on it and have conn->lnk switched back to
+lnk_del. smcr_link_down() also has a window between smc_switch_conns()
+and smcr_link_clear().
 
-CPU0: rds_ib_mr_cqe_handler(), LOCAL_INV on connection A
-    cmpxchg(FRMR_IS_INUSE -> FRMR_IS_FREE), then delayed
+For an SMC_ACTIVE socket, the connection now takes a reference on
+lnk_del. The abort work does not release it, because
+smc_close_active_abort() moves the socket to SMC_CLOSED without calling
+smc_conn_free(). The smcr_link_put() in smcr_link_clear() then cannot
+drop the last reference, and __smcr_link_clear() is delayed until the
+application closes the socket.
 
-CPU1: rds_ib_post_inv() for the same MR
-    wait_event() sees fr_state != FRMR_IS_INUSE and returns
-    rds_ib_flush_mr_pool() makes the MR available for reuse
+Until then the link slot cannot be reused, the WR buffers stay
+allocated, and smcibdev->lnk_cnt stays raised, which blocks removal of
+the IB device. This part is new with this change, as the old code only
+stored the pointer.
 
-CPU2: rds_ib_reg_frmr() for connection B
-    ibmr->ic = B
-    fr_state = FRMR_IS_INUSE, B's count is incremented
+For a socket still in SMC_INIT, can this also lead to a NULL pointer
+dereference? smc_close_active_abort() does nothing in that state, and
+smc_listen_work() goes on to send the accept message without checking
+conn->killed or conn->out_of_sync:
 
-CPU0: resumes
-    atomic_dec() on B's count instead of A's
+net/smc/smc_clc.c:smcr_clc_prep_confirm_accept() {
+	...
+	hton24(clc->r0.qpn, link->roce_qp->qp_num);
+	clc->r0.rmb_rkey =
+		htonl(conn->rmb_desc->mr[link->link_idx]->rkey);
+	...
+}
 
-B's shutdown could then see zero while B still has an MR in use. A concurrent
-flush of that MR would pass the acquire check above and read the cm_id and QP
-while they are being freed, which is the use-after-free this patch is meant to
-close. A's count would stay at one, so A's shutdown would loop forever.
+smc_ib_destroy_queue_pair() sets roce_qp to NULL when the link is
+cleared, and smcr_lgr_reg_rmbs() skips links that are not active, so the
+mr[] entry for lnk_del can be NULL as well. The old assignment could
+already cause this one, but the new code leaves it open.
 
-Would reading ibmr->ic before the cmpxchg(), or passing in the ic that the CQE
-handler already has, avoid this?
-
->  
-> -	if (frmr->fr_state != FRMR_IS_INUSE)
-> +	i_cm_id = ibmr->ic->i_cm_id;
-> +	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
->  		goto out;
->  
->  	while (atomic_dec_return(&ibmr->ic->i_fastreg_wrs) <= 0) {
-> @@ -301,7 +307,16 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  	s_wr->ex.invalidate_rkey = frmr->mr->rkey;
->  	s_wr->send_flags = IB_SEND_SIGNALED;
->  
-> +	/* The invalidation can complete and release the MR before
-> +	 * ib_post_send() returns, and the shutdown could then free the QP
-> +	 * that ib_post_send() is still using.  Count one more MR in use
-> +	 * until it returns, so the shutdown keeps waiting.
-> +	 */
-> +	atomic_inc(&ibmr->ic->i_fastreg_inuse_count);
->  	ret = ib_post_send(i_cm_id->qp, s_wr, NULL);
+Should the switch be skipped when the link is not active or the socket
+is in SMC_INIT, while still setting out_of_sync and queueing abort_work?
+A plain smc_link_active() check could still race with the link going
+down right after it, so what would keep the link from being cleared
+between the check and the switch?
 
 [Severity: Critical]
-This is a pre-existing issue, but since the completion can run this early, can
-rds_ib_mr_cqe_handler() (net/rds/ib_frmr.c) use the ibmr after it has been
-freed?
+Can this put the old link a second time if it races with smc_conn_free()?
 
-The waiter at the end of rds_ib_post_inv() is satisfied by the state change
-alone:
+smc_cdc_rx_handler() drops lgr->conns_lock before calling
+smc_cdc_msg_validate(). The sock_hold() keeps the smc_sock alive, but it does
+not protect the connection's link reference.
 
-	wait_event(frmr->fr_inv_done, frmr->fr_state != FRMR_IS_INUSE);
+smc_conn_free() drops that same reference without taking conn->send_lock, and
+it leaves conn->lnk set:
 
-On an error completion, which is the normal case once the QP is in the error
-state, the handler changes the state first and keeps using the MR afterwards:
+net/smc/smc_core.c:smc_conn_free() {
+	...
+	smc_lgr_unregister_conn(conn);
+	...
+lgr_put:
+	if (!lgr->is_smcd)
+		smcr_link_put(conn->lnk); /* link_hold in smc_conn_create() */
+	...
+}
 
-CPU0: rds_ib_mr_cqe_handler()
-    rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-        cmpxchg() succeeds
+With conn->lnk pointing to link A and the message arriving on link B, this
+sequence looks possible:
 
-CPU1: rds_ib_unreg_frmr()
-    rds_ib_post_inv() sees FRMR_IS_STALE and returns
-    ib_dereg_mr(frmr->mr);
-    kfree(ibmr);
+CPU1 (RX tasklet)
+smc_cdc_rx_handler()
+    conn = smc_lgr_find_conn()
+    sock_hold(&smc->sk)
+    read_unlock_bh(&lgr->conns_lock)
 
-CPU0: continues
-    atomic_dec(&ibmr->ic->i_fastreg_inuse_count);
-    if (frmr->fr_inv) {
-        ...
-        frmr->fr_inv = false;
-        wake_up(&frmr->fr_inv_done);
-    }
-    if (frmr->fr_reg) {
+CPU0 (close)
+smc_conn_free()
+    smc_lgr_unregister_conn()
+        atomic_dec(&A->conn_cnt)
+    smcr_link_put(A)
 
-That would include writes to the freed ibmr and taking the lock of a waitqueue
-embedded in it. If the path is still up, the message printed by
-rds_ib_conn_error() widens the window.
+CPU1
+smc_cdc_msg_validate()
+    smc_switch_link_and_count(conn, B)
+        atomic_dec(&A->conn_cnt)    <- second decrement
+        smcr_link_put(A)            <- second put
+        smcr_link_hold(B)           <- not released later
 
-Could the waiter instead wait on something the handler sets as its last access
-to the MR, for example a completion?
+The extra put consumes a reference owned by another connection or by the link
+itself. If the refcount of A then reaches zero early, smcr_link_put() calls
+__smcr_link_clear() directly.
 
-> +	if (atomic_dec_and_test(&ibmr->ic->i_fastreg_inuse_count) &&
-> +	    wq_has_sleeper(&rds_ib_ring_empty_wait))
-> +		wake_up(&rds_ib_ring_empty_wait);
+That frees the WR buffers and zeroes the link, without the QP error
+transition, drain and destroy that smcr_link_clear() does first. Could the
+device or other connections then use freed memory?
 
-[ ... ]
+The reference on B also looks leaked, because later smc_conn_free() calls
+return early on conn->freed.
 
-> diff --git a/net/rds/rdma.c b/net/rds/rdma.c
-> index 71b57abb96c42..14d2cd6d1e6e8 100644
-> --- a/net/rds/rdma.c
-> +++ b/net/rds/rdma.c
-> @@ -288,6 +288,27 @@ static int __rds_rdma_map(struct rds_sock *rs, struct rds_get_mr_args *args,
->  
->  		rdsdebug("RDS: trans_private nents is %u\n", nents);
->  	}
-> +
-> +	/* get_mr() uses the connection's QP, and the connection shutdown
-> +	 * frees that QP.  The shutdown first marks the path down and then
-> +	 * waits until cp_rdma_map_pending is zero; see
-> +	 * rds_ib_conn_path_shutdown().  We do the reverse: count ourselves
-> +	 * first, then check that the path is up.  So either the shutdown
-> +	 * waits for us, or we see the path down and give up without
-> +	 * touching the QP.  An ODP mapping does not use the QP, so it needs
-> +	 * neither.
-> +	 */
+The peer chooses the token, the failover_validation flag, the sequence number
+and the link used for the message. Can a misbehaving peer hit this window by
+sending such messages while the connection is closing?
 
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does each successful ODP
-mapping leak a reference on struct rds_ib_device?
+The old code only stored a pointer here, so the second put is new with this
+change.
 
-rds_ib_get_mr() in net/rds/ib_rdma.c takes the reference with
-rds_ib_get_device(). The ODP success path then returns ibmr directly, without
-dropping the reference or recording the device in ibmr->device.
+Would it work to do the switch while still holding conns_lock from the
+lookup, after checking that the connection is still registered?
+smc_lgr_unregister_conn() needs that lock for writing before the final put, so
+smc_conn_free() would then see the updated conn->lnk.
 
-On the free side, the ODP branch of rds_ib_free_mr() returns before
-rds_ib_dev_put():
+[Severity: Critical]
+What happens if this runs on a connection that is still being set up?
 
-	if (ibmr->odp) {
-		...
-		queue_delayed_work(rds_ib_mr_wq, &ibmr->work, 0);
-		return;
-	}
+A new connection has local_rx_ctrl.seqno == 0, so a failover_validation
+message with a small positive sequence number gives diff < 0. If it arrives on
+a link other than conn->lnk, the switch is done.
 
-and rds_ib_odp_mr_worker() only calls ib_dereg_mr() and kfree().
+In smc_conn_create(), the connection becomes visible in lgr->conns_all before
+its link reference is taken:
 
-After one ODP mapping, rds_ib_dev_free() would never run on device removal,
-leaving the PD, both MR pools, the vector_load array and the rds_ib_device
-itself allocated.
+net/smc/smc_core.c:smc_conn_create() {
+	...
+	rc = smc_lgr_register_conn(conn, false);
+	write_unlock_bh(&lgr->conns_lock);
+	...
+	if (!conn->lgr->is_smcd)
+		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
+	...
+}
 
-> +	if (cp && !need_odp) {
-> +		atomic_inc(&cp->cp_rdma_map_pending);
-> +		/* The count must be visible before we read the state. */
-> +		smp_mb__after_atomic();
-> +		/* Acquire: if the path is up, its QP is fully set up. */
-> +		if (atomic_read_acquire(&cp->cp_state) != RDS_CONN_UP) {
-> +			trans_private = ERR_PTR(-ENODEV);
-> +			goto get_mr_done;
-> +		}
-> +	}
-> +
->  	/* Obtain a transport specific MR. If this succeeds, the
->  	 * s/g list is now owned by the MR.
->  	 * Note that dma_map() implies that pending writes are
-> @@ -296,6 +317,11 @@ static int __rds_rdma_map(struct rds_sock *rs, struct rds_get_mr_args *args,
->  		sg, nents, rs, &mr->r_key, cp ? cp->cp_conn : NULL,
->  		args->vec.addr, args->vec.bytes,
->  		need_odp ? ODP_ZEROBASED : ODP_NOT_NEEDED);
+In that window, can smc_switch_link_and_count() put a reference on the old
+link that this connection never took? The later smcr_link_hold() would then
+add a second reference on the new link, with only one of them released.
 
-[Severity: Medium]
-Can callers that are going to fail anyway hold up the shutdown here?
+On the client side, smc_connect_rdma() switches the link of an already
+registered connection without taking send_lock:
 
-__rds_rdma_map() raises cp_rdma_map_pending before it looks at cp_state,
-so a request on a path that is already RDS_CONN_DISCONNECTING still
-makes the count non-zero for a short time. rds_cmsg_send() turns the
-resulting -ENODEV into -EAGAIN, which invites senders to retry at once,
-and on IB all sockets with the same address pair and ToS share
-c_path[0].
+net/smc/af_smc.c:smc_connect_rdma() {
+	...
+	smc_switch_link_and_count(&smc->conn, link);
+	...
+}
 
-Meanwhile rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) can only proceed
-once it observes the count at zero:
+Can both callers read the same old conn->lnk and put it twice?
 
-	while (!wait_event_timeout(cp->cp_waitq,
-				   !atomic_read(&cp->cp_rdma_map_pending),
-				   msecs_to_jiffies(1000)))
-		queue_work(system_bh_wq, &ic->i_send_work);
+There may also be a NULL dereference on the server. If an SMC-R v2 attempt
+fails and v1 is retried with the same smc_sock, smcr_lgr_conn_assign_link()
+temporarily sets conn->lnk to NULL. Would a validation still in flight from
+the first registration then dereference NULL in smc_switch_link_and_count()?
 
-The path stays in RDS_CONN_DISCONNECTING until this wait finishes, so
-nothing stops new callers from raising the count again. If enough
-threads retry in a loop, or some are preempted between the atomic_inc()
-and the atomic_dec_and_test(), the count can be non-zero again each time
-the woken shutdown worker reads it.
+A conforming peer would not send this message during setup. However, the
+tokens come from the incrementing nexttoken counter in
+smc_lgr_register_conn(), so a misbehaving peer could predict them.
 
-Sustained starvation needs heavy retry pressure, but there is no upper
-bound on the delay, and it holds up the reconnect, rds_conn_destroy()
-and device removal through rds_ib_dev_shutdown(). Each failed retry that
-drops the count to zero also does a wake_up_all() on cp_waitq while the
-shutdown is sleeping there.
+smc_switch_conns() already skips connections in this state:
 
-Would it make sense to also check cp_state before the atomic_inc(), and
-fail with -ENODEV without touching the count if the path is not up? The
-check after the barrier would have to stay, since that is the one that
-closes the race with the shutdown. Alternatively, would a gate that
-can't be re-entered once the shutdown has closed it, such as a
-percpu_ref, be a better fit?
+net/smc/smc_core.c:smc_switch_conns() {
+	...
+	/* conn->lnk not yet set in SMC_INIT state */
+	if (smc->sk.sk_state == SMC_INIT)
+		continue;
+	...
+}
 
-[Severity: High]
-This is a pre-existing issue, but can get_mr() report success to
-__rds_rdma_map() (net/rds/rdma.c) for a registration that was flushed by the
-shutdown?
-
-The new wait relies on in-flight IB_WR_REG_MR requests completing with an
-error such as IB_WC_WR_FLUSH_ERR. rds_ib_mr_cqe_handler() records that only as
-FRMR_IS_STALE and then wakes the waiter exactly as on success.
-
-rds_ib_post_reg_frmr() in net/rds/ib_frmr.c doesn't look at the state
-afterwards:
-
-	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
-
-	return ret;
-
-Here ret is still 0 from ib_post_send(), so rds_ib_reg_frmr() returns
-frmr->mr->rkey for a region the HCA never registered, and __rds_rdma_map()
-puts that rkey in the RDMA cookie. If the peer uses it after the reconnect, it
-gets a remote access error, which drops the shared connection again.
-
-A request that sees the path down slightly earlier gets -ENODEV (-EAGAIN from
-sendmsg()), while one flushed by the same teardown gets a false success.
-
-Should rds_ib_post_reg_frmr() check after the wait that fr_state is still
-FRMR_IS_INUSE, and return an error otherwise?
-
-> +get_mr_done:
-> +	if (cp && !need_odp &&
-> +	    atomic_dec_and_test(&cp->cp_rdma_map_pending) &&
-> +	    wq_has_sleeper(&cp->cp_waitq))
-> +		wake_up_all(&cp->cp_waitq);
-
-[ ... ]
+Should smc_cdc_msg_validate() have a similar check? Another option might be to
+take the link reference before the connection is published, and to switch
+links under send_lock in the setup path.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223152349.2630576-1-piyus%40presceralabs.ai
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223170145.74857-1-zhuruofan.zrf%40alibaba-inc.com
