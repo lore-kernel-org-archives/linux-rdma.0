@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798357289;
-	b=WMhyYZRJys98cCxZFnCfvXishAE9IojbMYIpdFRP/o1cYZyHjatbhe8nMQP3UHmaYTjS
-	 Ebg1jJ9DFFLCEY+BdtxqLV8GFNmKe/7MzR48PoIj9mXoxeDABOGnMmC2v+7a3K1EDH+ub
-	 o1AEbcUbYpDIOxE38miIxP/xAKijWK/d+jPrRtVcD6eRuXkMOwxgJKIoe8aDGujfQT/s4
-	 IQ6mDU/cMvt8KHB+EQPhC8ZQpooODHoLUzbPpr/hgVQBEZ8Nz6KL9dZAQwb89e7zod/4y
-	 1LUOvqkFcn9G6wq7clQiQ+YZwvU2cgoTffRAGuFt34S2GzTM3nkAfZaQRIglsiNMpzw==
+	t=1798357356;
+	b=w7qxp1te+ox8oyxLLBhRsGqGnYCYzzRzdCsXW+1sbufom2pfc3L4E+jvLKtS1kIehe5i
+	 SQHBlnf6QbHT7hwIdYn1lo0Yl1lb/uAgezc2INYRToOutFs5RhxanXnlBmEDvRX8JyVJ6
+	 tEj8rY5FHu4TUAVWqlk2k/1UzWQna+SBXlPZ1Xae1eq5CizDN83y0KfEMUt3FoudBUZRv
+	 hPIaln5OY3m24QhV23Qej1T2cMDBMR8xNawO7PIge8mJfJhaF5n1fsX5gzvqpsQ+rWUR+
+	 ywLkDAmUzbDlaxU1SEqXCDo/T+wEm4GUq/fOjatB/T2hv54m6YwwLNiq2PinxD7PXxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798357289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798357356;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=bAEw+Ky+OD8B+COVamLH3m48bNNrvsQr9H2o3EGcH1E=;
-	b=WxmSxyaSgXwYC+23CDPLZn7VnF2LxzZbPzjXItYhThCiF1OlWHvXYf60KIuPLzfXjNhV
-	 sw/bEiGeNZGkb7qsseA1UomFaAiTD8kTqBxHl9zCJynXYt3MUsjkzwpCwPlv/xROVzljC
-	 qwaz8VFUUk811czjb7VEp7zHPGJnXjx7RtFuSzpRSYAxyyc5TobH+I4LaPzKrbAlHoPf8
-	 2IXUDQ8ZNMW5JwD/FxvlasjyF1bGSg4qkjQn4LD4wswR6tpFn9OBJ/X1+pO4scTfQZ5Hc
-	 LJKTx1wITJO3q1AfCoY4emUe034iaoIW+2MiAPIT+OLu4tUw7J8R22Raa9luPOn2Rww==
+	bh=THtabAkHXM70GDigXpfzNAap0Odb9/bb2P/EDiaZOVM=;
+	b=NFmZftvNNbwgQnHt795bJzv8pn3mccCCRL7rUkwg8veDbC5k7WHOWGf7SBY1mbQSnBbd
+	 3ejEG/PqIlvJ7yBF8o2sRNxOvQ6iDHomZOo9/kp+z4OCY2sTPr5TBcQIkxHzHCflgl8lq
+	 sXbkWktbVF3MVzncWKPCNpAA2tumyj6S9YlCfbU7dLtvNFrB77lC2ninkYHnzOfZ2z6xf
+	 /LTRoAATycD9YOp823uWhMHqUgTQpT/vor38yjSl+eIMdEZoRdBY3CROpOCtptvmGAPLC
+	 B8J4Qz5YxsgHyZbzU5yAOnejr+eyHCjeSCYAp+VA+eCsuIKOaO+w18Ln4eZwbf/v0OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyDfs9Oe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AgQe60kD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81327606A31A
-	for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 07:41:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A82D606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 07:42:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyDfs9Oe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 061191F000D9;
-	Sun, 27 Dec 2026 07:41:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AgQe60kD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2C01F000D9;
+	Sun, 27 Dec 2026 07:42:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798357289;
-	bh=bAEw+Ky+OD8B+COVamLH3m48bNNrvsQr9H2o3EGcH1E=;
+	s=k20260515; t=1798357355;
+	bh=THtabAkHXM70GDigXpfzNAap0Odb9/bb2P/EDiaZOVM=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=CyDfs9Oe6jMXoiPdHu5aL2cYRv5uk3hTtWpgRwZMPhKx+CxlSp8hY1lb5Z/D9P9pS
-	 sxKiV9PhqM1jD/FqAMceexVzsZWQNaOIXjx/6XZlitcX3lRuBBev75Osvx2YcVk1Aa
-	 2lzTIDto/TB+2LhITyryS3vH0Zk7dRbXFqqU67UFP9Y5sdMveWk62xTpAf7XMUCvhA
-	 3td4p01JpB4troa3Hr3gXXi/OVMQ0zH4Xzv4z9+XJ5J5eIZeQJhQPtGNgE6Z6Yw7Oh
-	 cTPADseDcpxb5owZbm0f5dmUU2LfaalxFi14EZhyg/gV37aL9FY9wcQMvmxp7D8QFU
-	 xx5szL+VkLPkQ==
-Message-ID: <sashiko-outbox-289464@kernel.org>
+	b=AgQe60kDg8DLJQ2n+WKDYp4VpzERPnwB10P313P0Ec5WC5847zdae7lHkaZaBuVUw
+	 35cDj/cemPsQEj4+CI/CFJ4VOp7/NtYnhvC4X/lY4nJ0q73UKQDjB5eUlVgUK36A2F
+	 XHa8pULsE4e/5PcpdSh20urRfXKK5gbDVjt//GBk9/c2T7aQIhQv5ZSy5AkU9apUuC
+	 G1dhviQN2UfaC7KRQhOB9Cy39o11o0j+WVMjuRozRbfRGnlYXlt/tKafLYYN+rZ1Uq
+	 gDkVMd5yUfwUwAXYdUh6KfT2ys8dMMafIN/dz+rhF79hGPQ7HFsEnr+MMPEcC7al+S
+	 EgCri7xeG0iAw==
+Message-ID: <sashiko-outbox-289466@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net/mlx5: Serialize final devcom component put with
- lookup
+Subject: Re: [PATCH] RDMA/usnic: Serialize final PF put with discovery
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jaeyeong Lee" <lee@jaeyeong.cc>, linux-rdma@vger.kernel.org
-In-Reply-To: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
-References: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
+In-Reply-To: <20261227.bug84.82ad9fa4fddab480@jaeyeong.cc>
+References: <20261227.bug84.82ad9fa4fddab480@jaeyeong.cc>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -59,27 +58,26 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 07:41:28 +0000
+Date: Sun, 27 Dec 2026 07:42:34 +0000
 
-> A devcom component can reach a zero reference count before its release
-> callback takes comp_list_lock and removes it from the global list.
-> Registration can find that component in the meantime and increment its
-> zero reference count. The release callback can subsequently free an
-> object that the new registration is using.
+> The last VF can drop a PF's vf_cnt to zero before
+> usnic_ib_undiscover_pf() acquires usnic_ib_ibdev_list_lock. Concurrent VF
+> probe can still discover that PF in the list and increment its zero
+> reference count. The release callback then removes and frees the PF
+> while the new VF is using it.
 >=20
-> Use kref_put_mutex() for both component put sites, including the
-> registration allocation-failure path. The final decrement and list
-> removal are then serialized with lookup and kref_get() under
-> comp_list_lock. The release callback receives the mutex held and
-> continues to release it after unlinking the component.
+> Use kref_put_mutex() so the final decrement and list removal are
+> serialized with discovery. Derive the PF directly from the kref passed
+> to the release callback, unlink it with the list mutex held, and release
+> the mutex before unregistering and freeing the device.
 >=20
 > This issue was found with static analysis.
 >=20
-> Fixes: 88d162b47981 ("net/mlx5: Devcom, Infrastructure changes")
+> Fixes: e3cf00d0a87f ("IB/usnic: Add Cisco VIC low-level hardware driver")
 > Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227.bug92.c6d2=
-53c8a97bad80@jaeyeong.cc?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227.bug84.82ad=
+9fa4fddab480@jaeyeong.cc?part=3D1
