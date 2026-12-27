@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798356830;
-	b=2JIqe9mVGjP7dj1/xWEOrTBbkBshN3AHtJO9kmWpzVuJgQI7ll2mvA2Ksyn9jb0bLupB
-	 csBEDEHiZ8ZkzhQjrGaL49P6RJOK5Pty+EijlY0TiTrXZ4KThlTN9BFkpDR4J5stYC0GJ
-	 Pg9X8MK3opeA+zgqRRCs/J0PwdVQ9ZOyfxyh4bFGgVpRNlcRShgBlyVShLsst3d4HqPg+
-	 leALoVTLVTXMDS7eys0DK/XyHgdCGzRDwTFb0KmNjpZZKTIANKNp5anoi/WKUAOEUxI6Z
-	 h7ZZEARDxH1cGHaU4pGij5dGooHQak59LRLCnF9Db8vv48+dOdctvM8vjT02XDvW8vQ==
+	t=1798356889;
+	b=ZRBJKWjQv2CV/JqZh51pRpUa2xs4kYiR9wU0LVnw75mj9EvQ4yW96RsT3RqQJ0pjV0Qc
+	 VToJ/5Cg4fKoYa8cSslou2AiKlIRBHzxEcUku2LMS8jpXw2OgdT140ryxMgzxGMZoYnY5
+	 ObYy0SWoGMRolmuMX20Fm0/wwZH96gpp9OUN+FFD7rkJWe9y3aOzbe7Bq7UzkCZPSKA3+
+	 7XAhJyeDMyUIq8s7b6Sx6JjpcG7/aHkVDgN3qxuigKeQ0E2ffsGwp6UAVc3/YHUNadN/m
+	 5HqdpQJCedNH9ryduXzzU8hHtlbNwmbv0h/no2+ddW3t3vpFqOQ8nB9b/1npJd9s+uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356830;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dtAWxgJHgipk46PI6y0L7SXx6vU0T1H/WOgafPIh1RI=;
-	b=yhznVXHsO5QGpfzI3xNzw0SuWOrLlRL6ieHLbFfbypSoL/Bg60Dd99WHqB/Z68d90VyX
-	 p7f0nRFv/I4jSRlNyVtYX/tmFArtwz+zAR6Ro5x0nwfhIT1QnrN7Hl4gWtEo8BfvpW0Du
-	 EETWl3pFrXhbSnbJRKjgwf7uGJb7PNF2QBlu1hl7oeVd/ONKn2Aq+izKRor44cCbGs9NO
-	 ++pLEaeeMltybF/HpiaEnI8Sr8MWNHMxKRz2jcaft9b75Xg1EsXSmkBYN2AHnM4ES4q6M
-	 I1L5W7r7so0z4c9A4RyLq5u1MN1VhQQ91agDdoijv6B3e3TrE7XX+Q1rXJ0V4mA+XGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798356889;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	b=sjCLrayaVQoygHcDM7wWPseUmT9InFtR5IoNGTXSTefyRATfzXJf52PwzezZxqt+0pCl
+	 Ge2QeNb+ajXzJ0Eg5m4es1CvEGRJ/mNBpjIEcCJeXMRxM6yGU9ss6q38O4y1hZNlpTYwy
+	 Vfy1/zUbwHLx3+586gDChEiz3rZoEwLKoafQzGqiqBRizGWINAWp8yfh6ovUXvhQUIaaH
+	 YLrHFCE5MhDf0SGpM74OP3nO9sab4+R3143kbAURHrf3WSDmjB+0/e7AKKQJi+Mv7tfGK
+	 jxa6yIqGG9nKXjbNjz380tNNFUcAwz9VE61SMzplCdd6718nFJ/PBZIXnka+KEKZgWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jaeyeong.cc;
-	spf=pass smtp.mailfrom=jaeyeong.cc;
-	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=aCEjOn4c;
-	arc=none smtp.remote-ip=185.70.43.96
-Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VhZR6hC3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561A7606A31A
-	for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 07:33:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 561A7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D614606A31F;
+	Sun, 27 Dec 2026 07:34:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=aCEjOn4c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1798356828; x=1798616028;
-	bh=dtAWxgJHgipk46PI6y0L7SXx6vU0T1H/WOgafPIh1RI=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=aCEjOn4cYkQko3MPvMW0Qc0UrGW3GRCk7rw2qZfp6EpkmI8xw/17AOFbHNhZhUqOE
-	 QbDwZgbQXiDZp6zMoN8vXJxRdyDNwRaWb3XQC30l2F3sbNAKzEOlB3tWAQ3QDQAGzs
-	 Fe0m63eJwsiHmk4YukqHt7Leouxg5OJkk5a/ja3S2ghEGCv+5NV1bIFe1KJ90MhtEu
-	 gu7NKhboVKzdnRexBzqhshfxq8w22yG48Eeo7GnCkI9MaYW5uOjeeMi060gAd1CNFj
-	 KpMIS8x4BYPwk14XU7QMjqInVj2B1LxdtVu3Ulhu9RSjPNtsaVMcaq5ZXLZnh9stjx
-	 VV97AFQDygUGw==
-Date: Sun, 27 Dec 2026 07:33:44 +0000
-To: linux-rdma@vger.kernel.org
-From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: Selvin Xavier <selvin.xavier@broadcom.com>, Kalesh AP <kalesh-anakkur.purayil@broadcom.com>, Jason Gunthorpe <jgg@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>
-Subject: [PATCH] RDMA/bnxt_re: Serialize QP1 DCB updates with QP teardown
-Message-ID: <20261227.bug11.31990825bf4123b3@jaeyeong.cc>
-Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: 0588192a3c6700e4c651a829bf15d6cdad35bcd9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VhZR6hC3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4552C1F000DA;
+	Sun, 27 Dec 2026 07:34:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798356888;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VhZR6hC30h3nKni7Dn7qbbVMKfoamGlWgUBrSLxDiKIOhd8/BvOGJsUWTj7p63e0L
+	 gJIowZ9+kmHbMgvq5y3r4Tb9a34BBTkWgJY00Tisd5CnakQcYCRNiHd46+ONq3reT3
+	 W0JjFiTLIgJBI0p006Sc11B8vCpJOeMOwwci9nuSV1gAEA+EY1J4y0qZUvmMNkhekX
+	 cVuTw163SM9sFNJzc4ZqXtq6XVCJE3db1Ymn0OnQ6jLt5Ttt0Z7QHjjR2fzZOk2eVw
+	 1R/f1u7Ue6dqeLNVHjOdFFrkugBBH7+/5dzqgb9wx0sYduPZL6dribbrTXbxIHoF+E
+	 5XIJdsrKulDHA==
+From: netdev-bot+sinfo@kernel.org
+To: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Subject: 
+ Re: [PATCH net] net/mlx5: Serialize final devcom component put with lookup
+Date: Sun, 27 Dec 2026 07:34:47 +0000
+Message-ID: <179835688785.3287.13287057136712182836@kernel.org>
+In-Reply-To: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
+References: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,115 +66,22 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-The DCB work finds QP1 under qp_lock but drops the lock before updating
-its DSCP value and issuing the modify command. QP teardown can remove
-and free that QP in the resulting window, leaving the DCB work using a
-freed QP.
+Hi!
 
-Keep qp_lock across the QP1 lookup, field updates and modify command.
-Remove a QP from qp_list under the same lock before beginning teardown,
-after the initial udata check has succeeded. An update already in
-progress then finishes before teardown starts, and subsequent updates
-cannot find the QP. Release the mutex before the hardware teardown and
-completion-queue cleanup.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-This issue was found with static analysis.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-Fixes: 51dc5312dcd9 ("RDMA/bnxt_re: Add support to handle DCB_CONFIG_CHANGE=
- event")
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
----
-LLM assistance was used for the patch and commit message.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
- drivers/infiniband/hw/bnxt_re/ib_verbs.c |  8 +++---
- drivers/infiniband/hw/bnxt_re/main.c     | 33 +++++++++---------------
- 2 files changed, 17 insertions(+), 24 deletions(-)
-
-diff --git a/drivers/infiniband/hw/bnxt_re/ib_verbs.c b/drivers/infiniband/=
-hw/bnxt_re/ib_verbs.c
-index 811f59f..1f0d572 100644
---- a/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-+++ b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-@@ -1019,6 +1019,11 @@ int bnxt_re_destroy_qp(struct ib_qp *ib_qp, struct i=
-b_udata *udata)
- =09if (rc)
- =09=09return rc;
-=20
-+=09/* Stop asynchronous users from finding the QP before tearing it down. =
-*/
-+=09mutex_lock(&rdev->qp_lock);
-+=09list_del(&qp->list);
-+=09mutex_unlock(&rdev->qp_lock);
-+
- =09bnxt_re_debug_rem_qpinfo(rdev, qp);
-=20
- =09bnxt_qplib_flush_cqn_wq(&qp->qplib_qp);
-@@ -1041,9 +1046,6 @@ int bnxt_re_destroy_qp(struct ib_qp *ib_qp, struct ib=
-_udata *udata)
- =09if (ib_qp->qp_type =3D=3D IB_QPT_GSI && rdev->gsi_ctx.gsi_sqp)
- =09=09bnxt_re_destroy_gsi_sqp(qp);
-=20
--=09mutex_lock(&rdev->qp_lock);
--=09list_del(&qp->list);
--=09mutex_unlock(&rdev->qp_lock);
- =09atomic_dec(&rdev->stats.res.qp_count);
- =09if (qp->qplib_qp.type =3D=3D CMDQ_CREATE_QP_TYPE_RC)
- =09=09atomic_dec(&rdev->stats.res.rc_qp_count);
-diff --git a/drivers/infiniband/hw/bnxt_re/main.c b/drivers/infiniband/hw/b=
-nxt_re/main.c
-index fa0e132..d69fe99 100644
---- a/drivers/infiniband/hw/bnxt_re/main.c
-+++ b/drivers/infiniband/hw/bnxt_re/main.c
-@@ -324,36 +324,27 @@ static bool bnxt_re_is_qp1_qp(struct bnxt_re_qp *qp)
- =09return qp->ib_qp.qp_type =3D=3D IB_QPT_GSI;
- }
-=20
--static struct bnxt_re_qp *bnxt_re_get_qp1_qp(struct bnxt_re_dev *rdev)
--{
--=09struct bnxt_re_qp *qp;
--
--=09mutex_lock(&rdev->qp_lock);
--=09list_for_each_entry(qp, &rdev->qp_list, list) {
--=09=09if (bnxt_re_is_qp1_qp(qp)) {
--=09=09=09mutex_unlock(&rdev->qp_lock);
--=09=09=09return qp;
--=09=09}
--=09}
--=09mutex_unlock(&rdev->qp_lock);
--=09return NULL;
--}
--
- static int bnxt_re_update_qp1_tos_dscp(struct bnxt_re_dev *rdev)
- {
- =09struct bnxt_re_qp *qp;
-+=09int rc =3D 0;
-=20
- =09if (!bnxt_qplib_is_chip_gen_p5_p7(rdev->chip_ctx))
- =09=09return 0;
-=20
--=09qp =3D bnxt_re_get_qp1_qp(rdev);
--=09if (!qp)
--=09=09return 0;
-+=09mutex_lock(&rdev->qp_lock);
-+=09list_for_each_entry(qp, &rdev->qp_list, list) {
-+=09=09if (!bnxt_re_is_qp1_qp(qp))
-+=09=09=09continue;
-=20
--=09qp->qplib_qp.modify_flags =3D CMDQ_MODIFY_QP_MODIFY_MASK_TOS_DSCP;
--=09qp->qplib_qp.tos_dscp =3D rdev->cc_param.qp1_tos_dscp;
-+=09=09qp->qplib_qp.modify_flags =3D CMDQ_MODIFY_QP_MODIFY_MASK_TOS_DSCP;
-+=09=09qp->qplib_qp.tos_dscp =3D rdev->cc_param.qp1_tos_dscp;
-+=09=09rc =3D bnxt_qplib_modify_qp(&rdev->qplib_res, &qp->qplib_qp);
-+=09=09break;
-+=09}
-+=09mutex_unlock(&rdev->qp_lock);
-=20
--=09return bnxt_qplib_modify_qp(&rdev->qplib_res, &qp->qplib_qp);
-+=09return rc;
- }
-=20
- static int bnxt_re_init_dcb_wq(struct bnxt_re_dev *rdev)
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
