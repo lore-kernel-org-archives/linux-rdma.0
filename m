@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798365323;
-	b=3IDFbCO3kPKyUIW1lf+D+eXTJNJ8ixP0d0n209pOetiR1rNweKUGNyRx4Y/al2KIDnt0
-	 xVG5pCG0NblCBrLVnw8hlfxcF9fv3jM+6uNI9pTIDc51EuCg5QQNxF26r5aF4GpqvcUHY
-	 XWPOtLAona7k2+MMx4KEmykoBOEq9P7/OuJkF2nFjfUk/hBJkOm5lRfVP0T45hsLL4Jt3
-	 9NxS3p5hwjIXe0y+zcFrIPt5adDhbIryiBSKx6Wu35Atp4VImohbWGEt+0hytAJjjwf50
-	 suGs7b92Azo+000NE1PEVPnpWd9Lnk2SI0g0lg2AkbAZ6dx6IIlaZqEG/UZh+RxT9QA==
+	t=1798365793;
+	b=iqyodSAgvjn7Geg6xvprwT4Q33Ob7p46jMeTZj2qZaacxg9CdotJDIDZ/ncL1q267xjr
+	 xVHACWNpghFSgSgYKWjdMhY4vovNnQcPjWEVO6ODH2U7Jc2zvCyu/HYdwEPPQ+5sAyaLe
+	 AqjypkqXXCjIaoUjTLCFa2tMPmQxa7DMP9Yl51OZEIM03wPrMEoXym1f3/Se/NUqMXzyV
+	 wYC6JgrMLKaZXXkX++li992aInCr9QMoE7d8FUkkAuVzpMjfgECh0Oh0+PBeVc2DJrI0P
+	 CJ4bPVnFFUqFB3fscBS4tmhVm7thl/TprUHuZP7WLEJz9XypgUmvwyN/gad3zmk8sOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365323;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=92G/dkCx+Qn30o+X+iAzBbeVGYyKD3a9C1D+P3P5G3Q=;
-	b=SVI+TjJQM254nLvv5oKli7E0MmO29QDPsYdNGThT8sMhjdmQpZA0AUOKDL9Pt94pZBrC
-	 gQxiaV2yUDf9GysCFr7ebiqHSUO5Y39MFCBbrviTA01MPoa0FhycwA8NQZ864ATojCpVp
-	 hUt2zRwP/zUT7aCOGPeTD9fZEmHc58isCNkG5NDwhp4CAYCJ9otj4FvU/Efcrm5c7K92v
-	 Xq4wX59ANmH8XSF1D8w+wKQCVUTpyknrxkaHx4NiTmvypsWgC87sYNTq7IjMUhxAEekzd
-	 RhyGs5MF3B8A7gpJp3Hy23quAXQk4sdLOtuBhvgCdMeW3HstWK9FaO+NMObiVLnNZfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798365793;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=eeVbxUiN/wGaBlLqWErsVMXF0Id73L3EsCCvhfan9Hg=;
+	b=cptqMG4GHAWU3fL1tMD0d/bfOeeUKuERXoxVmwkMV6+uX98GJruYBxILu8olmihxJogy
+	 qYNeRJe/sDIhgjq0+7qmx35QOsfrZjZUwzUsNO8u/WGOLuet60G0qjFLSkZEIRzzADN9c
+	 Nln1oSCoDnH1MJ9BBkSDtuw4zUbXXBbQWQbwoRO/oZ+OmzLzq85ZidP/H0WlmejHtcqQ8
+	 x/lmI02c2TlW/050RE3v8W+kZ0/EpCttLGNq2B+4Ob9s9oCU1UALm+CJHe3y2l3ZWmQXt
+	 5N4c0I2OHSYNpcjwmcAG71r8sV95Unt1g9WZda1ypAFydvGxc5j10fUXvDzHOpOFrkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=d42pEW42;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsUhHqyR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535D5606A31A;
-	Sun, 27 Dec 2026 09:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535D5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E2C606A31A
+	for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 10:03:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=d42pEW42
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=92
-	G/dkCx+Qn30o+X+iAzBbeVGYyKD3a9C1D+P3P5G3Q=; b=d42pEW42ACxQddF5WW
-	BRiNYjC59tV739hskFjNfdMf+vsqgQvT2QlFZmV+Cf/eY5qAJ+m5D5yZBo2cCIdO
-	jcQSpvfujblsPS4/v0zGmPCDHq1x415+85oXQ7ocfem0i9E0yQHh83K9rauV460g
-	Jy24/7YY+SMPOhXRqwnnuwU5I=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wCHjZZ+4DBr6n_eQg--.32154S2;
-	Sun, 27 Dec 2026 17:55:11 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Cheng Xu <chengyou@linux.alibaba.com>,
-	Kai Shen <kaishen@linux.alibaba.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Yang Li <yang.lee@linux.alibaba.com>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] RDMA/erdma: Clean up CEP on QP lookup failure in erdma_accept()
-Date: Sun, 27 Dec 2026 17:55:10 +0800
-Message-ID: <20261227095510.1926162-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsUhHqyR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99171F000D9;
+	Sun, 27 Dec 2026 10:03:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798365792;
+	bh=eeVbxUiN/wGaBlLqWErsVMXF0Id73L3EsCCvhfan9Hg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WsUhHqyRyvFNT7YpAJ2rrfsx0H8/4Esj7lb9P5qw/S00VHQl4fEAhoqo9YHWPbiw2
+	 7aiOM+uzt20+28WWqCK0XZqwE5yQIjoYFe1I/q4GPHkBNPzp43XvtDSWH4dN8mBtTQ
+	 ry5yQR3Bgny97ZKZi1o3wgMD32BK3m2r/RJvyURgclBHl2roUVczsJsy13X4Y/pNX6
+	 4Ujb0041BjQLYbxE1Fmt8gL93D9ukRlRa/PRDkUN5HRiwzJ2/hYg2aXMDCi6n+X0HU
+	 tr55PUE6XdxCHqvkmC8WnleUDa+clamh3ZyTVATu7nFm3yVEaErTTrv0jYU6bLPZ50
+	 TwoT6OCb1xBPA==
+Message-ID: <sashiko-outbox-289516@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] RDMA/nldev: avoid NULL netdev deref in monitor error
+ logs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ziheng Wei" <zihengw03@163.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261227095433.1926044-1-zihengw03@163.com>
+References: <20261227095433.1926044-1-zihengw03@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -64,83 +60,41 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCHjZZ+4DBr6n_eQg--.32154S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WrW3uFWDAry7ury7tryUAwb_yoW8tw45pF
-	W3Wry5K34qqF43Kw4aka1xCa4DA3s3t3y7X343Kw1kAF15Ar1UJw1rGryvqF9rAFZ3Jw10
-	vw1jqan8Wr1fXFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jtyCJUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2x8+0Wsw4H9wOAAA3n
+Date: Sun, 27 Dec 2026 10:03:12 +0000
 
-erdma_accept() marks the CEP in use with erdma_cep_set_inuse() and
-drops the IWCM handover reference before looking up the QP via
-erdma_qp_get_by_qpn(). If a concurrent erdma_destroy_qp() erases the
-QP from dev->qp_xa in between iw_cm_accept() and erdma_accept(),
-erdma_qp_get_by_qpn() returns NULL and erdma_accept() returns -ENOENT
-directly.
+> rdma_nl_notify_err_msg() looks up the netdevice for attach and
+> rename monitor events and prints netdev->ifindex without checking
+> the pointer. ib_device_get_netdev() returns NULL when the port has
+> no associated netdev or port_data is missing. The sibling helpers
+> fill_mon_netdev_rename() and fill_mon_netdev_association() already
+> handle a NULL netdev.
+>=20
+> rdma_nl_notify_event() calls this helper from its err_free path
+> when filling the message or rdma_nl_multicast() fails (excluding
+> -ESRCH, for example -ENOBUFS when a listener sets
+> NETLINK_BROADCAST_ERROR). Because the helper re-looks up the
+> netdev without holding it across the notification, a concurrent
+> detach can leave it NULL and crash the kernel.
+>=20
+> Skip the ifindex print and dev_put() when the lookup returns NULL,
+> and log the port number only.
+>=20
+> Found by LLM-assisted static analysis.
+> Compile-tested with W=3D1 on x86_64. QEMU KASAN+lockdep A/B directly
+> called rdma_nl_notify_event() on a synthetic unregistered dummy
+> ib_device (port_data=3DNULL so ib_device_get_netdev() returned NULL)
+> and used a kretprobe to force rdma_nl_multicast() to -ENOMEM; the
+> unpatched kernel oopsed and the patched kernel returned cleanly.
+> Not tested on real hardware.
+>=20
+> Fixes: 9cbed5aab5ae ("RDMA/nldev: Add support for RDMA monitoring")
+> Fixes: 7566752e4d7d ("RDMA/nldev: Add IB device and net device rename eve=
+nts")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 
-Returning early leaves cep->in_use set to 1, leaks the CEP and its
-associated TCP socket, and causes any subsequent CM worker or device
-teardown calling erdma_cep_set_inuse() on that CEP to hang
-indefinitely. In addition, the error path checks qp->cep without
-verifying qp->cep == cep, which could drop the wrong reference if
-validation fails on a QP already bound to another CEP.
+Sashiko has reviewed this patch and found no issues.
 
-Jump to the error path when QP lookup fails, guard QP teardown with
-if (qp), and only clear qp->cep when it points to cep.
-
-Found by LLM-assisted static analysis.
-Tested in QEMU with KASAN by invoking erdma_accept() directly with a
-missing QP; not tested on real hardware.
-
-Fixes: 920d93eac8b9 ("RDMA/erdma: Add connection management (CM) support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
- drivers/infiniband/hw/erdma/erdma_cm.c | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/infiniband/hw/erdma/erdma_cm.c b/drivers/infiniband/hw/erdma/erdma_cm.c
-index 70c5df566d9d..ec7da5adfe77 100644
---- a/drivers/infiniband/hw/erdma/erdma_cm.c
-+++ b/drivers/infiniband/hw/erdma/erdma_cm.c
-@@ -1154,8 +1154,10 @@ int erdma_accept(struct iw_cm_id *id, struct iw_cm_conn_param *params)
- 	}
- 
- 	qp = erdma_qp_get_by_qpn(dev, params->qpn);
--	if (!qp)
--		return -ENOENT;
-+	if (!qp) {
-+		ret = -ENOENT;
-+		goto error;
-+	}
- 
- 	down_write(&qp->state_lock);
- 	if (qp->attrs.iwarp.state > ERDMA_QPS_IWARP_RTR) {
-@@ -1244,13 +1246,15 @@ error:
- 		cep->cm_id = NULL;
- 	}
- 
--	if (qp->cep) {
--		erdma_cep_put(cep);
--		qp->cep = NULL;
--	}
-+	if (qp) {
-+		if (qp->cep == cep) {
-+			erdma_cep_put(cep);
-+			qp->cep = NULL;
-+		}
- 
--	cep->qp = NULL;
--	erdma_qp_put(qp);
-+		cep->qp = NULL;
-+		erdma_qp_put(qp);
-+	}
- 
- 	erdma_cep_set_free(cep);
- 	erdma_cep_put(cep);
--- 
-2.54.0 (Apple Git-157)
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227095433.1926=
+044-1-zihengw03@163.com?part=3D1
