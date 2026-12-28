@@ -1,56 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798418264;
-	b=5OrHNOJB+Nv14jA6N/FWaH4cB5WEAWOqHfr6hxDyDk8+9oe+1IB0ulhL2i4il2uwyqIT
-	 XK4rsyxncU3uQclesGtGJDl4/N3r9PhH0VwSSJTnAe8psSrxGIMnydfVtCP+28ew6lHAe
-	 iByXkzTsV6jpulMI8FppOll9ABL9m6T5vWNPakHviXWLBOe3WNfHgv8qyoMBmTnCKFIyo
-	 fVfHpxvHuWfS9QyquzGDIPcbiGeHIcdin3zSvt5iptPRkf6yH3EAsRcOINqbea3VWux7s
-	 DKH8X5g9Qlg6w8ejCIUSORbj9J7x9gh2jeg6KTjgV6ES8oAAsZhUeaX2jePwsEjJp4A==
+	t=1798420194;
+	b=KYzKKNTQ69DFkYMh8LmEYXVZfCD54Jq4L8vIadlUo+yD2hhL3P4jEyIQJUdJlyiXr3hR
+	 ikDb0tUGN+PZxX7W3++0AKid3OVJBrjMT21Ybn1Q88eOhbQWg/V6Juouq9WKR0XjpIfcJ
+	 dQLTqJimdj8sTn/c5isqayf57m7159+5q3lvMis5WVhV94OB4QL9s8s3ApMJux9ryzC5z
+	 xbutnH2KW8X7wVaId7WNsRbjTs/Wvx3yGV90PtGqW1GzQbpSTwsuNR/N0lQOSzpSFVc/c
+	 eZv07PrMX6uosqyL4OM5LqU7QbW+WSZuE0wRpuyN+6WExiDbDeJAhdZZPs0zjGeml2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798418264;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KaMovadQr1zNUA8+OR1xE0G6KDYI5XAyPfhu74LIfLg=;
-	b=LLrj5G11WUUNyxK4HKWH6xvtaTfNP4gqEyfPeN+YD3OJFgvko2lxapK9z4J440hZTA0v
-	 DaeK8mErV/aSSUleClI+OyNkbqxu1jWoap86MQHwgCvmxJvw0er825JM1WhbSUoLRDryU
-	 3ghDUom8iixOlh5DR9doCsFtUUBTCs42Qw8rMdW53DTDVaRoYH9F+FhJDKxuluF3dUXj5
-	 IHpf9WuKNfBOWhkTUYKNBnxZf22+mvfydJORvpBQnZ1aLTpz5qvWonFXqp/wCdr5nqHRE
-	 D92PYv7q03WrDDgggVNm6O7+AvVv8xYU3clfwECEeNaNjwzWKr+C8AsMxR1aYplHrsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798420194;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CvkUjxGPobBGgZSQzmNHXWNkEy5qDyANMcb2nPN/jeM=;
+	b=NDjq07BIIaq+K/WZYfCckuqCRRgBnITbBAQNDXnN0sHuksPCRkvybgGc+T4bK5qBEwpD
+	 0EMWY/w6rmND8HwshDjQ9TqQMiMjC/QkMPiDtO2LB5HQjmT4Dx8nPskng1r+MWM3Xx0ZL
+	 +yuMHpCr4mFkRmjVGVKb+j8q/roScozO8omhrqR3ZUKcIymbObpHzH+C7ZxGYKpJF/581
+	 +bQQq7XumO4grlqNOL0cu+nNePrneKdAwg7syagi3N10qSDYAOmVyZTl2Wh0QDmBHYHea
+	 9xQ8+Omj8mebzSByVEPjmfJjW8fAcgtwZQonpw/lac2zguf3isCYvG3jrD26mwYTTdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YI1neqsk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJ8BhKMa;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD2C606A31F
-	for <linux-rdma@vger.kernel.org>; Mon, 28 Dec 2026 00:37:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A44606A32C
+	for <linux-rdma@vger.kernel.org>; Mon, 28 Dec 2026 01:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22A44606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YI1neqsk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA12E1F000DA;
-	Mon, 28 Dec 2026 00:37:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798418263;
-	bh=KaMovadQr1zNUA8+OR1xE0G6KDYI5XAyPfhu74LIfLg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YI1neqskI4ArKpualCH2re4N9vnxFzHlDb9afpptXlzzP1u31hUB4cKmn0tKk+qim
-	 ZRhBhP8x8P0Z6V9uDWhGEj7+GzXr0qvhz3jjlV1PvHkD1+a9xu7cShjsBTubFZ2Rdy
-	 wbP1wbjTjn7zT6RoRGRaNXnGoQO4jjtgfn0S51IO1+LHNNnLlcT+UgiXTXP7Te3oLG
-	 +BQ6JSlZOqXA/s6nwyqhPKICXC+auGhiQFGKyjO+qR/LBxSXnN4kjbpFxXvD3LVhXw
-	 N8YP0TGIoSKhQJVvEa6DlJZo1hcz96KfwyPLygN0E0l1IZAOCAtG8OKAuRRGz5n4T2
-	 5Pcto9lFcZzxQ==
-Message-ID: <sashiko-outbox-289899@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next] RDMA/cma: Honor the initiator's IP route MTU
- for RoCEv2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yifan Feng" <evanfengff@gmail.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261228002644.31915-1-evanfengff@gmail.com>
-References: <20261228002644.31915-1-evanfengff@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJ8BhKMa
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f7a7d28898so25846555ad.0
+        for <linux-rdma@vger.kernel.org>; Sun, 27 Dec 2026 17:09:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798420193; x=1799024993; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CvkUjxGPobBGgZSQzmNHXWNkEy5qDyANMcb2nPN/jeM=;
+        b=dJ8BhKMaeRSdGDs5XGpnKdFxkk4WZZs2xy6Ik562q5yydk9EgvBEf1zQfsx7K4ycyX
+         MyFiBZLER7CfsvAdSu6inj1tDE7kR6i8/nmx1hT0+1KEPeZI9tBrFHIpNShv9Aj3W+Q5
+         bApJ4wnDrGCQO0anhjceJ7pP3xh6yKVOtPsctY2HJqp87Qcuw9JQY0niMrf+NTkei4tL
+         IhJQvxzEDv+C25GOOQvZf7nLCP7u9dh5OrktITmZp5D4wL+FdMConn16bZv1R05U9Yoo
+         gMZMv49Q0KBFwE1xzL+fjLtZkaJh/tMmF/k4MWJDaaUkTQdF6a2Y0UCoGzSzMpbMHJQt
+         pn8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798420193; x=1799024993;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CvkUjxGPobBGgZSQzmNHXWNkEy5qDyANMcb2nPN/jeM=;
+        b=Ade7rERBjq1Wnrx/+B2ynfLCVnSgd9uxo7CZKmj6/nu/uH3jVAdE1r+IfGrp3Zf64K
+         X5w10s6NoLaRJRrXqi7uD8DAjsW39dlkYKoU6s8BIU0hANw1iMdA0VMzWs4+us6qOmjD
+         iMcGdYXQk2+w+LxWYYPZXHqbwFQYw1AoXTGqJRARUC1hhcyaD4vuM7RCZ4qjNlLW9Fub
+         xcVbpvI3MKvwBVyiEoQAE5OMAyZPadU8+8IOs+ySvsnY4pOdGEl05sT3hmUzRNGUa1fh
+         wTxRqnjLghcy5TuHsX2DE7SHRQTLyzEuH3mCMMLBDFjsLUux/Z9gjJ9xhp0WZbxM51tx
+         jEUw==
+X-Gm-Message-State: AB4q+uEArd/sQf22aoiwKdOmTzqU6YxW7mScEh9MR4DqPE5YZm99wI/H
+	sm9q0UjtXZ/7LCtghDCX9OL29g/9xEXwWfLCXqkAOAgVVzfusx+enobu4zzogQ==
+X-Gm-Gg: AZFdTZd85tNcJRiSKdXlXSxIsPAiGDjPE/cv1wU5TjGhw42E99S34h3fhCBBNK2f+O/
+	VBGihEsad3XXWzh7RZhuqCGvnMooHGf8kf7OM3ttzoQhuQvvmxv9oqKTFFDxHsdRU7OlqjZfKGQ
+	QcPPKqpg1q1qnK3lc9E8ukNFLURzlrYGWCwkoQclCSIoPTLZgiGdysJbce2G9QOsDmmQNDegoHk
+	uey/OCNxvyFrJJK1ZqXjnZLls9/ZCtOsjVEutk2eo3ylAWIJi4AMDTQNyN8onRCwoiW94ykPa3F
+	V3qe9PwnbtU3b1cGBdLv6DqLahOA2n1KOwgxrYZYzeNSqAVVRuekyc4+lsJfiehtsHAqSqa0Ftb
+	jIiCnEQZ0tcR0tNz5jeVZDePGAf1ji8WPDS7Ic3EkY5q88DX2+Oo7SYQzJj+PdM0ER4nTy0NA3c
+	XjdWIaqMU9iO3LPWzlsYFahdQRVH3aiRGrKgsi+LP+RSsMZQL7erKyF3sIBxYdiU6DANlyKqSWt
+	C6hLfppgDeex6Lku+EqTMnQeEhqXKLxZWeZEzi3Vb90mS/0u80pkAFovvEHQidlALgxC5Gx9VbC
+	b1eTdneFUurXveq1MVkHo3HwBm0dS69VLGidS6sGwHcC1EfQKay+2F8lNaWtYSN5rPywaBo3CBQ
+	d+N1kjhewmkJryWXI4l5hqd1AXUGS5hbQ0zllKpmIyUj4zc+CgfeD
+X-Received: by 2002:a17:90b:3c41:b0:3bb:6ba2:4b11 with SMTP id 98e67ed59e1d1-3bbbb8df270mr14740475a91.65.1798420193254;
+        Sun, 27 Dec 2026 17:09:53 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm1561275a91.12.2026.12.27.17.09.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 17:09:52 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>,
+	stable@vger.kernel.org
+Subject: [PATCH rdma-next] RDMA/cma: Balance IGMP joins and leaves for RoCE multicast
+Date: Sun, 27 Dec 2026 17:09:48 -0800
+Message-Id: <20261228010948.72225-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,127 +96,93 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 00:37:43 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] RDMA/addr: addr_resolve() captures lo/VRF route MTU on local
-  destinations
-- [Medium] RDMA/cma: RoCEv2 IB_MTU_256 selection breaks ocrdma QP
-  transition to RTR
-- [Low] RDMA/cma: unlocked double read of ndev->mtu in
-  cma_resolve_iboe_route()
-- [Low] RDMA/core: missing kernel-doc for mtu member in struct
-  rdma_dev_addr
---
+From: Yifan Feng <yifan.feng@bytedance.com>
 
-commit 076da68a0e0f9898083d6ce39135c173a43b3cb0
-Author: Yifan Feng <yifan.feng@bytedance.com>
+RoCEv1 multicast does not join an IPv4 IGMP group, but leaving a
+full-member RDMA group decrements its IGMP reference. If a UDP socket
+joined the same group, the RDMA leave removes the socket's membership
+and silently stops its traffic. A RoCEv2 join can also increment the
+IGMP reference before an invalid MTU makes the RDMA join fail.
 
-RDMA/cma: Honor the initiator's IP route MTU for RoCEv2
+Record a successful IGMP join in the multicast object and leave only
+that membership. The leave cannot repeat the join's test instead,
+because the default GID type can change between the two. Skip the IGMP
+join if the MTU is already invalid.
 
-This commit saves the resolved IP route MTU in struct rdma_dev_addr and
-uses it to cap the RoCEv2 path record MTU in cma_resolve_iboe_route() when
-it is smaller than the netdev MTU.
+The flag is set before rdma_join_multicast() adds the object to
+mc_list and is read after it was removed from that list, so the race
+that removed the earlier field of this name does not come back.
 
-> diff --git a/drivers/infiniband/core/addr.c b/drivers/infiniband/core/add=
-r.c
-> index bdaa3eb83bccd..26160713c1815 100644
-> --- a/drivers/infiniband/core/addr.c
-> +++ b/drivers/infiniband/core/addr.c
-> @@ -572,6 +572,7 @@ static int addr_resolve(struct sockaddr *src_in,
->  		rcu_read_unlock();
->  		goto done;
->  	}
-> +	addr->mtu =3D dst_mtu(dst);
->  	ret =3D rdma_set_src_addr_rcu(addr, dst_in, dst);
->  	rcu_read_unlock();
+Fixes: c012691508f5 ("IB/cm: Remove cma_multicast->igmp_joined")
+Fixes: bee3c3c91865 ("IB/cma: Join and leave multicast groups with IGMP")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
+---
+Tested with rxe over veth in QEMU (x86-64, KVM), for-next with and without
+this patch. In every case a UDP socket is the only IGMP member of the
+group.
+RoCEv1 (rxe changed for the test to offer RoCEv1): after an RDMA join and
+leave of the group, by an IPv4 address or by an IPv6 address with the
+same low 32 bits, the socket received nothing more before and still
+receives after. The same when the default RoCE mode is switched to v2
+between the join and the leave.
+RoCEv2, netdev MTU 300: the failed join left an IGMP membership behind
+before and leaves none after.
+Unchanged: a RoCEv2 full-member join followed by a leave, by a leave in
+v1 mode or by the destruction of the ID, and a send-only join.
+A kernel with KASAN and lockdep gave the same results without a report.
+Not tested on RoCE hardware.
+Found and written with the help of an AI coding assistant.
 
-[Severity: Medium]
-Can addr_resolve() capture the loopback or VRF route MTU when resolving a
-local non-loopback destination?
+ drivers/infiniband/core/cma.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-For a local IP address on a physical RDMA netdev, addr4_resolve() or
-addr6_resolve() returns a local route whose dst->dev is lo (or a VRF
-device).  rdma_set_src_addr_rcu() then checks is_dst_local(dst) and
-switches dev_addr to the physical RDMA netdev, because local RoCEv2
-traffic does not traverse lo.
+diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
+index a8723848dc83..058b19b1558a 100644
+--- a/drivers/infiniband/core/cma.c
++++ b/drivers/infiniband/core/cma.c
+@@ -352,6 +352,7 @@ struct cma_multicast {
+ 	void			*context;
+ 	struct sockaddr_storage	addr;
+ 	u8			join_state;
++	bool			igmp_joined;
+ };
+ 
+ struct cma_work {
+@@ -2005,8 +2006,6 @@ static void cma_release_port(struct rdma_id_private *id_priv)
+ static void destroy_mc(struct rdma_id_private *id_priv,
+ 		       struct cma_multicast *mc)
+ {
+-	bool send_only = mc->join_state == BIT(SENDONLY_FULLMEMBER_JOIN);
+-
+ 	if (rdma_cap_ib_mcast(id_priv->id.device, id_priv->id.port_num))
+ 		ib_sa_free_multicast(mc->sa_mc);
+ 
+@@ -2019,7 +2018,7 @@ static void destroy_mc(struct rdma_id_private *id_priv,
+ 		if (dev_addr->bound_dev_if)
+ 			ndev = dev_get_by_index(dev_addr->net,
+ 						dev_addr->bound_dev_if);
+-		if (ndev && !send_only) {
++		if (ndev && mc->igmp_joined) {
+ 			enum ib_gid_type gid_type;
+ 			union ib_gid mgid;
+ 
+@@ -5057,9 +5056,10 @@ static int cma_iboe_join_multicast(struct rdma_id_private *id_priv,
+ 	if (addr->sa_family == AF_INET) {
+ 		if (gid_type == IB_GID_TYPE_ROCE_UDP_ENCAP) {
+ 			ib.rec.hop_limit = IPV6_DEFAULT_HOPLIMIT;
+-			if (!send_only) {
++			if (!send_only && ib.rec.mtu) {
+ 				err = cma_igmp_send(ndev, &ib.rec.mgid,
+ 						    true);
++				mc->igmp_joined = !err;
+ 			}
+ 		}
+ 	} else {
 
-Because addr->mtu is saved before that check, cma_resolve_iboe_route()
-compares the lo or VRF MTU (or IPV6_MIN_MTU when IPv6 is disabled on lo)
-against the physical netdev MTU and can erroneously downgrade
-route->path_rec->mtu on local connections.  Moving the assignment into
-the non-local branch of rdma_set_src_addr_rcu() would avoid this.
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+-- 
+2.39.3 (Apple Git-146)
 
-> diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
-> index a8723848dc839..b15f771d7abfb 100644
-> --- a/drivers/infiniband/core/cma.c
-> +++ b/drivers/infiniband/core/cma.c
-
-[ ... ]
-
-> @@ -3344,6 +3345,12 @@ static int cma_resolve_iboe_route(struct rdma_id_p=
-rivate *id_priv)
->  	route->path_rec->sl =3D iboe_tos_to_sl(ndev, tos);
->  	route->path_rec->traffic_class =3D tos;
->  	route->path_rec->mtu =3D iboe_get_mtu(ndev->mtu);
-> +	if (route->path_rec->rec_type =3D=3D SA_PATH_REC_TYPE_ROCE_V2 &&
-> +	    addr->dev_addr.mtu < ndev->mtu) {
-
-[Severity: Low]
-Can reading ndev->mtu twice without RTNL or READ_ONCE() race with a
-concurrent MTU change?
-
-__netif_set_mtu() updates dev->mtu with WRITE_ONCE(), so these plain reads
-trigger a KCSAN data race and allow a TOCTOU if ndev->mtu is lowered
-between them:
-
-CPU0                                CPU1
-cma_resolve_iboe_route()
-  iboe_get_mtu(ndev->mtu) -> 4096
-                                    __netif_set_mtu()
-                                      WRITE_ONCE(dev->mtu, 1500)
-  addr->dev_addr.mtu < ndev->mtu
-    (2200 < 1500 -> false)  <-- skips clamp
-
-route->path_rec->mtu is left at IB_MTU_4096, larger than both the route
-MTU and the new netdev MTU.  Reading ndev->mtu once with READ_ONCE() into
-a local variable fixes both issues.
-
-> +		mtu =3D iboe_get_mtu(addr->dev_addr.mtu);
-> +		if (mtu)
-> +			route->path_rec->mtu =3D mtu;
-> +	}
-
-[Severity: Medium]
-Should route-derived RoCEv2 path MTUs be clamped to at least IB_MTU_512 to
-avoid regressing ocrdma connections?
-
-Route MTUs in the 352 to 607 byte range do not require manual tuning:
-ip_dst_mtu_maybe_forward() caps locked IPv4 gateway routes at 576 bytes,
-which iboe_get_mtu() maps to IB_MTU_256.  ocrdma_set_qp_params() rejects
-any path_mtu below IB_MTU_512 with -EINVAL, so moving the QP to RTR now
-fails when either endpoint is an ocrdma device, and the Fixes: tag would
-carry this regression into stable kernels.
-
-[ ... ]
-
-> diff --git a/include/rdma/ib_addr.h b/include/rdma/ib_addr.h
-> index 811a0f11d0dbe..a135e43b726f1 100644
-> --- a/include/rdma/ib_addr.h
-> +++ b/include/rdma/ib_addr.h
-> @@ -44,6 +44,7 @@ struct rdma_dev_addr {
->  	const struct ib_gid_attr *sgid_attr;
->  	enum rdma_network_type network;
->  	int hoplimit;
-> +	u32 mtu;
->  };
-
-[Severity: Low]
-struct rdma_dev_addr has a kernel-doc comment block above it, so adding
-mtu without an @mtu entry introduces a new W=3D1 / scripts/kernel-doc
-warning.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228002644.3191=
-5-1-evanfengff@gmail.com?part=3D1
