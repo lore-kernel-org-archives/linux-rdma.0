@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798472475;
-	b=2KRFw1POqohJ+j6WZFZu0jH12HdcEjhcZsYSgbCcFp8vQFu9YYHncnPY3ovsv8ZMiZUU
-	 SVNj72evtJTtCu+KNm/S0vwt0/NkP23BdGblKkvmcpPiM8+wRshs3blhpRBaU8y0S+dCA
-	 TzYw/pDE7saiG6w/WFh7dFtw6CVInc2SfiarFLzRSrTYmlVGabKgIrQlaRBCSmdiqRZJ7
-	 tBDv3yjIsVdOeWAag+j6bYnL7rN49QHBx1KH7a7bWCsvwoug/KcT+4ElaDba2OixZiI5W
-	 FgerUI2oFiHE6Qvwga1UInMEQs5Hs7QVz5Uc7UAvxIJAlclFOX05O4siT3r4GZiysHg==
+	t=1798473240;
+	b=eNfuDICVxgt3RVSIEx1WCxXQt4JkkwPjccjIgjzXNXalOaNFphJsdn9qJIBt0+f6e1fm
+	 AshDy9mO02KPXV24KyF1zp/meEXjSBWOMRriWQAK0qrR8C89mEqkFa1vcX5RMHFH5Iv/g
+	 X6Bt/AYWx0hCejerbnRXtt95nqn6kf89z+zG6DOXwBGrhb3Q7QKXwcDRbKDmARr7jY/XM
+	 YU26mjjA8c/nggT65kieAAwW1bpkTJriIUEqw/OigozmxvpUdWmn6bfuwbu0BngvUGvIX
+	 U6Wouann8TgU9Z/wxIwcjKP6D04KmSpbeCck+NEAfcN1J5TyMheSIqrCZyBt51h9L5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798472475;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=kL6/58F6H/orUKdNsWEmvdapBGi4dbjKlPegJL5M4cQ=;
-	b=JKbBhZ76YIxIiMmL3qDUC2rWxddhHTXk/LP0p+CxCTvvFMDLcvt9DjxnU8UL4waSHjwy
-	 xBUPzd6s+oPWoaUvO45BuAml01pv95/1Yr+Dtfg4S+5xdIGlqxPkp3xg8a9JHucggyTA/
-	 5ZYSOReKHBvCIKvGddUpV85dHyRbCJxjZHFX8tT3TOwW2LZf5y7h3UMnLa9WbBqoC2oRW
-	 yoi9g4WAiXvA6DeV/Z7d1ARN2wioMkSM0HPeWKtLqvcmiqdCQTTPhvYdO0QFJ5M15sDnV
-	 ZAMInrzQVdXkGMuoPe0OLa2MRjU1ZJy63JLAihKtVvmbEhJpCgjBydsJP5BQhv8Kcig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798473240;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6YH39ABzkdY/UrMe698InsMknjnVTSJBkJqF1mNGk6w=;
+	b=KTEyer0H9Q1SJt4Kwajgd0j5rQubScDDqpfn0MGVEjPv4gc17A4iOtiDMgaUncH8NTnj
+	 193WpAIRNRIWRV3m5qif1w6jp/YBo23llIHZLgK0Ng2Wes5T9RQ0p5NLZkGTtZP7wYQXg
+	 CVtjAOM1e8CZrGd0JRCs7mIp91qFPeIdqmBC5zM29wJ8Knvr7B0JdyeVKkHyiw/orZuSd
+	 OD8/O4Yyxf6G1U0UN1WdNNl8UGzDCnJKNtonHWBg4bZnbn4bh5obio4ymApHNmidao/Nq
+	 PTY8Cht3elyuw84C/xPZl7ve7eIJJ8n73lNXpw0x8mwohLZmN91+Rv6wDgLuyP6SNQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=smail.nju.edu.cn;
-	spf=pass smtp.mailfrom=smail.nju.edu.cn;
-	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=C6eGiVA5;
-	arc=none smtp.remote-ip=54.207.19.206
-Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnSwAtOy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7103E606A31F;
-	Mon, 28 Dec 2026 15:41:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7103E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B704606A31F
+	for <linux-rdma@vger.kernel.org>; Mon, 28 Dec 2026 15:54:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=C6eGiVA5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
-	s=iohv2404; t=1798472449;
-	bh=kL6/58F6H/orUKdNsWEmvdapBGi4dbjKlPegJL5M4cQ=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=C6eGiVA5P0egOb6RMJWQAj6JQuqixfluFnOkwKJfV6Fyo7twuZT2imW+CMruTPTXi
-	 3FmuAeVm3g6mkbyT/q3MDcmRNGkm98dR2zFbRH8nQAUC06UHrKQtalAiBkomNxRGkP
-	 IzbZ13F9Du2LkYAl4TYXGhtDXj1xoeLC2XFVpHIM=
-X-QQ-mid: esmtpgz10t1798472445t5df3bab7
-X-QQ-Originating-IP: isYgbi4YF+1qZ2EyEFz8MGXoOFzwDDLouWYrWc+yUEI=
-Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 28 Dec 2026 23:40:43 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 18019960896500103594
-EX-QQ-RecipientCnt: 6
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Peiyang He <peiyang_he@smail.nju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH rdma-rc] RDMA/cma: Skip P_Key lookup for iWARP in cma_bind_loopback
-Date: Mon, 28 Dec 2026 23:40:34 +0800
-Message-ID: <5BBAE24F232BD8A2+20261228154034.1072694-1-peiyang_he@smail.nju.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnSwAtOy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE57D1F000D9;
+	Mon, 28 Dec 2026 15:53:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798473240;
+	bh=6YH39ABzkdY/UrMe698InsMknjnVTSJBkJqF1mNGk6w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XnSwAtOy53uJE5mNRczjEA++frSdF/uxtc/s9Wx/MiCDktLKpmKsQOOJve9BMaDXz
+	 TTjyrpwF/oRCvqUzo0gqe/BpfQFHjTUTsHVUQSVpZc78m7WHca6j80pJUU0EOKcJ/9
+	 c3Pze1/aEV1jvXUBxJE9yg82+64fQNhxk3zFp7DdG+PeUfo2GDIe0LhAA88xoyIoNU
+	 wK9Sq0cb/nBP49GOTApFCUB26M4hT9glrKMJ2hsmGxhiDHEytxBJCQAGOA4VEjUR27
+	 FPcqoOv0I/gxnJPMDcAkmhwoOS7XZOhlbvwZCkogB4+fv6fzDoRPX0FTCWfZZkotqf
+	 QwUR+4Bk/ywhw==
+Message-ID: <sashiko-outbox-290590@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma-rc] RDMA/cma: Skip P_Key lookup for iWARP in
+ cma_bind_loopback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Peiyang He" <peiyang_he@smail.nju.edu.cn>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <5BBAE24F232BD8A2+20261228154034.1072694-1-peiyang_he@smail.nju.edu.cn>
+References: <5BBAE24F232BD8A2+20261228154034.1072694-1-peiyang_he@smail.nju.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -70,100 +60,72 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: NzOHSugmTg7Xr9MnSm/5prv1CXjK0Xi4R0clPTeBPlrChh3B3d6U/R2q
-	eqqu7DnJ9Zcqd7n56/d50eW1caIVQWaU/4g9FLnyODgn3vu3yVYtQfH5BWP5ERD+503vzXN
-	0VTx1624UD/XvLgIRGNumpAYaomtXHqhySVYhl5mRYc673dvhl+dlI5Oi2iPiN9DFR8TdbX
-	D1aZV4w1LNrj1PB6sSBEbcvZda+VopFdS+fYbqqkIkc1NQy7fB2x5xF5ANPxWMku4pAG0D8
-	4VA5U3/qHWm3WJi843nbJjW0vFHwpWsCD0Rji0jpLtx5MJu8XJfawLfDT1eUdowHUF8k6mb
-	LAlcyZMu8sY8E1BPe8DjrAJKNLqLJXVrlYIM1KasA42omXqccc9ljCYJaPfSb3KhCPBXPm3
-	yOEL1bxvE7tCtCdQNFLxtCG68WO2M/RUDJrDSLdWFyfv1Lj3Ay20pOxO8iaGJGeRLJL6Y6M
-	CbGlzUkvZFz6iFzY7CzPJjhTwDXoBUSd94IKOeT9HsWPGdv0vP4SfR3FMn9NGKGfGLtPrit
-	BxCtEXeON4nKQkKAUliYkauGLofASbmbHiUBJUP5Iz0pDepWqq2CjKrFhMPtYFK/4JCBYbS
-	I+XrzEV0mnBKf5sG7VjZlNW7Ngp9Sf3UiTKrt/DnAYxKMT9RjSD+4ETdc0weIquhPKd0z73
-	YnpiEPVnnJbx1wVkImSWZAiWsnk7j3sXm2KgGvR/IW932ltr0bf+EXls6B4NFQgj1xeDEYY
-	MuaGo+K9d5FrdL/JO+6qH/QcV8ATIXWP5JwodrTq2IYxcLNCBL7YlAGFu9kslZOexCDnCre
-	08FEHbAeQlxRzu0aX/w8y5G6chey9UlH514QhWQCrN75EQBjVxwWS4m2UFyg6ksocMRk5bP
-	d8/BrKKBVQBU8Rw0hIP4WoS2sAL5Lj9uLC7IvsdqwwBNtgEW/ik8TdS6D75sL/Ycf1PudK/
-	2sitdkT0PwhTroP/69g6WdoP4r1X18lBe82Te7/xADSeXWMIRWKBj6oSg5aCSXGfyG/fMvF
-	pd8+VQua/4YckTuU6QECs5p7ej/z7V5H6wenBEPhXzzi2kDBWF7WU6EWnPgms=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+Date: Mon, 28 Dec 2026 15:53:59 +0000
 
-Calling rdma_resolve_addr() with a loopback or ANY destination address
-such as 127.0.0.1, ::1, 0.0.0.0, or :: on an unbound rdma_cm_id invokes
-cma_resolve_loopback() and cma_bind_loopback(). From userspace, this is
-triggered by RDMA_USER_CM_CMD_RESOLVE_ADDR or RDMA_USER_CM_CMD_RESOLVE_IP.
-When cma_bind_loopback() selects an iWARP device, the call always fails
-with -EINVAL, preventing loopback address resolution from succeeding on
-iWARP devices.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] RDMA/cma: stale P_Key left in dev_addr on iWARP loopback bind
+--
 
-The failure occurs because cma_bind_loopback() *unconditionally* calls
-ib_get_cached_pkey() and ib_addr_set_pkey(). Because iWARP has no P_Key
-concept, iWARP drivers including siw, cxgb4, qedr, erdma, and irdma
-leave port_attr.pkey_tbl_len set to 0 in iWARP mode. As a result,
-ib_cache_update() does not allocate port_data[port].cache.pkey and
-ib_get_cached_pkey() returns -EINVAL. Furthermore, iWARP paths never read
-the P_Key field written by ib_addr_set_pkey().
+commit b8b11e7b591b3c6e5ebd6bd9c45e2ebb0c64cdba
+Author: Peiyang He <peiyang_he@smail.nju.edu.cn>
 
-Skip ib_get_cached_pkey() and ib_addr_set_pkey() in cma_bind_loopback()
-for iWARP ports using !rdma_protocol_iwarp(), leaving IB and RoCE behavior
-unchanged.
+RDMA/cma: Skip P_Key lookup for iWARP in cma_bind_loopback
 
-Fixes: 07ebafbaaa72 ("RDMA: iWARP Core Changes.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
----
-We found this bug while testing RDMA-CM loopback address resolution on
-siw. RDMA_USER_CM_CMD_RESOLVE_ADDR and RDMA_USER_CM_CMD_RESOLVE_IP calls
-that should succeed consistently failed with -EINVAL; inspecting the
-code along that path revealed the unconditional P_Key lookup in
-cma_bind_loopback(). After this fix, those calls succeed and complete
-ADDR_RESOLVED and ROUTE_RESOLVED as expected.
+This patch skips the P_Key lookup and assignment in cma_bind_loopback()
+when the selected port uses iWARP, avoiding -EINVAL from
+ib_get_cached_pkey() on devices without a P_Key table.
 
- drivers/infiniband/core/cma.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+> diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
+> index a8723848dc839..1d738f63edb54 100644
+> --- a/drivers/infiniband/core/cma.c
+> +++ b/drivers/infiniband/core/cma.c
 
-diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
-index a8723848dc83..1d738f63edb5 100644
---- a/drivers/infiniband/core/cma.c
-+++ b/drivers/infiniband/core/cma.c
-@@ -3450,7 +3450,6 @@ static int cma_bind_loopback(struct rdma_id_private *id_priv)
- 	union ib_gid gid;
- 	enum ib_port_state port_state;
- 	unsigned int p;
--	u16 pkey;
- 	int ret;
- 
- 	cma_dev = NULL;
-@@ -3484,16 +3483,20 @@ static int cma_bind_loopback(struct rdma_id_private *id_priv)
- 	if (ret)
- 		goto out;
- 
--	ret = ib_get_cached_pkey(cma_dev->device, p, 0, &pkey);
--	if (ret)
--		goto out;
-+	if (!rdma_protocol_iwarp(cma_dev->device, p)) {
-+		u16 pkey;
-+
-+		ret = ib_get_cached_pkey(cma_dev->device, p, 0, &pkey);
-+		if (ret)
-+			goto out;
-+		ib_addr_set_pkey(&id_priv->id.route.addr.dev_addr, pkey);
-+	}
- 
- 	id_priv->id.route.addr.dev_addr.dev_type =
- 		(rdma_protocol_ib(cma_dev->device, p)) ?
- 		ARPHRD_INFINIBAND : ARPHRD_ETHER;
- 
- 	rdma_addr_set_sgid(&id_priv->id.route.addr.dev_addr, &gid);
--	ib_addr_set_pkey(&id_priv->id.route.addr.dev_addr, pkey);
- 	id_priv->id.port_num = p;
- 	cma_attach_to_dev(id_priv, cma_dev);
- 	rdma_restrack_add(&id_priv->res);
+[ ... ]
 
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
--- 
-2.43.0
+> @@ -3484,16 +3483,20 @@ static int cma_bind_loopback(struct rdma_id_priva=
+te *id_priv)
+>  	if (ret)
+>  		goto out;
+> =20
+> -	ret =3D ib_get_cached_pkey(cma_dev->device, p, 0, &pkey);
+> -	if (ret)
+> -		goto out;
+> +	if (!rdma_protocol_iwarp(cma_dev->device, p)) {
+> +		u16 pkey;
+> +
+> +		ret =3D ib_get_cached_pkey(cma_dev->device, p, 0, &pkey);
+> +		if (ret)
+> +			goto out;
+> +		ib_addr_set_pkey(&id_priv->id.route.addr.dev_addr, pkey);
+> +	}
+> =20
+>  	id_priv->id.route.addr.dev_addr.dev_type =3D
+>  		(rdma_protocol_ib(cma_dev->device, p)) ?
+>  		ARPHRD_INFINIBAND : ARPHRD_ETHER;
+> =20
+>  	rdma_addr_set_sgid(&id_priv->id.route.addr.dev_addr, &gid);
+> -	ib_addr_set_pkey(&id_priv->id.route.addr.dev_addr, pkey);
+
+[Severity: Low]
+Can skipping ib_addr_set_pkey() leave a stale P_Key in
+dev_addr.broadcast[8..9]?
+
+If a caller first invokes rdma_bind_addr() with an AF_IB address carrying
+a non-zero sib_pkey, cma_translate_ib() writes it into dev_addr before
+cma_acquire_dev_by_src_ip() fails and returns the cm_id to RDMA_CM_IDLE
+without clearing dev_addr.
+
+A later loopback rdma_resolve_addr() on an iWARP device then leaves those
+stale bytes intact, and ucma_query_device_addr() unconditionally reads
+ib_addr_get_pkey() into resp->pkey for RDMA_USER_CM_QUERY_ADDR and
+RDMA_USER_CM_QUERY_GID.
+
+Initializing pkey to 0 and calling ib_addr_set_pkey() unconditionally
+would clear any stale value.  Because ucma_query_device_addr() reads this
+field regardless of transport, the commit message claim that iWARP paths
+never read it is also inaccurate.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/5BBAE24F232BD8A2+20=
+261228154034.1072694-1-peiyang_he@smail.nju.edu.cn?part=3D1
