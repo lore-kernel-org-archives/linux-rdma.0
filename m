@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798493463;
-	b=z05fYS/+JKscVa53hRq0eXKMoO66wEkB90qZdaljmyWZVxgTpKJLlrAmdjuHX75iVYNP
-	 6Hg0Si2Xicgqprjykni+xWd3c1Qr5Z8YKErG/FaR6LVZRT/g6K5NZnSwjuYikU1INlzJu
-	 JXcpEDaxfkxLZPkbPYvGGN26exBworLIdeVprAhDLPAp8Y+kDr35vceXz+LHrRo77iSIk
-	 kqIiWpWwhrt3kLl8F6MFOB91ya19fqtfjYc53Cb6PhaxzhcXhrTC90SgYR8t8OskdxbTb
-	 cdb9pakgKeHE9GbTxkJpAvhqH17TA5PNfEBf6NlSPfIAxJgM2bIh9OKSe6I5cNCTD4w==
+	t=1798493875;
+	b=HVmTZzGZ7l/D6py11bKbi67iZplWYSGXzycAf/x10TLLZlB0h4dEHe3CrkAyaguLTb5T
+	 eFwyD5yiG1jKtkx1upp40pXCcDP/dTS0k61xkoTb+riGb083ttdotEQAi5uQqOHZEqSgi
+	 5UPyND6dGDxiQS5jz/YZJ2KaFt/EJk+o7U3sXaB1rF2WelYNspLcBeaCYy0OpXImrL7oW
+	 gRm053DALNUpP4wMRUj9vOePrj62T9CZR83C6d0Y9Dmmg7TmCj7cgN2/0S1RGgaFupxFc
+	 GqHg+vdn0Wpnp0778cpcRHRI0TxajCe6U5CEeqMGhXIQuhBE8pVXuYH0BX+4oFQX64Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798493463;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WLc5ZMxRUPoX0+ADmsv8r/aSXn2PgfNaVCRdR5LFDb0=;
-	b=erDhD2FpU7vEyYUkcgLrehbkqIwS0jUpRaK9pOqHg/dIH6UeWuaI2LcWqjOy1GSNZMWJ
-	 8KoF2T1K5pWYYc8wp8v0HXPe4sPLYIoG22+/6C5mUciaO4d+FWha+Z7L3iVQmfumqdJjD
-	 x4rEyDQE+eMV0kyco1bV5TEdW5K4ZnaVvyj6ZI8GfUtIqDnkrFH1kUYPNGg1nARurYMBa
-	 bAFBRaFVCznKwMqOQu4D+1wIK05mUfcRP27rtftzLxs0yCby2tCdimJJdzNu3hpl33nLe
-	 czQXeQY8QgYlh+nKNEtuK7E7KtB3B9+PLu7qhIG6roflIz8Uor4avkd6Dj88pg16Rbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798493875;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dV/vRCIG4PTAotxu0ntHB9OSGnc4cu6kg4uTxZr3FGY=;
+	b=Rra2RewEhFiITKlF8L3MpC8L54LfYHqCWcJDnVEMUvAk7IxqpVlQk0SLtfL1LnViA/aT
+	 23GFe2t90o2U300L9WwT8IDErtwQDs/mOzBId2MtmvjkGQ8JyoIHB7WkJb9QZitLyemjY
+	 qcQiKA2bNiDLXieKRCJ4IS1STTTSm39R4jeeGl3XkzXre2YWVgRphQooqBXoJIrzJ5A7P
+	 5pSuYA0LDjbi/Q5rM+HhMCLBWx/lYqiyutAxmUqZvZ1+ybMbAkFvV5kqZ8GKg19Z/WS+B
+	 lQmts2INhzDc002gMWRENmmI5cLlRLlnvsX227Gc1p9GK6iQ0X8UAbAOFNCFdT1K9zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ipt1IL7y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nlk0zuHj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD52606A31F
-	for <linux-rdma@vger.kernel.org>; Mon, 28 Dec 2026 21:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8099F606A31F
+	for <linux-rdma@vger.kernel.org>; Mon, 28 Dec 2026 21:37:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ipt1IL7y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 128991F000D9;
-	Mon, 28 Dec 2026 21:31:03 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nlk0zuHj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F24961F000DA;
+	Mon, 28 Dec 2026 21:37:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798493463;
-	bh=WLc5ZMxRUPoX0+ADmsv8r/aSXn2PgfNaVCRdR5LFDb0=;
-	h=From:To:Cc:Subject:Date;
-	b=Ipt1IL7yFpgG2lcLw0TKuNJ9SH2Rdnj+4TxpYSVOXWMgtUfF9L/fTibuQ7oqltyaA
-	 fMJuy39w/IPtdAhVap3F8mfAuBAoOXM09jfHdgLVIq7yVptKJ065n4NEEeHkFulBhk
-	 o5eljnmO8e2mhPJ+CFFgsiINNmkYRleGn9HGDSFr1XM4vligrkTvfvIgttXuRGlHkv
-	 k3uvlXlJpIAcIJZK1NpImUt14C6jAem3CtK4SxD5Oaa3SQ56E8CmAm87g+cfzylRjP
-	 HyXC18FqL742GZbqd3FNbr3mDBo7n4oL4+8Y2N3B8vQlOkEFZo8j9WSIwpHAmGD8s1
-	 QYlGh951po8ZQ==
-From: Jakub Kicinski <kuba@kernel.org>
-To: leon@kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	jgg@ziepe.ca,
-	yishaih@nvidia.com,
-	linux-rdma@vger.kernel.org
-Subject: [PATCH] RDMA/mlx5: Use the default P_Key on raw Ethernet ports
-Date: Mon, 28 Dec 2026 13:31:01 -0800
-Message-ID: <20261228213101.1755690-1-kuba@kernel.org>
-X-Mailer: git-send-email 2.98.0
+	s=k20260515; t=1798493875;
+	bh=dV/vRCIG4PTAotxu0ntHB9OSGnc4cu6kg4uTxZr3FGY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Nlk0zuHjfwGrphI23a0p8sALgsMVR9dNr8FOpHSvynXLfNuKIXMsapzDF/iM+qlhQ
+	 x091LprVZL04bsGxIiT51w2LcL9Ruz8UdWDr+Z1q06ux9fnkNOi+vterVgIBFY3aRf
+	 dh5h4vasCrSpYQmbi36NUrrRssy+EIlGtVqT7fhxem+h6wEE1lukD6CRyGRllqkGmh
+	 wC7xZCMtguh7Gf79vwWZkJFM6oxHI/x0jiaPiZ0+hZzbZk8BKINx7naxd0JV6XDhfa
+	 Ct1ySU4MbbxhddLOauzZ2zz/VtAdDZ7aWR+DdO8gyj2XlErIKeu9lVnAtmMOsibLNX
+	 1xmz+rul9OMwQ==
+Message-ID: <sashiko-outbox-290898@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] RDMA/mlx5: Use the default P_Key on raw Ethernet ports
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jakub Kicinski" <kuba@kernel.org>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261228213101.1755690-1-kuba@kernel.org>
+References: <20261228213101.1755690-1-kuba@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,63 +59,63 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 28 Dec 2026 21:37:54 +0000
 
-The raw Ethernet profile, used when RoCE is disabled and for the uplink
-representor, installs mlx5_ib_dev_port_rep_ops to report the default
-P_Key without asking the firmware. That op never takes effect.
-The CAPS stage installs mlx5_ib_dev_ops, with mlx5_ib_query_pkey(),
-before the NON_DEFAULT_CB stage runs, and ib_set_device_ops() does not
-override ops which are already set. So the P_Key cache setup in
-ib_register_device() still sends QUERY_HCA_VPORT_PKEY.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] RDMA/mlx5: Fixes trailer cites unmasking commit instead of
+  d6fd59e14ed2
+--
 
-Firmware without RDMA support rejects that command, so the device fails
-to register:
+commit 9c94b0751d083ad3dca4b431e173fb98e6080ef7
+Author: Jakub Kicinski <kuba@kernel.org>
 
-  mlx5_core 0000:5e:00.0: mlx5_cmd_out_err:825:(pid 1139): QUERY_HCA_VPORT_PKEY(0x765) op_mod(0x0) failed, status bad operation(0x2), syndrome (0x3590f5), err(-22)
-  infiniband mlx5_0: ib_query_pkey failed (-22) for index 0
-  infiniband mlx5_0: Couldn't set up InfiniBand P_Key/GID cache
-  mlx5_ib.rdma mlx5_core.rdma.0: probe with driver mlx5_ib.rdma failed with error -22
+> RDMA/mlx5: Use the default P_Key on raw Ethernet ports
+>
+> The raw Ethernet profile, used when RoCE is disabled and for the uplink
+> representor, installs mlx5_ib_dev_port_rep_ops to report the default
+> P_Key without asking the firmware. That op never takes effect.
+> The CAPS stage installs mlx5_ib_dev_ops, with mlx5_ib_query_pkey(),
+> before the NON_DEFAULT_CB stage runs, and ib_set_device_ops() does not
+> override ops which are already set. So the P_Key cache setup in
+> ib_register_device() still sends QUERY_HCA_VPORT_PKEY.
+>
+> Firmware without RDMA support rejects that command, so the device fails
+> to register:
+>
+>   mlx5_core 0000:5e:00.0: mlx5_cmd_out_err:825:(pid 1139): QUERY_HCA_VPOR=
+T_PKEY(0x765) op_mod(0x0) failed, status bad operation(0x2), syndrome (0x35=
+90f5), err(-22)
+>   infiniband mlx5_0: ib_query_pkey failed (-22) for index 0
+>   infiniband mlx5_0: Couldn't set up InfiniBand P_Key/GID cache
+>   mlx5_ib.rdma mlx5_core.rdma.0: probe with driver mlx5_ib.rdma failed wi=
+th error -22
+>
+> Until commit 4354ab7a85d1 ("RDMA/mlx5: Fix mlx5_ib_dev_res_init()
+> failure when XRC cap is absent") such devices failed the probe earlier,
+> in the device resources stage. Since then machines with RoCE disabled
+> print the sequence of errors on each boot.
+>
+> Move .query_pkey to the per-profile port ops, so that each profile
+> gets the op it asks for.
+>
+> Fixes: 4354ab7a85d1 ("RDMA/mlx5: Fix mlx5_ib_dev_res_init() failure when =
+XRC cap is absent")
+> Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 
-Until commit 4354ab7a85d1 ("RDMA/mlx5: Fix mlx5_ib_dev_res_init()
-failure when XRC cap is absent") such devices failed the probe earlier,
-in the device resources stage. Since then machines with RoCE disabled
-print the sequence of errors on each boot.
+[Severity: Low]
+Should the Fixes tag point to d6fd59e14ed2 ("IB/mlx5: Support default
+partition key for representor port") instead of 4354ab7a85d1 ("RDMA/mlx5:
+Fix mlx5_ib_dev_res_init() failure when XRC cap is absent")?
 
-Move .query_pkey to the per-profile port ops, so that each profile
-gets the op it asks for.
+The XRC fix only unmasked this failure on XRC-less devices by letting probe
+proceed past mlx5_ib_dev_res_init(), whereas the shadowed .query_pkey in
+mlx5_ib_dev_port_rep_ops was introduced by the earlier commit.  Citing it
+also allows stable backports to kernels without the XRC change:
 
-Fixes: 4354ab7a85d1 ("RDMA/mlx5: Fix mlx5_ib_dev_res_init() failure when XRC cap is absent")
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
----
-CC: leon@kernel.org
-CC: jgg@ziepe.ca
-CC: yishaih@nvidia.com
-CC: linux-rdma@vger.kernel.org
----
- drivers/infiniband/hw/mlx5/main.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  Fixes: d6fd59e14ed2 ("IB/mlx5: Support default partition key for represen=
+tor port")
 
-diff --git a/drivers/infiniband/hw/mlx5/main.c b/drivers/infiniband/hw/mlx5/main.c
-index 85ff5da00b26..b84eccf781b9 100644
---- a/drivers/infiniband/hw/mlx5/main.c
-+++ b/drivers/infiniband/hw/mlx5/main.c
-@@ -4693,7 +4693,6 @@ static const struct ib_device_ops mlx5_ib_dev_ops = {
- 	.query_ah = mlx5_ib_query_ah,
- 	.query_device = mlx5_ib_query_device,
- 	.query_gid = mlx5_ib_query_gid,
--	.query_pkey = mlx5_ib_query_pkey,
- 	.query_port_speed = mlx5_ib_query_port_speed,
- 	.query_qp = mlx5_ib_query_qp,
- 	.query_srq = mlx5_ib_query_srq,
-@@ -4911,6 +4910,7 @@ static int mlx5_ib_stage_caps_init(struct mlx5_ib_dev *dev)
- static const struct ib_device_ops mlx5_ib_dev_port_ops = {
- 	.get_port_immutable = mlx5_port_immutable,
- 	.query_port = mlx5_ib_query_port,
-+	.query_pkey = mlx5_ib_query_pkey,
- };
- 
- static int mlx5_ib_stage_non_default_cb(struct mlx5_ib_dev *dev)
--- 
-2.98.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228213101.1755=
+690-1-kuba@kernel.org?part=3D1
