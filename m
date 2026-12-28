@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798494780;
-	b=mgKqSBvqA830QkzdXdvZd+QH2TTd3yf6/IDL0vixOmnf9cWr++w5moodPeVvsaXU16nU
-	 pSBoQpZpHIwv0OyhcNq0L0oZ0xRALFLU/J1A+b0WvwRuYjfeNnJ7PQR0MOVRZYRftSV1o
-	 VDUl2YTaJtxJhOTivaa0lsFKBWtpBk7ePt17bb/RBV9ppzFQunh0REILWoY/0Ua4jrts8
-	 OKYj4vBueKsJX5cch4+8W1hO/Oi31+MRDOX+OsvqGez6uLqLnb6EDT5vj6LL6vqJI0C1t
-	 Vnd9StyUmWt0Ygb2pxZqJJaE3X9dpBv2l2IKyQ0VU++OlbVjAaUrw/16pmPCOVSv1Ew==
+	t=1798500006;
+	b=ejr7LaqPr1G5u4SshSARndnFgXMii62luZDqI/RZgtqYpN3dtim+HcNxr3EFoOBUXtIc
+	 GDxMJH2wnNcneUg+NjMT8QloSu3JIPUTtZ/JmgzaMCkBa9DYHkYLsbV3La1L0lpNNyYbs
+	 iutYJ04MUE5SD8TBhSeG2qXkN4Vwa1B1RDYPHYpN5j3dSBwRtNffVfLz9N3pgIe4D1Avc
+	 H7H9ECN6+ekDDo7k3j8N04pPaiuRlL0jHF3yeiMJoMuVCgsR0ZosLcUcPkwEsyDujPnzq
+	 cvwwl009hZA/6u0OhVT8cDCsARFeCmqHy/Obhqcy2/Pdxc6q2DCOht6bYoao1qU5ouw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798494780;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=x7A5ijPcz3GiXbCYaCP2okpbUfWtMyGk7pL14FUV7rQ=;
-	b=gMb+oS/hHHsPob+i9QHAz3mywCBhmodTkbzQvwWGJPHK4IuWgeFuPHCPBIcuX7gA4YKJ
-	 /8N2gEKKWQPzlM7NBb4fnV8J/nQ6kwo7IIcLz6bI8h3/wEqSkX8riSkGodZiwDec7jFYs
-	 /K9iB/t5zT5s0SVyj/imsvf5utYqtKjK3szzHfuVuJc3411zFXAfV8PopXVelTb6pq6V7
-	 ebNxWrstyO7mbXyLkm5Fs+CpXqvVcnEq2IGkDZCp7P3D5diCcPa9aNaVSVnJuLlHzHR7G
-	 ILV3FAzbClWGeTjNGKVT4JpKHxcfPR32jMtbsQeLMtUKySesxFsSP2+zHGW71Fr6NiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500006;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=EoF3gYRHxHgg2jAQvdJfno4r2rKHLUN6/wnNG1P02cg=;
+	b=Gp19ODUWTas0aNC12xZAQc80AcvuDEgicu72RtyLIeQOnppOLA6UuGM9iUCTEvkEoTPl
+	 DaYyoRhdyWb7kDppPt/yJsHnd2jbccopKKG6sg4sphJb/1LDSI0P5gvxqmCuvt05wXb5t
+	 Ch2O12ep59r7tIfYVChlgZshHOOBZCz/OV12EtU0hwHVZ+m3doEuJ6YoMsiKXmEX1jDjL
+	 aKGuNS/Sez16BfuHnhk7MYI+3Oftn+fa1DYju81/Loy8gvXyYat69vmflyVXqNTXgONcf
+	 PFTlPXHWiJ27Vht8b/Bh1z6gDvMMbZUXYOHxJAWptzQTy9sXelf/p3/o6qFLwa4CTRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDlap5Vx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmoEGysq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B265606A31F;
-	Mon, 28 Dec 2026 21:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFB0606A31F;
+	Mon, 28 Dec 2026 23:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDlap5Vx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CFC1F000D9;
-	Mon, 28 Dec 2026 21:52:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmoEGysq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83DD31F000D9;
+	Mon, 28 Dec 2026 23:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798494779;
-	bh=x7A5ijPcz3GiXbCYaCP2okpbUfWtMyGk7pL14FUV7rQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lDlap5Vxa154f0wvm++5ExVKR/3NUfhxC5nLDRovD3lIGYXl+9i2idRvipTtai7xF
-	 hoJ1Z6YEh5iZKIovH2PHaHTCfgPguj2MZUgjG4wBY4sD4M5ljfevcauhSJfpyD0BDs
-	 m3vZXeQmj2JxotQr5J2HPdpscqDxjd86dYdHYc1ukPC6GNm6qHeiY8RYkr1IkwKK/9
-	 ZKGI7M3R2YOH/OEqhvx1pv1M6v3WgIq+XABno9ei5OHkX/Pll6oRP1X7FUVbMi/Bam
-	 fSb5EsGETaXm0O/iDmup1YPMlpxscQ1DzwrMdjLUGELjA0ljriKPkPLua4LgUxswto
-	 g/x8Xuz0BZdNg==
-Date: Mon, 28 Dec 2026 13:52:58 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH] RDMA/mlx5: Use the default P_Key on raw Ethernet ports
-Message-ID: <20261228135258.798ae734@kernel.org>
-In-Reply-To: <sashiko-outbox-290898@kernel.org>
-References: <20261228213101.1755690-1-kuba@kernel.org>
-	<sashiko-outbox-290898@kernel.org>
+	s=k20260515; t=1798500006;
+	bh=EoF3gYRHxHgg2jAQvdJfno4r2rKHLUN6/wnNG1P02cg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=LmoEGysqfxX+nxbGOAuRjTZPeBcs77NuQNBW4w4+A/yRxTP07fKu57V8XWcO/oyO8
+	 nLTvIvQb0YKa4No6vNR6K5BDemeMdkOZ6An5MKJo/Xrp1Hg7Fxiwl8eiyQrTOIprkC
+	 0+RBGOSFPnJkOShh4MSko1xDW/yMi8aoEEXMKkNpYpjKjkz1IPkTQOuTWXJwecHjvb
+	 E3V6Yo9dJr0T+xA63E2NCNCh1OmbJ7kZ4nkbF3spUYY7pZc6eEICpts+tHeM3UWr33
+	 pjWcSSf+fzAg7qCO5HvxnK0P0egntDiZaM687t15IPuETKaVBXhHLChfjk6whG1INy
+	 8a13eLJ5dB96g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79BFE393106A;
+	Mon, 28 Dec 2026 23:20:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,18 +53,46 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net/mlx5e: Fix unbalanced fmsg binary nest on dump
+ create
+ error
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179850000530.2058907.10013283705389434443.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 23:20:05 +0000
+References: <20261221235657.1021300-1-bailuyao1997@gmail.com>
+In-Reply-To: <20261221235657.1021300-1-bailuyao1997@gmail.com>
+To: Luyao Bai <bailuyao1997@gmail.com>
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, michaelgur@nvidia.com, horms@kernel.org,
+ shayd@nvidia.com, jiri@resnulli.us, jbrandeb@kernel.org,
+ przemyslaw.kitszel@intel.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
 
-On Mon, 28 Dec 2026 21:37:54 +0000 sashiko-bot@kernel.org wrote:
-> > Fixes: 4354ab7a85d1 ("RDMA/mlx5: Fix mlx5_ib_dev_res_init() failure when XRC cap is absent")
-> > Signed-off-by: Jakub Kicinski <kuba@kernel.org>  
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Mon, 21 Dec 2026 23:56:57 +0000 you wrote:
+> mlx5e_health_rsc_fmsg_dump() starts a binary pair nest with
+> devlink_fmsg_binary_pair_nest_start() and then creates the resource
+> dump command. If mlx5_rsc_dump_cmd_create() fails, with -EOPNOTSUPP
+> when the resource dump menu of the firmware does not list the requested
+> segment type or with -ENOMEM, the code jumps to free_page and skips
+> devlink_fmsg_binary_pair_nest_end().
 > 
-> [Severity: Low]
-> Should the Fixes tag point to d6fd59e14ed2 ("IB/mlx5: Support default
-> partition key for representor port") instead of 4354ab7a85d1 ("RDMA/mlx5:
-> Fix mlx5_ib_dev_res_init() failure when XRC cap is absent")?
+> [...]
 
-Don't think so. The Fixes tag should point to the commit which caused 
-the regression. The regression is the false positive error and it
-started when 4354ab7a85d1 hit stable.
+Here is the summary with links:
+  - [net] net/mlx5e: Fix unbalanced fmsg binary nest on dump create error
+    https://git.kernel.org/netdev/net/c/48e16472a3ed
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
