@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544473;
-	b=OKunp5Q6qv4ynYEmJS4CoSKse16mahWr7J+QGfJl1A0jp41Bg7xskcFGdStrsfUdPhJL
-	 qa1akDF7NRZwcDV98n7n/HMljKseZxa8XQGjDNE8+yECjw+MWzVq8ZG0cGLrOStyig9b/
-	 jlqSX1H5tR68Zqnk55GixgnC+674XS9q2EcenNBJZIRcMJb3fEGWAuRYTanOu0/WahJG3
-	 xE1uHoDy53+vY2+igKCJZJiiwqXFiT6sHBgTmG7BTsaS7g0xxQYGEPkAyBsgzjK36pVAi
-	 QGBIU8izyhee0J5yf7dwfcaMbjZT1AWOezoZCng5Wxpq/6B8a3+jw30iUK2NkheLVoA==
+	t=1798545177;
+	b=q+QceH0rHUVu8ROiSoxridX3nIzD39fIKks9/dUnLFxzLVQa3MPLE2HfK4kAcHcOYGEC
+	 UBmQk7uzN0Qu5mDphYMqGn5YwPu5VZ3YzAeDBcggC49V8nKBAtWyd7vS61/eugY1BDeMC
+	 h6uwL+cOKkUu6FIuqxlULOm1B9T95LG8fqhSxgrWnmO80yUgV+vyXXcUUMMxQZzhr2TJM
+	 L0OVslytjHmN6wzNDH0rMEprgRZdt6v+eKVsexrSduV8oZMSNOdG8t99kXGrIRi+Pa3xs
+	 2OisLgkqdnYQwhKsNNCQMBFCmMUL5oBnvdR66TzJr5fbaMXyMGB7c5x+Cp+YdjFziYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544473;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D4yW7+sztAwZmRHR7w1RIVD/cDZ0RxP2Sft2v3dDVUQ=;
-	b=21UhNFtEbmNxig/oaGjtEfWFwdzVHUH37LXk+ReGq+T4T4eDQERP46E2xAIpNHwWr4Ja
-	 lBlB+YDKeadLaZXIVQUttTG4vVk/VhlPIGgMEYak8viQSHxlAbSJH4rOcNoY5eI3+WU6/
-	 VkSUsLuuiQbXlXW4ZmX4Cs+ffid4k56xuFNs7qxv1be2pzCAIbaOCnTANqmf0760+U+cb
-	 J2MsASAdA21n9djP9TUcQsS2MvzE/5nxxE9RpzZ1V0U7Jga2mepOEeskvXeA9vVFC98QX
-	 gi7kIcJyHN4MR93Ck1xIx42Smzrc3KSbbrCyB69RaVI2QaKFrP6K4wC1SxtIAoRJRZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545177;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ffW/bi4QvO1CWdUEurcufcZq+GdKS7F0lEjh+KEh2fQ=;
+	b=1BR7m9Ru0cg4l5kmx7Qwk64ynNKRUdGoP2oYTTL95OMx636EourRHL5IN4dDDFUez/9F
+	 5lBYgJktNh2DxGBbXE8rgYK3ul2NehBaAC2OeHF/98BcsK2puIXqTX3NIvj8ulrEMje/s
+	 wl0ohYdplJWFmZKmfFVy8rDKWs4xIAR11IgYp5vUYnSKuobnaY5ftKhEUsyowO5t7AsPe
+	 F+Ih7rMHl4AE94/pcebjWG/w5HFqcabfsYwb+NEDJRaI4e+rliIiRzll8jbwKjUB+0q4w
+	 lv2b0Wx1oXShgedaVVmcekXNJ0SO1AhnCy/a/IkOKkeMQqkEd2Brutk2R53/mcrQ2EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Baieh1DO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpoHtESr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7F0606A31F
-	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 11:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEAF606A31F;
+	Tue, 29 Dec 2026 11:52:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Baieh1DO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC5091F000DB;
-	Tue, 29 Dec 2026 11:41:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpoHtESr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C7611F000DC;
+	Tue, 29 Dec 2026 11:52:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544473;
-	bh=D4yW7+sztAwZmRHR7w1RIVD/cDZ0RxP2Sft2v3dDVUQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Baieh1DOrNQOYmaZKNaPXRIs2xdEz2366FMfI0cDi6UNvovmueg4HzoYU+EaCcc/i
-	 kY6GUmiz/QZ5mEv6gAeB1QWs4KkmUEzFPkkjIUdziKBnWbrFjRz3fx7qFi6oL38liM
-	 Do4zxtXet31cbKK3e/Yu8yXOaDSV7DTsd1k3lMaAWmmcv7TeefocsDyqQab321rtlt
-	 dhwT6kx89Go2YBb/cUGA11WrZAvVwI4xSc0d9uWOIxT2HMyrTs/OaPICA4hD2GC7Yc
-	 KeA6Q02r5wu6R8z/nkuzcZSlw602PcceDDKg8EYxQswuaHNc703WCVr/VrP5gsPDrF
-	 NWaNBrWpL8c8g==
-Message-ID: <sashiko-outbox-291434@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] RDMA/ionic: Reject polling of user CQs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Shao" <shawnq1@163.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261229113145.3637415-2-shawnq1@163.com>
-References: <20261229113145.3637415-2-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798545177;
+	bh=ffW/bi4QvO1CWdUEurcufcZq+GdKS7F0lEjh+KEh2fQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bpoHtESrQxG6Jcq4F/RkYkjXCjrG+bQe6sL2UUY6K5dTZ+MT3+M8LK4O2CBu/FVln
+	 wGK6JpZ94GlA36LxAu9/Y9mnC3I57aW5stE0MAbSxC8wW9gNzVp/9MWRqDXDSg1DBn
+	 BD3LDVQhH7ttpn6Y7Efw9esuze9HDzuULP4wZyJoFvh6Xx5n2WUJP6JUK6TmOjC5ho
+	 dKkISOk0GBkju64guRECGflVE8gToHaz6Q0nwW7WawH6cjSU5QD3j+MoUhiVVjMor3
+	 J7Hag+3+Nl994TYkcm+ITprdQlJfGLJiodKTBu5NMaCi+AcO4OM5uh2StdOuNsCpbN
+	 Rqh3IVDhAfkfA==
+Subject: Re: [PATCH net V2 1/2] net/mlx5e: kTLS, Hold a dropped skb until its
+ posted WQEs complete
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, borisp@nvidia.com, dtatulea@nvidia.com,
+ eranbe@mellanox.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, rjethwani@everpuredata.com,
+ saeedm@mellanox.com, saeedm@nvidia.com, shshitrit@nvidia.com,
+ tariqt@mellanox.com, witu@nvidia.com
+Date: Tue, 29 Dec 2026 11:52:55 +0000
+Message-ID: <179854517582.2435140.7349771853284495121@kernel.org>
+In-Reply-To: <20261228113918.1124862-2-tariqt@nvidia.com>
+References: <20261228113918.1124862-2-tariqt@nvidia.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,65 +67,202 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 11:41:12 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] RDMA/ionic: commit message and Fixes tag claim unreachable
-  uverbs POLL_CQ oops
+issue(s) to consider.
+
+Critical: 0 · High: 1 (2) · Medium: 0 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete: a kTLS skb dropped by the MACsec or IPsec
+  TX handler is still freed while its kTLS WQEs are pending.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the drop paths
+  it modifies leave the kTLS sequence tracking out of step with the…
+- [High] This problem wasn't introduced by this patch, but kTLS parameter
+  WQEs flushed by an SQ error are treated as if they had executed.
+
 --
 
-commit 17b42ef2ed2261f956046f73ee4fcbd1aec3d5ec
-Author: Shawn Shao <shawnq1@163.com>
+net/mlx5e: kTLS, Hold a dropped skb until its posted WQEs complete
 
-> RDMA/ionic: Reject polling of user CQs
->
-> Ionic user CQs use a userspace completion ring and leave cq->q.ptr NULL. =
-The
-> legacy uverbs POLL_CQ handler still dispatches to ionic_poll_cq(), which
-> reaches ionic_next_cqe() and dereferences that pointer. Polling a user CQ
-> through this command triggers a kernel NULL dereference and oops. Systems
-> configured to panic on oops can be brought down.
->
-> Return -EOPNOTSUPP before accessing the ring when it has no kernel mappin=
-g.
-> Kernel-created CQs continue through the existing polling path.
->
-> Fixes: b83c62055b6f ("RDMA/ionic: Register device ops for datapath")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+This commit keeps a dropped kTLS skb attached to a NOP posted after its
+parameter and DUMP WQEs, and frees it when the NOP completes. This is meant
+to keep the socket, and with it the TIS and DEK, alive until those WQEs have
+executed.
 
-> diff --git a/drivers/infiniband/hw/ionic/ionic_datapath.c b/drivers/infin=
-iband/hw/ionic/ionic_datapath.c
-> index 75f82c21cc037..4f23d9c59de06 100644
-> --- a/drivers/infiniband/hw/ionic/ionic_datapath.c
-> +++ b/drivers/infiniband/hw/ionic/ionic_datapath.c
-> @@ -481,6 +481,10 @@ static int ionic_poll_vcq_cq(struct ionic_ibdev *dev,
->  	if (nwc < 1)
->  		return 0;
-> =20
-> +	/* User CQs are not mapped into the kernel. */
-> +	if (!cq->q.ptr)
-> +		return -EOPNOTSUPP;
+Link: https://lore.kernel.org/netdev/20261022181751.1349984-1-rjethwani@purestorage.com/
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+> index bf433401ee6cb..502fde064dbc9 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+> @@ -369,6 +369,21 @@ static void mlx5e_tx_flush(struct mlx5e_txqsq *sq)
+>  	mlx5e_notify_hw(&sq->wq, sq->pc, sq->uar_map, &wqe->ctrl);
+>  }
+>  
+> +static void mlx5e_tx_drop(struct mlx5e_txqsq *sq, struct sk_buff *skb)
+> +{
+> +	sq->stats->dropped++;
 > +
->  	spin_lock_irqsave(&cq->lock, irqflags);
-> =20
->  	/* poll already indicated work completions for send queue */
+> +	if (IS_ENABLED(CONFIG_MLX5_EN_TLS) &&
+> +	    tls_is_skb_tx_device_offloaded(skb)) {
+> +		/* kTLS WQEs may have been posted for the skb. */
+> +		mlx5e_ktls_tx_hold_skb(sq, skb);
 
-[Severity: Medium]
-Can legacy uverbs POLL_CQ actually reach ionic_poll_cq() on a user CQ?
+[Severity: High]
+Do the MACsec and IPsec TX drops need the same hold?
 
-_ib_alloc_device() omits IB_USER_VERBS_CMD_POLL_CQ from uverbs_cmd_mask,
-and ionic never sets it.  uapi_finalize_disable() drops disabled write
-commands and uapi_finalize() routes them to ib_uverbs_notsupp(), returning
--EOPNOTSUPP before ib_uverbs_poll_cq() or ionic_poll_cq() is ever called.
+mlx5e_accel_tx_begin() in en_accel/en_accel.h runs the kTLS handler first.
+That handler can post SET_STATIC_PARAMS, SET_PROGRESS_PARAMS and DUMP WQEs
+and return true. The same skb then goes to the other handlers, which free it
+directly on failure:
 
-Kernel-created CQs always allocate a non-NULL cq->q.ptr in
-ionic_create_cq_common(), so the claimed NULL pointer dereference is
-unreachable and this check is dead code on the polling path.
+en_accel/macsec.c:mlx5e_macsec_handle_tx_skb() {
+	...
+	if (!fs_id)
+		goto err_out;
+	...
+err_out:
+	dev_kfree_skb_any(skb);
+	return false;
+}
 
-Carrying Fixes: b83c62055b6f ("RDMA/ionic: Register device ops for
-datapath") also queues a non-bug change for automated stable backporting.
+en_accel/ipsec_rxtx.c:mlx5e_ipsec_handle_tx_skb() {
+	...
+drop:
+	kfree_skb(skb);
+	return false;
+}
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229113145.3637=
-415-2-shawnq1@163.com?part=3D1
+mlx5e_xmit() then only calls mlx5e_tx_flush(), which posts a NOP with no skb
+attached.
+
+One way to get there seems to be a kTLS socket offloaded on the mlx5 netdev
+whose route later moves to an offloaded MACsec device on top of it. If the
+SCI has no fs_id, for example because the TX SA is missing or inactive, the
+skb is freed right after its kTLS WQEs were posted.
+
+If that skb held the last reference to the socket, can mlx5e_ktls_del_tx()
+then destroy the DEK and push the TIS back to the pool while those WQEs are
+still pending? That looks like the case the commit message describes:
+
+    freeing it can let the socket go while those WQEs are pending, so the
+    TIS can be reused, or the DEK destroyed, before they execute.
+
+The later commit in this series, "net/mlx5e: kTLS, Resync TX fully after its
+WQEs were lost", doesn't change these handlers or mlx5e_accel_tx_begin().
+These drops would therefore also miss the new resync mark, although
+expected_seq was already advanced past the dropped skb.
+
+Could the later handlers report failure without freeing the skb, and have the
+caller drop it through mlx5e_tx_drop()?
+
+> +	} else {
+> +		dev_kfree_skb_any(skb);
+> +	}
+> +
+> +	mlx5e_tx_flush(sq);
+> +}
+> +
+
+[ ... ]
+
+> @@ -471,9 +486,7 @@ mlx5e_sq_xmit_wqe(struct mlx5e_txqsq *sq, struct sk_buff *skb,
+>  	return;
+>  
+>  err_drop:
+> -	stats->dropped++;
+> -	dev_kfree_skb_any(skb);
+> -	mlx5e_tx_flush(sq);
+> +	mlx5e_tx_drop(sq, skb);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can this drop leave the kTLS
+sequence tracking out of step with the TIS state in the device?
+
+mlx5e_ktls_handle_tx_skb() in en_accel/ktls_tx.c advances the expected
+sequence before the SEND is known to be posted:
+
+	priv_tx->expected_seq = seq + datalen;
+
+If the SEND DMA mapping then fails in mlx5e_sq_xmit_wqe() or
+mlx5e_sq_xmit_mpwqe(), only NOPs are posted and the TIS never consumes those
+bytes. The next skb matches expected_seq and is sent without a resync.
+
+A similar case exists in mlx5e_ktls_tx_handle_ooo():
+
+	tx_post_resync_params(sq, priv_tx, info.rcd_sn);
+	...
+			if (tx_post_resync_dump(sq, f, priv_tx->tisn)) {
+				page_ref_add(skb_frag_page(f), n - 1);
+				goto err_out;
+			}
+
+If the DUMP mapping fails here, the posted params have already moved the TIS
+to an earlier record, while expected_seq keeps its old value. The next
+in-order skb is then not resynced either.
+
+In both cases, would the NIC encrypt from a stale record state and send TLS
+records that the peer cannot decrypt?
+
+These paths are fixed later in this series by "net/mlx5e: kTLS, Resync TX
+fully after its WQEs were lost".
+
+>  }
+
+[ ... ]
+
+> @@ -815,6 +826,12 @@ static int mlx5e_poll_tx_cqes(struct mlx5e_txqsq *sq, int napi_budget)
+>  			sqcc += wi->num_wqebbs;
+>  
+>  			if (likely(wi->skb)) {
+> +				if (unlikely(!wi->num_bytes)) {
+> +					/* Held by mlx5e_ktls_tx_hold_skb() */
+> +					dev_kfree_skb_any(wi->skb);
+> +					continue;
+> +				}
+> +
+
+[Severity: High]
+This is a pre-existing issue, but are kTLS parameter WQEs flushed by an SQ
+error treated here as if they had executed?
+
+mlx5e_poll_tx_cqes() retires the WQEs covered by an error CQE in the same way
+as successful ones, and only schedules SQ recovery afterwards.
+mlx5e_tx_reporter_err_cqe_recover() in en/reporter_tx.c then returns the SQ
+to ready without reprogramming or invalidating any kTLS context.
+
+By then mlx5e_ktls_tx_offload_test_and_clear_pending() has already cleared
+the pending flag at post time:
+
+	priv_tx->ctx_post_pending = false;
+
+So after recovery an in-order skb gets no params at all.
+
+A retransmission of the first record can also hit this check in
+tx_post_resync_params(), because the cached rec_seq still matches:
+
+	skip_static_post = !memcmp(rec_seq, &rn_be, rec_seq_sz);
+
+In that case only the progress params are posted.
+
+Can the TIS then be used without ever receiving the static params of this
+connection (DEK index, salt, initial record number)? Since TIS objects are
+recycled through the pool, it may still hold those of a previous connection.
+
+This is fixed later in this series by "net/mlx5e: kTLS, Resync TX fully after
+its WQEs were lost".
+
+>  				mlx5e_tx_wi_dma_unmap(sq, wi, &dma_fifo_cc);
+>  				mlx5e_consume_skb(sq, wi->skb, cqe, napi_budget);
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228113918.1124862-1-tariqt%40nvidia.com
