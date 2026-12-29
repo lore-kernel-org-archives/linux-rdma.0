@@ -1,64 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576362;
-	b=KcLBITIBclnYWV0CkAVajQpLpB70JV+cNbrUgWDXQZRoNpd08kZw1WfznyRC7g5n+fhK
-	 w5d7b/rjbJew0PuUor3pT43MtD54tMJYcL8wSlrAc8tJL7/xpnSXQ9rPylV4QPn/lO6mN
-	 nGqoN8GvUHkvB/sIgq38R4hRZhhOzggSu2GFE2s8cKK4szQOgoLszfNwFoJCiZleEee9N
-	 2cfWbaNXdsAmcfpl70Yiruw7qxX3yzLHxjQ/msjW3U2kO4r7mlh5pdiAv6tFWKaOkymhq
-	 9H7DtfHoCueSRs/sev++BNROTpAYr5c4IF5OYSllmfe2o66RiNY4b166jO0V/DfkU8g==
+	t=1798577409;
+	b=pbmTYqwYX03yMbuUEo7aL9y72g/Zm/ryW/OieBamwCss7GzzueXkFUA4SJ4jjNMYy1LY
+	 EmmGt+xiIh5FMS+A396ick8OBSbGhxMZg1Lc2rAzHW8VTOu76QP2TL3POiQeTjcZXmpve
+	 6mbIf5zSCyDQOaQCkeVlS7ATCFQeo6jK8Ev23pu4wvzjAgoPA4SKiE/R1rQaF+DqiZtIz
+	 zQUTwKCMEB2yGQO8mFhxG6wCkFF/U1Xt4wMOtdnXRLs2c8LkXKDpRda/rXVK1BonYe6oi
+	 XWl0ylR36aG8D4F3yU2V7f06zmTlZcS+G1euDTRTVfJ+BjC0mlfc4m9cj1Br39210kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576362;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=mj4T3m9N+w+eylbajq4wxU9XOF+fSjm3TA09w21Vk8Y=;
-	b=C7SBt/TB0v2YVMNS6kch4AYZnHqHLgV+eoc1NSGXcLNTmPng2zlmBtcwWrH8p77M5h4g
-	 zcdcg3HAt1Td6Qvh5pvYHsS78XMq8t6iTOUKpiYSFXovmJibabOSEr2S7bBu7hq3BUoio
-	 CtJA4xI/JFJBSt3zlYK48bKHQT+jfC0mJp/TpwLyDy+uXA/j23TxVcUXc2DYA6400ckzI
-	 R8O8xv7RyL72E2sCnN3M67uuu3c+fBJQtevMCQiwxj3xXgzJhxU/p0OeFl9zBSMxl7T2P
-	 jpRCiIBkCelpNZec83jO90MMBuNqJotfy3keAAn52yM8L83iv4sGq7o/iN2Q5nvOgLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798577409;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=iSre+4ahdNA5DP3ZooITJPNVeT2y3gtwu3O4vNVsUls=;
+	b=AYWRd5K6M3tVxgLCKT3cD22m/BlfvywOXJjts6Yq2e+H0t5VsM2Yg+J8Gan2BJUSEvwG
+	 +ughfb9IcTllKrucKtdwPDw080GJF1yFs/h+asfwhCFpqI3GMLjyrD3bZrbQZ5kDygu4G
+	 SIR/bNMXDbIcjhGveUTEuo8Bj7EjQMth1n/eAvc1doDFS6qc3KRIKBWpD1lpm1bANwvCT
+	 bp1cX4mnpeqxZbAlZ9hQ0Fw8rKbcbd5jY7jCE0zHhXKjWJzFe+Zq1HvTOekm3Sc7WVTJe
+	 7aHdyj5gZhiLB5dvQQQ+vNMfLE6hp5FHYqeUCQUOEITrnU/bC9FW/867Ql1F0/Rh6Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="U/inTfgS";
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B2DC606A31F;
-	Tue, 29 Dec 2026 20:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B2DC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBEjcy22;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36109606A686;
+	Tue, 29 Dec 2026 20:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=U/inTfgS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=mj4T3
-	m9N+w+eylbajq4wxU9XOF+fSjm3TA09w21Vk8Y=; b=U/inTfgS44mXn+4/LVN4p
-	B+zEnPlLcq9nFSvlsSdtdaJ78LOd2dYOeI1YeXwnbXT/kiH/CRUErdeCIALKI2GS
-	CN4jrHUkWUJtcB//Jyv19ON2siAy2mNamiuvNR4IeCjDlrBdS6qBJjizmbzvPCz4
-	gNauGowroPTptzbFcjEH3g=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQAXnLfeGDRrwzdYAA--.44809S2;
-	Wed, 30 Dec 2026 04:32:31 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Michael Chan <michael.chan@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
-	Selvin Thyparampil Xavier <selvin.xavier@broadcom.com>,
-	Vikas Gupta <vikas.gupta@broadcom.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] bnxt_en: avoid en_dev_lock and bnxt_re_mutex deadlock in ULP stop/start
-Date: Wed, 30 Dec 2026 04:32:29 +0800
-Message-ID: <20261229203229.96133-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBEjcy22
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C77271F000DB;
+	Tue, 29 Dec 2026 20:50:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798577408;
+	bh=iSre+4ahdNA5DP3ZooITJPNVeT2y3gtwu3O4vNVsUls=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=RBEjcy22jnJIriyPn9ejuuUpgcou4yj2yXjwIGhiwwB0ClE+J2e497g3HNunpY4uU
+	 QsY/icdh+sl2WxkLZidgmDcq2q15fQzK9phXGIwKUg2Fjzf9IcTD2WcKtLUI2VCXAJ
+	 irKQLOTARY3V10zBiDbSsAf/2bpVXSml6Sm4dd0i3D8pEpw5dTrdpkzHh0nVZUBBPH
+	 A4/K+M05KNwL48ibXsAz20hXbSDtmFpz65qlrZvm79Y4/tkWdE7QtqtLp1A03Ipktg
+	 1vAzGcj4Y2c+ecggUEM2bX+jMseEL2rIhOLSGcX4A/GrJM4o17DNuriT58T46JSJNe
+	 k/5c0N6EQCngQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D60380820F;
+	Tue, 29 Dec 2026 20:50:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -69,174 +54,60 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQAXnLfeGDRrwzdYAA--.44809S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3Xr48WFyUKFW3XrykWFWUtwb_yoW7ZFW8pa
-	yaqFW5KrW3tr4UXw4Dtr1xuF15Ww109w48Cr93JF98uay5ZryIvrykta9rGrWktr97AFWD
-	Kr4jqFW8CFyUWF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
-	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6F
-	1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
-	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7V
-	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42
-	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUyKFCUUUUU
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQYQCWszurdG6gACsl
+Subject: Re: [PATCH net-next v8 0/3] net: keep the TCP fixed-ID flags on the
+ header they describe
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179857740754.3055600.1532059384588519377.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 20:50:07 +0000
+References: <20261218102241.3268842-1-julius@bairaktaris.de>
+In-Reply-To: <20261218102241.3268842-1-julius@bairaktaris.de>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
+ ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
+ alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
+ tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me, nhudson@akamai.com,
+ mboone@akamai.com, ameryhung@gmail.com, izaiahsun@gmail.com,
+ zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
 
-bnxt_ulp_stop() and bnxt_ulp_start() hold edev->en_dev_lock across the
-auxiliary driver's .suspend() and .resume() callbacks (bnxt_re_suspend()
-and bnxt_re_resume()), which acquire bnxt_re_mutex and rtnl_lock.
+Hello:
 
-However, bnxt_re_probe() and bnxt_re_remove() run under
-device_lock(&adev->dev), acquire bnxt_re_mutex, and call
-bnxt_register_dev() / bnxt_unregister_dev(), which acquire
-netdev_lock(dev) and edev->en_dev_lock. Likewise, bnxt_aux_devices_del()
-establishes the hierarchy:
+This series was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-  bp->auxdev_lock -> device_lock(&adev->dev) -> bnxt_re_mutex ->
-  netdev_lock(dev) -> edev->en_dev_lock
+On Fri, 18 Dec 2026 11:22:38 +0100 you wrote:
+> GRO sets SKB_GSO_TCP_FIXEDID for a TCP packet whose IPv4 IDs do not
+> change. Since commit 3271f19bf7b9 ("net: gso: restore ids of outer ip
+> headers correctly") the flag describes the outermost header and
+> SKB_GSO_TCP_FIXEDID_INNER the inner one, so every path that adds or
+> removes a header would have to move the flags. None does, and a TCP
+> stream that GRO merged and that crosses a tunnel boundary is segmented
+> with the fixed-ID state of the wrong header.
+> 
+> [...]
 
-Holding edev->en_dev_lock while calling adrv->suspend() or
-adrv->resume() inverts edev->en_dev_lock against bnxt_re_mutex (and
-rtnl_lock / netdev_lock), causing an AB-BA deadlock when firmware reset,
-PM suspend/resume, or devlink reload races with bnxt_re probe or
-removal. Reading adev->dev.driver without device_lock(&adev->dev) also
-races with driver unbind.
+Here is the summary with links:
+  - [net-next,v8,1/3] xfrm: make the head private before the output path writes to it
+    https://git.kernel.org/netdev/net/c/edcc88a1805b
+  - [net-next,v8,2/3] net: keep the TCP fixed-ID flags on the header they describe
+    https://git.kernel.org/netdev/net/c/2ae9a9d8d17b
+  - [net-next,v8,3/3] selftests: net: check TCP IP IDs across tunnels after GRO and GSO
+    https://git.kernel.org/netdev/net/c/ca21d9d56d6a
 
-Acquire device_lock(&adev->dev) under bp->auxdev_lock, update edev state
-under edev->en_dev_lock, release edev->en_dev_lock before invoking
-adrv->suspend() or adrv->resume(), and clear BNXT_EN_FLAG_ULP_STOPPED
-under edev->en_dev_lock after adrv->resume() completes.
-
-A static concurrency/deadlock analysis tool flagged the lock order
-inversion between edev->en_dev_lock and bnxt_re_mutex, and we manually
-reviewed drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c and
-drivers/infiniband/hw/bnxt_re/main.c. This issue has not been observed
-organically on physical Broadcom NIC hardware or production workloads;
-it was reproduced in a 5-vCPU SMP QEMU VM (CONFIG_PROVE_LOCKING=y) using
-an out-of-tree kernel test module with a kprobe delay on
-bnxt_re_suspend() concurrently with bnxt_re_probe(), triggering a
-lockdep circular locking dependency warning between &edev->en_dev_lock
-and &bnxt_re_mutex and blocking both tasks.
-
-Not tested on real Broadcom bnxt hardware (and hardware kselftests or
-full hardware RoCE MSI-X registration were not run without physical
-NIC/RoCE hardware); tested with W=1 and sparse (C=1) builds,
-checkpatch.pl --strict, and 5-vCPU SMP QEMU (CONFIG_PROVE_LOCKING=y)
-concurrency regression runs exercising bnxt_ulp_stop() vs bnxt_re_probe()
-and bnxt_ulp_start() state transitions with a mock auxiliary resume
-callback without deadlock or lockdep warnings.
-
-Fixes: de21ec442d41 ("bnxt_en: Add a mutex to synchronize ULP operations")
-Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
----
- drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c | 39 ++++++++++++++-----
- 1 file changed, 30 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
-index 735dafbd4a0c..cefbca06264c 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
-@@ -294,30 +294,35 @@ void bnxt_ulp_stop(struct bnxt *bp)
- 
- 		aux_priv = bp->aux_priv[i];
- 		edev = bp->edev[i];
--		mutex_lock(&edev->en_dev_lock);
- 		if (i == BNXT_AUXDEV_FWCTL) {
-+			mutex_lock(&edev->en_dev_lock);
- 			edev->flags |= BNXT_EN_FLAG_ULP_STOPPED;
- 			mutex_unlock(&edev->en_dev_lock);
- 			continue;
- 		}
-+
-+		adev = &aux_priv->aux_dev;
-+		device_lock(&adev->dev);
-+		mutex_lock(&edev->en_dev_lock);
- 		if (!bnxt_ulp_registered(edev) ||
- 		    (edev->flags & BNXT_EN_FLAG_ULP_STOPPED)) {
- 			mutex_unlock(&edev->en_dev_lock);
-+			device_unlock(&adev->dev);
- 			continue;
- 		}
- 
- 		edev->flags |= BNXT_EN_FLAG_ULP_STOPPED;
-+		edev->en_state = bp->state;
-+		mutex_unlock(&edev->en_dev_lock);
- 
--		adev = &aux_priv->aux_dev;
- 		if (adev->dev.driver) {
- 			const struct auxiliary_driver *adrv;
- 			pm_message_t pm = {};
- 
- 			adrv = to_auxiliary_drv(adev->dev.driver);
--			edev->en_state = bp->state;
- 			adrv->suspend(adev, pm);
- 		}
--		mutex_unlock(&edev->en_dev_lock);
-+		device_unlock(&adev->dev);
- 	}
- 	mutex_unlock(&bp->auxdev_lock);
- }
-@@ -337,33 +342,49 @@ void bnxt_ulp_start(struct bnxt *bp)
- 
- 		aux_priv = bp->aux_priv[i];
- 		edev = bp->edev[i];
-+		if (i == BNXT_AUXDEV_FWCTL) {
-+			mutex_lock(&edev->en_dev_lock);
-+			edev->flags &= ~BNXT_EN_FLAG_ULP_STOPPED;
-+			mutex_unlock(&edev->en_dev_lock);
-+			continue;
-+		}
-+
-+		adev = &aux_priv->aux_dev;
-+		device_lock(&adev->dev);
- 		mutex_lock(&edev->en_dev_lock);
--		if (i == BNXT_AUXDEV_FWCTL || !bnxt_ulp_registered(edev) ||
-+		if (!bnxt_ulp_registered(edev) ||
- 		    !(edev->flags & BNXT_EN_FLAG_ULP_STOPPED)) {
--			goto clear_flag_continue;
-+			edev->flags &= ~BNXT_EN_FLAG_ULP_STOPPED;
-+			mutex_unlock(&edev->en_dev_lock);
-+			device_unlock(&adev->dev);
-+			continue;
- 		}
- 
- 		if (edev->ulp_tbl->msix_requested &&
- 		    bnxt_fill_msix_vecs(bp, edev->msix_entries)) {
- 			/* Stay stopped if there are no vectors */
- 			mutex_unlock(&edev->en_dev_lock);
-+			device_unlock(&adev->dev);
- 			netdev_warn(bp->dev,
- 				    "No IRQ vectors available for auxiliary device type %d during ULP start.\n",
- 				    i);
- 			continue;
- 		}
- 
--		adev = &aux_priv->aux_dev;
-+		edev->en_state = bp->state;
-+		mutex_unlock(&edev->en_dev_lock);
-+
- 		if (adev->dev.driver) {
- 			const struct auxiliary_driver *adrv;
- 
- 			adrv = to_auxiliary_drv(adev->dev.driver);
--			edev->en_state = bp->state;
- 			adrv->resume(adev);
- 		}
--clear_flag_continue:
-+
-+		mutex_lock(&edev->en_dev_lock);
- 		edev->flags &= ~BNXT_EN_FLAG_ULP_STOPPED;
- 		mutex_unlock(&edev->en_dev_lock);
-+		device_unlock(&adev->dev);
- 	}
- 	mutex_unlock(&bp->auxdev_lock);
- }
+You are awesome, thank you!
 -- 
-2.25.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
