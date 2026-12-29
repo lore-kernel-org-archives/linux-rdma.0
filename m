@@ -1,52 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528629;
-	b=kPeOjKwa1GiZfWviR26TGkrzNwvPYLFJY5OwkB8tGOOtNWK/PtvQvwWsWyu8Y4JiRtEV
-	 gvsg+REqN22j164fAmsY6UnLYElakOZgg2IJGvS6cEKMdxXOukCRYjfcCkKUFXEaP2owO
-	 obEVDEOviZc5eRfPPWBmBxpnyIcoiBtta4dtnELQm6B3ZSRdiClCHxBgd8gFpl2Crts21
-	 cWwvK9o0AnWpO8ADr/uJF0BVaVByPw08meNVa3p+qzTgUMo1bT76dmwCJEqb2ZCf/pd5y
-	 bUOlP0GjMNdA3eNMlp7RKg8cKr0IHifeHGJPK0Js7fSP87LK6MYuBWlly1WkyMum1eQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528629;
-	h=DMARC-Filter:Received:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=/bJh2UzpogYGAoD1Jv94LNy6btNTWVaFfVOWlJxCo8w=;
-	b=N/BXV/f6gvcGHecXlU0pPd8NeuqGMSYgcFLK3rQNq72ZWI0JWtFwNxdN66Y+wr8oTFjo
-	 H8NafsfTm1Z3FlG9TWUnWGmbkylns9dfIuvWGyRxCFu4RLNTuPFkDDNcMm1Th/oieTwvS
-	 qQir7JWa1Siz9mDlIXNYRV+3uyrMAGKwirbw0zNAIxZnDmarbRbILjjUeluKQjyIYLN7P
-	 9CEcDPxtRo1tXJ6jh/IvozPjEZFCupJX6e+p6wRIiBVfK6T5fyU1L3GJqbYRlflkldTmU
-	 R1umyafg9v7Nxygl5iAWlm0ht06ffoiX+eak4g6viGu7k1fTXF0buI8i3uZKmBIvfwg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hisilicon.com;
-	spf=pass smtp.mailfrom=hisilicon.com;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798530481;
+	b=4jQu6yTzbh7UKOXkEjjMR5ClUN1uMgVsJt+cGYJBg8huUnu4URBi7lyIKVTIP+FUjWbk
+	 vxDPpaJKDWLoCMHuK4rccGO5OBUkihqpqLyN/wTdP4HS1x+caxxOtXI+xWi+oD8EvOqyh
+	 G6+9iDGtCLOmKIBXRsJWOLndZE5YptrZtqWA5EvNG298tlu1/eZ0n6QFW7WC8Na2Of/Gg
+	 RDCZwGFaLzMuv4SVDcWnwcKEEEPzYu4bKyfLAqGQE/xQ/tKJyvgHeX+MNTx1mueDO6obK
+	 7xxROqMOpMJusEhRw7jkplRMj6aO1Mtg+AAMcPM041C/xd4XNQOxskw/9KIqgt49FMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798530481;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4CG1Z+N8mtjgtyMyduSQ/Wp5NvP33YuQVlkVgj9sjRo=;
+	b=2yezhoGghsQVqI92wuginC19bexzEJ9nsGfhsaX76AqVam2GgW7xAQj3y81fOyoSxS2i
+	 Seb4YvkX+pFISV61yJ9PGETAAAO/svBHyseoZhPV28XI+U8vL7jMaIimUbI/imnD9/kGM
+	 LsQ3YONs1/Cm8mfWLKnOLsIOQowIsGU9SpA/KTEhXcTB8pChiICIIuaneZL5DhjgMX5+L
+	 q7d5GVL6SbguOr6uk18aKAdCNbGtrs9FDAriJSjrmefgkS2zvWV7DLA22iElrm/p3P9y+
+	 2nnXWFhasE5RK601yUnby5o4AzL+A92JYjGlUCcOSy6my30yKukzybhxjS+lUdfHdWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WYc6RiQl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.2
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011002.outbound.protection.outlook.com [52.101.52.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A116B606A31F
-	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 07:17:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A116B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hisilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hisilicon.com
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jz4Gz6fxqz1K9WS;
-	Tue, 29 Dec 2026 15:15:23 +0800 (CST)
-Received: from dggpemr200015.china.huawei.com (unknown [7.185.36.242])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4141040563;
-	Tue, 29 Dec 2026 15:17:04 +0800 (CST)
-Received: from kwepemq100001.china.huawei.com (7.202.195.43) by
- dggpemr200015.china.huawei.com (7.185.36.242) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 29 Dec 2026 15:17:04 +0800
-Received: from [10.67.120.168] (10.67.120.168) by
- kwepemq100001.china.huawei.com (7.202.195.43) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 29 Dec 2026 15:17:03 +0800
-Message-ID: <463ec5d7-4fd2-bd02-f4c8-fc1d1681b188@hisilicon.com>
-Date: Tue, 29 Dec 2026 15:17:02 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3E3606A31F;
+	Tue, 29 Dec 2026 07:48:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE3E3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WYc6RiQl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Qus8hqrDhnFN0/yoIqJ9laQAsRPpFOp4f62WkQAY8OG3v1juQA+9mZwO9paZ7ll/K9Qt9NQAE9HHUd+qFzqqxL2y59Haicy2FyntwXHT/HfsbwyKoGlMC6Hp3IQ5h7fSB1zIRwfGeY90R4EmG+GEYX2MAv8+m2j0Ggn7E1LX+d94QgrSWXdb76QKuqLvFoqdj1hVEH4nlaYYeRujBdlHG+uTI9yCkgqfHVHb2IJtNdkOmK57o3e0Bj7h0SZf/eqb/CWGBp3h8tXEHBBEeaXtfbKlhqJlbVeaU3u8AzlsdRRfeBO4jxyVXORom673IPHTeOQuxy8u9vVXlr8wgwqxng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4CG1Z+N8mtjgtyMyduSQ/Wp5NvP33YuQVlkVgj9sjRo=;
+ b=rf9aFHD7egdGRGrJxSyurTbjuBXeh48dFO+bO4PVgrsQHoVi2aKNh9iRoDLcFkNFI/yiBVDs/+6mGBOVYPPsoogdpzj8Od485CxkE2XPYtPBwjLx02O/7W9dWFC4+gdZXAcHhw3VkrY14rcZQ8CqNeDYSUscIJwl2bsd3CkSvAGZSo8CrPe/fAbuSkn782ZDHrBP1xeToYnmPeK5ntK7yuEph00pwZDopNSCvc4Klwcy8JeBZC7RZPJe4T/ptIJTcwAe/+uTKNN6uX/Kyxk3ceSPOKrBS8q/n5ydM3sQca0I8uS3ybs8sT/28rVowx8VwsesIm1mCC90fsDhbQFasA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4CG1Z+N8mtjgtyMyduSQ/Wp5NvP33YuQVlkVgj9sjRo=;
+ b=WYc6RiQlqfQaUHbGflcDiAIyypdH+QItSvY4uC2p5PCIv2NLSqgpy9qTJFe6TR85JivQDIYR7QZkF3NShmdkJTVSAJYkkSQVtHbqprKCUpwBGzzvkavHVKi61zH6EoHfZkpon3uqYYEwFdhn/NUp47jSaOXKfUsTisfFpYD4AYR3CYG52XkTPhiGnTA6LK89nBis4h1/IYLsDeHR5oYj5BONn1Wsul8oNlBdEneC/o4tqGZBDJmtGbv9s/ZGAfV5SCSWXSxR89V70pfabT3fjxQ5UGuAAo5VP+F14NnKtrikuURWExvJPHEUwAkV6yxid/12F1pxJYCbO5/63guleA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SAVPR12MB999143.namprd12.prod.outlook.com
+ (2603:10b6:806:4e5::21) by DS0PR12MB7970.namprd12.prod.outlook.com
+ (2603:10b6:8:149::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
+ 2026 07:47:55 +0000
+Received: from SAVPR12MB999143.namprd12.prod.outlook.com
+ ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
+ ([fe80::219e:6553:2ec0:3761%2]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 07:47:54 +0000
+Message-ID: <a532391e-c7d1-4faa-abc2-92b84e189324@nvidia.com>
+Date: Tue, 29 Dec 2026 15:47:45 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3 1/2] net/mlx5e: IPsec, fix NULL deref on xmit of a
+ decrypted packet
+To: Alexandre Cassen <acassen@corp.free.fr>,
+ Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Jamal Hadi Salim <jhs@mojatatu.com>, Cosmin Ratiu <cratiu@nvidia.com>,
+ Boris Pismenny <borisp@nvidia.com>, Dragos Tatulea <dtatulea@nvidia.com>,
+ Gal Pressman <gal@nvidia.com>, Carolina Jubran <cjubran@nvidia.com>,
+ Willem de Bruijn <willemb@google.com>, Jarod Wilson <jarod@redhat.com>,
+ Jay Vosburgh <jv@jvosburgh.net>, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+References: <20261228143421.2496980-1-acassen@corp.free.fr>
+ <20261228143421.2496980-2-acassen@corp.free.fr>
+Content-Language: en-US
+From: Jianbo Liu <jianbol@nvidia.com>
+In-Reply-To: <20261228143421.2496980-2-acassen@corp.free.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TP0P295CA0015.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:2::13) To SAVPR12MB999143.namprd12.prod.outlook.com
+ (2603:10b6:806:4e5::21)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -56,336 +109,196 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
- Thunderbird/102.15.1
-Subject: Re: [PATCH v2 for-next] RDMA/hns: Fix hung task in drain QP flow
-Content-Language: en-US
-To: <sashiko-reviews@lists.linux.dev>, <linux-rdma@vger.kernel.org>
-References: <20261226020124.2074876-1-huangjunxian6@hisilicon.com>
- <sashiko-outbox-288599@kernel.org>
-From: Junxian Huang <huangjunxian6@hisilicon.com>
-In-Reply-To: <sashiko-outbox-288599@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemq100001.china.huawei.com (7.202.195.43)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|DS0PR12MB7970:EE_
+X-MS-Office365-Filtering-Correlation-Id: eca54446-b832-4fa8-d6a6-08df65800c0f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|23010399003|366016|7416014|376014|1800799024|11063799006|56012099006|4143699003|3023799007|18002099003|22082099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021135927099003|261021123027099003|261021121427099003|261009223027099003|10067099003|15866825006|41080700001;
+X-Microsoft-Antispam-Message-Info:
+	2DT9y53lz3Xq+E1ZJXU+Ern6Rt48vmJG/ytmzUt4P5izH7TJNF2bgSYFt3gj5wIDtazWWNpy3CZ/8sfRMucyrOhaDGntPUXMqdVdqk7zHicLCuhoDOuPQvTzjZwCVXLElxw47554e9It5CevBJ25m86cEYh067nC+7ojVD72F46fP4jugN1OGo93q8sVc9R1J6QPztmLRTX/Qp5Y0MFO96gDYzcbIuUyObbHwBo2Ol2pniUA9rH086pyNhzmUIJK5y3NwvMl4V7diiO8Pu9YXsOqk9/A3XB/N0oITiHlEB+LAdzh2v+5DYW4GFRDszLfZvMOa0wxh7UN90l7Mv9CPZN1Qjo3ilKXbxv+rjspWbIztd9WXaPuU5Yf0S47Rp5dgxFWYd1KpfTXqGgWSrZ/3ZkVMhdsU8+r/aw1B4P7lh5v2oYlYEb5ooFC7ecW68j3aO8pSURqtYh4N80qtBqW8+YnKdcH9p02ChXaNqAsjT7SxzDWUH0FnoopvGBHPgFcjY+emvyVyUkVqbQTKlSCDrAww6rKuJ/8B/fDFkhV0GC2m4jPW+q/WbSdtyK0kBXvrWQyO9EONdwr2Ni59I88uGdf5tddvab2lIaAleqU8ynJJgT/EUbXF8AHB/tWUmJtLH4JOMKOWRCS5R+Cwa7JoJR/XSNWQBbu3CkJJOZTPXxpPnZCvt1nip9T4Nj0IUBtLlFt9Yf1PvVkroZy67nWg5e5ByYXEHT6FHKRrmxknGbq9kGPynUK1kZqgMjmX34Y
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(366016)(7416014)(376014)(1800799024)(11063799006)(56012099006)(4143699003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021135927099003)(261021123027099003)(261021121427099003)(261009223027099003)(10067099003)(15866825006)(41080700001);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Ukl0V1BNaWlSVGJmdGRVMjM4WnRtYU5FTC9wS1JaOENDb01KUy9HRE4vRlp2?=
+ =?utf-8?B?UU5NWEVreG5kYnZIMnBsTmJBT0FNcHR6Q083ZVpWcHQ2MGtrS29nTTk4dndW?=
+ =?utf-8?B?ek1qZm15Z0kzdnJVK0QvMEhPUHRoTHlkYUo2MmEvdEFvbFNnNUttV3lycFlv?=
+ =?utf-8?B?OE1KWTZUWGs4ZjdhbHhWeEFSVUFpZFBZYnpDSmxsajJTRE1IdE9paFphVnhM?=
+ =?utf-8?B?bWJRamVFZjBYKzVkTHBGdDU4SGlubFR3UXJOSmlFVHFsUlpleHFCZGVBNG9G?=
+ =?utf-8?B?WmMyYTQzY3o3WXY5Sm1iOGRlbG42Vk1sWWk4bGk5SWhoa0sxN1NSYVUrTkh0?=
+ =?utf-8?B?eWRXSXQvQ0ZKV2JHWURUdHF5M2NUcWQ3SENua3VjSmdXMDRWNCtMZ3NyYzZh?=
+ =?utf-8?B?Q25JVWpKUWVPSnpYTDZqSE5IV01xMzJqU1RhQ3U1Qk52U3AvQWwzalRKRFFL?=
+ =?utf-8?B?YlN4eXNuOWQ3dEx0eUQwMWlyQW9kYkxxcCt6QWtYRXlmelpJd3BmTUkzZ2Fq?=
+ =?utf-8?B?ZUhYRWlLMVVXN3VPU3RwSWN2dFNtZzZuNTg0alZOYVlGMmhHZ3krajl1VzVo?=
+ =?utf-8?B?cHZ2YnZWdk1KQ285TGR6bVZNVTRxdkt0RUJka0xiNnNHeXAwLzE2YXFxV1RI?=
+ =?utf-8?B?YXh1MlhiOVo5RTZ1RkRibVEwbkJmbHh5QTlqalZGZW5Kb25ic2RyYkpsVUFT?=
+ =?utf-8?B?RWplUEZFaTUvS3U5U2Y0UHNEb3FpZTNteHhsWkZKRFArcGo2aVVZT09YLzhB?=
+ =?utf-8?B?OHJIdmdsNWFXdFBaQ01aUHpXNWxKODM3UUxoWjBHbmkzdkV0MzRsTkRYWG1E?=
+ =?utf-8?B?VzRwbE0zY0o2a2dBMWFDem9GSnZmU2dLRUxSK0FjSnFXamxMeTgwTUZ0Nlps?=
+ =?utf-8?B?dUVmRFEzTlduSGZSYzVLZ0NnTDkrWGQyb2cyVzJsRjRSSXdEVEJRRDJOOVVO?=
+ =?utf-8?B?M01DdEJaN0RRZDk3UFhjL3hTbzNzK1Riem43TmJnSzJoN1BqSUZ5M3R2VG54?=
+ =?utf-8?B?K1lIaGVZWk8wMWFqb1FnMHVXS1ZLVGY3cmhNY01FaG5mSUtJQjJZYUxlZ0s4?=
+ =?utf-8?B?dEo0cDJ3bU1XcUprTmQwYXBjR3JqekNmUHFteHNNeUxibFlkWEl4MWhxcFFR?=
+ =?utf-8?B?TGdJS0RYY05RVUFSRWZ5YTMrZ3hHSS9IeXlaYzNzUVEzemZuamUxMElmaVhG?=
+ =?utf-8?B?TTM3MEdjaVRiMVg3RXBmZGtKQ1VCTGo1a2FzNjE1ek5McVliN0NoY0twR0NW?=
+ =?utf-8?B?amFkMTdwVndtR2RQMTI4dWh4c2dMRE9BNlFrSFNsYTVnbkRUZFZwSFUrdkd4?=
+ =?utf-8?B?NEdjS2gwL2VPMG5ibXVBZlBsWjNpL2EyeU1vc3VkTXgzUjlBdUFVOXJNekI3?=
+ =?utf-8?B?RFpNc3dVcU9mc2VIMTJmUlovUnQ2QlQwSkd0OGxsM3JaOVI4a3pVaklxKzIz?=
+ =?utf-8?B?M2N4L3RLOHZpYndXc0lVTWhqdi9BSFdOR0RwTFpjTUNJS2NBVE4rSHpaMTJN?=
+ =?utf-8?B?UVViRCtla0pPODlwbTJIN1VqMVZ5T2Y1RlFvVzVMRVhEd0FkT2dCbkdOclc1?=
+ =?utf-8?B?aEpYNXdpMWJUZk9Xd0JHVWszS1ZPcEM4UlM1a2I4TmsyMC9sS09HQ2xrYUxo?=
+ =?utf-8?B?VG95MlFrU1NlQ09IUzZSZjFUN2RZK2Y3NWhmQVJkSmZTeTRaN0VTQm9xSVBs?=
+ =?utf-8?B?MWg2UitucUVSK21Pb3grajE1SDVQWGJNSU90OEM3Tk1mYUdGQmdzTzB2Qk93?=
+ =?utf-8?B?b1dQRWMxdUllVEJrUDNmU1FocEJKNzBOT3U1d3UzVDVNUTM0RnY4U3hXUDVi?=
+ =?utf-8?B?aEF3QnVFV2k5TkZSVEw0S1RFSE9yYUI2RGpVbk14citaWkZrRVZWeXpqUjV2?=
+ =?utf-8?B?cWJEVk1VbXd3ZHZDaEVuQi94aFh1OUE4aDVjWC9pd2tzbEN3cXl2Sms2a2d2?=
+ =?utf-8?B?djBDTHRPOC9hSFFoL08xMldYVzcwdnJUejhVRVEwRzVrdE1XbHd5UWVmUys5?=
+ =?utf-8?B?RzFGMzVHdmRESC9hVU94d3V3NHpoY3BpaXhaMTRic01tUC90dWdoTmgwbWhH?=
+ =?utf-8?B?bjhKMnhnQlliWWZUZXZSTHowOFllakpJQ1lodDRZQ0ViWWhhRlRya2haaDZq?=
+ =?utf-8?B?akZ1c3kvcXc2NWtDZkozTEx1UjBTbC9xT2tlOHFrSXJXOExEUzBGSENaMVN4?=
+ =?utf-8?B?RDErUTdabkNPY0dZRXMwNHNNZ0ptV2ROYjIvN2Z6VVgrNU1ZUkx6VzdOdUNV?=
+ =?utf-8?B?NTg4WEFqdGlRVHRDVGVONWozalJobWxCS1NUaUZXUzM3WjFUS2FKZ1FlSmsr?=
+ =?utf-8?B?bmRBZ3RiUDl1V1k2cnQxQ3BDOVVEUWtaWUE3U1Y4MTNRTDNxNzZYZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: eca54446-b832-4fa8-d6a6-08df65800c0f
+X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 07:47:54.5030
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dHteBmci4YIQOsIYUFmE94n7iLyg6Gbn7w9Jugs4NmzefxADV2fjA+qqacp6/pLBmV/Fca3dXF0OoH1C3VugLQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7970
 
 
 
-On 2026/12/26 10:26, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 9 potential
-> issues to consider:
-> - [High] RDMA/hns: hns_roce_flush_drain_wr() flushes completed
->   unsignaled WRs and CQEs
-> - [High] RDMA/hns: IB_POLL_DIRECT race and sw_comp() cause stack UAF
->   during drain
-> - [High] RDMA/hns: hns_roce_flush_drain_wr() flushes WRs while HW QP is
->   active
-> - [Medium] RDMA/hns: direct cqe->done() call bypasses RDMA core CQ poll
->   context
-> - [Medium] RDMA/hns: hns_roce_flush_drain_wr() invokes softirq CQ
->   callbacks with BH on
-> - [Medium] RDMA/hns: concurrent irq_poll_disable() on shared CQ risks
->   poller livelock
-> - [Medium] RDMA/hns: disable_work_sync() fails to serialize shared
->   workqueue CQ flush
-> - [Medium] RDMA/hns: exact wq->tail == head check risks 2^32 loop in SW
->   drain flush
-> - [Medium] RDMA/hns: unlocked wq->head and wrid read in
->   hns_roce_flush_drain_wr()
-> --
+On 12/28/2026 10:34 PM, Alexandre Cassen wrote:
+> found while running non-regression tests for TC offload with IPsec
+> packet offload. A TC ingress filter that redirects an IPsec decrypted
+> packet in software passes it to xmit with the secpath of its RX SA.
+> The TX data-path takes any secpath for a crypto offload request. It
+> calls sa_entry->set_iv_op, which only a TX crypto offload SA has.
 > 
-> commit ab770b45f2c12b0ac1e67788e14233c471780a85
-> Author: Junxian Huang <huangjunxian6@hisilicon.com>
+> validate_xmit_xfrm() returns a packet that carries an RX SA or
+> XFRM_GRO as it is. Skip the IPsec TX handlers for such a packet in the
+> same way. The driver then sends the redirected packet without IPsec
+> offload.
 > 
-> RDMA/hns: Fix hung task in drain QP flow
+> Reproduce with a 2 nodes setup:
+> [node1]
+>    ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
+>        reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
+>        0x000102030405060708090a0b0c0d0e0f10111213 128 \
+>        offload packet dev p0 dir in
+>    ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir in \
+>        tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel \
+>        offload packet dev p0
+>    tc qdisc add dev p0 ingress
+>    tc filter add dev p0 ingress protocol ip flower skip_hw \
+>        dst_ip 198.51.100.50 action mirred egress redirect dev p1
 > 
-> This commit replaces wait_for_completion() with
-> wait_for_completion_timeout() in the drain QP flow and adds a software
-> flush fallback on timeout and error paths, skipping late hardware CQEs in
-> hns_roce_v2_poll_one().
+> [node2]
+>    ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
+>        reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
+>        0x000102030405060708090a0b0c0d0e0f10111213 128
+>    ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir out \
+>        tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel
+>    ping -c1 -I 203.0.113.1 198.51.100.50
 > 
->> diff --git a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
->> index a8f319a57f25a..8280f6ec3cfda 100644
->> --- a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
->> +++ b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
->> @@ -915,18 +915,117 @@ static void hns_roce_drain_qp_done(struct ib_cq *cq, struct ib_wc *wc)
->>  	complete(&cqe->done);
->>  }
->>  
->> +static void hns_roce_sw_flush_poll_stop(struct ib_cq *ibcq)
->> +{
->> +	if (ibcq->poll_ctx == IB_POLL_DIRECT)
->> +		return;
->> +
->> +	switch (ibcq->poll_ctx) {
->> +	case IB_POLL_SOFTIRQ:
->> +		irq_poll_disable(&ibcq->iop);
->> +		break;
+> On node1, following kernel panic is observed (same result with crypto
+> offload with GRO off and a filter that matches the outer ESP packet):
+>    BUG: kernel NULL pointer dereference, address: 0000000000000000
+>    #PF: supervisor instruction fetch in kernel mode
+>    #PF: error_code(0x0010) - not-present page
+>    PGD 0
+>    Oops: Oops: 0010 [#1] SMP
+>    CPU: 9 UID: 0 PID: 0 Comm: swapper/9 Tainted: G        W           7.4.0-rc6+ #1 PREEMPT(full)
+>    Tainted: [W]=WARN
+>    Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
+>    RIP: 0010:0x0
+>    Code: Unable to access opcode bytes at 0xffffffffffffffd6.
+>    RSP: 0018:ff50426100348460 EFLAGS: 00010206
+>    RAX: ff3950b6c9aacc00 RBX: ff3950b6c28c1300 RCX: 00000000ffff74c0
+>    RDX: ff3950b71522a038 RSI: ff3950b6c7b8a300 RDI: ff3950b6c28c1300
+>    RBP: ff504261003484b0 R08: ff3950b71449d04e R09: 0000000000000010
+>    R10: 0000000000000000 R11: ff3950b6c53e7e28 R12: ff3950b6c7b8a300
+>    R13: ff50426100348500 R14: ff3950b71522a038 R15: ff3950b6e7288000
+>    FS:  0000000000000000(0000) GS:ff3950be618a4000(0000) knlGS:0000000000000000
+>    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+>    CR2: ffffffffffffffd6 CR3: 00000002e723b005 CR4: 0000000000771ef0
+>    PKRU: 55555554
+>    Call Trace:
+>     <IRQ>
+>     mlx5e_ipsec_handle_tx_skb+0xe9/0x2e0 [mlx5_core]
+>     mlx5e_xmit+0x6d0/0xd80 [mlx5_core]
+>     ? mlx5e_tx_skb_update_ts_flags+0x2b/0x60 [mlx5_core]
+>     ? validate_xmit_skb+0x284/0x680
+>     ? netdev_pick_tx+0x101/0x2e0
+>     dev_hard_start_xmit+0x5e/0x1c0
+>     sch_direct_xmit+0x157/0x400
+>     __dev_queue_xmit+0xf7f/0x1100
+>     ? fl_mask_lookup+0x8b/0x1d0
+>     ? fib_table_lookup+0x283/0x720
+>     dev_queue_xmit+0xb/0x10
+>     tcf_dev_queue_xmit+0xd/0x20
+>     tcf_mirred_to_dev+0x29b/0x540
+>     tcf_mirred_act+0x150/0x740
+>     ? __xfrm4_dst_lookup+0x73/0xb0
+>     tcf_action_exec+0x7f/0x160
+>     fl_classify+0x1e8/0x1f0
+>     ? rcu_do_enqueue+0xbe/0x760
+>     ? kfree_skbmem+0x69/0x80
+>     ? kmem_cache_free+0x2fe/0x3a0
+>     ? skb_free_head+0x4d/0x80
+>     ? kfree_skbmem+0x69/0x80
+>     ? sk_skb_reason_drop+0x59/0x130
+>     ? xfrm_output+0x537/0x5a0
+>     ? nf_hook_slow+0x40/0xe0
+>     ? xfrm4_output+0x52/0x110
+>     ? xfrm4_rcv_encap_finish+0x44/0x70
+>     tcf_classify+0x161/0x440
+>     tc_run+0x95/0xf0
 > 
-> [Severity: Medium]
-> Can concurrent calls to irq_poll_disable(&ibcq->iop) on a shared
-> IB_POLL_SOFTIRQ CQ livelock one of the drainers?
+> Fixes: cb01008390bb ("net/mlx5: IPSec, Add support for ESN")
+> Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+> ---
+>   .../net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h  | 5 +++--
+>   .../ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h    | 9 +++++++++
+>   2 files changed, 12 insertions(+), 2 deletions(-)
 > 
-> ULPs such as nvme-rdma obtain shared IB_POLL_SOFTIRQ CQs from
-> ib_cq_pool_get(), so two QPs on the same CQ can enter
-> hns_roce_sw_flush_poll_stop() at the same time.  irq_poll_disable() uses a
-> single non-counted IRQ_POLL_F_DISABLE bit that is cleared once the first
-> caller acquires IRQ_POLL_F_SCHED:
-> 
-> CPU0 (draining QP1)               CPU1 (draining QP2)
-> irq_poll_disable(&ibcq->iop)      irq_poll_disable(&ibcq->iop)
->   set IRQ_POLL_F_DISABLE            set IRQ_POLL_F_DISABLE
->   test_and_set IRQ_POLL_F_SCHED
->   clear IRQ_POLL_F_DISABLE
->                                     loops in msleep(1) (DISABLE is 0)
->   ...
->   hns_roce_sw_flush_poll_start()
->     irq_poll_enable(&ibcq->iop)
->     ibcq->comp_handler()
->       irq_poll_sched(&ibcq->iop)    <-- re-queued while healthy QPs run
-> 
-> With IRQ_POLL_F_DISABLE cleared, active traffic on healthy QPs sharing the
-> CQ keeps iop scheduled and stalls CPU1 in msleep(1) until that traffic
-> stops.
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+> index 799e67d746a3..19f3304f5611 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+> @@ -133,7 +133,8 @@ static inline bool mlx5e_accel_tx_begin(struct net_device *dev,
+>   #endif
+>   
+>   #ifdef CONFIG_MLX5_EN_IPSEC
+> -	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) && xfrm_offload(skb)) {
+> +	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) &&
+> +	    mlx5e_ipsec_skb_is_offload(skb)) {
+>   		if (unlikely(!mlx5e_ipsec_handle_tx_skb(dev, skb, &state->ipsec)))
+>   			return false;
+>   	}
+> @@ -182,7 +183,7 @@ static inline void mlx5e_accel_tx_eseg(struct mlx5e_priv *priv,
+>   #endif
+>   
+>   #ifdef CONFIG_MLX5_EN_IPSEC
+> -	if (xfrm_offload(skb))
+> +	if (mlx5e_ipsec_skb_is_offload(skb))
 
-Indeed, CPU1 may wait longer if the poller is busy, but this path
-is only reached on timeout or error, and I don't think a bit more
-waiting in these cases makes any significant difference.
-So I prefer to keep it as is.
+If MLX5E_SQ_STATE_IPSEC is clear, mlx5e_accel_tx_begin() skips IPsec 
+processing and no inline trailer space is reserved. But a redirected skb 
+carrying another device's TX SA could still pass 
+mlx5e_ipsec_skb_is_offload() and request trailer insertion. So I think 
+we should check accel->ipsec.xo here.
 
-> 
->> +	case IB_POLL_WORKQUEUE:
->> +	case IB_POLL_UNBOUND_WORKQUEUE:
->> +		disable_work_sync(&ibcq->work);
->> +		break;
-> 
-> [Severity: Medium]
-> Does disable_work_sync(&ibcq->work) serialize concurrent drainers on a
-> shared IB_POLL_WORKQUEUE or IB_POLL_UNBOUND_WORKQUEUE CQ?
-> 
-> disable_work_sync() increments a disable depth counter rather than
-> providing mutual exclusion.  When two QPs sharing a CQ from
-> ib_cq_pool_get() (for example in nvmet-rdma) enter
-> hns_roce_flush_drain_wr() concurrently, the second caller increments the
-> disable count and returns immediately, allowing both threads to invoke
-> cqe->done(ibcq, &wc) concurrently on the same ib_cq
+Thanks!
+Jianbo
 
-Yes, but since the two flushes work on different WQs, I think it's
-fine.
 
-> and breaking RDMA core's single-poller guarantee.
-> 
-> [ ... ]
-> 
->> +	spin_lock_irqsave(&hr_cq->lock, flags);
->> +	wq->is_drained = true;
->> +	head = wq->head;
->> +	spin_unlock_irqrestore(&hr_cq->lock, flags);
-> 
-> [Severity: Medium]
-> Is reading wq->head and wq->wrid[] under only hr_cq->lock safe against
-> concurrent WR posting?
-> 
-> hns_roce_v2_post_send(), hns_roce_v2_post_recv(), and
-> hns_roce_push_drain_wr() update wq->wrid[] and wq->head under wq->lock
-> without hr_cq->lock, and without a write barrier between the two stores on
-> RQ (and on SQ when HNS_ROCE_QP_CAP_OWNER_DB is unset).  ULPs such as
-> ib_srp (from srp_recv_done() on a separate recv_cq) and nvme-rdma (from
-> nvme_rdma_queue_rq()) can still post WRs concurrently during ib_drain_qp().
-> 
-> On weakly ordered architectures this allows hns_roce_flush_drain_wr() to
-> observe an incremented wq->head before wq->wrid[] is visible and invoke
-> cqe->done() on a stale pointer.  Even without reordering, a concurrent post
-> that succeeds after head is snapshotted is neither flushed here nor polled
-> later once wq->is_drained is set, losing its completion.  Acquiring
-> wq->lock before hr_cq->lock when setting wq->is_drained and snapshotting
-> wq->head matches the existing lock order in hns_roce_wq_overflow().
-> 
 
-Same as v1. ib_drain_qp() doesn't guarantee concurrent posting.
 
->> +	while (true) {
->> +		struct ib_cqe *cqe;
->> +
->> +		spin_lock_irqsave(&hr_cq->lock, flags);
->> +		if (wq->tail == head) {
->> +			spin_unlock_irqrestore(&hr_cq->lock, flags);
->> +			break;
->> +		}
-> 
-> [Severity: Medium]
-> Can the exact wq->tail == head check miss termination and wrap across 2^32
-> iterations?
-> 
-> Because hr_cq->lock is dropped around cqe->done() and consumed wq->wrid[]
-> slots are never cleared, anything that leaves wq->tail ahead of the
-> snapshotted head causes ~2^32 iterations invoking cqe->done() on stale
-> pointers.  That can happen if a buggy hardware CQE wqe_idx pushes wq->tail
-> past wq->head via the unchecked modulo update in hns_roce_v2_poll_one(), or
-> if sw_comp() advances wq->tail past head on an unguarded IB_POLL_DIRECT CQ.
-
-The only way for wq->tail to pass wq->head is a buggy hardware CQE,
-I don't think it's reachable.
-
-> 
-> Checking (s32)(head - wq->tail) <= 0, bounding iterations by wq->wqe_cnt,
-> and clearing consumed wq->wrid[] entries would prevent wraparound.
-> 
->> +		cqe = (struct ib_cqe *)wq->wrid[wq->tail & (wq->wqe_cnt - 1)];
->> +		wq->tail++;
->> +		spin_unlock_irqrestore(&hr_cq->lock, flags);
->> +
->> +		if (cqe) {
->> +			wc.wr_cqe = cqe;
->> +			cqe->done(ibcq, &wc);
->> +		}
->> +	}
-> 
-> [Severity: High]
-> Can this loop flush already-completed unsignaled SQ WRs and discard valid
-> unread hardware CQEs?
-
-In a normal situation, when a QP goes to err state, HW flushes
-all WRs including the unsignaled ones. The SW flush does the
-same as the normal HW flush.
-
-> 
-> On IB_SIGNAL_REQ_WR QPs, hardware retires unsignaled SQ WRs without
-> generating CQEs, so wq->tail lags behind until a later signaled CQE is
-> polled in hns_roce_v2_poll_one().  ULPs such as xprtrdma (frwr_send() ->
-> frwr_unmap_sync() / frwr_unmap_async()) and nvme-rdma overwrite and reuse
-> wr_cqe objects on later SQ slots once the reply arrives, without waiting
-> for sq.tail to advance.  Walking every slot from wq->tail to head invokes
-> cqe->done() on those already-retired slots, causing double completions,
-> premature wakeups, and use-after-free when frwr_unmap_sync() frees or
-> reuses mr before the later slot is flushed.
-> 
-> In addition, when hns_roce_flush_drain_wr() runs on a drain error or
-> timeout while valid IB_WC_SUCCESS CQEs are still unread in the CQ ring,
-> setting wq->is_drained = true causes hns_roce_v2_poll_one() to drop them
-> and falsely reports those WRs as IB_WC_WR_FLUSH_ERR.
-> 
-> [Severity: Medium]
-> Does calling cqe->done() directly here violate the IB_POLL_SOFTIRQ
-> execution-context contract?
-> 
-> hns_roce_flush_drain_wr() runs in process context with bottom halves
-> enabled, whereas RDMA core dispatches IB_POLL_SOFTIRQ completions through
-> ib_poll_handler() in softirq context with BH disabled.  Any ULP callback
-> relying on BH-disabled execution (for example plain spin_lock() paired with
-> spin_lock_bh()) risks lockdep softirq-unsafe warnings or same-CPU softirq
-> deadlocks.
-
-Will disable BH before calling cqe->done() for a softirq cq in v3.
-
-> 
->> +	hns_roce_sw_flush_poll_start(ibcq);
->> +}
-> 
-> [Severity: Medium]
-> Should software flush completions be delivered through
-> hns_roce_v2_poll_cq() instead of reaching into struct ib_cq poller
-> internals and invoking cqe->done() directly?
-> 
-> RDMA core owns ibcq->iop and ibcq->work and dispatches wc->wr_cqe->done()
-> exclusively through __ib_process_cq() along with CQ polling tracepoints,
-> and hns_roce_hw_v2.c already synthesizes IB_WC_WR_FLUSH_ERR completions in
-> sw_comp() / hns_roce_v2_sw_poll_cq().  Bypassing __ib_process_cq()
-> duplicates that path, skips CQ tracing, and leads to the poll-context and
-> serialization mismatches across IB_POLL_SOFTIRQ, IB_POLL_WORKQUEUE, and
-> IB_POLL_DIRECT CQs.
-
-This is an abnoromal path and isn't expected to be triggered
-very often. I prefer to keep it simple.
-
-> 
-> [ ... ]
-> 
->>  	if (ibcq->poll_ctx == IB_POLL_DIRECT) {
->> -		while (wait_for_completion_timeout(&drain->done, TIMEOUT) <= 0)
->> +		unsigned long end = jiffies + DRAIN_QP_TMO;
->> +
->> +		while (wait_for_completion_timeout(&drain->done, TIMEOUT) <= 0) {
->> +			if (time_after(jiffies, end)) {
->> +				ibdev_err_ratelimited(&hr_dev->ib_dev,
->> +						      "Drain qp timeout!\n");
->> +				hns_roce_flush_drain_wr(ibcq, hr_qp, wq);
->> +				return;
->> +			}
->>  			ib_process_cq_direct(ibcq, -1);
->> +		}
->>  		return;
->>  	}
-> 
-> [Severity: High]
-> Can a concurrent ib_process_cq_direct() cause a stack use-after-return on
-> rdrain or sdrain after a drain timeout?
-> 
-> hns_roce_sw_flush_poll_stop() is a no-op for IB_POLL_DIRECT CQs, and
-> sw_comp() does not check wq->is_drained when hr_dev->state is
-> HNS_ROCE_DEVICE_STATE_UNINIT.  ULPs such as nvme-rdma (nvme_rdma_poll())
-> call ib_process_cq_direct() concurrently with ib_drain_qp():
-> 
-> CPU0 (drain timeout)              CPU1 (nvme_rdma_poll)
->                                   ib_process_cq_direct()
->                                     __ib_process_cq()
->                                       hns_roce_v2_poll_cq()
->                                         polls rdrain into wcs[],
->                                         advances wq->tail == head,
->                                         unlocks hr_cq->lock
-> hns_roce_flush_drain_wr()
->   wq->is_drained = true
->   sees wq->tail == head, returns
-> hns_roce_v2_drain_rq() returns    (rdrain popped off stack)
->                                       wc->wr_cqe->done()
->                                         complete(&cqe->done)  <-- stack UAF
-> 
-> Because __ib_process_cq() invokes wc->wr_cqe->done() after
-> hns_roce_v2_poll_cq() releases hr_cq->lock, CPU1 can write into the popped
-> stack frame of hns_roce_v2_drain_rq() / hns_roce_v2_drain_sq() and into ULP
-> ib_cqe objects already freed after ib_drain_qp() returns.
-> 
-> [ ... ]
-> 
->> +	if (hr_qp->rq.is_drained) {
->> +		hns_roce_flush_drain_wr(cq, hr_qp, &hr_qp->rq);
->> +		return;
->> +	}
->> +
->>  	ret = ib_modify_qp(ibqp, &attr, IB_QP_STATE);
->>  	if (ret && hr_dev->state < HNS_ROCE_DEVICE_STATE_RST_DOWN) {
->>  		ibdev_err_ratelimited(&hr_dev->ib_dev,
->>  				      "failed to modify qp during drain rq, ret = %d.\n",
->>  				      ret);
->> +		hns_roce_flush_drain_wr(cq, hr_qp, &hr_qp->rq);
->>  		return;
->>  	}
-> 
-> [Severity: High]
-> Is it safe to synthesize IB_WC_WR_FLUSH_ERR completions when
-> ib_modify_qp(IB_QPS_ERR) fails on a live device (and similarly on
-> post_recv/post_send failure, in hns_roce_v2_drain_sq(), and on DRAIN_QP_TMO
-> timeout)?
-> 
-> When hns_roce_v2_modify_qp() fails (for example -ENOMEM from
-> kvzalloc_obj()), the hardware QPC stays active in RTR/RTS; on
-> post_recv/post_send failure or timeout, in-flight hardware DMA may also
-> still be running.  Skipping late CQEs in hns_roce_v2_poll_one() only
-> suppresses software callbacks and does not stop NIC DMA.
-
-Same as v1, the common __ib_drain_sq/rq() do the same thing.
-
-> 
-> ULP callbacks such as isert_rdma_read_done() and iser_dataout_comp()
-> immediately unmap DMA and free buffers before rdma_destroy_qp(), risking
-> DMA use-after-free, memory corruption, or IOMMU faults.  Latching
-> wq->is_drained = true after a failed ib_modify_qp() also causes any later
-> ib_drain_qp() retry to take the early is_drained return and never
-> transition the QP to IB_QPS_ERR.
-
-Will move the is_drained check after ib_modify_qp() in v3
-
-Junxian
-
-> 
