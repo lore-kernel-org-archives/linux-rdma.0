@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798548800;
-	b=cclem0Rck/PT/h+/8x7Lzeuaz0XlhcHUpas/nnhFGvDyWbr6Dik2GhLA9Erm5HyKstGp
-	 7wRhwqypJRqCxMN/bFl5WUycbdzhyoSnxK1F3reIPeGSHbSijR/PYeU3g3Ia+dwmH2uOg
-	 CnCg4a+9T8qt/KepdwUZFhixbNxntJA+QT1ZkN0agVjLQ88tQSTHq3PyCFdYK7hCG8el4
-	 1F0JK8XQiZp8tlylez049lvtGNgCPSDjCXwqGrO/JWGALAVnFmvMpaTY7eocs6A2FDpqu
-	 vVzYjRQ2UnhLhjAQKFAKTuB/U70gFcd8BSqG/V2PYFX3p2aMCkDQrogf9iumoMhw3fw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548800;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bReo1yoR2RHe5ux7T4ohE+F3Gsnve6CdAmEJQLi2pUc=;
-	b=HuSPGQNZagLdyFFyULiKYoOLUzaloPj5CAh7J2yskT8EMXOs3E4lKBKAGX2JKIhVKr9d
-	 YwNMo3fLoO1Wbewx3S9qYmEYHRsvPIx1MB03kJET3fGLlfpIMP5wI7PMq34/xhzDcWSnS
-	 EUintXcKwhqwSvTJzFBjpxtpNzKhyB3748ODGdHfSeeShSYWMUV6ArH5BcQo2TIZtSorX
-	 V31PGllv54vSSDhTBKoAle+ktXhqyrO2B/qsjjOXMmkKxCiXl9aLII3+SNMK3NOzGqqz3
-	 a359fapNVu/1C6GGeGZJ5Y0/qiEtv5CbuhiOuWdbSBeUqeyOEpI7ljyZgpx2nABGuVA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FU17yvml;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232CF606A31F;
-	Tue, 29 Dec 2026 12:53:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FU17yvml
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798548800;
-	b=m2KU2mXBHow2J/deMSCMwVqgQC1UMA9KQ4goljpeXjrBJkikQAJVc/lZv+5n+fYJN2cj
-	 m9C43p5PR/vX/l5/noOJHghhuQTOUj+QrQTRPsWmntCkR5t1QLOKdUuqJhOMpnZQD1kk5
-	 zYnyTHlqv755V03nvHd5OHev7QFCOXy48OZKimri0zIm3DZhmD3XZ5vRj1sY2jwjsuPLC
-	 nYB5e71MgVyGXDugsHzKCkPEwSfbQhlwBSlcgXaTPdiUbwUlQ476NdkbDz1KmiQclvJ3t
-	 6HrN4dntZnFbeirAIpVJp7j2WkQvtKtupc7uWQlssBZiNPrRb8l8ACeIIq8xR1XVShA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798548800;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bReo1yoR2RHe5ux7T4ohE+F3Gsnve6CdAmEJQLi2pUc=;
-	b=QpfpLfZwiWf38rl1v4mFkEoeleKO/VO7WZxUKWG1r399grLhyyYFGRGveeJGycJ1JYvW
-	 N+vwvLI3UuMSMHZIWpXRU3DqdG3+cypXHhSdo0Ip6gcpUNJAMunDtyjcU0zmhshlnsLh9
-	 YggyWdlyu+y51fUecpgzCIx6U8xDn1MUxMZaN7ol5asX8PIJwtEsGF0sVrrfkcJr1qcqs
-	 zAzI340Clcmc4bcCEqIhkuk92+Ekexd1pbK8ug79W+7FN8jU0QO3RWMXtkA7QnCf9q1cI
-	 Bh3T98qkvhk9MWOSj/WLki0Apm3Q36wOvldXKseMfPEngk+OPxJsX8f2cPjFv+M8kIg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798549080;
+	b=fRTb5pXf6oVJus8AhtDsW5wSnvXfS33IYvni1mUhcdYFgxDIzgwS8RD8p0jqSifDxedY
+	 7+bZ7D4XyLxM1PlqPu7BkIQceXVdzEKt5/Q0PYmMu++BEwjjERBwftfaTqyR/FgJ+r+hC
+	 BhhzypPJcy9T01rKDtUiVEtC/vvw9EyVZkCXUylcOG2i86Y3VYDvd8jdvBemSohTgvJBY
+	 zUhkYkWsqgdxPZIPXVQdDQtQv89mdQzyYTA+NzZVmsFlsFfc+tP0BqsYe0w+wqP5meEi6
+	 74EyhpjPRgoZoGpESg8JXBR7G9NI+o+JU9nfbEQKnAaZJgjkcyyU7o7eUKH3/2Jltkw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549080;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3Dg0Z3diVla6Az8g5lxwWdburHpqJT6R7zAvme21sq8=;
+	b=0Quv114KgsmL0ObkHeuI5GObBEZjRoc8qbdRoAdqS4kE2Cuq4dwPtEp/i8WRJU7EpKSU
+	 jvFOS6n5uU0c8nmtE55aQprJcWwbid+IvVCBXVDnkZNVuuIuJAhSaz5FEwxIiWctV75Kv
+	 zLDQpTgw/NmN8+VSslLYuJnRYCWPMdWB9JsJV0RY0gf+jhBxl/0SKClIuwG5m7x/g7jxw
+	 RDPIFxWi3FY49b4p8EkPDkT2ewElEMSFGjG3/EpWz2nfqBcXtFXiuliNt6xN1SGid8d7L
+	 x3UvHGCaqC17GPQo7A4rqVPC3YJ1cDlTcgni1oEG5D2IfC3vCXJYdZvftl/17kN5LEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cYA3iMEZ;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8A0421F000D9;
-	Tue, 29 Dec 2026 12:53:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548799;
-	bh=bReo1yoR2RHe5ux7T4ohE+F3Gsnve6CdAmEJQLi2pUc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=FU17yvml79OcT0mGHhYnoBTS+Up/lUyJ/UeD3GjndtoCpyHn7I1tGUv8/kDoxS5lC
-	 58mRfEk+j7kvzCW1xLV/DSq3ITrEachjgMUKPTiSP2D2H+6HuqcWg/b3RGh5f5VyJK
-	 GgnBHor/W6X/9YF5YG6huQWisl9XkY95WTmJKrB97CwsszXtu5pqu3OVnQcPv2CGRo
-	 /nLKc2cUa/E1liUevsF0fivwN8C6zLcixhle7zRaxOr8CnJqf0MyW+nA2PP4NzrYKa
-	 d9IzPrdAm3u1/Yw0eg3CGKpNbjbTwWQ/bbmlnRwi2qFqTm5eXfBikjbAzLJ/kuUBcX
-	 pBW/qfX3N8VFQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1990258663;
-	Tue, 29 Dec 2026 12:53:19 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:53:19 +0200
-Subject: [PATCH rdma-next] RDMA/siw: publish a new QP only after creation
- can no longer fail
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADDC606A31F
+	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 12:58:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADDC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cYA3iMEZ
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efb90d8790so3982048f8f.0
+        for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 04:58:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798549079; x=1799153879; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3Dg0Z3diVla6Az8g5lxwWdburHpqJT6R7zAvme21sq8=;
+        b=cYA3iMEZm2bpxIBI5YDEycjmVjhu1SBIXZ3reK5olEWdfUfVmaIzcAizOpjkS42kQD
+         3Iu/4ruPB9Jy9eVxrpwSPizi+jkwZLQXD/nHdrt0ua1mHjc27RPTvQkwcki4+TmPj/7+
+         A6aiBw9XsvLh85K6p6XvDq+/IGCcHeJOdnwUlpfgndV2Nak5BmuDfukzRVaVpKxoHL6h
+         kigLT7con70tVxSRIiDDwm5gZmiDk7jVf6Vr1Oa5fZpoREY5Ed+WEbHCGC8fWv+zo7lk
+         qjDhH1hb+1VtptzsEXI92TfJ690Z8tKSWkhnghiBBr4T3XF2Nw6Zv7E7unQAmQS/plnf
+         ymqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798549079; x=1799153879;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3Dg0Z3diVla6Az8g5lxwWdburHpqJT6R7zAvme21sq8=;
+        b=0VoQbpCIYjsqZsHYfl+xpsPnJqmHyvsynr28wsk6k8YjYad9mchnDC6BLk8VM7Cdut
+         2+qfTOfUW0rsMVaP6YiYy/usRZy4cv7PVvVKiDvRTmS/UpCc5X7DZ7IKyntuR+R8XRnF
+         IT9UTr0P/My71415F01LdVaBx4rqUgqDC+63RAY6B5FeRaNI0Mx0/q2Us/P6QPbCNCqH
+         MsmKrr7W9I2nRuxYrX+Y83ty52uBKeui7GdWzByXgwIBGXfjyKXM9kAJHrVl5DGk3tjx
+         BBxFd3INQKllM7nZ+6VhG73BBZFmUX2du66AwjTWK26N0dxAYfVxDqZHNdFBhZXgM8a9
+         lPCA==
+X-Forwarded-Encrypted: i=1; AL+hErHdMlQi1lwFcpxiG/2LQcrBQzaceLXwlO0LgshA2YHP1ItuamoaMB+ajHHYM+7HjBOnG070jYOEDYE0@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZCvOfKBgebEBLZCFRCkuS4rvSOy06BNJe43DBVJnvJxKGN2DC
+	xDKrjbt4tMzS6ISeWTWHInzREEByoC9XblIbCaiIt16vHi3shBLj/ohp
+X-Gm-Gg: AZFdTZcmlS+5+0npQu8AgP4w7mrHZlBZ0DQI5Yx/gsMtHCs0UOWLgrsphwIvgaobMQf
+	nt1b+0OSlfR9FcGjoYOBo60Tijc1kMziBZMSnu0fh/wvxPXDoO9Ys7KrIqjDzvLcaroC4PCW1GI
+	XwQO9kxp9ojrOJhtfvLj0KrU8rYU0dYNfhaC+3xsTYVyy8u2bodIdxleRr9qpTAlvVw1dMB4WuP
+	wBtpciaV/IV2LHb6+eMgyNt14DkPrQf01i3pmcuAWt6eopZxIksMoSsgIEpAtZrZ1WEcc3bI9RX
+	Z3R3eg7hSYPrVMqffIDPEBiZVUVCJ/4uFO0nNDhIpA5D2sIm4nek/uglba9xXBudTxJaV4zqXaO
+	GzpzccVOX2YgMp92aXtglz/yF59M7iPH76G7zbbUFjJ7cUb4bmAGnpB6EZBMoXHjAtOuiovSnSt
+	I4H9IINFSoGIUB2T8BUTky7tiv0sPMxDM0gU+SY5l2KICKmW+kAwPcStWWD/J/yWRxcEKmUDBXT
+	QO+olTUPDhZ4ZdfC/ia3pJk9b1nkvJM2RqP/q8giT0l4erh/pjC/of3EiK0VW9xDP85aU0IX+Th
+	jEYrLMaMOLf1IrHic0uD3XhdT/0abR+7+Wbg1/eQ9OMZtpJ0fPxTXi1OouDU
+X-Received: by 2002:a05:6000:288b:b0:4f1:382e:8708 with SMTP id ffacd0b85a97d-4f1382e8a30mr32533314f8f.51.1798549078614;
+        Tue, 29 Dec 2026 04:57:58 -0800 (PST)
+Received: from [192.168.18.21] ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm40455925f8f.11.2026.12.29.04.57.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 04:57:58 -0800 (PST)
+Message-ID: <b396cb55-9009-402e-a16b-d7d441004284@gmail.com>
+Date: Tue, 29 Dec 2026 15:57:55 +0300
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -83,112 +92,54 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-04-v1-1-894d9ce281ff@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAD6tM2sC/yWMzQqDMBAGX0W+cxd0/cH2VUoPMa66QlNJrAjiu
- xv1OMwwG4J4lYBXssHLokF/LkL2SGAH43ohbSODU64y5pomSguqmJ/G5mUpDSOmk5dO12vzhm+
- /hpysMz63Cv9mFDufG+z7AThEiKpzAAAA
-X-Change-ID: 20261228-p-04-6229ac355eb2
-To: Bernard Metzler <bernard.metzler@linux.dev>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Arad Cohen <arcohen@akamai.com>, Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548798; l=3182;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=iSVg2YckSfxE1Nzc5dnUNcu0UxIiVTUnyhc9CRW6qBw=;
- b=Am1c6uZW9G8+nkUvEYzIOdojkDR97WOkBCN/LL8nVXO+/pMz35YGzy+/4ORs15aeRDsNod4p+
- 4qt/F/r8UIUD/3AtcU5lYONKS6Jxrg1aG5snbamT6Dpqp7N3/wQrokH
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
-
-From: Shahak Morag <smorag@akamai.com>
-
-siw_create_qp() still inserts the QP into sdev->qp_xa (siw_qp_add())
-before it writes the udata response. If that fails (udata->outlen too
-small, or ib_respond_udata() faulting), the error path erases the QP
-and frees its queues, and the RDMA core kfree()s it, ignoring any
-reference taken by QPN meanwhile.
-
-iw_cm_connect() and iw_cm_accept() take such a reference from the user
-supplied qp_num, and siw_connect()/siw_accept() store the QP in
-cep->qp. A local user can stall the response copy (e.g. on a FUSE page),
-connect with the QPN, then let the copy fail; the siw CM work and the
-cm_id teardown then use the freed QP.
-
-Only reserve the QPN in siw_qp_add() (xa_alloc() of a NULL entry, which
-xa_load() does not return) and store the QP once nothing can fail
-anymore. The existing xa_erase() on the error path frees the slot.
-
-Found with an AI-assisted code review.
-
-Fixes: 303ae1cdfdf7 ("rdma/siw: application interface")
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
-Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
-reproduces without this patch and does not with it.
-A reproducer is available to the maintainers on request.
-Tested on a KASAN kernel in QEMU (siw on a dummy netdev) with the
-reproducer; not tested on real hardware.
----
- drivers/infiniband/sw/siw/siw_qp.c    | 9 +++++++--
- drivers/infiniband/sw/siw/siw_verbs.c | 7 +++++++
- 2 files changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/infiniband/sw/siw/siw_qp.c b/drivers/infiniband/sw/siw/siw_qp.c
-index 31e7a6b4dd03..06177d0911d0 100644
---- a/drivers/infiniband/sw/siw/siw_qp.c
-+++ b/drivers/infiniband/sw/siw/siw_qp.c
-@@ -1285,10 +1285,15 @@ void siw_rq_flush(struct siw_qp *qp)
- 	}
- }
- 
-+/*
-+ * Reserve a QPN for @qp without making the QP visible to siw_qp_id2obj().
-+ * siw_create_qp() publishes it with xa_store() once creation can no
-+ * longer fail.
-+ */
- int siw_qp_add(struct siw_device *sdev, struct siw_qp *qp)
- {
--	int rv = xa_alloc(&sdev->qp_xa, &qp->base_qp.qp_num, qp, xa_limit_32b,
--			  GFP_KERNEL);
-+	int rv = xa_alloc(&sdev->qp_xa, &qp->base_qp.qp_num, NULL,
-+			  xa_limit_32b, GFP_KERNEL);
- 
- 	if (!rv) {
- 		kref_init(&qp->ref);
-diff --git a/drivers/infiniband/sw/siw/siw_verbs.c b/drivers/infiniband/sw/siw/siw_verbs.c
-index b1776dca5078..0dbc40408173 100644
---- a/drivers/infiniband/sw/siw/siw_verbs.c
-+++ b/drivers/infiniband/sw/siw/siw_verbs.c
-@@ -489,6 +489,13 @@ int siw_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attrs,
- 	list_add_tail(&qp->devq, &sdev->qp_list);
- 	spin_unlock_irqrestore(&sdev->lock, flags);
- 
-+	/*
-+	 * Publish the QP only now: once a QPN lookup (iWARP CM connect or
-+	 * accept) can take a reference, creation must not fail anymore.
-+	 * The slot was reserved by siw_qp_add(), so this cannot fail.
-+	 */
-+	xa_store(&sdev->qp_xa, qp_id(qp), qp, GFP_KERNEL);
-+
- 	return 0;
- 
- err_out_xa:
-
----
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
-change-id: 20261228-p-04-6229ac355eb2
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] IB/mad: Flush the CQ work before destroying the MAD QPs
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Jiale Yao <yaojiale02@163.com>,
+ Li RongQing <lirongqing@baidu.com>,
+ Michael Bommarito <michael.bommarito@gmail.com>,
+ Ira Weiny <iweiny@kernel.org>, Doug Ledford <dledford@redhat.com>,
+ Christoph Hellwig <hch@infradead.org>, Sagi Grimberg <sagig@mellanox.com>,
+ Hal Rosenstock <hal@mellanox.com>,
+ syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com,
+ linux-rdma@vger.kernel.org
+References: <20261224205340.1878631-1-omermetekaya0@gmail.com>
+ <20261229095309.GC20225@unreal>
+Content-Language: en-US
+From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
+In-Reply-To: <20261229095309.GC20225@unreal>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 
+
+On 12/29/26 12:53, Leon Romanovsky wrote:
+> On Thu, Dec 24, 2026 at 11:53:19PM +0300, Ömer Mete Kaya wrote:
+>> The completion handlers return early once the port is off
+>> ib_mad_port_list, but nothing waits for a handler that has already passed
+>> that check. ib_mad_port_close() can then destroy the QP, and the handler
+>> uses it in ib_post_recv().
+>>
+>> This was safe while completions ran on port_priv->wq, as destroying that
+>> workqueue flushed them. They now run on ib_comp_unbound_wq.
+>>
+>> Flush the CQ work after taking the port off the list. Any later run sees
+>> that and doesn't touch the QPs. Do the same when opening the port fails.
+>>
+>> Fixes: d53e11fdf053 ("IB/mad: use CQ abstraction")
+>> Reported-by: syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com
+>> Closes: https://syzkaller.appspot.com/bug?extid=dc85416c4f95590b306a
+>> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+>> ---
+>>  drivers/infiniband/core/mad.c | 2 ++
+>>  1 file changed, 2 insertions(+)
+> 
+> You sent two patches with very similar fix without any explanation which
+> one is the real one. So let's drop both of them.
+> 
+> Thanks
+They are independent but on the same removal path. Neither one fixes the
+other bug.
+
+Thanks,
+Mete
