@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798547766;
-	b=2iDllKHfNZCqA2MijsjNf4CoVOXBIZflMKQkVceI+aiay3/ERyKvJIqb3CHNE/ZZK9ub
-	 dGu1Ud5lrrPIY0jCV0YSuO57kP/I6rYMbbHgPJfcMEuG6vxanh78aUnJ4okI2kngGxFt2
-	 ueXy6UDlJEN3vMm9361V52xLJhV1w+gFUoGyRe9zyIPjydFZPC7TS5GtP3pVYVy9Unnk9
-	 7njJFBq73gmeoUSkTe3TjMjyorsZCFGzT9QRoxooZD8XTvvzP6bHZy96hlmYeiFGuVINM
-	 zD73rv1elXlj+3h2ekOqEfGpupNcrn9PZSzLVI25IoxiU6f1TaXPcGm2imY67MlIHWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547766;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=24FV6hhSR3pi//a8xJpkDnEOeF37kr8r7SHCw/UEe/Q=;
-	b=xgG6abUvb34QoA/2Wep8oS9ukM7+FAbbNHN1NvrWorcvVGVFplmc6WvPrBGC4ieNjigC
-	 Nf/TtsdqJ5dIbtYeo0FlWUEOjHZAcxcKwT3LpMwekCig9DNmvLmn6zSPJEzELkUIiufAo
-	 xNqamLSsyMqfphQ2pKuGQo3fO29tJqQhejTGKQS/u9CItoJRn4sF06C1VR0KLHNOT9Y6w
-	 RSj8BMHpLFZnrsC8VZv+mmeV0zfrE97ospZ3hGnFtSn8uXICWO+ukeby1K2gOI1HJMONn
-	 EubLW1QkBJ/MEo8K5AcZMN9QONoTAgV0L0+XSaKsAmbCL3tKIpjyA9ZSNcnYttuI56g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MmgUTXSp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798548281;
+	b=RJGNh/1U6tCLabHFsNQDQZ5sVEm+ZYxWeFbQaKqlwdYujANGmmOzbP2xmwDHGFkNgMxN
+	 S+c5EaX3WUW62+Sl+hmSs7F5iexji+qwfBIsnD1y0UoJf9svwc+CJE6d1k8s8qt77blaL
+	 O4wsu9nKABSQv/1nOiop9IVDUP3ncdM5pJris5AMi0nAfySMYncrtnr+yMOHh2Qpbrb1k
+	 +xb0L4GRMIPhrVrX7hIf+fLp35qQ8ajhG/V4V8nSyKnP7BTZnarKlxcQ4qGy3cSeFN5OI
+	 JG4x1MQnbH/yEWJIjcBjRijozjawQfZbOTGGSsSsCdavmc0fuL/1Q1fBSZcv2uI35Qw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548281;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DOYpDCd8QyOR2FM+EE3DlITJ1hGfB5PeRcsD/IeOOkQ=;
+	b=mckXOJuFvLlmE2HIP5y3gXcv1ASCl2r/REiyIiRiZ8Xx7I2ie85+UpgeccDi8RLA7+jX
+	 /aOAMLtlj8Xbi9to1CPge8VG7zoCDeqkUD14FpkmJzpsC/OSCFCDB+Hbr3psnJBeZ5PvO
+	 YMoleX9b/Neh0DSK5Kh3n+meEMbg3UjRTwfvFbqYXXI1jNQiteCupcKHAzjMs3FDgU7zS
+	 ku8yH4CcxPQ/scwGW3WkmhV9NkXEKbJ/+G/tPt01otXYTbh4J7EejqAwHL9g4kozEVmAU
+	 HxIF49nbZyIcC9jruzlNYWSL19w8RINDLthEnBHm1An3ymRUN+7MdL8/TL/ZxqN4QjQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvTzWXl8;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AC8606A31F
-	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 12:36:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6E1606A68A;
+	Tue, 29 Dec 2026 12:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MmgUTXSp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798547766;
-	b=x3TwwZ0z49r/PpSWF+pHrEA6EpWdC9GSMFxBOM1Q6VilBRnN/rS5MmntQQNRKk4DmJn0
-	 qqmZEkaAiW8Iq+yNHrIUH+odIXzg/qsMk/C7orFn02SF7ezs1+tLrJ5A5uFTaDx7doNPW
-	 Alujp6F7L6YFyqNf+V5CKYqqvg/TBym+Ka6xyYc1Doaci+MoBTHBLTWHLggJCOmWmgjtD
-	 Md3aj/SNk9yHu7zBrAoXX9rCR+NQucZBA8v3rHjQPC1LWKxKTydG34bcRVxUz87dJNjuQ
-	 +QblTzmEHm9O7KCrFwglndhU5Sx35nfqVHaU9ZaJ+12govs1VFy33ghgXkQJGNxAoLA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798547766;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=24FV6hhSR3pi//a8xJpkDnEOeF37kr8r7SHCw/UEe/Q=;
-	b=DwaTz4v9GPGD2q9NgW6gJ4x8sh9t/4KrBncG+qxQjipGMXxTyddSz2Eal2EdcJTVft4X
-	 7JN0zGECwFDtMqLU45cEFk7GCi7taB4/K+Wnm+KZ8qs2dTWdAoEQoYQjI37rVLWqf1oyd
-	 yP7MuwHAz0b/8OdGKZyIZqfEm8pexBAW8Q4qG+Rxh5P/m24nBiylCjCZ/B4+PdfR4E6ru
-	 2UbpaLQFSZxquEDkiPQ9lpVdm6wZrh47elIkPI4yOCAD75q81FXUiVAEThGEnQMYqXUIL
-	 rp4SCMCx9XQJqCOilabnPhqSOva23N3lTyB3ugyOvBtsc745IHmyMdH35MjJK2Tv+FQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 08DD71F000DA;
-	Tue, 29 Dec 2026 12:36:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvTzWXl8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EB5B1F000E7;
+	Tue, 29 Dec 2026 12:44:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798547766;
-	bh=24FV6hhSR3pi//a8xJpkDnEOeF37kr8r7SHCw/UEe/Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MmgUTXSp5CR1pmGAyUn7EZLrycjh1O8fQSsLG3GB5154BazFmaRWcvaaPWyoLpe4N
-	 lbccDq4SZHR5tsNxRZznndhg6qa/5V9KwVAw5lLAZ5LQAX7f7/MG/YWe3U0QSIbZg4
-	 v9qDj0t32MoAJ6adhAsXqGqfptpIOdlP7KvCAKaDOX40Tvx+SMWGlqJyiqT+uZVvPk
-	 bYEWMVedahQ8Fyd4SQrJrzY1U6yl4qOMhcnN2xRpHUFzKi1Xf/cg5wlx+7hvgfOX+h
-	 p2Hdejsr0HmpHWMa4+LbgEf4iJvb5PuS1g02onwGCDIk5k8ITmJZ0vQEfFvEhG+uGU
-	 cvZDMq46Q9vWA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8DAB25865C;
-	Tue, 29 Dec 2026 12:36:05 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:36:03 +0200
-Subject: [PATCH rdma-next] RDMA/siw: Associate QP and CEP under the QP
- state lock in siw_connect
+	s=k20260515; t=1798548281;
+	bh=DOYpDCd8QyOR2FM+EE3DlITJ1hGfB5PeRcsD/IeOOkQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kvTzWXl8aqYCxSCLHrLerSiBfZl8+/8uX25IEv+sVxC9McC/S5wTmqeQY1k9gj758
+	 rraRNOtxVQQ7ZDnbYIrSpuqc96LccQYXH6oAHkovUvCeAfhKIdMOPcuBTkgbL+4pzW
+	 PJkx3UCpzKURY+t/KNbXenF4II96uR9DXFATbcC84j2h9+EqeJZLFlxaJMufRsTTI4
+	 ZqFQuWarDLX0HcnojHJDKZjvnl+WhiwSG0WRNxnMLY8fepwuzh9avr5nTGPRGeCFOz
+	 giO5TxDscvijgA+d/VhTYmNBvayQH8qwIbqIMXgGVyqkQJJWCiBbHY8DvH3M+c8eQy
+	 fdMQCFB3UyAVQ==
+Subject: Re: [PATCH net 4/4] net/mlx5e: TC, Reject encap destinations in more
+ than one flow attr
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, cjubran@nvidia.com, cratiu@nvidia.com, gal@nvidia.com,
+ jianbol@nvidia.com, leon@kernel.org, linux-rdma@vger.kernel.org,
+ mbloch@nvidia.com, roid@nvidia.com, saeedm@nvidia.com, shshitrit@nvidia.com
+Date: Tue, 29 Dec 2026 12:44:40 +0000
+Message-ID: <179854828009.2435140.6666022375312464098@kernel.org>
+In-Reply-To: <20261228124217.1137271-5-tariqt@nvidia.com>
+References: <20261228124217.1137271-5-tariqt@nvidia.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -83,143 +65,283 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-siw-cep-v1-1-262b4b17ced0@akamai.com>
-X-B4-Tracking: v=1; b=H4sIADKpM2sC/yWMwQ6CMBAFf4Xs2U1kNQX9FcMB2ocsiZV0UUkI/
- 26V42Qms5IhKYyuxUoJbzV9xgzloSA/tPEO1pCZ5CiuFKnZ9MMeE1dVdwk13PnkhHI9JfS6/E8
- 3SuHRcsQyU7Mre3Uj/Pw70bZ9AaITq4N2AAAA
-X-Change-ID: 20261228-siw-cep-77b9d8e64362
-To: Bernard Metzler <bernard.metzler@linux.dev>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org, Arad Cohen <arcohen@akamai.com>, 
- Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798547765; l=3506;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=zoG5yE/TkSkKwaVPve2uaxiEzYtmS6s7jxHl70rHtiQ=;
- b=LzsunHwnRGwKQxuqbI/yLGvJ3e69J//dV7ltot8zuyrf7Inge7Ffp/EH9pV7K9VB4h1N7b6Eb
- w4gWXeClT8VBOflL1CDg89+RxKSFy4ygJ+aMaewetDNdv9ZICawuDM3
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
 
-From: Arad Cohen <arcohen@akamai.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-siw_connect() sets qp->cep and drops it on its error path without
-qp->state_lock, racing with modify_qp() to ERROR, so the cep reference
-can be put twice.
+Critical: 0 · High: 1 (3) · Medium: 0 (1) · Low: 1
 
-An unprivileged user who controls the TCP peer can hit this by resetting
-the connection while another thread moves the QP to ERROR:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  BUG: KASAN: slab-use-after-free in siw_cep_set_inuse+0x2a4/0x310
-  Read of size 4 at addr ffff8880027c6028 by task kworker/u16:0/13
-  Workqueue: siw_cm_wq siw_cm_work_handler
-  Call Trace:
-   siw_cep_set_inuse+0x2a4/0x310
-   siw_cm_work_handler+0xa3/0x2490
-   process_one_work+0x6b2/0x1120
-   worker_thread+0x4c7/0xd30
-  Freed by task 113:
-   kfree+0x1c4/0x390
-   siw_connect+0xccc/0x1730
-   iw_cm_connect+0x360/0x780
-   rdma_connect_locked+0xb92/0x1950
-   rdma_connect_ece+0xe7/0x130
-   ucma_connect+0x24a/0x310
-   ucma_write+0x199/0x2c0
+- [High] The patch does not cover the other way encap destinations end up
+  on a second attr: flow->extra_split_attr.
+- [Low] The new extack in tc_act_can_offload_mirred(), "encap before and
+  after a multi table action is not supported", is wrong for one of the…
 
-Associate and disassociate the cep under qp->state_lock, and only drop
-the reference if qp->cep still points to this cep.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  mlx5e_clone_flow_attr_for_post_act() also copies…
+- [High] This problem wasn't introduced by this patch, but
+  flow->encaps[idx] can still be overwritten and re-linked while already…
+- [High] This problem wasn't introduced by this patch, but a flow with
+  encap in a single post-action attr, which is still accepted, can…
+- [Medium] This problem wasn't introduced by this patch, but the new
+  comment "A cloned attr has the dest flags of the first attr" documents…
 
-Found with an AI-assisted code review.
+--
 
-Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Co-developed-by: Shahak Morag <smorag@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
-Tested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM) as uid 1000:
-without the patch KASAN reported within the first 1000 attempts in 2 of 2
-runs; with it there was no report in 2 runs of 40000 attempts each.
-A reproducer is available to the maintainers on request.
----
- drivers/infiniband/sw/siw/siw_cm.c | 31 ++++++++++++++++++++++++-------
- 1 file changed, 24 insertions(+), 7 deletions(-)
+net/mlx5e: TC, Reject encap destinations in more than one flow attr
 
-diff --git a/drivers/infiniband/sw/siw/siw_cm.c b/drivers/infiniband/sw/siw/siw_cm.c
-index 0fe1d16f291c..f99bc7c33caa 100644
---- a/drivers/infiniband/sw/siw/siw_cm.c
-+++ b/drivers/infiniband/sw/siw/siw_cm.c
-@@ -1483,16 +1483,23 @@ int siw_connect(struct iw_cm_id *id, struct iw_cm_conn_param *params)
- 	}
- 	siw_cep_set_inuse(cep);
- 
--	/* Associate QP with CEP */
--	siw_cep_get(cep);
--	qp->cep = cep;
--
- 	/* siw_qp_get(qp) already done by QP lookup */
- 	cep->qp = qp;
- 
- 	id->add_ref(id);
- 	cep->cm_id = id;
- 
-+	/* Associate QP with CEP */
-+	down_write(&qp->state_lock);
-+	if (qp->attrs.state > SIW_QP_STATE_RTR) {
-+		up_write(&qp->state_lock);
-+		rv = -EINVAL;
-+		goto error;
-+	}
-+	siw_cep_get(cep);
-+	qp->cep = cep;
-+	up_write(&qp->state_lock);
-+
- 	/*
- 	 * 4: Allocate a sufficient number of work elements
- 	 * to allow concurrent handling of local + peer close
-@@ -1578,7 +1585,9 @@ int siw_connect(struct iw_cm_id *id, struct iw_cm_conn_param *params)
- 	siw_dbg(id->device, "failed: %d\n", rv);
- 
- 	if (cep) {
--		siw_socket_disassoc(s);
-+		/* Not yet associated if we failed before siw_cep_socket_assoc(). */
-+		if (cep->sock)
-+			siw_socket_disassoc(s);
- 		sock_release(s);
- 
- 		cep->qp = NULL;
-@@ -1586,8 +1595,16 @@ int siw_connect(struct iw_cm_id *id, struct iw_cm_conn_param *params)
- 		cep->cm_id = NULL;
- 		id->rem_ref(id);
- 
--		qp->cep = NULL;
--		siw_cep_put(cep);
-+		/*
-+		 * A concurrent QP state change may already have dropped
-+		 * the association.
-+		 */
-+		down_write(&qp->state_lock);
-+		if (qp->cep == cep) {
-+			qp->cep = NULL;
-+			siw_cep_put(cep);
-+		}
-+		up_write(&qp->state_lock);
- 
- 		cep->state = SIW_EPSTATE_CLOSED;
- 
+This commit refuses to offload a TC flow that has encap destinations on more
+than one flow attr. The encap entries of a flow are kept per destination
+index, so an encap on a second attr could replace the entry of the first one
+and corrupt the list walked by the neigh update handler. The check is added
+to tc_act_can_offload_mirred() through a new is_encap_in_another_attr()
+helper.
 
----
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
-change-id: 20261228-siw-cep-77b9d8e64362
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/mirred.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/mirred.c
+> index 1b418095b79a3..29677a53bba37 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/mirred.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/mirred.c
+> @@ -75,6 +75,26 @@ is_duplicated_output_device(struct net_device *dev,
+>  	return false;
+>  }
+>  
+> +static bool
+> +is_encap_in_another_attr(struct mlx5e_tc_flow *flow,
+> +			 struct mlx5_flow_attr *attr)
+> +{
+> +	struct mlx5_flow_attr *iter;
+> +	int i;
+> +
+> +	list_for_each_entry(iter, &flow->attrs, list) {
 
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
+[Severity: High]
+Does this walk miss the encap destinations that end up on
+flow->extra_split_attr?
 
+The commit message says the neigh and route update handlers "assume that all
+the encap destinations of a flow are on one attr" and "Do not offload such a
+flow". The helper only looks at flow->attrs at parse time.
 
+Later, extra_split_attr_dests() in en_tc.c moves part of the destinations to
+a new attr, offloads it at once, and stores it only in
+flow->extra_split_attr:
+
+	for (i = split_count, j = 0; i < esw_attr->out_count; i++, j++)
+		esw_attr2->dests[j] = esw_attr->dests[i];
+	...
+	err = mlx5e_tc_post_act_offload(post_act, handle);
+	...
+	flow->extra_split_attr = attr2;
+
+For example, this flow has a single parsed attr and is accepted:
+
+  tunnel_key set, mirror to vxlan A, pedit, mirror to uplink,
+  tunnel_key set, redirect to vxlan B
+
+It then has encap A on flow->attr and encap B on extra_split_attr. A simpler
+flow leaves its only live encap destination on extra_split_attr:
+
+  mirror to rep, pedit, mirror to uplink, tunnel_key set, redirect to vxlan
+
+mlx5e_tc_get_encap_attr() never returns extra_split_attr. So
+mlx5e_tc_encap_flows_add(), mlx5e_tc_encap_flows_del(),
+mlx5e_invalidate_encap() and mlx5e_reoffload_encap() only update the unused
+copy in flow->attr.
+
+If the neighbour is unresolved when the rule is added, is the extra rule
+programmed as a plain uplink forward for the tunnel destination, and never
+corrected once the neighbour resolves?
+
+If the neighbour goes away or its MAC changes, can
+mlx5_packet_reformat_dealloc() free the reformat while the extra rule is
+still installed and references it?
+
+> +		if (iter == attr)
+> +			continue;
+> +
+> +		/* A cloned attr has the dest flags of the first attr */
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but could the inherited flags be
+cleared in mlx5e_clone_flow_attr_for_post_act() instead of being worked
+around only in this helper?
+
+The clone copies esw_attr->dests[] and resets only out_count and split_count,
+while its parse_attr is zeroed. MLX5_ESW_DEST_ENCAP can then be set with no
+tun_info or mirred_ifindex behind it.
+
+Take a flow with encap only before the multi table action:
+
+  tunnel_key set, mirror to vxlan, ct, redirect to a representor
+
+parse_mirred() fills dests[0] of the clone without clearing the flag, so
+has_encap_dests() returns true for it. mlx5e_tc_tun_encap_dests_set() then
+does:
+
+	if (!(esw_attr->dests[out_index].flags & MLX5_ESW_DEST_ENCAP))
+		continue;
+
+	mirred_ifindex = parse_attr->mirred_ifindex[out_index];
+	out_dev = dev_get_by_index(dev_net(priv->netdev), mirred_ifindex);
+
+With an ifindex of 0, is this flow refused with -ENODEV and "Requested mirred
+device not found"? The new extack text suggests that encap only before the
+action would work.
+
+[Severity: High]
+This is a pre-existing issue, but the same memcpy() in
+mlx5e_clone_flow_attr_for_post_act() also copies esw_attr->dest_int_port. Can
+this drop more references on the mlx5e_tc_int_port than were taken?
+
+If the first attr mirrors to an OVS internal port, parse_mirred_ovs_master()
+calls mlx5e_set_fwd_to_int_port_actions(), which takes one reference and
+stores the pointer. A following ct or police action clones the attr, so both
+attrs hold the same pointer.
+
+mlx5_free_flow_attr_actions() then does a put for every attr that has it set:
+
+	if (esw_attr->dest_int_port)
+		mlx5e_tc_int_port_put(mlx5e_get_int_port_priv(flow->priv),
+				      esw_attr->dest_int_port);
+
+free_flow_post_acts() reaches this for the clone, and mlx5e_tc_del_fdb_flow()
+reaches it again for flow->attr. The branch_true and branch_false attrs made
+by alloc_branch_attr() can add further puts.
+
+If this flow is the only user, does the second put touch a freed int_port? If
+other flows share the port, can it be freed under them?
+
+Would clearing dest_int_port in the clone fix this?
+
+> +		for (i = 0; i < MLX5_MAX_FLOW_FWD_VPORTS; i++)
+> +			if (iter->parse_attr->tun_info[i])
+> +				return true;
+> +	}
+> +
+> +	return false;
+> +}
+
+[ ... ]
+
+> @@ -153,6 +173,12 @@ tc_act_can_offload_mirred(struct mlx5e_tc_act_parse_state *parse_state,
+>  		return false;
+>  	}
+>  
+> +	if (parse_state->encap && is_encap_in_another_attr(flow, attr)) {
+
+[Severity: High]
+This is a pre-existing issue, but can flow->encaps[] still be overwritten and
+re-linked while attached, with all the encap destinations on one attr, when
+an unready multipath flow is retried?
+
+Suppose a flow has two encap destinations in multipath LAG mode. The first
+one attaches and the second one fails with -ENETUNREACH.
+mlx5e_tc_tun_encap_dests_set() returns without undoing the first attach, and
+__mlx5e_add_fdb_flow() keeps the flow:
+
+	if (!(err == -ENETUNREACH && mlx5_lag_is_multipath(in_mdev)))
+		goto err_free;
+
+	add_unready_flow(flow);
+
+On a port affinity event, the same flow is added again:
+
+mlx5e_tc_reoffload_flows_work()
+  mlx5e_tc_add_fdb_flow()
+    ...
+      mlx5e_tc_tun_encap_dests_set()
+        mlx5e_attach_encap()    <- index 0 for the second time
+
+mlx5e_attach_encap() takes another encap entry reference and does:
+
+	flow->encaps[out_index].e = e;
+	list_add(&flow->encaps[out_index].list, &e->flows);
+
+is_duplicated_encap_entry() only checks indexes below out_index, so it does
+not catch this.
+
+Does the second list_add() of the already linked item corrupt e->flows, which
+the neigh and route update handlers walk, and is the extra encap entry
+reference leaked?
+
+[Severity: High]
+This is a pre-existing issue, but can a flow with encap in a single
+post-action attr, which this check still accepts, deadlock against the neigh
+and route update handlers?
+
+alloc_flow_post_acts() attaches the encap while the actions are parsed. This
+puts the flow on e->flows well before __mlx5e_add_fdb_flow() completes
+flow->init_done:
+
+CPU0
+__mlx5e_add_fdb_flow()
+  parse_tc_fdb_actions()
+    alloc_flow_post_acts()
+      post_process_attr()
+        mlx5e_tc_tun_encap_dests_set()    <- flow is now on e->flows
+
+CPU1
+mlx5e_rep_neigh_update()                  <- holds rtnl
+  mlx5e_rep_update_flows()
+    mutex_lock(&esw->offloads.encap_tbl_lock)
+    mlx5e_take_all_encap_flows()
+      mlx5e_take_tmp_flow()
+        wait_for_completion(&flow->init_done)
+
+There seem to be two ways for CPU1 to wait forever.
+
+In the first, CPU0 needs encap_tbl_lock again before it completes init_done.
+This happens in mlx5e_attach_decap_route() for a flow that matches on a
+tunnel, and in mlx5e_detach_encap() on the alloc_flow_post_acts() error path.
+
+In the second, parse_tc_fdb_actions() fails after the attach, and init_done
+is never completed:
+
+	err = parse_tc_fdb_actions(priv, &rule->action, flow, extack);
+	if (err)
+		goto err_free;
+
+	err = mlx5e_tc_add_fdb_flow(priv, flow, extack);
+	complete_all(&flow->init_done);
+
+> +		NL_SET_ERR_MSG_MOD(extack,
+> +				   "encap before and after a multi table action is not supported");
+
+[Severity: Low]
+Is this message accurate when the attr was split because of a jump target?
+
+parse_tc_actions() starts a new attr in two cases:
+
+	if (jump_state.jump_target ||
+	    (tc_act->is_multi_table_act &&
+	    tc_act->is_multi_table_act(priv, act, attr) &&
+	    i < flow_action->num_entries - 1)) {
+
+Consider this flow:
+
+  police (conform-exceed jump 3), tunnel_key set, redirect to vxlan A,
+  tunnel_key set, redirect to vxlan B
+
+The split between the two redirects comes from jump_target, which
+dec_jump_count() sets after the first redirect. The only multi table action,
+police, comes before both encaps.
+
+The rejection itself is correct, but the text describes an action layout that
+was not configured. Would something like "encap destinations in more than one
+branch or on both sides of a multi table action are not supported" cover both
+cases?
+
+> +		return false;
+> +	}
+> +
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228124217.1137271-1-tariqt%40nvidia.com
