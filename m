@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548280;
-	b=unk0OgteFXg9bbhJt5oZWNn0U3s7tC/J8jfewtrCYUcLu0KWfYtaBwBgBFXd7zzB2iJ8
-	 sJ8rUCWXJ5uP/sAeQGGviFoWNEFq57b7mjiivgkHUHnr0sFhD119FxCBVGytswg2K2PBI
-	 0Tx43CNK2oGLjNzdDzHSU6mQH3C+RhkknaeNswmXpKZbatzrG+L2incYJci0LPzAe47u7
-	 5+DndA59uamwXW8SiU7qYMfRx/e3WsxYO6MfZirouVNE4ikB9hiBT39HOryf9sEqn5ahA
-	 ag2qK+XmAUl6vj2ubIhdT4Wr0k3V/XS2v0pmH/tJepyUqlU2Mhpbpegdlzm3BGs+NIw==
+	t=1798548661;
+	b=mxKfoqynFy9rmuOfKsrqzIqE8fBJg/2AJjUdKfnbA2B6RcAqRFVhOWVd9N1M6RbLzwwW
+	 t3I1M8vzg7rZRmbey2nPEW+X0w3Gy68qHprRXUfaXtRE2tP7Jlpx66gPrK10JmaC3UqVP
+	 12fdZjI5moM5sinG2rEcRz0kQlOmkqqWPhgENfaJrNzDZzCrShhZIgrCgy75Rc381hFQA
+	 ZW1Ey9J5ERsxv15M6+4taS4rMD9LhCmZa+VqIm6vac0S4z2ElQcPiIALRJ+ZGaDOw9IYw
+	 XwIfv7NMiyAnwvV52G3c/aX6G/VA6lY+JeKl0GwLl2nEwxItGAikS3ZKmnJxXAFBacg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548280;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZMMuXsCjjLNaIz+6Yb++o3odBZJlYmQmRM27jbfikhg=;
-	b=AZzQguouW8EMbFo1J9Vr1oP23arz9Tn0BXKJFTF/gfNawcHtFJyXgMzBpv9G2S6nQvW6
-	 NmZI+HF/wbe3WUNe2+Dj6s4tOjgJiUv2KJiI5nKZkl9z41uJrTE14h8sb/ksELqYn0vSN
-	 3ldta9V3NhYWxsbH73dZMXNYnR/n/qJWXC8E0/U42dd+K2DDhU2PB7sF70WTg+TB03sUv
-	 +E7tVvL9KBOrCpZXP5DPbb666IvaT/eIcZnNzer07Wg2lhygFijGLGIZNkMyN+n8OMVKd
-	 5ndKlQuOoEOezYRfQSYmq/SySDrUM5Iav6iLXqo7KlCwcJTJRppSmYkrqJDeBXDuROw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548661;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0dBVrB8omoUR8lIFdqz1jnnS5x37MDYqlZ1O9+6fm5o=;
+	b=pKD7wlMlZveQyql+FG/mU3V7XAiAt+SWnvSZww6wdc3AQVtCHADMVsAYaTGya2ZDQnS1
+	 g6td3q/ejXNxpoO0XnVQhSWpyRGdxVhpoxRXy64B4SCUVa1Ddy56c0s4rSCGk//QghGAr
+	 AM4NhQsq2vBldtKI5PvRFZMLevVaRCe0mQqRCRleEhE+lQ3B4LRed8kpU15F0XCbiDJB6
+	 ktgrUgecOoZGSeKDZ6vsaGPzApXvN+nsljHHx8ldBcp30T2OHSecnlFDQWa45Df/rA2IV
+	 z5nC3610MtPzGq6tGOZp1WnE1e8TVQ3fz1hWlh8TQPeTDomwG0BxsiKp4u4tbioLjtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hks/Mcea";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANegAmoi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131C4606A691;
-	Tue, 29 Dec 2026 12:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DEB606A31F
+	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 12:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hks/Mcea
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 114BF1F000D9;
-	Tue, 29 Dec 2026 12:44:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANegAmoi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A63B1F000D9;
+	Tue, 29 Dec 2026 12:51:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548279;
-	bh=ZMMuXsCjjLNaIz+6Yb++o3odBZJlYmQmRM27jbfikhg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hks/MceaAJGm1tOeURGgYbVdksCN6qiTk+mMgvbH1xAySJjGzolK0KjjLfBvFNhJ2
-	 1t/nKsGdp1IeZmVkgtQt97NiETCaTBA38U/u6x7ULHmMRDyJzFwZh6W6ZAwekpWxnJ
-	 8uN8FHlEaKYkTXtDrJVtWJ5sXY2Bc/d65a7e0fj6dtNVosYddXIXK+lTP+AeZV/P70
-	 lBOhei1PTMxEKHXJJxz01vJwtZAfvCrVJJd7xV3KQqw6Zf/jV+R7mcc8GpthJvAP+e
-	 e8P+JnmzxFwCbhPmget8zHLOHUihf6IjRbMvz4ZA1aUXbEkhtxhFfj1d2Z89uHh1Y2
-	 Rhx4uE7Tc7ihw==
-Subject: Re: [PATCH net 3/4] net/mlx5e: TC, Keep the mod header actions of a
- sampled flow
-From: netdev-bot+sashiko@kernel.org
-To: tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, cjubran@nvidia.com, cratiu@nvidia.com, gal@nvidia.com,
- jianbol@nvidia.com, leon@kernel.org, linux-rdma@vger.kernel.org,
- mbloch@nvidia.com, roid@nvidia.com, saeedm@nvidia.com, shshitrit@nvidia.com
-Date: Tue, 29 Dec 2026 12:44:38 +0000
-Message-ID: <179854827864.2435140.13369986520224888016@kernel.org>
-In-Reply-To: <20261228124217.1137271-4-tariqt@nvidia.com>
-References: <20261228124217.1137271-4-tariqt@nvidia.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798548661;
+	bh=0dBVrB8omoUR8lIFdqz1jnnS5x37MDYqlZ1O9+6fm5o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ANegAmoisEGX/ooGttQ3kvm62vdjMPb+4dviIoZHxXMG09brOEE5RanGhQkUVtcBe
+	 umc/ppkoXHbZj8QorgAWSO/XCoxoedQ7kbBaMZt1EHLbHpDslaZjcMcqKqYSPFc74S
+	 a43RPl5lq/iRJ4mw46YUR8Roj9dBAGJDTqNUUTZdfBhQGRfyf428DQsD0m7FnidG3B
+	 TSaShXvfuBdvpfn+pUGOwuSScTlFNpfcVTaZWX5WfGc4lMrfyeyukRoJbc0n5xW5tb
+	 mWk5stygBc7rfyY22EuP5OZZyoxeiSZQ673VZ5zp86BlodSY4VIVm8/5zPbYzokB1e
+	 6zyOmP1gnP/Rg==
+Message-ID: <sashiko-outbox-291540@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma-next] RDMA/siw: Associate QP and CEP under the QP
+ state lock in siw_connect
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shahak Morag" <smorag@akamai.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261229-siw-cep-v1-1-262b4b17ced0@akamai.com>
+References: <20261229-siw-cep-v1-1-262b4b17ced0@akamai.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -65,217 +60,129 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Tue, 29 Dec 2026 12:51:00 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 (1) · High: 1 (1) · Medium: 0 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix does not cover flows that share a sample restore
-  context.
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but a failed
-  re-offload of a sampled flow leads to a use-after-free and a double…
-- [High] This problem wasn't introduced by this patch, but the patch
-  extends it to every re-offload.
-
+issue to consider:
+- [High] RDMA/siw: lock-order inversion deadlock in siw_connect() error
+  path
 --
 
-net/mlx5e: TC, Keep the mod header actions of a sampled flow
+commit 63b67019bd6dee55e5502a3e2acaf8077d9875be
+Author: Arad Cohen <arcohen@akamai.com>
 
-This commit stops sample_modify_hdr_get() from freeing the mod header actions
-of a sampled flow after building the restore context's modify header. Only the
-obj_id action added by the sample offload is dropped, so the flow's own
-actions are still present when the flow is offloaded again after a neighbour
-change.
+RDMA/siw: Associate QP and CEP under the QP state lock in siw_connect
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c
-> index 93c62d3f3e5bd..baa9548ecd78a 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c
-> @@ -233,29 +233,22 @@ static struct mlx5_modify_hdr *
->  sample_modify_hdr_get(struct mlx5_core_dev *mdev, u32 obj_id,
->  		      struct mlx5e_tc_mod_hdr_acts *mod_acts)
->  {
-> +	int num_actions = mod_acts->num_actions;
->  	struct mlx5_modify_hdr *modify_hdr;
->  	int err;
->  
->  	err = mlx5e_tc_match_to_reg_set(mdev, mod_acts, MLX5_FLOW_NAMESPACE_FDB,
->  					MAPPED_OBJ_TO_REG, obj_id);
->  	if (err)
-> -		goto err_set_regc0;
-> +		return ERR_PTR(err);
->  
->  	modify_hdr = mlx5_modify_header_alloc(mdev, MLX5_FLOW_NAMESPACE_FDB,
->  					      mod_acts->num_actions,
->  					      mod_acts->actions);
+This commit takes qp->state_lock when associating qp->cep in siw_connect()
+and when clearing it on the error path, only dropping the cep reference if
+qp->cep still points to cep.  It also skips siw_socket_disassoc() on the
+error path when cep->sock was not yet set.
 
-[Severity: High]
-Can a flow still end up without its own post action id when it shares the
-sample restore context with another flow?
-
-The header built here in sample_modify_hdr_get() holds the actions of one
-flow, including the fte id added by mlx5e_tc_act_set_next_post_act(). The
-restore context that caches it is looked up by obj_id alone, and mod_acts is
-ignored on a hit:
-
-drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c:sample_restore_get() {
-    ...
-	hash_for_each_possible(tc_psample->restore_hashtbl, restore, hlist, obj_id)
-		if (restore->obj_id == obj_id)
-			goto add_ref;
-    ...
-}
-
-The obj_id comes from mapping_add() in mlx5e_tc_sample_offload(). It covers
-only group_id, rate, trunc_size and tunnel_id, and identical data returns the
-existing id.
-
-If multi-table flows A and B use the same sample parameters and A is offloaded
-first, the pre rule of B gets A's header through:
-
-	pre_attr->modify_hdr = sample_flow->restore->modify_hdr;
-
-Wouldn't that lead to the following?
-
-  - B's packets enter the post action table with A's id and execute A's post
-    actions.
-
-  - If the neighbour of A's encap destination becomes invalid,
-    mlx5e_tc_encap_flows_del()->mlx5e_tc_unoffload_flow_post_acts() removes
-    A's post action rule. B still holds the restore context, so B's packets
-    miss in the post action table and B stops passing traffic.
-
-  - If A is deleted, mlx5e_tc_post_act_del() erases its id. An unrelated flow
-    can then reuse the id, and B's packets execute that flow's actions.
-
-  - If both flows go to the slow path and back, only the one offloaded first
-    gets a header with its own id.
-
-The commit message says:
-
-    the flow moves to the slow path and back, and its
-    restore context is built again
-
-Is that accurate when another flow holds a reference on the context, or has
-already created it again?
-
-The obj_id-only key dates back to a81283263bb0, the commit in the Fixes tag,
-which dropped post_act_handle from the key. Should the context, or at least
-its modify header, be keyed on the mod header actions as well, or be held per
-flow?
-
-> -	if (IS_ERR(modify_hdr)) {
-> -		err = PTR_ERR(modify_hdr);
-> -		goto err_modify_hdr;
-> -	}
-> +	/* Keep the actions of the flow, it may be offloaded again. */
-> +	mod_acts->num_actions = num_actions;
-
-[Severity: High]
-This is a pre-existing issue, but should the pre rule header carry the flow's
-rewrite actions at all when the sample action is not multi-table?
-
-Without reg_c_preserve and without decap,
-mlx5e_tc_act_sample_is_multi_table() returns false, and
-mlx5e_tc_sample_offload() in en/tc/sample.c takes the add_post_rule() path.
-That installs a second rule in the per-vport default table, which repeats the
-original match and keeps the flow's rewrite:
-
-drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c:add_post_rule() {
-    ...
-	memcpy(post_attr, attr, attr_sz);
-    ...
-	sample_flow->post_rule = mlx5_eswitch_add_offloaded_rule(esw, spec, post_attr);
-    ...
-}
-
-The same mod_hdr_acts, including the pedit actions stored by
-offload_pedit_fields(), are also passed to sample_restore_get() and end up in
-the pre rule. The packet is then rewritten before the original match is
-repeated.
-
-For a filter with pedit, sample and redirect, can this cause the following?
-
-  - If a rewritten field is also matched, for example match dst_mac A with
-    pedit set dst_mac B, the packet misses in the default table and is not
-    forwarded by the flow.
-
-  - If the rewrite is an add, such as a TTL decrement, and the field is not
-    matched, it is applied twice.
-
-Before this patch the actions were freed after the first offload, so a
-re-offloaded pre rule carried only the obj_id action, which is correct for
-this layout. With the actions kept, each re-offload repeats the extra rewrite.
-
-Could the non-multi-table case put only the obj_id action in the pre rule?
-
->  
-> -	mlx5e_mod_hdr_dealloc(mod_acts);
->  	return modify_hdr;
+> diff --git a/drivers/infiniband/sw/siw/siw_cm.c b/drivers/infiniband/sw/s=
+iw/siw_cm.c
+> index 0fe1d16f291cd..f99bc7c33caad 100644
+> --- a/drivers/infiniband/sw/siw/siw_cm.c
+> +++ b/drivers/infiniband/sw/siw/siw_cm.c
+> @@ -1483,16 +1483,23 @@ int siw_connect(struct iw_cm_id *id, struct iw_cm=
+_conn_param *params)
+>  	}
+>  	siw_cep_set_inuse(cep);
+> =20
+> -	/* Associate QP with CEP */
+> -	siw_cep_get(cep);
+> -	qp->cep =3D cep;
 > -
-> -err_modify_hdr:
-> -	mlx5e_mod_hdr_dealloc(mod_acts);
-> -err_set_regc0:
-> -	return ERR_PTR(err);
->  }
+>  	/* siw_qp_get(qp) already done by QP lookup */
+>  	cep->qp =3D qp;
+> =20
+>  	id->add_ref(id);
+>  	cep->cm_id =3D id;
+> =20
+> +	/* Associate QP with CEP */
+> +	down_write(&qp->state_lock);
+> +	if (qp->attrs.state > SIW_QP_STATE_RTR) {
+> +		up_write(&qp->state_lock);
+> +		rv =3D -EINVAL;
+> +		goto error;
+> +	}
+> +	siw_cep_get(cep);
+> +	qp->cep =3D cep;
+> +	up_write(&qp->state_lock);
+> +
+>  	/*
+>  	 * 4: Allocate a sufficient number of work elements
+>  	 * to allow concurrent handling of local + peer close
+> @@ -1578,7 +1585,9 @@ int siw_connect(struct iw_cm_id *id, struct iw_cm_c=
+onn_param *params)
+>  	siw_dbg(id->device, "failed: %d\n", rv);
+> =20
+>  	if (cep) {
+> -		siw_socket_disassoc(s);
+> +		/* Not yet associated if we failed before siw_cep_socket_assoc(). */
+> +		if (cep->sock)
+> +			siw_socket_disassoc(s);
+>  		sock_release(s);
+> =20
+>  		cep->qp =3D NULL;
+> @@ -1586,8 +1595,16 @@ int siw_connect(struct iw_cm_id *id, struct iw_cm_=
+conn_param *params)
+>  		cep->cm_id =3D NULL;
+>  		id->rem_ref(id);
+> =20
+> -		qp->cep =3D NULL;
+> -		siw_cep_put(cep);
+> +		/*
+> +		 * A concurrent QP state change may already have dropped
+> +		 * the association.
+> +		 */
+> +		down_write(&qp->state_lock);
+> +		if (qp->cep =3D=3D cep) {
+> +			qp->cep =3D NULL;
+> +			siw_cep_put(cep);
+> +		}
+> +		up_write(&qp->state_lock);
+> =20
+>  		cep->state =3D SIW_EPSTATE_CLOSED;
+> =20
 
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can a failed re-offload of a
-sampled flow lead to a use-after-free and a double free of sample_flow?
+[Severity: High]
+Can taking qp->state_lock while holding cep->in_use cause an ABBA deadlock?
 
-mlx5e_tc_sample_offload() in en/tc/sample.c, which reaches this function
-through sample_restore_get(), publishes the pointer before any of the steps
-that can fail. The error unwind frees it without clearing the pointer:
+The normal lock order in siw is qp->state_lock before cep->in_use, as in
+siw_verbs_modify_qp() -> siw_qp_modify() -> siw_qp_cm_drop().  Here
+siw_connect() holds cep->in_use from siw_cep_set_inuse() until
+siw_cep_set_free_and_put(), inverting that order on the error path.
 
-drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c:mlx5e_tc_sample_offload() {
-    ...
-	sample_attr->sample_flow = sample_flow;
-    ...
-err_post_rule:
-	kfree(sample_flow);
-	return ERR_PTR(err);
-}
+CPU0                              CPU1
+----                              ----
+siw_cep_set_inuse(cep2)
+                                  down_write(&qp->state_lock)
+                                  siw_cep_set_inuse(cep2)
+down_write(&qp->state_lock)
 
-On a route update, mlx5e_reoffload_encap() only logs the error and then marks
-the flow as offloaded anyway:
+ *** DEADLOCK ***
 
-drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c:mlx5e_reoffload_encap() {
-    ...
-			rule = mlx5e_tc_offload_fdb_rules(esw, flow, spec, flow->attr);
-			if (IS_ERR(rule)) {
-				mlx5e_tc_unoffload_flow_post_acts(flow);
-				err = PTR_ERR(rule);
-				mlx5_core_warn(priv->mdev, "Failed to update cached encapsulation flow, %d\n",
-					       err);
-			} else {
-    ...
-		flow_flag_set(flow, OFFLOADED);
-    ...
-}
+CPU0: siw_connect() [error path]
+CPU1: siw_verbs_modify_qp() -> siw_qp_modify() -> siw_qp_cm_drop()
 
-The flow is now OFFLOADED and not SLOW, with no valid sample state. A later
-flow delete, neighbour invalidation or route update then goes through:
+An unprivileged user can hit this via /dev/infiniband/rdma_cm because
+cma_connect_iw() forwards conn_param->qp_num when id_priv->id.qp is NULL
+and siw_connect() does not check whether qp->cep is already set.
 
-mlx5e_tc_unoffload_fdb_rules()
-  mlx5e_tc_sample_unoffload()
-    sample_flow = attr->sample_attr.sample_flow;
-    mlx5_eswitch_del_offloaded_rule(esw, sample_flow->pre_rule, sample_flow->pre_attr);
-    ...
-    kfree(sample_flow);
+A first siw_connect() binds cep1 while qp stays IDLE.  A second
+siw_connect() overwrites qp->cep with cep2 and then fails in
+siw_send_mpareqrep() after a peer TCP reset, entering the error path with
+cep2->in_use still held.
 
-Would this read pre_rule, pre_attr, restore and sampler from the freed
-sample_flow and then free it a second time? An allocation failure or a
-firmware command failure in mlx5e_tc_sample_offload() during the route update
-looks sufficient to trigger it.
+Meanwhile siw_proc_mpareply() on cep1 moves qp to SIW_QP_STATE_RTS without
+checking qp->cep =3D=3D cep1, leaving qp in RTS with qp->cep =3D=3D cep2.  A
+concurrent siw_verbs_modify_qp() to ERROR then blocks unkillably in
+siw_cep_set_inuse(cep2), wedging both threads and the QP permanently.
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228124217.1137271-1-tariqt%40nvidia.com
+Releasing cep->in_use while keeping a cep reference before taking
+qp->state_lock on the error path, and rejecting a non-NULL qp->cep when
+associating the QP, would avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-siw-cep-v1=
+-1-262b4b17ced0@akamai.com?part=3D1
