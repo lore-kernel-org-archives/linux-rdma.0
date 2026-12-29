@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554732;
-	b=OaUDRbotyW85mBGclAFoTQUVYAnIgmJFOx2AaK8CC8UToJAPs0uYztxnuU4d1SrIPu7g
-	 +0CaGtCsBW27n8eqej1NwP7iXQIbcKDrBsm5jLPHbuVUm5I/fmANwdSlkibHNli/SJdEv
-	 nV4IWhbyxaPUfL6VPe5zIBt2OY+87xX9fbOiwj+lTe4PbYF453pIx/T3K4ZbkS5RhgUsg
-	 cvw9BWnOzrDucQt2YWcE4n8ge2dWO1+uK2EXN6xr3fDHsJj1e4rGiNgutaLUWuehIdyob
-	 4YYqViTHMMeAISnqfb5T1VCqameQ1cwN9AD1stIYdqrUtWaJTR97XTssZm5OuPmwmMA==
+	t=1798554891;
+	b=cpPF/n8dcaPl16CMCKW6b0/qn8VqF5vgC2AMQS8tw60cpIUstClg66AOkyd+sNmiyKyx
+	 JW0cPJ54N0KgPcZNW+im7t8SPwhkEn+ean/tVWabAXNfAmp9z5SrEOcNB1xk1r8mvqhcO
+	 qrXU3HoexSWX75KNJX9m2LZCGpky+wt6bXmqQU1ISRBhwjNQOKUBHHnEohTT9Sdsx4MVc
+	 2D4XrXXHq6sLa5PYjuFAspdB9bT/MDIgxi2A5gH3oAA/z/J+jzLkETpo/wFlgPv+7lq0y
+	 gcEsdh+rokDVGvfsQps6JKBmd8kUa2gscGLELAYNQjLVMi6uPtBl95gGztKnIFmayag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554732;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=ZN3DDrVyuorDEX7pId6u8xOcZV0/5CroidAkxGNR58s=;
-	b=4QFHIPOEQBTP/xrYtIuqsjWdh/sQomI4Zw2K+i1eoFJFFUFbGik4vReqdXkmiy3VHe15
-	 CEAgar51F72TTGBvlRhHXEeVJQVJ4//hVQI+yyImiaRtzAPCWaJjrbXJxqmXqp6JkK/93
-	 WPbu8GRfbgnwwTnjxUoHVJ9ScjEbiD7CHyE8vw2e5Jzp6t8PFqDrTOTyDO/V9EaiiFszy
-	 h2klUjVyeklHhOjwavDK7PwE+v8gpD4vH4WNG/J2Hm99jPjHfDfOprcdIPGmp2kngOKpi
-	 Bf64MP5BuqhwcJloPHAiqtpp0BI/X8DrjMOjJNqWs1z1UHeY9CBrs6OL45KhoAJdqcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554891;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=R6+xWFGxc4Nvvy4rh21+wCh+z1ZKZj8bqTojHFqEh7w=;
+	b=v9s6DgTmHxaNjVOkuui4oebwS3z0l+jNKEsxyRJQfYfVVX8fKHHBb69K4IOZ6S9RJvtM
+	 75+7+mT7/xsLGa3WmxnWnaw0QHfnKFnSpPOnhiHdui8DiKZ3/r64gziRInBzZ27fstc0O
+	 cvOMRA2J42W+4kCA4YqEk3Dcxh6saQ4AByAcemxTCuG0I2jcqgJKF/RcQPDTF1f6XMHOp
+	 H9A5qkI6vng3Ewt2aD7wdahLdykVMf0eR3402iVBCGdgErt8TLnQsk1Y84MG45AbjFFJI
+	 I299BJpwhjhz0le9v75gYlr7CnDnbOOEpJDf9xi0Mrxvbb2ylToqlRblADYnNaotHVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNsbru6I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28435606A31F;
-	Tue, 29 Dec 2026 14:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28435606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-03 (Coremail) with SMTP id rQCowAAnsVxbxDNrv0QoAQ--.2801S2;
-	Tue, 29 Dec 2026 22:31:56 +0800 (CST)
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: Allison Henderson <achender@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH net v2] RDS: IB: fix missed wakeup in rds_ib_flush_mr_pool()
-Date: Tue, 29 Dec 2026 22:31:56 +0800
-Message-ID: <179855471601.1691034.5210300373908522644@otcaix.iscas.ac.cn>
-In-Reply-To: <39ca29ae441270bcbefb497fcec295b33cde1b22.camel@kernel.org>
-References: <179810094455.2581819.15978526428757422545@otcaix.iscas.ac.cn>
- <39ca29ae441270bcbefb497fcec295b33cde1b22.camel@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E9DE606A31F
+	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 14:34:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNsbru6I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB21D1F000D9;
+	Tue, 29 Dec 2026 14:34:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798554891;
+	bh=R6+xWFGxc4Nvvy4rh21+wCh+z1ZKZj8bqTojHFqEh7w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VNsbru6Ie2u1uvxzqQ2OWWc7flxJlEyqeZtGmO2iFvNL+WLf6PGs+gZ3oOnfaq0Cq
+	 TVsWPLpXO1VXmYSJr4+7I98fd318OyteRiVvNaiyje4LI6tULGiim1piLWDQPl8xIh
+	 7mjzwQe3bcAiMYIs3Bb8J0dK5xV93k92ZZ9ixQtmXky3w01EyJO86wu4cl+WuWYXcN
+	 y2lyoOCiIuS6O9bj3i99yLnpCxMjr4D/gvj73KAl83IGgqfxFV2n3pLwBF0sXGqbES
+	 9vmPXPaZvbrOxeMHELhIQ0NK9mz3/zg9gSTEmK4KuveQSC3laG7e8F63pjAttmN9kW
+	 Mc1I9xVHKZwQA==
+Message-ID: <sashiko-outbox-291655@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3 2/2] net/mlx5e: IPsec, fix oops on xmit with the
+ SA of another device
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Cassen" <acassen@corp.free.fr>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261228143421.2496980-3-acassen@corp.free.fr>
+References: <20261228143421.2496980-1-acassen@corp.free.fr>
+ <20261228143421.2496980-3-acassen@corp.free.fr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,35 +61,76 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:rQCowAAnsVxbxDNrv0QoAQ--.2801S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOU7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j
-	6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Cr
-	0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4Ir
-	M2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjx
-	v20xvE14v26r1j6r18McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1l
-	F7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc2xSY4AK67AK6ry5MxAIw28Icx
-	kI7VAKI48JMxAqzxv26xkF7I0En4kS14v26r1q6r43MxC20s026xCaFVCjc4AY6r1j6r4U
-	MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67
-	AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z2
-	80aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI
-	43ZEXa7IU8l385UUUUU==
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Date: Tue, 29 Dec 2026 14:34:50 +0000
 
-Hi Allison,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] net/mlx5e: IPsec TX fails open sending plaintext for
+  foreign/failed-over SAs
+--
 
-Thanks for the review and the Reviewed-by tag.
+commit 8bd2628057962501c0b861e4606a1d331e0921a2
+Author: Alexandre Cassen <acassen@corp.free.fr>
 
-For tool disclosure per Documentation/process/generated-content.rst: the
-initial missed-wakeup candidate was flagged by our internal research
-static analyzer (BarrierCheck) and checked with LKMM herd7 7.58; an LLM
-coding assistant (OpenAI Codex / Claude) was used to assist with review
-triage and commit-message drafting, with all code changes, cross-builds,
-and disassembly checks verified manually.
+net/mlx5e: IPsec, fix oops on xmit with the SA of another device
 
-Thanks,
-Yang
+This commit removes the set_iv_op callback from struct mlx5e_ipsec_sa_entry
+and selects between mlx5e_ipsec_set_iv_esn() and mlx5e_ipsec_set_iv() in
+mlx5e_ipsec_handle_tx_skb() by checking XFRM_STATE_ESN directly.
 
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217212006.18=
+33772-1-acassen%40corp.free.fr [1]
+Link: https://lore.kernel.org/netdev/6ede0306-4e26-4f5f-815f-bb50294159b1@c=
+orp.free.fr/ [2]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.=
+c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
+> index 6056106edcc64..251430a96dd87 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
+
+[ ... ]
+
+> @@ -293,8 +291,10 @@ bool mlx5e_ipsec_handle_tx_skb(struct net_device *ne=
+tdev,
+>  			goto drop;
+>  		}
+> =20
+> -	sa_entry =3D (struct mlx5e_ipsec_sa_entry *)x->xso.offload_handle;
+> -	sa_entry->set_iv_op(skb, x, xo);
+> +	if (x->props.flags & XFRM_STATE_ESN)
+> +		mlx5e_ipsec_set_iv_esn(skb, x, xo);
+> +	else
+> +		mlx5e_ipsec_set_iv(skb, xo);
+>  	mlx5e_ipsec_set_state(priv, skb, x, xo, ipsec_st);
+> =20
+>  	return true;
+
+[Severity: High]
+Should mlx5e_ipsec_handle_tx_skb() fail open and transmit ESP payloads in
+cleartext instead of dropping packets whose SA does not belong to this
+device?
+
+tx_create() installs no miss-drop rule on tx->ft.sa for unmatched
+MLX5_ETH_WQE_FT_META_IPSEC packets, and tx->ft.sa does not exist when the
+device has no active TX SAs, so returning true sends plaintext onto the wir=
+e.
+
+During active-backup bonding failover, bond_change_active_slave() calls
+bond_ipsec_del_sa_all(), clearing x->xso.real_dev and deleting the old mlx5
+slave's TX rule before bond->curr_active_slave updates.  Queued packets on
+the old slave still see a non-zero offload_handle and leave unencrypted.
+
+If the target mlx5 netdev has a local crypto TX SA with matching addresses
+and SPI under a different xfrm mark (which tx_add_rule() does not match),
+hardware encrypts the packet with the local key and the foreign SA's IV,
+risking AES-GCM nonce reuse.
+
+Deferring the validate_xmit_xfrm() ownership check while carrying a Fixes:
+tag queues standalone stable backports that fail open on mlx5e, and leaves
+ch_ipsec_xmit() and cn10k_ipsec_transmit() vulnerable to the same oops and
+bonding failover use-after-free.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228143421.2496=
+980-1-acassen@corp.free.fr?part=3D2
