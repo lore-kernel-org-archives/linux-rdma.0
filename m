@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798541645;
-	b=wmkfkwmVl24PCbeBiVjoCLsaTHvKnTOXh/bqu67O9TQOnS3C3VoLa2RodKwWoimfv+Ge
-	 6o54SqYBDahEMIl3vZLmXGvGkrtThp576x6SWr+Obxj9n3IbwykFpiLRaIh2Snf139Htg
-	 4w8krA+XIW1G6OuMqf9L521EE97pnXzZDzQg0n1YbAYrMqFrF5J6PCYSwRtZvTYLMV1ia
-	 vFaJIHh3OmnhZ3GmB3gfxKw/vRv4CS8uMjFIHAeeNgBHeuzzd2DKa378FYlUDBbVUzOlM
-	 Bk0ZaNi8SmpwHXK9P3r7tw2aPwj+yaIc0aWtef+7vikuk1To/A47XeKzvJMEctlSMfw==
+	t=1798542487;
+	b=pLo6WUU3J+8I/M+td4scIKpBhdxLZuc5YrAnXBmcLTC0y22NXe+dFY+0Z6LPV39O/oiw
+	 +h+4zGvKcaGgbxZwOHanOZs4kdjQ7xpgnzS8wfJ/QCWhb5K54m/CQuft0fIX47rzYov7Q
+	 3CSklANtSA8gKgsm0vPLod1zP1LOqEAxouKNLpY64V2Skgf+ArZG/JQJQIwEFb9W/I32+
+	 jNqBEg1UO+0Qvhzm/gXAL6WLzJItcryxj+De855aGSVts+83OOWa7o4uEcIRKMnpda9X0
+	 LTpIFfH3byBvgcswP1iVo2j9wh1e5cmr7XfkEGOE2rMgVaZG/Ba0wui0OtmK7EK38fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798541645;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=FYbJdw0JtSkvfcF5VJ5QYYETKoawGvsOfMtuJPViIfM=;
-	b=dJTXXkALF/kDvXUojA6wSWqersOHB48JMgU8TP0NdSAI8Z3hfN+8T8Z5cYg4kYbpqPW6
-	 VRC8g3MWWT4PoN/TV/7iwQr4/AblexglRy2H/sE0DZGeXnGHhw/PW3blNoyC0g9elbFVs
-	 ZOURKnbJ77Rx7NQn5AEvWgkbu4xrbSiOHMnyPbb64JQt462HYRbsHf7Sk3bc/v7zFZOz/
-	 qCocrmOV/7qFW805ZjnPB0NZLrJluf7pJqzP7P33MBHqZRZR72Qhf0/JgrdRmmEq76OPq
-	 2rwaflXAFIedsnZK07fCh9tT7maaTB4P73PaEGcw1llVuzxGLV7td5n8fJgiOmo/sbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542487;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=U/xmGelDIZ/uEpYvEouIHx76TVVbaJ0nwQhu1d5Nkjs=;
+	b=snF24pcSqXQBP14QlkGjFwy+ePFmIoK4xnqPYWQzLaN1enNjKDi0NAX6/LiRg4qDHW3Z
+	 ckacwjhcLIM/AyO+YoL9+3r/aesqz7ORuYD+sK/ogJvFnZ+iaufc5Dv5oMRjPlorWX/ef
+	 pzo2F+aHs3IqTl1UTSch4wDZlb0U52pcFmY1QfHsRYWixeXDEiGpIuyACL4OcLZMWB7Ue
+	 EvKh291q62HcbzTpAQ3Wc9VvEir3GNQm5tNcyga9/zrMEtN1GThUvFboXpKIefiDSyCUt
+	 iiflVZKCo4cyAYZDz+qbgOuZfruqkI5zNPhlpZxk2s197Wt55DsMTzQa9b/9LmKkJiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ykrdmiaf;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qb1MM+lJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E74E606A31F
-	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 10:54:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E74E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DC6606A31F
+	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 11:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ykrdmiaf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798541638; bh=FYbJdw0JtSkvfcF5VJ5QYYETKoawGvsOfMtuJPViIfM=;
-	h=From:To:Cc:Subject:Date;
-	b=YkrdmiafrHiAlebIkbqGJsZi2tCi1DcjNM2ieIKUZQpLncXbVBoOHLG7o/vNUzbvT
-	 GWRKRYbi6NVndqebCXamqtr/mLLTochADWJBWX9ds+8rlzwtNYU+iNpIqqSom9Me9P
-	 QNf5htXOa5UJd02r3UzoyhBZ+qq8F0tg6o/LALCs=
-Received: from martis.localdomain ([110.178.11.222])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id D73AE28C; Tue, 29 Dec 2026 18:53:51 +0800
-X-QQ-mid: xmsmtpt1798541631tba16f2z1
-Message-ID: <tencent_13872C527ABC63B2FD0DD9DE949EC7C7240A@qq.com>
-X-QQ-XMAILINFO: NbgegmlEc3JunDDrblesPDL7Mow9oEToiXrAE7egXJVZrDbE3wf/Ha41kyKHKZ
-	 m3rh/USdNfeojuxm7h49WpawuduAUmqySkfF+kMLbL0QieKQMf5ML1iqtFsT5/oSy7XK7cJGp6kb
-	 IJsD9YNJl8geztRbWzlI1SvghGmbbsftktFIM0IwMmOwODzcLax/zZ291DRL6f9cXkMjtfP/O/C9
-	 XeclOBFNJ7Ir+EVYbpE01p3kUm4MUZZTJ9UMnNSRLBFibpvn9Mdg5qp43mRnN70utfoDOhzD3K/X
-	 PIb7P6CrgrkQVfDsIyAsWwFrviIop8+7DdfNcXOyEqgYwMSLtqe/EIsZxmjwn0cjBl//QcIKvyxp
-	 uEjk2g49+JDHEDdDsGJGhsg/gYz4SE2UMS9yY3UAV5FqK/YBURj5/2GaH0QTBCeEVDHkJDGFWHoo
-	 b5py2AYvKdU/DD34TR77jxK8n6skTwiKscqCLoBzL4wGV4AMSSE6OSi/FeWwvG0kMaugeB2cKpYH
-	 Vm0dK1ciu2Wnnkj6skjwOz5RsPPrP/QTpOKBs7V2FKS47jq9SwSJrP0Mox0s2uKL0Ea/s01xKbT0
-	 rx+6HevU/z0GvIDwFMHw2CuEAw4846M/SBNibzXaULkGDFyL8RW+k25v90QLTRJG9Q+koJbfP+3L
-	 uzdsHSHdiz0gU/zMD02Mdz48yUQmjj85islTBWcmoa0w3M+P4/hD+uDp7CPwyxgwwU4Bfl1uKsC2
-	 P3xwC1aXgj/9igCPY6/AfEp8o44lCosV5yHKpJrGIqurEKgseLcu/KanXzWXJ4ds4j1kfycPB2qZ
-	 A+7ke714EfA1MUFQlxqlqKYLyxN6hSUQajbUKu0qXQVNuooeV8S+zogGzYHKIqZgEo4YrQ+WuwHx
-	 QgqUtFO66hXjGh04hFKK+Yq2qw1Biye5t+rP4fBl3csl9tO6TPCGpFguqcBSML+gKxdiK/MQcis7
-	 7TcRqwBBIc/PoawfdDi85W+tzGg9yRUnZ7iiLm3BY63KTEt9aB8oa+kvzaAWyYwZfNlwjv8ynMxZ
-	 4mKOgSP5Vn0qO4n2OoaSnIODHaSpMQCAkdSbZX8MV6puzOXmcpVMMntsN5nQMrsatXQldRBTEZCU
-	 QNprcjhl8lLnRUdeKOGR1ayvHCBKWZ1NF/pGtH
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Haoxiang Lin <1328216639@qq.com>
-To: linux-rdma@vger.kernel.org, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: Shirong Qu <qc_n3ep@outlook.com>, Haoxiang Lin <1328216639@qq.com>
-Subject:
- [PATCH rdma-rc v3] RDMA/rxe: check ndev->addr_len before dev_mc_add/del
-Date: Tue, 29 Dec 2026 05:53:48 -0500
-X-OQ-MSGID: <179854162839.2673541.10552810299164101740@qq.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qb1MM+lJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7CD21F000D9;
+	Tue, 29 Dec 2026 11:08:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798542486;
+	bh=U/xmGelDIZ/uEpYvEouIHx76TVVbaJ0nwQhu1d5Nkjs=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Qb1MM+lJgM7AzTsHdfsReoFl/A42i3q9gCKiGMz6DSm536kJHpK1LRHiT8u/OoAJX
+	 WulPd0S+iZFvJ96zLJevRq1srCbLD4Qfw90DqD5PR3PRLQcoR2MIxWm1gJosQLykhx
+	 A4MT54fBiiRoZ7Egyi7a/yL8dfWLeATpr+oJKXnxLV5iGdBbLEG9CCR0batWDgvl8h
+	 KKdLydiBImvDkEWtrKcgfA2onhnMRxNCiW+93EulyeIXfxUtY56G2yEBT6vWgdZFjX
+	 XOyqwbxNTg3zQPgp8/2zrtT8Pa9FuKtvDuYgMoXRN2NpjugO+L4Xy+308vt/xJ3FRG
+	 3tYmKrhXco16g==
+Message-ID: <sashiko-outbox-291398@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma-rc v3] RDMA/rxe: check ndev->addr_len before
+ dev_mc_add/del
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haoxiang Lin" <1328216639@qq.com>, linux-rdma@vger.kernel.org
+In-Reply-To: <tencent_13872C527ABC63B2FD0DD9DE949EC7C7240A@qq.com>
+References: <tencent_13872C527ABC63B2FD0DD9DE949EC7C7240A@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -79,135 +59,96 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Tue, 29 Dec 2026 11:08:06 +0000
 
-rxe_mcast_add() and rxe_mcast_del() allocate a 6-byte stack buffer
-ll_addr[ETH_ALEN], populate it with ipv6_eth_mc_map(), and pass it to
-dev_mc_add() or dev_mc_del().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] RDMA/rxe: rxe_newlink() races with NETDEV_PRE_TYPE_CHANGE and
+  addr_len check
+--
 
-However, dev_mc_add() and dev_mc_del() read ndev->addr_len bytes from
-the supplied address buffer. When an rxe device is bound to a non-Ethernet
-net_device whose hardware address length exceeds ETH_ALEN (for example
-ip6tnl0 with addr_len == 16), dev_mc_add() and dev_mc_del() read past the
-end of ll_addr on the kernel stack and copy those bytes into the device's
-multicast list.
+commit c1dcd25f3e3fe1749cd97514351c5d4429c0ec7e
+Author: Haoxiang Lin <1328216639@qq.com>
 
-Fix this without taking global rtnl_lock():
-- Size ll_addr to MAX_ADDR_LEN and zero-initialize it (matching
-  igmp6_group_added()), so dev_mc_add()/dev_mc_del() can never read
-  uninitialized or out-of-bounds stack bytes.
-- Check READ_ONCE(ndev->addr_len) != ETH_ALEN before calling
-  ipv6_eth_mc_map() and dev_mc_add()/dev_mc_del(), returning -EOPNOTSUPP.
-- Refuse NETDEV_PRE_TYPE_CHANGE in rxe_notify() so a bound net_device
-  (such as tun/tap via TUNSETLINK) cannot change its link type and
-  addr_len while attached to an rxe device.
+RDMA/rxe: check ndev->addr_len before dev_mc_add/del
 
-This issue was found via manual code inspection assisted by AI/LLM
-analysis and confirmed at runtime in an isolated x86-64 QEMU/KVM VM by
-attaching a multicast group on an rxe device bound to ip6tnl0 and
-observing the out-of-bounds bytes recorded in /proc/net/dev_mcast.
+This commit sizes and zero-initializes ll_addr to MAX_ADDR_LEN in
+rxe_mcast_add() and rxe_mcast_del(), checks that ndev->addr_len equals
+ETH_ALEN before calling dev_mc_add() or dev_mc_del(), and rejects
+NETDEV_PRE_TYPE_CHANGE in rxe_notify().
 
-Fixes: 8700e3e7c485 ("Soft RoCE driver")
-Co-developed-by: Shirong Qu <qc_n3ep@outlook.com>
-Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
-Signed-off-by: Haoxiang Lin <1328216639@qq.com>
----
-Changes in v3:
-- Drop rtnl_lock() from rxe_mcast_add()/rxe_mcast_del() to avoid global
-  rtnl_mutex contention from ib_uverbs_attach_mcast() (Sashiko AI review).
-- Use zero-initialized ll_addr[MAX_ADDR_LEN] = {} alongside
-  READ_ONCE(ndev->addr_len) != ETH_ALEN, keeping NETDEV_PRE_TYPE_CHANGE
-  rejection in rxe_notify().
-- Link to v2: https://lore.kernel.org/linux-rdma/tencent_47230F33FF6FCDF6AA54307E21996B91C805@qq.com/
+[ ... ]
 
-Changes in v2:
-- Reject NETDEV_PRE_TYPE_CHANGE in rxe_notify() so a bound netdev cannot
-  change addr_len after rxe_mcast_add() succeeds.
-- Link to v1: https://lore.kernel.org/linux-rdma/tencent_0280C9528B211E7B98027F8AB6B5A518F108@qq.com/
+> diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/=
+rxe/rxe_net.c
+> index 9265e9b29249e..b4137b8b7df12 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_net.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_net.c
+> @@ -771,6 +771,7 @@ static int rxe_notify(struct notifier_block *not_blk,
+>  {
+>  	struct net_device *ndev =3D netdev_notifier_info_to_dev(arg);
+>  	struct rxe_dev *rxe =3D rxe_get_dev_from_net(ndev);
+> +	int ret =3D NOTIFY_OK;
+> =20
+>  	if (!rxe)
+>  		return NOTIFY_OK;
+> @@ -785,6 +786,10 @@ static int rxe_notify(struct notifier_block *not_blk,
+>  		ib_unregister_device_queued(&rxe->ib_dev);
+>  		rxe_net_del(&rxe->ib_dev);
+>  		break;
+> +	case NETDEV_PRE_TYPE_CHANGE:
+> +		/* Refuse underlying device to change its type/addr_len. */
+> +		ret =3D NOTIFY_BAD;
+> +		break;
+>  	case NETDEV_CHANGEMTU:
+>  		rxe_dbg_dev(rxe, "%s changed mtu to %d\n", ndev->name, ndev->mtu);
+>  		rxe_set_mtu(rxe, ndev->mtu);
+> @@ -805,7 +810,7 @@ static int rxe_notify(struct notifier_block *not_blk,
+>  	}
+> =20
+>  	ib_device_put(&rxe->ib_dev);
+> -	return NOTIFY_OK;
+> +	return ret;
+>  }
+> =20
+>  static struct notifier_block rxe_net_notifier =3D {
 
-Note: AI assistance was used during problem analysis and draft preparation;
-all code changes and commit text were reviewed by the authors.
+[Severity: Medium]
+Can rxe_newlink() race with NETDEV_PRE_TYPE_CHANGE and let ndev->addr_len
+change while an rxe device is bound?
 
- drivers/infiniband/sw/rxe/rxe_mcast.c | 14 ++++++++++++--
- drivers/infiniband/sw/rxe/rxe_net.c   |  7 ++++++-
- 2 files changed, 18 insertions(+), 3 deletions(-)
+nldev_newlink() calls rxe_newlink() without rtnl_lock(), and
+rxe_get_dev_from_net() returns NULL until ib_register_device() sets the
+device refcount in enable_device_and_get().  During that window,
+rxe_notify() returns NOTIFY_OK for NETDEV_PRE_TYPE_CHANGE:
 
-diff --git a/drivers/infiniband/sw/rxe/rxe_mcast.c b/drivers/infiniband/sw/rxe/rxe_mcast.c
---- a/drivers/infiniband/sw/rxe/rxe_mcast.c
-+++ b/drivers/infiniband/sw/rxe/rxe_mcast.c
-@@ -30,7 +30,7 @@
-  */
- static int rxe_mcast_add(struct rxe_dev *rxe, union ib_gid *mgid)
- {
--	unsigned char ll_addr[ETH_ALEN];
-+	unsigned char ll_addr[MAX_ADDR_LEN] = {};
- 	struct net_device *ndev;
- 	int ret;
- 
-@@ -38,6 +38,11 @@ static int rxe_mcast_add(struct rxe_dev *rxe, union ib_gid *mgid)
- 	if (!ndev)
- 		return -ENODEV;
- 
-+	if (READ_ONCE(ndev->addr_len) != ETH_ALEN) {
-+		dev_put(ndev);
-+		return -EOPNOTSUPP;
-+	}
-+
- 	ipv6_eth_mc_map((struct in6_addr *)mgid->raw, ll_addr);
- 
- 	ret = dev_mc_add(ndev, ll_addr);
-@@ -55,7 +60,7 @@ static int rxe_mcast_add(struct rxe_dev *rxe, union ib_gid *mgid)
-  */
- static int rxe_mcast_del(struct rxe_dev *rxe, union ib_gid *mgid)
- {
--	unsigned char ll_addr[ETH_ALEN];
-+	unsigned char ll_addr[MAX_ADDR_LEN] = {};
- 	struct net_device *ndev;
- 	int ret;
- 
-@@ -63,6 +68,11 @@ static int rxe_mcast_del(struct rxe_dev *rxe, union ib_gid *mgid)
- 	if (!ndev)
- 		return -ENODEV;
- 
-+	if (READ_ONCE(ndev->addr_len) != ETH_ALEN) {
-+		dev_put(ndev);
-+		return -EOPNOTSUPP;
-+	}
-+
- 	ipv6_eth_mc_map((struct in6_addr *)mgid->raw, ll_addr);
- 
- 	ret = dev_mc_del(ndev, ll_addr);
-diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
---- a/drivers/infiniband/sw/rxe/rxe_net.c
-+++ b/drivers/infiniband/sw/rxe/rxe_net.c
-@@ -771,6 +771,7 @@ static int rxe_notify(struct notifier_block *not_blk,
- {
- 	struct net_device *ndev = netdev_notifier_info_to_dev(arg);
- 	struct rxe_dev *rxe = rxe_get_dev_from_net(ndev);
-+	int ret = NOTIFY_OK;
- 
- 	if (!rxe)
- 		return NOTIFY_OK;
-@@ -785,7 +786,11 @@ static int rxe_notify(struct notifier_block *not_blk,
- 		ib_unregister_device_queued(&rxe->ib_dev);
- 		rxe_net_del(&rxe->ib_dev);
- 		break;
-+	case NETDEV_PRE_TYPE_CHANGE:
-+		/* Refuse underlying device to change its type/addr_len. */
-+		ret = NOTIFY_BAD;
-+		break;
- 	case NETDEV_CHANGEMTU:
- 		rxe_dbg_dev(rxe, "%s changed mtu to %d\n", ndev->name, ndev->mtu);
- 		rxe_set_mtu(rxe, ndev->mtu);
- 		break;
-@@ -805,7 +810,7 @@ static int rxe_notify(struct notifier_block *not_blk,
- 	}
- 
- 	ib_device_put(&rxe->ib_dev);
--	return NOTIFY_OK;
-+	return ret;
- }
- 
- static struct notifier_block rxe_net_notifier = {
--- 
-2.47.0
+CPU0                                CPU1
+----                                ----
+                                    rxe_newlink() -> rxe_register_device()
+                                      ib_device_set_netdev(..., ndev, 1)
+                                      ib_register_device()
+                                        /* refcount still 0 */
+bond_enslave() /* rtnl_lock */
+  call_netdevice_notifiers(
+    NETDEV_PRE_TYPE_CHANGE)
+    rxe_notify() -> NOTIFY_OK
+  dev_mc_flush(ndev)
+  bond_setup_by_slave()
+    dev_close(ndev) /* sleeps */
+                                        enable_device_and_get()
+                                    rxe_mcast_add()
+                                      READ_ONCE(ndev->addr_len) =3D=3D 6
+                                      dev_mc_add(ndev, ll_addr)
+    ndev->addr_len =3D slave->addr_len  <-- addr_len grows (e.g. 16 or 20)
 
+Because __hw_addr_create() allocates ha with kmalloc() and only copies
+6 bytes into ha->addr, increasing ndev->addr_len afterward exposes
+uninitialized slab bytes via /proc/net/dev_mcast and RTM_GETMULTICAST.
+
+Later rxe_mcast_del() calls then see addr_len !=3D ETH_ALEN and return
+-EOPNOTSUPP without calling dev_mc_del(), leaking the multicast entry (the
+same leak happens if addr_len changes between READ_ONCE() and dev_mc_add()).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_13872C527AB=
+C63B2FD0DD9DE949EC7C7240A@qq.com?part=3D1
