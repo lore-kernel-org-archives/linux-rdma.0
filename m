@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548281;
-	b=RJGNh/1U6tCLabHFsNQDQZ5sVEm+ZYxWeFbQaKqlwdYujANGmmOzbP2xmwDHGFkNgMxN
-	 S+c5EaX3WUW62+Sl+hmSs7F5iexji+qwfBIsnD1y0UoJf9svwc+CJE6d1k8s8qt77blaL
-	 O4wsu9nKABSQv/1nOiop9IVDUP3ncdM5pJris5AMi0nAfySMYncrtnr+yMOHh2Qpbrb1k
-	 +xb0L4GRMIPhrVrX7hIf+fLp35qQ8ajhG/V4V8nSyKnP7BTZnarKlxcQ4qGy3cSeFN5OI
-	 JG4x1MQnbH/yEWJIjcBjRijozjawQfZbOTGGSsSsCdavmc0fuL/1Q1fBSZcv2uI35Qw==
+	t=1798548278;
+	b=OWk/+cmnCrtVja6nTVuhgV1V0cZcrgXIlSRrsMN7IxahWa0C9gWDqKZQ8znUDFVDCHE4
+	 CSatxLgyoY15vbJ5QIYPT93L87AM19K5DSQYtJHoz6w4ccDQjLa7uOYz/MPOlxKiPJNz6
+	 Y4A08KzMC+jRRjWNhHh9vzNGlPMtN7rtg1zG5PvkUlFCoSOwhjKQlDq88ZET5ytGSqGub
+	 YPqLhyWJIhCgE5EPemnWuOaYBivESA6yVXpclbvdObuKnTpGQjHF8ieyfxPCxMIzFYUNj
+	 X82VUFC+5tH/wytpZXed8SuMajAY5piPfDV0VvI78CIcZ9pZImXxfzw+rKUJY5I3LWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548278;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=DOYpDCd8QyOR2FM+EE3DlITJ1hGfB5PeRcsD/IeOOkQ=;
-	b=mckXOJuFvLlmE2HIP5y3gXcv1ASCl2r/REiyIiRiZ8Xx7I2ie85+UpgeccDi8RLA7+jX
-	 /aOAMLtlj8Xbi9to1CPge8VG7zoCDeqkUD14FpkmJzpsC/OSCFCDB+Hbr3psnJBeZ5PvO
-	 YMoleX9b/Neh0DSK5Kh3n+meEMbg3UjRTwfvFbqYXXI1jNQiteCupcKHAzjMs3FDgU7zS
-	 ku8yH4CcxPQ/scwGW3WkmhV9NkXEKbJ/+G/tPt01otXYTbh4J7EejqAwHL9g4kozEVmAU
-	 HxIF49nbZyIcC9jruzlNYWSL19w8RINDLthEnBHm1An3ymRUN+7MdL8/TL/ZxqN4QjQ==
+	bh=gKTY5Ndeaj/X+vHKetWiFpSVCMexYLt9bRMeL2tSdPo=;
+	b=F11FfqZD0Aiej44c10Nm2Bx2jajHdzAt8VDDBpRCh9nJ7zAYOerPkolO6IAOAoFDSpa+
+	 m5eAakb9Q5PWZ0zSDMSDiqZgcL+fL4FDIqf9V3q1sZQkmhIHqmdEmFhGNGSx2RSEBwsUJ
+	 k7XfpYUeNbp2PjDkBwvMDAnVxZ8lzhq0lZtQ+YmORnRTBmtWciTG/aYKkx5Gf0fEiMWrJ
+	 fTAGVijO4gbY9dSbKO82MgOWSkLxO7GKeTxA+omrBwu2BhH6tRFMm5sOJXFZFpJJFLrhv
+	 Zm50GKCImkhUGoNx48vgUTEafAh+secuDpHL4zlRdwFobYXeYxg68Mnf1CzgeRHVMvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvTzWXl8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJvK7k3G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6E1606A68A;
-	Tue, 29 Dec 2026 12:44:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A0D606A335;
+	Tue, 29 Dec 2026 12:44:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvTzWXl8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EB5B1F000E7;
-	Tue, 29 Dec 2026 12:44:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJvK7k3G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93BEF1F000D9;
+	Tue, 29 Dec 2026 12:44:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548281;
-	bh=DOYpDCd8QyOR2FM+EE3DlITJ1hGfB5PeRcsD/IeOOkQ=;
+	s=k20260515; t=1798548278;
+	bh=gKTY5Ndeaj/X+vHKetWiFpSVCMexYLt9bRMeL2tSdPo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kvTzWXl8aqYCxSCLHrLerSiBfZl8+/8uX25IEv+sVxC9McC/S5wTmqeQY1k9gj758
-	 rraRNOtxVQQ7ZDnbYIrSpuqc96LccQYXH6oAHkovUvCeAfhKIdMOPcuBTkgbL+4pzW
-	 PJkx3UCpzKURY+t/KNbXenF4II96uR9DXFATbcC84j2h9+EqeJZLFlxaJMufRsTTI4
-	 ZqFQuWarDLX0HcnojHJDKZjvnl+WhiwSG0WRNxnMLY8fepwuzh9avr5nTGPRGeCFOz
-	 giO5TxDscvijgA+d/VhTYmNBvayQH8qwIbqIMXgGVyqkQJJWCiBbHY8DvH3M+c8eQy
-	 fdMQCFB3UyAVQ==
-Subject: Re: [PATCH net 4/4] net/mlx5e: TC, Reject encap destinations in more
- than one flow attr
+	b=WJvK7k3GQCBv02kRF2PuiRv1Vj1RsRAaGggejROWrPbHBncA0mSHmZOfMccaz9Yj9
+	 o2E5Z2x7DAew1J/8IR4pnBOMAgkluAGkLs+qqRwtCH9vTaNZeKKqVPkb+ZptTqySr/
+	 z5+n8N9jx5ATCHOcBlxwIYcxbeztHpphzPxBlwizxgH9w2N/BHB+UjDPefVIR0GxJC
+	 Bs4FX/DtkYIL7hAC0HGfUxmGlbu15G/BkvTB1vLGxAYLj4bQ76jgzDHf/3L0tfaGYb
+	 mSDBnKxh/O0CgH+KIXWg7LIV2AyZnaqD/Yl1jxIPUQWXy0EpXpJZemH7lWH80HJY0o
+	 PlccPJB9vMwMw==
+Subject: Re: [PATCH net 1/4] net/mlx5e: TC, Set the mod header action for the
+ extra split
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -49,11 +49,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  willemb@google.com, cjubran@nvidia.com, cratiu@nvidia.com, gal@nvidia.com,
  jianbol@nvidia.com, leon@kernel.org, linux-rdma@vger.kernel.org,
  mbloch@nvidia.com, roid@nvidia.com, saeedm@nvidia.com, shshitrit@nvidia.com
-Date: Tue, 29 Dec 2026 12:44:40 +0000
-Message-ID: <179854828009.2435140.6666022375312464098@kernel.org>
-In-Reply-To: <20261228124217.1137271-5-tariqt@nvidia.com>
-References: <20261228124217.1137271-5-tariqt@nvidia.com>
-X-sashiko-severity: High
+Date: Tue, 29 Dec 2026 12:44:37 +0000
+Message-ID: <179854827714.2435140.1577429620424223604@kernel.org>
+In-Reply-To: <20261228124217.1137271-2-tariqt@nvidia.com>
+References: <20261228124217.1137271-2-tariqt@nvidia.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (3) · Medium: 0 (1) · Low: 1
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,271 +77,124 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch does not cover the other way encap destinations end up
-  on a second attr: flow->extra_split_attr.
-- [Low] The new extack in tc_act_can_offload_mirred(), "encap before and
-  after a multi table action is not supported", is wrong for one of the…
+- [Medium] Setting MLX5_FLOW_CONTEXT_ACTION_MOD_HDR in
+  extra_split_attr_dests() makes VLAN-push-only split flows attach a…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  mlx5e_clone_flow_attr_for_post_act() also copies…
-- [High] This problem wasn't introduced by this patch, but
-  flow->encaps[idx] can still be overwritten and re-linked while already…
-- [High] This problem wasn't introduced by this patch, but a flow with
-  encap in a single post-action attr, which is still accepted, can…
-- [Medium] This problem wasn't introduced by this patch, but the new
-  comment "A cloned attr has the dest flags of the first attr" documents…
+- [High] This problem wasn't introduced by this patch, but the patch
+  makes it reachable for VLAN-push-only flows.
 
 --
 
-net/mlx5e: TC, Reject encap destinations in more than one flow attr
+net/mlx5e: TC, Set the mod header action for the extra split
 
-This commit refuses to offload a TC flow that has encap destinations on more
-than one flow attr. The encap entries of a flow are kept per destination
-index, so an encap on a second attr could replace the entry of the first one
-and corrupt the list walked by the neigh update handler. The check is added
-to tc_act_can_offload_mirred() through a new is_encap_in_another_attr()
-helper.
+extra_split_attr_dests() moves internal and external destinations to a post
+action rule and adds a mod header action that sets the id this rule matches
+on. This commit also sets MLX5_FLOW_CONTEXT_ACTION_MOD_HDR there, so that the
+modify header is attached for flows whose only header change is a VLAN push.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/mirred.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/mirred.c
-> index 1b418095b79a3..29677a53bba37 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/mirred.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/mirred.c
-> @@ -75,6 +75,26 @@ is_duplicated_output_device(struct net_device *dev,
->  	return false;
->  }
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> index 3635579717327..cc19931b3a53c 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> @@ -1841,6 +1841,7 @@ extra_split_attr_dests(struct mlx5e_tc_flow *flow,
+>  	if (err)
+>  		goto err_post_act_set_handle;
 >  
-> +static bool
-> +is_encap_in_another_attr(struct mlx5e_tc_flow *flow,
-> +			 struct mlx5_flow_attr *attr)
-> +{
-> +	struct mlx5_flow_attr *iter;
-> +	int i;
-> +
-> +	list_for_each_entry(iter, &flow->attrs, list) {
+> +	attr->action |= MLX5_FLOW_CONTEXT_ACTION_MOD_HDR;
+
+[Severity: Medium]
+Can this leak a reference on the mlx5e_mod_hdr_handle when an unready
+multipath flow is retried?
+
+With this bit set in extra_split_attr_dests() (en_tc.c), post_process_attr()
+now attaches a modify header for flows that only push a VLAN. If a later step
+in mlx5e_tc_add_fdb_flow() fails, such as alloc_flow_attr_counter() or the
+rule installation, nothing on the error path detaches it.
+
+For a flow on the unready list, the worker then keeps the same flow object
+and tries it again on the next port affinity event:
+
+mlx5e_tc_reoffload_flows_work()
+	if (!mlx5e_tc_add_fdb_flow(flow->priv, flow, NULL))
+		unready_flow_del(flow);
+
+On that retry the split is not repeated, because out_count was already
+reduced, but attr->action still has the bit set. mlx5e_tc_attach_mod_hdr()
+would run a second time:
+
+	WARN_ON(attr->modify_hdr);
+	attr->modify_hdr = mlx5e_mod_hdr_get(mh);
+	attr->mh = mh;
+
+This triggers the warning and takes another reference on the same handle.
+mlx5_free_flow_attr_actions() detaches only once when the flow is deleted, so
+would the handle and its hardware modify header object ever be freed?
+
+The missing unwind already affected flows that had the bit set before this
+patch, but the modify header attach is new for flows that only push a VLAN.
+
+The patch "net/mlx5e: TC, Free the mod header actions of every flow attr"
+mentions an unwind added later, but it does not appear to be in this series.
+Should the modify header, and the other state acquired by the failed attempt,
+be released when mlx5e_tc_add_fdb_flow() fails for a flow that is kept?
+
+>  	esw_attr->out_count = split_count;
+>  	attr->extra_split_ft = mlx5e_tc_post_act_get_ft(post_act);
+>  	flow->extra_split_attr = attr2;
 
 [Severity: High]
-Does this walk miss the encap destinations that end up on
-flow->extra_split_attr?
+This isn't a bug introduced by this patch, but does the extra split rule ever
+get updated when the encap state of its destinations changes? Flows with a
+pedit could already reach this rule, and this patch makes it reachable for
+flows that only push a VLAN.
 
-The commit message says the neigh and route update handlers "assume that all
-the encap destinations of a flow are on one attr" and "Do not offload such a
-flow". The helper only looks at flow->attrs at parse time.
-
-Later, extra_split_attr_dests() in en_tc.c moves part of the destinations to
-a new attr, offloads it at once, and stores it only in
-flow->extra_split_attr:
+extra_split_attr_dests() (en_tc.c) copies the destinations by value,
+including the encap flags and the pkt_reformat pointer, and offloads the rule
+once:
 
 	for (i = split_count, j = 0; i < esw_attr->out_count; i++, j++)
 		esw_attr2->dests[j] = esw_attr->dests[i];
 	...
 	err = mlx5e_tc_post_act_offload(post_act, handle);
-	...
-	flow->extra_split_attr = attr2;
 
-For example, this flow has a single parsed attr and is accepted:
+attr2 is then stored only in flow->extra_split_attr and is not on
+flow->attrs. The handlers in en/tc_tun_encap.c, mlx5e_tc_encap_flows_add(),
+mlx5e_tc_encap_flows_del(), mlx5e_invalidate_encap() and
+mlx5e_reoffload_encap(), update the attr from mlx5e_tc_get_encap_attr() and
+re-offload only flow->attr and the attrs on flow->attrs.
 
-  tunnel_key set, mirror to vxlan A, pedit, mirror to uplink,
-  tunnel_key set, redirect to vxlan B
+Consider a flow that mirrors, pushes a VLAN, then forwards to a plain uplink
+and a tunnel device.
 
-It then has encap A on flow->attr and encap B on extra_split_attr. A simpler
-flow leaves its only live encap destination on extra_split_attr:
+If the tunnel neighbour is unresolved when the flow is added, the copy lacks
+MLX5_ESW_DEST_ENCAP_VALID, and esw_setup_dest_fwd_vport() programs the
+destination with no reformat and no error. When the neighbour resolves,
+mlx5e_tc_encap_flows_add() restores the main rule, which forwards to
+extra_split_ft.
 
-  mirror to rep, pedit, mirror to uplink, tunnel_key set, redirect to vxlan
+Would the tunnel copy then be lost or sent without encapsulation?
 
-mlx5e_tc_get_encap_attr() never returns extra_split_attr. So
-mlx5e_tc_encap_flows_add(), mlx5e_tc_encap_flows_del(),
-mlx5e_invalidate_encap() and mlx5e_reoffload_encap() only update the unused
-copy in flow->attr.
+If the neighbour was valid and its MAC or state changes,
+mlx5e_tc_encap_flows_del() removes the main rule and the post actions on
+flow->attrs, then releases the reformat:
 
-If the neighbour is unresolved when the rule is added, is the extra rule
-programmed as a plain uplink forward for the tunnel destination, and never
-corrected once the neighbour resolves?
+	mlx5_packet_reformat_dealloc(priv->mdev, e->pkt_reformat);
 
-If the neighbour goes away or its MAC changes, can
-mlx5_packet_reformat_dealloc() free the reformat while the extra rule is
-still installed and references it?
+The extra split rule is still installed and still uses that reformat.
+mlx5e_invalidate_encap() has the same sequence.
 
-> +		if (iter == attr)
-> +			continue;
-> +
-> +		/* A cloned attr has the dest flags of the first attr */
+Once the flow returns to the fast path, can packets go out with the stale
+encap header? With HW steering the header slot goes back to a shared pool, so
+from reading the code it looks like another tunnel could have reused it by
+then.
 
-[Severity: Medium]
-This isn't a bug introduced by this patch, but could the inherited flags be
-cleared in mlx5e_clone_flow_attr_for_post_act() instead of being worked
-around only in this helper?
+The later patch "net/mlx5e: TC, Reject encap destinations in more than one
+flow attr" does not seem to cover this, as all the encap destinations here
+are parsed into a single attr.
 
-The clone copies esw_attr->dests[] and resets only out_count and split_count,
-while its parse_attr is zeroed. MLX5_ESW_DEST_ENCAP can then be set with no
-tun_info or mirred_ifindex behind it.
-
-Take a flow with encap only before the multi table action:
-
-  tunnel_key set, mirror to vxlan, ct, redirect to a representor
-
-parse_mirred() fills dests[0] of the clone without clearing the flag, so
-has_encap_dests() returns true for it. mlx5e_tc_tun_encap_dests_set() then
-does:
-
-	if (!(esw_attr->dests[out_index].flags & MLX5_ESW_DEST_ENCAP))
-		continue;
-
-	mirred_ifindex = parse_attr->mirred_ifindex[out_index];
-	out_dev = dev_get_by_index(dev_net(priv->netdev), mirred_ifindex);
-
-With an ifindex of 0, is this flow refused with -ENODEV and "Requested mirred
-device not found"? The new extack text suggests that encap only before the
-action would work.
-
-[Severity: High]
-This is a pre-existing issue, but the same memcpy() in
-mlx5e_clone_flow_attr_for_post_act() also copies esw_attr->dest_int_port. Can
-this drop more references on the mlx5e_tc_int_port than were taken?
-
-If the first attr mirrors to an OVS internal port, parse_mirred_ovs_master()
-calls mlx5e_set_fwd_to_int_port_actions(), which takes one reference and
-stores the pointer. A following ct or police action clones the attr, so both
-attrs hold the same pointer.
-
-mlx5_free_flow_attr_actions() then does a put for every attr that has it set:
-
-	if (esw_attr->dest_int_port)
-		mlx5e_tc_int_port_put(mlx5e_get_int_port_priv(flow->priv),
-				      esw_attr->dest_int_port);
-
-free_flow_post_acts() reaches this for the clone, and mlx5e_tc_del_fdb_flow()
-reaches it again for flow->attr. The branch_true and branch_false attrs made
-by alloc_branch_attr() can add further puts.
-
-If this flow is the only user, does the second put touch a freed int_port? If
-other flows share the port, can it be freed under them?
-
-Would clearing dest_int_port in the clone fix this?
-
-> +		for (i = 0; i < MLX5_MAX_FLOW_FWD_VPORTS; i++)
-> +			if (iter->parse_attr->tun_info[i])
-> +				return true;
-> +	}
-> +
-> +	return false;
-> +}
-
-[ ... ]
-
-> @@ -153,6 +173,12 @@ tc_act_can_offload_mirred(struct mlx5e_tc_act_parse_state *parse_state,
->  		return false;
->  	}
->  
-> +	if (parse_state->encap && is_encap_in_another_attr(flow, attr)) {
-
-[Severity: High]
-This is a pre-existing issue, but can flow->encaps[] still be overwritten and
-re-linked while attached, with all the encap destinations on one attr, when
-an unready multipath flow is retried?
-
-Suppose a flow has two encap destinations in multipath LAG mode. The first
-one attaches and the second one fails with -ENETUNREACH.
-mlx5e_tc_tun_encap_dests_set() returns without undoing the first attach, and
-__mlx5e_add_fdb_flow() keeps the flow:
-
-	if (!(err == -ENETUNREACH && mlx5_lag_is_multipath(in_mdev)))
-		goto err_free;
-
-	add_unready_flow(flow);
-
-On a port affinity event, the same flow is added again:
-
-mlx5e_tc_reoffload_flows_work()
-  mlx5e_tc_add_fdb_flow()
-    ...
-      mlx5e_tc_tun_encap_dests_set()
-        mlx5e_attach_encap()    <- index 0 for the second time
-
-mlx5e_attach_encap() takes another encap entry reference and does:
-
-	flow->encaps[out_index].e = e;
-	list_add(&flow->encaps[out_index].list, &e->flows);
-
-is_duplicated_encap_entry() only checks indexes below out_index, so it does
-not catch this.
-
-Does the second list_add() of the already linked item corrupt e->flows, which
-the neigh and route update handlers walk, and is the extra encap entry
-reference leaked?
-
-[Severity: High]
-This is a pre-existing issue, but can a flow with encap in a single
-post-action attr, which this check still accepts, deadlock against the neigh
-and route update handlers?
-
-alloc_flow_post_acts() attaches the encap while the actions are parsed. This
-puts the flow on e->flows well before __mlx5e_add_fdb_flow() completes
-flow->init_done:
-
-CPU0
-__mlx5e_add_fdb_flow()
-  parse_tc_fdb_actions()
-    alloc_flow_post_acts()
-      post_process_attr()
-        mlx5e_tc_tun_encap_dests_set()    <- flow is now on e->flows
-
-CPU1
-mlx5e_rep_neigh_update()                  <- holds rtnl
-  mlx5e_rep_update_flows()
-    mutex_lock(&esw->offloads.encap_tbl_lock)
-    mlx5e_take_all_encap_flows()
-      mlx5e_take_tmp_flow()
-        wait_for_completion(&flow->init_done)
-
-There seem to be two ways for CPU1 to wait forever.
-
-In the first, CPU0 needs encap_tbl_lock again before it completes init_done.
-This happens in mlx5e_attach_decap_route() for a flow that matches on a
-tunnel, and in mlx5e_detach_encap() on the alloc_flow_post_acts() error path.
-
-In the second, parse_tc_fdb_actions() fails after the attach, and init_done
-is never completed:
-
-	err = parse_tc_fdb_actions(priv, &rule->action, flow, extack);
-	if (err)
-		goto err_free;
-
-	err = mlx5e_tc_add_fdb_flow(priv, flow, extack);
-	complete_all(&flow->init_done);
-
-> +		NL_SET_ERR_MSG_MOD(extack,
-> +				   "encap before and after a multi table action is not supported");
-
-[Severity: Low]
-Is this message accurate when the attr was split because of a jump target?
-
-parse_tc_actions() starts a new attr in two cases:
-
-	if (jump_state.jump_target ||
-	    (tc_act->is_multi_table_act &&
-	    tc_act->is_multi_table_act(priv, act, attr) &&
-	    i < flow_action->num_entries - 1)) {
-
-Consider this flow:
-
-  police (conform-exceed jump 3), tunnel_key set, redirect to vxlan A,
-  tunnel_key set, redirect to vxlan B
-
-The split between the two redirects comes from jump_target, which
-dec_jump_count() sets after the first redirect. The only multi table action,
-police, comes before both encaps.
-
-The rejection itself is correct, but the text describes an action layout that
-was not configured. Would something like "encap destinations in more than one
-branch or on both sides of a multi table action are not supported" cover both
-cases?
-
-> +		return false;
-> +	}
-> +
-
-[ ... ]
+Could these handlers unoffload the extra split rule before the reformat is
+released, and offload it again with the updated destinations?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228124217.1137271-1-tariqt%40nvidia.com
