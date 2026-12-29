@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798565168;
-	b=eWvRNgkWfTjdXdNa9pcbFfvOyZ3kualHuD8LU8BLJkhVAQphTavyK0c7D0fGDxCj0vGN
-	 w5v/eS9FJ/g3m1u4sssSJpCc1Ns5BqW4tJ8796/24zjiLJ4V/eyGWdo0yzSv7D/bqjw0b
-	 sTXS0bNqnnvDLoAg1IQMFjaK7N/0rgNApXXrfIPzd4B4ydcGwii8pbt1WPP7g0Eyik2tR
-	 lPy2f9xyMZ50JHPOULV/qsI6gF6VaWXVfy9UTatBcoqHbQafWdf9AtWqx36OiYyzpmCBY
-	 13KTQRV6ZWEPxQJkbXLfOPN3WHl3AOFTxIwqxOqTnCKmsYqH5R2aM+9/B3oT+hmfCgw==
+	t=1798567627;
+	b=20H4W9o1Q/B0OzMjPXEh9fpWagwTGkIPGWLiVflQYVsisQnhnQjlberePTq04Xc7L6P4
+	 ehjwHlriusnh7419iaMLJpWkSLHg49YSrl0deoRAZPOKdpENHuEyh0Fm5VG0znpmO2Nxq
+	 uolQ5jD/QvLFjH8bG4qBM9MbUFrxsmwRZXAtb1bpiJUxNa03y7Zw87/UlqiexjwFDMqKH
+	 C0ePbuEABadI7Sg8i6FB0gNMU13JktL0IYDwVtDPYFZT+eeuUo3WQDt4Z5Ft4GSLQYivB
+	 N0SzRgSAAp+lK3iiMH/G4A2krj56Pt/wSzA9w1iPIeUbLcmzfhxfU52ZBLoneY5Z1qQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567627;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=tPH3k/3W8xykRZ4x2zkB0N+0QtdvUAXZhmClpemUYf4=;
-	b=v2HIPWT9CD5unQfqEA5REkP9n+Eq9+3KTIMSQgiOtlpkwkX7bNlbzZFz5vM6QaBCpIVK
-	 vcHXkEU12U+1RJgeL2wC6hAmgZlQxyEFqJhErxFV4vp7kBWPfQKWKPf/MzIOLDKJv2mus
-	 JwTPeel9MCMek4y7nsT0l52C+Uxu1IO9FXLS/PftPowIeiFqUNdaCsc3oAzuOSlerprsc
-	 kaMl/awrYvM3kBPSmCUeldKdSCtQh51COtwFhGozABXaCwagvjPr+bNO+h4JYtQsiv7zd
-	 XPkQ9CtfT/GVwny8pYeaVvHYiKDN85nCBgnhvaHuTNy2ypPN8/pDaWN1N+ZYp7btVLg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=BjA0gvvNSJroCN/q5uzoB6EIk3KeW68+reL76H0Nq7Q=;
+	b=p5SH/z1DQ0YyEsVgNcCltT8ZBH2Nch65k746yk3I8Y75AViSN+BlkF9nKT6OCJGAa7Wa
+	 ahf3+N957/3q+BZFQKvVODZg1uvldIJ5mSlzokRiwdYBf8RUZWSDW82Lc+5m7PkG17wUM
+	 RhOIVHZREAANHpoNY72lWtKEEMRr8AyAEyCTrPpVO64g6h9h0ws2kygOLK05oY631VB/v
+	 8c7xgZxhuGLoLDmhPZHw9541J+KbZc8Us5HKmLNNorODWNnwM/bUXWg9YOW2THa1EkWV0
+	 3V9S3EqzgiipGOnRMbomXkgVXNfghRUs7xSHlL6JNOKPaVQEG3ZnyhUVv3gJSSz2fTA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RSqprTnR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q7pAX9NS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5AF606A335
-	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 17:26:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A5AF606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B261606A31F
+	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 18:07:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B261606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RSqprTnR
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-52c797a57bcso1362215fac.1
-        for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 09:26:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798565167; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q7pAX9NS
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-732af8e9c59so3405716eaf.1
+        for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 10:07:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798567626; cv=none;
         d=google.com; s=arc-20260327;
-        b=b2WwCJ4pDb9AG7Q4DHqlAS4GKsL1NYL6zJARvcl2dFalzhxOxvz1m7eYieNhc7Z3g0
-         7V/fNrRsb9lvxPqKWsSScqjrDgMzGYy8LVfPa+lcFdkX04PYaUBpV8ybEjYO1bOjcE1A
-         4HEPRQZZWDYXrD7fFsXOeZbfGkV9AUI8/H2MsfOvbJenvG6oTGhlpC/zMAnFUj9VWnth
-         1SO5NAZqBWAcPoUzpvOC6d2gFX1f/3zgLyJ9/STLgApobcqJcBQZ7NtHmlmvyuGrpLlH
-         4Y/tt04cssB9OxISgfVkPGu360joNNQ8Lh5JPz6wiH532knLX2Mm13ckCVEjkeDGmt09
-         fzkQ==
+        b=L/UQ/FBDE8dl9YXyvgl+AFctAG4eBP9gZmvynmxeLuM24+EedPPOluG7IJnq21ZZvA
+         YNI3JvJKLesrNDK0JHul8jZa3SPuKM1YspwfLxqz/MvlhpxoSoLh5aeVSLc9+Pc+h0uN
+         dE3OcWiptidpC3q5L8YY7nZREo65u3I+40W/tqswS2Twr8jXxKGhbysPwmgo2Hgfj3BP
+         70k+2R9In/+IP+/k0ZhKoD6c29E3aroD3TIvc7D+IpRYoBTNLPCNGSB/faoIwPLqiknl
+         WtQH85Yelzv1saEAdwJy7wi4IrGoB51a5ckmaPd9xHWfutGBD127CE4P58hChZhXvRtS
+         Cy9A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=tPH3k/3W8xykRZ4x2zkB0N+0QtdvUAXZhmClpemUYf4=;
-        fh=Je+XfjZZELYMeUFG782y9M4oZFPTVtwBgMoamcbwTg0=;
-        b=Rek38xj6bQuNgvG5Uc1qzjtuF7Iuq/ttxGaH+PuqWHZk5dVMqIFGadKJT3MPRXuyp7
-         u9gD6QyBCNqKVc7M+ycrWPTnRdlkpiOT8lgQLACWRZqmeHe689Oo8uMZtdpzUe0pYuSP
-         G42/MhPHGxpzDV1UNyK+8uflUEi7adIaeGfNOHIIQSlbXH5MRk6bU6DRi9ADhCf6RMqK
-         oMkIE9HCDjgWqptO5ue5KGJ9rwzaQ/s0GvUFzeRaovFGQ2EnjjxG+rHLlVYvwOPIh+U7
-         afMnRHgpPkQ+tzxUdTV9fOMghDdM95lIIIrb6t2o0gDXZMCrX60ediB3WlZo4zCePg1e
-         kb+Q==;
+        bh=BjA0gvvNSJroCN/q5uzoB6EIk3KeW68+reL76H0Nq7Q=;
+        fh=rZ6P/KdyA7BzkmOn+tmBXHeHRdLYbOm65lZqWplnBAo=;
+        b=kn3xow6Zi40R6Z9irvriVZe5mXYERU6n7ypjlNzRAOxSdiPgAXQqNkOAiKcI+Jh+f/
+         9OlNt1KVT+O+84EsStgIGIGlCsOSg4SLdrX7iDZ7mdLJlNo2KOZyYJQMRmTLygwrBzlK
+         aprCmYTW+/gUH7UK4oMJqhd1JcDsvtG/e2gXU8F9cx2fZj8vnP6qtCf9sdB9cvvME4e5
+         pclF4igHQCxi1oUOVAsDTcdrUiaM9Ij+HkSMSoBCMVEsyA9F1FKmdlaEx71y9Z1wl8Ra
+         oe0XD/8uyxCjVFstikEoEvM7X368y+o4apQZ/dDDIyHFC0Hm/DLzSRPx7LuA7AYBCOnc
+         MpBg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798565167; x=1799169967; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798567626; x=1799172426; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tPH3k/3W8xykRZ4x2zkB0N+0QtdvUAXZhmClpemUYf4=;
-        b=RSqprTnRnnOGXwFsXNaB4fP4rMOcb7SSmvlU/3n0ZyUyKO+Z3lakpt6CkJGw8E1391
-         NMbA1Rui9yay4CBbBz8gBfoxpB63UdPkoHpnRci4Vl2SZhX2CR1LYlyf3vIpbTo8cSjD
-         IGhafffQfQYQylWqrTf5ZgHkulqAXJKhTNbM2eFIv/h5+1u+mAazamn5GkCLeEK0ihJi
-         d/2wBEqKxn/oUuhN1zTLP2BAyQBV08itdalMQ12j8dlVcycC2RMd69h3CTHpPsHJjJ+Z
-         xGQdbwKpfWSiLvJYskTivTsCBC/gRCzmRfhxcs2Wd7lU13p575faHM7cwvE8WfV4YFIv
-         zRpA==
+        bh=BjA0gvvNSJroCN/q5uzoB6EIk3KeW68+reL76H0Nq7Q=;
+        b=Q7pAX9NSIrcSPorZULO7Q2gzi5CM0mPsAQLl1nT0bANvVlS88udRt7QeRuixhggNQ8
+         RBJgBWLY9FmNb6TrpuF2E3JeLkbzAKxowZf1PDjSYKklBWllrVYWE6KIEyptGT1YDDXx
+         p2GhGiq8ZeizAodSKF43SzQCjbcaqo5GqZIU4LzLgq89/VC656OpCFMW4k4bw21ul8NZ
+         xWTVY0BlYaqLhohvNfALda/PmK8/4tMgLgvrKi13YE4Znlf/M6eygjG4R9yI7sOAhhKr
+         wUuv9P08yjVTWjSkDWbur59eCSSbO8Udg9jTXOEYhzcWuyeF/fxmOacH2NwkhKmZsw2h
+         DxyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565167; x=1799169967;
+        d=1e100.net; s=20260707; t=1798567626; x=1799172426;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=tPH3k/3W8xykRZ4x2zkB0N+0QtdvUAXZhmClpemUYf4=;
-        b=1aWq2SZa/mNsh2jIVDodq0Pv2N/cuFU0wAylleW62Vzr4dfAC4SLYIR2Jt0X5hnchx
-         +vPuHB6qLrcNjyS2kXob6bvuGuOGDm6JkPRRCCaNiExAOAmRBPpefTBKMxRLKYmJfq09
-         O8p5exnWrKcTC5Y5maBbhjmhwJNP7l65F2UPQw4UCTEE65gx5YhgYAUjyaYQjMUtX93e
-         QgfWVafMoKHDOAF0lRdlx0wBl1YKU371O7LEwuR0xFuwVYxXFOZPfxOasDU8+SiX1v6Z
-         MTUjTFjKe31oDluJxIzm1lMTxTdc4hcIBibqRtkQ84KtKJ+jk/Akl8b7TE1BsKpifvyo
-         HxMg==
-X-Gm-Message-State: AB4q+uFEAHz8PD+N6eIMwDiDlBGglwre261Zs7gMESE8pGr8qJXjzCzG
-	vPJb0NRhcmvicC0gOiWg2MRtg17KARKGc/OnpPzPUj1U3pmTFhhB6h77zNf/FnRkZ1BnollR8a5
-	SRmyGlfHDmaizhHJx7eqvJ5O38lWG4ysaa/5RWlgvOto9fWMqGR+9NIbyrFs=
-X-Gm-Gg: AZFdTZeTzJoprBF1PabBffmWrph+71OCIBW5VgwHMEtUDsD0q4nVy2nnaOObR1dqXwT
-	ZGWJGhLvJfauWgCTPwreW0IW94laQjxAOQWaqYB+akjM3ekhtouKA2n38alwzoO+IUnF36Xs7Bg
-	J+7QI5d7+VXUwZyrfHhCnTG9TuixNSvhK9wgDF0k7xgIx+l+kiNb1BgINDD4RwbgAc9UXGMx0gB
-	wHSSaXenmNWJ2aBhZyVtU8BPvaYdt9Q7vVQ/cqI9b8nam5kcHTvG5v63mrJORziaQUJo26S1WlF
-	Bn9jeTq0x8J0x0OYMqTxQwC/kui2UmWcahjwXRDXiKK/zmnjlAum91qWmCnGCRD0yd/RdAk3T0e
-	mpGY7012QEJx6qxL4xozKS3BFu16bUL6j2VXih3eekdCmAb7CGmcJvdcaDjaTCJmBhEHHzHDXk/
-	vP9vfmb7Z9MFVPCjT3c7P3Szr5qBqWwLPWTOqrXmLVN0XpavX0Ks+ll5N7
-X-Received: by 2002:a05:6870:c2b5:b0:507:c7:6ef0 with SMTP id
- 586e51a60fabf-51a72c80cbdmr19314505fac.5.1798565166769; Tue, 29 Dec 2026
- 09:26:06 -0800 (PST)
+        bh=BjA0gvvNSJroCN/q5uzoB6EIk3KeW68+reL76H0Nq7Q=;
+        b=cV0pqBW/vaMsfSLRQHyXcAud8iTeorFizeGEbMc3MNJSsEbj8pjUw5jBKBhyM3qPyJ
+         MW70q+V1troukTIjUdC5Vy0c1w6uwiv0D2HGxScsMj2Q5sZKJPpBrSzMlfTNGyEqIl0Y
+         3TBsLfTden8E6o39Gz5sDUn7MC6WFvo7uyrtZ+u98E3k4BKOtQynsJ/7P5p24fEepP+I
+         YyhnYdtNMuA8Fgvb+TFQKijvo42Vaa9oZRBwZjYCXRpUjcZXqHgjbq/Ql6T0usaRpzyz
+         9IpcaXaZYiNHedvAl9gQ3qxSABhvryYjmp22X2fAL2h5lr+UMOTqfDXJ292mta6xGaI9
+         GnWA==
+X-Forwarded-Encrypted: i=1; AL+hErGIGV5gU1qTfGs58+KFB8jeP2vMTdXRT9Yc11HD1lhxyRkxt1PA2imWPToVbmoPwmKiZ9/mQIXCWgkG@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUXjd/uprVdzLpYjv9aFGwZiO157/FAU4jWQq9SvK+w2g7EHbo
+	X4uy8wXNobsN1hvYetz+i07PyBp/0MpvV/UpaOveA7D9J56zZz4DvNVee5XaD+qcAMkPpcg28ue
+	w8EsoCCdWBHeelCrYMrzGhs5z1iuK+qFHz88dTJ6c
+X-Gm-Gg: AZFdTZfFAHCU6Ux2sde8A0AQ9oBjhQ+hypYq8e4XTV6Iit3JCDIMXRXrplXsfxSVfZO
+	zyRpkeUvrgQUqmo/RsqI9Pe8pMduH7DjO3xHAxvxmeifQ0Vz82FUfe53oZjEZMqix7N6Bl2AP+x
+	AG3K+8ZG3XzmAeOtbJKi+FlQXdO2iMkC7e9MAX9n+DTTLCQyL4t08Caxn27UQEtcUWp2xLaW09A
+	S4uAjkhjBXuu4xaMG7fiYrSupvPlgAKTO3LMSF+avSe0KTbQq5fpNNI/bd9oXveSck70OqlnTUX
+	d3FR57VjeRC6PR+pqq5F2+hiH6lzhxe1TNqd5zyXFbgl/I/sfq5LMcWTUz4IED5yUeOnwYRvsU5
+	RNPE2k5xTxStVaQoWtI8FIG16GPfxe+fDDIABLcB8+Nzf7dh3Z9ljWN0juOAf3mUDTsbn7TWHPl
+	Ps/c6IBHMBLBem6dlT1KgVCJyH75mOFRv4tCjXHKJ5oRdoEnXYEIeYMZlA
+X-Received: by 2002:a4a:d1e6:0:b0:739:5d3:e85c with SMTP id
+ 006d021491bc7-73ac720c046mr13321907eaf.76.1798567625591; Tue, 29 Dec 2026
+ 10:07:05 -0800 (PST)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -103,38 +104,57 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229170456.303187-1-jmoroni@google.com> <sashiko-outbox-291907@kernel.org>
-In-Reply-To: <sashiko-outbox-291907@kernel.org>
+References: <20261217225428.2470806-1-rathodpriyank@google.com> <20261217225428.2470806-3-rathodpriyank@google.com>
+In-Reply-To: <20261217225428.2470806-3-rathodpriyank@google.com>
 From: Jacob Moroni <jmoroni@google.com>
-Date: Tue, 29 Dec 2026 12:25:55 -0500
-X-Gm-Features: Aa3M54p93g_d729Hc-wuclykpoikwQO9FUBDX4XUTLtslXhGKRrk4Lq20mLnBNM
-Message-ID: <CAHYDg1Seg5S3s+8-GcdSP-a0h9beBMiyZH1zrNgW4Fo2CnM_HA@mail.gmail.com>
-Subject: Re: [PATCH rdma-next] RDMA/irdma: Remove 4G DMA segment boundary
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org
+Date: Tue, 29 Dec 2026 13:06:53 -0500
+X-Gm-Features: Aa3M54r5DEgGNBp6FOtLyazqmgjDcD8aScaYTZgEQL8E-ShqEeDmvnMtIY5mtsE
+Message-ID: <CAHYDg1SYQ6kcXEF7hsd3Av4H0hUhT1YZGe_=JTcZ3Kf9bKB+aw@mail.gmail.com>
+Subject: Re: [PATCH 2/2] RDMA/irdma: Skip hardware teardown when the PCI
+ function is unreachable
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-> [Severity: Low]
-> Can this race with active LAN DMA on dev->dma_parms->segment_boundary_mask?
+Hi,
 
-Yes, the store is unmarked and the netdev can already be doing DMA at
-this point. I don't think it can cause a problem though:
+I am not sure if this is the right approach. Can we hold off until
+the existing IDPF/IRDMA reset fixes[1] have landed then re-evaluate?
+I think most of this would look different on top of them (see below).
 
-- It only changes once per PCI device, before the first ib_register_device()
-  call. Later vports and rebinds store the same value.
-- A single read sees either the old or the new mask, and both are
-  valid. ice/idpf/i40e only do single buffer mappings, which read it
-  at most once (and only when bouncing through swiotlb).
-- The only code that reads the mask more than once per mapping is the SG
-  path in iommu-dma. On these devices, only irdma maps SG lists, and it can't
-  do that before the device is registered.
+A few concerns I have:
 
-This is also the same thing irdma already does with dma_set_max_seg_size()
-on the line above, and what bnxt_re, cxgb4, ocrdma, qedr and hns do on their
-netdev's PCI device.
+- Reads from a device that is gone are expected to return all 1s
+  and the driver needs to tolerate that. If a platform turns the
+  UR into a fatal error, I don't see how the driver can reliably
+  work around that because the device can go away at any point,
+  including between our pci_device_is_present() check and the
+  MMIO (so all of the checks are inherently racy).
+- pci_device_is_present() also returns false in transient cases (RRS
+  after a reset, link down during recovery), so "unreachable" can be
+  latched for a device that is coming back. I'd rather not have irdma
+  infer this from a config read at all.
+- This adds ~60 irdma_pci_unreachable()/irdma_latch_pci_unreachable()
+  checks across 9 files. That is hard to review and hard to keep
+  correct as the driver changes. I'd much rather have a single
+  notification from the PCI driver.
 
-I kept it in irdma so that it only applies when RDMA is in use, but I
-can move it to ice/idpf/i40e probe instead if that is preferred.
+Regarding [1]: it adds events from idpf to irdma for reset/removal and
+makes the destroy paths wait until the HW is known to be stopped and
+then succeed. A function that is gone is the same case, so on top of
+that I think this could be reduced to idpf telling irdma that the
+device is gone (it is the PCI driver, so it is the one that knows)
+instead of irdma probing config space. It would also avoid failing the
+destroys with -ENODEV, which leaks the pinned pages for dereg_mr.
+
+Other nits:
+
+- This is a pretty big patch. I think the atomic AH create change
+  should be a separate fix (good catch).
+- The commit message is more verbose than necessary.
 
 Thanks,
 Jake
+
+[1] https://lore.kernel.org/intel-wired-lan/20261214234204.3449583-1-jmoroni@google.com/
