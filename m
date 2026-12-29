@@ -1,105 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798530481;
-	b=4jQu6yTzbh7UKOXkEjjMR5ClUN1uMgVsJt+cGYJBg8huUnu4URBi7lyIKVTIP+FUjWbk
-	 vxDPpaJKDWLoCMHuK4rccGO5OBUkihqpqLyN/wTdP4HS1x+caxxOtXI+xWi+oD8EvOqyh
-	 G6+9iDGtCLOmKIBXRsJWOLndZE5YptrZtqWA5EvNG298tlu1/eZ0n6QFW7WC8Na2Of/Gg
-	 RDCZwGFaLzMuv4SVDcWnwcKEEEPzYu4bKyfLAqGQE/xQ/tKJyvgHeX+MNTx1mueDO6obK
-	 7xxROqMOpMJusEhRw7jkplRMj6aO1Mtg+AAMcPM041C/xd4XNQOxskw/9KIqgt49FMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798530481;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4CG1Z+N8mtjgtyMyduSQ/Wp5NvP33YuQVlkVgj9sjRo=;
-	b=2yezhoGghsQVqI92wuginC19bexzEJ9nsGfhsaX76AqVam2GgW7xAQj3y81fOyoSxS2i
-	 Seb4YvkX+pFISV61yJ9PGETAAAO/svBHyseoZhPV28XI+U8vL7jMaIimUbI/imnD9/kGM
-	 LsQ3YONs1/Cm8mfWLKnOLsIOQowIsGU9SpA/KTEhXcTB8pChiICIIuaneZL5DhjgMX5+L
-	 q7d5GVL6SbguOr6uk18aKAdCNbGtrs9FDAriJSjrmefgkS2zvWV7DLA22iElrm/p3P9y+
-	 2nnXWFhasE5RK601yUnby5o4AzL+A92JYjGlUCcOSy6my30yKukzybhxjS+lUdfHdWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WYc6RiQl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.2
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011002.outbound.protection.outlook.com [52.101.52.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798531572;
+	b=f+zrHkBtioZ9RhS0MvkQC9Nf1LK/scTFWvyAsVEcOFr2RpNtuVug9xUQSybzdrEv+IIJ
+	 5pzgRS55zCfpTFrRCgJqRO1O/X/HdjDPCiQDwaMXI7I3DDGcMMxJ7THO7uTARM5ezEbpQ
+	 vW7RzR1gyrHxGTmKDNi3pkb5cpNyUaE+bqckzPX3f+2XxVHLAXPd3bHRqqnpTo1mR4uRG
+	 Ud3CHJWl4OtCmxaYCKzN7CKMEKb4TfdZWk7ISBcdPPIz0PZA709zq9lcnpOboOE7d1Tfl
+	 ilwUL70a6kSjIuU3UY4dFOgEEW+gfuChkiE9XjDLrzx+z0AthYbxZmaPIATn1hL7hgA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798531572;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=4iurvfoIZnIMYTa5BzDbffWb6x3UkGtCCqMwa1n+cyY=;
+	b=VLPzVId/T2euHVIOfme1pirPfuLlgVsekwCP4f4Ie/10SyfDqkix9AFCA1WK7peqMn3k
+	 HkWOeTH388MceTvTP8CSSg2Gs6v51fzbZ4Qtf7wEqJwUiwLf5muwVqcgNdZgmxFi8tiVs
+	 V5JxS7W45k7LqIBj+Nz2+UnwqhxcHAu59R+g3ubTCB6xz6OPRABmWlyj+3z+0dHAjaIlS
+	 wa/Q1PB+ZrrZfppRY33u4Lxv7Nxc1dK3Fbl/0LCgyMHOBhr64Xru5nLy3L3T7Ii7CeBtC
+	 padQSQ7NooDbdgL1H0lZt4fFXaHAgUA/PZusBrpUwtc6oDsJWdMYcbW/5G8kuODMQXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQmsXtmA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3E3606A31F;
-	Tue, 29 Dec 2026 07:48:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE3E3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EBF1606A31F;
+	Tue, 29 Dec 2026 08:06:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WYc6RiQl
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Qus8hqrDhnFN0/yoIqJ9laQAsRPpFOp4f62WkQAY8OG3v1juQA+9mZwO9paZ7ll/K9Qt9NQAE9HHUd+qFzqqxL2y59Haicy2FyntwXHT/HfsbwyKoGlMC6Hp3IQ5h7fSB1zIRwfGeY90R4EmG+GEYX2MAv8+m2j0Ggn7E1LX+d94QgrSWXdb76QKuqLvFoqdj1hVEH4nlaYYeRujBdlHG+uTI9yCkgqfHVHb2IJtNdkOmK57o3e0Bj7h0SZf/eqb/CWGBp3h8tXEHBBEeaXtfbKlhqJlbVeaU3u8AzlsdRRfeBO4jxyVXORom673IPHTeOQuxy8u9vVXlr8wgwqxng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4CG1Z+N8mtjgtyMyduSQ/Wp5NvP33YuQVlkVgj9sjRo=;
- b=rf9aFHD7egdGRGrJxSyurTbjuBXeh48dFO+bO4PVgrsQHoVi2aKNh9iRoDLcFkNFI/yiBVDs/+6mGBOVYPPsoogdpzj8Od485CxkE2XPYtPBwjLx02O/7W9dWFC4+gdZXAcHhw3VkrY14rcZQ8CqNeDYSUscIJwl2bsd3CkSvAGZSo8CrPe/fAbuSkn782ZDHrBP1xeToYnmPeK5ntK7yuEph00pwZDopNSCvc4Klwcy8JeBZC7RZPJe4T/ptIJTcwAe/+uTKNN6uX/Kyxk3ceSPOKrBS8q/n5ydM3sQca0I8uS3ybs8sT/28rVowx8VwsesIm1mCC90fsDhbQFasA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4CG1Z+N8mtjgtyMyduSQ/Wp5NvP33YuQVlkVgj9sjRo=;
- b=WYc6RiQlqfQaUHbGflcDiAIyypdH+QItSvY4uC2p5PCIv2NLSqgpy9qTJFe6TR85JivQDIYR7QZkF3NShmdkJTVSAJYkkSQVtHbqprKCUpwBGzzvkavHVKi61zH6EoHfZkpon3uqYYEwFdhn/NUp47jSaOXKfUsTisfFpYD4AYR3CYG52XkTPhiGnTA6LK89nBis4h1/IYLsDeHR5oYj5BONn1Wsul8oNlBdEneC/o4tqGZBDJmtGbv9s/ZGAfV5SCSWXSxR89V70pfabT3fjxQ5UGuAAo5VP+F14NnKtrikuURWExvJPHEUwAkV6yxid/12F1pxJYCbO5/63guleA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by DS0PR12MB7970.namprd12.prod.outlook.com
- (2603:10b6:8:149::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
- 2026 07:47:55 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%2]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 07:47:54 +0000
-Message-ID: <a532391e-c7d1-4faa-abc2-92b84e189324@nvidia.com>
-Date: Tue, 29 Dec 2026 15:47:45 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 1/2] net/mlx5e: IPsec, fix NULL deref on xmit of a
- decrypted packet
-To: Alexandre Cassen <acassen@corp.free.fr>,
- Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Cosmin Ratiu <cratiu@nvidia.com>,
- Boris Pismenny <borisp@nvidia.com>, Dragos Tatulea <dtatulea@nvidia.com>,
- Gal Pressman <gal@nvidia.com>, Carolina Jubran <cjubran@nvidia.com>,
- Willem de Bruijn <willemb@google.com>, Jarod Wilson <jarod@redhat.com>,
- Jay Vosburgh <jv@jvosburgh.net>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org
-References: <20261228143421.2496980-1-acassen@corp.free.fr>
- <20261228143421.2496980-2-acassen@corp.free.fr>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <20261228143421.2496980-2-acassen@corp.free.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TP0P295CA0015.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:910:2::13) To SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQmsXtmA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041831F000D9;
+	Tue, 29 Dec 2026 08:06:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798531572;
+	bh=4iurvfoIZnIMYTa5BzDbffWb6x3UkGtCCqMwa1n+cyY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nQmsXtmA+4jizSC8bqLqccWkpAswThbUVrlsaxhVb7z6m2gc7kPjjpBfyH6cFvJ2v
+	 wXz4b6a/vI2pPE4gZd8YqAMTFzWQ83omVLUNBHxFyd0PGyH5mPw/W7Y4IuJ9PdRrQD
+	 8L+dbfSuRidm9wwslU9B+wP14ZWlNhQLJU5SITjpMEnMRi3N6I1q79nimkslVlB2/6
+	 D86A5Btuv8aOf2d3/oR0wvq2EVFqH3GQP8OMInHUys0ZM0sGMZSSdxiZkT8DK1A/BG
+	 uyh1N1n7Z2P0CZW4/OmnCbmh+6C3eFvMOowPokGvQJ8JltemboEIn9q6fqhSE7Qfb+
+	 KFwEM3WM6Usaw==
+Subject:
+ Re: [PATCH net v3] net/smc: skip CDC receive action after connection teardown
+From: netdev-bot+sashiko@kernel.org
+To: bestswngs@gmail.com
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
+ sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com,
+ guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
+ stable@vger.kernel.org
+Date: Tue, 29 Dec 2026 08:06:10 +0000
+Message-ID: <179853157049.2435140.7373785155930851787@kernel.org>
+In-Reply-To: <20261225075703.2659345-2-bestswngs@gmail.com>
+References: <20261225075703.2659345-2-bestswngs@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -109,196 +67,321 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|DS0PR12MB7970:EE_
-X-MS-Office365-Filtering-Correlation-Id: eca54446-b832-4fa8-d6a6-08df65800c0f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|23010399003|366016|7416014|376014|1800799024|11063799006|56012099006|4143699003|3023799007|18002099003|22082099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021135927099003|261021123027099003|261021121427099003|261009223027099003|10067099003|15866825006|41080700001;
-X-Microsoft-Antispam-Message-Info:
-	2DT9y53lz3Xq+E1ZJXU+Ern6Rt48vmJG/ytmzUt4P5izH7TJNF2bgSYFt3gj5wIDtazWWNpy3CZ/8sfRMucyrOhaDGntPUXMqdVdqk7zHicLCuhoDOuPQvTzjZwCVXLElxw47554e9It5CevBJ25m86cEYh067nC+7ojVD72F46fP4jugN1OGo93q8sVc9R1J6QPztmLRTX/Qp5Y0MFO96gDYzcbIuUyObbHwBo2Ol2pniUA9rH086pyNhzmUIJK5y3NwvMl4V7diiO8Pu9YXsOqk9/A3XB/N0oITiHlEB+LAdzh2v+5DYW4GFRDszLfZvMOa0wxh7UN90l7Mv9CPZN1Qjo3ilKXbxv+rjspWbIztd9WXaPuU5Yf0S47Rp5dgxFWYd1KpfTXqGgWSrZ/3ZkVMhdsU8+r/aw1B4P7lh5v2oYlYEb5ooFC7ecW68j3aO8pSURqtYh4N80qtBqW8+YnKdcH9p02ChXaNqAsjT7SxzDWUH0FnoopvGBHPgFcjY+emvyVyUkVqbQTKlSCDrAww6rKuJ/8B/fDFkhV0GC2m4jPW+q/WbSdtyK0kBXvrWQyO9EONdwr2Ni59I88uGdf5tddvab2lIaAleqU8ynJJgT/EUbXF8AHB/tWUmJtLH4JOMKOWRCS5R+Cwa7JoJR/XSNWQBbu3CkJJOZTPXxpPnZCvt1nip9T4Nj0IUBtLlFt9Yf1PvVkroZy67nWg5e5ByYXEHT6FHKRrmxknGbq9kGPynUK1kZqgMjmX34Y
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(366016)(7416014)(376014)(1800799024)(11063799006)(56012099006)(4143699003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021135927099003)(261021123027099003)(261021121427099003)(261009223027099003)(10067099003)(15866825006)(41080700001);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Ukl0V1BNaWlSVGJmdGRVMjM4WnRtYU5FTC9wS1JaOENDb01KUy9HRE4vRlp2?=
- =?utf-8?B?UU5NWEVreG5kYnZIMnBsTmJBT0FNcHR6Q083ZVpWcHQ2MGtrS29nTTk4dndW?=
- =?utf-8?B?ek1qZm15Z0kzdnJVK0QvMEhPUHRoTHlkYUo2MmEvdEFvbFNnNUttV3lycFlv?=
- =?utf-8?B?OE1KWTZUWGs4ZjdhbHhWeEFSVUFpZFBZYnpDSmxsajJTRE1IdE9paFphVnhM?=
- =?utf-8?B?bWJRamVFZjBYKzVkTHBGdDU4SGlubFR3UXJOSmlFVHFsUlpleHFCZGVBNG9G?=
- =?utf-8?B?WmMyYTQzY3o3WXY5Sm1iOGRlbG42Vk1sWWk4bGk5SWhoa0sxN1NSYVUrTkh0?=
- =?utf-8?B?eWRXSXQvQ0ZKV2JHWURUdHF5M2NUcWQ3SENua3VjSmdXMDRWNCtMZ3NyYzZh?=
- =?utf-8?B?Q25JVWpKUWVPSnpYTDZqSE5IV01xMzJqU1RhQ3U1Qk52U3AvQWwzalRKRFFL?=
- =?utf-8?B?YlN4eXNuOWQ3dEx0eUQwMWlyQW9kYkxxcCt6QWtYRXlmelpJd3BmTUkzZ2Fq?=
- =?utf-8?B?ZUhYRWlLMVVXN3VPU3RwSWN2dFNtZzZuNTg0alZOYVlGMmhHZ3krajl1VzVo?=
- =?utf-8?B?cHZ2YnZWdk1KQ285TGR6bVZNVTRxdkt0RUJka0xiNnNHeXAwLzE2YXFxV1RI?=
- =?utf-8?B?YXh1MlhiOVo5RTZ1RkRibVEwbkJmbHh5QTlqalZGZW5Kb25ic2RyYkpsVUFT?=
- =?utf-8?B?RWplUEZFaTUvS3U5U2Y0UHNEb3FpZTNteHhsWkZKRFArcGo2aVVZT09YLzhB?=
- =?utf-8?B?OHJIdmdsNWFXdFBaQ01aUHpXNWxKODM3UUxoWjBHbmkzdkV0MzRsTkRYWG1E?=
- =?utf-8?B?VzRwbE0zY0o2a2dBMWFDem9GSnZmU2dLRUxSK0FjSnFXamxMeTgwTUZ0Nlps?=
- =?utf-8?B?dUVmRFEzTlduSGZSYzVLZ0NnTDkrWGQyb2cyVzJsRjRSSXdEVEJRRDJOOVVO?=
- =?utf-8?B?M01DdEJaN0RRZDk3UFhjL3hTbzNzK1Riem43TmJnSzJoN1BqSUZ5M3R2VG54?=
- =?utf-8?B?K1lIaGVZWk8wMWFqb1FnMHVXS1ZLVGY3cmhNY01FaG5mSUtJQjJZYUxlZ0s4?=
- =?utf-8?B?dEo0cDJ3bU1XcUprTmQwYXBjR3JqekNmUHFteHNNeUxibFlkWEl4MWhxcFFR?=
- =?utf-8?B?TGdJS0RYY05RVUFSRWZ5YTMrZ3hHSS9IeXlaYzNzUVEzemZuamUxMElmaVhG?=
- =?utf-8?B?TTM3MEdjaVRiMVg3RXBmZGtKQ1VCTGo1a2FzNjE1ek5McVliN0NoY0twR0NW?=
- =?utf-8?B?amFkMTdwVndtR2RQMTI4dWh4c2dMRE9BNlFrSFNsYTVnbkRUZFZwSFUrdkd4?=
- =?utf-8?B?NEdjS2gwL2VPMG5ibXVBZlBsWjNpL2EyeU1vc3VkTXgzUjlBdUFVOXJNekI3?=
- =?utf-8?B?RFpNc3dVcU9mc2VIMTJmUlovUnQ2QlQwSkd0OGxsM3JaOVI4a3pVaklxKzIz?=
- =?utf-8?B?M2N4L3RLOHZpYndXc0lVTWhqdi9BSFdOR0RwTFpjTUNJS2NBVE4rSHpaMTJN?=
- =?utf-8?B?UVViRCtla0pPODlwbTJIN1VqMVZ5T2Y1RlFvVzVMRVhEd0FkT2dCbkdOclc1?=
- =?utf-8?B?aEpYNXdpMWJUZk9Xd0JHVWszS1ZPcEM4UlM1a2I4TmsyMC9sS09HQ2xrYUxo?=
- =?utf-8?B?VG95MlFrU1NlQ09IUzZSZjFUN2RZK2Y3NWhmQVJkSmZTeTRaN0VTQm9xSVBs?=
- =?utf-8?B?MWg2UitucUVSK21Pb3grajE1SDVQWGJNSU90OEM3Tk1mYUdGQmdzTzB2Qk93?=
- =?utf-8?B?b1dQRWMxdUllVEJrUDNmU1FocEJKNzBOT3U1d3UzVDVNUTM0RnY4U3hXUDVi?=
- =?utf-8?B?aEF3QnVFV2k5TkZSVEw0S1RFSE9yYUI2RGpVbk14citaWkZrRVZWeXpqUjV2?=
- =?utf-8?B?cWJEVk1VbXd3ZHZDaEVuQi94aFh1OUE4aDVjWC9pd2tzbEN3cXl2Sms2a2d2?=
- =?utf-8?B?djBDTHRPOC9hSFFoL08xMldYVzcwdnJUejhVRVEwRzVrdE1XbHd5UWVmUys5?=
- =?utf-8?B?RzFGMzVHdmRESC9hVU94d3V3NHpoY3BpaXhaMTRic01tUC90dWdoTmgwbWhH?=
- =?utf-8?B?bjhKMnhnQlliWWZUZXZSTHowOFllakpJQ1lodDRZQ0ViWWhhRlRya2haaDZq?=
- =?utf-8?B?akZ1c3kvcXc2NWtDZkozTEx1UjBTbC9xT2tlOHFrSXJXOExEUzBGSENaMVN4?=
- =?utf-8?B?RDErUTdabkNPY0dZRXMwNHNNZ0ptV2ROYjIvN2Z6VVgrNU1ZUkx6VzdOdUNV?=
- =?utf-8?B?NTg4WEFqdGlRVHRDVGVONWozalJobWxCS1NUaUZXUzM3WjFUS2FKZ1FlSmsr?=
- =?utf-8?B?bmRBZ3RiUDl1V1k2cnQxQ3BDOVVEUWtaWUE3U1Y4MTNRTDNxNzZYZz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: eca54446-b832-4fa8-d6a6-08df65800c0f
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 07:47:54.5030
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dHteBmci4YIQOsIYUFmE94n7iLyg6Gbn7w9Jugs4NmzefxADV2fjA+qqacp6/pLBmV/Fca3dXF0OoH1C3VugLQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7970
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
+Critical: 0 (3) · High: 2 (2) · Medium: 0 · Low: 0 (1)
 
-On 12/28/2026 10:34 PM, Alexandre Cassen wrote:
-> found while running non-regression tests for TC offload with IPsec
-> packet offload. A TC ingress filter that redirects an IPsec decrypted
-> packet in software passes it to xmit with the secpath of its RX SA.
-> The TX data-path takes any secpath for a crypto offload request. It
-> calls sa_entry->set_iv_op, which only a TX crypto offload SA has.
-> 
-> validate_xmit_xfrm() returns a packet that carries an RX SA or
-> XFRM_GRO as it is. Skip the IPsec TX handlers for such a packet in the
-> same way. The driver then sends the redirected packet without IPsec
-> offload.
-> 
-> Reproduce with a 2 nodes setup:
-> [node1]
->    ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
->        reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
->        0x000102030405060708090a0b0c0d0e0f10111213 128 \
->        offload packet dev p0 dir in
->    ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir in \
->        tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel \
->        offload packet dev p0
->    tc qdisc add dev p0 ingress
->    tc filter add dev p0 ingress protocol ip flower skip_hw \
->        dst_ip 198.51.100.50 action mirred egress redirect dev p1
-> 
-> [node2]
->    ip xfrm state add src 192.0.2.2 dst 192.0.2.1 proto esp spi 0x1002 \
->        reqid 2 mode tunnel aead 'rfc4106(gcm(aes))' \
->        0x000102030405060708090a0b0c0d0e0f10111213 128
->    ip xfrm policy add src 203.0.113.0/24 dst 198.51.100.0/24 dir out \
->        tmpl src 192.0.2.2 dst 192.0.2.1 proto esp reqid 2 mode tunnel
->    ping -c1 -I 203.0.113.1 198.51.100.50
-> 
-> On node1, following kernel panic is observed (same result with crypto
-> offload with GRO off and a filter that matches the outer ESP packet):
->    BUG: kernel NULL pointer dereference, address: 0000000000000000
->    #PF: supervisor instruction fetch in kernel mode
->    #PF: error_code(0x0010) - not-present page
->    PGD 0
->    Oops: Oops: 0010 [#1] SMP
->    CPU: 9 UID: 0 PID: 0 Comm: swapper/9 Tainted: G        W           7.4.0-rc6+ #1 PREEMPT(full)
->    Tainted: [W]=WARN
->    Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
->    RIP: 0010:0x0
->    Code: Unable to access opcode bytes at 0xffffffffffffffd6.
->    RSP: 0018:ff50426100348460 EFLAGS: 00010206
->    RAX: ff3950b6c9aacc00 RBX: ff3950b6c28c1300 RCX: 00000000ffff74c0
->    RDX: ff3950b71522a038 RSI: ff3950b6c7b8a300 RDI: ff3950b6c28c1300
->    RBP: ff504261003484b0 R08: ff3950b71449d04e R09: 0000000000000010
->    R10: 0000000000000000 R11: ff3950b6c53e7e28 R12: ff3950b6c7b8a300
->    R13: ff50426100348500 R14: ff3950b71522a038 R15: ff3950b6e7288000
->    FS:  0000000000000000(0000) GS:ff3950be618a4000(0000) knlGS:0000000000000000
->    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
->    CR2: ffffffffffffffd6 CR3: 00000002e723b005 CR4: 0000000000771ef0
->    PKRU: 55555554
->    Call Trace:
->     <IRQ>
->     mlx5e_ipsec_handle_tx_skb+0xe9/0x2e0 [mlx5_core]
->     mlx5e_xmit+0x6d0/0xd80 [mlx5_core]
->     ? mlx5e_tx_skb_update_ts_flags+0x2b/0x60 [mlx5_core]
->     ? validate_xmit_skb+0x284/0x680
->     ? netdev_pick_tx+0x101/0x2e0
->     dev_hard_start_xmit+0x5e/0x1c0
->     sch_direct_xmit+0x157/0x400
->     __dev_queue_xmit+0xf7f/0x1100
->     ? fl_mask_lookup+0x8b/0x1d0
->     ? fib_table_lookup+0x283/0x720
->     dev_queue_xmit+0xb/0x10
->     tcf_dev_queue_xmit+0xd/0x20
->     tcf_mirred_to_dev+0x29b/0x540
->     tcf_mirred_act+0x150/0x740
->     ? __xfrm4_dst_lookup+0x73/0xb0
->     tcf_action_exec+0x7f/0x160
->     fl_classify+0x1e8/0x1f0
->     ? rcu_do_enqueue+0xbe/0x760
->     ? kfree_skbmem+0x69/0x80
->     ? kmem_cache_free+0x2fe/0x3a0
->     ? skb_free_head+0x4d/0x80
->     ? kfree_skbmem+0x69/0x80
->     ? sk_skb_reason_drop+0x59/0x130
->     ? xfrm_output+0x537/0x5a0
->     ? nf_hook_slow+0x40/0xe0
->     ? xfrm4_output+0x52/0x110
->     ? xfrm4_rcv_encap_finish+0x44/0x70
->     tcf_classify+0x161/0x440
->     tc_run+0x95/0xf0
-> 
-> Fixes: cb01008390bb ("net/mlx5: IPSec, Add support for ESN")
-> Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
-> ---
->   .../net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h  | 5 +++--
->   .../ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h    | 9 +++++++++
->   2 files changed, 12 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-> index 799e67d746a3..19f3304f5611 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-> @@ -133,7 +133,8 @@ static inline bool mlx5e_accel_tx_begin(struct net_device *dev,
->   #endif
->   
->   #ifdef CONFIG_MLX5_EN_IPSEC
-> -	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) && xfrm_offload(skb)) {
-> +	if (test_bit(MLX5E_SQ_STATE_IPSEC, &sq->state) &&
-> +	    mlx5e_ipsec_skb_is_offload(skb)) {
->   		if (unlikely(!mlx5e_ipsec_handle_tx_skb(dev, skb, &state->ipsec)))
->   			return false;
->   	}
-> @@ -182,7 +183,7 @@ static inline void mlx5e_accel_tx_eseg(struct mlx5e_priv *priv,
->   #endif
->   
->   #ifdef CONFIG_MLX5_EN_IPSEC
-> -	if (xfrm_offload(skb))
-> +	if (mlx5e_ipsec_skb_is_offload(skb))
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-If MLX5E_SQ_STATE_IPSEC is clear, mlx5e_accel_tx_begin() skips IPsec 
-processing and no inline trailer space is reserved. But a redirected skb 
-carrying another device's TX SA could still pass 
-mlx5e_ipsec_skb_is_offload() and request trailer insertion. So I think 
-we should check accel->ipsec.xo here.
+New issues:
+- [High] The new `!smc->conn.freed` guard in smc_cdc_msg_recv()
+  (net/smc/smc_cdc.c:431) does not close the stale conn->rmb_desc…
+- [High] conn->freed is a reusable boolean, so smc_cdc_msg_recv()
+  (net/smc/smc_cdc.c:431) cannot detect that the connection was freed…
 
-Thanks!
-Jianbo
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  smc_conn_create() publishes a connection in lgr->conns_all through…
+- [Critical] This problem wasn't introduced by this patch, but
+  smc_cdc_msg_validate() assigns `conn->lnk = link`…
+- [Critical] This problem wasn't introduced by this patch, but the
+  producer cursor count in a peer's CDC message is never checked against…
+- [High] This problem wasn't introduced by this patch, but
+  smc_buf_unuse() (net/smc/smc_core.c:1246) releases conn->sndbuf_desc…
+- [High] This problem wasn't introduced by this patch, but the
+  failover_validation path in smc_cdc_rx_handler() still runs without…
+- [Low] This problem wasn't introduced by this patch, but the comment on
+  `freed` in struct smc_connection (net/smc/smc.h:282) says "normal…
 
+--
 
+net/smc: skip CDC receive action after connection teardown
 
+This commit updates conn->freed under sk_lock.slock in smc_conn_free() and
+smc_conn_create(), and makes smc_cdc_msg_recv() skip
+smc_cdc_msg_recv_action() when conn->freed is set. The goal is to stop the
+CDC receive path from dereferencing conn->rmb_desc after smc_buf_unuse() has
+returned or freed the buffer.
 
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 32d6d03df3214..499a2473b79b4 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
+>  {
+>  	sock_hold(&smc->sk);
+>  	bh_lock_sock(&smc->sk);
+> -	smc_cdc_msg_recv_action(smc, cdc);
+> +	if (!smc->conn.freed)
+
+[Severity: High]
+Can smc_cdc_msg_recv() still reach a stale conn->rmb_desc when the handshake
+retries on the same smc_sock?
+
+smc_buf_unuse() in net/smc/smc_core.c releases or frees the RMB descriptor,
+but conn->rmb_desc is not cleared. smc_conn_create() then sets conn->freed
+back to 0 before a new RMB exists.
+
+On the server, the sequence would be:
+
+smc_find_rdma_v2_device_serv()
+  smc_listen_rdma_init()         /* conn->rmb_desc assigned */
+  smc_listen_rdma_reg()          /* fails, is_reg_err may be set */
+  smc_conn_abort()
+    smc_conn_free()
+      smc_buf_unuse()
+        smcr_buf_unuse()
+          smc_buf_free()         /* conn->rmb_desc now dangling */
+
+smc_find_rdma_v1_device_serv()
+  smc_listen_rdma_init()
+    smc_conn_create()            /* back in conns_all, freed = 0 */
+    smc_buf_create()             /* can sleep before rmb_desc is replaced */
+
+If the retry reuses a link group with an active link, a CDC message that
+resolves to this connection before __smc_buf_create() assigns the new
+descriptor passes the freed check. smc_cdc_msg_recv_action() then does:
+
+	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
+				  &conn->local_rx_ctrl.prod);
+
+Is that a use-after-free read of the old descriptor?
+
+Would it work to clear the descriptor pointers under slock when they are
+released and test conn->rmb_desc here, or to clear conn->freed only after the
+new buffers are installed?
+
+[Severity: High]
+Is a boolean enough to detect that the connection was freed and then
+re-created after the lookup in smc_cdc_rx_handler()?
+
+The handler drops lgr->conns_lock before slock is taken, and the lookup is
+not rechecked afterwards:
+
+CPU0                                  CPU1
+smc_cdc_rx_handler()
+  conn = smc_lgr_find_conn()
+  sock_hold()
+  read_unlock_bh(conns_lock)
+                                      smc_listen_rdma_reg() fails
+                                      smc_conn_abort()
+                                        smc_conn_free()
+                                          conn->freed = 1
+                                      smc_conn_create()  /* V1 retry */
+                                        new alert_token_local
+                                        conn->freed = 0
+  smc_cdc_msg_recv()
+    bh_lock_sock()
+    conn->freed == 0
+    smc_cdc_msg_recv_action()
+
+In this case a message for the old registration is processed against the new
+one. Before the new RMB is installed, that dereferences the stale
+conn->rmb_desc. After it is installed, old cursors and state flags are
+applied to the new connection.
+
+Should the receive path confirm under slock that conn->lgr and
+conn->alert_token_local still match the link group and cdc->token used for
+the lookup?
+
+> +		smc_cdc_msg_recv_action(smc, cdc);
+
+[Severity: Critical]
+This is a pre-existing issue, but is the producer cursor count from the peer
+ever checked against the RMB size before smc_cdc_msg_recv_action() uses it?
+
+smc_cdc_cursor_to_host() in net/smc/smc_cdc.h only rejects cursors that
+appear to move backwards:
+
+	temp.count = ntohl(net.count);
+	temp.wrap = ntohs(net.wrap);
+	if ((old.wrap > temp.wrap) && temp.wrap)
+		return;
+	if ((old.wrap == temp.wrap) &&
+	    (old.count > temp.count))
+		return;
+
+If the peer sends a count larger than the RMB with urg_data_present set,
+smc_cdc_handle_urg_data_arrival() in net/smc/smc_cdc.c does:
+
+	conn->urg_rx_byte = *(base + conn->urg_curs.count - 1);
+
+Can this read outside the RMB in softirq context?
+
+Without the urgent flag, the inflated diff_prod is added to
+conn->bytes_to_rcv. smc_rx_recvmsg() in net/smc/smc_rx.c limits the first
+chunk to the RMB length, but not the second:
+
+	chunk_len = copylen - chunk_len; /* remainder */
+
+With a large enough user buffer, can memcpy_to_msg() then copy memory beyond
+the RMB to user space?
+
+>  	bh_unlock_sock(&smc->sk);
+>  	sock_put(&smc->sk); /* no free sk in softirq-context */
+>  }
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index 747d13adcb7b5..b204c5e1ff705 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -1285,7 +1285,9 @@ void smc_conn_free(struct smc_connection *conn)
+>  		 */
+>  		return;
+>  
+> +	spin_lock_bh(&smc->sk.sk_lock.slock);
+>  	conn->freed = 1;
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but could the comment on the freed
+field of struct smc_connection in net/smc/smc.h be updated?
+
+	u8			killed;		/* abnormal termination */
+	u8			freed;		/* normal termination */
+
+smc_conn_free() sets freed for every teardown, including abnormal termination
+through smc_close_active_abort() and failed handshakes through
+smc_conn_abort(). smc_conn_create() clears it again on a retry.
+
+smc_cdc_msg_recv() now relies on that broader meaning, and writes to the
+field are now done under sk_lock.slock. Could both be documented at the
+field?
+
+> +	spin_unlock_bh(&smc->sk.sk_lock.slock);
+>  	if (!smc_conn_lgr_valid(conn))
+>  		/* Connection has already unregistered from
+>  		 * link group.
+
+[Severity: High]
+This is a pre-existing issue, but can smc_conn_free() release the same
+smc_buf_desc twice when a handshake retry fails?
+
+smc_buf_unuse() in net/smc/smc_core.c leaves conn->sndbuf_desc and
+conn->rmb_desc set after releasing them. When is_reg_err is set,
+smcr_buf_unuse() unlinks and frees the descriptor:
+
+	smc_lgr_buf_list_del(lgr, is_rmb, buf_desc);
+	up_write(lock);
+
+	smc_buf_free(lgr, is_rmb, buf_desc);
+
+If this happens after smc_listen_rdma_reg() fails in the SMC-R V2 attempt,
+the V1 retry continues with the stale pointers:
+
+smc_find_rdma_v1_device_serv()
+  smc_listen_rdma_init()
+    smc_conn_create()            /* freed = 0 */
+    smc_buf_create()             /* fails */
+    smc_conn_abort()
+      smc_conn_free()            /* runs in full again */
+        smc_buf_unuse()
+
+An early send buffer failure in smc_buf_create() leaves both old pointers in
+place, and an RMB failure clears only sndbuf_desc.
+
+Does the second smc_buf_unuse() then read conn->rmb_desc->len and is_reg_err
+from freed memory, and repeat the list_del() and kfree()?
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can smc_conn_free() drop a
+reference on a link that the connection never held?
+
+smc_cdc_msg_validate() in net/smc/smc_cdc.c replaces conn->lnk with the link
+the message arrived on:
+
+	conn->lnk = link;
+
+There is no smcr_link_put(), smcr_link_hold() or conn_cnt update here, unlike
+in smc_switch_link_and_count().
+
+In a link group with more than one link, a peer can send a
+failover_validation message on a link other than the connection's current one,
+with a sequence number newer than conn->local_rx_ctrl.seqno. The teardown
+queued through abort_work then decrements conn_cnt on the wrong link, and
+smc_conn_free() does:
+
+	smcr_link_put(conn->lnk); /* link_hold in smc_conn_create() */
+
+If the receiving link holds only its base reference, does this put reach zero
+and call __smcr_link_clear() on a link that is still active? The reference on
+the original link also appears to be leaked.
+
+[Severity: High]
+This is a pre-existing issue, and the commit message explicitly leaves the
+failover_validation path out of scope, but can smc_cdc_msg_validate() run
+after smc_conn_free() has finished cancelling abort_work?
+
+smc_cdc_msg_validate() in net/smc/smc_cdc.c takes only conn->send_lock and
+does not check conn->freed:
+
+CPU0                                  CPU1
+smc_cdc_rx_handler()
+  finds conn, drops conns_lock
+                                      smc_conn_free()
+                                        conn->freed = 1
+                                        cancel_work_sync(abort_work)
+                                        smc_buf_unuse()  /* can sleep */
+  smc_cdc_msg_validate()
+    conn->lnk = link
+    queue_work(abort_work)
+                                        smcr_link_put(conn->lnk)
+
+If the message arrived on a different link, the put is applied to the
+overwritten conn->lnk.
+
+If the handshake then retries on the same smc_sock, smc_conn_create() runs
+INIT_WORK() on abort_work. Can that re-initialize a work item that is still
+pending and corrupt the workqueue list?
+
+When there is no retry, the late abort_work looks harmless by itself, since
+smc_conn_kill() sees conn->freed and only unregisters the connection.
+
+> @@ -2092,7 +2094,9 @@ int smc_conn_create(struct smc_sock *smc, struct smc_init_info *ini)
+>  	smc_lgr_hold(conn->lgr); /* lgr_put in smc_conn_free() */
+>  	if (!conn->lgr->is_smcd)
+>  		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
+> +	spin_lock_bh(&smc->sk.sk_lock.slock);
+>  	conn->freed = 0;
+> +	spin_unlock_bh(&smc->sk.sk_lock.slock);
+
+[Severity: Critical]
+This is a pre-existing issue, but can a CDC message reach a new connection
+before its RMB has been created?
+
+Earlier in smc_conn_create(), smc_lgr_register_conn() assigns the token and
+inserts the connection into lgr->conns_all. Callers such as
+smc_listen_rdma_init() in net/smc/af_smc.c call smc_buf_create() only after
+smc_conn_create() returns.
+
+On a new socket conn->freed is already 0 and conn->rmb_desc is NULL, so the
+new check in smc_cdc_msg_recv() does not cover this window.
+
+The token comes from a sequential counter:
+
+	conn->alert_token_local = atomic_inc_return(&nexttoken);
+
+If a peer that already shares an active link group starts another handshake
+and sends a CDC message with the predicted next token, does
+smc_cdc_msg_recv_action() dereference a NULL conn->rmb_desc in softirq
+context?
+
+	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
+				  &conn->local_rx_ctrl.prod);
+
+abort_work has a similar window, because INIT_WORK() runs only after the
+connection can be found. If the message sets failover_validation,
+smc_cdc_msg_validate() can call queue_work() on the uninitialized item. On a
+zeroed socket that looks like it would trigger the list_empty() warning in
+__queue_work() and leak the sock_hold() reference.
+
+>  	conn->local_tx_ctrl.common.type = SMC_CDC_MSG_TYPE;
+>  	conn->local_tx_ctrl.len = SMC_WR_TX_SIZE;
+>  	conn->urg_state = SMC_URG_READ;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225075703.2659345-2-bestswngs%40gmail.com
