@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.79
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574816;
-	b=wLz4+BzRB/ea7FcRTdr1MIcIMh+I+06235N+XtzoWQSU1zpQU+zmii+uJIYkOK00XEoL
-	 c8tifgUg/Tdov0cAM9N32omNrHAGYohP0qykfKplE5l0JEEoLs0qIiGBduV0WA3DlHLez
-	 jmLJTRTZdj+4tmEodv9Fd5+PiEqtDwqf8jmr17gH/th5PjArD0h4xZMXXs7Joc2pLmfSw
-	 X6tA+sm4AiNDqzi7YbGyrsi0m4G7g8A8uQcyFOfDLRCL3kgIp35V3AH8cRyPk1HoXXnCd
-	 mfatSzkttsrA/FFjkPjd9j0ohM665ntX2MHvMrr32MQZi/kaoxib+LvDXxsKww1a4cQ==
+	t=1798575310;
+	b=lU0RtFMn6Z9zqwr/GLGqa+pjeNCj4fkRg/JZ++vkzdfY54slteqB3hLKqFB3zbaVrPn5
+	 pObEd+ycPiMQPWdDVlHHFQucBN9dAKJyFnEpxABvcnDdGdGO8pThL950Wovyd8fzaiZ4N
+	 6wsSLnCxeKvEWTAvumkbXT4xBaQUacTGMeqkdmYBIXiZpB/jmxWC93cj+PPiX47k/65+6
+	 fMEn6HSvsv+yg2EUJc8x8Yf4fqO/QsxAnR6cpkI54KeN2l3EEkmAECBACCrjf+Zn+adC1
+	 AamoMhE+HN/M6pJ5wyP0RcIYQ1SF04Lj4rSxpQlBfwPME87BVIqzDYN9V6lFdcPJ19w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574816;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mVu0FXGze/yCSNl80nrG7GTIqTbA7ojDAd+zE+mRISc=;
-	b=PCvptdQ+9r9SlmR2bG7ldXvke08jmgQLltZO46xBNJCgcLebPU3VQmrRZSMdfdOr2vge
-	 BQnXeLETmhrm37hkJITnuhtTd8jtsfVr8RLIZQjEFToBrr6XtJE0QUHgTm9EbGoUKSIjb
-	 rF5+u5Mii2HTIxiMvPcaHo78WCtCbwjJW5U0U7MBZZEEmM/Zimmgh4FaNVAHoY1MchTYs
-	 upj0qETg8+Qc3eWWWGZSD4U7FVVpCYlTxSn4PQppHDeuAH+t4+Zmdffm2yjb/KDoB3SWV
-	 CDyMuV5pPNh2Dnt9hnvGcsv+Cyxk7TuGiVTB+VVVoG9bs4rWVCcC0voSZeOQGhmUBuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575310;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=wIwP6DkhTCXqhuTkL/BGjMfUzbqaAzvG7WXs5RdXkjI=;
+	b=3q8gl/MEC9ke3aCiZr0TepMOMrTV3yWyHtCc/thXGPEKJBsBGs65nRd1/y8gtm0F3vMb
+	 5v1yhxXrMMCR7vuJ5BCv+xXvtoAotx4/8AWIteptZttH8Zx/aM/pB3Y3lSa9HN5B2n66z
+	 hgis8eWDCsElzux/0tt2oHJMf0Z0obf/ADC5h02HnKY9hyppYONEnCUiRUuEk59km9pxZ
+	 SqMN+DfAxlW2JCjx8ZsZi2A8IOB3Zfqul8bkA8y8FgIFjEWefWumzaH5bB8WXOcfLqb+r
+	 7pYTiDryZAuh3mzXcKarLpDahKmpxJM5N9oMnTg7a+BDe4ZynT2k7ZlqacZhHFlN3LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvqoTNtd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s1u39sBc;
+	arc=none smtp.remote-ip=95.215.58.79
+Received: from out-79.mta1.migadu.com (out-79.mta1.migadu.com [95.215.58.79])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8622B606A690
-	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 20:06:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3FBB606A335
+	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 20:15:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3FBB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvqoTNtd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB1281F000E7;
-	Tue, 29 Dec 2026 20:06:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798574816;
-	bh=mVu0FXGze/yCSNl80nrG7GTIqTbA7ojDAd+zE+mRISc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WvqoTNtd1JKntrAwIWY6idzcdvBcVsdYTF/10OR5e+7DBRGxIZ4+GkkS43VglNKFu
-	 tpiqfK5KJaODUtS/FA3flBSjvWmmuBqQUqJODADgJUUNLJzjJmJubI8/uLIMn/rr7C
-	 Lt+Ftm1ZkkY6f1FsDJBVmf9UxH7O/xGWx4laiYLF/3X46XUxTZYNJCbG3eZZBiNAu3
-	 C8xqCwbvdBvuOPnSpcXp2RioTqxfM43AZDNCKe7zoQfRkZg9ZADDHoRU4VvELN5VAS
-	 rtd4V8mWXViuo9z+kkSQbTqASSwbMmZA7Z8UwC+WJNlNsoLU3UUJJGI3FtS7j33cNk
-	 ODlTpMTWpalfA==
-Message-ID: <sashiko-outbox-292044@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next v2] RDMA/irdma: Make reset and vchnl_up flags
- plain bools
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Priyank Rathod" <rathodpriyank@google.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261229195555.248686-2-rathodpriyank@google.com>
-References: <20261229195555.248686-2-rathodpriyank@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s1u39sBc
+X-Envelope-To: linux-rdma@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=opAJHyDBlDdhuAnrxZ8J8Gx3H+Jgze+KGsnl2PMuAO0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798575307; v=1; x=1799180107;
+ b=s1u39sBcYeEauy1Qx9bf/Dn6mCePDVUYpKA/1hT3nySJ9WJv4SweSCV9iBngfmYab/vnXT6P
+ UdjIWCFFm9YTBVG5BusTunezgrxi7N2zlqjzYh7r5GGXn6c5H+ZzBghjAs32wrzY12TBsBGKCbg
+ +WZS+kXFIx8gRGbbDnkRf2iE=
+X-Envelope-To: linux-rdma@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 93f790dace619737;
+	Tue, 29 Dec 2026 20:15:06 +0000
+X-Mizu-Trace-ID: 93f790dace619737
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <b0eb06bf-004b-4781-af1f-e36a1b43d55a@linux.dev>
+Date: Tue, 29 Dec 2026 12:15:02 -0800
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,29 +58,135 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 20:06:55 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-next] RDMA/rxe: do not bind a type 2 MW to a QP that
+ is being destroyed
+To: smorag@akamai.com, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ Youngsung Ahn <ays511.kr@gmail.com>,
+ "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
+Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Arad Cohen <arcohen@akamai.com>
+References: <20261229-p-03-v1-1-836f5e84cfce@akamai.com>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261229-p-03-v1-1-836f5e84cfce@akamai.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> rf->reset and sc_dev.vchnl_up are 1-bit bitfields written without a
-> lock from several contexts: CQP timeout handling, the IIDC event
-> handlers and the virtual channel timeout. A bitfield store is a
-> read-modify-write of the whole storage unit, so it can race with stores
-> to neighbouring flags:
->=20
-> - rf->reset shares its byte with rf->hwqp1_rsvd, which QP create and
->   destroy update at runtime. A lost store can leave a reset unnoticed,
->   so CQP commands keep being posted, or corrupt the QP1 reservation.
-> - sc_dev.vchnl_up shares its byte with sc_dev.ceq_valid, which CEQ 0
->   setup and teardown update.
->=20
-> Make both flags standalone bools so their stores no longer touch other
-> flags.
->=20
-> Fixes: d6ed4b69b8ea ("RDMA/irdma: Add GEN3 virtual QP1 support")
-> Fixes: d5edd33364a5 ("RDMA/irdma: Add GEN3 core driver support")
-> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+在 2026/12/29 4:52, Shahak Morag via B4 Relay 写道:
+> From: Shahak Morag <smorag@akamai.com>
+> 
+> Commit 9e61a2ac6590 ("RDMA/rxe: refuse to destroy a QP with type 2 MWs
+> still bound") made rxe_destroy_qp() fail with -EBUSY while
+> qp->mw_bind_num is not zero, because each bound type 2 MW holds a
+> reference on the QP and points to it.
+> 
+> The bind itself runs later in the send task, which destroy does not
+> stop. A type 2 bind that was posted before the destroy can therefore
+> run after rxe_qp_chk_destroy() has seen a zero count. It takes a new
+> QP reference, __rxe_cleanup() times out waiting for it and the QP is
+> freed anyway, with mw->qp still pointing to it. Invalidating or
+> deallocating the MW later uses the freed QP.
+> 
+> Make the check and the bind exclusive: rxe_qp_chk_destroy() sets
+> mw_bind_num from 0 to -1 with atomic_cmpxchg(), and rxe_bind_mw() only
+> binds a type 2 MW if atomic_inc_unless_negative() succeeds, otherwise
+> the bind fails like any other invalid bind. A failed destroy does not
+> change the count, so the QP stays usable.
+> 
+> Stopping the send task in destroy was not used instead: response
+> packets queued for the QP hold a QP reference and are only consumed by
+> that task, so destroy could then wait for its own timeout.
+> 
+> Found with an AI-assisted code review (Claude Code).
+> 
+> Tested on a KASAN kernel in QEMU with a reproducer that queues many
+> binds ending with a type 2 bind, rings the doorbell and destroys the
+> QP at once: before this patch the destroy hit the 50 s timeout WARN in
+> __rxe_cleanup() and deallocating the MW then caused a KASAN
+> slab-use-after-free in rxe_mw_cleanup(); with it the destroy returned
+> within seconds, without the WARN, and there was no KASAN report in 4
+> runs (127 rounds); destroying a QP with a bound type 2 MW still fails
+> with -EBUSY and the QP stays usable: it binds another type 2 MW,
+> invalidating or deallocating the MWs works, and then the destroy
+> succeeds.
 
-Sashiko has reviewed this patch and found no issues.
+Thanks a lot. In the commit log, you mentioned that a reproducer can 
+trigger this issue. Would you be able to share it with us? If there are 
+any privacy concerns, feel free to share it with me offline.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229195555.2486=
-86-2-rathodpriyank@google.com?part=3D1
+Thanks,
+Yanjun.Zhu
+> 
+> Fixes: 9e61a2ac6590 ("RDMA/rxe: refuse to destroy a QP with type 2 MWs still bound")
+> Co-developed-by: Arad Cohen <arcohen@akamai.com>
+> Signed-off-by: Arad Cohen <arcohen@akamai.com>
+> Signed-off-by: Shahak Morag <smorag@akamai.com>
+> ---
+> Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
+> reproduces without this patch and does not with it.
+> A reproducer is available to the maintainers on request.
+> ---
+>   drivers/infiniband/sw/rxe/rxe_mw.c | 12 +++++++++++-
+>   drivers/infiniband/sw/rxe/rxe_qp.c |  5 ++++-
+>   2 files changed, 15 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/infiniband/sw/rxe/rxe_mw.c b/drivers/infiniband/sw/rxe/rxe_mw.c
+> index 82a20a96a351..151cd44a251f 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_mw.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_mw.c
+> @@ -160,8 +160,8 @@ static void rxe_do_bind_mw(struct rxe_qp *qp, struct rxe_send_wqe *wqe,
+>   	}
+>   
+>   	if (mw->ibmw.type == IB_MW_TYPE_2) {
+> +		/* qp->mw_bind_num was raised by rxe_bind_mw() */
+>   		rxe_get(qp);
+> -		atomic_inc(&qp->mw_bind_num);
+>   		mw->qp = qp;
+>   	}
+>   }
+> @@ -214,6 +214,16 @@ int rxe_bind_mw(struct rxe_qp *qp, struct rxe_send_wqe *wqe)
+>   	if (ret)
+>   		goto err_unlock;
+>   
+> +	/* A negative count means that the QP is being destroyed, see
+> +	 * rxe_qp_chk_destroy(). Do not bind a type 2 MW to it then.
+> +	 */
+> +	if (mw->ibmw.type == IB_MW_TYPE_2 &&
+> +	    unlikely(!atomic_inc_unless_negative(&qp->mw_bind_num))) {
+> +		rxe_dbg_mw(mw, "attempt to bind a type 2 MW to a QP being destroyed\n");
+> +		ret = -EINVAL;
+> +		goto err_unlock;
+> +	}
+> +
+>   	rxe_do_bind_mw(qp, wqe, mw, mr, access);
+>   err_unlock:
+>   	spin_unlock_bh(&mw->lock);
+> diff --git a/drivers/infiniband/sw/rxe/rxe_qp.c b/drivers/infiniband/sw/rxe/rxe_qp.c
+> index 7c095fe3b73c..256549fde06e 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_qp.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_qp.c
+> @@ -865,8 +865,11 @@ int rxe_qp_chk_destroy(struct rxe_qp *qp)
+>   	 * bound type 2 memory windows will fail immediately.  Otherwise the
+>   	 * QP is freed with those references outstanding and the windows are
+>   	 * left pointing at freed memory (use-after-free).
+> +	 *
+> +	 * The send task can still bind a type 2 MW after this check, so
+> +	 * make the count negative to make rxe_bind_mw() refuse that.
+>   	 */
+> -	if (atomic_read(&qp->mw_bind_num)) {
+> +	if (atomic_cmpxchg(&qp->mw_bind_num, 0, -1)) {
+>   		rxe_dbg_qp(qp, "Attempt to destroy while type 2 MWs are bound\n");
+>   		return -EBUSY;
+>   	}
+> 
+> ---
+> base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+> change-id: 20261228-p-03-6b3cfc6297a4
+> 
+> Best regards,
+> --
+> Shahak Morag <smorag@akamai.com>
+> 
+> 
+
