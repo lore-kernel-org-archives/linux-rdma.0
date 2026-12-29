@@ -1,71 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563900;
-	b=v28uoRtz+XuZbl9sVao6DD/jOxGhKErReXN7xPPfOnn76N1KIQ6Ihjz9x/r/UywBUDtj
-	 JZojVBccPotCQSxnXhD/VZurSXjfuo0sJQaLifv1kNlOIBkI9el8fnB84jakaY+u/8bDE
-	 ilwHbgXRtSCF82A7sWRNJdLjVH6NxL4OIk6XaTlmQuwuY2pr0rj+xhHDGREy34PQ/CWGW
-	 wKKc5Ijk+ln0NL4cDB7/7qid+TVdMPeAzb8S/PU1+nzirwXv14bxTpi+XrGJkBo2Cgj99
-	 SskOKvIItndt9xULxX9VJPk7CAPy4jIcF+G9zckjz1Ih1QIF8kstE/seDPxqDJTzurg==
+	t=1798564539;
+	b=qPNUO0vmgzqSBcib17fTLWHgX96EWU7orJFnfpByiyeUpBHWpNQ8o1HuEVvQLl8tv2fG
+	 utXYsFC3ry0LNZ7ETlZEZCaAAc9UXsmPJzweL0SpkQhHZP9dUara7KTir89TGK/5ZyzIt
+	 6vNi75FKwAASyck1spTSFdQD3G3hdqZVdPD8vRSRm/oFD+UnGS1Sns8K/xCmyITD43roN
+	 67fia1QkgapFhIleUOSl2AR74ZrjALbd4R8gfcKvoFb7Cd5OvANP5vUZ283kDlHm0i4H7
+	 kEHdArardelqkhFjChENVVETSJuObday3Oszsd+sqXFangyYFEl241mX+qTj1gZ5RKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563900;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=ndkWs5/Re3HiQv0aMXxWO7ppELayrhDuZL8fnlS83rw=;
-	b=BcZSqEWNFMJHIvXIWCuG9HCXA4lW+kAA8iOCFKlO/C/ljT0R2oj2LELRbKIls6D03qTn
-	 SF+p8iezGTFMF+9hqpXb8aJVRmh51ikqS/U0bkK8rIS9HEBeMCkL21Fbxb3zB5huwl6gx
-	 MdWo6lgGreqS9LPAOVEX4Rh540BiOoxXJQnBWbIUsKraGskBj/33gHXm3KIbcI26HG6/P
-	 zZz+UN2oc8ZnCdlz6AQF856wM2rx7qP8WGGAAfNQ7zH4xRMuJ8xd+nGFPqH35b3DsHKE7
-	 d/W2GZP7RSTYWb5DVHZuzdAUjfKcCiiqJL/Mgvtj8sV83IM+x7jHMcD7yx8oLLiDwEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798564539;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sz4KUgv4ZlAVoxOqayWAex5hzwQtC9trLi3UJ7k9FbM=;
+	b=eJ25EJDRSiK3YKoaOWfj3/R5os2tMed9lJ2j8IYu9LZZZtTbjoLy4YR4Kdih2aO5TFgy
+	 SEzScEro/4tiBLNamAKP4zRnSFksfnuPoPOiAdxjbzTroWVvZQAtiL7O3wPYGxTCo/byj
+	 ZUHz2N2C+ScpkdTC43jBJDMgYqodpxd4LylYKJCcujH0hQRCuGdYNP74qJvqZdk8XJfis
+	 2aw3tAV2vhWyOunplfYio2O4oMxjJLX77+sjjDQG31oSChGLnXagtl0G+7gddIIY6i2lL
+	 wYVVxBF2zO3MlsU2tssCL8vnj0Ew+5W0xEFrDUZITKjCBb0kyDS7dFcZqFalW/nb8QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nb39s2dq;
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbvqfjDl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01B0606A31F
-	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 17:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E01B0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17533606A31F
+	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 17:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nb39s2dq
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9264d0bea7bso108961146d6.1
-        for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 09:04:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798563898; x=1799168698; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ndkWs5/Re3HiQv0aMXxWO7ppELayrhDuZL8fnlS83rw=;
-        b=nb39s2dqbc0D1YTF/DMVlLcFNPytMkWA9Jswiuu+KthfJQ4ovR1wOx8KKrJfWB4opV
-         I8zP0hqEbbziajCNaDU/T7Lk9jl7aOkAK5d/TZpgnmfjQYOxqK8C8mSXf2ejak2OnZ1d
-         5klJGh5UteJ1km9oMGVYt+05lV8ZcbQyksE7ZMks9z13dEB9bHJUVr9Kdn1wA8faBZI3
-         BBjsIr7WEMdXsWnHKzEfvsxH53T04zlW9tPxxCpNxfLv1CCGsTr4lQm2oZcLi7juxRFU
-         lpQxJ2ekee/jkwZh4pZ4pvUsyzIizhXyXfqiinBk5aThOLxtwqmol5RFb/oI0bt1AOcW
-         U+Ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798563898; x=1799168698;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ndkWs5/Re3HiQv0aMXxWO7ppELayrhDuZL8fnlS83rw=;
-        b=H+SUwt+gHuKZNFwl4tDbDkDyiZWFAhKvj1xWeCevuWbV2OUkttvZ5PXZjQ5FnJjiFE
-         YSBNhCRGgAhm2q9C5RYzY+qFP2M/C8WQrWVt15nOk0ha82qW2jYaeVfrjHyAX1N/8FP1
-         ygYargioY4YxUbD5DVBjNmTT6myNyOuI+9TSfYsIJ7A3mr257TOT2lQskJlEpk3WF2de
-         0f9b+xHvKRWwPcl4yBsZzPSH6v9HMLYvhwch0DQOncO+uBb8ObVeaUCKWM5P2KxUDsTT
-         mmWZkiNyKc9MATYvBtxxco/5fOQYtex5V8iY9fgOrFw/3FfgBjouvj7/SI6gLTSTkvPP
-         j/nw==
-X-Gm-Message-State: AB4q+uEyJBpR9kUo9KWIULEZTL+4RTcH0mizN2V8coRJ98dq49zfjXpY
-	ohI1jmvFLI7Snu2l6xQNaPbe45v7vIVX3QN/zMhjFpmTJK2eRv0yVvKTrKUyXP9eL8H1QMU4Pkh
-	AGRDRcTbVhA==
-X-Received: from qvac13-n1.prod.google.com ([2002:a05:6214:820d:10b0:924:2a7a:8f32])
- (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:848b:20b0:925:c0b3:48e5
- with SMTP id 6a1803df08f44-925c0b34e9emr278516096d6.11.1798563897753; Tue, 29
- Dec 2026 09:04:57 -0800 (PST)
-Date: Tue, 29 Dec 2026 17:04:56 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbvqfjDl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AFDE1F000D9;
+	Tue, 29 Dec 2026 17:15:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798564538;
+	bh=sz4KUgv4ZlAVoxOqayWAex5hzwQtC9trLi3UJ7k9FbM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LbvqfjDlC4WDvMkUYm0JNIJB45sCOEF8+Z1LTu4rLsDZ8Qsm5WJuhUTndgVYelny/
+	 usWRCQEmAbj/KgDQKrQYBNIyZ8HmFmJJebp3lLZXQfe4ah7LAyiu0nmRTrSUTp/k2l
+	 VgyYS+wxVZfSrQKr4ctM/ednZDIbHQ+L3eYHLrPwt/KPcqb4gZcLfSIZ+2eVFY9eYm
+	 L7obKQYxQm3oIXgcJrGY362ZJWcjpMLzeAweN986GBRzkjjxfYWJ4lUUCvNxMTUTWn
+	 D11oy550PLoPQDxYDu3PZXKEDVkgSv6H1wrh/30pJCgy+/ZzfFaoHA1ABOoEdvab1S
+	 39IurCKNkFTqQ==
+Message-ID: <sashiko-outbox-291907@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma-next] RDMA/irdma: Remove 4G DMA segment boundary
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jacob Moroni" <jmoroni@google.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261229170456.303187-1-jmoroni@google.com>
+References: <20261229170456.303187-1-jmoroni@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -74,59 +58,63 @@ List-Subscribe: <mailto:linux-rdma+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229170456.303187-1-jmoroni@google.com>
-Subject: [PATCH rdma-next] RDMA/irdma: Remove 4G DMA segment boundary
-From: Jacob Moroni <jmoroni@google.com>
-To: tatyana.e.nikolova@intel.com, jgg@ziepe.ca, leon@kernel.org
-Cc: linux-rdma@vger.kernel.org, Jacob Moroni <jmoroni@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Tue, 29 Dec 2026 17:15:38 +0000
 
-The PCI core sets a default 4G DMA segment boundary for every device.
-irdma sets the max segment size to UINT_MAX but leaves the boundary at
-the 4G default, even though it does not require it.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] RDMA/irdma: unlocked write to shared PCI segment_boundary_mask
+  during DMA
+--
 
-The issue is that behind a translating IOMMU, iommu_dma_map_sg() pads
-segments so that none of them crosses a 4G aligned address. With
-segments of almost 4G, the padded length may not fit in the 32 bit SG
-length, in which case the mapping fails with -EINVAL since commit
-1c8f6308e557 ("iommu/dma: Catch scatterlist length overflows"). Before
-that commit, the length wrapped silently.
+commit 01cc861050912f58f38eb3ab5ac6a25dc05e16e4
+Author: Jacob Moroni <jmoroni@google.com>
 
-As a result, MR registration can fail if the memory has large
-physically contiguous ranges, such as adjacent 1G hugetlb pages. When
-the padding does fit, it leaves a gap in the IOVA range, so
-ib_umem_is_contiguous() returns false and the MR uses PBLEs when it
-would otherwise not need any.
+RDMA/irdma: Remove 4G DMA segment boundary
 
-Fix this by setting the segment boundary mask to ULONG_MAX so that
-the IOVA range is never padded.
+This commit sets the DMA segment boundary mask to ULONG_MAX in
+irdma_ib_register_device() to prevent iommu_dma_map_sg() from padding
+segments across 4G boundaries.
 
-Fixes: b48c24c2d710 ("RDMA/irdma: Implement device supported verb APIs")
-Signed-off-by: Jacob Moroni <jmoroni@google.com>
----
-The mask is set on the PCI device shared with ice/idpf/i40e. They do
-not map SG lists, so it only applies to them when a buffer is bounced
-through swiotlb or with some arch specific IOMMUs. This could also be
-set in those drivers at probe; it is done here next to the existing
-max segment size setting so it only applies when RDMA is in use.
+> diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/=
+irdma/verbs.c
+> index a306d178866ca..09f90369b587f 100644
+> --- a/drivers/infiniband/hw/irdma/verbs.c
+> +++ b/drivers/infiniband/hw/irdma/verbs.c
+> @@ -6067,6 +6067,7 @@ int irdma_ib_register_device(struct irdma_device *i=
+wdev)
+>  	if (ret)
+>  		goto error;
+>  	dma_set_max_seg_size(iwdev->rf->hw.device, UINT_MAX);
+> +	dma_set_seg_boundary(iwdev->rf->hw.device, ULONG_MAX);
 
- drivers/infiniband/hw/irdma/verbs.c | 1 +
- 1 file changed, 1 insertion(+)
+[Severity: Low]
+Can this race with active LAN DMA on dev->dma_parms->segment_boundary_mask?
 
-diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index a306d178866c..09f90369b587 100644
---- a/drivers/infiniband/hw/irdma/verbs.c
-+++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -6067,6 +6067,7 @@ int irdma_ib_register_device(struct irdma_device *iwdev)
- 	if (ret)
- 		goto error;
- 	dma_set_max_seg_size(iwdev->rf->hw.device, UINT_MAX);
-+	dma_set_seg_boundary(iwdev->rf->hw.device, ULONG_MAX);
- 	ret = ib_register_device(&iwdev->ibdev, "irdma%d", iwdev->rf->hw.device);
- 	if (ret)
- 		goto error;
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+iwdev->rf->hw.device is the shared parent PCI device owned by i40e, ice, or
+idpf, whose TX/RX DMA may already be active when irdma registers.
+dma_set_seg_boundary() and dma_get_seg_boundary() do plain unlocked accesse=
+s,
+so updating 0xffffffff to ULONG_MAX on 64-bit systems races with SWIOTLB:
 
+CPU0                           CPU1
+icrdma_probe()                 ice TX/RX DMA
+  irdma_ib_register_device()     dma_map_single()
+    dma_set_seg_boundary()         ...
+                                   swiotlb_search_pool_area()
+      segment_boundary_mask          dma_get_seg_boundary() <-- data race
+        =3D ULONG_MAX
+
+On 64-bit systems this produces a value-changing KCSAN data race and violat=
+es
+the DMA API contract that dma_parms be configured before DMA starts.  For
+idpf, ig3rdma_vport_probe() also repeats this store per vport while sibling
+vports may be running iommu_dma_map_sg().
+
+Setting the segment boundary mask in the parent PCI drivers (i40e, ice, idp=
+f)
+during PCI probe would configure dma_parms before DMA starts.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229170456.3031=
+87-1-jmoroni@google.com?part=3D1
