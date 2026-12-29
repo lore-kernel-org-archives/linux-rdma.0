@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798548774;
-	b=1HXVKASCwJfoNlGP0y/p7XRO833MnHyI69HSF+Ef3VSLafOpgSRza2k11DbqFlLbzhBf
-	 5A0oMxQ+i+bKsgKKzmNWaNnH7fbLRCaxKh3P0dY3YtaQZZuQ6cbPrFAE6u6tPoci8LjTI
-	 x59LMP5b5+UyRgV2no/AYB5mmnBhNYLTvAd+sqK7xGz/KC/yC+l84uhPvwH4/XDDdhBHE
-	 uWx0OrMsnTV4KnaKmQ5zuVo4zdm7z4nzxG9XlReRx8rp1Es47pVA+DBx+MkYKBDvBznTK
-	 ocdqln4GBtfxyZudFW7G5wuI/JHqBTaLwexZao/kXukTN2XbxDgmtfCMPS6BekrwSpQ==
+	t=1798548800;
+	b=cclem0Rck/PT/h+/8x7Lzeuaz0XlhcHUpas/nnhFGvDyWbr6Dik2GhLA9Erm5HyKstGp
+	 7wRhwqypJRqCxMN/bFl5WUycbdzhyoSnxK1F3reIPeGSHbSijR/PYeU3g3Ia+dwmH2uOg
+	 CnCg4a+9T8qt/KepdwUZFhixbNxntJA+QT1ZkN0agVjLQ88tQSTHq3PyCFdYK7hCG8el4
+	 1F0JK8XQiZp8tlylez049lvtGNgCPSDjCXwqGrO/JWGALAVnFmvMpaTY7eocs6A2FDpqu
+	 vVzYjRQ2UnhLhjAQKFAKTuB/U70gFcd8BSqG/V2PYFX3p2aMCkDQrogf9iumoMhw3fw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548800;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JFUt9ugEmgtBxdj7EHiXeGhgkhMzny6UtmciacBWpbs=;
-	b=N1r2EcQ71GEPTrFpemkJn/UJCdm98jsfroJbqmiqutCpROSdyTm6qhyQRtAVcLwCWOy4
-	 5uKVDFmCwRi/UTFd+YpVbzIV9bW3vApJFS12duWQBt/JQC4j9sD9xXOXG6f2TvaZItxuj
-	 dtP+429p38jiIBC71ehZ/3tK38gmRjTetB+OXAck5YkVOYkXySBRQ2wYlCnaVSOYef9Pk
-	 lhosa/LltbzyeHTqV4kHmjcSFARREWlsRuc9xmlP1k4EgqdDkxpKaobOJ4auTp7YNJeCL
-	 SqrYEPzePUbwHfxWD4Ty44Qm3GxH+EByQi1CX6s9+QpW/qjLO0/bUT4mQgkU3HLvEJQ==
+	bh=bReo1yoR2RHe5ux7T4ohE+F3Gsnve6CdAmEJQLi2pUc=;
+	b=HuSPGQNZagLdyFFyULiKYoOLUzaloPj5CAh7J2yskT8EMXOs3E4lKBKAGX2JKIhVKr9d
+	 YwNMo3fLoO1Wbewx3S9qYmEYHRsvPIx1MB03kJET3fGLlfpIMP5wI7PMq34/xhzDcWSnS
+	 EUintXcKwhqwSvTJzFBjpxtpNzKhyB3748ODGdHfSeeShSYWMUV6ArH5BcQo2TIZtSorX
+	 V31PGllv54vSSDhTBKoAle+ktXhqyrO2B/qsjjOXMmkKxCiXl9aLII3+SNMK3NOzGqqz3
+	 a359fapNVu/1C6GGeGZJ5Y0/qiEtv5CbuhiOuWdbSBeUqeyOEpI7ljyZgpx2nABGuVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIvZC1Cc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FU17yvml;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29709606A68A;
-	Tue, 29 Dec 2026 12:52:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232CF606A31F;
+	Tue, 29 Dec 2026 12:53:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIvZC1Cc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FU17yvml
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798548774;
-	b=2Dy2Ursq5nPAlWaT5rsFS0EEG6zQQgnGA8PUv6VUui6WA2o8cCXzxbZthIWe5/ZpFh+j
-	 d/KaUQvRSVSV+5LbQvsLUUQ1V3/ha3STa8A+bQMgHuJMTzoAu0b+wFA3abvqUWMUwv/+z
-	 7jxDjT3mcwO3pv2tEwRJRxYvtGlXNyDVtgWQW8sI4ZzmhJCYTF3gHj0DjGPPbf/+PUZe2
-	 cK3ZT/K5ztaCnhy0kV7Ie1/tjLQIm0QhY14oySceES5Gtjgz/XsAgjxlL7pO67SeHiK3H
-	 b5feDRTjxn7aT4dlDQp33t1DZGygZ6JBa9k1Ut3mXgwb6/bqCp4kAyycH2j3hlu2SOQ==
+	t=1798548800;
+	b=m2KU2mXBHow2J/deMSCMwVqgQC1UMA9KQ4goljpeXjrBJkikQAJVc/lZv+5n+fYJN2cj
+	 m9C43p5PR/vX/l5/noOJHghhuQTOUj+QrQTRPsWmntCkR5t1QLOKdUuqJhOMpnZQD1kk5
+	 zYnyTHlqv755V03nvHd5OHev7QFCOXy48OZKimri0zIm3DZhmD3XZ5vRj1sY2jwjsuPLC
+	 nYB5e71MgVyGXDugsHzKCkPEwSfbQhlwBSlcgXaTPdiUbwUlQ476NdkbDz1KmiQclvJ3t
+	 6HrN4dntZnFbeirAIpVJp7j2WkQvtKtupc7uWQlssBZiNPrRb8l8ACeIIq8xR1XVShA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798548774;
+	c=relaxed/relaxed; t=1798548800;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JFUt9ugEmgtBxdj7EHiXeGhgkhMzny6UtmciacBWpbs=;
-	b=RNCk4XOntpy+SuBBzwZj123BX1/X3TEouZRR2XNRIHHSrHAmZZNKG2ZCP1W9J3R1YB98
-	 yrk3X9IlHfenXBoIkE1+NCMO0f4JVUylRLeerWy7EHSaWMBuXsxUUJZuD0R3fN6ZoO2Fm
-	 /DFQeC9M1fzvwNAuFfLPpmfY7WzPz0HKosMfh5uudDs1ysYtFJuT4KVXuXj0QGjDBd4Qp
-	 U3KoOcH1fJBLHwRio+7lZNNWXe4F+XHoe2TWHavxH+MvFnZuXJ5fjb0ChbWWGSzEl52OR
-	 845N3bDFlrpoac99E2r+dnH+x4QLdMPd+yITAdiUqJjE3AplzeNR50yzBPsSv6GqPbw==
+	bh=bReo1yoR2RHe5ux7T4ohE+F3Gsnve6CdAmEJQLi2pUc=;
+	b=QpfpLfZwiWf38rl1v4mFkEoeleKO/VO7WZxUKWG1r399grLhyyYFGRGveeJGycJ1JYvW
+	 N+vwvLI3UuMSMHZIWpXRU3DqdG3+cypXHhSdo0Ip6gcpUNJAMunDtyjcU0zmhshlnsLh9
+	 YggyWdlyu+y51fUecpgzCIx6U8xDn1MUxMZaN7ol5asX8PIJwtEsGF0sVrrfkcJr1qcqs
+	 zAzI340Clcmc4bcCEqIhkuk92+Ekexd1pbK8ug79W+7FN8jU0QO3RWMXtkA7QnCf9q1cI
+	 Bh3T98qkvhk9MWOSj/WLki0Apm3Q36wOvldXKseMfPEngk+OPxJsX8f2cPjFv+M8kIg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 75F2A1F000DE;
-	Tue, 29 Dec 2026 12:52:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A0421F000D9;
+	Tue, 29 Dec 2026 12:53:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548774;
-	bh=JFUt9ugEmgtBxdj7EHiXeGhgkhMzny6UtmciacBWpbs=;
+	s=k20260515; t=1798548799;
+	bh=bReo1yoR2RHe5ux7T4ohE+F3Gsnve6CdAmEJQLi2pUc=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RIvZC1Ccup2KbWklrW0n1CRkt/qXKvl4xQg/CQ+uaUtR+M8PwYYCXqhF4FRJ1zobv
-	 3yvfgSYfoRpnUHsyKWBZvINY76rl+S8UHgbURm0Zz4pz7fA5y7u0ITg8CHh6iBl6e3
-	 KuY9edeZUSPDzjeg1L09AKwFDhpJIalOVveXTuwXIHoY45ozOxoNjR6gyngM+fxdbj
-	 tIOPRLhsI2qI0pU6y5KnlFlxIWJY4aB57MKGhsox5Jofd1dMWtKielQJbwA60qDjl/
-	 R1VkbeLWvstz/vIEnbYVm7v5SviHL2NadebF4KQQUwLCZe7/gg6mX011+KlV1iguHF
-	 ZcUV6EsoF4Udg==
+	b=FU17yvml79OcT0mGHhYnoBTS+Up/lUyJ/UeD3GjndtoCpyHn7I1tGUv8/kDoxS5lC
+	 58mRfEk+j7kvzCW1xLV/DSq3ITrEachjgMUKPTiSP2D2H+6HuqcWg/b3RGh5f5VyJK
+	 GgnBHor/W6X/9YF5YG6huQWisl9XkY95WTmJKrB97CwsszXtu5pqu3OVnQcPv2CGRo
+	 /nLKc2cUa/E1liUevsF0fivwN8C6zLcixhle7zRaxOr8CnJqf0MyW+nA2PP4NzrYKa
+	 d9IzPrdAm3u1/Yw0eg3CGKpNbjbTwWQ/bbmlnRwi2qFqTm5eXfBikjbAzLJ/kuUBcX
+	 pBW/qfX3N8VFQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05F3558663;
-	Tue, 29 Dec 2026 12:52:53 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1990258663;
+	Tue, 29 Dec 2026 12:53:19 +0000 (UTC)
 From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:52:53 +0200
-Subject: [PATCH rdma-next] RDMA/rxe: do not bind a type 2 MW to a QP that
- is being destroyed
+Date: Tue, 29 Dec 2026 14:53:19 +0200
+Subject: [PATCH rdma-next] RDMA/siw: publish a new QP only after creation
+ can no longer fail
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -84,21 +84,21 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-03-v1-1-836f5e84cfce@akamai.com>
-X-B4-Tracking: v=1; b=H4sIACStM2sC/yWMwQqDMBAFf0XeuQu6Smz7K8VDjGvdQlNJbAmI/
- 260x2GGWRElqETcixVBfhr14zNUlwJusv4ppENmcMmmYr7STGVNpq/d6AzfWtsgp3OQUdO5eSA
- Mb0te0oLur+K3f4lbjg22bQdMas15cwAAAA==
-X-Change-ID: 20261228-p-03-6b3cfc6297a4
-To: Zhu Yanjun <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Leon Romanovsky <leon@kernel.org>, Youngsung Ahn <ays511.kr@gmail.com>
+Message-Id: <20261229-p-04-v1-1-894d9ce281ff@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAD6tM2sC/yWMzQqDMBAGX0W+cxd0/cH2VUoPMa66QlNJrAjiu
+ xv1OMwwG4J4lYBXssHLokF/LkL2SGAH43ohbSODU64y5pomSguqmJ/G5mUpDSOmk5dO12vzhm+
+ /hpysMz63Cv9mFDufG+z7AThEiKpzAAAA
+X-Change-ID: 20261228-p-04-6229ac355eb2
+To: Bernard Metzler <bernard.metzler@linux.dev>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
 Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Arad Cohen <arcohen@akamai.com>, Shahak Morag <smorag@akamai.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548772; l=4440;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548798; l=3182;
  i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=dAYihlfzuZi9Y3fdasaq1r2cnXE0HAfedJxRqSNkbZg=;
- b=uORqCSPIWODvs9C7iPhyfVou15StQj/jOLwfCEWHKJV0p+DrLHl2UY+Oea+Bwhj8vCn/D3tzI
- VznlWf0geJOBuX3GRojAq7EMh9BwjWLw/ggcrOADPX+oibHysqjhdpW
+ bh=iSVg2YckSfxE1Nzc5dnUNcu0UxIiVTUnyhc9CRW6qBw=;
+ b=Am1c6uZW9G8+nkUvEYzIOdojkDR97WOkBCN/LL8nVXO+/pMz35YGzy+/4ORs15aeRDsNod4p+
+ 4qt/F/r8UIUD/3AtcU5lYONKS6Jxrg1aG5snbamT6Dpqp7N3/wQrokH
 X-Developer-Key: i=smorag@akamai.com; a=ed25519;
  pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
 X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
@@ -109,42 +109,25 @@ Content-Transfer-Encoding: 7bit
 
 From: Shahak Morag <smorag@akamai.com>
 
-Commit 9e61a2ac6590 ("RDMA/rxe: refuse to destroy a QP with type 2 MWs
-still bound") made rxe_destroy_qp() fail with -EBUSY while
-qp->mw_bind_num is not zero, because each bound type 2 MW holds a
-reference on the QP and points to it.
+siw_create_qp() still inserts the QP into sdev->qp_xa (siw_qp_add())
+before it writes the udata response. If that fails (udata->outlen too
+small, or ib_respond_udata() faulting), the error path erases the QP
+and frees its queues, and the RDMA core kfree()s it, ignoring any
+reference taken by QPN meanwhile.
 
-The bind itself runs later in the send task, which destroy does not
-stop. A type 2 bind that was posted before the destroy can therefore
-run after rxe_qp_chk_destroy() has seen a zero count. It takes a new
-QP reference, __rxe_cleanup() times out waiting for it and the QP is
-freed anyway, with mw->qp still pointing to it. Invalidating or
-deallocating the MW later uses the freed QP.
+iw_cm_connect() and iw_cm_accept() take such a reference from the user
+supplied qp_num, and siw_connect()/siw_accept() store the QP in
+cep->qp. A local user can stall the response copy (e.g. on a FUSE page),
+connect with the QPN, then let the copy fail; the siw CM work and the
+cm_id teardown then use the freed QP.
 
-Make the check and the bind exclusive: rxe_qp_chk_destroy() sets
-mw_bind_num from 0 to -1 with atomic_cmpxchg(), and rxe_bind_mw() only
-binds a type 2 MW if atomic_inc_unless_negative() succeeds, otherwise
-the bind fails like any other invalid bind. A failed destroy does not
-change the count, so the QP stays usable.
+Only reserve the QPN in siw_qp_add() (xa_alloc() of a NULL entry, which
+xa_load() does not return) and store the QP once nothing can fail
+anymore. The existing xa_erase() on the error path frees the slot.
 
-Stopping the send task in destroy was not used instead: response
-packets queued for the QP hold a QP reference and are only consumed by
-that task, so destroy could then wait for its own timeout.
+Found with an AI-assisted code review.
 
-Found with an AI-assisted code review (Claude Code).
-
-Tested on a KASAN kernel in QEMU with a reproducer that queues many
-binds ending with a type 2 bind, rings the doorbell and destroys the
-QP at once: before this patch the destroy hit the 50 s timeout WARN in
-__rxe_cleanup() and deallocating the MW then caused a KASAN
-slab-use-after-free in rxe_mw_cleanup(); with it the destroy returned
-within seconds, without the WARN, and there was no KASAN report in 4
-runs (127 rounds); destroying a QP with a bound type 2 MW still fails
-with -EBUSY and the QP stays usable: it binds another type 2 MW,
-invalidating or deallocating the MWs works, and then the destroy
-succeeds.
-
-Fixes: 9e61a2ac6590 ("RDMA/rxe: refuse to destroy a QP with type 2 MWs still bound")
+Fixes: 303ae1cdfdf7 ("rdma/siw: application interface")
 Co-developed-by: Arad Cohen <arcohen@akamai.com>
 Signed-off-by: Arad Cohen <arcohen@akamai.com>
 Signed-off-by: Shahak Morag <smorag@akamai.com>
@@ -152,63 +135,57 @@ Signed-off-by: Shahak Morag <smorag@akamai.com>
 Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
 reproduces without this patch and does not with it.
 A reproducer is available to the maintainers on request.
+Tested on a KASAN kernel in QEMU (siw on a dummy netdev) with the
+reproducer; not tested on real hardware.
 ---
- drivers/infiniband/sw/rxe/rxe_mw.c | 12 +++++++++++-
- drivers/infiniband/sw/rxe/rxe_qp.c |  5 ++++-
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ drivers/infiniband/sw/siw/siw_qp.c    | 9 +++++++--
+ drivers/infiniband/sw/siw/siw_verbs.c | 7 +++++++
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/infiniband/sw/rxe/rxe_mw.c b/drivers/infiniband/sw/rxe/rxe_mw.c
-index 82a20a96a351..151cd44a251f 100644
---- a/drivers/infiniband/sw/rxe/rxe_mw.c
-+++ b/drivers/infiniband/sw/rxe/rxe_mw.c
-@@ -160,8 +160,8 @@ static void rxe_do_bind_mw(struct rxe_qp *qp, struct rxe_send_wqe *wqe,
- 	}
- 
- 	if (mw->ibmw.type == IB_MW_TYPE_2) {
-+		/* qp->mw_bind_num was raised by rxe_bind_mw() */
- 		rxe_get(qp);
--		atomic_inc(&qp->mw_bind_num);
- 		mw->qp = qp;
+diff --git a/drivers/infiniband/sw/siw/siw_qp.c b/drivers/infiniband/sw/siw/siw_qp.c
+index 31e7a6b4dd03..06177d0911d0 100644
+--- a/drivers/infiniband/sw/siw/siw_qp.c
++++ b/drivers/infiniband/sw/siw/siw_qp.c
+@@ -1285,10 +1285,15 @@ void siw_rq_flush(struct siw_qp *qp)
  	}
  }
-@@ -214,6 +214,16 @@ int rxe_bind_mw(struct rxe_qp *qp, struct rxe_send_wqe *wqe)
- 	if (ret)
- 		goto err_unlock;
  
-+	/* A negative count means that the QP is being destroyed, see
-+	 * rxe_qp_chk_destroy(). Do not bind a type 2 MW to it then.
++/*
++ * Reserve a QPN for @qp without making the QP visible to siw_qp_id2obj().
++ * siw_create_qp() publishes it with xa_store() once creation can no
++ * longer fail.
++ */
+ int siw_qp_add(struct siw_device *sdev, struct siw_qp *qp)
+ {
+-	int rv = xa_alloc(&sdev->qp_xa, &qp->base_qp.qp_num, qp, xa_limit_32b,
+-			  GFP_KERNEL);
++	int rv = xa_alloc(&sdev->qp_xa, &qp->base_qp.qp_num, NULL,
++			  xa_limit_32b, GFP_KERNEL);
+ 
+ 	if (!rv) {
+ 		kref_init(&qp->ref);
+diff --git a/drivers/infiniband/sw/siw/siw_verbs.c b/drivers/infiniband/sw/siw/siw_verbs.c
+index b1776dca5078..0dbc40408173 100644
+--- a/drivers/infiniband/sw/siw/siw_verbs.c
++++ b/drivers/infiniband/sw/siw/siw_verbs.c
+@@ -489,6 +489,13 @@ int siw_create_qp(struct ib_qp *ibqp, struct ib_qp_init_attr *attrs,
+ 	list_add_tail(&qp->devq, &sdev->qp_list);
+ 	spin_unlock_irqrestore(&sdev->lock, flags);
+ 
++	/*
++	 * Publish the QP only now: once a QPN lookup (iWARP CM connect or
++	 * accept) can take a reference, creation must not fail anymore.
++	 * The slot was reserved by siw_qp_add(), so this cannot fail.
 +	 */
-+	if (mw->ibmw.type == IB_MW_TYPE_2 &&
-+	    unlikely(!atomic_inc_unless_negative(&qp->mw_bind_num))) {
-+		rxe_dbg_mw(mw, "attempt to bind a type 2 MW to a QP being destroyed\n");
-+		ret = -EINVAL;
-+		goto err_unlock;
-+	}
++	xa_store(&sdev->qp_xa, qp_id(qp), qp, GFP_KERNEL);
 +
- 	rxe_do_bind_mw(qp, wqe, mw, mr, access);
- err_unlock:
- 	spin_unlock_bh(&mw->lock);
-diff --git a/drivers/infiniband/sw/rxe/rxe_qp.c b/drivers/infiniband/sw/rxe/rxe_qp.c
-index 7c095fe3b73c..256549fde06e 100644
---- a/drivers/infiniband/sw/rxe/rxe_qp.c
-+++ b/drivers/infiniband/sw/rxe/rxe_qp.c
-@@ -865,8 +865,11 @@ int rxe_qp_chk_destroy(struct rxe_qp *qp)
- 	 * bound type 2 memory windows will fail immediately.  Otherwise the
- 	 * QP is freed with those references outstanding and the windows are
- 	 * left pointing at freed memory (use-after-free).
-+	 *
-+	 * The send task can still bind a type 2 MW after this check, so
-+	 * make the count negative to make rxe_bind_mw() refuse that.
- 	 */
--	if (atomic_read(&qp->mw_bind_num)) {
-+	if (atomic_cmpxchg(&qp->mw_bind_num, 0, -1)) {
- 		rxe_dbg_qp(qp, "Attempt to destroy while type 2 MWs are bound\n");
- 		return -EBUSY;
- 	}
+ 	return 0;
+ 
+ err_out_xa:
 
 ---
 base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
-change-id: 20261228-p-03-6b3cfc6297a4
+change-id: 20261228-p-04-6229ac355eb2
 
 Best regards,
 --  
