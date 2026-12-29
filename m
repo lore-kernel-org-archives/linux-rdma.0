@@ -1,52 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798537907;
-	b=4DX/FQXVEGyTjF539Cyl8vk73Q0xhRU3PtMTPRX4HWlAuq32ww4/C1FWaVJwWtoAw7OO
-	 NrpEe2XSN6UKnY/UtddCnGUz+YOqCn5We6tYFFiHUcGpbvgMlIVoQqKcjt5XEdqw0TSYk
-	 Y5b04xI0JrpLDe1upnNL79O1qTxiu0Y5oG2SCd6R1SUw8JM8PK7Ihdwrdb35DM486QNq2
-	 w4GV3Pb9YOtk0TcwQeY+Hh5ob9mGE3ZK2sbmNbGbKdjQcipYMXjlRJrjZdr0xV2334FHc
-	 0GPpDhN4d/XsqtkAWc0hqWqoieuLJZxyrUsd8zv5D9LStgsZSkb/+DANWmxVJI1t4Ng==
+	t=1798537993;
+	b=DP1PwSenefxHYX7Hg3DNuBVRYPmYHGkPHyV3Z51wFz3GL6HfylvSN9qt7jcjsqzLbXJC
+	 IF5gorBfEnAenIQqpb9Nw/pJodLy9rGKBaShqJ/yNw5QS+3qXcuT8sjwdFmS9bSJXtKY1
+	 IiHNTRzxv70/6sEEnfo/kF/AzVWDabd7B9srvh5Hl2LRw/y52NJqmc9px99YJmIFUTLsT
+	 T1SouVCfHfJL9+8dDAgWnO91/4hxXgWxR7BxbnnVLlCb6lXBs6lZ+nv9P1iiu8OuXqJW8
+	 hoR8TWKjTZh/3QM/5ent74C6CCq9k7Q0ffLV39/F5zalZpgu2pyFgkveii6mCZoFZiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798537907;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pPiTPR8YbsWBfC+8LsKTd88r4HrzOOUGHf5hHdpTats=;
-	b=DvCH4L/hCzUEGcaHnNhfPF7Bel4X1K1EFHwOp/dRkkdC22aBfA/MsRncLdzthyk/bezb
-	 L/V3gq+PZ/9KdjtfQUVzZuzy8mTOp4YCHjUwKJlLTIHsPb21i3743V0Mmr7kTLRpaEKaY
-	 UKMCQYlbrgEthevgipQD71Oak29E90vnLPo6X9Ut057XI/+o5VQj2rtVLw3K74MFZytFZ
-	 r12rQEdn02OLAJAapzuBMPDcKTosyHWQJ5bBjK5+WvFjTQs22Xd1jdLyjs0BJNeMYz5i8
-	 owWOscP9sl8aExQ0FBr+MLNIgSZvNsFptyQNgOXPDyFl57qKfnjS5QERiSKU2pzcXjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798537993;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=xo2k828YKhWbFqzNHBdW58UKy5LoPJdYMeXYeAsAyZQ=;
+	b=uvH8BeeES2OHt/kzrWmTzd6F2aWaN30jfCYavmDGRbBMqdsuCPuI+9NDxtyZ4OsMrpPV
+	 P55hmkKfhtflEQn/POEPQkcZTwxLZFVRltJMVSPOkv3gnYlltBAX3J9dNgoWmcpxozeND
+	 VaikHUgu7RYUmWCt0ipgudHIDRVKq+6ZOgYcNyW5KPaK0BHxdQMtaV2LZuEh0/CWzEeXH
+	 Y8ddOUMBCbfj/9vIUHB0EPbcjZQJw+hmSDfI10aTEifZGISL9ln5vJuVFjxvqwIFrufoL
+	 Nq8hqYUGvmC2CK9d/oJpAUZ81+0S7XJe4q6x4S3SCLRIAPo11GxUfipNmEb10SywG+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=LFrwM4Uo;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2+T62sH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 785CE606A31F;
-	Tue, 29 Dec 2026 09:51:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 785CE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED34A606A31F
+	for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 09:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=LFrwM4Uo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1798537903; bh=pPiTPR8YbsWBfC+8LsKTd88r4HrzOOUGHf5hHdpTats=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=LFrwM4Uo6P58KrsEK9SdW9YVx/feGlMuh5AobhE9JY0cuok93QtsikYtjJ6Y2YwgQ
-	 tnDAF+Bq8lygyaamPf8ZGEuE6wwg1Rg0pV2w7W6HpngISth8Ogqdx57lQz9heYR2uS
-	 Dqys0HSgSrkjqjTdqO8xsDHbF7IwQ5jXrz78zA+SOxdxFOWFO2szbTmSXwdz8m3mdK
-	 OxaES1cThakKuz/LpOQxVue4E/Vmzp/uEyueoLCzqYdH0BEJLCOT0Nazz5umfrqx4v
-	 Y2cLjjB08ZVmc+mY84MxhYWa6z9LYWQrYIhjQKSTIvXXjxzl3mcphrvmdYxl19H9Md
-	 9n4ZEoizC3mXg==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id E862844C0236;
-	Tue, 29 Dec 2026 10:51:41 +0100 (CET)
-Message-ID: <dbf1c70a-e2ce-4bbd-b8c5-46debb120ab2@corp.free.fr>
-Date: Tue, 29 Dec 2026 10:51:40 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2+T62sH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCE8C1F000D9;
+	Tue, 29 Dec 2026 09:53:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798537992;
+	bh=xo2k828YKhWbFqzNHBdW58UKy5LoPJdYMeXYeAsAyZQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y2+T62sHhuoZBYTKlcQsvENYoqNNA6CAzmO+GLTyPT5/97b5M7gkrjIfM73dwEJ8S
+	 Q2f5FY3NU85AHszcten2SwgFpkQK9vX6aVUiaV+3Rn0EP87beocVZx9SUNfofQFVh3
+	 NGNrx+0RDxeDvQjzNLR7R2e3JT5jMXS+q1jDO4akaGN1aheD+UXE4XeCrFOBMrlhGM
+	 GR6q4MGKq6az53SWxxjsWUQJfuzdKnnXW7sczH2B5esbDKXtvIZmR9vZt789TTIj3P
+	 SQySbY+an6nbwEUssKkLeRH6OhbU0+iY9a8VeVKYE90ulVmcz7GNE3ca8scLbb75D5
+	 eUdvtOwPNd5Nw==
+Date: Tue, 29 Dec 2026 11:53:09 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: =?iso-8859-1?Q?=D6mer?= Mete Kaya <omermetekaya0@gmail.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Jiale Yao <yaojiale02@163.com>,
+	Li RongQing <lirongqing@baidu.com>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Ira Weiny <iweiny@kernel.org>, Doug Ledford <dledford@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Sagi Grimberg <sagig@mellanox.com>,
+	Hal Rosenstock <hal@mellanox.com>,
+	syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com,
+	linux-rdma@vger.kernel.org
+Subject: Re: [PATCH] IB/mad: Flush the CQ work before destroying the MAD QPs
+Message-ID: <20261229095309.GC20225@unreal>
+References: <20261224205340.1878631-1-omermetekaya0@gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -56,37 +64,32 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 1/2] net/mlx5e: IPsec, fix NULL deref on xmit of a
- decrypted packet
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Cosmin Ratiu <cratiu@nvidia.com>,
- Boris Pismenny <borisp@nvidia.com>, Dragos Tatulea <dtatulea@nvidia.com>,
- Gal Pressman <gal@nvidia.com>, Carolina Jubran <cjubran@nvidia.com>,
- Willem de Bruijn <willemb@google.com>, Jarod Wilson <jarod@redhat.com>,
- Jay Vosburgh <jv@jvosburgh.net>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org
-References: <20261228143421.2496980-1-acassen@corp.free.fr>
- <20261228143421.2496980-2-acassen@corp.free.fr>
- <a532391e-c7d1-4faa-abc2-92b84e189324@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <a532391e-c7d1-4faa-abc2-92b84e189324@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261224205340.1878631-1-omermetekaya0@gmail.com>
 
+On Thu, Dec 24, 2026 at 11:53:19PM +0300, Ömer Mete Kaya wrote:
+> The completion handlers return early once the port is off
+> ib_mad_port_list, but nothing waits for a handler that has already passed
+> that check. ib_mad_port_close() can then destroy the QP, and the handler
+> uses it in ib_post_recv().
+> 
+> This was safe while completions ran on port_priv->wq, as destroying that
+> workqueue flushed them. They now run on ib_comp_unbound_wq.
+> 
+> Flush the CQ work after taking the port off the list. Any later run sees
+> that and doesn't touch the QPs. Do the same when opening the port fails.
+> 
+> Fixes: d53e11fdf053 ("IB/mad: use CQ abstraction")
+> Reported-by: syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=dc85416c4f95590b306a
+> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+> ---
+>  drivers/infiniband/core/mad.c | 2 ++
+>  1 file changed, 2 insertions(+)
 
+You sent two patches with very similar fix without any explanation which
+one is the real one. So let's drop both of them.
 
-On 12/29/26 08:47, Jianbo Liu wrote:
-> So I think we should check accel->ipsec.xo here.
-
-agreed... will adapt
-
-
-thanks,
+Thanks
