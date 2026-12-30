@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613917;
-	b=KzV8d/JGh6Ne/4HIrKFGBsIgBB3vdd4yFep8iv8yyAHWIkTpErqdZZE2IuMOqEYRCCrx
-	 alrgETWOPMN/vf2QYJgrThiYZ7jJeD36JMxJN+Ces1/ab36irR7B69zA+j8wOvu7r98Rn
-	 dHiRqfBrcW14DtFy44IxJJZrPk60LPyJtjoiYuMYqNtqmK1+USJ0HsxM6KgVfu3ZAmjqc
-	 oN2Mx6r92lcMo+BCElO1NJ0BGbQfmY3jSgztgMHJ1uGmGmxyR4jwQ3o6FhmztxB9lVDh7
-	 AGlCOgn1UfwA/Fn6iM4Ivu3+lOJREk4Fhlu5eA6+W8j3gWn7/cpMLC190AFcXbaEL7w==
+	t=1798614322;
+	b=4PRArU4y7p/XSqLOlTd4OYOVhL80wa8LG7m3i4HNH4PEdP8hjuKVUPkaNsK4pl8DGEff
+	 ngq0Yv7NjowrYz6qXlliA5avD8bng2gyyCALqPFFnQEDuXYgfd4j2QP285PH0TWY0c+Qy
+	 Ki0qtIBv+P5+PF3KKi8mLQfwdNT9e8y6bcIEF5ae2EIf1eIQSjp1R3XgyUL418Dh2eyWN
+	 NuxXtV0rwqhFptuhoKkEuBfgv7D9oLgaXnmIUCtofoaGEQW/RGkSuHk/j5bh/x7S5Iq/D
+	 kOcH5KynlWa2qyrUHOJKtSZTaJrDlzRwlhpvSrDuI3ET9RRkj7PSsEgW24dAhwQISWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613917;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:X-OQ-MSGID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=k/Wvtbws5MXTwvZ+VfsVrM6aJGI0rOqv+rpDxOsXJuU=;
-	b=y0NT9Q1z74idsR5lL/75SHDu+l/oljoS5LWkEY4jDHg0BZBJCOnnlNIyuKqmovTpEtsV
-	 OunE2aTk4swrxNbrZhvwUujJx6odaopQNgvQixAimjGc347szsl6Jm+RXE5thrLgCSMgM
-	 dOquUfGyDy59uFCd8P2t22kiO4JqDA4STYn+Ye0jt3YyoqCX9zJ2po3jD/0JAOxEAwlj+
-	 /QX4QTl3wYyZpwgtGwqL7XMBLb/AC7VFJwV9qWDyfuOkiQel7vLGX4j61of9ihA4TJ7ln
-	 BJyOBRbN3nn3Uahogee8rxuJPx9naRd6aWQ2V9G/tIKNb4N0kHGhjnhm4t30PSdg9nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614322;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=QtJITUolQ8iCOr6SeF6kiVboDU5d1wjuwDlAH8zDLbg=;
+	b=LksY0MIca4aGWg6dGt1qHwFeDNmkBfZWMTkMLpOBtrbDgpziRyRKpGJmD+pgflc4WUxh
+	 34YhKqcaVpfMfkeE4cA09fs8smZfzN6eCHTWFTQJH8J38pn5Ts+3SfbbOMrH39GXRH/fQ
+	 XekK5+DKq0Qcmx8Yr70RJr/UXmOzKEBQJPZLExFh7FUQnnNBlyGTKIfJ0lT9u8mD39JRf
+	 pbYTXMgMo3RMSxLi0v5Qz4ORpUboeSnYbyIlPDkoHRxf+zCuwn2AbUzf4VGFlHCvgoPAi
+	 ycLkC1F7KRzmUomVGBHFSLycC1aOUG/ulxAeCN8Jfi1D00ir8bcoS20Ig0xlYDNEUWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MwYWUl87;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tf6PY8iY;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D34D606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 06:58:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D34D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB67606A31F;
+	Wed, 30 Dec 2026 07:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB67606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MwYWUl87
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798613906; bh=k/Wvtbws5MXTwvZ+VfsVrM6aJGI0rOqv+rpDxOsXJuU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=MwYWUl87Ed7l4fd7xy4x7V/o9yY2s8MbVyZ7f2UROoDFEbjTx0PY/UkfLCx7y+7Bt
-	 6DU4gpqZiGHszQPd/szoJOMlRriacYjLwv8AivsaTjxKBklNH6pt0EiEOGENSpPbOL
-	 TRgkhRjjx7U/0FofkVnlEGbIH969FYdsWiOsm5Es=
-Received: from martis.localdomain ([110.178.14.218])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id E8318872; Wed, 30 Dec 2026 14:58:03 +0800
-X-QQ-mid: xmsmtpt1798613898tysekfnyo
-Message-ID: <tencent_38F3EF6FC516A5B43B7E31196971C4A31305@qq.com>
-X-QQ-XMAILINFO: OCFp/INjZHGKnyqDB4VkEp8P9VYQKFWexCylA+Go281EYLIl2Ppbz9OqTv41N1
-	 DDMnf10MceWy7c3gd3qpAvSovhSXQp2QeHqONZvatId2BPkqdIEXoq3nkPRRXJHIohqjZBd2AdWq
-	 0EM7BOVZXN5BBJu650KzDWJQaRxepNqN6yBjYAidWdWIlCCqqZoKZ7UDQSJ01V/aHZwrz2GpYVxP
-	 uHUH3DPiObO01NZ+F0ULPKqJC0d93PT7AmGsCqj4L94xY0SGj4CpQvczcbkl8e3qJyVEkPSvi1G3
-	 avg3sgWkAXy5cTHpFcbUgxk0x7711JE4EPtdef4kHExyY6vbLB1IapagMbndhJit/cfX2/iYXl7z
-	 BcqEtaxvsy//fLgwB6y8p+qUxSMh+qJ0im1YOSvJybS9Go6HcabNJHVPbS6YjvSGmL3PeuO0zkMj
-	 FNErCx41oNLejuME9RkiDD0Jsq0e4BjqI/Ot/b56MB4kxZ+/PEaJN+mJhjoTYzeP0m/O3uYRS7HJ
-	 18i++wsKWxjAWp6Gx3g8XxDA+5AuegSfQPoylnuZjaB5jNETspPUdhJOhB95L3YfwUE/qW7z62Cn
-	 CuWI8G/c/wEeLsVSlJB4e/4OBEqSwAklBRaH+UKULNJj7fW7dms+2gTzvrQv8Vb4/A+yCFXWrgSV
-	 BXOBfvEAiUTKSxz9nEyXBzK6tPCaGwkdcKUI2/YWkk98t2x28wKctc2xo+e+ywHQsUfeeWP1syqH
-	 zU1QSS9z5fSGvsT+sthX2TOgxZ+rqPQl/mAgZ+mdFhDmHeoSQqg1Dw/Tei2+NqwpBnja4BsX1na+
-	 /Od7AfGU+FXqrKhxBDBTw4GVJ5uotis1uO7Ih517Xb9xn2nRuPzoX88433m1Gexpey3jCGNsEPS4
-	 XdezGjJXe8/c/q/hYCUQ/PMFoY6UXDzm+1INCEKIgnstuxlEPMSs72q6hR6egxHMPHGkzcxjWVlU
-	 yoabtVcICNWOw5jo49uCYsONwbTGUXxnziBlLSkjB9LkC/1byo9RbJgS3R4jdvNJhgmFXdNhF82C
-	 MUpWR4ZGqTwJxPQ+0xkcyN8nC1XUUGWCCXipjybd7CIK6pElqDwZleL83wK7CFd18lWsGgJg==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Haoxiang Lin <1328216639@qq.com>
-To: Zhu Yanjun <yanjun.zhu@linux.dev>, linux-rdma@vger.kernel.org, Zhu Yanjun <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: Shirong Qu <qc_n3ep@outlook.com>
-Subject: Re: [PATCH rdma-rc v3] RDMA/rxe: check ndev->addr_len before dev_mc_add/del
-In-Reply-To: <0fbb86c1-d4fc-4cee-beae-0b6072b79831@linux.dev>
-References: <tencent_13872C527ABC63B2FD0DD9DE949EC7C7240A@qq.com> <0fbb86c1-d4fc-4cee-beae-0b6072b79831@linux.dev>
-Date: Wed, 30 Dec 2026 01:58:20 -0500
-X-OQ-MSGID: <179861390018.43783.5162950509367495770@qq.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tf6PY8iY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Qt
+	JITUolQ8iCOr6SeF6kiVboDU5d1wjuwDlAH8zDLbg=; b=Tf6PY8iYkkYXUmMr/f
+	fc2JaNlV0MpKefD9xXp4YNxQ78aN2S36eytqOuj4hDon/vjad+GjdUTTK8Da/6ph
+	yCQ6i4t3qAbgoLoPmHz1W7mFW/eFcZTeIXQPNQNmFVIuYuFccslqKoB89r69pXOZ
+	2MwhIeueJoc3ewckMDL3TcBx8=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDHpREhrTRrZzdNSQ--.1911S2;
+	Wed, 30 Dec 2026 15:05:06 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Jiale Yao <yaojiale02@163.com>,
+	Li RongQing <lirongqing@baidu.com>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] RDMA/mad: Reserve hi_tid with XA_ZERO_ENTRY before registering
+Date: Wed, 30 Dec 2026 15:05:04 +0800
+Message-ID: <20261230070504.2571168-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -76,45 +64,69 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHpREhrTRrZzdNSQ--.1911S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFWrKw1UCr1Dur1fGrW3Jrb_yoW8tw47pr
+	WUJa4UtFyDJa1Sva1DAw1DZrySya4xWay8ZFW8Kw1IkFsIvr1xKrWDKFyavFyakry8ZF4q
+	vryUKw4kuay7CaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UQNVkUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gJbq2s0rSIqzgAA3o
 
-Hi Yanjun,
+ib_register_mad_agent() publishes mad_agent_priv in ib_mad_clients via
+xa_alloc_cyclic() before registering mad_reg_req under
+port_priv->reg_lock. If add_nonoui_reg_req() or add_oui_reg_req()
+fails, error6 calls xa_erase() and frees mad_agent_priv immediately
+without waiting for existing references or an RCU grace period.
 
-Thanks for the review.
+A concurrent response MAD with a matching hi_tid can look up that entry
+in find_mad_agent() under rcu_read_lock(). It then bumps the refcount
+from 1 to 2 and dereferences freed memory in ib_mad_complete_recv()
+(use-after-free).
 
-To clarify, this patch is not trying to add or promote RXE support over
-non-Ethernet devices. The motivation is purely defensive: rxe_newlink()
-currently only rejects VLAN devices (is_vlan_dev(ndev)) and does not
-check ndev->type or ndev->addr_len, so binding RXE to a non-Ethernet
-device with addr_len > ETH_ALEN succeeds today and triggers a kernel
-stack out-of-bounds read in rxe_mcast_add()/rxe_mcast_del().
+Reserve the hi_tid slot with XA_ZERO_ENTRY so xa_load() returns NULL
+until registration succeeds. Publish mad_agent_priv via xa_store()
+after dropping port_priv->reg_lock. The slot already exists, so
+xa_store() with gfp 0 cannot fail.
 
-Concrete example we tested in a VM:
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-1. Device name and type:
-   ip6tnl0, an IPv6 tunnel device (type ARPHRD_TUNNEL6, addr_len == 16).
+Fixes: 9a41e38a467c ("IB/mad: Use IDR for agent IDs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/infiniband/core/mad.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-2. Binding steps:
-   modprobe ip6_tunnel rdma_rxe
-   rdma link add rxe0 type rxe netdev ip6tnl0
-   After that, calling ATTACH_MCAST via uverbs reaches rxe_mcast_add()
-   -> dev_mc_add(ndev, ll_addr), which reads 16 bytes from the 6-byte
-   stack buffer ll_addr[ETH_ALEN] and exposes the 10 extra stack bytes
-   in /proc/net/dev_mcast.
+diff --git a/drivers/infiniband/core/mad.c b/drivers/infiniband/core/mad.c
+index 8124e0b5a87d..6c8731a1c136 100644
+--- a/drivers/infiniband/core/mad.c
++++ b/drivers/infiniband/core/mad.c
+@@ -437,7 +437,7 @@ struct ib_mad_agent *ib_register_mad_agent(struct ib_device *device,
+ 	 * function generated the MAD, so we must avoid using it.
+ 	 */
+ 	ret2 = xa_alloc_cyclic(&ib_mad_clients, &mad_agent_priv->agent.hi_tid,
+-			mad_agent_priv, XA_LIMIT(0, (1 << 24) - 1),
++			XA_ZERO_ENTRY, XA_LIMIT(0, (1 << 24) - 1),
+ 			&ib_mad_client_next, GFP_KERNEL);
+ 	if (ret2 < 0) {
+ 		ret = ERR_PTR(ret2);
+@@ -487,6 +487,13 @@ struct ib_mad_agent *ib_register_mad_agent(struct ib_device *device,
+ 	}
+ 	spin_unlock_irq(&port_priv->reg_lock);
+ 
++	/*
++	 * hi_tid was reserved with XA_ZERO_ENTRY above, so replacing it
++	 * cannot allocate or fail.
++	 */
++	xa_store(&ib_mad_clients, mad_agent_priv->agent.hi_tid,
++		 mad_agent_priv, 0);
++
+ 	trace_ib_mad_create_agent(mad_agent_priv);
+ 	return &mad_agent_priv->agent;
+ error6:
 
-3. Use case:
-   There is no intended production use case for RXE over ip6tnl0.
-   Because rxe_newlink() allows binding to any non-VLAN net_device (and
-   rxe_init_device_param() even clamps addr_len with min_t(..., ETH_ALEN)),
-   a privileged user or misconfiguration can create this link today, and
-   tun/tap devices can also change link type via TUNSETLINK.
-
-Would you and the other RDMA maintainers prefer rejecting non-Ethernet
-devices (or ndev->addr_len != ETH_ALEN) up front in rxe_newlink()
-instead of returning -EOPNOTSUPP in rxe_mcast_add()/rxe_mcast_del()? If
-so, I am happy to update the patch in v4.
-
-Best regards,
-Haoxiang Lin
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.43.0
 
