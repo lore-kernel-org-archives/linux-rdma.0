@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641416;
-	b=b0+0hy7eJhWuvmuR5Aw+UeL7lHqLd09zJYDVwhF3XrSYp8+WPOrMfyk/ZdlIe/UD7saF
-	 J0O0vF/CrokH4T+V8NU16NLrrmDLm/2ybUMn6qddMNWqJ1OVDao3On3Fn+kt/ryQIq0bN
-	 BQEG7WofTuClqyYEtrKpnlcSp/IteH9qM/aZRwc1FmM75YBK1SJHuU4MJMMqeRHZi0hoU
-	 MKw685Qa6EVsYqJo2XfUdLlQLj/BCv0i4qFZPjrtdl3xTl+Z6LyDU+1asrbd6/Fy66a2L
-	 1aGVcIz4rgAi5uFi4OMNDWDzO1HbmaK4APBdmuJpjmT2K+r/YwPAJ5DnbpvNlbRuHMw==
+	t=1798641414;
+	b=CE9nb3p723YmrLaDHb+Jxi9TzMG3TuA5ZPJPaP67PYQ2JrHrMblE2Ilm0RLDGkZQFAz/
+	 UEd09Hqc+vE2fo5Q7eKv0idbGO6nFd5MOXt481VzsYkAcyQgexTk2hcf7MHEgr0vmAFxY
+	 iWjY6hhAPLuDA9dguXrC/a4ASZPXpLwzDTiabaQ+qa4yO9Ss0uMIMohM1btMORjNaOPXg
+	 NoQb8w4ClMyGrltrhJ6uP7YNS7FrDbwV7O2cAacZOWUG10oHuZS07y0AnxneIkZ9RlUuJ
+	 aP0XOuo+3WD9CF1AwomMsqamljs515Egv7G9k+Kt9snHtrCx/NlLxOr3BkepiKmwmtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641414;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=arzbvaPjxDO9jhG/ZGKOe6UbO+9z2IaOpfyTyurM92M=;
-	b=CyoreWk3z5+5NWKdHRdimiIdkYUCAUprHpZOEj+ZiKMwrOml3qHW/oWSp1P4OrkkPnhW
-	 yURv7b0P5hvPqHYeVsSQvKgE3xsZBrnLTvp/TdhHs29+1cCk2pmZVah2cWKwqTg6T5TpG
-	 w56WvImdsXyCh4ekyb5JROYXzi98iZ16hUl+DBuz7mVSrh5qNO3p/1pYOQwbaEuzatUha
-	 mvbsM4UMEGODMZPzVgtK89pVwqXvw84wic6NAinIiQo/vAmCsWqVmDFiljgJxcqd69HZr
-	 HvXo2Km6mG6aJABtLjHsYc/Odj1px8xAF9bJB8ZniOJMvEFOvmrk39XSRZK8j7ncFzw==
+	bh=PjggUVW2zZz6vLTLnqI5AtylBmAKAV7YBNibnyuwOYs=;
+	b=HE8MkxL8wj6Fck9dTiT1Ha1r76YlQ4I9nN9/+uY2wz1UKs7ZmvoEEppJKFexVYdQ40Vj
+	 rfDhrMKjzxxds45a8YodteIGTo2Jv8otEG+bDrYCsixWikJHztM3aKixhwYUtIZSHoOhp
+	 tW/oES4w3nX2UWOLwMcR6fITLY6JGL0TJ1qRCmLNdzGc1551XhusC7a//WmM1JCRnPL4K
+	 BOY1qN7PmHH3vAe0CZLSTSW3PjAEx5uq+P7t1WpOE0F2gF4Sdu2gE4xZcd8nsuDVL9aGQ
+	 aCTRqHovN0BAnFTD4bsCvxxx9xXMcQApC6LOAuGol2O93r7EToCMK+4rDpjytbK9HPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLjJqaDu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYWlfzLC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E847606A685;
-	Wed, 30 Dec 2026 14:36:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A34606A31F;
+	Wed, 30 Dec 2026 14:36:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLjJqaDu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1271F000D9;
-	Wed, 30 Dec 2026 14:36:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYWlfzLC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93C091F000D9;
+	Wed, 30 Dec 2026 14:36:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798641415;
-	bh=arzbvaPjxDO9jhG/ZGKOe6UbO+9z2IaOpfyTyurM92M=;
+	s=k20260515; t=1798641413;
+	bh=PjggUVW2zZz6vLTLnqI5AtylBmAKAV7YBNibnyuwOYs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nLjJqaDuJ06/IHMEJKcNwy8kbRcU8BtnS8QUsnGxunBs3b9mlo4hypaMNJkcgOBXw
-	 9LmQyClhMo+scLNacW/ieTfavWzKWhah2VTR4XPtWD+UJtkG3DuXIf9GKv6Qtq6BcF
-	 hMObkzN6pI+jmAM03GUjpcYcgLrlvJydfWIh406QuqIbl1QrxAfluPQ3S11/CHZxud
-	 Nc1hxRasFAhn8LpbGAm+44ziFy93mZ/kBlF4IIOglulZ+Ce4r3Qf8nLDG/shRGW+ML
-	 /IOHqqttXFX0i2XpWXfwUgc8ht9d0oJ3vA5cDTCUpXXEqYxz8y8+iaGIfAEmRGmHHg
-	 pIMKL17FMMXAQ==
-Subject: Re: [PATCH net v3 2/2] net/mlx5e: IPsec, fix oops on xmit with the SA
- of another device
+	b=HYWlfzLCrc5VcFigPgpQ+pxY2Z4/8yRUljQvx0Sy1JxoZ/IyrtCDpuwXqLToaMGJa
+	 yG8EdbNnrvQxz7o/0ebGTxvOsIQ4mKzPyq1Px7MXxcmH0vCK+7D7ne+0FnrOZQ0SKy
+	 hHCkOH4kBT39gd4Bsl369btZTqdgSA61+8irgoM34Vn/xyXflav8pmrwTH1izkuxs2
+	 B4S1ywT+vaWPB+G/PoaNCwru8jDp4HkKzklJvyBWigmY/VP9bQGFdI8AhZIcWwhF+y
+	 FhrnbDnZD5w3LrB/D5xnKfxzKW1gW0E8GCZWg8oHaD/aayVi8n4vEkuIakZllnUrCN
+	 4fe7ANQKp4Qow==
+Subject: Re: [PATCH net v3 1/2] net/mlx5e: IPsec, fix NULL deref on xmit of a
+ decrypted packet
 From: netdev-bot+sashiko@kernel.org
 To: acassen@corp.free.fr
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
@@ -51,10 +51,10 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  dtatulea@nvidia.com, gal@nvidia.com, cjubran@nvidia.com, willemb@google.com,
  jarod@redhat.com, jv@jvosburgh.net, netdev@vger.kernel.org,
  linux-rdma@vger.kernel.org
-Date: Wed, 30 Dec 2026 14:36:54 +0000
-Message-ID: <179864141400.2435140.11931123321976749807@kernel.org>
-In-Reply-To: <20261228143421.2496980-3-acassen@corp.free.fr>
-References: <20261228143421.2496980-3-acassen@corp.free.fr>
+Date: Wed, 30 Dec 2026 14:36:52 +0000
+Message-ID: <179864141211.2435140.14228333207016190823@kernel.org>
+In-Reply-To: <20261228143421.2496980-2-acassen@corp.free.fr>
+References: <20261228143421.2496980-2-acassen@corp.free.fr>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,7 +71,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 (1) · High: 2 (3) · Medium: 0 (1) · Low: 0
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,316 +80,155 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [High] A TC-redirected packet carrying another device's SA can still
-  oops in mlx5e_ipsec_handle_tx_skb(), the function this patch sets out…
-
-Confirmed issues, not fixed yet:
-- [High] The patch replaces the oops with silent cleartext transmission
-  of traffic that IPsec policy requires to be encrypted.
+- [High] mlx5e_ipsec_skb_is_offload() returns false for every inbound SA,
+  whether the SA is packet offload or crypto offload.
+- [Low] The patch adds mlx5e_ipsec_skb_is_offload() as the test for an
+  IPsec TX offload request and uses it in mlx5e_accel_tx_begin() and…
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  mlx5e_ipsec_remove_trailer() (ipsec_rxtx.c:47-73) writes through stale…
 - [High] This problem wasn't introduced by this patch, but the same
-  invalid cast can oops in at least two other drivers.
-- [High] This problem wasn't introduced by this patch, but a bonding
-  failover can also free an mlx5 SA entry under the RX path.
-- [High] This problem wasn't introduced by this patch, but
-  mlx5e_ipsec_set_iv_esn() (ipsec_rxtx.c:153-173) can write an IV with…
-- [Medium] This problem wasn't introduced by this patch, but the same
-  redirected packet produces an inconsistent WQE on an mlx5 netdev whose…
+  defect exists in other drivers.
 
 --
 
-net/mlx5e: IPsec, fix oops on xmit with the SA of another device
+net/mlx5e: IPsec, fix NULL deref on xmit of a decrypted packet
 
-This commit removes the set_iv_op callback from the mlx5 SA entry and tests
-XFRM_STATE_ESN on the xfrm state in the TX path instead. The TX path then no
-longer dereferences x->xso.offload_handle, which can belong to another device
-after a TC redirect or can be stale after a bonding failover.
+This commit fixes a NULL pointer call of sa_entry->set_iv_op when a TC
+ingress filter redirects an IPsec decrypted packet to an mlx5e device while
+it still carries the secpath of its RX SA. It adds
+mlx5e_ipsec_skb_is_offload() and uses it to skip the IPsec TX handlers for
+packets that carry an inbound SA or XFRM_GRO.
 
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217212006.1833772-1-acassen%40corp.free.fr [1]
-Link: https://lore.kernel.org/netdev/6ede0306-4e26-4f5f-815f-bb50294159b1@corp.free.fr/ [2]
-
-> TX data-path casts the handle of the SA in the secpath to an mlx5
-> SA entry and calls its set_iv_op. xfrm sets XFRM_XMIT on a packet at
-> the bonding device of an offloaded SA. validate_xmit_xfrm() returns a
-> packet with this flag as it is, on any device. A TC egress filter of
-> the active slave can then redirect the packet to an mlx5 netdev.
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+> index 57aabd5e61ece..1100419953b1a 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h
+> @@ -82,6 +82,15 @@ static inline bool mlx5e_ipsec_eseg_meta(struct mlx5_wqe_eth_seg *eseg)
+>  	return eseg->flow_table_metadata & cpu_to_be32(MLX5_ETH_WQE_FT_META_IPSEC);
+>  }
+>  
+> +/* A received packet can reach xmit with its RX secpath */
+> +static inline bool mlx5e_ipsec_skb_is_offload(struct sk_buff *skb)
+> +{
+> +	struct xfrm_offload *xo = xfrm_offload(skb);
+> +
+> +	return xo && !(xo->flags & XFRM_GRO) &&
+> +	       xfrm_input_state(skb)->xso.dir != XFRM_DEV_OFFLOAD_IN;
 
 [Severity: High]
-This is a pre-existing issue, but can the same redirect also oops in the
-cxgb4 and cn10k drivers?
+Can this send decrypted payload in clear when the RX SA is crypto offload
+rather than packet offload?
 
-ch_ipsec_xmit() in chcr_ipsec.c only checks that the handle is non-zero
-before casting it:
+mlx5e_ipsec_skb_is_offload() returns false for every inbound SA. For packet
+offload that looks right, since hardware has already removed the ESP
+encapsulation.
+
+For crypto offload, the NIC only decrypts the payload in place. In
+ipsec_fs.c:rx_add_rule(), decap is set up for packet offload only, while
+decrypt applies to all RX SAs:
+
+	switch (attrs->type) {
+	case XFRM_DEV_OFFLOAD_PACKET:
+		err = setup_pkt_reformat(ipsec, attrs, &flow_act);
+	...
+	flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT;
+
+The ESP header, IV, trailer and ICV then stay in the skb until xfrm_input()
+and esp_input_done2() run.
+
+The commit message mentions this case:
+
+> On node1, following kernel panic is observed (same result with crypto
+> offload with GRO off and a filter that matches the outer ESP packet):
+
+With GRO off and a TC ingress redirect matching the outer ESP packet, the
+skb is redirected before xfrm_input(). validate_xmit_xfrm() in
+net/xfrm/xfrm_device.c returns it unchanged:
+
+	if (xo->flags & XFRM_GRO || x->xso.dir == XFRM_DEV_OFFLOAD_IN)
+		return skb;
+
+mlx5e_accel_tx_begin() and mlx5e_accel_tx_eseg() now skip the IPsec handlers
+as well, so mlx5e_xmit() posts it as an ordinary packet.
+
+Does the egress port then send a frame that still looks like ESP, with the
+original SPI and sequence number, but with plaintext payload and an ICV that
+no longer matches? Previously this path hit the oops, and now there appears
+to be no error or counter.
+
+The other patch in the series, "net/mlx5e: IPsec, fix oops on xmit with the
+SA of another device", does not change this helper.
+
+Should an skb whose RX SA is crypto offload, and which has not completed
+xfrm_input(), be dropped and counted instead, either here or in
+validate_xmit_xfrm()?
+
+> +}
+> +
+
+[Severity: Low]
+Should mlx5e_ipsec_feature_check(), just below in ipsec_rxtx.h, use this
+helper too?
+
+It still treats any skb with a secpath, an xfrm_offload record and a
+non-zero offload_handle as hardware IPsec TX offload:
+
+	if (sp && sp->len && xo) {
+		struct xfrm_state *x = sp->xvec[0];
+
+		if (!x || !x->xso.offload_handle)
+			goto out_disable;
+
+An ESP skb with skb->encapsulation set that carries an RX SA therefore keeps
+its CSUM and GSO features, while mlx5e_accel_tx_begin() and
+mlx5e_accel_tx_eseg() now send it as a non-IPsec packet.
+
+If such an skb reached xmit as CHECKSUM_PARTIAL or GSO, the generic checksum
+or LSO setup would be applied without the IPsec SWP and metadata setup. I
+did not confirm a path that produces such an skb, so this may only be an
+inconsistency between the three sites.
+
+>  void mlx5e_ipsec_tx_build_eseg(struct mlx5e_priv *priv, struct sk_buff *skb,
+>  			       struct mlx5_wqe_eth_seg *eseg);
+>  
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but do
+other drivers have the same problem with an RX secpath reaching xmit?
+
+validate_xmit_xfrm() returns an skb with an inbound SA unchanged and leaves
+the secpath attached. Several TX paths then take xso.offload_handle as their
+own TX SA, without checking xso.dir or the owning device.
+
+chcr_ipsec.c:ch_ipsec_xmit(), reached from the cxgb4 transmit path in sge.c
+when xfrm_offload(skb) is set and gso_size is 0:
 
 	if (!x->xso.offload_handle)
 		return NETDEV_TX_BUSY;
 
 	sa_entry = (struct ipsec_sa_entry *)x->xso.offload_handle;
 
-calc_tx_sec_flits() then reads sa_entry->kctx_len. Redirecting the packet
-from the reproducer to a cxgb4 netdev with ch_ipsec loaded would dereference
-the netdevsim handle value there.
-
-cn10k_ipsec_transmit() in cn10k_ipsec.c has a similar pattern:
+cn10k_ipsec.c:cn10k_ipsec_transmit():
 
 	sa_info = (struct qmem *)x->xso.offload_handle;
 	if (!sa_info)
 		goto drop;
-	...
-	inst.cptr = sa_info->iova;
 
-This is reachable on a cn10k netdev with IPsec offload enabled while a cn10k
-SA exists.
+nfp/crypto/ipsec.c:nfp_net_ipsec_tx_prep():
 
-Both drivers need their SA entry on TX, so the approach used here for mlx5
-does not carry over. Would they need an ownership check, or the drop in
-validate_xmit_xfrm()? Could the commit message mention that they remain
-exposed?
+	offload_info->handle = x->xso.offload_handle;
 
-> A bonding failover also frees the mlx5 SA entry while the old slave
-> can still have packets of this SA in its queue.
+For example, nfp stores saidx + 1 as its handle. If a TC ingress filter
+redirects an nfp-decrypted packet to a Chelsio port with inline IPsec, would
+calc_tx_sec_flits() dereference an address near zero through sa_entry?
 
-[Severity: High]
-This isn't a bug introduced by this patch, but can the same failover also
-free the SA entry under the mlx5 RX path?
+With an mlx5e handle, the pointer is valid but refers to a different
+structure, so the Chelsio work request would be built from unrelated fields.
+cn10k_ipsec_transmit() similarly reads sa_info->iova through its cast and
+gives the result to hardware as the context pointer.
 
-bond_ipsec_del_sa_all() in bond_main.c calls the slave's
-xdo_dev_state_delete() and then xdo_dev_state_free() with no RCU grace period
-in between. mlx5e_xfrm_free_state() in ipsec.c ends with a plain
-kfree(sa_entry).
-
-RX CPU
-mlx5e_ipsec_offload_handle_rx_skb()
-    rcu_read_lock();
-    sa_entry = xa_load(&ipsec->sadb, sa_handle);
-
-Failover CPU
-bond_ipsec_del_sa_all()
-    mlx5e_xfrm_del_state()
-        xa_erase_bh()
-    mlx5e_xfrm_free_state()
-        kfree(sa_entry);
-
-RX CPU
-    xfrm_state_hold(sa_entry->x);
-
-If the reader completes xa_load() before the xa_erase_bh(), does it then read
-sa_entry->x from freed memory and take a reference through that value?
-
-mlx5e_ipsec_netevent_event() walks the same xarray and dereferences
-sa_entry->work, which mlx5e_xfrm_free_state() also frees.
-
-Would kfree_rcu() for sa_entry and its work, or a synchronize_rcu() between
-delete and free in bonding, close this?
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
-> index 6056106edcc64..251430a96dd87 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c
-> @@ -150,8 +150,8 @@ static void mlx5e_ipsec_set_swp(struct sk_buff *skb,
->  
->  }
->  
-> -void mlx5e_ipsec_set_iv_esn(struct sk_buff *skb, struct xfrm_state *x,
-> -			    struct xfrm_offload *xo)
-> +static void mlx5e_ipsec_set_iv_esn(struct sk_buff *skb, struct xfrm_state *x,
-> +				   struct xfrm_offload *xo)
->  {
->  	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
->  	__u32 oseq = replay_esn->oseq;
-
-[Severity: High]
-This is a pre-existing issue, but can mlx5e_ipsec_set_iv_esn() in
-ipsec_rxtx.c write an IV with the wrong high 32 bits for a GSO packet near
-the ESN wrap?
-
-The function reads the current oseq of the SA without x->lock, and uses it to
-adjust the per-packet value in xo->seq.hi:
-
-	if (unlikely(skb_is_gso(skb) && oseq < MLX5E_IPSEC_ESN_SCOPE_MID &&
-		     MLX5E_IPSEC_ESN_SCOPE_MID < (oseq - skb_shinfo(skb)->gso_segs))) {
-		seq_hi = xo->seq.hi - 1;
-
-xfrm_replay_overflow_offload_esn() already sets xo->seq.hi correctly for the
-first segment. Two cases appear to subtract 1 from a correct value.
-
-The first needs no race. If oseq is 0xffffffff when a GSO skb is sequenced,
-xo->seq.low is 0 and xo->seq.hi is already incremented. The driver then sees
-oseq = gso_segs - 1, so oseq - gso_segs is 0xffffffff and 1 is subtracted.
-
-The second is a race. A GSO skb is sequenced with low = 0xffffff01 and
-gso_segs = 10, then queued. Other CPUs advance the SA until oseq wraps to 5.
-The driver evaluates 5 - 10 = 0xfffffffb and subtracts 1.
-
-Does the resulting IV belong to the previous ESN epoch, so that an AES-GCM
-nonce can repeat under the same key?
-
-GSO packets that straddle the wrap are already segmented in software through
-xmit_xfrm_check_overflow(). Could seq_hi simply be xo->seq.hi here?
-
-[ ... ]
-
-> @@ -264,7 +263,6 @@ bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
->  {
->  	struct mlx5e_priv *priv = netdev_priv(netdev);
->  	struct xfrm_offload *xo = xfrm_offload(skb);
-> -	struct mlx5e_ipsec_sa_entry *sa_entry;
->  	struct xfrm_state *x;
->  	struct sec_path *sp;
->  
-
-[Severity: High]
-Can a redirected packet with the SA of another device still oops in
-mlx5e_ipsec_handle_tx_skb() in ipsec_rxtx.c, through a NULL priv->ipsec?
-
-All four drop branches increment a counter without checking priv->ipsec, for
-example:
-
-	if (unlikely(!x->xso.offload_handle ||
-		     (skb->protocol != htons(ETH_P_IP) &&
-		      skb->protocol != htons(ETH_P_IPV6)))) {
-		atomic64_inc(&priv->ipsec->sw_stats.ipsec_tx_drop_not_ip);
-		goto drop;
-	}
-
-priv->ipsec is NULL on VF/SF representors, because only mlx5e_nic_enable()
-and mlx5e_uplink_rep_enable() call mlx5e_ipsec_init(). It is also NULL on a
-netdev where mlx5e_ipsec_init() failed.
-
-The gate into this function, MLX5E_SQ_STATE_IPSEC, is set in
-mlx5e_alloc_txqsq() from the device capabilities only.
-
-One way to get there is the bonding setup from the commit message with this
-action on the active slave:
-
-  action vlan push id 10 pipe \
-      action mirred egress redirect dev <mlx5 VF representor>
-
-The representor does not advertise NETIF_F_HW_VLAN_CTAG_TX, so the tag is
-pushed into the packet and skb->protocol becomes ETH_P_8021Q. The
-ipsec_tx_drop_not_ip branch then dereferences the NULL pointer.
-
-Should the function drop early when priv->ipsec is NULL, or should the
-counters get a NULL-safe path? A drop for an SA ownership mismatch added here
-would hit the same pointer.
-
-> @@ -293,8 +291,10 @@ bool mlx5e_ipsec_handle_tx_skb(struct net_device *netdev,
->  			goto drop;
->  		}
->  
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but does
-mlx5e_ipsec_remove_trailer() in ipsec_rxtx.c, called just above for non-GSO
-packets, write through stale header pointers?
-
-It caches the header pointers before the trim and uses them afterwards:
-
-	struct ipv6hdr *ipv6hdr = ipv6_hdr(skb);
-	struct iphdr *ipv4hdr = ip_hdr(skb);
-	...
-	ret = pskb_trim(skb, skb->len - trailer_len);
-	if (unlikely(ret))
-		return ret;
-	if (skb->protocol == htons(ETH_P_IP)) {
-		ipv4hdr->tot_len = htons(ntohs(ipv4hdr->tot_len) - trailer_len);
-		ip_send_check(ipv4hdr);
-
-For a cloned, non-linear skb, the trim replaces skb->head:
-
-pskb_trim()
-    ___pskb_trim()
-        pskb_expand_head()
-
-The transmitted packet then keeps the untrimmed IP length and checksum. The
-write goes to the header shared with the other clone, or to freed memory if
-that clone was released in the meantime.
-
-Cloned skbs can arrive from tcf_mirred_to_dev(), which always clones on TC
-egress as in the reproducer, and from dev_queue_xmit_nit() when a packet tap
-is active.
-
-Should this function make the header writable and re-read ip_hdr() and
-ipv6_hdr() after the trim?
-
-> -	sa_entry = (struct mlx5e_ipsec_sa_entry *)x->xso.offload_handle;
-> -	sa_entry->set_iv_op(skb, x, xo);
-> +	if (x->props.flags & XFRM_STATE_ESN)
-> +		mlx5e_ipsec_set_iv_esn(skb, x, xo);
-> +	else
-> +		mlx5e_ipsec_set_iv(skb, xo);
-
-[Severity: High]
-With this change, can mlx5e_ipsec_handle_tx_skb() in ipsec_rxtx.c send
-packets in cleartext that the IPsec policy requires to be encrypted?
-
-The only SA check left is that x->xso.offload_handle is non-zero. A handle
-from another device or a stale handle passes it. The function then strips the
-ESP trailer, writes the IV and returns true.
-
-mlx5e_ipsec_tx_build_eseg() sets these bits, which do not select a key:
-
-	eseg->flow_table_metadata |= cpu_to_be32(MLX5_ETH_WQE_FT_META_IPSEC);
-	eseg->trailer |= cpu_to_be32(MLX5_ETH_WQE_INSERT_TRAILER);
-
-Encryption depends on the per-SA steering rule from tx_add_rule() in
-ipsec_fs.c. If this device has no such rule, does the packet leave with an
-ESP header and a plaintext, unauthenticated payload?
-
-Both cases from the commit message seem to reach this:
-
-- the TC egress redirect of an XFRM_XMIT packet to an mlx5 netdev
-
-- the bonding failover, where bond_ipsec_del_sa_all() removes the rule and
-  the hardware SA of the old slave while packets of that SA are still in its
-  qdisc
-
-The commit message says this for the redirected packet only:
-
-  "The device has no SA for the redirected packet and sends it without
-  encryption (focus here is to fix the oops, the drop is proposed in
-  validate_xmit_xfrm() [2])."
-
-It does not state the outcome for the failover case, and validate_xmit_xfrm()
-in this tree still returns XFRM_XMIT packets unchanged.
-
-Could the driver drop and count the packet when the current offload device of
-the SA (xso.real_dev for bonding, otherwise xso.dev) is not this netdev?
-Otherwise, should this patch be ordered after or together with [2]?
-
->  	mlx5e_ipsec_set_state(priv, skb, x, xo, ipsec_st);
->  
->  	return true;
-
-[Severity: Medium]
-This is a pre-existing issue, but what happens when the redirected packet
-reaches an mlx5 netdev whose device has no IPsec capability?
-
-mlx5e_alloc_txqsq() leaves MLX5E_SQ_STATE_IPSEC clear in that case, so
-mlx5e_accel_tx_begin() in en_accel.h never calls this function and
-mlx5e_accel_tx_ids_len() returns 0. No trailer state is prepared and no
-inline trailer segment is reserved or written.
-
-mlx5e_accel_tx_eseg() in en_accel.h does not test the same bit:
-
-	if (mlx5e_ipsec_skb_is_offload(skb))
-		mlx5e_ipsec_tx_build_eseg(priv, skb, eseg);
-
-Does this post a WQE with MLX5_ETH_WQE_INSERT_TRAILER and
-MLX5_ETH_WQE_FT_META_IPSEC set but no trailer in it? The device's response to
-such a WQE is not visible from the source.
-
-With no inline trailer length, mlx5e_tx_skb_supports_mpwqe() can also accept
-the skb into a multi-packet WQE session.
-
-Testing MLX5E_SQ_STATE_IPSEC in mlx5e_accel_tx_eseg() would remove the
-mismatch, but should the packet be dropped instead, since this device cannot
-encrypt it?
-
-[ ... ]
+Would a check in common code, or a shared helper, cover all of these
+drivers?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228143421.2496980-1-acassen%40corp.free.fr
