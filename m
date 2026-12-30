@@ -1,56 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798662776;
-	b=J1KEzmgxwgI3DE2ATrq3vcUV5IEdY4lNJqv9MB0FVbKLqz94GKNVEKuknd1V48a2xGz0
-	 ogO0H1kNJvJVej+QpWMSUaaEQBd8Ilu13BHZ6PVMSM+RN2CbKatIW92beWe2ZfuK0KWZ5
-	 YpjrsKe5DsUyEARptqIdYu27EN96xDeoC1Hy0hUIn/x4sXdjYxg1my1aHlmvU2qT2GSay
-	 pl3F+9YvgUk+lBJUJF4T4cjZXlmpiIg/bRmeDTH3n9XHELjv0IqJhRXqWTwwcfg9eEDKQ
-	 /PAtOOSk4nUhWd8rz+rNet9Xq3yqTBbxEecHXS9V+DLN0f4jYg7gEXGagRKOLSC4UUg==
+	t=1798662935;
+	b=c2wbx+a8cXKDUXcP1R3QKrTk2wlc37Yiabh2OFAd2vbhTQM0gLEpzt7VAKF/oMXO/h/P
+	 AQAUocYMS0IGOP6lcUGSAa915xqH0d5+2NPIkN+LzV6cvRaUP+jVb4cahHb6CTbKjjik6
+	 NGeC3IFaj2RACmpMWO346w7Ty/ibaouuoha3cv3sgGGSNFIK8IYnYzfHiFXcNBz6Khuyc
+	 Y4mY3lI8B3O/KKRYAeVvcDIlt8jzZ56PAI94H/w+Xz3/ARxtLuU+nVhS3IhaYEzd/sr7G
+	 K07eogk4M5+c0vXwski9dr2XgqZVAkoGR4XH4dakbron/KXFBbm7KHiXZVHVWrsfJug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798662776;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DHyeL+qbfdCs4Z482m1m41eQ47Oe3pBWElEGsZWXTj8=;
-	b=d3sPhX5vjXLQUskt+JcrNyM/J5qP5jK6lBf0KygAMCwpgrQ1qprZUlB5J7bCVTNwt5UM
-	 2ATpRJSiTp5vH0Ko5L63wBnK1DqMyDIm5a9/UQToUm3n0jhrHc27/a5oymwFJxljdOGkm
-	 GUh3y0hIh5aI5PV3feqTz4oUOs8aIHKbciLdsxrka/xYBB1PGrwQaNFgkTCgy/t1sro/z
-	 +GxBtbR2hZyFHb+bAA0qFS3tRXLDkjz12vJLgSS9koucH77kKEoZP2CEAy9jG7+Vm0him
-	 nGFrw9dGFkUh8XyP1KhhwcRPgy/c2CuS/mSa+JwS3rWoO2B3VDgEhKXgYE0UphOJwSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662935;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Ss0li6ounDBm+VHYb6uA2YVgFBYh6zaheTqlFn9u2m4=;
+	b=sGKUxEFBBEyK7yaOMUfsLd6VSiWD8k7S0We1eg6oZdWvNGyQoyaZ0wu76PrMJm7QNrjw
+	 R8DdPxWQjzQWJCOiKpa25649QqA2GKr5xdsvxtSA3pKQJBaLnqp2L2cJx9O9e5Tfbl0N0
+	 s9xeDd6KKNGw70MpkY66RBZhZgwdkJp2CJd/sV9bom4VMb7Xlcpffrg916QpUL1mj5VG0
+	 abjgmwp/Z1fU15nPHUQUhL9nOcsO62Rzz/x+R2THkVZHTfpG10jsjMwbRE3y2O+WQoqNq
+	 Ns30NSzG/IxP0gzJp4ymypOyb/BbeCJhmHxbCfE/W13U+6j4krclhB3e0Km9+R5AcUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNQqceNR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=z6HPJ++q;
+	arc=none smtp.remote-ip=43.163.128.43
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCF5606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 20:32:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1A0606A31F;
+	Wed, 30 Dec 2026 20:35:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D1A0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNQqceNR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7E8D1F000DA;
-	Wed, 30 Dec 2026 20:32:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798662775;
-	bh=DHyeL+qbfdCs4Z482m1m41eQ47Oe3pBWElEGsZWXTj8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dNQqceNRJBUifRChBvuAVMYCHjYNtXcbdN7194sTXGCIVJastSOWkkKQbhvo4mIV1
-	 KYB8A0TmIpd7TKSe2kYOXr56KnHlzA1ZTyaZYXGpZIK4MvFe+aeILIxuaMSZRjV9Hb
-	 ityssdabzFXZSwe0MTK7J21wSRuKcITblVszE8z0oeuTh1BCV4frFlgpdIFT1t235+
-	 MqqduLoMbuO+dmBOQvozsGgRGEeeeEULZznqb5GXpuvu0u8OT/e+OKTjJKr18YSsne
-	 kN9wAtqjF59OSdXagDf3ETdMIiBeXXgruBDmQ7mHOHT959Shoh58OCCpXvbuBKgr5b
-	 sHv0Xl2hVwIAQ==
-Message-ID: <sashiko-outbox-293295@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] bnxt_en: avoid en_dev_lock and bnxt_re_mutex
- deadlock in ULP stop/start
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pei Wang" <wang-p23@mails.tsinghua.edu.cn>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261229203229.96133-1-wang-p23@mails.tsinghua.edu.cn>
-References: <20261229203229.96133-1-wang-p23@mails.tsinghua.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=z6HPJ++q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798662929; bh=Ss0li6ounDBm+VHYb6uA2YVgFBYh6zaheTqlFn9u2m4=;
+	h=From:To:Cc:Subject:Date;
+	b=z6HPJ++qY1HfrItKUSgbPzyhHZPPIEd4FqT5lPqLa548uihxJ5yuHYu2ihRu/wa7i
+	 lsyOVeArKKmE9T50DT/N09lFoJhi25IiOBiBCFbDgjLg9meFZyDDlDNXzawRhtNROm
+	 /ynhU6p5ntJsEQrr7qoSgWQCCn6QV+vkCzhNULEg=
+Received: from martis.localdomain ([218.26.159.112])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 8DB2E8EC; Thu, 31 Dec 2026 04:35:27 +0800
+X-QQ-mid: xmsmtpt1798662927tyqoibgl7
+Message-ID: <tencent_96471A26CC5FBA6D4169633C4BB2C9629406@qq.com>
+X-QQ-XMAILINFO: NnYhxYSyuBnLmyMCnm3AfQZJfEes7MRlxTVQent96s1Ft9Lh3oeYCUKFfH+7hA
+	 kfTuNCKn04JSdwDh6Tql6hO9/1hEZnQNkjWYaWFwtD1Bu44rcaMd2W0W9wdVJ6XpRZBRBiHCGOqy
+	 GuU1IiKyU8z4kCNTAlkvbIYFl+2MalUEB99Kk1cMBGPQnb8+uZCK4X049jXpRbQypKvRepDuqQDp
+	 cTjnvSftY+1HE3lCmWR8r2pbRsquvyq3CtDV2yGIPZAeCFKjSrlUXFzQqNawdjXiZ8O74pHxE+Zc
+	 aF0EbgqtZY0eLgznTssFYMy2bK6aZSq+CSIqlFjom2DyqzuNu6JmG1zCBrD76z2LhzjWG2zOaqX/
+	 ZlPap9yeEgLSZiVmcpFZDREDIMwAB1xnj94TQa5+BkDd8XO6P68DXErOHNAdb3kKe/kgP+wLPEPJ
+	 BSiKwjnuswLK1FZTf1FluBRjabHzLzGySaM7BxcNPosh1Hxv19HzHyfRu4Syu8pjJ3XxGjVAZdZQ
+	 x3DbQuKwVJJPgWBL4XPC6L656Wb3V1ksqmQu5qzp5Xn/ovAqhSZ6/6NTbNMD02mACv+igO9//Gtv
+	 Y5dU0fYpocjsdWR8PBKFnM7zI8jeMQgo/JwjFoRG6yvX9Kln3Ami6pm5ks+1D1CkkswEPkTGELKu
+	 k45QX3hazZBxckMfoKmQdpIFPKZmcggfH9CFROgsDjOsk2T3KWJYG8xC7QYN8d1VZ7tWkReJ/QB7
+	 8asvArAHDYt5af2iXi7TGJtsC/cj1Q7ATRRA2NLnfAgA+rVYgi/zKnZHt0/V6aS4GmXh9GTmOKzG
+	 02pEOIV7CYDQsJimE0xcsIpp368vw1raUPeDSCqTNvCpyd71/dhYzZacJ4Qc7P25eHFiI/LgueTG
+	 T4usiDuPDEpq/KgjkU6mkdArIEdY3kgLQKJni89dxibAr34VTgPogetjsbyFO+1+HNIgwpJm5FyK
+	 NP6X5NqIBMAxVUFtehyrZbXjtqP6sNpx4DBUAag10DF6XZNftw/+j5Y9YBwg+rY/6ygbxh854O22
+	 RM23yutcVKT6N41+iB45Dyx/cx/BCWm4YTAiqQ57gLwtc0+yMIjun3hXF5hL6kwYe8l3vRYWJgGU
+	 q837ehjWrqR6f4GlaWGdS+xkDMP7d+Y/d0aYeV
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Haoxiang Lin <1328216639@qq.com>
+To: linux-rdma@vger.kernel.org, Zhu Yanjun <yanjun.zhu@linux.dev>, Zhu Yanjun <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Shirong Qu <qc_n3ep@outlook.com>, stable@vger.kernel.org
+Subject: [PATCH rdma-rc v5] RDMA/rxe: fix stack out-of-bounds read in rxe_mcast_add/del
+Date: Wed, 30 Dec 2026 15:35:13 -0500
+X-OQ-MSGID: <179866291361.677320.6062650590474139158@qq.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,135 +75,82 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 20:32:55 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] bnxt_en: three-way deadlock via BNXT_STATE_IN_SP_TASK in ULP
-  stop/start
-- [Medium] RDMA/bnxt_re: dangling en_info->rdev after bnxt_re_dev_init()
-  failure
---
+rxe_mcast_add() and rxe_mcast_del() build a multicast address in a
+6-byte stack buffer, ll_addr[ETH_ALEN], and pass it to dev_mc_add() or
+dev_mc_del().
 
-commit bdb83b931d3d71ce81f543884c15f11022d24b6d
-Author: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+Those functions read ndev->addr_len bytes from the supplied buffer. When
+an rxe device is bound to a net_device whose hardware address is longer
+than ETH_ALEN (for example ip6tnl0, with addr_len == 16), they read past
+the end of ll_addr. dev_mc_add() also copies the extra stack bytes into
+the device's multicast list, which is visible in /proc/net/dev_mcast.
 
-bnxt_en: avoid en_dev_lock and bnxt_re_mutex deadlock in ULP stop/start
+Size ll_addr to MAX_ADDR_LEN, the upper bound for addr_len, and
+zero-initialize it. This keeps the read within initialized memory without
+restricting which net_devices can be used with rxe.
 
-This commit acquires device_lock(&adev->dev) in bnxt_ulp_stop() and
-bnxt_ulp_start() and releases edev->en_dev_lock before invoking the
-auxiliary driver's suspend and resume callbacks.
+Note that this patch only addresses the runtime stack out-of-bounds
+read; it does not provide full RXE support for ip6tnl0 or other
+non-Ethernet devices.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c b/drivers/net/=
-ethernet/broadcom/bnxt/bnxt_ulp.c
-> index 735dafbd4a0c5..cefbca06264c1 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
-> @@ -294,30 +294,35 @@ void bnxt_ulp_stop(struct bnxt *bp)
-> =20
->  		aux_priv =3D bp->aux_priv[i];
->  		edev =3D bp->edev[i];
-> -		mutex_lock(&edev->en_dev_lock);
->  		if (i =3D=3D BNXT_AUXDEV_FWCTL) {
-> +			mutex_lock(&edev->en_dev_lock);
->  			edev->flags |=3D BNXT_EN_FLAG_ULP_STOPPED;
->  			mutex_unlock(&edev->en_dev_lock);
->  			continue;
->  		}
-> +
-> +		adev =3D &aux_priv->aux_dev;
-> +		device_lock(&adev->dev);
-> +		mutex_lock(&edev->en_dev_lock);
+This issue was found via manual code inspection assisted by AI/LLM
+analysis and confirmed at runtime in an isolated x86-64 QEMU/KVM VM by
+attaching a multicast group on an rxe device bound to ip6tnl0 and
+observing the out-of-bounds bytes recorded in /proc/net/dev_mcast.
 
-[Severity: High]
-Can acquiring device_lock(&adev->dev) here and in bnxt_ulp_start() cause a
-three-way deadlock with BNXT_STATE_IN_SP_TASK and netdev_lock(bp->dev)?
+Fixes: 8700e3e7c485 ("Soft RoCE driver")
+Cc: stable@vger.kernel.org
+Co-developed-by: Shirong Qu <qc_n3ep@outlook.com>
+Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
+Signed-off-by: Haoxiang Lin <1328216639@qq.com>
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+---
+Changes in v5:
+- Clarify in the commit message that this patch only fixes the runtime
+  out-of-bounds read and does not provide full RXE support for ip6tnl0
+  or other non-Ethernet devices (Zhu Yanjun).
+- Add Reviewed-by tag from Zhu Yanjun; no code changes.
+- Link to v4: https://lore.kernel.org/linux-rdma/tencent_506324AF2ED27894602EFFE1D8BE94C2C70A@qq.com/
 
-bnxt_sp_task() sets BNXT_STATE_IN_SP_TASK and leaves it set across
-bnxt_ulp_restart(), bnxt_fw_reset(), and bnxt_fw_exception(), all of which
-call bnxt_ulp_stop() or bnxt_ulp_start() before bnxt_lock_sp() clears that
-bit.  Meanwhile, __bnxt_close_nic() holds netdev_lock(bp->dev) and waits in
-while (bnxt_drv_busy(bp)) for BNXT_STATE_IN_SP_TASK to clear, while
-bnxt_re_probe() and bnxt_re_remove() run under device_lock(&adev->dev) and
-take netdev_lock(bp->dev) via bnxt_register_dev() / bnxt_unregister_dev().
+Changes in v4:
+- Drop the addr_len != ETH_ALEN check, which would have broken multicast
+  attach on devices such as TUN (addr_len == 0) (Zhu Yanjun).
+- Drop the NETDEV_PRE_TYPE_CHANGE rejection in rxe_notify(); it is not
+  needed to keep the read in bounds.
+- Reword the subject and commit message, add Cc: stable.
+- Link to v3: https://lore.kernel.org/linux-rdma/tencent_13872C527ABC63B2FD0DD9DE949EC7C7240A@qq.com/
 
-CPU0                  CPU1                     CPU2
-----                  ----                     ----
-bnxt_close()
-  netdev_lock(dev)
-  __bnxt_close_nic()
-                      bnxt_sp_task()
-                        set BNXT_STATE_IN_SP_TASK
-                        bnxt_fw_reset()
-                          bnxt_ulp_stop()
-                                               bnxt_re_probe()
-                                                 [device_lock(&adev->dev)]
-                                                 bnxt_register_dev()
-                                                   netdev_lock(dev)
-                                                   <-- blocks on CPU0
-                            device_lock(&adev->dev)
-                            <-- blocks on CPU2
-  while (bnxt_drv_busy)
-    <-- waits on CPU1
+Note: AI assistance was used during problem analysis and draft preparation;
+all code changes and commit text were reviewed by the authors.
 
-Because BNXT_STATE_IN_SP_TASK is an open-coded atomic-bit wait, lockdep does
-not detect this cycle, leaving netdev_lock(bp->dev), rtnl_lock(),
-bp->auxdev_lock, and device_lock(&adev->dev) permanently wedged.  Should
-bnxt_sp_task() callers clear BNXT_STATE_IN_SP_TASK before calling into paths
-that take device_lock(&adev->dev)?
+ drivers/infiniband/sw/rxe/rxe_mcast.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[ ... ]
+diff --git a/drivers/infiniband/sw/rxe/rxe_mcast.c b/drivers/infiniband/sw/rxe/rxe_mcast.c
+index 5ca9211ab..94670908a 100644
+--- a/drivers/infiniband/sw/rxe/rxe_mcast.c
++++ b/drivers/infiniband/sw/rxe/rxe_mcast.c
+@@ -30,7 +30,7 @@
+  */
+ static int rxe_mcast_add(struct rxe_dev *rxe, union ib_gid *mgid)
+ {
+-	unsigned char ll_addr[ETH_ALEN];
++	unsigned char ll_addr[MAX_ADDR_LEN] = {};
+ 	struct net_device *ndev;
+ 	int ret;
+ 
+@@ -55,7 +55,7 @@ static int rxe_mcast_add(struct rxe_dev *rxe, union ib_gid *mgid)
+  */
+ static int rxe_mcast_del(struct rxe_dev *rxe, union ib_gid *mgid)
+ {
+-	unsigned char ll_addr[ETH_ALEN];
++	unsigned char ll_addr[MAX_ADDR_LEN] = {};
+ 	struct net_device *ndev;
+ 	int ret;
+ 
+-- 
+2.47.0
 
-> @@ -337,33 +342,49 @@ void bnxt_ulp_start(struct bnxt *bp)
-
-[ ... ]
-
-> -		adev =3D &aux_priv->aux_dev;
-> +		edev->en_state =3D bp->state;
-> +		mutex_unlock(&edev->en_dev_lock);
-> +
->  		if (adev->dev.driver) {
->  			const struct auxiliary_driver *adrv;
-> =20
->  			adrv =3D to_auxiliary_drv(adev->dev.driver);
-> -			edev->en_state =3D bp->state;
->  			adrv->resume(adev);
->  		}
-
-[Severity: Medium]
-Does releasing edev->en_dev_lock before adrv->resume(adev) expose a
-use-after-free and double-free in bnxt_re when bnxt_re_dev_init() fails
-during resume?
-
-Previously, error paths in bnxt_re_dev_init() called bnxt_unregister_dev()
-and self-deadlocked on edev->en_dev_lock before returning to
-bnxt_re_add_device().  Now that bnxt_unregister_dev() can complete, a failed
-bnxt_re_dev_init() leaves a dangling pointer in en_info->rdev:
-
-drivers/infiniband/hw/bnxt_re/main.c:bnxt_re_add_device() {
-	...
-	bnxt_re_update_en_info_rdev(rdev, en_info, adev);
-
-	rc =3D bnxt_re_dev_init(rdev, op_type);
-	if (rc)
-		goto re_dev_dealloc;
-	...
-re_dev_uninit:
-	bnxt_re_update_en_info_rdev(NULL, en_info, adev);
-	bnxt_re_dev_uninit(rdev, BNXT_RE_COMPLETE_REMOVE);
-re_dev_dealloc:
-	ib_dealloc_device(&rdev->ibdev);
-	...
-}
-
-bnxt_re_resume() ignores the error from bnxt_re_add_device(), reloads the
-dangling en_info->rdev, and passes &rdev->ibdev to ibdev_info() without
-rcu_read_lock().  Later, bnxt_re_remove() sees the stale non-NULL
-en_info->rdev and invokes bnxt_re_remove_device(), triggering a
-use-after-free and double ib_dealloc_device().  Clearing en_info->rdev on
-the bnxt_re_dev_init() failure path and checking bnxt_re_add_device()'s
-return value in bnxt_re_resume() would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229203229.9613=
-3-1-wang-p23@mails.tsinghua.edu.cn?part=3D1
