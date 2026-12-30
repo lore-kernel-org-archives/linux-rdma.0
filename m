@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798642410;
-	b=gBQJeooOC8mAaHp960Q0m0SfCxvImip4SyCTdyIesk7m/N0udLHRNMa/O2/r3enW2Hri
-	 LffbyF6COgD0QUvIDNJC3HqPEr9L/S4kUUYlmK3PrAleEzd1w8UbLlm4d9hmey+60ktPJ
-	 M5C4HklWiy9JitTyCXMnhCeXRdWSRhX7tOI+4cf8ohJsjZC1jhAYrw2zV/iNflLV8cE3V
-	 5bmx4KEWKFcY4HlzdnzHhZBB21cWrDZoLihF2BaNgg24oznV9IlYc/clmxGP/+XLA3poj
-	 CtCPV2gENIkvQxNHCevkM3hcLc1P8XFC7h/O1cGnheEfyKEqztaoE13N+GwIZQXfeFg==
+	t=1798642781;
+	b=5dUNaTwFWcflBjj+qVqLg4ikKWFUhpCJFt+3+TW3YzP5FmJXibgkpvOQCZhrR+6byShT
+	 LTl+yLOzj+AA+fVgZA7SLVfU1Vt39b8pUFMmu95pBeSSgLwPQvTlsGdjQsc32LxWQB+4F
+	 o+7JRsfGh/YpftwEflWYtlWHAHEB3vkZyQ8ijpTmMFOsH3xjeLN1lmtbBdvnXFR+RLgT7
+	 LzXu8bq01Kyzu8yJFneX1GUQax7OTbP719NjAcOUYrjM578Hgt5sCA+h2VJfaCfmgiA4e
+	 7UbsOfxM4eYKHNZf16g5wYmm3EifiPlCS5fsJQOt3GdnQkXpp2k2Sl7WeKyFsQEoVaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798642410;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:X-Launchpad-Message-Rationale:
-	 X-Launchpad-Message-For:X-Launchpad-Notification-Type:
-	 X-Launchpad-Archive:X-Launchpad-Build-State:To:From:Subject:
-	 Message-Id:Date:Reply-To:Sender:Errors-To:Precedence:X-Generated-By:
-	 X-Launchpad-Hash;
-	bh=xD6BW9Uo/F04mxHy8mYpY6diQ4pFESboQzoF2qBWAOg=;
-	b=Z0KKiVkvCm3epxanD/5kpsW/aIobfHmnfjmZYyWcUYlB1SGvekz/17La30pUYg8ASCqm
-	 fHb6U9K5Jw9fGTHfOVC5RXyiDOteYSG6K1CxmUOTiU7oALYX41VcFkpPlF8RPQcElP/65
-	 sdueumqS03SdmYZv0Jq0nKZEy1Ek5kMsXB80tA1c4kgv8UIxdTI23gMwJtVVAI0iCdeOr
-	 T63cxAvWndnN3JazAaffF1QsMhRk/QKo6ooBtmFY2idORIW+zOmGy5SE0xXD2D/YisHwX
-	 XJEOx8T9zOrt3S0H7Pn5dPi8ykAMNDPA3OiKDSThCP1g8UDMyidJdbvq+u2JRUJUbUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798642781;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=g2A+Wj8OTTn7HSkIu4OtBTS5f4TTp/SY09uNvZXb4QE=;
+	b=DXHFl9EMm9F74R8m9ZQFDjctkGTDxvGF+TaLIvYoI8Cy6pFALhFraRu2Lu3g2uEPLj38
+	 rg/kIknve67AJ/YZuSAF/KMJ/n4KoCYtLw+J1RYMKv0MDjRafDNfuDIRAy23fceRTCfPt
+	 J3qVKxI7C+ZS+xxTAKcKd7IHRjidc2NmqJkJnS4WtWRjNi27APWa/Pj5QtfDHBARfkTAA
+	 +dpLjv6vDVHut4beXiKbXJaDabMmvRU9oMnmq+x9/H3MucOunaFAuwKHudp6L96//KnlH
+	 n9WvZt0kkGfrf4gzBNbugWAFDj+F7E+T3LzZiThfUoZ0SsuBc4ezslauMsxbMjiSgyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=launchpad.net;
-	spf=pass smtp.mailfrom=launchpad.net;
-	dkim=pass header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=CEiqEvTg;
-	arc=none smtp.remote-ip=185.125.188.251
-Received: from smtp-relay-services-1.canonical.com (smtp-relay-services-1.canonical.com [185.125.188.251])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3sOCRWP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D254606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 14:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D254606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=launchpad.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=launchpad.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E741606A68B
+	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 14:59:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=CEiqEvTg
-Received: from juju-98d295-prod-launchpad-51.localdomain (unknown [10.131.215.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-services-1.canonical.com (Postfix) with ESMTPSA id E07D442550
-	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 14:53:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=launchpad.net;
-	s=20210803; t=1798642401;
-	bh=xD6BW9Uo/F04mxHy8mYpY6diQ4pFESboQzoF2qBWAOg=;
-	h=Content-Type:MIME-Version:To:From:Subject:Message-Id:Date:
-	 Reply-To;
-	b=CEiqEvTgi3gB8fHI/a6R75QZzcatox/D5SLEG3otGVbTKaFtJV6AAOmlL1PiAaEMz
-	 FlbiboNLQ8Wi01J1I0jcUKEFezBmXU8X+aXdtZcSB9jIBYtl2LpYJfVldEIz9GqYQu
-	 cFaVc3p6dwcZwg8TeBwo2YpLzFixZWitdXoA61Jp+tA8L6VkbR+Nsw8m6DlltWzIR8
-	 1tvHMbn3jpRSxitu4uOsE4C0lqZwiXM1TQIBRoViF7Lyw56hNOcC5F9DlvjwfhwRH4
-	 ssxDH+DFplz2iHVyobcsq7y+fw8eUK9rAjTzCQZLNm/AsYZePxBKnRYGjqLRDrQPrq
-	 A15WMtEUAngnw==
-Received: from [10.131.215.15] (localhost [127.0.0.1])
-	by juju-98d295-prod-launchpad-51.localdomain (Postfix) with ESMTP id BA182C909E
-	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 14:53:21 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3sOCRWP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28CD61F000E4;
+	Wed, 30 Dec 2026 14:59:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798642781;
+	bh=g2A+Wj8OTTn7HSkIu4OtBTS5f4TTp/SY09uNvZXb4QE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=J3sOCRWPJyyg69fALothhkCRRGlY5T/AnnXWv5NQBqmL1D4cNQEBKOLV3gikscuLx
+	 e5mRl6KdmfOdr/DHP7zdBCX+3HLo8aC42iTJirjm72kMfCGDKQ70DkqQWPHVEIOV7S
+	 EHW4qAsOEA1SVuZu+LqBfPtfPjQ0B3EFx7a4gGymBN8YrBAZTGKCwx3ExqpOUqyNNQ
+	 8pLCYwS0dajVabVlR2rFPw+mCmlbgjw9Q0rOKj8h4ollQNwzHWbFPHbjxSpn/35C3G
+	 EB5EdP17jRMJjnJW1yuEpdnGbVNatsdHuNddy7qxPRBLVa95ym1oHLxs2fa8F2Ot5N
+	 +LROFXD/f3UZg==
+Message-ID: <sashiko-outbox-292959@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma-next v2] RDMA/siw: Associate QP and CEP under the
+ QP state lock in siw_connect
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shahak Morag" <smorag@akamai.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261230-siw-cep-v2-1-71bd2b28c509@akamai.com>
+References: <20261230-siw-cep-v2-1-71bd2b28c509@akamai.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -66,36 +60,33 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Launchpad-Message-Rationale: Requester @linux-rdma
-X-Launchpad-Message-For: linux-rdma
-X-Launchpad-Notification-Type: recipe-build-status
-X-Launchpad-Archive: ~linux-rdma/ubuntu/rdma-core-daily
-X-Launchpad-Build-State: MANUALDEPWAIT
-To: Linux RDMA <linux-rdma@vger.kernel.org>
-From: noreply@launchpad.net
-Subject: [recipe build #4136024] of ~linux-rdma rdma-core-daily in xenial: Dependency wait
-Message-Id: <179864240174.1452980.366560541063629990.launchpad@juju-98d295-prod-launchpad-51>
-Date: Wed, 30 Dec 2026 14:53:21 -0000
-Reply-To: noreply@launchpad.net
-Sender: noreply@launchpad.net
-Errors-To: noreply@launchpad.net
-Precedence: bulk
-X-Generated-By: Launchpad (canonical.com); Revision="b2cb2934c99fe58e62017e9e65b9bb84cfe1d7d8"; Instance="launchpad-buildd-manager"
-X-Launchpad-Hash: f9999712c304139b4f966e037a7ba91e47c20a5e
+Date: Wed, 30 Dec 2026 14:59:40 +0000
 
- * State: Dependency wait
- * Recipe: linux-rdma/rdma-core-daily
- * Archive: ~linux-rdma/ubuntu/rdma-core-daily
- * Distroseries: xenial
- * Duration: 7 minutes
- * Build Log: https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-d=
-aily/+recipebuild/4136024/+files/buildlog.txt.gz
- * Upload Log:=20
- * Builder: https://launchpad.net/builders/lcy02-amd64-047
+> From: Arad Cohen <arcohen@akamai.com>
+>=20
+> siw_connect() sets qp->cep and drops it on its error path without
+> qp->state_lock, racing with modify_qp() to ERROR, so the cep reference
+> can be put twice.
+>=20
+> An unprivileged user who controls the TCP peer can hit this by resetting
+> the connection while another thread moves the QP to ERROR:
+>=20
+>   BUG: KASAN: slab-use-after-free in siw_cep_set_inuse+0x2a4/0x310
+>   Read of size 4 at addr ffff8880027c6028 by task kworker/u16:0/13
+>   CPU: 3 UID: 0 PID: 13 Comm: kworker/u16:0 Not tainted 7.4.0-next-202612=
+21 #3 PREEMPT(lazy)
+>   Workqueue: siw_cm_wq siw_cm_work_handler
+>   Call Trace:
+>    siw_cep_set_inuse+0x2a4/0x310
+> [ ... ]
+>=20
+> Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
+> Signed-off-by: Arad Cohen <arcohen@akamai.com>
+> Co-developed-by: Shahak Morag <smorag@akamai.com>
+> Signed-off-by: Shahak Morag <smorag@akamai.com>
+
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-daily/+recipebu=
-ild/4136024
-Your team Linux RDMA is the requester of the build.
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-siw-cep-v2=
+-1-71bd2b28c509@akamai.com?part=3D1
