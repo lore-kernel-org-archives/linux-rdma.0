@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637419;
-	b=Cv/e414XOtF28MFfXz7AFCyWCr/eWRKw399Jd/HDC1B5U8uoPW5cGHhVWCWUxnvnj/R/
-	 /wBSWsZvdHnRWACT39UD0YqMffHx/V7Qcvk2wTxnPLcbD54kCKuek2f07tR5HyaL8Xhil
-	 SbuS5qWJGAlkBWkith642oNx/fyOBufBNQdCIV04eWTD6uailoxTu+riXnzY6KbRtYBVk
-	 uke+xggzn1yhu6ySfdvFSYfhSvI33vd0b33U6zrysbNPMzYu2JgL2HpSk3JNz5tQoscqA
-	 GxTC+Ruml6tOOzTindQUSRMZF5eDorzZEU29G9GPLoQstWLs31RFwcp7rrA/4QkS1Kg==
+	t=1798638262;
+	b=UtICsDXeH9wZfmMdr5o9lC+PihgyYkctFhuXmBxIAm4w1YMRgp+4AdEZrrJwtDDvVkus
+	 K+6a0/vEYpPZpv64qiFvEpTRmv5ZFXD0nMFlrDZHbt+JcVYkuhsJfBScsenTrWvL+MuG2
+	 v0u5Qsq9qDl0aawrK0BkXeXaOZeh0hm7SY6YmZjH88+JIpR6I8kFdKdpwGvC1fmWxpVft
+	 Uu3eGvahxSlQdyOu7LbpcG/bDUI0lgtkkFaw0+7rhAL9nHfaVZOEyuifYGg61CpDmVi4o
+	 fENk6kGXUaMnl1AslxAGLKimrxI64B2auf2cL5z7OtD7cN56vgG1g8DXEmEAxkhpJ5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638262;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Nln0oKT8ZwzdLk72ZS8kRWsXizLREo1HYa1M8FR6AHg=;
-	b=0859z/oVbv4YaxC3KL3CJJa+HCv97LoXiEWcJq51JoWMyknBz6YEmFy/82mO6iTd/mih
-	 ZZyjCuPFTb1qTtva0f8XXeyeHyLFe9PcTa3tJ51bTsafmKJTRL2UNiJuQQcG7UK7El2Gz
-	 QRBE7bIcvQetzfiuY6WXk7VJmJ4gI4I9a1FzCmGW/rObk14L3OLQRDPTpIxuaVFxPz5La
-	 Y4CGKpXqbWRzhkiHbUj06nUqyfjNAaprleOalGfVEf+nwuelCPHWC+N39Hh+yRKZ5c6hZ
-	 T5G+dCGhdGTaNkL+8wgDMdMLBCpBVB7fr7/5FsGq2rT/zOgwtYUnxXbXXSEP2ocwipw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=p3hwX08eRNxhGlfN1dF+3V+YH/LFnvo/g46llNqPSik=;
+	b=4yQ4Io1BQYUWKI4yHkF/5SchNQRkGKe8y7RcnA8QMfZAT54FP/gM5qDJsfWZ4F+3JJR4
+	 QyKPhj+5IsSgI7VNL8pQWTrcQc8oQDxZAC8d+2+RGSxrb1npYoP6IvSyK3bfGSWhLXuGL
+	 kLvJjBKmOeDwH+AyqMCYN4pRxJkgzefczmt1O51q2t/vb6zioijRMyHwVSz8bZIOH6Gz+
+	 /GUrR9PtvqCGuHw7OBqZ8y40D+YrMSWYbu3zS3ZF6W5KrTBbEx81O3e90gOTvCXy+VpPw
+	 F/rk63zBojAa+an6zHsUKnJaNUl4y+/LZFw+b5BmLbUU42vrALbLZUloaI3m6RPeEbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Is7yBOdh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNYpDqXQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9DC606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 13:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D24606A31F
+	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 13:44:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Is7yBOdh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 690571F000DA;
-	Wed, 30 Dec 2026 13:30:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNYpDqXQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9C91F000D9;
+	Wed, 30 Dec 2026 13:44:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798637419;
-	bh=Nln0oKT8ZwzdLk72ZS8kRWsXizLREo1HYa1M8FR6AHg=;
+	s=k20260515; t=1798638262;
+	bh=p3hwX08eRNxhGlfN1dF+3V+YH/LFnvo/g46llNqPSik=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Is7yBOdhxUYceOBhMZ0qwL5XlZHOl2YA7PA/9zJe51yyeCK0d/szMhAdMThbxiwrJ
-	 MONG3Uk473nHUYf6ZEC6y4w52hmflofyMnvY6UbOYBo1HKYuhbz9UTqtaZ7cVCdJrM
-	 gHxPsx66byhM2RLpLttMWs1YWhYTGRLo+s7sE0qsSxLgk/0Aj8eQ6T8zNsaA7Hirlt
-	 6Inicr8Vuh2jNDAtgbx3+xQ7xf+gRp93VFIkrnHH1YYs4j89JFc0VK96+W3ITFVuHy
-	 H5S3jOD+e2H+F3U8yd/ZA6cT7vdok5q87wgkbfEV0p01IOS2rvTCPH17cF3nRjj9IX
-	 5uTVGNEe3TwjQ==
-Date: Wed, 30 Dec 2026 15:30:15 +0200
+	b=bNYpDqXQZvHG9KjkCDivKD+LXtf7w2G0RzmcE4Sa3Ls1CYEF7gbS6J3udTJhUizbK
+	 BnzV1TwkV1i351mqsKx3NVJvvWUCHdt00yJTqoigGF8vylfqoZmEZU0+48gwMFn4SH
+	 9IovsG08JXd1bJYle+TcdT47TqR7Gm7CNHS/RtJMZDo1pRJaatHcJFnfzqUoqT+SiG
+	 cn5+fqfxJIbQsPmD3ui5DafKU3sZ72XMatS3bsoZ28XwMh3BcLh/qzHg6Ui3wsE6Zn
+	 9PcSN21sl1DqbmhBMOf9oZvs6SOLpQ8hyVQwRwEcFFe+NY/hzcuWqmN1pNR4nz4TRx
+	 MRaE2bIuHS8/A==
+Date: Wed, 30 Dec 2026 15:44:18 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: Jacob Moroni <jmoroni@google.com>
-Cc: tatyana.e.nikolova@intel.com, jgg@ziepe.ca, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH rdma-next] RDMA/irdma: Remove 4G DMA segment boundary
-Message-ID: <20261230133015.GL20225@unreal>
-References: <20261229170456.303187-1-jmoroni@google.com>
+To: =?utf-8?B?6K+46JGb6I6r6b6Z?= <942vip@gmail.com>
+Cc: "yishaih@nvidia.com" <yishaih@nvidia.com>, linux-rdma@vger.kernel.org
+Subject: Re: [PATCH] RDMA/mlx4: Fix bonded RC QP port selection
+Message-ID: <20261230134418.GM20225@unreal>
+References: <CAJ-hSb+mC4LOtAiHhoNWdmbsacB-mvj_0s=UPLawXVgERRVKsg@mail.gmail.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -55,61 +56,40 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261229170456.303187-1-jmoroni@google.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJ-hSb+mC4LOtAiHhoNWdmbsacB-mvj_0s=UPLawXVgERRVKsg@mail.gmail.com>
 
-On Tue, Dec 29, 2026 at 05:04:56PM +0000, Jacob Moroni wrote:
-> The PCI core sets a default 4G DMA segment boundary for every device.
-> irdma sets the max segment size to UINT_MAX but leaves the boundary at
-> the 4G default, even though it does not require it.
+On Wed, Dec 30, 2026 at 02:32:03PM +0800, 诸葛莫龙 wrote:
+> From f83d6689f5e048a458f02c7f557d910056096483 Mon Sep 17 00:00:00 2001
+> From: Fu Haichuan <942vip@gmail.com>
+> Date: Wed, 30 Dec 2026 14:22:51 +0800
+> Subject: [PATCH] RDMA/mlx4: Fix bonded RC QP port selection
 > 
-> The issue is that behind a translating IOMMU, iommu_dma_map_sg() pads
-> segments so that none of them crosses a 4G aligned address. With
-> segments of almost 4G, the padded length may not fit in the 32 bit SG
-> length, in which case the mapping fails with -EINVAL since commit
-> 1c8f6308e557 ("iommu/dma: Catch scatterlist length overflows"). Before
-> that commit, the length wrapped silently.
+> Bonded QPs get a physical port in round-robin during RESET->INIT. The
+> address-vector setup then forces port_num to logical port 1 and passes it
+> to mlx4_set_path(), so the round-robin result is lost and all RC traffic
+> uses port 1.
 > 
-> As a result, MR registration can fail if the memory has large
-> physically contiguous ranges, such as adjacent 1G hugetlb pages. When
-> the padding does fit, it leaves a gap in the IOVA range, so
-> ib_umem_is_contiguous() returns false and the MR uses PBLEs when it
-> would otherwise not need any.
+> The same logical port is passed to rdma_cap_eth_ah(). A bonded device
+> reports only one port, so the check fails for a QP assigned to port 2.
+> The source MAC is not read, and the RC responder does not send packets
+> back on that port. UD was not affected because its path replaces the
+> source MAC later.
 > 
-> Fix this by setting the segment boundary mask to ULONG_MAX so that
-> the IOVA range is never padded.
+> Use the logical port only for the GID/L2 capability check, and pass the
+> selected physical port to mlx4_set_path().
 > 
-> Fixes: b48c24c2d710 ("RDMA/irdma: Implement device supported verb APIs")
-> Signed-off-by: Jacob Moroni <jmoroni@google.com>
+> Fixes: dbf727de7440 ("IB/core: Use GID table in AH creation and dmac
+> resolution")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Fu Haichuan <942vip@gmail.com>
 > ---
-> The mask is set on the PCI device shared with ice/idpf/i40e. They do
-> not map SG lists, so it only applies to them when a buffer is bounced
-> through swiotlb or with some arch specific IOMMUs. This could also be
-> set in those drivers at probe; it is done here next to the existing
-> max segment size setting so it only applies when RDMA is in use.
-> 
->  drivers/infiniband/hw/irdma/verbs.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-> index a306d178866c..09f90369b587 100644
-> --- a/drivers/infiniband/hw/irdma/verbs.c
-> +++ b/drivers/infiniband/hw/irdma/verbs.c
-> @@ -6067,6 +6067,7 @@ int irdma_ib_register_device(struct irdma_device *iwdev)
->  	if (ret)
->  		goto error;
->  	dma_set_max_seg_size(iwdev->rf->hw.device, UINT_MAX);
-> +	dma_set_seg_boundary(iwdev->rf->hw.device, ULONG_MAX);
+>  drivers/infiniband/hw/mlx4/qp.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 
-I think Sashiko is right, and these two lines should be set in their
-respective PCI driver.
+Please resend the patch using git send-email. It currently contains
+whitespace errors.
 
 Thanks
-
->  	ret = ib_register_device(&iwdev->ibdev, "irdma%d", iwdev->rf->hw.device);
->  	if (ret)
->  		goto error;
-> -- 
-> 2.98.0.rc2.307.g244b56dba8-goog
-> 
