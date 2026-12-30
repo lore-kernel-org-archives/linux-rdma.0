@@ -1,95 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798612339;
-	b=5SnVLP97IZv1ll6cDdqgt+TIYdhDFDpX6gMJNpvoL8m8/KmoL+EUBjmjIeS/AV0Gftfd
-	 DSoydeOcGbSJxkEvzQu7LvGmYAvZyX6JbssSAUimG5MPBAhKgwF48fqie0V5MbR+5Q8+r
-	 uFC+gpH+qQNQVulm4lJqOsHvTQwX/zJjioMkVVYFLkb5vSOniTBcM+aR1K04//PuS4+Wc
-	 wvDMSZRJw76OPZ4M2o976HTZ5nj5W90ofVNVhDWuK3AFDR3Vd4LMClg6fAMFLOBFnFlA9
-	 WY94RU8erxFqW39lQQjbgQNxI+iH+czq0SXTvZ33qVhv1qO1IbCgkAsM2UZwZPHnVjw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=GeBGwvgRldgbL79xTJK4e2INSrzFsotuPcRVHMNRMqw=;
-	b=Z2E5VsvNfvOwc8SzDJLaZ/Z4em4Xo5woBagjcOq9mTwjpq9gZd01B4vcgWKIUBLJEtef
-	 K0uj1KpeHplfjFwyaU6LuGoDOcCOjnBOXQLjScNr4149Pph55RADRxg5Afau8c1+wDbXj
-	 OoKkmhSQSx2uf9nR2PyHJrJn6+fwyCTmSisaKlqt5ZcPHsgZshsDqw7groJIJZxdg45vK
-	 b3QXwCRV6N5sD57pUF9mz1N48lpA9zOmNIYnk/LOspgV3QFpK6c+84lO1MgIqYJYyIUN5
-	 BWdBWC1JEfuLOON12Qf5VYGYVdNNuSyucNBb6krphEvDLM8wexhmhE9fmB+Qx4W5dyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKF6RgHv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798613917;
+	b=KzV8d/JGh6Ne/4HIrKFGBsIgBB3vdd4yFep8iv8yyAHWIkTpErqdZZE2IuMOqEYRCCrx
+	 alrgETWOPMN/vf2QYJgrThiYZ7jJeD36JMxJN+Ces1/ab36irR7B69zA+j8wOvu7r98Rn
+	 dHiRqfBrcW14DtFy44IxJJZrPk60LPyJtjoiYuMYqNtqmK1+USJ0HsxM6KgVfu3ZAmjqc
+	 oN2Mx6r92lcMo+BCElO1NJ0BGbQfmY3jSgztgMHJ1uGmGmxyR4jwQ3o6FhmztxB9lVDh7
+	 AGlCOgn1UfwA/Fn6iM4Ivu3+lOJREk4Fhlu5eA6+W8j3gWn7/cpMLC190AFcXbaEL7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613917;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:X-OQ-MSGID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=k/Wvtbws5MXTwvZ+VfsVrM6aJGI0rOqv+rpDxOsXJuU=;
+	b=y0NT9Q1z74idsR5lL/75SHDu+l/oljoS5LWkEY4jDHg0BZBJCOnnlNIyuKqmovTpEtsV
+	 OunE2aTk4swrxNbrZhvwUujJx6odaopQNgvQixAimjGc347szsl6Jm+RXE5thrLgCSMgM
+	 dOquUfGyDy59uFCd8P2t22kiO4JqDA4STYn+Ye0jt3YyoqCX9zJ2po3jD/0JAOxEAwlj+
+	 /QX4QTl3wYyZpwgtGwqL7XMBLb/AC7VFJwV9qWDyfuOkiQel7vLGX4j61of9ihA4TJ7ln
+	 BJyOBRbN3nn3Uahogee8rxuJPx9naRd6aWQ2V9G/tIKNb4N0kHGhjnhm4t30PSdg9nQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MwYWUl87;
+	arc=none smtp.remote-ip=162.62.57.137
+Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B35606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 06:32:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B35606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D34D606A31F
+	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 06:58:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D34D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKF6RgHv
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38ab8092b33so10589515eec.1
-        for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 22:32:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798612338; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XPWut4rpLOWIVjs4oWnLPAyJI7hg/mg/dgHiaBTusvk8Ph+eF3QHxpxV+soji/pYIj
-         kQ8+NLVtwCRJM2EiFEZ26tjdl46qI1tWAKVCOCIv1u/VjdieA/JNgpachjEiYvnryvRN
-         VEQfwGKEux/0wHK2DxpEydOvfg5ej8+tYNM8cV9+/i+nhGHzBnG/xwl+GLbGtXhcOV74
-         oDdpWfZmncNu5jKUNzXLCkYRhD3Zv4k516mFh80rju12KQ2AZVKMRhkR1h39atqCNuvs
-         VPnIvZ6ETLoqIrGVMQxaBBt4FO/fRXsiXQq+4gBZLBPXJhT/HiqTQ24uTBqUZwPLkJs4
-         6ocg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=GeBGwvgRldgbL79xTJK4e2INSrzFsotuPcRVHMNRMqw=;
-        fh=4rpx0+McjirK33jNDDov4BAb7xXN2n1URMn6rAhqomM=;
-        b=r3uBd+CB0n+WlPtMwGTMKyK8M8LNeIzMKwS8Ci3dqDqNE7LyFzGsO/ZaXdTy1/99To
-         t4eUaZoNrmltcEFvzadquDmxi82e+ejn4OBB0C1ovBJ6fX4ynzjHSEpud7ylKxbn1WV6
-         9fnToR5VkJqxyrKgT3Xu3LVHIq2ZP83tVkcGeQLSYGCHTl/wp3o8rcwceMjOI4vSb0Co
-         XH54lmC6xC2QkmEZ6gscgTqOaWfMyiYdolG2VFOCHequonJSmGsn2V/j8ZjOIbJixssZ
-         UeQdPByWd83bCNv8t6zo24vlyNAKNOgmjDUFOJl3yLbT2ruAz6AUN8yk76WCYS5hZ945
-         v2uQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798612338; x=1799217138; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GeBGwvgRldgbL79xTJK4e2INSrzFsotuPcRVHMNRMqw=;
-        b=LKF6RgHvEmowT3yObcM4HiA14L+nQY773j/EkrU89iavBohcTu1vIrxVJb8nT6QahA
-         PieVNLz9TfoBRKubmiV2QaemxyjOtKR+bowjlfpO0q4UMP3EypPRbwDJDBRWQOHmvhui
-         BV8frrvuyruc0G6/scSp0C28SnU3Yj8EBBeQmyj3XbQgFlOAmdk6Xaub7KgwG6+iQrVX
-         YYLdjRvYkOsol0I3WmKF1LV4NjPcl0mboT6mnOjcOA+OeDzF4JJHNFvNZnupEf3akvKL
-         MUgIrA8b5CkP1/I48M4L4Rjinxs5dbDsFdplnTFnxXGvKPWzzxMiOvjFLSy0Ybmbvmk8
-         PdxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798612338; x=1799217138;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=GeBGwvgRldgbL79xTJK4e2INSrzFsotuPcRVHMNRMqw=;
-        b=L2WIFNeaSrocTn2ZdTUepgt9rpBLP4WPYFi8zgi7y50jk3OIMERRS58mq4SQa5NbQ6
-         S15ldAoboHDFDUZRO/qLMsx59RVlsG63hJq2CXGeqP8of5o4aMlaTcmkZYwo2w389AxH
-         DoPru8FiX1FCUq8ZjRLbkioSU1CGMiT2eMxw2fAyDI2oFiP7OSiirmOXhops5brrmYZe
-         YKBPuhvj3ADDVRrpiQUUTZzL5vbUmilzo+/m1glYW64tGCjpQar/i1aecaQz/AIdMe3R
-         mX2r0Cyip9iuLoSGrwPduEdLsj2lKJ6drLPRJfEDhwLiNRqbKYgti+gwLsTpg7uSwNxE
-         dwnA==
-X-Gm-Message-State: AB4q+uGztCIGj+HNMlKzLFW0q6mPs4HeoQhJ081LMGjaZO08TYHT0KjA
-	svp5moUl7h7Zd6EtMw0nztrjB2JmRFLtuy+XQhs1RXKWAcaWhGtGAfjULE0fRkQ20snaa63HT7z
-	3PwRNd0NokLpUSosgwMK6SVWM90UIcsbfldCTn2KGDQ==
-X-Gm-Gg: AZFdTZd+vQVVf0ToNql3wJv3FQebc/kLyKwrPzt+AmbeDnTD4sMUiPxRpgKSDejSLLW
-	GYGV6tMmAAcWfdYxighG9dSv2qISFFhg95chHEvpMcYmfDV9VxdyaKt6zQuN2Umkv84591WWkEa
-	sfcfEexkJYcjBJQFQeDLMqZiAyOsvw38n4incMAS6cYNIWfCUMOyGUfVCzWjgIlvPCa/QeiGthc
-	igjWwpmYd1k38yoYON+v+X67vs9a6Ak7l7LAbewCqgH9Hw4DcEyQYk4jOa+YrsFnXwWwHV2v0KF
-	egoQFNqel51B0yHJqJ/HRtMiYTGq/eObN88t5PCMPqCvbViLmb63C+OY9uMH+hyRTXANyNu3lZ0
-	fvI2mXJS9OAt+0cbvic9kFUJ2f8AT7SP052szuIlFKrmutYMSaDmfr1ROjg==
-X-Received: by 2002:a05:7300:2149:b0:386:b070:6f1c with SMTP id
- 5a478bee46e88-38b278e4026mr41098442eec.21.1798612337625; Tue, 29 Dec 2026
- 22:32:17 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MwYWUl87
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798613906; bh=k/Wvtbws5MXTwvZ+VfsVrM6aJGI0rOqv+rpDxOsXJuU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=MwYWUl87Ed7l4fd7xy4x7V/o9yY2s8MbVyZ7f2UROoDFEbjTx0PY/UkfLCx7y+7Bt
+	 6DU4gpqZiGHszQPd/szoJOMlRriacYjLwv8AivsaTjxKBklNH6pt0EiEOGENSpPbOL
+	 TRgkhRjjx7U/0FofkVnlEGbIH969FYdsWiOsm5Es=
+Received: from martis.localdomain ([110.178.14.218])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id E8318872; Wed, 30 Dec 2026 14:58:03 +0800
+X-QQ-mid: xmsmtpt1798613898tysekfnyo
+Message-ID: <tencent_38F3EF6FC516A5B43B7E31196971C4A31305@qq.com>
+X-QQ-XMAILINFO: OCFp/INjZHGKnyqDB4VkEp8P9VYQKFWexCylA+Go281EYLIl2Ppbz9OqTv41N1
+	 DDMnf10MceWy7c3gd3qpAvSovhSXQp2QeHqONZvatId2BPkqdIEXoq3nkPRRXJHIohqjZBd2AdWq
+	 0EM7BOVZXN5BBJu650KzDWJQaRxepNqN6yBjYAidWdWIlCCqqZoKZ7UDQSJ01V/aHZwrz2GpYVxP
+	 uHUH3DPiObO01NZ+F0ULPKqJC0d93PT7AmGsCqj4L94xY0SGj4CpQvczcbkl8e3qJyVEkPSvi1G3
+	 avg3sgWkAXy5cTHpFcbUgxk0x7711JE4EPtdef4kHExyY6vbLB1IapagMbndhJit/cfX2/iYXl7z
+	 BcqEtaxvsy//fLgwB6y8p+qUxSMh+qJ0im1YOSvJybS9Go6HcabNJHVPbS6YjvSGmL3PeuO0zkMj
+	 FNErCx41oNLejuME9RkiDD0Jsq0e4BjqI/Ot/b56MB4kxZ+/PEaJN+mJhjoTYzeP0m/O3uYRS7HJ
+	 18i++wsKWxjAWp6Gx3g8XxDA+5AuegSfQPoylnuZjaB5jNETspPUdhJOhB95L3YfwUE/qW7z62Cn
+	 CuWI8G/c/wEeLsVSlJB4e/4OBEqSwAklBRaH+UKULNJj7fW7dms+2gTzvrQv8Vb4/A+yCFXWrgSV
+	 BXOBfvEAiUTKSxz9nEyXBzK6tPCaGwkdcKUI2/YWkk98t2x28wKctc2xo+e+ywHQsUfeeWP1syqH
+	 zU1QSS9z5fSGvsT+sthX2TOgxZ+rqPQl/mAgZ+mdFhDmHeoSQqg1Dw/Tei2+NqwpBnja4BsX1na+
+	 /Od7AfGU+FXqrKhxBDBTw4GVJ5uotis1uO7Ih517Xb9xn2nRuPzoX88433m1Gexpey3jCGNsEPS4
+	 XdezGjJXe8/c/q/hYCUQ/PMFoY6UXDzm+1INCEKIgnstuxlEPMSs72q6hR6egxHMPHGkzcxjWVlU
+	 yoabtVcICNWOw5jo49uCYsONwbTGUXxnziBlLSkjB9LkC/1byo9RbJgS3R4jdvNJhgmFXdNhF82C
+	 MUpWR4ZGqTwJxPQ+0xkcyN8nC1XUUGWCCXipjybd7CIK6pElqDwZleL83wK7CFd18lWsGgJg==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Haoxiang Lin <1328216639@qq.com>
+To: Zhu Yanjun <yanjun.zhu@linux.dev>, linux-rdma@vger.kernel.org, Zhu Yanjun <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Shirong Qu <qc_n3ep@outlook.com>
+Subject: Re: [PATCH rdma-rc v3] RDMA/rxe: check ndev->addr_len before dev_mc_add/del
+In-Reply-To: <0fbb86c1-d4fc-4cee-beae-0b6072b79831@linux.dev>
+References: <tencent_13872C527ABC63B2FD0DD9DE949EC7C7240A@qq.com> <0fbb86c1-d4fc-4cee-beae-0b6072b79831@linux.dev>
+Date: Wed, 30 Dec 2026 01:58:20 -0500
+X-OQ-MSGID: <179861390018.43783.5162950509367495770@qq.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -99,63 +76,45 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?6K+46JGb6I6r6b6Z?= <942vip@gmail.com>
-Date: Wed, 30 Dec 2026 14:32:03 +0800
-X-Gm-Features: Aa3M54p1SeXoyA_0eyD-s7Vm8NEmfxvNaGtWF8RrKFb0htzJVNyIttFeTlWYJn8
-Message-ID: <CAJ-hSb+mC4LOtAiHhoNWdmbsacB-mvj_0s=UPLawXVgERRVKsg@mail.gmail.com>
-Subject: [PATCH] RDMA/mlx4: Fix bonded RC QP port selection
-To: "yishaih@nvidia.com" <yishaih@nvidia.com>
-Cc: linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From f83d6689f5e048a458f02c7f557d910056096483 Mon Sep 17 00:00:00 2001
-From: Fu Haichuan <942vip@gmail.com>
-Date: Wed, 30 Dec 2026 14:22:51 +0800
-Subject: [PATCH] RDMA/mlx4: Fix bonded RC QP port selection
+Hi Yanjun,
 
-Bonded QPs get a physical port in round-robin during RESET->INIT. The
-address-vector setup then forces port_num to logical port 1 and passes it
-to mlx4_set_path(), so the round-robin result is lost and all RC traffic
-uses port 1.
+Thanks for the review.
 
-The same logical port is passed to rdma_cap_eth_ah(). A bonded device
-reports only one port, so the check fails for a QP assigned to port 2.
-The source MAC is not read, and the RC responder does not send packets
-back on that port. UD was not affected because its path replaces the
-source MAC later.
+To clarify, this patch is not trying to add or promote RXE support over
+non-Ethernet devices. The motivation is purely defensive: rxe_newlink()
+currently only rejects VLAN devices (is_vlan_dev(ndev)) and does not
+check ndev->type or ndev->addr_len, so binding RXE to a non-Ethernet
+device with addr_len > ETH_ALEN succeeds today and triggers a kernel
+stack out-of-bounds read in rxe_mcast_add()/rxe_mcast_del().
 
-Use the logical port only for the GID/L2 capability check, and pass the
-selected physical port to mlx4_set_path().
+Concrete example we tested in a VM:
 
-Fixes: dbf727de7440 ("IB/core: Use GID table in AH creation and dmac
-resolution")
-Cc: stable@vger.kernel.org
-Signed-off-by: Fu Haichuan <942vip@gmail.com>
----
- drivers/infiniband/hw/mlx4/qp.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+1. Device name and type:
+   ip6tnl0, an IPv6 tunnel device (type ARPHRD_TUNNEL6, addr_len == 16).
 
-diff --git a/drivers/infiniband/hw/mlx4/qp.c b/drivers/infiniband/hw/mlx4/qp.c
-index ebc0985..f96c9c2 100644
---- a/drivers/infiniband/hw/mlx4/qp.c
-+++ b/drivers/infiniband/hw/mlx4/qp.c
-@@ -2271,12 +2271,13 @@ static int __mlx4_ib_modify_qp(void *src, enum
-mlx4_ib_source_type src_type,
-  }
+2. Binding steps:
+   modprobe ip6_tunnel rdma_rxe
+   rdma link add rxe0 type rxe netdev ip6tnl0
+   After that, calling ATTACH_MCAST via uverbs reaches rxe_mcast_add()
+   -> dev_mc_add(ndev, ll_addr), which reads 16 bytes from the 6-byte
+   stack buffer ll_addr[ETH_ALEN] and exposes the 10 extra stack bytes
+   in /proc/net/dev_mcast.
 
-  if (attr_mask & IB_QP_AV) {
-- u8 port_num = mlx4_is_bonded(dev->dev) ? 1 :
-- attr_mask & IB_QP_PORT ? attr->port_num : qp->port;
-+ /* Keep the physical port selected for a bonded QP in RESET->INIT. */
-+ u8 port_num = attr_mask & IB_QP_PORT ? attr->port_num : qp->port;
-+ u8 ah_port = mlx4_is_bonded(dev->dev) ? 1 : port_num;
-  u16 vlan = 0xffff;
-  u8 smac[ETH_ALEN];
-  int is_eth =
-- rdma_cap_eth_ah(&dev->ib_dev, port_num) &&
-+ rdma_cap_eth_ah(&dev->ib_dev, ah_port) &&
-  rdma_ah_get_ah_flags(&attr->ah_attr) & IB_AH_GRH;
+3. Use case:
+   There is no intended production use case for RXE over ip6tnl0.
+   Because rxe_newlink() allows binding to any non-VLAN net_device (and
+   rxe_init_device_param() even clamps addr_len with min_t(..., ETH_ALEN)),
+   a privileged user or misconfiguration can create this link today, and
+   tun/tap devices can also change link type via TUNSETLINK.
 
-  if (is_eth) {
--- 
-2.35.1.windows.2
+Would you and the other RDMA maintainers prefer rejecting non-Ethernet
+devices (or ndev->addr_len != ETH_ALEN) up front in rxe_newlink()
+instead of returning -EOPNOTSUPP in rxe_mcast_add()/rxe_mcast_del()? If
+so, I am happy to update the patch in v4.
+
+Best regards,
+Haoxiang Lin
+
