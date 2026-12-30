@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627517;
-	b=FSydKa9dP7Q0v3PMvin4GbeU1a9z6KRIwrZiUU+Glm0qMVj6D6IqWuJmpBVm5zRxHGiD
-	 q11OeQ5jfKVD6hiG5+FxVW8AzeB2WaigiEXYUO59hw3Ho7wWtATB8FaAMEuDwDRe9uY2e
-	 VZPdDUWsDHWCTE01q+WuKxyfrq1KctU/9xzvMdW6Jr04m0hd2HJ2g1i+itNjmrnnSikU7
-	 KQIPH4bwfG+Vb/llEekate4HdwxRX6yO9s3wnUB2kYIezjIJaMLVpZWguovLH7VJSc/hq
-	 bXibVT3fQZgkIdlHfmflEgFVaUHdAre9QZo8HackbDHZQ39PGgMTOuwe03Lrt8mkryw==
+	t=1798633558;
+	b=Ig36HcE6uQ+cn1krk8GugDELrtk+edbkZd8KzRuFu4OoAabH+iqP+O8jApkcGJKmFB2t
+	 Ews9JHbYRwdQkncWT4qOhfIt/RDA66pwypZwg7BYQnhfsXuQsMQfdfLIXOF/j1ro4df06
+	 bwlUa9jK8b6CoU+KN67x6TYiMYYSVeNXC4xcbL9XtCOQLH2Hs+qjCsAl/H1YMcmdDGE1V
+	 u4Ws4ajgV2TSY02UxrNtkFqgqZf6zgdRsoIE41VHhfZq6JDkK6EWPhhLIGk/eNou1sabj
+	 Uk8q94I4cwPCcRXHZITKpU7VB9lW+Nkszkz6yYqtfVXEzTYw4zUgKjHHw1a5Pfm9Sag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798633558;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=YtgbsKpqVuQYPMvHEoG1bU9KuuNSPeVXwcygGBHGXI8=;
-	b=nlwEzlyH/Jsn4g/jxOXgCesghDQ8tw9FOIfKS5Oc6Lldn5dM2DewuxVt/xW3xAClpt2r
-	 fZBjSWHjjiFwdmGWoUN6TLHYxRGxqN+5ylnf37OsLBGRb7bP3QHJbP/DJfrsz5tG0cpzm
-	 uVcPLvsESigae6oqvtr4L5AWadX3Vd2O/ol3mtRzWCRKwA9U8SjQ0D6fhXK4t1IeV66ZA
-	 tZV//KZ7M8ZB8F0iWaKGkzxbPr4pqT6/RNNsHTHS4+etm37Lo11xRJhyy8l4kBoMK4drM
-	 NvbVBTnfVQ7QTin81cGWp8akz839UGlODrIADmCwUINFfCG1VpMH4sZE++lGEdUmUMg==
+	bh=xNbK5bXzHWpj5oqA7VkCF5JF/thWWEEEnjKwWLXR7cM=;
+	b=Ld9cCFZLc1vdAe6GK5c2M45MI9deNIM+F3s0m3OayIpb4AM0ftCR9JRavSErRYFuH6xy
+	 jXFbQvhnFrDsgp4RdDqoBp2S6Bfn5T5CU1r+jgTSQbbSRgbeIed0DEyXjCm12uxLo8Zig
+	 +MWrmNrb2Zu3t6D6vcEfUkO6Ue3l337liSptQYjyJ01obj9yQ6C8KloXiiLDaRIpK0Oy8
+	 3He9sva47//oVgR+a7ads4zFh7NRkmGHpjfg/JrN71kdqo0O6tTuEzHV+AYVuRVgZldGj
+	 SDA6Orc4tTO/rBWzFNhzV1VhjSRvW80XLO+WNPDUDlAwix2D5eFrbz5jChQJ4RiGDrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUDrl9rU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwQ1kUaQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAA3606A31F;
-	Wed, 30 Dec 2026 10:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54408606A31F;
+	Wed, 30 Dec 2026 12:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUDrl9rU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776921F000D9;
-	Wed, 30 Dec 2026 10:45:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwQ1kUaQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F5F1F000DA;
+	Wed, 30 Dec 2026 12:25:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798627517;
-	bh=YtgbsKpqVuQYPMvHEoG1bU9KuuNSPeVXwcygGBHGXI8=;
+	s=k20260515; t=1798633557;
+	bh=xNbK5bXzHWpj5oqA7VkCF5JF/thWWEEEnjKwWLXR7cM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eUDrl9rUtaO2ce/gnFD4xnD803y+S/sCxArCLYuCFj3l8ljVI04eOlcjVxaKHIuSp
-	 puTBLPJsIFWNZW7XrttmxZYyYBN/JAyL9jacxcC2mcpgv4CBHme+GZ5w1Z4vOqcwCz
-	 gJEEYsV70UGWbNphrqPq23J+wExCTbEJJWXuti6bYZoUzfM7h8DXXsSyCW2QaPeuUb
-	 sE138z8BZMidamvCPZKJHuQzi1hcFfKhXsRObOLx7yoDLN1uBNGkuXhbJ06Ar2KgAM
-	 69pGWxeEomwpt5suL81Krth9qUpPukB6NHDHcvjYytX47LuqqsirznYW4YuYroBKA2
-	 mAvvP4mdbDz0g==
-Subject: Re: [PATCH net v8] net/rds: fix FRMR use-after-free of the QP and
- cm_id at shutdown
+	b=NwQ1kUaQWot29sBqiDrijhgnOWuW0kkY/z6U94N6MfCK6CFANBRcfQdgh/5OkX72Q
+	 VZjirAIAOsc1IwXC9ybnvWoVFv1eJRblHdx4i9lX7V3MMuk2hHB/ljt8+ZzdK916aB
+	 AQwOKw/fTfRq6zcL8LKlAG9ituzxr/qfKYACON9m9bo9tqya6BAcZNI6WykuKu5Ssd
+	 KRT+kxActJqKfx0S96/Vcg18ZgzQesfW7s4TdTowAaBEi4PrHOitSVkcRZHLtdIVso
+	 Uf9R/7vhnezY6ADT6zcazd6WT0y3HmuqFjDru5is8cjSkX7r47h+aPZVMPUwazF64H
+	 5qnp1FSkN+71g==
+Subject: Re: [PATCH net] rds: isolate congestion maps by network namespace
 From: netdev-bot+sashiko@kernel.org
-To: piyus@presceralabs.ai
-Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, horms@kernel.org,
- rds-devel@oss.oracle.com, ssantosh@kernel.org, avinash.repaka@oracle.com,
- linux-kernel@vger.kernel.org, kapil@presceralabs.ai, jgg@ziepe.ca,
- leon@kernel.org
-Date: Wed, 30 Dec 2026 10:45:16 +0000
-Message-ID: <179862751600.2435140.8330464954045577703@kernel.org>
-In-Reply-To: <20261228074504.3189928-1-piyus@presceralabs.ai>
-References: <20261228074504.3189928-1-piyus@presceralabs.ai>
-X-sashiko-severity: Critical
+To: lee@jaeyeong.cc
+Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ rds-devel@oss.oracle.com, achender@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org
+Date: Wed, 30 Dec 2026 12:25:56 +0000
+Message-ID: <179863355682.2435140.9090515858752534463@kernel.org>
+In-Reply-To: <20261227.bug107.ce099c3dc12d3d25@jaeyeong.cc>
+References: <20261227.bug107.ce099c3dc12d3d25@jaeyeong.cc>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -67,10 +64,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 1 · High: 3 (3) · Medium: 1 (1) · Low: 0
+Critical: 0 · High: 0 · Medium: 1 (6) · Low: 3 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,451 +75,356 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-New issues:
-- [High] The new wait for cp_rdma_map_pending in
-  rds_ib_conn_path_shutdown() (net/rds/ib_cm.c:1145-1150) runs before…
-
-Unanswered issues:
-- [Critical] rds_ib_mr_cqe_handler() (net/rds/ib_frmr.c:353-386) keeps
-  reading and writing the MR after rds_transition_frwr_state() has moved…
-- [High] A fast-registration work request that is flushed because the QP
-  is in the error state is reported to the caller as a successful…
-- [High] rds_ib_conn_path_shutdown() (net/rds/ib_cm.c:1155-1171) flushes
-  the MR pools once and then loops without limit until…
-- [Medium] The new unbounded wait for cp_rdma_map_pending in
-  rds_ib_conn_path_shutdown() (net/rds/ib_cm.c:1145-1150), and the…
+- [Medium] The patch scopes only one of the two congestion-notification
+  mechanisms to the network namespace.
+- [Low] The commit has no Signed-off-by tag.
+- [Low] The commit message says the issue 'was found with static
+  analysis' but does not say whether the bug was reproduced or whether…
+- [Low] The comment above rds_cong_lock in net/rds/cong.c says the lock
+  is 'only used' on connection buildup and on map changes.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  rds_ib_conn_info_visitor() and rds6_ib_conn_info_visitor()…
-- [High] This problem wasn't introduced by this patch, but
-  rds_ib_free_mr() (net/rds/ib_rdma.c:548-550) and rds_ib_free_frmr()…
-- [High] This problem wasn't introduced by this patch, but if
-  IB_WR_LOCAL_INV is flushed or fails to post, the MR is marked…
-- [Medium] This problem wasn't introduced by this patch, but every
-  successful ODP mapping leaks a reference on struct rds_ib_device.
+- [Medium] This problem wasn't introduced by this patch, but for loopback
+  connections between two different non-127/8 local addresses,…
+- [Medium] This problem wasn't introduced by this patch, but congestion
+  maps within one namespace are still keyed by address alone, so the…
+- [Medium] This problem wasn't introduced by this patch, but
+  rds_cong_remove_socket() is also called from…
+- [Medium] This problem wasn't introduced by this patch, but the UAPI
+  header documents RDS_CONG_MONITOR as taking a 64-bit port mask, while…
+- [Medium] This problem wasn't introduced by this patch, but RDS-TCP
+  reports every port group as uncongested on every bitmap update.
+- [Medium] This problem wasn't introduced by this patch, but the
+  RDS_CONG_MONITOR option changes the enable flag, the monitor-list…
+- [Low] This problem wasn't introduced by this patch, but rs_cong_notify
+  is modified under rs_lock and read without it.
 
 --
 
-net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
+rds: isolate congestion maps by network namespace
 
-This commit makes rds_ib_conn_path_shutdown() wait for in-flight RDMA map
-requests, counted in cp_rdma_map_pending, before it frees the QP and cm_id.
-It also makes rds_ib_post_inv() check that the MR is in use before it reads
-the cm_id, and holds an extra i_fastreg_inuse_count across ib_post_send().
-rds_transition_frwr_state() now reads the MR's connection before the state
-change.
+This commit moves the RDS congestion maps from one global tree into a
+per-namespace tree, and limits explicit congestion-monitor notifications to
+sockets in the map's namespace. Maps become refcounted, with references held
+by the namespace tree and by each connection until its final free. The
+namespace's references are dropped from a new pernet exit callback.
 
-Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
+> This issue was found with static analysis.
 
-> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> index a580a8c667ca8..b1fe463c5f760 100644
-> --- a/net/rds/ib_cm.c
-> +++ b/net/rds/ib_cm.c
-> @@ -1132,6 +1132,23 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
->  				ic->i_cm_id, err);
->  		}
+[Severity: Low]
+This isn't a bug, but could the commit message say whether the problem was
+reproduced, and whether the fix was built and run?
+
+The patch moves congestion maps from module lifetime to refcounted
+per-namespace lifetime. It touches the connection creation failure paths, the
+final connection free, socket close and netns teardown.
+
+The note below the --- line says LLM assistance was used.
+Documentation/process/coding-assistants.rst asks for an explicit statement if
+the fix could not be built or tested, or if no reproducer could be produced.
+Documentation/process/generated-content.rst also suggests describing how the
+submission was tested.
+
+> Fixes: d5a8ac28a7ff ("RDS-TCP: Make RDS-TCP work correctly when it is set up in a netns other than init_net")
+
+[Severity: Low]
+Is a Signed-off-by tag missing here? The Fixes: line is the only tag in the
+commit message.
+
+Documentation/process/coding-assistants.rst makes the human submitter
+responsible for adding their own Signed-off-by to certify the DCO, so this
+looks like it needs a resend with the tag added.
+
+> diff --git a/net/rds/cong.c b/net/rds/cong.c
+> index f7634ce3ffc10..ae3f0ff0786f3 100644
+> --- a/net/rds/cong.c
+> +++ b/net/rds/cong.c
+
+[ ... ]
+
+> @@ -99,12 +100,31 @@ static DEFINE_RWLOCK(rds_cong_monitor_lock);
+>   *  lock masks interrupts.
+>   */
+>  static DEFINE_SPINLOCK(rds_cong_lock);
+> -static struct rb_root rds_cong_tree = RB_ROOT;
+> +struct rds_cong_net {
+> +	struct rb_root tree;
+> +	bool exiting;
+> +};
+
+[Severity: Low]
+This isn't a bug, but should the comment above rds_cong_lock in
+net/rds/cong.c be updated for the new role of the lock? It still reads:
+
+ * global to simplify the locking.  It's only used in the following
+ * circumstances:
+ *
+ *  - on connection buildup to associate a conn with its maps
+ *  - on map changes to inform conns of a new map to send
+
+The lock now also protects each namespace's tree and exiting flag in
+rds_cong_net_exit(). It makes the lookup plus reference acquisition in
+rds_cong_from_addr() and rds_cong_remove_socket() atomic against that
+teardown.
+
+Could struct rds_cong_net also note that its fields are protected by
+rds_cong_lock?
+
+[ ... ]
+
+> @@ -203,13 +223,32 @@ void rds_cong_remove_conn(struct rds_connection *conn)
+
+[ ... ]
+
+>  int rds_cong_get_maps(struct rds_connection *conn)
+>  {
+> -	conn->c_lcong = rds_cong_from_addr(&conn->c_laddr);
+> -	conn->c_fcong = rds_cong_from_addr(&conn->c_faddr);
+> +	int ret;
 >  
-> +		/* The path is not up now, so no new RDMA map request will
-> +		 * use the QP.  Wait for the ones still using it; see
-> +		 * __rds_rdma_map().  Wait only after rdma_disconnect(): it
-> +		 * moves the QP to the error state, so their work requests
-> +		 * complete even if the send queue was stuck.  They complete
+> -	if (!(conn->c_lcong && conn->c_fcong))
+> -		return -ENOMEM;
+> +	conn->c_lcong = rds_cong_from_addr(rds_conn_net(conn), &conn->c_laddr);
 
 [Severity: Medium]
-Is it safe to assume here that rdma_disconnect() always moves the QP to the
-error state?
+This is a pre-existing issue, but does the loopback receive path record
+congestion in the wrong one of these two maps?
 
-In drivers/infiniband/core/cma.c, rdma_disconnect() returns early if that
-transition fails:
+This concerns a loopback connection between two different local addresses that
+are outside 127/8 and are not ::1. rds_loop_xmit() in net/rds/loop.c hands
+the sending connection to the receive path, with c_faddr as the destination:
 
-	ret = cma_modify_qp_err(id_priv);
-	if (ret)
-		goto out;
+	rds_recv_incoming(conn, &conn->c_laddr, &conn->c_faddr, &rm->m_inc,
+			  GFP_KERNEL);
 
-rds_ib_conn_path_shutdown() in net/rds/ib_cm.c only logs the error with
-rdsdebug() and carries on. One way to get there is __mlx5_ib_modify_qp(),
-which returns -ENOMEM if its kzalloc() of qpc fails, before the state change
-is issued to the hardware.
+The receiving socket is therefore the one bound to c_faddr, but
+rds_recv_incoming() in net/rds/recv.c charges the message to c_lcong, the map
+for the sender's address:
 
-If an IB_WR_REG_MR is queued behind a stalled send at that point, nothing
-guarantees that it completes. rds_ib_cm_fill_conn_param() sets
-rnr_retry_count to 7, so RNR retries are unlimited.
+	rds_recv_rcvbuf_delta(rs, sk, inc->i_conn->c_lcong,
 
-rds_ib_post_reg_frmr() then stays in:
+The other users look at the map for the receiver's address. rds_sendmsg()
+tests c_fcong, and rds_cong_remove_socket() looks up rs_bound_addr.
 
-	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
+Doesn't this mean local senders are never throttled by the receiver's
+congestion? The bit is set for the sender's address and the destination port
+instead, so remote peers of the sender's address could get a false -ENOBUFS
+for an unrelated socket.
 
-while it is counted in cp_rdma_map_pending. Can the shutdown worker and the
-sendmsg() caller both wait forever in this case?
-
-The older rds_ib_ring_empty_wait loop has the same dependency, but the new
-wait adds a second one. Should the error return be handled before relying on
-the send CQ draining?
-
-> +		 * on the send CQ; kick its handler as the wait below does,
-> +		 * in case an event was missed.  There is no send CQ if the
-> +		 * connection attempt failed before creating it.  Acquire:
-> +		 * read i_fastreg_inuse_count below only after this count.
-> +		 */
-> +		while (!wait_event_timeout(cp->cp_waitq,
-> +					   !atomic_read_acquire(&cp->cp_rdma_map_pending),
-> +					   msecs_to_jiffies(1000))) {
-> +			if (ic->i_send_cq)
-> +				queue_work(system_bh_wq, &ic->i_send_work);
-> +		}
-
-[Severity: High]
-Can this new loop in rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) wait on a
-mapper that only the rds_ib_flush_mrs() call after it would wake?
-
-A mapper counted in cp_rdma_map_pending can sleep without a timeout in
-rds_ib_flush_mr_pool() (net/rds/ib_rdma.c) when the pool is at max_items:
-
-	while (!mutex_trylock(&pool->flush_lock)) {
-		ibmr = rds_ib_reuse_mr(pool);
-		...
-		prepare_to_wait(&pool->flush_wait, &wait,
-				TASK_UNINTERRUPTIBLE);
-		if (llist_empty(&pool->clean_list))
-			schedule();
-
-A wakeup can be lost there:
-
-mapper                              flusher
-mutex_trylock() fails
-rds_ib_reuse_mr() returns NULL
-                                    unmap_list is empty, goto out
-                                    mutex_unlock(&pool->flush_lock)
-                                    waitqueue_active() is false, no wakeup
-prepare_to_wait()
-clean_list is empty
-schedule()
-
-The lost wakeup itself predates this patch. Previously, though, the
-shutdown went straight to rds_ib_flush_mrs(), which would wake such a
-sleeper.
-
-Now the shutdown waits for the mapper first, and the loop body only queues
-i_send_work. That has no effect on a mapper with no work request posted.
-
-Do both then hang until some unrelated flush of the same pool happens? Would
-it help to retry the trylock after prepare_to_wait(), or to flush the pools
-from this loop?
-
+> +	if (IS_ERR(conn->c_lcong)) {
+> +		ret = PTR_ERR(conn->c_lcong);
+> +		conn->c_lcong = NULL;
+> +		return ret;
+> +	}
 > +
->  		/* kick off "flush_worker" for all pools in order to reap
->  		 * all FRMR registrations that are still marked "FRMR_IS_INUSE"
->  		 */
-
-[Severity: High]
-Can rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) loop without limit after
-this single flush? The changelog relies on the wait that follows it:
-
-    Invalidation: the teardown already waits for every MR in use
-
-That wait needs i_fastreg_inuse_count to reach zero, but its body only
-requeues the CQ work:
-
-	while (!wait_event_timeout(rds_ib_ring_empty_wait,
-				   rds_ib_conn_path_shutdown_check_wait(cp) == 0,
-				   msecs_to_jiffies(1000))) {
-		queue_work(system_bh_wq, &ic->i_send_work);
-		queue_work(system_bh_wq, &ic->i_recv_work);
-	}
-
-rds_ib_flush_mr_pool() here collects only drop_list and free_list. Two kinds
-of in-use MR seem to be missed:
-
-- An MR mapped with RDS_CMSG_RDMA_MAP and without RDS_RDMA_USE_ONCE that a
-  socket still holds in rs_rdma_keys. Its registration has already
-  completed, so the QP error state produces no further completion for it.
-
-- An MR freed after the flush without RDS_RDMA_INVALIDATE. Below the
-  free_pinned and dirty_count thresholds, rds_ib_free_mr() only parks it on
-  free_list, still FRMR_IS_INUSE and with no flush scheduled.
-
-Can an unprivileged user who keeps one mapped MR stall teardown and reconnect
-of a connection shared by other sockets with the same address pair and TOS?
-
-Calling rds_ib_flush_mrs() on each timeout would cover the second case. The
-first seems to need the shutdown to invalidate or retire MRs still held by
-sockets, since simply bounding the wait would reopen the cm_id and QP
-use-after-free.
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-this flush free an MR that another thread is still putting on the pool list?
-
-rds_ib_free_mr() in net/rds/ib_rdma.c publishes the ibmr and then reads it:
-
-	rds_ib_free_frmr_list(ibmr);
-
-	atomic_add(ibmr->sg_len, &pool->free_pinned);
-
-rds_ib_free_frmr() in net/rds/ib_frmr.c has the same order, with llist_add()
-followed by the read of ibmr->sg_len.
-
-If the MR is FRMR_IS_STALE, a concurrent rds_ib_flush_mr_pool() can take it
-off drop_list between those two steps. rds_ib_unreg_frmr() then calls
-kfree(ibmr), and the freeing thread does not hold flush_lock.
-
-Is the read of ibmr->sg_len then a use-after-free, with the stale value added
-to pool->free_pinned? Reading sg_len and updating the counters before the
-llist_add() would close the window.
-
-> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> index b6172d8ca43da..4559ca260e57d 100644
-> --- a/net/rds/ib_frmr.c
-> +++ b/net/rds/ib_frmr.c
-> @@ -37,6 +37,11 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
->  			  enum rds_ib_fr_state old_state,
->  			  enum rds_ib_fr_state new_state)
->  {
-> +	/* Once the state has changed, the MR can be reused on another
-> +	 * connection.  So read the connection to uncount it from first.
-> +	 */
-> +	struct rds_ib_connection *ic = ibmr->ic;
-> +
-
-[Severity: Critical]
-Does the same window also affect the caller, rds_ib_mr_cqe_handler() in
-net/rds/ib_frmr.c? It keeps using the MR after the state change:
-
-	if (wc->status != IB_WC_SUCCESS) {
-		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-		...
-	}
-
-	if (frmr->fr_inv) {
-		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_FREE);
-		frmr->fr_inv = false;
-		wake_up(&frmr->fr_inv_done);
-	}
-
-	if (frmr->fr_reg) {
-		frmr->fr_reg = false;
-		wake_up(&frmr->fr_reg_done);
-	}
-
-The waiter in rds_ib_post_inv() depends only on fr_state:
-
-	wait_event(frmr->fr_inv_done, frmr->fr_state != FRMR_IS_INUSE);
-
-If a flushed IB_WR_LOCAL_INV completes before the flusher goes to sleep, can
-this happen?
-
-CPU1 rds_ib_mr_cqe_handler()        CPU2 rds_ib_unreg_frmr()
-fr_state = FRMR_IS_STALE
-                                    wait_event() returns at once
-                                    ib_dereg_mr(frmr->mr)
-                                    kfree(ibmr)
-reads frmr->fr_inv
-cmpxchg on fr_state
-frmr->fr_inv = false
-wake_up(&frmr->fr_inv_done)
-
-In that order the handler reads and writes freed memory, and the ibmr->ic
-read added here is itself on a freed MR in the second transition. The extra
-i_fastreg_inuse_count protects the QP and the connection, but not the ibmr.
-
-There is also a reuse variant after a successful invalidation. Once the MR is
-FRMR_IS_FREE, another connection can take it and set fr_reg = true in
-rds_ib_post_reg_frmr(). Can the old handler then clear that fr_reg and report
-the new registration as complete while its work request is still outstanding?
-
-The handler code predates this patch, but the new comment describes this
-window and closes it only for the ic pointer. Could the handler sample the
-flags and finish all its MR accesses before the releasing state change, or do
-the release and the wakeup under the waitqueue lock?
-
->  	if (cmpxchg(&ibmr->u.frmr.fr_state,
->  		    old_state, new_state) == old_state &&
->  	    old_state == FRMR_IS_INUSE) {
-
-[ ... ]
-
-> @@ -278,13 +283,19 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  {
->  	struct ib_send_wr *s_wr;
->  	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
-> -	struct rdma_cm_id *i_cm_id = ibmr->ic->i_cm_id;
-> +	struct rdma_cm_id *i_cm_id;
->  	int ret = -EINVAL;
->  
-> -	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-> +	/* rds_ib_conn_path_shutdown() frees the cm_id and its QP only
-> +	 * after every MR in use has been released.  So read them only if
-> +	 * this MR is in use (an MR not in use has nothing to invalidate).
-> +	 * Acquire: read them only after this check.
-> +	 */
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but is the
-cm_id exposed to the same shutdown race through the RDS info getsockopt()?
-
-rds_ib_conn_info_visitor() in net/rds/ib.c does:
-
-	if (rds_conn_state(conn) == RDS_CONN_UP) {
-		...
-		rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
-			       (union ib_gid *)&iinfo->dst_gid);
-
-		rds_ibdev = ic->rds_ibdev;
-		...
-		iinfo->max_send_sge = rds_ibdev->max_sge;
-
-rds6_ib_conn_info_visitor() follows the same pattern. The visitors run under
-rcu_read_lock(), which keeps the rds_connection alive but not the rdma_cm_id.
-
-rds_ib_conn_path_shutdown() does not wait for RCU readers around:
-
-	rdma_destroy_id(ic->i_cm_id);
-	...
-	if (ic->rds_ibdev)
-		rds_ib_remove_conn(ic->rds_ibdev, conn);
-
-	ic->i_cm_id = NULL;
-
-If the connection drops right after the RDS_CONN_UP check, can the visitors
-dereference a freed or NULL cm_id, or a NULL rds_ibdev?
-
-> +	if (smp_load_acquire(&frmr->fr_state) != FRMR_IS_INUSE)
->  		goto out;
-
-[ ... ]
-
-> @@ -301,7 +312,16 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  	s_wr->ex.invalidate_rkey = frmr->mr->rkey;
->  	s_wr->send_flags = IB_SEND_SIGNALED;
->  
-
-[ ... ]
-
-> +	atomic_inc(&ibmr->ic->i_fastreg_inuse_count);
->  	ret = ib_post_send(i_cm_id->qp, s_wr, NULL);
-> +	if (atomic_dec_and_test(&ibmr->ic->i_fastreg_inuse_count) &&
-> +	    wq_has_sleeper(&rds_ib_ring_empty_wait))
-> +		wake_up(&rds_ib_ring_empty_wait);
->  	if (unlikely(ret)) {
->  		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
->  		frmr->fr_inv = false;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-the rkey still be valid when the pages behind a FRMR_IS_STALE MR are
-released?
-
-If the IB_WR_LOCAL_INV fails to post here, or is flushed on the error-state
-QP and marked stale in rds_ib_mr_cqe_handler(), the HCA never invalidated the
-key.
-
-rds_ib_unreg_frmr() in net/rds/ib_frmr.c then releases the memory first and
-revokes the key afterwards:
-
-	__rds_ib_teardown_mr(ibmr);
-	if (freed < goal || frmr->fr_state == FRMR_IS_STALE) {
-		...
-		if (frmr->mr)
-			ib_dereg_mr(frmr->mr);
-		kfree(ibmr);
-
-__rds_ib_teardown_mr() calls ib_dma_unmap_sg() and
-unpin_user_pages_dirty_lock().
-
-The MR is registered with IB_ACCESS_REMOTE_READ and IB_ACCESS_REMOTE_WRITE.
-rds_ib_setup_qp() uses the device-wide rds_ibdev->pd for every connection, so
-the key is not tied to the dead QP.
-
-Can a peer that knows the rkey and has another live RDS QP on this device
-read or write those pages before ib_dereg_mr() runs? Should ib_dereg_mr()
-come before the unmap and unpin when the invalidation did not succeed?
-
-> diff --git a/net/rds/rdma.c b/net/rds/rdma.c
-> index 71b57abb96c42..b4bab00f6ae27 100644
-> --- a/net/rds/rdma.c
-> +++ b/net/rds/rdma.c
-
-[ ... ]
-
-> @@ -296,7 +325,13 @@ static int __rds_rdma_map(struct rds_sock *rs, struct rds_get_mr_args *args,
->  		sg, nents, rs, &mr->r_key, cp ? cp->cp_conn : NULL,
->  		args->vec.addr, args->vec.bytes,
->  		need_odp ? ODP_ZEROBASED : ODP_NOT_NEEDED);
+> +	conn->c_fcong = rds_cong_from_addr(rds_conn_net(conn), &conn->c_faddr);
 
 [Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but does
-every successful ODP mapping leak a reference on struct rds_ib_device?
+This isn't a bug introduced by this patch, but can two different IPv6
+link-local peers in the same namespace still share one map?
 
-rds_ib_get_mr() in net/rds/ib_rdma.c takes the reference with
-rds_ib_get_device(). Its ODP branch then returns without dropping it or
-storing the device in the MR:
+rds_cong_get_maps() passes only the namespace and address, and
+rds_cong_tree_walk() compares only the address:
 
-	ibmr->u.mr = ib_mr;
-	ibmr->odp = 1;
-	...
-	return ibmr;
+	diff = rds_addr_cmp(addr, &map->m_addr);
 
-On the free side, rds_ib_free_mr() returns before its rds_ib_dev_put():
+Connections are separated by interface. rds_conn_lookup() in
+net/rds/connection.c checks conn->c_dev_if == dev_if, and the TCP connect
+path in net/rds/tcp_connect.c uses c_dev_if as sin6_scope_id.
 
-	if (ibmr->odp) {
-		...
-		queue_delayed_work(rds_ib_mr_wq, &ibmr->work, 0);
-		return;
-	}
+If fe80::1 is reachable through both eth0 and eth1, a bitmap received by
+rds_tcp_cong_recv() from the eth0 peer overwrites the state for the eth1
+peer. Can that give a false -ENOBUFS in rds_sendmsg() for the second peer, or
+erase its real congestion state?
 
-rds_ib_odp_mr_worker() only calls ib_dereg_mr() and kfree(). After one ODP
-mapping, does this mean the rds_ib_device, its PD and its MR pools are never
-freed when the RDMA device is removed?
+The local side looks similar. Two sockets bound to the same link-local
+address and port with different scope ids share one congestion bit, and
+closing one clears it for both in rds_cong_remove_socket().
 
-> +get_mr_done:
-> +	if (cp && !need_odp &&
-> +	    atomic_dec_and_test(&cp->cp_rdma_map_pending) &&
-> +	    wq_has_sleeper(&cp->cp_waitq))
-> +		wake_up_all(&cp->cp_waitq);
+[ ... ]
+
+> @@ -267,6 +306,10 @@ void rds_cong_map_updated(struct rds_cong_map *map, uint64_t portmask)
 >  
-> +get_mr_failed:
->  	if (IS_ERR(trans_private)) {
+>  		read_lock_irqsave(&rds_cong_monitor_lock, flags);
+>  		list_for_each_entry(rs, &rds_cong_monitor, rs_cong_list) {
+> +			if (sock_net(rds_rs_to_sk(rs))->net_cookie !=
+> +			    map->m_net_cookie)
+> +				continue;
+> +
 
-[Severity: High]
-Can a registration that was flushed during the shutdown reach this check in
-__rds_rdma_map() (net/rds/rdma.c) as a success?
+[Severity: Medium]
+Should the default poll() notification be scoped to the namespace as well?
+This check covers only sockets that enabled RDS_CONG_MONITOR.
 
-The changelog describes the flush as the way out for in-flight registrations:
+Earlier in rds_cong_map_updated(), every map update from any namespace still
+does:
 
-    for the count to reach zero after rdma_disconnect() has put the QP in
-    the error state, so that a registration stuck behind other work requests
-    is flushed.
+	atomic_inc(&rds_cong_generation);
+	...
+	if (wq_has_sleeper(&rds_poll_waitq))
+		wake_up_all(&rds_poll_waitq);
 
-For a flushed IB_WR_REG_MR, rds_ib_mr_cqe_handler() marks the MR
-FRMR_IS_STALE, then clears fr_reg and wakes fr_reg_done exactly as it does on
-success.
+A socket without RDS_CONG_MONITOR, which is the default, compares against
+that global counter in rds_poll() in net/rds/af_rds.c:
 
-rds_ib_post_reg_frmr() in net/rds/ib_frmr.c does not look at the outcome:
+	if (rds_cong_updated_since(&rs->rs_cong_track))
+		mask |= (EPOLLIN | EPOLLRDNORM | EPOLLWRBAND);
 
-	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
+After a congestion update in namespace A, won't the next poll() of an
+unrelated RDS socket in namespace B report EPOLLIN | EPOLLRDNORM |
+EPOLLWRBAND, with no data and no congestion change in B?
 
-	return ret;
+It also wakes every poller in B waiting on rds_poll_waitq, and lets B observe
+congestion activity in A.
 
-Here ret is still 0 from ib_post_send(). rds_ib_reg_frmr() then publishes the
-key:
+The commit message says congestion-monitor notifications are limited to the
+map's namespace, but doesn't mention that the poll-based form stays global.
+Could the generation counter and the poll wait queue move into struct
+rds_cong_net?
 
-	if (ret == 0) {
-		*key = frmr->mr->rkey;
+>  			spin_lock(&rs->rs_lock);
+>  			rs->rs_cong_notify |= (rs->rs_cong_mask & portmask);
+>  			rs->rs_cong_mask &= ~portmask;
 
-Does __rds_rdma_map() then build a cookie from an rkey that the HCA never
-activated, instead of failing with -ENODEV like callers that see the path
-down? A peer using that key would get a remote access error, which can also
-take down the re-established connection.
+[Severity: Medium]
+This is a pre-existing issue, but is portmask accurate when the update comes
+from RDS-TCP? rds_tcp_cong_recv() in net/rds/tcp_recv.c always passes all
+ones:
 
-The missing check predates this patch, but the new wait depends on this path.
-Could rds_ib_post_reg_frmr() check fr_state, or a saved completion status,
-after the wait and return an error such as -ENODEV?
+	rds_cong_map_updated(map, ~(u64) 0);
 
->  		/* In ODP case, we don't GUP pages, so don't need
->  		 * to release anything.
+rds_ib_cong_recv() in net/rds/ib_recv.c computes the bits that actually
+cleared:
+
+	uncongested |= ~(*src) & *dst;
+
+include/uapi/linux/rds.h says a notification is queued when the ports that
+are now uncongested overlap the mask.
+
+With TCP, any bitmap from any peer in the namespace moves all of a monitoring
+socket's rs_cong_mask bits to rs_cong_notify, even if the update only marks
+another port congested. Doesn't the socket then get a false
+RDS_CMSG_CONG_UPDATE and lose its outstanding monitor bits?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but should the reads of
+rs_cong_notify also be done under rs_lock?
+
+It is modified under the lock here, but rds_cong_map_updated() tests it after
+the unlock, and rds_recvmsg() in net/rds/recv.c tests it without the lock.
+rds_notify_cong() then takes an unlocked copy and clears the bits only after
+delivering the control message:
+
+	uint64_t notify = rs->rs_cong_notify;
+	...
+	err = put_cmsg(msghdr, SOL_RDS, RDS_CMSG_CONG_UPDATE,
+			sizeof(notify), &notify);
+	...
+	spin_lock_irqsave(&rs->rs_lock, flags);
+	rs->rs_cong_notify &= ~notify;
+
+Can two threads in recvmsg() on the same socket both deliver the same
+notification?
+
+On 32-bit systems the unlocked 64-bit copy can also mix two updates, although
+any missed bits stay pending for the next call.
+
+> @@ -356,13 +399,17 @@ void rds_cong_remove_socket(struct rds_sock *rs)
+>  
+>  	/* update congestion map for now-closed port */
+>  	spin_lock_irqsave(&rds_cong_lock, flags);
+
+[Severity: Medium]
+This is a pre-existing issue, but can the list removal at the top of
+rds_cong_remove_socket() race with a concurrent enable of RDS_CONG_MONITOR on
+the same socket?
+
+rds_setsockopt() in net/rds/af_rds.c calls the rds_cong_monitor() option
+handler without lock_sock(). The flag and the list membership are changed in
+separate steps. Starting with monitoring enabled:
+
+CPU1: setsockopt(RDS_CONG_MONITOR, 0)
+  rs->rs_cong_monitor = 0
+  sees 0, takes the disable branch
+
+CPU2: setsockopt(RDS_CONG_MONITOR, 1)
+  rs->rs_cong_monitor = 1
+  rds_cong_add_socket()
+    still on the list, so nothing is added
+
+CPU1:
+  rds_cong_remove_socket()
+    list_del_init(&rs->rs_cong_list)
+
+The socket ends up with rs_cong_monitor == 1 but is not on the
+rds_cong_monitor list. rds_poll() then uses the monitor branch and never sees
+a congestion notification until the option is set again.
+
+The disable branch also writes rs_cong_mask and rs_cong_notify without
+rs_lock, while rds_cong_wait() and rds_cong_map_updated() modify them under
+that lock. Should the option handler be serialized?
+
+> -	map = rds_cong_tree_walk(&rs->rs_bound_addr, NULL);
+> +	map = rds_cong_tree_walk(sock_net(rds_rs_to_sk(rs)),
+> +				 &rs->rs_bound_addr, NULL);
+> +	if (map)
+> +		refcount_inc(&map->m_refcount);
+>  	spin_unlock_irqrestore(&rds_cong_lock, flags);
+>  
+>  	if (map && rds_cong_test_bit(map, rs->rs_bound_port)) {
+>  		rds_cong_clear_bit(map, rs->rs_bound_port);
+>  		rds_cong_queue_updates(map);
+>  	}
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but is it safe to clear the bit
+when the socket isn't closing? rds_cong_remove_socket() is also reached from
+a live socket:
+
+setsockopt(RDS_CONG_MONITOR, 0)
+  rds_cong_monitor()
+    rds_cong_remove_socket()
+
+If the socket is over its receive limit at that point, the port's bit is
+cleared and the cleared map is sent to peers, but rs->rs_congested stays 1.
+rds_recv_rcvbuf_delta() in net/rds/recv.c then won't set the bit again:
+
+	if (!rs->rs_congested && now_congested) {
+
+That lasts until the queue drains below half of rcvbuf and later exceeds the
+limit again. Until then peers can keep sending to the full socket, and
+rds_recv_incoming() applies no other receive-buffer limit before queueing the
+message.
+
+> +	rds_cong_put_map(map);
+>  }
+>  
+>  int rds_cong_wait(struct rds_cong_map *map, __be16 port, int nonblock,
+
+[Severity: Medium]
+This is a pre-existing issue, but does RDS_CONG_MONITOR match its documented
+interface? include/uapi/linux/rds.h says:
+
+ * To install the congestion monitor bitmask, use RDS_CONG_MONITOR
+ * with the 64bit mask.
+
+The rds_cong_monitor() option handler in net/rds/af_rds.c calls
+rds_set_bool_option(), which copies only an int and reduces it to a boolean:
+
+	if (copy_from_sockptr(&value, optval, sizeof(int)))
+		return -EFAULT;
+	*optvar = !!value;
+
+The mask used for notifications is built in rds_cong_wait() when a
+nonblocking send hits congestion:
+
+	rs->rs_cong_mask |= RDS_CONG_MONITOR_MASK(ntohs(port));
+
+An application following the header can't select port groups this way. On a
+little-endian system, wouldn't a mask with only bits 32-63 set be read as 0
+and turn monitoring off?
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228074504.3189928-1-piyus%40presceralabs.ai
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227.bug107.ce099c3dc12d3d25%40jaeyeong.cc
