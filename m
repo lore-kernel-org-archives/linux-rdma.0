@@ -1,51 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798625789;
-	b=dA2SrzFThO0mNXqi3HZZwn/1AHMNDGaC1UIMsOvVCxaIugcvYDiRSJQC1UPT7e9RbgJw
-	 gByicdvRYTlzn0qC/sPieApgh2/y6jt3R2TF4MsnbvuSIFtOez/UlZPOstjmvUCrK2DVL
-	 EdpD+Zizq7d447O4aKLiVexnf45xW8k95pZVkvxLg5NsHCofqKIjWskDBgBaTNDxZCVgR
-	 6/C2beAzNma4mlesaR9bjYLsOA+NAHWEGpGTq6+2MgMd/Clr2KMgqO3zW68z0dQEoUGAJ
-	 NAnYUJe6ExeCp0+XJI95WYi9Ec3VxrpcmkfwLL5OuEHclB4ITTRFaSRiht+YA+yI1sg==
+	t=1798626403;
+	b=k+1jVL49yUkj2LofWOhtY00qrQWoOaWSahWOlvB+n2qIKhoPjoUAyTO/yB/AOFC7B/yX
+	 IqxJa7u/9C2QeJzDk2pbm2yp4P3kqzNFR7F9J5CHN4ZU+Uosy9+tBpY5+v1FBzKw/zhQx
+	 f+IYzedtq0+nctf67phifGDsCG3x2VCaEed9F6EUf5orjNjHrxPHvWejpIs+T+kDsaEdg
+	 hsJjQcukCXE2dDffGqoU4qz6xIwAKdIVXogyoSQJx1zmopzr0WSGQJIHrQYNOteRuKLQ6
+	 mGBArLeIsqCplGNj2C/Bkp67gnYc50FE35NKmBvMaGZQ5AtJ+D4HGcT6lYBuBmnCrkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798625789;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GdraLk2TZ+FYTMvUFiJ8pGPa9MbswhOHQ64A4EBUygc=;
-	b=YVhuL7GZ2gR+zwDIW0RvubCtp6xEE4lx9jil3rDOChNuaCkfTTJN6HE3Ko3E0FuLI4Rt
-	 YCJfw3UPFo8NukQwtznK+AJd3TfrWzPJFCtc9l9Jp6RhVMfvuOnWcY0CaBeuZpwGKLq5C
-	 ACez3h0oW1PXFjiulqIoDqCi7jFDVinI6B0BZvjpcb6lwnFUXJKuAS1QlOuWPqyGH2BdW
-	 30KLpTg92+fYUh4sObCQOpUOJgesiqrk46Pn34PCI4NFJ9S3OdASfllpd5lv6MjwUbZwq
-	 dCD0k9RM+2qE6/satuUZBIsMMPD88EFKrFnsnrwu6g9qVNln5zUOB2nyBO8PDW7XJow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798626403;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:X-OQ-MSGID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4MJOW/9JlR6UlA0T+ywDqbTNqOkOYz2PoiNenU6ZZQo=;
+	b=jAX4oHjIufFH8+6+1wSE26DHcyWPR2GfkfBYP8BFRBjwiCUL+5UY2dHvgciki0NJ0bZF
+	 J184TDuozGh7FHZN7Mytsap1RL/3Iu7cpiQGi+qziqUrHu9HORrdk9Hig1xE30ycGQrs3
+	 G3yg7mMA4RQ9OaDL2XoIG1dKMmMG0JyrgR4D5FVTiw29volovtAWJqhLTvXIO2MtPj5yJ
+	 hR0qQ0YZQy3/MOH/zkRh8r+b3HHjbW0Y4dnBQh9sbu+sL493rVrGEqzO221iemqaD9nxM
+	 VQTmuqcplzhjnyxBTrlibgs9ZA7AwUZr8IHnerq5pln0yKtvlgJwcOQeH9mesY5b4AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROjfwVNd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tFL04GsF;
+	arc=none smtp.remote-ip=43.163.128.47
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A0C606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 10:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E1E606A697
+	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 10:26:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73E1E606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROjfwVNd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 196D31F000D9;
-	Wed, 30 Dec 2026 10:16:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798625788;
-	bh=GdraLk2TZ+FYTMvUFiJ8pGPa9MbswhOHQ64A4EBUygc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ROjfwVNdzXFMivMEZNZst17LMrlOxq12aCyqNkcVIfysiphfTcc777vw8zVOCeaaT
-	 /4GgAB4GOaZ9rDvklIA+POUPsdDDM/lA+BjCgMe4yXb/ygki3YkQSKazxFzEmy898A
-	 9PdkBJUOdAwwU3pamLTlbzFOW01U0lIJZ93corAKPYpgQ+7TNLBrHaSc7FPOQ2P6gs
-	 146OzpqLSof6pOwhjx6LScRWKVl0763gVxtFeZY2RS0l5aUcNSfQCmUdcAeX01zUjj
-	 g3Li9nvKpgWQw0Zz4YQM2cFVFv8qWc2+aiLtIPI1cAXXD7ZzTymj8PY22MfVCQ7+FV
-	 v+MWFSx7CMWDg==
-Date: Wed, 30 Dec 2026 12:16:24 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: jgg@ziepe.ca, yishaih@nvidia.com, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH] RDMA/mlx5: Use the default P_Key on raw Ethernet ports
-Message-ID: <20261230101624.GJ20225@unreal>
-References: <20261228213101.1755690-1-kuba@kernel.org>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tFL04GsF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798626394; bh=4MJOW/9JlR6UlA0T+ywDqbTNqOkOYz2PoiNenU6ZZQo=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=tFL04GsFmVkjU7EmWhrL5+95kT5u08zE5eR6//sTc3uaCsYuB2HmosZmbf9gIhDtX
+	 E8sQz4hQnEXCNno/Bm5LmYNTI+Ocjq3Twrs7H+FfqLc1pvdsLrXnQ8ocWe55VI2B+v
+	 /TxH8fFPmWwKbENAbkA3gV4zProPz500LCEF5hVw=
+Received: from martis.localdomain ([110.178.14.218])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 69E2B64E; Wed, 30 Dec 2026 18:26:30 +0800
+X-QQ-mid: xmsmtpt1798626390t7cjoy3bc
+Message-ID: <tencent_A7431A73E54FC1D6A254373E29F97E71C605@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJn2OB0Pl07TuE1EGOX/sFJ2D6IcZAFU4ICaJA1fJ90KdxO0v4nv
+	 sejYtTC7gQWKZAKVhGs82WtAPEC4aoEJPlCXMrYr+i7QWcbEJU8ZgMFYPAdiT+oIshpXM8pD9Zot
+	 XAbhgh6dWFYDK2fTgb39dFzKdKvUMvRDZulJNxJxgaAs+NgM6KldItt497sQxyBiYnaTCJlfWK0o
+	 noQeRctPNU4HVFKlJlUutkOMtTYBSpEPPUzQe4bqG1AKbZb6BGl8O9Avh4UdoIZJ2E9BO90u8um/
+	 lKA1SpYwZj7DXSq2pnAo1qrRwT2QgfMFa3Afi2Kck1Kppw0G43kV2YsS/fePpVrrdg33sF67VSnw
+	 hkT+9JzuxAhcvIlqGLD6pSW7b8ZYkRcmRWQDmijNGfLNnlQLooMcutsr7AGPnO2XWOy4HPnBYLpd
+	 Qf35fk2XAdjVZDZnl/V+fvIf7OAUB8PGwhIKxY5lKE3aH48U6GBql+SaPPDCPyggoLrE7evpSKN8
+	 1CdVy6dFA5ulRiqwIKrID5BmzxwYdd6BPJx1BqY9345rDU0SiH18+VoYLvH2PO2Gst+YhyaNJLD2
+	 W9fFTYBhgziCMlxVNYdy1lEilYqtR8adiKIoZFVr7mqA+LdE4WWlOSMLA1/hGBb+ZXx8Hec1IZ90
+	 N+f+HHJNXh6RIG/2k/zbxSd8JVRagHsse+bragkXLRpduZK/zPbYle8fq6NkbOtSwBWkQD4dR5PY
+	 z/v86zLhUKlMGcIOCaB9XsLn8lklTo//a3xfqschQBtj/hjThxUdnvImSau4YkApqdfcJQgZ1xp3
+	 lTcZpZR2zJuhFYe5japjdaybb3a2dZ2R8Z+tI585ucJJd/Tp7/8icMCHBgx0p5FVEFMXsnFH1YTd
+	 JnfvbTvBvXRAMyMB/oBw8fAZkWa/B8v8w01dqb4LsTM+ZKbLsMS7FqUOvHemAVlToAlMes4bfByd
+	 MVvAjCsyJRTS5v3zB3HOw723oQi+a4ZyYaiTCsgTMCpZ84Q92HdUc2fsfkXWkMAYfxeXkPzGtyAG
+	 6tfKv3q5SeMmh/jUIoMu4UUNBPNmr5X6TQtG79yQUKhFQDsSKdUFidJaqWXDgJ9xt4qYhHL00edb
+	 uFcUgy
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Haoxiang Lin <1328216639@qq.com>
+To: Zhu Yanjun <yanjun.zhu@linux.dev>
+Cc: linux-rdma@vger.kernel.org, Zhu Yanjun <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, Shirong Qu <qc_n3ep@outlook.com>
+Subject: Re: [PATCH rdma-rc v3] RDMA/rxe: check ndev->addr_len before dev_mc_add/del
+In-Reply-To: <03355352-fdc0-4f4f-98ac-b29527f7dedf@linux.dev>
+References: <tencent_13872C527ABC63B2FD0DD9DE949EC7C7240A@qq.com> <0fbb86c1-d4fc-4cee-beae-0b6072b79831@linux.dev> <tencent_38F3EF6FC516A5B43B7E31196971C4A31305@qq.com> <03355352-fdc0-4f4f-98ac-b29527f7dedf@linux.dev>
+Date: Wed, 30 Dec 2026 05:26:29 -0500
+X-OQ-MSGID: <179862638991.11036.4772739666202291225@qq.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -55,47 +77,29 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228213101.1755690-1-kuba@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 01:31:01PM -0800, Jakub Kicinski wrote:
-> The raw Ethernet profile, used when RoCE is disabled and for the uplink
-> representor, installs mlx5_ib_dev_port_rep_ops to report the default
-> P_Key without asking the firmware. That op never takes effect.
-> The CAPS stage installs mlx5_ib_dev_ops, with mlx5_ib_query_pkey(),
-> before the NON_DEFAULT_CB stage runs, and ib_set_device_ops() does not
-> override ops which are already set. So the P_Key cache setup in
-> ib_register_device() still sends QUERY_HCA_VPORT_PKEY.
-> 
-> Firmware without RDMA support rejects that command, so the device fails
-> to register:
-> 
->   mlx5_core 0000:5e:00.0: mlx5_cmd_out_err:825:(pid 1139): QUERY_HCA_VPORT_PKEY(0x765) op_mod(0x0) failed, status bad operation(0x2), syndrome (0x3590f5), err(-22)
->   infiniband mlx5_0: ib_query_pkey failed (-22) for index 0
->   infiniband mlx5_0: Couldn't set up InfiniBand P_Key/GID cache
->   mlx5_ib.rdma mlx5_core.rdma.0: probe with driver mlx5_ib.rdma failed with error -22
-> 
-> Until commit 4354ab7a85d1 ("RDMA/mlx5: Fix mlx5_ib_dev_res_init()
-> failure when XRC cap is absent") such devices failed the probe earlier,
-> in the device resources stage. Since then machines with RoCE disabled
-> print the sequence of errors on each boot.
-> 
-> Move .query_pkey to the per-profile port ops, so that each profile
-> gets the op it asks for.
-> 
-> Fixes: 4354ab7a85d1 ("RDMA/mlx5: Fix mlx5_ib_dev_res_init() failure when XRC cap is absent")
-> Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-> ---
-> CC: leon@kernel.org
-> CC: jgg@ziepe.ca
-> CC: yishaih@nvidia.com
-> CC: linux-rdma@vger.kernel.org
-> ---
->  drivers/infiniband/hw/mlx5/main.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+Hi Yanjun,
 
-Thanks for the patch. It looks good, and we'll pick it up once Linus tags
-v7.5-rc1.
+On Tue, Dec 29, 2026 at 11:40:19PM -0800, Zhu Yanjun wrote:
+> We should not use dev->addr_len as the criterion for determining whether
+> a device supports RXE.
 
-Thanks
+Agreed. The check in v3 would also make multicast attach fail on TUN
+devices, where addr_len is 0.
+
+For v4 I plan to drop the addr_len check and the NETDEV_PRE_TYPE_CHANGE
+change, and only fix the buffer in rxe_mcast_add()/rxe_mcast_del():
+
+-	unsigned char ll_addr[ETH_ALEN];
++	unsigned char ll_addr[MAX_ADDR_LEN] = {};
+
+This fixes the out-of-bounds stack read without restricting which
+devices can be used with RXE.
+
+Does this approach look good to you? If so, I will send v4.
+
+Best regards,
+Haoxiang Lin
+
