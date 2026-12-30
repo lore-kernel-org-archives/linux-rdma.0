@@ -1,22 +1,22 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.24
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.29
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798657411;
-	b=Gi7RkMi44vhTZ047Gl3lZSTVofsZORrjA3IijfS9jInrIpZ1Z/vmj2/W2ahs469ys/Ie
-	 0ztPuzqH9jziglsfvIgiTQy4vGyaJCsuNmyjHwflvqRgijbg0fruEmAmvaATWXs4hpcdY
-	 fLddLtQka1YjANeqO744gfQ833lM3qNhSRP2G5IDOZ0nXA1mMBIWaJ/DVlxG8He8WxEZ2
-	 K6R87qHB3fuI2Ev6kscOIWYoJHgHFrkriZ7lDBms9KLSm/VJo5u8x06uw/iUpOZxpbL76
-	 aOTwR840MYU1zBt3uYKe21FKZmxoaomu6nR5Vpt0kU/uCWF1eKTto/9oS4pUx2YFXuQ==
+	t=1798657426;
+	b=YtRt9UPVpO7PRPhu5/WBgih65BwdjnA8Ma7O3CFXbNIqzUxWhJ7YLTZsZZd25i3lJ9In
+	 BTlM/kithfSa2p3Zx0+N8V603oxnr8I60N/5DlXjyxORsUALTqfEaTcqjJ1uCJ+KMcF6s
+	 KFI/bNNBhYVXP/b6CtftzXdQTb1L/eX3HWZHEavhxRTPk/ZyvI13882HT2Z8tUF8/FxdI
+	 uKWgu5qpKVFKOY0g70ejy+GjulY+b43ktsnY3xU5IaVas+84vn5OOQfY49KXSAcgbcL6z
+	 NWvnn0xlqHo8Bw5QTCi5HRHYt87mYg9MOYv3WakgL86KU1iC4sDd2Gv6U6NftERxBPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657426;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rbUbyN1vx9J/ncUwbZQ6Z/GEdLwtGbrLIrvGYkTJ0rI=;
-	b=cBbZfIpcsRDAJI7SX+m7f2uCO1NAszcBBpuCnumT0H+XAmJbPcxJpI+xPA4+iuOIF0dL
-	 ekuIutn1zbBBS6ojEkbaTpHU01JDkb7rRoIza+B7nnPvwuQZItf8vSHSfK9rPqYAqd8TE
-	 aq674Lg4aYGudBqVypc/z8p5erT7YDh+u+Q9Vtm+KfC1EWFNAePBjabedpuOfLj9xqV8t
-	 4olAnd1p3ssHChMKUNjTdTy5gLqddb2d2kJSMMzeX+NSX5vz2/Py9aD/gzhPEWguDbMl6
-	 c/nmTKz5E8lHkcLeG0OWLonQmBt4JGJHY+1vUCVHGEG7DZ4H/c1gFS+sRPkMa57nW7g==
+	bh=jGDa3FyQcffV6YzZoKSV3PZzS5pMOnhl3iOx4fGBhOs=;
+	b=uc2ioGCJgWWlqBJdieP3cj2zbmjOPHAEHlogTJBRzTs2CNkJT8L1Psfxww5PqoQLZWQS
+	 nCCTnx/A8b9cTY4vCr/xhEp8McmFDklgp74kFHKCrHb+JUPhSwkd7oRmPFAFEFUDIINhW
+	 M2IcXL3++qCwwHbrcvugf4j5OX2YxkVmosSokR7sVqlL3aJ19uPRj8VnTLdM7K52TQYEP
+	 g3WN+DOcDOmK1Ss45TfSaHNa4wPO51Fe9dQuDRouCuL0o10NxsnVZWi8thmZb+5NgN0wd
+	 JTvf7muH7u7DObzAT8Zu033ZunGj02i1PC2tB0fuRRhAtKF2GahPF0EWVVT3OHAT/3Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=me6eRt2p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.24
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011024.outbound.protection.outlook.com [52.101.57.24])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ega6c+TH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.29
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011029.outbound.protection.outlook.com [40.107.208.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3271606A685;
-	Wed, 30 Dec 2026 19:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3271606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBA1606A685;
+	Wed, 30 Dec 2026 19:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBA1606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=me6eRt2p
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ega6c+TH
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=egt0Ubq9pxQei9f+1OCN/as6UxJilPOYnOVI2xcd7iwUnuelOX9oEmhViBOSLsQRfe/uQYTyUshSnnmtUBYZWfidTWXA9qHbrPmxCPnMhTEGeXmrzOtz2F2nIdB/p51e0HAnfYP9OCVJuKsu8orN3PrbQQcLwaGoSRqv9wpZKQy//hogTWhs+/VYvoaM9uFyAQG2r1jVRVXTtGWLUD2241sTh4XpGCOkXmI7A5VaQTIwY3N0dcJ/VWCCexwwSWnKFOn4kK1a22GcMMilCvBZvfTcBH0dMAr5mKaqFrZQWdTrl+xr1lOK6avpn7ntlpkPXmBDawfe0eoRlCxnZav71Q==
+ b=M6KxsY/5PE+RPGNDL+J2/I4T8fOVPrcGyG1jMVEbWGrCrMTM0Ft4DXTKtZmV/NRZV8ALsWcwMPxrZinLGgPOdHmer+Xk2/KIjRoPTy93tmeMAiZimoD3q1hmvldurFfP9NkKDc6N7q7xTD7YQIMpzos9Xh0b+4N6RerrkgCGXFtLHmh/pqkuxE9BJsnYOuIZ/5KRjchbT4O4E6BnGO3wM+P4WEqyP3AzAngcChIM0mRUxmwLRhpvScvM983G9cOiyFHL4wn5hqRWVnhg3CjA/GExSttAOiMzzWBLyrGvup5Cl/koXBuSwiCurIdpiV0bqPzicb4bzV+1rv7hkwkUzA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rbUbyN1vx9J/ncUwbZQ6Z/GEdLwtGbrLIrvGYkTJ0rI=;
- b=h7vhX5rz76k+tLlKe3pZXrNM0ZpDp1oXA5FI8CtVhz3rvH4bGlczRlIHHJpGMmm6ybwdcqnHGfxmAOleX1GY4F4VLBjME7HKG7T5CNwciv62k/QqIUmAGuVfBYu9HPIDUDXpxYGA43ITjE56NDTrNiIdDTIJvTgdzHtPYF+tb1e76Rra6L9gQksbTNJ/SXJAlRfSGGHJD+xabQaVeGSBaafXXrmZgaL1+sYEgQpjhzEqqZCFZT+KlF3tjYK1oK0W/KipWr51I6er16tQEkxJ1j8AOXcai65jC2NoiLpI06mMGD5UQ+qxLOSd6/zVQYOQFub8+XduVOWAq9U8D5NWMQ==
+ bh=jGDa3FyQcffV6YzZoKSV3PZzS5pMOnhl3iOx4fGBhOs=;
+ b=dux5Ms2Y0gB3hMtfALDcmn4SXKPFJa8JMh6tR5ySnrKfHxDenSS8Lajc3Bw9uC6532yR+afjY8ngZuT5dsvpRCQfscn5nt7SF7P2nJaZJlRttHeD7DXw1+vVPxc9QFjCt91jGAy+Y/IoO9W6bO6iWLXTTHl0Z7X0iV1ZNh2s3jex7hPVvnhXXEKgraQFF+qqRLJAVLhDW/bpw+oU9xF+zDbAVMvkLDk0S54zuChmInITku4ijZLfg/42H7sDmbaBNfsSxa1w3142f6usj7uSAc9uWV/Z7CfD1jrt2PUsxsTl9w2QDUkda8fCU9ddbp7JKcsdKWkGUfTM+fVSpwimeA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rbUbyN1vx9J/ncUwbZQ6Z/GEdLwtGbrLIrvGYkTJ0rI=;
- b=me6eRt2paeaqdbGJ5QdHE1jnP2wU0Bnk1gJNtifwocVq/dW1udCEYNKAoYEFXebfB8kDVSaZTt/hk+AlkAFg72vP4bI7vGHbgN+3URTpzyh4eludlORdkQepgSX5GTONK1A4ZOR/qwzaEM5QIsOlkIeIBZLiwE2hkDIEZG1oZqQG2LC8hS3b1ZuTz0NfICNo7DzikrMLoxSgeyzIt6CRlDDZImUyQfwm/+5XQokW42H051dC78z3brmDNML42JVT0vNULo6u7KMJVioc7N/b2hGTNexRPAkE4E8AQVCsSI6mzlujWwi3F9RKY4ADWruC7A1MK+R2pCPAH4jf7nwA2g==
-Received: from MN2PR15CA0049.namprd15.prod.outlook.com (2603:10b6:208:237::18)
- by CHBPR12MB307707.namprd12.prod.outlook.com (2603:10b6:610:33f::23) with
+ bh=jGDa3FyQcffV6YzZoKSV3PZzS5pMOnhl3iOx4fGBhOs=;
+ b=Ega6c+THXC6k/JITljoiBEN792j+HgKEvUVQ+9b7FyQX1m4MR+PodQv1cNsb+aUPhXnhFmtBenLOSbvF7WMczjtXa330Oy3KeuQomWMvdQK8p3bw7GTNzKxvrTrK8pcChxnSesfR9MeWWHyeTPcYkZ2I38+lQxSv2tq8rQgriPIVZoMw86CuCkiegSDgtALW1y/ZGmkOh+S4LSYQa3y5SC0NMkr9YV1RB4aEUfreIK8c20FAAayh4UHsMYZ0ZiEvqxzkbNF/GonIIqqFK/teFvzb5byQ4h6i+D6L1Cwmn2pfrmpUFH0shKZnwdp8GeyyX22PFhZrBKLADz0f3D4g8Q==
+Received: from BL1PR13CA0305.namprd13.prod.outlook.com (2603:10b6:208:2c1::10)
+ by DS5PR12MB106944.namprd12.prod.outlook.com (2603:10b6:8:47c::19) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Wed, 30 Dec
- 2026 19:03:25 +0000
-Received: from BL4PEPF000003EF.namprd04.prod.outlook.com
- (2603:10b6:208:237:cafe::2f) by MN2PR15CA0049.outlook.office365.com
- (2603:10b6:208:237::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Wed, 30
- Dec 2026 19:03:25 +0000
+ 2026 19:03:39 +0000
+Received: from BL4PEPF000003F2.namprd04.prod.outlook.com
+ (2603:10b6:208:2c1:cafe::83) by BL1PR13CA0305.outlook.office365.com
+ (2603:10b6:208:2c1::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.7 via Frontend Transport; Wed, 30
+ Dec 2026 19:03:39 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,20 +81,20 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- BL4PEPF000003EF.mail.protection.outlook.com (10.167.249.11) with Microsoft
+ BL4PEPF000003F2.mail.protection.outlook.com (10.167.249.6) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 19:03:25 +0000
-Received: from rnnvmail202.nvidia.com (10.129.68.7) by mail.nvidia.com
+ 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 19:03:39 +0000
+Received: from rnnvmail203.nvidia.com (10.129.68.9) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
- 2026 11:03:08 -0800
-Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail202.nvidia.com
- (10.129.68.7) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 11:03:20 -0800
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail203.nvidia.com
+ (10.129.68.9) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
- 2026 11:03:07 -0800
+ 2026 11:03:19 -0800
 Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.6)
  with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Wed, 30
- Dec 2026 11:03:02 -0800
+ Dec 2026 11:03:14 -0800
 From: Tariq Toukan <tariqt@nvidia.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -108,10 +108,12 @@ CC: Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
 	Saeed Mahameed <saeedm@nvidia.com>, Shahar Shitrit <shshitrit@nvidia.com>,
 	Tariq Toukan <tariqt@mellanox.com>, Tariq Toukan <tariqt@nvidia.com>,
 	"William Tu" <witu@nvidia.com>
-Subject: [PATCH net V3 0/2] net/mlx5e: kTLS TX fixes for WQEs in flight
-Date: Wed, 30 Dec 2026 21:02:44 +0200
-Message-ID: <20261230190246.2054998-1-tariqt@nvidia.com>
+Subject: [PATCH net V3 2/2] net/mlx5e: kTLS, Resync TX fully after its WQEs were lost
+Date: Wed, 30 Dec 2026 21:02:46 +0200
+Message-ID: <20261230190246.2054998-3-tariqt@nvidia.com>
 X-Mailer: git-send-email 2.44.0
+In-Reply-To: <20261230190246.2054998-1-tariqt@nvidia.com>
+References: <20261230190246.2054998-1-tariqt@nvidia.com>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -126,122 +128,294 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL4PEPF000003EF:EE_|CHBPR12MB307707:EE_
-X-MS-Office365-Filtering-Correlation-Id: e73327a7-d830-4e6c-8405-08df66a794d7
+X-MS-TrafficTypeDiagnostic: BL4PEPF000003F2:EE_|DS5PR12MB106944:EE_
+X-MS-Office365-Filtering-Correlation-Id: c4585705-b4b3-4bd1-c036-08df66a79d5b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|261223233116899003|7416014|376014|36860700016|23010399003|1800799024|11063799006|56012099006|6133799003|18002099003|261102123227099003|261026121527099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|376014|261223233116899003|7416014|36860700016|23010399003|1800799024|11063799006|56012099006|6133799003|18002099003|22082099003|261021123027099003|261021121427099003|260925021311599003|260925021911599003|260925022911599003|261026140227099003|261026130827099003|261026121527099003|261102123227099003|261028144727099003|261021135927099003|261022115727099003|261022075727099003|261022113327099003|261009223027099003|261021133027099003|261022105027099003|261021130227099003|261026135527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	wfXKa98vcsGttF7L+sOujFWLqlcbJVSLOg0eAg6Lxy4ozyLAMbC0SixM9wq1akxcfnaiD0XXzpgZFMsbbPYgqwTpuf9f3KWvlTGVtvtTv4bM/ap6cRGr++4AOKnNSYsKve/UUloIblAtl07i4wkgaVxiupmuywTnAnwkuRW46Brsl3diS+30xllVKKB2Q3CcwQJECCg5/1OCBI7H8qWeqkE/hHvdbPTQu2sdq9gpUnONOYvS9Ux2IpaQj7NVwtDIr/PSGIj+6fj1qpY74uvXiYj5po0G3CUD+f21WEOXKvEelXKGHIhghnfflBDxFKREqBm03Bmdd1+D0HACAooujVArv7hbkFb0Of69FhpdD2C7MFknFNircu+T4sWzDSUxFR0uC2vEKlnT7ro5DDeymjZi2gSKj9WHdLz90erR44AYNqM2GAmYzTsURdszaVVjd5sAVMmGhkijfIp1H1yCg8YWw/nsCdhBCCJgT7YPPT+GSu9vm+qe0W15XhmZXd7/drLJgMpWGWPUPXlgy4sRA41GB2kTSGDerdevmNyQUme9C2l9Xr7DoNqvCwlFJKwT4CHbKqqVXpcngcqsz65RTxeVzfPcynEDtN5t8/cAqdz+OFnlMxCTxutGQoZoYEHn5URu9iTE+KFhVWVzdWhnxQEfHdp43NfCKEIneZDAiVGLISPPr3njU/YREahqjgCU4yFxAz3FbLkMMHdrOqjZTg==
+	IRblEK2YLA0bF58sjYYqtM6KNOxqEkONgSRgOZ7AgPaeGaAHBWeLvEoH+JDLywLv/rpZHyyBcD9a8JYz7eZMISMKWxHFWQy+t3KPa4Zl8PzTc8+BhUWvt2hinMe1Yq/AiPm6RI5u9WgDET1Dq3FS5bPLwRrYyp6ixM3M5pfylbb4JWSzIi7OfRmDUFpwwkIb53sEpq0s2bkX/Ek10KyiSnGGdp9Dg4v9XfHLJIARKmKNhxuhtZVE6HVBssNEuWqO0lFbB5A4WrDC2QcS2Gd5xeAh1MkqtlVItMveteqvwkfBsb3B0ZMUIfzKWs+Ixq+Sdq8vLmpZkZ91ZQqn6GDZdu1aqJNtMnPAn3lL7g+H71IpqKeplhQ0zZFeFTyl+yXE9ZLuDLB41YvXCjoHoKVTxbAvgtPfFunY3f1dbIx2aHzKRpUvNZBzKRBBoCV6nYM2L4rVppSkMH6wFnbNHbOrsC4gYHQRhuy0X31eaRR+tb/+0iBgcdEoQUhPSHsVPbeet0+myKvWgKZC80iIpT6hED7OkETrikT4oJ3GjxANsG+lhNF2g2RQPQoevHyvaZnoBu6OrlE3ce13MH2G7JpgYtb4NGZ5IB8k3tUjBl2UHqnvyLTiS/tqml4UndziyVimZXf+etLqSXN6uTixdJDuG8ptqreayxCu2hAfUwIzKfdyW0sRQpkxgr2q4LCLyi/jhOL0p955PrcZZhkLMKPytg==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(261223233116899003)(7416014)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(6133799003)(18002099003)(261102123227099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(261223233116899003)(7416014)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(260925021311599003)(260925021911599003)(260925022911599003)(261026140227099003)(261026130827099003)(261026121527099003)(261102123227099003)(261028144727099003)(261021135927099003)(261022115727099003)(261022075727099003)(261022113327099003)(261009223027099003)(261021133027099003)(261022105027099003)(261021130227099003)(261026135527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	KiHBjwPBdFQwtPmledy0VenCMzYyxDQoyRt4vBabAvz3dQ735/Quj6jX//AGhAvSJx0hybVeY8msQAMED1HKzJ/hR/sJNk7t+wpM7Ah1IRswIwcI20aoQ6PyA+/AKqJyCuXm+p9Rk5hkPB0whh8Y0qq9mCpxgBR9A83vlsz+a9fmDx2bA2RtNUzJfJIPPbByubtKh8nL2AUABgSGSgwA6QlvHpJ2BPYzdxhZ0ZDDHdN52rIzm/o07Dye4ScpIgpIpKNZUWZofVsQO+P2ltTz2KdS216ym7IwWJmmbHuVMC+F6nbXaz+zcF+JWwXwXrralhnqKed4azzzpiua3jpVuBiix+dkxUTcOkoVYbwdkwdwMTE5mwreX2wYyLGqbMV0VZYDigiALZNc7Z7/amTRAMIXzv5TIDtwsOGnFYH43bUpi3En94BGm5bPjjmZmiZ3
+	wPF9ULS7mSx5iJ/aQdqm3gFe6GONnGWXUAI/THAuHXVpMWOvkkIIXm4zQOtGLcaROQ1618wfmIqClMX2Kv8rb+IT1R48c4HNOl+aB2v4ZcbQ9jqmZjVzmWz/dKFBbvJXtQndKuBCPYyfY8iI13uYlqHVhEeG1dHyr6r4UgicaClap8HP4u5r7nQfJAIKT30/3rXajX6iq4KTxtT20HvZf2mlMwObM93RiZ2+gC+M7lvRZSv9KdEnM25bF/ebeNOJOTAMfGcgg2lcALEEre0PatFx2sUkYp9IQw5Pe43BaMft6S6jWueIaQELHlR5a94JV4Btjd9rjmeMYkE0Pss22UHdTazU1ldYctquK/Y3gN0WG2dXMomWjd3JkVVvXkochMCZX3bnvOAydL1wUEZ4j+uH2GkOs2ZbMTk2fVt3ZskSitqWAm8IN/1xoyklIVVS
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 19:03:25.0901
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 19:03:39.3825
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e73327a7-d830-4e6c-8405-08df66a794d7
+X-MS-Exchange-CrossTenant-Network-Message-Id: c4585705-b4b3-4bd1-c036-08df66a79d5b
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BL4PEPF000003EF.namprd04.prod.outlook.com
+	BL4PEPF000003F2.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR12MB307707
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PR12MB106944
 
-Hi,
+The driver tracks the TIS state of a kTLS TX connection in software,
+assuming that each skb it handles is sent and that its WQEs execute.
+This does not hold when the skb is dropped after it was handled, when
+an SQ error flushes its WQEs, or when the SQ is closed with them
+pending. The next skb is then not resynced, and is encrypted with a
+stale record state, or with the previous user's DEK if the first static
+params of a pooled TIS were lost.
 
-This series fixes kTLS TX offload cases in which the driver releases
-the device state of a connection, or takes it as in sync, although
-WQEs that were posted for the connection did not execute. Records then
-go out wrongly encrypted, or the TIS and DEK are released while still
-in use.
+Mark the connection in these cases: on drop, on an error CQE, and when
+its SQ is freed. The next skb resyncs it fully, posting the static
+params even if rec_seq matches.
 
-kTLS TX WQEs update the crypto and record tracking state of the
-connection's TIS as they execute. The series makes sure that:
+Reproduced on ConnectX-7 by failing the SEND DMA mapping of kTLS skbs:
+1011 of 1043 connections failed decryption. With this patch, none did.
 
-- An skb that is dropped after WQEs were posted for it is held until
-  they complete (patch 1).
-- A connection whose WQEs were lost is resynced fully by its next skb
-  (patch 2).
+Fixes: d2ead1f360e8 ("net/mlx5e: Add kTLS TX HW offload support")
+Reported-by: Rishikesh Jethwani <rjethwani@everpuredata.com>
+Closes: https://lore.kernel.org/netdev/CAKaoeS1hj9XuM7ojLBCjGA=EXc2M-b+eRjC2Sk=8L_8XYeJ18w@mail.gmail.com/
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Shahar Shitrit <shshitrit@nvidia.com>
+---
+ .../mellanox/mlx5/core/en_accel/ktls_tx.c     | 60 +++++++++++++++----
+ .../mellanox/mlx5/core/en_accel/ktls_txrx.h   | 15 +++++
+ .../net/ethernet/mellanox/mlx5/core/en_tx.c   | 12 +++-
+ 3 files changed, 73 insertions(+), 14 deletions(-)
 
-Patch 2 fixes an issue that Rishikesh Jethwani pointed out while
-discussing kTLS TX TIS reuse for TLS 1.3 rekey [1]. The bug fixed by
-patch 1 was found by LLM-assisted code inspection.
-
-Both were reproduced on ConnectX-7 with a software kTLS receiver that
-checks every byte, and each fix was verified:
-
-- Patch 1: failing the SEND DMA mapping of kTLS skbs released 70 TX
-  contexts with WQEs pending in 60 seconds. With the patch, none.
-- Patch 2: with the same failures, 1011 of 1043 connections failed
-  decryption. With the patch, none did.
-
-A note on patch 2: an error CQE marks as lost every kTLS connection
-with WQEs in the range that it retires, including ones that executed
-before the failed WQE. This is the safe side: a connection wrongly
-marked as lost pays one extra resync, on an SQ that hit an error and
-is being recovered, while one wrongly taken as executed is encrypted
-with a stale state.
-
-Planned follow-up, as a separate series: keep a kTLS TX connection on
-one SQ at a time (patches 5-7 of the RFC), so that its WQEs cannot run
-out of order when it changes queues.
-
-Patch 3 of the RFC, which posts the TX context params only for skbs
-that use them, waits for the outcome of [2]: with [2], an skb without
-skb->decrypted does not reach the driver's kTLS TX handler, and the
-patch is not needed.
-
-[1]
-https://lore.kernel.org/netdev/20261022181751.1349984-1-rjethwani@purestorage.com/
-[2]
-https://lore.kernel.org/netdev/20261210184843.1791918-4-rjethwani@purestorage.com/
-
-Regards,
-Tariq
-
-V3:
-- Patch 1: the commit message quotes a reproduction on ConnectX-7.
-- Patch 2: set the resync mark where the resync params were posted, so
-  that a late retransmission of an acked record does not force a
-  resync, and keep the mark when a marked skb was not resynced.
-- Patch 2: keep the TX context at 128 bytes.
-- Patch 2: reworded the commit message and a comment: on a drop the
-  posted WQEs do execute, and the driver's tracking no longer matches
-  the TIS state.
-- Cover letter: mention the planned follow-up, and say that patch 3
-  of the RFC waits for [2].
-
-V2:
-https://lore.kernel.org/all/20261228113918.1124862-1-tariqt@nvidia.com/
-- Patches 1-2 of the RFC, for net. Patch 4 of the RFC was applied
-  separately, and patches 5-7 will follow as a separate series.
-- Patch 3 of the RFC is left out: with [2], an skb without
-  skb->decrypted does not reach the driver's kTLS TX handler, so it
-  cannot post the params of a context that it does not use.
-- Patch 1: hold the dropped skb on a NOP of its own, posted right after
-  its WQEs. The flush that follows a drop rings the doorbell.
-- Patch 2: adapted to patch 1, with no functional change.
-- Shortened the commit messages, and added Reviewed-by from Shahar
-  Shitrit.
-
-V1:
-https://lore.kernel.org/all/20261109114734.2087878-1-tariqt@nvidia.com/
-
-Tariq Toukan (2):
-  net/mlx5e: kTLS, Hold a dropped skb until its posted WQEs complete
-  net/mlx5e: kTLS, Resync TX fully after its WQEs were lost
-
- .../mellanox/mlx5/core/en_accel/ktls_tx.c     | 75 ++++++++++++++++---
- .../mellanox/mlx5/core/en_accel/ktls_txrx.h   | 19 +++++
- .../net/ethernet/mellanox/mlx5/core/en_tx.c   | 41 ++++++++--
- 3 files changed, 115 insertions(+), 20 deletions(-)
-
-
-base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c
+index 9b97b06ebe37..cdeaea8003b3 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c
+@@ -87,11 +87,18 @@ static int mlx5e_ktls_destroy_tis_cb(struct mlx5_core_dev *mdev, u32 tisn,
+ 				out, outlen, callback, context);
+ }
+ 
++/* Bits of mlx5e_ktls_offload_context_tx flags */
++enum {
++	MLX5E_KTLS_TX_RESYNC, /* WQEs lost, see mlx5e_ktls_tx_handle_lost() */
++};
++
+ struct mlx5e_ktls_offload_context_tx {
+ 	/* fast path */
+ 	u32 expected_seq;
+ 	u32 tisn;
+ 	bool ctx_post_pending;
++	u8 create_err : 1;
++	unsigned long flags; /* MLX5E_KTLS_TX_* */
+ 	/* control / resync */
+ 	struct list_head list_node; /* member of the pool */
+ 	union mlx5e_crypto_info crypto_info;
+@@ -99,7 +106,6 @@ struct mlx5e_ktls_offload_context_tx {
+ 	struct mlx5_core_dev *mdev;
+ 	struct mlx5e_tls_sw_stats *sw_stats;
+ 	struct mlx5_crypto_dek *dek;
+-	u8 create_err : 1;
+ };
+ 
+ static void
+@@ -498,6 +504,7 @@ int mlx5e_ktls_add_tx(struct net_device *netdev, struct sock *sk,
+ 	mlx5e_set_ktls_tx_priv_ctx(tls_ctx, priv_tx);
+ 
+ 	priv_tx->ctx_post_pending = true;
++	priv_tx->flags = 0;
+ 	atomic64_inc(&priv_tx->sw_stats->tx_tls_ctx);
+ 
+ 	return 0;
+@@ -676,7 +683,7 @@ tx_sync_info_get(struct mlx5e_ktls_offload_context_tx *priv_tx,
+ static void
+ tx_post_resync_params(struct mlx5e_txqsq *sq,
+ 		      struct mlx5e_ktls_offload_context_tx *priv_tx,
+-		      u64 rcd_sn)
++		      u64 rcd_sn, bool force_static)
+ {
+ 	__be64 rn_be = cpu_to_be64(rcd_sn);
+ 	bool skip_static_post;
+@@ -704,7 +711,8 @@ tx_post_resync_params(struct mlx5e_txqsq *sq,
+ 		return;
+ 	}
+ 
+-	skip_static_post = !memcmp(rec_seq, &rn_be, rec_seq_sz);
++	skip_static_post = !force_static &&
++			   !memcmp(rec_seq, &rn_be, rec_seq_sz);
+ 	if (!skip_static_post)
+ 		memcpy(rec_seq, &rn_be, rec_seq_sz);
+ 
+@@ -769,10 +777,10 @@ void mlx5e_ktls_tx_handle_resync_dump_comp(struct mlx5e_txqsq *sq,
+ }
+ 
+ static enum mlx5e_ktls_sync_retval
+-mlx5e_ktls_tx_handle_ooo(struct mlx5e_ktls_offload_context_tx *priv_tx,
+-			 struct mlx5e_txqsq *sq,
+-			 int datalen,
+-			 u32 seq)
++mlx5e_ktls_tx_resync(struct mlx5e_ktls_offload_context_tx *priv_tx,
++		     struct mlx5e_txqsq *sq,
++		     int datalen,
++		     u32 seq, bool force_static)
+ {
+ 	enum mlx5e_ktls_sync_retval ret;
+ 	struct tx_sync_info info = {};
+@@ -786,7 +794,7 @@ mlx5e_ktls_tx_handle_ooo(struct mlx5e_ktls_offload_context_tx *priv_tx,
+ 		 */
+ 		return ret;
+ 
+-	tx_post_resync_params(sq, priv_tx, info.rcd_sn);
++	tx_post_resync_params(sq, priv_tx, info.rcd_sn, force_static);
+ 
+ 	for (i = 0; i < info.nr_frags; i++) {
+ 		unsigned int orig_fsz, frag_offset = 0, n = 0;
+@@ -815,6 +823,8 @@ mlx5e_ktls_tx_handle_ooo(struct mlx5e_ktls_offload_context_tx *priv_tx,
+ 	return MLX5E_KTLS_SYNC_DONE;
+ 
+ err_out:
++	/* The resync params moved the TIS state to the dropped skb. */
++	set_bit(MLX5E_KTLS_TX_RESYNC, &priv_tx->flags);
+ 	for (; i < info.nr_frags; i++)
+ 		/* The page_ref_dec() here undoes the page ref obtained in tx_sync_info_get().
+ 		 * Page refs obtained for the DUMP WQEs above (by page_ref_add) will be
+@@ -840,6 +850,22 @@ void mlx5e_ktls_tx_hold_skb(struct mlx5e_txqsq *sq, struct sk_buff *skb)
+ 	mlx5e_post_nop(&sq->wq, sq->sqn, &sq->pc);
+ }
+ 
++/* The skb was dropped or its WQEs were lost: resync fully on the next skb. */
++void mlx5e_ktls_tx_handle_lost(struct mlx5e_txqsq *sq, struct sk_buff *skb)
++{
++	struct mlx5e_ktls_offload_context_tx *priv_tx;
++	struct tls_context *tls_ctx;
++
++	/* The skb holds the socket; tls_device_down() waits for RCU readers. */
++	tls_ctx = tls_get_ctx(skb->sk);
++	rcu_read_lock();
++	if (rcu_dereference(tls_ctx->netdev) == sq->netdev) {
++		priv_tx = mlx5e_get_ktls_tx_priv_ctx(tls_ctx);
++		set_bit(MLX5E_KTLS_TX_RESYNC, &priv_tx->flags);
++	}
++	rcu_read_unlock();
++}
++
+ bool mlx5e_ktls_handle_tx_skb(struct net_device *netdev, struct mlx5e_txqsq *sq,
+ 			      struct sk_buff *skb,
+ 			      struct mlx5e_accel_tx_tls_state *state)
+@@ -848,6 +874,7 @@ bool mlx5e_ktls_handle_tx_skb(struct net_device *netdev, struct mlx5e_txqsq *sq,
+ 	struct mlx5e_sq_stats *stats = sq->stats;
+ 	struct net_device *tls_netdev;
+ 	struct tls_context *tls_ctx;
++	bool ooo, resync;
+ 	int datalen;
+ 	u32 seq;
+ 
+@@ -872,11 +899,20 @@ bool mlx5e_ktls_handle_tx_skb(struct net_device *netdev, struct mlx5e_txqsq *sq,
+ 		mlx5e_ktls_tx_post_param_wqes(sq, priv_tx, false, false);
+ 
+ 	seq = ntohl(tcp_hdr(skb)->seq);
+-	if (unlikely(priv_tx->expected_seq != seq)) {
++	ooo = priv_tx->expected_seq != seq;
++	/* A loss reported during the resync marks it again. */
++	resync = test_bit(MLX5E_KTLS_TX_RESYNC, &priv_tx->flags) &&
++		 test_and_clear_bit(MLX5E_KTLS_TX_RESYNC, &priv_tx->flags);
++	if (unlikely(ooo || resync)) {
+ 		enum mlx5e_ktls_sync_retval ret =
+-			mlx5e_ktls_tx_handle_ooo(priv_tx, sq, datalen, seq);
+-
+-		stats->tls_ooo++;
++			mlx5e_ktls_tx_resync(priv_tx, sq, datalen, seq,
++					     resync);
++
++		if (ooo)
++			stats->tls_ooo++;
++		/* Not resynced, keep the mark. */
++		if (unlikely(resync && ret != MLX5E_KTLS_SYNC_DONE))
++			set_bit(MLX5E_KTLS_TX_RESYNC, &priv_tx->flags);
+ 
+ 		switch (ret) {
+ 		case MLX5E_KTLS_SYNC_DONE:
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
+index 29175f52b1bb..9901438660c9 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
+@@ -30,6 +30,15 @@ void mlx5e_ktls_handle_get_psv_completion(struct mlx5e_icosq_wqe_info *wi,
+ void mlx5e_ktls_tx_handle_resync_dump_comp(struct mlx5e_txqsq *sq,
+ 					   struct mlx5e_tx_wqe_info *wi,
+ 					   u32 *dma_fifo_cc);
++void mlx5e_ktls_tx_handle_lost(struct mlx5e_txqsq *sq, struct sk_buff *skb);
++
++/* The WQEs posted for the skb may have not been executed. */
++static inline void
++mlx5e_ktls_tx_try_handle_lost(struct mlx5e_txqsq *sq, struct sk_buff *skb)
++{
++	if (tls_is_skb_tx_device_offloaded(skb))
++		mlx5e_ktls_tx_handle_lost(sq, skb);
++}
+ 
+ void
+ mlx5e_ktls_rx_resync_async_request_cancel(struct mlx5e_icosq_wqe_info *wi);
+@@ -88,6 +97,12 @@ mlx5e_ktls_tx_try_handle_resync_dump_comp(struct mlx5e_txqsq *sq,
+ static inline void
+ mlx5e_ktls_tx_hold_skb(struct mlx5e_txqsq *sq, struct sk_buff *skb) {}
+ 
++static inline void
++mlx5e_ktls_tx_handle_lost(struct mlx5e_txqsq *sq, struct sk_buff *skb) {}
++
++static inline void
++mlx5e_ktls_tx_try_handle_lost(struct mlx5e_txqsq *sq, struct sk_buff *skb) {}
++
+ static inline bool
+ mlx5e_ktls_rx_handle_resync_list(struct mlx5e_icosq *sq, int budget)
+ {
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+index 502fde064dbc..f9ed253183f4 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+@@ -376,6 +376,7 @@ static void mlx5e_tx_drop(struct mlx5e_txqsq *sq, struct sk_buff *skb)
+ 	if (IS_ENABLED(CONFIG_MLX5_EN_TLS) &&
+ 	    tls_is_skb_tx_device_offloaded(skb)) {
+ 		/* kTLS WQEs may have been posted for the skb. */
++		mlx5e_ktls_tx_handle_lost(sq, skb);
+ 		mlx5e_ktls_tx_hold_skb(sq, skb);
+ 	} else {
+ 		dev_kfree_skb_any(skb);
+@@ -809,13 +810,14 @@ static int mlx5e_poll_tx_cqes(struct mlx5e_txqsq *sq, int napi_budget)
+ 	i = 0;
+ 	do {
+ 		struct mlx5e_tx_wqe_info *wi;
++		bool last_wqe, err_cqe;
+ 		u16 wqe_counter;
+-		bool last_wqe;
+ 		u16 ci;
+ 
+ 		mlx5_cqwq_pop(&cq->wq);
+ 
+ 		wqe_counter = be16_to_cpu(cqe->wqe_counter);
++		err_cqe = get_cqe_opcode(cqe) == MLX5_CQE_REQ_ERR;
+ 
+ 		do {
+ 			last_wqe = (sqcc == wqe_counter);
+@@ -826,6 +828,10 @@ static int mlx5e_poll_tx_cqes(struct mlx5e_txqsq *sq, int napi_budget)
+ 			sqcc += wi->num_wqebbs;
+ 
+ 			if (likely(wi->skb)) {
++				if (unlikely(err_cqe))
++					mlx5e_ktls_tx_try_handle_lost(sq,
++								      wi->skb);
++
+ 				if (unlikely(!wi->num_bytes)) {
+ 					/* Held by mlx5e_ktls_tx_hold_skb() */
+ 					dev_kfree_skb_any(wi->skb);
+@@ -853,7 +859,7 @@ static int mlx5e_poll_tx_cqes(struct mlx5e_txqsq *sq, int napi_budget)
+ 			}
+ 		} while (!last_wqe);
+ 
+-		if (unlikely(get_cqe_opcode(cqe) == MLX5_CQE_REQ_ERR)) {
++		if (unlikely(err_cqe)) {
+ 			/* A drained SQ gets closed, not recovered. */
+ 			if (test_bit(MLX5E_SQ_STATE_ENABLED, &sq->state) &&
+ 			    !test_and_set_bit(MLX5E_SQ_STATE_RECOVERING,
+@@ -935,6 +941,8 @@ void mlx5e_free_txqsq_descs(struct mlx5e_txqsq *sq)
+ 		sqcc += wi->num_wqebbs;
+ 
+ 		if (likely(wi->skb)) {
++			/* Destroyed with the SQ, not executed. */
++			mlx5e_ktls_tx_try_handle_lost(sq, wi->skb);
+ 			mlx5e_tx_wi_dma_unmap(sq, wi, &dma_fifo_cc);
+ 			dev_kfree_skb_any(wi->skb);
+ 
 -- 
 2.44.0
 
