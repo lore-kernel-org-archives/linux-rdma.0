@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659258;
-	b=I/x/R4w4WJhiMubw7smS+/3FJ80xhBww2jyN6/XLo89Fa3nWzDJoeaaynaLeXJ1C2Ijb
-	 biyTNnp1u+xdiWgH5OXYzm4U6BGIdcmpXuO+4+6/3JIBH6JjA0zhkMv5jeYNbW5fIm3Rb
-	 b8yqPvS6qDQNvt8q1SEOGByYH6Yk0TtcjcVCo3U50O4xSsrf+kMGsmfmtcfq8rICOYz5k
-	 bdvmX+w9lpzpU4eDO8zxtGNUUalhBfNL69y0EUWl3AohyZUBr9tjT879ly6581dOaG1Ir
-	 9SgUgIPBqhPsqfMJ/4FbERLusjbgzRZXCQNYb6MzvgYh90/TTeGEnDFdPHeCQW67Cfw==
+	t=1798662676;
+	b=qXr+Oex+x7w+UG4Rx0WhRQNS0I1WcjvMZdAiYztLz1qi/C/6WpD4jMHhETLPYP6EPYPy
+	 12k0oa/g4YBCsbL/3efvBZwruMBid+wFtC1bfl24UDYlSvuknhmbM5cw3MLqlEovKW2fd
+	 ZWC1Cm2cp4h4ccJtctCaLYFirT+maUxAx9OzphMniSc/zvtzYeRizj0sGPxNioqpzCSGy
+	 Ks8AnBBQuSIU0XShK28TYpKAoOCowVXfeobH+lOPKTutW+QFavQzCgekHeuYIuoDe06jA
+	 I5+MUspiNXzeGRthvqvZSEEZ8rOEb9k5OHKuqMYmagNHRBzZ2V33MINsRbI5cs/nRtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659258;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RZLHz2+4eCLsqGxQUv48/KquEm8JbZryhf0qMDKHUow=;
-	b=F09TbO9osx5YEq2zqVW7JBA3YgrOlOb3B5s24UhIiul/YinCk+CIRwXgOxXhVCnBI3be
-	 wysp2Wzr+/ZMUKgX3FpttHuDi2j6tbpyEwWUxLxLaIU/Gn5z5YCkdeXDiYhbMbVuzPsH1
-	 nuXFlDUHYuFoKLy4W/VE0SQI40yBfLR9s07PTb7ZxloNCmaEX1gOqUTLDhidzKTXfwpKc
-	 fo7yJXsmQJNkqakb5B7vQ8IqVz364orJNhFwMGMWPpeQIba9yN81VUXjQNrpeHmGSgBoX
-	 IshB5YO7g/cE45dTMVgsfH+TAPTlMWH0qRJTAUjxw4xD6aH4nGk1rZko3fhoUvgNmzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662676;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KETGx5QgwEea6pUTzF+tauIhCj7bfsvq0hFTIhEPZMk=;
+	b=nJLQVKsOzW9roQFCUW6rORDTVl1ZHWAgYh8bkvRcX1jkGQ9EG25UtABpQcpJAJrslrZ7
+	 zYjbmAjsdHjTEQCwpwtKkODsS17LVNXn785mPjXCgzZyqxa3NSmyQyny7RwW/ww9Mc+La
+	 g4oqdOXi85P5l5lPflZBjbdtJdIBfwO5rpDnO4NW7ydRzogpIurQVSpdYpQIyN2cO28q5
+	 3CaX9B2e0RewWUAOiY7iWc182yj+3FtceTbY6gAki9R2bXsdf6svLG20hhs7SN8OwelWl
+	 HCkf0E5RTe02gNsdMVSM/4p6img0u/0wwlll2T2R6olXkpwEVh5l2MQY6f0GzWaQr6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8Xlllya;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i3741kb+;
+	arc=none smtp.remote-ip=91.218.175.29
+Received: from out-29.mta0.migadu.com (out-29.mta0.migadu.com [91.218.175.29])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1B7606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 19:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F46606A683
+	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 20:31:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F46606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8Xlllya
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBD4D1F000DA;
-	Wed, 30 Dec 2026 19:34:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659257;
-	bh=RZLHz2+4eCLsqGxQUv48/KquEm8JbZryhf0qMDKHUow=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=S8XlllyaFbLLBaHZ9xrjSq93+WMz391f7rOl7CyKj2cPZcjXrCghSPUCzhf0cbwnU
-	 HL2c5F6DcVtWvGweqZhiPqflaAiLsjriQPyRCyI+sA8LHj2PQ977TPdwj0P38VKi8b
-	 UKFKgNIRzJROUrwHQs4jgNFxuxVJxL4bxW+kPm5+UNLron5ZKr/pOMDKuysoKA99j2
-	 tq2jPtbxmfA9gyBV6IqnuvqT7EBNNUPbIkp3e+A4sLfVZ1b/18OGpGXytgol4P0ZFF
-	 aXhqIHRbOYBJB/q3n4wHzHSTgJCbRKEJc60z0GfCwlVh/Q9P5iODR1RuD+XPNXzcHH
-	 JbdCLMAZq/11w==
-Message-ID: <sashiko-outbox-293248@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-rc v4] RDMA/rxe: fix stack out-of-bounds read in
- rxe_mcast_add/del
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haoxiang Lin" <1328216639@qq.com>, linux-rdma@vger.kernel.org
-In-Reply-To: <tencent_506324AF2ED27894602EFFE1D8BE94C2C70A@qq.com>
-References: <tencent_506324AF2ED27894602EFFE1D8BE94C2C70A@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i3741kb+
+X-Envelope-To: linux-rdma@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=uxM8hKfJNZneTCr/AwelJjobl3zB020LeBUpOy7+g7U=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798662672; v=1; x=1799267472;
+ b=i3741kb+hXOmkkjYw+u+sRcsZHYp8PGc9mryn97Jp6x3v3MEYbZLPQZSs5tiHb8q6xeWfpA5
+ 1FZzXzwVu1d4jzrzvWAIiiIterBT0NffFsfg13bdVN8YIjZL8ZhUJ6zvHK6mZscvJg1pFlq3CgN
+ UuBVdp5Ay6K9oh8OywByAXu8=
+X-Envelope-To: linux-rdma@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ceb06aef9536639a;
+	Wed, 30 Dec 2026 20:31:12 +0000
+X-Mizu-Trace-ID: ceb06aef9536639a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <7db90268-c18b-4522-9aba-d1e919debdd0@linux.dev>
+Date: Wed, 30 Dec 2026 12:31:06 -0800
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -59,36 +58,94 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 19:34:17 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-rc v4] RDMA/rxe: fix stack out-of-bounds read in
+ rxe_mcast_add/del
+To: Haoxiang Lin <1328216639@qq.com>, linux-rdma@vger.kernel.org,
+ Zhu Yanjun <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>,
+ "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
+Cc: Shirong Qu <qc_n3ep@outlook.com>, stable@vger.kernel.org
+References: <tencent_506324AF2ED27894602EFFE1D8BE94C2C70A@qq.com>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <tencent_506324AF2ED27894602EFFE1D8BE94C2C70A@qq.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
+在 2026/12/30 11:26, Haoxiang Lin 写道:
 > rxe_mcast_add() and rxe_mcast_del() build a multicast address in a
 > 6-byte stack buffer, ll_addr[ETH_ALEN], and pass it to dev_mc_add() or
 > dev_mc_del().
->=20
+> 
 > Those functions read ndev->addr_len bytes from the supplied buffer. When
 > an rxe device is bound to a net_device whose hardware address is longer
-> than ETH_ALEN (for example ip6tnl0, with addr_len =3D=3D 16), they read p=
-ast
+> than ETH_ALEN (for example ip6tnl0, with addr_len == 16), they read past
 > the end of ll_addr. dev_mc_add() also copies the extra stack bytes into
 > the device's multicast list, which is visible in /proc/net/dev_mcast.
->=20
+> 
 > Size ll_addr to MAX_ADDR_LEN, the upper bound for addr_len, and
 > zero-initialize it. This keeps the read within initialized memory without
 > restricting which net_devices can be used with rxe.
->=20
+
+As a standalone bug fix for the stack out-of-bounds read, I am fine with 
+this patch (similar in spirit to "RDMA/rxe: Bound MR copy and flush 
+chunks to MR pages").
+
+However, it only addresses a runtime issue and does not provide full 
+support for ip6tnl0. Please make sure the commit message states this 
+clearly, so it is not mistaken for complete feature support.
+
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+
+Thanks,
+Yanjun.Zhu
+
+> 
 > This issue was found via manual code inspection assisted by AI/LLM
 > analysis and confirmed at runtime in an isolated x86-64 QEMU/KVM VM by
 > attaching a multicast group on an rxe device bound to ip6tnl0 and
 > observing the out-of-bounds bytes recorded in /proc/net/dev_mcast.
->=20
+> 
 > Fixes: 8700e3e7c485 ("Soft RoCE driver")
 > Cc: stable@vger.kernel.org
 > Co-developed-by: Shirong Qu <qc_n3ep@outlook.com>
 > Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
 > Signed-off-by: Haoxiang Lin <1328216639@qq.com>
+> ---
+> Changes in v4:
+> - Drop the addr_len != ETH_ALEN check, which would have broken multicast
+>    attach on devices such as TUN (addr_len == 0) (Zhu Yanjun).
+> - Drop the NETDEV_PRE_TYPE_CHANGE rejection in rxe_notify(); it is not
+>    needed to keep the read in bounds.
+> - Reword the subject and commit message, add Cc: stable.
+> - Link to v3: https://lore.kernel.org/linux-rdma/tencent_13872C527ABC63B2FD0DD9DE949EC7C7240A@qq.com/
+> 
+> Note: AI assistance was used during problem analysis and draft preparation;
+> all code changes and commit text were reviewed by the authors.
+> 
+>   drivers/infiniband/sw/rxe/rxe_mcast.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/infiniband/sw/rxe/rxe_mcast.c b/drivers/infiniband/sw/rxe/rxe_mcast.c
+> index 5ca9211ab..94670908a 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_mcast.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_mcast.c
+> @@ -30,7 +30,7 @@
+>    */
+>   static int rxe_mcast_add(struct rxe_dev *rxe, union ib_gid *mgid)
+>   {
+> -	unsigned char ll_addr[ETH_ALEN];
+> +	unsigned char ll_addr[MAX_ADDR_LEN] = {};
+>   	struct net_device *ndev;
+>   	int ret;
+>   
+> @@ -55,7 +55,7 @@ static int rxe_mcast_add(struct rxe_dev *rxe, union ib_gid *mgid)
+>    */
+>   static int rxe_mcast_del(struct rxe_dev *rxe, union ib_gid *mgid)
+>   {
+> -	unsigned char ll_addr[ETH_ALEN];
+> +	unsigned char ll_addr[MAX_ADDR_LEN] = {};
+>   	struct net_device *ndev;
+>   	int ret;
+>   
 
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_506324AF2ED=
-27894602EFFE1D8BE94C2C70A@qq.com?part=3D1
