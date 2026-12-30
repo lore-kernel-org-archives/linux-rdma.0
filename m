@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659009;
-	b=Pp4hz0Rl7mVv6iidcE3ELrCcM8BNImUkw5jB2f6epv1ox+50VSRu1/5rIfFjcB+07VOb
-	 lsXDFeyGLtZi1+F8q3aGstbisMw4yILOMP7DTE05BJynGrdGXMXFssKiGX+S3c0zF3KM8
-	 8Z5gvBELvMCSF7Ibn8Rcsxqbr1N3a1exArSsFIlxaRYHJ/XPOQcRSBRRzAhZ428tga5w3
-	 4XChPI2CpKbV9MTMkjjwRbMrVMXeYhjlhKBmOB1MMhPtKUBlaACYHCtbb5v15jjgrf9IC
-	 CEGBW/8kSCbHZU/2N5qTHDY1ncnCcLTLRJEQAfS43ufsOPFiCJgtrZey9zJsy2iLsAA==
+	t=1798659258;
+	b=I/x/R4w4WJhiMubw7smS+/3FJ80xhBww2jyN6/XLo89Fa3nWzDJoeaaynaLeXJ1C2Ijb
+	 biyTNnp1u+xdiWgH5OXYzm4U6BGIdcmpXuO+4+6/3JIBH6JjA0zhkMv5jeYNbW5fIm3Rb
+	 b8yqPvS6qDQNvt8q1SEOGByYH6Yk0TtcjcVCo3U50O4xSsrf+kMGsmfmtcfq8rICOYz5k
+	 bdvmX+w9lpzpU4eDO8zxtGNUUalhBfNL69y0EUWl3AohyZUBr9tjT879ly6581dOaG1Ir
+	 9SgUgIPBqhPsqfMJ/4FbERLusjbgzRZXCQNYb6MzvgYh90/TTeGEnDFdPHeCQW67Cfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659009;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=UaTukwjV5AX/ARpigXYU1ZmewjeJ3taW6V7Yii4EvkU=;
-	b=Q8JM43hYSEicVrSMLWDjkCGvUoTzVqTpDW/06FePy3h6QfUp4eTt8acUtUMO7DgCo5nK
-	 xfmMuZPTouDpl4z4MFccw3SrlB+ufyrudt/8xWhJN9Mn3J5GqEee3dOpyh+jdVAcMLqW4
-	 gFO5DGcuDLhy4M+fK17JGncrSlZZ30pBz2SRBQFl8a47XbAqt88BCr5/C/glpZG2c9lKG
-	 tm2CcxO8wQOe2UVZO80DXeI0mMSNeFBn4KeDa16X7t1/hQaCGhWk5m8A8FVm7yZmhCRmu
-	 PSk1SfauaBNZPiuWB7tKG05e4gGNIKy1I9T/HnFnsO+a4NZkMFvZkcwYg+tMytLBASQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659258;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=RZLHz2+4eCLsqGxQUv48/KquEm8JbZryhf0qMDKHUow=;
+	b=F09TbO9osx5YEq2zqVW7JBA3YgrOlOb3B5s24UhIiul/YinCk+CIRwXgOxXhVCnBI3be
+	 wysp2Wzr+/ZMUKgX3FpttHuDi2j6tbpyEwWUxLxLaIU/Gn5z5YCkdeXDiYhbMbVuzPsH1
+	 nuXFlDUHYuFoKLy4W/VE0SQI40yBfLR9s07PTb7ZxloNCmaEX1gOqUTLDhidzKTXfwpKc
+	 fo7yJXsmQJNkqakb5B7vQ8IqVz364orJNhFwMGMWPpeQIba9yN81VUXjQNrpeHmGSgBoX
+	 IshB5YO7g/cE45dTMVgsfH+TAPTlMWH0qRJTAUjxw4xD6aH4nGk1rZko3fhoUvgNmzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRA81rot;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8Xlllya;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C057606A685;
-	Wed, 30 Dec 2026 19:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1B7606A31F
+	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 19:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRA81rot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFE7D1F000DD;
-	Wed, 30 Dec 2026 19:30:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8Xlllya
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBD4D1F000DA;
+	Wed, 30 Dec 2026 19:34:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659008;
-	bh=UaTukwjV5AX/ARpigXYU1ZmewjeJ3taW6V7Yii4EvkU=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=RRA81rotYJJ/xwKVjE8iny2w8xac0uUdzFhGbhFEJekr6ipO/3g10Pxt3gscP2bs2
-	 EOQb4ud5yaFKRHbOJUN9wgR9XCcUZJUApNix+vZl/cDD7tCH5+9b7Li66IzEfwDK4/
-	 wP8Q1RhRlvr5C+ANQj7NIslKcxbT2fLPKty1CMexht8kZfc7HDHJZ9KqoBnjSynSvb
-	 c/P07Aw7GEG+5WGh5pGXg+CUtOW4kyLrdallWjXEIE2qJkAH6p7O367oSCeFAkVpoS
-	 du+0h4CIPjk0nSAybM5iFQ5lMTFhDF+f0pRpNcocoxhibkqyXhxN6KStIOJIW2wioR
-	 KI8ppVABJvE+w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C60380820F;
-	Wed, 30 Dec 2026 19:30:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798659257;
+	bh=RZLHz2+4eCLsqGxQUv48/KquEm8JbZryhf0qMDKHUow=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=S8XlllyaFbLLBaHZ9xrjSq93+WMz391f7rOl7CyKj2cPZcjXrCghSPUCzhf0cbwnU
+	 HL2c5F6DcVtWvGweqZhiPqflaAiLsjriQPyRCyI+sA8LHj2PQ977TPdwj0P38VKi8b
+	 UKFKgNIRzJROUrwHQs4jgNFxuxVJxL4bxW+kPm5+UNLron5ZKr/pOMDKuysoKA99j2
+	 tq2jPtbxmfA9gyBV6IqnuvqT7EBNNUPbIkp3e+A4sLfVZ1b/18OGpGXytgol4P0ZFF
+	 aXhqIHRbOYBJB/q3n4wHzHSTgJCbRKEJc60z0GfCwlVh/Q9P5iODR1RuD+XPNXzcHH
+	 JbdCLMAZq/11w==
+Message-ID: <sashiko-outbox-293248@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH rdma-rc v4] RDMA/rxe: fix stack out-of-bounds read in
+ rxe_mcast_add/del
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haoxiang Lin" <1328216639@qq.com>, linux-rdma@vger.kernel.org
+In-Reply-To: <tencent_506324AF2ED27894602EFFE1D8BE94C2C70A@qq.com>
+References: <tencent_506324AF2ED27894602EFFE1D8BE94C2C70A@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -53,50 +59,36 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/2] net/mlx5e: Fix the error flow of opening the XSK
- queues
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179865900728.3646847.1787318699468484011.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 19:30:07 +0000
-References: <20261228124731.1138185-1-tariqt@nvidia.com>
-In-Reply-To: <20261228124731.1138185-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, ast@kernel.org, ayal@nvidia.com, bjorn@kernel.org,
- bpf@vger.kernel.org, cjubran@nvidia.com, daniel@iogearbox.net,
- dtatulea@nvidia.com, gal@nvidia.com, hawk@kernel.org, joe@dama.to,
- john.fastabend@gmail.com, leon@kernel.org, linux-rdma@vger.kernel.org,
- mbloch@nvidia.com, dev@nalramli.com, noren@nvidia.com,
- rrameshbabu@nvidia.com, saeedm@nvidia.com, shshitrit@nvidia.com,
- sdf@fomichev.me
+Date: Wed, 30 Dec 2026 19:34:17 +0000
 
-Hello:
+> rxe_mcast_add() and rxe_mcast_del() build a multicast address in a
+> 6-byte stack buffer, ll_addr[ETH_ALEN], and pass it to dev_mc_add() or
+> dev_mc_del().
+>=20
+> Those functions read ndev->addr_len bytes from the supplied buffer. When
+> an rxe device is bound to a net_device whose hardware address is longer
+> than ETH_ALEN (for example ip6tnl0, with addr_len =3D=3D 16), they read p=
+ast
+> the end of ll_addr. dev_mc_add() also copies the extra stack bytes into
+> the device's multicast list, which is visible in /proc/net/dev_mcast.
+>=20
+> Size ll_addr to MAX_ADDR_LEN, the upper bound for addr_len, and
+> zero-initialize it. This keeps the read within initialized memory without
+> restricting which net_devices can be used with rxe.
+>=20
+> This issue was found via manual code inspection assisted by AI/LLM
+> analysis and confirmed at runtime in an isolated x86-64 QEMU/KVM VM by
+> attaching a multicast group on an rxe device bound to ip6tnl0 and
+> observing the out-of-bounds bytes recorded in /proc/net/dev_mcast.
+>=20
+> Fixes: 8700e3e7c485 ("Soft RoCE driver")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Shirong Qu <qc_n3ep@outlook.com>
+> Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
+> Signed-off-by: Haoxiang Lin <1328216639@qq.com>
 
-This series was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Sashiko has reviewed this patch and found no issues.
 
-On Mon, 28 Dec 2026 14:47:29 +0200 you wrote:
-> Hi,
-> 
-> This series fixes two bugs in the error flow of opening the XSK queues
-> of a channel. An XSK pool can be enabled on an open channel, so the
-> channel stays open after such a failure, and the next enable on the same
-> queue runs on what the failed one left behind.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net,1/2] net/mlx5e: Unregister the XDP RXQ info when the RQ allocation fails
-    https://git.kernel.org/netdev/net/c/bd99b0ee46d2
-  - [net,2/2] net/mlx5e: XSK, Zero the queue structs when the open fails
-    https://git.kernel.org/netdev/net/c/aa58902043f7
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_506324AF2ED=
+27894602EFFE1D8BE94C2C70A@qq.com?part=3D1
