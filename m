@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798602949;
-	b=JXmCvsf6b7yNOYEMjKYzQHUp1NLmj8C8I+q16wLoQp1NaxITFks/rgRcR/u4Q9ssRadF
-	 P/zx1ys/NlzWTalyVP28++GQvzEyazlquTcsvHXYSQ0V6pLg8LQXIm84OSAJvFJk2C8RU
-	 9yNBWxWmOyCTeYvHiJvuOlaOiYn5kM0Vown/tGOTJnZdWqWqjjHGO+kqCW1ufwoWlnoO1
-	 RYyVjTnhICGXaEKYoH6GLVparVfRXFJi+9Ug0ZrLrgcbBWWO4RgMeXcoCO0/bG0pCfcRN
-	 guW6wd3zM2ZLdsQPaxakVCSaAG4D3vCXH9i6fMGdRGsc6RuGHEVror2+HH/T7WiQgKQ==
+	t=1798603674;
+	b=AihtWf0L8wA1oh2MA+c/I5u/OH9MmF/pe3sVz44injTP9VEdejpkopg2kkn6/w1ahCgs
+	 Y8+bDwwCO05bmBIzWM9sFutKzs5Kb7CYr7DGRKsgePerN4xy/+Veoly6kDQ9QuVArHNPH
+	 vVU69Xyn5E+0mKOofQzNq0tJXps9cB2hl29KjausnghT5/EoNMd+kCwPwni9zBFMuvbFj
+	 J0VX36HzdX6rTU6bqvgtgp4j28YgsiiJ+NQH3+jBBHt2qq4f1AXcPc3j3z3TJSh+SjDig
+	 GUuSPqIePskik581aXhvguGurw2BL841UFjzLRtRY6X1iD5kmxwkCKnXpgTy4p3l35Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798602949;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=80zLZFjuasAjAq26MoJIZbTE6rg8mpicxfTL2WUZf9k=;
-	b=T8BAzHMJwBep+ylyMGfsylAOI310RR4J11IF4lE0IOdww69TtksJWpROzcCbg+emtJvY
-	 ajNkMu+l2dIW37PsL2S+N8X90Gs24LkF1wGnx09SIzkraIahXEFNfO9NUYcDkjuxMJnXx
-	 uJ5U3pYS3bQDI/j6ZKSMc8iphuneUM7Lpn0am7ti1p2nU/NokCnMEXbQzxQ26Xk/TvICm
-	 +mP0pROV6bKMWUTDvVQ8E+mB9zoWR0vzvftbfMe7xRrVEAR5hC9Jw34FTZ0dcf0DTRa5U
-	 aUJHj1/sXynsXcimvumXpa0nNjs/CTJUlhnrchWLzz6JoL88r0gWi6dUS7wPxRvrctQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798603674;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kIXnEEr5r8uHZtxrndTPztZuMjwkW6CBroHe1KEgxz8=;
+	b=S/C5l7Gn8udPHYhBGW78apL0g+cAaNO+F4geRQe11GQlG+ge0a86phR7WGghWEQFdJWo
+	 0LpvwPKqmXhbzPWj2yAELTD4Uvw5NeUdqpVBaDGCqf+4mGQBPssIC5S96ND6v2P6oukkR
+	 6Fr+uGzjHwdFbk2IplOvxElcNnmJxtRq/OrP4BrqjSAo/4wEi22UY788Twr6Yct5WYD50
+	 z2hibnnYGC8d5ypmdWovMycA+TEkGnRFSFg5gzvotd7IprOwmZfWZY340y7ra2+8wn837
+	 ie9L8daJ8sL7/E6cFwkVskj4f0tqQhGR+2uNBgkkmYwIpOwq7nQZMPPl0LOgtW6N5cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnSFK0yE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n4t4ilTY;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FF5606A31F
-	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 03:55:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7FC606A31F
+	for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 04:07:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B7FC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnSFK0yE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDC461F000D9;
-	Wed, 30 Dec 2026 03:55:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798602948;
-	bh=80zLZFjuasAjAq26MoJIZbTE6rg8mpicxfTL2WUZf9k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YnSFK0yEIPFvl7G5Xn4g+PYQZWzqzpYClvVC8BdSM50MwwFmfoAXxV9uxDg5w80jC
-	 u9kQ6ob58i9/Oi4CUFRAKoAl2OXNyh/uz998W7qwzidWCKLFNaqrLOxMd8SPWL+KR8
-	 nsVjm0MRuhVaQMkUIWS17LLY5BbCzcNf1aJdfOZuP9bYa1w9bT1WWI1MGcnqPKLA6E
-	 Fj1/9wcKPHE0evxv5VprjNVeDkM+R8jSV/PJ0168KPMdLV5b1xwiTnuWzcvLYMVB8J
-	 mJbOWFlVwGb0ZZg/FpZtUmkeknA5QCG6F/ODzQE176svZFBTBSzMzjECq7TxgMw+69
-	 2fv6+QVrSnWbg==
-Message-ID: <sashiko-outbox-292283@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-rc] RDMA/ucma: Wake destination channel after ID
- migration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yifan Feng" <evanfengff@gmail.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20261230034752.8811-1-evanfengff@gmail.com>
-References: <20261230034752.8811-1-evanfengff@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n4t4ilTY
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f71743cfafso40085945ad.1
+        for <linux-rdma@vger.kernel.org>; Tue, 29 Dec 2026 20:07:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798603673; x=1799208473; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kIXnEEr5r8uHZtxrndTPztZuMjwkW6CBroHe1KEgxz8=;
+        b=n4t4ilTYXd9cXZjzDBwF1Yqlaw3savUDesZUBB1vFTzROa20ERpADxDMWTXrewxK68
+         Iy+prmJOv0bx4+3jkhRb/bX2e++dKuZ6fkTobHJpTX7KxndXYysVgh5G/G9k2Ni2h7iJ
+         tHDyJokqyumDnSHC3kUsOQOvfGBGalK0IZkS7Z5YaJhNptMilJJ8faINCeRmI9hIRWyy
+         /ovwKDNz9G3KKL3EclPCWkhgL46ZkXJugJPvONiZdB8cT3mPS+4EJ/m2OhGqaDa5IdA9
+         RhUvlUR74cf866X17i4Keo/w7egI3hrLjMd6fOVdBBIAFE2Bg7Wc1AxnZGJb4N3tNrVl
+         FA1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798603673; x=1799208473;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kIXnEEr5r8uHZtxrndTPztZuMjwkW6CBroHe1KEgxz8=;
+        b=cIe0YzhuteB8ZWlcobzf2rshohS64UdjzG3YgtoJmk2cAl1pjiuGaGFtSEeBzM1cBQ
+         W3cwUyP1bHXofHNXLIkggeUKEpJBV/3gkbV7+N96b/L5gY220KG7gtt5qtPvY8ZgMLgw
+         tlzMLI9e8Caw4AyC/O3f8repvv3CYj7Mp4onTDoa1GsA9tHZlknkRQ+X9xfa5XASa8Uw
+         EGiCMPHUgUGINLSQXa+q0x3VWkfrp8P3J8TJuKivmXBBF9hY94WFJVzqAfJKcHKO4LiX
+         OmevWezPLV/5s0ABYud6t/5YVEQi9P87AzACNEGbFcmn4lf1xIZH84DwOaqEiiKFr/HD
+         Xg8w==
+X-Forwarded-Encrypted: i=1; AL+hErGGuSZwNn2NuYH+gaiX8d0jCldq3hV/15dcRl95np+ahjWoJo/F9fr5TubxlKJw+1v5qqmxr9TRwVgs@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVGm1moZj+Q6fj4fmU9V00MBc5btZ5/JjiWu5AVXh6kedlgnuj
+	Fv5G4KN089xpsZR1NtDIZbRYP7yma8L6aWXhLgNDj5GTTM2N6toJBinD
+X-Gm-Gg: AZFdTZc6C/R9yBxz6y5CfmfRX1b2RbTAbAXUzvBMH2qiHD0NRtlDwzh2dGKNMsSbyPO
+	1WqUkzB6sYvFblxaZdRtzEeLQ22TZmKQ2EQP18E6YJTrxmuHGiB5CmCOmHupS9SAN0inwzLEJxj
+	LsVVJjL7ws2bgMT5/gzuxbtU1sL98RLadw2zqePWF7OzV2E3XmDh9CizFLBCnGcBcmurMn8GI56
+	ur33Gn1tVzeRRluRTnsDNEpCG6fyAgYQoGVnVsOcElDjGPNnAhvndx/v8KnSWQje7qzs0YKTLMi
+	TV8VlXOfCvOJNiVHD/WCTYZM5L6oAERq6o0e3V63qPwUcXtCua8ahvVVPY8lYzdDt2QiRJMF0Jl
+	inqbVs2jBBX6KcGDcbAXGF+1AHnLnqAcTzkqrem5mp6/nfjtWxm+AZoIMeJM2CO+dYKYYrFarCT
+	93GoqFhW7nFUJgOrijJC2QZxDkQC3bm+QFdltZbJ3y9v7At0rnIr5gqjA6Ay/VfeDEE2jOxjhoq
+	946U5amn4GfjpoDp968CvKDfCnwvgwzhlNAdkW9l1L06PckOfOgs/BZOSCxpRqOW33mQ2apisZA
+	2CTX9Y4B6IKnu0A0yjEEkrpV3ksLUiG8ggKmrFO/yf7UMd3nVuAZpgIQk1quVSTActZJGIZGqoP
+	WhxToMFic6mbuC4KXCWezdYsU33otIBCENA==
+X-Received: by 2002:a17:90b:52d0:b0:3b9:bdb4:8164 with SMTP id 98e67ed59e1d1-3bbbbbce456mr18379228a91.64.1798603673226;
+        Tue, 29 Dec 2026 20:07:53 -0800 (PST)
+Received: from arch ([2409:40f2:314e:621b:47ef:6dc2:4eb6:db13])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm25017886a91.7.2026.12.29.20.07.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 20:07:52 -0800 (PST)
+From: Kritharth Shetty <kritharth26@gmail.com>
+To: sashiko-bot@kernel.org
+Cc: linux-nvme@lists.infradead.org,
+	linux-rdma@vger.kernel.org
+Subject: Re: [BUG] nvme-rdma: device removal hangs while a queue is connecting
+Date: Wed, 30 Dec 2026 09:37:08 +0530
+Message-ID: <20261230040708.13812-1-kritharth26@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <sashiko-outbox-289029@kernel.org>
+References: <20261226140756.1128919-1-kritharth26@gmail.com> <sashiko-outbox-289029@kernel.org>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,52 +98,33 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 03:55:48 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] RDMA/ucma: unconditional wakeup on idle migration in
-  ucma_migrate_id()
---
+> - [High] nvme-rdma: iWARP deadlock destroying QP under handler_mutex
+>   before cm_id
+> - [Medium] nvme-rdma: DEVICE_REMOVAL overwrite races cm_error and causes
+>   shared-CQ UAF
+> - [Medium] nvme-rdma: holding handler_mutex across IB teardown stalls CM
+>   workqueues
 
-commit 2ef81d9f0c0abcde283d5b95d987fdff85dd01dd
-Author: Yifan Feng <yifan.feng@bytedance.com>
+This was a bug report with a diff for discussion, not a patch submission,
+so I will add the Signed-off-by and Fixes tags when I send a real patch.
 
-RDMA/ucma: Wake destination channel after ID migration
+The points about the diff look valid to me, except that I don't see how
+siw can still be in SIW_EPSTATE_CONNECTING there. handler_mutex should not
+be held while the QP is destroyed, and cm_error should not be overwritten
+once the connection is established. I will fix both if this approach is
+the preferred one.
 
-This commit calls wake_up_interruptible() on new_file->poll_wait in
-ucma_migrate_id() after splicing pending events onto the destination
-channel.
+I also tried siw. The hang happens there too on unmodified 7.4-rc6: the
+removal was still blocked after 60 s (1 run). With the diff, removal
+finished, but only after about 8 s (1 run). I did not see a deadlock.
 
-> diff --git a/drivers/infiniband/core/ucma.c b/drivers/infiniband/core/ucm=
-a.c
-> index c5ce094f91c45..2814472530c1f 100644
-> --- a/drivers/infiniband/core/ucma.c
-> +++ b/drivers/infiniband/core/ucma.c
-> @@ -1740,6 +1740,7 @@ static ssize_t ucma_migrate_id(struct ucma_file *ne=
-w_file,
->  	list_add_tail(&ctx->list, &new_file->ctx_list);
->  	list_splice_tail(&event_list, &new_file->event_list);
->  	mutex_unlock(&new_file->mut);
-> +	wake_up_interruptible(&new_file->poll_wait);
+I would still like to know which direction the maintainers prefer before
+sending a patch.
 
-[Severity: Medium]
-Should this wake_up_interruptible() be gated on whether any events were
-actually moved?
+An AI assistant (Claude) did this analysis, ran the tests and drafted
+this reply.
 
-In the common server accept flow, migrating a newly accepted rdma_cm_id
-from a listen channel to a worker channel leaves event_list empty, because
-the connect request event belongs to the listening context.
-
-Calling wake_up_interruptible() unconditionally acquires poll_wait.lock and
-passes a NULL key, so ep_poll_callback() takes ep->lock and wakes
-epoll_wait() threads only for them to find event_list empty and go back to
-sleep.
-
-Checking !list_empty(&event_list) before list_splice_tail() and waking
-new_file->poll_wait only when events were spliced avoids these spurious
-wakeups and lock contention.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230034752.8811=
--1-evanfengff@gmail.com?part=3D1
+Thanks,
+Kritharth
