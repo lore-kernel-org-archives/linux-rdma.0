@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696050;
-	b=VW9QaBLpuJtENbUatB0/lgR8AhU37mtM85a2OytIgKgAZNBJ9nizAFiEFOkog19woGLZ
-	 795w7AMFKRynVpyoTfFbc8dprhEtcyUVAc9PYrwMlL3Z+qKOyxYjWdrbf7nQu9UJOMwnb
-	 rb2ltork2o/mYO1KTMciPHriglKZMhDgKBHSi5tatJ7pQnr4oPlj9Z4/YVkReWKey0BGi
-	 GE2T7Abf0eqc7ah7a/i7sKMh8I6vjioABJSJQJNj4AmrkGkW9pV+Z5di5SqpcQmpfflG4
-	 0giYiJMQ2v1k1tUVvKge15gcV2WIkooNaZRJ763iW6DzOeOO86sQVPKOY97p3G9DcKA==
+	t=1798696955;
+	b=0ATtQBnGEWzJr8R0+DhMQsC3ve3FmaYnQDUfZaUWfG44vnDZO7zWzGMdoP8xPIyc5PLa
+	 0RvVE7ueUEIqab88SXCNwcFoyKbO4JXzS+yRJYbwsXQ9UEMx/rCM3yVp7gisZbf3ZeU/9
+	 WSdn+V4OPPWmug5Vr12KqHJdIaXosnLCLyGpeMvG0Nwqq2c97x2pN7Z+2yuVZU8C1HLNd
+	 anI2M3MiAyi0fr+e5NsN8aBWwa/Ur6i8RYNr9ONXSFg9LAftVq05yZcQ3qJwI2Uw4/pr+
+	 eZlHBgC4dfoXSMbhotBvvBTyhTf0oxJSNGbBip8spby29JKeNOAuRVymBmf1hxkn7NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696050;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Winwn7PNUuamWM16KFW888HQSyj3P17K4T0dwCiV2xQ=;
-	b=LHWXctkVsgTk0e1ADA/ZzLm6m5GvGKw3+8cls8qLqBJXodVNytsjomChmj3pCJAgNZvG
-	 BNkETDO4rQfcO8nQMDuS7xtSd2itD33KyYM6q7NeE2N5du2MOvkssWF7RUxEZW2x90+R6
-	 4lDYbdlA4x2jw7ClWBxzWp9EzJSTedNg6ULi5TUN8dvFjhkYnne9j4GTX/nA3I0fJzlvl
-	 8M7gYV5Ss5iNJz2Wll5yK3uwVT9Aa3Q07obDOuxu872PgR1GkFL/Xw6nJVU6DQCmIw33x
-	 eAHu/6yNQuiGLEG5yiTfnylcCZx0I3ljFnUFxOneRMey1ofsD7bLhCOGAJml4RGiiUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696955;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pAR3n9T8JmEh3AnDcG79HzsnTq1mel6csXLe6qRBhDg=;
+	b=jvmn0jNP3Nek1Bddqg+JSV45BRdsiw+e4UQBCd4/SdKK1y8xW7Jvxv6qwQh9X9k+LYTb
+	 ukR2dGXhBgapqSW2YIOEDk3nKGX1OWPRVZ8bONeDZcZEe8jN32JQbAB3FRFTnfbaXReW8
+	 /+SL9TGeibNflw9KY6E0DkdnAIhEnAXyhJHYzymj9ue+kFZdIIAqymYMgT2JJ5BROiyVt
+	 NCGZr7xcH2bi3WyY/szEwuaZK3bo9qN3mvmJmgzHlkBuhRn90p4AnoqAThGK0avklka1/
+	 9DSlguuC2ufAXXsmMycU20qOsdf73J/TVGb6g7hMIbQd+KDhRMACgGvjY0lY+zjQrLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7+pRxJL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=GHebaxeG;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D6E606A31F
-	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 05:47:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0EB9606A683;
+	Thu, 31 Dec 2026 06:02:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0EB9606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7+pRxJL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C88541F000DB;
-	Thu, 31 Dec 2026 05:47:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798696049;
-	bh=Winwn7PNUuamWM16KFW888HQSyj3P17K4T0dwCiV2xQ=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=T7+pRxJL/+FnJdjwmbyU6dpCP7OKa8GUiviEo78lWt6lY+hM8BOqUG4fIpS5z2ZNX
-	 sBE5AVUQfx78M1u5wa/rCJMbp/m7x0mazJj7d8QiMnexqeUuetZGL5MLC36dPAqQAl
-	 ki25sCm637+FCGdv17LmQbJ+9/kjfa8yZEQ6VHF3yPtAhN+y2BcmUHj4D/U7qiyMYr
-	 UuyzBAtfikL393EoS7FYRGao6D8pX9e2uzLD5lSCzo3lmAEQstRVRZK+kc7AgG2bHS
-	 XZWzMGt3rOdQIoFBapbLwhSs2ogWlzMOQ40xM9Uih9z2Gpg43zcEjncAE6EInDNQjB
-	 T4wrRNDA3UFsQ==
-Message-ID: <sashiko-outbox-293617@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] net/mlx5: Skip released devcom components during
- lookup
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jaeyeong Lee" <lee@jaeyeong.cc>, linux-rdma@vger.kernel.org
-In-Reply-To: <20261231.mlx5-devcom-v2.01739fd7af332e7f@jaeyeong.cc>
-References: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc>
- <26587e06-8baf-462c-bc52-a254e284b249@nvidia.com>
- <20261231.mlx5-devcom-v2.01739fd7af332e7f@jaeyeong.cc>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=GHebaxeG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1798696952; bh=sKcku9sh84ZTCV8pq8KhpaJ8aztBmTIWGiGdxa5ZkBo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=GHebaxeGnxKIC5RszxhdkKRGu2+mg1F69G1IRFiCeEVjOxOoHi+0/8US4U6t94vRA
+	 cJPGI+9mVO9H6BwB/8FmgpoOYoKFJkHJtdto7ixOzXoaB6yJfwlWLPlRhxjslgeqE4
+	 1dchmG/LAwNqcVzr7VHgSfta96O+reyp7EnPX+/nQtheV7n037+EmEtj3utFOlt41X
+	 ZDZnCnDOhAV3vljF+6bWdnWhgsIPEtER2QC0IBsh8fkOVTxK7YToYQQXZMbPWaqnus
+	 mLfivYrPRoI8i43TclrrRAoZnbsS7fzQ6a7Ud6MO7wygjbvdXG1WoTJEl8LOnRDKRu
+	 /GW6CAuWYDslg==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 116FD44C0126;
+	Thu, 31 Dec 2026 07:02:31 +0100 (CET)
+Message-ID: <999c78de-8de2-49b5-a6b6-9ae9c8921cb7@corp.free.fr>
+Date: Thu, 31 Dec 2026 07:02:30 +0100
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -61,31 +56,62 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 05:47:29 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3 2/2] net/mlx5e: IPsec, fix oops on xmit with the SA
+ of another device
+To: netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, steffen.klassert@secunet.com,
+ jhs@mojatatu.com, cratiu@nvidia.com, jianbol@nvidia.com, borisp@nvidia.com,
+ dtatulea@nvidia.com, gal@nvidia.com, cjubran@nvidia.com, willemb@google.com,
+ jarod@redhat.com, jv@jvosburgh.net, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+References: <20261228143421.2496980-3-acassen@corp.free.fr>
+ <179864141400.2435140.11931123321976749807@kernel.org>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <179864141400.2435140.11931123321976749807@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> A devcom component can reach a zero reference count before its release
-> callback takes comp_list_lock and removes it from the global list.
-> Registration can find that component in the meantime and increment its
-> zero reference count. The release callback can subsequently free an
-> object that the new registration is using.
->=20
-> Use kref_get_unless_zero() in devcom_component_get() and skip components
-> whose reference count has already reached zero. Lookup holds
-> comp_list_lock, so the release callback cannot remove or free a
-> component while its reference count is being checked. Registration can
-> reuse another live match or allocate a new component if none exists.
->=20
-> This issue was found with static analysis.
->=20
-> Compile-tested devcom.o on x86_64 with Clang 22. Not tested on real
-> hardware.
->=20
-> Fixes: 88d162b47981 ("net/mlx5: Devcom, Infrastructure changes")
-> Suggested-by: Shay Drori <shayd@nvidia.com>
-> Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+On 12/30/26 15:36, netdev-bot+sashiko@kernel.org wrote:
+> Would kfree_rcu() for sa_entry and its work, or a synchronize_rcu() between
+> delete and free in bonding, close this?
 
-Sashiko has reviewed this patch and found no issues.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231.mlx5-devco=
-m-v2.01739fd7af332e7f@jaeyeong.cc?part=3D1
+Patch 4 of Sasha's set [2] adds the wait in bonding.
+
+
+> GSO packets that straddle the wrap are already segmented in software through
+> xmit_xfrm_check_overflow(). Could seq_hi simply be xo->seq.hi here?
+
+
+Yes by the code... The stale header pointers in
+mlx5e_ipsec_remove_trailer() look real too. Both are older than this set
+and need their own fix.
+
+
+> Could the driver drop and count the packet when the current offload device of
+> the SA (xso.real_dev for bonding, otherwise xso.dev) is not this netdev?
+> Otherwise, should this patch be ordered after or together with [2]?
+
+
+v4 will drop this patch. The XFRM fix [1] drops the packet in
+validate_xmit_xfrm(), before it reaches a driver. This covers the
+failover, the VF representor, cxgb4 and cn10k too.
+
+
+> Testing MLX5E_SQ_STATE_IPSEC in mlx5e_accel_tx_eseg() would remove the
+> mismatch, but should the packet be dropped instead, since this device cannot
+> encrypt it?
+
+Yes. v4 will drop it when the queue has no IPsec support.
+
+
+[1] 
+https://lore.kernel.org/netdev/20261229181011.3611142-1-acassen@corp.free.fr/
+[2] 
+https://lore.kernel.org/netdev/20261225031758.2043429-4-sashal@kernel.org/
+
+
