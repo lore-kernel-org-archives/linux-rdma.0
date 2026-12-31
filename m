@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798753630;
-	b=uVXYnrev6hJFsmB2riXXu9fosolBUeT1dHKA6EvMLSmvAZ+qLmze3J+NnWADbfeD6oGN
-	 2/W5Rz5GNJzNUw29vn//gy7dtZyMH+buUg07raw10S9zfoWFzj+R5p8IPtOmrU3RocZ6L
-	 oFQfXls6Vauq8p7cdzNdcZLMUsj6nPtndpyQ55qqwHs+vWZYww1eUVeiSj590q2hFnio/
-	 1sNJMqXtyZcO+T5eL4m6wJnrWBW0+w5tUj4IAGzarSqBfojnXCM4pHhn3/BjK9CSgW0h4
-	 27hGSEHT5jqQHmgZYAxHhcoMZ6brj+hMhALnHuzRVgKo2zMvOc04hrHeZX90Yq9C3Ig==
+	t=1798757867;
+	b=o8zkElInQE7WUkaPrv02YBtMAjtWleFF9j2392aRy5WovUXQ7GJvXt5fLji16Qpi0ALS
+	 J4PFduUnwry0I+ijnXLuYjI/klIeWhfXRzsDrJU0VaJ5ypFiCzSprhUZPFpqjPr2T+XZr
+	 V8rn8bLzY25ZW/8tYpSQnNPmO1neKQDdhZH7PUWh13q45Vc8762/sgcwRRC8e6CV+Kpof
+	 S4NDulYPfcoHHpaojhCSVPyrX1XveLcv4LwlXDMZ75LECXwXmAH+TlQ83TdMa6VaC20w/
+	 e1P7D3uUeicklOylLDvEZZFgsEKBjZgnUtFtH4HkncXqp6I5K/FupqUVwxOGEgycXag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798753630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798757867;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eMIcJMQKsjteW5FTINjrsokuGzGqrLksYj6rLNRS7CM=;
-	b=VPx976UIru5ggqiZbX+tamg0v9cpjwPz2np9JfiT0QkI9j12NEjzwO24ty1fWc+MLnpD
-	 DPD4EzQ67Q4zQYtD3bQyIBTJ9/NNKv/E5ftekt2jXnwjIu3I9zRNx6n9i+xfeWNCy3wdh
-	 NByDWMsYmjC+GBHC7bRFsELUtjrfVH0HyYHuMys7guMglRBZBB/4S/+Akb+J83s+ktblm
-	 AKUmDmvLGjXwinZAJBx1Obnbi+2ws+lfIF+ec+mXZzMOGTKiaXK1WDncvPE/fY+6LJoZn
-	 AW5gssmEa84hyWfTlVZvsMceKCTFAVKwAIEZv4ROOaTISl0MyJ+pRoRadVtde3Bn5Qw==
+	bh=6aZ85qjwyynpz5YV4A0cfY7CpOjoCBbxoOwKlb4yeFc=;
+	b=ZzWh57P3N5FGdHQiGwstOJWuSO4YRgl6fudEKXo+wU8P0D2x1n52UqPyFBD7taN23Ta9
+	 7iEgCZqn0z8538u/ycdYEl4a1Ov+kTbwX3EnZuH9P2sZ5CSzthDHqxEBKVWrM/CBQhgGn
+	 KGjHGQ0uB8+TSQI75tjCl9v5qU1lpzvvr+RAMXExjUHRyzqHdotBNOK+x9Q58llYoeSkh
+	 ROydNJEJJ4GHpg/j+9udKcjXzUmZw2+gA7EnqE7WUBVRkJrpdbKgmmWdJeFxkyI+OPJDP
+	 50RAWfVIPGMRgnBa1f/WDtsIAo5Whek7OtFvhdPkMnB628MUDIsBNLTPCRRFR5kiHRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KiGvQsFB;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="APqQmty/";
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F423606A31F
-	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 21:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F423606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2319F606A31F
+	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 22:57:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2319F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KiGvQsFB
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso60010445e9.3
-        for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 13:47:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APqQmty/
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso5227278b3a.1
+        for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 14:57:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798753628; x=1799358428; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eMIcJMQKsjteW5FTINjrsokuGzGqrLksYj6rLNRS7CM=;
-        b=KiGvQsFBx5R5OwbMIOYlS6esLNs0BTdu38dfQXm4byaL+eMsT71PSPbHw3Jggm0UbT
-         JpqJ6f4hzQBHL4qCPA679hZRiNXd9AZBTFOOfJ8581wj2jv65X34N6c7zxbyPH786YW5
-         4kps10YMDoqherMKnETei+7qVHjUkTDyb//gzMLDPO7rRguNgaSREzvFvTU8I0oGiIhy
-         9NMiUFjRr272CNEL8KS3Eb/76plnJkIRPtB2lUi+eG9P1Ju+PK9CWHqPB3Y/U5Oq9/J4
-         WH14HCIa41Jlz8RaHNXgWYtVX0cU9R/+4WI3oB51hCBqckLB27KM+gZfVv2R0bu/9U/f
-         PZwg==
+        d=gmail.com; s=20260707; t=1798757865; x=1799362665; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6aZ85qjwyynpz5YV4A0cfY7CpOjoCBbxoOwKlb4yeFc=;
+        b=APqQmty/L8ltNAe5bbmt+6oTdIBoeLyZnN0g1LGRTQhnIn6fIO6fxWjAHvbDyyxvth
+         33gwDb5EiHaX/6N+IfOBOjuWgrfbY2Bw8ga60Sp2RE9IkE6s+oEugLP/j+XfmEgOkRU8
+         /iod48vNfJ//siAysyAreo129RB6Dz66ylvhCzCk1/VlaLbhIMCGIJpNXuOQIwuRpYf6
+         2FKWkKzp8y7w+j/AfKnNXKUWv7uy7Jblqz2oh6VPhfpfXvY+tuFLaHkr3XGJbFCbGbJk
+         kPQKZdXwd5i0zgx48+F9SbtqvSvh1Gu9L7r6FdnZR3Kcmp+CUJc5uD9fS4P/OZ36pvvM
+         RwQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798753628; x=1799358428;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eMIcJMQKsjteW5FTINjrsokuGzGqrLksYj6rLNRS7CM=;
-        b=tOoXp7eG6cb3sStQ6+7SgbXYTP52XxZgZyQd/KWfyyGagRXzcEShi6k/FNrBYsx/2o
-         60djqIRgrA9qw2F2j4ww9VfkpjM123FfdH38ON3QuvRVPomEnNSRg8UXD7qls4LnD5vz
-         LF7/VX2ClIaqYKve07jBcxHtNBlz/EsPcBS44TgR4L7kDK/nqOcqSO6KrEGkIcvLivA1
-         ydvXwl0G52S6ZoU/tmq6M1XMSO//Mhf8RLRBfFQi6M4Sf6feeNPePKNbLlJaHyKm+Yan
-         sSe3z51MBupk2/ZTcFpVUNn4tU+UocZcjgMAscyI4qfbFLGrrMsvujJ3wEkK2VruYlTt
-         mI1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHlIPv8t7PEWpU4MVn2G/8EHWstEhiNW6xROMRmi+/evOFX0Cov36ggksocnJ993hsVCy0g+shF6WSz@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJtQHwHoCTo2q/s/McYF1DglPPIxL8g26vYg7Oz+R5poOa8s76
-	0hE+5pKRdA6vceJCuSHJlNbl6nVPvzSzXKgxqku0ANAhjraAW+Logyy8
-X-Gm-Gg: AZFdTZfV0c/kGyvzFEpmLs+oNuAdMa0emwVc1zZDw70BmkRU/q30T1emMiLI6r9fWdu
-	PWAg9fjpklphKWvjBGIenovTqKt8a9UTyMlaol9cdnm/Nj3MGKr683hPsqq2eWzJnJxkcaWBeP+
-	HTwsH8id+vOsrLeh2fR4O0LtzZFL1MLd9XaW5gdM8c8zxIGu3iyBmXIjwkXdR+l+VtVe+Pd1GoZ
-	0urVQFxgOCY+LBgdM7iEDQUbBWOpPmTs9WOm0OK//0lAmbP9evYmbtMRBMTY3yMAqxFfuD28506
-	ivXMgq3+oRV96l84t5KFSqlUs43c4ArJV5dXpiqDrZtJc+zV8lbEMLPPF1TFnssuaUseCb2oOoi
-	fvAUw8R2TfhF6KEwtPJgfYFKESC6OztymHtp5Lz9bA4L+W8msfnw/4QaWrY6kcme38ba+dJ0xel
-	mWWblpwaMA0ia0RWs3ay1+hNpWiqnsosHFDJPw+WONQ0CCQsz9pRQsM22ZVmH9/yIbdgpQDYdTq
-	ZTIwBN5jozQglzE1pflouWgd5e+2QKZNTfYTl7Dm2e6h9I3ObZFQ6NGYLgHg0BQCoez3+hQZhaq
-	H3BUzNXRuZkew1DzD3VWHhMi0dx0GUbegnIp8HffQ8zCPSL9beZxHv/pYz+EpCw96c9KgtWgUE4
-	=
-X-Received: by 2002:a05:600d:2:b0:4bd:c114:f2ba with SMTP id 5b1f17b1804b1-4bdcf85bcdbmr390832275e9.4.1798753628339;
-        Thu, 31 Dec 2026 13:47:08 -0800 (PST)
-Received: from archlinux.tail29d403.ts.net ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm1143784795e9.3.2026.12.31.13.47.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 13:47:08 -0800 (PST)
-From: =?UTF-8?q?Orkun=20Emin=20Sar=C4=B1?= <sariorkunemin@gmail.com>
-To: Potnuri Bharat Teja <bharat@chelsio.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	linux-rdma@vger.kernel.org
-Subject: RDMA/cxgb4: queue memory can be mapped after the QP/CQ/SRQ is destroyed
-Date: Fri,  1 Jan 2027 00:47:04 +0300
-Message-ID: <20261231214706.2660641-1-sariorkunemin@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        d=1e100.net; s=20260707; t=1798757865; x=1799362665;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6aZ85qjwyynpz5YV4A0cfY7CpOjoCBbxoOwKlb4yeFc=;
+        b=OMTkxZ9C4L2oICANKyhXIY4qQ27E/F2p8NLPrmHYWj3HuUnrwUbVfVDl3V4LH4M4RL
+         5tSPOs5PjeHLbMinKQ26IXWqDVc6LEbJ9kCgreqyjUfio46WSOPaedIyeCl75+gSE3gi
+         AQc8bUYH0LAfdkF0w5azLT4+OrqcAhYosyd5XinZbTrhlz4i8BIIFlrZCS7qlTLJpCkx
+         f+0CMnkeBnIPixLiBZIRwvk1NSLY30rqL3djafwUDjnZr0Dx5gAapfw33nLlMEduAm4k
+         X4bxQyZWZHMkOnBLMQSg3V3/uAi9XFHo0GhzwtFMxwYiHooNc9/VR3mBQI7sguZDJKYp
+         KEVA==
+X-Forwarded-Encrypted: i=1; AL+hErGazr1i56zjydaK5MZhQeg8IQJg5F4zbKsbTwE8aqL4ndl0EZeRi2E9qhfxyijzbYFcpinQpWYsn1sH@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3HHvNnCtQOF/CC65d0LZaedQMKI7oeEtQU0PBA7MCjbVhDNkF
+	qAxkN4lXxpPOyx7li+aWZCTBdEZI2LqivXqM3JHrO+vLpgE+UefOkasEdgifP1pJPXc=
+X-Gm-Gg: AZFdTZe+wtpc7Zcm4eYbr3Ahp00nZ4lgcxT2OHBCzzH6etgxqBnLRR8oL4YyJ28bRnH
+	lvh6dztPPlfDVLjZETMdENcXYupUJ4a6zbiKz3YaUuUsANjnLw5mTEUuNGR0HHn6Vh/8Fjk2/0T
+	PR/wQJgXyIk9X5xXNG/5toOisnErSUnB1z6tqjX20q7XorYO6M3plwy64lil7wGMy9nftoaNgrB
+	eXQYcxyjWamNanRdwwj4qoxXKTQVO9tkW42bd6sH2cBlSoGOjJC/aO6eMH0bzaH+VidtyMOy/Zr
+	XOySIn7WKGHwonSr0Ie1im5Ea6aq1pldRxEtlqNB+sT67Ifgk/GzIvS2oVoU+2PNGxyrFuQ4G/Z
+	fOc4LTAFORF2xSqOrqop7fY5xppxn4RxcmpbpsEhu9BA5uR9aVGC+ueGLNI0wxR7I0R8kLZEnzu
+	aU1A2RRbMdWS7fkZFk71w+NcqyNFFdzgE4rQzUn05zw4BZkspjKfhBdx5anzUMXKlrmFZggmt0w
+	SGYMrKNScuXL4fSISwMh0Uck3c2t8womwTd9N9KVaZ6DTS9+dVHPJ7FqD9UPlQCJrnuBcdQwXVB
+	OpWnwxTN8NzJEDuRjjulLkC/miH6FEBEQ/ZW8t2uiCtDZfz9E4uaUnA0n2i//HOORQAPjLZ5Nlj
+	w8QOCIySvkCwX7PsD+AT9CwVdw2qx6TjjwKt6lCuCJTPkcD8XwO/gULZ5ZY3isaCHcJUhQbavZl
+	Txxcw=
+X-Received: by 2002:a05:6a00:4307:b0:8df:fc99:5018 with SMTP id d2e1a72fcca58-8f274c04a15mr17906545b3a.1.1798757865337;
+        Thu, 31 Dec 2026 14:57:45 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626801bsm27652159b3a.31.2026.12.31.14.57.44
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 14:57:44 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Zhu Yanjun <zyjzyj2000@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: xiongweimin <xiongweimin@kylinos.cn>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>
+Subject: [PATCH rdma-next] RDMA/rxe: Do not flush the QPs when the netdev is only set down
+Date: Thu, 31 Dec 2026 14:57:40 -0800
+Message-Id: <20261231225740.64644-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -97,46 +100,64 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Yifan Feng <yifan.feng@bytedance.com>
 
-While reviewing the cxgb4 mmap path I think userspace can map queue
-memory after the owning object has been destroyed and the memory freed.
-I have no Chelsio hardware, so this is from reading the code only.
+Since commit 19881618ffa4 ("RDMA/rxe: Hold netdev reference for
+transmit skbs") rxe_notify() moves every QP of the device to the error
+state on NETDEV_GOING_DOWN.  That event is also sent for a plain
+"ip link set veth1 down", and nothing takes the QPs out of the error
+state when the netdev comes up again.  One of them is the GSI QP of
+the MAD layer, so the RDMA CM can no longer use the device:
 
-c4iw_create_qp(), c4iw_create_srq() and c4iw_create_cq() add
-c4iw_mm_entry records (vaddr, dma_addr, len) for the queue memory to
-ucontext->mmaps (qp.c:2284-2331, qp.c:2787, cq.c:1131 on current
-mainline). Entries are only removed by c4iw_mmap() itself (the only
-caller of remove_mmap()) or freed in c4iw_dealloc_ucontext(). The
-destroy paths free the memory with dma_free_coherent() (destroy_qp(),
-destroy_cq(), free_srq_queue()) but leave the entries in place.
+  # ip link set veth1 down; ip link set veth1 up
+  # rdma res show qp link rxe1
+  link rxe1/1 lqpn 1 type GSI state ERR sq-psn 0 comm [ib_core]
 
-1. Create a CQ, don't mmap it, destroy it, then mmap() the key from the
-   create response: c4iw_mmap() finds the stale entry and calls
-   dma_mmap_coherent() on the freed vaddr/dma_addr. With dma-direct that
-   maps pages that are back in the page allocator, read/write (the
-   NON_CONTIG case has no VM_WRITE restriction).
-2. mmap() the queue and destroy the object without munmap(): with
-   dma-direct the VMA keeps mapping the freed pages, since nothing zaps
-   it on destroy.
+rping to and from this host then gets no answer until the rxe device
+is deleted and added again.
 
-The doorbell (BAR2) keys stay mappable after the qid is reused as well.
+The flush is there to start draining the QPs before the netdev
+disappears.  Do it only when the netdev is closed as part of its
+unregistration, which sets dev->dismantle.
 
-Removing the keys on destroy would cover (1) but not (2). I think the
-proper fix is to move cxgb4 to rdma_user_mmap_entry and free the queue
-memory from the mmap_free callback, so I'm reporting this rather than
-sending a partial patch.
+Fixes: 19881618ffa4 ("RDMA/rxe: Hold netdev reference for transmit skbs")
+Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
+---
+On rdma for-next (3e89eb91d933). Tested in QEMU with rxe on a veth
+pair between two network namespaces, on x86-64 and on arm64. 38 steps:
+rping and the state of QP 1 around "ip link set down" and "up" of each
+device, of a device under a VLAN and of a device moved to another
+namespace; a delete or a move of the netdev during a transfer; a
+delete after a set down. Right: base 23, this patch 35, and 35 on the
+parent of the commit in the Fixes tag (arm64, on 80e90eda17fc). No
+step is right on the base and wrong with this patch, and no delete or
+move waits for the netdev. KASAN and lockdep: no report.
+Not changed here, the same on the parent (the 3 steps that fail on
+every kernel): when a connection is closed while the netdev is down,
+QP 1 ends in the error state as well.
+Found and written with the help of an AI coding assistant.
 
-ocrdma looks similar: ocrdma_mmap() uses remap_pfn_range() on the queue
-memory, and destroy frees it with dma_free_coherent() without zapping
-existing mappings. In addition the key is added as virt_to_phys(va) but
-deleted with the DMA address, so with an IOMMU the entry is never
-removed.
+ drivers/infiniband/sw/rxe/rxe_net.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Assisted-by: Claude:claude-opus-5-5
+diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
+index 9265e9b29249..9ccb5ea5b1d4 100644
+--- a/drivers/infiniband/sw/rxe/rxe_net.c
++++ b/drivers/infiniband/sw/rxe/rxe_net.c
+@@ -778,7 +778,8 @@ static int rxe_notify(struct notifier_block *not_blk,
+ 	switch (event) {
+ 	case NETDEV_GOING_DOWN:
+ 		/* Start draining TX queues before the netdev disappears. */
+-		rxe_flush_qps(rxe);
++		if (ndev->dismantle)
++			rxe_flush_qps(rxe);
+ 		break;
+ 	case NETDEV_UNREGISTER:
+ 		rxe_flush_qps(rxe);
 
-Thanks,
-Orkun Emin Sarı
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+-- 
+2.39.3 (Apple Git-146)
+
