@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.250
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728720;
-	b=ze39c1GT96Rryrp6FEyZLakERobIbJ24Df03q3Hdv13bWuodbzjQlMcmPqBGw7IHLawQ
-	 WyH3STAAuqHWPemFoypkMZpWA7aQJSRpQwFBICBrRUTL1tMD0bDviwVKNPuk9LRc7SHF+
-	 e014MZMpl7YVwhiDJMVEQGnQ49C59VIvLQtaAoTpcuVMCXFGO4B/vd9uPtgTce2Ej5Nyr
-	 5l54kNqod3DQr54qzf3ZXhRtULyNfWzcGESW5Lwyp031zfJej0wcHBFInA6CG42ZA9MWL
-	 DtmYhLW4yYoNICOx/qlv+XId9NLvnElnTqHPuWDSrZg4U7LyWiXttSNloKEIBtoYAng==
+	t=1798742092;
+	b=GLk+d3AqEeoNhxFVEhexGGv1OEtcesDgrNwlXHN+C4h68guQzQdqPvwO+PkQ0/SQiTXZ
+	 mHrX3hMg01lNZPp7vNTJpG34W9I/yIXp/eqPfMH6ERmFczy9xkjXpxmOYjryG9+LlMzJd
+	 YoVxFsg6rE+x19KgvQgaZENf+CO7rTXT4TgqUNcrDq0d7nHATJbgxGueLHP6pNVlkr+mH
+	 nWlI5uuoDhEAeUrrSM8s2teqqoXZpxWtKMSzuxNpkUlzqs95NBJwb9zlZ8byW0ApKd7jy
+	 yhMFaeVC58TQAbQdTyTDHDeHdkQFQavQXse2RAn5wHZ+XjDbl+rKVHXbuEIXOgRCggA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728720;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:X-Launchpad-Message-Rationale:
-	 X-Launchpad-Message-For:X-Launchpad-Notification-Type:
-	 X-Launchpad-Archive:X-Launchpad-Build-State:To:From:Subject:
-	 Message-Id:Date:Reply-To:Sender:Errors-To:Precedence:X-Generated-By:
-	 X-Launchpad-Hash;
-	bh=1T5Vcyoj6Oj1E4Cmi7/PCzpJdEGjlMkUbcr1IPKJDo8=;
-	b=fOdvBIx2TnKC4IvBTjBA+KPoec0ZXb8+vIM6Ok71mpsXoDwICjqLhkpynux+LE+qt3zE
-	 fvdj4pW89tJAiYJaf+pTz1V+4SJ1XDZK7XHhqvSirxxd4/wLRq7OcJwZqYECQIrgbs8tJ
-	 OEuRpGjh+0HXMGq91DjzPoZ1YB8zDlWSPAZtCfJaNmfe/zNgMjXYrqs7CkPMPOwdKurmJ
-	 VPb7TedPbvB3n/XnjmpDkcDjAaulDmxFRrQgILR6iAfO9uCGtQCd1t2+EY5GxvyoPUP+6
-	 +wjSswOrYFcIPl7WvIQiN1WUYnbPb4cX2wPPGoXi5GAlB65iZwLdwQCMcsSRHa/OdoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742092;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TbmgQHkfl4rerErFu6O5wBFKHCuAPGnnjOpsDjWP+OU=;
+	b=zQUo2gY+QMSVWQctYRSVYVGqP0Dx+BJDtwbkKCHuBbPRslwdxFX/8afTjFgwr7HKOR72
+	 M+sTxFjtP3N6X3yS8bq/AopwQw45enbk00Q3EczqZ/RSgyEnAx+pZthEMtd1aVNjv0JlC
+	 k75VmrC1WRs8Shl5iaCeigpOC6i5A6/PzeBh10qpJoajrofyogEeaKbCbm1/JSMNPE6cD
+	 e8qTOBSs4J0Uvctdj0hs9CrcDuEr9ezzVICwPKQKBMusX12QQZrqcXQ9E76cwjCsxfCgj
+	 FqMfyNsgwpvMCLIgsAtvHmUbWc32x1oSlqn4G34oDlA2jamlhV2Ui9PG0H7/EynDY/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=launchpad.net;
-	spf=pass smtp.mailfrom=launchpad.net;
-	dkim=pass header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=d5Q1Uv8n;
-	arc=none smtp.remote-ip=185.125.188.250
-Received: from smtp-relay-services-0.canonical.com (smtp-relay-services-0.canonical.com [185.125.188.250])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOKO9bY9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C466606A683
-	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 14:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C466606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=launchpad.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=launchpad.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B40B606A31F;
+	Thu, 31 Dec 2026 18:34:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=d5Q1Uv8n
-Received: from juju-98d295-prod-launchpad-51.localdomain (unknown [10.131.215.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-services-0.canonical.com (Postfix) with ESMTPSA id 989DE41809
-	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 14:51:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=launchpad.net;
-	s=20210803; t=1798728717;
-	bh=1T5Vcyoj6Oj1E4Cmi7/PCzpJdEGjlMkUbcr1IPKJDo8=;
-	h=Content-Type:MIME-Version:To:From:Subject:Message-Id:Date:
-	 Reply-To;
-	b=d5Q1Uv8n0H+BV3HQOOVaFpe7JycPv1uYP+oPWBQ0SWWqe9CDLOX/3+XQY7F0e+jvr
-	 bh0jweV6KIw0wq5SPe3f+a2UDbhvyLyhBE/DmUiHib/JES1KHFjb/UBledsUvlYXll
-	 Ke6aZ6opk3D35zvXI1DKRZ9FdOpFd/mCz/sjbhuzy6YyJ5UW6XmnE3j/aF+rEU3E0Y
-	 KMSxCQjvOXG5x4XpV5aolGnhgSfED9+qot3Fc8PDtivKIHiHpb/WdvP8llZeWJEq8H
-	 wx29veRuzcPFDTJyWtcafnVeZXJ5xYGt6Hq1eg72lMVcfk/7qCqeEkSUcPAHrjxSCR
-	 BqwKhsLcR2WmQ==
-Received: from [10.131.215.15] (localhost [127.0.0.1])
-	by juju-98d295-prod-launchpad-51.localdomain (Postfix) with ESMTP id 78C32C909E
-	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 14:51:57 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOKO9bY9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71FEA1F000C4;
+	Thu, 31 Dec 2026 18:34:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798742091;
+	bh=TbmgQHkfl4rerErFu6O5wBFKHCuAPGnnjOpsDjWP+OU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=aOKO9bY94Kgx0f2VufDFy33vkVRV0at0VXorwkZSeZ89VzAH/lFXk57Bl2HpRhGAN
+	 bHAggWJRU/hnQ+RMV2putRtDgyGzNWtesAA+EBPw6XGzrkQaNK2JYvQ40hIwNkM3rG
+	 7CLaDGlF73C4Z8MJGGm5hKr8ulFVa08fRUTu9HEjnNor7hoKpcI3wDNGkrlKfL2eW3
+	 xsMG2BpMJLjO0/zBKaoNxGJFMIUN0/eId6PCfgYw19qv/RX8akSIhBPgc/xwJK8YFo
+	 2i5UdYEWeEFfn9dNGktD/EJqDawOLMcAZN/8FDNtrfcXEieYsHKz5p9EKpmTRkQmwj
+	 1cktZOzX9jNMQ==
+Date: Thu, 31 Dec 2026 10:34:50 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ rds-devel@oss.oracle.com, Allison Henderson <achender@kernel.org>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
+ Horman <horms@kernel.org>
+Subject: Re: [PATCH net v2] rds: isolate congestion maps by network
+ namespace
+Message-ID: <20261231103450.0587dad1@kernel.org>
+In-Reply-To: <20261231.bug107.v2.signoff.ae034a255665537a@jaeyeong.cc>
+References: <20261227.bug107.ce099c3dc12d3d25@jaeyeong.cc>
+	<20261231.bug107.v2.signoff.ae034a255665537a@jaeyeong.cc>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -66,36 +63,27 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Launchpad-Message-Rationale: Requester @linux-rdma
-X-Launchpad-Message-For: linux-rdma
-X-Launchpad-Notification-Type: recipe-build-status
-X-Launchpad-Archive: ~linux-rdma/ubuntu/rdma-core-daily
-X-Launchpad-Build-State: MANUALDEPWAIT
-To: Linux RDMA <linux-rdma@vger.kernel.org>
-From: noreply@launchpad.net
-Subject: [recipe build #4136533] of ~linux-rdma rdma-core-daily in xenial: Dependency wait
-Message-Id: <179872871746.2326438.7859294124214491354.launchpad@juju-98d295-prod-launchpad-51>
-Date: Thu, 31 Dec 2026 14:51:57 -0000
-Reply-To: noreply@launchpad.net
-Sender: noreply@launchpad.net
-Errors-To: noreply@launchpad.net
-Precedence: bulk
-X-Generated-By: Launchpad (canonical.com); Revision="b2cb2934c99fe58e62017e9e65b9bb84cfe1d7d8"; Instance="launchpad-buildd-manager"
-X-Launchpad-Hash: 119f023b3fc04f51dce1d670fc38d8ceca361b27
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
- * State: Dependency wait
- * Recipe: linux-rdma/rdma-core-daily
- * Archive: ~linux-rdma/ubuntu/rdma-core-daily
- * Distroseries: xenial
- * Duration: 6 minutes
- * Build Log: https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-d=
-aily/+recipebuild/4136533/+files/buildlog.txt.gz
- * Upload Log:=20
- * Builder: https://launchpad.net/builders/lcy02-amd64-017
+On Thu, 31 Dec 2026 05:07:25 +0000 Jaeyeong Lee wrote:
+> RDS congestion maps are stored in a global tree keyed only by address.
+> RDS-TCP connections in different network namespaces can therefore share
+> the same map. A full receive queue at an address in one namespace can
+> set a congestion bit that makes an unrelated send in another namespace
+> fail with -ENOBUFS. Closing a socket can similarly clear another
+> namespace's congestion state.
 
---=20
-https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-daily/+recipebu=
-ild/4136533
-Your team Linux RDMA is the requester of the build.
+1. since you're just mindlessly posting LLM patches please don't
+have more than 3 outstanding at a time. So you don't make the same
+mistakes 10 times on 10 different submissions.
 
+2. v2 patches should start a new thread not be posted in reply to
+previous one on netdev.
+
+I'm giving you a 2 month ban from the list, we'll review what's
+already posted but please don't post anything new, not even
+new revisions. Please use this time to learn at least the process
+if not programming :/
+-- 
+pv-ban: 2mo
