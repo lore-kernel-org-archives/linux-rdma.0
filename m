@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745343;
-	b=WmM0QY6S5mPY8G4TnGdjhBsYAAs1gxw80Sp1OUsCk3mHMi9tZ5ixPG1y+SITlEfE6xC1
-	 Y330ENGS3+V3rP9K9WrAUTBkfA8C6UVTwpHiREsi8/DxDFzkloslf9QFx3rfLRdqxypnC
-	 yScuQ1okK4wbflSubntUE5NUulOcMRGcn3mohS6C9y3ZdceeaIGdfuFCKLVDgSPRaffj5
-	 YAjHHOPJTadRqUCLwtLP0frCEH2p0KjqgVhKF8Rr5tSFCyr7JmWkQJpnR63nx8TcXPxhq
-	 qHq0vYPBZ7ZZO8x3K/QmmVe5w6R3lGNpjWoz7QEKZYxVADjbOa4OZYtxXhkeO/gugwg==
+	t=1798745345;
+	b=beZoUHEQvtQdOtuH9dNmXTnP8oVMovUsczFWSamw6W/f88aLf9sNnRBNmrDE7DAkFCj0
+	 oCvcghXFS516Z3698rDvgMtAGz+lo3dm/4WTnsV6pibkn39yZHuZf7sK2w6aOxeKqTcow
+	 4L5ve2aA4fL1bs64aHRySHi2uEz6m1AhqTxEonhJxhAK/FRbbrxv4r/EOJtNyB4CKzlr+
+	 xmoAeCOw/OyUHVvHhyG34uPOSrYZa3sfyeYq4+CvgBS8wJTk949he3UxrC3XT/VgBzVqc
+	 Y4wUN7foO+FFP4XWdodMbKq4A+acodIXLBU+Dj2BLZWYXOt8vuf8yjn+Wx4/+NZwzpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745345;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=eIMFL/uD+OCsvjZmxorZmlosNwtkfv59V5SXCh2sgwg=;
-	b=JBr3beGOGYLiW5/vD91aPSIG/9aGSyqoCGIiseARMC6TQ/W78mWd3ZtAaRF1AgxFL7U2
-	 lFhZzU4YIOmesqQVc9PYHjnrFNlylwspsiLBe9c1twg01T6dnUMSy75XXrM9s0rIpEmbP
-	 dBqLNYqj3KVHvz3fWPuDaNbTQZ6TvoAZ3FIxDYaqUMhZLUlMlsUQ0h13xC49A7DNz3D/b
-	 jtwLo6Y8mNUqNCnZbCm8+xDUPFr4gID+/VDCKgeJM2x7d2UtRkZribL5gHanP5+kjdkE0
-	 xpsvPJByyc+LD/ktjiO7ZRM4d/ykpsVNJf8/ZZLhsFnuHGbW5IRVmqs5rsjVjEMxj8w==
+	bh=AKXJJfFfevqKnypsET4l+lNSYfV3Z0Mo1ZuLWTo2Y9Q=;
+	b=L5h5h3TCM+uVivOHkra1ec2KGOZ6+g793XfH2cqel4xQ9PeWGqZbr+pViQLT8DYWgl5M
+	 CMFhuxcQe8VCEAFpxRlTkvl1rdTGi6Kf21/o5DHT+zc2o/rm+DyR6YXMLKRq9QiSpmAEg
+	 vdK450PEi0XYdb6ntbe+R5JOyocT/QSkoMOb48B0+alXvWL4ZjVKdt6lFuylKb3koJs6x
+	 wrrALfgJZG/vhv12E0Fg7jnPeeWdEUxjMwWz2mRuaYOoSSPaAK7c2JeNdCV34F98G61Cz
+	 KhEshejblU0FEeJVSWoTwOmCNjUB0jY01jiGZpW5HS4KDJF0AAdxFCafbkPWD2dNGLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQTxfG2k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnWeEAQ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7DE606A31F;
-	Thu, 31 Dec 2026 19:29:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC9FA606A692;
+	Thu, 31 Dec 2026 19:29:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQTxfG2k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3E221F000C4;
-	Thu, 31 Dec 2026 19:29:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnWeEAQ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E44D1F000C4;
+	Thu, 31 Dec 2026 19:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745342;
-	bh=eIMFL/uD+OCsvjZmxorZmlosNwtkfv59V5SXCh2sgwg=;
+	s=k20260515; t=1798745344;
+	bh=AKXJJfFfevqKnypsET4l+lNSYfV3Z0Mo1ZuLWTo2Y9Q=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dQTxfG2kWzuyBSRRrldFzPrhPrT8Zv/VkicBA2rcWZ8On2OkCcOPIn3U7F/cpb1Rp
-	 OsYUILG/wYnK/UHl/lAyZZJyayhXdlcANA30TKBYhHoAjYs5segfU1UZhYfnproR5P
-	 jS3CmXx1qjQ/WWytKUEoarud+diKeeLaTnSmyYeDNxZ9W1gDnuZ7ilvHQ+BfmhBb0z
-	 GhxEWb6/3+w1jn4tBJXaB/m1HMDQ6nHiYV1WnSyzisBScjvAw/VOpriuLnwv8h2hYl
-	 axhbLUqRTn9kGyDMc+KLmkoyttwLoJtKE8mr7mBYuETqZ/hRWGL1tGt3P3IwGKjOIJ
-	 OxSAME6Ek9ppQ==
-Subject: Re: [PATCH net V3 1/2] net/mlx5e: kTLS, Hold a dropped skb until its
- posted WQEs complete
+	b=GnWeEAQ5EGO85ObbGohrvFvHKzhVgOcHWLLmMqQRTMsXSm7RGGxC4N2EyA9hyfc0w
+	 JM3wZriE3pbyb5djX8ldGI81cRHo1WDNqhnz6tyW6z3kfVSREHxNspfCJIkTTUfa0H
+	 /+61Z23Bg5lL70KD35MGzin4eI8VpGrBne7NXqeHNp8AOLUYvCOakazWt68/cLyhxV
+	 wXl1LvDR65Qw3j4Nf5mLdGCFREWDOESXLWipQw6CJTTHhauIA2vMJ2RQUMPV6SihE8
+	 8vdN9YeaotX4qH2kBLYWqLgThqf6ij5SwXrb/YDX8V/Ec2ygAMQOwp60TbA3w31Z/h
+	 UJGnw5IIuJzUA==
+Subject: Re: [PATCH net V3 2/2] net/mlx5e: kTLS, Resync TX fully after its
+ WQEs were lost
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -51,10 +51,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-rdma@vger.kernel.org, mbloch@nvidia.com, rjethwani@everpuredata.com,
  saeedm@mellanox.com, saeedm@nvidia.com, shshitrit@nvidia.com,
  tariqt@mellanox.com, witu@nvidia.com
-Date: Thu, 31 Dec 2026 19:29:01 +0000
-Message-ID: <179874534132.2435140.4949124018322151448@kernel.org>
-In-Reply-To: <20261230190246.2054998-2-tariqt@nvidia.com>
-References: <20261230190246.2054998-2-tariqt@nvidia.com>
+Date: Thu, 31 Dec 2026 19:29:03 +0000
+Message-ID: <179874534311.2435140.8007213850315368144@kernel.org>
+In-Reply-To: <20261230190246.2054998-3-tariqt@nvidia.com>
+References: <20261230190246.2054998-3-tariqt@nvidia.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +68,10 @@ List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Critical: 0 · High: 2 · Medium: 2 · Low: 1 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,167 +79,331 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
+New issues:
+- [Medium] The atomic MLX5E_KTLS_TX_RESYNC bit does not order a resync
+  against another skb of the same connection being sent on a different…
+
 Unanswered issues:
-- [High] The fix is incomplete.
+- [High] Lost kTLS parameter WQEs are not recorded when the skb that
+  triggered them was sent through an MPWQE.
+- [High] The loss mark can be set too late when a kTLS connection moves
+  to another SQ before its old SQ is freed.
+- [Medium] Drops inside mlx5e_accel_tx_begin() that happen after the kTLS
+  handler succeeded are not recorded as losses.
+- [Low] The patch makes the documented meaning of
+  tx_tls_drop_no_sync_data inaccurate for in-order packets.
 
 Pre-existing issues:
-- [High] Retained only because requires_validation is set; the baseline
-  decision is false because a later patch in this series fixes the…
+- [Low] This problem wasn't introduced by this patch, but the mlx5
+  counter documentation advertises tx[i]_tls_resync_bytes ('Number of…
 
 --
 
-net/mlx5e: kTLS, Hold a dropped skb until its posted WQEs complete
+net/mlx5e: kTLS, Resync TX fully after its WQEs were lost
 
-This commit attaches a dropped kTLS skb to a NOP posted after its kTLS WQEs
-and frees the skb when the NOP completes. This keeps the socket, and so the
-TIS and DEK, alive until those WQEs have executed. The SEND DMA mapping error
-paths are moved to a new helper, mlx5e_tx_drop().
+This commit marks a kTLS TX connection when an skb is dropped after it was
+handled, when its WQEs complete with an error CQE, or when its SQ is freed
+with them pending. The next skb of a marked connection then does a full
+resync, posting the static params even if rec_seq matches.
 
-Link: https://lore.kernel.org/netdev/20261022181751.1349984-1-rjethwani@purestorage.com/
+Closes: https://lore.kernel.org/netdev/CAKaoeS1hj9XuM7ojLBCjGA=EXc2M-b+eRjC2Sk=8L_8XYeJ18w@mail.gmail.com/
 
 > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c
-> index 29769fc99c4b3..9b97b06ebe37a 100644
+> index 9b97b06ebe37a..cdeaea8003b30 100644
 > --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c
 > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c
 
 [ ... ]
 
-> @@ -890,7 +904,8 @@ bool mlx5e_ktls_handle_tx_skb(struct net_device *netdev, struct mlx5e_txqsq *sq,
->  	return true;
+> @@ -786,7 +794,7 @@ mlx5e_ktls_tx_handle_ooo(struct mlx5e_ktls_offload_context_tx *priv_tx,
+>  		 */
+>  		return ret;
 >  
->  err_out:
-> -	dev_kfree_skb_any(skb);
-> +	/* Parameter and DUMP WQEs may have been posted for the skb. */
-> +	mlx5e_ktls_tx_hold_skb(sq, skb);
->  	return false;
->  }
+> -	tx_post_resync_params(sq, priv_tx, info.rcd_sn);
+> +	tx_post_resync_params(sq, priv_tx, info.rcd_sn, force_static);
 
-[Severity: High]
-Can an skb still be freed with its kTLS WQEs pending when the drop happens in
-the IPsec or MACsec TX handler?
+[Severity: Low]
+This is a pre-existing issue, but should mlx5e_ktls_tx_resync() in ktls_tx.c
+account the resynchronized bytes in tls_resync_bytes here?
 
-mlx5e_ktls_handle_tx_skb() can post parameter and DUMP WQEs and then return
-true. mlx5e_accel_tx_begin() goes on to run the later handlers on the same
-skb:
+The mlx5 counters.rst documents tx[i]_tls_resync_bytes as "Number of TLS
+bytes requested to be resynchronized in order to be decrypted". The field is
+declared in struct mlx5e_sq_stats, and en_stats.c aggregates and exports it,
+but nothing in the mlx5 driver increments it.
 
-drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h:mlx5e_accel_tx_begin() {
-    ...
-		if (unlikely(!mlx5e_ipsec_handle_tx_skb(dev, skb, &state->ipsec)))
-			return false;
-    ...
-		if (unlikely(!mlx5e_macsec_handle_tx_skb(priv->macsec, skb)))
-			return false;
-    ...
-}
+tx_sync_info_get() already computes the value:
 
-On failure, both handlers free the skb directly instead of going through
-mlx5e_ktls_tx_hold_skb():
+	info->sync_len = tcp_seq - tls_record_start_seq(record);
 
-drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c:mlx5e_ipsec_handle_tx_skb() {
+Both out-of-order resyncs and the new loss-triggered resyncs of a mid-record
+skb leave the counter at zero.
+
+>  
+>  	for (i = 0; i < info.nr_frags; i++) {
+>  		unsigned int orig_fsz, frag_offset = 0, n = 0;
+
+[ ... ]
+
+> @@ -872,11 +899,20 @@ bool mlx5e_ktls_handle_tx_skb(struct net_device *netdev, struct mlx5e_txqsq *sq,
+>  		mlx5e_ktls_tx_post_param_wqes(sq, priv_tx, false, false);
+>  
+>  	seq = ntohl(tcp_hdr(skb)->seq);
+> -	if (unlikely(priv_tx->expected_seq != seq)) {
+> +	ooo = priv_tx->expected_seq != seq;
+> +	/* A loss reported during the resync marks it again. */
+> +	resync = test_bit(MLX5E_KTLS_TX_RESYNC, &priv_tx->flags) &&
+> +		 test_and_clear_bit(MLX5E_KTLS_TX_RESYNC, &priv_tx->flags);
+
+[Severity: Medium]
+Can another skb of the same connection, sent on a different TX queue, miss
+the resync once mlx5e_ktls_handle_tx_skb() in ktls_tx.c clears the bit here?
+
+The bit is cleared before mlx5e_ktls_tx_resync() posts the recovery params,
+and expected_seq is only updated at the end of the function.
+ndo_start_xmit is serialized per TX queue, not per connection.
+
+mlx5e_select_queue() can pick different queues for one connection, based on
+the DSCP or VLAN priority of the packet, or on skb->priority with HTB
+offload. If that happens after a reported loss:
+
+CPU0, retransmission on SQ A
+  test_and_clear_bit(MLX5E_KTLS_TX_RESYNC)
+  expected_seq still holds its old value
+
+CPU1, next in-order skb on SQ B
+  expected_seq == seq, bit is clear
+  no resync, SEND is posted
+
+CPU0
+  mlx5e_ktls_tx_resync() posts the params and DUMP WQEs on SQ A
+
+The SEND from SQ B could then reach the device before the recovery WQEs of
+SQ A, or after they moved the TIS to the retransmitted record. In both cases
+it would be encrypted with the wrong TIS state.
+
+expected_seq was already unsynchronized across SQs before this patch, so a
+similar window existed for ordinary out-of-order resyncs. The commit message
+does say that "The next skb resyncs it fully", though.
+
+Is there a guarantee that a connection never uses two SQs at once, or does
+this need synchronization covering the queue change and the resync?
+
+> +	if (unlikely(ooo || resync)) {
+>  		enum mlx5e_ktls_sync_retval ret =
+> -			mlx5e_ktls_tx_handle_ooo(priv_tx, sq, datalen, seq);
+> -
+> -		stats->tls_ooo++;
+> +			mlx5e_ktls_tx_resync(priv_tx, sq, datalen, seq,
+> +					     resync);
+> +
+> +		if (ooo)
+> +			stats->tls_ooo++;
+
+[Severity: Low]
+Does the documentation of tx_tls_drop_no_sync_data still match
+mlx5e_ktls_handle_tx_skb() in ktls_tx.c after this change?
+
+Documentation/networking/tls-offload.rst describes the counter as packets
+dropped "because they arrived out of order and associated record could not
+be found".
+
+If an in-order skb on a marked connection starts mid-record and
+tx_post_resync_dump() fails its DMA mapping, mlx5e_ktls_tx_resync() returns
+MLX5E_KTLS_SYNC_FAIL. tls_ooo is then skipped, but tls_drop_no_sync_data is
+still incremented, although the skb was in order and its record was found.
+
+Successful loss-triggered resyncs also raise tls_dump_packets and
+tls_dump_bytes with no matching tls_ooo, and have no counter of their own.
+
+Could the documentation be updated, or loss-triggered resyncs be counted
+separately?
+
+> +		/* Not resynced, keep the mark. */
+> +		if (unlikely(resync && ret != MLX5E_KTLS_SYNC_DONE))
+> +			set_bit(MLX5E_KTLS_TX_RESYNC, &priv_tx->flags);
+>  
+>  		switch (ret) {
+>  		case MLX5E_KTLS_SYNC_DONE:
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+> index 502fde064dbc9..f9ed253183f46 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+> @@ -376,6 +376,7 @@ static void mlx5e_tx_drop(struct mlx5e_txqsq *sq, struct sk_buff *skb)
+>  	if (IS_ENABLED(CONFIG_MLX5_EN_TLS) &&
+>  	    tls_is_skb_tx_device_offloaded(skb)) {
+>  		/* kTLS WQEs may have been posted for the skb. */
+> +		mlx5e_ktls_tx_handle_lost(sq, skb);
+
+[Severity: Medium]
+What marks the connection when the skb is dropped inside
+mlx5e_accel_tx_begin() in en_accel.h, after the kTLS handler succeeded?
+
+mlx5e_accel_tx_begin() calls mlx5e_ktls_handle_tx_skb() first. On success it
+has advanced expected_seq, and it may have posted params and DUMP WQEs and
+cleared ctx_post_pending or MLX5E_KTLS_TX_RESYNC.
+
+The later IPsec and MACsec handlers can still free the skb and return false:
+
+mlx5e_ipsec_handle_tx_skb() {
     ...
 drop:
 	kfree_skb(skb);
 	return false;
 }
 
-drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c:mlx5e_macsec_handle_tx_skb() {
+mlx5e_macsec_handle_tx_skb() {
     ...
 err_out:
 	dev_kfree_skb_any(skb);
 	return false;
 }
 
-mlx5e_xmit() then only calls mlx5e_tx_flush(), and that NOP carries no skb.
+mlx5e_xmit() then only flushes, so mlx5e_tx_drop() and this new call are not
+reached:
 
-If the skb held the last socket reference, tls_device_sk_destruct() queues
-the TX context destruction, and mlx5e_ktls_del_tx() does not wait for
-outstanding WQEs:
+	if (unlikely(!mlx5e_accel_tx_begin(dev, sq, skb, &accel))) {
+		...
+		mlx5e_tx_flush(sq);
+		return NETDEV_TX_OK;
+	}
 
-	mlx5_ktls_destroy_key(priv->tls->dek_pool, priv_tx->dek);
-	pool_push(pool, priv_tx);
+If the next in-order skb reaches the TIS, it would match expected_seq, skip
+the resync and be encrypted with a stale record state. mlx5e_ktls_tx_hold_skb()
+is skipped too, so the socket reference of the skb can go away while kTLS
+WQEs posted for it are outstanding.
 
-Isn't this the case the commit message describes, where "the TIS can be
-reused, or the DEK destroyed, before they execute"?
+This needs an skb that is both kTLS offloaded and subject to IPsec or MACsec
+offload. No working configuration was demonstrated, but nothing in
+mlx5e_accel_tx_begin() excludes the combination.
 
-This comes from reading the code and has not been reproduced. It needs device
-kTLS combined with IPsec or MACsec offload, plus a failure in the later
-handler. Two examples:
+Can it be ruled out? If not, could the connection be marked and the skb held
+when a later handler fails, or could those handlers run before kTLS commits
+its state?
 
-  - MACsec: an already offloaded socket is rerouted through an offloaded
-    macsec device on the same port, and
-    mlx5_macsec_fs_get_fs_id_from_hashtable() returns 0 for the SCI.
-
-  - IPsec crypto offload: mlx5e_ipsec_remove_trailer() fails, for example
-    when pskb_trim() cannot reallocate the head of a cloned skb.
-
-The next patch in the series, "net/mlx5e: kTLS, Resync TX fully after its
-WQEs were lost", does not touch these handlers either, so these drops also
-miss its MLX5E_KTLS_TX_RESYNC marking.
-
-Could the later handlers report failure without freeing the skb, and
-mlx5e_xmit() dispose of it through mlx5e_tx_drop()? Alternatively, could
-those error paths hold kTLS skbs themselves?
+>  		mlx5e_ktls_tx_hold_skb(sq, skb);
+>  	} else {
+>  		dev_kfree_skb_any(skb);
 
 [ ... ]
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
-> index bf433401ee6cb..502fde064dbc9 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
-> @@ -369,6 +369,21 @@ static void mlx5e_tx_flush(struct mlx5e_txqsq *sq)
->  	mlx5e_notify_hw(&sq->wq, sq->pc, sq->uar_map, &wqe->ctrl);
->  }
+> @@ -826,6 +828,10 @@ static int mlx5e_poll_tx_cqes(struct mlx5e_txqsq *sq, int napi_budget)
+>  			sqcc += wi->num_wqebbs;
 >  
-> +static void mlx5e_tx_drop(struct mlx5e_txqsq *sq, struct sk_buff *skb)
-> +{
-> +	sq->stats->dropped++;
+>  			if (likely(wi->skb)) {
+> +				if (unlikely(err_cqe))
+> +					mlx5e_ktls_tx_try_handle_lost(sq,
+> +								      wi->skb);
 > +
-> +	if (IS_ENABLED(CONFIG_MLX5_EN_TLS) &&
-> +	    tls_is_skb_tx_device_offloaded(skb)) {
-> +		/* kTLS WQEs may have been posted for the skb. */
-> +		mlx5e_ktls_tx_hold_skb(sq, skb);
 
 [Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but does
-anything force a TLS resync after a kTLS skb is dropped here?
+Can the first params of a pooled TIS be lost without setting
+MLX5E_KTLS_TX_RESYNC, if the skb that triggered them was sent through an
+MPWQE?
 
-By the time mlx5e_sq_xmit_wqe() or mlx5e_sq_xmit_mpwqe() fails to map the
-SEND, mlx5e_ktls_handle_tx_skb() in en_accel/ktls_tx.c has already advanced
-the software position:
+In en_tx.c, mlx5e_poll_tx_cqes() and mlx5e_free_txqsq_descs() report the loss
+only in their wi->skb branches. mlx5e_tx_mpwqe_session_complete() records the
+descriptor with a NULL skb:
 
-	priv_tx->expected_seq = seq + datalen;
+	*wi = (struct mlx5e_tx_wqe_info) {
+		.skb = NULL,
+		...
+		.num_fifo_pkts = session->pkt_count,
+	};
 
-The device never processes that payload, so expected_seq is ahead of the TIS
-state in hardware.
+so those skbs take the wi->num_fifo_pkts branches, which do not mark
+anything.
 
-A DUMP mapping failure in mlx5e_ktls_tx_handle_ooo() gives a similar
-mismatch. The resync params have already moved the TIS:
+A kTLS skb looks able to get there when the first payload skb after
+mlx5e_ktls_add_tx() is a retransmission of pre-offload data:
 
-	tx_post_resync_params(sq, priv_tx, info.rcd_sn);
+mlx5e_ktls_handle_tx_skb()
+  clears ctx_post_pending, posts the static and progress params
+  mlx5e_ktls_tx_resync()
+    tx_sync_info_get() returns MLX5E_KTLS_SYNC_SKIP_NO_DATA
+  returns true, tls_tisn is 0 and expected_seq is unchanged
 
-The function then returns MLX5E_KTLS_SYNC_FAIL, and expected_seq keeps its
-old value.
+With tls_tisn 0 and min inline mode none, attr.ihs is 0. If the skb is
+linear, for example with SG disabled, and xmit_more is set,
+mlx5e_tx_skb_supports_mpwqe() accepts it.
 
-At this commit, the only resync trigger is:
+If an SQ error or close then discards these WQEs, and no other kTLS skb of
+the connection is lost with them, the first real TLS record would see:
 
-	if (unlikely(priv_tx->expected_seq != seq)) {
+  seq == expected_seq
+  MLX5E_KTLS_TX_RESYNC clear
+  ctx_post_pending == false
 
-In both cases, would the next skb that matches expected_seq be sent without a
-resync and encrypted from the wrong record state, so that the peer fails to
-decrypt it?
+No params would be posted, and the record would be encrypted with whatever
+the recycled TIS holds, including the DEK of the previous user.
 
-The next patch in the series, "net/mlx5e: kTLS, Resync TX fully after its
-WQEs were lost", resolves both of these cases by setting
-MLX5E_KTLS_TX_RESYNC.
+Could both loops also mark the connection for FIFO skbs, or could the mark be
+set when params are posted for an skb that is then bypassed?
 
-> +	} else {
-> +		dev_kfree_skb_any(skb);
-> +	}
-> +
-> +	mlx5e_tx_flush(sq);
-> +}
+>  				if (unlikely(!wi->num_bytes)) {
+>  					/* Held by mlx5e_ktls_tx_hold_skb() */
+>  					dev_kfree_skb_any(wi->skb);
 
 [ ... ]
+
+> @@ -935,6 +941,8 @@ void mlx5e_free_txqsq_descs(struct mlx5e_txqsq *sq)
+>  		sqcc += wi->num_wqebbs;
+>  
+>  		if (likely(wi->skb)) {
+> +			/* Destroyed with the SQ, not executed. */
+> +			mlx5e_ktls_tx_try_handle_lost(sq, wi->skb);
+
+[Severity: High]
+Is this mark set too late if the connection has already moved to another SQ
+by the time mlx5e_free_txqsq_descs() in en_tx.c runs?
+
+On HTB offload changes, traffic is redirected to regular TXQs first, and the
+old QoS SQ is closed afterwards without being drained. For example:
+
+drivers/net/ethernet/mellanox/mlx5/core/en/htb.c:mlx5e_htb_leaf_to_inner() {
+    ...
+	WRITE_ONCE(node->qid, MLX5E_QOS_QID_INNER);
+
+	if (test_bit(MLX5E_STATE_OPENED, &priv->state)) {
+		mlx5e_deactivate_qos_sq(priv, qid);
+		mlx5e_close_qos_sq(priv, qid);
+	}
+    ...
+}
+
+mlx5e_htb_leaf_del_last() and the moved-node part of mlx5e_htb_leaf_del()
+use the same order.
+
+If a class is changed while a kTLS skb is pending on the QoS SQ, can this
+happen?
+
+1. skb A (seq S, length L), possibly with the first static params, is
+   pending on the QoS SQ. expected_seq is already S+L.
+
+2. mlx5e_close_txqsq() calls mlx5e_destroy_sq(), so the WQEs of A never
+   execute.
+
+3. skb B of the same socket, seq S+L, is sent on a regular TXQ. It matches
+   expected_seq and sees MLX5E_KTLS_TX_RESYNC clear, so it is not resynced.
+
+4. mlx5e_close_txqsq() calls mlx5e_free_txqsq_descs(), which sets the bit
+   after B was already posted.
+
+B would then be encrypted with a stale record state, or with the DEK of the
+previous user if the first static params were lost. The window spans
+synchronize_net(), synchronize_rcu() and a firmware command.
+
+An error CQE has the same shape if the socket switches SQs before NAPI
+processes the CQE.
+
+Could the pending skbs of the old SQ be marked or drained before traffic is
+redirected, or could a full resync be forced when a connection changes SQ?
+
+>  			mlx5e_tx_wi_dma_unmap(sq, wi, &dma_fifo_cc);
+>  			dev_kfree_skb_any(wi->skb);
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230190246.2054998-1-tariqt%40nvidia.com
