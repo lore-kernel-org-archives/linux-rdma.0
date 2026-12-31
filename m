@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745425;
-	b=jwA/UR9vnC/+GabBNXOFjFWfJeEHP20pfD4Jdvf1l00P7RlfpjuP/JuxW1lHrGgo791H
-	 amBlcp/Hj/F3TgSKn1cM+ij/qYjK7KH1x28IJH8wjrW/pqoMJiqGhMjnHTGn7ZIdc8QsY
-	 ACtwgIjVTXAtiOGwZb+K/BumKXhEd1Wxs3i6UAEzr+MnWpwir8+Hx9L3635cd1j44DC3l
-	 sEeD7FBLlnuDjCQdIwkp6lG6wzJpA6GxRIjUlYyiE3Zjr7P8fFFXoGCzD6QjIc2dEfeTa
-	 R/j3KmwcTUfeQ6uCp/pp9I7lPwdwii6xR6a8z0RMox7ug92iVYw9obrszDQwBNX0EDA==
+	t=1798752883;
+	b=jeXpruCwwvEQHSFAxcPu1DqwNybXiAcLOD7IKqkHuGvMwLrkAqQJsFv1FlATlrtHL0/7
+	 QQRZW+X4d2+qFIWDExxK2/8CeEAtkSW78eniylYDCw3UW+oAUwm/+vhsL30pOWIT6i5hu
+	 m/giLt5A/65l5hT5N0jVKg5FSuUsMXrf63bT9h5Q+nXyjXsiInDOGpVlgVd5um0elZmmB
+	 Ia/UpWcmHVCvU1zh+6rktqzObeQfdsDATxpgQipYlXi/8LLglRXqYFjfAL+9kT1m+zMOX
+	 O9werFJkWX/5v0A6K6Fn5hmkkmv4IXXRjgWcCJDoLDv/azEh326yejcG2QqPzTMmnHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745425;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=zaPnYjUaV1HMqmfuwpDmOj9tZWfOEDjak9CHxEsUsgQ=;
-	b=xyNBBIjpxaW7MOitr6bAd0vnGevbiSdSJqwumUolmakUhGDwEKKUbY99aL5fwPL1r3RB
-	 cZr3zHifT66w3SzD8B0gFoN33a+86ntUg/PH104+JdPr/DpE9OvSDSuMLWushmO76klKH
-	 J+S//zJUDeJ0C7QpOpQsRfwzpKwc2NYO4FROyJZL4zjPhWvA01VlddvtZoyDOU06nR3DM
-	 wwDrrN1DosMzcvMGaCa4D17MfasAWFKunvwAMV8gztCL1Z/Bjty1pr45ZvP4Q2rTpkr7/
-	 9TIdsFgt6ucmQpF5cQZbpNavlCNjRIzCU9ZdqFYyOrEsK/aCpPcNtEq5+zzUA8hqUsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798752883;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3CL0tOsZQ0B4gVuUDpo8k7fdQswKVD0ZQSsDfe/93Qc=;
+	b=HWWID0PLG8nFc/dfEPYue/MhLQmGa6wNHoJZ0mxhlsPtnnFlerhtyZLwWWH/O0Wdp5XP
+	 eq7gwlozsZT7fz0ub7Fl8Ab/RVtdfgGfWmi4VcZlaMFW+s6yflifJuNo/Dpe6rzK+hFAI
+	 1H6SAj66qx7nmbxN13lJkp5OFVpZUd9N9k8eMWEvz+5E6T1/4rjr70JvbTZtrJjJeVyJ7
+	 FwzY5qManh2+bi2eYsMeLGOrZVgGblnx11nbc0zG6m1KCqgLXPOs74lcwl7aUsPkI57JI
+	 ry67kKxH3bwdUJa1NVZJoBZ+ZS8LpvUadCFV7/h1KfRMGNuQHu0/V5tmR7FB4h5QZfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVH66OEW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwwsFIUF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675E7606A6AF;
-	Thu, 31 Dec 2026 19:30:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C639606A31F
+	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 21:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVH66OEW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 443531F000D3;
-	Thu, 31 Dec 2026 19:30:25 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwwsFIUF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D7C1F000CA;
+	Thu, 31 Dec 2026 21:34:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745425;
-	bh=zaPnYjUaV1HMqmfuwpDmOj9tZWfOEDjak9CHxEsUsgQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MVH66OEWXY6P1z7Vx9VrNGKKfvqohIKG87+5k9dD33rougEq9idzF68Yd15+ojXwI
-	 Po4CuknONdydycALRFuM5hS9jkJ1hJl+Ud5Ykg6QQQt7xAFCVoJxYWrHw1zwZmx5qY
-	 3Rr0rQPOsXVTkWXXVl2PVO7aqkujifgCCb7vVcK5jMST9VhY+0JV3UD5vuZVnqTuIp
-	 YfA4zUWuHNYpkRAvjEbQne3vrxdlkYExWMcLZXUBukL2qz4IyeZBKlItn2dYgQWVMT
-	 pZouzlAxJDDVwDgpxW1EpenqAmN1mGg28WyOR1pjt01+0b34/KOuxqaICE/rzkviU0
-	 fLHDVCYlhY8cA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D72F380820F;
-	Thu, 31 Dec 2026 19:30:25 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798752882;
+	bh=3CL0tOsZQ0B4gVuUDpo8k7fdQswKVD0ZQSsDfe/93Qc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gwwsFIUF1OHcMhMtOZVWli2BYFReWZxMBlmUMpmqzET5FG/3l+yaz4+gsLWV+p1By
+	 IOvyY1oNQfQd+z1wff2uEjX0g5ul4WEEhUAKSlQfZddg+/+3MXdqfbCP6sAfLfv6rD
+	 nVXTcnbrozaevxGNGNUhBZUOfPRuIIo3vUYXHrMjpSViRF2w7ap5QnPLEqzSrsdEcz
+	 dCXpIxlrajnReSldgJknpW1SbwHrZYGJYJAEiP/xPKwDwBPtH4NLr3aO/wtnB3NsHo
+	 v3FyZk9KqIOh+4Xm3QD2wG87VfdPg2aIREt1jaTjJBiFNHIwnS4yO2djKgDAnmTY3y
+	 7Ck1cuKHd3wEg==
+Message-ID: <sashiko-outbox-294280@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net V3 3/3] net/mlx5: qos: Make locking consistent with
+ devlink_shd()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tariq Toukan" <tariqt@nvidia.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261230213327.2076142-4-tariqt@nvidia.com>
+References: <20261230213327.2076142-1-tariqt@nvidia.com>
+ <20261230213327.2076142-4-tariqt@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -53,43 +61,73 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx5e: kTLS,
- Disable TX pool resize works before list cleanup
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179874542377.4157065.15152349094713638944.git-patchwork-notify@kernel.org>
-Date: Thu, 31 Dec 2026 19:30:23 +0000
-References: <20261230135313.599979-1-congei42@163.com>
-In-Reply-To: <20261230135313.599979-1-congei42@163.com>
-To: Sicong Huang <congei42@163.com>
-Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
- mbloch@nvidia.com, leon@kernel.org, borisp@nvidia.com,
- linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Thu, 31 Dec 2026 21:34:42 +0000
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net/mlx5: mlx5_esw_validate_cross_esw_scheduling() skips
+  parent and LAG checks
+--
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+commit 2108ffbc290bcbbb202b225ef3cc1edf1468e923
+Author: Cosmin Ratiu <cratiu@nvidia.com>
 
-On Wed, 30 Dec 2026 21:53:13 +0800 you wrote:
-> The mlx5e kTLS TX recycling pool dynamically adjusts its capacity via
-> two work items, create_work and destroy_work, executed on a private
-> ordered workqueue (pool->wq). Both workers serialize list mutations
-> with pool->lock and requeue themselves while pool->size remains within
-> their respective watermark thresholds (<= MLX5E_TLS_TX_POOL_LOW or
-> >= MLX5E_TLS_TX_POOL_HIGH).
-> 
-> [...]
+net/mlx5: qos: Make locking consistent with devlink_shd()
 
-Here is the summary with links:
-  - [net] net/mlx5e: kTLS, Disable TX pool resize works before list cleanup
-    https://git.kernel.org/netdev/net/c/62cd3a67d46d
+This commit switches E-Switch QoS locking and cross-E-Switch scheduling
+validation from mdev->shd to devlink_shd(), so that SFs use the same
+shared devlink instance as PFs.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/esw/qos.c b/drivers/=
+net/ethernet/mellanox/mlx5/core/esw/qos.c
+> index 0d20f51b97021..44f508fd25375 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/esw/qos.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/esw/qos.c
 
+[ ... ]
 
+> @@ -1834,6 +1849,8 @@ mlx5_esw_validate_cross_esw_scheduling(struct mlx5_=
+eswitch *esw,
+>  				       struct mlx5_esw_sched_node *parent,
+>  				       struct netlink_ext_ack *extack)
+>  {
+> +	struct devlink *shd;
+> +
+>  	if (!parent || esw =3D=3D parent->esw)
+>  		return 0;
+> =20
+> @@ -1842,7 +1859,9 @@ mlx5_esw_validate_cross_esw_scheduling(struct mlx5_=
+eswitch *esw,
+>  				   "Cross E-Switch scheduling is not supported");
+>  		return -EOPNOTSUPP;
+>  	}
+> -	if (!esw->dev->shd || esw->dev->shd !=3D parent->esw->dev->shd) {
+> +
+> +	shd =3D esw_qos_shd(esw->dev);
+> +	if (!shd || shd !=3D esw_qos_shd(parent->esw->dev)) {
+>  		NL_SET_ERR_MSG_MOD(extack,
+>  				   "Cannot add vport to a parent belonging to a different device");
+>  		return -EOPNOTSUPP;
+
+[Severity: Medium]
+Should mlx5_esw_validate_cross_esw_scheduling() also check
+esw_cross_esw_sched on parent->esw->dev and verify that both devices belong
+to the same active LAG?
+
+Because SF devlink instances inherit their parent PF's shared devlink,
+esw_qos_shd() now matches a PF and an SF as the same device.  Yet
+esw_cross_esw_sched and mlx5_lag_is_active() are checked only on esw->dev,
+while PFs and SFs are in separate LAG domains (or SFs have no LAG at all).
+
+Assigning a vport from a LAG-active PF to a rate node on a switchdev-mode SF
+now passes validation, and esw_qos_vport_create_sched_element() submits the
+scheduling element to parent->esw->dev with eswitch_owner_vhca_id_valid set.
+
+On a vport with active QoS, esw_qos_vport_update() tears down the active
+element before attempting creation on parent->esw->dev, transiently
+disrupting live QoS when firmware rejects the command (or misprogramming
+parent->esw->dev's local vport_number if firmware ignores the flag).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230213327.2076=
+142-1-tariqt@nvidia.com?part=3D3
