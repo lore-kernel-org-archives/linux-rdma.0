@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798694501;
-	b=ZY/wDOOHK6C2SwEnDcEz6ccFtfpy+XJeaXaE6G0B0wi6ri1TDCxtLD3V4bkSK1FPCncx
-	 FJ9Z/bq4b+PY4X56i354CjoOLjXgwk4kOMC5nU1QqAnha/1fY/+CS1uaVUUcUBILsQZuc
-	 uDi5T7pIqnhkEGa6bF19vDqPaiZQwePDstgQTbLWFd2FzkNww3wpYEjX7RbhxnICR3ais
-	 5O3I8vOIXbrde4yimEiN9FsZGlm0MChHWbAi2klzINcgDz8TC4XDs2S2/oN4kpRRA86q4
-	 gBGdQoOySpwYyCMpDb8p62cg9RqHAph1iMVSwkNDw3voeFzcTtx4xQMXJYWle5QvBkA==
+	t=1798695496;
+	b=VPz+ugSbQUYxauIIBcmFsIMK8XtJNDmwnb+VSyGrKTYi2K3yIMwenwnEUDrkPlby0+r4
+	 iVHLV+/AMmokVP4FQO2zxikjtMR0DtobgaOCXZAEokcbAo4TGZRQ21qt0sJobMwUHg0FU
+	 qIY9cZs62pjz7zElMO2B46UYQtd62j1AKmS8DbeO5KJ/+uX9qBeIts8qNfrwTT2T4o8/U
+	 MehLv/1jwOTPBLy/rpVIALtbK51Eoa0gitcEBSca5Fn7jj+Lqz6sKNElCoOi9VicNODnH
+	 qAHTz3yKQeuft1ZsrNekGKACdI4zpgrfAMmrEC1QVZfJDBmiHiZyfwbbvvfJkDyOy4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798694501;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SI9vy2o6MCIBHKGUiN22xJMwvkKJ+ofguVVEk1p0KNU=;
-	b=MrAmD3peauvJ6eYL4p58G1QnIdYHpApBcHgVuPuxSwFbVkrDdYIEmvdFcqh/VsUCpqvy
-	 CkrMiZaLO9f8HLTvDe5Gw94WtzO/KTpQEiB5+ifYJhO60H07Lesstac9m563upkUwJZvp
-	 RpZPnjT6lP3z9Cq86ImmpwMgDy4h5x/95Moa7JIbRr8pnnqcJRG2EVZF1G8o4Be6QmisW
-	 KhIA8tBuGSDXJBGd4mJxv7P72EscNWyUG9f3bNAgIaKc7W4qvShPETz5508xD/joPQB7o
-	 RuikkoLWWAiWHYBo4w38S91P6cpOCNIpZuLvjy/MhJMzniNvfigAZ4NL2b26p6gk1qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798695496;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IqCLXkOWlQMRPddNjIL8MunUH1dwknmAcl4AG+vN9FU=;
+	b=5CQ4A8+6a+CxKkbM6/kahXCq39xB4NoccunS3qBR3la76uQv1O1MaXAuYzHEVjC+sSX0
+	 P8LITRxdC/wOLRliRvxpzN6RXH+tJzQYKNtzrlq1TLz2d9UUZPGwF0gS7Mn6QSPRBNkZj
+	 WwqJ/im38CYUbz1EDY+axupe7YGrMQH3tgScjxPJLJPQqXsgRGL2zyZkAQG55GkEJ05Jw
+	 Dx7R3wCo5tJrYZQ/Z7PFc1HBMltdXzbCwdJZXONe4CO5rCjKQl0s/EdDfW8PIbW9ma9sn
+	 hal+HtdLiT8EElCZAhD3Lor/R5lfWjMSpWJ1DUdBC2QJZmyXSTWafE+qVU8xU3p1rgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xt+Q+Omz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=C4f6ysgG;
+	arc=none smtp.remote-ip=109.224.244.21
+Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742DF606A31F
-	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 05:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C83606A31F
+	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 05:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C83606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xt+Q+Omz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFAFC1F000DA;
-	Thu, 31 Dec 2026 05:21:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798694501;
-	bh=SI9vy2o6MCIBHKGUiN22xJMwvkKJ+ofguVVEk1p0KNU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Xt+Q+Omzmi85+LRnfhpmxPmShs09x1iu4TuvoxrGdsY1FDWsfuYyGcoehfXk6QcL0
-	 AxDmMdypewOHl5vn2aLnG72fQRT4MTqq/I0fdIBz1nHUERoAGmVGauBqYMtfHIe3pw
-	 T+k5pBmBMrpbIjWPPn0Ss7HLrRtdH5d2mf6i3LHJHOnn2s5J2t19IChWTRPZSIOocy
-	 0Wgbwm7VcE5S1DfJkbhy+X3f+lgADJaD9AquPGDoAHDY9P1cHvCYXFGxf4otmW76oJ
-	 kNI8kowyxpIbSnj8K+UVQ9FxNURkyy5cyadzwtLqO0XeTvHoiWajRR9Mb94Kp43sM7
-	 JzUEyVr/q1VFA==
-Message-ID: <sashiko-outbox-293610@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] RDMA/cma: Include netns in the neighbour update
- lookup key
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jaeyeong Lee" <lee@jaeyeong.cc>, linux-rdma@vger.kernel.org
-In-Reply-To: <20261231.bug106.v2.signoff.16953b7f5bffe8db@jaeyeong.cc>
-References: <20261227.bug106.4c8b28e70acffb41@jaeyeong.cc>
- <20261231.bug106.v2.signoff.16953b7f5bffe8db@jaeyeong.cc>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=C4f6ysgG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1798695494; x=1798954694;
+	bh=IqCLXkOWlQMRPddNjIL8MunUH1dwknmAcl4AG+vN9FU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=C4f6ysgGn65zP+JgpkgrMIQtH9AEVwufUwTWIKJstMoyTzpDjLiSjmQkjPEws/21m
+	 0jZpdNqo88fmHeJggZei0JXuavYAz5zM3vihvL8sGhlqdPaMS/iuOfRxL3m53sql99
+	 UjOavyYs8wlvXOIgB8WvznUIQoTKvWX224Exm1A3uGp9J3am5ir8TWq//9G9NwfbvW
+	 6+dEVJdjzbNJqx2frEA6Lq+2iKpyb85tcKaY7KVUwy4YAq82HPOPX5SVyly+O1s8Ul
+	 HkivPa26LcPp7jSpwoLLKJENIwlphiM+73l61+B9c/iITAZ/NAo8gntwabrfUJ3Ixu
+	 NAMfpDMZna84g==
+Date: Thu, 31 Dec 2026 05:38:09 +0000
+To: netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Shay Drori <shayd@nvidia.com>
+Subject: [PATCH net v2] net/mlx5: Skip released devcom components during lookup
+Message-ID: <20261231.mlx5-devcom-v2.01739fd7af332e7f@jaeyeong.cc>
+In-Reply-To: <26587e06-8baf-462c-bc52-a254e284b249@nvidia.com>
+References: <20261227.bug92.c6d253c8a97bad80@jaeyeong.cc> <26587e06-8baf-462c-bc52-a254e284b249@nvidia.com>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: 9ca82a80b07b81f914fa6f393ed53583df050c8c
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,75 +64,55 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 05:21:40 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] RDMA/cma: data race using dev_net() in
-  cma_netevent_callback()
---
+A devcom component can reach a zero reference count before its release
+callback takes comp_list_lock and removes it from the global list.
+Registration can find that component in the meantime and increment its
+zero reference count. The release callback can subsequently free an
+object that the new registration is using.
 
-commit 925842aa8e70e42949ae729a5a9e98e9e6e06d2f
-Author: Jaeyeong Lee <lee@jaeyeong.cc>
+Use kref_get_unless_zero() in devcom_component_get() and skip components
+whose reference count has already reached zero. Lookup holds
+comp_list_lock, so the release callback cannot remove or free a
+component while its reference count is being checked. Registration can
+reuse another live match or allocate a new component if none exists.
 
-RDMA/cma: Include netns in the neighbour update lookup key
+This issue was found with static analysis.
 
-This commit adds the network namespace cookie to the id_table rb-tree key
-so that neighbour updates only match RDMA CM IDs in the same network
-namespace.
+Compile-tested devcom.o on x86_64 with Clang 22. Not tested on real
+hardware.
 
-> diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
-> index a8723848dc839..acfe6e1e5149a 100644
-> --- a/drivers/infiniband/core/cma.c
-> +++ b/drivers/infiniband/core/cma.c
+Fixes: 88d162b47981 ("net/mlx5: Devcom, Infrastructure changes")
+Suggested-by: Shay Drori <shayd@nvidia.com>
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+---
+LLM assistance was used for the patch and commit message.
 
-[ ... ]
+Changes in v2:
+- Use kref_get_unless_zero() during lookup, as suggested by Shay Drori.
+- Keep the existing kref_put() sites and release callback unchanged.
+- Rebase onto net (32e1a480465c).
 
-> @@ -5253,14 +5260,16 @@ static int cma_netevent_callback(struct notifier_=
-block *self,
-> =20
->  		neigh_sock_6.sin6_family =3D AF_INET6;
->  		neigh_sock_6.sin6_addr =3D *(struct in6_addr *)neigh->primary_key;
-> -		ips_node =3D node_from_ndev_ip(&id_table, neigh->dev->ifindex,
-> +		ips_node =3D node_from_ndev_ip(&id_table, dev_net(neigh->dev),
-> +					     neigh->dev->ifindex,
->  					     (struct sockaddr *)&neigh_sock_6);
->  	} else if (neigh->tbl->family =3D=3D AF_INET) {
->  		struct sockaddr_in neigh_sock_4;
-> =20
->  		neigh_sock_4.sin_family =3D AF_INET;
->  		neigh_sock_4.sin_addr.s_addr =3D *(__be32 *)(neigh->primary_key);
-> -		ips_node =3D node_from_ndev_ip(&id_table, neigh->dev->ifindex,
-> +		ips_node =3D node_from_ndev_ip(&id_table, dev_net(neigh->dev),
-> +					     neigh->dev->ifindex,
->  					     (struct sockaddr *)&neigh_sock_4);
->  	} else
->  		goto out;
+ drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-[Severity: Medium]
-Can calling dev_net(neigh->dev) here race with a concurrent network
-namespace change?
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c b/drivers=
+/net/ethernet/mellanox/mlx5/core/lib/devcom.c
+index aed9e2a74..e4df44d6b 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
+@@ -224,7 +224,8 @@ devcom_component_get(struct mlx5_devcom_dev *devc,
+ =09devcom_for_each_component(comp) {
+ =09=09if (devcom_component_equal(comp, id, attr)) {
+ =09=09=09if (handler =3D=3D comp->handler) {
+-=09=09=09=09kref_get(&comp->ref);
++=09=09=09=09if (!kref_get_unless_zero(&comp->ref))
++=09=09=09=09=09continue;
+ =09=09=09=09return comp;
+ =09=09=09}
+=20
 
-cma_netevent_callback() runs from call_netevent_notifiers() under
-rcu_read_lock(), without RTNL or netdev_lock(neigh->dev).  A device
-moving namespaces updates dev->nd_net via rcu_assign_pointer() without
-waiting for existing neighbour references to drop:
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
 
-CPU0                              CPU1
-__neigh_update()                  __dev_change_net_namespace()
-  call_netevent_notifiers()         neigh_flush_one()
-    cma_netevent_callback()         netdev_lock(dev)
-      dev_net(neigh->dev)           dev_net_set(dev, net)  <-- data race
-
-dev_net() calls read_pnet(), emitting a plain load without RCU dependency
-ordering.  If node_from_ndev_ip() and compare_netdev_and_ip() are inlined,
-dev->nd_net can be reloaded mid-traversal, causing inconsistent net_cookie
-comparisons during the rb-tree lookup and a KCSAN data race.
-
-Using dev_net_rcu(neigh->dev) (as __neigh_notify() does) and reading
-neigh->dev->ifindex with READ_ONCE() into locals before calling
-node_from_ndev_ip() would avoid the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231.bug106.v2.=
-signoff.16953b7f5bffe8db@jaeyeong.cc?part=3D1
