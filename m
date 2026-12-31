@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798669088;
-	b=3j4xY1kK49F/P3ONXS/fPCnoMdUA72H2C7YJYk8x236nwu1hpbBuiHBXFGkYweG+mTmE
-	 7dtRySufEzTNahJkqb8faLdwQyAHiMpYkk6BsyPU/szuPYGs3Oi5oa2pThz3soaNxO9yR
-	 v0ZDXX12CDaYXgCbcjm2aSlxcTjTOO83BTvP0LNztdu6sQgkUsGTEDWNhBPExGQdu0abs
-	 lzdwjjqsY2m/wYrH1cWcYdGKmk5fnB7S+NXciagDos6nNhM8qMOmMDkq9k7BQJ4zP6TFm
-	 R56Qg1lO57VdOqTI2rep1I9JUs5CFtR33g08oRZYOKqTryBDuqMp4NJ5hfJRFh4hH9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798669088;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hH/Nb6gWOafaF5CQOjmO+wF4KMJaQMCbADHQDSUv3Ek=;
-	b=cIGVHwijfKmqhmHUZAx/pLSA0XmsL1Bwf0EVTNU2tvfAgMOgOrnzN0lTGR+fOTwY4jvC
-	 jnrbtuTWxKv+iRUbIyc0UdOCI8brZy4bvo9UIvP9+bHrC7JiUQqreNXkntDVnp/2d60gX
-	 8g0qws7K6onTBT5nkXkgnAI2gFgCq+Hq38yqGCOdbQeepVIc/TQ7XJhDxN0QuFO6z0gVK
-	 rY2geh3lL8LdZ5Xhpger2hAWxe0OMpU7hBhpfKDahWDCsWd0UO8EDhIylVZXeb2443cDA
-	 SAvwQMtq9Fiw16ElTDe6qjP6Lh7aodObAciWD1j098zEtXxa3MniIR6FvUM4HTMMFtw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Tq2yTyt8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.45
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012045.outbound.protection.outlook.com [40.107.200.45])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798681221;
+	b=0KQDNwc0wXjBxSNq/47IBPap0xrZM55j1vtxDUoSBQD50GU4ybj4uDNGUvNMYkSwMnph
+	 3e7fMKbNEQAtojWQaVAACvruvSaNd7RwHQaoHx+JjXNbenRgOeACLXleXDlXmW00C3/G7
+	 B1Qg1VbwEa5QvusXwWbtcYvYDWjvcV2G8Vus5FIvOQ3Tya4Xv4EbgEA0UcLJ0DplKzC2O
+	 RxLk4g8UhDspaeEO9OL1VDqh3xFRPMEpI0xopGFAsx1EjthRoqKHMIyhMsIWygDsbOVjs
+	 3UPE4Gz0OAUSbC2kFpfVLNxrh/i77DtUwF9ByPkuRlQV0FjYHwfCvOcVDkTKMvcMAmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798681221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IeS6IYQSUuenNXmQ6N83ibENdcaB2orNR+Y1HI/Dmik=;
+	b=YGUJNdIEZYgJv19Y4w1brdKdd0v3BeMoIVhRr2wzYCMgjY8zq2RJQIljAQWPayokDeud
+	 GYKbr3hiW1CSSfhtThUU+6dSf9o9e9cFNS3fxyfCni812KFpwYG3KbzG3+lskYgDBYWVl
+	 Pu8329JcLqOvY2ZRzj9NZ8pF6q6WgGzMdlV+KO34W4EzrbTDsOVx9366YqBpq2AWryehd
+	 WSyFZkX4q69Sz4I9f1KMHxTA4SQe1EawCYfKi8RArLI6dQb5057BXxXw0AV9Ix7xYIpAY
+	 fKF48nkV0CSJcm4tt25KnxPgeWLFgzQ6Hj7FpV8E7XQulHj5RaYg0rcuos7mOCoeOqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wk470N43;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE072606A31F;
-	Wed, 30 Dec 2026 22:18:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE072606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA28606A31F
+	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 01:40:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA28606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Tq2yTyt8
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WinLfR/RKLM1tS27SUG7T0P6jd4IxNiRcDLLcwLvXEPkASHdZjRW+YTBY0WqyDPOiY9L7HC27w1DRQabA6BASe2ud75ctI1WUmOcCX00DDJJzNEeEyZcqAnmhTSki9+M3hdC5fVxflPvUFVaseIqssoECew2dLxeool2ZEjXMDgx59SMtm95C1Ha1h6STcOu4MS/rQfOWaFLP3TCsHOMzB0UEdqAbzRoyS9CYChiWzdydLgKnPWCb65C/yFL/6Lu0pYGZXtN5vm1PWjPURWa6Cyhhv+wOZIZc9eS5ud+HrNTUcdUex1JyQm66Xm681bnWjZxbm6GJ5cM2hA4o1L7vw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hH/Nb6gWOafaF5CQOjmO+wF4KMJaQMCbADHQDSUv3Ek=;
- b=jc3B4Pjcj4Te2/8Gh91TL+kuGbXQQSY2ImHXmXefZFx3Px1Cpkg0i3KE7DBtf8DgSBjbj7lQfvzW7keXoPyIsNuoeDCh3XD+dkHHjYCPD9XAtODuNqSQrFdh34OaBM/klUD39cbmv+B28QF0msbUzlyhuTYYLedHsu2qZA7TsTwTvJJL334HotUHhnxA+ZpGsPdDtPNGI9XvRmXxgfZ1zsH32j15ZsgzzXxHH+8T1xqFUKOo8N4GKPuHV6mQMpX5fyeppY6r9IrAfUqdiby+/ZyOFA/IIrsdPdV0jseb+7VH1nzAtOAxpkXkJZswC1dDZ9tMIT8DPNRkzKPrN4Hm5g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hH/Nb6gWOafaF5CQOjmO+wF4KMJaQMCbADHQDSUv3Ek=;
- b=Tq2yTyt8L4I+8nr09wSdFnFY+Dni0HXG3StXZMAJ8JMezsBjWY6kww3nWDZIvgnj/WKptIlfZ6VA0Pzl6yUJFOlz+rIGcqDE/EWKvFZA4a5F8DTNRVK8YjmHWb3cYqyqt+l77JR1DnrjVLGC2RUSXQ4iC4/YXw8z8OZMWoqqu/8g+6LyWBpwr6A02UeM4F/CxKicQWpAXvx3ETNq30cTAqpqwYSgkUS8kDngJah4KROy5Ass5LrGyjmxr5bBH6Z8uLnnktc3gtGNamZBjWicNfzqbNN9UaECdxvq8cGJqzx/4n5ZWOJKfVbQNtujYNcXeW7a1T0xK2YLx3VK9VUUWw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15) by AT6PR12MB026081.namprd12.prod.outlook.com
- (2603:10b6:170:113::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Wed, 30 Dec
- 2026 22:18:02 +0000
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 22:18:01 +0000
-Message-ID: <65ad1c34-cf38-41e8-887b-7a7d12a2f6c1@nvidia.com>
-Date: Thu, 31 Dec 2026 00:17:57 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/mlx5e: kTLS, Disable TX pool resize works before
- list cleanup
-To: Sicong Huang <congei42@163.com>, netdev@vger.kernel.org,
- saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org
-Cc: borisp@nvidia.com, linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-References: <20261230135313.599979-1-congei42@163.com>
-Content-Language: en-US
-From: Tariq Toukan <tariqt@nvidia.com>
-In-Reply-To: <20261230135313.599979-1-congei42@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TL0P290CA0001.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::15) To IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wk470N43
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1ded16011so3976834a12.1
+        for <linux-rdma@vger.kernel.org>; Wed, 30 Dec 2026 17:40:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798681220; x=1799286020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IeS6IYQSUuenNXmQ6N83ibENdcaB2orNR+Y1HI/Dmik=;
+        b=Wk470N43qgwisoeOFY1SncvadzBN3DAmaGovl4y/VNTZqvjSkhMGSs7muf/WYFTzIN
+         0DmznUkmo002Sql6OwxuvpEaeGKJK9IhwPTWjttwnnfoZSMt2sBrHA73HSZbAAj2AmK7
+         Y0W2EqvG94smxnnzwedJ56lvY+pfBM/0ihz7crFlMe+z/oagJPIOHI9JWdteqS8TLa6k
+         KA7ALblMLeYLU3nSTKky6E58uJjJHLjc1b5/Z4ThNTEMjTAQl0FTFuJr/Sqj06mDThRS
+         ZjD8nTzFfA5B0EcvESxh6Kddx9OPQZch87FTCloCbmFSsfr5C4ms7dtRDlbI8mpvAOCR
+         fdkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798681220; x=1799286020;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IeS6IYQSUuenNXmQ6N83ibENdcaB2orNR+Y1HI/Dmik=;
+        b=GWCxf7BU/D73+4NAFHV8Lfcq4D43fd8U8YNcwNnM2oOOI5cJ3wmtnGODh0p7fCZniO
+         qu2HIkMZ/oeY+XNOQWxrIohkiPEHUnuU1kYCHAXTUE0b1XiXGPmRL1HrqpMEYwwgijHW
+         yISVaTbLbSp2+QQIG0wCEl/AEfELURsyp0nc5iVKpF/qGMiDiiEyARGeKlQCSxG+bZgD
+         9FRpFra4oGue9RKbErQvVqke+4pryCPqG/6pUvPYqQvMpY6Fz2h84SKlchvjNfQf+x1Z
+         anMpz0oX0Lre286/9uB7CTc9EKOkyw0O60ut/idcSFWJxBFgMwBkqw1oQF9CYWFcy2YH
+         sdsw==
+X-Forwarded-Encrypted: i=1; AL+hErGQW92HeV3mnRFCk1ao5t8H2HPYZJJadxtwudx0Y+GHAzhRgdjZBS9FrExZnenfDuM11iK9pQX8n7B9@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOR+abtFRQ098JQqJtx14HD2fjQH5nocqqQaKOx8dcLe8yGy6J
+	kT2fVZHm3dEt6WQ2T3YWwWdod6iIokQfVd16hu+ssHrYSsJYRvyi2Ko4
+X-Gm-Gg: AZFdTZeFf2W8pB4gmxhMboBpyF+IiFCVIzb53JOurIbGJmsSHU3pxBw/W2AEuMXd+WK
+	6jJD5edfTcYnrhvmM45HIXTYV9clT0Jl/w5Soi7sAMfY66J+Nf73AjWqFZzhcgIbT0BhKF5u+Af
+	oHjoSwbITBdSmmvIna5m6GEwqkKcz3Ofj5A+SoIhhIq0EU/ERcq7BdgaelA60615TiVA0NcCgJr
+	NQqpyDQUY4ObRSUnHdD3wZuzlVrhs6V0+WWlhpF/66ZuC0W9OXYexDU3kXJG3HndvjMQH2959g6
+	I5hyPuaZCdORCTea/FJDfLcWVTYOzZdjgNJRUqhIvfGY2bt1at2lvaY9m/rg+6n/RJDqtHYpxdL
+	BEMx0UxLYFcgNrwoswBCXPlwRcwGMQ+lbb2g8IYRBq28e/2zpoqVGg+Fw/IwiGXoB5DYVJkx3dG
+	LsyXASS5AudTPU8NW/wo3QOgpPS4Mq7f7LgoLxeMjdQBGToPBaTK6XavxxIXW63TO788lQ0x51P
+	oT8YoQ3m+AhAQ7HsP7daTpZtxNEaMGoG/g8DleJLAltr4PbKEoKodM4BFOZtJeKN6JHMAmNoC2T
+	GVTggNeCKAQntNRcnwFs0XyHXsRFDao+MVQMuH3mWeX+juspfeUBeJmfFB8+PsSBcYUVwC13zso
+	seorHfIMD7nLVR6hq6dYZ3eeJlYi1Q6bZR+oD2Gc3aem67GOFclsUAQ/z
+X-Received: by 2002:a05:6a21:6104:b0:42d:9516:274d with SMTP id adf61e73a8af0-430de1f5684mr25534672637.74.1798681219912;
+        Wed, 30 Dec 2026 17:40:19 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d142a3dsm24327060a12.12.2026.12.30.17.40.18
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 17:40:19 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Stefan Metzmacher <metze@samba.org>,
+	Parav Pandit <parav@nvidia.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>,
+	stable@vger.kernel.org
+Subject: [PATCH rdma-rc] RDMA/cma: Filter CM devices by network namespace
+Date: Wed, 30 Dec 2026 17:40:12 -0800
+Message-Id: <20261231014012.37086-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -99,144 +100,79 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|AT6PR12MB026081:EE_
-X-MS-Office365-Filtering-Correlation-Id: f67a8dda-d597-4388-fa07-08df66c2c48e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|261223233116899003|376014|1800799024|23010399003|11063799006|5023799004|56012099006|6133799003|3023799007|18002099003|22082099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261021123027099003|261028144727099003|261026140227099003|261009223027099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	NZPI3tRUPyjJNhbBpHiIA1KdN2+M7ZTHeoMq8EZXYjzKKtd2rc3UU1GruN1xvRfytq9lIqsZWnkas56Ho72AfxZhwID73qsGG4Vb5H64jjAqcigez60TbVVYujCSUzdFcks5XpQZDYzljBMR2amIU6j2A0+CZet/tppTCwtziDce86RAqjN943PXH7oe16uC4lOIRyw60g/lKhG/wNMn1VeU7Bxa0sEvmfvW2Y8KL8ZDuCzhxRmbBeSmWKsMxD4piAkVghdlkWNHbC5rKzQHsugnVhtBS6lW7gayQwBTnLV04wHqU0Undc8RdrMALutwYc0/WMV+hx37TGWafLRtMmHRkcb4NUxcQN/PKaF1+CjKjDBe2YK/++oeWsy+qPzZuUtKXMaWIG7p6Kj7/oYutTvuimX16H9nuXWjqDM8NNyq3R15dF2iWH9WBvQtY3cxhjdvOLDjQW01fcy+Rb1Hz6FcSHGVjQAD4bngczZyoGdjDC9bSwQnESd7npK5+T/YrbEFJOMPAlZ2rS5Uz3YnKRfraPkYx3on34RdDnuts14mnzd7taqyckjGJRomITtwbc0XsVX2Zj/JWnv/t3g/Dy9Mn4PbPRl3YZBF+umRPpgcsXQtI/J+uW85TyEk44AzJbsrp2l0W+Yh7XZLSyhMehyw1pjIAuL1GTmCBT5GPg0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(261223233116899003)(376014)(1800799024)(23010399003)(11063799006)(5023799004)(56012099006)(6133799003)(3023799007)(18002099003)(22082099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261021123027099003)(261028144727099003)(261026140227099003)(261009223027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MlROeTVyOTdZK1pvZmdidzZDQ0xRSURZUWJQMzFCbVlQbFJQWlVmaHkzSUVh?=
- =?utf-8?B?VkNoaXdaRUxkV3haUWVxejR2VEw4OS9xQU02S2FTb3E4V01JQzRBSjc5MXJ0?=
- =?utf-8?B?eUQ3RHVXNG16M2gvTlY0ald2RC9RdzNCTk82eEdiNml4eUhCYlI3WGdzQmNz?=
- =?utf-8?B?VlRZc3Z3TC9lOFgySGpkMFFzYUJ6dUs0ZFFYL0JPUGlZcFExWnhSdkNjUGdO?=
- =?utf-8?B?Q3hER2U0cU4ySk50S2hVS2loRXQ1SHZGZlVzblc3MHM4ZXRBSVhJTDBmd2k1?=
- =?utf-8?B?cTZPUHhEV0tzWDR2K082aTRDcUJyVnk4RVppRk40eXYvaFhQZzVJOVp2WCtm?=
- =?utf-8?B?MUh5Q2RvZ05nMUQycDlTb2dBYyt3Q1IwcjlEeFk2YmVEOWJMaG5PSGlBVSta?=
- =?utf-8?B?dm5PaEkyajNPWTRPeDFvZHBpN0oyK1dUR3ZhSTQxMkxPUzVicU5vZHFrUWZw?=
- =?utf-8?B?NUdoSmJ5RGFlTVhUb0JRVVAzaWdMUlRqOHlYc1FSTWc4Z1oyd05iL3lmR1VT?=
- =?utf-8?B?TVVlM2xrQkZZUTRlOXlORHFscmVlYXZiRnlRSExlaVY5UFVVWFRIdjN2Qy9N?=
- =?utf-8?B?WGF5cEVBQTdoQUtlNlZVQzBoQ0F5T3BQM3ozZTl2NTJreUlLMlVxeUdHazlp?=
- =?utf-8?B?QWE5TXNpNkhnZ0h5OWJFUkFwU01BZHhuam1GMHhyT0hIRzh6N1dGYnpXdkx4?=
- =?utf-8?B?RDBtai9SNlNzY3ZVVnJXVGc1b2p3N0hmU0hMZlhOWE4rK2QrL3dqYURXRWgy?=
- =?utf-8?B?SDJtT3pJT2FweWQ3KzVaeEFiNDkyVVVQd0lvU3pJSlliTHZ6emFReDNqd09i?=
- =?utf-8?B?K3dkMkp6cE10Ym1QRlh3Mm1ZVVpZaHVrRzBacW1XMkQ2RFN6dHVUODlJZk82?=
- =?utf-8?B?VCtBK1VRbi9NQld6c2FldE03MnZrYitUUDM4c1VIb0tkNlNCWDV1ZmtJWjh4?=
- =?utf-8?B?Zk13QW5qUEY0YThpV1R2KzJ4eEVRWWkyaEZCSzdVenQxeFhndDV2cSszeE03?=
- =?utf-8?B?VDZkN3pYQklHMno3VFo2NTExcTZZZURIUnhhR2dqSHZuQzgzZisySkpmZ2lT?=
- =?utf-8?B?U21aemVOZWc5elFicGpHWk1sR3hYUVRUQTZ3SmxZNnl6UTdFakRWM3ZLeGFw?=
- =?utf-8?B?T1BFVnJBMU5yd2FmdUlqYk1ObzZsQjV4SXhwREUxRGIrZi90VlpMUHZFVjlk?=
- =?utf-8?B?ZlJaOUR3MFMyMlcxQ3p2ZmU0Z1ROVi9hV2tLbFJBVW56cDhacDIza3BLWG9R?=
- =?utf-8?B?RDJlZ3FKQmxLK3AzdmkzTERWVTJHOVFaUzMyRi9adldINXk1LzN1bFNYZUtI?=
- =?utf-8?B?NHNiRHliOWhGY0hGN3UrQWhnQVRMcFJwWEJyYW80bjhUd2dTcjd5YitlN1o2?=
- =?utf-8?B?TDNJMzhVZUphQjdRdTQvWXljamwvRXB0TlBWc3gxbTFiNDVVTWt0THUwUHZ0?=
- =?utf-8?B?M0NZaWkrWmQ1M3EzUzhuYWNQbnFFU3lHcVEzL3hjUVNMaDYwOEMzVE5WWGdU?=
- =?utf-8?B?cExSTFdlekJ6NXV6TlNjdFVWOWNzRStJeDBCRUlxL2V1ZkFVeUROb1FBa2p4?=
- =?utf-8?B?QWN0UWdQc3pVNzV0Q0pTMWNPUU93bVVkZnYxU1dSNlBwS1FhT2l3dDFrejAv?=
- =?utf-8?B?Q3lSeDcwNUFvNmdWRFl6Rkg2bS9jOWNueENIaG1hZ0ZKK0ZuWjZxZUExZE5L?=
- =?utf-8?B?aitBMWNOM3BLYjByMWtFbU9VVldqNStsUGhOQTgycTRYZkdyNlJ5OHhndjNv?=
- =?utf-8?B?VlVTNUpNQ0pqN3V6RmhNSjVNcGZ6WnhqUXMrM3VGMmFqbEt4Zi9qcDdjYVI1?=
- =?utf-8?B?YUdlbW1BUkQ1WTFpNzgzR2E0RFkwYTQ5Z1JpVkM2Y2JtREd1Z0xYS2Fwbk1o?=
- =?utf-8?B?eERadW5KeVlockxXZnQxUm5SRFB2Z1d6V09zdG9wYS81NWwxNVpYR3ZrMG92?=
- =?utf-8?B?dGZaZWRuVVNicHNNNVB3SkdWY1hHQ0pNdUdjQllFUXV1eDdqd09uR3R5TExB?=
- =?utf-8?B?RnNld0FYUEJrZEN6VlFPa0NKTTFnTXRBWThTeEkzNm5yZlNlZEVabHI1T1pl?=
- =?utf-8?B?WlFyMXFuYkhuK1JzbThJYzI1SnpMR1hJNFlGZDZIRmQvRysvWkZwdmhBb01I?=
- =?utf-8?B?SHRldnRTakliREF6Mk5zVE42VUwzbFhpVnpIMXA4aDNrWG5iVElnMEhFUUVh?=
- =?utf-8?B?ZjlpVFRzN05SZlJldVNZVitMdnU3elFtY0ZBK1FXbU9JcVg0TkgyaUZSUHlX?=
- =?utf-8?B?aTFTVG0zL01JWVZqbXhscDZGNjVQMy9ZU2xyS0VFb3E5QzVvTyt4UnZ3dDQ2?=
- =?utf-8?B?R0xMNm5QaVBNYkIwNmJHSmZheThuSzU2a0lLN1RoanBIajBQWWh6dz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f67a8dda-d597-4388-fa07-08df66c2c48e
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 22:18:01.9213
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MGloRItyWH/5TRMOxKazGKy83mCmcft0qkRA7zlOz6lxbQkiEEbBrcy/Ctnu3ZzFJ/wAYMRbVc06POfnUE9IHA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AT6PR12MB026081
+Content-Transfer-Encoding: 8bit
 
+From: Yifan Feng <yifan.feng@bytedance.com>
 
+In exclusive RDMA netns mode, loopback and native IB address
+resolution can attach a CM ID to a device in another namespace.
+A wildcard listener can also create child IDs on inaccessible
+devices. This can make loopback address resolution fail in userspace even
+when a device exists in the caller's namespace.
 
-On 30/12/2026 15:53, Sicong Huang wrote:
-> The mlx5e kTLS TX recycling pool dynamically adjusts its capacity via
-> two work items, create_work and destroy_work, executed on a private
-> ordered workqueue (pool->wq). Both workers serialize list mutations
-> with pool->lock and requeue themselves while pool->size remains within
-> their respective watermark thresholds (<= MLX5E_TLS_TX_POOL_LOW or
->> = MLX5E_TLS_TX_POOL_HIGH).
-> 
-> During teardown, however, mlx5e_tls_tx_pool_cleanup() invokes
-> mlx5e_tls_tx_pool_list_cleanup() without holding pool->lock before
-> draining pool->wq via destroy_workqueue(). Because the final pass of
-> list cleanup frees entries directly from pool->list without unlinking
-> them or resetting pool->size, concurrent worker execution violates
-> memory safety:
-> 
->    CPU0 (teardown)                   CPU1 (pool->wq)
->    ---------------                   ---------------
->                                      create_work()
->                                        mlx5e_tls_priv_tx_init() x16
->    mlx5e_tls_tx_pool_cleanup()
->      mlx5e_tls_tx_pool_list_cleanup()
->        /* lockless: kfree(priv_tx)
->         * without unlinking or
->         * resetting pool->size */
->      destroy_workqueue(pool->wq)
->        /* waits for CPU1 */
->                                        mutex_lock(&pool->lock)
->                                        /* pool->size + 16 < HIGH */
->                                        list_splice(&local_list,
->                                                    &pool->list)
->                                          /* UAF write to freed
->                                           * pool->list.next->prev */
-> 
-> In addition to this use-after-free write (and leaking subsequently
-> spliced contexts), create_work can race with the cleanup allocation
-> and traversal to overrun bulk_async->arr[]. Similarly, a concurrent
-> destroy_work can traverse and cut the same leading entries as
-> mlx5e_tls_tx_pool_list_cleanup(), causing list corruption and double
-> free of TX offload contexts.
-> 
-> Fix this by calling disable_work_sync() on both create_work and
-> destroy_work prior to destroy_workqueue() and
-> mlx5e_tls_tx_pool_list_cleanup(). disable_work_sync() cancels pending
-> execution, synchronizes with any in-flight worker, and keeps each work
-> item disabled so subsequent queueing attempts fail.
-> 
-> AI-assisted code review identified the race by tracing list accesses
-> in the resize workers and the teardown path.
-> 
-> Fixes: 624bf0992133 ("net/mlx5e: kTLS, Dynamically re-size TX recycling pool")
-> Signed-off-by: Sicong Huang <congei42@163.com>
-> ---
->   drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c | 4 +++-
->   1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c
-> index 29769fc99..4030bd8a9 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c
-> @@ -408,8 +408,10 @@ static void mlx5e_tls_tx_pool_list_cleanup(struct mlx5e_tls_tx_pool *pool)
->   
->   static void mlx5e_tls_tx_pool_cleanup(struct mlx5e_tls_tx_pool *pool)
->   {
-> -	mlx5e_tls_tx_pool_list_cleanup(pool);
-> +	disable_work_sync(&pool->create_work);
-> +	disable_work_sync(&pool->destroy_work);
->   	destroy_workqueue(pool->wq);
-> +	mlx5e_tls_tx_pool_list_cleanup(pool);
->   	kvfree(pool);
->   }
->   
+Skip inaccessible devices in all three paths.
 
-Thanks for the patch.
+Fixes: 41c6140189af ("RDMA: Check net namespace access for uverbs, umad, cma and nldev")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
+---
+Tested in QEMU on x86-64 and arm64 with rxe in exclusive netns mode:
+loopback (IPv4, IPv6) and AF_IB address resolution and a wildcard
+listener now use only the devices of the caller's namespace.
+Found and written with the help of an AI coding assistant.
 
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+ drivers/infiniband/core/cma.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
+index a8723848dc83..fa24c91ab301 100644
+--- a/drivers/infiniband/core/cma.c
++++ b/drivers/infiniband/core/cma.c
+@@ -933,6 +933,7 @@ static int cma_resolve_ib_dev(struct rdma_id_private *id_priv)
+ {
+ 	struct cma_device *cma_dev, *cur_dev;
+ 	struct sockaddr_ib *addr;
++	struct net *net = id_priv->id.route.addr.dev_addr.net;
+ 	union ib_gid gid, sgid, *dgid;
+ 	unsigned int p;
+ 	u16 pkey, index;
+@@ -947,6 +948,8 @@ static int cma_resolve_ib_dev(struct rdma_id_private *id_priv)
+ 
+ 	mutex_lock(&lock);
+ 	list_for_each_entry(cur_dev, &dev_list, list) {
++		if (!rdma_dev_access_netns(cur_dev->device, net))
++			continue;
+ 		rdma_for_each_port (cur_dev->device, p) {
+ 			if (!rdma_cap_af_ib(cur_dev->device, p))
+ 				continue;
+@@ -2725,6 +2728,8 @@ static int cma_listen_on_dev(struct rdma_id_private *id_priv,
+ 	lockdep_assert_held(&lock);
+ 
+ 	*to_destroy = NULL;
++	if (!rdma_dev_access_netns(cma_dev->device, net))
++		return 0;
+ 	if (cma_family(id_priv) == AF_IB && !rdma_cap_ib_cm(cma_dev->device, 1))
+ 		return 0;
+ 	if (id_priv->restricted_node_type != RDMA_NODE_UNSPECIFIED &&
+@@ -3447,6 +3452,7 @@ static void cma_set_loopback(struct sockaddr *addr)
+ static int cma_bind_loopback(struct rdma_id_private *id_priv)
+ {
+ 	struct cma_device *cma_dev, *cur_dev;
++	struct net *net = id_priv->id.route.addr.dev_addr.net;
+ 	union ib_gid gid;
+ 	enum ib_port_state port_state;
+ 	unsigned int p;
+@@ -3456,6 +3462,8 @@ static int cma_bind_loopback(struct rdma_id_private *id_priv)
+ 	cma_dev = NULL;
+ 	mutex_lock(&lock);
+ 	list_for_each_entry(cur_dev, &dev_list, list) {
++		if (!rdma_dev_access_netns(cur_dev->device, net))
++			continue;
+ 		if (cma_family(id_priv) == AF_IB &&
+ 		    !rdma_cap_ib_cm(cur_dev->device, 1))
+ 			continue;
+
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+-- 
+2.39.3 (Apple Git-146)
+
