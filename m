@@ -1,83 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.250
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728107;
-	b=QswEg2X0K2Ev4UC0tnNAmKI9Egtx6WmZf9buWMeCUvEyC7gJwCy+4SafNqcKDhQs9/mV
-	 6K8NH2k+Jw6nYS5gxWkQ+Y/L++khTSlJ5vp6yl/7i0F+VLV51ops5h4N2y7Pi8mjFki0n
-	 SiKb4zu86TWwbYAIx4vL6pltaYovUHVNH3Mzt2QSoUj/LNF59WX1Ya4Z5+EHkazQlc6Ja
-	 k3On/tlakeVWJuEpHyhqVZP2h9X7scxTyaxkVrb5ljfa01RPZFYJsZ7JflPPXaR+NNrfo
-	 YJSoD0Q8ULF1pbzcJNZbYfOWeKUD0M/ZBZ/tnChtsSz5S5MjHoFhpyfhDlO8RcBSaGA==
+	t=1798728720;
+	b=ze39c1GT96Rryrp6FEyZLakERobIbJ24Df03q3Hdv13bWuodbzjQlMcmPqBGw7IHLawQ
+	 WyH3STAAuqHWPemFoypkMZpWA7aQJSRpQwFBICBrRUTL1tMD0bDviwVKNPuk9LRc7SHF+
+	 e014MZMpl7YVwhiDJMVEQGnQ49C59VIvLQtaAoTpcuVMCXFGO4B/vd9uPtgTce2Ej5Nyr
+	 5l54kNqod3DQr54qzf3ZXhRtULyNfWzcGESW5Lwyp031zfJej0wcHBFInA6CG42ZA9MWL
+	 DtmYhLW4yYoNICOx/qlv+XId9NLvnElnTqHPuWDSrZg4U7LyWiXttSNloKEIBtoYAng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728107;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Content-Type:MIME-Version:From:To:Subject:Date;
-	bh=HlB/Uv/jRcME3GO68KGZ5iFYire+O5TIWUMjJWP0+4A=;
-	b=qDYUV9ZHQMjjGcBtxQx71VQ5fBr+B4wh13hd9Gn6LkELnAnqHMXefn3ZyfaYwesuSmFT
-	 YKSkPO5+336Qk4/RPV36kE9F9hOnZBx26WI60o3ZK7KSjJyK5PwoCYqrhc4LyO25v2wDQ
-	 Rc8dgerJoUhYwDYtxhn5gqlpztpLrBudCUQjdeH0cGxqQpPRZpSF0+uO1G2xO0V6rMA0A
-	 TXGm/l1e2PhaZk4QVsDhZj9k2KDj9KmtCwF4VQA6ur73uz4fVNmQ0uZEVTxf/L8c1WIlR
-	 ritQAm3YTaSPCW7rvzXek7AvpwzcBvOwwyo25dGfGLANOZbYwOp88bcT6AZNH/GL7Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728720;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:X-Launchpad-Message-Rationale:
+	 X-Launchpad-Message-For:X-Launchpad-Notification-Type:
+	 X-Launchpad-Archive:X-Launchpad-Build-State:To:From:Subject:
+	 Message-Id:Date:Reply-To:Sender:Errors-To:Precedence:X-Generated-By:
+	 X-Launchpad-Hash;
+	bh=1T5Vcyoj6Oj1E4Cmi7/PCzpJdEGjlMkUbcr1IPKJDo8=;
+	b=fOdvBIx2TnKC4IvBTjBA+KPoec0ZXb8+vIM6Ok71mpsXoDwICjqLhkpynux+LE+qt3zE
+	 fvdj4pW89tJAiYJaf+pTz1V+4SJ1XDZK7XHhqvSirxxd4/wLRq7OcJwZqYECQIrgbs8tJ
+	 OEuRpGjh+0HXMGq91DjzPoZ1YB8zDlWSPAZtCfJaNmfe/zNgMjXYrqs7CkPMPOwdKurmJ
+	 VPb7TedPbvB3n/XnjmpDkcDjAaulDmxFRrQgILR6iAfO9uCGtQCd1t2+EY5GxvyoPUP+6
+	 +wjSswOrYFcIPl7WvIQiN1WUYnbPb4cX2wPPGoXi5GAlB65iZwLdwQCMcsSRHa/OdoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kywFzWmV;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=launchpad.net;
+	spf=pass smtp.mailfrom=launchpad.net;
+	dkim=pass header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=d5Q1Uv8n;
+	arc=none smtp.remote-ip=185.125.188.250
+Received: from smtp-relay-services-0.canonical.com (smtp-relay-services-0.canonical.com [185.125.188.250])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7BC606A684
-	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 14:41:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D7BC606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C466606A683
+	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 14:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C466606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=launchpad.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=launchpad.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kywFzWmV
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so4596280a12.1
-        for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 06:41:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798728106; x=1799332906; darn=vger.kernel.org;
-        h=date:subject:to:from:mime-version:content-type:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=HlB/Uv/jRcME3GO68KGZ5iFYire+O5TIWUMjJWP0+4A=;
-        b=kywFzWmVpN7j1WV8wPhwKK6lwPr2lQxz6pPDHR2ONVvAjJKHlVsrVq/cskQDtqaK4R
-         C5UX/IqorbOlm8TemEOsCEE0wjpS98d7pwfuYQyrUSlrSOuszX+lkw6j3jD7Z1zvLFk3
-         jyaQ9L6NfYeBNb0oG++BhwO48yy0gQfZz/aogv6G7pjNzR0nSWVPq+0FMxYyIiqe+yWp
-         VZrm7CRhrrK55rIgD1U+DyqlrSwyNMm1PNFY87WeN7fJGtnu5lx97YI2xsslkk1Zewfe
-         Igpt0nNY2mDpAOanuBYrZfbqdxl76lCBa2DiI66u3tFb0ILHZ5lANsfleDkQiZoRtOrt
-         oofQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798728106; x=1799332906;
-        h=date:subject:to:from:mime-version:content-type:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HlB/Uv/jRcME3GO68KGZ5iFYire+O5TIWUMjJWP0+4A=;
-        b=mR2buwteyQfUyG+ksmcEsxcEp5XDZPRdW0jkTuAUl1NSXzkSTW1OF2ubq+wWPaueVs
-         GvqT222O7Gs7WqhAP2M726Eu1VNH2rfNDgRlmd+KgnxwC6VXkZYwkhklGnWEHakzc72L
-         1im0w7P4QxqgleHGDLGD91BVbNLveV98flci11PY6vqZlRDnh4EfmYEHiLHMatlxYAI7
-         JH4hciesMR2gYT/B0TxRal4DqGwldFj0TNm6uNws/SGcNBuFoHsEuwRBj0VKRpRTaov6
-         Mb8js52wn0axgnKQ9Exe4LJkmHFZ+ukBfSHCEtiO/BmD+hxDMlyE6Ir/4tWk9cRBxX/s
-         9cww==
-X-Forwarded-Encrypted: i=1; AL+hErEcioHamfRIsB+FJNXw2NxNAhSsU6Cd4p7nmHhBeiqyqZ2xPFTS68wIt0ncmZYR2yIUD/OqrXMWTSHD@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAiyuxukibxm6ca8Y766BrCuE0AxCjYS+lgZyHXip4zURNVYBX
-	6Y9nQj+awoQic3h9DY/blQ49xNPXfQpUwzQWdwryqMb2N1CYWhvdkIVT
-X-Gm-Gg: AZFdTZeUnL6XYXoDfsFbxQG9XabyqEmhi9+8ZFxpV6XVrgM/zZ2mrQ50G2oNfd2vwsK
-	wFp4l/U5v0B2APtyUV10yAcmaOXkyureJl0w5Upz8g5kiqE8kHDjhGywQieXHPg+Oh5vq10N2hC
-	59BmqowK6avVS8xGYXEzYrZbkvjijbiozSZ1zB8HapFC1Jz9gDeSmnC9FnDrkgmCZdGTgxQB0mC
-	SGnmMTcnyXpnvfCZ5eLbpNE4lFmJ0nBHodPNEvk16nA5CTlxHn0rmOTddfXXHit4FJ2r3n9f+B1
-	hfrngHjlmYxz9cD4WbJ2EQ5OvQ0dCMkYEZ+tgveQE40QEDZVjdXgAGf1SppzYqcwUqIYI2MkI1R
-	mvI211EAxXKYpcSJ8kMW8hNZCfEGsV3v9pi07ZH5Y2at6AEpdZOnb6L/ehyNF7MMfH6XOiEmUUv
-	PRuVQh1dUmY9hRH+l6NsFYDCSy17NA1EEfig4pb6eVFh8kVQmhpMPdbplC7puNTIo/TFfkGKegM
-	mVUuGt9G21DhP6rqHNnWgH2RdYBtzlyoCNWt26p02251n0EKXbE5pItzob4462WX5aubQGpBAYp
-	yghqrKYz0WblGLJuL1b1dP48D+zYRsniSO3Ihpwx7Tqnp6YMyROhPDyca68=
-X-Received: by 2002:a17:90b:4a12:b0:3b9:7cd0:2eac with SMTP id 98e67ed59e1d1-3bbbb0e89bbmr21204676a91.9.1798728106235;
-        Thu, 31 Dec 2026 06:41:46 -0800 (PST)
-Received: from [127.0.1.1] ([2409:8a00:2450:73b0:a6ba:70ff:fec4:ab5d])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm60919475a91.17.2026.12.31.06.41.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:41:45 -0800 (PST)
-Message-ID: <6b3669a9.5eecfb6a.1ac6ea.5a0d@mx.google.com>
-Content-Type: multipart/mixed; boundary="===============5210533998011776269=="
+	dkim=pass (2048-bit key, unprotected) header.d=launchpad.net header.i=@launchpad.net header.a=rsa-sha256 header.s=20210803 header.b=d5Q1Uv8n
+Received: from juju-98d295-prod-launchpad-51.localdomain (unknown [10.131.215.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-services-0.canonical.com (Postfix) with ESMTPSA id 989DE41809
+	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 14:51:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=launchpad.net;
+	s=20210803; t=1798728717;
+	bh=1T5Vcyoj6Oj1E4Cmi7/PCzpJdEGjlMkUbcr1IPKJDo8=;
+	h=Content-Type:MIME-Version:To:From:Subject:Message-Id:Date:
+	 Reply-To;
+	b=d5Q1Uv8n0H+BV3HQOOVaFpe7JycPv1uYP+oPWBQ0SWWqe9CDLOX/3+XQY7F0e+jvr
+	 bh0jweV6KIw0wq5SPe3f+a2UDbhvyLyhBE/DmUiHib/JES1KHFjb/UBledsUvlYXll
+	 Ke6aZ6opk3D35zvXI1DKRZ9FdOpFd/mCz/sjbhuzy6YyJ5UW6XmnE3j/aF+rEU3E0Y
+	 KMSxCQjvOXG5x4XpV5aolGnhgSfED9+qot3Fc8PDtivKIHiHpb/WdvP8llZeWJEq8H
+	 wx29veRuzcPFDTJyWtcafnVeZXJ5xYGt6Hq1eg72lMVcfk/7qCqeEkSUcPAHrjxSCR
+	 BqwKhsLcR2WmQ==
+Received: from [10.131.215.15] (localhost [127.0.0.1])
+	by juju-98d295-prod-launchpad-51.localdomain (Postfix) with ESMTP id 78C32C909E
+	for <linux-rdma@vger.kernel.org>; Thu, 31 Dec 2026 14:51:57 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -87,116 +66,36 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: dontbalabala@gmail.com
-To: Allison Henderson <achender@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
-Subject: [PATCH] net/rds: honour receive buffer congestion on loopback
-Date: Thu, 31 Dec 2026 22:41:37 +0800
+Content-Transfer-Encoding: quoted-printable
+X-Launchpad-Message-Rationale: Requester @linux-rdma
+X-Launchpad-Message-For: linux-rdma
+X-Launchpad-Notification-Type: recipe-build-status
+X-Launchpad-Archive: ~linux-rdma/ubuntu/rdma-core-daily
+X-Launchpad-Build-State: MANUALDEPWAIT
+To: Linux RDMA <linux-rdma@vger.kernel.org>
+From: noreply@launchpad.net
+Subject: [recipe build #4136533] of ~linux-rdma rdma-core-daily in xenial: Dependency wait
+Message-Id: <179872871746.2326438.7859294124214491354.launchpad@juju-98d295-prod-launchpad-51>
+Date: Thu, 31 Dec 2026 14:51:57 -0000
+Reply-To: noreply@launchpad.net
+Sender: noreply@launchpad.net
+Errors-To: noreply@launchpad.net
+Precedence: bulk
+X-Generated-By: Launchpad (canonical.com); Revision="b2cb2934c99fe58e62017e9e65b9bb84cfe1d7d8"; Instance="launchpad-buildd-manager"
+X-Launchpad-Hash: 119f023b3fc04f51dce1d670fc38d8ceca361b27
 
---===============5210533998011776269==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+ * State: Dependency wait
+ * Recipe: linux-rdma/rdma-core-daily
+ * Archive: ~linux-rdma/ubuntu/rdma-core-daily
+ * Distroseries: xenial
+ * Duration: 6 minutes
+ * Build Log: https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-d=
+aily/+recipebuild/4136533/+files/buildlog.txt.gz
+ * Upload Log:=20
+ * Builder: https://launchpad.net/builders/lcy02-amd64-017
 
-cmRzX3JlY3ZfcmN2YnVmX2RlbHRhKCkgcmV0dXJucyBlYXJseSBmb3Igc29ja2V0cyBib3VuZCB0
-byBhIGxvb3BiYWNrCmFkZHJlc3MgKCJsb29wIHRyYW5zcG9ydCBkb2Vzbid0IHNlbmQvcmVjdiBj
-b25nZXN0aW9uIHVwZGF0ZXMiKSwgc28gYQpyZWNlaXZlciBvbiB0aGUgc2FtZSBob3N0IG5ldmVy
-IHJlcG9ydHMgY29uZ2VzdGlvbiBhbmQgdGhlIHNlbmRlcidzCnJkc19jb25nX3dhaXQoKSBuZXZl
-ciB3YWl0cy4gIHJkc19sb29wX3htaXQoKSBhbHNvIHJlbGVhc2VzIHRoZQpzZW5kZXIncyBzZW5k
-IGJ1ZmZlciBhcyBzb29uIGFzIHRoZSBtZXNzYWdlIGhhcyBiZWVuIHF1ZXVlZCBvbiB0aGUKcmVj
-ZWl2ZXIsIHNvIG5laXRoZXIgU09fU05EQlVGIG5vciBTT19SQ1ZCVUYgYm91bmRzIHRoZSBhbW91
-bnQgb2YKZGF0YSBhIHBhaXIgb2YgbG9vcGJhY2sgc29ja2V0cyBjYW4gbWFrZSB0aGUga2VybmVs
-IGhvbGQuICBPbiBhIGtlcm5lbAp3aXRoIFJEUyAoYnVpbHQgaW4gb3IgbG9hZGVkKSwgYW55IGxv
-Y2FsIHVzZXIgd2l0aCB0d28gQUZfUkRTIHNvY2tldHMKYm91bmQgdG8gMTI3LjAuMC4xIGNhbiBx
-dWV1ZSBtZXNzYWdlcyB1bnRpbCB0aGUgbWFjaGluZSBydW5zIG91dCBvZgptZW1vcnk6IHdpdGgg
-U09fUkNWQlVGIHNldCB0byA4MTkyIG9uIHRoZSByZWNlaXZlciwgYW4gdW5wcml2aWxlZ2VkCnNl
-bmRlciBxdWV1ZXMgYWxsIG9mIDUwMDAgeCAxMDAwMDAgYnl0ZXMgKDUwMCBNQikgaW4gMzc5IG1z
-IG9uCnY3LjQtcmM3IGFuZCBpbiA3MDUgbXMgb24gbWFpbmxpbmUgYXMgb2YgYTc5NTQzYzEwYjIg
-d2hpbGUgdGhlCnJlY2VpdmVyIG5ldmVyIHJlYWRzLCBhbmQgTWVtQXZhaWxhYmxlIGRyb3BzIGJ5
-IGFib3V0IDQxMCBNQiBhbmQKNDQ5IE1CIHJlc3BlY3RpdmVseS4gIEFsbCBvZiBpdCBpcyB1bmNo
-YXJnZWQga2VybmVsIG1lbW9yeSwgcmVsZWFzZWQKb25seSB3aGVuIHRoZSByZWNlaXZpbmcgc29j
-a2V0IGNsb3Nlcy4KClRoZSBsb29wIHRyYW5zcG9ydCBkZWxpdmVycyBvbiB0aGUgc2VuZGluZyBj
-b25uZWN0aW9uIHdpdGggdGhlCmFkZHJlc3NlcyBzd2FwcGVkLCBzbyB0aGUgcmVjZWl2aW5nIHNv
-Y2tldCdzIHBvcnQgbGl2ZXMgaW4gdGhhdApjb25uZWN0aW9uJ3MgZmFyIGNvbmdlc3Rpb24gbWFw
-LCB3aGljaCBpcyBhbHNvIHRoZSBtYXAgdGhlIHNlbmRlcgp3YWl0cyBvbi4gIFVzZSB0aGF0IG1h
-cCBmb3IgdGhlIGxvb3AgdHJhbnNwb3J0IGF0IHRoZSB0aHJlZSBjYWxsCnNpdGVzIGFuZCBkcm9w
-IHRoZSBlYXJseSByZXR1cm4sIHNvIGEgbG9vcGJhY2sgc2VuZGVyIGlzIHRvbGQgdG8gd2FpdApl
-eGFjdGx5IGFzIGl0IGlzIG92ZXIgUkRTL1RDUDogbm9uLWJsb2NraW5nIHNlbmRzIGZhaWwgd2l0
-aCBFTk9CVUZTCm9uY2UgdGhlIHJlY2VpdmVyJ3MgcXVldWUgZXhjZWVkcyByZHNfc2tfcmN2YnVm
-KHJzKSAodGhlIFNPX1JDVkJVRgp0aGUgY2FsbGVyIGFza2VkIGZvciwgaS5lLiBoYWxmIG9mIHNr
-X3JjdmJ1ZiksIGFuZCBibG9ja2luZyBvbmVzIHdhaXQKdW50aWwgaXQgaGFzIGRyYWluZWQgdG8g
-YmVsb3cgaGFsZiBvZiB0aGF0LiAgVGhlIGNvbmdlc3Rpb24gdXBkYXRlCm1lc3NhZ2UgdGhlIGxv
-b3AgY29ubmVjdGlvbiBub3cgY2FycmllcyBpcyBhbHJlYWR5IGNvbnN1bWVkIGJ5CnJkc19sb29w
-X3htaXQoKS4gIFZlcmlmaWVkIHdpdGggdGhlIHJlcHJvZHVjZXIgZGVzY3JpYmVkIGFib3ZlOiB3
-aXRoCnRoZSBwYXRjaCBhIG5vbi1ibG9ja2luZyBzZW5kZXIgZ2V0cyBFTk9CVUZTIGFmdGVyIHRo
-ZSBmaXJzdCBtZXNzYWdlCmFuZCBhIGJsb2NraW5nIG9uZSB3YWl0cyBhZnRlciBpdCwgYW5kIGEg
-Y29uY3VycmVudCByZWFkZXIgYnJpbmdzIGFsbAo1MDAwIG1lc3NhZ2VzIHRocm91Z2ggb24gYm90
-aCB2Ny40LXJjNyBhbmQgbWFpbmxpbmUuCgpUaGUgcmVtb3RlIHNpZGUgaXMgdW5jaGFuZ2VkOiBh
-IHBlZXIgdGhhdCBpZ25vcmVzIFJEUyBjb25nZXN0aW9uCnVwZGF0ZXMgY2FuIHN0aWxsIGdyb3cg
-dGhlIHJlY2VpdmUgcXVldWUgb2YgYW55IGJvdW5kIHNvY2tldCBvdmVyClJEUy9UQ1Agd2l0aG91
-dCBib3VuZDsgdGhhdCBtZW1vcnkgaXMgcmVsZWFzZWQgb25seSB3aGVuIHRoZSByZWNlaXZpbmcK
-c29ja2V0IGNsb3Nlcy4gIFdoZXRoZXIgdG8gYWRkIGEgaGFyZCBsaW1pdCB0aGVyZSwgYW5kIHdo
-YXQgdG8gZG8gd2hlbgppdCBpcyBoaXQsIGlzIGxlZnQgdG8gdGhlIG1haW50YWluZXJzLgoKVGhp
-cyBwYXRjaCBpcyBpbmRlcGVuZGVudCBvZiB0aGUgMjAyNi0xMi0yNyBwcm9wb3NhbAoiW1BBVENI
-IG5ldF0gcmRzOiBpc29sYXRlIGNvbmdlc3Rpb24gbWFwcyBieSBuZXR3b3JrIG5hbWVzcGFjZSIs
-IHdoaWNoCmNoYW5nZXMgd2hpY2ggY29uZ2VzdGlvbiBtYXAgYSBjb25uZWN0aW9uIGhvbGRzOyBp
-dCBvbmx5IHJlYWRzIHRoZQpjb25uZWN0aW9uJ3MgZXhpc3RpbmcgbG9jYWwvZmFyIG1hcCBwb2lu
-dGVycywgc28gdGhlIHR3byBhcHBseSBpbgplaXRoZXIgb3JkZXIuCgpBSSBhc3Npc3RhbmNlOiB0
-aGlzIGJ1ZyB3YXMgZm91bmQgd2l0aCBhbiBBSSBjb2RpbmcgYXNzaXN0YW50CihHTE0gNS40IG1v
-ZGVsKSBhdWRpdGluZyBuZXQvcmRzOyB0aGUgcmVwcm9kdWNlciB3YXMgcnVuIGFuZCB0aGUgZml4
-IGJ1aWx0CmFuZCBib290LSB0ZXN0ZWQgaW4gUUVNVSBieSB0aGUgc2FtZSB0b29scyAocGxhaW4g
-YW5kIEtBU0FOK2xvY2tkZXAgYnVpbGRzCm9mIHY3LjQtcmM3IGFuZCBvZiBtYWlubGluZSBhcyBv
-ZiBhNzk1NDNjMTBiMikuIFRoZSBudW1iZXJzIGFib3ZlIGNvbWUgZnJvbQp0aG9zZSBydW5zOyB0
-aGUgcGF0Y2ggaXMgZ2VuZXJhdGVkIGFnYWluc3QgbWFpbmxpbmUgYXMgb2YgYTc5NTQzYzEwYjIK
-KDIwMjYtMTItMjQpIGFuZCBhcHBsaWVzIHRvIHY3LjQtcmM3IHdpdGggb2Zmc2V0cy4KCkFzc2lz
-dGVkLWJ5OiBHTE0gNS40IDxkb250YmFsYWJhbGFAZ21haWwuY29tPgpTaWduZWQtb2ZmLWJ5OiBN
-aW5naHVpLlFpIDxkb250YmFsYWJhbGFAZ21haWwuY29tPgotLS0KIG5ldC9yZHMvcmVjdi5jIHwg
-MjEgKysrKysrKysrKysrKystLS0tLS0tCiAxIGZpbGUgY2hhbmdlZCwgMTQgaW5zZXJ0aW9ucygr
-KSwgNyBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9uZXQvcmRzL3JlY3YuYyBiL25ldC9yZHMv
-cmVjdi5jCmluZGV4IDk2YzBkMzAuLjYzYTY0NjMgMTAwNjQ0Ci0tLSBhL25ldC9yZHMvcmVjdi5j
-CisrKyBiL25ldC9yZHMvcmVjdi5jCkBAIC0xMDAsNiArMTAwLDE3IEBAIHZvaWQgcmRzX2luY19w
-dXQoc3RydWN0IHJkc19pbmNvbWluZyAqaW5jKQogfQogRVhQT1JUX1NZTUJPTF9HUEwocmRzX2lu
-Y19wdXQpOwogCisvKiBUaGUgY29uZ2VzdGlvbiBtYXAgdGhhdCBob2xkcyB0aGUgcmVjZWl2aW5n
-IHNvY2tldCdzIHBvcnQuICBUaGUgbG9vcAorICogdHJhbnNwb3J0IGRlbGl2ZXJzIG9uIHRoZSBz
-ZW5kaW5nIGNvbm5lY3Rpb24gd2l0aCB0aGUgYWRkcmVzc2VzIHN3YXBwZWQsCisgKiBzbyB0aGUg
-cmVjZWl2aW5nIGFkZHJlc3MgaXMgdGhlIGNvbm5lY3Rpb24ncyBmYXIgYWRkcmVzcyB0aGVyZS4K
-KyAqLworc3RhdGljIHN0cnVjdCByZHNfY29uZ19tYXAgKnJkc19yZWN2X2NvbmdfbWFwKHN0cnVj
-dCByZHNfaW5jb21pbmcgKmluYykKK3sKKwlpZiAoaW5jLT5pX2Nvbm4tPmNfdHJhbnMtPnRfdHlw
-ZSA9PSBSRFNfVFJBTlNfTE9PUCkKKwkJcmV0dXJuIGluYy0+aV9jb25uLT5jX2Zjb25nOworCXJl
-dHVybiBpbmMtPmlfY29ubi0+Y19sY29uZzsKK30KKwogc3RhdGljIHZvaWQgcmRzX3JlY3ZfcmN2
-YnVmX2RlbHRhKHN0cnVjdCByZHNfc29jayAqcnMsIHN0cnVjdCBzb2NrICpzaywKIAkJCQkgIHN0
-cnVjdCByZHNfY29uZ19tYXAgKm1hcCwKIAkJCQkgIGludCBkZWx0YSwgX19iZTE2IHBvcnQpCkBA
-IC0xMTUsMTAgKzEyNiw2IEBAIHN0YXRpYyB2b2lkIHJkc19yZWN2X3JjdmJ1Zl9kZWx0YShzdHJ1
-Y3QgcmRzX3NvY2sgKnJzLCBzdHJ1Y3Qgc29jayAqc2ssCiAJZWxzZQogCQlyZHNfc3RhdHNfYWRk
-KHNfcmVjdl9ieXRlc19yZW1vdmVkX2Zyb21fc29ja2V0LCAtZGVsdGEpOwogCi0JLyogbG9vcCB0
-cmFuc3BvcnQgZG9lc24ndCBzZW5kL3JlY3YgY29uZ2VzdGlvbiB1cGRhdGVzICovCi0JaWYgKHJz
-LT5yc190cmFuc3BvcnQtPnRfdHlwZSA9PSBSRFNfVFJBTlNfTE9PUCkKLQkJcmV0dXJuOwotCiAJ
-bm93X2Nvbmdlc3RlZCA9IHJzLT5yc19yY3ZfYnl0ZXMgPiByZHNfc2tfcmN2YnVmKHJzKTsKIAog
-CXJkc2RlYnVnKCJycyAlcCAoJXBJNmM6JXUpIHJlY3YgYnl0ZXMgJWQgYnVmICVkICIKQEAgLTQ1
-MCw3ICs0NTcsNyBAQCB2b2lkIHJkc19yZWN2X2luY29taW5nKHN0cnVjdCByZHNfY29ubmVjdGlv
-biAqY29ubiwgc3RydWN0IGluNl9hZGRyICpzYWRkciwKIAlpZiAoIXNvY2tfZmxhZyhzaywgU09D
-S19ERUFEKSkgewogCQlyZHNkZWJ1ZygiYWRkaW5nIGluYyAlcCB0byBycyAlcCdzIHJlY3YgcXVl
-dWVcbiIsIGluYywgcnMpOwogCQlyZHNfc3RhdHNfaW5jKHNfcmVjdl9xdWV1ZWQpOwotCQlyZHNf
-cmVjdl9yY3ZidWZfZGVsdGEocnMsIHNrLCBpbmMtPmlfY29ubi0+Y19sY29uZywKKwkJcmRzX3Jl
-Y3ZfcmN2YnVmX2RlbHRhKHJzLCBzaywgcmRzX3JlY3ZfY29uZ19tYXAoaW5jKSwKIAkJCQkgICAg
-ICBiZTMyX3RvX2NwdShpbmMtPmlfaGRyLmhfbGVuKSwKIAkJCQkgICAgICBpbmMtPmlfaGRyLmhf
-ZHBvcnQpOwogCQlpZiAoc29ja19mbGFnKHNrLCBTT0NLX1JDVlRTVEFNUCkpCkBAIC01MDQsNyAr
-NTExLDcgQEAgc3RhdGljIGludCByZHNfc3RpbGxfcXVldWVkKHN0cnVjdCByZHNfc29jayAqcnMs
-IHN0cnVjdCByZHNfaW5jb21pbmcgKmluYywKIAlpZiAoIWxpc3RfZW1wdHkoJmluYy0+aV9pdGVt
-KSkgewogCQlyZXQgPSAxOwogCQlpZiAoZHJvcCkgewotCQkJcmRzX3JlY3ZfcmN2YnVmX2RlbHRh
-KHJzLCBzaywgaW5jLT5pX2Nvbm4tPmNfbGNvbmcsCisJCQlyZHNfcmVjdl9yY3ZidWZfZGVsdGEo
-cnMsIHNrLCByZHNfcmVjdl9jb25nX21hcChpbmMpLAogCQkJCQkgICAgICAtYmUzMl90b19jcHUo
-aW5jLT5pX2hkci5oX2xlbiksCiAJCQkJCSAgICAgIGluYy0+aV9oZHIuaF9kcG9ydCk7CiAJCQls
-aXN0X2RlbF9pbml0KCZpbmMtPmlfaXRlbSk7CkBAIC04NDcsNyArODU0LDcgQEAgdm9pZCByZHNf
-Y2xlYXJfcmVjdl9xdWV1ZShzdHJ1Y3QgcmRzX3NvY2sgKnJzKQogCiAJd3JpdGVfbG9ja19pcnFz
-YXZlKCZycy0+cnNfcmVjdl9sb2NrLCBmbGFncyk7CiAJbGlzdF9mb3JfZWFjaF9lbnRyeV9zYWZl
-KGluYywgdG1wLCAmcnMtPnJzX3JlY3ZfcXVldWUsIGlfaXRlbSkgewotCQlyZHNfcmVjdl9yY3Zi
-dWZfZGVsdGEocnMsIHNrLCBpbmMtPmlfY29ubi0+Y19sY29uZywKKwkJcmRzX3JlY3ZfcmN2YnVm
-X2RlbHRhKHJzLCBzaywgcmRzX3JlY3ZfY29uZ19tYXAoaW5jKSwKIAkJCQkgICAgICAtYmUzMl90
-b19jcHUoaW5jLT5pX2hkci5oX2xlbiksCiAJCQkJICAgICAgaW5jLT5pX2hkci5oX2Rwb3J0KTsK
-IAkJbGlzdF9tb3ZlKCZpbmMtPmlfaXRlbSwgJnRvX2Ryb3ApOwotLSAKTWluZ2h1aS5RaQo=
+--=20
+https://launchpad.net/~linux-rdma/+archive/ubuntu/rdma-core-daily/+recipebu=
+ild/4136533
+Your team Linux RDMA is the requester of the build.
 
---===============5210533998011776269==--
