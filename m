@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=4.193.249.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818152;
-	b=PNtYlMntdxdf4ORGOTX5bj3f89pjlKJQvClro6mkzyOWQi9gq5JQPGngF6bCycnWcXuT
-	 XCCXtN6NXY3zYs1DDEc+bfitxayFTih7YEljU8NCnEFFdI3jahUZiCJam1S6LtRI6NSvN
-	 NYtNJSqyqEWQjw2KhhcLNh324j2r4zBTfHJ+UgLVBS2q8dY5lBa/ZllZTt6sCTatwfQGO
-	 vicBHRCSHLk07Cv2ta/k1Ld7vfpcL6ZeNsF69DODpkx2Xvst/Pu1FUCp/Cf0N4YuFEEx6
-	 rWtJhtkqwTNihmNI4emJudA5pHmKhZs13g6Yj4qxzqGVIodXQwqwJjeKwNxCoWttz+Q==
+	t=1798818536;
+	b=PY3rZo6bPIT/qbx0F+yxzBcnRWNvtVRLoZUDKEcTG069G87zjnqMGpHdbX/zpC5xluMa
+	 xbQ3f8+DoNASxOCapX6u6vDYtNnHuWQGE9FN2d2VZ3zRB3u4iPT/dg9p1oPjNi2QlpEf/
+	 3/e3/xxBCNlzPk9kb389pBueYPpUQuba/wLeC7zwZs0Zd4Lac/PsS25eef7mZBSck3KXK
+	 TeVLVEWM6dY8MDm4for0ZfZraF9o/BCFl5aXjbcYojAgDV9kgTX7ysrv0YCd/Gbfahrdk
+	 mWlgCNohuVktrFHX/k2SCK9+dilXlNuVQ8dX/OGgxaeHnvaOFHlMCPkHnx0H3dKJTHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818152;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=kIrswYooLJcorCZTB0NRYtZ1URHKw6L1E3iYXSoHAcE=;
-	b=rymZKYGBomH9wQk2u49hXE3tQmKZr5Q0Momy2MiO2vAdV9qcqQc5kyescef7JNH6tH3J
-	 BH+2WpF0tQWURlf6nkJPfEwSqScBXxIIUwYgIwnNe0jasKxi5xrmiFjIXlCMGhHzmiPrB
-	 8CjQM/m4rVi+6QhzIYoM/ZW+1uZEu9PL1Ic91m/SQLR5rbZKno/q70IiMQtjWkxi1f1LC
-	 p92BLbypaJcAzTmLcmeo/3HMzSHuNypjZrsmkoHj2rBm56OcI5spVK6gLuLo0kJXMcnNV
-	 8R8wb/Bqsi8ua0vk9l+yZFs6WelafBvQOGVUzj0k5jF4c06vFT+prZyCK2bdsV0kMUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818536;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Yd3EXi/tKYnJr3myZXpXZ8e4BwC2ZYQybyhbvXo2/b0=;
+	b=cZ9ob1kZKnAXGevbL8lY+3INgSbNC2rAhzKUCCQpHT+pXRhV6ip6zd790qPhPQ7COaNj
+	 P3NKMhw3cooxmUBKZ5LnYQE5gw5K424za2KOREPGjRsll3/A23aOwdVPks+B+R6rjoi/4
+	 l3reWKZn1tFolELspuBo4Ljdd8S17AmaQRUE5PxEZXWLQ6JqfwcBzpgChLyCASg5z3vcp
+	 c5PfO/QKUeYym6gpOChotm0w55ScFu8MzfHlJYxgbarKAxnW/OdkQly3mtGBrUUYX7dYC
+	 keZ1KUNk/4brK1G3sbp++n/gzJW1C1piKAvxzO3t3eNbXqCwKeKGC2cBD7zJ3nTqIRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9B5606A683;
-	Fri,  1 Jan 2027 15:42:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D9B5606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowAB32EFjyTdrgZOWAQ--.28048S3;
-	Fri, 01 Jan 2027 23:42:29 +0800 (CST)
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: bernard.metzler@linux.dev,jgg@ziepe.ca,leon@kernel.org
-Cc: linux-rdma@vger.kernel.org,linux-kernel@vger.kernel.org
-Subject:
- [PATCH] RDMA/siw: use smp_store_release() when freeing RQE in siw_rqe_get()
-Date: Fri, 01 Jan 2027 23:42:27 +0800
-Message-ID: <179881814711.715276.487582801297542677@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=b+o2zKji;
+	arc=none smtp.remote-ip=4.193.249.245
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [4.193.249.245])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B77D8606A686;
+	Fri,  1 Jan 2027 15:48:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B77D8606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=b+o2zKji
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=Yd3EXi/tKYnJr3myZXpXZ8e4BwC2ZYQyby
+	hbvXo2/b0=; b=b+o2zKjiuYcUtFWVhA+J2GSbCB/aCCEhNbBW2r/zkRxQHfVH0P
+	vMgWSIi6qZlt3Pzu5TT1q9QjQVBdQ7pvOdWGNJbJkfOUTeWEpXJkn0dFB8CYMzqy
+	LqScNZy/3Wpf0Ml5MA0yPg81v/+hA4C4TbaEXuyYpwqynivvMh4KSkOAk=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web2 (Coremail) with UTF8SMTPA id yQQGZQBnxbrYyjdrLD41AA--.14637S2;
+	Fri, 01 Jan 2027 23:48:41 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Zhu Yanjun <yanjun.zhu@linux.dev>,
+	"Shin'ichiro Kawasaki" <shinichiro.kawasaki@wdc.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] RDMA/cma, irdma: handler_mutex deadlock and cm_node refcount underflow on synchronous iw_cm_connect() failure
+Date: Fri,  1 Jan 2027 23:48:40 +0800
+Message-ID: <20270101154840.6214-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -51,97 +64,102 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowAB32EFjyTdrgZOWAQ--.28048S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxGFy7AF4Uur45Wr4xAryftFb_yoW5ZFW3pa
-	1FyFyakr17Aa10qw1DKFWjvFZ3X3WrCa1DCrZrK34qkF45J34fZrykCFW3tFWUJF4vkF4x
-	tFy5A39rCFyrZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmYb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Jrv_JF4l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r1j6r4UM28EF7xvwVC2z280aVCY
-	1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
-	xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2
-	jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7
-	AKxVWUAVWUtwCY02Avz4vE14v_XrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
-	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
-	AY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
-	cVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjxUy0JmUUUUU
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQBnxbrYyjdrLD41AA--.14637S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxZFy3uF1xKr4kAF1UXFyrZwb_yoWrGw4Upr
+	ZI9rsxKr4vkF17ua1DAa1xWFyDZwn5GF4jyrn5ur1rA345A3WjyF48tr10va95Gr97X3Wq
+	yFWqqF4YkF1UZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXw
+	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5WwCF04k20xvY0x0EwIxGrwCFx2IqxV
+	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
+	6r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
+	WUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUy3x6UUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQETCWs204CAZQAAsx
 
-In siw_rqe_get(), after copying rqe->id, rqe->num_sge, and rqe->sge[]
-from the non-SRQ receive queue ring, the slot is returned to the
-producer with smp_store_mb(rqe->flags, 0). Architectures using generic
-__smp_store_mb() (including ARM64 and RISC-V) expand that to
-WRITE_ONCE(var, value); smp_mb();, placing the barrier after the store
-instead of before it.
+Hi maintainers,
 
-smp_load_acquire(&rqe->flags) at entry does not stop the plain loads of
-rqe->id, rqe->num_sge, and rqe->sge[] from reordering past rqe->flags =
-0. A concurrent siw_post_receive() on another CPU can observe rqe->flags
-== 0 and overwrite the slot while siw_rqe_get() is still reading it,
-yielding torn SGE entries or a wrong wr_id.
+A static concurrency/deadlock analysis tool flagged a potential AB-BA
+deadlock between RDMA/cma and RDMA/iwcm (inspected on mainline commit
+ec4bfec84a86), and follow-up testing in QEMU showed a concrete
+provider-side error path in irdma that triggers both a cm_node refcount
+underflow and the cma/iwcm deadlock. Because this spans provider
+contract enforcement in irdma and teardown locking in cma/iwcm, we are
+reporting both observations together for your guidance.
 
-Replace smp_store_mb(rqe->flags, 0) with smp_store_release(&rqe->flags,
-0) in siw_rqe_get() (nothing on the non-SRQ return path needs a
-post-store full barrier), and pair it with READ_ONCE(rqe->flags) and
-smp_store_release(&rqe->flags, SIW_WQE_VALID) in siw_post_receive().
-Note that siw_qp.c (lines 936, 1001, 1070, 1089, 1132, 1151) and
-siw_qp_rx.c:722 follow the same smp_store_mb() pattern and warrant a
-separate audit.
+Root Cause & Locking Cycle
+--------------------------
+Since commit aee2424246f9 ("RDMA/iwcm: Fix a use-after-free related to
+destroying CM IDs"), iw_destroy_cm_id() calls flush_workqueue(iwcm_wq)
+whenever cm_id_priv->refcount > 1. Meanwhile, rdma_connect() and
+rdma_connect_locked() call cma_connect_iw() while holding
+id_priv->handler_mutex, and on iw_cm_connect() error cma_connect_iw()
+calls iw_destroy_cm_id(cm_id) while still holding that mutex.
 
-Fixes: 8b6a361b8c48 ("rdma/siw: receive path")
-Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
----
-Verified against torvalds/linux 4282ca8931bb (upstream commit
-396188940f9f fixed the entry smp_load_acquire only) and checked under an
-AArch64 ordering model (before: siw_rqe_get() observes overwritten
-wr_id; after: prevented). Not run on ARM64/RISC-V RDMA hardware.
-diff --git a/drivers/infiniband/sw/siw/siw_qp_rx.c b/drivers/infiniband/sw/siw/siw_qp_rx.c
-index 9211013..12c6ca2 100644
---- a/drivers/infiniband/sw/siw/siw_qp_rx.c
-+++ b/drivers/infiniband/sw/siw/siw_qp_rx.c
-@@ -372,8 +372,11 @@ static struct siw_wqe *siw_rqe_get(struct siw_qp *qp)
- 				wqe->mem[i] = NULL;
- 				i++;
- 			}
--			/* can be re-used by appl */
--			smp_store_mb(rqe->flags, 0);
-+			/*
-+			 * Order reads of rqe fields before releasing the slot.
-+			 * Pairs with READ_ONCE() in siw_post_receive().
-+			 */
-+			smp_store_release(&rqe->flags, 0);
- 		} else {
- 			siw_dbg_qp(qp, "too many sge's: %d\n", rqe->num_sge);
- 			if (srq)
-diff --git a/drivers/infiniband/sw/siw/siw_verbs.c b/drivers/infiniband/sw/siw/siw_verbs.c
-index b1776dc..2b50fde 100644
---- a/drivers/infiniband/sw/siw/siw_verbs.c
-+++ b/drivers/infiniband/sw/siw/siw_verbs.c
-@@ -1078,7 +1078,8 @@ int siw_post_receive(struct ib_qp *base_qp, const struct ib_recv_wr *wr,
- 		u32 idx = qp->rq_put % qp->attrs.rq_size;
- 		struct siw_rqe *rqe = &qp->recvq[idx];
- 
--		if (rqe->flags) {
-+		/* Pairs with smp_store_release() in siw_rqe_get(). */
-+		if (READ_ONCE(rqe->flags)) {
- 			siw_dbg_qp(qp, "RQ full\n");
- 			rv = -ENOMEM;
- 			break;
-@@ -1092,10 +1093,8 @@ int siw_post_receive(struct ib_qp *base_qp, const struct ib_recv_wr *wr,
- 		rqe->num_sge = wr->num_sge;
- 		siw_copy_sgl(wr->sg_list, rqe->sge, wr->num_sge);
- 
--		/* make sure RQE is completely written before valid */
--		smp_wmb();
--
--		rqe->flags = SIW_WQE_VALID;
-+		/* Order RQE writes before valid; pairs with siw_rqe_get(). */
-+		smp_store_release(&rqe->flags, SIW_WQE_VALID);
- 
- 		qp->rq_put++;
- 		wr = wr->next;
+If an iWARP provider posts an asynchronous CM event through
+cm_event_handler() (incrementing cm_id_priv->refcount and queuing
+cm_work_handler on iwcm_wq) before or while ops.iw_connect() returns a
+synchronous error, an AB-BA deadlock occurs:
+
+  rdma_connect() / rdma_connect_locked() [holds id_priv->handler_mutex]
+    -> cma_connect_iw()
+      -> iw_cm_connect() returns error
+      -> iw_destroy_cm_id(cm_id)
+        -> flush_workqueue(iwcm_wq) [waits for cm_work_handler]
+
+  cm_work_handler() [on iwcm_wq, holds cm_id_priv->refcount]
+    -> cm_conn_rep_handler()
+      -> cma_iw_handler()
+        -> mutex_lock(&id_priv->handler_mutex) [blocks]
+
+Controlled QEMU Observations (siw vs irdma)
+-------------------------------------------
+We tested two in-tree iWARP providers in a 5-vCPU x86_64 SMP QEMU VM
+(CONFIG_PROVE_LOCKING=y) on ec4bfec84a86 (no physical iWARP NIC tested):
+
+1. siw over e1000 (eth0): Across 11 controlled TCP connect attempts
+   (10 unmodified attempts plus 1 attempt with a kprobe delay/fault
+   injection on siw_cm_queue_work()) where a peer listener accepted and
+   immediately sent an active TCP RST (including 1 unmodified attempt
+   where siw_connect() returned synchronous -ECONNRESET), we observed 0
+   cases where siw returned both a synchronous error and an asynchronous
+   CM event. (This limited 11-attempt observation does not prove siw is
+   immune under all races.)
+
+2. irdma (unmodified irdma_connect() + irdma_receive_ilq()): Using an
+   out-of-tree module that manually initializes the irdma device
+   structures, uses a kprobe to bypass hardware irdma_manage_qhash(),
+   injects a form_cm_frame() hook that waits for synchronization plus
+   an 80 ms sleep before returning NULL (-ENOMEM in irdma_send_syn()),
+   and concurrently feeds a matching IPv4 TCP RST into
+   irdma_receive_ilq() after cm_node is hashed into cm_core.cm_hash_tbl:
+   - irdma simultaneously delivered IW_CM_EVENT_CONNECT_REPLY
+     (-ECONNRESET) to iwcm_wq and returned -ENOMEM synchronously from
+     irdma_connect();
+   - irdma emitted a "refcount_t: underflow; use-after-free" warning on
+     cm_node->refcnt;
+   - lockdep reported a circular locking dependency between
+     (wq_completion)iw_cm_wq and &id_priv->handler_mutex; and
+   - rdma_connect_locked() (in __flush_workqueue()) and kworker
+     (cm_work_handler() -> cma_iw_handler() -> mutex_lock()) blocked in
+     mutual wait (triggering kernel hung-task warnings).
+
+Design Question
+---------------
+include/rdma/iw_cm.h documents that clients receive no events when
+iw_cm_connect() fails synchronously. Should this be fixed strictly on
+the provider side (preventing irdma_connect() from posting events or
+double-putting cm_node on error), or should RDMA/cma + RDMA/iwcm also
+avoid flushing iwcm_wq under id_priv->handler_mutex?
+
+Best regards,
+Pei Wang
 
