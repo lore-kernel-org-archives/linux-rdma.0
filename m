@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798779313;
-	b=VU75KdNH5LJOpW5QDDM7RPSsm7HbiVwGgtARIriq8riRr3J1zVeXxvp5OpHjMZW+NXHz
-	 RaUi5ATscVzg/9xgPjEtU9L7J1mJG6YC4rGJgtsDH33NnAA35vidPGNG2uep0WCLeGcGs
-	 xyEE9G0MmGx/fZzqDdQ7OWbloQa5+ZbHbtKCPRDuFrxS8+9FzMyxnlZfIJxUBNG4RY4Hc
-	 OaxjMf8yZ/QJjDySVDF/wr6WDTcNSwUWgF5ggSIXmYZY6Nz+p7iBaysQVQeLQuxGq6yWp
-	 PSlZvEKWoPkeqHTTsI8uWHJykX6uFFMxv5oheR8pfLtZKYFrIiXyOfiXgcpkMz5s4Yg==
+	t=1798780066;
+	b=frdwLflH15YNMYw+cXp1w9WxJVyuW5GIazw7IGk0/NwZNHloHzniFIQIfMwJCvW+MLRz
+	 acYzPHG3ywCn/QzY9m2hrPYiknguXlWhSygmeJ/G6fOcfOOyrjkOnUEJQi5EA4ueXEK9R
+	 +28KQqDfXaBRlM0J3FXlyKTGUozx5nbCxA/ziCTkoOS2juN0A1zNbiWwRfqx2paZuib1c
+	 VLwLfArROVk47X8Ey5fes5t0gBF7sKdoPf0LKDLmIdOIOd9RXjZyFDpTf6tgfep/U7Yr3
+	 o7Ad03gEp3xss4SFZ+gQ9kaomxEalTbAhG6pdRpcnpuJgAsXDxLcblQUCqLFLa4hmdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798779313;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9x9kCabxw4VoDhQhbZUeJy8VN/sueEm2saR/wHxzL4M=;
-	b=iUJV0Rsn4FS3w2LK2HIUmdtM6HT3zreVtt0XJBsgXUdXUbFZwT9qCqTkdS2Cbt177lJg
-	 x6qiajELLrRcTVC0h23bJJCymCi3hxRZyt1CdlhMT2m36Yv62CE/1c1xHAWqeGubGhoxu
-	 eu2WGqTvhGe2GN6MWf0dB16QARQJrrpbm/c6Lw3b/X1nsU8kgB+4zezY3S2ptOLt2eiPQ
-	 8H+ANvCIrCa52XofFc3HK82Wj/Rapp9kWygQ2uZC1Vrn+1k+L/Zo01CInhS0XRg+U+268
-	 Z6GZqlvi9yg4Hz+XxnHFjGpqc9HkvUURH56BeDcZO0g3IMfigJtZ3OgNkGLOR+2WI1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798780066;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2UEuDKM9a6qxGe1Gc7vFZXOqiWBV5gQkjXGL0ZG39CE=;
+	b=w1kuwpN5T5CHj7cD1G9YEJYV0c21pDEUVSCD2/89KTOgBO2wtLpBO2N07rTcXgY4W9iS
+	 /GG2/1bD65I90W9NbAh2X7/UTigg6MwiUkoIMRDRghEE9xqshLof8pLsrNZrTdccz15+l
+	 NoHOU0VoIeKuPUZfF3U8zTF1FnQslxdU2woug8lODLrzw+MaHj/4RKNFKuwJBKKBgEVMg
+	 qM+hE21uV6pq72QfcdXChSVqVbRKwvALlckI7jhTLccmceLkJXmdImw7YRWHyDASavzKL
+	 GZee/Y2vS6iDFh34dFRPqRBtOe3zUNkwp9WekPSeAHOvg1a2x4NjbvHwuTBb3ZfSK1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JJ16GEf7;
-	arc=none smtp.remote-ip=91.218.175.73
-Received: from out-73.mta0.migadu.com (out-73.mta0.migadu.com [91.218.175.73])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVivGEL1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE81C606A31F
-	for <linux-rdma@vger.kernel.org>; Fri,  1 Jan 2027 04:55:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE81C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B5ED606A31F
+	for <linux-rdma@vger.kernel.org>; Fri,  1 Jan 2027 05:07:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JJ16GEf7
-X-Envelope-To: linux-rdma@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RqlJ510a5cSQwxHYUBKLjuiJf38sH/BbHkIrx+aq/pA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798779307; v=1; x=1799384107;
- b=JJ16GEf7tyYdFKmHIWvxmaJ6RA4pkFsWzPSjudY7uKHAl8iXtAqkcJ4Ebz9Fgsshkaje05vK
- g2LV9kDRFjKlG9Z4ilqT+3PSn3dSbzsNtvC4Q1X9RHU1CFCefmB6zV/aQbpBZjTlaU9rPCOMfwI
- 87TNVgg/DTI5LqedBqPgOthw=
-X-Envelope-To: linux-rdma@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bd6febaf50789857;
-	Fri, 01 Jan 2027 04:55:05 +0000
-X-Mizu-Trace-ID: bd6febaf50789857
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <b104ae14-a912-445a-ad8f-3193c9418534@linux.dev>
-Date: Thu, 31 Dec 2026 20:55:01 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVivGEL1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2414A1F000C4;
+	Fri,  1 Jan 2027 05:07:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798780066;
+	bh=2UEuDKM9a6qxGe1Gc7vFZXOqiWBV5gQkjXGL0ZG39CE=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=iVivGEL163p5uCC6BBK7nGXxs9CceXspZIF7xQyrtQE3yG4WHh79EEYgYEd7D1AXA
+	 /g7LJad1cEE1H+xSMce0ZrfiGIYtGGHymAv+2TdqvJx3PDZZdv69ZR+3BEBJdltcJ/
+	 0vk7Vqq1W2ygldVkwnberZ5j0Un51H1xnLnzZPxQE1Jom2Zuszice4dKM+buLfgVJS
+	 hYD9Al6LTO8+NP0Xu7j/3432DSP22ninSyeFD7i37m3Ht4Np57ectoqZAfSlCJh78t
+	 D64C71n0nS0C1Xdx/bwpCzmH9G1clE60cryW5vDztptXOQlOn98SPd0ETS7W07TTlD
+	 9nbmQqTFwALZw==
+Message-ID: <sashiko-outbox-294509@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2] rds: isolate congestion maps by network
+ namespace
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jaeyeong Lee" <lee@jaeyeong.cc>, linux-rdma@vger.kernel.org
+In-Reply-To: <20261231.bug107.v2.signoff.ae034a255665537a@jaeyeong.cc>
+References: <20261227.bug107.ce099c3dc12d3d25@jaeyeong.cc>
+ <20261231.bug107.v2.signoff.ae034a255665537a@jaeyeong.cc>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -58,87 +60,90 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-next] RDMA/rxe: Do not flush the QPs when the netdev
- is only set down
-To: Yifan Feng <evanfengff@gmail.com>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: xiongweimin <xiongweimin@kylinos.cn>, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org, Yifan Feng <yifan.feng@bytedance.com>
-References: <20261231225740.64644-1-evanfengff@gmail.com>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261231225740.64644-1-evanfengff@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 05:07:45 +0000
 
-在 2026/12/31 14:57, Yifan Feng 写道:
-> From: Yifan Feng <yifan.feng@bytedance.com>
-> 
-> Since commit 19881618ffa4 ("RDMA/rxe: Hold netdev reference for
-> transmit skbs") rxe_notify() moves every QP of the device to the error
-> state on NETDEV_GOING_DOWN.  That event is also sent for a plain
-> "ip link set veth1 down", and nothing takes the QPs out of the error
-> state when the netdev comes up again.  One of them is the GSI QP of
-> the MAD layer, so the RDMA CM can no longer use the device:
-> 
->    # ip link set veth1 down; ip link set veth1 up
->    # rdma res show qp link rxe1
->    link rxe1/1 lqpn 1 type GSI state ERR sq-psn 0 comm [ib_core]
-> 
-> rping to and from this host then gets no answer until the rxe device
-> is deleted and added again.
-> 
-> The flush is there to start draining the QPs before the netdev
-> disappears.  Do it only when the netdev is closed as part of its
-> unregistration, which sets dev->dismantle.
-> 
-> Fixes: 19881618ffa4 ("RDMA/rxe: Hold netdev reference for transmit skbs")
-> Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] rds: rds_cong_net_exit() bounces rds_cong_lock and rebalances
+  rbtree per map
+--
 
-Hi Yifan,
+commit 946daced59fb560f03b72e25be8ca9e3ad4dd985
+Author: Jaeyeong Lee <lee@jaeyeong.cc>
 
-Thanks for the fix. Only flushing QPs when ndev->dismantle is set during 
-NETDEV_GOING_DOWN looks good to address the regression introduced by 
-commit 19881618ffa4.
+rds: isolate congestion maps by network namespace
 
-Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+This commit moves RDS congestion maps from a global rbtree into per-netns
+trees and refcounts maps so connections and netns teardown can release them
+independently.
 
-Thanks,
-Yanjun.Zhu
+> diff --git a/net/rds/cong.c b/net/rds/cong.c
+> index f7634ce3ffc10..ae3f0ff0786f3 100644
+> --- a/net/rds/cong.c
+> +++ b/net/rds/cong.c
 
-> ---
-> On rdma for-next (3e89eb91d933). Tested in QEMU with rxe on a veth
-> pair between two network namespaces, on x86-64 and on arm64. 38 steps:
-> rping and the state of QP 1 around "ip link set down" and "up" of each
-> device, of a device under a VLAN and of a device moved to another
-> namespace; a delete or a move of the netdev during a transfer; a
-> delete after a set down. Right: base 23, this patch 35, and 35 on the
-> parent of the commit in the Fixes tag (arm64, on 80e90eda17fc). No
-> step is right on the base and wrong with this patch, and no delete or
-> move waits for the netdev. KASAN and lockdep: no report.
-> Not changed here, the same on the parent (the 3 steps that fail on
-> every kernel): when a connection is closed while the netdev is down,
-> QP 1 ends in the error state as well.
-> Found and written with the help of an AI coding assistant.
-> 
->   drivers/infiniband/sw/rxe/rxe_net.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
-> index 9265e9b29249..9ccb5ea5b1d4 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_net.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_net.c
-> @@ -778,7 +778,8 @@ static int rxe_notify(struct notifier_block *not_blk,
->   	switch (event) {
->   	case NETDEV_GOING_DOWN:
->   		/* Start draining TX queues before the netdev disappears. */
-> -		rxe_flush_qps(rxe);
-> +		if (ndev->dismantle)
-> +			rxe_flush_qps(rxe);
->   		break;
->   	case NETDEV_UNREGISTER:
->   		rxe_flush_qps(rxe);
-> 
-> base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+[ ... ]
 
+> @@ -396,20 +443,51 @@ int rds_cong_wait(struct rds_cong_map *map, __be16 =
+port, int nonblock,
+>  					!rds_cong_test_bit(map, port));
+>  }
+> =20
+> -void rds_cong_exit(void)
+> +static int __net_init rds_cong_net_init(struct net *net)
+>  {
+> -	struct rb_node *node;
+> +	struct rds_cong_net *rn =3D net_generic(net, rds_cong_net_id);
+> +
+> +	rn->tree =3D RB_ROOT;
+> +	return 0;
+> +}
+> +
+> +static void __net_exit rds_cong_net_exit(struct net *net)
+> +{
+> +	struct rds_cong_net *rn =3D net_generic(net, rds_cong_net_id);
+>  	struct rds_cong_map *map;
+> -	unsigned long i;
+> +	struct rb_node *node;
+> +	unsigned long flags;
+> =20
+> -	while ((node =3D rb_first(&rds_cong_tree))) {
+> +	spin_lock_irqsave(&rds_cong_lock, flags);
+> +	rn->exiting =3D true;
+> +	while ((node =3D rb_first(&rn->tree))) {
+>  		map =3D rb_entry(node, struct rds_cong_map, m_rb_node);
+> -		rdsdebug("freeing map %p\n", map);
+> -		rb_erase(&map->m_rb_node, &rds_cong_tree);
+> -		for (i =3D 0; i < RDS_CONG_MAP_PAGES && map->m_page_addrs[i]; i++)
+> -			free_page(map->m_page_addrs[i]);
+> -		kfree(map);
+> +		rb_erase(node, &rn->tree);
+> +		spin_unlock_irqrestore(&rds_cong_lock, flags);
+> +
+> +		rds_cong_put_map(map);
+> +		cond_resched();
+> +
+> +		spin_lock_irqsave(&rds_cong_lock, flags);
+>  	}
+> +	spin_unlock_irqrestore(&rds_cong_lock, flags);
+> +}
+
+[Severity: Medium]
+Can rds_cong_net_exit() avoid bouncing rds_cong_lock and rebalancing rn->tr=
+ee
+for every map?
+
+rds_cong_lock is a global IRQ-disabling spinlock shared by all network
+namespaces, including receive-path updates in rds_cong_queue_updates().
+Re-acquiring it and calling rb_first() and rb_erase() per map adds avoidable
+cross-namespace contention and slows netns teardown.
+
+Since setting rn->exiting already makes rds_cong_from_addr() reject new
+insertions, detaching rn->tree into a local rb_root and resetting rn->tree
+to RB_ROOT under a single lock section would allow draining the detached tr=
+ee
+locklessly with rbtree_postorder_for_each_entry_safe().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231.bug107.v2.=
+signoff.ae034a255665537a@jaeyeong.cc?part=3D1
