@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798814498;
-	b=kvsBDQi2imHDhntWvyQRu2/RmTGLoB1THNkTNvdDFjkkVXyaJgza9ZHdkMtMJErCPjLZ
-	 Lp4nGReI/qjBAZlAiPPSUl80u95L4QCe0VnbG61+P8u3KlHMjYG+FuU39oXPN2zu737rv
-	 x7EhkMeHiASVVrSxMmdPmNfQJhMvS3G7GzRuIGJuwkPkGpOWbI/Weq7ydc+16zM4v1GlV
-	 VfL8ujulAxfKX9uO1CswCt6EOy+4S+J/1VcKH0LEggDMB5rDqSpMHZcJ7P+9VbI8MXlu+
-	 jiXVdQsu9j8yYCs8v8KkhXPkOF69flwDjRootCKbqTqd0m15fiN3JnwnAUhUl/WFH6g==
+	t=1798814519;
+	b=zFZm9GpVBVxU9V2/ZhlpPE7YlpknhFlh+92xta4Ivv7LK1Xm5VyTe5UzkL8VaVqCDxYE
+	 l6T2gAiQXswFYEnTeXvMG6gdjTv0+PtucsIQlpHpTTOJcAuB2bAbiXeehYXFW65jmioj+
+	 Shxl2QEuklPQkmHiVwd9ZgWFbjqA69+64sEVZFiqxbfqEW83cg7Mp9eil1XWsBKZ79ayc
+	 ppRG99CZeponCnxhadNBvHz5zbbTo5fr2ENrQUJDsuSsAy4KGGiMmXjslR7vXtfZufE7G
+	 q6kW1IGqJi69KOwLZwnJjSKjqa/h/eOyBjDkegC/h5Xk1fheEnMOzyfOERh9dNUEPwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798814498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798814519;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Td1ZEViDj8EwPkwnkaEU1vVpJLPERSrbB3arDE/2UWo=;
-	b=WyYqaARiVMdZzQQ7HaqgLftRlMoOfTTqmJgAaKTCzC/D3awebRtVps1XNB7a8sJOcWtj
-	 xsePtpN94Vy2t6FMsYGuJzB08oQcn5Rbbxf7J589weveslPiyUZgvfpxPwa0Jl5tSqbbl
-	 ULCbjv3uKidRoGC2YlmNh3HB7R2y/RcWyIco76KdwNEfyUqK4mapT3GJcf1VcMf+m/MfR
-	 TW6k0sZl9GrjUsCCm1hnsKfWGmI6y3JRnYvaOGiis2yoOpMqS2Lp+7xOBufRF7CpQ8Jlp
-	 Tty3UX2YxFFP20lvi8Ls1nb3RrSykUOoLtepMfSW3mXR0OuUVapHCSdPidB1FojZwpA==
+	bh=m7aIVKQSm2AhEOZTaWQDCO7LEguNcatpL5Lxz7JeJjk=;
+	b=EwI6b+1ofLaTKUW9wyhzUJs24+iyw7ju1ESpqBHQ5Q9TPw0rcncpPQayD/La/hdWaGCK
+	 6tfvQRoljsoWg0HELJkylaU3E6ENEBUZTcwlXobtESlrHpFq86BOLfxgJCSQTzJcuKE/u
+	 i7KcfgFVTcOyDqZoc/MsEkIo4ak/DX3+hl80ZcmfYWQRxu6/T60uYahqLsY3nju6Z9Ryc
+	 f0O7eVx5QmOY/cCnmddLRZD/+sV57KITLaGDEI3Bc7Yv4Aq9vcT7bqG6TKIrNoOIhsDeC
+	 JoYUJtsPgLA4kwq3d11hcylzaud0j5xA9SeGKfolPUw7OPcBM1PYnbioGgp1DSceVaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8om36vv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTjqRJ54;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85D4606A684
-	for <linux-rdma@vger.kernel.org>; Fri,  1 Jan 2027 14:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF64606A31F
+	for <linux-rdma@vger.kernel.org>; Fri,  1 Jan 2027 14:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8om36vv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D1F71F000C4;
-	Fri,  1 Jan 2027 14:41:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTjqRJ54
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA5B1F000C4;
+	Fri,  1 Jan 2027 14:41:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798814498;
-	bh=Td1ZEViDj8EwPkwnkaEU1vVpJLPERSrbB3arDE/2UWo=;
+	s=k20260515; t=1798814518;
+	bh=m7aIVKQSm2AhEOZTaWQDCO7LEguNcatpL5Lxz7JeJjk=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=C8om36vvWE2uItA2zNdj1EX5mYQs7L3eJe2+BKP57vvrwI4IENOlBU0yli7VppyOl
-	 JAnADo/2sv1JL+DveN28zVlYc6zCaIpUMYt/A2FjmO+bkl72D3gomvj27ncZExaB0I
-	 rEs92y3tC9DX8K96so6gdXxIBFYr9cqtWPYbvDrwE9nIk4T+FvTGnTg/KCDf59bZXC
-	 OKGk3Sw9EQgmwmeO3S2ky0uXrTKuDQ/yD6SmVFVN1+Ya8sSGOu4zthuvGx2z3JZHoL
-	 GA78ALv00eKyyY722BnqICiGXdEC6/zggK28+AvQXaeowg2KAlRRsXEz1Lx0BHipb1
-	 T46/E1XJFrZBQ==
-Message-ID: <sashiko-outbox-294782@kernel.org>
+	b=mTjqRJ5431S6rPxJFgHzwFlfEmIZBbwZmP1c8vy1rD9qRYrrg7l47F5dt4KxxabCj
+	 f8lY6Sog09sMdnvBB7T2QLFER0hXzlcEIVNQcHYxfdQSb7jd6lAP/luUgwef876Qhe
+	 RM+hMMhbGe06/ch+Tc3vRGmPzxAhnXjAgl7h6TdnX692rOCrn6lNrFpcEoDmvFFr4z
+	 fiNeFCv6aNVGCGCQyKtFyCzPtDK70o1tFfxj+/E8JERDNNtNz8UuHQmxkkuB1xszCS
+	 l2rwOQNeHHAHzxk1qOa+z7+rwVuruEHJBrSOl5/bnz9bHbIi45E0kEz031vAC3wa9I
+	 AK6tOyrDmLpxw==
+Message-ID: <sashiko-outbox-294783@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] net/rds: bound the ping/pong messages queued for a
- non-reading peer
+Subject: Re: [PATCH] net/rds: honour receive buffer congestion on loopback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: dontbalabala@gmail.com, linux-rdma@vger.kernel.org
-In-Reply-To: <6b36699b.4f39eae3.1766b.c958@mx.google.com>
-References: <6b36699b.4f39eae3.1766b.c958@mx.google.com>
+In-Reply-To: <6b3669a9.5eecfb6a.1ac6ea.5a0d@mx.google.com>
+References: <6b3669a9.5eecfb6a.1ac6ea.5a0d@mx.google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
@@ -59,226 +58,184 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 14:41:37 +0000
+Date: Fri, 01 Jan 2027 14:41:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] net/rds: missing valid Signed-off-by trailer in commit message
-- [Medium] net/rds: unread loopback pongs pin cp_probe_pending until
-  rds_message_put()
-- [Medium] net/rds: shared cp_probe_pending quota in rds_send_probe()
-  starves handshakes
-- [Medium] net/rds: rds_send_ping() latches c_ping_triggered on
-  rds_send_probe() -ENOBUFS
-- [Medium] net/rds: rds_recv_incoming() starts multipath despite dropped
-  handshake pong
-- [Medium] net/rds: rds_send_probe() allocates and locks before checking
-  probe quota
-- [Low] net/rds: inaccurate commit message and queue comment in
-  rds_send_probe()
-- [Low] net/rds: missing Fixes trailer for unbounded pong queueing fix
+- [High] net/rds: lost loopback congestion wakeups when c_laddr differs
+  from c_faddr
+- [Medium] net/rds: loopback congestion updates disrupt global monitor
+  across namespaces
+- [Medium] net/rds: loopback congestion path causes lock contention and
+  kworker overhead
+- [Low] net/rds: missing Fixes trailer for loopback congestion
+  regression f1693c63ab13
 --
 
-commit 3439fa798f7438e1a9c24507adbfa87fb488267a
-Author: Minghui.Qi <dontbalabala@gmail.com>
+commit 99b2f6cfa0aa68f7688a0d3f75260d18ea526afe
+Author: dontbalabala@gmail.com <dontbalabala@gmail.com>
 
-> net/rds: bound the ping/pong messages queued for a non-reading peer
+> net/rds: honour receive buffer congestion on loopback
 >
-> rds_send_probe() allocates a message for every ping it answers with a
-> pong (and for every keepalive ping it sends) and queues it on the
-> connection path's send queue.  Nothing bounds that queue.  A pong that
-> cannot be transmitted because the peer's TCP window is closed stays
-> queued until the peer reads; on disconnect rds_send_path_reset() moves
-> it back to cp_send_queue instead of dropping it, and it is only freed
-> when a later connection of the same peer pair reads the backlog, or
-> when the network namespace is torn down.
+> rds_recv_rcvbuf_delta() returns early for sockets bound to a loopback
+> address ("loop transport doesn't send/recv congestion updates"), so a
+> receiver on the same host never reports congestion and the sender's
+> rds_cong_wait() never waits.  rds_loop_xmit() also releases the
+> sender's send buffer as soon as the message has been queued on the
+> receiver, so neither SO_SNDBUF nor SO_RCVBUF bounds the amount of
+> data a pair of loopback sockets can make the kernel hold.  On a kernel
+> with RDS (built in or loaded), any local user with two AF_RDS sockets
+> bound to 127.0.0.1 can queue messages until the machine runs out of
+> memory: with SO_RCVBUF set to 8192 on the receiver, an unprivileged
+> sender queues all of 5000 x 100000 bytes (500 MB) in 379 ms on
+> v7.4-rc7 and in 705 ms on mainline as of a79543c10b2 while the
+> receiver never reads, and MemAvailable drops by about 410 MB and
+> 449 MB respectively.  All of it is uncharged kernel memory, released
+> only when the receiving socket closes.
 >
-> A peer that sends header-only pings (48 bytes each) and never reads
-> therefore grows the sender's kernel memory without limit: on a plain
-> v7.4-rc7 build in a 2 vCPU KVM guest, 50,000 pings (2.4 MB on the
-> wire) from one connection left 43 MB in kmalloc-1k after the socket
-> was closed, 100,000 pings 93 MB, with nothing freed while the peer
-> stayed silent, and a connection sustains about one million pings per
-> second.  The listener is per network namespace (INADDR_ANY:16385),
-> RDS/TCP has no authentication, and rds_sysctl_ping_enable defaults to
-> 1, so any host that can reach the port of a kernel built with
-> CONFIG_RDS (module or built-in) can do this; an unprivileged local
-> user can trigger it from a user namespace by loading the module
-> through socket(AF_RDS).
+> The loop transport delivers on the sending connection with the
+> addresses swapped, so the receiving socket's port lives in that
+> connection's far congestion map, which is also the map the sender
+> waits on.  Use that map for the loop transport at the three call
+> sites and drop the early return, so a loopback sender is told to wait
+> exactly as it is over RDS/TCP: non-blocking sends fail with ENOBUFS
+> once the receiver's queue exceeds rds_sk_rcvbuf(rs) (the SO_RCVBUF
+> the caller asked for, i.e. half of sk_rcvbuf), and blocking ones wait
+> until it has drained to below half of that.  The congestion update
+> message the loop connection now carries is already consumed by
+> rds_loop_xmit().  Verified with the reproducer described above: with
+> the patch a non-blocking sender gets ENOBUFS after the first message
+> and a blocking one waits after it, and a concurrent reader brings all
+> 5000 messages through on both v7.4-rc7 and mainline.
 >
-> Count the ping/pong messages queued on a path and drop a new one
-> (-ENOBUFS) once RDS_MAX_PENDING_PROBES (256) of them are pending.  The
-> count is taken under cp_lock next to the queue insertion and returned
-> in rds_message_put(), the single place where a queued message is
-> finally freed, so transmitted and acked pongs, pongs dropped by
-> rds_send_path_drop_acked() and the purge in rds_conn_path_quiesce() all
-> give the slot back.  A reading peer is unaffected: 5,000 sequential
-> ping/pong round trips against a patched kernel were all answered, and
-> the same 100,000-ping flood left no trace in the slab top list.
+> The remote side is unchanged: a peer that ignores RDS congestion
+> updates can still grow the receive queue of any bound socket over
+> RDS/TCP without bound; that memory is released only when the receiving
+> socket closes.  Whether to add a hard limit there, and what to do when
+> it is hit, is left to the maintainers.
 >
-> A transmitted pong waits on cp_retrans for an ack like any other
-> message; over TCP that ack is TCP's own, delivered through
-> rds_tcp_write_space() -> rds_send_path_drop_acked(), which is why the
-> counter returns to zero with a reading peer.  A peer that never acks
-> at all sees further pongs dropped once 256 are pending, which is what
-> the bound is for.
+> This patch is independent of the 2026-12-27 proposal
+> "[PATCH net] rds: isolate congestion maps by network namespace", which
+> changes which congestion map a connection holds; it only reads the
+> connection's existing local/far map pointers, so the two apply in
+> either order.
 >
 > AI assistance: this bug was found with an AI coding assistant
 > (GLM 5.4 model) auditing net/rds; the reproducer was run and the fix built
 > and boot- tested in QEMU by the same tools (plain and KASAN+lockdep builds
-> of v7.4-rc7). The patch is generated against mainline as of a79543c10b2
-> (2026-12-24), applies to v7.4-rc7 with offsets, and the flood numbers abo=
-ve
-> come from a v7.4-rc7 build with it applied. Signed-off-by: Minghui.Qi
-> <dontbalabala@gmail.com>
+> of v7.4-rc7 and of mainline as of a79543c10b2). The numbers above come fr=
+om
+> those runs; the patch is generated against mainline as of a79543c10b2
+> (2026-12-24) and applies to v7.4-rc7 with offsets.
+>
+> Assisted-by: GLM 5.4 <dontbalabala@gmail.com>
+> Signed-off-by: Minghui.Qi <dontbalabala@gmail.com>
+
+[Severity: Low]
+This fixes a regression where loopback sockets stopped enforcing SO_RCVBUF
+congestion.  Should this include:
+
+  Fixes: f1693c63ab13 ("rds: avoid unenecessary cong_update in loop transpo=
+rt")
+
+> diff --git a/net/rds/recv.c b/net/rds/recv.c
+> index 96c0d30e4a4ae..63a646369964b 100644
+> --- a/net/rds/recv.c
+> +++ b/net/rds/recv.c
+> @@ -100,6 +100,17 @@ void rds_inc_put(struct rds_incoming *inc)
+>  }
+>  EXPORT_SYMBOL_GPL(rds_inc_put);
+> =20
+> +/* The congestion map that holds the receiving socket's port.  The loop
+> + * transport delivers on the sending connection with the addresses swapp=
+ed,
+> + * so the receiving address is the connection's far address there.
+> + */
+> +static struct rds_cong_map *rds_recv_cong_map(struct rds_incoming *inc)
+> +{
+> +	if (inc->i_conn->c_trans->t_type =3D=3D RDS_TRANS_LOOP)
+> +		return inc->i_conn->c_fcong;
+> +	return inc->i_conn->c_lcong;
+> +}
+> +
 
 [Severity: High]
-The Signed-off-by trailer is appended inline to the last paragraph and
-wrapped across two lines, so git does not parse a valid Signed-off-by
-trailer.  It needs to be on its own unwrapped line after a blank line.
+Can blocking senders hang permanently in rds_cong_wait() when a loopback
+connection has distinct local and far addresses?
 
-[Severity: Low]
-This fixes unbounded pong queueing originally introduced by commit
-5c11559046c4 ("RDS: send.c").  Should this include:
+When a socket bound to 127.0.0.1 sends to 127.0.0.2 (or between two distinct
+local addresses promoted to rds_loop_transport in __rds_conn_create()),
+c_lcong is map(A) and c_fcong is map(B).  rds_cong_add_conn() links the
+A -> B connection only onto map(A)->m_conn_list, never onto
+map(B)->m_conn_list.
 
-  Fixes: 5c11559046c4 ("RDS: send.c")
+When the receiver drains its queue or closes, rds_recv_rcvbuf_delta() clears
+the port bit in map(B) and calls rds_cong_queue_updates(map(B)), which walks
+map(B)->m_conn_list.  The A -> B connection is absent from that list, and e=
+ven
+if a reverse B -> A loop connection is present, rds_loop_xmit() calls
+rds_cong_map_updated(conn->c_fcong, ~(u64)0), waking map(A)->m_waitq rather
+than map(B)->m_waitq.
 
-[ ... ]
+Because rds_cong_map_updated() is the only caller of wake_up(&map->m_waitq),
+map(B)->m_waitq is never woken, leaving blocking sendmsg() calls stuck in
+rds_cong_wait() and dropping poll()/RDS_CONG_MONITOR uncongested
+notifications.  For loopback delivery, waking local waiters on map directly
+outside rs_recv_lock instead of routing through map->m_conn_list and
+rds_loop_xmit() would avoid this.
 
-> diff --git a/net/rds/message.c b/net/rds/message.c
-> index 47d5e9ab9b109..45b63efcd58b4 100644
-> --- a/net/rds/message.c
-> +++ b/net/rds/message.c
-> @@ -203,6 +203,9 @@ void rds_message_put(struct rds_message *rm)
->  		BUG_ON(!list_empty(&rm->m_sock_item));
->  		BUG_ON(!list_empty(&rm->m_conn_item));
+> @@ -115,10 +126,6 @@ static void rds_recv_rcvbuf_delta(struct rds_sock *r=
+s, struct sock *sk,
+>  	else
+>  		rds_stats_add(s_recv_bytes_removed_from_socket, -delta);
 > =20
-> +		if (test_bit(RDS_MSG_PROBE, &rm->m_flags))
-> +			atomic_dec(&rm->m_inc.i_conn_path->cp_probe_pending);
-> +
->  		rds_message_purge(rm);
+> -	/* loop transport doesn't send/recv congestion updates */
+> -	if (rs->rs_transport->t_type =3D=3D RDS_TRANS_LOOP)
+> -		return;
+> -
+>  	now_congested =3D rs->rs_rcv_bytes > rds_sk_rcvbuf(rs);
 
 [Severity: Medium]
-Can an unread loopback socket pin cp_probe_pending at
-RDS_MAX_PENDING_PROBES even after cp_send_queue and cp_retrans are empty?
+Does removing this early return allow an unprivileged loopback socket to wi=
+pe
+rs_cong_mask and trigger spurious wakeups on unrelated RDS sockets across
+users and network namespaces?
 
-On loopback, all local AF_RDS sockets in a network namespace share one
-rds_connection.  rds_loop_xmit() delivers the embedded rm->m_inc onto
-rs->rs_recv_queue and immediately calls rds_send_drop_acked(), while
-zero-byte pongs skip rs_rcv_bytes accounting and loopback congestion in
-rds_recv_rcvbuf_delta().
+Any unprivileged user, including inside an unprivileged userns+netns, can b=
+ind
+two AF_RDS sockets to 127.0.0.1 and toggle receive-buffer congestion.  That
+now runs rds_cong_queue_updates() -> rds_send_xmit() -> rds_loop_xmit(), wh=
+ich
+calls rds_cong_map_updated(conn->c_fcong, ~(u64)0).
 
-A single unprivileged socket that sends 256 zero-byte pings to 127.0.0.1:0
-without calling recvmsg() holds those rm references on rs_recv_queue until
-it reads or closes.  Because cp_probe_pending is only decremented in
-rds_message_put(), rds_send_probe() then fails with -ENOBUFS for all other
-sockets sharing the loopback connection.
-
-Decrementing cp_probe_pending via test_and_clear_bit(RDS_MSG_PROBE,
-&rm->m_flags) when the message leaves the connection path queues avoids
-tying the per-path quota to loopback receiver lifetime.
-
-[ ... ]
-
-> diff --git a/net/rds/send.c b/net/rds/send.c
-> index f38967f65af18..4be5c81500c71 100644
-> --- a/net/rds/send.c
-> +++ b/net/rds/send.c
-> @@ -1524,6 +1524,22 @@ rds_send_probe(struct rds_conn_path *cp, __be16 sp=
-ort,
->  		goto out;
-> =20
->  	spin_lock_irqsave(&cp->cp_lock, flags);
-> +	/*
-> +	 * A ping or pong is best-effort and carries no data, but it stays
-> +	 * on the send queue (and after a reconnect on the retransmit
-> +	 * queue) until the peer reads it.  A peer that stops reading must
-> +	 * not be able to make us queue an unbounded number of them: drop
-> +	 * this one once the path holds RDS_MAX_PENDING_PROBES of them.
-> +	 * The counter is dropped again in rds_message_put() when the
-> +	 * message is freed.
-> +	 */
-
-[Severity: Low]
-This comment inverts the queue transition on reconnect: rds_send_xmit()
-moves transmitted messages to cp_retrans, and rds_send_path_reset()
-splices cp_retrans back onto cp_send_queue on disconnect.
-
-The commit message also references a non-existent rds_conn_path_quiesce()
-instead of rds_conn_path_destroy(), and describes rds_send_ping() as a
-keepalive ping rather than the multipath handshake probe gated by
-conn->c_ping_triggered.
-
-> +	if (atomic_read(&cp->cp_probe_pending) >=3D RDS_MAX_PENDING_PROBES) {
-> +		spin_unlock_irqrestore(&cp->cp_lock, flags);
-> +		ret =3D -ENOBUFS;
-> +		goto out;
-> +	}
-> +	atomic_inc(&cp->cp_probe_pending);
-> +	set_bit(RDS_MSG_PROBE, &rm->m_flags);
+rds_cong_map_updated() operates on global state without user or netns check=
+s:
+it increments rds_cong_generation, wakes rds_poll_waitq, and walks the glob=
+al
+rds_cong_monitor list.  Passing portmask ~(u64)0 clears all 64 bits of
+rs_cong_mask and delivers spurious RDS_CMSG_CONG_UPDATE wakeups to every
+monitoring socket on the host.
 
 [Severity: Medium]
-Can ordinary echo pongs starve RDS_HS_PROBE multipath and generation
-handshakes on c_path[0]?
+Does routing loopback congestion transitions through rds_cong_queue_updates=
+()
+introduce lock contention and kworker churn on the loopback send/receive pa=
+th?
 
-rds_send_probe() applies RDS_MAX_PENDING_PROBES to both peer-triggered
-echo pongs and RDS_HS_PROBE control messages carrying RDS_EXTHDR_NPATHS,
-RDS_EXTHDR_GEN_NUM, and RDS_EXTHDR_SPORT_IDX.  Once a peer leaves 256
-unacked echo pongs queued on path 0, local handshake pings from
-rds_conn_shutdown() and handshake pong replies from rds_recv_incoming()
-fail with -ENOBUFS.
+rds_cong_queue_updates() takes the global IRQ-disabling rds_cong_lock under
+rs_recv_lock and queues cp_send_w on every connection sharing
+map->m_conn_list, which is keyed only by IP address across all 127.0.0.1
+connections on the host.
 
-Exempting RDS_HS_PROBE messages (since rds_send_ping() is already bounded
-to one outstanding handshake ping by conn->c_ping_triggered) avoids
-starving control handshakes.
-
-[Severity: Medium]
-Does returning -ENOBUFS here permanently latch conn->c_ping_triggered in
-rds_send_ping()?
-
-net/rds/send.c:rds_send_ping() {
-	...
-	conn->c_ping_triggered =3D 1;
-	spin_unlock_irqrestore(&cp->cp_lock, flags);
-	rds_send_probe(cp, cpu_to_be16(RDS_FLAG_PROBE_PORT), 0, 0);
-}
-
-rds_send_ping() discards the error from rds_send_probe(), and
-conn->c_ping_triggered is only cleared in rds_recv_hs_exthdrs() when a
-handshake message arrives.  If cp_probe_pending is full during reconnect
-in rds_conn_shutdown(), the handshake ping is dropped and every later
-rds_send_ping() returns early even after cp_probe_pending drains to zero.
-
-Clearing conn->c_ping_triggered under cp->cp_lock when rds_send_probe()
-returns an error would prevent it from latching.
-
-[Severity: Medium]
-Can dropping a handshake pong with -ENOBUFS leave the two endpoints with
-mismatched multipath state?
-
-In rds_recv_incoming(), when a handshake ping arrives, rds_send_pong() is
-called without checking its return value and rds_recv_hs_exthdrs() ->
-rds_start_mprds() runs unconditionally.  If cp_probe_pending is full, the
-local side raises conn->c_npaths and opens multipath lanes 1..7, while the
-peer never receives the pong and keeps conn->c_npaths at 0 (clamped to 1
-in rds_tcp_accept_one_path()), so those lanes cannot connect.
-
-[Severity: Medium]
-Should rds_send_probe() check cp_probe_pending before allocating rm and
-acquiring cp->cp_lock?
-
-Under a TCP ping flood, rds_send_probe() runs in NET_RX softirq via
-rds_tcp_data_ready() -> rds_tcp_read_sock() -> rds_recv_incoming() ->
-rds_send_pong().  Checking the limit only under spin_lock_irqsave(&cp->cp_l=
-ock)
-means every dropped ping still allocates a zeroed kmalloc-1k rds_message,
-contends on cp->cp_lock with TX/ACK paths, and frees it through
-rds_message_put().
-
-A lockless pre-check on cp_probe_pending before rds_message_alloc(), while
-keeping the check under cp->cp_lock before incrementing, would avoid that
-softirq slab churn and lock contention.
+On congestion onset during rds_send_xmit() -> rds_loop_xmit() ->
+rds_recv_rcvbuf_delta(), the congestion bit is already visible in memory, y=
+et
+c_map_queued still triggers a GFP_NOWAIT rds_cong_update_alloc() and three
+rds_loop_xmit() passes on 4KB-page kernels.  Meanwhile the already-queued
+krds_cp_wq worker collides with RDS_IN_XMIT and arms a 2-jiffy delayed retry
+for an empty queue, and congestion-clear wakeups pay an extra krds_cp_wq
+context switch before wake_up(&map->m_waitq).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6b36699b.4f39eae3.1=
-766b.c958@mx.google.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6b3669a9.5eecfb6a.1=
+ac6ea.5a0d@mx.google.com?part=3D1
