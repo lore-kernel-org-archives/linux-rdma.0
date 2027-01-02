@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798873386;
-	b=wxXp140i1fgoJ1SJ5riGJDhQRmU82BUhKtvGr31oATaqxjF3XeVKCR5w9xs+DpKHBw6V
-	 TmGHP27Yub4PdRjcaHGdS5zyxm1WGIV5sXXPoMRem5MHqwQIWjuJoOWOFfun3Y3Nrq94e
-	 OWn7ckQDGyUzeMyz5vrbR2LtJkZSLDCDj0ymwEnuyT2uFvuFbQTbfK6nhYZQxi4XDcb0x
-	 sezJ67C2WdNhHnfv/wPOeI7Yitedj+byISby5v62WP/ycDlzsg0L0N4GlQkt1Jwjefrln
-	 /+2vp5N1mB3atAvXDXhPZsfPA742siYrBUY/AfnTljdWy6Sy2/mUZa99PkBM4apR1Qg==
+	t=1798875197;
+	b=mpUJ8ugOMymQCSWN6S+X26ZhIdtxIQuws1KjI3/mvWRG39EjroXvo96VUCDrOsd47/sU
+	 VN1+s9Gy3i5YJIVkzaczmyJOCQwoGqNHqaXG+CrSb3y5STE8McZRR4aYpNKdCZ08pkKRM
+	 hFn2/f6zbCb6HCmDHfnHwrfdai5KqiixMtOgSYQRTKy9XjsnTQgk9v14eu+4JBm94qMfw
+	 9E67ASAZfAeJ0W7n2aqrWMEWuEsPit01MoaOj8lg+PjM7Nakfr2fKt8KpWPXUskqZgbc4
+	 j3lXttWTVNiGJtTaocgrrNpcNmSDHcDa4iFXKeyb3fXVkNwhJYjdNCaKSnuh9Xzdgjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798873386;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BGrXRqxkYy2lfm/xxa3h5X3YQqPNo+u9O1BmcpDUmlI=;
-	b=xdv1K5MCDMEw30O/llTUQVEOg56rzV3NeUcj5qb2PdZNf4mPUv6OPZGmhmTS2T6vqNry
-	 ZZRWV3p8NbhzfLakIlB8UcTXQAXe7QwP/sqE7QNpkhiZdZxlnVRvC24rpd79sDIvtx2eQ
-	 zGbw3fezjFELd6lyofNJx66toswAA5w+QZamqWzZyipTB6XB0smIj1/iDxTNeWnGb780e
-	 rVZH4auSYl1370QfT/vFeWxAoDC0YZ16YuLqKVQXmGKT/5jluecdeeObuiO1gEm0/T1AK
-	 GUzHWzCBI6c2gQhVK4aJa5ZPMj3IOuaamcwcrw2h/fsGx4ZMeiybU98VReN2RXD+hOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798875197;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=K3H2RdxEcjsbui2W8ivdQ9MElAZX22uo8OXhotbAvd8=;
+	b=Py56KKxiTO5uTdt0GaGs0VYMx6XxyJcEztPUQCdQyM+kuGIfG1KgagKfuW8+FAriYn+V
+	 A8Hh7tzzBkE563C/tJ4Mnq0iZjdllIEKfFZXCJuwAROQ0OF/zK+/SRMVGIOnZDCXjREgE
+	 Y7SFA1zX6vRM4sKqGnR648sMoS2rxYfpnQpG4MK9+Aj4aofleA9pDjVCsgs4Dce2Pcli3
+	 ujrm55Uk2ymtIx0Ntm1L6NEdLCjNI6BDJWJXyLQr9AdvylkA+QrVwRaTSVZ0mMozvjVGg
+	 ksRHzWR4+aShyAwoyq8BHy/s3PDH6MKD1wJUMVkf0EU0FFFGfZ1CxytAitHXl2xN+vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUebR5Jt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UqehZVMX;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D7F606A31F
-	for <linux-rdma@vger.kernel.org>; Sat,  2 Jan 2027 07:03:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446D4606A31F;
+	Sat,  2 Jan 2027 07:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 446D4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUebR5Jt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13B4D1F000C4;
-	Sat,  2 Jan 2027 07:03:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798873386;
-	bh=BGrXRqxkYy2lfm/xxa3h5X3YQqPNo+u9O1BmcpDUmlI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZUebR5JtQ/z8tHXgBIYxFOjklmLDQ1crzpnUBB9d48WnXAQHoBkxqrZp7pOJcNKLN
-	 UXL0R0oyIctXWR5Y4QUMrw2VkB3NCU7zbk/X9eUDtnspKjy5don50FuPqDvElG7HTV
-	 /OJ7XMV+CXk+/T2dDx8wuXi3Nu/P69mGSZj6Hh6a/POXLa8XS5cAyKv4bBSeO3PwlS
-	 1s0hLIWKF/Ep5iUgj0IAPm4pdS7jr+3w0wsOPnnwPjxQCEEDqwxJlmatEe+SuBXowV
-	 7z/ZLo3aiyRtV/VY37yy801rWh/mxP0whdem+OyL7smog4nzkyAb/ZwR9Cf+1fVh+w
-	 1H19Ru9RI6BjA==
-Message-ID: <sashiko-outbox-295228@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next] RDMA/rxe: Serialize rxe_modify_qp with a
- per-QP mutex
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peiyang He" <peiyang_he@smail.nju.edu.cn>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <7AEBD68C77D6F923+20270102065040.2959362-1-peiyang_he@smail.nju.edu.cn>
-References: <7AEBD68C77D6F923+20270102065040.2959362-1-peiyang_he@smail.nju.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UqehZVMX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=K3
+	H2RdxEcjsbui2W8ivdQ9MElAZX22uo8OXhotbAvd8=; b=UqehZVMXS0wZKDkGja
+	82AsdvcSwHa2Z4qSJwkkLwxPBMiGGy4jAccw72DS/Qw292rsCOhrGQ4Z2lX0f0fn
+	YrF0q2u5VcFb4KPkWGmHyCPoDBbd9bF3fH5Ja90fy3vTuD1kJhq2fJu/UbSdNWpz
+	lwReTUUfkNHIacMi+cCSv6iDc=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3fx0pqDhrerUNTQ--.16810S2;
+	Sat, 02 Jan 2027 15:32:58 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: dennis.dalessandro@cornelisnetworks.com,
+	jgg@ziepe.ca,
+	leon@kernel.org
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] RDMA/hfi1: retry SDMA pin after any cache eviction progress
+Date: Sat,  2 Jan 2027 15:32:54 +0800
+Message-ID: <20270102073254.3210822-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,32 +62,55 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 07:03:05 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3fx0pqDhrerUNTQ--.16810S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFW8CryfWr1rtr4DZry8AFb_yoW8CF17pr
+	yxGFyYyw40qayav3WUKF1ku34xA3sFya1xKry8Zwn8C3W5WrW2vFnxKFnrta4DJrZ5Cw4a
+	qr4Ut3Wq9w1DZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZcTQUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3AodsGs4qCq2MgAA3u
 
-> ib_uverbs modify_qp() only acquires a shared read reference on the QP
-> uobject via uobj_get_obj_read(), and the IB midlayer does not serialize
-> calls to struct ib_device methods. Low-level drivers like rxe must
-> provide all synchronization required when concurrent calls operate on
-> the same object.
->=20
-> In rxe, rxe_modify_qp() and rxe_qp_from_attr() only hold qp->state_lock
-> briefly while checking and updating qp->attr.qp_state. Both
-> rxe_qp_reset() and the IB_QP_MAX_DEST_RD_ATOMIC handling run *without*
-> any mutual exclusion between concurrent rxe_modify_qp() callers.
->=20
-> Commit 6f7014237405 ("RDMA/rxe: Fix responder UAF on
-> IB_QP_MAX_DEST_RD_ATOMIC modify_qp") quiesces qp->recv_task around
-> free_rd_atomic_resources() and alloc_rd_atomic_resources() to serialize
-> against rxe_receiver(). However, rxe_disable_task() is not a mutex and
-> [ ... ]
-> Other RDMA drivers already serialize modify_qp() with a per-QP lock,
-> for example mlx5 (qp->mutex), hns(hr_qp->mutex).
->=20
-> Fixes: 8700e3e7c485 ("Soft RoCE driver")
-> Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+pin_system_pages() calls hfi1_can_pin_pages() to enforce
+mm->pinned_vm, n_locked, RLIMIT_MEMLOCK, CAP_IPC_LOCK, and cache_size.
+When that check fails, it calls sdma_cache_evict() and retries only if
+at least npages were evicted; otherwise it falls through directly to
+hfi1_acquire_user_pages() and pins the pages anyway.
 
-Sashiko has reviewed this patch and found no issues.
+Because hfi1_mmu_rb_evict() skips nodes with kref > 1 (held by
+in-flight SDMA descriptors), eviction can return fewer than npages or
+zero. Reachable from write() on the hfi1 character device, a process
+can pin more pages than the configured memlock and cache limits allow.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/7AEBD68C77D6F923+20=
-270102065040.2959362-1-peiyang_he@smail.nju.edu.cn?part=3D1
+Retry hfi1_can_pin_pages() whenever eviction releases any pages
+(cleared > 0), and return -ENOMEM when eviction releases zero pages.
+
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64; not tested on real hfi1 hardware.
+
+Fixes: 5511d7810752 ("IB/hfi1: Add SDMA cache eviction algorithm")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/infiniband/hw/hfi1/pin_system.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/hw/hfi1/pin_system.c b/drivers/infiniband/hw/hfi1/pin_system.c
+index e62b4d9c7a0f5659dcc693a7151aab2d21db56f8..71fc451bd246996a63a2575295d289e0701d5bd4 100644
+--- a/drivers/infiniband/hw/hfi1/pin_system.c
++++ b/drivers/infiniband/hw/hfi1/pin_system.c
+@@ -129,8 +129,10 @@ retry:
+ 		SDMA_DBG(req, "Evicting: nlocked %u npages %u",
+ 			 atomic_read(&pq->n_locked), npages);
+ 		cleared = sdma_cache_evict(pq, npages);
+-		if (cleared >= npages)
++		if (cleared)
+ 			goto retry;
++		kfree(pages);
++		return -ENOMEM;
+ 	}
+ 
+ 	SDMA_DBG(req, "Acquire user pages start_address %lx node->npages %u npages %u",
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
+
