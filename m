@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798875902;
-	b=FGh6duCT/NBI+7fBw+rtARMnZaqQG/n2wZtsl5gEZpB/FH6kVG+DSiLzFUCUy5uZHsTO
-	 oMPqZV7jdK47ctfsd3/TkMEZ8dD5TKgbJ7Rcpb7e8h10ZEPCEfmJUtrMEAsP13TEd5/JM
-	 6r771MEp07RE+sAM+k7PS9zwKyJy1yJMI1H249OusVwRHZ1B0cQSkbQkecU5SZHd0Ktz+
-	 mv1/TsPFyW6adX4Xzc55l5dJ1dtPe5apNZgZMmqeJB4YXdnQtFQY7my13ctO00b8wvOV1
-	 oSIjWI6pIHMwcvcrO4PrhUNZU32OyQd1QkxZ7+zrcQew5hmx7ZO+vqjgMKtb4WO95JQ==
+	t=1798875938;
+	b=cgVANjO5AKNE8Dy6lhVR8yj63ikewkcvxi6QucdZF6h1v+lDOA3kQwdfFhqHZlmWT1Xs
+	 w0NzykbvyZVoFM7d2nog/9XVADtDKj1hrHmVuy/5VZG/QCpkKvxmtF9LlItxbZQrqn29w
+	 B05w2+iDXnU5uR0ZLxOvv6LsH56ZLgFDrEdQ0Vj7rr+7GU7c5xXv3vTSTyFsQq+KLRZvA
+	 wxrisMLQnykGovidqn9yfcVQki4ER4KtLtrcsVj6xHeyCcDSw/bwjjTADTtp/Bhlu/JAX
+	 uvge1522Ury7UADpTEVUNnML0PP0sBbnfC3KPtwhVbVEUICrxHSS2EuEv2DZ+OXvGWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798875902;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=K1guYhBg/J4xlYShs/m1RhULvPb+alkluYSUYpKUqNI=;
-	b=fu/Gmawzj3aCwGkE3eGPokKK4DSIggEi+/Tkg14VfGF6dQhTJsyVM0/rnKJEmpH6Y2Du
-	 AJRKdkwOhFSIiCA1yfUpzYorYhnzw9s1GchvD0xrcI5dg6yibJREQ0muf9FNeA/T+UCfZ
-	 xh7DgxpOIWm5/SHa1Kavs7s8hc4Ri3LGHQ9Pq768Y231c8MSkQw7FL8Z2mZqPai9rklxd
-	 hQvqpQ6e6LawxC/Q9Lbu4vasDZnnp7CoAoq3jXRN4tnme2SMU41v7TpC4W6wkwzzxqK/f
-	 cr0XU5jWnbYvUooop1lxws5At3a6N/oQpqmfwdLzMTSXFFWpFXsOFbYek5kW3oYJfTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798875938;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=2O/kiQks2XZN90WSp28pMSTCWgnhSagrvhC5qzetSqY=;
+	b=Ku1nNTUAe3PJbZaSZoPanZa1L98/Bzw/QdY+mKHBj6UzV50fAWeb0+0hwZ/71dfmxNT0
+	 fpK214I5yWDHHjY1QXKFMHHV/CLVN615eeFcDesbIrjmTG0sYV3stU9KwLvl27n7tA+zW
+	 7NdCE9ls4wpBaU/vwW1CqQEN9vNlMUHUKT2OqWEAGOJHuHhipvreCI0UMGCvNxKWREy/l
+	 cTMGy59hi3y55CdVd0TLXkQgNs7Y0K4XqdrjPTUIh0rUslJhFycMLN8Zz4S/bgC3axK1i
+	 lHpBsqdztSnv7RX9hkTJleSn7VLG+h6qHq7SxQACXJ8BdI4bqvDPNwbgWUffcEvbRGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV+Shg5t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eNFUoeV2;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F66A606A31F
-	for <linux-rdma@vger.kernel.org>; Sat,  2 Jan 2027 07:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7331D606A31F;
+	Sat,  2 Jan 2027 07:45:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7331D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV+Shg5t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A96A71F000C4;
-	Sat,  2 Jan 2027 07:45:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798875901;
-	bh=K1guYhBg/J4xlYShs/m1RhULvPb+alkluYSUYpKUqNI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LV+Shg5t7NHBLOf1pvdFB0Y4BHuJ8ZE/zn0IcdxFbjsURCowakp+z990vMq4IQsRu
-	 1kxaaNx9s2M0ewEnxjx2HM+vZhi6olVkYeRHSYNaD/qXPBGXaUF7hSIEcn1bxAyuth
-	 c5yyGwZTTXjy6USqXHe/qoiO7KWgSq+s3DWAG/GMhbVaN9Rk3CsQuyNsxZWOtnbg7S
-	 BfqA6QDTbUGJu9sKU2IPTtkitosYn8x5OprI0VWOtug7aec9U7alYjT0l73FbtIQeQ
-	 EpQURFJuseNUCheQW2XCSAiBcgkJlNCB0nKHBHBFDsA+s8fmvMi5JC5RZF635gUZM4
-	 hV/FeXxFLrT9w==
-Message-ID: <sashiko-outbox-295249@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] RDMA/hfi1: retry SDMA pin after any cache eviction
- progress
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junlin Li" <junlin_0118@163.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20270102073254.3210822-1-junlin_0118@163.com>
-References: <20270102073254.3210822-1-junlin_0118@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eNFUoeV2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2O
+	/kiQks2XZN90WSp28pMSTCWgnhSagrvhC5qzetSqY=; b=eNFUoeV2i+10Hy14bH
+	DRTdqHK+N8YIfUtX5nIPL1dyPoFSijZIEYazAQsmONwKQz8itT1jJMRae48Ob/I0
+	0CwUXwzMFS9rjENebk5TZSzaSGCIeH+cGyoqyQ8HprRTkC/8pjlC18qTfjQFj00W
+	bjyuoXYD04JKGQvgOlccKKQNM=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgAXzx3_qjhrZdLLOQ--.62681S2;
+	Sat, 02 Jan 2027 15:45:03 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: saeedm@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	leon@kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net
+Cc: edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	cratiu@nvidia.com,
+	dtatulea@nvidia.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net/mlx5e: Zero mdev hardware resources on creation failure
+Date: Sat,  2 Jan 2027 15:45:02 +0800
+Message-ID: <20270102074502.3217324-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,85 +71,54 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 07:45:01 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgAXzx3_qjhrZdLLOQ--.62681S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tw17GF15GrykKF1kCw4Durg_yoW8Aw1fpF
+	47Xa47WrWqy3W8Ww4DAF48WF95AayUta1j9w1SgwsxXr1DJryUZr4Ykaya9ryDCryUXw4a
+	yrsIvwn7ZF98JFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jANVkUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2x-SZms4qv9OeQAA3B
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] RDMA/hfi1: unbounded retry loop and SRCU stall in
-  pin_system_pages()
-- [High] RDMA/hfi1: spurious -ENOMEM in pin_system_pages() on
-  in-flight/async unpins
---
+mlx5e_create_mdev_resources() frees res->bfregs and tears down the
+mkey, transport domain, and PD on failure, but leaves res->bfregs,
+res->num_bfregs, and the remaining fields of struct mlx5e_hw_objs
+populated.
 
-commit 5d650d8c13bee794935a8e15bb68b16702369cff
-Author: Junlin Li <junlin_0118@163.com>
+If mlx5e_create_mdev_resources() fails during _mlx5e_resume() (for
+example when mlx5e_create_tises() fails), the netdev remains detached
+with MLX5E_STATE_DESTROYING set. A subsequent _mlx5e_suspend() or
+_mlx5e_remove() then invokes mlx5e_destroy_mdev_resources(), which
+walks the freed res->bfregs array and calls kfree(res->bfregs) again,
+causing a use-after-free and double-free. In IPoIB, a stale non-zero
+res->pdn can also make mlx5_is_sub_interface() misclassify a later
+setup attempt.
 
-RDMA/hfi1: retry SDMA pin after any cache eviction progress
+Clear *res with memset() on the error path, matching
+mlx5e_destroy_mdev_resources().
 
-This commit changes pin_system_pages() to retry hfi1_can_pin_pages()
-whenever sdma_cache_evict() frees any pages, and to free pages and return
--ENOMEM when eviction frees zero pages.
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-> diff --git a/drivers/infiniband/hw/hfi1/pin_system.c b/drivers/infiniband=
-/hw/hfi1/pin_system.c
-> index e62b4d9c7a0f5..71fc451bd2469 100644
-> --- a/drivers/infiniband/hw/hfi1/pin_system.c
-> +++ b/drivers/infiniband/hw/hfi1/pin_system.c
-> @@ -129,8 +129,10 @@ static int pin_system_pages(struct user_sdma_request=
- *req,
->  		SDMA_DBG(req, "Evicting: nlocked %u npages %u",
->  			 atomic_read(&pq->n_locked), npages);
->  		cleared =3D sdma_cache_evict(pq, npages);
-> -		if (cleared >=3D npages)
-> +		if (cleared)
->  			goto retry;
+Fixes: 71fb4832d50b ("net/mlx5e: Use multiple TX doorbells")
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/net/ethernet/mellanox/mlx5/core/en_common.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-[Severity: Critical]
-Can retrying whenever cleared is non-zero turn this into an unbounded,
-unkillable kernel loop?
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_common.c b/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
+index f01340998f52..8d6a7baea866 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
+@@ -216,6 +216,7 @@ err_dealloc_transport_domain:
+ 	mlx5_core_dealloc_transport_domain(mdev, res->td.tdn);
+ err_dealloc_pd:
+ 	mlx5_core_dealloc_pd(mdev, res->pdn);
++	memset(res, 0, sizeof(*res));
+ 	return err;
+ }
+ 
+-- 
+2.54.0 (Apple Git-157)
 
-hfi1_write_iter() holds srcu_read_lock(&fd->pq_srcu) without serializing
-concurrent writers. If one thread requests an npages that can never fit
-while another keeps submitting 1-page SDMA writes on the same fd,
-sdma_cache_evict() clears a page each pass and jumps back to retry.
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
 
-Because unpin_vector_pages() passes dirty =3D false to
-unpin_user_pages_dirty_lock(), eviction takes the non-sleeping
-unpin_user_pages() path and never yields or checks fatal_signal_pending().
-On non-preemptible kernels this spins indefinitely, causing a soft lockup.
-
-While spinning, the thread holds fd->pq_srcu and permanently blocks
-synchronize_srcu(&fd->pq_srcu) in hfi1_user_sdma_free_queues(). Since
-/dev/hfi1_* is mode 0666, an unprivileged local user can trigger this.
-
-Even single-threaded, 0 < cleared < npages means hfi1_mmu_rb_evict()
-already scanned all of handler->lru_list, so retrying forces an extra scan
-under handler->lock. Checking whether npages can fit at all, bounding
-retries, and checking fatal_signal_pending() would avoid the livelock.
-
-> +		kfree(pages);
-> +		return -ENOMEM;
-
-[Severity: High]
-Does returning -ENOMEM immediately when cleared is zero cause spurious
-failures on normal pipelined or post-unmap user SDMA workloads?
-
-hfi1_user_sdma_process_request() pipelines packets without waiting for
-completions, so nodes used by in-flight descriptors hold kref > 1 and are
-skipped by hfi1_mmu_rb_evict(). When in-flight buffers fill cache_size or
-the per-context quota (ulimit_pages / usr_ctxts / 4), eviction returns 0.
-
-mmu_notifier_range_start() and hfi1_mmu_rb_release() also remove nodes
-from handler->lru_list while deferring unpinning to handler->del_work.
-Because hfi1_mmu_rb_evict() never flushes del_work, a write() right after
-unmap can see cleared =3D=3D 0 while those pages are still counted in n_loc=
-ked.
-
-Since hfi1_user_sdma_process_request() only retries on -EBUSY, -ENOMEM
-jumps straight to free_req and aborts the request mid-transfer. Flushing
-handler->del_work before failing, or returning -EBUSY while in-flight
-descriptors hold the quota, would avoid aborting active transfers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102073254.3210=
-822-1-junlin_0118@163.com?part=3D1
