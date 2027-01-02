@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798881086;
-	b=D7Q9z5eO04WwOjAjtQRFZ2x9at8KjdLX/5Dsmkp5ixSSM1LNm4IrkB9TU6HPLrs4Ca4x
-	 fbLNttk7Zswa7GQDbGRl/zMyX3JiTyT/U3nIPVrq4mnpuJL1ZgOWfeX5kqPxDlEQPfwZv
-	 UZIF7a0fB2FRDL7ltHKRPQZCyDgkt3hKXZYLm6PPbaH3dPxzInUr6CXZ9y+rBxE8wwYkn
-	 PUg5CLgpdULeBtOQOSEFlAphtYIJ5F7PX6I/4Ab4+B8v+fjhtE64SiMKt8Ql5v4RyuDWj
-	 pYL9/GQCblyyPqm9UxADu3r3VyDGAewWz7FCRbnqDspi2Z2RdOlpbpTJD15gN1aI3Cw==
+	t=1798881772;
+	b=iV3WupvbK+KGYtRbsmS8O9i2AYCMy9AbPuK+ipNujdO2rOC+UNQ/75fStdfqSzEcrn+R
+	 etaqOPm35t+u3fxRlUieVBWE3KxlnTM6KcpPfwOWDtcME1XNjfhMmhSC4A8XmMnEOPKVK
+	 0/PeLFCVKKNMtBdv5mS00R36Nn3KnSsJvQvOgeDFJlmoCPJbqqhrvYmHAro+SYLe5ITW6
+	 jVfo069LHY1QvB4KgycQMhilBLglaG0eRTsKpwY2aVC7i9SwFz7j0Lj5Nig7ybWZfHxNV
+	 YZpOaU7yog0npdeWj1VN/Hh0LPIojTBY8tweWwjGlfDzUetmjKya7f8GtIFiWlwgQVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798881086;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=7Eq0CN4veEknQEyAA2EaxCNVhEmYfOysEJFC3vFKZPg=;
-	b=elGVaS0buP5oVoWumKHqEQDcHVDuRhSFGTXlikBLpuQVPID1wBgmYUwPw5t6Faipk/rw
-	 JXSzOCeGxVCmjVoZ11CAa2Ot+5lqmE3Hti7aVqm5hm53iNCkrFng3K7KRyCbkNcoq5AnM
-	 cSlaCoVS8KPFZUqqgMl27uZbUhk0cr1ng1DRIgk7oqsU5FKg22LDaa7qOcfBYNPFV8wwt
-	 h31rh8hDzI1aonMV7S0POAKCpkuMn52qjOfr3Ckp80ClGcb/3OIrhYqvdUMObYn5qQ9+w
-	 znQ5H05ExRn3W6y1cvMXMVhisZX0K/Q85/YJq9b52XE0/Lg+FcQneOIT6PqxqgapoZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798881772;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KByzWLjQ/FUFBmRfyUXtvA4LCnPau3UY2pYcXZnLDPI=;
+	b=MVrNRa8WimWZhfNq+RBwxSAG6hgDqL5UGzoKrLNy1Kdep/ysPwBBrpKpYWpCS2tHfWRh
+	 L6+jxlHNzMtTGRPfJrC4TtiYx3QtPd/U2vnAhdgnLbesDoUIstHRWzo/fTaegzFCamFAh
+	 WrbzbHOFlTtmmqHzfgCu7owgnq2CVc3sYxTLfH0f8lTJhBYYSRr3ybhLK4UR3ruOBREbK
+	 1+VzzfCTsVLHd37VFQmDk0lIztHrulUXISi/0ynb3lX6NuvkblPyYl/CnoICGynUrmeTZ
+	 93wm3Nfr48QoJAs4siGfj/b7yZ525Yf/J2WU3kV9ii6gdD0xBYkD0N1Bcr9KDMtydyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EY21b6au;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6DQzj9S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539A6606A31F;
-	Sat,  2 Jan 2027 09:11:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 539A6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED06606A31F
+	for <linux-rdma@vger.kernel.org>; Sat,  2 Jan 2027 09:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EY21b6au
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7E
-	q0CN4veEknQEyAA2EaxCNVhEmYfOysEJFC3vFKZPg=; b=EY21b6auuHtB2h6KVm
-	bLm/qf8nd7BccyCgaXMR06o+BiyBk5Y2Ya5lJdnVxGPaMzBlpwG+XfkYFIkQdsfM
-	uAhg3cJR5EfTzCuUAs0hPQVzJ2a0CqsPiDWyTAWZKD3DPR8iFz3MBRzORcdwAakB
-	M24kxCCvt8QXwveEmM8TGqE+E=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD336sjvzhr4l0PSA--.3416S2;
-	Sat, 02 Jan 2027 17:11:04 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: dennis.dalessandro@cornelisnetworks.com,
-	jgg@ziepe.ca,
-	leon@kernel.org
-Cc: linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] RDMA/hfi1: enforce RLIMIT_MEMLOCK in pin_system_pages()
-Date: Sat,  2 Jan 2027 17:10:55 +0800
-Message-ID: <20270102091055.3277873-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6DQzj9S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4140F1F000C4;
+	Sat,  2 Jan 2027 09:22:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798881772;
+	bh=KByzWLjQ/FUFBmRfyUXtvA4LCnPau3UY2pYcXZnLDPI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=b6DQzj9SgIBGYcgpjSz0y5boK4VrflaAFmsc5Dl1H61zN6W/IP3PVN+n9fMl84o/b
+	 z36shve+oB/B01S+9zY9MoX+saYgvkygUI6rFRKj8pylCtKeQPjdA5YmUnognJx3P8
+	 /mux9Zw2v0eVnR7eGou+skMYen0j4qN45JnDf9Z3XuuQu/b5PJ+XK4wWlO7gZGC8jg
+	 +kWgltFant7WzjzC499D+FcxKzVcGQ3g8t8lfk107FU+74/aU1YtsHcPys71TAwaLx
+	 nXc3MlOstoAt9dL7kflNtX2F/60oeU+hgn/9Z9iW4b3RMcAkLfitBqaZ+2OTRdoCDQ
+	 a0HItVNV41GMQ==
+Message-ID: <sashiko-outbox-295284@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] RDMA/hfi1: enforce RLIMIT_MEMLOCK in
+ pin_system_pages()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Junlin Li" <junlin_0118@163.com>
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20270102091055.3277873-1-junlin_0118@163.com>
+References: <20270102091055.3277873-1-junlin_0118@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -62,179 +60,167 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD336sjvzhr4l0PSA--.3416S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtrWDAr1DtFy3Cr4rtF4DCFg_yoW7tr4xpF
-	WxCF4YyFWUJay29Fs2kan8CryfA3yDCr47GrZ3Jwn5ZF45WrySkFZI9F17tFyDGrn3Cr4j
-	qr45tF95Cw45ZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jgDGOUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wnidms4vylz1AAA3I
+Date: Sat, 02 Jan 2027 09:22:51 +0000
 
-pin_system_pages() calls hfi1_can_pin_pages() and evicts cached nodes
-via sdma_cache_evict() when the check fails. If fewer than npages are
-evicted, it falls through to hfi1_acquire_user_pages() and pins the
-pages anyway.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] RDMA/hfi1: pin_system_pages() fails to drain cache_size and
+  quota overshoot
+- [Medium] RDMA/hfi1: pin_system_pages() may return -ENOMEM under
+  concurrent writes
+- [Low] RDMA/hfi1: pin_system_pages() duplicates unconditional
+  capable(CAP_IPC_LOCK)
+--
 
-Because hfi1_mmu_rb_evict() skips nodes with kref > 1, an unprivileged
-user writing to /dev/hfi1_* can bypass RLIMIT_MEMLOCK by keeping SDMA
-buffers in flight while pinning additional pages.
+commit e930233235e50f2479d9dfd15f4821f0bf46f539
+Author: Junlin Li <junlin_0118@163.com>
 
-Check CAP_IPC_LOCK and RLIMIT_MEMLOCK up front and fail fast when
-npages alone exceeds a finite limit. For unprivileged callers with a
-finite RLIMIT_MEMLOCK, reserve npages atomically in mm->pinned_vm via
-hfi1_try_reserve_memlock(), pin directly via pin_user_pages_fast()
-with FOLL_LONGTERM to avoid double-counting mm->pinned_vm, and release
-npages - max(pinned, 0) on short or failed pins. Skip reservation
-entirely when CAP_IPC_LOCK is held or RLIMIT_MEMLOCK is RLIM_INFINITY.
-Run one bounded eviction pass targeting max(npages, min(deficit,
-U32_MAX)) without looping, and flush pq->handler->del_work before
-returning -ENOMEM on a real RLIMIT_MEMLOCK excess. Soft cache_size and
-per-context quota overages are still evicted opportunistically so
-pipelined SDMA workloads do not fail spuriously.
+RDMA/hfi1: enforce RLIMIT_MEMLOCK in pin_system_pages()
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64; not tested on real hfi1 hardware.
+This commit replaces the retry loop in pin_system_pages() with an atomic
+mm->pinned_vm reservation against RLIMIT_MEMLOCK, a single cache eviction
+pass, and a flush of pq->handler->del_work before failing with -ENOMEM.
 
-Fixes: 5511d7810752 ("IB/hfi1: Add SDMA cache eviction algorithm")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
-v1 -> v2:
-- Remove the unbounded retry loop that could livelock under concurrent
-  writes and stall synchronize_srcu() on fd->pq_srcu on non-preemptible
-  kernels (reported by Sashiko AI review).
-- Flush pq->handler->del_work before returning -ENOMEM so invalidated or
-  completed entries queued for deferred removal release mm->pinned_vm
-  first (reported by Sashiko AI review).
-- Enforce finite RLIMIT_MEMLOCK for unprivileged callers via atomic
-  mm->pinned_vm reservation (hfi1_try_reserve_memlock()) and direct
-  pin_user_pages_fast() so there is no double-counting window, no
-  overshoot or mutual rollback, and no spurious -ENOMEM from transient
-  cache_size or per-context quota overages (reported by Sashiko AI
-  review).
-v1: https://lore.kernel.org/r/20270102073254.3210822-1-junlin_0118@163.com
- drivers/infiniband/hw/hfi1/pin_system.c | 82 ++++++++++++++++++++++---
- 1 file changed, 73 insertions(+), 9 deletions(-)
+> diff --git a/drivers/infiniband/hw/hfi1/pin_system.c b/drivers/infiniband=
+/hw/hfi1/pin_system.c
+> index e62b4d9c7a0f5..39a54f8296aad 100644
+> --- a/drivers/infiniband/hw/hfi1/pin_system.c
+> +++ b/drivers/infiniband/hw/hfi1/pin_system.c
 
-diff --git a/drivers/infiniband/hw/hfi1/pin_system.c b/drivers/infiniband/hw/hfi1/pin_system.c
-index e62b4d9c7a0f..39a54f8296aa 100644
---- a/drivers/infiniband/hw/hfi1/pin_system.c
-+++ b/drivers/infiniband/hw/hfi1/pin_system.c
-@@ -4,6 +4,8 @@
-  */
- 
- #include <linux/types.h>
-+#include <linux/mm.h>
-+#include <linux/sched/signal.h>
- 
- #include "hfi.h"
- #include "common.h"
-@@ -111,32 +113,94 @@ static struct sdma_mmu_node *find_system_node(struct mmu_rb_handler *handler,
- 	return container_of(rb_node, struct sdma_mmu_node, rb);
- }
- 
-+static u64 hfi1_try_reserve_memlock(struct mm_struct *mm,
-+				    unsigned int npages, u64 ulimit_pages)
-+{
-+	s64 cur, new_val;
-+
-+	if (npages > ulimit_pages)
-+		return npages - ulimit_pages;
-+
-+	cur = atomic64_read(&mm->pinned_vm);
-+	do {
-+		u64 base = cur > 0 ? cur : 0;
-+
-+		if (base > ulimit_pages - npages)
-+			return base - (ulimit_pages - npages);
-+		new_val = cur + npages;
-+	} while (!atomic64_try_cmpxchg(&mm->pinned_vm, &cur, new_val));
-+
-+	return 0;
-+}
-+
- static int pin_system_pages(struct user_sdma_request *req,
- 			    uintptr_t start_address, size_t length,
- 			    struct sdma_mmu_node *node, int npages)
- {
- 	struct hfi1_user_sdma_pkt_q *pq = req->pq;
--	int pinned, cleared;
-+	bool cap_ipc_lock = capable(CAP_IPC_LOCK);
-+	bool enforce_memlock = false;
-+	u64 ulimit_pages = 0;
- 	struct page **pages;
-+	u64 deficit = 0;
-+	bool need_evict;
-+	int pinned;
-+
-+	if (!cap_ipc_lock) {
-+		unsigned long rlim = rlimit(RLIMIT_MEMLOCK);
-+
-+		if (rlim != RLIM_INFINITY) {
-+			enforce_memlock = true;
-+			ulimit_pages = DIV_ROUND_DOWN_ULL(rlim, PAGE_SIZE);
-+			if ((u64)npages > ulimit_pages)
-+				return -ENOMEM;
-+		}
-+	}
- 
- 	pages = kzalloc_objs(*pages, npages);
- 	if (!pages)
- 		return -ENOMEM;
- 
--retry:
--	if (!hfi1_can_pin_pages(pq->dd, current->mm, atomic_read(&pq->n_locked),
--				npages)) {
-+	need_evict = !hfi1_can_pin_pages(pq->dd, current->mm,
-+					 atomic_read(&pq->n_locked), npages);
-+	if (enforce_memlock)
-+		deficit = hfi1_try_reserve_memlock(current->mm, npages,
-+						   ulimit_pages);
-+
-+	if (need_evict || deficit) {
-+		u32 evict_target = max_t(u64, npages,
-+					 min_t(u64, deficit, U32_MAX));
-+
- 		SDMA_DBG(req, "Evicting: nlocked %u npages %u",
- 			 atomic_read(&pq->n_locked), npages);
--		cleared = sdma_cache_evict(pq, npages);
--		if (cleared >= npages)
--			goto retry;
-+		sdma_cache_evict(pq, evict_target);
-+	}
-+
-+	if (deficit) {
-+		deficit = hfi1_try_reserve_memlock(current->mm, npages,
-+						   ulimit_pages);
-+		if (deficit) {
-+			flush_work(&pq->handler->del_work);
-+			if (hfi1_try_reserve_memlock(current->mm, npages,
-+						     ulimit_pages)) {
-+				kfree(pages);
-+				return -ENOMEM;
-+			}
-+		}
- 	}
- 
- 	SDMA_DBG(req, "Acquire user pages start_address %lx node->npages %u npages %u",
- 		 start_address, node->npages, npages);
--	pinned = hfi1_acquire_user_pages(current->mm, start_address, npages, 0,
--					 pages);
-+	if (enforce_memlock) {
-+		pinned = pin_user_pages_fast(start_address, npages,
-+					     FOLL_LONGTERM, pages);
-+		if (pinned < npages)
-+			atomic64_sub(npages - (pinned > 0 ? pinned : 0),
-+				     &current->mm->pinned_vm);
-+	} else {
-+		pinned = hfi1_acquire_user_pages(current->mm, start_address,
-+						 npages, 0, pages);
-+	}
- 
- 	if (pinned < 0) {
- 		kfree(pages);
+[ ... ]
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
+> @@ -111,32 +113,94 @@ static struct sdma_mmu_node *find_system_node(struc=
+t mmu_rb_handler *handler,
 
+[ ... ]
+
+>  static int pin_system_pages(struct user_sdma_request *req,
+>  			    uintptr_t start_address, size_t length,
+>  			    struct sdma_mmu_node *node, int npages)
+>  {
+>  	struct hfi1_user_sdma_pkt_q *pq =3D req->pq;
+> -	int pinned, cleared;
+> +	bool cap_ipc_lock =3D capable(CAP_IPC_LOCK);
+> +	bool enforce_memlock =3D false;
+> +	u64 ulimit_pages =3D 0;
+>  	struct page **pages;
+> +	u64 deficit =3D 0;
+> +	bool need_evict;
+> +	int pinned;
+> +
+> +	if (!cap_ipc_lock) {
+> +		unsigned long rlim =3D rlimit(RLIMIT_MEMLOCK);
+> +
+> +		if (rlim !=3D RLIM_INFINITY) {
+> +			enforce_memlock =3D true;
+> +			ulimit_pages =3D DIV_ROUND_DOWN_ULL(rlim, PAGE_SIZE);
+> +			if ((u64)npages > ulimit_pages)
+> +				return -ENOMEM;
+> +		}
+> +	}
+
+[Severity: Low]
+Does pin_system_pages() need to call capable(CAP_IPC_LOCK) unconditionally
+before checking rlimit(RLIMIT_MEMLOCK)?
+
+Calling capable(CAP_IPC_LOCK) on every cache miss triggers LSM capability
+audit hooks and sets PF_SUPERPRIV on privileged tasks even when RLIMIT_MEML=
+OCK
+is RLIM_INFINITY or not exceeded, and hfi1_can_pin_pages() immediately repe=
+ats
+both checks.  Checking RLIMIT_MEMLOCK first (as ib_umem_get() does) and
+sharing the check with hfi1_can_pin_pages() would avoid both the duplicate
+policy logic and the extra security hook calls.
+
+>  	pages =3D kzalloc_objs(*pages, npages);
+>  	if (!pages)
+>  		return -ENOMEM;
+> =20
+> -retry:
+> -	if (!hfi1_can_pin_pages(pq->dd, current->mm, atomic_read(&pq->n_locked),
+> -				npages)) {
+> +	need_evict =3D !hfi1_can_pin_pages(pq->dd, current->mm,
+> +					 atomic_read(&pq->n_locked), npages);
+> +	if (enforce_memlock)
+> +		deficit =3D hfi1_try_reserve_memlock(current->mm, npages,
+> +						   ulimit_pages);
+> +
+> +	if (need_evict || deficit) {
+> +		u32 evict_target =3D max_t(u64, npages,
+> +					 min_t(u64, deficit, U32_MAX));
+> +
+>  		SDMA_DBG(req, "Evicting: nlocked %u npages %u",
+>  			 atomic_read(&pq->n_locked), npages);
+> -		cleared =3D sdma_cache_evict(pq, npages);
+> -		if (cleared >=3D npages)
+> -			goto retry;
+> +		sdma_cache_evict(pq, evict_target);
+> +	}
+
+[Severity: Medium]
+Can removing the retry loop prevent pq->n_locked from draining back down to
+cache_limit_pages or the per-context quota?
+
+When a burst of in-flight SDMA requests pushes pq->n_locked above cache_size
+or the per-context quota (ulimit_pages / usr_ctxts / 4), or when cache_size=
+ is
+lowered via sysfs, deficit is 0 while need_evict is true.  evict_target is
+then only npages, and sdma_rb_evict() stops once cleared >=3D npages, so the
+subsequent pin performs a 1-for-1 replacement instead of draining the exces=
+s.
+
+Because pin_system_pages() is the only caller of sdma_cache_evict(),
+pq->n_locked stays stuck at its burst high-water mark, forcing eviction wal=
+ks
+on every later cache miss and letting one context hoard idle pinned pages t=
+hat
+starve sibling contexts or pin_rcv_pages().  Including the overshoot above =
+the
+soft limits in evict_target would allow a single eviction pass to drain it.
+
+> +	if (deficit) {
+> +		deficit =3D hfi1_try_reserve_memlock(current->mm, npages,
+> +						   ulimit_pages);
+> +		if (deficit) {
+> +			flush_work(&pq->handler->del_work);
+> +			if (hfi1_try_reserve_memlock(current->mm, npages,
+> +						     ulimit_pages)) {
+> +				kfree(pages);
+> +				return -ENOMEM;
+> +			}
+> +		}
+>  	}
+
+[Severity: Medium]
+Can concurrent writers sharing current->mm cause pin_system_pages() to retu=
+rn
+a spurious -ENOMEM while idle evictable nodes remain on handler->lru_list?
+
+hfi1_write_iter() only holds srcu_read_lock(&fd->pq_srcu), so two threads c=
+an
+enter pin_system_pages() concurrently near RLIMIT_MEMLOCK:
+
+CPU0                              CPU1
+hfi1_write_iter()                 hfi1_write_iter()
+  srcu_read_lock(&fd->pq_srcu)      srcu_read_lock(&fd->pq_srcu)
+  pin_system_pages()                pin_system_pages()
+    hfi1_try_reserve_memlock()
+      -> returns deficit > 0
+    sdma_cache_evict()
+      -> frees deficit pages
+                                      hfi1_try_reserve_memlock()
+                                        -> claims freed headroom
+    hfi1_try_reserve_memlock()
+      -> returns deficit > 0
+    flush_work(&handler->del_work)
+    hfi1_try_reserve_memlock()
+      -> returns -ENOMEM  <-- idle nodes still on lru_list
+
+handle_remove() in del_work only drains entries already queued on
+handler->del_list and does not evict idle nodes from handler->lru_list.  A
+small bounded retry calling sdma_cache_evict() again while it makes progress
+would avoid spurious -ENOMEM without reintroducing an unbounded loop.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102091055.3277=
+873-1-junlin_0118@163.com?part=3D1
