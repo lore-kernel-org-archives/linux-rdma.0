@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798892726;
-	b=l5iZFJmG/e8W59MhCdLwWVhS3DU+Z4+ML3bPJBaeLSsaWE7PdOBNxxzI1vrRPkaWRlX3
-	 obnSUbZemmson8KgMYLiaBDR7S7MQ/Twcka7Fb6OkJyQrMXID9D0X7DBw3ActLfjFveU/
-	 aohFcd6Nn+mowsYR1kKxF7tp7hlHzSWgbM1e4VsM5qgqVXuMMTaTm+DWZsN2wpET5pO4F
-	 W7CI647FNz8GGmDDGWg/pfr/Njin7g5+pM9Mev8LNipvF9j4Y3ilBvh/RP4k4qX+WS+Rv
-	 Dkt6EDjxZYR8NE0ej9g/YSqWw73XWKlOrGv6MwQycSgwxllr+fC5U/Xt7GagK//jYxQ==
+	t=1798893217;
+	b=Qy5ArEkUmW9Jzid0GaNirDdWDA58sXghwGzZX6Eki+pVyLuglvmGzdupjHVReEga5251
+	 cVcQZRVLUG3ZRNxNJRSGHO8a+xvBKGxHvoaPC1Pa6pXEsqhGeZMqa1fhAmz0yOZvNnfj0
+	 70GZNy9BnRhcm5NJ8Z03N26KRnHCdAa5RGqQpX4caFIPF01eb1xwGj2kv8LZRq09h72II
+	 FZrna+QlWp1XnRXQQO1ep2cPadfGxLpbSU3IabcIs3RbPgIwvne0T2ZI3RRmojYuyxh0n
+	 JFKBTr4rhf563FR9tISG+ndeNc1YbyJETktBbNR6tzzr0xeuceuRvm5fQJhspyuzdRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798892726;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=KIjQYW1YE5jNSQNpAOCDDC4nxQUx3v7UZinS0Pg4KlMO4zW1X0JxoqNIM50LfcCTyHQY
-	 HwCdvcmHwhsBSk2+bB17RxHPe2sEYkeH7OQUkiElM/lnuvLbxEu0eLWjoaq7XZ/3GQfIT
-	 Lm9xTw56hj1KXmGkREum1Nr4bBucRa09/PvP49I9DcWYf/s6LFMYFt4RkcMWHDmzs9shT
-	 i2iF1iTAvEFQdzXO5gdnZJADKljLB+rqGwaF2/LBYA7Sc6mTAdHixlD46ZSV83LO+JFTg
-	 zcalbLXnfrKO8Fgk9JWtL7s2RnreoFPC8VExrtDNgvZCVsDqIEPb4DjzTi2GrD/o67w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798893217;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=+OF3PRVxI5ucsZ3sCaIrDk/chsEDhdf5OJ1HfSvrPps=;
+	b=fX6nvL6f5uoWtx8/15Cg/DTOQBRwQTUCL9I48V0CbHvFpCukzD/hT2faPKcR8Dftt9U6
+	 OHSPWWTxpKiCqsEaQ7a+0S2IDXo/RBzn3mm3MB8zOvNJb/IIjghpy1lRomHbH7pVQEe3h
+	 5Bo9/zbwAUFrbUlssjvsij7kVe1fBkpX0FOckkvaNk4Cba/t49Ywy4Vp7KtNHaM0Eibk0
+	 ph2yEE8zHrA81I8r1CecEmo6Md7Hi83GtMIO1jLgaclokakpjNw6Kvl1GrxgDeDvWelCv
+	 EHOhrx6hBhGpFMlqU0hmbcZ4Tmlri6c8NrTonlDFdItwR13JQzBxOSr4J+ivpYFZsHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEWXqYcK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41485606A31F;
-	Sat,  2 Jan 2027 12:25:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEWXqYcK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D8841F000C4;
-	Sat,  2 Jan 2027 12:25:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798892726;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FEWXqYcKInIYB/ciLS27eX/Csq2kGWf4AHywykVy0zGWMGvN9ujzmHAIOZMkc6hCM
-	 ZdLNweLJn1qQDe3cqodTFhxFxkKxJhy+sw82/lGArlWbRfEbsm8lsNekNEJ3sReW6Z
-	 ZD5Cz5GPvJumikzqXqU9P7TBU5INrlhLGfmMfndJLouHROVVUVHqJ0LHTaX2oYJSCO
-	 GcL6ldhkZI57cuSYor/k51eKUo7A8xjio98J6YsrbHUlVtR85ZXo9s121M1VwQFK71
-	 9UvwmeRaNzAHf2d9pBU4GtUu3+GoFTI3mhy6jcyqwNdsLfpAiRjxwd88d+XhGvakjl
-	 EIXrqZBLhc+Pw==
-From: netdev-bot+sinfo@kernel.org
-To: Rodrigo Branco <rodrigo@kernelhacking.com>
-Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
-Subject: Re: [PATCH net] net/rds: prevent potential spectre v1 gadget in
- rds_set_transport()
-Date: Sat, 02 Jan 2027 12:25:25 +0000
-Message-ID: <179889272513.3287.8971235872971691310@kernel.org>
-In-Reply-To: <CAL6-1qVMrDoxYE6O2ZhofDQK4MZ3NyJNZZPb9_jRhDEBd=2TxQ@mail.gmail.com>
-References: <CAL6-1qVMrDoxYE6O2ZhofDQK4MZ3NyJNZZPb9_jRhDEBd=2TxQ@mail.gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6745E606A31F
+	for <linux-rdma@vger.kernel.org>; Sat,  2 Jan 2027 12:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6745E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5804343488cso10213895b6e.1
+        for <linux-rdma@vger.kernel.org>; Sat, 02 Jan 2027 04:33:37 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798893216; x=1799498016;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+OF3PRVxI5ucsZ3sCaIrDk/chsEDhdf5OJ1HfSvrPps=;
+        b=oAfjbMJe+QZ5w8yMbYJm+uniNmguvDg0A3lFnRrG4hVobabH0rJHTGMN8mlg0czoCd
+         o6gBm0I0i9bPiWijZY5Sl2KdWBCJfizSwqYSIP+5l/xxYtl7Ek8cuz5kGLZfuXxKcLgO
+         l5xctm0vBn4G6RaKxyUHfX9OOeNxJ6LKIv8kn8cBuWezav9mnvVJ8Ec/yDVcW5f2mGBW
+         9CJ7qjDUEIAtoP2J5RlRmc0YiT1yILmCcadmBkd84O2eG3ldyAt1Qgq51RImdgIxV9NE
+         D9f6yP71pbmFm8nQLdu/RtGmRqaFas3gUBzdMn6LFbGL0YZ7RVfWDxzyibwS3qMNLRyS
+         elHA==
+X-Forwarded-Encrypted: i=1; AL+hErHmz0VgDnJ788HlxZ3uSSAU8cjVtfnw341CrkfTwdwjIFHffVQnrsOipksQ/06RO3JAu3s/R1al6lFd@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWV70Z4wUYV/3L3aKnY0A+pUQjmTvTXeyEb7mmY91nP6Q/qxd4
+	vyycuY3ZQouhAZnrUkpl92n1PyC90vdUQnNRTRZUz543tPft6zIYyfAFH2OjjZ15VBer65LKmY4
+	B+xLYjphRAWZ3/rIsFQknACd+zlbS8iqC3xUYWXszNBdRcLzFIppXFLAY6us=
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -63,22 +58,50 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:1703:b0:583:50dc:ebc7 with SMTP id
+ 5614622812f47-5892d698bffmr22527565b6e.30.1798893216406; Sat, 02 Jan 2027
+ 04:33:36 -0800 (PST)
+Date: Sat, 02 Jan 2027 04:33:36 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b38eea0.2bb10d91.2b21c9.02ac.GAE@google.com>
+Subject: [syzbot] Monthly rdma report (Jan 2027)
+From: syzbot <syzbot+list85691056ec4b0da6f5a0@syzkaller.appspotmail.com>
+To: linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi!
+Hello rdma maintainers/developers,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+This is a 31-day syzbot report for the rdma subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/rdma
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+During the period, 2 new issues were detected and 3 were fixed.
+In total, 7 issues are still open and 80 have already been fixed.
+There are also 4 low-priority issues.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Some of the still happening issues:
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Ref Crashes Repro Title
+<1> 2729    Yes   possible deadlock in rds_trans_get_preferred
+                  https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
+<2> 1724    Yes   WARNING in rxe_pool_cleanup
+                  https://syzkaller.appspot.com/bug?extid=221e213bf17f17e0d6cd
+<3> 661     No    INFO: task hung in rdma_dev_exit_net (6)
+                  https://syzkaller.appspot.com/bug?extid=3658758f38a2f0f062e7
+<4> 265     Yes   INFO: task hung in add_one_compat_dev (3)
+                  https://syzkaller.appspot.com/bug?extid=6dee15fdb0606ef7b6ba
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
+
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
