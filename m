@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798905166;
-	b=XmLBpv+WJWg8WPjKxzhdLl+KU9y4X9dXZoPz4w8GsMhCtgkvGqmLRG1dTqplVHt0oocQ
-	 Ic7Pr2htH9kyZbqSTR9/AA38Yfo+uaeZ8eVvPgcyVMPgSoFVl1zfzhCWKN7kT+RW1Ks/z
-	 E7hnqsmWozKrjp1jJTA71YRigEEFgW13T1o2eTDH/ujOps+9z/d85fmYmpNl4sZYcItym
-	 KEtVq9AkHh1vY7XM3ZVMd573tqIGcn9AQ5QTbv1M58Ya7PqHvYUGv3gjwz5/kNiKQqouW
-	 OF5tdN+Z14o9767lNaTX7+zzrgtNvOewW8kPo5sN7hLIYeV57oYK+Z2TaZkL9nL8aNQ==
+	t=1798906546;
+	b=khgWK+DfsXumVZAY57JtBIYo9I3GOzlCJBKcjUTlqOanxWMsxIU3Wg4qVT94tZufz1cq
+	 5YfIkQN3We1rYgT5koM0MX5ENlqUtQZem1FODEtnelb6qqr8qDBo0V49H4ugg8LD6ZyzT
+	 FNNteS7Q9mMF6Io780zUSzw63JkhFNCiA3G+VdAKnmE8Jl6eBC/7pdR+qbxS/q4l3NbtZ
+	 5ax26sSmYKWvMaIun+48hqfnHrSVWz5jSdge/h+R/c1mQn8HF1pPRW7q9qZ6osE/OiBJW
+	 Lr/c/E7/CZk7eZbm93EtWFcayQM/aMFKMCeM/u4Su125oFsjyqvtWroEYdF2S6DqZFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798905166;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=inIAaW+z4YRwUOKDdogEGbbXWznUoNx4SmEcql+Skbc=;
-	b=Du0uHq1ihKMjoZHqA6KNB38mu8fbKF4CznF24T7bPIxc/vxXwyDIqjjE+odmLTTZJeYG
-	 PVPd9sW7yS0kFGG5wdPpxkWwmfZPfnLPKHmItO+Ln6V23yuzTv6Lj6YA1vvZ3w1/SHsPo
-	 /NFJh5f1XwYnm3lnUUfc4JT/Zr+srOMKXA2mKGZ/Z1ldW2gsgR4FCjUxy5rK0ymC9XfHW
-	 +mRIjYg8mImCF613WnDKIplrreXXZTJ//8OvHg0CkugFZGFF00iy+cED/lRKPRTnb7K72
-	 E8Px1btlU2Ty2iK1F8q7ZB+o2PGCrr87uPWMVcOPNmZxoZIizAkwkkWND1GoVuhDiyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798906546;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=sGuziaGjcXEZbsbsTHEB1GK4A0+zgPOt6tqTXak7H+Q=;
+	b=efJykmyxFLHF6Kr4AGgOHhMWXmc+uvmJRp6cC1rAIq+qxx3Vnmfb5EHTHLn8PyUPqJ4W
+	 Iddt+7COnIz60w5lk558Ojtx+N75F9153RxQRsYa5iko6yssKDFMetA3zIq2gdvmCAP62
+	 la9v4akBawpqyKIqSEa+dwdVBjvRnnFblmsHD6yO8jCWKh2ZP/T19SiqgkltJnhLBrpG+
+	 m0M99+QYPyi0KZl2ZkZP1MhlDZeDhR49Bep+cO2cibDh0CSNY70KJsrS2gEoGGb54pew4
+	 F1uJfyT5/+5WYJg0yBgTUiUEa+yJN7wcsKImePB7UgUGNZDE9O1myQ3gKX7a9+JfRzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQtnrTmr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RGIusTFJ;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 438DA606A31F
-	for <linux-rdma@vger.kernel.org>; Sat,  2 Jan 2027 15:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26017606A31F
+	for <linux-rdma@vger.kernel.org>; Sat,  2 Jan 2027 16:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26017606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQtnrTmr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD1391F000C4;
-	Sat,  2 Jan 2027 15:52:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798905165;
-	bh=inIAaW+z4YRwUOKDdogEGbbXWznUoNx4SmEcql+Skbc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PQtnrTmrnmnUB5FjVVivOVhQROuKmd9MxfQ4/sNPGDy7i8XIjQ8Rkvh3gSUsyzg6D
-	 SvtkuQmd6c3TRGg9VfiXccShVRLoRRUlrOkAZbbHyQGNcH7j6CKaxrIB5k6NxIITvU
-	 lbsKsyniCnMXtV+fwtWfZHVWyTq02y14lcwqJvxKqL81uarX4E/N0jz2R+EmWdE5Gs
-	 FZDakGzyfnfb/B7BBMa1aKA2705ZHet1kC32aH4cCGV8cR6VQnhvyjYz1dy0lLlr78
-	 AZAeTn36q10pn+Vp8V8FN9nRkkuvNE85z7l1zxrK0xralIRlssFLtIeNUgoAn26KWL
-	 pun3B26OX5pHg==
-Message-ID: <sashiko-outbox-295601@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] RDMA/mlx4: Free proxy buffers of all proxy QP types on
- error
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haoxiang Li" <haoxiang_li2024@163.com>
-Cc: linux-rdma@vger.kernel.org
-In-Reply-To: <20270102154705.1634067-1-haoxiang_li2024@163.com>
-References: <20270102154705.1634067-1-haoxiang_li2024@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RGIusTFJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version:
+	Content-Type; bh=sGuziaGjcXEZbsbsTHEB1GK4A0+zgPOt6tqTXak7H+Q=;
+	b=RGIusTFJeZurwwFuSOpwEkRbqbZygdbY//bWZ5XTuBl5dczGQNhm1ufY+v/+5h
+	YOBLb+btdB3C76iYymcGSSN+WKeZSFoDtbKbp10Njk5NUJ22eMPsWa0ebYSxgZaR
+	DFvd8o5j3TfsLMtfc+iAVoW/QGmSSpZuGsP1OJhXY2NlQ=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3PzqfIjlrkndcTQ--.39808S2;
+	Sun, 03 Jan 2027 00:15:27 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: leon@kernel.org
+Cc: abhijit.gangurde@amd.com,
+	allen.hubbe@amd.com,
+	jgg@ziepe.ca,
+	linux-rdma@vger.kernel.org
+Subject: Re: [PATCH] RDMA/ionic: Reject polling of user CQs
+Date: Sat,  2 Jan 2027 16:15:27 +0000
+Message-Id: <20261231052805.f90ab2bf93dd480d@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261230132228.GK20225@unreal>
+References: <20261229113145.3637415-2-shawnq1@163.com> <20261230132228.GK20225@unreal>
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -60,31 +64,23 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 15:52:45 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3PzqfIjlrkndcTQ--.39808S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUe_MaDUUUU
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwDZ52s5IqCHeAAA3e
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] RDMA/mlx4: missing Fixes trailer for proxy buffer leak fix
---
+I rechecked the userspace command path. The legacy
+IB_USER_VERBS_CMD_POLL_CQ handler is not enabled in the default uverbs
+command mask, so I have not established a userspace path from that command
+to ionic_poll_cq() for a user CQ. The KUnit test calls the provider callback
+with a synthetic CQ state; it does not prove userspace reachability.
 
-commit f41d69b2796092c9c3829a699c5dfa2b4b966367
-Author: Haoxiang Li <haoxiang_li2024@163.com>
+I withdraw the user-reachability claim and the patch. I should not have
+presented the synthetic callback test as evidence that userspace can trigger
+the path.
 
-> RDMA/mlx4: Free proxy buffers of all proxy QP types on error
->
-> create_qp_common() calls alloc_proxy_bufs() for three proxy
-> types, but the error path only frees the buffers for one case.
-> Use the same check as the allocation and destroy paths.
->
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+Thanks,
+Shawn
 
-[Severity: Low]
-This fixes a proxy buffer and DMA mapping leak in create_qp_common().
-Should this include a Fixes tag?
-
-  Fixes: 1ffeb2eb8be9 ("IB/mlx4: SR-IOV IB context objects and proxy/tunnel=
- SQP support")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102154705.1634=
-067-1-haoxiang_li2024@163.com?part=3D1
