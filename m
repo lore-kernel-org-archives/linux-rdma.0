@@ -1,64 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798838640;
-	b=wXCgQjL9bSTeyBuBTHq+zEXQx/bFy+L+26iY2vt9XZ58JiTgyQVEjkKE4pRuel+gqok9
-	 xicYDOb58grqpMF9FBhVkPicm+tZWqVkCjacegxLqppKLLapNvOqhEW9xR9oXZxCpBCBU
-	 4NDIjx+pZToENXKGyolvCGhTy2zZkTHlmcljKZKSLxiTFOYdrog6pdvZObZb7a+M8qLpi
-	 HMTIVZ9aqPLGtIVECqRU9ziCt9++wyyz50lOonu3waS/GP2AAhk8tqHdQb5bAKX/yunyL
-	 PbwUlrl9g7Aw+q7ZWJ0GNeHnJVtl5laj6Uxjv2Yc6O3HSa5sCa+0xXN0AkKImXWIQDA==
+	t=1798856472;
+	b=V2GBqnc3YxXM1xelzyuXxKpmYd32wGFQEhuLTWf7ie9vVI5m4VFXp5ynriSwkas5cwBU
+	 HhFTx07zaqPDhMLYRh6YcEn3ehnz1tDA3yVJ6VyT8Mz0I6huftr37AwHlNRj5zwuc34Hs
+	 7MsAlGqbmQS591joY3zw7o31kXfOf8uXjWIOdm1Hx9B7xLTvauDqA4mC1T+PootYRHH4e
+	 PY5XtJZYIXHhIrInQTKMqRgf4ebc4ssXwN/hT1g24IWr9cjHGYZihg5vkj3dGqJfCd+AL
+	 yxjvV8ZfdOTVQA8hksDnv+JvUsiI4BpMSqZjK23/RTshJTe5VPOu6zk3Sm14WkwVvaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798838640;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=zp3JZWVgSImUOUyQ6Q2xXo/LVfGP8ea6BsLcF2tlA2o=;
-	b=FgQNgy+3nsEEV4ZB+HDAp/B5xfb/8Bfu7tTN8vCCkpNrToEWSjqSqage7QuSo9p5XsGs
-	 MeLoiqKuMUOq+XvvYuPur+iCI6D2R0YzYHhn3dCfSKXoCyrIufBWF7ICeGBlMwTcOXLh3
-	 /URegjxYz5CWL1W+AczjiP56PBsfkGqONfhB4nIbqSACQlg6nGgl02qHCHLGr6orVkHvI
-	 N9gMptRqjv80m4ZvGj9S5nZAsOa00NhfmuAw6gkK483rIO/SGXuK7NZ3H+MVGSXSDeD16
-	 TBM9qvE9jbOWlQf6YA8x9MfSwYILyAtBfnetVOX7xU+i+cxw49oME+KtAPV223t6C1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798856472;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4ZIE4IXybTR7G+os7BhLU+3wOBwDzzPezRdjf7UBWQY=;
+	b=rviEN+dvlpE5qBl6yCUEgznWpXF7cEOfliSvpcYqVrPe29b0naNfEDdAUjrdNUVNgDmO
+	 jmdRAGnLUtjlJzXDCJmRJx9NXG6iLJt0o2kj9uoLZ9hKR9MQTo+vklxv2rnJtkBOX13AF
+	 xKVJWbXr0D7SuHV9vSyQXN/LvZ/FcvP4ZbJp+8AVQm31gKSuTpz+KbsQZpXnsZhUu4dwN
+	 uEJjiMhC1Niz5Wgo9bOFoR6T0KHo9+b4lcHcb5xKvIAmgT09YInJqUfrFJK1INb+5w9hu
+	 ZSIfJ4EU5iXRfTfEjriM4NXUFS+6JqbzPK3hE3KW8nDTtf7r7M7KSZt9tSM2tMlHRrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cVf0o3V1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A746606A684;
-	Fri,  1 Jan 2027 21:24:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cVf0o3V1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85C701F000C4;
-	Fri,  1 Jan 2027 21:23:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798838640;
-	bh=zp3JZWVgSImUOUyQ6Q2xXo/LVfGP8ea6BsLcF2tlA2o=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cVf0o3V160MdjCosocUWrucZPKSL4kT0Af/M4DHwLXN4gddA9AepGudnAgNBeOpKW
-	 9rSwZIcbP2BPNvxtCW21167hvHolPIagC2LEcwUw6YxehRQFEPKM7dM4+2Wm9sRcje
-	 Q8Ttydrk8nHuQDiZPs3pAALRi7iwyCsHvt1qaHVK3dHkr6U86TPn3vqLmIlm9rDwCu
-	 VLN8/nwe+ujPs7K5H5NVNhHTKSvQYMJnrHSFIPf35FI6zRXqxN+ju7sT72M1mXbi34
-	 v1SRHwM17HDDu36n2IOqn6FzkG7QrbeuOs7qUchs/X5faxxlprgb/30EuBx9arrzS/
-	 baAUDLyheVA5Q==
-Message-ID: <12650907c5664fff105af460e33470b8aea633a4.camel@kernel.org>
-Subject: Re: [PATCH net v8] net/rds: fix FRMR use-after-free of the QP and
- cm_id at shutdown
-From: Allison Henderson <achender@kernel.org>
-To: Piyus Kedia <piyus@presceralabs.ai>, "David S. Miller"
- <davem@davemloft.net>,  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,  Willem de Bruijn
- <willemb@google.com>, netdev@vger.kernel.org, linux-rdma@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, rds-devel@oss.oracle.com, Santosh
- Shilimkar <ssantosh@kernel.org>, Avinash Repaka
- <avinash.repaka@oracle.com>,  linux-kernel@vger.kernel.org, Kapil Vaswani
- <kapil@presceralabs.ai>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky
- <leon@kernel.org>
-Date: Fri, 01 Jan 2027 14:23:58 -0700
-In-Reply-To: <20261228074504.3189928-1-piyus@presceralabs.ai>
-References: <20261228074504.3189928-1-piyus@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590F2606A31F;
+	Sat,  2 Jan 2027 02:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 590F2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 23093ae2065311f29a56ed5b684f684d-20270102
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:f0c51a26-da98-4677-8088-a0095662d37f,IP:10,
+	URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:-15
+X-CID-INFO: VERSION:1.3.19,REQID:f0c51a26-da98-4677-8088-a0095662d37f,IP:10,UR
+	L:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-15
+X-CID-META: VersionHash:7db8b62,CLOUDID:73b9eb086c45345ade6efef686d7d66e,BulkI
+	D:270102102058OJ8NY177,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|850|86
+	5|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:ni
+	l,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE
+	:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 23093ae2065311f29a56ed5b684f684d-20270102
+X-User: maguicai@kylinos.cn
+Received: from localhost.localdomain [(106.47.120.178)] by mailgw.kylinos.cn
+	(envelope-from <maguicai@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1518964934; Sat, 02 Jan 2027 10:20:54 +0800
+From: Guicai Ma <maguicai@kylinos.cn>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@osdev.it>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Allison Henderson <achender@kernel.org>,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: count pages per iovec for MSG_ZEROCOPY
+Date: Fri,  1 Jan 2027 21:20:51 -0500
+Message-ID: <20270102022051.1489499-1-maguicai@kylinos.cn>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-rdma@vger.kernel.org
 List-Id: <linux-rdma.vger.kernel.org>
 List-Post: <mailto:linux-rdma@vger.kernel.org>
@@ -68,272 +86,230 @@ List-Unsubscribe: <mailto:linux-rdma+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rdma+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, 2026-12-28 at 07:45 +0000, Piyus Kedia wrote:
-> The FRMR code uses the connection's QP and cm_id with nothing that makes
-> the connection teardown wait for it, so rds_ib_conn_path_shutdown() can
-> free them while they are in use.  Mapping memory with RDS_CMSG_RDMA_MAP
-> while the connection drops posts the registration to a freed QP:
->=20
->   BUG: KASAN: slab-use-after-free in rxe_post_send.cold+0x2bd/0x385
->    rds_ib_post_reg_frmr+0x401/0x600
->    rds_ib_get_mr+0x189/0x3d0
->    __rds_rdma_map+0x5a0/0xc30
->   Freed by task 13:
->    rdma_destroy_qp+0x97/0x1f0
->    rds_ib_conn_path_shutdown+0x19c/0xaa0
->=20
-> and closing a socket at that time makes the MR pool flush read the freed
-> cm_id in rds_ib_post_inv() (KASAN in rds_ib_unreg_frmr()).  A local user
-> with an RDS socket on an RDMA device can trigger both.  In other runs rxe
-> unlocked a spinlock in the freed QP, which writes to freed memory.
->=20
-> Registration: add the gate the UEK tree uses (Link below).
-> __rds_rdma_map() counts the request in cp_rdma_map_pending and then
-> checks that the path is up; the shutdown marks the path down and waits
-> for the count to reach zero after rdma_disconnect() has put the QP in
-> the error state, so that a registration stuck behind other work requests
-> is flushed.  A full barrier between the two steps makes sure that either
-> the shutdown waits for the request or the request sees the path down.
-> Then it fails with -ENODEV as with no QP, so sendmsg() returns -EAGAIN.
-> RDS_GET_MR has no connection and ODP does not use the QP: neither is gate=
-d.
->=20
-> Invalidation: the teardown already waits for every MR in use, and only
-> an MR in use needs invalidating, so rds_ib_post_inv() checks the state
-> before it reads the cm_id.  The completion can release the MR before
-> ib_post_send() returns, so it counts the MR in use once more until then.
-> After the state change another connection can reuse the MR, so read the
-> MR's connection before it; else the wrong connection's count is lowered.
->=20
-> This was found with syzkaller driven by an AI agent; the fix and this
-> changelog were drafted with Claude Code and reviewed and tested by us.
->=20
+mm_account_pinned_pages() estimates the charge from the byte count
+and adds two pages.  A send of 17 one-byte iovecs on separate pages
+is charged just two pages, while a page-aligned 64 KiB buffer is
+charged 18 pages with 4 KiB pages.
 
-Hi Piyus,
+Pass the caller's iov_iter and count pages with iov_iter_npages_cap(),
+capped at one page past RLIMIT_MEMLOCK.  IP output paths fall back to
+the old estimate when getfrag is not ip_generic_getfrag.  CAP_IPC_LOCK
+and RLIM_INFINITY still skip accounting, and ITER_UBUF stays O(1).
+Per-segment counting can overcharge iovecs that share a page, even
+when their fragments can be merged: under a 64 KiB limit, sending 20
+one-byte iovecs in one page used to succeed and now fails with ENOBUFS.
 
-Thanks for sticking with this. I've gone through the other sashiko findings=
-,
-and I think your v7 reply to the medium sev rdma_disconnect() complaint sti=
-ll
-applies.  The two other High sev findings are pre-existing bugs also report=
-ed
-in v7, so I dont think they should hold up this patch.
+I found this while trying to reproduce another issue.  With a 64 KiB
+RLIMIT_MEMLOCK and SO_ZEROCOPY enabled on a TCP socket, I could send
+all 17 bytes as uid 1000 using sendmsg(MSG_ZEROCOPY).  This required
+no kernel changes or error injection.
 
-Reviewed-by: Allison Henderson <achender@kernel.org>
+With the fix, that send fails with ENOBUFS and the aligned 64 KiB send
+succeeds.  The IPv4 and IPv6 TCP and UDP msg_zerocopy selftests passed
+on loopback, including the mixed-fragment UDP cork tests.
 
-I'm working on a follow up series for the shutdown reconnect deadlock the r=
-eview
-found in rds_ib_conn_path_shutdown().  The rds_ib_post_inv() checks you hav=
-e=C2=A0
-here are fine for this patch, but the follow up will do some refactoring he=
-re,
-so if you follow up with the other sashiko findings, please avoid anything
-further in i_fastreg_inuse_count.
+Fixes: a91dbff551a6 ("sock: ulimit on MSG_ZEROCOPY pages")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+---
+Tested on arm64 KVM with 4 KiB pages, KASAN, UBSAN, PROVE_LOCKING,
+and DEBUG_ATOMIC_SLEEP.  There were no kernel warnings.
 
-Thanks for working on this!
-Allison
+With the same 64 KiB limit, TCP also returned ENOBUFS for 64 and 1024
+one-byte iovecs on separate pages.  Before the fix, those calls sent
+64 and 646 bytes.  Sending 20 one-byte iovecs within a single page
+sent 20 bytes before and now fails with ENOBUFS.
 
-> Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registrat=
-ion mode")
-> Cc: stable@vger.kernel.org
-> Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
-> Suggested-by: Allison Henderson <achender@kernel.org>
-> Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
-> ---
-> v8, for Sashiko's review of v7: kick the send CQ work only if there is a
-> send CQ, check that the path is up before counting a map request too, and
-> read the MR's connection before its state change.  Also read the count of
-> map requests with acquire in the shutdown.
-> Tested on rxe with KASAN, lockdep and debug delays: v7 crashes on the NUL=
-L
-> CQ, waits 21 s for retrying tasks and can leave both connections down; v8
-> does not.  12 four-minute stress runs show no KASAN or lockdep report.
-> v7: https://lore.kernel.org/r/20261223152349.2630576-1-piyus@presceralabs=
-.ai/
->=20
->  net/rds/connection.c |  1 +
->  net/rds/ib_cm.c      | 17 +++++++++++++++++
->  net/rds/ib_frmr.c    | 28 ++++++++++++++++++++++++----
->  net/rds/rdma.c       | 35 +++++++++++++++++++++++++++++++++++
->  net/rds/rds.h        |  1 +
->  5 files changed, 78 insertions(+), 4 deletions(-)
->=20
-> diff --git a/net/rds/connection.c b/net/rds/connection.c
-> index 8c4df7d6b294..f4ad3b09f4a4 100644
-> --- a/net/rds/connection.c
-> +++ b/net/rds/connection.c
-> @@ -167,6 +167,7 @@ static void __rds_conn_path_init(struct rds_connectio=
-n *conn,
->  	atomic_set(&cp->cp_state, RDS_CONN_DOWN);
->  	cp->cp_send_gen =3D 0;
->  	cp->cp_reconnect_jiffies =3D 0;
-> +	atomic_set(&cp->cp_rdma_map_pending, 0);
->  	cp->cp_conn->c_proposed_version =3D RDS_PROTOCOL_VERSION;
->  	INIT_DELAYED_WORK(&cp->cp_send_w, rds_send_worker);
->  	INIT_DELAYED_WORK(&cp->cp_recv_w, rds_recv_worker);
-> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> index a580a8c667ca..b1fe463c5f76 100644
-> --- a/net/rds/ib_cm.c
-> +++ b/net/rds/ib_cm.c
-> @@ -1132,6 +1132,23 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pat=
-h *cp)
->  				ic->i_cm_id, err);
->  		}
-> =20
-> +		/* The path is not up now, so no new RDMA map request will
-> +		 * use the QP.  Wait for the ones still using it; see
-> +		 * __rds_rdma_map().  Wait only after rdma_disconnect(): it
-> +		 * moves the QP to the error state, so their work requests
-> +		 * complete even if the send queue was stuck.  They complete
-> +		 * on the send CQ; kick its handler as the wait below does,
-> +		 * in case an event was missed.  There is no send CQ if the
-> +		 * connection attempt failed before creating it.  Acquire:
-> +		 * read i_fastreg_inuse_count below only after this count.
-> +		 */
-> +		while (!wait_event_timeout(cp->cp_waitq,
-> +					   !atomic_read_acquire(&cp->cp_rdma_map_pending),
-> +					   msecs_to_jiffies(1000))) {
-> +			if (ic->i_send_cq)
-> +				queue_work(system_bh_wq, &ic->i_send_work);
-> +		}
-> +
->  		/* kick off "flush_worker" for all pools in order to reap
->  		 * all FRMR registrations that are still marked "FRMR_IS_INUSE"
->  		 */
-> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> index b6172d8ca43d..4559ca260e57 100644
-> --- a/net/rds/ib_frmr.c
-> +++ b/net/rds/ib_frmr.c
-> @@ -37,6 +37,11 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
->  			  enum rds_ib_fr_state old_state,
->  			  enum rds_ib_fr_state new_state)
->  {
-> +	/* Once the state has changed, the MR can be reused on another
-> +	 * connection.  So read the connection to uncount it from first.
-> +	 */
-> +	struct rds_ib_connection *ic =3D ibmr->ic;
-> +
->  	if (cmpxchg(&ibmr->u.frmr.fr_state,
->  		    old_state, new_state) =3D=3D old_state &&
->  	    old_state =3D=3D FRMR_IS_INUSE) {
-> @@ -44,7 +49,7 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
->  		 * before decrementing i_fastreg_inuse_count
->  		 */
->  		smp_mb__before_atomic();
-> -		atomic_dec(&ibmr->ic->i_fastreg_inuse_count);
-> +		atomic_dec(&ic->i_fastreg_inuse_count);
->  	}
->  }
-> =20
-> @@ -278,13 +283,19 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  {
->  	struct ib_send_wr *s_wr;
->  	struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
-> -	struct rdma_cm_id *i_cm_id =3D ibmr->ic->i_cm_id;
-> +	struct rdma_cm_id *i_cm_id;
->  	int ret =3D -EINVAL;
-> =20
-> -	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-> +	/* rds_ib_conn_path_shutdown() frees the cm_id and its QP only
-> +	 * after every MR in use has been released.  So read them only if
-> +	 * this MR is in use (an MR not in use has nothing to invalidate).
-> +	 * Acquire: read them only after this check.
-> +	 */
-> +	if (smp_load_acquire(&frmr->fr_state) !=3D FRMR_IS_INUSE)
->  		goto out;
-> =20
-> -	if (frmr->fr_state !=3D FRMR_IS_INUSE)
-> +	i_cm_id =3D ibmr->ic->i_cm_id;
-> +	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
->  		goto out;
-> =20
->  	while (atomic_dec_return(&ibmr->ic->i_fastreg_wrs) <=3D 0) {
-> @@ -301,7 +312,16 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  	s_wr->ex.invalidate_rkey =3D frmr->mr->rkey;
->  	s_wr->send_flags =3D IB_SEND_SIGNALED;
-> =20
-> +	/* The invalidation can complete and release the MR before
-> +	 * ib_post_send() returns, and the shutdown could then free the QP
-> +	 * that ib_post_send() is still using.  Count one more MR in use
-> +	 * until it returns, so the shutdown keeps waiting.
-> +	 */
-> +	atomic_inc(&ibmr->ic->i_fastreg_inuse_count);
->  	ret =3D ib_post_send(i_cm_id->qp, s_wr, NULL);
-> +	if (atomic_dec_and_test(&ibmr->ic->i_fastreg_inuse_count) &&
-> +	    wq_has_sleeper(&rds_ib_ring_empty_wait))
-> +		wake_up(&rds_ib_ring_empty_wait);
->  	if (unlikely(ret)) {
->  		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
->  		frmr->fr_inv =3D false;
-> diff --git a/net/rds/rdma.c b/net/rds/rdma.c
-> index 71b57abb96c4..b4bab00f6ae2 100644
-> --- a/net/rds/rdma.c
-> +++ b/net/rds/rdma.c
-> @@ -288,6 +288,35 @@ static int __rds_rdma_map(struct rds_sock *rs, struc=
-t rds_get_mr_args *args,
-> =20
->  		rdsdebug("RDS: trans_private nents is %u\n", nents);
->  	}
-> +
-> +	/* get_mr() uses the connection's QP, and the connection shutdown
-> +	 * frees that QP.  The shutdown first marks the path down and then
-> +	 * waits until cp_rdma_map_pending is zero; see
-> +	 * rds_ib_conn_path_shutdown().  We do the reverse: count ourselves
-> +	 * first, then check that the path is up.  So either the shutdown
-> +	 * waits for us, or we see the path down and give up without
-> +	 * touching the QP.  An ODP mapping does not use the QP, so it needs
-> +	 * neither.
-> +	 *
-> +	 * Check the state before counting as well: otherwise callers that
-> +	 * keep retrying while the path is down could keep the count above
-> +	 * zero and hold up the shutdown.
-> +	 */
-> +	if (cp && !need_odp) {
-> +		if (!rds_conn_path_up(cp)) {
-> +			trans_private =3D ERR_PTR(-ENODEV);
-> +			goto get_mr_failed;
-> +		}
-> +		atomic_inc(&cp->cp_rdma_map_pending);
-> +		/* The count must be visible before we read the state. */
-> +		smp_mb__after_atomic();
-> +		/* Acquire: if the path is up, its QP is fully set up. */
-> +		if (atomic_read_acquire(&cp->cp_state) !=3D RDS_CONN_UP) {
-> +			trans_private =3D ERR_PTR(-ENODEV);
-> +			goto get_mr_done;
-> +		}
-> +	}
-> +
->  	/* Obtain a transport specific MR. If this succeeds, the
->  	 * s/g list is now owned by the MR.
->  	 * Note that dma_map() implies that pending writes are
-> @@ -296,7 +325,13 @@ static int __rds_rdma_map(struct rds_sock *rs, struc=
-t rds_get_mr_args *args,
->  		sg, nents, rs, &mr->r_key, cp ? cp->cp_conn : NULL,
->  		args->vec.addr, args->vec.bytes,
->  		need_odp ? ODP_ZEROBASED : ODP_NOT_NEEDED);
-> +get_mr_done:
-> +	if (cp && !need_odp &&
-> +	    atomic_dec_and_test(&cp->cp_rdma_map_pending) &&
-> +	    wq_has_sleeper(&cp->cp_waitq))
-> +		wake_up_all(&cp->cp_waitq);
-> =20
-> +get_mr_failed:
->  	if (IS_ERR(trans_private)) {
->  		/* In ODP case, we don't GUP pages, so don't need
->  		 * to release anything.
-> diff --git a/net/rds/rds.h b/net/rds/rds.h
-> index f476168c904c..35cce56d88a3 100644
-> --- a/net/rds/rds.h
-> +++ b/net/rds/rds.h
-> @@ -119,6 +119,7 @@ struct rds_conn_path {
-> =20
->  	struct workqueue_struct	*cp_wq;
->  	atomic_t		cp_state;
-> +	atomic_t		cp_rdma_map_pending;
->  	unsigned long		cp_send_gen;
->  	unsigned long		cp_flags;
->  	unsigned long		cp_reconnect_jiffies;
+For both IPv4 and IPv6, UDP accepted 16 one-byte iovecs on separate
+pages and rejected 17 with ENOBUFS.  An aligned 60 KiB datagram
+succeeded.  Empty datagrams returned zero on both kernels.  With a
+zero limit, a one-byte TCP send failed with ENOBUFS on both.
+
+I ran msg_zerocopy with -z -Z 0 as root and uid 1000.  I ran the
+UDP cork tests (-c 4 -m) as root only.  The RDS test failed at both
+ends with EOPNOTSUPP: the receiver sets SO_REUSEPORT on a non-INET
+socket, and the sender uses the loopback transport while RDS zerocopy
+requires TCP.  The RDS and virtio-vsock changes were build-tested
+only.
+
+ include/linux/skbuff.h                  |  6 ++++--
+ net/core/skbuff.c                       | 24 +++++++++++++++++-------
+ net/ipv4/ip_output.c                    |  2 ++
+ net/ipv4/tcp.c                          |  1 +
+ net/ipv6/ip6_output.c                   |  2 ++
+ net/rds/message.c                       |  2 +-
+ net/vmw_vsock/virtio_transport_common.c |  3 ++-
+ 7 files changed, 29 insertions(+), 11 deletions(-)
+
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index c609cafc7a14e..4b9c1a1207d30 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -589,7 +589,8 @@ struct ubuf_info_msgzc {
+ #define uarg_to_msgzc(ubuf_ptr)	container_of((ubuf_ptr), struct ubuf_info_msgzc, \
+ 					     ubuf)
+ 
+-int mm_account_pinned_pages(struct mmpin *mmp, size_t size);
++int mm_account_pinned_pages(struct mmpin *mmp, size_t size,
++			    struct iov_iter *iter);
+ void mm_unaccount_pinned_pages(struct mmpin *mmp);
+ 
+ /* Preserve some data across TX submission and completion.
+@@ -1770,7 +1771,8 @@ void net_zcopy_complete(struct sk_buff *skb, struct ubuf_info *uarg,
+ 			bool zerocopy_success);
+ 
+ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
+-				       struct ubuf_info *uarg, bool devmem);
++				       struct ubuf_info *uarg,
++				       struct iov_iter *iter, bool devmem);
+ 
+ void msg_zerocopy_put_abort(struct ubuf_info *uarg, bool have_uref);
+ 
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 31ed9d96c2683..809241e0a509a 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -1742,7 +1742,8 @@ struct sk_buff *skb_morph(struct sk_buff *dst, struct sk_buff *src)
+ }
+ EXPORT_SYMBOL_GPL(skb_morph);
+ 
+-int mm_account_pinned_pages(struct mmpin *mmp, size_t size)
++int mm_account_pinned_pages(struct mmpin *mmp, size_t size,
++			    struct iov_iter *iter)
+ {
+ 	unsigned long max_pg, num_pg, new_pg, old_pg, rlim;
+ 	struct user_struct *user;
+@@ -1754,8 +1755,16 @@ int mm_account_pinned_pages(struct mmpin *mmp, size_t size)
+ 	if (rlim == RLIM_INFINITY)
+ 		return 0;
+ 
+-	num_pg = (size >> PAGE_SHIFT) + 2;	/* worst case */
+ 	max_pg = rlim >> PAGE_SHIFT;
++	if (iter) {
++		int cap = min_t(unsigned long, max_pg + 1, INT_MAX);
++
++		num_pg = iov_iter_npages_cap(iter, cap, size);
++		if (!num_pg)
++			return 0;
++	} else {
++		num_pg = (size >> PAGE_SHIFT) + 2;	/* worst case */
++	}
+ 	user = mmp->user ? : current_user();
+ 
+ 	old_pg = atomic_long_read(&user->locked_vm);
+@@ -1786,7 +1795,7 @@ void mm_unaccount_pinned_pages(struct mmpin *mmp)
+ EXPORT_SYMBOL_GPL(mm_unaccount_pinned_pages);
+ 
+ static struct ubuf_info *msg_zerocopy_alloc(struct sock *sk, size_t size,
+-					    bool devmem)
++					    struct iov_iter *iter, bool devmem)
+ {
+ 	struct ubuf_info_msgzc *uarg;
+ 	struct sk_buff *skb;
+@@ -1801,7 +1810,7 @@ static struct ubuf_info *msg_zerocopy_alloc(struct sock *sk, size_t size,
+ 	uarg = (void *)skb->cb;
+ 	uarg->mmp.user = NULL;
+ 
+-	if (likely(!devmem) && mm_account_pinned_pages(&uarg->mmp, size)) {
++	if (likely(!devmem) && mm_account_pinned_pages(&uarg->mmp, size, iter)) {
+ 		kfree_skb(skb);
+ 		return NULL;
+ 	}
+@@ -1824,7 +1833,8 @@ static inline struct sk_buff *skb_from_uarg(struct ubuf_info_msgzc *uarg)
+ }
+ 
+ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
+-				       struct ubuf_info *uarg, bool devmem)
++				       struct ubuf_info *uarg,
++				       struct iov_iter *iter, bool devmem)
+ {
+ 	if (uarg) {
+ 		struct ubuf_info_msgzc *uarg_zc;
+@@ -1855,7 +1865,7 @@ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
+ 		next = (u32)atomic_read(&sk->sk_zckey);
+ 		if ((u32)(uarg_zc->id + uarg_zc->len) == next) {
+ 			if (likely(!devmem) &&
+-			    mm_account_pinned_pages(&uarg_zc->mmp, size))
++			    mm_account_pinned_pages(&uarg_zc->mmp, size, iter))
+ 				return NULL;
+ 			uarg_zc->len++;
+ 			uarg_zc->bytelen = bytelen;
+@@ -1870,7 +1880,7 @@ struct ubuf_info *msg_zerocopy_realloc(struct sock *sk, size_t size,
+ 	}
+ 
+ new_alloc:
+-	return msg_zerocopy_alloc(sk, size, devmem);
++	return msg_zerocopy_alloc(sk, size, iter, devmem);
+ }
+ EXPORT_SYMBOL_GPL(msg_zerocopy_realloc);
+ 
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index cc192ced800a5..695a1df2c4722 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -1042,6 +1042,8 @@ static int __ip_append_data(struct sock *sk,
+ 			}
+ 		} else if (sock_flag(sk, SOCK_ZEROCOPY)) {
+ 			uarg = msg_zerocopy_realloc(sk, length, skb_zcopy(skb),
++						    getfrag == ip_generic_getfrag ?
++						    &msg->msg_iter : NULL,
+ 						    false);
+ 			if (!uarg)
+ 				return -ENOBUFS;
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 83a00a725ed93..9ab9dc5a5eda6 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -1151,6 +1151,7 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+ 		} else if (sock_flag(sk, SOCK_ZEROCOPY)) {
+ 			skb = tcp_write_queue_tail(sk);
+ 			uarg = msg_zerocopy_realloc(sk, size, skb_zcopy(skb),
++						    &msg->msg_iter,
+ 						    !sockc_err && sockc.dmabuf_id);
+ 			if (!uarg) {
+ 				err = -ENOBUFS;
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 9efc336e3a0a9..216719145795a 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -1576,6 +1576,8 @@ static int __ip6_append_data(struct sock *sk,
+ 			}
+ 		} else if (sock_flag(sk, SOCK_ZEROCOPY)) {
+ 			uarg = msg_zerocopy_realloc(sk, length, skb_zcopy(skb),
++						    getfrag == ip_generic_getfrag ?
++						    &msg->msg_iter : NULL,
+ 						    false);
+ 			if (!uarg)
+ 				return -ENOBUFS;
+diff --git a/net/rds/message.c b/net/rds/message.c
+index cea48ad745ca7..12e25a6855d02 100644
+--- a/net/rds/message.c
++++ b/net/rds/message.c
+@@ -471,7 +471,7 @@ static int rds_message_zcopy_from_user(struct rds_message *rm, struct iov_iter *
+ 	INIT_LIST_HEAD(&info->rs_zcookie_next);
+ 	rm->data.op_mmp_znotifier = &info->znotif;
+ 	if (mm_account_pinned_pages(&rm->data.op_mmp_znotifier->z_mmp,
+-				    length)) {
++				    length, from)) {
+ 		ret = -ENOMEM;
+ 		goto err;
+ 	}
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index bd2d43ff12138..8b33bb6d529e7 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -346,7 +346,8 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+ 			can_zcopy = virtio_transport_can_zcopy(t_ops, info, pkt_len);
+ 		} else if (sock_flag(sk_vsock(vsk), SOCK_ZEROCOPY)) {
+ 			uarg = msg_zerocopy_realloc(sk_vsock(vsk), pkt_len,
+-						    NULL, false);
++						    NULL, &info->msg->msg_iter,
++						    false);
+ 			if (!uarg) {
+ 				virtio_transport_put_credit(vvs, pkt_len);
+ 				return -ENOMEM;
+-- 
+2.47.3
 
